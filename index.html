@@ -1,152 +1,232 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Selected work — Theodore Konstantopoulos</title>
 <meta name="description" content="Selected work by Theodore Konstantopoulos — systems for markets, search, and the tooling around them.">
 <meta property="og:title" content="Selected work — Theodore Konstantopoulos">
 <meta property="og:description" content="Systems for markets, search, and the tooling around them.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0b0d">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230071e3'/><path d='M8 22 L14 14 L18 18 L24 9' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0b0b0d; --text:#f5f5f7; --muted:#86868b; --faint:#56565a;
-    --line:rgba(255,255,255,.10); --line-hi:rgba(255,255,255,.24);
-    --chip:rgba(255,255,255,.06); --accent:#2997ff;
-  }
-  @media (prefers-color-scheme: light){
-    :root{
-      --bg:#fbfbfd; --text:#1d1d1f; --muted:#6e6e73; --faint:#a1a1a6;
-      --line:rgba(0,0,0,.10); --line-hi:rgba(0,0,0,.22);
-      --chip:rgba(0,0,0,.05); --accent:#0071e3;
-    }
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    background:var(--bg); color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
-    text-rendering:optimizeLegibility; line-height:1.5;
-  }
-  a{color:inherit;text-decoration:none}
-  .bar{
-    display:flex; align-items:center; justify-content:space-between;
-    max-width:720px; margin:0 auto; padding:22px 24px;
-    font-size:14px;
-  }
-  .bar .home{ font-weight:500; letter-spacing:-.01em; display:inline-flex; gap:8px; align-items:baseline; }
-  .bar .home .chev{ color:var(--faint); }
-  .bar .gh{ color:var(--muted); transition:color .2s ease; }
-  .bar .home:hover, .bar .gh:hover{ color:var(--accent); }
-  main{ max-width:720px; margin:0 auto; padding:clamp(28px,8vh,72px) 24px 88px; }
-  .hero h1{ font-size:clamp(30px,5.5vw,42px); font-weight:600; letter-spacing:-.022em; line-height:1.05; }
-  .hero .lead{ margin-top:14px; font-size:clamp(16px,2.4vw,19px); color:var(--muted); max-width:42ch; }
-  .work{ list-style:none; margin-top:clamp(34px,6vh,56px); }
-  .proj{ padding:26px 0; border-top:1px solid var(--line); }
-  .proj:last-child{ border-bottom:1px solid var(--line); }
-  .phead{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
-  .pname{ font-size:21px; font-weight:600; letter-spacing:-.015em; }
-  .badge{
-    font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase;
-    color:var(--accent); border:1px solid var(--accent); border-radius:999px;
-    padding:2px 9px; vertical-align:middle; opacity:.9;
-  }
-  a.badge{ transition:opacity .2s ease, background .2s ease; }
-  @media (hover:hover){ a.badge:hover{ opacity:1; background:color-mix(in srgb, var(--accent) 12%, transparent); } }
-  .plinks{ margin-left:auto; display:inline-flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
-  .plink{ font-size:14px; font-weight:500; color:var(--accent); white-space:nowrap; }
-  .plink .arrow{ display:inline-block; transition:transform .25s ease; }
-  @media (hover:hover){ .plink:hover .arrow{ transform:translateX(4px); } }
-  .pdesc{ margin-top:12px; font-size:16px; color:var(--text); max-width:62ch; }
-  .ptech{ margin-top:14px; font-size:13px; color:var(--faint); letter-spacing:.01em; }
-  .more{ margin-top:40px; font-size:14px; color:var(--muted); max-width:62ch; }
-  .more a{ color:var(--accent); }
-  @media (prefers-reduced-motion: no-preference){
-    .rise{ opacity:0; transform:translateY(10px); animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
-    @keyframes rise{ to{ opacity:1; transform:none } }
-  }
+html,body{background:#0a0b0d;color:#ecebe6}
+:root{--bg:#0a0b0d;--fg:#ecebe6;--muted:rgba(236,235,230,.62);--soft:rgba(236,235,230,.58);--line:rgba(236,235,230,.12);--sheet:#111215;--accent:#9cc9a8;
+--serif:"Instrument Serif",Georgia,serif;--sans:Inter,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1);--gut:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+::selection{background:rgba(156,201,168,.28)}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.label{font:500 11px/1.2 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+
+.bar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:24px var(--gut)}
+.mark{font:400 22px/1 var(--serif);text-decoration:none;padding:11px 0}.mark i{color:var(--muted)}
+.nav{display:flex;align-items:center;gap:8px}
+.nav .lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font:400 14px/1 var(--sans);color:var(--muted);text-decoration:none;transition:color .2s}
+.nav .lnk:hover{color:var(--fg)}
+.gh{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--fg);color:var(--bg);font:500 14px/1 var(--sans);text-decoration:none;transition:transform .2s var(--ease)}
+.gh:hover{transform:scale(1.03)}.gh:active{transform:scale(.97)}
+
+.hero{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--gut) calc(clamp(48px,8vh,96px) + 40px)}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.js #map{opacity:0;transition:opacity 1.2s var(--ease) .2s}.js #map.on{opacity:1}
+.copy{position:relative;z-index:2;max-width:46rem;pointer-events:none}
+.copy a{pointer-events:auto}
+.eyebrow{display:flex;align-items:center;gap:12px;margin:0}.eyebrow::before{content:"";width:32px;height:1px;background:currentColor}
+h1{font:400 clamp(60px,min(11vw,17vh),168px)/.88 var(--serif);letter-spacing:-.04em;margin:24px 0 0;text-shadow:0 16px 38px rgba(0,0,0,.5)}
+h1 i{color:var(--muted)}
+.lead{max-width:30rem;margin:24px 0 0;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--muted);text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.legend{position:absolute;right:var(--gut);bottom:calc(clamp(48px,8vh,96px) + 40px);z-index:2;margin:0;text-align:right;line-height:2}
+.legend b{font-weight:500;color:var(--accent)}
+
+main{position:relative;z-index:3;margin-top:-40px;background:var(--sheet);border-radius:40px 40px 0 0;padding:clamp(56px,8vw,112px) var(--gut) 0}
+.head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:20px;border-bottom:1px solid rgba(236,235,230,.5)}
+.list{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:72px minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);padding:clamp(32px,4.5vw,56px) 0;border-bottom:1px solid var(--line);transition:opacity .45s var(--ease);scroll-margin-top:24px}
+@media (hover:hover){.list:hover .row:not(:hover){opacity:.4}}
+.num{font:500 12px/2.6 var(--mono);letter-spacing:.14em;color:var(--accent)}
+.name h2{margin:0;font:400 clamp(40px,5.2vw,80px)/.95 var(--serif);letter-spacing:-.03em;transition:transform .6s var(--ease)}
+@media (hover:hover){.row:hover .name h2{transform:translateX(10px)}}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font:500 13px/1 var(--sans);text-decoration:none;transition:border-color .2s,transform .2s var(--ease)}
+.links a:hover{border-color:rgba(236,235,230,.4)}.links a:active{transform:scale(.97)}
+.links a.live{background:var(--accent);border-color:var(--accent);color:#0a0b0d}
+.links a.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#0a0b0d;margin-right:8px;opacity:.7}
+.body p{margin:0;color:var(--muted)}
+.body p:first-child{font-size:16.5px;line-height:1.65}
+.body .stack{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:20px;font:500 11.5px/1.6 var(--mono);letter-spacing:.04em;color:var(--soft)}
+.stack span+span::before{content:"·";margin-right:14px;color:rgba(236,235,230,.2)}
+.stack .hub{color:var(--accent)}
+
+footer{padding:clamp(64px,10vh,112px) 0 max(56px,env(safe-area-inset-bottom))}
+footer p{max-width:40rem;margin:0;font:400 clamp(22px,2.2vw,30px)/1.3 var(--serif);letter-spacing:-.01em}
+footer p a{text-decoration-thickness:1px;text-underline-offset:4px}
+footer p.label{margin-top:40px;font:500 11px/1.2 var(--mono)}
+
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+.js .rise{opacity:0;transform:translateY(24px);filter:blur(8px);animation:rise .9s var(--ease) forwards}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.js .reveal,.js .rise{opacity:1;transform:none;filter:none;animation:none;transition:none}.row,.name h2,.js #map{transition:none}}
+@media (max-width:900px){.row{grid-template-columns:44px minmax(0,1fr)}.body{grid-column:2}.legend{display:none}.nav .lnk{display:none}}
+@media (max-width:560px){body{font-size:16px}.eyebrow{letter-spacing:.12em;font-size:10px}.row{grid-template-columns:1fr;gap:14px}.body{grid-column:auto}.num{line-height:1}}
 </style>
 </head>
 <body>
-  <div class="bar">
-    <a class="home" href="/"><span class="chev" aria-hidden="true">&larr;</span> Theodore Konstantopoulos</a>
-    <a class="gh" href="https://github.com/theoko" rel="me noopener">GitHub &#8599;</a>
+<div class="grain" aria-hidden="true"></div>
+<header class="bar">
+  <a class="mark rise" href="/">Theodore <i>Konstantopoulos</i></a>
+  <nav class="nav rise" aria-label="Primary"><a class="lnk" href="#work">Work</a><a class="gh" href="https://github.com/theoko" rel="me noopener">GitHub ↗</a></nav>
+</header>
+<section class="hero" aria-labelledby="h1">
+  <canvas id="map" aria-hidden="true"></canvas>
+  <div class="copy">
+    <p class="eyebrow label rise" style="animation-delay:.15s">Selected work · 07 projects · 28 parts</p>
+    <h1 id="h1" class="rise" style="animation-delay:.3s">Things I’ve<br> <i>built.</i></h1>
+    <p class="lead rise" style="animation-delay:.45s">A few systems I’ve built — markets, search, and the tooling around them.</p>
   </div>
+  <p class="legend label rise" style="animation-delay:.6s" aria-hidden="true"><b>●</b> shared — Python ×4 · Laravel ×2<br>hover a project · click to open</p>
+</section>
+<main id="work">
+  <div class="head"><span class="label">Index</span><span class="label">07</span></div>
+  <ol class="list">
+<li class="row reveal" id="tsearch">
+  <span class="num">01</span>
+  <div class="name"><h2>tSearch</h2><p class="links"><a class="live" href="https://teddysearch.com/tsearch/" rel="noopener">Live</a><a class="src" href="https://github.com/theoko/tsearch-revival" rel="noopener">Source ↗</a><a class="src" href="https://gitlab.com/theoko/tsearch_jcrawler_public" rel="noopener">2018 crawler ↗</a></p></div>
+  <div class="body"><p>My WPI capstone search engine, revived. The original was a multi-threaded Java crawler (crawler4j) feeding Elasticsearch behind a Laravel front end; the live revival is a static-first rebuild — a polite, robots-respecting crawler, hybrid tf-idf + LSA ranking with PageRank, an extractive RAG overview with citations, and an interactive knowledge graph with Louvain communities, zoom / pan, and fly-to-a-node search. You can query the in-browser index right now.</p><p class="stack"><span class="hub">Java / Laravel</span><span class="hub">Python</span><span>tf-idf + LSA + PageRank</span><span>knowledge graph</span><span>RAG</span></p></div>
+</li>
+<li class="row reveal" id="argus">
+  <span class="num">02</span>
+  <div class="name"><h2>Argus</h2></div>
+  <div class="body"><p>A manifest-driven reconnaissance engine — swap a TOML manifest, change the domain. Dependency-free Python built around a strict contract: every fetch is total (a 404 or timeout becomes a structured result, never a crash) and firewall-safe (a closed error vocabulary, nothing internal leaks). The open-web lane is SSRF-hardened — it refuses non-HTTP schemes and internal / loopback hosts on the initial URL and on every redirect, including alternate-encoded IPs — and a hard data firewall keeps every result host-local.</p><p class="stack"><span class="hub">Python (stdlib-only)</span><span>manifest-driven</span><span>SSRF-hardened</span><span>data firewall</span><span>TDD</span></p></div>
+</li>
+<li class="row reveal" id="greek-community-events">
+  <span class="num">03</span>
+  <div class="name"><h2>Greek Community Events</h2></div>
+  <div class="body"><p>A dedicated search engine for community events, per city. A directory layer discovers and keeps up to date every community source — churches, associations, cultural orgs, venues, social accounts — for a given city; an aggregator then crawls them, extracting events from schema.org JSON-LD and iCalendar feeds into a re-runnable, bilingual calendar with a subscribable .ics. Social platforms sit behind a pluggable connector interface for the official APIs.</p><p class="stack"><span class="hub">Python</span><span>BeautifulSoup</span><span>schema.org JSON-LD / iCalendar</span><span>ICS export</span><span>bilingual</span></p></div>
+</li>
+<li class="row reveal" id="stock-trends">
+  <span class="num">04</span>
+  <div class="name"><h2>Stock Trends</h2></div>
+  <div class="body"><p>A market-intelligence platform: a fleet of Dockerized collectors — insider trades, U.S. congressional trades, lobbying, government contracts, whale activity, and options data — feeding MongoDB behind a Next.js dashboard that computes probability-of-profit for options strategies.</p><p class="stack"><span>Docker Compose</span><span>MongoDB</span><span>Next.js</span><span>options analytics</span></p></div>
+</li>
+<li class="row reveal" id="0dte-research-lab">
+  <span class="num">05</span>
+  <div class="name"><h2>0DTE Research Lab</h2></div>
+  <div class="body"><p>A quantitative toolkit for same-day-expiration S&amp;P 500 options: intraday data pipelines (ThetaData, Interactive Brokers), event-driven backtesters sweeping parameters across 5+ years of 1-minute data, expectancy modeling, and a live signal engine with Telegram alerts.</p><p class="stack"><span class="hub">Python</span><span>ThetaData</span><span>Interactive Brokers</span><span>backtesting</span></p></div>
+</li>
+<li class="row reveal" id="getmycoat">
+  <span class="num">06</span>
+  <div class="name"><h2>GetMyCoat</h2></div>
+  <div class="body"><p>Digital coat-check for nightlife and events — a Laravel platform plus React Native apps (US and Greece editions) for QR-based cloakroom management: drop off, track, and retrieve items without paper tickets.</p><p class="stack"><span class="hub">Laravel</span><span>React Native</span><span>QR</span></p></div>
+</li>
+<li class="row reveal" id="dev-env-ai">
+  <span class="num">07</span>
+  <div class="name"><h2>Dev Env AI</h2></div>
+  <div class="body"><p>A VS Code extension that sets up development environments by generating the right install commands for your stack — powered by a local LLM (Ollama + DeepSeek Coder), so it runs fully offline with nothing leaving your machine.</p><p class="stack"><span>VS Code</span><span>Ollama</span><span>DeepSeek Coder</span><span>offline</span></p></div>
+</li>
+  </ol>
+  <footer>
+    <p>Earlier coursework — a P2P botnet for a network-security course, an HTTP server in Python, and a PDO query builder — lives <a href="https://github.com/theoko" rel="noopener">on GitHub ↗</a>.</p>
+    <p class="label">Theodore Konstantopoulos</p>
+  </footer>
+</main>
+<script type="application/json" id="graph-data">{"projects": [{"name": "tSearch", "id": "tsearch", "terms": ["Java", "Laravel", "Python", "tf-idf + LSA + PageRank", "knowledge graph", "RAG"]}, {"name": "Argus", "id": "argus", "terms": ["Python", "manifest-driven", "SSRF-hardened", "data firewall", "TDD"]}, {"name": "Greek Community Events", "id": "greek-community-events", "terms": ["Python", "BeautifulSoup", "schema.org JSON-LD", "iCalendar", "ICS export", "bilingual"]}, {"name": "Stock Trends", "id": "stock-trends", "terms": ["Docker Compose", "MongoDB", "Next.js", "options analytics"]}, {"name": "0DTE Research Lab", "id": "0dte-research-lab", "terms": ["Python", "ThetaData", "Interactive Brokers", "backtesting"]}, {"name": "GetMyCoat", "id": "getmycoat", "terms": ["Laravel", "React Native", "QR"]}, {"name": "Dev Env AI", "id": "dev-env-ai", "terms": ["VS Code", "Ollama", "DeepSeek Coder", "offline"]}], "hubs": ["Python", "Laravel"]}</script>
+<script>
+(()=>{
+  const root=document.documentElement;root.classList.add('js');
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const els=[...document.querySelectorAll('.reveal')];
+  if(RM||!('IntersectionObserver' in window)){els.forEach(n=>n.classList.add('in'))}
+  else{const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});els.forEach(n=>io.observe(n))}
 
-  <main>
-    <div class="hero">
-      <h1 class="rise" style="animation-delay:.04s">Selected work</h1>
-      <p class="lead rise" style="animation-delay:.12s">A few systems I&rsquo;ve built &mdash; markets, search, and the tooling around them.</p>
-    </div>
-
-    <ol class="work">
-      <li class="proj rise" style="animation-delay:.20s">
-        <div class="phead">
-          <span class="pname">tSearch</span>
-          <a class="badge" href="https://teddysearch.com/tsearch/" rel="noopener">Live</a>
-          <span class="plinks">
-            <a class="plink" href="https://github.com/theoko/tsearch-revival" rel="noopener">Source <span class="arrow" aria-hidden="true">&#8599;</span></a>
-            <a class="plink" href="https://gitlab.com/theoko/tsearch_jcrawler_public" rel="noopener">2018 crawler <span class="arrow" aria-hidden="true">&#8599;</span></a>
-          </span>
-        </div>
-        <p class="pdesc">My WPI capstone search engine, revived. The original was a multi-threaded Java crawler (crawler4j) feeding Elasticsearch behind a Laravel front end; the live revival is a static-first rebuild &mdash; a polite, robots-respecting crawler, hybrid tf-idf + LSA ranking with PageRank, an extractive RAG overview with citations, and an interactive knowledge graph with Louvain communities, zoom / pan, and fly-to-a-node search. You can query the in-browser index right now.</p>
-        <p class="ptech">Java / Laravel &middot; Python &middot; tf-idf + LSA + PageRank &middot; knowledge graph &middot; RAG</p>
-      </li>
-
-      <li class="proj rise" style="animation-delay:.28s">
-        <div class="phead">
-          <span class="pname">Argus</span>
-        </div>
-        <p class="pdesc">A manifest-driven reconnaissance engine &mdash; swap a TOML manifest, change the domain. Dependency-free Python built around a strict contract: every fetch is total (a 404 or timeout becomes a structured result, never a crash) and firewall-safe (a closed error vocabulary, nothing internal leaks). The open-web lane is SSRF-hardened &mdash; it refuses non-HTTP schemes and internal / loopback hosts on the initial URL and on every redirect, including alternate-encoded IPs &mdash; and a hard data firewall keeps every result host-local.</p>
-        <p class="ptech">Python (stdlib-only) &middot; manifest-driven &middot; SSRF-hardened &middot; data firewall &middot; TDD</p>
-      </li>
-
-      <li class="proj rise" style="animation-delay:.36s">
-        <div class="phead">
-          <span class="pname">Greek Community Events</span>
-        </div>
-        <p class="pdesc">A dedicated search engine for community events, per city. A directory layer discovers and keeps up to date every community source &mdash; churches, associations, cultural orgs, venues, social accounts &mdash; for a given city; an aggregator then crawls them, extracting events from schema.org JSON-LD and iCalendar feeds into a re-runnable, bilingual calendar with a subscribable .ics. Social platforms sit behind a pluggable connector interface for the official APIs.</p>
-        <p class="ptech">Python &middot; BeautifulSoup &middot; schema.org JSON-LD / iCalendar &middot; ICS export &middot; bilingual</p>
-      </li>
-
-      <li class="proj rise" style="animation-delay:.44s">
-        <div class="phead">
-          <span class="pname">Stock Trends</span>
-        </div>
-        <p class="pdesc">A market-intelligence platform: a fleet of Dockerized collectors &mdash; insider trades, U.S. congressional trades, lobbying, government contracts, whale activity, and options data &mdash; feeding MongoDB behind a Next.js dashboard that computes probability-of-profit for options strategies.</p>
-        <p class="ptech">Docker Compose &middot; MongoDB &middot; Next.js &middot; options analytics</p>
-      </li>
-
-      <li class="proj rise" style="animation-delay:.52s">
-        <div class="phead">
-          <span class="pname">0DTE Research Lab</span>
-        </div>
-        <p class="pdesc">A quantitative toolkit for same-day-expiration S&amp;P 500 options: intraday data pipelines (ThetaData, Interactive Brokers), event-driven backtesters sweeping parameters across 5+ years of 1-minute data, expectancy modeling, and a live signal engine with Telegram alerts.</p>
-        <p class="ptech">Python &middot; ThetaData &middot; Interactive Brokers &middot; backtesting</p>
-      </li>
-
-      <li class="proj rise" style="animation-delay:.60s">
-        <div class="phead">
-          <span class="pname">GetMyCoat</span>
-        </div>
-        <p class="pdesc">Digital coat-check for nightlife and events &mdash; a Laravel platform plus React Native apps (US and Greece editions) for QR-based cloakroom management: drop off, track, and retrieve items without paper tickets.</p>
-        <p class="ptech">Laravel &middot; React Native &middot; QR</p>
-      </li>
-
-      <li class="proj rise" style="animation-delay:.68s">
-        <div class="phead">
-          <span class="pname">Dev Env AI</span>
-        </div>
-        <p class="pdesc">A VS Code extension that sets up development environments by generating the right install commands for your stack &mdash; powered by a local LLM (Ollama + DeepSeek Coder), so it runs fully offline with nothing leaving your machine.</p>
-        <p class="ptech">VS Code &middot; Ollama &middot; DeepSeek Coder &middot; offline</p>
-      </li>
-    </ol>
-
-    <p class="more rise" style="animation-delay:.76s">Earlier coursework &mdash; a P2P botnet for a network-security course, an HTTP server in Python, and a PDO query builder &mdash; lives <a href="https://github.com/theoko" rel="noopener">on GitHub &#8599;</a>.</p>
-  </main>
+  const cv=document.getElementById('map'),hero=cv.parentElement;
+  const cx=cv.getContext&&cv.getContext('2d');if(!cx)return;
+  const D=JSON.parse(document.getElementById('graph-data').textContent);
+  const NP=D.projects.length,HUB=new Set(D.hubs);
+  let W=0,H=0,nodes=[],edges=[],hot=-1,mx=0,my=0,px=0,py=0,visible=true,raf=0;const t0=performance.now();
+  const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  function layout(){
+    const r=rng(7),wide=W>=900;
+    const ox=wide?W*.66:W*.5,oy=wide?H*.44:H*.32,R=wide?Math.min(W*.30,H*.36):Math.min(W*.44,H*.24);
+    nodes=[];edges=[];const idx={};
+    D.projects.forEach((p,i)=>{const a=i/NP*6.283;nodes.push({k:'p',label:p.name,id:p.id,x:ox+Math.cos(a)*R*.6,y:oy+Math.sin(a)*R*.6})});
+    D.projects.forEach((p,i)=>p.terms.forEach(t=>{
+      if(!(t in idx)){idx[t]=nodes.length;const a=r()*6.283;nodes.push({k:HUB.has(t)?'h':'t',label:t,x:nodes[i].x+Math.cos(a)*30,y:nodes[i].y+Math.sin(a)*30})}
+      edges.push([i,idx[t]])}));
+    nodes.forEach(n=>{n.vx=0;n.vy=0;n.ph=r()*6.283;n.per=9+r()*6;n.a=1});
+    const rest=R*.34,rep=(R*.42)**2;
+    for(let it=0;it<420;it++){
+      for(let a=0;a<nodes.length;a++)for(let b=a+1;b<nodes.length;b++){const A=nodes[a],B=nodes[b];let dx=A.x-B.x,dy=A.y-B.y;const d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2),f=Math.min(rep*(A.k==='p'&&B.k==='p'?3:1)/d2,4);dx/=d;dy/=d;A.vx+=dx*f;A.vy+=dy*f;B.vx-=dx*f;B.vy-=dy*f}
+      for(const [a,b] of edges){const A=nodes[a],B=nodes[b],dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||1,f=(d-rest)*.06;A.vx+=dx/d*f;A.vy+=dy/d*f;B.vx-=dx/d*f;B.vy-=dy/d*f}
+      for(const n of nodes){n.vx+=(ox-n.x)*.012;n.vy+=(oy-n.y)*.012;n.x+=n.vx*.5;n.y+=n.vy*.5;n.vx*=.6;n.vy*=.6}
+    }
+    // Fit the cloud into its box so no label leaves the canvas.
+    let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const n of nodes){x0=Math.min(x0,n.x);x1=Math.max(x1,n.x);y0=Math.min(y0,n.y);y1=Math.max(y1,n.y)}
+    // Target rect keeps clear of the nav (top), the legend (bottom) and the copy (left on desktop).
+    const L=wide?W*.45:28,Rt=wide?W-Math.max(72,W*.05)-150:W-110,T=wide?120:104,B=wide?H-190:H*.5;
+    const s=Math.min((Rt-L)/(x1-x0||1),(B-T)/(y1-y0||1),1.6),mxc=(x0+x1)/2,myc=(y0+y1)/2,cxr=(L+Rt)/2,cyr=(T+B)/2;
+    for(const n of nodes){n.bx=cxr+(n.x-mxc)*s;n.by=cyr+(n.y-myc)*s;n.x=n.bx;n.y=n.by}
+    // Label boxes (estimated widths) must not overlap each other or another node: push apart vertically.
+    for(const n of nodes){n.show=wide||n.k!=='t';n.w=!n.show?0:n.k==='p'?n.label.length*8.6+22:n.label.length*6.4+12;n.left=n.bx+n.w>W-16}
+    const box=n=>{const h=n.k==='p'?13:9;return n.left?[n.bx-n.w,n.by-h,n.bx+8,n.by+h]:[n.bx-8,n.by-h,n.bx+n.w,n.by+h]};
+    for(let it=0;it<160;it++){let moved=false;
+      for(let a=0;a<nodes.length;a++)for(let b=a+1;b<nodes.length;b++){const A=box(nodes[a]),B=box(nodes[b]);
+        if(A[0]<B[2]&&B[0]<A[2]&&A[1]<B[3]&&B[1]<A[3]){const dy=Math.min(A[3]-B[1],B[3]-A[1])/2+.5,up=nodes[a].by<nodes[b].by?-1:1;
+          nodes[a].by+=up*dy;nodes[b].by-=up*dy;moved=true}}
+      if(!moved)break}
+    for(const n of nodes){n.x=n.bx;n.y=n.by}
+  }
+  function size(){
+    const dpr=Math.min(devicePixelRatio||1,2),b=hero.getBoundingClientRect();
+    W=b.width;H=b.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0);layout();
+  }
+  const F={p:'400 19px "Instrument Serif", Georgia, serif',t:'500 10.5px "IBM Plex Mono", ui-monospace, monospace'};
+  function draw(now){
+    raf=0;const t=(now-t0)/1000;
+    px+=(mx-px)*.08;py+=(my-py)*.08;
+    let nb=null;if(hot>=0){nb=new Set([hot]);for(const [a,b] of edges)if(a===hot)nb.add(b)}
+    let settling=false;
+    for(let i=0;i<nodes.length;i++){const n=nodes[i],dep=n.k==='p'?1:.55,dr=RM?0:3;
+      n.x=n.bx+Math.sin(t*6.283/n.per+n.ph)*dr+(RM?0:px*14*dep);n.y=n.by+Math.cos(t*6.283/n.per*1.1+n.ph)*dr+(RM?0:py*14*dep);
+      const tg=!nb||nb.has(i)?1:.15;n.a+=(tg-n.a)*.15;if(Math.abs(tg-n.a)>.01)settling=true}
+    cx.clearRect(0,0,W,H);
+    for(const [a,b] of edges){const A=nodes[a],B=nodes[b],on=a===hot;
+      cx.strokeStyle=on?'rgba(236,235,230,.55)':`rgba(236,235,230,${.13*Math.min(A.a,B.a)})`;cx.lineWidth=on?1.2:1;
+      cx.beginPath();cx.moveTo(A.x,A.y);cx.lineTo(B.x,B.y);cx.stroke()}
+    for(const n of nodes){const P=n.k==='p',hub=n.k==='h';
+      cx.globalAlpha=n.a;cx.fillStyle=hub?'#9cc9a8':P?'#ecebe6':'rgba(236,235,230,.55)';
+      cx.beginPath();cx.arc(n.x,n.y,P?5:hub?4:2.5,0,6.283);cx.fill();
+      if(P){cx.lineWidth=1;cx.strokeStyle='rgba(236,235,230,.25)';cx.beginPath();cx.arc(n.x,n.y,10,0,6.283);cx.stroke()}
+      if(!n.show&&!(nb&&nb.has(nodes.indexOf(n))))continue;
+      cx.font=P?F.p:F.t;const left=n.left;
+      cx.textAlign=left?'right':'left';cx.textBaseline='middle';
+      cx.fillStyle=P?'#ecebe6':hub?'rgba(156,201,168,.9)':'rgba(236,235,230,.58)';
+      const lx=left?n.x-(P?16:9):n.x+(P?16:9);cx.lineWidth=5;cx.lineJoin='round';cx.strokeStyle='#0a0b0d';cx.strokeText(n.label,lx,n.y);cx.fillText(n.label,lx,n.y)}
+    cx.globalAlpha=1;
+    // Reduced motion: draw only while the hover dimming settles.
+    if(visible&&!document.hidden&&(!RM||settling))raf=requestAnimationFrame(draw);
+  }
+  const kick=()=>{if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(draw)};
+  function pick(e){const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=-1,bd=28*28;
+    for(let i=0;i<NP;i++){const n=nodes[i],d=(n.x-x)**2+(n.y-y)**2;if(d<bd){bd=d;best=i}}return best}
+  hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();mx=(e.clientX-b.left)/b.width-.5;my=(e.clientY-b.top)/b.height-.5;
+    const h=e.target.closest('a')?-1:pick(e);if(h!==hot){hot=h;hero.style.cursor=h>=0?'pointer':''}kick()});
+  hero.addEventListener('pointerleave',()=>{hot=-1;mx=my=0;hero.style.cursor='';kick()});
+  hero.addEventListener('click',e=>{if(e.target.closest('a'))return;const h=pick(e);if(h>=0){const el=document.getElementById(nodes[h].id);if(el)el.scrollIntoView({behavior:RM?'auto':'smooth'})}});
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting;kick()}).observe(hero);
+  document.addEventListener('visibilitychange',kick);
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();kick()},150)});
+  size();kick();requestAnimationFrame(()=>cv.classList.add('on'));
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(kick);
+})();
+</script>
 </body>
 </html>
