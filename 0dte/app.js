@@ -19,17 +19,19 @@ function config() {
 }
 function gex(cfg) { const g = new E.Gex(cfg); if (S.gexText) g.load(S.gexText); return g; }
 
+/** Reads the picked bars. Throws STALE when another source was picked while these were loading, so an answer that comes late never replaces a newer one. */
+const STALE = new Error('Another source was picked.');
 async function loadBars(status) {
   const src = $('#source').value, file = $('#csv').files[0];
   const key = src === 'csv' ? `csv:${file?.name}:${file?.size}:${file?.lastModified}` : src === 'sim' ? 'sim:' + $('#seed').value : 'btc';
-  if (S.key === key && S.bars) return;
+  S.want = key; if (S.key === key && S.bars) return; let bars, label;
   if (src === 'csv') {
     if (!file) throw new Error('Choose a CSV file first.');
-    const { bars, bad } = E.parseBars(await file.text());
-    S.bars = bars; S.label = `${file.name}${bad ? `, ${bad} unreadable rows skipped` : ''}`;
-  } else if (src === 'sim') { S.bars = simulate({ sessions: 500, seed: num('#seed') || 1 }); S.label = 'Simulated sessions, random by construction'; }
-  else { const r = await btcBars({ onProgress: p => status(`Loading BTC candles, ${Math.round(p * 100)}%`) }); S.bars = r.bars; S.label = `${r.source}, 5-minute candles`; }
-  S.days = E.groupDays(S.bars); S.key = key;
+    const got = E.parseBars(await file.text()), bad = got.bad;
+    bars = got.bars; label = `${file.name}${bad ? `, ${bad} unreadable rows skipped` : ''}`;
+  } else if (src === 'sim') { bars = simulate({ sessions: 500, seed: num('#seed') || 1 }); label = 'Simulated sessions, random by construction'; }
+  else { let r; try { r = await btcBars({ onProgress: p => S.want === key && status(`Loading BTC candles, ${Math.round(p * 100)}%`) }); } catch (e) { throw S.want === key ? e : STALE; } bars = r.bars; label = `${r.source}, 5-minute candles`; }
+  if (S.want !== key) throw STALE; S.bars = bars; S.label = label; S.days = E.groupDays(bars); S.key = key;
 }
 
 const busy = (host, text) => fill(host, h('div', { class: 'panel row' }, h('span', { class: 'spin' }), h('span', {}, text)));
@@ -59,7 +61,7 @@ async function run() {
     await loadBars(both);
     S.cfg = config(); S.results = E.runBacktest(S.days, gex(S.cfg), S.cfg);
     render(); home(); if (!$('[data-panel=spread]').hidden) spread();
-  } catch (e) { for (const x of [host, $('#homeOut')]) fill(x, h('div', { class: 'note bad' }, e.message, $('#source').value === 'btc' && '. You can still run simulated sessions or your own file.')); }
+  } catch (e) { if (e === STALE) return; for (const x of [host, $('#homeOut')]) fill(x, h('div', { class: 'note bad' }, e.message, $('#source').value === 'btc' && '. You can still run simulated sessions or your own file.')); }
 }
 
 function render() {
@@ -168,7 +170,7 @@ async function luck(host) {
 // ---------- 3:30 spread ----------
 const CUSHIONS = [0, 0.001, 0.0025, 0.005], WIDTH = 0.0095, signed = (x, d = 3) => `${x >= 0 ? '+' : '−'}${pct(Math.abs(x), d)}`, below = c => (c ? `${pct(c, 2)} below` : 'At the price'), ask = { cushion: 0.25, width: 0.95, credit: 20 };
 async function spread() {
-  const host = $('#spreadOut'); if (!S.bars) { busy(host, 'Loading bars'); try { await loadBars(t => busy(host, t)); } catch (e) { return fill(host, h('div', { class: 'note bad' }, e.message)); } }
+  const host = $('#spreadOut'); if (!S.bars) { busy(host, 'Loading bars'); try { await loadBars(t => busy(host, t)); } catch (e) { return e === STALE ? undefined : fill(host, h('div', { class: 'note bad' }, e.message)); } }
   const late = E.lateReturns(S.days), r = late.map(x => x.ret); if (r.length < 5) return fill(host, h('div', { class: 'note warn' }, 'These bars have no 3:30 PM New York price, so the spread cannot be tested.'));
   const x = E.lateStats(r), t = sub('spread', [
     ['dist', 'Distribution', box => {
