@@ -35,7 +35,7 @@ const RANK = { active: 0, cancelled: 1, collected: 2 };
 export function merge(st, list) {
   const by = new Map(st.items.map(i => [i.id, i])); let n = 0;
   for (const x of Array.isArray(list) ? list : []) { if (!sane(x)) continue; const mine = by.get(x.id), at = mine && (mine.u || mine.in); if (mine && (at > x.u || (at === x.u && RANK[mine.status] >= RANK[x.status]))) continue; n++;
-    by.set(x.id, { id: x.id, hanger: x.hanger, phone: mine?.phone || '', name: mine?.name || '', note: String(x.note || '').slice(0, 120), pieces: num(x.pieces, 1, 20) ? Math.round(x.pieces) : 1, paid: !!x.paid, price: num(x.price, 0, 1e4) ? x.price : 0, in: x.in, out: x.out ?? null, status: x.status, u: x.u, far: mine ? !!mine.far : !!x.far }); }
+    by.set(x.id, { id: x.id, hanger: x.hanger, phone: mine?.phone || '', name: mine?.name || '', note: String(x.note || '').slice(0, 120), pieces: num(x.pieces, 1, 20) ? Math.round(x.pieces) : 1, paid: !!x.paid, price: num(x.price, 0, 1e4) ? x.price : 0, in: x.in, out: x.out ?? null, status: x.status, u: x.u, far: mine ? !!mine.far : !!x.far, ...(mine?.lang && { lang: mine.lang }) }); }
   return n ? { ...st, items: [...by.values()] } : st;
 }
 /** From a night that is closed here, only the coats that carried over still matter. */

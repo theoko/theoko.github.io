@@ -4,12 +4,12 @@ My home page and seven projects that run in the browser. There is no server: Git
 
 | Address | What it does | Where its data comes from |
 |---|---|---|
-| [/tsearch/](https://theoko.github.io/tsearch/) | Search engine and knowledge graph over Wikipedia pages and your own files, with pictures, news and free videos; answers sums, units, currencies, dates, weather and meanings itself | Crawled weekly by GitHub Actions; pictures, news, videos, weather (Open-Meteo), rates (ECB through Frankfurter) and meanings (Wiktionary) live |
+| [/tsearch/](https://theoko.github.io/tsearch/) | Search engine and knowledge graph over Wikipedia pages and your own files, with pictures, news and free videos; answers sums, units, currencies, dates, weather and meanings itself; [Claude can ask it too](https://theoko.github.io/tsearch/claude.html) | Crawled weekly by GitHub Actions; pictures, news, videos, weather (Open-Meteo), rates (ECB through Frankfurter) and meanings (Wiktionary) live |
 | [/argus/](https://theoko.github.io/argus/) | Searches eight public sources from one TOML manifest, scores the results and learns from what you keep; [/argus/places/](https://theoko.github.io/argus/places/) keeps your own spots per city | Public APIs, OpenStreetMap and Wikipedia, live; spots stay on the device |
 | [/greek-events/](https://theoko.github.io/greek-events/) | Greek community events and places, restaurants, bakeries and shops with "open now", feast days with the churches that carry their name, your own plan and calendars to subscribe to | Collected daily from OpenStreetMap's places and the organizers' own sites, food and shops weekly from OpenStreetMap; feast days calculated from the date of Easter; places anywhere from OpenStreetMap, live |
 | [/stock-trends/](https://theoko.github.io/stock-trends/) | Companies you follow with what is new since your last visit, insider trades, a page and a feed for every trading day, Congress, contracts, lobbying, what large funds own, option strategies, a backtest of insider purchases, puts under what insiders paid | Collected daily from SEC, House and Senate filings, funds from the SEC's Form 13F data; contracts, company filings and option chains live |
-| [/0dte/](https://theoko.github.io/0dte/) | Opening-range backtester over up to five years of Bitcoin or Ether, results by year and quarter, parameter sweep, priced 3:30 spread, live session, gamma map and its history | Binance, Coinbase and Deribit, asked by the visitor's browser and kept on the device; one gamma reading a day kept by GitHub Actions; or your own CSV |
-| [/getmycoat/](https://theoko.github.io/getmycoat/) | Coat check with QR tickets, works offline, in Greek and English, with a practice night to try it on; two devices can share one list over the venue's Wi-Fi; peak hours, stay and takings over all nights | Stays on the device |
+| [/0dte/](https://theoko.github.io/0dte/) | Opening-range backtester over up to five years of Bitcoin or Ether, results by year and quarter, parameter sweep, priced 3:30 spread, a forward test with frozen rules, live session, gamma map and its history | Binance, Coinbase and Deribit, asked by the visitor's browser and kept on the device; one gamma reading a day kept by GitHub Actions; or your own CSV |
+| [/getmycoat/](https://theoko.github.io/getmycoat/) | Coat check with QR tickets, works offline, in Greek and English for the desk and thirteen languages for guests, with a practice night to try it on; prints the poster, table cards and hanger numbers; two devices can share one list over the venue's Wi-Fi; peak hours, stay and takings over all nights | Stays on the device |
 | [/dev-env-ai/](https://theoko.github.io/dev-env-ai/) | Turns a stack, a project folder or a pasted setup guide into an install script, checks what a computer has already, and explains a pasted error | Built-in package list; end-of-support dates daily from endoflife.date; optional Ollama or in-browser model |
 
 ## Work on it
@@ -18,7 +18,7 @@ There is no build step and nothing to install.
 
 ```sh
 python3 -m http.server 8000      # then open http://localhost:8000
-node --test tests/*.test.mjs     # Node 22 or newer
+node --test tests/*.test.mjs     # Node 22.7 or newer
 ```
 
 Shared styles and helpers are in `assets/`. `index.html` is the home page.
