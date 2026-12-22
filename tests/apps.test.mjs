@@ -1,9 +1,19 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import * as C from '../getmycoat/store.js'; import * as P from '../dev-env-ai/planner.js'; import { TOOLS, STACKS } from '../dev-env-ai/registry.js';
+import * as C from '../getmycoat/store.js'; import * as P from '../dev-env-ai/planner.js'; import { TOOLS, STACKS } from '../dev-env-ai/registry.js'; import * as N from '../getmycoat/practice.js'; import * as G from '../dev-env-ai/guide.js'; import { T } from '../getmycoat/i18n.js'; import fs from 'node:fs';
 import * as A from '../argus/engine.js'; import { parseToml } from '../argus/toml.js'; import { PRESETS } from '../argus/presets.js';
 
 // ---------- GetMyCoat ----------
 const into = (st, o) => { const r = C.checkIn(st, o, 1.79e12); assert.ok(r.ok, r.error); return r; };
+test('coats: a practice night is a valid night with numbers that reach nobody', () => {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, now = Date.UTC(2026, 0, 10, 23, 30);
+  for (const lang of ['en', 'el']) { const s = N.sampleNight(now, lang, rnd), b = C.readBackup(JSON.stringify(s)), on = C.active(b); assert.deepEqual(b, s); assert.equal(new Set(on.map(i => i.hanger)).size, on.length); assert.ok(on.length > 30 && on.length < b.items.length && C.nextHanger(b) != null); assert.ok(b.items.every(i => (!i.phone || (/^\+999\d{8}$/.test(i.phone) && C.phone(i.phone, '999') === i.phone)) && i.in <= now && (i.status === 'active' ? i.out === null : i.out > i.in && i.out < now))); }
+});
+test('coats: practice guests can be served, and only a practice night counts what was tried', () => {
+  let s = N.sampleNight(Date.now(), 'en'); const lost = N.guest(s, 'lost'), back = N.guest(s, 'back'), fresh = N.guest(s, 'new'); assert.ok(C.search(s, lost.digits).some(i => i.id === lost.id)); assert.equal(C.giveBack(s, back.id).ok, true); assert.equal(C.checkIn(s, { hanger: C.nextHanger(s), phone: fresh.phone, name: fresh.name }).ok, true);
+  s = N.tick(N.tick(s, 'take'), 'take'); assert.deepEqual(s.practice.done, ['take']); assert.equal(N.tick(s, 'nonsense'), s); assert.deepEqual(C.closeNight(s).practice.done, ['take']); const real = C.fresh(); assert.equal(N.tick(real, 'take'), real); assert.equal(N.guest(real, 'back'), null);
+  for (const l of ['en', 'el']) { assert.deepEqual(Object.keys(T[l].pTask), N.TASKS); assert.match(T[l].pSayLost, /\{n\}/); } assert.deepEqual(Object.keys(T.el).sort(), Object.keys(T.en).sort());
+});
+test('coats: every file the offline copy asks for exists', () => { const dir = new URL('../getmycoat/', import.meta.url), list = fs.readFileSync(new URL('sw.js', dir), 'utf8').match(/FILES = \[(.*?)\]/)[1].match(/'[^']+'/g).map(s => s.slice(1, -1)); assert.ok(list.includes('practice.js')); for (const f of list) assert.ok(fs.existsSync(new URL(f, dir)), f); });
 test('coats: a hanger holds one coat, and a coat leaves once', () => {
   let st = C.fresh(), a = into(st, { hanger: 1 }); st = a.state; assert.equal(C.checkIn(st, { hanger: 1 }).error, 'hangerBusy'); assert.equal(C.nextHanger(st), 2);
   const out = C.giveBack(st, a.item.id); assert.ok(out.ok); assert.equal(C.giveBack(out.state, a.item.id).error, 'alreadyOut'); assert.equal(st.items[0].status, 'active', 'the old state is not touched'); assert.equal(C.nextHanger(out.state), 1);
@@ -49,3 +59,30 @@ test('Argus: a fetch never throws and uses only the listed errors', async () => 
   assert.deepEqual(await A.get('https://example.com/', { fetcher: res(200, '{"a":1}') }), { ok: true, data: { a: 1 } }); const slow = await A.get('https://example.com/', { timeout: 5, fetcher: (u, o) => new Promise((_, no) => o.signal.addEventListener('abort', () => no(Object.assign(new Error('x'), { name: 'AbortError' })))) }); assert.equal(slow.error, 'timeout');
 });
 test('Argus: titles beat text, exclusions and missing words score zero', () => { const m = A.readManifest({ search: { phrases: ['solar storm'], require: ['nasa'], exclude: ['game'] } }).manifest, s = (title, about) => A.score({ title, about }, m).score; assert.ok(s('Solar storm seen by NASA', '') > s('NASA news', 'a solar storm')); assert.equal(s('Solar storm', ''), 0); assert.equal(s('Solar storm game', 'nasa'), 0); assert.equal(s('Solar stormy NASA', '') < s('Solar storm NASA', ''), true); });
+
+// ---------- Dev Env AI: a pasted guide ----------
+const cmds = r => r.sections.flatMap(s => s.commands.map(c => c.cmd));
+test('guide: the example gives tools, versions, commands in order, settings, ports and people to ask', () => {
+  const r = G.readGuide(G.SAMPLE); assert.equal(G.isGuide(G.SAMPLE), true); assert.deepEqual([...r.tools].sort(), ['docker', 'git', 'node', 'pnpm', 'python', 'vscode']); assert.deepEqual(r.versions.map(v => [v.id, v.version, v.min]), [['node', '20', true], ['python', '3.11', true]]); assert.deepEqual(r.inDocker, ['PostgreSQL', 'Redis']); assert.deepEqual(r.extra.map(x => x.name), ['jq']); assert.deepEqual(r.ports.map(p => p.port), [8000, 3000]); assert.equal(r.asks.length, 1);
+  assert.deepEqual(r.sections.map(s => s.title), ['Get the code', 'Start the databases', 'Start the API', 'Start the web app']); assert.deepEqual(cmds(r).slice(0, 5), ['git clone https://github.com/example-team/orders-service.git', 'cd orders-service', 'cp .env.example .env', 'docker compose up -d', 'make migrate']); assert.deepEqual(r.sections.flatMap(s => s.commands).filter(c => c.risk).map(c => c.cmd), ['docker compose down -v']); assert.deepEqual(r.env.map(e => e.name), ['DATABASE_URL', 'REDIS_URL', 'PAYMENT_API_KEY', 'LOG_LEVEL']);
+  for (const os of ['mac', 'win', 'linux']) assert.ok(P.plan({ tools: r.tools }, os).steps.length >= 6);
+});
+test('guide: sentences are not commands, and output is not input', () => {
+  const r = G.readGuide('Make sure you have everything.\nGo to the settings page.\nGit is required.\ngo to the office\nnode is a runtime\n\n```console\n$ git clone https://example.org/a.git\nCloning into a...\nnpm install failed once\n$ npm ci # quick\n```\nThen run `npm run dev` and edit `src/main.ts`.\n'); assert.deepEqual(cmds(r), ['git clone https://example.org/a.git', 'npm ci', 'npm run dev']); assert.deepEqual(r.tools.sort(), ['git', 'node']);
+  assert.equal(G.isGuide('Set up Python with Django'), false); assert.equal(G.isGuide('React front end\nGo API\nRedis'), false); assert.equal(G.isGuide('Install node\n\nnpm install\nnpm start'), true); assert.deepEqual(G.readGuide('').sections, []);
+});
+test('guide: long commands are joined, and tools that are only mentioned are not installed', () => {
+  const r = G.readGuide('# App\nThe old version was a Java crawler.\n```sh\ndocker run -p 80:80 \\\n  --name web \\\n  nginx\n```\nPrerequisites: PHP 8.2\nnvm install 18\n'); assert.deepEqual(cmds(r), ['docker run -p 80:80 --name web nginx']); assert.deepEqual([...r.maybe.keys()], ['java']); assert.ok(r.tools.includes('php') && r.tools.includes('node') && !r.tools.includes('java')); assert.deepEqual(r.versions.map(v => [v.id, v.version, v.min]), [['php', '8.2', false], ['node', '18', false]]);
+});
+test('guide: real secrets are left out, placeholders and local passwords are kept', () => {
+  const key = 'sk' + '_live_' + 'a1b2c3d4e5f6g7h8', r = G.readGuide('```env\nSTRIPE_KEY=' + key + '\nAPI_TOKEN=<your token>\nDB_URL=postgres://app:hunter22@db.example.org/app\nLOCAL_URL=postgres://app:app@localhost/app\nPORT=3000\nDB_PASSWORD=changeme\n```\nexport SESSION_SECRET="k3jh4k5jh34k5"\n'), by = Object.fromEntries(r.env.map(e => [e.name, e]));
+  assert.deepEqual(r.env.filter(e => e.hidden).map(e => e.name), ['STRIPE_KEY', 'DB_URL', 'SESSION_SECRET']); assert.equal(by.PORT.value, '3000'); assert.equal(by.API_TOKEN.value, '<your token>'); const file = G.envFile(r.env); assert.ok(!file.includes(key) && !file.includes('hunter22') && !file.includes('k3jh4k5')); assert.match(file, /^STRIPE_KEY=$/m);
+});
+test('guide: risky commands are held back, ordinary ones are not', () => {
+  for (const c of ['curl -fsSL https://example.org/install.sh | bash', 'bash -c "$(curl -fsSL https://example.org/i.sh)"', 'iwr https://example.org/a.ps1 | iex', 'sudo rm -rf /usr/local/x', 'rm -rf node_modules', 'chmod -R 777 .', 'git reset --hard', 'sudo cp a b', 'docker compose down --volumes', 'npm config set strict-ssl false']) assert.ok(G.risk(c), c);
+  for (const c of ['npm install', 'curl https://example.org/health', 'docker compose down', 'sudo apt install jq', 'git pull', 'chmod +x run.sh', 'cp .env.example .env']) assert.equal(G.risk(c), '', c);
+});
+test('guide: commands change with the system, package names of any manager are known', () => {
+  assert.deepEqual(['source .venv/bin/activate', 'python3 -m venv .venv', 'export A_B="c d"', './gradlew build', 'npm ci'].map(c => G.forOs(c, 'win')), ['.venv\\Scripts\\Activate.ps1', 'python -m venv .venv', '$env:A_B="c d"', '.\\gradlew build', 'npm ci']); assert.deepEqual(['$env:A="b"', 'copy a b', '.venv\\Scripts\\activate', 'npm ci'].map(c => G.forOs(c, 'mac')), ['export A="b"', 'cp a b', 'source .venv/bin/activate', 'npm ci']);
+  assert.deepEqual(['node@20', 'postgresql-14', 'postgresql@16', 'OpenJS.NodeJS.LTS', 'openjdk-17-jdk', 'docker.io', 'visual-studio-code', 'jq'].map(G.known), ['node', 'postgres', 'postgres', 'node', 'java', 'docker', 'vscode', null]);
+});
