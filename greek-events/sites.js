@@ -34,15 +34,19 @@ export const SITES = {
     S('The Hellenic Centre', 'venue', 'https://helleniccentre.org/', 'Paddington Street, Marylebone', ['https://helleniccentre.org/events-culture/', 'https://helleniccentre.org/events/our-programme/', 'https://helleniccentre.org/events/member-society-events/'], { each: /\/event\/[^/]+\/?$/ }),
     S('Greek Orthodox Church of St Panteleimon', 'church', 'https://st-panteleimon.org/', 'Harrow'),
     S('Theatro Technis', 'venue', 'https://www.theatrotechnis.com/', 'Crowndale Road, Camden', ['https://www.theatrotechnis.com/whatson']),
+    S('Anglo-Hellenic League', 'association', 'https://www.anglohellenicleague.org/', 'London', ['https://www.anglohellenicleague.org/events']),
+    S('Hellenic Observatory, LSE', 'association', 'https://www.lse.ac.uk/Hellenic-Observatory', 'Houghton Street, Aldwych', ['https://www.lse.ac.uk/Hellenic-Observatory/Events/events', 'https://www.lse.ac.uk/Hellenic-Observatory/Events/programme']),
   ],
   melbourne: [
     S('Greek Community of Melbourne', 'association', 'https://www.greekcommunity.com.au/', 'Lonsdale Street, Melbourne', ['https://www.greekcommunity.com.au/events/ics-calendar/', 'https://www.greekcommunity.com.au/events/future-events']),
     S('Greek Film Festival', 'association', 'https://greekfilmfestival.com.au/', 'Melbourne'),
     S('Parish of Saint Haralambos', 'church', 'https://stharalambos.org.au/', 'Templestowe'),
+    S('Antipodes Festival', 'association', 'https://www.antipodesfestival.com.au/', 'Lonsdale Street, Melbourne', [], { home: true }),
   ],
   sydney: [
     S('Parish of Saint Spyridon', 'church', 'https://stspyridon.org.au/', 'Gardeners Road, Kingsford', ['https://stspyridon.org.au/events']),
     S('Parish of All Saints', 'church', 'https://www.allsaints.com.au/', 'Belmore'),
+    S('Greek Festival of Sydney', 'association', 'https://greekfestivalofsydney.com.au/', 'Sydney', ['https://greekfestivalofsydney.com.au/program'], { home: true }),
   ],
 };
 export const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
