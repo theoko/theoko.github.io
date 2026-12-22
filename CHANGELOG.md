@@ -14,6 +14,9 @@ Newest first.
 - Build and Portfolio keep their positions in the browser. Prices of today are typed in, because no free source lets a page without a server read stock prices.
 - GetMyCoat has its original look again: the landing page with the phone, the dashboard with its table, the QR page with the four steps, and the ticket. It can now write the "you forgot your coat" message of the original, for the venue to send, and it has a dark theme for the night.
 - 0DTE Research Lab has its original dashboard again: the sidebar, the status line, the two strategies side by side, session outcomes, equity curve, trade log, sweep and chart. The 3:30 page has its distribution, weekday and expectancy tabs back, and the GEX page shows live gamma by strike and by expiry.
+- Greek Community Events has the look of the original Argus radar again: cities as tabs, months and weeks, details under each event, and a plan of what you go to, may go to or skip. The plan stays in the browser and downloads as a calendar file.
+- Argus shares that look. Each source is an eye that opens while it searches.
+- Dev Env AI looks like the editor its original extension runs in, with the command palette, the output channel, the terminal and the script in a tab.
 - The daily run also collects announcements of the Fed, the SEC, the CFTC, the BEA, the EIA and the ECB, and headlines.
 
 ## 2.0.0 (2026-12-22)
