@@ -26,15 +26,6 @@ DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
-UID:njj5or-4uuf5l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
-SUMMARY:Yorkos the Comically Cypriot
-DESCRIPTION:Theatro Technis
-URL:https://www.theatrotechnis.com/whatson/yorkos-the-comically-cypriot
-END:VEVENT
-BEGIN:VEVENT
 UID:1ecfx74-12omudr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270112T190000Z
@@ -87,10 +78,10 @@ DESCRIPTION:The Hellenic Centre
 URL:https://helleniccentre.org/event/annual-vasilopita-performance/
 END:VEVENT
 BEGIN:VEVENT
-UID:12pf873-mvabf9@greek-community-events
+UID:1mhbs69-c71hsr@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270128T000000Z
-DTEND:20270128T010000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
 SUMMARY:Panel Discussion | Can FinTech make finance more accessible in Gre
  ece and Cyprus?
 DESCRIPTION:Hellenic Observatory\, LSE

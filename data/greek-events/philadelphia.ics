@@ -1101,10 +1101,10 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 01/18/2027 Saints and Feast
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1lbgfb1-uu18za@greek-community-events
+UID:bikaur-gb64d8@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270118T050000Z
-DTEND:20270119T050000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
 SUMMARY:PTO-SKYZONE EVENT
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
@@ -1730,19 +1730,19 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:jdjgzp-15uxy2m@greek-community-events
+UID:1nodm17-3vwpqs@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270228T050000Z
-DTEND:20270301T050000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
 SUMMARY:PTO mtg
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ms7hb0-15uxy2m@greek-community-events
+UID:3gzfz2-3vwpqs@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270228T050000Z
-DTEND:20270301T050000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
 SUMMARY:PTO SPANAKOPITA-TIROPITA SALE
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
@@ -2179,10 +2179,10 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:13sxta2-a81jnc@greek-community-events
+UID:14pj2fc-eakgqq@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270424T040000Z
-DTEND:20270425T040000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
 SUMMARY:PTO-Communion Breakfast and Palm making
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
@@ -2206,10 +2206,10 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1hgc0n0-m0y6xn@greek-community-events
+UID:nyx0vy-ekk2fp@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270425T040000Z
-DTEND:20270426T040000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
 SUMMARY:PTO-Fish Luncheon and Egg Hunt
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
@@ -2242,10 +2242,10 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:4cn719-14f7ntt@greek-community-events
+UID:hlqu8j-eumtmn@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270430T040000Z
-DTEND:20270501T040000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
 SUMMARY:PTO-Myrophores in church
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/

@@ -217,6 +217,15 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:d2fujw-1d32c7l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270215
+SUMMARY:FDF
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:bqil83-1hgap5c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270211
@@ -224,15 +233,6 @@ DTEND;VALUE=DATE:20270216
 SUMMARY:Folk Dance Festival in Anaheim
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:utcwzd-1gr7vd9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270211T180000Z
-DTEND:20270215T183000Z
-SUMMARY:FDF
-DESCRIPTION:Saint Anthony Greek Orthodox Church
-URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1r5cqz1-m3a59k@greek-community-events
@@ -362,10 +362,10 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1jyxdvi-vuu0jk@greek-community-events
+UID:1pzvclw-18vc2ze@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270402T070000Z
-DTEND:20270405T070000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270405
 SUMMARY:Sr. GOYA Retreat (9th - 12th)
 LOCATION:R - Gymnasium\, R - Ballroom\, R - Savalas Room
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
