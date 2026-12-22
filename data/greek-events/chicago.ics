@@ -6,115 +6,6 @@ X-WR-CALNAME:Greek events: Chicago
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:8934iw-vhllmz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261221
-DTEND;VALUE=DATE:20270102
-SUMMARY:Agape: Christmas Break
-DESCRIPTION:Saints Peter & Paul Greek Orthodox Church
-URL:https://ssppglenview.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1qa8dwn-gd34m6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261221
-DTEND;VALUE=DATE:20261222
-SUMMARY:Juliana of Nicomedia & her 630 Companion Martyrs
-DESCRIPTION:Saint Juliana\, who was from Nicomedia\, lived during the year
- s of Maximian and was the daughter of wealthy parents. They were pagans\,
-  but she was secretly a Christian. Without consulting her\, her parents b
- etrothed her to an idolater named Eleusius\, who was a me\nSaint Spyridon
-  Greek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:goq4mt-j1opor@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261221
-DTEND;VALUE=DATE:20261223
-SUMMARY:StG Winter Camp
-LOCATION:St. George Greek Orthodox Church 2701 N Sheffield Ave\, Chicago\,
-  IL 60614\, United States
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1mu4nop-1j6elg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261221
-DTEND;VALUE=DATE:20261222
-SUMMARY:Virgin Martyr Juliana of Nicomedia\, and 500 men and 130 women wit
- h her
-DESCRIPTION:https://www.oca.org/saints/lives/2022/12/21/103601-virgin-mart
- yr-juliana-of-nicomedia-and-500-men-and-130-women-wit\nHoly Taxiarhai and
-  Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1he9v2w-1resh0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261221T140000Z
-DTEND:20261221T153000Z
-SUMMARY:1st Hour & Divine Liturgy
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:fdl95u-1hgxrjx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261221T143000Z
-DTEND:20261221T160000Z
-SUMMARY:Divine Liturgy (Sarantaleitourgo)
-DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:bycs2w-17wac04@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261221T150000Z
-DTEND:20261221T160000Z
-SUMMARY:40-Day Divine Liturgy
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:d4fh9f-miakf9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261221T150000Z
-DTEND:20261221T160000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
-URL:https://www.ascensiongoc.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:vdhnih-1vszgo8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261221T230000Z
-DTEND:20261222T010000Z
-SUMMARY:Goya Bible study and Christmas party
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
-URL:https://www.ssconstantineandhelen.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1oo43s4-1lj6phd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T010000Z
-DTEND:20261222T030000Z
-SUMMARY:GOYA CHRISTMAS PARTY @ XANDOS
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
-URL:https://www.stconstantinehelen.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:nmemga-1mr2un@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T010000Z
-DTEND:20261222T030000Z
-SUMMARY:Introduction to Orthodoxy — St. George Chicago
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/events/xrijn7v1v8rmb0gpmd618klunwesra-
- crscr-cs9cp-3fbp2-hrkmx-j5hbg-5j49y-plnj5-8hxah-mh9ch
-END:VEVENT
-BEGIN:VEVENT
 UID:94bbj0-g33ix7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261222
@@ -6429,6 +6320,47 @@ DTEND;VALUE=DATE:20270205
 SUMMARY:Venerable Isidore of Pelusium
 DESCRIPTION:https://www.oca.org/saints/lives/2024/02/04\nHoly Taxiarhai an
  d Saint Haralambos Greek Orthodox Church
+URL:https://saintharalambosgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1o23fzx-125jc0o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:Agatha the Martyr
+DESCRIPTION:This Martyr\, who was from Panormus (that is\, Palermo) or per
+ haps Catania of Sicily\, was a most comely and chaste virgin. After many 
+ exceedingly harsh torments\, she gave up her spirit in prison at Catania 
+ in 251\, because she did not consent to the seductions of\nSaint Spyridon
+  Greek Orthodox Church
+URL:https://saint-spyridon.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uvcwjt-125jc0o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:Fasting Day
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saint-spyridon.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1aq2gzn-ve9mje@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:Martyr Agatha of Palermo in Sicily
+DESCRIPTION:https://www.oca.org/saints/lives/2024/02/05\nHoly Taxiarhai an
+ d Saint Haralambos Greek Orthodox Church
+URL:https://saintharalambosgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jjom1s-zj7nwo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270205T230000Z
+DTEND:20270206T000000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
