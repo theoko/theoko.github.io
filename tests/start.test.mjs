@@ -18,7 +18,8 @@ test('start: a framework that begins with SQLite says where the named server is 
   assert.match(wish('Phoenix').project.join(), /--database sqlite3/); const p = wish('Phoenix with Postgres'); assert.doesNotMatch(p.project.join(), /--database/); assert.match(p.starts[0].says, /looks for PostgreSQL/);
   const rails = (text, os) => plan(wish(text), os).project.join('\n'); for (const os of Object.keys(OS)) { assert.match(rails('Rails with Postgres', os), /rails"? new my-app --database=postgresql$/m); assert.doesNotMatch(rails('Rails', os), /--database/); }
   // The gems of Ubuntu and Arch belong to the system, so a person's own go to the home folder and the project remembers it.
-  for (const os of ['linux', 'arch']) assert.match(rails('Rails', os), /^GEM_HOME="(.+)" gem install --no-document rails\nGEM_HOME="\1" BUNDLE_PATH="(.+)" "\1\/bin\/rails" new my-app\n\(cd my-app && bundle config set --local path "\2"\)$/m); assert.match(rails('Rails', 'fedora'), /\ngem exec rails new my-app$/); assert.equal(rails('Rails', 'mac'), 'gem exec rails new my-app');
+  const keep = '\\n\\(cd my-app && bundle config set --local path "\\2"\\)$'; assert.match(rails('Rails', 'linux'), new RegExp(`^GEM_HOME="(.+)" gem install --no-document --bindir "\\1/bin" rails\\nGEM_HOME="\\1" BUNDLE_PATH="(.+)" "\\1/bin/rails" new my-app${keep}`, 'm')); assert.match(rails('Rails', 'arch'), new RegExp(`^GEM_HOME="(.+)" BUNDLE_PATH="(.+)" gem exec rails new my-app${keep}`, 'm'));
+  assert.match(rails('Rails', 'fedora'), /\ngem exec rails new my-app$/); assert.equal(rails('Rails', 'mac'), 'gem exec rails new my-app');
 });
 test('start: two that want one port are named', () => { assert.deepEqual(clashes(wish('Flask and Laravel').starts).map(x => x.sort()), [['8000', 'Flask', 'Laravel']]); assert.deepEqual(clashes(wish('React with Django').starts), []); });
 test('start: what only one system needs shows up there and nowhere else', () => {

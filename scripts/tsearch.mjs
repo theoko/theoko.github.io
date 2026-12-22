@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Reads the opening section of Wikipedia articles through its public API: first the seeds and everything the notes in tsearch/notes.json point to, then the links they share. Then it builds the tSearch index of notes and articles.
-// Uses the API that Wikipedia offers to programs instead of fetching its pages: one request at a time, ten in a minute, which is what it lets a program without a login do, compressed, with maxlag, and it backs off when asked to.
+// Uses the API that Wikipedia offers to programs instead of fetching its pages: one request at a time, about ten in a minute, because faster ones were asked to wait, compressed, with maxlag, and it backs off when asked to.
 // Usage: node scripts/tsearch.mjs [--size 8000] [--max-age 7] [--minutes 28]
 import fs from 'node:fs'; import path from 'node:path'; import { parseArgs } from 'node:util';
 import { Net } from './lib/net.mjs'; import { build, wikiLinks, choose, topics, withNotes } from '../tsearch/build.js'; import { tidy } from '../tsearch/text.js'; import { SEEDS } from '../tsearch/seeds.js'; import { otherNames } from '../tsearch/names.js'; import { Engine } from '../tsearch/engine.js'; import { pack, belongs } from '../tsearch/pack.js'; import { CASES, check } from '../tsearch/cases.js';
