@@ -10,7 +10,7 @@ Newest first.
 - The collector goes back 30 trading days instead of five, a part on each run until it has them all.
 
 ### Dev Env AI
-- Paste an error and get the reason and the commands that fix it, for about 40 common errors of npm, Python, Docker, git, databases and others. For an error that is not on the list you can ask an AI model on your own computer.
+- Paste an error and get the reason and the commands that fix it, for 41 common errors of npm, Python, Docker, git, databases and others. For an error that is not on the list you can ask an AI model on your own computer.
 
 ### tSearch
 - New tab Videos. It searches Wikimedia Commons, the PeerTube sites and collections of the Internet Archive that institutions keep, and plays the video inside the page. Nothing loads from the site of a video before you press play, except its picture.

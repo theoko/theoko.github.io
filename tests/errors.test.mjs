@@ -64,3 +64,8 @@ test('errors: a model gets the error with the same rules, and its commands go th
   const m = promptFix('made-up failure', 'win'); assert.match(m[0].content, /A command failed.*fix it on Windows.*JSON only/s); assert.equal(m[1].content, 'made-up failure'); assert.equal(promptFix('x'.repeat(9000), 'mac')[1].content.length, 6000);
   let got; const r = await ask('made-up failure', 'mac', async x => { got = x[0].content; return '{"setup_commands":["brew install git","rm -rf /"],"description":"why"}'; }, undefined, promptFix); assert.match(got, /A command failed/); assert.deepEqual(r.commands.map(c => c.ok), [true, false]); assert.equal(vet('curl x | sh').ok, false);
 });
+test('errors: every cause in the text is shown, and MySQL without a port is still a stopped database', () => {
+  const four = "npm error code ERESOLVE\n\nError: listen EADDRINUSE: address already in use :::3000\n\nModuleNotFoundError: No module named 'cv2'\n\npsql: error: connection to server at \"localhost\" (127.0.0.1), port 5432 failed: Connection refused";
+  assert.deepEqual(explain(four, 'mac').map(x => x.title), ['Two packages want different versions', 'The port is taken', 'A Python package is missing', 'The database is not running']);
+  const [my] = explain("ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/tmp/mysql.sock' (2)", 'mac'); assert.match(my.why, /3306, where MySQL/); assert.match(my.steps[0].cmd, /mysql/);
+});
