@@ -7,8 +7,9 @@ const ASK = /^(?:compare|comparison(?:\s+of|\s+between)?|(?:what(?:['’]s|\s+is
 export function sides(query) { const q = query.trim().replace(/\s+/g, ' '); for (const [re, loose] of [[ASK, false], [VS, false], [OR, true]]) { const m = re.exec(q), a = m && trimmed(m[1]), b = m && trimmed(m[2]); if (a && b && a.length < 60 && b.length < 60 && words(a).join() !== words(b).join()) return { a, b, loose }; } return null; }
 
 const bare = t => t.replace(/\s*\([^)]*\)$/, '');
-/** The words of a title without what only says the legal form: "Tesla, Inc." is called Tesla. */
-const LEGAL = new Set('inc corp corporation company co ltd plc llc ag sa se nv spa group holdings'.split(' ')), called = t => { const w = words(bare(t)); while (w.length > 1 && LEGAL.has(w.at(-1))) w.pop(); return w; };
+/** The words of a title without what only says that it is a company or a club: "Tesla, Inc." is called Tesla, "Delta Air Lines" Delta, "Chelsea F.C." Chelsea. */
+const FORM = /(?<=\S)[\s,]+(inc|corp|corporation|company|co|ltd|limited|plc|llc|ag|sa|se|nv|spa|group|holdings|air ?lines?|airways|(a\.?)?f\.?c)\.?$/i;
+const called = t => { let s = bare(t); while (FORM.test(s)) s = s.replace(FORM, ''); return words(s); };
 /** The pages of the index that carry this name, in English or in Greek. */
 export function pagesOf(engine, name) { const k = words(name).join(' '), out = engine.docs.filter(d => !d.note && !d.own && d.i < engine.base && [d.t, bare(d.t), d.e, bare(d.e)].some(t => t && words(t).join(' ') === k)); if (out.length) return out; const s = engine.names.find(name).find(f => f.from === 0 && f.to === words(name).length), i = s?.i ?? engine.stems.get(words(name).map(w => engine.stem(w)).filter(Boolean).join(' ')); return i == null || engine.docs[i].note ? [] : [engine.docs[i]]; }
 const near = (engine, a, b) => { const k = engine.ix.k; let s = 0; for (let c = 0; c < k; c++) s += engine.vec[a * k + c] * engine.vec[b * k + c]; return s; };
@@ -24,18 +25,20 @@ export const alike = (a, b) => { const x = about(a), y = about(b); let n = 0; fo
 export const vague = p => !p || /^(topics referred to|name list|(male |female |unisex )?(given|first) name|(family|sur)[ -]?name|surname|list of|wikimedia|σελίδα αποσαφήνισης|(ανδρικό |γυναικείο )?όνομα|επώνυμο)/i.test(p.about || '') || /^(list of|κατάλογος)\b/i.test(p.title);
 /** The pages that a name can mean: called just that, or with one more word. A page that is read much less than the one the name leads to (now) is left out. */
 function carry(found, name, now) {
-  const k = words(name); return found.flatMap(p => { const t = called(p.title), same = t.join() === k.join(), part = t.length === k.length + 1 && (k.every((w, i) => t[i] === w) || k.every((w, i) => t[i + 1] === w)); return vague(p) || p.title === now?.title || !(same || part) || (now && (p.read || 0) * 5 < (now.read || 0)) ? [] : [{ p, same }]; });
+  const k = words(name); return found.flatMap(p => { const t = called(p.title), same = t.join() === k.join(), part = t.length === k.length + 1 && (k.every((w, i) => t[i] === w) || k.every((w, i) => t[i + 1] === w)); return vague(p) || p.title === now?.title || !(same || part) || (now && (p.read || 0) * 10 < (now.read || 0)) ? [] : [{ p, same }]; });
 }
 const spaced = p => ' ' + words(bare(p.title)).join(' ') + ' ', includes = (p, other) => spaced(p).includes(spaced(other)), weight = (p, same) => (same ? 0.3 : 0) + Math.log10(1 + (p.read || 0));
 /** Of the pages found for a name, the one that is the same kind of thing as the other side, and of those the one that is read most: "cold" next to influenza is the common cold.
  *  now: the page that the name leads to by itself. Another one takes its place only when it has something in common with the other side and is not much less read. */
 export function kindred(found, name, other, now = null) {
-  let best = null; for (const { p, same } of carry(found, name, now)) { if (p.title === other.title || includes(p, other)) continue; const n = alike(p.about, other.about); if (!n && (now || !same)) continue; const s = n + weight(p, same); if (!best || s > best.s) best = { p, s }; }
+  let best = null; for (const { p, same } of carry(found, name, now)) { if (p.title === other.title || includes(p, other)) continue; const n = alike(p.about, other.about); if (!n && (now || !same)) continue; const s = (now ? 1 : 2) * n + weight(p, same); if (!best || s > best.s) best = { p, s }; }
   return best?.p || null;
 }
+/** What else a name can mean, most read first: other pages that are called just that. */
+export const besides = (found, name, chosen, most = 3) => [...new Map(carry(found, name, chosen && { title: chosen.title }).filter(c => c.same).map(c => [c.p.title, c.p])).values()].sort((a, b) => b.read - a.read).slice(0, most).map(p => p.title);
 /** When both names were read wrongly, or neither leads to a page by itself: the two pages that belong together. "Oracle vs SAP" is about two companies, not about a prophet and a tree. */
 export function pairUp(A, B, [a, b], [x, y] = [null, null]) {
-  let best = null; const right = carry(B, b, y); for (const l of carry(A, a, x)) for (const r of right) { const n = l.p.title === r.p.title || includes(l.p, r.p) || includes(r.p, l.p) ? 0 : alike(l.p.about, r.p.about); if (!n) continue; const s = n + weight(l.p, l.same) + weight(r.p, r.same); if (!best || s > best.s) best = { pair: [l.p, r.p], s }; }
+  const some = (l, n, now) => carry(l, n, now).filter(c => c.same || !now), right = some(B, b, y); let best = null; for (const l of some(A, a, x)) for (const r of right) { const n = l.p.title === r.p.title || includes(l.p, r.p) || includes(r.p, l.p) ? 0 : alike(l.p.about, r.p.about); if (!n) continue; const s = n + weight(l.p, l.same) + weight(r.p, r.same); if (!best || s > best.s) best = { pair: [l.p, r.p], s }; }
   return best?.pair || null;
 }
 
