@@ -100,3 +100,5 @@ export function unpackFunds(j) {
 export const isTicker = k => /^[A-Z]{1,6}(-[A-Z]{1,3})?$/.test(k);
 /** The fails-to-deliver files write BRKB where the SEC's list of companies writes BRK-B. This gives the spelling of the list. */
 export function spelling(list) { const known = new Set(list), dash = new Map(list.filter(t => t.includes('-')).map(t => [t.replace(/-/g, ''), t])); return t => (known.has(t) ? t : dash.get(t) || t); }
+/** More buyers than sellers, or fewer. */
+export const net = t => t.opened + t.added - t.closed - t.cut;
