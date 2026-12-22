@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { PROPS, asked, called, same, subjects, told, yearsBetween } from '../tsearch/facts.js';
-import { solve } from '../tsearch/fact-card.js'; import { Engine } from '../tsearch/engine.js'; import { build } from '../tsearch/build.js';
+import { clear, solve } from '../tsearch/fact-card.js'; import { Engine } from '../tsearch/engine.js'; import { build } from '../tsearch/build.js';
 const T = '2026-12-22', of = q => { const a = asked(q); return a && [a.p[0], a.name]; };
 
 test('which fact of which subject a search asks for, in English and in Greek', () => {
@@ -28,4 +28,8 @@ test('of two pages with one name, the one that has the fact answers', async () =
   const was = globalThis.fetch, seen = [], json = j => ({ ok: true, status: 200, json: async () => j }), page = (title, id) => ({ title, pageprops: { wikibase_item: id }, extract: '' });
   globalThis.fetch = async u => { const p = new URL(u).searchParams; seen.push(p.get('action')); if (p.get('action') === 'query') return json({ query: { pages: [page('France (ship)', 'Q9'), page('France', 'Q142')] } }); if (p.get('action') === 'wbgetclaims') return json({ claims: p.get('entity') === 'Q142' ? { P36: [item('Q456', { rank: 'preferred' }), item('Q90', { rank: 'preferred', qualifiers: { P582: [] } })] } : {} }); return json({ entities: { Q456: { labels: { el: { value: 'Πόλη' } }, sitelinks: { enwiki: { title: 'Paris' } } } } }); };
   try { const r = await solve(asked('capital of France'), [{ t: 'France (ship)' }, { t: 'France' }], 'el', T); assert.equal(r.page.title, 'France'); assert.deepEqual(r.names, [{ id: 'Q456', name: 'Πόλη', title: 'Paris' }]); assert.deepEqual(seen, ['query', 'wbgetclaims', 'wbgetclaims', 'wbgetentities']); globalThis.fetch = async () => json({ claims: {}, query: { pages: [page('France', 'Q142')] } }); assert.equal(await solve(asked('capital of France'), [{ t: 'France' }], 'en', T), null); } finally { globalThis.fetch = was; }
+});
+test('only somebody whom a page names clearly stands in the card, three at the most', () => {
+  const x = (t, v) => ({ d: { t }, v, s: t + ' did it.', from: { t } }); assert.equal(clear(undefined), null); assert.equal(clear([]), null); assert.equal(clear([x('Perhaps', 0.7)]), null);
+  const c = clear([x('A', 0.95), x('B', 0.8), x('C', 1), x('D', 1), x('E', 1)]); assert.deepEqual(c.names.map(d => d.t), ['A', 'C', 'D']); assert.equal(c.first.s, 'A did it.');
 });
