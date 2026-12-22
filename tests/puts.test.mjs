@@ -38,4 +38,5 @@ const g = (t, p, n = 1, v = 1e5) => ({ t, p, v, who: Array(n).fill('x') });
 test('finder: needs a year of prices, a price that fits it and a put worth 5 cents', () => {
   const moves = { v: { AAA: [60, 40, 0, 30, 50], CALM: [6, 40, 0, 39, 41], SPLIT: [40, 200, 0, 150, 210], BBB: [70, 20, 0, 10, 30] } }, l = finder([g('AAA', 41), g('CALM', 40), g('SPLIT', 20), g('BBB', 21, 3), g('NOPE', 10), g('', 10), g('AAA', 0)], moves, { days: 30, risk: 'mid' });
   assert.deepEqual(l.map(x => x.g.t), ['BBB', 'AAA']); assert.ok(l.every(x => x.K < x.g.p && x.model >= 0.05 && x.odds <= 0.201)); assert.ok(finder([g('AAA', 41)], moves, { risk: 'high' })[0].K > l[1].K);
+  assert.deepEqual(finder([g('AA.A', 41), g('AA-A', 41)], moves, {}).map(x => x.g.t), ['AA.A', 'AA-A'], 'share classes are written with a dot, a dash or nothing');
 });
