@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Tampa and Tarpon Springs
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1p8nc0e-1kje9ye@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261221T143000Z
-DTEND:20261221T160000Z
-SUMMARY:Diving Liturgy
-DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
-URL:https://straphael.fl.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1as71fn-urkan9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261222T220000Z
@@ -1260,6 +1251,15 @@ SUMMARY:Super Greek Fest
 LOCATION:St. Stefanos 3600 76th St N\, St Pete\, FL
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/events/super-greek-fest/2027-02-05
+END:VEVENT
+BEGIN:VEVENT
+UID:332dqf-zwmo6y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270205T230000Z
+DTEND:20270206T000000Z
+SUMMARY:Paraklisis
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:5j39go-3n6ie6@greek-community-events

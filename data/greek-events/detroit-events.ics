@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Detroit
 X-WR-TIMEZONE:America/Detroit
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1fphs7b-1evee6i@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261221T223000Z
-DTEND:20261222T010000Z
-SUMMARY:GOYA Christmas Gift Exchange Party
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgesouthgate.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:bbuogn-95z46x@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T223000Z
