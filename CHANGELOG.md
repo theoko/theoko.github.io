@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 3.10.1 (2026-12-22)
+
+- Greek Events: hall rentals, private parties and blessings of newborns in a parish calendar are left out, and so are the names of families that host a coffee hour.
+
 ## 3.10.0 (2026-12-22)
 
 ### Greek Events
