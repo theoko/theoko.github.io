@@ -1,6 +1,7 @@
 name: Real installs
 
 # Installs every tool of Dev Env AI in an empty Ubuntu, Fedora and Arch, with the commands of the page, and asks each one for its version.
+# Then it makes a new project with every framework, starts it, and asks its address for an answer.
 # It takes some minutes, so it runs only when something about those commands changes, or when you start it by hand.
 on:
   push:
@@ -10,7 +11,9 @@ on:
       - dev-env-ai/linux.js
       - dev-env-ai/planner.js
       - dev-env-ai/doctor.js
+      - dev-env-ai/start.js
       - scripts/try-plan.mjs
+      - scripts/try-start.mjs
       - scripts/check-registry.mjs
       - scripts/lib/pins.mjs
       - .github/workflows/installs.yml
@@ -44,3 +47,28 @@ jobs:
       - name: The plan installs what it says
         if: ${{ !cancelled() }}
         run: node scripts/try-plan.mjs ${{ matrix.system }}
+
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [linux, fedora, arch]
+        group: [node, python, other]
+        include:
+          - { system: linux, image: "ubuntu:24.04", options: "--init", ready: "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq sudo git tzdata curl" }
+          - { system: fedora, image: "fedora:latest", options: "--hostname fedora", ready: "dnf install -y -q sudo git tar gzip util-linux util-linux-script which" }
+          - { system: arch, image: "archlinux:latest", options: "--hostname arch", ready: "pacman -Syu --noconfirm --needed sudo git" }
+    container: { image: "${{ matrix.image }}", options: "${{ matrix.options }}" }
+    steps:
+      - run: ${{ matrix.ready }}
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # As a person with sudo and not as root, because some package managers behave differently then.
+      - name: Every new project starts and answers
+        run: |
+          useradd -m person && echo 'person ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/person && echo 'Defaults env_keep += DEBIAN_FRONTEND' >> /etc/sudoers.d/person
+          sudo -u person -H env PATH="$PATH" GITHUB_ACTIONS=true "$(command -v node)" scripts/try-start.mjs ${{ matrix.system }} ${{ matrix.group }}

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Reads the opening section of Wikipedia articles through its public API: first the seeds and everything the notes in tsearch/notes.json point to, then the links they share. Then it builds the tSearch index of notes and articles.
 // Uses the API that Wikipedia offers to programs instead of fetching its pages: one request at a time, compressed, with maxlag, and it backs off when asked to.
-// Usage: node scripts/tsearch.mjs [--size 6200] [--max-age 7] [--minutes 28]
+// Usage: node scripts/tsearch.mjs [--size 7600] [--max-age 7] [--minutes 28]
 import fs from 'node:fs'; import path from 'node:path'; import { parseArgs } from 'node:util';
 import { Net } from './lib/net.mjs'; import { build, wikiLinks, choose, topics, withNotes } from '../tsearch/build.js'; import { tidy } from '../tsearch/text.js'; import { SEEDS } from '../tsearch/seeds.js'; import { otherNames } from '../tsearch/names.js'; import { Engine } from '../tsearch/engine.js'; import { CASES, check } from '../tsearch/cases.js';
-const { values: a } = parseArgs({ options: { size: { type: 'string', default: '6200' }, 'max-age': { type: 'string', default: '0' }, minutes: { type: 'string', default: '28' }, out: { type: 'string', default: 'data/tsearch' } } }), OUT = path.resolve(a.out), start = Date.now(), N = +a.size; let until = start + (a.minutes - 4) * 60000; // The last four minutes belong to the other names and the index.
-const VERSION = 4; // Raise it when the crawl changes, so that the next run does not wait for the old index to age.
+const { values: a } = parseArgs({ options: { size: { type: 'string', default: '7600' }, 'max-age': { type: 'string', default: '0' }, minutes: { type: 'string', default: '28' }, out: { type: 'string', default: 'data/tsearch' } } }), OUT = path.resolve(a.out), start = Date.now(), N = +a.size; let until = start + (a.minutes - 4) * 60000; // The last four minutes belong to the other names and the index.
+const VERSION = 5; // Raise it when the crawl changes, so that the next run does not wait for the old index to age.
 /** Days since the last crawl, against the days it may keep. A crawl that ran out of time and missed over a twentieth of its articles is tried again the next day. */
 const fresh = () => { try { const d = JSON.parse(fs.readFileSync(path.join(OUT, 'docs.json'), 'utf8')), days = (Date.now() - Date.parse(d.updated)) / 864e5, full = d.docs.filter(x => !x[3]).length >= 0.95 * N; return d.version === VERSION && days < (full ? +a['max-age'] : Math.min(+a['max-age'], 0.5)); } catch { return false; } }; if (fresh()) { console.log('index is recent, nothing to do'); process.exit(0); }
 const AGENT = 'tSearchCrawler', net = new Net({ ua: `${AGENT}/2.0`, perSec: { 'en.wikipedia.org': 6 }, retries: 4 }), API = 'https://en.wikipedia.org/w/api.php', say = m => { console.log(m); if (process.env.GITHUB_ACTIONS) console.log('::notice title=tsearch::' + m); };

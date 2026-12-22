@@ -47,7 +47,7 @@ test('projects of Poetry, Pipenv, Conda, Elixir, sbt and Perl are read from thei
   assert.deepEqual(read(['build.sbt', 'scalaVersion := "3.5.2"']).tests, ['sbt test']); assert.deepEqual(read(['cpanfile', "requires 'Mojolicious';"]).project, ['cpanm --installdeps .']); for (const f of ['poetry.lock', 'Pipfile', 'environment.yml', 'mix.exs', 'build.sbt', 'x/cpanfile']) assert.match(f, WANT);
 });
 test('the container for everyone has them too', () => {
-  const dev = tools => JSON.parse(projectFiles({ tools }).files[0].text); assert.match(dev(['poetry']).postCreateCommand, /pipx install poetry/); assert.match(dev(['elixir']).postCreateCommand, /apt-get install -y elixir erlang-dev/); assert.deepEqual(Object.values(dev(['kubectl', 'helm', 'minikube']).features), [{}]); assert.deepEqual(Object.values(dev(['kubectl']).features), [{ helm: 'none', minikube: 'none' }]); assert.ok(Object.keys(dev(['conda']).features)[0].endsWith('conda:1')); assert.deepEqual(projectFiles({ tools: ['scala'] }).left, ['Scala']);
+  const dev = tools => JSON.parse(projectFiles({ tools }).files[0].text); assert.match(dev(['poetry']).postCreateCommand, /pipx install poetry/); assert.match(dev(['elixir']).postCreateCommand, /ppa:rabbitmq.* && sudo apt-get install -y elixir erlang/); assert.deepEqual(Object.values(dev(['kubectl', 'helm', 'minikube']).features), [{}]); assert.deepEqual(Object.values(dev(['kubectl']).features), [{ helm: 'none', minikube: 'none' }]); assert.ok(Object.keys(dev(['conda']).features)[0].endsWith('conda:1')); assert.deepEqual(projectFiles({ tools: ['scala'] }).left, ['Scala']);
 });
 
 test('a pinned version that gets no more fixes is noticed', () => {

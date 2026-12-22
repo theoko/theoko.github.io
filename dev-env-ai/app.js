@@ -8,7 +8,7 @@ import { TOOLS } from './registry.js';
 import { hasHeadings, isGuide, readGuide, forOs, envFile, SAMPLE } from './guide.js';
 import { explain, isError, SAMPLE as BROKEN } from './errors.js';
 import { projectFiles, zip } from './files.js'; import { editorFiles, putInto } from './tasks.js';
-import { FIRST, isLinux } from './linux.js';
+import { FIRST, isLinux } from './linux.js'; import { begin, clashes, typing } from './start.js';
 import { OLLAMA, MODELS, ollamaModels, ollamaChat, browserChat, forget } from './ai.js';
 
 const ua = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent; const KEEP = 'dev-env-ai:system', kept = (() => { try { return localStorage.getItem(KEEP); } catch { return null; } })(); let os = Object.hasOwn(OS, kept ?? '') ? kept : /win/i.test(ua) ? 'win' : /mac|iphone|ipad/i.test(ua) ? 'mac' : /fedora/i.test(navigator.userAgent) ? 'fedora' : 'linux', cur = null, trouble = '', found = null, ends = null; // found: what the visitor's own terminal said is installed
@@ -142,6 +142,9 @@ function shared() {
     h('p', { class: 'small muted' }, !ends ? 'Looking up which versions still get fixes.' : ends.failed ? 'The list of versions did not load, so the files name only what the project asks for.' : ['Where the project leaves a choice, it is the version that gets fixes the longest and has an image to download. From ', h('a', { href: 'https://endoflife.date', target: '_blank', rel: 'noopener' }, 'endoflife.date'), ' and the image registries of Microsoft and Docker.']),
     r.left.length > 0 && h('p', { class: 'small muted' }, `${r.left.join(', ')} ${r.left.length > 1 ? 'stay' : 'stays'} on your own computer.`), r.skipped.length > 0 && h('p', { class: 'small warn' }, `Left out because of unusual signs in a folder name: ${r.skipped.join(', ')}`));
 }
+/** The last step of a new project: what to save first, what starts it, and where it answers. */
+const starting = (s, many) => h('div', { class: 'panel stack' }, h('h3', {}, many ? `Start ${s.name}${s.part ? `, ${s.part}` : ''}` : 'Then start it'), s.file && [h('p', {}, 'Save this in the project folder as ', h('span', { class: 'mono' }, s.file.path), ':'), cmd(s.file.text.trimEnd())], cmd(typing(s, os).join('\n')),
+  h('p', {}, s.at ? ['When it runs, open ', h('a', { href: s.at, target: '_blank', rel: 'noopener' }, s.at.replace('http://', '')), '. '] : '', s.says), h('p', { class: 'small muted' }, 'The terminal is busy while it runs. Ctrl+C stops it.'));
 function show() {
   onPc = false; if (!ends) dates();
   const g = cur.guide, p = plan(g ? { ...cur, project: g.sections.flatMap(s => s.commands).filter(c => !c.risk).map(c => forOs(c.cmd, os)) } : cur, os, found?.have), picked = new Set(cur.tools), auto = p.steps.filter(s => !picked.has(s.id)), manual = p.steps.filter(s => !s.commands && s.state !== 'ok' && s.state !== 'other'), here = p.steps.filter(s => s.state === 'ok'), todo = p.steps.filter(s => s.state !== 'ok'), run = todo.filter(s => s.state !== 'other').flatMap(s => s.commands || []), notes = (cur.notes || []).filter(n => !p.steps.some(s => s.state && s.want && n.startsWith(`${s.from} asks for `))); const was = text; shownPlan = run; text = script(p);
@@ -153,7 +156,8 @@ function show() {
     here.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, todo.length ? 'Already here' : 'Everything is already here'), h('div', { class: 'tw' }, h('table', {}, h('tbody', {}, here.map(x => { const l = life(x.id, x.version); return h('tr', {}, h('td', {}, x.name), h('td', { class: 'mono' }, x.version), h('td', { class: 'small' + (l?.over ? ' warn' : ' muted') }, l?.over ? l.text : x.want ? `Fits ${x.want} from ${x.from}` : l?.text || '')); }))))),
     todo.length > 0 && h('div', { class: 'panel' }, todo.map(step)),
     cur.repo && h('div', { class: 'panel stack' }, h('h3', {}, 'Then get the project'), cmd(cur.repo.clone.join('\n'))),
-    g ? guideParts(g) : p.project.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, cur.repo ? 'And in its folder' : 'Then, in your project folder'), cmd(p.project.join('\n'))),
+    g ? guideParts(g) : p.project.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, cur.repo ? 'And in its folder' : 'Then, in your project folder'), cmd(p.project.join('\n')), p.begin.length > 0 && h('p', { class: 'small muted' }, ['The commands take the usual choices for you.', p.project.some(c => /^np[mx] /.test(c)) && ' When npm wants to fetch a tool for them, answer yes.', ...p.begin.map(s => s.asks && ` ${s.asks}`)])),
+    p.begin.map(s => starting(s, p.begin.length > 1)), clashes(p.begin).map(([a, b, port]) => h('div', { class: 'note' }, `${a} and ${b} both answer on port ${port}, so start only one of them, or give one another port.`)),
     cur.holes,
     cur.repo?.guides.length > 0 && guidesOf(cur.repo),
     (p.steps.length > 0 || g) && inEditor(), p.steps.length > 0 && shared(),
@@ -164,7 +168,7 @@ function show() {
 function make() {
   const q = $('#what').value.trim(); if (!q) return toast('Describe your project first.'); if (/github\.com[/:]/i.test(q) && address(q)) return repo(q); if (isError(q) && !(isGuide(q) && hasHeadings(q))) return fix(q); if (isGuide(q)) return guide(q); log(`🔍 Request: ${q}`); const d = detect(q);
   if (!d.tools.length) { log('⚠️ No known tool in that text'); return page(h('div', { class: 'panel stack' }, h('h3', {}, 'No known tool in that text'), h('p', { class: 'muted' }, 'Name the languages, frameworks or databases you want, for example “Flask with SQLite”. For anything unusual, ask the AI model.'))); }
-  cur = { tools: d.tools, project: d.stacks.flatMap(s => s.project), why: d.why, notes: [] }; tab = 'plan'; show(); toPlan();
+  const fresh = begin(d.stacks, d.tools); cur = { tools: d.tools, project: fresh.project, begin: fresh.starts, why: d.why, notes: [] }; tab = 'plan'; show(); toPlan();
 }
 /** On a phone the plan sits under the form, so bring it into view. */
 function toPlan() { if (matchMedia('(max-width:900px)').matches) $('#etabs').scrollIntoView({ behavior: 'smooth' }); }
