@@ -2,6 +2,21 @@
 
 Newest first.
 
+## 3.8.0 (2026-12-22)
+
+### Stock Trends
+- "Following": press the star next to a company, or type tickers and names, and the page shows day by day what its insiders, House members, holders over 5% and the company itself filed. What came since the last visit is marked as new, also in the brief and next to the link in the menu. The list stays in the browser, and a link carries it to another device.
+- News filings (8-K) say what they are about, such as results or directors, where they showed item numbers.
+- The portfolio uses the last close that the SEC has published when no price is typed and that close is newer than the position. The S&P 500 is measured over the same days.
+- A company is found by the shortest name that fits.
+
+### Greek Events
+- "Food and shops": Greek restaurants, bakeries, cafés, bars and shops of each city from OpenStreetMap, with "open now", distance, a map, and a button that keeps a place in Argus Places. Collected once a week.
+
+### Dev Env AI
+- "Check this computer": one command that only reads and prints version numbers. The page then says which tools are there, which are too old for the project and which get no more security fixes, and leaves out of the setup script what is already in place. End-of-support dates come from endoflife.date.
+- Versions that a project asks for are read from package.json, .nvmrc, .python-version, pyproject.toml, go.mod, pom.xml, composer.json, Gemfile, .csproj and Terraform files.
+
 ## 3.7.0 (2026-12-22)
 
 ### 0DTE
