@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { run } from '../argus/engine.js';
+import { fromWiki, run } from '../argus/engine.js';
 import { toToml, words, read, fromForm, save, saved, readingList, AGES } from '../argus/manifest.js'; import { PRESETS } from '../argus/presets.js'; import { SOURCES, score } from '../argus/engine.js';
 
 test('a manifest written by the form reads back the same', () => {
@@ -24,4 +24,14 @@ test('a post that mentions the subject does not beat a paper about it', () => {
 test('character codes in a snippet become the characters, and markup never survives', async () => {
   const { manifest } = read('name = "S"\n[search]\nphrases = ["reef"]\n[sources]\nuse = ["hackernews"]'), hits = [{ title: 'Reef &amp; sea &#x2F; &#8364;5 &nbsp;now', url: 'https://example.org/a', story_text: '<p>See https:&#x2F;&#x2F;example.org &#0;&#xD800;&#x1F600; &unknown;</p>', points: 1, num_comments: 0, created_at: '2026-12-01T00:00:00Z' }];
   const r = await run(manifest, { fetcher: async () => ({ ok: true, status: 200, url: '', json: async () => ({ hits }) }) }); assert.equal(r.results[0].title, 'Reef & sea / €5 now'); assert.equal(r.results[0].about, 'See https://example.org 😀 &unknown;');
+});
+test('Wikipedia: the words must be in the text of the page, and its source text is read as plain words', async () => {
+  const u = new URL(SOURCES.wikipedia.url('Federated "learning" (AI)', 20, 365, 'en')), q = 'insource:Federated insource:learning insource:AI'; assert.ok(u.searchParams.get('srsearch').endsWith(q) && u.searchParams.get('gsrsearch').endsWith(q)); assert.equal(u.searchParams.get('srlimit'), '20');
+  const on = s => s.replace(/\*([^*]+)\*/g, '<span class="searchmatch">$1</span>'), of = s => fromWiki(on(s));
+  assert.equal(of("{{Short description|A way to train}}\n&#039;&#039;&#039;*Federated* *learning*&#039;&#039;&#039; is a [[machine learning]] technique in which clients [[Collaborative learning|collaboratively]] train"), 'Federated learning is a machine learning technique in which clients collaboratively train');
+  assert.equal(of('first=Ada |date=2021 |title=*Federated* *learning*: strategies |url=https://example.org/x?a=1 |journal=N}}&lt;/ref&gt; and the hospital [[Berlin]] then'), 'Federated learning: strategies and the hospital Berlin then');
+  assert.equal(of('with ham, [[*sourdough*]], and cheese.&lt;ref name=&quot;a&quot;/&gt; The [[Bread bowl|bowls]] ([[Rome]]).&lt;ref&gt;{{cite web |url=https://a.b/c'), 'with ham, sourdough, and cheese. The bowls (Rome).');
+  assert.equal(of('{{Infobox food | name = X | image = A 1.jpg | type = [[*Sourdough*]] | country = [[Ethiopia]]'), 'Sourdough'); assert.equal(of('common [[File:Loaf.jpg|thumb|right|A loaf of *sourdough* bread]]. In 1849'), 'common A loaf of sourdough bread. In 1849'); assert.equal(fromWiki(null), '');
+  const l = SOURCES.wikipedia.read({ query: { search: [{ title: 'Edge AI', snippet: on('uses *federated* *learning*'), wordcount: 900 }, { title: 'B', snippet: 'b', wordcount: 1 }], pages: [{ title: 'Edge AI', description: 'Computing near the user' }, { title: 'B' }] } }, 'de');
+  assert.deepEqual(l.map(x => [x.url, x.about, x.weight]), [['https://de.wikipedia.org/wiki/Edge_AI', 'Computing near the user. uses federated learning', 9], ['https://de.wikipedia.org/wiki/B', 'b', 0.01]]);
 });

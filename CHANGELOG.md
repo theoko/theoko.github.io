@@ -7,7 +7,9 @@ Newest first.
 ### Argus
 - "Is this everything?": a search reads the first results of each source. This reads on until a source has nothing more, or as far as it lets a visitor read, and then looks under the other names of the subject. It says how many results were new each time, so that you can see when more looking brings nothing. The first Argus did this for its list of places, and called it saturation.
 - The other names come from Wikipedia: what the first lines of the article call the subject, and the titles that lead to the same article. You can take a name out again, write your own, or use the names in every search.
+- A name can mean something else as well: "collaborative learning" is federated learning and also a way to teach a class. What is found under a name is compared with the subject's own results. When the name turns out to mean other things too, only the results that share words with the subject are taken, and the page says how many were not.
 - A table says for each source how much it has, how much was read, and where it ended.
+- Wikipedia no longer brings pages that have the words only in the navigation box at the bottom. For "federated learning" that was 559 of 628 pages. Each page comes with its short description.
 - Thousands of results are put together by subject about eight times faster than before.
 
 ### All pages
