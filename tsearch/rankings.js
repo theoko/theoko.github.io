@@ -1,0 +1,22 @@
+import { $, h, fill } from '../assets/lib/dom.js';
+import { filings, nf, theme } from './chrome.js';
+import { rankCompanies } from './answers.js';
+
+const SORTS = [['score', 'Most reported', 'how many separate people and firms filed something, where an insider who bought counts 3, a House member or a large holder 2, an insider who sold 1'], ['buyers', 'Insider buyers', 'how many insiders bought on the open market'], ['bought', 'Money in', 'dollars insiders paid'], ['sold', 'Money out', 'dollars insiders received'], ['members', 'Congress', 'how many House members reported a trade'], ['holders', 'Large holders', 'how many filed a stake above 5%']];
+const usd = v => (v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : v >= 1e6 ? `$${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `$${Math.round(v / 1e3)}K` : v ? `$${Math.round(v)}` : '—'), many = (n, one, more) => `${nf(n)} ${n === 1 ? one : more}`, link = t => './?' + new URLSearchParams({ q: t, cat: 'finance' });
+let rows = [], key = 'score', shown = 50;
+const why = r => [r.buyers && many(r.buyers, 'insider bought', 'insiders bought'), r.sellers && many(r.sellers, 'insider sold', 'insiders sold'), r.members && many(r.members, 'House member traded', 'House members traded'), r.holders && many(r.holders, 'large holder', 'large holders')].filter(Boolean).join(' · ');
+
+function render() {
+  const q = $('#q').value.trim().toLowerCase(), list = rows.filter(r => (key === 'score' || r[key] > 0) && (!q || r.t.toLowerCase().includes(q) || r.c.toLowerCase().includes(q))).sort((a, b) => b[key] - a[key] || a.rank - b.rank), top = Math.max(1, ...rows.map(r => r[key]));
+  fill($('#controls'), SORTS.map(([k, t]) => h('button', { class: 'sort-btn', type: 'button', 'aria-pressed': String(k === key), onclick: () => { key = k; shown = 50; render(); } }, t))); $('#count').textContent = list.length === rows.length ? many(rows.length, 'company', 'companies') : `${nf(list.length)} of ${nf(rows.length)}`;
+  const cell = (label, v, text) => h('td', { class: 'num' + (v ? '' : ' none'), 'data-l': label }, v ? text : '—');
+  fill($('#board'), list.length ? h('table', {}, h('thead', {}, h('tr', {}, ['#', 'Company', SORTS.find(s => s[0] === key)[1], 'Bought', 'Sold', 'Congress', 'Holders', 'Last filing'].map((t, i) => h('th', { class: i > 2 ? 'num' : i ? '' : 'rank' }, t)))), h('tbody', {}, list.slice(0, shown).map(r => h('tr', { class: r.rank === 1 ? 'top1' : '' }, h('td', { class: 'rank' }, r.rank === 1 ? '★ 1' : r.rank), h('td', {}, h('a', { class: 'tk', href: link(r.t) }, r.t), h('div', { class: 'nm' }, r.c)), h('td', { class: 'bar-cell' }, h('div', { class: 'bar-track' }, h('div', { class: 'bar-fill', style: `width:${Math.max(3, 100 * r[key] / top)}%` })), h('span', { class: 'imp' }, /bought|sold/.test(key) ? usd(r[key]) : nf(r[key]))), cell('Bought', r.bought, usd(r.bought)), cell('Sold', r.sold, usd(r.sold)), cell('Congress', r.members, nf(r.members)), cell('Holders', r.holders, nf(r.holders)), cell('Last filing', r.last, r.last))))) : h('p', { class: 'sub' }, 'No company matches that.'), list.length > shown && h('button', { class: 'sort-btn more', type: 'button', onclick: () => { shown += 100; render(); } }, `Show more, ${nf(list.length - shown)} left`));
+  const s = SORTS.find(x => x[0] === key); fill($('#note'), h('b', {}, s[1]), `: ${s[2]}. The number on the left is the place in “Most reported”. Holders are matched to a ticker by company name, so some are missing. Not investment advice.`);
+}
+
+theme(); $('#q').addEventListener('input', () => { shown = 50; render(); });
+filings().then(f => {
+  rows = rankCompanies(f).map((r, i) => ({ ...r, rank: i + 1 })); const r = rows[0]; fill($('#sub'), `From the filings on this site: insider trades and large holders filed ${f.from} to ${f.to}, and House trade reports of the last 120 days. Sources: SEC EDGAR and the Clerk of the House.`);
+  if (r) { fill($('#hero'), h('div', { class: 'kicker' }, '★ number 1 right now'), h('a', { class: 'big', href: link(r.t) }, r.t), h('div', { class: 'nm' }, r.c), h('div', { class: 'edge' }, why(r)), h('div', { class: 'meta' }, [r.bought > 0 && `bought for ${usd(r.bought)}`, r.sold > 0 && `sold for ${usd(r.sold)}`, `last filing ${r.last}`].filter(Boolean).join(' · '))); $('#hero').hidden = false; } $('#filters').hidden = false; render();
+}, e => { console.error(e); fill($('#sub'), 'The filings did not load. Check your connection and reload the page.'); });

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Crawls the opening section of Wikipedia articles through its public API, following links from a list of seeds, then builds the tSearch index.
+// Reads the opening section of Wikipedia articles through its public API: first the seeds and everything the notes in tsearch/notes.json point to, then the links they share. Then it builds the tSearch index of notes and articles.
 // Uses the API that Wikipedia offers to programs instead of fetching its pages: one request at a time, compressed, with maxlag, and it backs off when asked to.
-// Usage: node scripts/tsearch.mjs [--size 2600] [--max-age 7] [--minutes 14]
+// Usage: node scripts/tsearch.mjs [--size 5200] [--max-age 7] [--minutes 28]
 import fs from 'node:fs'; import path from 'node:path'; import { parseArgs } from 'node:util';
-import { Net } from './lib/net.mjs'; import { build, wikiLinks, choose } from '../tsearch/build.js'; import { tidy } from '../tsearch/text.js'; import { SEEDS } from '../tsearch/seeds.js';
-const { values: a } = parseArgs({ options: { size: { type: 'string', default: '2600' }, 'max-age': { type: 'string', default: '0' }, minutes: { type: 'string', default: '14' }, out: { type: 'string', default: 'data/tsearch' } } }), OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, N = +a.size;
-const VERSION = 2; // Raise it when the crawl changes, so that the next run does not wait for the old index to age.
+import { Net } from './lib/net.mjs'; import { build, wikiLinks, choose, topics, withNotes } from '../tsearch/build.js'; import { tidy } from '../tsearch/text.js'; import { SEEDS } from '../tsearch/seeds.js';
+const { values: a } = parseArgs({ options: { size: { type: 'string', default: '5200' }, 'max-age': { type: 'string', default: '0' }, minutes: { type: 'string', default: '28' }, out: { type: 'string', default: 'data/tsearch' } } }), OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, N = +a.size;
+const VERSION = 3; // Raise it when the crawl changes, so that the next run does not wait for the old index to age.
 const age = () => { try { const d = JSON.parse(fs.readFileSync(path.join(OUT, 'docs.json'), 'utf8')); return d.version === VERSION ? (Date.now() - Date.parse(d.updated)) / 864e5 : Infinity; } catch { return Infinity; } }; if (age() < +a['max-age']) { console.log('index is recent, nothing to do'); process.exit(0); }
 const AGENT = 'tSearchCrawler', net = new Net({ ua: `${AGENT}/2.0`, perSec: { 'en.wikipedia.org': 6 }, retries: 4 }), API = 'https://en.wikipedia.org/w/api.php', say = m => { console.log(m); if (process.env.GITHUB_ACTIONS) console.log('::notice title=tsearch::' + m); };
 const trouble = {}, api = async p => {
@@ -26,7 +26,7 @@ async function pages(titles) {
   return out;
 }
 const cut = s => { if (s.length <= 720) return s; const x = s.slice(0, 720), i = Math.max(x.lastIndexOf('. '), x.lastIndexOf('; ')); return i > 300 ? x.slice(0, i + 1) : x.replace(/\s+\S*$/, '') + '…'; };
-const alias = new Map(), real = t => alias.get(t) || t, docs = new Map(), votes = new Map(), tried = new Set(), links = new Map(), from = new Map(SEEDS.map(t => [t, t])), size = new Map(); let queue = [...SEEDS];
+const NOTES = JSON.parse(fs.readFileSync(new URL('../tsearch/notes.json', import.meta.url), 'utf8')), alias = new Map(), real = t => { for (let i = 0; i < 4 && alias.has(t); i++) t = alias.get(t); return t; }, docs = new Map(), votes = new Map(), tried = new Set(), links = new Map(), from = new Map(SEEDS.map(t => [t, t])), size = new Map(); let queue = [...new Set([...SEEDS, ...topics(NOTES)])]; for (const t of queue) if (!from.has(t)) from.set(t, t);
 while (docs.size < N && queue.length && Date.now() < until) {
   const batch = queue.splice(0, 20), got = await pages(batch); for (const t of batch) { tried.add(t); votes.delete(t); if (!from.has(real(t))) from.set(real(t), from.get(t)); }
   for (const [t, { to, ...d }] of got) {
@@ -37,6 +37,7 @@ while (docs.size < N && queue.length && Date.now() < until) {
 }
 const list = [...docs.values()], at = new Map(list.map((d, i) => [d.t, i])); if (list.length < Math.min(300, N * 0.5)) { say(`only ${list.length} pages, index not replaced ${JSON.stringify(trouble)}`); console.log(JSON.stringify({ ...net.stats, trouble })); process.exit(1); }
 for (const d of list) { d.links = [...new Set((links.get(d.t) || []).map(t => at.get(real(t))).filter(i => i != null))]; d.b = cut(d.b); }
-const t0 = Date.now(), ix = build(list); fs.mkdirSync(OUT, { recursive: true }); const write = (f, v) => { fs.writeFileSync(path.join(OUT, f + '.tmp'), JSON.stringify(v) + '\n'); fs.renameSync(path.join(OUT, f + '.tmp'), path.join(OUT, f)); };
-write('docs.json', { version: VERSION, updated: new Date().toISOString().slice(0, 16) + 'Z', docs: list.map(d => [d.t, d.b, d.e || 0]) }); write('index.json', ix);
-say(`${list.length} pages, ${list.reduce((s, d) => s + d.links.length, 0)} links, ${new Set(ix.com).size} communities, modularity ${ix.modularity}, built in ${((Date.now() - t0) / 1000).toFixed(1)} s`); console.log(JSON.stringify({ ...net.stats, trouble }));
+const articles = list.length, all = withNotes(list, NOTES, t => at.get(real(t)));
+const t0 = Date.now(), ix = build(all); fs.mkdirSync(OUT, { recursive: true }); const write = (f, v) => { fs.writeFileSync(path.join(OUT, f + '.tmp'), JSON.stringify(v) + '\n'); fs.renameSync(path.join(OUT, f + '.tmp'), path.join(OUT, f)); };
+write('docs.json', { version: VERSION, updated: new Date().toISOString().slice(0, 16) + 'Z', docs: all.map(d => (d.n ? [d.t, d.b, d.e || 0, d.n, ...(d.src.length ? [d.src] : [])] : [d.t, d.b, d.e || 0])) }); write('index.json', ix);
+say(`${articles} articles and ${all.length - articles} notes, ${all.reduce((s, d) => s + d.links.length, 0)} links, ${new Set(ix.com).size} communities, modularity ${ix.modularity}, built in ${((Date.now() - t0) / 1000).toFixed(1)} s`); console.log(JSON.stringify({ ...net.stats, trouble }));

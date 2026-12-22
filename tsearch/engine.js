@@ -2,11 +2,11 @@
 import { tokens, words, fold, stem } from './text.js';
 const K1 = 1.3, B = 0.6;
 export class Engine {
-  /** docs: [[title, text, greekTitle | 0]], ix: output of build.js */
+  /** docs: [[title, text, greekTitle | 0, noteName?, sourceTitles?]], ix: output of build.js */
   constructor(docs, ix) {
-    this.docs = docs.map(([t, b, e], i) => ({ i, t, b, e: e || '', url: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.replace(/ /g, '_')) })); this.ix = ix; const raw = atob(ix.vec); this.vec = new Int8Array(raw.length); for (let i = 0; i < raw.length; i++) this.vec[i] = raw.charCodeAt(i);
+    this.docs = docs.map(([t, b, e, note, src], i) => ({ i, t, b, e: e || '', note: note || '', src: src || [], url: note ? '?note=' + encodeURIComponent(note) : 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.replace(/ /g, '_')) })); this.ix = ix; const raw = atob(ix.vec); this.vec = new Int8Array(raw.length); for (let i = 0; i < raw.length; i++) this.vec[i] = raw.charCodeAt(i);
     this.post = new Map(); this.dl = []; this.surface = new Map(); this.docs.forEach(d => this.index(d)); this.avg = this.dl.reduce((a, b) => a + b, 0) / (this.dl.length || 1); this.base = this.docs.length;
-    this.titles = new Map(); for (const d of this.docs) for (const t of [d.t, d.e]) if (t) this.titles.set(words(t).join(' '), d.i);
+    this.titles = new Map(); for (const d of this.docs) for (const t of [d.t, d.e]) if (t) { const k = words(t).join(' '); if (!d.note || !this.titles.has(k)) this.titles.set(k, d.i); }
     this.nb = Array.from({ length: this.base }, () => []); for (let i = 0; i < ix.edges.length; i += 2) { this.nb[ix.edges[i]].push(ix.edges[i + 1]); this.nb[ix.edges[i + 1]].push(ix.edges[i]); }
   }
   index(d) { const m = new Map(), put = (s, w) => { for (const x of tokens(s)) m.set(x, (m.get(x) || 0) + w); }; put(d.t, 3); put(d.e, 3); put(d.b, 1); for (const w of new Set([...words(d.t), ...words(d.e), ...words(d.b)])) { const s = stem(w); let o = this.surface.get(s); if (!o) this.surface.set(s, o = new Map()); o.set(w, (o.get(w) || 0) + 1); } let n = 0; for (const [w, f] of m) { n += f; let p = this.post.get(w); if (!p) this.post.set(w, p = []); p.push([d.i, f]); } this.dl[d.i] = n; }
@@ -32,13 +32,15 @@ export class Engine {
     const titled = this.titled ||= new Set(this.docs.flatMap(d => tokens(d.t)));
     let changed = false; const out = words(query).map(w => { const s = stem(w); if (w.length < 4 || !tokens(w).length || this.post.has(s)) return w; let best = null, bs = Infinity; const max = w.length > 7 ? 2 : 1; for (const [t, p] of this.post) { if (Math.abs(t.length - s.length) > max || (p.length < 2 && !titled.has(t))) continue; const e = dist(s, t, max); if (e > max) continue; const x = e * 10 + (t[0] === s[0] ? 0 : 4) - Math.log(p.length); if (x < bs) { bs = x; best = t; } } if (!best) return w; changed = true; return [...this.surface.get(best)].sort((x, y) => y[1] - x[1])[0][0]; }); return changed ? out.join(' ') : null;
   }
+  /** Place of a page when all are ordered by PageRank, 1 is the most linked. */
+  rank(i) { let r = 1; for (const p of this.ix.pr) if (p > this.ix.pr[i]) r++; return r; }
   complete(q, n = 7) { const f = words(q).join(' '); if (f.length < 2) return []; const r = []; for (const d of this.docs) { if (d.own) continue; for (const t of [d.t, d.e]) { if (!t) continue; const x = words(t).join(' '); if (x.startsWith(f) || (' ' + x).includes(' ' + f)) { r.push([t, (x.startsWith(f) ? 1 : 0) + this.ix.pr[d.i], d.i]); break; } } } return r.sort((a, b) => b[1] - a[1]).slice(0, n).map(x => x[0]); }
   related(i, n = 6) { if (i >= this.base) return []; const k = this.ix.k, v = Float64Array.from({ length: k }, (_, c) => this.vec[i * k + c] / 127); return this.docs.slice(0, this.base).filter(d => d.i !== i).map(d => [d, this.cosTo(v, d.i) + (this.nb[i].includes(d.i) ? 0.1 : 0)]).sort((a, b) => b[1] - a[1]).slice(0, n).map(x => x[0]); }
   /** An answer made only of sentences that are in the pages, each with its source. Nothing is generated. */
-  overview(res) {
+  overview(res, max = 3) {
     const q = res.q, W = new Map(q.map(w => [w, this.idf(w)])), sum = [...W.values()].reduce((a, b) => a + b, 0); if (!sum || !res.hits.length) return null; const cand = [];
     res.hits.slice(0, 8).forEach((h, r) => sentences(h.d.b).slice(0, 14).forEach((s, n) => { const t = new Set(tokens(s)), title = new Set(tokens(h.d.t + ' ' + h.d.e)); let c = 0; for (const w of q) if (t.has(w) || (n === 0 && title.has(w))) c += W.get(w); if (c / sum < 0.5 || s.length < 40) return; cand.push({ s, d: h.d, n, x: c / sum + 0.5 * h.score / res.hits[0].score - 0.07 * r - 0.05 * n - (s.length > 320 ? 0.2 : 0), t }); }));
-    cand.sort((a, b) => b.x - a.x); const pick = []; for (const c of cand) { if (pick.length === 3) break; if (pick.filter(p => p.d === c.d).length > 1 || pick.some(p => overlap(p.t, c.t) > 0.6)) continue; pick.push(c); } return pick.length ? pick.sort((a, b) => res.hits.findIndex(h => h.d === a.d) - res.hits.findIndex(h => h.d === b.d) || a.n - b.n) : null;
+    cand.sort((a, b) => b.x - a.x); const pick = []; for (const c of cand) { if (pick.length === max) break; if (pick.filter(p => p.d === c.d).length > 1 || pick.some(p => overlap(p.t, c.t) > 0.6)) continue; pick.push(c); } return pick.length ? pick.sort((a, b) => res.hits.findIndex(h => h.d === a.d) - res.hits.findIndex(h => h.d === b.d) || a.n - b.n) : null;
   }
   snippet(d, q, max = 230) { const S = sentences(d.b); let best = 0, bs = -1; S.forEach((s, n) => { const t = new Set(tokens(s)); let c = 0; for (const w of q) if (t.has(w)) c += this.idf(w) + 0.5; c -= n * 0.02; if (c > bs) { bs = c; best = n; } }); let s = S[best] || d.b; if (s.length < 110 && S[best + 1]) s += ' ' + S[best + 1]; if (s.length <= max) return s; const at = words(s).length ? firstHit(s, q) : 0, from = Math.max(0, Math.min(at - 70, s.length - max)); return (from ? '…' + s.slice(from).replace(/^\S*\s/, '') : s).slice(0, max).replace(/\s+\S*$/, '') + '…'; }
 }

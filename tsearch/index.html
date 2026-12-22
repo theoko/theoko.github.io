@@ -3,33 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>tSearch — a search engine in the browser</title>
-<meta name="description" content="Hybrid word and meaning search with PageRank, answers quoted from the pages, and a knowledge graph you can explore. Everything runs in your browser.">
-<meta name="theme-color" content="#0a0b0d">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/app.css">
-<style>
-.box{position:relative;max-width:760px}.box input{min-height:56px;font-size:18px;border-radius:28px;padding:0 112px 0 24px}.box .btn{position:absolute;right:6px;top:6px}
-#sug{position:absolute;left:0;right:0;top:62px;z-index:5;background:var(--raise);border:1px solid var(--line2);border-radius:16px;overflow:hidden}#sug button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--fg);font:400 16px/1.3 var(--sans);padding:12px 24px;min-height:44px;cursor:pointer}#sug button:hover,#sug button[aria-selected=true]{background:rgba(236,235,230,.08)}
-.res{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) 300px;align-items:start;margin-top:24px}@media(max-width:940px){.res{grid-template-columns:minmax(0,1fr)}}
-.r{display:grid;gap:5px;padding:18px 0;border-top:1px solid var(--line)}.r:first-child{border-top:0;padding-top:0}.r h3 a{text-decoration:none}.r h3 a:hover{text-decoration:underline}mark{background:rgba(156,201,168,.22);color:inherit;border-radius:3px;padding:0 2px}
-.ans p{font-size:17px;line-height:1.6}.ans sup a{text-decoration:none;color:var(--accent);padding:0 3px;font:500 12px var(--mono)}.parts{display:flex;gap:12px;flex-wrap:wrap}
-#g{position:relative;height:min(74vh,720px);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#08090b}#g canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#g .tools{position:absolute;right:12px;top:12px;display:flex;gap:6px}#gcard{position:absolute;left:12px;bottom:12px;max-width:min(360px,calc(100% - 24px))}#gcard .panel{padding:16px;background:rgba(17,18,21,.95)}
-</style>
+<title>teddy</title>
+<meta name="description" content="teddy, the tSearch engine: a crawler, tf-idf and LSA ranking, overviews that cite their sources and a knowledge graph. It all runs in your browser.">
+<meta property="og:title" content="teddy, a search engine">
+<meta property="og:description" content="crawl → index → rank → cite. Overviews with citations and a knowledge graph, all in your browser.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10151a" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="search" type="application/opensearchdescription+xml" title="teddy" href="opensearch.xml">
+<script>try{var t=localStorage.getItem("teddy-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(location.hash==="#graph")location.replace("graph.html")</script>
+<link rel="stylesheet" href="teddy.css">
 </head>
 <body>
-<header class="top"><a class="home" href="../">Theodore <i>Konstantopoulos</i></a><nav aria-label="Site"><a href="../#tsearch">About this project</a></nav></header>
-<main class="wrap">
-  <div class="intro"><h1>tSearch</h1><p id="sub">Loading the index</p></div>
-  <div class="tabs" aria-label="Sections"><button data-tab="search">Search</button><button data-tab="graph">Knowledge graph</button><button data-tab="files">Your files</button><button data-tab="how">How it ranks</button></div>
-  <section data-panel="search"><form class="box" id="form" role="search"><input id="q" type="search" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="sug" placeholder="Try “how does gravity bend light”"><button class="btn primary">Search</button><div id="sug" role="listbox" hidden></div></form><div id="out"></div></section>
-  <section data-panel="graph" class="stack" hidden><form class="row" id="gform"><input id="gq" type="search" list="glist" autocomplete="off" aria-label="Fly to a page" placeholder="Fly to a page" style="max-width:320px"><datalist id="glist"></datalist><button class="btn">Go</button><span class="small muted">Drag to move, scroll or pinch to zoom, select a point to open it.</span></form><div id="g"><canvas></canvas><div class="tools"><button class="btn sm" id="zin" aria-label="Zoom in">+</button><button class="btn sm" id="zout" aria-label="Zoom out">−</button><button class="btn sm" id="zfit">Show all</button></div><div id="gcard"></div></div><div id="legend" class="row"></div></section>
-  <section data-panel="files" class="stack" hidden><div class="panel stack"><h2>Search your own files too</h2><p class="muted">Add text, Markdown, HTML, CSV or JSON files. They are read in this page, join the results until you close it, and are not uploaded.</p><input type="file" id="own" multiple accept=".txt,.md,.markdown,.html,.htm,.csv,.json,.log,.tex,.srt,text/*" aria-label="Choose files"><div id="ownOut"></div></div></section>
-  <section data-panel="how" class="stack" hidden><div class="panel stack"><h2>Three signals, one score</h2><p><strong>Words.</strong> BM25 rewards pages that use your words often, more so when the words are rare. Titles count three times.</p><p><strong>Meaning.</strong> Latent semantic analysis places every page in a space of 64 dimensions, learned from which words appear together. Your query gets a place in that space too, so a page can match without sharing a word with it.</p><p><strong>Standing.</strong> PageRank over the links between the pages breaks ties in favor of the ones others point to.</p></div><div class="panel stack"><h2>Where answers come from</h2><p>The answer above the results is made of whole sentences from the pages, each with its source. Nothing is written by a model, so it cannot make something up. It can still pick a sentence that misses your point.</p></div><div class="panel stack"><h2>Where the pages come from</h2><p id="corpus"></p><p>The 2018 original was a Java crawler with Elasticsearch behind it. <a href="https://gitlab.com/theoko/tsearch_jcrawler_public" rel="noopener">Its crawler is still public</a>.</p></div></section>
-</main>
-<footer class="foot"><div><span>Text from Wikipedia, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener">CC BY-SA 4.0</a>.</span><span>Your searches stay in this browser.</span></div></footer>
+<div id="home">
+  <h1 id="logo"><span class="t">t</span><span class="rest">eddy</span></h1>
+  <p id="stats">loading index…</p>
+  <form id="home-form" autocomplete="off" role="search">
+    <div id="searchbar"><div class="ac-wrap">
+      <input id="q-home" type="text" aria-label="Search" placeholder="Ask anything: a topic, a question, a name" autofocus>
+      <span id="slash-hint" aria-hidden="true">/</span>
+      <button class="go" type="submit" aria-label="Search"><svg class="ic" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></svg></button>
+      <div id="ac-home" class="ac-list"></div>
+    </div></div>
+  </form>
+  <div class="cats" id="cats"></div>
+  <div class="suggest"><span class="lead-in">TRY</span><div class="row" id="try"></div></div>
+  <a class="mapcard" href="graph.html" aria-label="Open the map">
+    <canvas id="mini" aria-hidden="true"></canvas>
+    <span class="cap"><span class="th">✦ the map</span><span class="td" id="mapline">see how every page and idea in here connects to the others</span></span>
+  </a>
+  <div class="tiles">
+    <a class="tile" href="rankings.html"><span class="th">✦ company rankings</span><span class="td">which companies come up most in this week’s public filings</span></a>
+    <button class="tile" id="files-tile" type="button"><span class="th">✦ your files</span><span class="td" id="files-line">drop your own documents in and search them too. They never leave this page</span></button>
+    <a class="tile" id="lucky" href="?q=" ><span class="th">✦ a page from the library</span><span class="td" id="lucky-line">one of the notes teddy has read, picked for you</span></a>
+  </div>
+  <input type="file" id="own" multiple hidden accept=".txt,.md,.csv,.json,.html,.htm,.log,.tex,.py,.js,.ts,.java,.php,.css,.xml,.yml,.yaml,.toml">
+  <div id="home-foot">
+    <span class="pipeline">crawl → index → rank → cite · it all runs in your browser</span>
+    <span class="foot-right"><a href="../">all projects</a><a href="https://gitlab.com/theoko/tsearch_public" rel="noopener">2018 source</a><button class="theme-toggle" type="button"></button></span>
+  </div>
+</div>
+
+<div id="results-view" hidden>
+  <div id="topbar">
+    <a class="mini-logo" href="./" aria-label="teddy, home"><span class="t">t</span><span class="rest">eddy</span></a>
+    <form id="res-form" autocomplete="off" role="search"><div class="ac-wrap"><input id="q-res" type="text" aria-label="Search"><div id="ac-res" class="ac-list"></div></div></form>
+    <button class="theme-toggle" type="button"></button>
+  </div>
+  <div id="res-tabs" role="tablist"></div>
+  <div id="results" aria-live="polite"></div>
+  <footer>
+    <p>teddy is the revival of tSearch, which began in 2018 as a Laravel and Elasticsearch app with a Java crawler. This one keeps the idea and drops the server: a crawler reads its pages once a week, and your browser does the searching.</p>
+    <p id="corpus"></p>
+  </footer>
+</div>
+<noscript><p style="text-align:center">teddy searches inside your browser, so it needs JavaScript.</p></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

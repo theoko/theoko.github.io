@@ -29,3 +29,29 @@ test('holes left by pronunciations are closed, real parentheses stay', () => {
   for (const [a, b] of [['Crete ( KREET) is an island.', 'Crete is an island.'], ['Plato ( PLAY-toh; Ancient Greek: Πλάτων) was', 'Plato (Ancient Greek: Πλάτων) was'], ['Unix ( , YOO-niks; trademarked as UNIX) is', 'Unix (trademarked as UNIX) is'], ['It ( ) is', 'It is'], ['The Odyssey (, ODD-iss-ee; Ancient Greek: Ὀδύσσεια, romanized: Odýsseia [odyˈsːeːˌja]) is', 'The Odyssey (Ancient Greek: Ὀδύσσεια, romanized: Odýsseia) is'], ['An array [1, 2] stays', 'An array [1, 2] stays'], ['A set (of ABC things) has ( many small) parts', 'A set (of ABC things) has (many small) parts']]) assert.equal(tidy(a), b);
   assert.deepEqual(sentences('Aristotle (Ancient Greek: Ἀριστοτέλης; 384–322 BC) was an ancient Greek philosopher. He wrote a great deal about nature.'), ['Aristotle (Ancient Greek: Ἀριστοτέλης; 384–322 BC) was an ancient Greek philosopher.', 'He wrote a great deal about nature.']);
 });
+
+import { topics, withNotes } from '../tsearch/build.js'; import { chain, relation, findProjects, followUp, rankCompanies, named } from '../tsearch/answers.js'; import fs from 'node:fs';
+test('notes: what they point to is read first, and their links find articles and other notes', () => {
+  const notes = [['Tea', 'About tea.', 'tea', ['green leaf', 'Cup']], ['Cups — a guide', 'About cups.', 'cups', ['cup', 'tea', 'Nowhere']]];
+  assert.deepEqual(topics(notes), ['Cup', 'Green leaf', 'Tea', 'Nowhere']); const at = new Map([['Green leaf', 0], ['Cup', 1]]), all = withNotes([{ t: 'Green leaf', links: [] }, { t: 'Cup', links: [] }], notes, t => at.get(t));
+  assert.deepEqual(all.slice(2).map(d => [d.n, d.links]), [['tea', [0, 1]], ['cups', [1, 2]]]);
+});
+test('notes: every one has a title, a text and its own address, and none carries contact details', () => {
+  const N = JSON.parse(fs.readFileSync(new URL('../tsearch/notes.json', import.meta.url), 'utf8')); assert.ok(N.length > 1000); assert.equal(new Set(N.map(n => n[2])).size, N.length);
+  for (const [t, b, slug, links] of N) { assert.ok(t && b.length > 80 && /^[\w.-]+$/.test(slug) && Array.isArray(links), t); assert.doesNotMatch(b, /[\w.+-]+@[\w-]+\.\w{2,}|\b\d{3}-\d{3}-\d{4}\b/, t); }
+});
+test('links: a note opens in teddy, an article on Wikipedia, and an article keeps its name when a note shares it', () => {
+  const e = new Engine([...docs.map(d => [d.t, d.b, d.e]).slice(0, 23), ['Cooking basics', 'A note about cooking basics.', 0, 'cook']], ix); assert.equal(e.docs[23].url, '?note=cook'); assert.match(e.docs[0].url, /^https:\/\/en\.wikipedia\.org\//); assert.equal(e.docs[e.titles.get('cooking basics')].note, '');
+});
+test('connections: the shortest chain is found, it avoids the page everyone links to, and an unlinked page has none', () => {
+  const nb = [[1, 2], [0, 3], [0, 3], [1, 2, 4], [3], []]; assert.deepEqual(chain(nb, [0, 1, 0.1, 0, 0, 0], 0, 4), [0, 2, 3, 4]); assert.equal(chain(nb, [0, 0, 0, 0, 0, 0], 0, 5), null); assert.deepEqual(chain(nb, [], 2, 2), [2]);
+  const e = E(); assert.deepEqual(named(e, 'how are cooking basics and astronomy history connected').map(i => e.docs[i].t), ['Cooking basics', 'Astronomy history']); assert.equal(relation(e, 'cooking basics', sentences), null); assert.ok(relation(e, 'cooking basics vs astronomy history', sentences));
+});
+test('answers: projects by name only, follow-ups keep their subject', () => {
+  assert.deepEqual(findProjects('Stock Trends').map(p => p.id), ['stock-trends']); assert.deepEqual(findProjects('get my coat').map(p => p.id), ['getmycoat']); assert.deepEqual(findProjects('stock'), []); assert.equal(findProjects('coat check', true)[0].id, 'getmycoat');
+  assert.equal(followUp('and when was it built?', 'Parthenon'), 'Parthenon and when was it built?'); assert.equal(followUp('history of Rome', 'Parthenon'), 'history of Rome'); assert.equal(followUp('where is it', undefined), 'where is it');
+});
+test('rankings: people count once, buying weighs more than selling, holders match by company name', () => {
+  const r = rankCompanies({ insiders: [{ t: 'AA', c: 'Alpha Inc', o: 'P', b: 1, v: 5, f: '2026-01-02' }, { t: 'AA', c: 'Alpha Inc', o: 'P', b: 1, v: 5, f: '2026-01-03' }, { t: 'BB', c: 'Beta Corp', o: 'Q', b: 0, v: 9, f: '2026-01-02' }], congress: [{ ticker: 'BB', asset: 'Beta', name: 'R', filed: '2026-01-04' }], holders: [{ company: 'ALPHA, INC.', holder: 'H', f: '2026-01-05' }] });
+  assert.deepEqual(r.map(x => [x.t, x.score, x.last]), [['AA', 5, '2026-01-05'], ['BB', 3, '2026-01-04']]); assert.equal(r[0].bought, 10); assert.equal(r[0].share, 1);
+});
