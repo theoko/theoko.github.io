@@ -19,4 +19,6 @@ Home page and seven browser apps, served by GitHub Pages from `master`. Merging 
 - `scripts/`: the collectors GitHub Actions runs
 - `tests/`: `node --test tests/*.test.mjs`
 
+After a change to a script or a stylesheet run `node scripts/heads.mjs`. It writes a new address for it into the pages, so that no browser mixes old files with new ones.
+
 When an app's rules change, change its test in the same commit and add a line to `CHANGELOG.md`.

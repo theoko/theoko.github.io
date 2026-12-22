@@ -21,5 +21,5 @@ test('every line says what it is about and when, and a passed event makes room f
 test('each line belongs to a project of the home page and opens a page that exists', () => {
   const root = new URL('../', import.meta.url), home = fs.readFileSync(new URL('index.html', root), 'utf8'), l = lines(gist(f => DATA[f] || null, CITIES, NOW), NOW);
   for (const [id, , href] of l) { assert.ok(home.includes(`id="${id}"`), id); const [p, hash] = href.split(/[?#]/); assert.ok(fs.existsSync(new URL(p.endsWith('/') ? p + 'index.html' : p, root)), href); if (href.includes('0dte/#')) assert.ok(fs.readFileSync(new URL('0dte/index.html', root), 'utf8').includes(`data-tab="${hash}"`)); }
-  assert.ok(home.includes('<script type="module" src="assets/now.js">'));
+  assert.match(home, /<script type="module" src="assets\/now\.js\?v=[0-9a-f]{8}">/);
 });

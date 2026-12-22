@@ -4,9 +4,11 @@ import { checkUrl } from './guard.js'; import { merge, notesOf, taken } from './
 export const ERRORS = Object.freeze({ bad_url: 'The address is not valid', bad_scheme: 'Only http and https are allowed', blocked_host: 'The address is not on the public web', timeout: 'No answer in time', rate_limited: 'Too many requests, try later', not_found: 'Nothing at that address', refused: 'The source refused the request', server_error: 'The source had a problem', unreachable: 'The browser could not read it', bad_response: 'The answer could not be read' });
 const CODE = s => (s === 404 || s === 410 ? 'not_found' : s === 429 ? 'rate_limited' : s >= 500 ? 'server_error' : 'refused');
 
+/** When each host was asked lately, for the sources that allow only so many requests a minute. */
+export const calls = new Map();
 export async function get(url, { timeout = 15000, as = 'json', fetcher = fetch } = {}) {
   const c = checkUrl(url); if (!c.ok) return { ok: false, error: c.error };
-  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), timeout);
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), timeout), host = new URL(c.url).hostname; calls.set(host, [...(calls.get(host) || []).slice(-30), Date.now()]);
   try {
     // no-referrer and no credentials: sources learn the search and nothing about where it came from. Browsers follow redirects themselves, so the final address is checked again.
     const r = await fetcher(c.url, { signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
@@ -18,6 +20,13 @@ export async function get(url, { timeout = 15000, as = 'json', fetcher = fetch }
 const NAMED = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ' }, sign = n => (n > 31 && n < 0x110000 && (n < 0xd800 || n > 0xdfff) ? String.fromCodePoint(n) : ' ');
 /** Plain words from a snippet of HTML. */
 const text = s => String(s ?? '').replace(/<[^>]*>/g, ' ').replace(/&(?:#x([\da-f]{1,6})|#(\d{1,7})|(amp|quot|apos|lt|gt|nbsp));/gi, (_, x, d, n) => (n ? NAMED[n.toLowerCase()] : sign(x ? parseInt(x, 16) : +d))).replace(/\s+/g, ' ').trim();
+/** Plain words from a snippet of Wikipedia's source text: "[[Dough|doughs]]" is "doughs". Of a template only the words that were asked for stay, and titles and captions. */
+export function fromWiki(s) {
+  const t = text(String(s ?? '').replace(/<span[^>]*searchmatch[^>]*>/g, '\u0001').replace(/<\/?span[^>]*>/g, '')).replace(/<!--.*?(?:-->|$)|^[^<]*?-->/g, ' ').replace(/<\/?[a-z][^<>]*(?:>|$)/gi, ' ').replace(/\[?https?:\/\/[^\s|\]}]*/g, ' ')
+    .replace(/\[\[(?:(?!\]\]|\[\[|\|)[^\n])*\.(?:jpe?g|png|svg|gif|webp|tiff?|webm|ogv)\s*\|/gi, '|').replace(/\|\s*(?:thumb|right|left|center|frameless|upright(?:=[\d.]+)?|\d+px)\s*(?=\|)/gi, '').replace(/\[\[(?:[^\][|]*\|)?([^\][|]*)\]\]/g, '$1').replace(/\{\{\s*short description\s*\|[^{}]*\}\}/gi, ' ').replace(/\{\{[^|{}]*/g, ' ');
+  return t.split('|').map((p, i, l) => { const k = l.length > 1 && /^\s*[\p{L}\d_ -]{1,30}=(?!=)/u.exec(p); if (!k) return p; const [v, ...rest] = p.slice(k[0].length).split('}}'); return `${/title|quote|caption|chapter/i.test(k[0]) || v.includes('\u0001') ? v : ''} ${rest.join(' ')}`; }).join(' ')
+    .replace(/\u0001/g, '').replace(/'{2,}|={2,}|[{}\][]+/g, ' ').replace(/\s+([,.;:)])/g, '$1').replace(/\s+/g, ' ').trim();
+}
 const day = v => { const d = typeof v === 'number' ? new Date(v * 1000) : new Date(v); return v && !Number.isNaN(+d) ? d.toISOString().slice(0, 10) : null; };
 const E = encodeURIComponent, since = d => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
 const abstract = inv => { if (!inv) return ''; const w = []; for (const [k, ps] of Object.entries(inv)) for (const p of ps) w[p] = k; return w.join(' '); };
@@ -30,7 +39,9 @@ export const SOURCES = {
   crossref: { name: 'Crossref', url: (q, n, d) => `https://api.crossref.org/works?query.bibliographic=${E(q)}&filter=from-pub-date:${since(d)}&rows=${n}&select=title,URL,abstract,issued,is-referenced-by-count,type,container-title`, read: j => j.message.items.map(w => ({ raw: w, title: w.title?.[0], url: w.URL, about: w.abstract, date: (w.issued?.['date-parts']?.[0] || []).map((x, i) => String(x).padStart(i ? 2 : 4, '0')).concat(['01', '01']).slice(0, 3).join('-'), weight: w['is-referenced-by-count'] })) },
   stackoverflow: { name: 'Stack Overflow', url: (q, n, d) => `https://api.stackexchange.com/2.3/search/advanced?site=stackoverflow&q=${E('"' + q + '"')}&sort=votes&order=desc&pagesize=${n}&fromdate=${Math.floor(Date.now() / 1000 - d * 86400)}`, read: j => j.items.map(x => ({ raw: x, title: x.title, url: x.link, about: `${x.score} votes, ${x.answer_count} answers. ${(x.tags || []).join(', ')}`, date: x.creation_date, weight: x.score })) },
   bluesky: { name: 'Bluesky', url: (q, n) => `https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=${E('"' + q + '"')}&limit=${n}&sort=top`, read: j => j.posts.map(p => ({ title: shorten(p.record?.text || '', 160), url: `https://bsky.app/profile/${p.author.handle}/post/${p.uri.split('/').pop()}`, about: `@${p.author.handle}`, date: p.record?.createdAt, weight: (p.likeCount || 0) + (p.repostCount || 0) })) },
-  wikipedia: { name: 'Wikipedia', url: (q, n, d, lang) => `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${E('"' + q + '"')}&srlimit=${n}&format=json&origin=*`, read: (j, lang) => j.query.search.map(r => ({ title: r.title, url: `https://${lang}.wikipedia.org/wiki/${E(r.title.replace(/ /g, '_'))}`, about: r.snippet, date: null, weight: r.wordcount / 100 })) },
+  // The words must be in the page's own text ("insource"). Without that Wikipedia also finds every page that has them only in a navigation box: 628 for "federated learning", of which 69 have it in their text.
+  // The page's own text is searched accent by accent, except in Greek: "computacion cuantica" would find 10 pages of 274. So a phrase without any accent is asked the plain way in the languages that have them.
+  wikipedia: { name: 'Wikipedia', url: (q, n, d, lang) => { const own = /^(?:en|el)$/.test(lang) || /[^\x00-\x7f]/.test(q), s = E(`"${q}" ${((own && q.match(/[\p{L}\p{N}]+/gu)) || []).slice(0, 6).map(w => 'insource:' + w).join(' ')}`.trim()); return `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${s}&srlimit=${n}&generator=search&gsrsearch=${s}&gsrlimit=${n}&prop=description&format=json&formatversion=2&origin=*`; }, read: (j, lang) => { const said = new Map((j.query.pages || []).map(p => [p.title, p.description])); return j.query.search.map(r => ({ title: r.title, url: `https://${lang}.wikipedia.org/wiki/${E(r.title.replace(/ /g, '_'))}`, about: [said.get(r.title), fromWiki(r.snippet)].filter(Boolean).join('. '), date: null, weight: r.wordcount / 100 })); } },
   archive: { name: 'Internet Archive', url: (q, n, d) => `https://archive.org/advancedsearch.php?q=${E(`(title:"${q}" OR description:"${q}") AND publicdate:[${since(d)} TO null]`)}&fl[]=identifier&fl[]=title&fl[]=description&fl[]=publicdate&fl[]=downloads&rows=${n}&output=json`, read: j => j.response.docs.map(r => ({ title: [r.title].flat()[0], url: 'https://archive.org/details/' + E(r.identifier), about: [r.description].flat()[0], date: r.publicdate, weight: r.downloads })) },
 };
 
@@ -51,7 +62,7 @@ const count = (hay, term) => { const t = fold(term); if (!rx.has(t)) rx.set(t, n
 /** Title matches count most, then text; a post has no title, so its words count as text; preferred words add, age takes away. An excluded word, or a missing required one, scores zero. A retracted paper keeps two fifths. */
 export function score(item, m, now = Date.now()) {
   const post = item.source === 'bluesky', T = post ? '' : fold(item.title), B = fold(post ? `${item.title} ${item.about}` : item.about), why = []; if (m.exclude.some(x => count(T + ' ' + B, x))) return { score: 0, why: ['excluded'] }; if (m.require.length && !m.require.every(x => count(T + ' ' + B, x))) return { score: 0, why: ['required word missing'] };
-  let s = 0; for (const p of m.phrases) { const a = count(T, p), b = count(B, p); if (a) { s += 30; why.push(`“${p}” in the title`); } if (b) { s += 10 + Math.min(10, 3 * (b - 1)); why.push(`“${p}” in the text`); } if (!a && !b) { const w = fold(p).split(/\s+/); if (w.length > 1 && w.every(x => count(T + ' ' + B, x))) { s += 8; why.push(`all words of “${p}”`); } } }
+  let s = 0; for (const p of [...m.phrases, ...(m.also || [])]) { const a = count(T, p), b = count(B, p); if (a) { s += 30; why.push(`“${p}” in the title`); } if (b) { s += 10 + Math.min(10, 3 * (b - 1)); why.push(`“${p}” in the text`); } if (!a && !b) { const w = fold(p).split(/\s+/); if (w.length > 1 && w.every(x => count(T + ' ' + B, x))) { s += 8; why.push(`all words of “${p}”`); } } }
   if (!s) return { score: 0, why: [] }; for (const p of m.prefer) if (count(T + ' ' + B, p)) { s += 8; why.push(`“${p}”`); }
   s += Math.min(15, 3 * Math.log10(1 + Math.max(0, item.weight || 0))); if (item.date) { const age = (now - Date.parse(item.date)) / 864e5; if (age >= 0) s += 15 * Math.exp(-age / Math.max(30, m.days / 3)); }
   if (taken(item)) { s *= 0.4; why.push('retracted, so it counts less'); }
@@ -61,13 +72,19 @@ export function score(item, m, now = Date.now()) {
 export function keyOf(url) { try { const u = new URL(url); u.hash = ''; for (const k of [...u.searchParams.keys()]) if (/^(utm_|fbclid|gclid|mc_|ref$|ref_src|igshid)/i.test(k)) u.searchParams.delete(k); u.searchParams.sort(); return u.hostname.replace(/^www\./, '') + u.pathname.replace(/\/+$/, '') + (u.search || ''); } catch { return String(url); } }
 
 function readPage(html, url) { const T = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1], D = (html.match(/<meta[^>]+(?:name|property)=["'](?:og:)?description["'][^>]*content=["']([^"']*)/i) || [])[1]; return [{ title: text(T) || url, url, about: text(D) + ' ' + text(html.replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, ' ')).slice(0, 4000), date: null, weight: 0 }]; }
+/** One item from the answer of a source, or null when it cannot be shown. */
+export const itemOf = (x, id) => (x?.title && x.url && checkUrl(x.url).ok ? { title: text(x.title), url: x.url, about: text(x.about).slice(0, 400), date: day(x.date), weight: +x.weight || 0, source: id, notes: notesOf(id, x.raw) } : null);
+/** Items scored and put together, one result for each page. `into` holds results that are there already. */
+export function merged(items, m, into = []) {
+  const best = new Map(into.map(r => [r.key, { ...r, sources: [...r.sources] }])); for (const it of items) { const { score: s, why } = score(it, m); if (s < Math.max(1, m.minScore)) continue; const k = keyOf(it.url), o = best.get(k); if (!o) best.set(k, { ...it, key: k, score: s, why, sources: [it.source] }); else { o.notes = merge(o.notes, it.notes); if (!o.sources.includes(it.source)) { o.sources.push(it.source); o.score = Math.min(100, Math.max(o.score, s) + 5); } else if (s > o.score) Object.assign(o, { score: s, why, title: it.title, about: it.about }); } }
+  return [...best.values()].sort((a, b) => b.score - a.score || (b.date || '').localeCompare(a.date || ''));
+}
 /** Runs every source at once, never rejects. onLane reports each lane as it finishes. */
 export async function run(m, { onLane = () => {}, fetcher, known = new Set() } = {}) {
   const lanes = [...m.sources.map(id => ({ id, name: SOURCES[id].name, jobs: m.phrases.map(p => ({ url: SOURCES[id].url(p, m.perSource, m.days, m.language), read: j => SOURCES[id].read(j, m.language) })) })), ...(m.pages.length ? [{ id: 'web', name: 'Web pages', as: 'text', jobs: m.pages.map(p => ({ url: p.url, read: t => readPage(t, p.url) })) }] : [])], all = [];
   const status = await Promise.all(lanes.map(async l => {
-    const t0 = Date.now(), errors = [], items = []; for (const j of l.jobs) { const r = await get(j.url, { as: l.as || 'json', ...(fetcher && { fetcher }) }); if (!r.ok) { errors.push(r.error); continue; } try { for (const x of j.read(r.data)) if (x?.title && x.url && checkUrl(x.url).ok) items.push({ title: text(x.title), url: x.url, about: text(x.about).slice(0, 400), date: day(x.date), weight: +x.weight || 0, source: l.id, notes: notesOf(l.id, x.raw) }); } catch { errors.push('bad_response'); } }
+    const t0 = Date.now(), errors = [], items = []; for (const j of l.jobs) { const r = await get(j.url, { as: l.as || 'json', ...(fetcher && { fetcher }) }); if (!r.ok) { errors.push(r.error); continue; } try { for (const x of j.read(r.data)) { const it = itemOf(x, l.id); if (it) items.push(it); } } catch { errors.push('bad_response'); } }
     all.push(...items); const out = { id: l.id, name: l.name, found: items.length, errors: [...new Set(errors)], ms: Date.now() - t0 }; onLane(out); return out;
   }));
-  const best = new Map(); for (const it of all) { const { score: s, why } = score(it, m); if (s < Math.max(1, m.minScore)) continue; const k = keyOf(it.url), o = best.get(k); if (!o) best.set(k, { ...it, key: k, score: s, why, sources: [it.source] }); else { o.notes = merge(o.notes, it.notes); if (!o.sources.includes(it.source)) { o.sources.push(it.source); o.score = Math.min(100, Math.max(o.score, s) + 5); } else if (s > o.score) Object.assign(o, { score: s, why, title: it.title, about: it.about }); } }
-  const results = [...best.values()].map(r => ({ ...r, fresh: known.size > 0 && !known.has(r.key) })).sort((a, b) => b.score - a.score || (b.date || '').localeCompare(a.date || '')); return { name: m.name, at: new Date().toISOString(), lanes: status, results, seen: all.length };
+  const results = merged(all, m).map(r => ({ ...r, fresh: known.size > 0 && !known.has(r.key) })); return { name: m.name, at: new Date().toISOString(), lanes: status, results, seen: all.length };
 }

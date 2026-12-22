@@ -26,8 +26,13 @@ function same(a, b, seen, names) {
  * Every result is compared with the best one of a group only, so that A and C do not meet just because both resemble B.
  */
 export function groups(results, m) {
-  const asked = new Set([...m.phrases, ...m.prefer, ...m.require].flatMap(p => fold(p).match(/[\p{L}\p{N}]+/gu) || []).flatMap(w => [w, w.replace(/s$/, '')])), l = results.map(r => read(r, asked)), seen = new Map(), names = new Map(), out = [];
+  const asked = new Set([...m.phrases, ...(m.also || []), ...m.prefer, ...m.require].flatMap(p => fold(p).match(/[\p{L}\p{N}]+/gu) || []).flatMap(w => [w, w.replace(/s$/, '')])), l = results.map(r => read(r, asked)), seen = new Map(), names = new Map(), out = [];
   for (const x of l) { for (const w of x.words) seen.set(w, (seen.get(w) || 0) + 1); if (x.name) names.set(x.name, (names.get(x.name) || 0) + 1); }
-  for (const x of l) { let why = null; const g = out.find(o => (why = same(o.x, x, seen, names))); if (g) g.more.push({ r: x.r, why }); else out.push({ x, head: x.r, more: [] }); }
+  // With thousands of results only those are compared that have something in common: three words, the title, the number of a hole, or a name.
+  const at = new Map(), put = (k, i) => { const v = at.get(k); if (v) v.push(i); else at.set(k, [i]); }, near = x => { const n = new Map(), hit = new Set([`t ${x.plain}`, x.id && `i ${x.id}`, x.name && `f ${x.name}`, ...x.first.map(w => `n ${w}`)].flatMap(k => at.get(k) || [])); for (const w of x.words) for (const i of at.get(`w ${w}`) || []) n.set(i, (n.get(i) || 0) + 1); for (const [i, c] of n) if (c >= SHARED) hit.add(i); return [...hit].sort((a, b) => a - b); };
+  for (const x of l) {
+    let why = null; const i = near(x).find(i => (why = same(out[i].x, x, seen, names))); if (i !== undefined) { out[i].more.push({ r: x.r, why }); continue; }
+    const k = out.push({ x, head: x.r, more: [] }) - 1; put(`t ${x.plain}`, k); if (x.id) put(`i ${x.id}`, k); if (x.name) put(`n ${x.name}`, k); for (const w of new Set(x.first)) put(`f ${w}`, k); for (const w of x.words) put(`w ${w}`, k);
+  }
   return out.map(({ head, more }) => ({ head, more }));
 }
