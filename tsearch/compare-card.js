@@ -1,23 +1,22 @@
 // "Greece vs Portugal": the card that puts two subjects next to each other. compare.js has the rules, this file asks Wikipedia and Wikidata and draws.
 import { h, fill, getJson, safeUrl } from '../assets/lib/dom.js';
 import { sentences } from './engine.js';
-import { words } from './text.js';
-import { pairOf, rowsOf, sides, times, wanted } from './compare.js';
+import { alike, kindred, pairOf, rowsOf, sides, times, vague, wanted } from './compare.js';
 
 const bare = t => t.replace(/\s*\([^)]*\)$/, ''), greek = s => /\p{Script=Greek}/u.test(s), ext = { target: '_blank', rel: 'noopener' };
 const api = (host, o) => getJson(`https://${host}/w/api.php?` + new URLSearchParams({ format: 'json', formatversion: '2', origin: '*', ...o }), { timeout: 12000 });
-/** The page of one wiki that a name leads to, or null when the name has several meanings or no page. */
-async function look(wiki, names) {
-  const { query: q } = await api(`${wiki}.wikipedia.org`, { action: 'query', titles: names.join('|'), redirects: '1', prop: 'extracts|pageprops|description|pageimages', exintro: '1', explaintext: '1', exsentences: '2', exlimit: '2', piprop: 'thumbnail', pithumbsize: '240', ppprop: 'wikibase_item|disambiguation' });
-  const step = (l, t) => l?.find(x => x.from === t)?.to || t; return names.map(n => { const t = step(q.redirects, step(q.normalized, n)), p = q.pages?.find(x => x.title === t); return p && !p.missing && p.pageprops && !('disambiguation' in p.pageprops) ? { wiki, title: p.title, about: p.description || '', text: p.extract || '', src: p.thumbnail?.source || '', id: p.pageprops.wikibase_item || '' } : null; });
-}
-/** A name with several meanings: the page with that name which also mentions the other subject. */
-async function among(wiki, name, other) {
-  const j = await api(`${wiki}.wikipedia.org`, { action: 'query', list: 'search', srsearch: `intitle:"${name.replace(/"/g, '')}" ${other}`, srlimit: '20', srprop: '' }), k = words(name).join(' '), t = j.query?.search?.map(x => x.title).find(t => /\)$/.test(t) && words(bare(t)).join(' ') === k); return t ? (await look(wiki, [t]))[0] : null;
-}
+const WANT = { prop: 'extracts|pageprops|description|pageimages', exintro: '1', explaintext: '1', exsentences: '2', exlimit: 'max', piprop: 'thumbnail', pithumbsize: '240', pilimit: 'max', ppprop: 'wikibase_item|disambiguation' };
+const page = (wiki, p) => (p && !p.missing && p.pageprops && !('disambiguation' in p.pageprops) ? { wiki, title: p.title, about: p.description || '', text: p.extract || '', src: p.thumbnail?.source || '', id: p.pageprops.wikibase_item || '' } : null);
+/** The pages of one wiki that the names lead to. null for a name with several meanings or without a page. */
+async function look(wiki, names) { const { query: q } = await api(`${wiki}.wikipedia.org`, { action: 'query', titles: names.join('|'), redirects: '1', ...WANT }), step = (l, t) => l?.find(x => x.from === t)?.to || t; return names.map(n => { const t = step(q.redirects, step(q.normalized, n)), p = page(wiki, q.pages?.find(x => x.title === t)); return vague(p) ? null : p; }); }
+/** Pages with this name in their title that also mention the other subject. */
+async function among(wiki, name, other, sure) { const j = await api(`${wiki}.wikipedia.org`, { action: 'query', generator: 'search', gsrsearch: `intitle:"${name.replace(/"/g, '')}" ${bare(other.title)}`, gsrlimit: '20', ...WANT }); return kindred((j.query?.pages || []).sort((a, b) => a.index - b.index).map(p => page(wiki, p)).filter(Boolean), name, other, sure); }
 async function find({ a, b }, pair) {
-  const names = [a, b].map((n, i) => pair[i]?.t || n[0].toUpperCase() + n.slice(1)), wiki = names.map((n, i) => (!pair[i] && greek(n) ? 'el' : 'en')), out = wiki[0] === wiki[1] ? await look(wiki[0], names) : (await Promise.all(names.map((n, i) => look(wiki[i], [n])))).flat();
-  for (const i of [0, 1]) if (!out[i]) out[i] = await among(wiki[i], [a, b][i], bare(out[1 - i]?.title || names[1 - i])); return out;
+  const both = pair[0] && pair[1], names = [a, b].map((n, i) => (both ? pair[i].t : n[0].toUpperCase() + n.slice(1))), wiki = names.map(n => (greek(n) ? 'el' : 'en')), out = wiki[0] === wiki[1] ? await look(wiki[0], names) : (await Promise.all(names.map((n, i) => look(wiki[i], [n])))).flat();
+  for (const i of [0, 1]) if (!out[i] && out[1 - i]) out[i] = await among(wiki[i], [a, b][i], out[1 - i], false);
+  // Two things of a different kind: perhaps one of the names was read wrongly. "Nile vs Amazon" is about the river.
+  if (out[0] && out[1] && wiki[0] === wiki[1] && out[0].about && out[1].about && !alike(out[0].about, out[1].about)) for (const i of [1, 0]) { const p = await among(wiki[i], [a, b][i], out[1 - i], true).catch(() => null); if (p) { out[i] = p; break; } }
+  return out;
 }
 async function facts(x, y) {
   if (!x.id || !y.id || x.id === y.id) return []; const ask = (ids, props) => api('www.wikidata.org', { action: 'wbgetentities', ids: ids.join('|'), props, ...(props === 'labels' && { languages: 'en' }) }), { entities: e } = await ask([x.id, y.id], 'claims'), a = e?.[x.id]?.claims, b = e?.[y.id]?.claims, want = wanted(a, b), names = {};
@@ -29,11 +28,12 @@ const kept = new Map(), answer = (key, s, pair) => { if (!kept.has(key)) kept.se
 
 /** The card for a search that names two subjects, or null. tools: { open(doc), below(a, b) } where below() draws how the two pages connect. */
 export function compareCard(engine, query, { open, below }) {
-  const s = sides(query); if (!s) return null; const pair = pairOf(engine, s); if (s.loose && !(pair[0] && pair[1])) return null;
-  const head = [h('div', { class: 'vs-side' }), h('div', { class: 'vs-side' })], table = h('div', { class: 'vs-rows' }, h('div', { class: 'ov-note' }, 'Asking Wikidata for facts that both have…')), note = h('div', { class: 'ov-note' }), box = h('div', { class: 'overview vs' }, h('div', { class: 'ov-label' }, '✦ SIDE BY SIDE'), h('div', { class: 'vs-head' }, head), table, pair[0] && pair[1] && below(pair[0].i, pair[1].i), note);
-  const side = (i, p) => { const d = pair[i], name = d ? bare(d.t) : p ? bare(p.title) : [s.a, s.b][i], url = p ? safeUrl(`https://${p.wiki}.wikipedia.org/wiki/${encodeURIComponent(p.title.replace(/ /g, '_'))}`) : null; fill(head[i], p?.src && h('img', { src: safeUrl(p.src), alt: '', referrerpolicy: 'no-referrer', onerror: e => e.target.remove() }), h('div', {}, h('h5', {}, d ? h('a', open(d), name) : url ? h('a', { href: url, ...ext }, name) : name), p?.about && h('div', { class: 'src' }, p.about), h('p', {}, d ? sentences(d.b)[0] || '' : p ? sentences(p.text)[0] || p.text : ''))); };
+  const s = sides(query); if (!s) return null; let pair = pairOf(engine, s); if (s.loose && !(pair[0] && pair[1])) return null;
+  const head = [h('div', { class: 'vs-side' }), h('div', { class: 'vs-side' })], table = h('div', { class: 'vs-rows' }, h('div', { class: 'ov-note' }, 'Asking Wikidata for facts that both have…')), note = h('div', { class: 'ov-note' }), link = h('div'), box = h('div', { class: 'overview vs' }, h('div', { class: 'ov-label' }, '✦ SIDE BY SIDE'), h('div', { class: 'vs-head' }, head), table, link, note);
+  const side = (i, p) => { const d = pair[i], name = d ? bare(d.t) : p ? bare(p.title) : [s.a, s.b][i], url = p ? safeUrl(`https://${p.wiki}.wikipedia.org/wiki/${encodeURIComponent(p.title.replace(/ /g, '_'))}`) : null; const letter = () => h('span', { class: 'vs-none', 'aria-hidden': 'true' }, name[0].toUpperCase()); fill(head[i], p?.src ? h('img', { src: safeUrl(p.src), alt: '', referrerpolicy: 'no-referrer', onerror: e => e.target.replaceWith(letter()) }) : letter(), h('div', {}, h('h5', {}, d ? h('a', open(d), name) : url ? h('a', { href: url, ...ext }, name) : name), p?.about && h('div', { class: 'src' }, p.about), h('p', {}, d ? sentences(d.b)[0] || '' : p ? sentences(p.text)[0] || p.text : ''))); };
   side(0); side(1);
   answer(query, s, pair).then(({ x, y, rows }) => {
+    pair = [x, y].map(p => (p?.wiki === 'en' && engine.docs.find(d => d.t === p.title && !d.note && !d.own)) || null); if (pair[0] && pair[1]) fill(link, below(pair[0].i, pair[1].i));
     side(0, x); side(1, y); const lost = [!x && s.a, !y && s.b].filter(Boolean); if (lost.length) { fill(table, h('p', {}, `Wikipedia has no page that is clearly called ${lost.map(n => `“${n}”`).join(' or ')}. Try its full name.`)); return; }
     if (!rows) fill(table, h('p', {}, 'Wikidata did not answer. Search again in a moment to see the facts.')); else if (!rows.length) fill(table, h('p', {}, 'Wikidata has no fact that can be compared for these two.')); else draw(rows, bare(x.title), bare(y.title));
     const L = (href, t) => h('a', { href, ...ext }, t); fill(note, rows?.length ? ['Facts from ', L(`https://www.wikidata.org/wiki/${x.id}`, `Wikidata: ${bare(x.title)}`), ' and ', L(`https://www.wikidata.org/wiki/${y.id}`, bare(y.title)), ' (CC0), asked just now. Only what is known about both is shown. '] : '', 'Descriptions from Wikipedia (', L('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0'), ').');

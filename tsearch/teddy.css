@@ -179,6 +179,7 @@
   .vs-side { display:flex; gap:12px; min-width:0; }
   .vs-side > div { min-width:0; }
   .vs-side img { flex:none; width:64px; height:64px; object-fit:cover; border-radius:10px; background:var(--sunken); }
+  .vs-none { flex:none; width:64px; height:64px; border-radius:10px; background:var(--violet-soft); color:var(--violet-2); font-size:1.7rem; line-height:64px; text-align:center; }
   .vs-side h5 { margin:0; font-size:1.1rem; color:var(--ink); overflow-wrap:anywhere; }
   .vs-side h5 a:hover { text-decoration:underline; }
   .vs-side .src { color:var(--muted); font-size:.76rem; }
