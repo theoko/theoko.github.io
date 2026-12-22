@@ -18,3 +18,9 @@ export function gammaByStrike(rows, spot, now) {
   const list = [...m.values()].map(o => ({ ...o, net: o.call + o.put })).sort((a, b) => a.K - b.K);
   return { list, net: list.reduce((s, o) => s + o.net, 0), callWall: list.length ? list.reduce((a, b) => (b.call > a.call ? b : a)).K : null, putWall: list.length ? list.reduce((a, b) => (b.put < a.put ? b : a)).K : null };
 }
+/** Net gamma if the price stood somewhere else, and the nearest price at which its sign changes. Null when it keeps one sign within the span. */
+export function gammaProfile(rows, spot, now, { span = 0.25, steps = 50 } = {}) {
+  const points = Array.from({ length: steps + 1 }, (_, i) => spot * (1 - span + 2 * span * i / steps)).map(p => ({ p, net: gammaByStrike(rows, p, now).net })), at = [];
+  for (let i = 1; i < points.length; i++) { const a = points[i - 1], b = points[i]; if (a.net * b.net < 0) at.push(a.p + (b.p - a.p) * a.net / (a.net - b.net)); }
+  return { points, flip: at.length ? at.reduce((a, b) => (Math.abs(b - spot) < Math.abs(a - spot) ? b : a)) : null };
+}

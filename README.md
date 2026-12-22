@@ -6,10 +6,10 @@ My home page and seven projects that run in the browser. There is no server: Git
 |---|---|---|
 | [/tsearch/](https://theoko.github.io/tsearch/) | Search engine and knowledge graph over Wikipedia pages and your own files, with pictures, news and free videos | Crawled weekly by GitHub Actions; pictures, news and videos live |
 | [/argus/](https://theoko.github.io/argus/) | Searches eight public sources from one TOML manifest and scores the results; [/argus/places/](https://theoko.github.io/argus/places/) keeps your own spots per city | Public APIs, OpenStreetMap and Wikipedia, live; spots stay on the device |
-| [/greek-events/](https://theoko.github.io/greek-events/) | Greek community events and places, with your own plan and calendars to subscribe to | Collected daily; places anywhere from OpenStreetMap, live |
+| [/greek-events/](https://theoko.github.io/greek-events/) | Greek community events and places, feast days with the churches that carry their name, your own plan and calendars to subscribe to | Collected daily; feast days calculated from the date of Easter; places anywhere from OpenStreetMap, live |
 | [/stock-trends/](https://theoko.github.io/stock-trends/) | Insider trades, Congress, contracts, lobbying, what large funds own, option strategies, a backtest of insider purchases, puts under what insiders paid | Collected daily from SEC, House and Senate filings, funds from the SEC's Form 13F data; contracts, company lookup and option chains live |
-| [/0dte/](https://theoko.github.io/0dte/) | Opening-range backtester, parameter sweep, live BTC session, gamma map | Binance, Coinbase and Deribit, live; or your own CSV |
-| [/getmycoat/](https://theoko.github.io/getmycoat/) | Coat check with QR tickets, works offline, in Greek and English, with a practice night to try it on | Stays on the device |
+| [/0dte/](https://theoko.github.io/0dte/) | Opening-range backtester, parameter sweep, live BTC session, gamma map and its history | Binance, Coinbase and Deribit, live; one gamma reading a day kept by GitHub Actions; or your own CSV |
+| [/getmycoat/](https://theoko.github.io/getmycoat/) | Coat check with QR tickets, works offline, in Greek and English, with a practice night to try it on; two devices can share one list over the venue's Wi-Fi | Stays on the device |
 | [/dev-env-ai/](https://theoko.github.io/dev-env-ai/) | Turns a stack, a project folder or a pasted setup guide into an install script, and explains a pasted error | Built-in package list; optional Ollama or in-browser model |
 
 ## Work on it

@@ -1,10 +1,12 @@
 import { $, h, fill, tabs, toast, download, money, pct, compact } from '../assets/lib/dom.js';
 import { lineChart, barChart, candleChart } from '../assets/lib/chart.js';
 import { toCsv } from '../assets/lib/csv.js';
-import { chain, gammaByStrike } from '../assets/lib/deribit.js';
+import { chain, gammaByStrike, gammaProfile } from '../assets/lib/deribit.js';
+import { loadData } from '../assets/lib/data.js';
 import * as E from './engine.js';
 import { coin, halves } from './luck.js';
 import { simulate, btcBars } from './data.js';
+import { unpack } from './history.js';
 
 const S = { bars: null, days: null, label: '', gexText: null, results: null, cfg: null, key: '', sub: {} };
 const num = id => { const v = $(id).value.trim(); return v === '' ? null : +v; };
@@ -17,17 +19,19 @@ function config() {
 }
 function gex(cfg) { const g = new E.Gex(cfg); if (S.gexText) g.load(S.gexText); return g; }
 
+/** Reads the picked bars. Throws STALE when another source was picked while these were loading, so an answer that comes late never replaces a newer one. */
+const STALE = new Error('Another source was picked.');
 async function loadBars(status) {
   const src = $('#source').value, file = $('#csv').files[0];
   const key = src === 'csv' ? `csv:${file?.name}:${file?.size}:${file?.lastModified}` : src === 'sim' ? 'sim:' + $('#seed').value : 'btc';
-  if (S.key === key && S.bars) return;
+  S.want = key; if (S.key === key && S.bars) return; let bars, label;
   if (src === 'csv') {
     if (!file) throw new Error('Choose a CSV file first.');
-    const { bars, bad } = E.parseBars(await file.text());
-    S.bars = bars; S.label = `${file.name}${bad ? `, ${bad} unreadable rows skipped` : ''}`;
-  } else if (src === 'sim') { S.bars = simulate({ sessions: 500, seed: num('#seed') || 1 }); S.label = 'Simulated sessions, random by construction'; }
-  else { const r = await btcBars({ onProgress: p => status(`Loading BTC candles, ${Math.round(p * 100)}%`) }); S.bars = r.bars; S.label = `${r.source}, 5-minute candles`; }
-  S.days = E.groupDays(S.bars); S.key = key;
+    const got = E.parseBars(await file.text()), bad = got.bad;
+    bars = got.bars; label = `${file.name}${bad ? `, ${bad} unreadable rows skipped` : ''}`;
+  } else if (src === 'sim') { bars = simulate({ sessions: 500, seed: num('#seed') || 1 }); label = 'Simulated sessions, random by construction'; }
+  else { let r; try { r = await btcBars({ onProgress: p => S.want === key && status(`Loading BTC candles, ${Math.round(p * 100)}%`) }); } catch (e) { throw S.want === key ? e : STALE; } bars = r.bars; label = `${r.source}, 5-minute candles`; }
+  if (S.want !== key) throw STALE; S.bars = bars; S.label = label; S.days = E.groupDays(bars); S.key = key;
 }
 
 const busy = (host, text) => fill(host, h('div', { class: 'panel row' }, h('span', { class: 'spin' }), h('span', {}, text)));
@@ -57,7 +61,7 @@ async function run() {
     await loadBars(both);
     S.cfg = config(); S.results = E.runBacktest(S.days, gex(S.cfg), S.cfg);
     render(); home(); if (!$('[data-panel=spread]').hidden) spread();
-  } catch (e) { for (const x of [host, $('#homeOut')]) fill(x, h('div', { class: 'note bad' }, e.message, $('#source').value === 'btc' && '. You can still run simulated sessions or your own file.')); }
+  } catch (e) { if (e === STALE) return; for (const x of [host, $('#homeOut')]) fill(x, h('div', { class: 'note bad' }, e.message, $('#source').value === 'btc' && '. You can still run simulated sessions or your own file.')); }
 }
 
 function render() {
@@ -86,9 +90,16 @@ function render() {
 const rules = c => [c.direction ? `${c.direction === 'SHORT' ? 'Short' : 'Long'} only` : 'Both directions', `stop ${pct(c.stopPct)}`, `target ${pct(c.targetPct)}`, c.maxOrbRange && `range up to ${c.maxOrbRange} points`, Number.isFinite(c.chopThreshold) && `net GEX up to $${c.chopThreshold / 1e9}B`].filter(Boolean).join(', ') + '.';
 /** Every session with a filter, as in the original trade log. */
 function log(all) {
-  const box = h('div'), modes = [['TRADED', 'Executed only'], ['', 'All sessions'], ...E.tally(all, 'result').filter(([k]) => k !== 'TRADED').map(([k]) => [k, RESULT[k]])], pick = h('select', { 'aria-label': 'Show', style: 'max-width:240px', onchange: () => put() }, modes.map(([v, t]) => h('option', { value: v }, t)));
-  const put = () => { const l = all.filter(x => !pick.value || x.result === pick.value); fill(box, l.length ? table(l) : h('div', { class: 'note' }, 'Nothing to show.')); }; put();
-  return h('div', { class: 'stack' }, h('label', { class: 'f' }, 'Show', pick), box);
+  const box = h('div', { class: 'stack' }), whole = E.summarize(all), F = E.logFilters(all), on = S.log ||= { result: new Set(['TRADED']) }, has = new Map(F.map(([k, , l]) => [k, new Set(l.map(x => x[0]))])), clear = h('button', { class: 'btn sm', type: 'button', onclick: () => { S.log = null; const x = log(all); host.replaceWith(x); } }, 'Clear');
+  for (const [k, v] of Object.entries(on)) for (const x of v) if (!has.get(k)?.has(x)) v.delete(x); // an older run may have had results that this one has not
+  const row = ([key, label, options]) => h('div', { class: 'pick', role: 'group', 'aria-label': label }, h('span', { class: 'k' }, label), options.map(([v, n]) => h('button', { class: 'chip', type: 'button', 'aria-pressed': !!on[key]?.has(v), onclick: e => { const s = on[key] ||= new Set(); s.has(v) ? s.delete(v) : s.add(v); e.currentTarget.setAttribute('aria-pressed', s.has(v)); put(); } }, `${key === 'result' ? RESULT[v] : v} `, h('small', {}, n))));
+  const put = () => {
+    const l = E.pickLog(all, on), s = E.summarize(l), part = s.trades > 0 && s.trades < whole.trades, eq = h('div'); clear.hidden = !Object.entries(on).some(([k, v]) => v.size && !(k === 'result' && v.size === 1 && v.has('TRADED')));
+    fill(box, s.trades > 0 && h('div', { class: 'stats' }, stat('Trades shown', s.trades, part ? `of ${whole.trades}` : ''), stat('Total P&L', money(s.total)), stat('Win rate', pct(s.winRate), part ? `${pct(whole.winRate)} of all trades` : ''), stat('Avg P&L', money(s.avg, 2), part ? `${money(whole.avg, 2)} for all trades` : '')),
+      part && [h('div', { class: 'note' }, 'You chose this part after seeing the results, so a better number here proves little. Turn it into a rule, then test it on other days.'), s.trades > 1 && eq], l.length ? table(l) : h('div', { class: 'note' }, 'Nothing fits these choices.'));
+    if (part && s.trades > 1) { const t = l.filter(x => x.result === 'TRADED'); lineChart(eq, { values: s.equity, labels: t.map(x => x.date), label: `Cumulative profit and loss of the trades shown, ending at ${money(s.total)}`, fmt: v => money(v), height: 200 }); }
+  };
+  const host = h('div', { class: 'stack' }, h('div', { class: 'picks' }, F.map(row), clear), box); queueMicrotask(put); return host;
 }
 
 // ---------- home ----------
@@ -159,7 +170,7 @@ async function luck(host) {
 // ---------- 3:30 spread ----------
 const CUSHIONS = [0, 0.001, 0.0025, 0.005], WIDTH = 0.0095, signed = (x, d = 3) => `${x >= 0 ? '+' : '−'}${pct(Math.abs(x), d)}`, below = c => (c ? `${pct(c, 2)} below` : 'At the price'), ask = { cushion: 0.25, width: 0.95, credit: 20 };
 async function spread() {
-  const host = $('#spreadOut'); if (!S.bars) { busy(host, 'Loading bars'); try { await loadBars(t => busy(host, t)); } catch (e) { return fill(host, h('div', { class: 'note bad' }, e.message)); } }
+  const host = $('#spreadOut'); if (!S.bars) { busy(host, 'Loading bars'); try { await loadBars(t => busy(host, t)); } catch (e) { return e === STALE ? undefined : fill(host, h('div', { class: 'note bad' }, e.message)); } }
   const late = E.lateReturns(S.days), r = late.map(x => x.ret); if (r.length < 5) return fill(host, h('div', { class: 'note warn' }, 'These bars have no 3:30 PM New York price, so the spread cannot be tested.'));
   const x = E.lateStats(r), t = sub('spread', [
     ['dist', 'Distribution', box => {
@@ -210,16 +221,24 @@ async function loadGamma() {
 function drawGamma() {
   if (!book) return; const v = $('#gExp').value, rows = v === 'all' ? book.rows : book.rows.filter(r => r.expiry === +v), g = gammaByStrike(rows, book.spot, book.at), near = g.list.filter(x => Math.abs(x.K / book.spot - 1) <= 0.2), usd = n => '$' + n.toLocaleString('en-US', { maximumFractionDigits: 0 }), short = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
   if (!g.list.length) return fill($('#gammaOut'), h('div', { class: 'note' }, 'Nobody holds options for this expiry.'));
-  const t = sub('gamma', [
+  const prof = gammaProfile(rows, book.spot, book.at), t = sub('gamma', [
     ['strike', 'By strike', box => { const c = h('div', { style: '--chart-up:#3498db' }); fill(box, h('p', {}, g.net > 0 ? 'Net gamma is positive. Hedging tends to sell rallies and buy dips, which calms the price.' : 'Net gamma is negative. Hedging tends to chase the move, which makes swings larger.'), chart('Net gamma by strike, within 20% of the price', c)); near.length ? barChart(c, { values: near.map(x => x.net), labels: near.map(x => usd(x.K)), label: 'Net gamma in dollars for a 1% move, by strike', fmt: compact, height: 320 }) : fill(c, h('p', { class: 'muted' }, 'No strikes this close to the price.')); }],
     ['expiry', 'By expiry', box => { const l = [...new Set(book.rows.map(r => r.expiry))].sort((a, b) => a - b).map(e => ({ e, g: gammaByStrike(book.rows.filter(r => r.expiry === e), book.spot, book.at) })).filter(x => x.g.list.length), c = h('div', { style: '--chart-up:#3498db' }); fill(box, chart('Net gamma by expiry', c), grid(['Expiry', { t: 'Net gamma', r: 1 }, { t: 'Call wall', r: 1 }, { t: 'Put wall', r: 1 }], l.map(x => [short(x.e), compact(x.g.net), usd(x.g.callWall), usd(x.g.putWall)]))); barChart(c, { values: l.map(x => x.g.net), labels: l.map(x => short(x.e)), label: 'Net gamma in dollars for a 1% move, by expiry', fmt: compact, height: 280 }); }],
+    ['move', 'If the price moves', box => { const c = h('div'); fill(box, h('p', {}, prof.flip == null ? `Within 25% of the price, net gamma stays ${g.net > 0 ? 'positive' : 'negative'}.` : `Net gamma changes sign at about ${usd(prof.flip)}, ${pct(Math.abs(prof.flip / book.spot - 1), 1)} ${prof.flip > book.spot ? 'above' : 'below'} the price. ${g.net > 0 ? 'Past that, hedging would start to chase the move.' : 'Past that, hedging would start to calm the price.'}`), chart('Net gamma at other prices', c), h('p', { class: 'muted small' }, 'The same open options, counted again as if the price stood elsewhere right now.')); lineChart(c, { values: prof.points.map(x => x.net), labels: prof.points.map(x => usd(x.p)), label: 'Net gamma in dollars for a 1% move, at other prices', fmt: compact, height: 320 }); }],
+    ['time', 'Over time', async box => {
+      busy(box, 'Loading the daily readings'); let l; try { l = unpack(await loadData('gamma/index.json'), book.cur); } catch { return fill(box, h('div', { class: 'note bad' }, 'The daily readings did not load. Reload the page to try again.')); } if (S.sub.gamma !== 'time') return;
+      if (!l.length) return fill(box, h('div', { class: 'note' }, `No reading of ${book.cur} yet. One is taken every day.`)); const day = d => new Date(d + 'T00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }), a = h('div'), b = h('div');
+      fill(box, h('p', { class: 'muted' }, `Deribit answers only for the present moment, so this site takes one reading a day and keeps it. ${l.length === 1 ? `The first is from ${day(l[0].date)}. The lines start with the second.` : `${l.length} days since ${day(l[0].date)}, all expiries together.`}`), l.length > 1 && h('div', { class: 'two' }, chart('Net gamma, 1% move', a), chart(`${book.cur} price`, b)),
+        grid(['Date', { t: 'Price', r: 1 }, { t: 'Net gamma', r: 1 }, { t: 'Changes sign at', r: 1 }, { t: 'Call wall', r: 1 }, { t: 'Put wall', r: 1 }], [...l].reverse().slice(0, 60).map(x => [x.date, usd(x.price), compact(x.net), x.flip ? usd(x.flip) : '—', usd(x.callWall), usd(x.putWall)])));
+      if (l.length > 1) { lineChart(a, { values: l.map(x => x.net), labels: l.map(x => x.date), label: 'Net gamma in dollars for a 1% move, by day', fmt: compact, height: 280 }); lineChart(b, { values: l.map(x => x.price), labels: l.map(x => x.date), label: 'Price at each reading', fmt: usd, height: 280, zero: false }); }
+    }],
     ['mine', 'Your history', box => {
       if (!S.gexText) return fill(box, h('div', { class: 'note' }, 'No GEX file is loaded. Open “Run backtest” on the ORB + GEX page and pick a CSV with date, net_gex, call_wall and put_wall. Its days then show here and feed the filters.'));
       const m = new E.Gex(); m.load(S.gexText); const l = m.dates.map(d => m.rows.get(d)), a = h('div'), w = l.filter(x => x.cw > 0 && x.pw > 0).slice(-60), b = h('div'), avg = l.reduce((q, x) => q + x.net, 0) / l.length;
       fill(box, h('div', { class: 'stats' }, stat('Trading days', l.length), stat('Avg net GEX', compact(avg)), stat('From', l[0].date), stat('To', l.at(-1).date)), chart('Daily net GEX', a), w.length > 1 && chart('Distance between the walls, last 60 days', b), grid(['Date', { t: 'Net GEX', r: 1 }, { t: 'Call wall', r: 1 }, { t: 'Put wall', r: 1 }], [...l].reverse().slice(0, 60).map(x => [x.date, compact(x.net), x.cw > 0 ? x.cw : '—', x.pw > 0 ? x.pw : '—'])));
       lineChart(a, { values: l.map(x => x.net), labels: l.map(x => x.date), label: 'Daily net gamma exposure', fmt: compact, height: 300 }); if (w.length > 1) lineChart(b, { values: w.map(x => x.cw - x.pw), labels: w.map(x => x.date), label: 'Call wall minus put wall, in points', fmt: q => String(Math.round(q)) });
     }]]);
-  fill($('#gammaOut'), h('div', { class: 'note good' }, `Deribit online. ${rows.length.toLocaleString('en-US')} open options, read at ${new Date(book.at).toLocaleTimeString()}.`), h('div', { class: 'stats' }, stat(book.cur + ' price', usd(book.spot)), stat('Net gamma, 1% move', compact(g.net), g.net > 0 ? 'calming' : 'speeding up', g.net > 0 ? 'good' : 'bad'), stat('Call wall', usd(g.callWall), signed(g.callWall / book.spot - 1, 1)), stat('Put wall', usd(g.putWall), signed(g.putWall / book.spot - 1, 1))), t.nodes, h('p', { class: 'muted small' }, 'Nobody publishes who holds what, so this uses the common assumption that dealers are long calls and short puts.')); t.open();
+  fill($('#gammaOut'), h('div', { class: 'note good' }, `Deribit online. ${rows.length.toLocaleString('en-US')} open options, read at ${new Date(book.at).toLocaleTimeString()}.`), h('div', { class: 'stats' }, stat(book.cur + ' price', usd(book.spot)), stat('Net gamma, 1% move', compact(g.net), g.net > 0 ? 'calming' : 'speeding up', g.net > 0 ? 'good' : 'bad'), stat('Changes sign at', prof.flip == null ? '—' : usd(prof.flip), prof.flip == null ? 'not within 25%' : signed(prof.flip / book.spot - 1, 1)), stat('Call wall', usd(g.callWall), signed(g.callWall / book.spot - 1, 1)), stat('Put wall', usd(g.putWall), signed(g.putWall / book.spot - 1, 1))), t.nodes, h('p', { class: 'muted small' }, 'Nobody publishes who holds what, so this uses the common assumption that dealers are long calls and short puts.')); t.open();
 }
 $('#gammaForm').onsubmit = e => { e.preventDefault(); loadGamma(); }; $('#gCur').onchange = loadGamma; $('#gExp').onchange = drawGamma;
 

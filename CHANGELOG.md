@@ -2,6 +2,20 @@
 
 Newest first.
 
+## 3.5.0 (2026-12-22)
+
+### GetMyCoat
+- Two devices can share one list over the venue's own Wi-Fi, with no server and no account. The second device scans one code and shows another back; from then on coats taken in or given back on either one appear on the other. Names and phone numbers stay on the device that took them. Each device hands out its own hanger numbers, so they never meet.
+
+### 0DTE
+- The trade log filters by result, side, exit and weekday, with its own totals and curve, and says that a part picked after the fact proves little.
+- GEX shows the price at which total gamma changes sign, a curve of gamma against price, and a history. Deribit answers only for the present moment, so the site now takes one reading a day of Bitcoin and Ether and keeps it, starting on 22 December 2026.
+- A slow answer from one price source no longer replaces the results of another one picked after it.
+
+### Greek Events
+- Feast days: the next twelve months of Orthodox feasts, name days and national days, worked out from the date of Easter, each with the churches of the city that carry its name. Any of them, or the whole year, can go to your calendar. Above the events the page names the next feast.
+- The list of sources shows the feast day of each church.
+
 ## 3.4.0 (2026-12-22)
 
 ### Stock Trends

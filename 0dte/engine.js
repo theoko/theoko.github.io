@@ -264,3 +264,9 @@ export const byCushion = (rets, cushions) => cushions.map(c => { const wins = re
 export function byWeekday(late, c) { return ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map((day, i) => { const l = late.filter(x => new Date(x.date + 'T12:00Z').getUTCDay() === i + 1), wins = l.filter(x => x.ret > -c).length; return { day, n: l.length, wins, rate: l.length ? wins / l.length : null }; }).filter(x => x.n); }
 /** Equal-width bins from the lowest to the highest value; the highest value falls in the last bin. */
 export function histogram(values, bins) { const lo = Math.min(...values), hi = Math.max(...values), w = (hi - lo) / bins || 1, out = Array.from({ length: bins }, (_, i) => ({ from: lo + i * w, to: lo + (i + 1) * w, n: 0 })); for (const v of values) out[Math.min(bins - 1, Math.floor((v - lo) / w))].n++; return out; }
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], SIDE = { LONG: 'Long', SHORT: 'Short' };
+const TRAIT = { result: r => r.result, side: r => SIDE[r.direction] || null, reason: r => (r.result === 'TRADED' ? r.reason : null), day: r => DAY[new Date(r.date + 'T00:00Z').getUTCDay()] };
+/** What the trade log can be narrowed by: [key, label, [[value, sessions]]]. */
+export const logFilters = all => [['result', 'Result'], ['side', 'Side'], ['reason', 'Exit'], ['day', 'Day']].map(([k, label]) => { const m = new Map(); for (const r of all) { const v = TRAIT[k](r); if (v) m.set(v, (m.get(v) || 0) + 1); } const l = [...m]; return [k, label, k === 'day' ? l.sort((a, b) => DAY.indexOf(a[0]) - DAY.indexOf(b[0])) : l.sort((a, b) => b[1] - a[1])]; }).filter(x => x[2].length);
+/** Choices of one kind add up, and different kinds narrow each other. A kind with nothing chosen does not count. */
+export const pickLog = (all, on) => all.filter(r => Object.entries(on).every(([k, s]) => !s?.size || s.has(TRAIT[k](r))));
