@@ -1,12 +1,14 @@
-// Temporary: runs the changed collector for one city next to the published data and prints what is new. Nothing is saved.
-import fs from 'node:fs'; import { execFileSync } from 'node:child_process';
-const city = process.argv[2], out = '/tmp/out'; fs.cpSync('data/greek-events', out, { recursive: true }); const old = JSON.parse(fs.readFileSync(`${out}/${city}.json`));
-let log = ''; try { log = execFileSync('node', ['--no-warnings', 'tools/t/scripts/greek-events.mjs', '--city', city, '--minutes', '9', '--out', out], { maxBuffer: 1e8 }).toString(); } catch (e) { log = 'FAILED ' + e.message + '\n' + e.stdout; }
-const now = JSON.parse(fs.readFileSync(`${out}/${city}.json`)), by = d => { const m = new Map(); for (const e of d.events) m.set(e.source, [...(m.get(e.source) || []), e]); return m; }, a = by(old), b = by(now), k = d => ['event', 'service', 'regular'].map(x => d.events.filter(e => e.kind === x).length).join('/');
-console.log(`=== ${city} before ${k(old)} after ${k(now)}`);
-for (const [s, l] of b) { const was = a.get(s)?.length || 0; if (!was || l.length > was * 1.5) { console.log(`++ ${s}: ${was} -> ${l.length}`); for (const e of l.slice(0, 14)) console.log(`   ${e.start}${e.end ? '-' + e.end.slice(11) : ''} ${e.kind[0]} | ${e.title.slice(0, 120)}${e.about ? ' | ' + e.about.slice(0, 80) : ''}`); } }
-for (const [s, l] of a) { const n = b.get(s)?.length || 0; if (n < l.length * 0.8) console.log(`-- ${s}: ${l.length} -> ${n}`); }
-for (const e of now.events) if (/memorial|soul|artoklasia|in honor of|family (will|of)|home of|residence|anniversary|repose|\bfor (mr|mrs|the late)|μνημ|αρτοκλ|\b(his|her) memory/i.test(e.title + ' ' + e.about)) console.log('?? ' + e.start.slice(0, 10) + ' ' + e.title.slice(0, 70) + ' | ' + (e.about.match(/.{0,40}(memorial|soul|artoklasia|in honor of|family (will|of)|home of|residence|anniversary|repose|μνημ|αρτοκλ).{0,40}/i)?.[0] || ''));
-if (city === 'baltimore-washington') { const o = await import('../greek-events/extract.js'), n = await import('./t/greek-events/extract.js'); for (const u of ['https://stnicholasmd.org/']) { const h = await (await fetch(u)).text(); console.log('old', JSON.stringify(o.discover(h, u)).slice(0, 1500)); console.log('new', JSON.stringify(n.discover(h, u)).slice(0, 1500)); } }
-if (city === 'atlanta') { const h = await (await fetch('https://www.atlgoc.org/')).text(); console.log('teamup', [...h.matchAll(/.{60}teamup.{100}/gi)].slice(0, 4).map(x => x[0])); }
-console.log(log.split('\n').filter(x => / 0 dates|feed |FAILED|not_a|too_big/.test(x)).join('\n'));
+// Temporary: how far the estimate of the next results day was from the day it came, for past quarters of a random sample.
+import fs from 'node:fs'; import { Net, pool } from '../scripts/lib/net.mjs'; import { nextResults, quarters } from './following.mjs';
+const t = JSON.parse(fs.readFileSync('data/stock-trends/tickers.json')), rows = Array.isArray(t) ? t : t.rows || Object.values(t)[0]; let seed = 20261222; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647, ks = [...new Set(rows.map(x => x[1]))]; for (let i = ks.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [ks[i], ks[j]] = [ks[j], ks[i]]; }
+const net = new Net({ ua: 'static-site-data-refresh/1.0', perSec: { 'data.sec.gov': 6 }, retries: 1 }), BIG = 'AAPL MSFT NVDA AMZN GOOGL META TSLA JPM V WMT XOM UNH JNJ PG MA HD COST KO PEP MRK ABBV CVX BAC ADBE CRM NFLX AMD INTC CSCO ORCL NKE DIS MCD PFE T VZ GS MS C CAT BA GE F GM UBER PLTR SBUX TGT LOW IBM'.split(' '), big = BIG.map(b => rows.find(r => r[0] === b)?.[1]).filter(Boolean);
+async function run(name, list) {
+  const errs = [], saids = []; let seen = 0, with10q = 0, none = 0, bad = 0;
+  await pool(list, 6, async k => { const r = await net.get(`https://data.sec.gov/submissions/CIK${String(k).padStart(10, '0')}.json`, { maxBytes: 30e6 }); if (!r.ok) return void bad++; seen++; const a = JSON.parse(r.body), q = quarters(a).list; if (q.length < 2) return; with10q++;
+    for (const x of q.slice(0, 4)) { const from = new Date(Date.parse(x.day) - 30 * 864e5).toISOString().slice(0, 10), e = nextResults(a, from); if (!e) { none++; continue; } const d = (Date.parse(x.day) - Date.parse(e.day)) / 864e5; errs.push(d); if (x.said) saids.push(d); } });
+  const say = (l, n) => { const w = d => Math.round(l.filter(x => Math.abs(x) <= d).length / l.length * 100); console.log(name, n, 'estimates', l.length, 'same day', w(0) + '%', 'within 1', w(1) + '%', '3', w(3) + '%', '7', w(7) + '%', '14', w(14) + '%', 'median', [...l].sort((a, b) => a - b)[l.length >> 1]); };
+  console.log(name, { asked: list.length, seen, bad, with10q, none }); say(errs, 'all'); if (saids.length) say(saids, 'told in an 8-K');
+}
+await run('large', big); await run('random', ks.slice(0, 500));
+for (const b of ['AAPL', 'MSFT', 'JPM', 'NKE', 'COST']) { const k = rows.find(r => r[0] === b)[1], r = await net.get(`https://data.sec.gov/submissions/CIK${String(k).padStart(10, '0')}.json`, { maxBytes: 30e6 }), a = JSON.parse(r.body); console.log(b, JSON.stringify(nextResults(a, '2026-12-22')), JSON.stringify(quarters(a).list.slice(0, 6)), a.filings.recent.acceptanceDateTime[0]); }
+process.exit(0);
