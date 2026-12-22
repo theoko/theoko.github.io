@@ -17,6 +17,24 @@ URL:https://helleniccentre.org/event/the-hellenic-engineers-society-of-gre
  at-britain-32nd-anniversary-dinner-dance/
 END:VEVENT
 BEGIN:VEVENT
+UID:2hlsdv-8b1mou@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270102
+SUMMARY:Boston: MBC NYE
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4lwjfc-17g0xxn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Toronto: 2027 NYE PARTY
+DESCRIPTION:Greek Community Of Toronto
+URL:https://www.greekcommunity.org/blog/2027-nye-party
+END:VEVENT
+BEGIN:VEVENT
 UID:20ad41-1l863nw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T010000Z

@@ -77,17 +77,6 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:15sg6qg-1q4qtjf@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T163000Z
-SUMMARY:Christmas Eve -Great Hours
-LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
- 63\, USA
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://oramadesign.wixstudio.com/st-george
-END:VEVENT
-BEGIN:VEVENT
 UID:2xy7vw-13wdi4c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T140000Z
