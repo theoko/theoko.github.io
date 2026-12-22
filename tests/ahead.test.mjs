@@ -20,3 +20,8 @@ test('ahead: early in the evening there is no guess of the total, and other week
   const b = like(state(now, 5, [night(20), night(19), night(18)]), now); assert.equal(b.same, false); assert.equal(like(state(now, 5, [night(20), night(19)]), now), null); assert.equal(earlier(state(now, 5, [night(20, 9)]), now).length, 0, 'nine coats say nothing');
 });
 test('ahead: cancelled coats and coats left from another night do not count as tonight’s', () => { const now = at(27, 23), s = state(now, 40, []); s.items.push({ ...s.items[0], id: 'c', status: 'cancelled' }, { ...s.items[0], id: 'old', hanger: 200, in: at(20, 23) }); const a = ahead(s, now); assert.equal(a.came, 40); assert.equal(a.inside, 41); });
+test('coats: every module the desk loads is in its offline copy', async () => {
+  const fs = await import('node:fs'), at = new URL('../getmycoat/', import.meta.url), list = new Set(fs.readFileSync(new URL('sw.js', at), 'utf8').match(/FILES = \[([^\]]*)\]/)[1].match(/'[^']+'/g).map(x => new URL(x.slice(1, -1), at).href)), seen = new Set(), missing = [];
+  const walk = u => { if (seen.has(u.href)) return; seen.add(u.href); if (!list.has(u.href)) missing.push(u.pathname.split('/').slice(-2).join('/')); if (!u.pathname.includes('/vendor/')) for (const m of fs.readFileSync(u, 'utf8').matchAll(/(?:from |import\()'(\.[^']+)'/g)) walk(new URL(m[1], u)); };
+  walk(new URL('app.js', at)); assert.ok(seen.size > 8); assert.deepEqual(missing, []);
+});

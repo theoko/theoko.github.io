@@ -2,6 +2,17 @@
 
 Newest first.
 
+## 3.20.0 (2026-12-22)
+
+### Dev Env AI
+- A plan from the address of a public project on GitHub: paste it, or write "owner/name", and the page reads the list of files and then only those that say what the project needs. The plan begins with the commands that fetch the project, and its setup guide is one click away. The address of the page can be sent to somebody (`?repo=owner/name`).
+- Private projects, wrong addresses and the hourly limit of GitHub each get a message that says what to do.
+
+### GetMyCoat
+- Tonight: "The rest of tonight". How many coats came and went in the last half hour, when half of them and nine in ten have usually gone, how many coats the night will probably reach, and a chart of tonight against the usual night. It is counted from the earlier nights on the device, the same weekday when there are three of them.
+- The desk and that page warn when the hangers will run out at the pace of the last half hour.
+- Charts: a line may end before the others do.
+
 ## 3.19.0 (2026-12-22)
 
 ### tSearch
