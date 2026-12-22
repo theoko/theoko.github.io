@@ -1,6 +1,7 @@
 // Puts to sell under what insiders paid. The odds come from how much each share moved over the last year. Pure functions: the collector, the page and the tests share them.
 import { misprints, unsplit } from './backtest.js';
 import { price, cdf } from './options.js';
+import { PARTS, gauge } from './gauge.js';
 
 /** Yearly movement of a share from closing prices with holes: every step counts for the days it spans. Null when the prices are too few to tell. */
 export function movement(a) {
@@ -11,11 +12,11 @@ export function movement(a) {
 export class Moves {
   constructor() { this.dates = new Set(); this.by = new Map(); }
   add(text) { for (const line of text.split('\n')) { const f = line.split('|'); if (f.length < 6 || !/^\d{8}$/.test(f[0])) continue; this.dates.add(f[0]); const p = +f[5], t = f[2].replace(/[^A-Z]/g, ''); if (!(p > 0) || !t) continue; let m = this.by.get(t); if (!m) this.by.set(t, m = new Map()); let x = m.get(f[1]); if (!x) m.set(f[1], x = new Map()); x.set(f[0], p); } }
-  /** { days: [first, last], v: { TICKER: [yearly movement in %, last price, days since the last price, low, high] }, top: { TICKER: highest price } for the shares that are too cheap or too rarely priced for v }. A price belongs to the trading day before its settlement date. */
+  /** { days: [first, last], v: { TICKER: [yearly movement in %, last price, days since the last price, low, high] }, top: { TICKER: highest price } for the shares that are too cheap or too rarely priced for v, g: { TICKER: [fear and greed, its four parts in the order of PARTS, last price, % under or over the average, % under the high] } }. A price belongs to the trading day before its settlement date. */
   done({ min = 2 } = {}) {
-    const s = [...this.dates].sort(), at = new Map(s.map((d, i) => [d, i - 1])), iso = d => `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}`, v = {}, top = {}, r = x => +x.toPrecision(5);
-    for (const [t, m] of [...this.by].sort((a, b) => (a[0] < b[0] ? -1 : 1))) { const rows = oneShare([...m.values()].map(x => [...x].sort((a, b) => (a[0] < b[0] ? -1 : 1))), at), a = new Float64Array(Math.max(0, s.length - 1)); for (const [d, p] of rows) if (at.get(d) >= 0) a[at.get(d)] = p; misprints(a); unsplit(a); const x = movement(a); if (x && x.price >= min && x.vol > 0.02 && x.vol < 4) v[t] = [Math.round(x.vol * 100), r(x.price), a.length - 1 - x.last, r(x.lo), r(x.hi)]; else { const p = a.filter(x => x > 0); if (p.length >= 5) top[t] = r(Math.max(...p)); } }
-    return { days: [iso(s[0]), iso(s.at(-2) || s[0])], v, top };
+    const s = [...this.dates].sort(), at = new Map(s.map((d, i) => [d, i - 1])), iso = d => `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}`, v = {}, top = {}, g = {}, r = x => +x.toPrecision(5), pc = x => Math.round(x * 1000) / 10;
+    for (const [t, m] of [...this.by].sort((a, b) => (a[0] < b[0] ? -1 : 1))) { const rows = oneShare([...m.values()].map(x => [...x].sort((a, b) => (a[0] < b[0] ? -1 : 1))), at), a = new Float64Array(Math.max(0, s.length - 1)); for (const [d, p] of rows) if (at.get(d) >= 0) a[at.get(d)] = p; misprints(a); unsplit(a); const x = movement(a); if (x && x.price >= min && x.vol > 0.02 && x.vol < 4) v[t] = [Math.round(x.vol * 100), r(x.price), a.length - 1 - x.last, r(x.lo), r(x.hi)], (q => { if (q) g[t] = [q.score, ...Object.keys(PARTS).map(k => Math.round(q[k])), r(q.price), pc(q.off), pc(q.below)]; })(gauge(a)); else { const p = a.filter(x => x > 0); if (p.length >= 5) top[t] = r(Math.max(...p)); } }
+    return { days: [iso(s[0]), iso(s.at(-2) || s[0])], v, top, g };
   }
 }
 /** The newest share under a symbol. When a company changes its number at the SEC, an older one that stops just before, at about the same price, is the same share. */
