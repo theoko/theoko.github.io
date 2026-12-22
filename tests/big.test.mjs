@@ -1,9 +1,9 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { TYPES, count, everywhere, typeOf, withoutTwins } from '../greek-events/big.js'; import { festivalDays, festivalPages } from '../greek-events/readers.js'; import { toIcs } from '../greek-events/extract.js';
+import { TYPES, ahead, around, count, everywhere, typeOf, withoutTwins } from '../greek-events/big.js'; import { tripWords, wait } from '../greek-events/trip.js'; import { festivalDays, festivalPages } from '../greek-events/readers.js'; import { toIcs } from '../greek-events/extract.js';
 // The parishes, addresses and events in this file are made up.
 const ev = (title, start = '2027-03-21T13:00', o = {}) => ({ title, start, end: null, allDay: start.length === 10, place: '', url: 'https://parish.example/x', about: '', kind: 'event', source: 'Saint Example', ...o });
 test('all cities: festivals, parades, dances, music and shows are picked, what is for the members is not', () => {
-  for (const [t, k] of [['Greek Independence Day Parade', 'march'], ['Παρέλαση 25ης Μαρτίου', 'march'], ['Epiphany Cross Dive', 'cross'], ['Glendi Night', 'dance'], ['Τσικνοπέμπτη', 'dance'], ['Annual Greek Fest', 'festival'], ['Rebetiko evening', 'music'], ['Film screening', 'stage']]) assert.equal(typeOf(ev(t)), k, t);
+  for (const [t, k] of [['Greek Independence Day Parade', 'march'], ['Παρέλαση 25ης Μαρτίου', 'march'], ['Epiphany Cross Dive', 'cross'], ['Glendi Night', 'dance'], ['2027 NYE PARTY', 'dance'], ['Τσικνοπέμπτη', 'dance'], ['Annual Greek Fest', 'festival'], ['Rebetiko evening', 'music'], ['Film screening', 'stage']]) assert.equal(typeOf(ev(t)), k, t);
   for (const t of ['Festival Committee Meeting', 'Baking for the Festival', 'GOYA Dance Night', 'Cutting of the Vasilopita', 'Festival of the Oratorical Finalists: Oratorical Festival', 'Dance practice', 'Divine Liturgy', 'Greek School Glendi', 'CANCELLED: Glendi']) assert.equal(typeOf(ev(t)), '', t);
   assert.equal(typeOf(ev('Festival')), '', 'an evening called Festival is the committee'); assert.equal(typeOf(ev('Festival', '2027-06-04', { end: '2027-06-07' })), 'festival'); assert.equal(typeOf(ev('Glendi Liturgy', undefined, { kind: 'service' })), '');
 });
@@ -43,4 +43,18 @@ test('festival pages: when the calendar has the festival, its entry stays', () =
   const fair = { ...ev('Greek Festival', '2027-06-04', { end: '2027-06-07' }), fair: 1 }, cal = ev('Greek Festival', '2027-06-05T11:00'); assert.deepEqual(withoutTwins([fair, cal]), [cal]);
   const alone = withoutTwins([fair, ev('Greek Festival', '2027-06-05T11:00', { source: 'Other' })]); assert.equal(alone.length, 2);
   assert.equal(withoutTwins([{ ...fair, title: 'Example Bay Greek Festival' }, ev('Example Bay Festival', '2027-06-04', { end: '2027-06-07', source: 'Other' })]).length, 1, 'the same festival from two organizers'); assert.ok(!('fair' in everywhere([{ id: 'aa', tz: 'UTC', events: [fair] }])[0]));
+});
+test('worth going out for: a city shows its next big events, soonest first, and judges a corrected one by its new title', () => {
+  const l = [ev('Glendi', '2027-03-01T19:00'), ev('Bible study', '2027-01-05T19:00'), ev('Greek Fest', '2026-12-20', { end: '2026-12-24' }), ev('Concert', '2026-12-21T19:00'), ev('Parish evening with a concert', '2027-02-01T19:00', { fixed: true, type: 'dance' }), ev('Vespers', '2027-01-06T19:00', { kind: 'service' })];
+  assert.deepEqual(ahead(l, '2026-12-22').map(e => [e.title, e.type]), [['Greek Fest', 'festival'], ['Parish evening with a concert', 'music'], ['Glendi', 'dance']]); assert.equal(l[0].type, undefined, 'the list itself stays as it was');
+});
+test('worth going out for: the cities around, at most two events from each, and the nearest one when none is close', () => {
+  const at = (id, lat, lon) => ({ id, lat, lon }), home = at('home', 40, -74), cities = [home, at('close', 41, -74), at('next', 42.5, -74), at('far', 45.5, -74), at('farther', 46, -74), at('sea', 10, -20)], e = (city, title, day) => ({ ...ev(title, day + 'T19:00'), city, type: 'dance' });
+  const list = [e('close', 'A1', '2027-01-01'), e('close', 'A2', '2027-01-02'), e('close', 'A3', '2027-01-03'), e('next', 'B1', '2027-01-04'), e('far', 'C1', '2027-01-01'), e('farther', 'D1', '2027-01-01'), e('sea', 'S1', '2027-01-01'), e('home', 'H1', '2027-01-01'), e('close', 'A0', '2026-12-01')];
+  const names = (l, n) => around(home, cities, l, '2026-12-22', n).map(x => x.event.title); assert.deepEqual(names(list), ['A1', 'A2', 'B1']); assert.deepEqual(names(list, 2), ['A1', 'A2']);
+  assert.deepEqual(names(list.filter(x => /[CDSH]/.test(x.title))), ['C1'], 'the nearest one only'); assert.deepEqual(names(list.filter(x => /[SH]/.test(x.title))), []); assert.equal(Math.round(around(home, cities, list, '2026-12-22')[0].meters / 1000), 111);
+});
+test('worth going out for: how long until then, in both languages', () => {
+  const w = (day, l = 'en-US') => wait('2026-12-22', day, l); assert.deepEqual(['2026-12-22', '2026-12-23', '2026-12-31T21:00', '2027-01-10', '2027-04-18'].map(d => w(d)), ['today', 'tomorrow', 'in 9 days', 'in 3 weeks', 'in 4 months']); assert.equal(w('2026-12-23', 'el-GR'), 'αύριο');
+  assert.deepEqual(Object.keys(tripWords('el')), Object.keys(tripWords('en')));
 });

@@ -13,6 +13,7 @@ import * as forward from './forward-page.js';
 import * as replay from './replay-page.js';
 import * as rulesPage from './rules-page.js';
 import * as movesPage from './moves-page.js';
+import * as livePage from './live-page.js';
 import { byCalm } from './rules.js';
 
 const S = { bars: null, days: null, label: '', gexText: null, results: null, cfg: null, key: '', sub: {} };
@@ -234,30 +235,8 @@ const priced = late => async box => {
 // ---------- forward test ----------
 forward.setup({ state: S, stat, grid, busy, rules });
 movesPage.setup({ stat, grid, busy });
+livePage.setup({ stat, grid, busy, rules, config, market: () => $('#source').value }); livePage.wire();
 rulesPage.setup({ grid, busy, rules, run: cfg => E.runBacktest(S.days, gex(cfg), cfg), preset: () => $('#preset').click() });
-
-// ---------- live ----------
-let timer = null, lastState = '';
-async function tick() {
-  const host = $('#liveOut');
-  try {
-    const market = $('#source').value === 'ETH' ? 'ETH' : 'BTC', { bars, source } = await candles({ market, days: 5 });
-    const days = E.groupDays(bars), date = [...days.keys()].pop(), today = E.nyParts(Date.now()), d = days.get(date), isNow = date === today.date && today.min < 960;
-    const cfg = { ...config(), chopThreshold: Infinity, directionalGex: false }, orb = E.buildOrb(d, cfg), forming = isNow && today.min <= cfg.orbEnd;
-    const r = orb && !forming ? E.simulateDay(d, orb, new E.Gex(cfg), date, cfg) : null, open = isNow && r?.result === 'TRADED' && r.reason === 'Last bar';
-    const say = !orb || forming ? 'Building the opening range' : !r ? 'Waiting for 9:45' : r.result === 'NO_BREAKOUT' ? (isNow && today.min <= cfg.noEntryAfter + 5 ? 'Waiting for a breakout' : 'No breakout this session') : r.result === 'FILTERED' ? `Breakout skipped: ${r.reason.toLowerCase()}` : open ? `${r.direction === 'LONG' ? 'Long' : 'Short'} from ${r.entry.toFixed(2)}, still open` : `${r.direction === 'LONG' ? 'Long' : 'Short'} from ${r.entry.toFixed(2)}, closed at ${r.exit.toFixed(2)}: ${r.reason.toLowerCase()}`;
-    const c = h('div'), far = await movesPage.lines(market, date, d);
-    fill(host, h('div', { class: 'panel stack' }, h('div', { class: 'row between' }, h('h3', {}, say), h('span', { class: 'tag ' + (isNow ? 'good' : '') }, isNow ? 'Session open' : `Last session, ${date}`)), orb && h('p', { class: 'muted small' }, `Opening range ${orb.low.toFixed(2)} to ${orb.high.toFixed(2)}. Last closed bar ${E.hhmm(d[d.length - 1].min)} New York, ${d[d.length - 1].c.toFixed(2)}. ${source}.`), far && h('p', { class: 'muted small' }, far.text), c));
-    candleChart(c, { bars: d, levels: [...(orb ? levels({ ...(r || {}), orbHigh: orb.high, orbLow: orb.low }) : []), ...far?.levels || []], marks: r?.entryMin ? [{ min: r.entryMin, v: r.entry, name: 'Entry' }] : [], label: `${source} session of ${date}`, time: b => E.hhmm(b.min) });
-    if (isNow && lastState && lastState !== say && 'Notification' in window && Notification.permission === 'granted') new Notification('0DTE Research Lab', { body: say });
-    lastState = say;
-  } catch (e) { fill(host, h('div', { class: 'note bad' }, e.message, ' It will try again in 30 seconds.')); }
-}
-$('#liveBtn').onclick = e => {
-  if (timer) { clearInterval(timer); timer = null; e.target.textContent = 'Start watching'; return; }
-  busy($('#liveOut'), 'Loading today’s session'); tick(); timer = setInterval(tick, 30000); e.target.textContent = 'Stop watching';
-};
-$('#notifyBtn').onclick = async () => { if (!('Notification' in window)) return toast('This browser has no notifications.'); const p = await Notification.requestPermission(); toast(p === 'granted' ? 'Alerts are on while this page stays open.' : 'Alerts are blocked in your browser settings.'); };
 
 // ---------- gamma map ----------
 let book = null;
@@ -296,7 +275,7 @@ const live = () => !!MARKETS[$('#source').value];
 const srcUi = () => { const v = $('#source').value; $('#csvBox').hidden = v !== 'csv'; $('#simBox').hidden = v !== 'sim'; $('#spanBox').hidden = !live(); };
 /** Bitcoin and Ether have moved too far for points: the size is money and the cap a share of the price. An index keeps the units of the live engine. */
 const units = () => { $('#mult').value = live() ? 10000 : 5; $('#sizeUnit').value = live() ? 'cash' : 'point'; $('#orbUnit').value = live() ? 'pct' : 'pts'; };
-$('#source').onchange = () => { const was = $('#sizeUnit').value; srcUi(); if ((was === 'cash') !== live()) { units(); $('#maxOrb').value = ''; } if ($('#source').value !== 'csv' || $('#csv').files[0]) run(); };
+$('#source').onchange = () => { const was = $('#sizeUnit').value; srcUi(); if ((was === 'cash') !== live()) { units(); $('#maxOrb').value = ''; } livePage.restart(); if ($('#source').value !== 'csv' || $('#csv').files[0]) run(); };
 $('#span').onchange = run; $('#forget').onclick = async () => { if (await forget()) { $('#forget').hidden = true; toast('The saved candles are deleted.'); } };
 $('#csv').onchange = run; $('#seed').onchange = run;
 $('#gex').onchange = async e => {
@@ -310,5 +289,5 @@ if (location.hash === '#sweep') { S.sub.backtest = 'sweep'; history.replaceState
 const side = $('#side'), menu = open => { side.classList.toggle('open', open); $('#menu').setAttribute('aria-expanded', open); $('#menu').textContent = open ? 'Close' : 'Menu'; };
 $('#menu').onclick = () => menu(!side.classList.contains('open'));
 let first = true;
-tabs($('#pages'), id => { menu(false); if (!first) scrollTo(0, 0); first = false; if (id === 'spread' && S.bars) spread(); if (id === 'moves') movesPage.draw($('#movesOut'), S); if (id === 'gamma') book ? drawGamma() : loadGamma(); if (S.results && id === 'home') home(); if (S.results && id === 'backtest') render(); if (id === 'forward') forward.draw($('#fwdOut')); if (id === 'sets') rulesPage.draw($('#setsOut'), S); if (id === 'replay') replay.draw($('#replayOut'), S); else replay.pause(); });
+tabs($('#pages'), id => { menu(false); if (!first) scrollTo(0, 0); first = false; if (id === 'spread' && S.bars) spread(); if (id === 'moves') movesPage.draw($('#movesOut'), S); if (id === 'gamma') book ? drawGamma() : loadGamma(); if (S.results && id === 'home') home(); if (S.results && id === 'backtest') render(); if (id === 'forward') forward.draw($('#fwdOut')); if (id === 'sets') rulesPage.draw($('#setsOut'), S); if (id === 'replay') replay.draw($('#replayOut'), S); else replay.pause(); if (id === 'live') livePage.open(); else livePage.leave(); });
 run();
