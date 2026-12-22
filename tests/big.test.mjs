@@ -13,7 +13,7 @@ test('all cities: a parade that several parishes announce is one event that name
 });
 test('all cities: a festival that one parish wrote twice for the same days is one event, and two festivals stay two', () => {
   const at = l => everywhere([{ id: 'aa', tz: 'America/New_York', events: l }]).map(e => e.title), long = ev('Greek Festival', '2027-02-05', { end: '2027-02-08' });
-  assert.deepEqual(at([long, ev('Super Greek Fest', '2027-02-05T11:00', { end: '2027-02-07T20:00', place: '1 Example Road' })]), ['Super Greek Fest'], 'the entry that says where'); assert.equal(at([long, ev('Gyro Fest', '2027-05-08', { end: '2027-05-10' })]).length, 2); assert.equal(at([long, { ...long, source: 'Other parish' }]).length, 2);
+  assert.deepEqual(at([long, ev('Super Greek Fest', '2027-02-05T11:00', { end: '2027-02-07T20:00', place: '1 Example Road' })]), ['Super Greek Fest'], 'the entry that says where'); const [both] = everywhere([{ id: 'aa', tz: 'America/New_York', events: [ev('Super Greek Fest', '2027-02-05', { end: '2027-02-07', place: '1 Example Road' }), long] }]); assert.deepEqual([both.title, both.start, both.end, both.place], ['Super Greek Fest', '2027-02-05', '2027-02-08', '1 Example Road'], 'the days of both'); assert.equal(at([long, ev('Gyro Fest', '2027-05-08', { end: '2027-05-10' })]).length, 2); assert.equal(at([long, { ...long, source: 'Other parish' }]).length, 2);
   assert.equal(typeOf(ev('Examplefest Dancing')), '', 'a practice for the festival'); assert.equal(typeOf(ev('Folk Dance Festival')), 'festival');
 });
 test('all cities: in the calendar file every event keeps the time of its own city', () => {

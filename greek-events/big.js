@@ -18,13 +18,13 @@ export function typeOf(e) {
   const t = String(e.title || '').trim(); if (/^festival$/i.test(t) && !(e.end && lastDay(e) > e.start.slice(0, 10))) return ''; // a monthly evening called “Festival” is its committee
   if ((e.kind && e.kind !== 'event') || NOT.test(t)) return ''; for (const [k, re] of KINDS) if (re.test(t)) return YOUNG.test(t) && !/\bparade\b|παρέλαση/i.test(t) ? '' : k; return '';
 }
-/** One list for all cities. cities: [{ id, tz, events }]. A parade that several parishes announce is one event with the names of the others, and a festival that a parish wrote twice for the same days is one too. */
+/** One list for all cities. cities: [{ id, tz, events }]. A parade that several parishes announce is one event with the names of the others, and a festival that a parish wrote twice is one too, with the days of both. */
 export function everywhere(cities) {
   const out = [], parade = new Map();
   for (const c of cities) for (const e of c.events) {
     const type = typeOf(e); if (!type) continue; const x = { title: e.title, start: e.start, end: e.end || null, allDay: !!e.allDay, ...(e.noHour ? { noHour: true } : {}), place: e.place || '', url: e.url || '', about: String(e.about || '').slice(0, 160), source: e.source, kind: 'event', type, city: c.id, tz: c.tz };
     if (type === 'march' && /parade|παρέλαση/i.test(e.title)) { const k = c.id + e.start.slice(0, 10), o = parade.get(k); if (o) { const full = z => (z.start.length > 10 ? 2 : 0) + (z.place ? 2 : 0) + z.title.length / 100, best = full(x) > full(o) ? x : { ...o }, also = [...new Set([...(o.also || []), o.source, x.source])].filter(s => s !== best.source); for (const p of Object.keys(o)) delete o[p]; Object.assign(o, best, also.length ? { also } : {}); continue; } parade.set(k, x); }
-    if (type === 'festival') { const o = out.find(o => o.type === type && o.source === x.source && o.city === x.city && o.start.slice(0, 10) <= lastDay(x) && lastDay(o) >= x.start.slice(0, 10)); if (o) { const says = z => (z.place ? 2 : 0) + (z.start.length > 10 ? 1 : 0) + z.title.length / 100; if (says(x) > says(o)) Object.assign(o, x); continue; } }
+    if (type === 'festival') { const o = out.find(o => o.type === type && o.source === x.source && o.city === x.city && o.start.slice(0, 10) <= lastDay(x) && lastDay(o) >= x.start.slice(0, 10)); if (o) { const says = z => (z.place ? 2 : 0) + (z.start.length > 10 ? 1 : 0) + z.title.length / 100; const [a, b] = says(x) > says(o) ? [x, o] : [{ ...o }, x]; Object.assign(o, a, a.allDay && b.allDay ? { start: a.start < b.start ? a.start : b.start, end: [a.end, b.end].filter(Boolean).sort().at(-1) || null } : {}); continue; } }
     out.push(x);
   }
   return out.sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : a.city.localeCompare(b.city) || a.title.localeCompare(b.title)));
