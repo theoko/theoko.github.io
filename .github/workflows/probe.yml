@@ -1,0 +1,16 @@
+name: Probe
+on: { push: { branches: ['claude/project-thread-760xqd'], paths: ['tools/**'] } }
+permissions: { contents: read }
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm install --prefix work playwright-core
+      - run: node tools/live.mjs
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with: { name: shots, path: work/*.png }
