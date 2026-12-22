@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { build, pagerank, louvain, svd, wikiLinks } from '../tsearch/build.js'; import { Engine, sentences, mark, dist } from '../tsearch/engine.js'; import { tokens } from '../tsearch/text.js';
+import { build, pagerank, louvain, svd, wikiLinks, choose } from '../tsearch/build.js'; import { Engine, sentences, mark, dist } from '../tsearch/engine.js'; import { tokens, tidy } from '../tsearch/text.js';
 const topic = (name, titles, words, el) => Array.from({ length: 12 }, (_, i) => ({ t: `${name} ${titles.split(' ')[i]}`, b: `${name} is about ${words[i % words.length]} and ${words[(i + 1) % words.length]}. It also covers ${words[(i + 2) % words.length]} in some detail. Nobody agrees on ${words[(i + 3) % words.length]}.`, e: i ? 0 : el }));
 const docs = [...topic('Astronomy', 'basics history theory observatory catalog missions clubs debates records methods sites future', ['planets', 'telescopes', 'galaxies', 'orbits', 'comets'], 'Αστρονομία'), ...topic('Cooking', 'basics recipes hygiene schools restaurants tools books regions markets menus festivals careers', ['bread', 'soup', 'ovens', 'spices', 'knives'], 'Μαγειρική')].map((d, i, a) => ({ ...d, links: a.map((_, j) => j).filter(j => j !== i && (j < 12) === (i < 12) && (j % 12 === 0 || (i + j) % 5 === 0)) }));
 const ix = build(docs, { k: 8 }), E = () => new Engine(docs.map(d => [d.t, d.b, d.e]), ix), top = (e, q) => e.search(q).hits[0]?.d.t;
@@ -18,4 +18,14 @@ test('text: abbreviations do not end a sentence, marks keep the text, edit dista
 test('links of a page: article names only, tidy, once, none from notes or comments', () => {
   const w = "'''A''' is [[light|bright]] and [[Light]], see [[tf–idf#Uses|uses]], [[2001: A Space Odyssey]], [[machine_learning ]].<ref>[[Hidden note]]</ref><ref name=x /> <!-- [[Old]] --> [[File:X.png|thumb|a [[River]] view]] [[Category:Things]] [[:de:Licht]] [[#Here]] {{Infobox|x=[[Alan Turing]]}}";
   assert.deepEqual(wikiLinks(w), ['Light', 'Tf–idf', '2001: A Space Odyssey', 'Machine learning', 'River', 'Alan Turing']); assert.deepEqual(wikiLinks(''), []);
+});
+
+test('the crawl gives every seed its share, best voted pages first', () => {
+  const v = new Map([['Ring', { Algebra: 3 }], ['Field', { Algebra: 2 }], ['Group', { Algebra: 5 }], ['Bean', { Coffee: 0.1 }], ['Cup', { Coffee: 0.2, Algebra: 0.1 }]].map(([t, m]) => [t, new Map(Object.entries(m))]));
+  assert.deepEqual(choose(v, new Map([['Algebra', 2], ['Coffee', 1]]), 4), [['Cup', 'Coffee'], ['Group', 'Algebra'], ['Bean', 'Coffee'], ['Ring', 'Algebra']]); assert.equal(choose(v, new Map(), 99).length, 5); assert.deepEqual(choose(new Map(), new Map(), 3), []);
+});
+
+test('holes left by pronunciations are closed, real parentheses stay', () => {
+  for (const [a, b] of [['Crete ( KREET) is an island.', 'Crete is an island.'], ['Plato ( PLAY-toh; Ancient Greek: Πλάτων) was', 'Plato (Ancient Greek: Πλάτων) was'], ['Unix ( , YOO-niks; trademarked as UNIX) is', 'Unix (trademarked as UNIX) is'], ['It ( ) is', 'It is'], ['The Odyssey (, ODD-iss-ee; Ancient Greek: Ὀδύσσεια, romanized: Odýsseia [odyˈsːeːˌja]) is', 'The Odyssey (Ancient Greek: Ὀδύσσεια, romanized: Odýsseia) is'], ['An array [1, 2] stays', 'An array [1, 2] stays'], ['A set (of ABC things) has ( many small) parts', 'A set (of ABC things) has (many small) parts']]) assert.equal(tidy(a), b);
+  assert.deepEqual(sentences('Aristotle (Ancient Greek: Ἀριστοτέλης; 384–322 BC) was an ancient Greek philosopher. He wrote a great deal about nature.'), ['Aristotle (Ancient Greek: Ἀριστοτέλης; 384–322 BC) was an ancient Greek philosopher.', 'He wrote a great deal about nature.']);
 });

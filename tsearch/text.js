@@ -11,3 +11,5 @@ export function stem(w) {
 }
 export const words = s => fold(s).match(/[\p{L}\p{N}]+(?:[+#]+)?/gu) || [];
 export const tokens = s => words(s).filter(w => !STOPF.has(w)).map(stem);
+/** Wikipedia's plain text leaves holes where a pronunciation stood: "Crete ( KREET) is", "Plato ( PLAY-toh; Greek: ...)". Closes them. */
+export const tidy = s => s.replace(/\s*\[[^[\]]*[ˈˌːəɪʊɛɔæʃʒθðŋɒʌɡ][^[\]]*\]/g, '').replace(/\((?=[\s,;])\s*(?:[,;]\s*)*([^();]*)(;\s*)?/g, (m, first, semi) => (!first.trim() || /\p{Lu}{2}/u.test(first) ? '(' : '(' + first + (semi || ''))).replace(/\s*\(\s*\)/g, '').replace(/\s+([,.;])/g, '$1').replace(/\s+/g, ' ').trim();

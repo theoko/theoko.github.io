@@ -57,3 +57,10 @@ export function wikiLinks(text) {
   const out = new Set(); for (const m of text.replace(/<!--[\s\S]*?-->/g, '').replace(/<ref[^>]*\/>/gi, '').replace(/<ref[\s\S]*?<\/ref>/gi, '').matchAll(/\[\[([^[\]|#\n]+)(?:#[^[\]|\n]*)?(?:\|[^[\]]*)?\]\]/g)) { if (OTHER_SPACE.test(m[1])) continue; const t = m[1].replace(/_/g, ' ').replace(/\s+/g, ' ').replace(/^[:\s]+|\s+$/g, ''); if (t) out.add(t[0].toUpperCase() + t.slice(1)); }
   return [...out];
 }
+/** Which pages to read next. votes: title -> Map(seed -> weight). The seed with the fewest pages so far chooses first, so no field crowds out the others. */
+export function choose(votes, size, n) {
+  const by = new Map(); for (const [t, m] of votes) { let all = 0, seed = null, top = -1; for (const [o, w] of m) { all += w; if (w > top) { top = w; seed = o; } } if (!by.has(seed)) by.set(seed, []); by.get(seed).push([t, all]); }
+  for (const l of by.values()) l.sort((a, b) => b[1] - a[1]); const count = new Map([...by.keys()].map(o => [o, size.get(o) || 0])), out = [];
+  while (out.length < n && by.size) { let seed = null, low = Infinity; for (const o of by.keys()) if (count.get(o) < low) { low = count.get(o); seed = o; } const l = by.get(seed); out.push([l.shift()[0], seed]); count.set(seed, low + 1); if (!l.length) by.delete(seed); }
+  return out;
+}
