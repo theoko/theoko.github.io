@@ -5,14 +5,14 @@
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync, spawn } from 'node:child_process'; import { parseArgs } from 'node:util';
 import { Net } from './lib/net.mjs';
 import { isoDate } from '../stock-trends/backtest.js';
-import { quarterOf, reports, Quarter, compare, packFunds } from '../stock-trends/funds.js';
+import { quarterOf, reports, Quarter, compare, packFunds, spelling } from '../stock-trends/funds.js';
 const { values: a } = parseArgs({ options: { out: { type: 'string', default: 'data/funds' }, force: { type: 'boolean', default: false } } });
 const net = new Net({ ua: ['static-site-data-refresh/1.0', process.env.SEC_CONTACT].filter(Boolean).join(' '), perSec: { 'www.sec.gov': 2 }, timeout: 300000 }), OUT = path.resolve(a.out), file = path.join(OUT, 'index.json');
 const links = async (page, re) => { const r = await net.get(page); if (!r.ok) throw Error(`${page}: ${r.error}`); const l = new Map(); for (const m of r.body.matchAll(/href="([^"]+\.zip)"/g)) { const k = re.exec(m[1]); if (k && !l.has(k[1])) l.set(k[1], new URL(m[1], 'https://www.sec.gov').href); } return l; };
 const sets = await links('https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets', /(\d{2}[a-z]{3}\d{4}-\d{2}[a-z]{3}\d{4})_form13f/i), fails = await links('https://www.sec.gov/data/foiadocsfailsdatahtm', /cnsfails(\d{6}[ab])/i);
 const end = k => isoDate(k.split('-')[1].replace(/^(\d\d)([a-z]{3})(\d{4})$/i, '$1-$2-$3')), two = [...sets.keys()].sort((x, y) => (end(x) < end(y) ? -1 : 1)).slice(-2), hs = [...fails.keys()].sort().slice(-14);
 if (two.length < 2 || hs.length < 10) throw Error('too few files listed');
-const inputs = [...two, 'v2'].join(' '), old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null; if (old?.inputs === inputs && !a.force) { console.log('Nothing new.'); process.exit(0); }
+const inputs = [...two, 'v3'].join(' '), old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null; if (old?.inputs === inputs && !a.force) { console.log('Nothing new.'); process.exit(0); }
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'funds-'));
 const zip = async (url, name) => { const r = await net.get(url, { binary: true, maxBytes: 250e6 }); if (!r.ok || !r.body.length) throw Error(`${name}: ${r.error || 'too large'}`); const p = path.join(tmp, name + '.zip'); fs.writeFileSync(p, r.body); return p; };
@@ -24,7 +24,7 @@ async function each(p, name, want, fn) {
 }
 const all = async (p, name, want) => { const l = []; await each(p, name, want, x => l.push(x)); return l; };
 try {
-  const ticker = new Map(); for (const k of hs) { const p = await zip(fails.get(k), k); for (const line of execFileSync('unzip', ['-p', p], { maxBuffer: 200e6 }).toString('latin1').split('\n')) { const f = line.split('|'), t = f[2]?.replace(/[^A-Z]/g, ''); if (/^\d{8}$/.test(f[0]) && /^[0-9A-Z]{9}$/.test(f[1]) && /^[A-Z]{1,6}$/.test(t)) ticker.set(f[1], t); } fs.unlinkSync(p); }
+  const ticker = new Map(), spell = spelling(JSON.parse(fs.readFileSync('data/stock-trends/tickers.json', 'utf8')).map(x => x[0])); for (const k of hs) { const p = await zip(fails.get(k), k); for (const line of execFileSync('unzip', ['-p', p], { maxBuffer: 200e6 }).toString('latin1').split('\n')) { const f = line.split('|'), t = f[2]?.replace(/[^A-Z]/g, ''); if (/^\d{8}$/.test(f[0]) && /^[0-9A-Z]{9}$/.test(f[1]) && /^[A-Z]{1,6}$/.test(t)) ticker.set(f[1], spell(t)); } fs.unlinkSync(p); }
   console.log(`${ticker.size} numbers with a ticker, from ${hs[0]} to ${hs.at(-1)}`); const quarters = [], periods = [];
   for (const k of two) {
     const p = await zip(sets.get(k), k), submissions = await all(p, 'SUBMISSION.tsv', ['ACCESSION_NUMBER', 'FILING_DATE', 'SUBMISSIONTYPE', 'CIK', 'PERIODOFREPORT']), covers = await all(p, 'COVERPAGE.tsv', ['ACCESSION_NUMBER', 'AMENDMENTTYPE', 'FILINGMANAGER_NAME']), period = quarterOf(submissions), list = reports({ submissions, covers }, period), q = new Quarter(list, c => ticker.get(c) || c);

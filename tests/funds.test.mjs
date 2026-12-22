@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { quarterOf, reports, Quarter, split, compare, packFunds, unpackFunds, isTicker, KNOWN } from '../stock-trends/funds.js';
+import { quarterOf, reports, Quarter, split, compare, packFunds, unpackFunds, isTicker, spelling, KNOWN } from '../stock-trends/funds.js';
 const sub = (acc, cik, day, type = '13F-HR', period = '30-SEP-2026') => ({ ACCESSION_NUMBER: acc, CIK: cik, FILING_DATE: day, SUBMISSIONTYPE: type, PERIODOFREPORT: period }), cover = (acc, name, kind = '') => ({ ACCESSION_NUMBER: acc, FILINGMANAGER_NAME: name, AMENDMENTTYPE: kind });
 const row = (acc, id, shares, price, o = {}) => ({ ACCESSION_NUMBER: acc, CUSIP: id, NAMEOFISSUER: 'MADE UP INC', TITLEOFCLASS: 'COM', SSHPRNAMT: String(shares), VALUE: String(Math.round(shares * price)), SSHPRNAMTTYPE: 'SH', PUTCALL: '', ...o });
 /** A quarter in which manager i, called m<i>, holds what own(i) says: { number: [shares, price] }. */
@@ -31,4 +31,9 @@ test('funds: stock pickers are counted on their own, funds are told from compani
 test('funds: a known fund is found by the name it files under, and a ticker is not a number', () => {
   const find = n => KNOWN.filter(x => x[1].test(n)).map(x => x[0]); for (const [n, l] of [['BERKSHIRE HATHAWAY INC', 'Berkshire Hathaway'], ['DME Capital Management, LP', 'Greenlight'], ['BILL & MELINDA GATES FOUNDATION TRUST', 'Gates Foundation Trust'], ['Dodge & Cox', 'Dodge & Cox']]) assert.deepEqual(find(n), [l]); assert.deepEqual(find('Sample Berkshire Advisors'), []);
   assert.ok(isTicker('AAPL')); assert.ok(!isTicker('037833100'));
+});
+
+test('tickers are spelled as in the list of companies', () => {
+  const s = spelling(['BRK-B', 'AAPL', 'AB', 'A-B']); assert.deepEqual(['BRKB', 'AAPL', 'AB', 'ZZZ'].map(s), ['BRK-B', 'AAPL', 'AB', 'ZZZ']);
+  assert.deepEqual(['BRK-B', 'V', '084670108'].map(isTicker), [true, true, false]);
 });

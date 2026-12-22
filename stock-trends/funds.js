@@ -97,4 +97,6 @@ export function unpackFunds(j) {
   return { ...j, shares, by, known: j.known.map(([label, full, id, value, was, count, fresh, gone, hold, out]) => ({ label, full, id, value: value * 1e6, was: was == null ? null : was * 1e6, count, fresh, gone, hold: hold.map(([k, part, change]) => ({ k, name: name(k), part, change })), out: out.map(([k, part]) => ({ k, name: name(k), part })) })) };
 }
 /** A key is a ticker when the SEC's price files name it, and a nine-character number otherwise. */
-export const isTicker = k => /^[A-Z]{1,6}$/.test(k);
+export const isTicker = k => /^[A-Z]{1,6}(-[A-Z]{1,3})?$/.test(k);
+/** The fails-to-deliver files write BRKB where the SEC's list of companies writes BRK-B. This gives the spelling of the list. */
+export function spelling(list) { const known = new Set(list), dash = new Map(list.filter(t => t.includes('-')).map(t => [t.replace(/-/g, ''), t])); return t => (known.has(t) ? t : dash.get(t) || t); }
