@@ -15,6 +15,7 @@ on:
       - "stock-trends/house.js"
       - "stock-trends/puts.js"
       - "stock-trends/puts-past.js"
+      - "stock-trends/results.js"
       - "stock-trends/gauge.js"
       - "stock-trends/funds.js"
       - "stock-trends/funds-past.js"

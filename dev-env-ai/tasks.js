@@ -1,7 +1,7 @@
 // The plan as tasks that VS Code runs one after the other in its own terminal. Pure functions that return text, nothing in here runs.
 // One file serves everyone on a project: each task holds the command for macOS, Windows and Linux, and VS Code picks the right one.
-import { ALREADY, plan } from './planner.js'; import { extensions, safe } from './files.js'; import { follow, line, PATH, STOP } from './follow.js';
-const SYSTEMS = [['osx', 'mac'], ['windows', 'win'], ['linux', 'linux']], IN = /^cd "([^"]+)" && (.+)$/;
+import { ALREADY, plan } from './planner.js'; import { extensions, safe } from './files.js'; import { FIRST, anyLinux } from './linux.js'; import { follow, line, PATH, STOP } from './follow.js';
+const SYSTEMS = [['osx', 'mac'], ['windows', 'win'], ['linux', 'linux']], FAMILIES = ['fedora', 'arch'], IN = /^cd "([^"]+)" && (.+)$/;
 // VS Code puts the whole command between double quotes for PowerShell, and reads ${…} as a name of its own. So neither may be in a command.
 const q = (s, os) => `'${String(s).replace(/'/g, os === 'win' ? "''" : "'\\''")}'`;
 const found = (s, os) => { const bin = s.check?.split(' ')[0]; return !bin ? '' : os === 'win' ? `$c = Get-Command ${bin} -ErrorAction SilentlyContinue; if ($c -and $c.Source -notlike '*\\WindowsApps\\*')` : os === 'mac' && s.id === 'cpp' ? 'if xcode-select -p >/dev/null 2>&1' : `if command -v ${bin} >/dev/null 2>&1`; };
@@ -12,8 +12,8 @@ function install(s, os) {
   if (os === 'win') { const go = s.commands ? s.commands.map(c => `${c}; ${c.startsWith('winget') ? `if ($LASTEXITCODE -and $LASTEXITCODE -notin ${ALREADY}) { exit $LASTEXITCODE }` : STOP}`).join('; ') : byHand; return `${PATH}; ${here ? `${here} { ${first}; ${s.check} } else { ${go} }` : go}`; }
   const go = s.commands ? s.commands.join(' && ') : byHand; return here ? `${here}; then ${first}; ${s.check}; else ${go}; fi` : go;
 }
-/** Homebrew, winget or apt-get, before anything needs it. */
-const manager = { mac: `command -v brew >/dev/null 2>&1 || { echo 'Install Homebrew first: https://brew.sh'; exit 1; }`, win: `if (Get-Command winget -ErrorAction SilentlyContinue) { winget --version } else { echo 'Install winget first: https://learn.microsoft.com/windows/package-manager/winget/'; exit 1 }`, linux: 'sudo apt-get update' };
+/** Homebrew, winget or the package manager of the Linux, before anything needs it. */
+const manager = { mac: `command -v brew >/dev/null 2>&1 || { echo 'Install Homebrew first: https://brew.sh'; exit 1; }`, win: `if (Get-Command winget -ErrorAction SilentlyContinue) { winget --version } else { echo 'Install winget first: https://learn.microsoft.com/windows/package-manager/winget/'; exit 1 }`, ...FIRST };
 /** Looks for every tool once more, because a step that has to be done by hand does not stop the others. */
 function summary(steps, os) {
   const l = steps.filter(s => s.check); if (os === 'win') return `${PATH}; $missing = 0; ${l.map(s => `${found(s, os)} { echo ${q('here: ' + s.name, os)} } else { echo ${q('MISSING: ' + s.name, os)}; $missing = 1 }`).join('; ')}; exit $missing`;
@@ -22,7 +22,7 @@ function summary(steps, os) {
 /** Commands of the project, in the folder where each one belongs. The Python environment is opened in the same shell, or it would be gone again. */
 function inside(commands, os, venv = []) {
   if (os !== 'win') return [...venv, ...commands.map(c => (IN.test(c) && commands.length > 1 ? `(${c})` : c))].join(' && ');
-  return [PATH, ...venv.map(c => c.replace(/^\.venv/, '& .\\.venv')), ...commands.map(c => { const m = c.match(IN), run = (m ? m[2] : c).replace(/^sh \.\/gradlew/, '.\\gradlew.bat').replace(/^bin\//, 'ruby bin/').replace(/"/g, "'").replace(/ -- /g, " '--' "); return m ? `Push-Location ${q(m[1].replace(/\//g, '\\'), os)}; ${run}; ${STOP}; Pop-Location` : `${run}; ${STOP}`; })].join('; ');
+  return [PATH, ...venv.map(c => c.replace(/^\.venv/, '& .\\.venv')), ...commands.map(c => { const m = c.match(IN), run = (m ? m[2] : c).replace(/^sh \.\/gradlew/, '.\\gradlew.bat').replace(/^bin\//, 'ruby bin/').replace(/^curl /, 'curl.exe ').replace(/"/g, "'").replace(/ -- /g, " '--' "); return m ? `Push-Location ${q(m[1].replace(/\//g, '\\'), os)}; ${run}; ${STOP}; Pop-Location` : `${run}; ${STOP}`; })].join('; ');
 }
 /** Writes files into a folder of the File System Access API. What is there already stays as it is. Returns { put, kept }, both as paths. */
 export async function putInto(dir, files) {
@@ -36,7 +36,7 @@ export async function putInto(dir, files) {
 }
 /** The steps of a pasted guide as tasks. chosen: a Map from the number of a part to true or false, where a person has changed the first choice. Returns { tasks, main, left, root, parts, waits }. root: the folder that the guide fetches. waits: a step needs a person. */
 function fromGuide(guide, chosen, task, all) {
-  const on = Object.fromEntries(SYSTEMS.map(([, os]) => [os, follow(guide, os)])), { steps, starts, asks, left } = on.mac, text = s => s.replace(/\$\{/g, '$ {'), make = (key, i) => os => line(on[os][key][i], on[os], os), tasks = [], main = [];
+  const on = Object.fromEntries([...SYSTEMS.map(x => x[1]), ...FAMILIES].map(os => [os, follow(guide, os)])), { steps, starts, asks, left } = on.mac, text = s => s.replace(/\$\{/g, '$ {'), make = (key, i) => os => line(on[os][key][i], on[os], os), tasks = [], main = [];
   const many = (key, word, more, together) => { const l = on.mac[key].map((x, i) => task(text(`${word}: ${x.cmd}${on.mac[key].slice(0, i).some(y => y.cmd === x.cmd) ? ` (${i + 1})` : ''}`), `In ${x.way.findLast(p => p.go || p.root)?.go || x.way.findLast(p => p.root)?.root || 'the open folder'}`, make(key, i), more)); tasks.push(...l); const usual = l.filter((t, i) => !on.mac[key][i].aside).map(t => t.label); if (usual.length < 2 || !together) return usual; tasks.push(all(together, 'Side by side, each in its own terminal', usual)); return [together]; };
   const own = steps.map((s, i) => task(text(`Guide ${i + 1}: ${s.title}`), text(s.parts.flatMap(p => p.run || p.clone || p.hand || (p.copy ? `cp ${p.copy.join(' ')}` : [])).join(', ')), make('steps', i), { presentation: { panel: 'shared', focus: true, showReuseMessage: false, echo: false } })); tasks.push(...own);
   const picked = steps.map((s, i) => chosen?.get(i) ?? !s.aside), inOrder = own.filter((t, i) => picked[i]);
@@ -48,11 +48,11 @@ function fromGuide(guide, chosen, task, all) {
  * Returns the files for the .vscode folder as { path, text, about }. The first one also has main, the names of the tasks that a person picks.
  */
 export function editorFiles({ tools, asks = new Map(), project = [], tests = [], starts = [], real = false, guide = null, chosen = null }) {
-  const on = Object.fromEntries(SYSTEMS.map(([, os]) => [os, plan({ tools, asks, project: [] }, os)])), steps = on.mac.steps, commands = [...new Set(project)], own = commands.filter(c => c !== 'VENV' && safe(c)), checks = tests.filter(safe), start = starts.filter(safe), env = commands.includes('VENV'); if (!steps.length && !guide?.sections.length) return [];
-  const each = f => Object.fromEntries(SYSTEMS.map(([k, os]) => [k, { command: f(os) }])), task = (label, detail, f, more) => ({ label, detail, type: 'shell', ...each(f), problemMatcher: [], presentation: { panel: 'shared', focus: true, showReuseMessage: false }, ...more }), all = (label, detail, dependsOn, more) => ({ label, detail, dependsOn, problemMatcher: [], ...more });
+  const on = Object.fromEntries([...SYSTEMS.map(x => x[1]), ...FAMILIES].map(os => [os, plan({ tools, asks, project: [] }, os)])), steps = on.mac.steps, commands = [...new Set(project)], own = commands.filter(c => c !== 'VENV' && safe(c)), checks = tests.filter(safe), start = starts.filter(safe), env = commands.includes('VENV'); if (!steps.length && !guide?.sections.length) return [];
+  const each = f => Object.fromEntries(SYSTEMS.map(([k, os]) => [k, { command: os === 'linux' ? anyLinux(f) : f(os) }])), task = (label, detail, f, more) => ({ label, detail, type: 'shell', ...each(f), problemMatcher: [], presentation: { panel: 'shared', focus: true, showReuseMessage: false }, ...more }), all = (label, detail, dependsOn, more) => ({ label, detail, dependsOn, problemMatcher: [], ...more });
   // The environment is made by the first command that needs it. Later tasks only open it.
   const venv = (os, make) => (!env ? [] : plan({ tools, asks, project: ['VENV'] }, os).project.slice(make ? 0 : 1)), python = c => /^(python|pip|django-admin|jupyter)\b/.test(c.match(IN)?.[2] || c), group = kind => ({ group: { kind, isDefault: true } }), names = steps.map(s => `Install ${s.name}`);
-  const tasks = !steps.length ? [] : [all('Set up this computer', `${names.length + 2} steps. It stops at the first one that fails.`, ['Check the package manager', ...names, 'Look for every tool'], { dependsOrder: 'sequence' }), task('Check the package manager', 'Homebrew, winget or apt-get', os => manager[os]),
+  const tasks = !steps.length ? [] : [all('Set up this computer', `${names.length + 2} steps. It stops at the first one that fails.`, ['Check the package manager', ...names, 'Look for every tool'], { dependsOrder: 'sequence' }), task('Check the package manager', 'Homebrew, winget, apt-get, dnf or pacman', os => manager[os]),
     ...steps.map((s, i) => task(names[i], 'Skipped when it is already here', os => install(on[os].steps.find(x => x.id === s.id), os))), task('Look for every tool', 'Says what is here and what is missing', os => summary(on[os].steps, os))];
   if (own.length || env) tasks.push(task(real ? 'Install the project' : 'Create the project', own.join(', ') || 'Makes the Python environment', os => inside(own, os, venv(os, true)), real ? group('build') : {}));
   const run = (word, list, more, last) => { const l = list.map(c => { const m = c.match(IN); return task(`${word}: ${m ? `${m[2]} (${m[1]})` : c}`, `In ${m ? m[1] : 'the project folder'}`, os => inside([c], os, python(c) ? venv(os) : []), more); }); if (l.length === 1) Object.assign(l[0], last); tasks.push(...l); return l.map(t => t.label); };

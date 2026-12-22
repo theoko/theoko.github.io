@@ -6,7 +6,7 @@ import { chain } from '../assets/lib/deribit.js';
 import { price, greeks, payoff, analyse } from './options.js';
 import { market } from './live.js';
 import { backtest } from './backtest-page.js';
-import { puts } from './puts-page.js';
+import { puts } from './puts-page.js'; import { resultsPage } from './results-page.js'; import { answerOf, leapsFile } from './results-live.js'; import { moved, record } from './results.js';
 import { past } from './past-page.js';
 import { funds, loadFunds, ownersOf } from './funds-page.js';
 import { edgar, title } from './daily.js';
@@ -26,6 +26,8 @@ const fail = (host, t) => fill(host, h('div', { class: 'note bad' }, t));
 const link = (href, t) => h('a', { href, target: '_blank', rel: 'noopener' }, t);
 const metric = (k, v, c) => h('div', {}, h('div', { class: 'k' }, k), h('div', { class: 'v ' + (c || '') }, v));
 const has = (q, ...f) => !q || q.toLowerCase().split(/\s+/).every(w => f.some(x => String(x || '').toLowerCase().includes(w)));
+/** Marks the link of the part of a page that is open. */
+const tabsOf = (id, hash) => { for (const l of $(id).children) { const on = l.hash === hash; l.classList.toggle('on', on); if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); } };
 const debounce = (f, ms = 180) => { let t; return () => { clearTimeout(t); t = setTimeout(f, ms); }; };
 const listen = (ids, f) => { const d = debounce(f); for (const i of ids) $(i).addEventListener('input', d); };
 const highs = once(() => loadData('stock-trends/highs.json').catch(() => ({})));
@@ -49,7 +51,9 @@ function leftOut({ moved, twice, odd }) {
   const list = l => l.slice(0, 12).map((r, i) => [i > 0 && ', ', link(edgar(r.u), `${r.t || title(r.c)} ${compact(r.v)}`)]), row = (l, text) => l.length > 0 && h('li', {}, h('b', {}, `${l.length} ${l.length === 1 ? 'trade' : 'trades'}`), ` ${text} `, list([...l].sort((a, b) => b.v - a.v)), l.length > 12 && `, and ${l.length - 12} more`, '.');
   return moved.length + twice.length + odd.length > 0 && h('details', { class: 'panel left-out' }, h('summary', {}, `${moved.length + twice.length + odd.length} trades in these filings do not count here`), h('ul', { class: 'small muted' }, row(odd, 'at a price the listed share did not have. It is another class of share or a mistake of the filer.'), row(twice, 'reported again by another holder of the same shares. The first report counts.'), row(moved, 'where one filing reports the same shares as sold and as bought, at one price. Such shares usually move inside a family or a fund.')));
 }
-async function insiders() {
+async function insiders(arg) {
+  const ahead = arg === 'results'; tabsOf('#itabs', '#insiders' + (ahead ? '=results' : '')); $('#itrades').hidden = ahead; $('#iahead').hidden = !ahead;
+  if (ahead) return resultsPage($('#iahead'), { title, star, accuracy: ACCURACY, groups: async n => buysByCompany((await dayFiles('insiders', n)).rows) });
   const host = $('#iout'), no = ++iNo; if (!host.firstChild) spin(host, 'Loading filings');
   let d; try { d = await dayFiles('insiders', +$('#idays').value); } catch { return fail(host, 'The insider filings did not load. Reload the page to try again.'); } if (no !== iNo) return;
   const q = $('#iq').value.trim(), side = $('#iside').value, min = +$('#imin').value, all = d.rows.filter(r => r.v >= min && has(q, r.t, r.c, r.o)), rows = side === '' ? all : all.filter(r => r.b === +side);
@@ -59,7 +63,7 @@ async function insiders() {
     dataTable([{ h: 'Filed', v: r => r.f }, { h: 'Company', v: r => r.t || r.c, c: r => h('span', { class: 'wide', style: 'display:inline-block' }, h('strong', {}, r.t || '—'), ' ', title(r.c)) }, { h: 'Insider', v: r => r.o, c: r => h('span', { class: 'wide', style: 'display:inline-block' }, title(r.o), h('br'), h('span', { class: 'muted small' }, r.r)) }, { h: 'Side', v: r => r.b, c: r => h('span', { class: 'tag ' + (r.b ? 'good' : 'bad') }, r.b ? 'Buy' : 'Sell') }, { h: 'Shares', v: r => r.s, c: r => r.s.toLocaleString('en-US'), r: true }, { h: 'Price', v: r => r.p, c: r => money(r.p, 2), r: true }, { h: 'Value', v: r => r.v, c: r => money(r.v), r: true }, { h: 'Plan', v: r => r.x, c: r => (r.x ? '10b5-1' : '') }, { h: 'Filing', v: r => r.u, c: r => link(edgar(r.u), 'Form 4') }], rows, { sort: 6, empty: 'No trade matches these filters.' }),
     h('p', { class: 'muted small' }, 'Open-market trades only: grants, gifts and option exercises are left out, and sales are kept from $100,000 up. A 10b5-1 plan means the trade was scheduled in advance. Very large amounts are often transfers between related holders, which the filing explains.'), leftOut(d));
 }
-listen(['#iq', '#iside', '#imin', '#idays'], insiders);
+listen(['#iq', '#iside', '#imin', '#idays'], () => insiders());
 
 // ---------- congress ----------
 const house = once(() => loadData('stock-trends/congress.json'));
@@ -117,8 +121,9 @@ async function company(e) {
   try {
     const l = await tick(), dash = t => t.replace(/[./]/, '-'), m = findCompany(l, q); if (!m) return fail(host, `No listed company matches “${$('#tq').value.trim()}”.`);
     const s = await getJson(`https://data.sec.gov/submissions/CIK${String(m[1]).padStart(10, '0')}.json`), R = s.filings.recent, next = nextResults(s, new Date().toISOString().slice(0, 10)), f = $('#tform2').value, re = f && new RegExp(f), rows = R.form.map((x, i) => ({ form: x, date: R.filingDate[i], what: R.primaryDocDescription[i], items: R.items[i], acc: R.accessionNumber[i], doc: R.primaryDocument[i] })).filter(r => !re || re.test(r.form));
-    const [mood, said, own, ins, con] = await Promise.all([fearOf(m[0]), voicesOf(m[0], { load: agreement, title }), ownersOf(m[0]), dayFiles('insiders', 60).then(d => d.rows.filter(r => r.k === m[1]), () => []), house().then(d => Object.values(d.filings).flatMap(x => x.trades.filter(t => dash(t.ticker) === m[0]).map(t => x.name)), () => [])]);
-    fill(host, h('div', { class: 'row between' }, h('div', {}, h('h2', {}, s.name), h('p', { class: 'muted' }, [s.tickers?.join(', '), s.exchanges?.filter(Boolean)[0], s.sicDescription].filter(Boolean).join(' · '))), star({ k: m[1], t: m[0], c: m[2] }, true)), h('div', { class: 'metrics' }, metric('Insider purchases here', ins.filter(r => r.b).length), metric('Insider sales here', ins.filter(r => !r.b).length), metric('House members who traded it', new Set(con).size), mood && metric('Fear and greed', `${mood.score}, ${mood.band.toLowerCase()}`), metric('Filings shown', rows.length), next && metric('Next results, an estimate', `around ${new Date(next.day + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}`)), next && h('p', { class: 'muted small' }, `A year ago the results of the same quarter came on ${next.was}. The estimate: ${ACCURACY[0].toLowerCase() + ACCURACY.slice(1)}`), said, own,
+    const [far, mood, said, own, ins, con] = await Promise.all([leapsFile(), fearOf(m[0]), voicesOf(m[0], { load: agreement, title }), ownersOf(m[0]), dayFiles('insiders', 60).then(d => d.rows.filter(r => r.k === m[1]), () => []), house().then(d => Object.values(d.filings).flatMap(x => x.trades.filter(t => dash(t.ticker) === m[0]).map(t => x.name)), () => [])]);
+    const past = record(far, m[0], answerOf(s).days);
+    fill(host, h('div', { class: 'row between' }, h('div', {}, h('h2', {}, s.name), h('p', { class: 'muted' }, [s.tickers?.join(', '), s.exchanges?.filter(Boolean)[0], s.sicDescription].filter(Boolean).join(' · '))), star({ k: m[1], t: m[0], c: m[2] }, true)), h('div', { class: 'metrics' }, metric('Insider purchases here', ins.filter(r => r.b).length), metric('Insider sales here', ins.filter(r => !r.b).length), metric('House members who traded it', new Set(con).size), mood && metric('Fear and greed', `${mood.score}, ${mood.band.toLowerCase()}`), metric('Filings shown', rows.length), next && metric('Next results, an estimate', `around ${new Date(next.day + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}`)), past.length > 0 && h('p', {}, `On the last results, newest first, the share went ${moved(past)}. `, h('span', { class: 'muted small' }, 'From the last closing price before them to the first one after them that the SEC prints, often two or three days.')), next && h('p', { class: 'muted small' }, `A year ago the results of the same quarter came on ${next.was}. The estimate: ${ACCURACY[0].toLowerCase() + ACCURACY.slice(1)}`), said, own,
       dataTable([{ h: 'Filed', v: r => r.date }, { h: 'Form', v: r => r.form, c: r => link(`https://www.sec.gov/Archives/edgar/data/${m[1]}/${r.acc.replace(/-/g, '')}/${r.doc || ''}`, r.form) }, { h: 'About', v: r => r.what, c: r => (r.what && r.what !== r.form ? r.what : '') }, { h: 'News about', v: r => r.items, c: r => h('span', { class: 'wide small', style: 'display:inline-block' }, itemWords(r.items).join(', ')) }], rows, { sort: 0, empty: 'No filing of that kind.' }));
   } catch { fail(host, 'SEC EDGAR did not answer. Wait a moment and try again.'); }
 }
