@@ -1,7 +1,0 @@
-// Temporary probe: the comparison itself, asked for real.
-import fs from 'node:fs'; import { Engine } from '../tsearch/engine.js'; import { sides, pairOf, times } from '../tsearch/compare.js'; import { gather } from '../tsearch/compare-card.js';
-const real = globalThis.fetch, wait = ms => new Promise(r => setTimeout(r, ms)); let n = 0; globalThis.fetch = async (u, o = {}) => { n++; for (let i = 0; ; i++) { await wait(1600 + i * 9000); const r = await real(u, { ...o, signal: undefined, headers: { ...o.headers, 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) site-probe' } }); if (r.status !== 429 || i > 2) return r; } };
-const d = JSON.parse(fs.readFileSync('data/tsearch/docs.json')), E = new Engine(d.docs, JSON.parse(fs.readFileSync('data/tsearch/index.json')));
-for (const q of ['apple vs orange', 'react vs vue', 'messi vs ronaldo', 'bitcoin vs gold', 'lion vs tiger', 'mount everest vs mount olympus', 'apple vs samsung', 'nile vs amazon', 'flu vs cold', 'mercury vs venus', 'tesla vs edison', 'tesla vs bmw', 'jordan vs egypt', 'jordan vs lebron james']) try {
-  n = 0; const s = sides(q), pair = pairOf(E, s), { x, y, rows } = await gather(s, pair); console.log('##', q, '| index:', pair.map(p => p?.t).join(' ; '), '| pages:', x?.title, ';', y?.title, '| asked', n, '| rows', rows?.length); for (const r of rows || []) console.log('##    ', r.label, '|', r.a.text, r.a.year || '', '|', r.b.text, r.b.year || '', r.ratio ? '| ' + times(r.ratio) : '', r.same ? '(same)' : '');
-} catch (e) { console.log('##ERR', q, e.message); }

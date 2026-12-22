@@ -100,7 +100,7 @@ export function candleChart(host, { bars, slots = 0, levels = [], marks = [], la
       let ty = y(l.v) + 4; if (placed.length && ty - placed[placed.length - 1] < 13) ty = placed[placed.length - 1] + 13; placed.push(ty);
       svg.append(h('line', { x1: m.l, x2: w - m.r, y1: y(l.v), y2: y(l.v), stroke: INK, 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }), h('text', { x: w - m.r + 6, y: ty, fill: TEXT }, l.name));
     }
-    for (const k of marks) { const i = bars.findIndex(b => b.min === k.min); if (i >= 0) svg.append(h('circle', { cx: x(i), cy: y(k.v), r: 5, fill: k.color || TEXT, stroke: '#111215', 'stroke-width': 2 }, h('title', {}, k.name))); }
+    for (const k of marks) { const i = bars.findIndex(b => b.min === k.min); if (i >= 0) svg.append(h('circle', { cx: x(i), cy: y(k.v), r: k.r || 5, fill: k.color || TEXT, stroke: '#111215', 'stroke-width': 2 }, h('title', {}, k.name))); }
     svg.append(h('text', { x: m.l, y: H - 8, fill: INK }, time(bars[0])), (n >= slots || x(n - 1) > m.l + 90) && h('text', { x: n < slots ? x(n - 1) : w - m.r, y: H - 8, fill: INK, 'text-anchor': n < slots ? 'middle' : 'end' }, time(bars[n - 1])) || '');
     readout(svg, w, H, m, n, x, i => { const b = bars[i]; return `${time(b)}  O ${fmt(b.o)}  H ${fmt(b.h)}  L ${fmt(b.l)}  C ${fmt(b.c)}`; });
     return svg;

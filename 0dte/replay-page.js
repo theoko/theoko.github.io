@@ -6,6 +6,8 @@ import { clean, dealt, enter, hide, mark, pick, playable, ruled, score, verdict 
 
 const KEY = '0dte:replay', read = () => { try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch { return []; } }, write = l => { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { toast('This browser does not keep data here, so your score is lost when you close the page.'); } };
 const sign = x => (x > 0 ? '+' : x < 0 ? '−' : '') + (Math.abs(x) * 100).toFixed(2) + '%', color = x => (x > 0 ? 'good' : x < 0 ? 'bad' : ''), day = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+/** Closer than this, two results are the same. */
+const LEVEL = 0.0002;
 const YOU = 'var(--accent)', THEM = '#d98a12', dot = c => h('span', { class: 'dot', 'aria-hidden': 'true', style: `background:${c}` });
 let S, host, G = null, timer = 0, speed = 500, wired = false, memory = null;
 const rounds = () => (memory ??= read()), market = () => S.live || S.key.slice(0, 200), here = () => rounds().filter(r => r.m === market());
@@ -39,15 +41,16 @@ function paint() {
   // The buttons are only built again when they change, so the keyboard keeps its place while the session runs.
   const keys = host.querySelector('#rpKeys'), kind = [G.d, G.over, !!G.pos, !!G.out, late, !!timer].join(); host.querySelector('#rpSpeed').hidden = G.over; if (keys.dataset.kind !== kind) { const was = keys.contains(document.activeElement) && document.activeElement.title; keys.dataset.kind = kind;
     fill(keys, G.over ? btn('Next session', 'N', again, { main: true }) : [G.pos ? !G.out && btn('Close the trade', 'C', close, { main: true }) : [btn('Buy', 'B', () => open('LONG'), { off: late }), btn('Sell short', 'S', () => open('SHORT'), { off: late })], btn('Next candle', 'right arrow', () => next()), btn(timer ? 'Pause' : 'Play', 'space', play), btn('Show the rest', 'End', () => next(999))]); if (was) ([...keys.children].find(b => b.title === was) || keys.querySelector('button')).focus(); }
-  const marks = [G.pos && { min: G.pos.min, v: view(G.pos.e), name: 'Your entry' }, G.out && { min: G.out.exitMin, v: view(G.out.exit), name: 'Your exit' }, ...(G.over && G.rule?.result === 'TRADED' ? [{ min: G.rule.entryMin, v: G.rule.entry, name: 'The rules went in', color: THEM }, { min: G.rule.exitMin, v: G.rule.exit, name: 'The rules went out', color: THEM }] : [])].filter(Boolean);
+  const theirs = G.over && G.rule?.result === 'TRADED' ? [{ min: G.rule.entryMin, v: G.rule.entry, name: 'The rules went in' }, { min: G.rule.exitMin, v: G.rule.exit, name: 'The rules went out' }] : [];
+  const marks = [...theirs.map(k => ({ ...k, color: THEM, r: 7 })), G.pos && { min: G.pos.min, v: view(G.pos.e), name: 'Your entry' }, G.out && { min: G.out.exitMin, v: view(G.out.exit), name: 'Your exit' }].filter(Boolean);
   candleChart(c, { bars: (G.over ? G.bars : G.view).slice(0, G.shown), slots: G.bars.length, levels: levels(), marks, label: G.over ? `Session of ${G.d}` : `A past session until ${hhmm(now.min + G.step)}`, time: b => hhmm(b.min), ...(!G.over && { fmt: v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2) + '%' }) });
 }
 function again() { deal(); draw(host, S); }
 
 function result() {
-  const r = G.rule, y = G.out?.made || 0, d = y - G.did, said = Math.abs(d) < 5e-5 ? 'You and the rules ended level.' : d > 0 ? 'You did better than the rules.' : 'The rules did better.';
+  const r = G.rule, y = G.out?.made || 0, d = y - G.did, said = Math.abs(d) < LEVEL ? 'You and the rules ended level.' : d > 0 ? 'You did better than the rules.' : 'The rules did better.';
   const rule = r?.result === 'TRADED' ? [`The rules ${r.direction === 'LONG' ? 'bought' : 'sold short'} at ${hhmm(r.entryMin + G.step)} and left at ${hhmm(r.exitMin + G.step)} (${r.reason.toLowerCase()}): `, h('b', { class: color(G.did) }, sign(G.did)), '. Their trade is orange in the chart.'] : `The rules did not trade${r?.result === 'NO_BREAKOUT' ? ', because no candle closed outside the opening range in time' : r?.reason ? ` (${r.reason.toLowerCase()})` : ''}.`;
-  return h('div', { class: 'note ' + (d > 5e-5 ? 'good' : '') }, h('b', {}, said + ' '), G.pos ? ['You ', G.pos.long ? 'bought' : 'sold short', ` at ${hhmm(G.pos.min + G.step)} and left at ${hhmm(G.out.exitMin + G.step)}: `, h('b', { class: color(y) }, sign(y)), '. '] : 'You stayed out. ', rule);
+  return h('div', { class: 'note ' + (d >= LEVEL ? 'good' : '') }, h('b', {}, said + ' '), G.pos ? ['You ', G.pos.long ? 'bought' : 'sold short', ` at ${hhmm(G.pos.min + G.step)} and left at ${hhmm(G.out.exitMin + G.step)}: `, h('b', { class: color(y) }, sign(y)), '. '] : 'You stayed out. ', rule);
 }
 function tally() {
   const l = here(), s = score(l), v = verdict(s), g = s.gap, c = h('div'), per = g && `${sign(g.mean)} a day, and with ${s.n} days the true gap may be anything from ${sign(g.lo)} to ${sign(g.hi)}`;
