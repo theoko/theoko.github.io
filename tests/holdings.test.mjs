@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { account, amount, brief, cleaned, matcher, meaning, stands } from '../stock-trends/holdings.js';
+import { before, account, amount, brief, cleaned, matcher, meaning, stands, usually } from '../stock-trends/holdings.js';
 import { readPositions } from '../stock-trends/broker.js';
 
 const ALL = [['AAPL', 1, 'Apple Inc.'], ['AMZN', 2, 'AMAZON COM INC'], ['APC', 3, 'Another Petroleum Co'], ['BRK-A', 4, 'BERKSHIRE HATHAWAY INC'], ['BRK-B', 4, 'BERKSHIRE HATHAWAY INC'], ['ACN', 5, 'Accenture plc'], ['IGLN', 6, 'Iguana Lines Inc'], ['KO', 7, 'COCA COLA CO']], today = '2026-12-21';
@@ -33,6 +33,17 @@ test('what deserves a look, the pressing things first', () => {
   const l = stands(a, { found, next: { 1: { day: '2026-12-30' }, 7: { day: '2027-02-20' } }, day: '2026-12-01', today }).map(x => `${x.t}: ${x.text}`);
   assert.match(l[0], /20 days old/); assert.ok(l.some(x => /^KO: You sold 1 call at \$200 without the shares/.test(x))); assert.ok(l.some(x => /^AAPL: The price is under the strike of the put at \$310 that you sold, with 3 days left/.test(x))); assert.ok(l.some(x => /you need \$31,000\. The file shows \$500 in cash/.test(x)));
   assert.ok(l.some(x => /^AAPL: It is \d+% of the account/.test(x))); assert.ok(l.some(x => /write-down, December 12/.test(x))); assert.ok(l.some(x => /^KO: A Person bought/.test(x))); assert.ok(l.some(x => /around December 30, by an estimate/.test(x))); assert.ok(!l.some(x => /another company|B sold/.test(x))); assert.equal(l.length, 8);
+});
+test('results: the usual move in words and money, and which options end after them', () => {
+  const past = [{ move: 0.12 }, { move: -0.081 }, { under: 0.042 }, { move: -0.15 }]; assert.deepEqual(usually(past, { v: 3000, cur: 'USD' }, 'EUR'), { size: 0.081, atMost: false, text: '8.1%', money: '$243' });
+  assert.deepEqual(usually([{ under: 0.04 }, { under: 0.05 }, { move: 0.2 }], { v: null }, 'USD'), { size: 0.05, atMost: true, text: 'at most 5.0%', money: '' }); assert.equal(usually([{ move: 0.1 }], { v: 1 }, 'USD'), null); assert.equal(usually(undefined, { v: 1 }, 'USD'), null);
+  const o = { put: true, K: 90, S: 100, days: 24, inside: false }, next = { day: '2027-01-14' }; assert.deepEqual(before(o, next, past, '2026-12-21'), { inside: true, day: '2027-01-14', far: 1, of: 4 }); assert.deepEqual(before({ ...o, put: false, K: 110 }, next, past, '2026-12-21'), { inside: true, day: '2027-01-14', far: 1, of: 4 });
+  assert.equal(before({ ...o, days: 23 }, next, past, '2026-12-21').inside, false); assert.equal(before(o, { day: '2026-12-01' }, past, '2026-12-21').inside, true, 'overdue results can come any day'); assert.equal(before({ ...o, S: null }, next, past, '2026-12-21').far, 0, 'without a price nothing is claimed'); assert.equal(before(o, undefined, past, '2026-12-21'), null); assert.equal(before({ ...o, days: -1 }, next, past, '2026-12-21'), null);
+});
+test('what deserves a look: a sold option that ends after the results, also without a share of the company', () => {
+  const a = run(file([share('KO', 100, 7000)], [opt('AAPL', true, 270, -1), opt('AAPL', true, 200, -1), opt('AAPL', true, 280, 1)])); a.options.forEach(o => { o.S = 300; o.inside = false; }); const past = { 1: [{ move: -0.12 }, { move: 0.09 }, { move: -0.2 }] };
+  const l = stands(a, { next: { 1: { day: '2027-01-05' } }, past, today }).map(x => `${x.t}: ${x.text}`); assert.deepEqual(l.filter(x => /strike/.test(x)), ['AAPL: Results are expected around January 5, before the put at $270 that you sold ends. On two of the last three the share fell further than from here to the strike.']);
+  assert.ok(!stands(a, { next: { 1: { day: '2027-03-05' } }, past, today }).some(x => /strike/.test(x.text))); const ko = stands(a, { next: { 7: { day: '2026-12-30' } }, past: { 7: [{ move: 0.05 }, { move: -0.03 }] }, today }).find(x => x.t === 'KO' && /Results/.test(x.text)); assert.equal(ko.text, 'Results are expected around December 30, by an estimate. On the last two the share went +5.0% and −3.0%. The usual move is 3.0%, here $210.');
 });
 test('what is kept survives the way through the browser, and strange things do not', () => {
   const r = readPositions('Symbol,Quantity,Price,Cost Basis\nAAPL,2,10,15\nAAPL 01/15/2027 150.00 P,-1,3,\n'), k = cleaned(JSON.parse(JSON.stringify({ ...r, account: 'U123', shares: [...r.shares, { t: 'X', q: 'many' }, null] }))); assert.deepEqual(k.shares.map(x => [x.t, x.q, x.v, x.cost]), [['AAPL', 2, 20, 15]]); assert.equal(k.options[0].K, 150); assert.ok(!JSON.stringify(k).includes('U123'));

@@ -2,6 +2,41 @@
 
 Newest first.
 
+## 3.30.0 (2026-12-22)
+
+### Dev Env AI
+- A new project now goes all the way to the running app. After the commands that make it, the plan says what to save first where a framework makes no page of its own (Flask, FastAPI, Express, Streamlit, plain PHP), which commands start it, and at which address it answers. The VS Code tasks do the same.
+- The commands that make a project take the usual choices for you. Before, many of them stopped to ask first.
+- "Real installs" makes a project with every framework in an empty Ubuntu, Fedora and Arch, as a normal user, starts it and waits for its answer.
+- Fixed on the way: PHP gets its database drivers, so Laravel and WordPress start. Ubuntu gets an Elixir that Phoenix accepts. Rails and Tauri get the libraries they are built with. On Ubuntu and Arch, Rails keeps its gems in the home folder, because the system's own are not for a person to write. Arch gets the parts of .NET that a website needs. Notebooks see the packages of the project, because Jupyter is installed next to them. Phoenix begins with SQLite and needs no server, unless you name one.
+- Two frameworks in one wish get a folder each, and the page says when both want the same port.
+- TensorFlow has no packages for Python 3.15 yet. Where Fedora or Arch would bring that one, the plan gets Python 3.14 with uv, for this project only. The same now holds for every project that names an upper limit, and the newest Python under the limit is taken, not the oldest.
+- On Windows the two dashes in a command like "npm create" are in quotes, or PowerShell would swallow them.
+
+### Stock Trends
+- Your account shows for each share how far it usually goes on the day of its results, in percent and in money, and for each option whether results are expected before it ends. A sold option that ends after them is listed under "What deserves a look" when the share went past the strike's distance on one of its last results.
+- Options on companies whose shares you do not hold now count there too, with what was filed about them.
+- "Results ahead" says for how many shares there are too few prices to tell the move, instead of only showing a dash.
+
+### Greek Events
+- Titles without the shorthand of a parish calendar: "--NO--Greek Dance" reads "No Greek Dance", and room letters like "--HR" are gone.
+
+### tSearch
+- 1,416 everyday subjects join the list the crawler starts from: organs, countries, inventors, food, animals and films, and the plain words that hardly any page links to, such as earth, house, summer and government. The index grows from 4,866 to 8,000 articles, and the crawler takes the pages first that are linked most.
+- Greek words are found in every case and number: "νεφρού", "μέλισσες" and "της Αθήνας" lead to Kidney, Bee and Athens. The same holds in your own files.
+- 82 pages that Wikipedia does not connect to a Greek one have a Greek name here. Where its Greek title is the formal word, the everyday one works too: "συκώτι", "φεγγάρι", "τένις", "λουλούδι".
+- Corrections of Greek words are rarer and better. A Greek word is only corrected when it stands alone and one letter is off, it keeps its accent, and the words that are right stay as you typed them. Before, a Greek question could lose a correct word to one that looked like it.
+- The list of all words now comes ready from the crawler, instead of being made anew in every browser. In a test with a slow phone (4G, a quarter of a computer's speed) the search was ready after 7 seconds instead of 10 with the larger index. When the file is missing or belongs to other pages, the browser makes the list itself as before.
+- A name leads to its page also where Wikipedia adds something in brackets: "κρόνος" is Saturn, "spring" the season.
+- The crawler asks about ten times a minute. Before, it asked faster and was told to wait after every ten requests.
+- The self-test asks 28 more questions, 16 of them in Greek.
+
+### 0DTE Research Lab
+- When no exchange answers, for example behind a company's firewall, the page offers what still works: try again, run simulated sessions, or open your own file. Before, it only said so.
+
+### All pages
+- A page that cannot load all its parts says so and offers to try again, in Greek where the page is Greek. Before, the coat check stayed empty.
+
 ## 3.29.0 (2026-12-22)
 
 ### Stock Trends

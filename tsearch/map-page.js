@@ -51,8 +51,8 @@ function legend() {
 $$('.lmode').forEach(b => { b.onclick = () => { M.mode = b.dataset.m; M.club = -1; $$('.lmode').forEach(x => x.classList.toggle('sel', x === b)); legend(); M.paint(); }; });
 const tip = (i, x, y) => { const t = $('#tip'); if (i < 0 || i === M.sel) { t.hidden = true; return; } const d = E.docs[i]; if (t.dataset.i !== String(i)) { t.dataset.i = i; fill(t, h('b', {}, d.t), h('span', { class: 'pr' }, `rank #${nf(E.rank(i))} · ${E.nb[i].length} links`), h('div', { class: 'li' }, d.b.slice(0, 120).replace(/\s+\S*$/, '') + '…')); } t.hidden = false; const b = t.getBoundingClientRect(); t.style.left = Math.min(x + 16, innerWidth - b.width - 10) + 'px'; t.style.top = (y + 18 + b.height > innerHeight ? y - b.height - 12 : y + 18) + 'px'; };
 
-Promise.all([loadData('tsearch/docs.json'), loadData('tsearch/index.json'), document.fonts?.load('500 14px Roboto').catch(() => {})]).then(async ([d, ix]) => {
-  const done = Engine.build(d.docs, ix, { linked: e => { E = e; begin(e.ix); } }); await done; searching = true; for (const id of ['#gq', '#gq2']) if (document.activeElement === $(id) && $(id).value) $(id).dispatchEvent(new Event('input'));
+const ready = loadData('tsearch/words.json').catch(() => null); Promise.all([loadData('tsearch/docs.json'), loadData('tsearch/index.json'), document.fonts?.load('500 14px Roboto').catch(() => {})]).then(async ([d, ix]) => {
+  const done = Engine.build(d.docs, ix, { ready, linked: e => { E = e; begin(e.ix); } }); await done; searching = true; for (const id of ['#gq', '#gq2']) if (document.activeElement === $(id) && $(id).value) $(id).dispatchEvent(new Event('input'));
 }).catch(e => { console.error(e); fill($('#stats'), 'The index did not load. Check your connection and reload the page.'); });
 /** Draws the map as soon as the links are known. The search in the text is ready a moment later. */
 function begin(ix) {

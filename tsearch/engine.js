@@ -1,37 +1,44 @@
 // The search engine that runs in the page: BM25 for words, LSA for meaning, PageRank for standing.
 import { tokens, words, fold, stem } from './text.js';
 import { Names } from './names.js';
+import { unpack } from './pack.js';
+import { Cases, isGreek, root } from './greek.js';
 const K1 = 1.3, B = 0.6, NONE = [];
 export class Engine {
-  /** docs: [[title, text, greekTitle | 0, noteName?, sourceTitles?]], ix: output of build.js */
-  constructor(docs, ix) { for (const _ of this.steps(docs, ix)); }
-  /** The same engine, built in short steps with a break between them, so that a phone can draw and answer the finger while it reads six thousand pages. `linked` is called early, when titles and links are known and only the search is missing. */
-  static async build(docs, ix, { slice = 12, rest = breath, linked } = {}) { const e = Object.create(Engine.prototype), run = e.steps(docs, ix); let t = performance.now(); for (let s; !(s = run.next()).done;) { if (s.value === 'linked') linked?.(e); if (performance.now() - t > slice) { await rest(); t = performance.now(); } } return e; }
+  /** docs: [[title, text, greekTitle | 0, noteName?, sourceTitles?]], ix: output of build.js, ready: output of pack.js. Without it every page is read here. */
+  constructor(docs, ix, ready = null) { this.ready = ready; for (const _ of this.steps(docs, ix)); }
+  /** The same engine, built in short steps with a break between them, so that a phone can draw and answer the finger while it reads six thousand pages. `linked` is called early, when titles and links are known and only the search is missing. `ready` may still be on its way. */
+  static async build(docs, ix, { slice = 12, rest = breath, linked, ready = null } = {}) { const e = Object.create(Engine.prototype), run = e.steps(docs, ix); let t = performance.now(); for (let s; !(s = run.next()).done;) { if (s.value === 'linked') { linked?.(e); e.ready = await ready; t = performance.now(); } if (performance.now() - t > slice) { await rest(); t = performance.now(); } } return e; }
   *steps(docs, ix) {
     this.docs = docs.map(([t, b, e, note, src], i) => ({ i, t, b, e: e || '', note: note || '', src: src || [], url: note ? '?note=' + encodeURIComponent(note) : 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.replace(/ /g, '_')) })); this.ix = ix; const raw = atob(ix.vec); this.vec = new Int8Array(raw.length); for (let i = 0; i < raw.length; i++) this.vec[i] = raw.charCodeAt(i); this.base = this.docs.length; yield;
     this.nb = Array.from({ length: this.base }, () => []); for (let i = 0; i < ix.edges.length; i += 2) { this.nb[ix.edges[i]].push(ix.edges[i + 1]); this.nb[ix.edges[i + 1]].push(ix.edges[i]); }
     this.titles = new Map(); for (const d of this.docs) { for (const t of [d.t, d.e]) if (t) { const k = words(t).join(' '); if (!d.note || !this.titles.has(k)) this.titles.set(k, d.i); } if (d.i % 200 === 199) yield; } yield 'linked';
-    // word → its number, and by that number: the stem it is searched by (-1 for the small words), the pages that use it, the last page that did.
-    this.ids = new Map(); this.stemOf = []; this.used = []; this.last = []; this.stemIds = new Map(); this.posts = []; this.weight = []; this.dl = [];
-    for (let i = 0; i < this.docs.length; i++) { this.index(this.docs[i]); if (i % 20 === 19) yield; } this.avg = this.dl.reduce((a, b) => a + b, 0) / (this.dl.length || 1);
+    // word → the number of the stem it is searched by, -1 for the small words. The pages of each stem come ready from the crawler, or every page is read here.
+    this.ids = new Map(); this.weight = []; const box = this.box = unpack(this.ready, this.docs); this.ready = null; this.stemIds = box?.ids || new Map(); this.posts = Array(this.stemIds.size); this.dl = box?.dl || []; yield;
+    if (!box) for (let i = 0; i < this.docs.length; i++) { this.index(this.docs[i]); if (i % 20 === 19) yield; } this.avg = this.dl.reduce((a, b) => a + b, 0) / (this.dl.length || 1);
     // Titles by their stems, so "black holes" and "kubernets" reach Black hole and Kubernetes.
-    this.stems = new Map(); for (const d of this.docs) if (!d.note) for (const t of [d.t, d.e]) { const k = t && tokens(t).join(' '); if (k && !(this.stems.has(k) && words(t).length > tokens(t).length)) this.stems.set(k, d.i); if (d.i % 200 === 199) yield; }
-    this.names = new Names(this.docs, this.titles, ix.also);
+    this.stems = new Map(); this.bare = new Map(); this.cases = new Cases(i => ix.pr[i]); this.kin = null; for (const d of this.docs) if (!d.note) { if (d.e) this.cases.add(tokens(d.e), d.i); for (const t of [d.t, d.e]) if (t && t.endsWith(')')) { const k = tokens(t.replace(/\s*\([^)]*\)$/, '')).join(' '), at = this.bare.get(k); if (k && (at == null || ix.pr[d.i] > ix.pr[at])) this.bare.set(k, d.i); } for (const t of [d.t, d.e]) { const k = t && tokens(t).join(' '); if (k && !(this.stems.has(k) && words(t).length > tokens(t).length)) this.stems.set(k, d.i); if (d.i % 200 === 199) yield; } }
+    this.names = new Names(this.docs, this.titles, ix.also, this.cases);
   }
   index(d) {
-    const { ids, stemOf, used, last, weight, posts } = this, hit = []; let n = 0;
-    for (const [text, by] of [[d.t, 3], [d.e, 3], [d.b, 1]]) if (text) for (const w of words(text)) {
-      let id = ids.get(w); if (id === undefined) id = this.word(w); if (last[id] !== d.i) { last[id] = d.i; used[id]++; }
-      const s = stemOf[id]; if (s < 0) continue; if (!weight[s]) hit.push(s); weight[s] += by; n += by;
-    }
-    for (const s of hit) { posts[s].push(d.i, weight[s]); weight[s] = 0; } this.dl[d.i] = n;
+    const { ids, weight } = this, hit = []; let n = 0;
+    for (const [text, by] of [[d.t, 3], [d.e, 3], [d.b, 1]]) if (text) for (const w of words(text)) { let s = ids.get(w); if (s === undefined) s = this.word(w); if (s < 0) continue; if (!weight[s]) { hit.push(s); weight[s] = 0; } weight[s] += by; n += by; }
+    for (const s of hit) { this.list(s).push(d.i, weight[s]); weight[s] = 0; } this.dl[d.i] = n;
   }
-  /** Gives a new word its number, and its stem one too. */
-  word(w) { const id = this.ids.size, t = tokens(w)[0]; this.ids.set(w, id); this.used[id] = 0; this.last[id] = -1; let s = -1; if (t) { s = this.stemIds.get(t); if (s === undefined) { this.stemIds.set(t, s = this.stemIds.size); this.posts[s] = []; this.weight[s] = 0; } } this.stemOf[id] = s; return id; }
+  /** The number of a new word's stem, which gets one when it is new too. */
+  word(w) { const t = tokens(w)[0]; let s = t ? this.stemIds.get(t) : -1; if (s === undefined) { this.stemIds.set(t, s = this.stemIds.size); this.posts[s] = []; this.kin = null; } this.ids.set(w, s); return s; }
+  /** The pages of a stem by its number. A list from the crawler is opened when it is first asked for. */
+  list(s) { return this.posts[s] ||= this.box.open(s); }
+  /** How many pages have it. */
+  spread(s) { return this.posts[s] ? this.posts[s].length / 2 : this.box.count[s]; }
   /** The stem of a word, or nothing for the small words that are not searched. */
   stem(w) { return tokens(w)[0] || ''; }
-  /** The pages that have a stem: page, weight, page, weight, … */
-  pages(s) { const i = this.stemIds.get(s); return i === undefined ? NONE : this.posts[i]; }
+  /** The pages that have a stem: page, weight, page, weight, … A Greek word brings the pages of all its cases. */
+  pages(s) { if (isGreek(s)) return this.family(s); const i = this.stemIds.get(s); return i === undefined ? NONE : this.list(i); }
+  family(w) {
+    if (!this.kin) { this.kin = new Map(); for (const [t, i] of this.stemIds) if (isGreek(t)) { const r = root(t), l = this.kin.get(r); if (l) l.push(i); else this.kin.set(r, [i]); } }
+    const l = this.kin.get(root(w)); if (!l) return NONE; if (l.length === 1) return this.list(l[0]); const m = new Map(); for (const i of l) { const p = this.list(i); for (let j = 0; j < p.length; j += 2) m.set(p[j], (m.get(p[j]) || 0) + p[j + 1]); } return [...m].sort((a, b) => a[0] - b[0]).flat();
+  }
   /** Adds the visitor's own files. They live in this page only and are ranked by words, since they have no place in the LSA space. */
   addFiles(files) { for (const _ of this.adding(files)); }
   /** The same in short steps, for hundreds of files at once. */
@@ -48,8 +55,8 @@ export class Engine {
   cosTo(v, i) { const k = this.ix.k; let s = 0; for (let c = 0; c < k; c++) s += v[c] * this.vec[i * k + c]; return s / 127; }
   /** The query with other names written out: "ww2 battles" is "World War II battles". `plain` searches for the words as typed. */
   read(query) { const w = words(query), found = this.names.find(query); return { found, text: found.length ? w.flatMap((x, i) => { const f = found.find(f => i >= f.from && i < f.to); return f ? (i === f.from ? [this.docs[f.i].t.replace(/\s*\([^)]*\)$/, '')] : []) : [x]; }).join(' ') : query, whole: found.length === 1 && w.every((x, i) => (i >= found[0].from && i < found[0].to) || !tokens(x).length) ? found[0].i : null }; }
-  /** The page whose title is the query, with or without the small words around it: "what is a black hole" is Black hole. */
-  title(query) { const w = words(query), at = this.titles.get(w.join(' ')); if (at != null) return at; while (w.length && !tokens(w[0]).length) w.shift(); while (w.length && !tokens(w.at(-1)).length) w.pop(); return this.titles.get(w.join(' ')) ?? this.stems.get(tokens(query).join(' ')); }
+  /** The page whose title is the query, with or without the small words around it: "what is a black hole" is Black hole. A Greek title may stand in another case. "Mercury" is the best known of the pages called Mercury (…). */
+  title(query) { const w = words(query), at = this.titles.get(w.join(' ')); if (at != null) return at; while (w.length && !tokens(w[0]).length) w.shift(); while (w.length && !tokens(w.at(-1)).length) w.pop(); return this.titles.get(w.join(' ')) ?? this.stems.get(tokens(query).join(' ')) ?? this.cases.get(tokens(query)) ?? this.bare.get(tokens(query).join(' ')); }
   search(query, { limit = 60, plain = false } = {}) {
     const { found, text, whole } = plain ? { found: [], text: query, whole: null } : this.read(query); query = text;
     const q = [...new Set(tokens(query))]; if (!q.length) return { q, hits: [], total: 0, found }; const bm = new Map(), hit = new Map();
@@ -60,14 +67,14 @@ export class Engine {
     for (const d of this.docs) { if (d.gone) continue; const b = (bm.get(d.i) || 0) / top, l = v && d.i < this.base ? Math.max(0, this.cosTo(v, d.i)) : 0; if (!b && l < 0.62) continue; if (b && d.i !== exact && l < 0.8 && share(hit.get(d.i)) < 0.5 * full) continue; const cover = cnt(hit.get(d.i) || 0) / Math.min(q.length, 30), pr = d.own ? 0 : Math.log1p(99 * this.ix.pr[d.i]) / Math.log(100); let s = b * (0.55 + 0.45 * cover) + 0.5 * l + 0.14 * pr * (b ? 1 : 0.5); if (d.i === exact) s += 1; else if (phrase.length > 3 && (' ' + words(d.t).join(' ') + ' ').includes(' ' + phrase + ' ')) s += 0.18; out.push({ d, score: s, parts: { words: b, meaning: l, rank: pr } }); }
     out.sort((a, b) => b.score - a.score || a.d.i - b.d.i); return { q, total: out.length, hits: out.slice(0, limit), exact: exact != null, found };
   }
-  /** Closest known word for each unknown one, by edit distance, common words first. */
+  /** Closest known word for each unknown one, by edit distance, common words first. The other words stay as typed. The texts are in English, so most Greek words are unknown without being wrong: only a long one that stands alone and is a single letter off is corrected. */
   suggest(query) {
     // A word that a single page uses is more often a typo than an answer, unless it is in a title.
-    const titled = this.titled ||= new Set(this.docs.flatMap(d => (d.gone ? [] : tokens(d.t))));
-    let changed = false; const out = words(query).map(w => { const s = stem(w); if (w.length < 4 || !tokens(w).length || this.stemIds.has(s) || this.names.get(w) != null) return w; let best = null, bs = Infinity; const max = w.length > 7 ? 2 : 1; for (const [t, k] of this.stemIds) { const n = this.posts[k].length / 2; if (Math.abs(t.length - s.length) > max || (n < 2 && !titled.has(t))) continue; const e = dist(s, t, max); if (e > max) continue; const x = e * 10 + (t[0] === s[0] ? 0 : 4) - Math.log(n); if (x < bs) { bs = x; best = t; } } if (!best) return w; changed = true; return this.spelled(best); }); return changed ? out.join(' ') : null;
+    const titled = this.titled ||= new Set(this.docs.flatMap(d => (d.gone ? [] : tokens(`${d.t} ${d.e}`))));
+    let changed = false; const many = tokens(query).length > 1, all = words(query), raw = query.toLowerCase().match(/[\p{L}\p{N}\p{M}]+(?:[+#]+)?/gu) || [], out = all.map((w, i) => { const s = stem(w), as = raw.length === all.length ? raw[i] : w, el = isGreek(w); if (w.length < (el ? 6 : 4) || (el && many) || !tokens(w).length || this.pages(s).length || this.names.get(w) != null) return as; let best = null, bs = Infinity; const max = w.length > 7 && !el ? 2 : 1; for (const [t, k] of this.stemIds) { const n = this.spread(k); if (Math.abs(t.length - s.length) > max || (n < 2 && !titled.has(t))) continue; const e = dist(s, t, max); if (e > max) continue; const x = e * 10 + (t[0] === s[0] ? 0 : 4) - Math.log(n); if (x < bs) { bs = x; best = t; } } if (!best) return as; changed = true; return this.spelled(best); }); return changed ? out.join(' ') : null;
   }
-  /** The word that most pages use for a stem. */
-  spelled(s) { let best = s, n = 0; for (const [w, id] of this.ids) if (this.used[id] > n && stem(w) === s) { best = w; n = this.used[id]; } return best; }
+  /** The word that most pages use for a stem, a Greek one with its accent. */
+  spelled(s) { const p = this.pages(s), used = new Map(); let best = s, n = 0; for (let j = 0; j < p.length; j += 2) { const d = this.docs[p[j]]; const text = `${d.t} ${d.e} ${d.b}`; for (const w of new Set(isGreek(s) ? text.toLowerCase().match(/[\p{L}\p{M}]+/gu) : words(text))) if (stem(fold(w)) === s) used.set(w, (used.get(w) || 0) + 1); } for (const [w, k] of used) if (k > n) { best = w; n = k; } return best; }
   /** Place of a page when all are ordered by PageRank, 1 is the most linked. */
   rank(i) { let r = 1; for (const p of this.ix.pr) if (p > this.ix.pr[i]) r++; return r; }
   complete(q, n = 7) { const f = words(q).join(' '); if (f.length < 2) return []; const r = []; for (const d of this.docs) { if (d.own) continue; for (const t of [d.t, d.e]) { if (!t) continue; const x = words(t).join(' '); if (x.startsWith(f) || (' ' + x).includes(' ' + f)) { r.push([t, (x.startsWith(f) ? 1 : 0) + this.ix.pr[d.i], d.i]); break; } } } const m = this.names.find(q); if (m.length === 1 && this.read(q).whole != null && !r.some(x => x[2] === m[0].i)) r.push([this.docs[m[0].i].t, 9]); return r.sort((a, b) => b[1] - a[1]).slice(0, n).map(x => x[0]); }

@@ -2,7 +2,7 @@
 // Looks up every package name in dev-env-ai/registry.js in the index it comes from. Exits 1 if one does not exist.
 // Usage: node scripts/check-registry.mjs   (apt names are checked when apt-cache is present, winget names need GH_TOKEN)
 //        node scripts/check-registry.mjs fedora|arch   (only the names for that Linux, with its own dnf or pacman)
-import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; import { TOOLS } from '../dev-env-ai/registry.js'; import { Net, pool } from './lib/net.mjs'; import { ended } from './lib/pins.mjs';
+import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; import { TOOLS } from '../dev-env-ai/registry.js'; import { Net, pool } from './lib/net.mjs'; import { ended } from './lib/pins.mjs'; import { PYTHON } from '../dev-env-ai/start.js';
 const net = new Net({ defaultPerSec: 5, retries: 2 }), jobs = [], has = async (url, headers) => { const r = await net.get(url, { headers }); return r.ok ? true : r.status === 404 ? false : `could not check (${r.error})`; };
 const gh = process.env.GH_TOKEN && { authorization: 'Bearer ' + process.env.GH_TOKEN, accept: 'application/vnd.github+json' };
 /** Extensions that VS Code itself calls deprecated. They still answer, so they have to be looked up in its list. */
@@ -27,4 +27,9 @@ console.log(`${results.length} names checked, ${bad.length} missing, ${unsure.le
 // A version that ends in the next three months is only a warning: it still installs, but the page should name a newer one.
 const { tools: lines } = JSON.parse(fs.readFileSync(new URL('../data/versions/index.json', import.meta.url)));
 for (const x of ended(TOOLS, lines, new Date(Date.now() + 90 * 864e5).toISOString().slice(0, 10))) { console.log(`ENDS ${x.field} ${x.name} on ${x.end}`); if (process.env.GITHUB_ACTIONS) console.log(`::warning title=registry::${x.field} ${x.name} gets no more fixes after ${x.end}`); }
+// A framework that is held back from the newest Python, and has packages for it by now, is only a warning too.
+for (const [name, range] of own ? [] : Object.entries(PYTHON)) {
+  const next = +range.match(/<3\.(\d+)/)[1], r = await net.get(`https://pypi.org/pypi/${name.toLowerCase()}/json`); let has = null; try { has = JSON.parse(r.body).urls.some(u => u.python_version === `cp3${next}`); } catch { /* not known now */ }
+  console.log(has === null ? `UNSURE ${name} and Python 3.${next}` : has ? `NEWER ${name} supports Python 3.${next} now` : `${name} has nothing for Python 3.${next} yet`); if (has && process.env.GITHUB_ACTIONS) console.log(`::warning title=registry::${name} supports Python 3.${next} now, so PYTHON in dev-env-ai/start.js can go up`);
+}
 process.exit(bad.length ? 1 : 0);

@@ -78,8 +78,11 @@ async function run() {
     await loadBars(both);
     S.cfg = config(); S.results = E.runBacktest(S.days, gex(S.cfg), S.cfg);
     render(); home(); if (!$('[data-panel=spread]').hidden) spread(); if (!$('[data-panel=forward]').hidden) forward.draw($('#fwdOut')); if (!$('[data-panel=replay]').hidden) replay.draw($('#replayOut'), S); if (!$('[data-panel=sets]').hidden) rulesPage.draw($('#setsOut'), S); if (!$('[data-panel=moves]').hidden) movesPage.draw($('#movesOut'), S);
-  } catch (e) { if (e === STALE) return; for (const x of new Set([...seen, ...(S.results ? [] : [$('#replayOut'), $('#setsOut'), $('#movesOut')])])) fill(x, h('div', { class: 'note bad' }, e.message, MARKETS[$('#source').value] && '. You can still run simulated sessions or your own file.')); }
+  } catch (e) { if (e === STALE) return; for (const x of new Set([...seen, ...(S.results ? [] : [$('#replayOut'), $('#setsOut'), $('#movesOut')])])) fill(x, h('div', { class: 'note bad' }, e.message, live() && '. You can still run simulated sessions or your own file.'), live() && instead()); }
 }
+/** What to do when no exchange answers, for example behind a firewall. */
+const pickSource = v => { $('#source').value = v; $('#source').onchange(); };
+const instead = () => h('div', { class: 'row', style: 'margin-top:14px' }, h('button', { class: 'btn', type: 'button', onclick: run }, 'Try again'), h('button', { class: 'btn', type: 'button', onclick: () => pickSource('sim') }, 'Run simulated sessions'), h('button', { class: 'btn', type: 'button', onclick: () => { pickSource('csv'); $('#csv').click(); } }, 'Open your own file'));
 
 function render() {
   const s = E.summarize(S.results), traded = S.results.filter(r => r.result === 'TRADED'), dates = [...S.days.keys()], c = S.cfg;

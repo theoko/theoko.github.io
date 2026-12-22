@@ -1,0 +1,117 @@
+// From a new project to a running one: the file to begin with where a framework makes none, the commands that start it, and the address where it answers. Pure data and functions, no DOM.
+// scripts/try-start.mjs does all of this for real on Ubuntu, Fedora and Arch, and asks each address for an answer.
+
+const web = port => `http://localhost:${port}`, npm = (run, port, more) => ({ in: 'my-app', run, at: web(port), ...more });
+const EXPRESS = `const express = require('express');
+const app = express();
+
+app.get('/', (req, res) => res.send('It works.'));
+
+app.listen(3000, () => console.log('Open http://localhost:3000'));
+`;
+const MERN = `const express = require('express');
+const mongoose = require('mongoose');
+
+const Note = mongoose.model('Note', { text: String });
+const app = express();
+app.use(express.json());
+
+app.get('/api/notes', async (req, res) => res.json(await Note.find()));
+app.post('/api/notes', async (req, res) => res.json(await Note.create({ text: req.body.text })));
+
+mongoose.connect('mongodb://127.0.0.1:27017/my-app').then(() => app.listen(3000, () => console.log('Open http://localhost:3000/api/notes')));
+`;
+const FLASK = `from flask import Flask
+
+app = Flask(__name__)
+
+
+@app.get("/")
+def home():
+    return "It works."
+`;
+const FASTAPI = `from fastapi import FastAPI
+
+app = FastAPI()
+
+
+@app.get("/")
+def home():
+    return {"message": "It works."}
+`;
+const STREAMLIT = `import streamlit as st
+
+name = st.text_input("Your name")
+st.write("Hello", name or "there")
+`;
+const PHP = `<?php
+echo 'It works. This is PHP ' . PHP_VERSION;
+`;
+const jupyter = { run: 'jupyter lab', at: web(8888) + '/lab', says: 'Jupyter opens in your browser by itself.' };
+
+/**
+ * What each framework needs after its project is made. in: the folder. file: what to save first. first: commands that run once. run: the command that starts it every time.
+ * at: where it answers. says: what else a person should know. asks: the one question that no option answers beforehand. data: where a database server is set, for frameworks that begin with SQLite.
+ */
+export const START = {
+  React: [npm('npm run dev', 5173, { first: ['npm install'] })],
+  'Next.js': [npm('npm run dev', 3000)],
+  Vue: [npm('npm run dev', 5173, { first: ['npm install'] })],
+  Nuxt: [npm('npm run dev', 3000)],
+  Astro: [npm('npm run dev', 4321)],
+  Ember: [npm('npm start', 4200)],
+  Svelte: [npm('npm run dev', 5173)],
+  Angular: [npm('npm start', 4200, { asks: 'Angular asks once whether it may collect how you use it. Both answers are fine.' })],
+  'React Native': [npm('npm run web', 8081, { says: 'That is the app in the browser. For a phone run “npm start” and scan the code with the Expo Go app.' })],
+  Express: [{ file: { path: 'index.js', text: EXPRESS }, run: 'node index.js', at: web(3000) }],
+  NestJS: [npm('npm run start:dev', 3000)],
+  Electron: [{ in: 'my-app', run: 'npm start', says: 'The app opens in a window of its own.' }],
+  'MERN stack': [{ part: 'the page', in: 'client', first: ['npm install'], run: 'npm run dev', at: web(5173) }, { part: 'the server', file: { path: 'server.js', text: MERN }, run: 'node server.js', at: web(3000) + '/api/notes', says: 'It needs MongoDB to be running, and a terminal of its own next to the one of the page.' }],
+  Django: [{ first: ['python manage.py migrate'], run: 'python manage.py runserver', at: web(8000), data: 'DATABASES in mysite/settings.py' }],
+  Flask: [{ file: { path: 'app.py', text: FLASK }, run: 'flask run --debug --port 8000', at: web(8000) }],
+  FastAPI: [{ file: { path: 'main.py', text: FASTAPI }, run: 'fastapi dev main.py', at: web(8000) + '/docs' }],
+  'Data science': [jupyter],
+  PyTorch: [jupyter],
+  TensorFlow: [jupyter],
+  Streamlit: [{ file: { path: 'streamlit_app.py', text: STREAMLIT }, run: 'streamlit run streamlit_app.py --server.headless true', at: web(8501) }],
+  Laravel: [{ in: 'my-app', run: 'php artisan serve', at: web(8000), data: 'the DB_ lines in .env' }],
+  Symfony: [{ in: 'my-app', run: 'php -S localhost:8000 -t public', at: web(8000), says: 'Symfony greets you with its welcome page until you write a first page of your own.' }],
+  WordPress: [{ run: 'php -S localhost:8000 -t wordpress', at: web(8000), says: 'WordPress asks there for the name, user and password of an empty database in MySQL.' }],
+  'LAMP stack': [{ file: { path: 'index.php', text: PHP }, run: 'php -S localhost:8000', at: web(8000), says: 'PHP serves the page itself here. Apache is only needed on a real server.' }],
+  'Ruby on Rails': [{ in: 'my-app', first: ['ruby bin/rails db:prepare'], run: 'ruby bin/rails server', at: web(3000), data: 'config/database.yml' }],
+  'Spring Boot': [{ in: 'my-app', run: 'mvn spring-boot:run', at: web(8080) + '/actuator/health' }],
+  Phoenix: [{ in: 'my_app', first: ['mix ecto.create'], run: 'mix phx.server', at: web(4000), data: 'config/dev.exs' }],
+  Tauri: [{ in: 'my-app', first: ['npm install'], run: 'npm run tauri dev', says: 'The first start compiles for some minutes. Then the app opens in a window of its own.' }],
+  'ASP.NET': [{ run: 'dotnet run --project my-app --urls http://localhost:5080', at: web(5080) }],
+};
+
+/** Frameworks that can be told at the start which database server they get. */
+const DATABASE = { 'Ruby on Rails': { postgres: ' --database=postgresql', mysql: ' --database=mysql' }, Phoenix: { postgres: '', mysql: ' --database mysql', none: ' --database sqlite3' } };
+const SERVERS = { postgres: 'PostgreSQL', mysql: 'MySQL', mariadb: 'MariaDB' };
+/** The Pythons that a framework has packages for, where the newest one is not among them. scripts/check-registry.mjs says when this has changed. */
+export const PYTHON = { TensorFlow: '>=3.10,<3.15' };
+const slug = s => s.toLowerCase().replace(/\bon rails\b|\W/g, '');
+
+/**
+ * The commands that make the projects of these frameworks, and the way each one starts. tools: the ids of the plan.
+ * Two frameworks that would both make “my-app” get a folder with their own name each. Returns { project, starts, asks }, all for every system. asks holds the versions that a framework needs, as plan() reads them.
+ */
+export function begin(stacks, tools = []) {
+  const each = (c, f) => (typeof c === 'string' ? f(c) : Object.fromEntries(Object.entries(c).map(([os, x]) => [os, f(x)]))), own = stacks.filter(s => s.project.some(c => JSON.stringify(c).includes('my-app'))).length > 1, db = Object.keys(SERVERS).find(id => tools.includes(id));
+  const of = s => { const to = c => (own ? c.replace(/\bmy-app\b/g, `${slug(s.name)}-app`) : c), d = DATABASE[s.name], flag = d ? d[db] ?? d.none ?? '' : ''; return { to, make: c => each(c, x => to(x) + (/^mix phx\.new |\brails"? new /.test(x) ? flag : '')), served: d ? flag !== (d.none ?? '') : false }; };
+  const old = stacks.find(s => PYTHON[s.name]);
+  return {
+    asks: new Map(old ? [['python', { range: PYTHON[old.name], from: old.name }]] : []),
+    project: stacks.flatMap(s => s.project.map(of(s).make)),
+    starts: stacks.flatMap(s => { const { to, served } = of(s); return (START[s.name] || []).map(({ data, ...x }) => ({ name: s.name, ...x, in: x.in && to(x.in), first: (x.first || []).map(to), run: to(x.run), says: [x.says, db && data && (served ? `It looks for ${SERVERS[db]} with the user and password in ${data}, so set yours there first.` : `It begins with SQLite, a database in one file. ${SERVERS[db]} is set in ${data}.`)].filter(Boolean).join(' ') })); }),
+  };
+}
+/** The command of one system, from one that is the same everywhere or from { linux, fedora, arch }. Empty when that system needs none. */
+export const forSystem = (c, os) => (typeof c === 'string' ? c : c[os] || '');
+/** One start as the lines to type, one after the other. */
+export const typing = (s, os) => [...(s.in ? [`cd ${s.in}`] : []), ...s.first, s.run].map(c => (os === 'win' ? c.replace(/ -- /g, " '--' ") : c));
+/** Two of them on one port cannot run side by side. Returns the names that share one, like [['Flask', 'Laravel', '8000']]. */
+export function clashes(starts) {
+  const seen = new Map(), out = []; for (const s of starts) { const port = s.at?.match(/:(\d+)/)?.[1]; if (!port) continue; if (seen.has(port)) out.push([seen.get(port), s.name, port]); else seen.set(port, s.name); }
+  return out;
+}

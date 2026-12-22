@@ -3,7 +3,7 @@ import { $, h, fill, toast, download, money, getJson } from '../assets/lib/dom.j
 import { loadData } from '../assets/lib/data.js';
 import { dataTable } from '../assets/lib/table.js';
 import { longDay, title } from './daily.js';
-import { byDay, clean, events, filingsOf, lastClose, looked, nextResults, readList, unseen } from './following.js';
+import { byDay, clean, events, filingsOf, lastClose, looked, readList, unseen } from './following.js'; import { answerOf } from './results-live.js';
 import { toIcs } from '../greek-events/extract.js';
 
 const KEY = 'super-following-v1', LATEST = 'stock-trends:filings', HOUR = 36e5, MOST = 60, KINDS = { insiders: 'Insiders', house: 'House', holders: 'Over 5%', filings: 'Company' };
@@ -24,16 +24,16 @@ export function star(x, words) { if (!Number.isInteger(x.k)) return null; const 
 
 /** The filings of each company straight from SEC EDGAR, a few at a time, asked again after an hour. */
 async function filingsNow(list) {
-  const kept = read(LATEST, {}), out = {}, next = {}, failed = new Set(), todo = [], today = new Date().toISOString().slice(0, 10), since = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10); for (const { k } of list) kept[k] && 'r' in kept[k] && Date.now() - kept[k].at < HOUR ? (out[k] = kept[k].l) : todo.push(k);
-  await Promise.all(Array.from({ length: 4 }, async () => { while (todo.length) { const k = todo.shift(); try { const a = await getJson(`https://data.sec.gov/submissions/CIK${String(k).padStart(10, '0')}.json`); out[k] = filingsOf(a, k, since); kept[k] = { at: Date.now(), l: out[k], r: nextResults(a, today) }; } catch { failed.add(k); if (kept[k]) out[k] = kept[k].l; } } }));
-  write(LATEST, Object.fromEntries([...new Set([...mine.list, ...list].map(x => x.k))].filter(k => kept[k]).map(k => [k, kept[k]]))); for (const x of list) if (kept[x.k]?.r) next[x.k] = kept[x.k].r; return { out, next, failed };
+  const kept = read(LATEST, {}), out = {}, next = {}, results = {}, failed = new Set(), todo = [], since = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10); for (const { k } of list) kept[k] && 'd' in kept[k] && Date.now() - kept[k].at < HOUR ? (out[k] = kept[k].l) : todo.push(k);
+  await Promise.all(Array.from({ length: 4 }, async () => { while (todo.length) { const k = todo.shift(); try { const a = await getJson(`https://data.sec.gov/submissions/CIK${String(k).padStart(10, '0')}.json`); const { next: r, days: d } = answerOf(a); out[k] = filingsOf(a, k, since); kept[k] = { at: Date.now(), l: out[k], r, d }; } catch { failed.add(k); if (kept[k]) out[k] = kept[k].l; } } }));
+  write(LATEST, Object.fromEntries([...new Set([...mine.list, ...list].map(x => x.k))].filter(k => kept[k]).map(k => [k, kept[k]]))); for (const x of list) { if (kept[x.k]?.r) next[x.k] = kept[x.k].r; if (kept[x.k]?.d) results[x.k] = kept[x.k].d; } return { out, next, results, failed };
 }
 /** Everything about the companies of a list, by default those that you follow. What did not load is named, and never taken for "nothing was filed". */
 export async function gather(list = mine.list) {
   const none = {}, or = (name, p, v) => p.catch(() => { none[name] = true; return v; });
   const [all, i, o, c, f] = await Promise.all([or('names', tools.tick(), []), or('insiders', tools.insiders(), { rows: [], days: [] }), or('holders', tools.holders(), { rows: [] }), or('house', tools.house(), { filings: {} }), filingsNow(list)]);
   const found = events(list, { all, insiders: i.rows, holders: o.rows, house: c.filings, filings: f.out }), lost = Object.keys(none).length > 0; if (list === mine.list) for (const e of unseen(mine.list, mine.seen, found)) fresh.add(e.id);
-  return { list, found, days: i.days, none, next: f.next, failed: f.failed, loaded: new Set(lost ? [] : list.map(x => x.k).filter(k => !f.failed.has(k))) };
+  return { list, found, days: i.days, none, next: f.next, results: f.results, failed: f.failed, loaded: new Set(lost ? [] : list.map(x => x.k).filter(k => !f.failed.has(k))) };
 }
 const mark = n => { const b = $('#followNew'); if (b) { b.hidden = !n; b.textContent = n || ''; b.title = `${n} new`; } }, news = d => d.found.filter(e => fresh.has(e.id));
 const name = x => x?.t || x?.c || '', line = (e, of) => h('li', { class: 'ev-line' }, h('div', {}, h('a', { class: 't', href: '#company=' + encodeURIComponent(name(of)) }, name(of)), ' ', h('a', { href: e.url, target: '_blank', rel: 'noopener' }, e.text), fresh.has(e.id) && h('span', { class: 'tag good new' }, 'New'), h('small', {}, e.note)), h('span', { class: 'tag ' + (e.up > 0 ? 'good' : e.up < 0 ? 'bad' : '') }, e.up > 0 ? 'Bought' : e.up < 0 ? 'Sold' : KINDS[e.kind]));

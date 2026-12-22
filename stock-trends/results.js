@@ -26,7 +26,8 @@ export function usual(list) {
   if (list.length < 2) return null; const l = list.map(x => ({ size: Math.abs(x.move ?? x.under), atMost: x.move == null })).sort((a, b) => a.size - b.size); return l[(l.length - 1) >> 1];
 }
 
-const DAY = 864e5, plus = (d, n) => new Date(Date.parse(d + 'T00:00Z') + n * DAY).toISOString().slice(0, 10), pc = x => `${(100 * Math.abs(x)).toFixed(Math.abs(x) < 0.0995 ? 1 : 0)}%`;
+const DAY = 864e5, plus = (d, n) => new Date(Date.parse(d + 'T00:00Z') + n * DAY).toISOString().slice(0, 10);
+export const NUMBER = ['none', 'one', 'two', 'three', 'four'], pc = x => `${(100 * Math.abs(x)).toFixed(Math.abs(x) < 0.0995 ? 1 : 0)}%`;
 export const near = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 /** “+12%, −8.1%, under 4.2% and +15%”, newest first, or “less than 4.2% each time”. */
 export function moved(list) { if (list.length > 1 && list.every(x => x.move == null)) return `less than ${pc(Math.max(...list.map(x => x.under)))} ${list.length === 2 ? 'both times' : 'each time'}`; const w = list.map(x => (x.move == null ? `under ${pc(x.under)}` : `${x.move < 0 ? '−' : '+'}${pc(x.move)}`)); return w.length < 2 ? w.join('') : `${w.slice(0, -1).join(', ')} and ${w.at(-1)}`; }
@@ -42,7 +43,7 @@ export function warn({ next, past = [], today, days, under }) {
   if (day > end) return { inside: null, text: `Results are expected ${when}, just after this put ends. The day is an estimate, so they can also come before.${said}` };
   return { inside: true, text: `Results are expected ${when}, before this put ends.${said}${past.length > 1 ? (worse ? ` ${worse === past.length ? 'Each time' : cap(NUMBER[worse]) + (worse === 1 ? ' time' : ' times')} it fell further than from here to the strike.` : past.some(x => x.move == null && Math.abs(x.under) > under) ? '' : ' It never fell as far as from here to the strike.') : ''}` };
 }
-const NUMBER = ['none', 'one', 'two', 'three', 'four'], cap = s => s[0].toUpperCase() + s.slice(1);
+const cap = s => s[0].toUpperCase() + s.slice(1);
 
 /** The companies of a list whose results are expected in the next `days` days, soonest first. A day that has passed without results counts as due any day. rows: [{ k, t, … }], answers: { k: { next, days } }. */
 export function calendar(rows, answers, file, today, days = 45) {

@@ -34,6 +34,7 @@ on:
       - "dev-env-ai/files.js"
       - "tsearch/build.js"
       - "tsearch/text.js"
+      - "tsearch/pack.js"
       - "tsearch/seeds.js"
       - "tsearch/notes.json"
 
@@ -44,7 +45,7 @@ jobs:
   collect:
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
     permissions:
       contents: write
     concurrency:
@@ -56,7 +57,7 @@ jobs:
         include:
           - { name: Public filings, folder: stock-trends, run: "node scripts/stock-trends.mjs --days 30 --minutes 45" }
           - { name: Community events, folder: greek-events, run: "node scripts/greek-events.mjs --minutes 18" }
-          - { name: Search index, folder: tsearch, run: "node scripts/tsearch.mjs --max-age 6 --minutes 60" }
+          - { name: Search index, folder: tsearch, run: "node scripts/tsearch.mjs --max-age 6 --minutes 75" }
           - { name: Backtest, folder: backtest, run: "node scripts/backtest.mjs --quarters 20" }
           - { name: House trades, folder: house, run: "node --max-old-space-size=8192 scripts/house.mjs" }
           - { name: Gamma readings, folder: gamma, run: "node scripts/gamma.mjs" }
