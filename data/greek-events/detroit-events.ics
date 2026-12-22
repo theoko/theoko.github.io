@@ -6,33 +6,6 @@ X-WR-CALNAME:Greek events: Detroit
 X-WR-TIMEZONE:America/Detroit
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:bbuogn-95z46x@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T223000Z
-DTEND:20261224T233000Z
-SUMMARY:Prosforo: Pauline Tzavaras
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnickaa.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gp0oox-tg9i21@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T000000Z
-SUMMARY:Artoclasia: Christos and Panorea Katsikas
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnickaa.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1s0m4xn-1rxhkw6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T134500Z
-DTEND:20261225T144500Z
-SUMMARY:Prosforo: Eva Mikhail
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnickaa.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:lvet62-1s0gjhi@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T163000Z
@@ -97,15 +70,6 @@ DTEND;VALUE=DATE:20270104
 SUMMARY:Vasilopita Sunday - Special collection for St. Basil Academy
 DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:109k8dp-gdacjd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T134500Z
-DTEND:20270103T144500Z
-SUMMARY:Prosforo: Sophia Zoumberos
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnickaa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:d9idry-1197pgf@greek-community-events
@@ -178,15 +142,6 @@ DTEND;VALUE=DATE:20270111
 SUMMARY:Vasilopita Sunday
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.goassumption.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:zn5n7c-aqen8p@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T134500Z
-DTEND:20270110T144500Z
-SUMMARY:Prosforo: Eva Mikhail
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnickaa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:izwx9i-1t7u3ys@greek-community-events

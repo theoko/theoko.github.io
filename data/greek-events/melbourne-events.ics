@@ -102,6 +102,16 @@ URL:https://www.greekcommunity.com.au/events/39th-antipodes-festival-appli
  cations-now-open
 END:VEVENT
 BEGIN:VEVENT
+UID:17t5uc2-17t5uc2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270301
+SUMMARY:Antipodes Festival
+LOCATION:Lonsdale Street\, Melbourne
+DESCRIPTION:Antipodes Festival
+URL:https://www.antipodesfestival.com.au/
+END:VEVENT
+BEGIN:VEVENT
 UID:1q66621-4mp1c7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270226T230000Z

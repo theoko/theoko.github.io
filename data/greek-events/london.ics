@@ -220,6 +220,15 @@ DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
+UID:njj5or-4uuf5l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Yorkos the Comically Cypriot
+DESCRIPTION:Theatro Technis
+URL:https://www.theatrotechnis.com/whatson/yorkos-the-comically-cypriot
+END:VEVENT
+BEGIN:VEVENT
 UID:w4lxlb-1ktipy@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270109T090000Z
@@ -254,6 +263,19 @@ DTEND:20270110T120000Z
 SUMMARY:Divine Liturgy (Eucharist)
 DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ecfx74-12omudr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270112T190000Z
+DTEND:20270112T210000Z
+SUMMARY:Greek design revived – how London’s Greek monuments continue t
+ o inspire
+LOCATION:The Hellenic Centre\, 16-18 Paddington Street London\, England\, 
+ W1U 5AS United Kingdom
+DESCRIPTION:Anglo-Hellenic League
+URL:https://www.anglohellenicleague.org/events/kwjvt0btjv4cypcopsbzya2pxxl
+ f21
 END:VEVENT
 BEGIN:VEVENT
 UID:vknj6a-19zz8lu@greek-community-events
@@ -331,6 +353,16 @@ DESCRIPTION:The Hellenic Centre
 URL:https://helleniccentre.org/event/annual-vasilopita-performance/
 END:VEVENT
 BEGIN:VEVENT
+UID:12pf873-mvabf9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T000000Z
+DTEND:20270128T010000Z
+SUMMARY:Panel Discussion | Can FinTech make finance more accessible in Gre
+ ece and Cyprus?
+DESCRIPTION:Hellenic Observatory\, LSE
+URL:https://www.lse.ac.uk/Hellenic-Observatory
+END:VEVENT
+BEGIN:VEVENT
 UID:1ps6kia-2spx13@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T140000Z
@@ -339,6 +371,16 @@ SUMMARY:Save the Dates: An Audiovisual Archive for Contemporary Art
 DESCRIPTION:The Hellenic Centre
 URL:https://helleniccentre.org/event/save-the-dates-an-audiovisual-archive
  -for-contemporary-art/
+END:VEVENT
+BEGIN:VEVENT
+UID:ujfe4c-1owcl88@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270201T190000Z
+DTEND:20270201T213000Z
+SUMMARY:Aphrodite Uncovered: An evening with Bettany Hughes
+DESCRIPTION:Anglo-Hellenic League
+URL:https://www.anglohellenicleague.org/events/fv5hi1cblib6l8rl8aez1og6v94
+ h5n
 END:VEVENT
 BEGIN:VEVENT
 UID:1es4fo1-s9ooe0@greek-community-events
@@ -449,5 +491,15 @@ SUMMARY:Into the Light: Barbara Hepworth and Greece
 DESCRIPTION:The Hellenic Centre
 URL:https://helleniccentre.org/event/into-the-light-barbara-hepworth-and-g
  reece/
+END:VEVENT
+BEGIN:VEVENT
+UID:15rxpsr-1n3rqck@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270407T180000Z
+DTEND:20270407T200000Z
+SUMMARY:In Conversation with Theo Paphitis
+DESCRIPTION:Anglo-Hellenic League
+URL:https://www.anglohellenicleague.org/events/fireside-chat-with-theo-pap
+ hitis
 END:VEVENT
 END:VCALENDAR

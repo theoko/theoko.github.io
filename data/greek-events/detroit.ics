@@ -157,15 +157,6 @@ DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:bbuogn-95z46x@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T223000Z
-DTEND:20261224T233000Z
-SUMMARY:Prosforo: Pauline Tzavaras
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnickaa.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:62mrg3-1dbwex5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T223000Z
@@ -173,15 +164,6 @@ DTEND:20261225T000000Z
 SUMMARY:Vesperal Liturgy: Eve of the Nativity of Christ
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://saintgeorge.online/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gp0oox-tg9i21@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T000000Z
-SUMMARY:Artoclasia: Christos and Panorea Katsikas
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnickaa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:11h35zf-y3lnzt@greek-community-events
@@ -249,15 +231,6 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 12/25/2025 Saints and Feast
  herds in Bethlehem who were watching their flocks and came \nNativity of 
  the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1s0m4xn-1rxhkw6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T134500Z
-DTEND:20261225T144500Z
-SUMMARY:Prosforo: Eva Mikhail
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnickaa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:12ujd68-yq0key@greek-community-events
@@ -863,15 +836,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholastroy.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:109k8dp-gdacjd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T134500Z
-DTEND:20270103T144500Z
-SUMMARY:Prosforo: Sophia Zoumberos
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnickaa.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1dtnbdr-1rj2cql@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T140000Z
@@ -1424,15 +1388,6 @@ DTEND:20270110T150000Z
 SUMMARY:Orthros
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholastroy.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:zn5n7c-aqen8p@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T134500Z
-DTEND:20270110T144500Z
-SUMMARY:Prosforo: Eva Mikhail
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnickaa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:12hfvf3-19etw3t@greek-community-events
