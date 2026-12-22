@@ -27,7 +27,12 @@ test('what a date is, from titles as parishes write them', () => {
 });
 test('weekly things leave the events, cancelled and family dates are dropped, contact details go', () => {
   const e = (title, day, x = {}) => ({ title, start: `2027-01-${day}T19:00`, end: null, allDay: false, place: '', about: '', url: '', source: 'S', kind: kindOf(title), ...x });
-  const l = classify([...['04', '11', '18', '25'].map(d => e('Kefi ' + d, d)), e('Kali Parea', '05'), e('Canceled - Festival', '06'), e('Baptism of Sample Child', '07'), e('Wedding Reception', '08'), e('Lunch', '09', { about: 'RSVP to Sam, sam@parish.example or (202) 555-0143. Zoom Meeting ID: 812 3456 7890 Passcode: abc' }), e('Dinner', '10', { about: 'Your Full Name* Sam Sample Date of Event* 1/10' }), e('Talk', '11', { about: 'Join: https://meet.google.com/abc-defg-hij at noon' })]);
+  const l = classify([...['04', '11', '18', '25'].map(d => e('Kefi ' + d, d)), e('Kali Parea', '05'), e('Canceled - Festival', '06'), e('Baptism of Sample Child', '07'), e('Wedding Reception', '08'), e('Lunch', '09', { about: 'RSVP to Sam, sam@parish.example or (202) 555-0143. Zoom Meeting ID: 812 3456 7890 Passcode: abc' }), e('Dinner', '10', { about: 'Your Full Name* Sam Sample Date of Event* 1/10' }), e('Talk', '11', { about: 'Join: https://meet.google.com/abc-defg-hij at noon', place: 'https://us02web.zoom.us/j/1?pwd=x' })]);
   assert.deepEqual(l.map(x => [x.title, x.kind]), [['Kefi 04', 'regular'], ['Kefi 11', 'regular'], ['Kefi 18', 'regular'], ['Kefi 25', 'regular'], ['Kali Parea', 'event'], ['Lunch', 'event'], ['Dinner', 'event'], ['Talk', 'event']]); const about = Object.fromEntries(l.map(x => [x.title, x.about]));
-  assert.ok(!/@|555|3456|abc/.test(about.Lunch), about.Lunch); assert.equal(about.Dinner, ''); assert.equal(about.Talk, 'Join: … at noon'); assert.equal(withoutContacts('Doors at 6:30 PM, $25, 2027-01-09'), 'Doors at 6:30 PM, $25, 2027-01-09');
+  assert.ok(!/@|555|3456|abc/.test(about.Lunch), about.Lunch); assert.equal(about.Dinner, ''); assert.equal(about.Talk, 'Join: … at noon'); assert.equal(l.at(-1).place, 'Online'); assert.equal(withoutContacts('Doors at 6:30 PM, $25, 2027-01-09'), 'Doors at 6:30 PM, $25, 2027-01-09');
+});
+
+test('a meeting link never becomes the link of an event', () => {
+  const ics = url => `BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:a\r\nDTSTART:20270110T190000\r\nSUMMARY:Talk\r\nURL:${url}\r\nEND:VEVENT\r\nEND:VCALENDAR`, read = url => icsEvents(ics(url), { tz: 'America/New_York', from: '2027-01-01', to: '2027-02-01', source: 'S', page: 'https://parish.example.com/' })[0].url;
+  assert.equal(read('https://us02web.zoom.us/j/1?pwd=x'), 'https://parish.example.com/'); assert.equal(read('https://parish.example.com/talk'), 'https://parish.example.com/talk');
 });

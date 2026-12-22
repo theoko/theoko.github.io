@@ -25,11 +25,12 @@ export function kindOf(title) { const t = plain(title); return WORSHIP.test(t) &
 /** Phone numbers, meeting codes and e-mail addresses in a description belong to volunteers. The link leads to the organizer's own page. */
 // A filled-in booking form pasted into a calendar says who booked the hall, so its text is left out.
 const FORM = /full name|name\s*\*|(date|type) of event|contact (person|name)/i;
-export const withoutContacts = t => t.replace(/(?:https?:\/\/)?(?:[\w-]+\.)*(?:meet\.google\.com|zoom\.us|teams\.microsoft\.com|teams\.live\.com)\/\S*/gi, '…').replace(/\b(pass ?code|password|pwd|meeting id)\b[\s:#.=-]*(\d[\d ]{6,}\d|[^\s,;]+)/gi, '…').replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '…').replace(/\(?(?:\+?\d[\s.()-]*){9,}/g, '… ').replace(/(?:…\s*){2,}/g, '… ').trim();
+const MEETING = /(?:https?:\/\/)?(?:[\w-]+\.)*(?:meet\.google\.com|zoom\.us|teams\.microsoft\.com|teams\.live\.com)\/\S*/gi, isMeeting = u => String(u || '').search(MEETING) >= 0;
+export const withoutContacts = t => t.replace(MEETING, '…').replace(/\b(pass ?code|password|pwd|meeting id)\b[\s:#.=-]*(\d[\d ]{6,}\d|[^\s,;]+)/gi, '…').replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '…').replace(/\(?(?:\+?\d[\s.()-]*){9,}/g, '… ').replace(/(?:…\s*){2,}/g, '… ').trim();
 /** Drops cancelled dates and family occasions, takes out contact details, and moves whatever one organizer repeats four times or more out of the events. */
 export function classify(list) {
   const key = e => e.source + '|' + norm(e.title).replace(/\d+/g, ''), n = new Map(); for (const e of list) n.set(key(e), (n.get(key(e)) || 0) + 1);
-  return list.filter(e => { const t = plain(e.title); return !CANCELLED.test(t) && !FAMILY.test(t); }).map(e => ({ ...e, title: withoutContacts(e.title).replace(/\W*\b(sponsored by|in memory of)\b.*$/i, '') || e.title, about: FORM.test(e.about) ? '' : withoutContacts(e.about), kind: e.kind === 'event' && n.get(key(e)) > 3 ? 'regular' : e.kind }));
+  return list.filter(e => { const t = plain(e.title); return !CANCELLED.test(t) && !FAMILY.test(t); }).map(e => ({ ...e, title: withoutContacts(e.title).replace(/\W*\b(sponsored by|in memory of)\b.*$/i, '') || e.title, about: FORM.test(e.about) ? '' : withoutContacts(e.about), place: isMeeting(e.place) ? 'Online' : e.place, kind: e.kind === 'event' && n.get(key(e)) > 3 ? 'regular' : e.kind }));
 }
 
 // ---------- iCalendar ----------
@@ -84,7 +85,7 @@ export function icsEvents(text, { tz, from, to, source, page }) {
     if (!e.title || e.status === 'CANCELLED') continue;
     const dates = e.rrule && !e.recur ? occurrences(e.start, e.rrule, from, to).filter(d => !moved.get(e.uid)?.has(d) && !e.ex.some(x => x.slice(0, 10) === d)) : [e.start.slice(0, 10)];
     const span = e.end ? Date.parse(e.end.slice(0, 10) + 'T00:00Z') - Date.parse(e.start.slice(0, 10) + 'T00:00Z') : 0;
-    for (const d of dates) { if (d < from || d > to) continue; const time = e.start.slice(10), endD = ymd(Date.parse(d + 'T00:00Z') + span); out.push({ title: e.title, start: d + time, end: e.end ? endD + e.end.slice(10) : null, allDay: !!e.allDay, place: e.place || '', url: /^https?:/.test(e.url || '') ? e.url : page, about: e.about || '', kind: kindOf(e.title), source }); }
+    for (const d of dates) { if (d < from || d > to) continue; const time = e.start.slice(10), endD = ymd(Date.parse(d + 'T00:00Z') + span); out.push({ title: e.title, start: d + time, end: e.end ? endD + e.end.slice(10) : null, allDay: !!e.allDay, place: e.place || '', url: /^https?:/.test(e.url || '') && !isMeeting(e.url) ? e.url : page, about: e.about || '', kind: kindOf(e.title), source }); }
   }
   return out;
 }
@@ -101,7 +102,7 @@ export function jsonLdEvents(html, { tz, from, to, source, page }) {
     if (!n || typeof n !== 'object' || d > 12) return; if (Array.isArray(n)) return n.forEach(x => walk(x, d + 1));
     if (isEvent(n['@type']) && n.name && n.startDate) {
       const start = when([n.startDate].flat()[0]), key = clean(n.name, 200) + start;
-      if (start && start.slice(0, 10) >= from && start.slice(0, 10) <= to && !seen.has(key) && !/Cancelled/i.test(n.eventStatus || '')) { seen.add(key); const t = clean(n.name, 200), u = [n.url].flat()[0]; let url = page; try { if (u) url = new URL(u, page).href; } catch { /* keep the page */ } out.push({ title: t, start, end: lastDay(when([n.endDate].flat()[0]), start), allDay: start.length === 10, place: place(n.location), url, about: clean(n.description), kind: kindOf(t), source }); }
+      if (start && start.slice(0, 10) >= from && start.slice(0, 10) <= to && !seen.has(key) && !/Cancelled/i.test(n.eventStatus || '')) { seen.add(key); const t = clean(n.name, 200), u = [n.url].flat()[0]; let url = page; try { if (u && !isMeeting(u)) url = new URL(u, page).href; } catch { /* keep the page */ } out.push({ title: t, start, end: lastDay(when([n.endDate].flat()[0]), start), allDay: start.length === 10, place: place(n.location), url, about: clean(n.description), kind: kindOf(t), source }); }
     }
     for (const k in n) if (k !== '@context') walk(n[k], d + 1);
   };
