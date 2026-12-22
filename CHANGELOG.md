@@ -14,7 +14,7 @@ Newest first.
 
 ### tSearch
 - Claude can ask tSearch: `tsearch/mcp.mjs` answers over the Model Context Protocol with nine tools, for the pages and their links, public filings, Greek events and the age of the data. It runs on the visitor's computer, opens no port and needs no package.
-- "Ask from Claude" shows how to connect it, runs the same tools in the page, and lists what every collection of the site holds and when it was read.
+- "Ask from Claude" shows how to connect it, runs the same tools in the page, and lists what the main collections of the site hold and when they were read.
 
 ## 3.8.0 (2026-12-22)
 
