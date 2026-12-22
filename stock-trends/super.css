@@ -4,7 +4,7 @@
 html { color-scheme:dark; background:var(--bg); scroll-padding-top:80px; } :root[data-theme="light"] { color-scheme:light; }
 body { background:radial-gradient(ellipse 120% 620px at 50% -120px,rgba(88,166,255,.08),transparent 60%) no-repeat; font-size:15px; } ::selection { background:rgba(88,166,255,.35); }
 .skip { position:absolute; left:8px; top:-60px; background:var(--accent); color:var(--accent-ink); padding:10px 16px; border-radius:10px; z-index:200; } .skip:focus { top:8px; } #main:focus { outline:none; }
-h1,h2,h3 { letter-spacing:-.02em; line-height:1.2; font-weight:700; } h1 { font-size:clamp(1.6rem,4vw,2.15rem); } h2 { font-size:1.3rem; } h3 { font-size:1.05rem; font-weight:600; }
+h1,h2,h3 { letter-spacing:-.02em; line-height:1.2; font-weight:700; } h1 { font-size:clamp(1.6rem,4vw,2.15rem); } h2 { font-size:1.3rem; } h3, h2.h3 { font-size:1.05rem; font-weight:600; }
 .wrap { max-width:1200px; padding-top:32px; } .wrap > section > * + * { margin-top:18px; }
 .nav-menu { background:var(--nav); border-bottom:1px solid #262d36; position:sticky; top:0; z-index:100; padding:6px 24px; color:#9aa5b1; }
 .nav-container { max-width:1440px; margin:0 auto; display:flex; align-items:center; gap:12px; } .nav-brand { color:#58a6ff; font:600 1.1rem/1 var(--serif); text-decoration:none; white-space:nowrap; min-height:44px; display:inline-flex; align-items:center; }

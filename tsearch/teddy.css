@@ -4,7 +4,7 @@
   html { font:400 14px/1.5 Roboto,Helvetica,Arial,sans-serif; -webkit-text-size-adjust:100%; }
   @media (min-width:992px){ html { font-size:14.5px } } @media (min-width:1200px){ html { font-size:15px } }
   body { margin:0; -webkit-font-smoothing:antialiased; }
-  a { color:var(--brand); text-decoration:none; }
+  a { color:var(--brand-2); text-decoration:none; }
   h5, h6 { font-weight:400; line-height:1.1; margin:0; } h5 { font-size:1.64rem } h6 { font-size:1rem }
   input, button { font-family:inherit; } input { outline:0; } button { cursor:pointer; }
   svg.ic { width:1em; height:1em; fill:currentColor; display:block; }
@@ -161,7 +161,7 @@
   #res-tabs::-webkit-scrollbar { display:none; }
   .res-tab { display:inline-block; cursor:pointer; font-size:.78rem; letter-spacing:.5px; color:var(--muted); margin-right:20px; padding-bottom:3px; }
   .res-tab:hover { color:var(--ink-2); }
-  .res-tab.active { color:var(--brand); border-bottom:2px solid var(--brand); font-weight:600; }
+  .res-tab.active { color:var(--brand-2); border-bottom:2px solid var(--brand); font-weight:600; }
   .overview { border:1px solid transparent; border-radius:16px; padding:16px 20px 13px; margin-top:14px;
     background:linear-gradient(var(--surface),var(--surface)) padding-box,
                linear-gradient(120deg,var(--ov-edge-1),var(--ov-edge-2),var(--ov-edge-3)) border-box; }
@@ -251,10 +251,11 @@
   .osm-hit:hover b { text-decoration:underline; }
 
   /* ---- what this version adds to the original ---- */
-  :root { --faint:#8c9da7; --muted:#78909c; }
+  :root { --faint:#5d7480; --muted:#5a717d; --dim:#566d79; }
   :root[data-theme="dark"] { --faint:#80909c; --muted:#8b9aa6; }
   @media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { --faint:#80909c; --muted:#8b9aa6; } }
   :focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+  .sr { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   #searchbar input:focus-visible, #topbar input:focus-visible, .chat-follow input:focus-visible { outline:0; }
   .cat-btn, .res-tab { font-family:inherit; } .res-tab { background:none; border:0; border-bottom:2px solid transparent; padding:0 0 3px; }
   #searchbar .go svg { width:23px; height:23px; }
