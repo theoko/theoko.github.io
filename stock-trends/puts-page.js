@@ -2,6 +2,7 @@
 import { h, fill } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
 import { finder, put, LEVELS } from './puts.js';
+import { ask, leapsFile } from './results-live.js'; import { record, warn } from './results.js';
 
 const usd = (v, d = 2) => v.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: d, maximumFractionDigits: d }), pc = (x, d = 0) => `${(100 * x).toFixed(d)}%`, short = v => (v >= 1e6 ? `$${(v / 1e6).toFixed(1)}M` : `$${Math.round(v / 1e3)}K`);
 const day = s => new Date(s + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -33,15 +34,19 @@ function card({ g, m, K }, { title }) {
       h('p', { class: 'muted small' }, `For one contract you set aside ${usd(x.cash, 0)} and lose money under ${usd(x.even)}. The share moved ${m[0]}% in a year.`), b && h('p', { class: 'small' }, verdict(x, m)));
   };
   bid.addEventListener('input', draw); draw();
-  return h('article', { class: 'card' }, h('div', { class: 'card-header' }, h('div', {}, h('a', { class: 'symbol', href: '#company=' + encodeURIComponent(g.t) }, g.t), h('p', {}, title(g.c))), h('div', { class: 'price-info' }, h('b', {}, usd(S)), h('small', {}, 'what they paid'))),
-    h('div', { class: 'card-body' }, h('div', {}, `${g.who.length} ${g.who.length === 1 ? 'insider' : 'insiders'} bought ${short(g.v)}.`), box, h('div', { class: 'grow' }), h('label', { class: 'f bid' }, 'Bid at your broker', bid),
+  const due = h('p', { class: 'due small muted' }, 'Asking the SEC when its next results are due'), S0 = 1 - K / S;
+  (Number.isInteger(g.k) ? results(g.k) : Promise.resolve([])).then(([a, file]) => { const w = a ? warn({ next: a.next, past: record(file, g.t, a.days), today: new Date().toISOString().slice(0, 10), days: set.days, under: S0 }) : { inside: null, text: 'The SEC did not say when its next results are due.' }; due.textContent = w.text; due.classList.toggle('muted', !w.inside); due.classList.toggle('soon', Boolean(w.inside)); });
+  return h('article', { class: 'card' }, h('div', { class: 'card-header' }, h('div', {}, h('a', { class: 'symbol', href: '#company=' + encodeURIComponent(g.t || g.c) }, g.t), h('p', {}, title(g.c))), h('div', { class: 'price-info' }, h('b', {}, usd(S)), h('small', {}, 'what they paid'))),
+    h('div', { class: 'card-body' }, h('div', {}, `${g.who.length} ${g.who.length === 1 ? 'insider' : 'insiders'} bought ${short(g.v)}.`), box, due, h('div', { class: 'grow' }), h('label', { class: 'f bid' }, 'Bid at your broker', bid),
       h('div', { class: 'card-foot' }, h('span', { class: 'muted small' }, `Filed ${g.last}`), h('a', { href: `#options=${S.toFixed(2)},${K},${m[0]},${set.days}` }, 'Open in Options'))));
 }
+/** The answers for the cards that are shown, four companies at a time. */
+let line = [], timer = 0; const results = k => new Promise(ok => { line.push([k, ok]); clearTimeout(timer); timer = setTimeout(() => { const l = line; line = []; const file = leapsFile(); ask(l.map(x => x[0]), async (k, a) => { const f = await file; for (const [n, ok] of l) if (n === k) ok([a, f]); }); }, 30); });
 const about = moves => h('div', { class: 'panel stack' }, h('h3', {}, 'Where the numbers come from'),
   h('p', {}, `These are not market quotes, because quotes for stock options cannot be shown here for free. Each put is priced with the Black-Scholes formula from two things: how much the share moved between ${day(moves.days[0])} and ${day(moves.days[1])}, in closing prices that the SEC publishes, and what the insiders paid, taken as today’s price.`),
   h('p', {}, 'So use it as a yardstick. Look up the same put at your broker and type its bid. The card then says whether the market pays more or less than last year’s movement justifies.'),
   h('p', {}, h('a', { href: '#backtest=puts' }, 'Did these odds hold?'), ' Five years of insider purchases with a put sold on each one.'),
-  h('p', {}, 'You choose the risk and the page finds the strike. The chance of being at a loss at some point before the end is larger than the chance of ending there. Earnings and news can move a share far more than a normal month. Not investment advice.'));
+  h('p', {}, 'You choose the risk and the page finds the strike. The chance of being at a loss at some point before the end is larger than the chance of ending there. Results can move a share far more than a normal month, so each card says whether they are expected before the put ends and how far the share went on the last ones. '), h('p', {}, 'That day is an estimate from the day a year ago. The move goes from the last price before the results to the first one after them. The SEC prints a price for about every second day, so it often covers two or three days. Not investment advice.'));
 
 /** tools: { title, more, groups(n) }, where groups gives the purchases of the last n filing days by company. */
 export async function puts(host, tools) {
