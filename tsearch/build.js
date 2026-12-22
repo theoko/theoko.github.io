@@ -1,5 +1,5 @@
 // Everything that is computed ahead of time: LSA vectors, PageRank, communities and the graph layout. Pure functions, deterministic.
-import { tokens } from './text.js';
+import { tokens, words, stem } from './text.js';
 export const rng = seed => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
 /** Rows of [column, weight]: log tf × idf, unit length, terms seen in at least minDf documents. */
@@ -42,6 +42,22 @@ export function layout(edges, com, n, { iters = 260, seed = 3 } = {}) {
     span = 0; for (let i = 0; i < n; i++) span = Math.max(span, Math.abs(x[i]) * 2, Math.abs(y[i]) * 2); // cells grow with the map, so their number stays bounded
   } const r = [...x].map((v, i) => Math.hypot(v, y[i])).sort((a, b) => a - b)[Math.floor(n * 0.98)] || 1; return [...x].map((v, i) => [Math.round(v / r * 1000), Math.round(y[i] / r * 1000)]);
 }
+/** Raise it when groupNames changes, so that the names are made again without a new crawl. */
+export const NAMING = 2;
+/** What each group of pages is about: { top: its pages, the one that names it first, size, terms: its main words }, for the forty largest.
+ * The page with the most links inside is often too narrow for a name, such as Techno for all of music. So the words that set the group apart from the rest choose among the well-linked pages: Music. Notes give no names, unless there is nothing else. */
+export function groupNames(docs, com, pr, edges, most = 40) {
+  const n = docs.length, has = docs.map(d => new Set(tokens(`${d.t} ${d.b}`))), count = list => { const m = new Map(); for (const i of list) for (const w of has[i]) m.set(w, (m.get(w) || 0) + 1); return m; }, all = count(docs.keys()), nb = docs.map(() => []); for (let i = 0; i < edges.length; i += 2) { nb[edges[i]].push(edges[i + 1]); nb[edges[i + 1]].push(edges[i]); }
+  const groups = []; com.forEach((c, i) => { if (c < most) (groups[c] ||= []).push(i); });
+  return groups.map((ids, c) => {
+    const pages = ids.filter(i => !docs[i].n), list = pages.length ? pages : ids, inside = count(list), own = w => { const a = (inside.get(w) || 0) / list.length, b = ((all.get(w) || 0) - (inside.get(w) || 0)) / Math.max(1, n - list.length); return Math.max(0, a * Math.log((a + 0.002) / (b + 0.002))); };
+    const tell = [...inside.keys()].map(w => [w, own(w)]).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 400), weight = new Map(tell.map(([w, x]) => [w, x / (tell[0][1] || 1)]));
+    const score = i => { const t = tokens(docs[i].t.replace(/\s*\([^)]*\)$/, '')), fit = t.reduce((s, w) => s + (weight.get(w) || 0), 0) / (t.length || 1), near = nb[i].filter(j => com[j] === c).length; return (0.02 + fit * fit) * (near * (0.4 + Math.sqrt(pr[i]))) ** 0.4 * (0.5 + near / (nb[i].length || 1)) * (t.length > 1 ? 0.85 : 1); };
+    const by = new Map(list.map(i => [i, score(i)])), top = [...list].sort((a, b) => by.get(b) - by.get(a) || a - b).slice(0, 3), shown = tell.slice(0, 4).map(x => x[0]), forms = new Map(shown.map(w => [w, new Map()]));
+    for (const i of list) for (const w of words(docs[i].b)) { const m = forms.get(stem(w)); if (m) m.set(w, (m.get(w) || 0) + 1); }
+    return { top, size: ids.length, terms: shown.map(w => [...forms.get(w)].sort((a, b) => b[1] - a[1])[0]?.[0] || w) };
+  });
+}
 /** docs: [{ t, b, e, links: [index] }] -> the two files the page loads. */
 export function build(docs, { k = 64 } = {}) {
   const n = docs.length, { rows, vocab } = tfidf(docs), { U, S, k: kk } = svd(rows, vocab.size, Math.min(k, n - 1)), vec = new Int8Array(n * kk), len = new Float64Array(n); for (let i = 0; i < n; i++) { let s = 0; for (let c = 0; c < kk; c++) s += (U[i * kk + c] * S[c]) ** 2; len[i] = s = Math.sqrt(s) || 1; for (let c = 0; c < kk; c++) vec[i * kk + c] = Math.round(Math.max(-1, Math.min(1, U[i * kk + c] * S[c] / s)) * 127); }
@@ -51,8 +67,8 @@ export function build(docs, { k = 64 } = {}) {
   // A page without any link would float alone. Tie it to the two pages closest in meaning.
   const tied = new Uint8Array(n); for (const [a, b] of edges) tied[a] = tied[b] = 1; for (let i = 0; i < n; i++) if (!tied[i]) { let a = -1, b = -1, ca = 0.2, cb = 0.2; for (let j = 0; j < n; j++) if (j !== i) { const c = cos(i, j); if (c > ca) { b = a; cb = ca; a = j; ca = c; } else if (c > cb) { b = j; cb = c; } } for (const j of [a, b]) if (j >= 0) { const key = i < j ? i * n + j : j * n + i; if (!seen.has(key)) { seen.add(key); edges.push([Math.min(i, j), Math.max(i, j)]); } } }
   const adj = Array.from({ length: n }, () => new Map()); for (const [a, b] of edges) { const w = 0.2 + Math.max(0, cos(a, b)); adj[a].set(b, w); adj[b].set(a, w); } const raw = louvain(adj), size = new Map(); raw.forEach(c => size.set(c, (size.get(c) || 0) + 1)); const order = [...size].sort((a, b) => b[1] - a[1]).map(x => x[0]), com = raw.map(c => order.indexOf(c)), q = modularity(adj, com);
-  const terms = [...vocab.keys()], best = Math.max(...pr), names = order.slice(0, 40).map((_, c) => { const w = new Map(), top = []; rows.forEach((r, i) => { if (com[i] === c) for (const [j, v] of r) w.set(j, (w.get(j) || 0) + v); }); for (let i = 0; i < n; i++) if (com[i] === c && !docs[i].n) top.push(i); if (!top.length) for (let i = 0; i < n; i++) if (com[i] === c) top.push(i); const hold = new Map(top.map(i => { let s = 0; for (const [j, x] of adj[i]) if (com[j] === c) s += x; return [i, s * (0.4 + Math.sqrt(pr[i] / best))]; })); top.sort((a, b) => hold.get(b) - hold.get(a)); return { top: top.slice(0, 3), size: size.get(order[c]), terms: [...w].sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => terms[x[0]]) }; });
-  return { k: kk, sigma: S.map(x => +x.toFixed(4)), len: [...len].map(x => +x.toFixed(4)), vec: Buffer.from(vec.buffer).toString('base64'), pr: [...pr].map(x => +(x / best).toFixed(4)), com, names, modularity: +q.toFixed(3), xy: layout(edges, com, n), edges: edges.flat() };
+  const best = Math.max(...pr), rank = [...pr].map(x => +(x / best).toFixed(4)), names = groupNames(docs, com, rank, edges.flat());
+  return { k: kk, sigma: S.map(x => +x.toFixed(4)), len: [...len].map(x => +x.toFixed(4)), vec: Buffer.from(vec.buffer).toString('base64'), pr: rank, com, names, naming: NAMING, modularity: +q.toFixed(3), xy: layout(edges, com, n), edges: edges.flat() };
 }
 const OTHER_SPACE = /^:?\s*(file|image|media|category|help|wikipedia|wp|portal|template|special|draft|user|talk|module|mos|wikt|wiktionary|commons|species|[a-z]{2,3}(-[a-z]+)?)\s*:/i;
 /** Titles of the articles that a page's wikitext links to, in order, each once. Links inside notes and comments are left out. */
