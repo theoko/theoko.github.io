@@ -6,6 +6,7 @@ import * as C from './store.js';
 import { T } from './i18n.js';
 import { scan } from './scan.js';
 import { sampleNight, guest, tick, TASKS } from './practice.js';
+import * as D from './pair.js';
 
 const KEY = 'getmycoat:v1', PRACTICE = 'getmycoat:practice', THEME = 'getmycoat:theme', LANG = 'getmycoat:lang', BASE = location.origin + location.pathname;
 /** A practice night lives in this tab only, under its own key. The venue's own coats are not read or written while it runs. */
@@ -13,15 +14,18 @@ let practice = (() => { try { return !!sessionStorage.getItem(PRACTICE); } catch
 const load = () => { try { const s = practice ? sessionStorage.getItem(PRACTICE) : localStorage.getItem(KEY); return s ? C.readBackup(s) : C.fresh(); } catch { return C.fresh(); } };
 let st = load(), lang = (() => { try { return localStorage.getItem(LANG); } catch { return null; } })() || (/^el\b/i.test(navigator.language || '') ? 'el' : 'en'), view = 'desk', stopCam = null, draft = {}, listF = { q: '', show: 'active' };
 const t = k => T[lang][k] ?? T.en[k] ?? k, app = $('#app');
+let link = null, pending = null, asked = 0, theirs = new Set();
 /** Saves first and only then shows the change, so the screen never claims something the device did not keep. */
-function commit(r) { if (!r.ok) { toast(t(r.error)); return null; } if (practice) { try { sessionStorage.setItem(PRACTICE, JSON.stringify(r.state)); } catch { /* the practice night then ends with a reload */ } st = r.state; return r.item || true; } try { localStorage.setItem(KEY, JSON.stringify(r.state)); } catch { toast(t('saveFail'), 6000); return null; } st = r.state; return r.item || true; }
-addEventListener('storage', e => { if (e.key === KEY && !practice) { st = load(); if (!stopCam) draw(); } });
+function commit(r) { if (!r.ok) { toast(t(r.error)); return null; } if (practice) { try { sessionStorage.setItem(PRACTICE, JSON.stringify(r.state)); } catch { /* the practice night then ends with a reload */ } st = r.state; return r.item || true; } const old = st, next = D.stamp(old, r.state); if (!keep(next)) return null; tell(old, next); return next.items.find(i => i.id === r.item?.id) || r.item || true; }
+function keep(next) { try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { toast(t('saveFail'), 6000); return false; } st = next; return true; }
+const tell = (old, next) => { if (link?.up) for (const m of D.news(old, next)) link.send(m); };
+addEventListener('storage', e => { if (e.key === KEY && !practice) { const old = st; st = load(); tell(old, st); if (!stopCam) draw(); } });
 
 const clock = ms => new Date(ms).toLocaleTimeString(lang === 'el' ? 'el-GR' : 'en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }), date = ms => new Date(ms).toLocaleDateString(lang === 'el' ? 'el-GR' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
 const cash = n => { try { return new Intl.NumberFormat(lang === 'el' ? 'el-GR' : 'en-IE', { style: 'currency', currency: st.settings.currency }).format(n); } catch { return n.toFixed(2); } };
 const btn = (label, onclick, cls = '', extra = {}) => h('button', { class: 'btn ' + cls, type: 'button', onclick, ...extra }, label);
 const metric = (k, v) => h('div', {}, h('div', { class: 'k' }, k), h('div', { class: 'v' }, v));
-function qr(text) { const q = qrcode(0, 'M'); q.addData(text); q.make(); const n = q.getModuleCount(), m = 2; let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x + m} ${y + m}h1v1h-1z`; return h('div', { class: 'qr' }, h('svg', { viewBox: `0 0 ${n + 2 * m} ${n + 2 * m}`, role: 'img', 'aria-label': 'QR', 'shape-rendering': 'crispEdges' }, h('path', { d, fill: '#000' }))); }
+function qr(text, level = 'M') { const q = qrcode(0, level); q.addData(text); q.make(); const n = q.getModuleCount(), m = 2; let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x + m} ${y + m}h1v1h-1z`; return h('div', { class: 'qr' }, h('svg', { viewBox: `0 0 ${n + 2 * m} ${n + 2 * m}`, role: 'img', 'aria-label': 'QR', 'shape-rendering': 'crispEdges' }, h('path', { d, fill: '#000' }))); }
 async function copy(s) { try { await navigator.clipboard.writeText(s); toast(t('copied')); } catch { const f = h('input', { value: s, readonly: true, 'aria-label': t('copy') }), d = h('dialog', { class: 'panel', style: 'color:inherit;width:min(92vw,460px)' }, h('div', { class: 'stack' }, f, btn(t('done'), () => d.close()))); d.addEventListener('close', () => d.remove()); document.body.append(d); d.showModal(); f.select(); } }
 /** Asks inside the page instead of through a browser dialog. */
 function ask(text, yes, onYes, danger) { const d = h('dialog', { class: 'panel', style: 'color:inherit;max-width:420px' }, h('div', { class: 'stack' }, h('p', {}, text), h('div', { class: 'row' }, btn(yes, () => { d.close(); onYes(); }, danger ? 'danger' : 'primary'), btn(t('keep'), () => d.close())))); d.addEventListener('close', () => d.remove()); document.body.append(d); d.showModal(); }
@@ -39,7 +43,7 @@ function customer(x) {
 const list = (l, after) => [h('div', { class: 'thr' }, ['colN', 'colWho', 'colAt', 'colSt'].map(k => h('div', {}, t(k)))), l.map(i => coat(i, after))];
 function coat(i, after = draw) {
   const act = r => { const it = commit(r); if (it) { if (it.id === seen.scan && it.status === 'collected') did('scan'); if (seen.find && it.status === 'collected' && it.id !== seen.scan) did('find'); after(it); } }, on = i.status === 'active';
-  return h('div', { class: 'coat' }, h('div', { class: 'n' }, i.hanger), h('div', {}, h('div', {}, [i.name, i.phone].filter(Boolean).join(' · ') || h('span', { class: 'muted' }, '—')), h('div', { class: 'small muted' }, [i.note, i.pieces > 1 && `${i.pieces} ${t('pieces').toLowerCase()}`, !i.paid && i.status !== 'cancelled' && t('unpaid')].filter(Boolean).join(' · '))),
+  return h('div', { class: 'coat' }, h('div', { class: 'n' }, i.hanger), h('div', {}, h('div', {}, [i.name, i.phone].filter(Boolean).join(' · ') || h('span', { class: 'muted' }, i.far ? t('farWho') : '—')), h('div', { class: 'small muted' }, [i.note, i.pieces > 1 && `${i.pieces} ${t('pieces').toLowerCase()}`, !i.paid && i.status !== 'cancelled' && t('unpaid')].filter(Boolean).join(' · '))),
     h('div', { class: 'at' }, clock(on ? i.in : i.out)), h('div', { class: 'st' }, h('span', { class: `pill${on ? ' on' : ''}` }, t(on ? 'on' : i.status === 'collected' ? 'given' : 'cancelled'))),
     h('div', { class: 'row' }, on ? [btn(t('giveBack'), () => { act(C.giveBack(st, i.id)); toast(`${t('hangerNo')} ${i.hanger}: ${t('given').toLowerCase()}`); }, 'primary sm'), btn(t('openTicket'), () => ticket(i), 'sm'), i.phone && Date.now() - i.in > 36e5 && btn(t('remind'), () => remind(i), 'sm')] : btn(t('undo'), () => act(C.undo(st, i.id)), 'sm')));
 }
@@ -56,21 +60,25 @@ function desk() {
   const next = C.nextHanger(st), hg = h('input', { id: 'hanger', type: 'number', inputmode: 'numeric', min: 1, value: draft.hanger ?? next ?? '', oninput: e => { draft.hanger = e.target.value; } }), step = d => { hg.value = Math.max(1, (+hg.value || 0) + d); draft.hanger = hg.value; };
   const f = (k, type, attrs = {}) => h('input', { type, value: draft[k] ?? '', oninput: e => { draft[k] = e.target.value; }, ...attrs }), paid = h('input', { type: 'checkbox', checked: draft.paid, onchange: e => { draft.paid = e.target.checked; } });
   const take = h('form', { class: 'panel fields', onsubmit: e => { e.preventDefault(); const it = commit(C.checkIn(st, { hanger: hg.value, phone: draft.phone, name: draft.name || '', note: draft.note || '', pieces: draft.pieces || 1, paid: draft.paid })); if (it) { draft = {}; did('take'); if (!practice) navigator.storage?.persist?.(); ticket(it); } } }, h('h2', {}, t('checkin')), next == null && h('div', { class: 'note warn' }, t('full')), h('label', { class: 'f', for: 'hanger' }, t('hanger')), h('div', { class: 'step' }, btn('−', () => step(-1), '', { 'aria-label': '−1' }), hg, btn('+', () => step(1), '', { 'aria-label': '+1' })), h('label', { class: 'f' }, t('phone'), f('phone', 'tel', { inputmode: 'tel', autocomplete: 'off' })), h('div', { class: 'fields two' }, h('label', { class: 'f' }, t('name'), f('name', 'text', { autocomplete: 'off', maxlength: 60 })), h('label', { class: 'f' }, t('pieces'), f('pieces', 'number', { min: 1, max: 20, value: draft.pieces ?? 1 }))), h('label', { class: 'f' }, t('note'), f('note', 'text', { placeholder: t('notePh'), autocomplete: 'off', maxlength: 120 })), h('label', { class: 'check' }, paid, `${t('paid')} ${cash(st.settings.price)}`), h('button', { class: 'btn primary lg' }, t('save')));
-  const hits = h('div'), camBox = h('div'), q = h('input', { id: 'find', type: 'search', placeholder: t('findPh'), 'aria-label': t('findPh'), oninput: () => { seen.find = !!q.value.trim(); show(C.search(st, q.value), q.value); } });
+  const hits = h('div'), camBox = h('div'), q = h('input', { id: 'find', type: 'search', placeholder: t('findPh'), 'aria-label': t('findPh'), oninput: () => { seen.find = !!q.value.trim(); theirs = new Set(); look(); if (link?.up && q.value.trim()) link.send({ t: 'find', n: ++asked, q: q.value.trim().slice(0, 40) }); } });
+  /** What this device finds, and then what the other one found by a name or a number that only it has. */
+  const look = () => { const l = C.search(st, q.value); show([...l, ...st.items.filter(i => theirs.has(i.id) && !l.includes(i))], q.value); };
   const show = (l, text) => fill(hits, !text ? null : l.length ? l.slice(0, 8).map(i => coat(i, () => { q.value = ''; draw(); })) : h('p', { class: 'muted' }, t('none')));
   const camBtn = btn(t('scan'), async () => {
     if (stopCam) { halt(); fill(camBox); camBtn.textContent = t('scan'); return; } const v = h('video'); fill(camBox, h('div', { class: 'stack' }, h('div', { class: 'cam' }, v), h('p', { class: 'small muted' }, t('aim')))); camBtn.textContent = t('stop'); let lastBad = 0;
-    try { stopCam = await scan(v, s => { const x = C.readLink(s); if (!x || x.kind === 'drop') { if (Date.now() - lastBad > 3000) { lastBad = Date.now(); toast(t('notOurs')); } return false; } stopCam = null; navigator.vibrate?.(60); fill(camBox); camBtn.textContent = t('scan'); scanned(x); return true; }); } catch { stopCam = null; fill(camBox, h('div', { class: 'note bad' }, t('noCam'))); camBtn.textContent = t('scan'); }
+    try { stopCam = await scan(v, s => { const x = C.readLink(s); if (!x && D.readPair(s)?.kind === 'invite') { stopCam = null; location.hash = s.slice(s.indexOf('#') + 1); return true; } if (!x || x.kind === 'drop') { if (Date.now() - lastBad > 3000) { lastBad = Date.now(); toast(t('notOurs')); } return false; } stopCam = null; navigator.vibrate?.(60); fill(camBox); camBtn.textContent = t('scan'); scanned(x); return true; }); } catch { stopCam = null; fill(camBox, h('div', { class: 'note bad' }, t('noCam'))); camBtn.textContent = t('scan'); }
   }, 'lg');
   const scanned = x => { if (x.kind === 'request') { draft = { ...draft, phone: x.phone, name: x.name }; draw(); toast(t('reqRead'), 5000); return; } const i = st.items.find(y => y.id === x.id); if (!i) return fill(hits, h('div', { class: 'note bad' }, t('unknown'))); seen.scan = i.id; fill(hits, i.status !== 'active' && h('div', { class: 'note bad' }, t(i.status === 'collected' ? 'alreadyOut' : 'notActive')), coat(i)); };
-  desk.scanned = scanned; const last = [...st.items].sort((a, b) => (b.out || b.in) - (a.out || a.in)).slice(0, 8), s = C.stats(st);
-  fill(app, head(t('dash')), h('div', { class: 'stats' }, metric(t('kInside'), s.inside), metric(t('kReturned'), s.returned), metric(t('kTotal'), s.total), metric(t('kFree'), s.free)),
-    h('div', { class: 'deskgrid' }, take, h('div', { class: 'panel stack' }, h('h2', {}, t('find')), camBtn, camBox, q, h('div', { class: 'coats' }, hits))),
-    h('div', { class: 'panel coats' }, h('div', { class: 'coats-h' }, h('h3', {}, t('coatsH')), st.items.length > 8 && h('a', { class: 'btn sm', href: '#items' }, `${t('seeAll')} (${st.items.length})`)), last.length ? list(last) : h('div', { class: 'empty' }, h('p', {}, t('empty')), !practice && btn(t('pStart'), startPractice, 'sm'))));
+  desk.scanned = scanned; const stats = h('div', { class: 'stats' }), coats = h('div', { class: 'panel coats' }), top = h('div');
+  /** Draws what the other device can change, and leaves the form, the search and the camera alone. */
+  desk.fresh = () => { const last = [...st.items].sort((a, b) => (b.out || b.in) - (a.out || a.in)).slice(0, 8), s = C.stats(st); fill(top, head(t('dash')), D.clashes(st).map(n => h('div', { class: 'note warn', role: 'alert' }, t('clash').replace('{n}', n)))); fill(stats, metric(t('kInside'), s.inside), metric(t('kReturned'), s.returned), metric(t('kTotal'), s.total), metric(t('kFree'), s.free)); if (draft.hanger == null) hg.value = C.nextHanger(st) ?? ''; if (q.value.trim()) look();
+    fill(coats, h('div', { class: 'coats-h' }, h('h3', {}, t('coatsH')), st.items.length > 8 && h('a', { class: 'btn sm', href: '#items' }, `${t('seeAll')} (${st.items.length})`)), last.length ? list(last) : h('div', { class: 'empty' }, h('p', {}, t('empty')), !practice && btn(t('pStart'), startPractice, 'sm'))); };
+  fill(app, top, stats,
+    h('div', { class: 'deskgrid' }, take, h('div', { class: 'panel stack' }, h('h2', {}, t('find')), camBtn, camBox, q, h('div', { class: 'coats' }, hits))), coats); desk.fresh();
 }
 function items() {
   const box = h('div', { class: 'panel coats' }), render = () => { let l = listF.q ? C.search(st, listF.q) : [...st.items].sort((a, b) => a.hanger - b.hanger); if (listF.show) l = l.filter(i => i.status === listF.show); fill(box, l.length ? list(l) : h('div', { class: 'empty' }, t(st.items.length ? 'none' : 'empty'))); };
-  fill(app, head(t('items')), h('div', { class: 'stack' }, h('div', { class: 'row' }, h('input', { type: 'search', style: 'max-width:340px', placeholder: t('findPh'), 'aria-label': t('search'), value: listF.q, oninput: e => { listF.q = e.target.value; render(); } }), h('select', { style: 'max-width:180px', 'aria-label': t('all'), onchange: e => { listF.show = e.target.value; render(); } }, [['active', 'onlyIn'], ['collected', 'onlyOut'], ['', 'all']].map(([v, k]) => h('option', { value: v, selected: listF.show === v }, t(k))))), box)); render();
+  fill(app, head(t('items')), h('div', { class: 'stack' }, h('div', { class: 'row' }, h('input', { type: 'search', style: 'max-width:340px', placeholder: t('findPh'), 'aria-label': t('search'), value: listF.q, oninput: e => { listF.q = e.target.value; render(); } }), h('select', { style: 'max-width:180px', 'aria-label': t('all'), onchange: e => { listF.show = e.target.value; render(); } }, [['active', 'onlyIn'], ['collected', 'onlyOut'], ['', 'all']].map(([v, k]) => h('option', { value: v, selected: listF.show === v }, t(k))))), box)); render(); items.fresh = render;
 }
 function night() {
   const s = C.stats(st), c = h('div'); const left = C.active(st).sort((a, b) => a.hanger - b.hanger); fill(app, head(t('night')), h('div', { class: 'stack' }, h('div', { class: 'stats', style: 'margin:0' }, metric(t('kTotal'), s.total), metric(t('kReturned'), s.returned), metric(t('kMoney'), cash(s.paid)), metric(t('kUnpaid'), s.unpaid)), s.series.length > 1 && h('div', { class: 'panel stack' }, h('h3', {}, t('byHour')), c),
@@ -83,13 +91,14 @@ function poster() { fill(app, head(t('poster')), h('div', { class: 'stack' }, h(
 function settings() {
   const S = st.settings, set = (k, v) => commit({ ok: true, state: { ...st, settings: { ...st.settings, [k]: v } } }), inp = (k, type, conv = x => x, attrs = {}) => h('label', { class: 'f' }, t(k), h('input', { type, value: S[k], onchange: e => { const v = conv(e.target.value); if (v == null) { e.target.value = st.settings[k]; return; } set(k, v); }, ...attrs })), int = (lo, hi) => v => (Number.isFinite(+v) && +v >= lo && +v <= hi ? Math.round(+v) : null);
   fill(app, head(t('settings')), h('div', { class: 'grid2' }, h('div', { class: 'panel fields' }, inp('venue', 'text', v => v.trim().slice(0, 40), { maxlength: 40 }), h('div', { class: 'fields two' }, inp('hangers', 'number', int(1, 99999)), inp('price', 'number', v => (+v >= 0 && +v < 1e4 ? Math.round(+v * 100) / 100 : null), { step: 'any', min: 0 }), h('label', { class: 'f' }, t('currency'), h('select', { onchange: e => set('currency', e.target.value) }, ['EUR', 'USD', 'GBP', 'CAD', 'AUD', 'CHF'].map(c => h('option', { selected: S.currency === c }, c)))), inp('country', 'text', v => (/^\d{1,3}$/.test(v.replace(/\D/g, '')) ? v.replace(/\D/g, '') : null), { inputmode: 'numeric' })), inp('pickup', 'text', v => v.trim().slice(0, 30), { maxlength: 30 }), h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: S.keepPhones, onchange: e => set('keepPhones', e.target.checked) }), t('keepPhones'))),
-    practice ? h('div', { class: 'panel stack' }, h('h3', {}, t('backup')), h('p', { class: 'muted' }, t('pBackup'))) : h('div', { class: 'panel stack' }, h('h3', {}, t('backup')), h('p', { class: 'muted' }, t('where')), h('div', { class: 'row' }, btn(t('export'), () => download(`getmycoat-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(st), 'application/json'))), h('label', { class: 'f' }, t('import'), h('input', { type: 'file', accept: '.json,application/json', onchange: async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; let s; try { s = C.readBackup(await f.text()); } catch { return toast(t('badBackup')); } const go = () => { if (commit({ ok: true, state: s })) { toast(t('imported')); draw(); } }; st.items.length || st.past.length ? ask(t('replaceQ'), t('replace'), go) : go(); } })), btn(t('wipe'), () => ask(t('wipeQ'), t('wipe'), () => { if (commit({ ok: true, state: C.fresh() })) draw(); }, true), 'danger'))));
+    !practice && h('div', { class: 'panel stack' }, h('h3', {}, t('pairH')), h('p', { class: 'muted' }, t('pairS')), st.pair && h('p', {}, light(), ' ', t(link?.up ? 'pairOn' : 'pairOff')), h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#pair' }, t('pairB')))),
+    practice ? h('div', { class: 'panel stack' }, h('h3', {}, t('backup')), h('p', { class: 'muted' }, t('pBackup'))) : h('div', { class: 'panel stack' }, h('h3', {}, t('backup')), h('p', { class: 'muted' }, t('where')), h('div', { class: 'row' }, btn(t('export'), () => download(`getmycoat-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(st), 'application/json'))), h('label', { class: 'f' }, t('import'), h('input', { type: 'file', accept: '.json,application/json', onchange: async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; let s; try { s = C.readBackup(await f.text()); } catch { return toast(t('badBackup')); } const go = () => { part(); delete s.pair; if (commit({ ok: true, state: s })) { toast(t('imported')); draw(); } }; st.items.length || st.past.length ? ask(t('replaceQ'), t('replace'), go) : go(); } })), btn(t('wipe'), () => ask(t('wipeQ'), t('wipe'), () => { part(); if (commit({ ok: true, state: C.fresh() })) draw(); }, true), 'danger'))));
 }
 
 // ---------- practice night ----------
 const seen = { scan: '', find: false }; let says = '';
 function did(task) { if (!practice || st.practice?.done.includes(task)) return; commit({ ok: true, state: tick(st, task) }); banner(); if (TASKS.every(k => st.practice.done.includes(k))) toast(t('pAll'), 6000); }
-function startPractice() { if (!practice) { practice = true; draft = {}; says = ''; commit({ ok: true, state: sampleNight(Date.now(), lang) }); } if (location.hash === '#desk') { view = 'desk'; draw(); scrollTo(0, 0); } else location.replace('#desk'); }
+function startPractice() { if (!practice) { part(); practice = true; draft = {}; says = ''; commit({ ok: true, state: sampleNight(Date.now(), lang) }); } if (location.hash === '#desk') { view = 'desk'; draw(); scrollTo(0, 0); } else location.replace('#desk'); }
 /** Throws the practice night away and goes back to the coats of the venue. */
 function endPractice() { practice = false; draft = {}; says = ''; seen.scan = ''; seen.find = false; try { sessionStorage.removeItem(PRACTICE); } catch { /* it was never kept */ } st = load(); banner(); }
 function walkUp(kind) {
@@ -101,6 +110,51 @@ function banner() {
   fill(box, h('div', { class: 'practice' }, h('div', { class: 'p-top' }, h('p', {}, h('b', {}, t('pT')), ' ', t('pS')), btn(t('pEnd'), () => { endPractice(); const to = st.items.length || st.settings.venue ? '#desk' : '#home'; if (location.hash === to) route(); else location.hash = to; }, 'sm')),
     h('ol', { class: 'p-tasks' }, TASKS.map(k => h('li', { class: done.includes(k) ? 'done' : '' }, h('span', { 'aria-hidden': 'true' }, done.includes(k) ? '✓' : '○'), t('pTask')[k], done.includes(k) && h('span', { class: 'sr' }, ` (${t('done').toLowerCase()})`)))),
     h('div', { class: 'row' }, h('span', { class: 'small muted' }, t('pWho')), ['new', 'back', 'lost'].map(k => btn(t('pGuest')[k], () => walkUp(k), 'sm'))), says && h('p', { class: 'p-says', role: 'status' }, says)));
+}
+
+// ---------- a second device ----------
+const light = () => h('span', { class: `light${link?.up ? ' on' : ''}`, 'aria-hidden': 'true' }), INVITING = 'getmycoat:inviting';
+/** Ends the connection from this side. The coats stay. */
+function part() { const l = link; link = null; if (l) l.close(); awake(false); }
+let lock = null; async function awake(on) { try { if (!on) { await lock?.release(); lock = null; } else if (document.visibilityState === 'visible') lock = await navigator.wakeLock?.request('screen'); } catch { /* the screen may then sleep, which ends the connection */ } }
+document.addEventListener('visibilitychange', () => { if (link?.up) awake(true); });
+/** Shows a change that came from the other device without taking the page away from the person who uses it. */
+function arrived() { if (practice) return; if (view === 'desk' && desk.fresh && app.querySelector('#hanger')) desk.fresh(); else if (view === 'items' && items.fresh) items.fresh(); else if (view === 'night') draw(); }
+/** `me` is 0 on the device that shows the first code and 1 on the one that joins. */
+function connect(me, onLost) {
+  const l = new D.Link({
+    open() { link = l; pending = null; try { localStorage.removeItem(INVITING); } catch { /* it was never kept */ } l.send(D.hello(st, l.id)); awake(true); navigator.vibrate?.(60); toast(t('pairUp'), 4000); if (location.hash === '#desk') { view = 'desk'; draw(); } else location.replace('#desk'); },
+    message(x) {
+      if (x.t === 'hello') { const r = D.greet(st, x, l.id, me); if (keep(r.state)) { if (r.reply) l.send(r.reply === 'hello' ? D.hello(st, l.id) : D.coats(st)); if (r.reply === 'items' && x.met) toast(t('farClosed'), 5000); arrived(); } return; }
+      if (x.t === 'find' && typeof x.q === 'string') return l.send({ t: 'found', n: x.n, ids: C.search(st, x.q.slice(0, 40)).slice(0, 8).map(i => i.id) });
+      if (x.t === 'found') { if (x.n === asked && Array.isArray(x.ids)) { theirs = new Set(x.ids); arrived(); } return; }
+      const next = D.hear(st, x); if (next !== st && keep(next)) { if (x.t === 'close') toast(t('farClosed'), 5000); arrived(); }
+    },
+    lost(was) { if (link === l) link = null; awake(false); if (l.quiet) return; if (was) { toast(t('pairLost'), 7000); arrived(); } else onLost(); },
+  }); pending = l; return l;
+}
+function pair(note) {
+  if (practice) endPractice(); const box = h('div', { class: 'panel ticket pairing' }), cam = h('div', { class: 'cam' }), msg = h('div', { 'aria-live': 'polite' }), say = (k, cls = 'bad') => fill(msg, h('div', { class: 'note ' + cls }, t(k)));
+  fill(app, head(t('pairH')), h('div', { class: 'stack' }, box, h('p', { class: 'muted small' }, t('pairPriv')), h('p', { class: 'muted small' }, t('pairOdd'))));
+  if (!globalThis.RTCPeerConnection) return fill(box, h('p', {}, t('pairNo')));
+  if (link?.up) return fill(box, h('p', { class: 'big-line' }, light(), ' ', t('pairOn')), h('div', { class: 'row', style: 'justify-content:center' }, h('a', { class: 'btn primary', href: '#desk' }, t('desk')), btn(t('pairEnd'), () => ask(t('pairEndQ'), t('pairEnd'), () => { part(); const { pair: _, ...rest } = st; if (keep(rest)) draw(); }, true), 'danger')));
+  if (note) say(note); part(); const l = connect(0, () => { if (box.isConnected) { frame('app'); pair('pairFail'); } }), code = h('div', {}, h('p', { class: 'muted' }, t('pairWait'))), paste = h('input', { 'aria-label': t('pairPaste'), placeholder: '…#q=', autocomplete: 'off', spellcheck: 'false' }); let url = '';
+  const take = async s => { const x = D.readPair(s); if (x?.kind !== 'answer') { say('pairBad'); return false; } try { if (await l.accept(x)) { fill(msg); return true; } } catch { /* said below */ } say('pairBad'); return false; };
+  fill(box, h('p', {}, h('b', {}, '1. '), t('pair1')), code, h('p', {}, h('b', {}, '2. '), t('pair2')), cam, msg, h('details', {}, h('summary', {}, t('pairNoCam')), h('div', { class: 'stack' }, h('div', { class: 'row' }, btn(t('copy'), () => url && copy(url))), h('label', { class: 'f' }, t('pairPaste'), paste), btn(t('pairUse'), () => take(paste.value), 'primary'))));
+  const gone = () => !box.isConnected;
+  (async () => {
+    // The camera comes first: once it is allowed, the code holds the address of this device, which more networks accept than a hidden one.
+    const v = h('video'); let last = ''; fill(cam, v); try { const stop = await scan(v, s => { const x = D.readPair(s); if (x?.kind !== 'answer' || s === last) return false; last = s; take(s).then(ok => { if (ok) { stop(); fill(cam); } }); return false; }); if (gone()) return stop(); stopCam = stop; } catch { fill(cam, h('p', { class: 'small muted' }, t('noCamPair'))); }
+    try { url = await l.invite(BASE, st.settings.venue, st.pair?.id); } catch { if (!gone()) say('pairNo'); return; } if (gone()) return; try { localStorage.setItem(INVITING, `${l.id} ${Date.now()}`); } catch { /* only a safeguard */ } fill(code, qr(url, 'L'));
+  })();
+}
+/** The second device opened the link of the first. */
+function join(x) {
+  frame('customer'); document.title = 'GetMyCoat'; if (practice) endPractice(); const mine = (() => { try { const [id, at] = (localStorage.getItem(INVITING) || '').split(' '); return id === x.id && Date.now() - at < 6e5; } catch { return false; } })(), box = h('div', { class: 'ticket pairing' }), n = C.active(st).length; fill(app, box);
+  if (mine) return fill(box, h('h1', {}, t('joinT')), h('p', {}, t('pairSame'))); if (!globalThis.RTCPeerConnection) return fill(box, h('p', {}, t('pairNo')));
+  let tries = 0; const go = async () => { part(); fill(box, h('h1', {}, t('joinT')), h('p', { class: 'muted' }, t('pairWait'))); const l = connect(1, () => { if (box.isConnected && ++tries < 8) go(); else fill(box, h('h1', {}, t('joinT')), h('div', { class: 'note bad' }, t('pairFail')), btn(t('joinB'), () => { tries = 0; go(); }, 'primary')); });
+    try { const url = await l.join(BASE, x); if (box.isConnected && !l.up) fill(box, h('h1', {}, x.venue || t('joinT')), qr(url, 'L'), h('p', { class: 'big-line' }, t('joinShow')), btn(t('copy'), () => copy(url), 'sm')); } catch { l.close(); fill(box, h('div', { class: 'note bad' }, t('pairFail'))); } };
+  fill(box, x.venue && h('p', { class: 'label' }, x.venue), h('h1', {}, t('joinT')), h('p', {}, t('joinS')), n > 0 && st.pair?.id !== x.id && h('div', { class: 'note warn' }, t('joinHave').replace('{n}', n)), h('p', { class: 'muted small' }, t('pairPriv')), btn(t('joinB'), go, 'primary lg'));
 }
 
 // ---------- the page a venue sees first ----------
@@ -122,20 +176,21 @@ function home() {
 }
 
 // ---------- frame ----------
-const VIEWS = { desk, items, night, poster, settings }, ICON = { desk: 'M12 8V7a2 2 0 1 1 2-2M12 8 4 14.5A1.4 1.4 0 0 0 5 17h14a1.4 1.4 0 0 0 1-2.5Z', items: 'M4 6h16M4 12h16M4 18h16', night: 'M5 20V11M12 20V4M19 20v-6', poster: 'M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h2v2h-2ZM18 18h2v2h-2ZM18 14h2M14 18v2', settings: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4' };
-const head = title => h('div', { class: 'dash noprint' }, h('h1', {}, title), h('span', {}, `${date(Date.now())}, ${clock(Date.now())}`));
+const VIEWS = { desk, items, night, poster, settings }, EXTRA = { pair }, ICON = { desk: 'M12 8V7a2 2 0 1 1 2-2M12 8 4 14.5A1.4 1.4 0 0 0 5 17h14a1.4 1.4 0 0 0 1-2.5Z', items: 'M4 6h16M4 12h16M4 18h16', night: 'M5 20V11M12 20V4M19 20v-6', poster: 'M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h2v2h-2ZM18 18h2v2h-2ZM18 14h2M14 18v2', settings: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4' };
+const head = title => h('div', { class: 'dash noprint' }, h('h1', {}, title), h('span', {}, st.pair && !practice && h('a', { class: 'far', href: '#pair', title: t(link?.up ? 'pairOn' : 'pairOff') }, light(), ' ', link?.up ? '2' : t('pairOff'), h('span', { class: 'sr' }, link?.up ? ` ${t('pairOn')}` : '')), `${date(Date.now())}, ${clock(Date.now())}`));
 /** Header, footer and labels. The landing page and a customer's ticket have no desk menu. */
 function frame(kind) {
-  halt(); if (kind === 'customer') $('#practice').hidden = true; else banner(); document.documentElement.lang = lang; app.className = 'wrap'; document.body.toggleAttribute('data-app', kind === 'app'); $('#lang').textContent = lang === 'el' ? 'English' : 'Ελληνικά'; $('#theme').textContent = t(document.documentElement.dataset.theme === 'dark' ? 'themeL' : 'theme');
+  halt(); if (pending) { const l = pending; pending = null; l.close(); } if (kind === 'customer') $('#practice').hidden = true; else banner(); document.documentElement.lang = lang; app.className = 'wrap'; document.body.toggleAttribute('data-app', kind === 'app'); $('#lang').textContent = lang === 'el' ? 'English' : 'Ελληνικά'; $('#theme').textContent = t(document.documentElement.dataset.theme === 'dark' ? 'themeL' : 'theme');
   const jump = (id, k) => h('a', { href: '#home', onclick: e => { e.preventDefault(); $('#' + id).scrollIntoView(); } }, t(k)), icon = d => h('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, h('path', { d }));
   fill($('#nav'), kind === 'app' ? Object.keys(VIEWS).map(v => h('a', { href: '#' + v, 'aria-current': view === v || (view === 'ticket' && v === 'desk') ? 'page' : null, onclick: e => { if (location.hash === '#' + v) { e.preventDefault(); view = v; draw(); } } }, icon(ICON[v]), t(v))) : kind === 'home' ? [jump('features', 'navF'), jump('how', 'navH'), jump('pricing', 'navP'), h('a', { class: 'btn primary', href: '#desk' }, t('goB'))] : null);
   fill($('#foot'), h('div', {}, h('span', {}, `GetMyCoat. ${t('install')}`), h('nav', { 'aria-label': 'GetMyCoat' }, h('a', { href: '#home' }, t('home')), h('a', { href: '../#getmycoat' }, t('about')), h('a', { href: '../' }, t('projects')))));
 }
-function draw() { if (view === 'home') { frame('home'); return home(); } frame('app'); (VIEWS[view] || desk)(); }
+function draw() { if (view === 'home') { frame('home'); return home(); } frame('app'); (VIEWS[view] || EXTRA[view] || desk)(); }
 function route() {
+  const p = D.readPair(location.hash); if (p?.kind === 'invite') return join(p); if (p) { frame('customer'); return fill(app, h('div', { class: 'ticket' }, h('p', {}, t('pairWrong')))); }
   const x = C.readLink(location.hash);
   if (x) { if (x.kind === 'request' || (x.kind === 'ticket' && st.items.find(i => i.id === x.id))) { view = 'desk'; draw(); return desk.scanned(x); } frame('customer'); return customer(x); }
-  const v = location.hash.slice(1); if (v === 'practice') return startPractice(); if (v !== 'desk') says = ''; view = VIEWS[v] ? v : v !== 'home' && (st.items.length || st.settings.venue) ? 'desk' : 'home'; draw(); scrollTo(0, 0);
+  const v = location.hash.slice(1); if (v === 'practice') return startPractice(); if (v !== 'desk') says = ''; view = VIEWS[v] || EXTRA[v] ? v : v !== 'home' && (st.items.length || st.settings.venue) ? 'desk' : 'home'; draw(); scrollTo(0, 0);
 }
 $('#lang').onclick = () => { lang = lang === 'el' ? 'en' : 'el'; try { localStorage.setItem(LANG, lang); } catch { /* only this visit */ } route(); };
 $('#theme').onclick = () => { const dark = document.documentElement.dataset.theme !== 'dark'; if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme; try { localStorage.setItem(THEME, dark ? 'dark' : 'light'); } catch { /* only this visit */ } $('#theme').textContent = t(dark ? 'themeL' : 'theme'); };
