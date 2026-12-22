@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Argus — manifest-driven reconnaissance</title>
+<title>Argus, manifest-driven reconnaissance</title>
 <meta name="description" content="Describe a subject in a short TOML manifest and Argus searches eight open sources, scores the results and shows what is new since last time.">
-<meta name="theme-color" content="#0a0b0d">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#74702a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/app.css">
-<style>.cols{grid-template-columns:minmax(0,400px) minmax(0,1fr)}@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}#manifest{min-height:420px;tab-size:2}.hit{display:grid;gap:6px;padding:16px 0;border-top:1px solid var(--line)}.hit:first-child{border-top:0;padding-top:0}.hit a{font-weight:500;overflow-wrap:anywhere}.hit p{overflow-wrap:anywhere}.lanes{display:grid;gap:1px;background:var(--sheet);border:1px solid var(--line);border-radius:14px;overflow:hidden;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.lanes>div{box-shadow:0 0 0 1px var(--line);padding:12px 14px;display:grid;gap:2px}</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css"><link rel="stylesheet" href="../argus/argus.css">
 </head>
 <body>
-<header class="top"><a class="home" href="../">Theodore <i>Konstantopoulos</i></a><nav aria-label="Site"><a href="../#argus">About this project</a></nav></header>
 <main class="wrap">
-  <div class="intro"><h1>Argus</h1><p>Describe a subject in a short manifest. Argus searches open sources for it, scores what it finds and remembers it, so the next run shows what is new. Change the manifest and you change the domain.</p></div>
+  <nav class="pagenav" aria-label="Argus"><a href="../greek-events/">🎉 Greek events</a><a href="./" class="on" aria-current="page">👁 Search</a><span class="end"><a href="../#argus" class="opt">About this project</a><a href="../">All projects</a></span></nav>
+  <header class="hero"><span class="hero-mark"><img src="icon.svg" alt=""></span><div><h1>Argus <span>the hundred-eyed watchman</span></h1><p>Many eyes across many surfaces. Describe a subject in a short manifest. Argus searches open sources for it, scores what it finds and remembers it, so the next run shows what is new. <b>Swap the manifest, change the domain.</b></p></div></header>
+  <div class="pills" id="presets" role="group" aria-label="Examples"></div>
   <div class="tabs" aria-label="Sections"><button data-tab="run">Search</button><button data-tab="guard">Address guard</button><button data-tab="how">How it works</button></div>
-  <section data-panel="run" class="cols">
-    <div class="panel fields"><label class="f">Start from an example<select id="preset"></select></label><label class="f">Manifest<textarea id="manifest" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label><div id="problems"></div><div class="row"><button class="btn primary" id="go">Run</button><button class="btn" id="save">Download manifest</button></div></div>
-    <div class="stack"><div id="lanes"></div><div id="results"><div class="panel empty">Press Run to search. Results stay in this browser.</div></div></div>
+  <section data-panel="run" class="cols argus">
+    <div class="panel fields"><label class="f">Manifest<textarea id="manifest" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label><div id="problems"></div><div class="row"><button class="btn primary" id="go">Open the eyes</button><button class="btn" id="save">Download manifest</button></div></div>
+    <div class="stack"><div id="lanes"></div><div id="results"><div class="empty">Press “Open the eyes” to search. Results stay in this browser.</div></div></div>
   </section>
   <section data-panel="guard" class="stack" hidden><p class="muted">Every address goes through this check before Argus asks for it. Paste one to see the verdict. Nothing is fetched here.</p><div class="panel fields"><label class="f">Address<input id="gurl" type="text" value="http://0x7f000001/admin" autocapitalize="off" spellcheck="false"></label><div id="gout"></div></div><div class="tw"><table><thead><tr><th>Try</th><th>Verdict</th></tr></thead><tbody id="gtable"></tbody></table></div></section>
   <section data-panel="how" class="stack" hidden><div class="panel stack"><h2>One contract for every source</h2><p>A request never crashes a run. It ends in a list of results or in one of ten fixed error words, so a source that is down costs you that source and nothing else.</p><div class="tw"><table><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody id="etable"></tbody></table></div></div><div class="panel stack"><h2>Where your data goes</h2><p>Your browser sends the phrases straight to each source, without cookies or a referrer. Manifests and results are kept only in this browser. There is no server behind this page.</p></div><div class="panel stack"><h2>What this version leaves out</h2><p>This page was written from scratch to run without a server. The original is a private Python engine. A browser may read only sites that allow it, so single web pages often come back as “unreachable”. The eight search sources all allow it.</p></div></section>

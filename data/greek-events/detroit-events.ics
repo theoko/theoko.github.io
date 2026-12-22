@@ -780,4 +780,17 @@ SUMMARY:HOPE/JOY end of yr celebration
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnickaa.org/
 END:VEVENT
+BEGIN:VEVENT
+UID:1bmhq1i-13kzdli@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270522
+SUMMARY:Constantine and Helen\, Equal-to-the Apostles
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/21/2024 Saints and Feast
+ s: Constantine and Helen\, Equal-to-the Apostles\; Pachomios the Righteou
+ s New Martyr Matins Gospel Reading: John 10:9-16 The Lord said\, "I am th
+ e door\; if any one enters by me\, he will be saved\, and wi\nNativity of
+  the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
 END:VCALENDAR

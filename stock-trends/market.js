@@ -1,0 +1,58 @@
+// The numbers behind Brief and Cycle, and the rules that read them. No DOM and no network here, so tests can import it.
+export const mean = l => l.reduce((s, x) => s + x, 0) / l.length;
+/** Wilder's relative strength index over the last n closes. */
+export function rsi(v, n = 14) {
+  if (v.length <= n) return null; let up = 0, down = 0;
+  for (let i = 1; i <= n; i++) { const d = v[i] - v[i - 1]; d > 0 ? up += d : down -= d; } up /= n; down /= n;
+  for (let i = n + 1; i < v.length; i++) { const d = v[i] - v[i - 1]; up = (up * (n - 1) + Math.max(d, 0)) / n; down = (down * (n - 1) + Math.max(-d, 0)) / n; }
+  return down === 0 ? (up === 0 ? 50 : 100) : 100 - 100 / (1 + up / down);
+}
+/** Distance of the last value from its own average over n values, as a fraction. */
+export const fromAverage = (v, n = 200) => (v.length < n ? null : v.at(-1) / mean(v.slice(-n)) - 1);
+/** Sahm rule: the three month average of unemployment against its lowest three month average of the year before. Oldest month first. */
+export function sahm(u) {
+  if (u.length < 15) return null; const a = u.map((_, i) => (i < 2 ? null : mean(u.slice(i - 2, i + 1)))), last = a.at(-1); return last - Math.min(...a.slice(-13, -1));
+}
+/** Where the last value stands among all of them, 0 to 1. */
+export const standing = v => (v.length < 8 ? null : v.filter(x => x < v.at(-1)).length / (v.length - 1));
+
+const step = (v, bad, good) => (v == null ? null : good > bad ? (v >= good ? 1 : v <= bad ? -1 : 0) : v <= good ? 1 : v >= bad ? -1 : 0), p1 = x => (x * 100).toFixed(1) + '%', signed = x => (x > 0 ? '+' : '') + p1(x);
+/** Eight readings, each with one fixed rule: 1 supports stocks, -1 warns, 0 neither. A source that failed gives no reading and no vote. */
+export function agents(c) {
+  return [
+    ['Mood', c.mood == null ? null : c.mood <= 25 ? 1 : c.mood >= 75 ? -1 : 0, c.mood != null && `Fear & Greed at ${Math.round(c.mood)}`, 'Extreme fear (25 or lower) counts for, extreme greed (75 or higher) counts against.'],
+    ['Trend', step(c.trend, -0.01, 0.01), c.trend != null && `S&P 500 ${signed(c.trend)} from its 200-day average`, 'More than 1% above the average counts for, more than 1% below counts against.'],
+    ['Volatility', step(c.vix, 25, 18), c.vix != null && `VIX at ${c.vix.toFixed(1)}`, '18 or lower counts for, 25 or higher counts against.'],
+    ['Credit', step(c.credit, 45, 55), c.credit != null && `junk bond demand at ${Math.round(c.credit)} of 100`, '55 or higher counts for, 45 or lower counts against.'],
+    ['Yield curve', step(c.curve, 0, 0.25), c.curve != null && `10-year minus 2-year at ${c.curve > 0 ? '+' : ''}${c.curve.toFixed(2)} points`, 'Above a quarter point counts for, zero or below counts against.'],
+    ['Jobs', step(c.sahm, 0.5, 0.2), c.sahm != null && `Sahm rule at ${c.sahm.toFixed(2)}`, '0.2 or lower counts for, 0.5 or higher counts against.'],
+    ['Insiders', step(c.insiders, 0.15, 0.35), c.insiders != null && `${Math.round(c.insiders * 100)}% of the insider trades here are purchases`, 'A share of 35% or more counts for, 15% or less counts against.'],
+    ['Futures funds', c.funds == null ? null : c.funds <= 0.2 ? 1 : c.funds >= 0.8 ? -1 : 0, c.funds != null && `net position higher than in ${Math.round(c.funds * 100)}% of the last year`, 'Hedge funds near their shortest of the year count for, near their longest count against.'],
+  ].map(([name, vote, text, rule]) => ({ name, vote: text ? vote : null, text: text || 'no answer from the source', rule }));
+}
+export function verdict(list) {
+  const v = list.filter(a => a.vote != null), sum = v.reduce((s, a) => s + a.vote, 0), avg = v.length ? sum / v.length : 0, way = v.length < 4 ? null : avg >= 0.5 ? 'bullish' : avg >= 0.2 ? 'leanUp' : avg > -0.2 ? 'neutral' : avg > -0.5 ? 'leanDown' : 'bearish';
+  return { way, conviction: Math.round(Math.abs(avg) * 100), of: v.length, up: v.filter(a => a.vote > 0).length, down: v.filter(a => a.vote < 0).length };
+}
+
+/** Purchases of one company put together: who bought, for how much, at what average price. */
+export function buysByCompany(rows, min = 0) {
+  const by = new Map(); for (const r of rows) { if (!r.b) continue; const k = r.k || r.c, g = by.get(k) || { k, t: r.t, c: r.c, v: 0, s: 0, last: '', who: new Map(), rows: [] }; g.v += r.v; g.s += r.s; g.last = r.f > g.last ? r.f : g.last; const w = g.who.get(r.o) || { o: r.o, r: r.r, v: 0 }; w.v += r.v; g.who.set(r.o, w); g.rows.push(r); by.set(k, g); }
+  return [...by.values()].filter(g => g.v >= min).map(g => ({ ...g, p: g.v / g.s, who: [...g.who.values()].sort((a, b) => b.v - a.v) })).sort((a, b) => b.who.length - a.who.length || b.v - a.v);
+}
+/** How insiders and House members lean on each company: the share of people who bought, 0 to 100. */
+export function leaning(insiders, congress, min = 3) {
+  const by = new Map(), g = (t, c) => { let x = by.get(t); if (!x) by.set(t, x = { t, c: c || '', buy: new Set(), sell: new Set(), hb: new Set(), hs: new Set() }); x.c ||= c || ''; return x; };
+  for (const r of insiders) if (r.t) g(r.t, r.c)[r.b ? 'buy' : 'sell'].add(r.o); for (const r of congress) if (r.ticker) g(r.ticker, r.asset)[r.side === 'Buy' ? 'hb' : 'hs'].add(r.name);
+  return [...by.values()].map(x => { const up = x.buy.size + x.hb.size, down = x.sell.size + x.hs.size; return { t: x.t, c: x.c, insidersUp: x.buy.size, insidersDown: x.sell.size, houseUp: x.hb.size, houseDown: x.hs.size, n: up + down, score: 100 * up / (up + down) }; }).filter(x => x.n >= min).sort((a, b) => b.n - a.n || b.score - a.score);
+}
+
+/** A holding against its entry: a share position, or a cash-secured put that was sold. */
+export function holding(p) {
+  const now = p.now ?? null; if (p.type === 'put') { const intrinsic = now == null ? null : Math.max(0, p.strike - now), kept = p.premium / p.strike; return { cost: p.strike, ret: intrinsic == null ? null : (p.premium - intrinsic) / p.strike, kept, basis: p.strike - p.premium }; }
+  return { cost: p.price, ret: now == null ? null : now / p.price - 1 };
+}
+/** Return of an equal-weight position, over the holdings that have a price. */
+export function together(items) { const r = items.map(p => holding(p).ret).filter(x => x != null); return r.length ? { ret: mean(r), known: r.length, of: items.length } : { ret: null, known: 0, of: items.length }; }
+/** Return of the index between two days, from [day, value] pairs in order. The first day uses the last close on or before it. */
+export function indexReturn(series, from) { if (!series?.length || series[0][0] > from) return null; let a = null; for (const [d, v] of series) if (d <= from) a = v; else break; return a ? series.at(-1)[1] / a - 1 : null; }

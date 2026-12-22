@@ -1,7 +1,7 @@
 // Small SVG charts: one series each, hover read-out, resizes with its container.
 import { h, fill } from './dom.js';
 
-export const UP = '#1fa893', DOWN = '#e2725b', LINE = '#9cc9a8', GRID = 'rgba(236,235,230,.12)', INK = 'rgba(236,235,230,.66)';
+export const UP = 'var(--chart-up, #1fa893)', DOWN = '#e2725b', LINE = 'var(--chart-line, #9cc9a8)', GRID = 'var(--chart-grid, rgba(236,235,230,.12))', INK = 'var(--chart-ink, rgba(236,235,230,.66))', TEXT = 'var(--fg, #ecebe6)';
 
 export function niceTicks(lo, hi, n = 4) {
   if (lo === hi) { lo -= 1; hi += 1; }
@@ -25,7 +25,7 @@ function frame(w, H, { lo, hi, fmt, m }) {
   return { svg, y };
 }
 function readout(svg, w, H, m, n, x, text) {
-  const line = h('line', { y1: m.t, y2: H - m.b, stroke: INK, visibility: 'hidden' }), lab = h('text', { y: 12, fill: '#ecebe6', 'font-size': 12.5 });
+  const line = h('line', { y1: m.t, y2: H - m.b, stroke: INK, visibility: 'hidden' }), lab = h('text', { y: 12, fill: TEXT, 'font-size': 12.5 });
   svg.append(line, lab);
   const at = e => {
     const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) / b.width * w; let i = 0, best = Infinity;
@@ -80,9 +80,9 @@ export function candleChart(host, { bars, levels = [], marks = [], label, fmt = 
     const placed = [];
     for (const l of levels.filter(l => l.v > lo && l.v < hi).sort((a, b) => b.v - a.v)) {
       let ty = y(l.v) + 4; if (placed.length && ty - placed[placed.length - 1] < 13) ty = placed[placed.length - 1] + 13; placed.push(ty);
-      svg.append(h('line', { x1: m.l, x2: w - m.r, y1: y(l.v), y2: y(l.v), stroke: INK, 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }), h('text', { x: w - m.r + 6, y: ty, fill: '#ecebe6' }, l.name));
+      svg.append(h('line', { x1: m.l, x2: w - m.r, y1: y(l.v), y2: y(l.v), stroke: INK, 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }), h('text', { x: w - m.r + 6, y: ty, fill: TEXT }, l.name));
     }
-    for (const k of marks) { const i = bars.findIndex(b => b.min === k.min); if (i >= 0) svg.append(h('circle', { cx: x(i), cy: y(k.v), r: 5, fill: '#ecebe6', stroke: '#111215', 'stroke-width': 2 }, h('title', {}, k.name))); }
+    for (const k of marks) { const i = bars.findIndex(b => b.min === k.min); if (i >= 0) svg.append(h('circle', { cx: x(i), cy: y(k.v), r: 5, fill: TEXT, stroke: '#111215', 'stroke-width': 2 }, h('title', {}, k.name))); }
     svg.append(h('text', { x: m.l, y: H - 8, fill: INK }, time(bars[0])), h('text', { x: w - m.r, y: H - 8, fill: INK, 'text-anchor': 'end' }, time(bars[n - 1])));
     readout(svg, w, H, m, n, x, i => { const b = bars[i]; return `${time(b)}  O ${fmt(b.o)}  H ${fmt(b.h)}  L ${fmt(b.l)}  C ${fmt(b.c)}`; });
     return svg;

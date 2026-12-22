@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="7" fill="#fafafa"/>
+  <text x="16" y="24" font-family="Helvetica,Arial,sans-serif" font-size="26" font-weight="300" text-anchor="middle" letter-spacing="-1">
+    <tspan fill="#039be5">t</tspan><tspan fill="#455a64">e</tspan>
+  </text>
+</svg>

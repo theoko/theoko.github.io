@@ -59,6 +59,19 @@ DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1estqbk-1tohr8r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T080000Z
+DTEND:20261224T075900Z
+SUMMARY:Forefeast of the Nativity
+DESCRIPTION:&lt\;p&gt\;Saints\, Feasts\, and Readings for 12/23/2026Saints
+  and Feasts: Forefeast of the Nativity\; 10 Martyrs of Crete\; Paul of Ne
+ o-Caesarea\; Founding of Agia Sophia\; Naoum the Illuminator\; Nicholas &
+  John the New MartyrsStrict FastEpistle Reading: Hebrews 10:1\nSaint Soph
+ ia Greek Orthodox Cathedral
+URL:https://saintsophia.org/event/forefeast-of-the-nativity-3/
+END:VEVENT
+BEGIN:VEVENT
 UID:7nonvq-m3sdc5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261224

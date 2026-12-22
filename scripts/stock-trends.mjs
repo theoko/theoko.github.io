@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Collects public filings into data/stock-trends. Finished days are never rewritten, so a run only fetches what is missing.
-// Usage: node scripts/stock-trends.mjs [--days 5] [--minutes 12] [--only insiders,congress,lobbying,tickers] [--out data/stock-trends]
+// Usage: node scripts/stock-trends.mjs [--days 5] [--minutes 12] [--only insiders,congress,lobbying,tickers,news] [--out data/stock-trends]
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { parseArgs } from 'node:util';
 import { Net, pool } from './lib/net.mjs';
-import { parseFormIndex, parseForm4, parseHolder, parseHouseIndex, parsePtr, PTR_VERSION, parseLobby } from '../stock-trends/parse.js';
-const { values: a } = parseArgs({ options: { days: { type: 'string', default: '5' }, minutes: { type: 'string', default: '12' }, only: { type: 'string', default: 'insiders,congress,lobbying,tickers' }, out: { type: 'string', default: 'data/stock-trends' }, keep: { type: 'string', default: '45' } } });
+import { parseFormIndex, parseForm4, parseHolder, parseHouseIndex, parsePtr, PTR_VERSION, parseLobby, parseFeed, isAd, headline } from '../stock-trends/parse.js';
+const { values: a } = parseArgs({ options: { days: { type: 'string', default: '5' }, minutes: { type: 'string', default: '12' }, only: { type: 'string', default: 'insiders,congress,lobbying,tickers,news' }, out: { type: 'string', default: 'data/stock-trends' }, keep: { type: 'string', default: '45' } } });
 const OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, only = new Set(a.only.split(','));
 // SEC asks automated clients to name a contact. Set the repository variable SEC_CONTACT to do that; nothing personal is sent otherwise.
-const net = new Net({ ua: ['static-site-data-refresh/1.0', process.env.SEC_CONTACT].filter(Boolean).join(' '), perSec: { 'www.sec.gov': 7, 'disclosures-clerk.house.gov': 3, 'lda.gov': 0.24, 'lda.senate.gov': 0.24 } });
+const net = new Net({ ua: ['static-site-data-refresh/1.0', process.env.SEC_CONTACT].filter(Boolean).join(' '), perSec: { 'www.sec.gov': 7, 'disclosures-clerk.house.gov': 3, 'api.gdeltproject.org': 0.12, 'lda.gov': 0.24, 'lda.senate.gov': 0.24 } });
 const read = f => { try { return JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')); } catch { return null; } };
 const write = (f, v) => { const p = path.join(OUT, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p + '.tmp', JSON.stringify(v) + '\n'); fs.renameSync(p + '.tmp', p); };
 const log = (...x) => console.log(...x), report = [];
@@ -80,7 +80,21 @@ async function tickers() {
   if (list.length > 5000) { write('tickers.json', list); report.push(`tickers: ${list.length}`); }
 }
 
-const jobs = []; if (only.has('insiders')) jobs.push(edgar()); if (only.has('congress')) jobs.push(congress()); if (only.has('lobbying')) jobs.push(lobbying()); if (only.has('tickers')) jobs.push(tickers());
+/** Announcements from the offices that move markets, read from their own feeds, and the day's market headlines from the GDELT news index. */
+const FEEDS = [['Federal Reserve', 'https://www.federalreserve.gov/feeds/press_all.xml'], ['SEC', 'https://www.sec.gov/news/pressreleases.rss'], ['CFTC', 'https://www.cftc.gov/RSS/RSSGP/rssgp.xml'], ['BEA', 'https://apps.bea.gov/rss/rss.xml'], ['Energy Information Administration', 'https://www.eia.gov/rss/todayinenergy.xml'], ['European Central Bank', 'https://www.ecb.europa.eu/rss/press.html']];
+async function news() {
+  const old = read('news.json') || { official: [], press: [] }, miss = [], official = new Map(old.official.map(x => [x.url, x])), press = new Map(old.press.map(x => [x.url, x]));
+  for (const [from, url] of FEEDS) { const r = await net.get(url, { retries: 1 }), l = r.ok ? parseFeed(r.body) : []; if (!l.length) miss.push(`${from} ${r.error || 'empty'}`); for (const x of l) official.set(x.url, { from, ...x }); }
+  for (const q of ['"stock market"', '"federal reserve" (rates OR inflation)', '(earnings OR guidance) (shares OR stock)']) {
+    const r = await net.get('https://api.gdeltproject.org/api/v2/doc/doc?' + new URLSearchParams({ query: `${q} sourcelang:english sourcecountry:US`, mode: 'artlist', maxrecords: '40', timespan: '2d', sort: 'hybridrel', format: 'json' }), { retries: 2 }); let j = null; try { j = JSON.parse(r.body); } catch { miss.push(`GDELT ${r.error || 'not JSON'}`); }
+    for (const x of j?.articles || []) if (x.title && /^https?:/.test(x.url)) press.set(x.url, { from: x.domain, title: headline(x.title), url: x.url, at: x.seendate.replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d).*/, '$1-$2-$3T$4:$5Z') });
+  }
+  const pick = (m, days, n) => { const seen = new Set(); return [...m.values()].filter(x => x.at >= day(days) && x.at <= new Date(Date.now() + 864e5).toISOString()).sort((x, y) => (x.at < y.at ? 1 : -1)).filter(x => { const k = x.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').slice(0, 9).join(' '); return !seen.has(k) && seen.add(k); }).slice(0, n); };
+  const out = { updated: new Date().toISOString().slice(0, 16) + 'Z', official: pick(official, 30, 80), press: pick(new Map([...press].filter(([, x]) => !isAd(x.title)).map(([u, x]) => [u, { ...x, title: headline(x.title) }])), 4, 80) }; if (out.official.length || out.press.length) write('news.json', out);
+  report.push(`news: ${out.official.length} announcements, ${out.press.length} headlines${miss.length ? ', no answer from ' + miss.join(', ') : ''}`); log(report.at(-1));
+}
+
+const jobs = []; if (only.has('news')) jobs.push(news()); if (only.has('insiders')) jobs.push(edgar()); if (only.has('congress')) jobs.push(congress()); if (only.has('lobbying')) jobs.push(lobbying()); if (only.has('tickers')) jobs.push(tickers());
 for (const r of await Promise.allSettled(jobs)) if (r.status === 'rejected') report.push('failed: ' + r.reason?.stack?.split('\n').slice(0, 2).join(' '));
 const daysOf = d => { try { return fs.readdirSync(path.join(OUT, d)).filter(f => /^\d{4}.*\.json$/.test(f)).map(f => f.slice(0, 10)).sort().reverse(); } catch { return []; } };
 write('index.json', { updated: new Date().toISOString().slice(0, 16) + 'Z', insiders: daysOf('insiders'), holders: daysOf('holders') });

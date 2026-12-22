@@ -7,6 +7,10 @@ test('index: parts have the right size and two subjects become two groups', () =
 test('search: exact titles first, Greek with or without accents, misspellings', () => { const e = E(); assert.equal(top(e, 'cooking basics'), 'Cooking basics'); assert.equal(top(e, 'αστρονομια'), 'Astronomy basics'); assert.equal(top(e, 'Μαγειρική'), 'Cooking basics'); assert.match(e.suggest('telescpoes'), /^telescope/); assert.equal(e.suggest('planets'), null); assert.deepEqual(e.search('the of and').hits, []); assert.deepEqual(e.search('zzzzqqq').hits, []); });
 test('search: pages near in meaning belong to the same subject', () => { const e = E(); for (const d of e.related(3, 5)) assert.match(d.t, /^Astronomy/); assert.match(e.complete('coo')[0], /^Cooking/); });
 test('search: the summary quotes the pages word for word', () => { const e = E(), r = e.search('galaxies orbits'), o = e.overview(r); assert.ok(o.length); for (const x of o) assert.ok(x.d.b.includes(x.s)); });
+test('search: a page with only the common half of the question is left out', () => {
+  const b = (t, x) => ({ t, b: `${t}. ${x}`, e: 0, links: [] }), l = [b('Black hole', 'A black hole is a star that fell in, and nothing leaves the hole.'), ...['Sea', 'Tea', 'Coat', 'Market', 'Forest', 'Pepper'].map(n => b(`Black ${n}`, `The black ${n.toLowerCase()} has its own story, its own places and its own people.`))].map((d, i, a) => ({ ...d, links: [(i + 1) % a.length] })), e = new Engine(l.map(d => [d.t, d.b, d.e]), build(l, { k: 6 }));
+  assert.deepEqual(e.search('black hole').hits.map(h => h.d.t), ['Black hole']); assert.equal(e.search('black').hits.length, 7); assert.ok(e.search('black tea forest').hits.length >= 2);
+});
 test('search: own files are found and never sent to a page address', () => { const e = E(); e.addFiles([{ name: 'notes.txt', text: 'My zucchini diary' }]); const h = e.search('zucchini').hits[0]; assert.equal(h.d.t, 'notes.txt'); assert.equal(h.d.url, ''); assert.equal(top(e, 'cooking basics'), 'Cooking basics'); });
 test('maths: PageRank adds up to one, SVD finds the axes, Louvain splits two cliques', () => {
   const p = pagerank([[1], [2], [0], [0]]); assert.ok(Math.abs([...p].reduce((a, b) => a + b, 0) - 1) < 1e-9); assert.equal([...p].indexOf(Math.max(...p)), 0);
@@ -28,4 +32,32 @@ test('the crawl gives every seed its share, best voted pages first', () => {
 test('holes left by pronunciations are closed, real parentheses stay', () => {
   for (const [a, b] of [['Crete ( KREET) is an island.', 'Crete is an island.'], ['Plato ( PLAY-toh; Ancient Greek: Πλάτων) was', 'Plato (Ancient Greek: Πλάτων) was'], ['Unix ( , YOO-niks; trademarked as UNIX) is', 'Unix (trademarked as UNIX) is'], ['It ( ) is', 'It is'], ['The Odyssey (, ODD-iss-ee; Ancient Greek: Ὀδύσσεια, romanized: Odýsseia [odyˈsːeːˌja]) is', 'The Odyssey (Ancient Greek: Ὀδύσσεια, romanized: Odýsseia) is'], ['An array [1, 2] stays', 'An array [1, 2] stays'], ['A set (of ABC things) has ( many small) parts', 'A set (of ABC things) has (many small) parts']]) assert.equal(tidy(a), b);
   assert.deepEqual(sentences('Aristotle (Ancient Greek: Ἀριστοτέλης; 384–322 BC) was an ancient Greek philosopher. He wrote a great deal about nature.'), ['Aristotle (Ancient Greek: Ἀριστοτέλης; 384–322 BC) was an ancient Greek philosopher.', 'He wrote a great deal about nature.']);
+});
+
+import { topics, withNotes } from '../tsearch/build.js'; import { chain, relation, findProjects, followUp, rankCompanies, named } from '../tsearch/answers.js'; import fs from 'node:fs';
+test('notes: what they point to is read first, and their links find articles and other notes', () => {
+  const notes = [['Tea', 'About tea.', 'tea', ['green leaf', 'Cup']], ['Cups — a guide', 'About cups.', 'cups', ['cup', 'tea', 'Nowhere']]];
+  assert.deepEqual(topics(notes), ['Cup', 'Green leaf', 'Tea', 'Nowhere']); const at = new Map([['Green leaf', 0], ['Cup', 1]]), all = withNotes([{ t: 'Green leaf', links: [] }, { t: 'Cup', links: [] }], notes, t => at.get(t));
+  assert.deepEqual(all.slice(2).map(d => [d.n, d.links]), [['tea', [0, 1]], ['cups', [1, 2]]]);
+});
+test('notes: every one has a title, a text and its own address, and none carries contact details', () => {
+  const N = JSON.parse(fs.readFileSync(new URL('../tsearch/notes.json', import.meta.url), 'utf8')); assert.ok(N.length > 1000); assert.equal(new Set(N.map(n => n[2])).size, N.length);
+  for (const [t, b, slug, links] of N) { assert.ok(t && b.length > 80 && /^[\w.-]+$/.test(slug) && Array.isArray(links), t); assert.doesNotMatch(b, /[\w.+-]+@[\w-]+\.\w{2,}|\b\d{3}-\d{3}-\d{4}\b/, t); }
+});
+test('links: a note opens in teddy, an article on Wikipedia, and an article keeps its name when a note shares it', () => {
+  const e = new Engine([...docs.map(d => [d.t, d.b, d.e]).slice(0, 23), ['Cooking basics', 'A note about cooking basics.', 0, 'cook']], ix); assert.equal(e.docs[23].url, '?note=cook'); assert.match(e.docs[0].url, /^https:\/\/en\.wikipedia\.org\//); assert.equal(e.docs[e.titles.get('cooking basics')].note, '');
+});
+test('connections: the shortest chain is found, it avoids the page everyone links to, and an unlinked page has none', () => {
+  const nb = [[1, 2], [0, 3], [0, 3], [1, 2, 4], [3], []]; assert.deepEqual(chain(nb, [0, 1, 0.1, 0, 0, 0], 0, 4), [0, 2, 3, 4]); assert.equal(chain(nb, [0, 0, 0, 0, 0, 0], 0, 5), null); assert.deepEqual(chain(nb, [], 2, 2), [2]);
+  const e = E(); assert.deepEqual(named(e, 'how are cooking basics and astronomy history connected').map(i => e.docs[i].t), ['Cooking basics', 'Astronomy history']); assert.equal(relation(e, 'cooking basics', sentences), null); assert.ok(relation(e, 'cooking basics vs astronomy history', sentences));
+  const say = (...b) => relation({ nb: [[1, 2, 3], [0, 2, 3], [0, 1], [0, 1]], ix: { pr: [1, 1, 3, 2] }, docs: ['Ada', 'Bob', 'Cy', 'Dee'].map((t, i) => ({ t, b: b[i], i })), titles: new Map([['ada', 0], ['bob', 1], ['cy', 2], ['dee', 3]]) }, 'how are Ada and Bob connected', x => [x]).quote?.d.t;
+  assert.equal(say('A page.', 'A page.', 'His work is known from Ada and Bob.', 'Ada and Bob built the bridge.'), 'Dee'); assert.equal(say('She met Bob and Ada stayed.', '', '', 'Ada and Bob built the bridge.'), 'Ada'); assert.equal(say('', '', 'His work is known from Ada and Bob.', ''), undefined);
+});
+test('answers: projects by name only, follow-ups keep their subject', () => {
+  assert.deepEqual(findProjects('Stock Trends').map(p => p.id), ['stock-trends']); assert.deepEqual(findProjects('get my coat').map(p => p.id), ['getmycoat']); assert.deepEqual(findProjects('stock'), []); assert.equal(findProjects('coat check', true)[0].id, 'getmycoat');
+  assert.equal(followUp('and when was it built?', 'Parthenon'), 'Parthenon and when was it built?'); assert.equal(followUp('history of Rome', 'Parthenon'), 'history of Rome'); assert.equal(followUp('where is it', undefined), 'where is it');
+});
+test('rankings: people count once, buying weighs more than selling, holders match by company name', () => {
+  const r = rankCompanies({ insiders: [{ t: 'AA', c: 'Alpha Inc', o: 'P', b: 1, v: 5, f: '2026-01-02' }, { t: 'AA', c: 'Alpha Inc', o: 'P', b: 1, v: 5, f: '2026-01-03' }, { t: 'BB', c: 'Beta Corp', o: 'Q', b: 0, v: 9, f: '2026-01-02' }], congress: [{ ticker: 'BB', asset: 'Beta', name: 'R', filed: '2026-01-04' }], holders: [{ company: 'ALPHA, INC.', holder: 'H', f: '2026-01-05' }] });
+  assert.deepEqual(r.map(x => [x.t, x.score, x.last]), [['AA', 5, '2026-01-05'], ['BB', 3, '2026-01-04']]); assert.equal(r[0].bought, 10); assert.equal(r[0].share, 1);
 });
