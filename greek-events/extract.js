@@ -17,16 +17,20 @@ export const clean = (s, n = 400) => String(s ?? '').replace(/<[^>]*>/g, ' ').re
 const plain = t => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const CANCELLED = /^\W*cancel|\bcancel+ed\b|ακυρω/;
 /** Family occasions name private people and are not open to everyone, so they are never kept. */
-const FAMILY = /\b(baptisms?|christening|chrismation|weddings?|bridal|funerals?|wakes?|viewing|visitation|trisagion|burial|birthdays?|showers?|engagement|memorial( services?)? (for|of)|\d+.?days? memorial|makaria)\b|βαπτισ|γαμο[ςυσ]|κηδει|μνημοσυν/;
+const FAMILY = /\b(baptisms?|christening|chrismation|weddings?|bridal|funerals?|wakes?|viewing|visitation|trisagion|burial|birthdays?|showers?|engagement|memorial( services?)? (for|of)|\d+.?days? memorial|(40|forty)[\s-]*days? (blessing|churching)|makaria)\b|βαπτισ|γαμο[ςυσ]|κηδει|μνημοσυν|σαραντισμ/;
 /** Lower case without accents, letter for letter, so that a place in it is the same place in the original. */
 const even = s => [...s].map(c => { const b = plain(c); return b.length === c.length ? b : c; }).join('');
 // Memorials and offerings say for whom. What stands before them stays, "Great Vespers", and the names go.
 const FOR_WHOM = /[\s,;:–—(&+/|-]*(?:(?<!\p{L})(?:and|with|w\/|και)\s+)?(?<!\p{L})(?:(?:sponsored|offered|donated) by|in (?:loving )?memory of|repose of the souls?\b|(?:\d+.?(?:day|month|year)s?\s+)?(?:memorials?|μνημοσυν\p{L}*)(?:\s+(?:services?|prayers?|liturgy|anniversary))?(?:\s*[:–—-]|\s+(?!day|weekend|saturday|hall|park|cent(?:er|re)|library|auditorium|building|church|scholarship|fund|golf|tournament|lecture|concert|run\b|race|walk|picnic|dinner|field|stadium|coliseum|drive|road|allowed|(?:and|&|\+)\s)\p{L}|\s+anniversary|\s+(?:services?|prayers?)\s+(?:for|of))|(?:artoklasias?|αρτοκλασι\p{L}*)\s*(?:\(|:|for\b|of\b|by\b|offered|sponsored|given|υπερ|απο|του\b|τη[ςσν]?\s|των\b)|(?:the\s+)?[\p{L}’'-]+ family (?:will|is) (?:offer|host|sponsor)\p{L}*)[\s\S]*$/u;
+const HOSTS = /((?:coffee|fellowship) hour)\s*[:–—-]\s*(?:hosted by )?(?:the )?[\p{L}’'.-]+(?:\s*(?:&|and)\s*[\p{L}’'.-]+)*\s+famil(?:y|ies)\b(?!\s+(?:ministr|night|fun|day))/giu;
 /** A title or a text without the people that a memorial or an offering is for. Empty when nothing else was in it. */
 export function withoutNames(text, sentences = false) {
+  text = text.replace(HOSTS, '$1');
   const f = even(text); if (/^\W*no\b|\bno memorials?\b/.test(f) && !sentences) return text; const m = f.match(FOR_WHOM); if (!m) return text; let head = text.slice(0, m.index); if (sentences) head = head.slice(0, Math.max(0, ...['. ', '! ', '? ', ' • ', ' | '].map(x => (head + ' ').lastIndexOf(x) + 1)));
   head = head.replace(/[\s,;:–—(&+/|-]+$/, ''); return sentences || (head.match(/\p{L}/gu) || []).length > 3 && !/^\W*(fr|father|mr|mrs|dr|the late)\b/i.test(head) && !(/anniversary/.test(m[0]) && !SERVICE.test(even(head))) ? head : '';
 }
+/** A hall that somebody rented is closed to others, and its title often says who. */
+const RENTED = /\brentals?\b|\brented\b|\bprivate\b.{0,30}\b(events?|hall|party|function|meeting|appointment|use)\b|\bhall (is )?(in use|reserved)\b|^\W*reserved\b/;
 const NOTHING = /^[^\p{L}\d]*(busy|tentative|private( (event|appointment|meeting))?|no title|untitled|tb[ad]|test)[^\p{L}\d]*$/u;
 const ROUTINE = /\bno services?\b|\b(gym|hall) use\b|\bclosing (early|at)\b|\b(prep|preparation|set.?up|clean.?up|planning|committee|rehearsals?|practice|meetings?|office|closed|deadline|sign.?ups?|due|rentals?|private|parking|training|hold|unavailable|in use|half.?term|inset day|bank holiday|dress.?(down|up) day|opens for instruction)\b|^\W*no\b|\bno (greek )?(school|class|classes)\b|^(fwd?|re):/;
 const SPECIAL = /festiv|\bfest\b|dinner|lunch|brunch|breakfast|\bgala\b|glendi|\bparty|parties|concert|parade|picnic|\bbbq|barbecue|tournament|\bgolf|lecture|exhibit|\bfairs?\b|bazaar|\bsale\b|fundrais|auction|retreat|\bnight\b|\btrip\b|\btour\b|celebrat|vasilopit|santa\b|program\b|pageant|\bshow\b|\bfilm|movie|\btea\b|tasting|cook-?off|cooking|workshop|conference|performance|recital|reception|gathering|get.?together|open house|\bcamp\b|bowling|bake|market|dive for the cross|\bevent\b|εκδηλωσ|εορταστ|γιορτ|χορο|γλεντι|πανηγυρι|παρελασ|συναυλ|διαλεξ|βασιλοπιτ|γευμα|δειπνο|εκθεσ/;
@@ -49,11 +53,11 @@ const saint = s => norm(s || '').replace(/\bsts?\b/g, 'saint').split(' ');
 export function withoutSite(title, source) { const m = title.match(/^(.{4,}) — ([^—]+)$/); if (!m) return title; const own = new Set(saint(source)), w = saint(m[2]), n = w.filter(x => own.has(x)).length; return n > 1 && n > w.length / 2 ? m[1].trim() : title; }
 /** "Basil, Vasilis, Vasiliki": who celebrates that day. A calendar full of these is a list of name days and not of events. */
 const NAMES = /^\p{Lu}[\p{L}’'-]+(, ?\p{Lu}[\p{L}’'-]+)*$/u;
-/** Drops cancelled dates and family occasions, and lists of name days, takes out contact details, and moves whatever one organizer repeats four times or more out of the events. */
+/** Drops cancelled dates, family occasions and rented halls, and lists of name days, takes out contact details, and moves whatever one organizer repeats four times or more out of the events. */
 export function classify(list) {
   const key = e => e.source + '|' + norm(e.title).replace(/\d+/g, ''), n = new Map(); for (const e of list) n.set(key(e), (n.get(key(e)) || 0) + 1);
   const names = new Map(), isName = e => e.allDay && !e.place && NAMES.test(e.title); for (const e of list) if (isName(e)) names.set(e.source, (names.get(e.source) || 0) + 1);
-  return list.map(e => ({ ...e, title: withoutNames(e.title) })).filter(e => { const t = plain(e.title); return t && !NOTHING.test(t) && !CANCELLED.test(t) && !FAMILY.test(t) && !(isName(e) && names.get(e.source) > 9); }).map(e => ({ ...e, title: withoutContacts(e.title) || e.title, about: FORM.test(e.about) ? '' : withoutNames(withoutContacts(e.about.replace(DIAL_IN, '')), true), place: isMeeting(e.place) ? 'Online' : e.place, kind: e.kind === 'event' && n.get(key(e)) > 3 ? 'regular' : e.kind }));
+  return list.map(e => ({ ...e, title: withoutNames(e.title) })).filter(e => { const t = plain(e.title); return t && !NOTHING.test(t) && !RENTED.test(t) && !CANCELLED.test(t) && !FAMILY.test(t) && !(isName(e) && names.get(e.source) > 9); }).map(e => ({ ...e, title: withoutContacts(e.title) || e.title, about: FORM.test(e.about) ? '' : withoutNames(withoutContacts(e.about.replace(DIAL_IN, '')), true), place: isMeeting(e.place) ? 'Online' : e.place, kind: e.kind === 'event' && n.get(key(e)) > 3 ? 'regular' : e.kind }));
 }
 
 // ---------- iCalendar ----------
