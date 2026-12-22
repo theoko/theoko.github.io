@@ -6,10 +6,10 @@ X-WR-CALNAME:Greek events: Baltimore and Washington
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1bdzhh3-11auzqo@greek-community-events
+UID:17qqzcv-17h0hps@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261222T194500Z
-DTEND:20261222T200000Z
+DTSTART:20261222T201500Z
+DTEND:20261222T203000Z
 SUMMARY:Busy
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholasmd.org/
