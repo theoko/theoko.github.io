@@ -1,0 +1,230 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: San Francisco Bay Area
+X-WR-TIMEZONE:America/Los_Angeles
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:1q3hjwm-1owprm2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T193000Z
+DTEND:20261225T220000Z
+SUMMARY:Christmas Brunch
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1o5vjx3-19vb00m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Cross Dive 2027
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ojdtkh-12o061o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T193000Z
+DTEND:20270110T210000Z
+SUMMARY:Philoptochos Vasilopita
+LOCATION:Oakland Room
+DESCRIPTION:Greek Orthodox Church of the Ascension
+URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:k247bp-12i5q17@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T200000Z
+DTEND:20270110T213000Z
+SUMMARY:Vasilopita Luncheon
+DESCRIPTION:Hosted by our Philoptochos. Proceeds go to support Saint Basil
+  Academy and other youth organizations.\nGreek Orthodox Church
+URL:https://www.goholycross.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jog1ak-1q41bi2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T010000Z
+DTEND:20270117T050000Z
+SUMMARY:YAL Potluck
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zkx58k-1hiuw9t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T200000Z
+DTEND:20270117T230000Z
+SUMMARY:Godparents' Sunday
+LOCATION:Oakland room
+DESCRIPTION:Greek Orthodox Church of the Ascension
+URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nrhvqi-hiyyt8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T020000Z
+DTEND:20270124T075900Z
+SUMMARY:Preview Glendi
+LOCATION:Oakland & Richmond Rooms
+DESCRIPTION:Contact: Dora Lambros\nGreek Orthodox Church of the Ascension
+URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1iw03ao-csmpmf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T193000Z
+DTEND:20270124T210000Z
+SUMMARY:Philoptochos Membership Tea
+LOCATION:Richmond Room
+DESCRIPTION:Greek Orthodox Church of the Ascension
+URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:12b1e2r-1ubcmpi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T200000Z
+DTEND:20270125T010000Z
+SUMMARY:God Parents Day Luncheon
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c9hhzy-enucqb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T020000Z
+DTEND:20270130T070000Z
+SUMMARY:Annual Crab Feed
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jqxacv-1ga9q4b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270215
+SUMMARY:FDF 2027
+DESCRIPTION:Greek Orthodox Church of the Ascension
+URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pp1giy-1ns6rx4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270216T170000Z
+DTEND:20270216T180000Z
+SUMMARY:Ambus
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13yjkg8-iyrl2j@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:FDF Post-View & Crab Feed
+LOCATION:Kosturos Hall\, 999 Brotherhood Way\, San Francisco
+DESCRIPTION:Cheering on our dancers\, with dinner\nHoly Trinity Greek Orth
+ odox Church
+URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zjnljb-1666399@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270227T030000Z
+DTEND:20270227T073000Z
+SUMMARY:Senior Goya Glendi
+LOCATION:Oakland Room
+DESCRIPTION:Greek Orthodox Church of the Ascension
+URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:w4e940-nuxo91@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270228T194500Z
+DTEND:20270228T200000Z
+SUMMARY:Post FDF recognition
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16sy266-1cv6or4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Tsiknopempti
+LOCATION:Davies Grove
+DESCRIPTION:Meat barbecue before the Great Fast\nHoly Trinity Greek Orthod
+ ox Church
+URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hb8hfq-150jvz2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270424
+SUMMARY:Great Lent 2027
+DESCRIPTION:Greek Orthodox Church of the Ascension
+URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:aeqawm-hrieux@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270326T220000Z
+DTEND:20270327T030000Z
+SUMMARY:Fanari Greek School show for Greek Independence Day
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gxgn5n-1f39tau@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Greek Independence Day
+LOCATION:Kosturos Hall\, 999 Brotherhood Way\, San Francisco
+DESCRIPTION:Observance and celebration\nHoly Trinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dh1h00-387gn8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270328T183000Z
+DTEND:20270328T193000Z
+SUMMARY:Doxology - Greek Independence Day
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10377bh-8nf7w0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Holy Friday Retreat & Myrrhbearers
+LOCATION:Kosturos Hall\, 999 Brotherhood Way\, San Francisco
+DESCRIPTION:For our youth · fasting\, reflection\, service\nHoly Trinity 
+ Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9oh46g-1hev6mk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T163000Z
+DTEND:20270430T203000Z
+SUMMARY:Sunday School- Holy Friday Retreat
+DESCRIPTION:Greek Orthodox Church of the Ascension
+URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ijvh9j-zybctc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:Pascha Picnic
+LOCATION:Davies Grove
+DESCRIPTION:Agape Vespers and parish-wide celebration\nHoly Trinity Greek 
+ Orthodox Church
+URL:https://www.holytrinitysf.org/
+END:VEVENT
+END:VCALENDAR

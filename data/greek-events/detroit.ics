@@ -1,0 +1,2259 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Detroit
+X-WR-TIMEZONE:America/Detroit
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:1fphs7b-1evee6i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261221T223000Z
+DTEND:20261222T010000Z
+SUMMARY:GOYA Christmas Gift Exchange Party
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18zmu0u-13xd6iz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T000000Z
+DTEND:20261224T010000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:etof5f-dmdzeu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:☦️ Eve of the Nativity of Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/24/2025 Saints and Feast
+ s: Eve of the Nativity of Christ\; Eugenia the Righteous Nun-martyr of Ro
+ me and those with her Strict Fast Epistle Reading: St. Paul’s Letter to
+  the Hebrews 1:1-12 IN MANY AND VARIOUS WAYS God spoke of\nNativity of th
+ e Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fcm7s6-1opi7ec@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Christmas Eve
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16l5v0x-80yvhw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Nativity of Christ/ Christmas Eve
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ghbuhq-t9ibnf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T140000Z
+DTEND:20261224T163000Z
+SUMMARY:Orthros and Royal Hours of Christmas
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pzcy97-55vshl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T140000Z
+DTEND:20261224T160000Z
+SUMMARY:Royal Christmas Hours
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9logku-a7byw1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T150000Z
+DTEND:20261224T170000Z
+SUMMARY:Service of the Great Hours
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qarssm-m259bb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T210000Z
+DTEND:20261224T220000Z
+SUMMARY:Vesperal Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12x1wuz-m7hr9g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T220000Z
+DTEND:20261225T000000Z
+SUMMARY:Vesperal Liturgy of St Basil The Great
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bbuogn-95z46x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T223000Z
+DTEND:20261224T233000Z
+SUMMARY:Prosforo: Pauline Tzavaras
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:62mrg3-1dbwex5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T223000Z
+DTEND:20261225T000000Z
+SUMMARY:Vesperal Liturgy: Eve of the Nativity of Christ
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gp0oox-tg9i21@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T230000Z
+DTEND:20261225T000000Z
+SUMMARY:Artoclasia: Christos and Panorea Katsikas
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11h35zf-y3lnzt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T230000Z
+DTEND:20261225T010000Z
+SUMMARY:Christmas Eve Vesperal Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:e45q5a-a4ervj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T230000Z
+DTEND:20261225T010000Z
+SUMMARY:Great Vespers of The Nativity of Our Lord
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:l6sdm0-tg9i21@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T230000Z
+DTEND:20261225T020000Z
+SUMMARY:Vesperal Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:r11sxq-8ayh6v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Nativity of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tvnapm-dwdl3t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:The Nativity of Our Lord and Savior\, Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/25/2025 Saints and Feast
+ s: The Nativity of Our Lord and Savior\, Jesus Christ\; The Adoration of 
+ the Magi: Melchior\, Gaspar\, & Balthasar\; The Commemoration of the Shep
+ herds in Bethlehem who were watching their flocks and came \nNativity of 
+ the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1s0m4xn-1rxhkw6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T134500Z
+DTEND:20261225T144500Z
+SUMMARY:Prosforo: Eva Mikhail
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jl047-9m3ho4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T140000Z
+DTEND:20261225T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1a58dqh-y07y1m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T140000Z
+DTEND:20261225T170000Z
+SUMMARY:Orthros (9am) and Divine Liturgy (10am) Nativity of Our Lord
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lqzyzb-isou84@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T140000Z
+DTEND:20261225T163000Z
+SUMMARY:Orthros and Divine Liturgy - The Nativity of Our Lord and Savior\,
+  Jesus Christ
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lv09ut-smy5dy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T150000Z
+DTEND:20261225T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dr2eb5-11h5xjq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T150000Z
+DTEND:20261225T163000Z
+SUMMARY:Divine Liturgy: Nativity of our Lord\, God\, and Savior Jesus Chri
+ st
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:eqvkot-8ky2vu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Synaxis of the Holy Theotokos
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:111n73m-1gjpd39@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T140000Z
+DTEND:20261226T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:x2rdus-kxcmsz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T150000Z
+DTEND:20261226T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:55t03n-dcedpv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Sunday after Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/27/2026 Saints and Feast
+ s: Sunday after Nativity\; Afterfeast of the Nativity\; Protomartyr Steve
+ n\; Theodore the Branded\; Theodore\, Patriarch of Constantinople Fast Fr
+ ee Plagal of the First Tone Eothinon 8 Matins Gospel Readin\nNativity of 
+ the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:55t03n-8uxokt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Sunday after Nativity
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1df7rnj-1bzdcxm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T134500Z
+DTEND:20261227T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1df7rnj-hp6j4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T134500Z
+DTEND:20261227T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:1df7rnj-3yjtog@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T134500Z
+DTEND:20261227T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vi4izb-uvfsju@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T150000Z
+DTEND:20261227T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vi4izb-50gio0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T150000Z
+DTEND:20261227T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:10:00 am - 10:30 am - 11:00 am -\nSaint George Greek Orthodox 
+ Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vi4izb-11uwxm8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T150000Z
+DTEND:20261227T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oct32n-1nxtwkw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T150000Z
+DTEND:20261227T160000Z
+SUMMARY:Memorial Service: Nikolai Poliakov - 40 days
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lvet62-1s0gjhi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T163000Z
+DTEND:20261227T173000Z
+SUMMARY:DOP Vasilopita Sale after liturgy.
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bzxsyt-1bwpvfa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T163000Z
+DTEND:20261227T180000Z
+SUMMARY:Fellowship Hour: Open
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13lq46w-4z38v7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Holy Innocents
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:c6mxtf-1rma7a0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261229T140000Z
+DTEND:20261229T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f29d81-12hcb5m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261229T150000Z
+DTEND:20261229T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qmkeyy-1pvfo24@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:St Basil the Great
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1usetxq-1purgyi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:St. Basil the Great & Circumcision of Christ
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:v6mgbu-1o2nmcz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T134500Z
+DTEND:20270101T144500Z
+SUMMARY:Orthos
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:b49umr-15fsdbn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T140000Z
+DTEND:20270101T163000Z
+SUMMARY:Orthros and Divine Liturgy - St. Basil
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4s5rix-46ay5a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T143000Z
+DTEND:20270101T170000Z
+SUMMARY:Orthros & Divine Liturgy - Circumcision of Our Lord and Savior Jes
+ us Christ/ Basil the Great\, Archbishop of Caesarea in Cappadocia and cut
+ ting of the Vasilopita
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7rpd6o-hsmwab@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T150000Z
+DTEND:20270101T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:srw62r-1qpeh51@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Forefeast of Epiphany Begins
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/02/2027 Saints and Feast
+ s: Forefeast of Epiphany Begins\; Pope Sylvester\; Cosmas\, Abp. of Const
+ antinople\; Seraphim of Sarov\; Juliana of Lazarevskoe\; Hieromartyr Thea
+ genes of Parios\; Theopemptos\; Theodota\, Mother of the Holy A\nNativity
+  of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dyu4im-3h1665@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T220000Z
+DTEND:20270102T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7ki2dt-1qfevg2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Sunday before Epiphany
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/03/2027 Saints and Feast
+ s: Sunday before Epiphany\; Forefeast of the Theophany\; Prophet Malachi\
+ ; Martyr Gordios\; Genevieve of Paris\; Peter of Atroas\; Akakios the Won
+ derworker\; Thomais of Lesbos Fast Free Plagal of the Second \nNativity o
+ f the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7ki2dt-1pas9kk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Sunday before Epiphany
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4gd72n-1qfevg2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Vasilopita Sunday - Special collection for St. Basil Academy
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11h9rem-11ycld7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T134500Z
+DTEND:20270103T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11h9rem-104qojt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T134500Z
+DTEND:20270103T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:11h9rem-1tbhfjt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T134500Z
+DTEND:20270103T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:109k8dp-gdacjd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T134500Z
+DTEND:20270103T144500Z
+SUMMARY:Prosforo: Sophia Zoumberos
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:148es2e-1cxasrf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:148es2e-1fk9yn5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:10:00 am - 10:30 am - 11:00 am -\nSaint George Greek Orthodox 
+ Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:148es2e-fuw0nl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t833s-11xszm9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T160000Z
+SUMMARY:Memorial Dimitrios Mitchel - 8 years
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vmrd2f-11xszm9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T160000Z
+SUMMARY:Memorial Service: George Mitchel - 27 years
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19un3eg-11xszm9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T160000Z
+SUMMARY:Memorial Service: Joyce (Zoe) Mitchel - 2 years
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:p5dk7o-1197pgf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T163000Z
+DTEND:20270103T180000Z
+SUMMARY:Fellowship Hour: Mitchel family
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:143lgcs-1ud70d4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T173000Z
+DTEND:20270103T183000Z
+SUMMARY:Cross+Way
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lb5gkt-1oqt26m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Eve of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bh82y3-13evoan@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T150000Z
+DTEND:20270105T160000Z
+SUMMARY:Royal Hours
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:exq749-lpn4r3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T150000Z
+DTEND:20270105T170000Z
+SUMMARY:Vesperal Liturgy of St. Basil the Great for the Eve of Holy Epipha
+ ny
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hd1nzb-1uqfau9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T163000Z
+DTEND:20270105T170000Z
+SUMMARY:Great Blessing of the Waters
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mjiuoi-l8gghu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T000000Z
+DTEND:20270106T010000Z
+SUMMARY:Vesperal Divine Liturgy & Great Blessing of the Water
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qb78r5-1ogtghn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:The Holy Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gmninv-1plg2d5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:The Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/06/2021 Saints and Feast
+ s: The Theophany of Our Lord and Saviour Jesus Christ\; Theophan the Recl
+ use Fast Free Matins Gospel Reading: Mark 1:9-11 At that time\, Jesus cam
+ e from Nazareth of Galilee and was baptized by John in t\nNativity of the
+  Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9ayfzz-1on3bui@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T140000Z
+DTEND:20270106T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9ayfzz-axy9vk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T140000Z
+DTEND:20270106T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:9ayfzz-59fesw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T140000Z
+DTEND:20270106T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pxmtod-axy9vk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T140000Z
+DTEND:20270106T163000Z
+SUMMARY:Orthros & Divine Liturgy - The Theophany of Our Lord and Saviour J
+ esus Christ
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lf4rva-1wtnrn6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T150000Z
+DTEND:20270106T160000Z
+SUMMARY:Divine Liturgy - Theophnay
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oq63qo-10xjgwy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T150000Z
+DTEND:20270106T160000Z
+SUMMARY:Divine Liturgy & Great Blessing of the Water
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jwz649-1jt7k38@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T150000Z
+DTEND:20270106T170000Z
+SUMMARY:Divine Liturgy with Great Blessing of the Waters
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6we9xb-1wtnrn6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T150000Z
+DTEND:20270106T170000Z
+SUMMARY:Divine Liturgy: Theophany & Great Blessing of the Waters
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:7zskkx-1p9p3wc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T163000Z
+DTEND:20270106T173000Z
+SUMMARY:Grand Sanctification of the Waters
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:d3vqke-1p9p3wc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T163000Z
+DTEND:20270106T173000Z
+SUMMARY:Great Blessing of the Waters
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dnko9j-1da4kzr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T233000Z
+DTEND:20270107T013000Z
+SUMMARY:Great Vespers at St John
+LOCATION:St John Greek Orthodox Church\, 11455 Metro Parkway\, Sterling He
+ ights\, MI 48312\, USA
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dvo2rf-1pbggo6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Synaxis of John the Holy Glorious Prophet\, Baptist\, & Forerunner
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/07/2023 Saints and Feast
+ s: Synaxis of John the Holy Glorious Prophet\, Baptist\, & Forerunner\; A
+ fterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; Cedd\, 
+ Bishop of Scotland\; Fursey\, Abbot of Lagny Epistle Reading:\nNativity o
+ f the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:oqknc0-18fizi1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T133000Z
+DTEND:20270107T143000Z
+SUMMARY:St John the Baptist/ Service at St. John in Sterling Heights Orthr
+ os 8:30 a.m. Divine Liturgy 9:30 a.m.
+LOCATION:St John Greek Orthodox Church\, 11455 Metro Pkwy\, Sterling Heigh
+ ts\, MI 48312\, USA
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14uihd8-dvpzxz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T140000Z
+DTEND:20270107T163000Z
+SUMMARY:Orthros & Divine Liturgy for the Synaxis of John the Holy Glorious
+  Prophet\, Baptist\, & Forerunner
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i2xp67-183vt7d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T140000Z
+DTEND:20270107T163000Z
+SUMMARY:Orthros and Divine Liturgy- Synaxis John the Baptist
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:w9m42v-hp7ac2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:YAL - Dinner
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q6njbz-1yp8gz4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T220000Z
+DTEND:20270109T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q6njbz-1ke9s9s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T220000Z
+DTEND:20270109T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10nu9io-1ohei3a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Sunday after Epiphany
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/10/2027 Saints and Feast
+ s: Sunday after Epiphany\; Gregory of Nyssa\; Dometian\, Bishop of Melite
+ ne\; Theosebia the Deaconess\; Theophany Afterfeast\; Markianos\, Priest 
+ of the Great Church Grave Tone Eothinon 10 Matins Gospel Read\nNativity o
+ f the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10nu9io-oy5678@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Sunday after Epiphany
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6l42io-oy5678@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Sunday School Teacher Luncheon/KCC following Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fnmz54-oy5678@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Sunday School/ Vasilopita in classes
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11uvasy-oy5678@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Vasilopita Cutting
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4a3xeq-g1zsev@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T134500Z
+DTEND:20270110T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4a3xeq-1i62ss9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T134500Z
+DTEND:20270110T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:4a3xeq-1nolq95@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T134500Z
+DTEND:20270110T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zn5n7c-aqen8p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T134500Z
+DTEND:20270110T144500Z
+SUMMARY:Prosforo: Eva Mikhail
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yrbu7e-t9m8yf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T150000Z
+DTEND:20270110T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yrbu7e-4phdw1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T150000Z
+DTEND:20270110T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:10:00 am - 10:30 am - 11:00 am -\nSaint George Greek Orthodox 
+ Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yrbu7e-173xs3l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T150000Z
+DTEND:20270110T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:izwx9i-1t7u3ys@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T160000Z
+DTEND:20270110T163000Z
+SUMMARY:Vasilopita
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:i2e7rf-fjlm2r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T170000Z
+DTEND:20270110T183000Z
+SUMMARY:Fellowship Hour: AHEPA luncheon
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:65y7w-6f9gbn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T000000Z
+DTEND:20270113T010000Z
+SUMMARY:Orthodox Life in the Hellenic Room — The Assumption of the Theot
+ okos Greek Orthodox Church
+LOCATION:Assumption Greek Orthodox Church\, 21800 Marter Road St. Clair Sh
+ ores\, MI\, 48080 United States
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.goassumption.org/new-events/orthodox-life-in-the-hellenic-
+ room-lt5fy-lm5m8-2jkbk-yca5x-kx9yr
+END:VEVENT
+BEGIN:VEVENT
+UID:1x8r8mi-rp8m07@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T000000Z
+DTEND:20270114T010000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nako7b-1rzk3mk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T220000Z
+DTEND:20270116T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:nako7b-1dbrkp8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T220000Z
+DTEND:20270116T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:t7qcb4-1pbdb67@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:12th Sunday of Luke
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/17/2027 Saints and Feast
+ s: 12th Sunday of Luke\; Anthony the Great\; Anthony the New of Veria\; N
+ ew Martyr George of Ioannina\; Theodosius the Emperor Plagal of the Fourt
+ h Tone Eothinon 11 Matins Gospel Reading: John 21:14-25 At\nNativity of t
+ he Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:t7qcb4-oo5ki9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:12th Sunday of Luke
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rzqakz-12froum@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T134500Z
+DTEND:20270117T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rzqakz-oc4zi4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T134500Z
+DTEND:20270117T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rzqakz-hr03qk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T134500Z
+DTEND:20270117T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jfeqxn-7kt60u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T150000Z
+DTEND:20270117T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jfeqxn-787f4c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T150000Z
+DTEND:20270117T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:10:00 am - 10:30 am - 11:00 am -\nSaint George Greek Orthodox 
+ Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jfeqxn-6s1wcc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T150000Z
+DTEND:20270117T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bbkx2w-3pie7a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T170000Z
+DTEND:20270117T190000Z
+SUMMARY:Young Families Event/ KCC
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:x7t4r7-1qpbbn2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:🍇 Athanasios and Cyril\, Patriarchs of Alexandria
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/18/2023 Saints and Feast
+ s: Athanasios and Cyril\, Patriarchs of Alexandria\; Zenia the Martyr Fas
+ t Day (Wine and Oil Allowed) Matins Gospel Reading: John 10:1-9 The Lord 
+ said to the Jews who had come to him\, "Truly\, truly\, I s\nNativity of 
+ the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:u24ldx-mq8cng@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Sts. Athanasios and Cyril of Alexandria
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ocde61-v4431d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T140000Z
+DTEND:20270118T160000Z
+SUMMARY:Divine Liturgy: Sts Athanasios and Cyril
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7l635k-1a0gs3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T140000Z
+DTEND:20270118T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:79t4r6-15jdfbt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T150000Z
+DTEND:20270118T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:84rikr-165tuuh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T150000Z
+DTEND:20270118T160000Z
+SUMMARY:Divine Liturgy - St. Athanasios
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:12bnead-nki56d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T000000Z
+DTEND:20270121T010000Z
+SUMMARY:Holy Unction (at Holy Cross)
+LOCATION:Holy Cross Greek Orthodox Church\, 25225 Middlebelt Rd\, Farmingt
+ on Hills\, MI 48336\, USA
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18xc6gp-1tgmu4r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T170000Z
+DTEND:20270121T183000Z
+SUMMARY:SOS Seniors of St. George Bingo Party
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:6q98l7-1ajazwh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T230000Z
+DTEND:20270122T000000Z
+SUMMARY:Small Paraklesis
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xffxg2-1eg2p6q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270125
+SUMMARY:GOYO
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k0ukzf-1ymqq8w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T220000Z
+DTEND:20270123T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k0ukzf-1m98az4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T220000Z
+DTEND:20270123T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ow1lio-1ul2lup@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:14th Sunday of Luke
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/24/2027 Saints and Feast
+ s: 14th Sunday of Luke\; Xenia\, Deaconess of Rome\; Hieromartyr Babylas\
+ ; Xenia of Petersburg\; Bishop Philo the Wonderworker Tone One Eothinon 1
+  Matins Gospel Reading: Matthew 28:16-20 At that time\, the \nNativity of
+  the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ow1lio-1jh6x03@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:14th Sunday of Luke
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4741ap-1e9fy2k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T134500Z
+DTEND:20270124T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4741ap-1ok1q0a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T134500Z
+DTEND:20270124T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:4741ap-sg2jdm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T134500Z
+DTEND:20270124T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sdy22p-x5idos@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T150000Z
+DTEND:20270124T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sdy22p-1dl3im2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T150000Z
+DTEND:20270124T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:10:00 am - 10:30 am - 11:00 am -\nSaint George Greek Orthodox 
+ Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sdy22p-1dhbk8a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T150000Z
+DTEND:20270124T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gibmdc-1tlk0c6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T170000Z
+DTEND:20270124T180000Z
+SUMMARY:Nativity Dancer Pancake Breakfast Fundraiser
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:c1nthd-1ub305q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Gregory the Theologian\, Archbishop of Constantinople
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/25/2024 Saints and Feast
+ s: Gregory the Theologian\, Archbishop of Constantinople\; Kastinos\, Arc
+ hbishop of Constantinople Matins Gospel Reading: John 10:1-9 The Lord sai
+ d to the Jews who had come to him\, "Truly\, truly\, I say t\nNativity of
+  the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:homyfh-1j77bb4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:St. Gregory the Theologian
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10an7ik-1s4f6vz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T140000Z
+DTEND:20270125T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yxja25-mcy35t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T140000Z
+DTEND:20270125T160000Z
+SUMMARY:Orthros and Divine Liturgy - St. Gregory Theologian
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hgpu7q-c70c8l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T150000Z
+DTEND:20270125T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:h1iy9-zojp8l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T150000Z
+DTEND:20270125T160000Z
+SUMMARY:Divine Liturgy- Gregory the Theologian
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:vn26wx-foe45b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T230000Z
+DTEND:20270128T000000Z
+SUMMARY:Festival
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:994cad-k4vs3c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T000000Z
+DTEND:20270128T010000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2utpom-1t74ldu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:??? GOYO at Holy Trinity Grand Rapids
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lmwoq2-1ix4k46@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:St. Basil the Great\, Gregory the Theologian\, & John Chrysostom
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12xwjfn-uif46c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theo
+ logian\, & John Chrysostom
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/30/2021 Saints and Feast
+ s: Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theologi
+ an\, & John Chrysostom\; Hippolytos\, Pope of Rome\; Athanasia the Martyr
+  & her 3 daughters Matins Gospel Reading: John 10:9-16 The \nNativity of 
+ the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1idje2y-tx4xxl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T140000Z
+DTEND:20270130T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5vapwl-i6kumx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T140000Z
+DTEND:20270130T163000Z
+SUMMARY:Orthros & Divine Liturgy - Synaxis of The Three Hierarchs: Basil t
+ he Great\, Gregory the Theologian\, & John Chrysostom
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:s1dvul-1axmbu3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T140000Z
+DTEND:20270130T160000Z
+SUMMARY:Orthros and Divine Liturgy - The Three Hierarchs
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13nmbv0-ehpx5j@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T150000Z
+DTEND:20270130T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vn2a2z-18vhvc4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T220000Z
+DTEND:20270130T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:vn2a2z-1eh2ln8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T220000Z
+DTEND:20270130T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zvf4n7-usepvb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:15th Sunday of Luke
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/31/2027 Saints and Feast
+ s: 15th Sunday of Luke\; Unmercenaries Cyrus & John\; Martyrs Theodote\, 
+ Theoctiste & Eudoxia\; Arsenios of Parus\; New-Martyr Elias Ardounis\; Ae
+ d from Ferns Tone Two Eothinon 2 Matins Gospel Reading: Mark\nNativity of
+  the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zvf4n7-1j745t5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:15th Sunday of Luke
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1alo6o1-d9gsqh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Godparent Sunday
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:1u9a8x4-usepvb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Hope & Joy Visit to Ice Festival
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dxjp4t-1j745t5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Pillars of St. Nicholas following Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h09ovr-6ghwl2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T134500Z
+DTEND:20270131T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h09ovr-ql1dck@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T134500Z
+DTEND:20270131T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h09ovr-18a9ww4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T134500Z
+DTEND:20270131T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oovy9r-1m50512@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T150000Z
+DTEND:20270131T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oovy9r-tvwlis@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T150000Z
+DTEND:20270131T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:10:00 am - 10:30 am - 11:00 am -\nSaint George Greek Orthodox 
+ Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oovy9r-1f3gu04@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T150000Z
+DTEND:20270131T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14muxy-ygv6q9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T160000Z
+DTEND:20270131T163000Z
+SUMMARY:Greek School: Three Hierarchs
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ys3xrg-uesqbi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T170000Z
+DTEND:20270131T180000Z
+SUMMARY:Vasilopita Luncheon
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12kzyqq-1rsiz1b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Forefeast of the Presentation of our Lord and Savior in the Temple
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/01/2025 Saints and Feast
+ s: Trypho the Martyr\; Forefeast of the Presentation of Our Lord and Savi
+ or in the Temple\; Perpetua & her Companions\; Our Holy Father Basil\, Ar
+ chbishop of Thessolonica\; Anastasios the New Martyr of Nav\nNativity of 
+ the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lgnsw6-1s2ikqa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:🐟 The Presentation of Our Lord and Savior in the Temple
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/02/2024 Saints and Feast
+ s: The Presentation of Our Lord and Savior in the Temple\; Gabriel the Ne
+ w Martyr of Constantinople\; Jordan the New Martyr\; Agathadoros the Mart
+ yr of Cappadocia Fast Day (Fish Allowed) Matins Gospel Re\nNativity of th
+ e Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bf877y-1tw602g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Presentation of the Lord in the Temple
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:cmj980-ts0ot3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T140000Z
+DTEND:20270202T151500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ta4wu7-2cvqf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T140000Z
+DTEND:20270202T163000Z
+SUMMARY:Orthros & Divine Liturgy - The Presentation of Our Lord and Savior
+  in the Temple
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5hu9ol-1weprlp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T140000Z
+DTEND:20270202T160000Z
+SUMMARY:Orthros and Divine Liturgy - Presentation of Our Lord
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:x6r06i-558yd9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T150000Z
+DTEND:20270202T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qngc1y-14bpua5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T150000Z
+DTEND:20270202T160000Z
+SUMMARY:Divine Liturgy - Presentation of Christ to the Temple
+DESCRIPTION:Presentation of the Lord in the Temple\nSaint George Greek Ort
+ hodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:mod5s0-fqr3sd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270204T000000Z
+DTEND:20270204T010000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:y2qbxq-1qokk9f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270208
+SUMMARY:Fort Wayne Basketball Tournament
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:m4w9nu-1va40jb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Godparents Sunday
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:i0wrzn-2xlelc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T163000Z
+DTEND:20270207T180000Z
+SUMMARY:Fellowship Hour: GOYA Brunch
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ndpvdu-u0eqqp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270209T160000Z
+DTEND:20270209T180000Z
+SUMMARY:New Visions (Seniors)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ih6ddb-1v8erah@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270211T230000Z
+DTEND:20270212T030000Z
+SUMMARY:Reverse Raffle/ KCC
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gmog4x-16gmxnu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:YAL vs GOYA Bowling
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:192z2yy-2f61la@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T170000Z
+DTEND:20270214T180000Z
+SUMMARY:Love Luncheon
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1l535vl-waac30@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T223000Z
+DTEND:20270214T233000Z
+SUMMARY:Super Bowl party
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:a0m2lz-vm1l69@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Triodian Begins
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zos1hn-1q059cw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:First & Second Finding of the Venerable Head of John the Baptist
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3zzapj-180g425@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270224T230000Z
+DTEND:20270225T000000Z
+SUMMARY:Festival
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13f1t9y-1ys33es@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270226T220000Z
+DTEND:20270227T030000Z
+SUMMARY:JOY Event/KCC
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ujoneo-40c5z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270227T220000Z
+DTEND:20270228T030000Z
+SUMMARY:MDSC camp reunion/ East/ West Hall
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:i9j4hn-3vwpqs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Parish Oratorical Festival
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1om0dsf-1777s8v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270228T163000Z
+DTEND:20270228T170000Z
+SUMMARY:Oratorical Festival
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:zf5pvy-1hdj9pt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270302T160000Z
+DTEND:20270302T180000Z
+SUMMARY:New Visions (Seniors)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:u4ojoo-twv3s3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270306T220000Z
+DTEND:20270307T000000Z
+SUMMARY:YAL Trivia
+DESCRIPTION:Apollo Hall\nSaint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:187lk7w-19g8n6k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:Nativity Oratorical Festival
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vbqr27-td5txs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T130000Z
+DTEND:20270307T163000Z
+SUMMARY:St. John Chrysostom Oratorical Festival
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hc4gn3-1poz26h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T170000Z
+DTEND:20270307T190000Z
+SUMMARY:Young Families event/ KCC
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ey4r3c-g0tem4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T180000Z
+DTEND:20270307T190000Z
+SUMMARY:Cross+Way
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15aqnp6-1v8gsqf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:YAL Lenten Retreat
+LOCATION:St Nicholas Greek Orthodox Church\, 3109 Scio Church Rd\, Ann Arb
+ or\, MI 48103\, USA
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qggccs-1uehzni@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:YAL Coffee Hour Pizza Fundraiser Sale
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ry1q5a-sp4j33@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270317T203000Z
+DTEND:20270317T223000Z
+SUMMARY:Greek School/ Greek Independence Day Program
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:q57q73-ahjka3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270322
+SUMMARY:OYAA Basketball Tournament
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15cw7ct-1c8az48@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Youth Sunday with Procession of Icons
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11p7ggp-14nju8g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270321T170000Z
+DTEND:20270321T180000Z
+SUMMARY:Prayer: Statue of Ypsilanti
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nig6b1-1lnpfeh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270321T200000Z
+DTEND:20270321T213000Z
+SUMMARY:Greek School: Independence day celebration
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11v0ry-1xb9p3b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270323T220000Z
+DTEND:20270323T230000Z
+SUMMARY:Greek Independence Day Program (Greek School)
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cq5qdl-1aadr9f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:SCS Annunciation presentation
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tqegkk-xtnm62@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270331T213000Z
+DTEND:20270331T223000Z
+SUMMARY:Festival
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:97c6rc-14h7zdg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270404T163000Z
+DTEND:20270404T173000Z
+SUMMARY:Cross+Way
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xwxwp1-1kjd5zu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270406T150000Z
+DTEND:20270406T170000Z
+SUMMARY:New Visions (Seniors)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oyaz0s-1jwrhot@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:GOYA Lenten Retreat
+LOCATION:St John Greek Orthodox Church\, 11455 Metro Pkwy\, Sterling Heigh
+ ts\, MI 48312\, USA
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k6fbi3-1xmzxc1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270411T160000Z
+DTEND:20270411T180000Z
+SUMMARY:2027 SGA
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pjzbb8-1psbjt9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270415T220000Z
+DTEND:20270415T230000Z
+SUMMARY:Great Canon of St. Andrew and Reading of St. Mary of Egypt
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sl201b-1houo51@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:Detroit Greektown Parade
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:s6vxbc-1efaqaf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:GOYA Frappe Fundraiser
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gbkv6v-13vpjhu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:Palm Crosses Making
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11w7wji-feusiz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T140000Z
+DTEND:20270424T150000Z
+SUMMARY:Lenten Breakfast
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16ldgso-1dlv6zx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T153000Z
+DTEND:20270424T163000Z
+SUMMARY:Church School Brunch
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xgidht-1x74vaz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T153000Z
+DTEND:20270424T163000Z
+SUMMARY:Pancake Breakfast and Service Projects
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tbw4ci-6o5md5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T160000Z
+DTEND:20270424T170000Z
+SUMMARY:Retreat and Palm Cross making
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:j0yki8-27x8hq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T153000Z
+DTEND:20270425T170000Z
+SUMMARY:DOP: Tsoureki/Tiropita pick up
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vj191p-27x8hq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T153000Z
+DTEND:20270425T173000Z
+SUMMARY:Fellowship Hour: Philoptochos Palm Sunday luncheon
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f1pqde-134ctqa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T160000Z
+DTEND:20270425T170000Z
+SUMMARY:Fish Luncheon
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mdlieg-48afwz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T163000Z
+DTEND:20270425T173000Z
+SUMMARY:Palm Sunday Plaki Luncheon
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yw7u99-1hi3cgx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T163000Z
+DTEND:20270430T193000Z
+SUMMARY:Holy Friday Retreat
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nf1q90-180ezln@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T230000Z
+DTEND:20270501T000000Z
+SUMMARY:Lamentations
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nxprjs-1hs0b19@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270501T160000Z
+DTEND:20270501T170000Z
+SUMMARY:Hope/Joy Easter Egg Hunt Park
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1khohc6-u6acbp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T030000Z
+DTEND:20270502T040000Z
+SUMMARY:Resurrection Vigil Service / Reception to follow
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14nzj56-1ua7pjv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:Orthodox Easter
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ezdgr4-1y302k7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T060000Z
+DTEND:20270502T070000Z
+SUMMARY:Fellowship
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:143b5sa-7yh74e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:Renewal Monday
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/03/2027 Saints and Feast
+ s: Renewal Monday\; George the Great Martyr and Triumphant\; Martyrs Timo
+ thy and Maura\; Peter the Wonderworker\; Theophan\, Bishop of Peritheorio
+ n\; Xenia of Kalamata the Great Martyr\; Father Theodosius\, A\nNativity 
+ of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fgx6bw-pmva5r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270503T160000Z
+DTEND:20270503T170000Z
+SUMMARY:Feastday Luncheon
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ov7qvp-mgeai3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270507T220000Z
+DTEND:20270507T230000Z
+SUMMARY:Nativity's Got Talent (Talent Show)
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ceq98b-56l66o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:Mother's Day
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lyujkr-l7nrtl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270509T153000Z
+DTEND:20270509T170000Z
+SUMMARY:Fellowship Hour: Outreach and Evangelism
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ek0122-129riwg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270511T130000Z
+DTEND:20270512T000000Z
+SUMMARY:New Vision: Butterfly garden
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qehu25-1mayabj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270514T220000Z
+DTEND:20270515T000000Z
+SUMMARY:Hope & Joy Family Night - Planting Flowers
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14ojzqp-1s1efit@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270515T190000Z
+DTEND:20270515T200000Z
+SUMMARY:Philoptochos Tea
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1axzjhx-saytfp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270516T153000Z
+DTEND:20270516T170000Z
+SUMMARY:Fellowship Hour: AHEPA
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:n9ytg2-vfifga@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270516T163000Z
+DTEND:20270516T173000Z
+SUMMARY:HOPE/JOY end of yr celebration
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+END:VCALENDAR

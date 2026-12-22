@@ -1,0 +1,454 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Los Angeles
+X-WR-TIMEZONE:America/Los_Angeles
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:7ps1u0-1mcfny4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T200000Z
+DTEND:20261226T210000Z
+SUMMARY:Church event
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14ocmyi-1j2e8i1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T210000Z
+DTEND:20261227T010000Z
+SUMMARY:TGIS: HALL
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ta9lg9-bn2gm2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T030000Z
+DTEND:20270107T050000Z
+SUMMARY:Orthodox Theology Course - in person
+LOCATION:Education Center Classroom
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mv65sp-1p913zx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Epiphany Celebration at Mother's Beach
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dxznv-1p913zx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Parish Vasilopita
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xj34i0-1tl8tz4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Stewardship Sunday
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:y1s536-oy5678@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Vasilopita
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lkl9d1-1m0f4ax@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T003000Z
+DTEND:20270114T023000Z
+SUMMARY:Greek School Vasilopita
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pskhai-1nb3w54@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Philoptochos: Annual Membership Luncheon
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:g2l8fn-1hn4qa4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270119T210000Z
+DTEND:20270120T060000Z
+SUMMARY:HALL: TGIS
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:obaefp-qsxlru@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270122T160000Z
+DTEND:20270123T070000Z
+SUMMARY:GYM: Greek Dance Event
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pgdy30-prph6h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T010000Z
+DTEND:20270124T060000Z
+SUMMARY:HALL: TGIS DINNER
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t9c1ql-18543x1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T193000Z
+DTEND:20270124T213000Z
+SUMMARY:Folk Dance Festival Preview Luncheon in Event Center
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lh78ef-hajyv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270129T160000Z
+DTEND:20270130T000000Z
+SUMMARY:AHEPA Conference
+LOCATION:Hall
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11mxd21-ss3wx5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T160000Z
+DTEND:20270131T000000Z
+SUMMARY:AHEPA Conference
+LOCATION:Hall
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dxpr1p-smuwnv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T194500Z
+DTEND:20270207T001500Z
+SUMMARY:Philoptochos Membership Luncheon
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:d2fujw-1d32c7l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270215
+SUMMARY:FDF
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bqil83-1hgap5c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270216
+SUMMARY:Folk Dance Festival in Anaheim
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r5cqz1-m3a59k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Cretans Omonia of Orange County Glendi
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c2908z-mao9di@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T010000Z
+DTEND:20270307T075900Z
+SUMMARY:Harvesting Hope -
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8jw3y-1vmscsk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T193000Z
+DTEND:20270307T200000Z
+SUMMARY:FDF Recognition
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xx2rpr-1arwjcz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Cheesefare Saturday
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:x64jlk-no5br2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Philoptochos Fundraising Event — Karnavali
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1y9c3o4-oi44tz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:General Assembly
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uqnkot-1i9inl9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:Miracle of Koliva
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1voegha-1hzj1wa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Greek Independence Day presentation
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kdfq1x-1x8stg4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270325T010000Z
+DTEND:20270325T030000Z
+SUMMARY:Great Vespers of Annunciation & Potluck Dinner
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1anxe3p-km08mg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Greek School "Independence Day" Celebration
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jyxdvi-vuu0jk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270402T070000Z
+DTEND:20270405T070000Z
+SUMMARY:Sr. GOYA Retreat (9th - 12th)
+LOCATION:R - Gymnasium\, R - Ballroom\, R - Savalas Room
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1l88t9c-1we0bos@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270406T183000Z
+DTEND:20270406T193000Z
+SUMMARY:Seniors Easter Luncheon
+LOCATION:Big E Pizza 3225 E Pacific Coast Hwy\, Unit C\, Signal Hill\, CA 
+ 90755\, United States
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1y417up-4jczn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270410T190000Z
+DTEND:20270410T210000Z
+SUMMARY:Church: Event
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1umjhej-1wfdl2p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270411T160000Z
+DTEND:20270411T170000Z
+SUMMARY:Mission Sunday luncheon YAL
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1baydse-1sx30uo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T000000Z
+DTEND:20270424T030000Z
+SUMMARY:Holy Week & Easter Retreat
+LOCATION:Church & Hall
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mc1yfj-1gemxof@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T170000Z
+DTEND:20270424T210000Z
+SUMMARY:Saturday of Lazarus Youth Retreat
+LOCATION:St. John the Baptist Greek Orthodox Church\, 405 Dale St\, Anahei
+ m\, CA 92801\, USA
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pmzg6a-1ba92v0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T193000Z
+DTEND:20270425T213000Z
+SUMMARY:DOP: Palm Sunday Luncheon
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:esxkas-1vl8ege@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270430
+SUMMARY:BeBe & CeCe Winans: The Encore
+DESCRIPTION:Greek Theatre Pit: Seated All Ages. All require a ticket for e
+ ntry. BeBe & CeCe are BACK for “The Encore.” The music legends reunit
+ e for a tour...\nGreek Theatre
+URL:https://www.lagreektheatre.com/event/bebe-%26-cece-winans%3a-the-encor
+ e/222/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hfgjiq-2b6xig@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270429T153000Z
+DTEND:20270429T160000Z
+SUMMARY:Pre-Communion Canon & Prayers
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uzdnme-v66j84@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T040000Z
+DTEND:20270430T160000Z
+SUMMARY:Vigil before the Cross & Crucified Lord
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yg7i1m-9587wr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T220000Z
+DTEND:20270430T230000Z
+SUMMARY:The Descent from the Cross/Apokatheilosis 3pm
+LOCATION:St. John the Baptist Greek Orthodox Church\, 405 Dale St\, Anahei
+ m\, CA 92801\, USA
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1svgc4m-s4mbya@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270501T010000Z
+DTEND:20270501T030000Z
+SUMMARY:The Graveside Lamentations-6pm
+LOCATION:St. John the Baptist Greek Orthodox Church\, 405 Dale St\, Anahei
+ m\, CA 92801\, USA
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1iat6f9-1lle2zu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T061500Z
+DTEND:20270502T071500Z
+SUMMARY:+ The Vigil of the Holy Resurrection
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k98cjf-10ritk4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T190000Z
+DTEND:20270502T200000Z
+SUMMARY:Children's Easter Egg Hunt in Courtyard
+LOCATION:St. John the Baptist Greek Orthodox Church\, 405 Dale St\, Anahei
+ m\, CA 92801\, USA
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rt7z6a-1n2u8m0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T200000Z
+DTEND:20270502T210000Z
+SUMMARY:DOP: Palm Sunday luncheon
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wvavb0-10lopv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:Sam Fender: North America Tour '27
+DESCRIPTION:Greek Theatre Pit: Standing All Ages. All require a ticket for
+  entry.\nGreek Theatre
+URL:https://www.lagreektheatre.com/event/sam-fender%3a-north-america-tour-
+ 27/221/
+END:VEVENT
+BEGIN:VEVENT
+UID:32hj77-2ejp6q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:LOLA YOUNG - Everything Begins
+DESCRIPTION:Greek Theatre Pit: Standing All Ages. All require a ticket for
+  entry.\nGreek Theatre
+URL:https://www.lagreektheatre.com/event/lola-young-everything-begins/216/
+END:VEVENT
+BEGIN:VEVENT
+UID:lpd8ra-3ii3ym@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:An Evening with Wilco - Wilcoworld Tour 2027
+DESCRIPTION:Greek Theatre Pit: Standing All Ages. All require a ticket for
+  entry.\nGreek Theatre
+URL:https://www.lagreektheatre.com/event/an-evening-with-wilco-wilcoworld-
+ tour-2027/224/
+END:VEVENT
+BEGIN:VEVENT
+UID:n2ezfx-eq1vtl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270508T210000Z
+DTEND:20270508T220000Z
+SUMMARY:Church Event
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,202 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Atlanta
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:1wk8n0-t3kt5x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T000000Z
+DTEND:20261224T040000Z
+SUMMARY:GOYA (Youth Group) Christmas Party
+LOCATION:PLC Banquet Hall/Atrium/Gym
+DESCRIPTION:c\nHoly Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gzd40c-ia1rxf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T003000Z
+DTEND:20261225T020000Z
+SUMMARY:Christmas Eve Reception
+LOCATION:Parish Hall
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:y9kr43-yeu9u9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261231
+SUMMARY:Metropolis Winter Youth Rally
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1m058tm-lxfv4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T183000Z
+DTEND:20261227T190000Z
+SUMMARY:WYR Departure
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:8mdwl1-zrvk77@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T230000Z
+DTEND:20270117T010000Z
+SUMMARY:Hope & Joy PJ Party+Activities
+LOCATION:PLC/Atrium/Kitchen
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:111klcz-1je3e9v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T173000Z
+DTEND:20270207T200000Z
+SUMMARY:Philoptochos Souper Bowl Luncheon
+LOCATION:PLC Banquet Hall/Kitchen
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uzmlxl-p3fmd1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270220T230000Z
+DTEND:20270221T010000Z
+SUMMARY:Hope & Joy Family Game Night
+LOCATION:Lighthouse
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k43h1n-jc13v2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270226T213000Z
+DTEND:20270227T223000Z
+SUMMARY:Parish Council Retreat (off-site)
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:11f8nh2-1nu3obw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270228T173000Z
+DTEND:20270228T200000Z
+SUMMARY:Philoptochos Godparents’ Luncheon
+LOCATION:PLC Banquet Hall/Kitchen
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1y5k3sv-t92vgs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270306T230000Z
+DTEND:20270307T030000Z
+SUMMARY:AHEPA Game Night
+LOCATION:PLC - all upstairs areas
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gzfijh-k07ic2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270314T163000Z
+DTEND:20270314T173000Z
+SUMMARY:Fellowship Hour & Falafel Scholarship Luncheon hosted by Transfigu
+ ration Orthodox Academy
+LOCATION:PLC Banquet Hall
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jvrh7c-1yaodyt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270327T220000Z
+DTEND:20270328T000000Z
+SUMMARY:Hope & Joy Lenten Event (TBD)
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:y8w5d1-1t4z6vt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270328T163000Z
+DTEND:20270328T173000Z
+SUMMARY:Greek School Independence Day Luncheon & Presentation
+LOCATION:PLC Banquet Hall
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ngqufi-1m9kjjp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270407T230000Z
+DTEND:20270408T010000Z
+SUMMARY:Parish Oratorical Festival
+LOCATION:PLC Banquet Hall/Atrium/Kitchen
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:724tms-9kwcu2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T150000Z
+DTEND:20270424T170000Z
+SUMMARY:Lazarus Saturday Breakfast & making of palm crosses
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:15657qp-1yly9bh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T163000Z
+DTEND:20270425T173000Z
+SUMMARY:Palm Sunday Luncheon
+LOCATION:PLC Banquet Hall
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ewgqnd-ia5xz7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T060000Z
+DTEND:20270502T073000Z
+SUMMARY:Resurrection Meal
+LOCATION:PLC Banquet Hall & Kitchen
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:xsel25-r0irzl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T170000Z
+DTEND:20270502T190000Z
+SUMMARY:AGAPE Picnic
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:13dxt53-xi0ju8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270517
+SUMMARY:Marietta Greek Festival
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:db949d-16s0ydg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270520T130000Z
+DTEND:20270520T190000Z
+SUMMARY:TOA Commencement\, Brunch & Field Day
+LOCATION:Lighthouse\, Pavilion
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+END:VCALENDAR

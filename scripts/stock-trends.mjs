@@ -1,0 +1,88 @@
+#!/usr/bin/env node
+// Collects public filings into data/stock-trends. Finished days are never rewritten, so a run only fetches what is missing.
+// Usage: node scripts/stock-trends.mjs [--days 5] [--minutes 12] [--only insiders,congress,lobbying,tickers] [--out data/stock-trends]
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { parseArgs } from 'node:util';
+import { Net, pool } from './lib/net.mjs';
+import { parseFormIndex, parseForm4, parseHolder, parseHouseIndex, parsePtr, PTR_VERSION, parseLobby } from '../stock-trends/parse.js';
+const { values: a } = parseArgs({ options: { days: { type: 'string', default: '5' }, minutes: { type: 'string', default: '12' }, only: { type: 'string', default: 'insiders,congress,lobbying,tickers' }, out: { type: 'string', default: 'data/stock-trends' }, keep: { type: 'string', default: '45' } } });
+const OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, only = new Set(a.only.split(','));
+// SEC asks automated clients to name a contact. Set the repository variable SEC_CONTACT to do that; nothing personal is sent otherwise.
+const net = new Net({ ua: ['static-site-data-refresh/1.0', process.env.SEC_CONTACT].filter(Boolean).join(' '), perSec: { 'www.sec.gov': 7, 'disclosures-clerk.house.gov': 3, 'lda.gov': 0.24, 'lda.senate.gov': 0.24 } });
+const read = f => { try { return JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')); } catch { return null; } };
+const write = (f, v) => { const p = path.join(OUT, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p + '.tmp', JSON.stringify(v) + '\n'); fs.renameSync(p + '.tmp', p); };
+const log = (...x) => console.log(...x), report = [];
+const day = (off = 0) => new Date(Date.now() - off * 864e5).toISOString().slice(0, 10);
+
+/** Insider trades and 5% holders, both read from EDGAR's daily form index. */
+async function edgar() {
+  const days = []; for (let i = 1; days.length < +a.days && i < 20; i++) { const d = day(i), w = new Date(d + 'T12:00Z').getUTCDay(); if (w && w < 6) days.push(d); }
+  for (const d of days) {
+    if (read(`insiders/${d}.json`) && read(`holders/${d}.json`)) continue;
+    if (Date.now() > until) { report.push(`edgar ${d}: out of time, next run continues`); break; }
+    const q = Math.ceil(+d.slice(5, 7) / 3), r = await net.get(`https://www.sec.gov/Archives/edgar/daily-index/${d.slice(0, 4)}/QTR${q}/form.${d.replace(/-/g, '')}.idx`);
+    if (!r.ok) { report.push(`edgar ${d}: index ${r.error}`); if (r.status === 404 || r.status === 403) continue; break; } // holidays have no index
+    const uniq = new Map(); for (const f of parseFormIndex(r.body)) if (!uniq.has(f.acc)) uniq.set(f.acc, f);
+    const all = [...uniq.values()], f4 = all.filter(f => f.form === '4'), h = all.filter(f => /^(SC|SCHEDULE) 13[DG](\/A)?$/.test(f.form) && !(/13G\/A/.test(f.form)));
+    const got = await pool(f4, 6, async f => { const x = await net.get('https://www.sec.gov/Archives/' + f.path); const p = x.ok ? parseForm4(x.body) : null; return x.ok ? { f, p } : null; }, until);
+    const rows = [], misses = got.results.filter(x => !x).length;
+    for (const x of got.results) if (x?.p) for (const t of x.p.trades) if (t.code === 'P' ? t.value >= 1000 : t.value >= 100000) rows.push({ t: x.p.ticker, c: x.p.company, k: x.p.cik, o: x.p.owner, r: x.p.role, b: t.code === 'P' ? 1 : 0, d: t.date, s: t.shares, p: t.price, v: t.value, a: t.after, x: x.p.plan ? 1 : 0, u: x.f.path.replace(/^edgar\/data\//, '') });
+    if (!got.complete || misses > f4.length * 0.05) { report.push(`edgar ${d}: incomplete (${got.results.length}/${f4.length}, ${misses} failed), not saved`); break; }
+    rows.sort((x, y) => y.v - x.v); write(`insiders/${d}.json`, rows);
+    const hg = await pool(h, 6, async f => { const x = await net.get('https://www.sec.gov/Archives/' + f.path, { maxBytes: 20e6 }); const p = x.ok ? parseHolder(x.body) : null; return p && { ...p, form: f.form.replace(/^(SC|SCHEDULE) /, ''), u: f.path.replace(/^edgar\/data\//, '') }; }, until + 60000);
+    write(`holders/${d}.json`, hg.results.filter(Boolean));
+    report.push(`edgar ${d}: ${f4.length} Form 4, ${rows.length} trades kept, ${hg.results.filter(Boolean).length}/${h.length} holder filings`); log(report.at(-1));
+  }
+  for (const dir of ['insiders', 'holders']) { const p = path.join(OUT, dir); if (fs.existsSync(p)) for (const f of fs.readdirSync(p)) if (/^\d{4}-\d\d-\d\d\.json$/.test(f) && f.slice(0, 10) < day(+a.keep)) fs.unlinkSync(path.join(p, f)); }
+}
+
+/** House members' stock trades: yearly index, then one PDF per report. */
+async function congress() {
+  const old = read('congress.json') || { filings: {} }, filings = { ...old.filings }, stale = id => !filings[id] || (filings[id].v || 1) < PTR_VERSION, tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ptr-')), years = new Set([day(0).slice(0, 4), day(120).slice(0, 4)]);
+  let list = [];
+  for (const y of years) {
+    const z = await net.get(`https://disclosures-clerk.house.gov/public_disc/financial-pdfs/${y}FD.zip`, { binary: true }); if (!z.ok) { report.push(`congress ${y}: index ${z.error}`); continue; }
+    const zip = path.join(tmp, y + '.zip'); fs.writeFileSync(zip, z.body); list.push(...parseHouseIndex(execFileSync('unzip', ['-p', zip, `${y}FD.xml`], { maxBuffer: 64e6 }).toString('utf8')));
+  }
+  if (!list.length) return;
+  list = list.filter(f => f.filed && f.filed >= day(120)).sort((x, y) => (x.filed < y.filed ? 1 : -1));
+  let scanned = 0, fresh = 0;
+  await pool(list.filter(f => stale(f.id)), 3, async f => {
+    const url = `https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/${f.year}/${f.id}.pdf`, r = await net.get(url, { binary: true }); if (!r.ok) return;
+    const file = path.join(tmp, f.id + '.pdf'); fs.writeFileSync(file, r.body); let text = ''; try { text = execFileSync('pdftotext', ['-layout', file, '-'], { maxBuffer: 32e6, stdio: ['ignore', 'pipe', 'ignore'] }).toString('utf8'); } catch { return; }
+    const trades = parsePtr(text); if (!trades.length) scanned++; fresh++;
+    if (process.env.SAMPLE && fresh <= +process.env.SAMPLE) log(`--- ${f.id}\n${text.slice(0, 2500)}\n=> ${JSON.stringify(trades.slice(0, 4))}`);
+    filings[f.id] = { name: f.name, district: f.district, filed: f.filed, year: f.year, v: PTR_VERSION, trades };
+  }, until);
+  for (const [id, f] of Object.entries(filings)) if (f.filed < day(120)) delete filings[id];
+  write('congress.json', { updated: day(0), filings }); fs.rmSync(tmp, { recursive: true, force: true });
+  report.push(`congress: ${Object.keys(filings).length} reports, ${Object.values(filings).reduce((s, f) => s + f.trades.length, 0)} trades, ${fresh} new, ${scanned} without readable trades`); log(report.at(-1));
+}
+
+async function lobbying() {
+  const rows = new Map(); let base = 'https://lda.gov/api/v1/filings/', url = `${base}?filing_year=${day(0).slice(0, 4)}&ordering=-dt_posted&page_size=25`, pages = 0;
+  const stop = Math.min(until + 4 * 60000, Date.now() + 5 * 60000);
+  while (url && pages < 30 && Date.now() < stop) {
+    const r = await net.get(url, { headers: { accept: 'application/json' } });
+    if (!r.ok && !pages && base.includes('lda.gov')) { base = 'https://lda.senate.gov/api/v1/filings/'; url = url.replace('https://lda.gov', 'https://lda.senate.gov'); pages = 0.5; continue; }
+    if (!r.ok) { report.push(`lobbying: ${r.error} after ${Math.floor(pages)} pages`); break; }
+    let j; try { j = JSON.parse(r.body); } catch { report.push('lobbying: not JSON'); break; }
+    for (const f of parseLobby(j)) rows.set(f.id, f); url = j.next; pages++;
+  }
+  const old = read('lobbying.json'); for (const f of old?.filings || []) if (!rows.has(f.id) && f.posted >= day(60)) rows.set(f.id, f);
+  if (!rows.size) return;
+  const filings = [...rows.values()].sort((x, y) => (x.posted < y.posted ? 1 : -1)).slice(0, 2500);
+  write('lobbying.json', { updated: day(0), filings }); report.push(`lobbying: ${filings.length} filings`); log(report.at(-1));
+}
+
+async function tickers() {
+  const r = await net.get('https://www.sec.gov/files/company_tickers.json'); if (!r.ok) return report.push(`tickers: ${r.error}`);
+  const list = Object.values(JSON.parse(r.body)).map(x => [x.ticker, x.cik_str, x.title]).sort((x, y) => (x[0] < y[0] ? -1 : 1));
+  if (list.length > 5000) { write('tickers.json', list); report.push(`tickers: ${list.length}`); }
+}
+
+const jobs = []; if (only.has('insiders')) jobs.push(edgar()); if (only.has('congress')) jobs.push(congress()); if (only.has('lobbying')) jobs.push(lobbying()); if (only.has('tickers')) jobs.push(tickers());
+for (const r of await Promise.allSettled(jobs)) if (r.status === 'rejected') report.push('failed: ' + r.reason?.stack?.split('\n').slice(0, 2).join(' '));
+const daysOf = d => { try { return fs.readdirSync(path.join(OUT, d)).filter(f => /^\d{4}.*\.json$/.test(f)).map(f => f.slice(0, 10)).sort().reverse(); } catch { return []; } };
+write('index.json', { updated: new Date().toISOString().slice(0, 16) + 'Z', insiders: daysOf('insiders'), holders: daysOf('holders') });
+log(JSON.stringify({ report, net: net.stats }, null, 1));
+if (process.env.GITHUB_ACTIONS) for (const r of report) console.log(`::notice title=stock-trends::${r}`);

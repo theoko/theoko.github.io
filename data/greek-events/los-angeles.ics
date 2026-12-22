@@ -1,0 +1,2034 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Los Angeles
+X-WR-TIMEZONE:America/Los_Angeles
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:1xr94am-kfur6b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:St. Anastasia
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19e9jk6-1gl7lvs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261222T170000Z
+DTEND:20261222T180000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ixrll3-rg9pre@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261222T180000Z
+DTEND:20261222T193000Z
+SUMMARY:Divine Liturgy - St. Anastasia
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7nonvq-m3sdc5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:CHRISTMAS EVE
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bh585u-1v2nz7a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T160000Z
+DTEND:20261224T170000Z
+SUMMARY:Royal Hours
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:nq57zv-t9ibnf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T170000Z
+DTEND:20261224T180000Z
+SUMMARY:Vesperal Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1eg7fzq-1vrppcm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T000000Z
+DTEND:20261225T020000Z
+SUMMARY:+Christmas Eve Vesperal Liturgy
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:udqld7-6ztd26@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T000000Z
+DTEND:20261225T013000Z
+SUMMARY:Royal Hours
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gckex2-1pyra1n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T010000Z
+DTEND:20261225T030000Z
+SUMMARY:+Christmas Eve Orthros & Liturgy
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ph8jk7-kjnb3a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T010000Z
+DTEND:20261225T020000Z
+SUMMARY:Vesperal Liturgy of Christmas Eve
+LOCATION:St. John the Baptist Greek Orthodox Church\, 405 N Dale Ave\, Ana
+ heim\, CA 92801\, USA
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gwyxgy-1yq8doo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T013000Z
+DTEND:20261225T033000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1txqw13-7529lo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T030000Z
+DTEND:20261225T040000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:2159i5-q5fzgl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T030000Z
+DTEND:20261225T040000Z
+SUMMARY:Paraklesis to Saint Spyridon - Eve of the Nativity of Christ (Euge
+ nia the Nun-Martyr of Rome)
+LOCATION:Saint Spyridon Greek Orthodox Church\, 1391 Chafee Street\, Uplan
+ d\, CA 91786
+DESCRIPTION:Saint Spyridon Greek Orthodox Church Program - November and De
+ cember 2026. Start time is from the bulletin. The bulletin generally does
+  not list end times\; assigned durations are for calendar display.\nSaint
+  Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lfh947-skyltm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:CHRISTMAS
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lfh947-ltsrn6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:CHRISTMAS
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gvmlyu-1ow8b99@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T160000Z
+DTEND:20261225T183000Z
+SUMMARY:Christmas Orthros & Liturgy (EARLIER TIME)
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13m0a2a-9xhp5t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T160000Z
+DTEND:20261225T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:yriarz-9m3ho4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T170000Z
+DTEND:20261225T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:fsh45y-1jeba8l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T170000Z
+DTEND:20261225T180000Z
+SUMMARY:Orthros - Holy Nativity
+LOCATION:Saint Spyridon Greek Orthodox Church\, 1391 Chafee Street\, Uplan
+ d\, CA 91786
+DESCRIPTION:Saint Spyridon Greek Orthodox Church Program - November and De
+ cember 2026. Start time is from the bulletin. The bulletin generally does
+  not list end times\; assigned durations are for calendar display.\nSaint
+  Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:byywz9-q0bk3h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T170000Z
+DTEND:20261225T180000Z
+SUMMARY:Orthros (Morning Prayer)
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1m6l4bs-1nahh4z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T180000Z
+DTEND:20261225T193000Z
+SUMMARY:Divine Liturgy - Holy Nativity
+LOCATION:Saint Spyridon Greek Orthodox Church\, 1391 Chafee Street\, Uplan
+ d\, CA 91786
+DESCRIPTION:Saint Spyridon Greek Orthodox Church Program - November and De
+ cember 2026. Start time is from the bulletin. The bulletin generally does
+  not list end times\; assigned durations are for calendar display.\nSaint
+  Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pqfqe3-c4cmhn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T180000Z
+DTEND:20261225T193000Z
+SUMMARY:Divine Liturgy for the Nativity of Christ
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7ps1u0-1mcfny4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T200000Z
+DTEND:20261226T210000Z
+SUMMARY:Church event
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14ocmyi-1j2e8i1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T210000Z
+DTEND:20261227T010000Z
+SUMMARY:TGIS: HALL
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kcf6m1-1tpzvvy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T013000Z
+DTEND:20261227T023000Z
+SUMMARY:Vespers
+LOCATION:Church Sanctuary
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gjw6fv-fobenx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T023000Z
+DTEND:20261227T043000Z
+SUMMARY:Potluck following Vespers
+LOCATION:Parish Hall
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mkzzyh-8uxokt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:St. Stephanos
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:rtre4z-l9tk98@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:ST. STEPHEN
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:55t03n-1n2oxkh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Sunday after Nativity
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:r717b1-1h5y22t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T163000Z
+DTEND:20261227T173000Z
+SUMMARY:Orthros (Morning Prayer)
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1df7rnj-3yjtog@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T164500Z
+DTEND:20261227T180000Z
+SUMMARY:Orthros
+LOCATION:R - Sanctuary
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:mdgk38-1iykr0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T164500Z
+DTEND:20261227T193000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:h3w9fd-2xojkr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T170000Z
+DTEND:20261227T193000Z
+SUMMARY:+ Orthros & Divine Liturgy
+DESCRIPTION:Join with Google Hangouts: https://hangouts.google.com/hangout
+ s/_/calendar/YXNzdW1wdGlvbmxiY2FsZW5kYXJAZ21haWwuY29t.e7o1vufn8jf566d45i8
+ lmaeflk?hs=121\nAssumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:j5ujqp-ebht3f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T170000Z
+DTEND:20261227T180000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:js6cgv-ebht3f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T170000Z
+DTEND:20261227T180000Z
+SUMMARY:Orthros - Sunday after Nativity (Stephen First Martyr)
+LOCATION:Saint Spyridon Greek Orthodox Church\, 1391 Chafee Street\, Uplan
+ d\, CA 91786
+DESCRIPTION:Saint Spyridon Greek Orthodox Church Program - November and De
+ cember 2026. Start time is from the bulletin. The bulletin generally does
+  not list end times\; assigned durations are for calendar display.\nSaint
+  Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dkg9g2-180y3g8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T173000Z
+DTEND:20261227T190000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vi4izb-11uwxm8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T180000Z
+DTEND:20261227T193000Z
+SUMMARY:Divine Liturgy
+LOCATION:R - Sanctuary
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vi4izb-xf70f5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T180000Z
+DTEND:20261227T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:crlanh-xf70f5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T180000Z
+DTEND:20261227T193000Z
+SUMMARY:Divine Liturgy - Sunday after Nativity (Stephen First Martyr)
+LOCATION:Saint Spyridon Greek Orthodox Church\, 1391 Chafee Street\, Uplan
+ d\, CA 91786
+DESCRIPTION:Saint Spyridon Greek Orthodox Church Program - November and De
+ cember 2026. Start time is from the bulletin. The bulletin generally does
+  not list end times\; assigned durations are for calendar display.\nSaint
+  Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6ejkz6-1b0bhzw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T000000Z
+DTEND:20270101T020000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:u9n2ec-pth3q7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T030000Z
+DTEND:20270101T040000Z
+SUMMARY:Paraklesis to Saint Spyridon - Apodosis of Nativity (Melania Nun o
+ f Rome)
+LOCATION:Saint Spyridon Greek Orthodox Church\, 1391 Chafee Street\, Uplan
+ d\, CA 91786
+DESCRIPTION:Saint Spyridon Greek Orthodox Church Program - November and De
+ cember 2026. Start time is from the bulletin. The bulletin generally does
+  not list end times\; assigned durations are for calendar display.\nSaint
+  Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:j142k0-1purgyi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:St. Basil the Great
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:fwrtkj-rlli7c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T160000Z
+DTEND:20270101T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:18njp0m-1dezmkl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T170000Z
+DTEND:20270101T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pwtymc-1tp631l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T170000Z
+DTEND:20270101T190000Z
+SUMMARY:St. Basil the Great 9am Orthros & Divine Liturgy
+LOCATION:St. John the Baptist Greek Orthodox Church\, 405 N Dale Ave\, Ana
+ heim\, CA 92801\, USA
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:79qqpg-jfvywb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T013000Z
+DTEND:20270103T023000Z
+SUMMARY:Vespers
+LOCATION:Church Sanctuary
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2x6oe-zz3kq0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T023000Z
+DTEND:20270103T043000Z
+SUMMARY:Potluck following Vespers
+LOCATION:Parish Hall
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:v58qnr-1oez5f1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:SS: Youth Sunday
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7ki2dt-uwrvdc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Sunday before Epiphany
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xj5bgw-13xe3c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T163000Z
+DTEND:20270103T173000Z
+SUMMARY:Orthros (Morning Prayer)
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11h9rem-1tbhfjt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T164500Z
+DTEND:20270103T180000Z
+SUMMARY:Orthros
+LOCATION:R - Sanctuary
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mac1rp-18znygd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T164500Z
+DTEND:20270103T193000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:114vc50-wrn6s6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T170000Z
+DTEND:20270103T193000Z
+SUMMARY:+ Orthros & Divine Liturgy
+DESCRIPTION:Join with Google Hangouts: https://hangouts.google.com/hangout
+ s/_/calendar/YXNzdW1wdGlvbmxiY2FsZW5kYXJAZ21haWwuY29t.e7o1vufn8jf566d45i8
+ lmaeflk?hs=121\nAssumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vhdcx8-pg5yme@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T170000Z
+DTEND:20270103T180000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h6xubj-6qlns5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T173000Z
+DTEND:20270103T190000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:148es2e-fuw0nl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T180000Z
+DTEND:20270103T193000Z
+SUMMARY:Divine Liturgy
+LOCATION:R - Sanctuary
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:148es2e-1hggbs0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T180000Z
+DTEND:20270103T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:o0dwze-wdutge@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270104T000000Z
+DTEND:20270104T010000Z
+SUMMARY:Greek School - Greek of the Liturgy for Beginners
+LOCATION:Fireside Room
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1e0vwp1-1kq5xoj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270104T010000Z
+DTEND:20270104T020000Z
+SUMMARY:Greek School - Greek of the Liturgy - Fast-paced for Greek Speaker
+ s
+LOCATION:Fireside Room
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1s7wos3-1oqt26m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Fore-Feast of Holy Epiphany
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:3l2v7h-7m149g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T160000Z
+DTEND:20270105T170000Z
+SUMMARY:Royal Hours of Epiphany
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cmlg3m-7l1rcx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T170000Z
+DTEND:20270105T180000Z
+SUMMARY:Vesperal Liturgy of St. Basil
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:rlk271-15vlai4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T000000Z
+DTEND:20270106T010000Z
+SUMMARY:Royal Hours
+LOCATION:Church
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c5mo3k-163vjzt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T010000Z
+DTEND:20270106T030000Z
+SUMMARY:St. Basil Vesperal Liturgy
+LOCATION:Church
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mjmfw3-1ogtghn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Holy Epiphany
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vf9dq9-wapvu7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:HOLY THEOPHANY
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nzk5i2-fxw6l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T160000Z
+DTEND:20270106T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:6pxpc-1tmzcg1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T170000Z
+DTEND:20270106T193000Z
+SUMMARY:+ Holy Epiphany (Blessing of Waters)
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ab4won-59fesw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T170000Z
+DTEND:20270106T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:9u47l9-1u8jlss@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T170000Z
+DTEND:20270106T200000Z
+SUMMARY:Holy Theophany 9am Orthros\, Liturgy & Great Blessing of Waters
+LOCATION:St. John the Baptist Greek Orthodox Church\, 405 N Dale Ave\, Ana
+ heim\, CA 92801\, USA
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r5vycg-1kjowbd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T170000Z
+DTEND:20270106T180000Z
+SUMMARY:Matins (Morning prayer)
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ksditw-1blmsx3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T180000Z
+DTEND:20270106T203000Z
+SUMMARY:Divine Liturgy and Blessing of Waters
+DESCRIPTION:Matins 9 am Divine Liturgy 10 am Blessing of Waters 11 am\nSai
+ nt Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tc5tgb-1j519fa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T020000Z
+DTEND:20270107T040000Z
+SUMMARY:Great Vespers & Artoklasia for Synaxis of St. John the Baptist
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:if7fm8-61r78n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T020000Z
+DTEND:20270107T030000Z
+SUMMARY:St. John the Baptist Great Vespers Anaheim
+LOCATION:St. John Anaheim
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bkjq1k-1vzkt33@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T020000Z
+DTEND:20270107T030000Z
+SUMMARY:Vespers
+LOCATION:Church
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ta9lg9-bn2gm2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T030000Z
+DTEND:20270107T050000Z
+SUMMARY:Orthodox Theology Course - in person
+LOCATION:Education Center Classroom
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1068hpi-w0qa58@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:PARISH FEAST DAY
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3mpg1x-b5p9fd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Saint John the Forerunner and Baptist
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17s4xag-1o6tuso@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Synaxis of St. John the Baptist
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mqveyr-1u2lc3m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T170000Z
+DTEND:20270107T190000Z
+SUMMARY:+St. John the Baptist Orthos/Divine Liturgy
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1khr32y-9twzb7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T170000Z
+DTEND:20270107T193000Z
+SUMMARY:Synaxis of St. John/Parish Feast Day 9am Orthros & Liturgy
+LOCATION:St. John the Baptist Greek Orthodox Church\, 405 N Dale Ave\, Ana
+ heim\, CA 92801\, USA
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ikxk5b-1wyf7sh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270108T030000Z
+DTEND:20270108T040000Z
+SUMMARY:Paraklesis to Saint Spyridon
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bx71lx-jjgsnq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T013000Z
+DTEND:20270110T023000Z
+SUMMARY:Vespers
+LOCATION:Church Sanctuary
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:r4l153-1mqj0b9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T023000Z
+DTEND:20270110T043000Z
+SUMMARY:Potluck following Vespers
+LOCATION:Parish Hall
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mv65sp-1p913zx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Epiphany Celebration at Mother's Beach
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dxznv-1p913zx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Parish Vasilopita
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xj34i0-1tl8tz4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Stewardship Sunday
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10nu9io-1tl8tz4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Sunday after Epiphany
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:y1s536-oy5678@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Vasilopita
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:a6m9uo-1trqgrs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T163000Z
+DTEND:20270110T173000Z
+SUMMARY:Orthros (Morning Prayer)
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4a3xeq-1nolq95@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T164500Z
+DTEND:20270110T180000Z
+SUMMARY:Orthros
+LOCATION:R - Sanctuary
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:hrznol-s5ifvh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T164500Z
+DTEND:20270110T193000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sf12uw-aecy5i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T170000Z
+DTEND:20270110T193000Z
+SUMMARY:+ Orthros & Divine Liturgy
+DESCRIPTION:Join with Google Hangouts: https://hangouts.google.com/hangout
+ s/_/calendar/YXNzdW1wdGlvbmxiY2FsZW5kYXJAZ21haWwuY29t.e7o1vufn8jf566d45i8
+ lmaeflk?hs=121\nAssumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:elecsw-1ok2cra@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T170000Z
+DTEND:20270110T180000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yrbu7e-173xs3l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T180000Z
+DTEND:20270110T193000Z
+SUMMARY:Divine Liturgy
+LOCATION:R - Sanctuary
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yrbu7e-1djfw6o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T180000Z
+DTEND:20270110T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1n4ab4a-1vo24by@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270111T000000Z
+DTEND:20270111T010000Z
+SUMMARY:Greek School - Greek of the Liturgy for Beginners
+LOCATION:Fireside Room
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k9xy1d-kz96kz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270111T010000Z
+DTEND:20270111T020000Z
+SUMMARY:Greek School - Greek of the Liturgy - Fast-paced for Greek Speaker
+ s
+LOCATION:Fireside Room
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lkl9d1-1m0f4ax@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T003000Z
+DTEND:20270114T023000Z
+SUMMARY:Greek School Vasilopita
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wwtls3-16ju3vw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T020000Z
+DTEND:20270114T030000Z
+SUMMARY:Paraklesis (Supplication to the Theotokos)
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8atzaz-96hqyp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270115T030000Z
+DTEND:20270115T040000Z
+SUMMARY:Paraklesis to Saint Spyridon
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:da91ud-4ccyvm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T013000Z
+DTEND:20270117T023000Z
+SUMMARY:Vespers
+LOCATION:Church Sanctuary
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:grsqzg-hxjjvn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T020000Z
+DTEND:20270117T040000Z
+SUMMARY:Great Vespers at St. Anthony Pasadena
+LOCATION:St. Anthony's Greek Orthodox Church’s Home 778 S Rosemead Blvd 
+ Pasadena CA 91107 United States
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:181gx1r-leyn2x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T023000Z
+DTEND:20270117T043000Z
+SUMMARY:Potluck following Vespers
+LOCATION:Parish Hall
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qscqs9-1vj61tx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:17th Sunday of Luke
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pskhai-1nb3w54@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Philoptochos: Annual Membership Luncheon
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dsv1i9-oo5ki9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:St. Anthony the Great
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1iujwd5-msnapt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T163000Z
+DTEND:20270117T173000Z
+SUMMARY:Orthros (Morning Prayer)
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rzqakz-hr03qk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T164500Z
+DTEND:20270117T180000Z
+SUMMARY:Orthros
+LOCATION:R - Sanctuary
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:18cy14w-nv3k7s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T164500Z
+DTEND:20270117T193000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:82lhd9-c1y5tj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T170000Z
+DTEND:20270117T193000Z
+SUMMARY:+ Orthros & Divine Liturgy
+DESCRIPTION:Join with Google Hangouts: https://hangouts.google.com/hangout
+ s/_/calendar/YXNzdW1wdGlvbmxiY2FsZW5kYXJAZ21haWwuY29t.e7o1vufn8jf566d45i8
+ lmaeflk?hs=121\nAssumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:htjdlx-n6qqp3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T170000Z
+DTEND:20270117T180000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jfeqxn-6s1wcc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T180000Z
+DTEND:20270117T193000Z
+SUMMARY:Divine Liturgy
+LOCATION:R - Sanctuary
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jfeqxn-1rg3p8t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T180000Z
+DTEND:20270117T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1d1rgrr-1m9pc2b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T000000Z
+DTEND:20270118T010000Z
+SUMMARY:Greek School - Greek of the Liturgy for Beginners
+LOCATION:Fireside Room
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:slw1yg-xxe7u6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T010000Z
+DTEND:20270118T020000Z
+SUMMARY:Greek School - Greek of the Liturgy - Fast-paced for Greek Speaker
+ s
+LOCATION:Fireside Room
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kcfj1y-1eu7l4d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Saint Athanasius
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15lqarw-mq8cng@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Sts. Athanasios the Great & Cyril
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t9iwph-fym6a6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T160000Z
+DTEND:20270118T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:emlwdc-1a0gs3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T170000Z
+DTEND:20270118T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:q7v5do-14qdlav@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T170000Z
+DTEND:20270118T190000Z
+SUMMARY:Ss. Athanasios and Cyril 9am Orthros & Liturgy
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:79t4r6-gao4s0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T180000Z
+DTEND:20270118T193000Z
+SUMMARY:Divine Liturgy
+LOCATION:Church
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:g2l8fn-1hn4qa4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270119T210000Z
+DTEND:20270120T060000Z
+SUMMARY:HALL: TGIS
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6adeex-wnceze@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T020000Z
+DTEND:20270121T030000Z
+SUMMARY:Paraklesis (Supplication to the Theotokos)
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ysgjmn-fkxort@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270122T030000Z
+DTEND:20270122T040000Z
+SUMMARY:Paraklesis to Saint Spyridon
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:obaefp-qsxlru@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270122T160000Z
+DTEND:20270123T070000Z
+SUMMARY:GYM: Greek Dance Event
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pgdy30-prph6h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T010000Z
+DTEND:20270124T060000Z
+SUMMARY:HALL: TGIS DINNER
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:53zqf9-dx3wei@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T013000Z
+DTEND:20270124T023000Z
+SUMMARY:Vespers
+LOCATION:Church Sanctuary
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vtp0kr-197roch@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T023000Z
+DTEND:20270124T043000Z
+SUMMARY:Potluck following Vespers
+LOCATION:Parish Hall
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ow1lio-106qmjr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:14th Sunday of Luke
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rgnlm3-147x4xf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T163000Z
+DTEND:20270124T173000Z
+SUMMARY:Orthros (Morning Prayer)
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4741ap-sg2jdm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T164500Z
+DTEND:20270124T180000Z
+SUMMARY:Orthros
+LOCATION:R - Sanctuary
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1j20gry-aiyk86@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T164500Z
+DTEND:20270124T193000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1red1jv-z26xod@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T170000Z
+DTEND:20270124T193000Z
+SUMMARY:+ Orthros & Divine Liturgy
+DESCRIPTION:Join with Google Hangouts: https://hangouts.google.com/hangout
+ s/_/calendar/YXNzdW1wdGlvbmxiY2FsZW5kYXJAZ21haWwuY29t.e7o1vufn8jf566d45i8
+ lmaeflk?hs=121\nAssumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1n636wj-1r9gnfx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T170000Z
+DTEND:20270124T180000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sdy22p-1dhbk8a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T180000Z
+DTEND:20270124T193000Z
+SUMMARY:Divine Liturgy
+LOCATION:R - Sanctuary
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sdy22p-ni9ukr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T180000Z
+DTEND:20270124T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t9c1ql-18543x1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T193000Z
+DTEND:20270124T213000Z
+SUMMARY:Folk Dance Festival Preview Luncheon in Event Center
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rwmz3t-ewacol@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T000000Z
+DTEND:20270125T010000Z
+SUMMARY:Greek School - Greek of the Liturgy for Beginners
+LOCATION:Fireside Room
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dfq8ju-1vmbz88@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T010000Z
+DTEND:20270125T020000Z
+SUMMARY:Greek School - Greek of the Liturgy - Fast-paced for Greek Speaker
+ s
+LOCATION:Fireside Room
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dre50j-1fo9jp9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Saint Gregory the Theologian
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:homyfh-1j77bb4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:St. Gregory the Theologian
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:wo87o9-13s42nu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T160000Z
+DTEND:20270125T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:8368f8-1s4f6vz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T170000Z
+DTEND:20270125T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:zs3htk-1c0frob@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T170000Z
+DTEND:20270125T190000Z
+SUMMARY:St. Gregory the Theologian 9am Orthros & Liturgy
+LOCATION:St. John the Baptist Greek Orthodox Church\, 405 N Dale Ave\, Ana
+ heim\, CA 92801\, USA
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hgpu7q-133a2v4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T180000Z
+DTEND:20270125T193000Z
+SUMMARY:Divine Liturgy
+LOCATION:Church
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8jmtus-15654p7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T020000Z
+DTEND:20270128T030000Z
+SUMMARY:Paraklesis (Supplication to the Theotokos)
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:137g6ww-15ttx0i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270129T030000Z
+DTEND:20270129T040000Z
+SUMMARY:Paraklesis to Saint Spyridon
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lh78ef-hajyv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270129T160000Z
+DTEND:20270130T000000Z
+SUMMARY:AHEPA Conference
+LOCATION:Hall
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:p5dyw0-1ix4k46@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:The Three Hierarchs
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:6iko6b-1fycaw7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Three Holy Hierarchs
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11mxd21-ss3wx5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T160000Z
+DTEND:20270131T000000Z
+SUMMARY:AHEPA Conference
+LOCATION:Hall
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:177bl4f-x76ddo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T160000Z
+DTEND:20270130T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wimp7h-sjtnfg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T170000Z
+DTEND:20270130T190000Z
+SUMMARY:+ Three Hierarchs
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tao0zm-tx4xxl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T170000Z
+DTEND:20270130T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:qvr9yi-3ioyl9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T170000Z
+DTEND:20270130T190000Z
+SUMMARY:Three Hierarchs 9am Orthros & Liturgy
+LOCATION:St. John the Baptist Greek Orthodox Church\, 405 N Dale Ave\, Ana
+ heim\, CA 92801\, USA
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13nmbv0-7yzgdi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T180000Z
+DTEND:20270130T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mu7w6t-el4ebq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T013000Z
+DTEND:20270131T023000Z
+SUMMARY:Vespers
+LOCATION:Church Sanctuary
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dyfjzv-1ky4qit@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T023000Z
+DTEND:20270131T043000Z
+SUMMARY:Potluck following Vespers
+LOCATION:Parish Hall
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zvf4n7-xor1t1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:15th Sunday of Luke
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hmpdd1-13ogtyl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T163000Z
+DTEND:20270131T173000Z
+SUMMARY:Orthros (Morning Prayer)
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h09ovr-18a9ww4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T164500Z
+DTEND:20270131T180000Z
+SUMMARY:Orthros
+LOCATION:R - Sanctuary
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1p1cie8-1cwucmw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T164500Z
+DTEND:20270131T193000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1zupd-176b2wz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T170000Z
+DTEND:20270131T193000Z
+SUMMARY:+ Orthros & Divine Liturgy
+DESCRIPTION:Join with Google Hangouts: https://hangouts.google.com/hangout
+ s/_/calendar/YXNzdW1wdGlvbmxiY2FsZW5kYXJAZ21haWwuY29t.e7o1vufn8jf566d45i8
+ lmaeflk?hs=121\nAssumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dn3xyh-15h4qlv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T170000Z
+DTEND:20270131T180000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oovy9r-1f3gu04@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T180000Z
+DTEND:20270131T193000Z
+SUMMARY:Divine Liturgy
+LOCATION:R - Sanctuary
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oovy9r-apdn6h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T180000Z
+DTEND:20270131T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2oo2df-1cu4ll3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270201T000000Z
+DTEND:20270201T010000Z
+SUMMARY:Greek School - Greek of the Liturgy for Beginners
+LOCATION:Fireside Room
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:23v4c4-1ijz2w2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270201T010000Z
+DTEND:20270201T020000Z
+SUMMARY:Greek School - Greek of the Liturgy - Fast-paced for Greek Speaker
+ s
+LOCATION:Fireside Room
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ry2mxz-1soskrd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270201T180000Z
+DTEND:20270201T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:k0itcb-1tw602g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Presentation of Our Lord to the Temple
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:7t1qlp-1vufyr6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T160000Z
+DTEND:20270202T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1m2ocg8-1s77i6u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T170000Z
+DTEND:20270202T190000Z
+SUMMARY:+ Presentation of Our Lord
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mbowaw-ts0ot3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T170000Z
+DTEND:20270202T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:18lz6sl-pgtntn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T170000Z
+DTEND:20270202T190000Z
+SUMMARY:Presentation of our Lord 9am Orthros & Liturgy
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:x6r06i-1cllvvc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T180000Z
+DTEND:20270202T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uxju5x-vwy1nf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270203T180000Z
+DTEND:20270203T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6rfd29-lwkcpa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270204T020000Z
+DTEND:20270204T030000Z
+SUMMARY:Paraklesis (Supplication to the Theotokos)
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jn4mnx-p15ibz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270205T030000Z
+DTEND:20270205T040000Z
+SUMMARY:Paraklesis to Saint Spyridon
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dxpr1p-smuwnv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T194500Z
+DTEND:20270207T001500Z
+SUMMARY:Philoptochos Membership Luncheon
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:d2fujw-1d32c7l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270215
+SUMMARY:FDF
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bqil83-1hgap5c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270216
+SUMMARY:Folk Dance Festival in Anaheim
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r5cqz1-m3a59k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Cretans Omonia of Orange County Glendi
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c2908z-mao9di@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T010000Z
+DTEND:20270307T075900Z
+SUMMARY:Harvesting Hope -
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8jw3y-1vmscsk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T193000Z
+DTEND:20270307T200000Z
+SUMMARY:FDF Recognition
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xx2rpr-1arwjcz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Cheesefare Saturday
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:x64jlk-no5br2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Philoptochos Fundraising Event — Karnavali
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1y9c3o4-oi44tz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:General Assembly
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uqnkot-1i9inl9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:Miracle of Koliva
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1voegha-1hzj1wa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Greek Independence Day presentation
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kdfq1x-1x8stg4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270325T010000Z
+DTEND:20270325T030000Z
+SUMMARY:Great Vespers of Annunciation & Potluck Dinner
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1anxe3p-km08mg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Greek School "Independence Day" Celebration
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jyxdvi-vuu0jk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270402T070000Z
+DTEND:20270405T070000Z
+SUMMARY:Sr. GOYA Retreat (9th - 12th)
+LOCATION:R - Gymnasium\, R - Ballroom\, R - Savalas Room
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://st-nicholas.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1l88t9c-1we0bos@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270406T183000Z
+DTEND:20270406T193000Z
+SUMMARY:Seniors Easter Luncheon
+LOCATION:Big E Pizza 3225 E Pacific Coast Hwy\, Unit C\, Signal Hill\, CA 
+ 90755\, United States
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1y417up-4jczn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270410T190000Z
+DTEND:20270410T210000Z
+SUMMARY:Church: Event
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1umjhej-1wfdl2p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270411T160000Z
+DTEND:20270411T170000Z
+SUMMARY:Mission Sunday luncheon YAL
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1baydse-1sx30uo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T000000Z
+DTEND:20270424T030000Z
+SUMMARY:Holy Week & Easter Retreat
+LOCATION:Church & Hall
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mc1yfj-1gemxof@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T170000Z
+DTEND:20270424T210000Z
+SUMMARY:Saturday of Lazarus Youth Retreat
+LOCATION:St. John the Baptist Greek Orthodox Church\, 405 Dale St\, Anahei
+ m\, CA 92801\, USA
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pmzg6a-1ba92v0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T193000Z
+DTEND:20270425T213000Z
+SUMMARY:DOP: Palm Sunday Luncheon
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:esxkas-1vl8ege@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270430
+SUMMARY:BeBe & CeCe Winans: The Encore
+DESCRIPTION:Greek Theatre Pit: Seated All Ages. All require a ticket for e
+ ntry. BeBe & CeCe are BACK for “The Encore.” The music legends reunit
+ e for a tour...\nGreek Theatre
+URL:https://www.lagreektheatre.com/event/bebe-%26-cece-winans%3a-the-encor
+ e/222/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hfgjiq-2b6xig@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270429T153000Z
+DTEND:20270429T160000Z
+SUMMARY:Pre-Communion Canon & Prayers
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uzdnme-v66j84@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T040000Z
+DTEND:20270430T160000Z
+SUMMARY:Vigil before the Cross & Crucified Lord
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yg7i1m-9587wr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T220000Z
+DTEND:20270430T230000Z
+SUMMARY:The Descent from the Cross/Apokatheilosis 3pm
+LOCATION:St. John the Baptist Greek Orthodox Church\, 405 Dale St\, Anahei
+ m\, CA 92801\, USA
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1svgc4m-s4mbya@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270501T010000Z
+DTEND:20270501T030000Z
+SUMMARY:The Graveside Lamentations-6pm
+LOCATION:St. John the Baptist Greek Orthodox Church\, 405 Dale St\, Anahei
+ m\, CA 92801\, USA
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1iat6f9-1lle2zu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T061500Z
+DTEND:20270502T071500Z
+SUMMARY:+ The Vigil of the Holy Resurrection
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k98cjf-10ritk4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T190000Z
+DTEND:20270502T200000Z
+SUMMARY:Children's Easter Egg Hunt in Courtyard
+LOCATION:St. John the Baptist Greek Orthodox Church\, 405 Dale St\, Anahei
+ m\, CA 92801\, USA
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rt7z6a-1n2u8m0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T200000Z
+DTEND:20270502T210000Z
+SUMMARY:DOP: Palm Sunday luncheon
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wvavb0-10lopv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:Sam Fender: North America Tour '27
+DESCRIPTION:Greek Theatre Pit: Standing All Ages. All require a ticket for
+  entry.\nGreek Theatre
+URL:https://www.lagreektheatre.com/event/sam-fender%3a-north-america-tour-
+ 27/221/
+END:VEVENT
+BEGIN:VEVENT
+UID:32hj77-2ejp6q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:LOLA YOUNG - Everything Begins
+DESCRIPTION:Greek Theatre Pit: Standing All Ages. All require a ticket for
+  entry.\nGreek Theatre
+URL:https://www.lagreektheatre.com/event/lola-young-everything-begins/216/
+END:VEVENT
+BEGIN:VEVENT
+UID:lpd8ra-3ii3ym@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:An Evening with Wilco - Wilcoworld Tour 2027
+DESCRIPTION:Greek Theatre Pit: Standing All Ages. All require a ticket for
+  entry.\nGreek Theatre
+URL:https://www.lagreektheatre.com/event/an-evening-with-wilco-wilcoworld-
+ tour-2027/224/
+END:VEVENT
+BEGIN:VEVENT
+UID:n2ezfx-eq1vtl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270508T210000Z
+DTEND:20270508T220000Z
+SUMMARY:Church Event
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+END:VCALENDAR

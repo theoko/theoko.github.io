@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dev Env AI — set up a development environment</title>
+<meta name="description" content="Describe your stack or open a project folder and get the exact install commands for macOS, Windows or Ubuntu. Runs in your browser, with an optional local AI model.">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>.cols{grid-template-columns:minmax(0,400px) minmax(0,1fr)}@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}#what{font:400 16px/1.5 var(--sans);min-height:110px}.step{display:grid;gap:8px;padding:16px 0;border-top:1px solid var(--line)}.step:first-child{border-top:0;padding-top:0}.cmd{display:flex;gap:8px;align-items:stretch}.cmd pre{flex:1;margin:0;min-width:0}.cmd .btn{align-self:center;flex:none}.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button[aria-pressed=true]{border-color:var(--accent);background:rgba(156,201,168,.14)}.chips{display:flex;flex-wrap:wrap;gap:6px}</style>
+</head>
+<body>
+<header class="top"><a class="home" href="../">Theodore <i>Konstantopoulos</i></a><nav aria-label="Site"><a href="../#dev-env-ai">About this project</a></nav></header>
+<main class="wrap">
+  <div class="intro"><h1>Dev Env AI</h1><p>Say what you want to build, or open a project you already have. You get the install commands for your system, in the right order, as a script you can read before you run it.</p></div>
+  <div class="cols">
+    <div class="stack">
+      <form class="panel fields" id="form"><div class="f"><span class="muted small" id="oslab">Your system</span><div class="seg" id="os" role="group" aria-labelledby="oslab"></div></div><label class="f">What are you building?<textarea id="what" placeholder="A Django API with Postgres and Redis, and a React front end"></textarea></label><div class="row"><button class="btn primary" type="submit">Make a plan</button><button class="btn" type="button" id="askAi">Ask the AI model</button></div></form>
+      <div class="panel fields"><h3>Or read a project</h3><p class="muted small">Pick a folder. Only files such as package.json, requirements.txt and Dockerfile are read, and nothing is uploaded.</p><div class="row"><label class="btn">Choose a folder<input type="file" id="folder" webkitdirectory multiple hidden></label><label class="btn">Choose files<input type="file" id="files" multiple hidden></label></div></div>
+      <div class="panel fields"><h3>AI model</h3><p class="muted small">Plans above come from a checked list of packages. A model can handle anything else. It runs on your machine.</p><label class="f">Run it with<select id="engine"><option value="ollama">Ollama on this computer</option><option value="browser">This browser, no install</option></select></label><label class="f">Model<select id="model"></select></label><div id="aiNote" class="small"></div></div>
+    </div>
+    <div id="out" class="stack"><div class="panel empty">Your plan will show here.</div></div>
+  </div>
+</main>
+<footer class="foot"><div><span>Read a command before you run it. This page never runs anything for you.</span></div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

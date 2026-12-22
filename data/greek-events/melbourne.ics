@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Melbourne
+X-WR-TIMEZONE:Australia/Melbourne
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:15ajg0k-5embv7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T000000Z
+DTEND:20270102T010000Z
+SUMMARY:SOLD OUT | Icons in Focus: 'Divine Thresholds' Guided Tours
+LOCATION:Hellenic Museum\, 280 William St\, Melbourne VIC 3000\, Australia
+DESCRIPTION:This session is now sold out\, but other sessions are still av
+ ailable.\nHellenic Museum
+URL:https://www.hellenic.org.au/event-details/icons-in-focus-jan27
+END:VEVENT
+END:VCALENDAR
