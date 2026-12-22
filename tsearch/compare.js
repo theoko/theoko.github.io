@@ -64,7 +64,7 @@ const year = t => { const m = /^([+-])0*(\d+)-(\d\d)-(\d\d)/.exec(t || ''); retu
 const MONTHS = 'January February March April May June July August September October November December'.split(' ');
 export function dateText({ time, precision }) { const x = year(time); if (!x) return ''; const a = Math.abs(x.y), era = x.y < 0 ? ' BC' : ''; if (precision >= 11 && x.m && x.d) return `${MONTHS[x.m - 1]} ${x.d}, ${a}${era}`; if (precision === 10 && x.m) return `${MONTHS[x.m - 1]} ${a}${era}`; if (precision >= 9) return a + era; if (precision === 8) return `${Math.floor(a / 10) * 10}s${era}`; if (precision === 7) { const c = Math.ceil(a / 100), t = c % 100; return `${c}${t > 10 && t < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][c % 10] || 'th'} century${era}`; } return ''; }
 /** The statements that count: the preferred ones if there are any, without those that ended or that are about a part of the subject. */
-function valid(l, kind) {
+export function valid(l, kind) {
   l = (l || []).filter(s => s.rank !== 'deprecated' && s.mainsnak?.snaktype === 'value' && s.mainsnak.datavalue); const top = l.filter(s => s.rank === 'preferred'); if (top.length) l = top; const now = l.filter(s => !s.qualifiers?.P582); if (now.length) l = now;
   if (kind === 'n') { const all = l.filter(s => !s.qualifiers?.P518); if (all.length) l = all; l = [...l].sort((a, b) => last(b) - last(a) || 0); } return l;
 }

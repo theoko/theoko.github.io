@@ -5,13 +5,13 @@ import { words } from './text.js';
 import { alike, besides, kindred, pairOf, pairUp, rowsOf, sides, times, vague, wanted } from './compare.js';
 
 const bare = t => t.replace(/\s*\([^)]*\)$/, ''), greek = s => /\p{Script=Greek}/u.test(s), ext = { target: '_blank', rel: 'noopener' };
-const api = (host, o) => getJson(`https://${host}/w/api.php?` + new URLSearchParams({ format: 'json', formatversion: '2', origin: '*', ...o }), { timeout: 12000 });
+export const api = (host, o) => getJson(`https://${host}/w/api.php?` + new URLSearchParams({ format: 'json', formatversion: '2', origin: '*', ...o }), { timeout: 12000 });
 const WANT = { prop: 'extracts|pageprops|description|pageimages|pageviews', pvipdays: '7', exintro: '1', explaintext: '1', exsentences: '2', exlimit: 'max', piprop: 'thumbnail', pithumbsize: '240', pilimit: 'max', ppprop: 'wikibase_item|disambiguation' };
 const page = (wiki, p) => (p && !p.missing && p.pageprops && !('disambiguation' in p.pageprops) ? { wiki, title: p.title, about: p.description || '', text: p.extract || '', src: p.thumbnail?.source || '', id: p.pageprops.wikibase_item || '', read: Object.values(p.pageviews || {}).reduce((s, n) => s + (n || 0), 0) } : null);
 /** The pages of one wiki that the names lead to. null for a name with several meanings or without a page. */
-async function look(wiki, names) { const { query: q } = await api(`${wiki}.wikipedia.org`, { action: 'query', titles: names.join('|'), redirects: '1', ...WANT }), step = (l, t) => l?.find(x => x.from === t)?.to || t; return names.map(n => { const t = step(q.redirects, step(q.normalized, n)), p = page(wiki, q.pages?.find(x => x.title === t)); return vague(p) ? null : p; }); }
+export async function look(wiki, names) { const { query: q } = await api(`${wiki}.wikipedia.org`, { action: 'query', titles: names.join('|'), redirects: '1', ...WANT }), step = (l, t) => l?.find(x => x.from === t)?.to || t; return names.map(n => { const t = step(q.redirects, step(q.normalized, n)), p = page(wiki, q.pages?.find(x => x.title === t)); return vague(p) ? null : p; }); }
 /** Pages with this name in their title: the ones that Wikipedia offers first, and those that also mention the other subject. */
-async function among(wiki, name, other) {
+export async function among(wiki, name, other) {
   const ask = o => api(`${wiki}.wikipedia.org`, { action: 'query', redirects: '1', ...o, ...WANT }).then(j => (j.query?.pages || []).map(p => page(wiki, p)).filter(Boolean)); return (await Promise.all([ask({ generator: 'prefixsearch', gpssearch: name, gpslimit: '15' }), ask({ generator: 'search', gsrsearch: `intitle:"${name.replace(/"/g, '')}" ${bare(other)}`, gsrlimit: '15' })])).flat();
 }
 /** The page of each side, and what else each name can mean when that had to be looked up. */
