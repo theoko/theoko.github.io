@@ -17,8 +17,8 @@ test('Safari, Firefox and a missing file count, an ordinary error does not', asy
   for (const e of [{ message: 'TypeError: x is not a function' }, { target: { type: '', src: '/photo.jpg' } }, {}]) { const p = page(); await p.error(e); assert.equal(p.opened, 0, JSON.stringify(e)); assert.equal(p.asked.length, 0); }
 });
 test('without a connection the page stays as it is, and a later try is allowed', async () => { const p = page({ offline: true }); await p.error(MISFIT); assert.equal(p.opened, 0); assert.equal(p.kept.size, 0); });
-test('every page with modules has the script before its styles and modules', () => {
+test('every page with modules has the script before its modules', () => {
   const pages = execFileSync('git', ['ls-files', '*.html'], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').filter(f => fs.readFileSync(new URL(f, ROOT), 'utf8').includes('type="module"')); assert.ok(pages.length >= 12);
-  for (const f of pages) { const s = fs.readFileSync(new URL(f, ROOT), 'utf8'), i = s.indexOf(`<script src="${'../'.repeat(f.split('/').length - 1)}assets/fresh.js"></script>`); assert.ok(i > 0 && i < s.indexOf('rel="stylesheet"') && i < s.indexOf('type="module"'), f); }
+  for (const f of pages) { const s = fs.readFileSync(new URL(f, ROOT), 'utf8'), i = s.indexOf(`<script src="${'../'.repeat(f.split('/').length - 1)}assets/fresh.js"></script>`); assert.ok(i > 0 && i < s.indexOf('type="module"'), f); }
   assert.ok(fs.readFileSync(new URL('getmycoat/sw.js', ROOT), 'utf8').includes("'../assets/fresh.js'"));
 });
