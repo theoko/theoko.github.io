@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 3.18.0 (2026-12-22)
+
+### Stock Trends
+- Backtest: "House members". What came of buying every share that members of the House reported buying since December 2021, from about 2,600 reports of the Clerk, bought on the first close after the report was filed. With the time between trade and report, what they sold, and what copying each member would have brought next to what luck alone does.
+- Backtest: "Both at once", the "Consensus" portfolio that the original wanted to follow: companies that insiders and members of the House bought within 90 days of each other.
+- A purchase whose ticker now belongs to another company is left out, and a company that changed its name is not.
+
+### Greek Events
+- "All cities": one list of the festivals, parades, Epiphany dives, dances, concerts and shows of all 17 cities, with a button for each kind, a map with the number per city, search by city name and one calendar to subscribe to. Every event keeps the time of its own city. The same choice works inside one city.
+- The days of a parish's yearly festival are read from the page or the site that it keeps for it, up to a year ahead. They count only when the page writes the year next to them.
+- A parade that several parishes announce is one event that names the others.
+- The saint of the day in a parish calendar, such as "Basil the Confessor", is a service and no longer an event.
+
 ## 3.17.0 (2026-12-22)
 
 ### 0DTE Research Lab

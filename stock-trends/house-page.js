@@ -3,12 +3,12 @@ import { h } from '../assets/lib/dom.js';
 import { dataTable } from '../assets/lib/table.js';
 import { HOLDS, pick, stats } from './backtest.js'; import { PRESETS, byMember, delay, lucky } from './house.js';
 
-const sign = (x, d = 1) => (x == null ? '—' : `${x < 0 ? '−' : '+'}${Math.abs(x * 100).toFixed(d)}%`), tone = x => (x == null ? '' : x < 0 ? 'bad' : 'good'), num = n => n.toLocaleString('en-US'), date = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' }), range = s => (s.range ? `${sign(s.range[0])} to ${sign(s.range[1])}` : 'too few periods'), note = (...t) => h('p', { class: 'muted small', style: 'margin:4px 0 12px;max-width:46rem' }, ...t);
+const sign = (x, d = 1) => { if (x == null) return '—'; const t = Math.abs(x * 100).toFixed(d); return `${+t ? (x < 0 ? '−' : '+') : ''}${t}%`; }, tone = x => (x == null ? '' : x < 0 ? 'bad' : 'good'), num = n => n.toLocaleString('en-US'), date = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' }), range = s => (s.range ? `${sign(s.range[0])} to ${sign(s.range[1])}` : 'too few periods'), note = (...t) => h('p', { class: 'muted small', style: 'margin:4px 0 12px;max-width:46rem' }, ...t);
 
 /** The days between the trade and the report. */
 export function waited(d) {
   const x = delay(d.list); if (!x) return null;
-  return h('div', { class: 'block' }, h('h3', {}, 'What you could not have'), note(`Half of the purchases became public ${x.days} days or more after the trade, and ${Math.round(x.late * 100)}% after the 45 days that the law allows. In that time the shares moved ${sign(x.before, 2)} against the S&P 500 on average. That part belongs to the member alone, and every number on this page starts after it.`));
+  return h('div', { class: 'block' }, h('h3', {}, 'Between the trade and the report'), note(`Half of the purchases became public ${x.days} days or more after the trade, and ${Math.round(x.late * 100)}% after the 45 days that the law allows. In that time the shares moved ${sign(x.before, 2)} against the S&P 500 on average${x.before == null ? '' : x.before > 0.002 ? ', and that part belongs to the member alone' : ', so there was nothing to miss'}. Every number on this page starts after the report.`));
 }
 /** The shares they sold. A good sale is followed by a share that does worse than the index. */
 export function sold(d, set, h0, index, name, time) {
@@ -18,8 +18,8 @@ export function sold(d, set, h0, index, name, time) {
 }
 /** Every member with enough purchases, and how many would look good by luck. */
 export function members(d, hold, index, name, time) {
-  const l = byMember(d.list, hold, index), k = lucky(l); if (!l.length) return null; const some = (n, one, many) => `${n === 1 ? one : many}`;
-  return h('div', { class: 'block' }, h('h3', {}, 'Member by member'), note(`${l.length} members have at least 20 purchases that can be measured after ${time}. For ${k.tested} of them there are enough separate months to say how much chance could do. ${k.better} did better than ${name} beyond chance and ${k.worse} did worse. If nobody knew anything, about ${k.luck < 1.5 ? 'one' : Math.round(k.luck)} would still stand out on each side. So a name at the top of this list is not a reason to follow it.`),
+  const l = byMember(d.list, hold, index), k = lucky(l); if (!l.length) return null;
+  return h('div', { class: 'block' }, h('h3', {}, 'If you had copied one member'), note(`${l.length} members have at least 20 purchases that can be measured after ${time}. The numbers are those of somebody who bought after each report, not of the member. `, k.tested ? `For ${k.tested} of them there are enough separate periods to say how much chance could do: ${k.better || 'none'} did better than ${name} beyond chance and ${k.worse || 'none'} did worse. Among so many, luck alone lets ${k.luck < 1.5 ? 'one' : Math.round(k.luck)} stand out now and then.` : 'None of them bought in enough separate periods to tell luck from skill. Selling after 1 month gives the most of them.', ' So a name at the top of this list is not a reason to follow it.'),
     dataTable([{ h: 'Member', v: r => r.who }, { h: 'Purchases', v: r => r.s.n, c: r => num(r.s.n), r: true }, { h: 'Average', v: r => r.s.mean, c: r => h('span', { class: tone(r.s.mean) }, sign(r.s.mean)), r: true }, { h: 'Difference', v: r => r.s.over, c: r => h('span', { class: tone(r.s.over) }, sign(r.s.over)), r: true }, { h: 'Range by chance', v: r => r.s.range?.[0] ?? -9, c: r => range(r.s), r: true }, { h: 'Beat the index', v: r => r.s.won, c: r => `${Math.round(r.s.won * 100)}%`, r: true }], l, { limit: 15 }));
 }
 

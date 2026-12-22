@@ -1,0 +1,41 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { TYPES, count, everywhere, typeOf, withoutTwins } from '../greek-events/big.js'; import { festivalDays, festivalPages } from '../greek-events/readers.js'; import { toIcs } from '../greek-events/extract.js';
+// The parishes, addresses and events in this file are made up.
+const ev = (title, start = '2027-03-21T13:00', o = {}) => ({ title, start, end: null, allDay: start.length === 10, place: '', url: 'https://parish.example/x', about: '', kind: 'event', source: 'Saint Example', ...o });
+test('all cities: festivals, parades, dances, music and shows are picked, what is for the members is not', () => {
+  for (const [t, k] of [['Greek Independence Day Parade', 'march'], ['Παρέλαση 25ης Μαρτίου', 'march'], ['Epiphany Cross Dive', 'cross'], ['Glendi Night', 'dance'], ['Τσικνοπέμπτη', 'dance'], ['Annual Greek Fest', 'festival'], ['Rebetiko evening', 'music'], ['Film screening', 'stage']]) assert.equal(typeOf(ev(t)), k, t);
+  for (const t of ['Festival Committee Meeting', 'Baking for the Festival', 'GOYA Dance Night', 'Cutting of the Vasilopita', 'Festival of the Oratorical Finalists: Oratorical Festival', 'Dance practice', 'Divine Liturgy', 'Greek School Glendi', 'CANCELLED: Glendi']) assert.equal(typeOf(ev(t)), '', t);
+  assert.equal(typeOf(ev('Festival')), '', 'an evening called Festival is the committee'); assert.equal(typeOf(ev('Festival', '2027-06-04', { end: '2027-06-07' })), 'festival'); assert.equal(typeOf(ev('Glendi Liturgy', undefined, { kind: 'service' })), '');
+});
+test('all cities: a parade that several parishes announce is one event that names the others', () => {
+  const list = everywhere([{ id: 'aa', tz: 'America/New_York', events: [ev('Parade', '2027-04-04', { source: 'B' }), ev('Greek Parade on Example Avenue', '2027-04-04T13:00', { source: 'A', place: 'Example Avenue' }), ev('Bible study')] }, { id: 'bb', tz: 'America/Chicago', events: [ev('Greek Parade', '2027-04-04T14:00', { source: 'C' })] }]);
+  assert.deepEqual(list.map(e => [e.city, e.source, e.also, e.tz]), [['aa', 'A', ['B'], 'America/New_York'], ['bb', 'C', undefined, 'America/Chicago']]); assert.deepEqual(count(list), { ...Object.fromEntries(TYPES.map(t => [t, 0])), march: 2 });
+});
+test('all cities: in the calendar file every event keeps the time of its own city', () => {
+  const s = toIcs([{ ...ev('Parade'), tz: 'America/New_York' }, { ...ev('Parade'), tz: 'America/Los_Angeles', source: 'Other' }], { tz: 'UTC', name: 'x' }); assert.match(s, /DTSTART:20270321T170000Z/); assert.match(s, /DTSTART:20270321T200000Z/);
+});
+const win = { from: '2026-12-22', to: '2028-01-20', source: 'Saint Example', page: 'https://parish.example/festival', place: '1 Example Road' }, days = (s, o) => festivalDays(s, { ...win, ...o }).map(e => [e.title, e.start, e.end]);
+test('festival pages: the days are read as people write them, and end the day after the last one', () => {
+  for (const [s, a, b] of [['<h1>Greek Festival</h1>Save the date September 17, 18 &amp; 19, 2027', '2027-09-17', '2027-09-20'], ['Greek Fest, September 24th-26th, 2027', '2027-09-24', '2027-09-27'], ['Friday, May 14 to Sunday, May 16, 2027 from 11 am to 10 pm', '2027-05-14', '2027-05-17'], ['28 February - 1 March 2027', '2027-02-28', '2027-03-02'], ['May 30, 31 and June 1, 2027', '2027-05-30', '2027-06-02'], ['<h1>2027 Greek Festival</h1><p>June 4-6</p>', '2027-06-04', '2027-06-07'], ['Festival: June 4, 2027, 5 PM', '2027-06-04', '2027-06-05']]) assert.deepEqual(days(s).map(x => x.slice(1)), [[a, b]], s);
+  const [e] = festivalDays('<title>Example City Greek Festival | Saint Example</title><h1>Greek Festival</h1>October 7-9, 2027, 1 Example Rd.', win); assert.equal(e.title, 'Example City Greek Festival'); assert.equal(e.place, '1 Example Road'); assert.ok(e.allDay);
+  assert.equal(festivalDays('Festival, October 7-9, 2027, on Main Street', win)[0].place, '', 'the address of the organizer is not the place of the festival');
+  for (const [s, x] of [['<h1>& Join us at the Belmont Greek Festival!</h1>', 'Belmont Greek Festival'], ['<h2>The 39th Annual Antipodes Festival</h2>', 'Antipodes Festival'], ['<h1>Fun for everyone at the festival</h1>', 'Greek Festival']]) assert.equal(festivalDays(s + 'October 7-9, 2027', win)[0].title, x);
+});
+test('festival pages: two festivals on one page keep their own names', () => {
+  assert.deepEqual(days('<h1>Gyro Fest 2027</h1><p>Saturday, May 8th &amp; Sunday, May 9th</p><h1>Greek Festival 2027</h1><p>Friday, Sept 10th - Sunday Sept. 12th</p>'), [['Gyro Fest', '2027-05-08', '2027-05-10'], ['Greek Festival', '2027-09-10', '2027-09-13']]);
+});
+test('festival pages: no year, a past year, an impossible date and a date about something else are not a festival', () => {
+  for (const s of ['Festival June 20 - 22', 'The festival took place September 18-20, 2026. Thank you!', 'Festival February 30-31, 2027', 'Posted January 5, 2027 by admin', 'Festival vendors register by May 1-3, 2027', 'Folk Dance Festival February 11-14, 2027']) assert.deepEqual(days(s), [], s);
+  assert.deepEqual(days('Our office is closed July 1-5, 2027. ' + 'x '.repeat(200) + 'The festival is fun.', { own: false }), [], 'on a home page the word stands next to the days');
+  assert.equal(days('The Greek Festival is on July 9-11, 2027.', { own: false }).length, 1);
+  for (const own of [true, false]) assert.deepEqual(days('December 22, 2026 | Greek Festival | Contact', { own }), [], 'sites print the date of today');
+});
+test('festival pages: only links to the festival itself are followed', () => {
+  const html = '<a href="/festival">Festival</a><a href="https://www.examplegreekfest.example/">Greek Fest</a><a href="/oratorical-festival">Oratorical Festival</a><a href="/festival-sponsors">Sponsors</a><a href="https://facebook.com/examplefest">Fest</a><a href="/festive-season">Festive</a><a href="/festival-2024">Festival 2024</a><!-- <a href="/old-festival">Festival</a> -->';
+  assert.deepEqual(festivalPages(html, 'https://parish.example/').sort(), ['https://parish.example/festival', 'https://www.examplegreekfest.example/']);
+});
+test('festival pages: when the calendar has the festival, its entry stays', () => {
+  const fair = { ...ev('Greek Festival', '2027-06-04', { end: '2027-06-07' }), fair: 1 }, cal = ev('Greek Festival', '2027-06-05T11:00'); assert.deepEqual(withoutTwins([fair, cal]), [cal]);
+  const alone = withoutTwins([fair, ev('Greek Festival', '2027-06-05T11:00', { source: 'Other' })]); assert.equal(alone.length, 2);
+  assert.equal(withoutTwins([{ ...fair, title: 'Example Bay Greek Festival' }, ev('Example Bay Festival', '2027-06-04', { end: '2027-06-07', source: 'Other' })]).length, 1, 'the same festival from two organizers'); assert.ok(!('fair' in everywhere([{ id: 'aa', tz: 'UTC', events: [fair] }])[0]));
+});

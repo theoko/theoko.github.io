@@ -27,7 +27,7 @@ const rules = new Map();
 function robots(origin) { if (!rules.has(origin)) rules.set(origin, safeGet(origin + '/robots.txt', { maxBytes: 5e5, retries: 0 }).then(r => (r.ok && !/<html/i.test(r.body) ? r.body : !r.ok && r.error === 'network' ? null : ''))); return rules.get(origin); }
 const may = async u => { const x = new URL(u); return x.hostname === 'calendar.google.com' || robotsAllows((await robots(x.origin)) || '', AGENT, x.pathname + x.search); };
 
-async function site(p, win, { pages: first = [], each, home: atHome, festival, skip } = {}) {
+async function site(p, win, { pages: first = [], each, home: atHome, festival, fair, skip } = {}) {
   if (PUPILS.has(hostOf(p.web))) return { status: 'pupils', events: [] };
   if ((await robots(new URL(p.web).origin)) == null) return { status: 'unreachable', events: [] }; if (!(await may(p.web))) return { status: 'robots', events: [] };
   const home = await safeGet(p.web, { maxBytes: 4e6 }); if (!home.ok) return { status: home.error || 'error', events: [] };
@@ -45,7 +45,7 @@ async function site(p, win, { pages: first = [], each, home: atHome, festival, s
   };
   if (isShell(home.body)) no.set('shell', 1); else look(home.body, base);
   // The yearly festival has a page or a site of its own, and its days are known up to a year before.
-  const fairs = [], year = { from: win.from, to: toLocal(Date.now() + 400 * 864e5, win.tz).slice(0, 10), source: p.name, place: p.address || '' }; if (!festival && !isShell(home.body)) { for (const u of festivalPages(home.body, base)) { const r = await ask(u); if (r && /html/i.test(r.type || 'html')) fairs.push(...festivalDays(r.body, { ...year, page: r.url || u })); } if (!fairs.length) fairs.push(...festivalDays(home.body, { ...year, page: base, own: false })); }
+  const fairs = [], year = { from: win.from, to: toLocal(Date.now() + 400 * 864e5, win.tz).slice(0, 10), source: p.name, place: p.address || '' }; if (!festival && !isShell(home.body)) { for (const u of fair ? first : festivalPages(home.body, base)) { const r = await ask(u); if (r && /html/i.test(r.type || 'html')) fairs.push(...festivalDays(r.body, { ...year, page: r.url || u })); } if (!fairs.length) fairs.push(...festivalDays(home.body, { ...year, page: base, own: !!fair })); if (fair) return { status: 'ok', why: '', events: [], fairs }; }
   const calendar = r => /BEGIN:VCALENDAR/.test(r.body.slice(0, 2000));
   for (let n = 0; n < 5 + first.length && queue.length; n++) { const u = queue.shift(), r = await ask(u); if (!r) continue; if (calendar(r)) feed(r.body); else if (/html/i.test(r.type || 'html')) look(r.body, r.url || u); }
   for (const u of single) { const r = await ask(u); if (r) look(r.body, u); }
@@ -79,7 +79,7 @@ for (const c of wanted) {
   const today = toLocal(Date.now(), c.tz).slice(0, 10), win = { tz: c.tz, from: today, to: toLocal(Date.now() + a.ahead * 864e5, c.tz).slice(0, 10) };
   const withWeb = list.filter(p => p.web), byHost = new Map(); for (const p of withWeb) { const h = hostOf(p.web); if (!/facebook|instagram|google\./.test(h) && !byHost.has(h)) byHost.set(h, p); }
   const got = await pool([...byHost.values()], 8, async p => ({ p, r: await site(p, win, siteOf(c.id, p.web)).catch(e => ({ status: 'error', why: e.message, events: [] })) }), until);
-  const events = [], ok = new Set(); for (const x of got.results) if (x) { console.log(`  ${c.id} ${hostOf(x.p.web)} ${x.r.status} ${x.r.feeds || 0} feeds, ${x.r.events.length} dates${x.r.why ? ` (${x.r.why})` : ''}${!x.r.events.length && x.r.hints ? ` [${x.r.hints}]` : ''}`); x.p.status = x.r.status; x.p.events = x.r.events.length; events.push(...x.r.events, ...(x.r.fairs || [])); for (const f of x.r.fairs || []) console.log(`  festival: ${c.id}, ${f.source}: ${f.title}, ${f.start} to ${f.end}, ${f.url}`); if ((x.r.status === 'ok' && !x.r.kept) || x.r.status === 'pupils') ok.add(x.p.name); }
+  const events = [], ok = new Set(); for (const x of got.results) if (x) { console.log(`  ${c.id} ${hostOf(x.p.web)} ${x.r.status} ${x.r.feeds || 0} feeds, ${x.r.events.length} dates${x.r.why ? ` (${x.r.why})` : ''}${!x.r.events.length && x.r.hints ? ` [${x.r.hints}]` : ''}`); x.p.status = x.r.status; x.p.events = x.r.events.length + (x.r.fairs?.length || 0); events.push(...x.r.events, ...(x.r.fairs || [])); for (const f of x.r.fairs || []) console.log(`  festival: ${c.id}, ${f.source}: ${f.title}, ${f.start} to ${f.end}, ${f.url}`); if ((x.r.status === 'ok' && !x.r.kept) || x.r.status === 'pupils') ok.add(x.p.name); }
   // A site that did not answer today keeps the events it had, so one bad night does not empty the calendar.
   for (const e of old?.events || []) if (!ok.has(e.source) && e.start.slice(0, 10) >= today) events.push(e);
   const soon = toLocal(Date.now() + 45 * DAY, c.tz).slice(0, 10), stamp = new Date().toISOString().slice(0, 16) + 'Z', month = stamp.slice(0, 8) + '01T00:00Z';

@@ -28,9 +28,10 @@ export function everywhere(cities) {
   }
   return out.sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : a.city.localeCompare(b.city) || a.title.localeCompare(b.title)));
 }
-/** The festival's own page and the parish calendar often name the same days. The calendar says more, so its entry stays. */
+/** The festival's own page, the parish calendar and the community's calendar often name the same days. The calendar of the festival's own site or parish says more, so its entry stays. */
 export function withoutTwins(list) {
-  const cal = list.filter(e => !e.fair && typeOf(e) === 'festival'); return list.filter(e => !e.fair || !cal.some(x => x.source === e.source && x.start.slice(0, 10) <= lastDay(e) && lastDay(x) >= e.start.slice(0, 10))).map(({ fair, ...e }) => e);
+  const words = t => t.toLowerCase().match(/[\p{L}]{4,}/gu)?.filter(w => !/^(greek|fest|festival|annual|food|saint|church|orthodox|community)$/.test(w)) || [], same = (a, b) => a.source === b.source || words(a.title).some(w => words(b.title).includes(w));
+  const cal = list.filter(e => !e.fair && typeOf(e) === 'festival'); return list.filter(e => !e.fair || !cal.some(x => same(e, x) && x.start.slice(0, 10) <= lastDay(e) && lastDay(x) >= e.start.slice(0, 10)));
 }
 /** How many of each kind, for the buttons. */
 export const count = l => Object.fromEntries(TYPES.map(k => [k, l.filter(e => e.type === k).length]));

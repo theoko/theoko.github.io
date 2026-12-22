@@ -13,7 +13,7 @@ const WHOSE = {
   both: { tab: 'Both at once', file: 'house/past.json', names: { both: ['Both at once', 'companies that insiders and members of the House bought within 90 days of each other'] }, presets: { both: { min: 0 } }, read: d => ({ list: d.both.map(x => house.unpack(x)), curves: d.curves }), how: howBoth },
 };
 const TIME = ['1 month', '3 months', '6 months', '12 months'], INDEX = { SPY: ['S&P 500', 'the S&P 500'], IWM: ['Small companies', 'the Russell 2000 index of small companies'] };
-const sign = (x, d = 1) => (x == null ? '—' : `${x < 0 ? '−' : '+'}${Math.abs(x * 100).toFixed(d)}%`), tone = x => (x == null ? '' : x < 0 ? 'bad' : 'good'), num = n => n.toLocaleString('en-US'), date = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+const sign = (x, d = 1) => { if (x == null) return '—'; const t = Math.abs(x * 100).toFixed(d); return `${+t ? (x < 0 ? '−' : '+') : ''}${t}%`; }, tone = x => (x == null ? '' : x < 0 ? 'bad' : 'good'), num = n => n.toLocaleString('en-US'), date = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
 const got = {}, sets = { insiders: 'all', house: 'all', both: 'both' }; let data, who = 'insiders', hold = 1, index = 'SPY', shown = null;
 
 export function backtest(host, use, arg) {

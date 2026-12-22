@@ -24,7 +24,8 @@ try {
     console.log(`${y}: ${list.length} reports, ${fresh} read now, ${l.filter(f => f.scanned).length} without a readable trade, ${l.reduce((s, f) => s + f.rows.length, 0)} trades in shares`); if (!got.complete) { console.log('Out of time. The next run goes on here.'); process.exit(0); }
   }
   if (count.missing > count.reports * 0.03) throw Error(`${count.missing} of ${count.reports} reports could not be read`);
-  const { buys, sells } = reported(filings), people = new Map(); for (const f of filings) people.set(personOf(f.name, f.district), f.name.replace(/\s+/g, ' ')); for (const e of [...buys, ...sells]) e.c = names.get(e.t);
+  // A company that changed its name since is still known by the one it had in the year of the report.
+  const called = new Map(filings.map(f => [f.filed.slice(0, 4), f.c])); const { buys, sells } = reported(filings), people = new Map(); for (const f of filings) people.set(personOf(f.name, f.district), f.name.replace(/\s+/g, ' ')); for (const e of [...buys, ...sells]) e.c = called.get(e.d.slice(0, 4))?.[e.t] || names.get(e.t);
   const ins = JSON.parse(fs.readFileSync('data/backtest/insiders.json', 'utf8')), inside = ins.trades.map(insider).map(e => ({ t: e.t, d: e.d, c: ins.names[e.t], value: e.value, buyers: e.buyers }));
   const prices = new Prices(new Set([...buys, ...sells, ...inside].map(e => e.t).concat('SPY', 'IWM'))); for (const k of hs) { const p = await sec.zip(fails.get(k), k, 80e6); prices.add(sec.text(p)); fs.unlinkSync(p); } prices.done();
   const other = new Map(), note = (e, x) => other.set(e.t, `${e.t}: ${e.c} is not ${x.name}`), index = Object.fromEntries(['SPY', 'IWM'].map(t => [t, [...filled(prices.index(t))].map(x => Math.round(x * 100) / 100)])), B = outcomes(buys, prices, note), S = outcomes(sells, prices, note), I = outcomes(inside, prices); console.log(`other companies: ${[...other.values()].slice(0, 60).join('; ')}`);
