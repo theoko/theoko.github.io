@@ -5,4 +5,22 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Greek events: Montreal
 X-WR-TIMEZONE:America/Toronto
 REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:1ifz8a8-1h5wux7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Apokries Celebration at School
+DESCRIPTION:Greek Orthodox Community of West Island of Montreal
+URL:https://greekwestisland.org/greek-school/events/
+END:VEVENT
+BEGIN:VEVENT
+UID:20sjll-1frvoyd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:Independence Day Celebration (at School)
+DESCRIPTION:Greek Orthodox Community of West Island of Montreal
+URL:https://greekwestisland.org/greek-school/events/
+END:VEVENT
 END:VCALENDAR

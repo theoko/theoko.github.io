@@ -6,11 +6,11 @@ X-WR-CALNAME:Greek events: Sydney
 X-WR-TIMEZONE:Australia/Sydney
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:m4pl7e-iqm42s@greek-community-events
+UID:1fv6i7u-iqm42s@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270227T230000Z
 DTEND:20270228T000000Z
-SUMMARY:GREEK FEST AT DARLING HARBOUR
+SUMMARY:Greek Fest at Darling Harbour
 LOCATION:Tumbalong Park\, Darling Harbour
 DESCRIPTION:Greek Festival of Sydney
 URL:https://greekfestivalofsydney.com.au/program/event/greek-fest-atdarlin

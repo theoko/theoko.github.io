@@ -880,11 +880,11 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.goassumption.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ldzhid-ie3f2o@greek-community-events
+UID:ijuv0l-ie3f2o@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270321
-SUMMARY:OYAA TOURNAMENT WEEKEND
+SUMMARY:OYAA Tournament Weekend
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.goassumption.org/
 END:VEVENT
@@ -1243,11 +1243,11 @@ DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ezg70i-1cuh8r8@greek-community-events
+UID:mc2hhe-1cuh8r8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270424T153000Z
 DTEND:20270424T163000Z
-SUMMARY:PANCAKE BREAKFAST FOLLOWING LITURGY
+SUMMARY:Pancake Breakfast Following Liturgy
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.goassumption.org/
 END:VEVENT
@@ -1527,11 +1527,11 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 05/14/2027 Saints and Feast
 URL:https://www.goassumption.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1hp33in-1tuqyy6@greek-community-events
+UID:out1qn-1tuqyy6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270514T130000Z
 DTEND:20270514T140000Z
-SUMMARY:GARAGE SALE
+SUMMARY:Garage Sale
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.goassumption.org/
 END:VEVENT
@@ -1558,11 +1558,11 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 05/15/2027 Saints and Feast
 URL:https://www.goassumption.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:yoeugo-11tdi0t@greek-community-events
+UID:5u4soo-11tdi0t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270515T130000Z
 DTEND:20270515T140000Z
-SUMMARY:GARAGE SALE
+SUMMARY:Garage Sale
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.goassumption.org/
 END:VEVENT

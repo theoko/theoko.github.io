@@ -315,11 +315,11 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1x35xwo-i9mt8h@greek-community-events
+UID:nb00nc-i9mt8h@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T140000Z
 DTEND:20261224T153000Z
-SUMMARY:CHRISTMAS HOLY HOURS
+SUMMARY:Christmas Holy Hours
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
@@ -410,11 +410,11 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1mg6xr9-esfqak@greek-community-events
+UID:xdcbol-esfqak@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T220000Z
 DTEND:20261225T000000Z
-SUMMARY:CHRISTMAS EVE VESPERAL DIVINE LITURGY
+SUMMARY:Christmas Eve Vesperal Divine Liturgy
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
@@ -606,11 +606,11 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1evibnd-1rplkdt@greek-community-events
+UID:1nzft7d-1rplkdt@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T140000Z
 DTEND:20261225T150000Z
-SUMMARY:INCARNATION OF JESUS CHRIST\, Orthros & Liturgy
+SUMMARY:Incarnation of Jesus Christ\, Orthros & Liturgy
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://saint-demetrios.com/
 END:VEVENT
@@ -1684,12 +1684,12 @@ DESCRIPTION:Archangel Michael Greek Orthodox Church
 URL:http://www.archangelmichaelchurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:j8srvb-iev7a1@greek-community-events
+UID:19cjslz-iev7a1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T133000Z
 DTEND:20270105T163000Z
-SUMMARY:PRE-EPIPHANY - VESPERAL DIVINE LITURGY & SMALL BLESSING OF THE WAT
- ERS
+SUMMARY:Pre-Epiphany - Vesperal Divine Liturgy & Small Blessing of the Wat
+ ers
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
@@ -1836,11 +1836,11 @@ URL:https://stconstantinecathedral.org/event/24557938-2027-01-06-theophany
  -liturgy-and-great-agiasmos
 END:VEVENT
 BEGIN:VEVENT
-UID:104w14h-1u5utv0@greek-community-events
+UID:1lwhzyp-1u5utv0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T133000Z
 DTEND:20270106T163000Z
-SUMMARY:EPIPHANY - ORTHROS\, DIVINE LITURGY & GREAT BLESSING OF THE WATERS
+SUMMARY:Epiphany - Orthros\, Divine Liturgy & Great Blessing of the Waters
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
@@ -2009,11 +2009,11 @@ DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
 URL:https://www.thecathedralnyc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1olz11n-1rawzcf@greek-community-events
+UID:tfjt0r-1rawzcf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T133000Z
 DTEND:20270107T160000Z
-SUMMARY:ST. JOHN THE BAPTIST - ORTHROS & LITURGY
+SUMMARY:St. John the Baptist - Orthros & Liturgy
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
@@ -2814,11 +2814,11 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:http://holytrinityhicksville.ny.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:v2ab6b-1ig3zei@greek-community-events
+UID:4dvd03-1ig3zei@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T133000Z
 DTEND:20270117T160000Z
-SUMMARY:ST. ANTHONY - ORTHROS & DIVINE LITURGY
+SUMMARY:St. Anthony - Orthros & Divine Liturgy
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
@@ -3416,11 +3416,11 @@ DESCRIPTION:Church of the Holy Resurrection
 URL:https://www.resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1oza7mv-1d1yf7b@greek-community-events
+UID:tzdp2f-1d1yf7b@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270125T133000Z
 DTEND:20270125T160000Z
-SUMMARY:ST. GREGORY THE THEOLOGIAN - ORTHROS & DIVINE LITURGY
+SUMMARY:St. Gregory the Theologian - Orthros & Divine Liturgy
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
@@ -3746,11 +3746,11 @@ DESCRIPTION:Archangel Michael Greek Orthodox Church
 URL:http://www.archangelmichaelchurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1don5u1-vb5fph@greek-community-events
+UID:19gqyqx-vb5fph@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T133000Z
 DTEND:20270130T160000Z
-SUMMARY:THREE HIERARCHS - ORTHROS & DIVINE LITURGY
+SUMMARY:Three Hierarchs - Orthros & Divine Liturgy
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
@@ -4041,11 +4041,11 @@ DESCRIPTION:Church of the Holy Resurrection
 URL:https://www.resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:8ikf4w-2igncz@greek-community-events
+UID:ssonuo-2igncz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270202T133000Z
 DTEND:20270202T160000Z
-SUMMARY:PRESENTATION OF OUR LORD - ORTHROS & DIVINE LITURGY
+SUMMARY:Presentation of Our Lord - Orthros & Divine Liturgy
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT

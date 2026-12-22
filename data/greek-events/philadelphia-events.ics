@@ -90,11 +90,11 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1rxpnu8-ij2xx0@greek-community-events
+UID:8209gw-ij2xx0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
-SUMMARY:GOYA-GREEK DANCE BAKE SALE
+SUMMARY:GOYA-Greek Dance Bake Sale
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
@@ -187,20 +187,20 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1a4hg36-2x7knh@greek-community-events
+UID:1pe0xoy-2x7knh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T000000Z
 DTEND:20270117T010000Z
-SUMMARY:GOYA TOURNAMENT DANCE
+SUMMARY:GOYA Tournament Dance
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitywilmington.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:bikaur-gb64d8@greek-community-events
+UID:1l4cxgz-gb64d8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
-SUMMARY:PTO-SKYZONE EVENT
+SUMMARY:PTO-Skyzone Event
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
@@ -384,20 +384,20 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1v4pelp-152ox6z@greek-community-events
+UID:ukcfnx-152ox6z@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
-SUMMARY:SOUPER BOWL SUNDAY
+SUMMARY:Souper Bowl Sunday
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:ze0cam-noojv5@greek-community-events
+UID:185dbem-noojv5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270214T230000Z
 DTEND:20270215T040000Z
-SUMMARY:AHEPA SUPERBOWL PARTY
+SUMMARY:AHEPA Superbowl Party
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitywilmington.org/
 END:VEVENT
@@ -411,11 +411,11 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:if5iil-1xzhvz@greek-community-events
+UID:11bm6nx-1xzhvz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
-SUMMARY:PHILOPTOCHOS MEMBERSHIP EVENT
+SUMMARY:Philoptochos Membership Event
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
@@ -438,11 +438,11 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitywilmington.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1t35269-1e0ai1@greek-community-events
+UID:ax0tc1-1e0ai1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
-SUMMARY:SIGHTS&SOUNDS
+SUMMARY:Sights&Sounds
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
@@ -484,11 +484,11 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:3gzfz2-3vwpqs@greek-community-events
+UID:lqe466-3vwpqs@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
-SUMMARY:PTO SPANAKOPITA-TIROPITA SALE
+SUMMARY:PTO Spanakopita-Tiropita Sale
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
@@ -529,11 +529,11 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:18v7qvw-qg8kv9@greek-community-events
+UID:t9yroc-qg8kv9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
-SUMMARY:APOKRIATIKO???
+SUMMARY:Apokriatiko???
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
@@ -567,11 +567,11 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1l4im6c-q68z6a@greek-community-events
+UID:2a09w-q68z6a@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
-SUMMARY:GENERAL ASSEMBLY
+SUMMARY:General Assembly
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
@@ -607,11 +607,11 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 03/13/2027 Saints and Feast
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1p035ds-1v8gsqf@greek-community-events
+UID:1hk4g0-1v8gsqf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
-SUMMARY:FAMILY LENTEN RETREAT DAY
+SUMMARY:Family Lenten Retreat Day
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
@@ -829,11 +829,11 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:8p9vwv-1h4sb94@greek-community-events
+UID:j6ppu7-1h4sb94@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
-SUMMARY:PHILLY PARADE
+SUMMARY:Philly Parade
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
@@ -1041,11 +1041,11 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:vhv2hk-1scahp2@greek-community-events
+UID:78nneg-1scahp2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
-SUMMARY:MOTHER OF THE YEAR CELEBRATION
+SUMMARY:Mother of the Year Celebration
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
@@ -1077,11 +1077,11 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:148wosa-1uu3rfu@greek-community-events
+UID:qxvmd6-1uu3rfu@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270517
-SUMMARY:ORATORICAL FESTIVAL
+SUMMARY:Oratorical Festival
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT

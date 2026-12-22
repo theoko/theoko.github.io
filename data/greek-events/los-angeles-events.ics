@@ -100,11 +100,11 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:szncoz-rc9e9n@greek-community-events
+UID:1quioeb-rc9e9n@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T020000Z
 DTEND:20270117T040000Z
-SUMMARY:EVE OF THE FEAST OF ST. ANTHONY Great Vesper Service / Artoklasia 
+SUMMARY:Eve of the Feast of St. Anthony Great Vesper Service / Artoklasia 
  7:00 p.m. Dinner will follow\, hosted by Philoptochos.
 LOCATION:Church Ballrom
 DESCRIPTION:EVE OF THE FEAST OF ST. ANTHONY Great Vesper Service / Artokla
@@ -140,11 +140,11 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1pgdy30-prph6h@greek-community-events
+UID:vwpb9o-prph6h@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T010000Z
 DTEND:20270124T060000Z
-SUMMARY:HALL: TGIS DINNER
+SUMMARY:Hall: TGIS Dinner
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT

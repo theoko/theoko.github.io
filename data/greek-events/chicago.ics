@@ -713,11 +713,11 @@ DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
 URL:https://www.stconstantinehelen.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1m921y9-31c23q@greek-community-events
+UID:1txzlup-31c23q@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
-SUMMARY:CHRISTMAS DAY
+SUMMARY:Christmas Day
 LOCATION:Assumption Greek Orthodox Church\, 601 S Central Ave\, Chicago\, 
  IL\, United States
 DESCRIPTION:The Nativity according to the Flesh of our Lord\, God and Savi
@@ -1578,10 +1578,10 @@ DESCRIPTION:https://www.oca.org/saints/lives/2023/12/30\nHoly Taxiarhai an
 URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:3j94lh-179ypen@greek-community-events
+UID:1mserpv-4owa2x@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261230T160000Z
-DTEND:20261230T200000Z
+DTSTART:20261230T220000Z
+DTEND:20261231T030000Z
 SUMMARY:Prosphoro Workshop
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
@@ -1800,11 +1800,11 @@ DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
 URL:https://www.ssconstantineandhelen.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:5h52k0-njsh6b@greek-community-events
+UID:j142k0-njsh6b@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
-SUMMARY:ST. BASIL THE GREAT
+SUMMARY:St. Basil the Great
 DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
@@ -7937,11 +7937,11 @@ DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις -
 URL:https://www.stgeorgechicago.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:57ansz-qnetmr@greek-community-events
+UID:1z0er5v-qnetmr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270418T153000Z
 DTEND:20270418T163000Z
-SUMMARY:COFFEE CONNECTION - College Care Packages
+SUMMARY:Coffee Connection - College Care Packages
 DESCRIPTION:Saints Peter & Paul Greek Orthodox Church
 URL:https://ssppglenview.org/
 END:VEVENT

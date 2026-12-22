@@ -15,9 +15,9 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://www.saint-katherines.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1bl647b-16f5zfc@greek-community-events
+UID:1fmztuh-1qe96im@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261222T140000Z
+DTSTART:20261222T133000Z
 DTEND:20261222T160000Z
 SUMMARY:Orthros & Divine Liturgy for St. Anastasia the Great Martyr
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
@@ -236,11 +236,11 @@ DESCRIPTION:Parish Council Support\nCathedral of the Annunciation Greek Or
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:obshra-17nkem@greek-community-events
+UID:dey4py-17nkem@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T133000Z
 DTEND:20261225T160000Z
-SUMMARY:THE NATIVITY IN THE FLESH OF OUR LORD JESUS CHRIST.
+SUMMARY:The Nativity in the Flesh of Our Lord Jesus Christ.
 DESCRIPTION:The Nativity according to the Flesh of Our Lord and Godand Sav
  ior Jesus Christ\nSaint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
@@ -365,11 +365,11 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:o7uvun-1ohumro@greek-community-events
+UID:1a6jh0f-1ohumro@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T133000Z
 DTEND:20261227T170000Z
-SUMMARY:SUNDAY AFTER THE NATIVITY
+SUMMARY:Sunday After the Nativity
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -498,13 +498,13 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosmd.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1xzz99l-15rp4g8@greek-community-events
+UID:19onieh-15rp4g8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T123000Z
 DTEND:20261231T160000Z
-SUMMARY:THE CELEBRATION OF THE CIRCUMCISION OF OUR LORD AND GOD AND SAVIOR
-  JESUS CHRIST AND COMMEMORATION OF SAINT BASIL THE GREAT ARCHBISHOP OF CA
- ESAREA IN CAPPADOCIA Orthros and Divine Liturgy of Saint Basi
+SUMMARY:The Celebration of the Circumcision of Our Lord and God and Savior
+  Jesus Christ and Commemoration of Saint Basil the Great Archbishop of Ca
+ esarea in Cappadocia Orthros and Divine Liturgy of Saint Basi
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -563,13 +563,13 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosmd.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:8ojyom-paua5b@greek-community-events
+UID:131qlti-paua5b@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T133000Z
 DTEND:20270101T160000Z
-SUMMARY:“NEW YEAR” THE CIRCUMCISION OF OUR LORD AND GOD AND SAVIOR JES
- US CHRIST\, AND COMMEMORATION OF SAINT BASIL THE GREAT ARCHBISHOP OF CAES
- AREA IN CAPPADOCIA.
+SUMMARY:“New Year” the Circumcision of Our Lord and God and Savior Jes
+ us Christ\, and Commemoration of Saint Basil the Great Archbishop of Caes
+ area in Cappadocia.
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -696,11 +696,11 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1xpncsc-1n7ogi1@greek-community-events
+UID:cxian0-1n7ogi1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T133000Z
 DTEND:20270103T170000Z
-SUMMARY:SUNDAY BEFORE EPIPHANY
+SUMMARY:Sunday Before Epiphany
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -801,11 +801,11 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://www.saint-katherines.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:sz5wx6-s6ednx@greek-community-events
+UID:277yiy-s6ednx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270104T214500Z
 DTEND:20270105T004500Z
-SUMMARY:GREEK SCHOOL- School Reopens & Theophany Celebration: video/ craft
+SUMMARY:Greek School- School Reopens & Theophany Celebration: video/ craft
   in class & Saint Basil's Bread (Vasilopita) cutting for the school
 LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
 DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
@@ -861,11 +861,11 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1seotst-1baqmc5@greek-community-events
+UID:l366zh-1baqmc5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T140000Z
 DTEND:20270105T153000Z
-SUMMARY:EVE OF THEOPHANY - ROYAL HOURS
+SUMMARY:Eve of Theophany - Royal Hours
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -954,12 +954,12 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1vydjto-zk0mm2@greek-community-events
+UID:lxlto-zk0mm2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T133000Z
 DTEND:20270106T163000Z
-SUMMARY:HOLY EPIPHANY (THEOPHANY) OF OUR LORD AND GOD AND SAVIOR JESUS CHR
- IST
+SUMMARY:Holy Epiphany (Theophany) of Our Lord and God and Savior Jesus Chr
+ ist
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -1122,11 +1122,11 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://www.saint-katherines.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:i5khrk-172k00c@greek-community-events
+UID:1w1e8eo-172k00c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270108T230000Z
 DTEND:20270109T000000Z
-SUMMARY:PARAKLESIS SERVICE
+SUMMARY:Paraklesis Service
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -1247,11 +1247,11 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:mb2gch-71gqm1@greek-community-events
+UID:15jllkx-71gqm1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T133000Z
 DTEND:20270110T163000Z
-SUMMARY:SUNDAY AFTER EPIPHANY
+SUMMARY:Sunday After Epiphany
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -1393,11 +1393,11 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:djxo0q-1yrjg1a@greek-community-events
+UID:6lzw56-1yrjg1a@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270115T230000Z
 DTEND:20270116T000000Z
-SUMMARY:PARAKLESIS SERVICE
+SUMMARY:Paraklesis Service
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -1591,19 +1591,19 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://www.saint-katherines.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:5vi3y7-1oud0r4@greek-community-events
+UID:1sxxe4f-1oud0r4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
-SUMMARY:MLK WEEKEND
+SUMMARY:MLK Weekend
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:zjpdxe-1mgo9t2@greek-community-events
+UID:1run7rg-fngb9s@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270118T140000Z
-DTEND:20270118T161500Z
+DTSTART:20270118T133000Z
+DTEND:20270118T160000Z
 SUMMARY:Orthros & Divine Liturgy for Sts. Athanasios & Cyril
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
@@ -1664,11 +1664,11 @@ DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:1c0oye8-3mrv5o@greek-community-events
+UID:1mhu4w0-3mrv5o@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270122T230000Z
 DTEND:20270123T000000Z
-SUMMARY:PARAKLESIS SERVICE
+SUMMARY:Paraklesis Service
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -1751,11 +1751,11 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ij0pe-os4cof@greek-community-events
+UID:1g5uez6-os4cof@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
-SUMMARY:YAL DISCUSSION WITH FATHER GREGORY
+SUMMARY:YAL Discussion with Father Gregory
 LOCATION:Zorba's Café\, 1612 20th St NW\, Washington\, DC 20009\, USA
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
@@ -1789,11 +1789,11 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:xl1sdz-618wky@greek-community-events
+UID:18iv2t3-618wky@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T133000Z
 DTEND:20270124T163000Z
-SUMMARY:SUNDAY 14TH OF LUKE
+SUMMARY:Sunday 14th of Luke
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -1893,9 +1893,9 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:e7vfzj-ymqcza@greek-community-events
+UID:nq2ha9-rc1bmo@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270125T140000Z
+DTSTART:20270125T133000Z
 DTEND:20270125T160000Z
 SUMMARY:Orthros & Divine Liturgy for St. Gregory the Theologian
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
@@ -1930,11 +1930,11 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://www.saint-katherines.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1989h6w-11knofq@greek-community-events
+UID:1f8931k-11knofq@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270127T214500Z
 DTEND:20270128T004500Z
-SUMMARY:GREEK SCHOOL- Report Cards Distributed & Parent-Teacher Conference
+SUMMARY:Greek School- Report Cards Distributed & Parent-Teacher Conference
  s before/ after class. Please email your teacher to schedule a time to me
  et
 LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
@@ -1963,11 +1963,11 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1psckp5-3urcph@greek-community-events
+UID:tbkhyh-3urcph@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270129T230000Z
 DTEND:20270130T000000Z
-SUMMARY:PARAKLESIS SERVICE
+SUMMARY:Paraklesis Service
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -2097,11 +2097,11 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:180tow7-1uoazbh@greek-community-events
+UID:enhe9z-1uoazbh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
-SUMMARY:SUNDAY 15TH OF LUKE
+SUMMARY:Sunday 15th of Luke
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -2303,11 +2303,11 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1jhc86w-bikuak@greek-community-events
+UID:1s1z1g8-bikuak@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270205T230000Z
 DTEND:20270206T000000Z
-SUMMARY:PARAKLESIS SERVICE
+SUMMARY:Paraklesis Service
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -2362,11 +2362,11 @@ DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:qj3uqu-kr66ot@greek-community-events
+UID:1nkw4yu-kr66ot@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270206T230000Z
 DTEND:20270207T023000Z
-SUMMARY:YAL SINGLES EVENT
+SUMMARY:YAL Singles Event
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -2380,11 +2380,11 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:krp829-vdydjp@greek-community-events
+UID:21eqnl-vdydjp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270207T130000Z
 DTEND:20270207T163000Z
-SUMMARY:SUNDAY 16TH OF MATTHEW
+SUMMARY:Sunday 16th of Matthew
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -2512,11 +2512,11 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1lezc7o-cjh591@greek-community-events
+UID:2seij8-cjh591@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
-SUMMARY:YAL RETREAT WEEKEND (TBD)
+SUMMARY:YAL Retreat Weekend (TBD)
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -2558,11 +2558,11 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:149gdhm-622ojf@greek-community-events
+UID:14j71ka-622ojf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270305
-SUMMARY:TSIKNOPEMPTI COOKOUT
+SUMMARY:Tsiknopempti Cookout
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -2585,11 +2585,11 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:wd5vg4-6m1vxd@greek-community-events
+UID:1crp3qs-6m1vxd@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
-SUMMARY:YAL RETREAT WEEKEND (TBD)
+SUMMARY:YAL Retreat Weekend (TBD)
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -2657,21 +2657,21 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:kwjbib-5au2i6@greek-community-events
+UID:8n8imb-5au2i6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
-SUMMARY:GODPARENTS SUNDAY
+SUMMARY:Godparents Sunday
 LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
 DESCRIPTION:GODPARENTS SUNDAY\nSaint Nicholas Greek Orthodox Church
 URL:https://stnicholasmd.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ai1iic-ec0f46@greek-community-events
+UID:140yluc-ec0f46@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270314T163000Z
 DTEND:20270314T183000Z
-SUMMARY:GREEK SCHOOL- Godparents Sunday/ Spaghetti Luncheon
+SUMMARY:Greek School- Godparents Sunday/ Spaghetti Luncheon
 DESCRIPTION:GREEK SCHOOL- Godparents Sunday/ Spaghetti Luncheon\nSaint Nic
  holas Greek Orthodox Church
 URL:https://stnicholasmd.org/
@@ -2713,11 +2713,11 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:dib9j1-1pf5xot@greek-community-events
+UID:1jrno7x-1pf5xot@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270315T204500Z
 DTEND:20270315T234500Z
-SUMMARY:GREEK SCHOOL- Clean Monday- Picnic in class with Lenten foods Bake
+SUMMARY:Greek School- Clean Monday- Picnic in class with Lenten foods Bake
   sale – LAGANES – Potential kite flying
 LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
 DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
@@ -2762,11 +2762,11 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:jmwyuz-7cwia1@greek-community-events
+UID:1tfwe6z-7cwia1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270324T204500Z
 DTEND:20270324T234500Z
-SUMMARY:GREEK SCHOOL- School Program\, 25th of March\, Greek Independence 
+SUMMARY:Greek School- School Program\, 25th of March\, Greek Independence 
  Day Celebration.
 LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
 DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
@@ -2821,22 +2821,22 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:lahi6l-i7npnc@greek-community-events
+UID:zw568d-i7npnc@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270328T180000Z
 DTEND:20270328T190000Z
-SUMMARY:GREEK SCHOOL- MARYLAND Greek Independence Day Parade at 2 p.m.\; a
+SUMMARY:Greek School- Maryland Greek Independence Day Parade at 2 p.m.\; a
  ll students and parents to attend
 DESCRIPTION:MARYLAN Greek IndependenceDay Parade at 2 p.m.\; all students 
  and parents to attend\nSaint Nicholas Greek Orthodox Church
 URL:https://stnicholasmd.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1evq7t1-i7npnc@greek-community-events
+UID:1di4ujp-i7npnc@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270328T180000Z
 DTEND:20270328T190000Z
-SUMMARY:MARYLAND GREEK INDEPENDENCE DAY PARADE
+SUMMARY:Maryland Greek Independence Day Parade
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholasmd.org/
 END:VEVENT
@@ -2850,11 +2850,11 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:25ecpi-osdmeh@greek-community-events
+UID:9oadjq-osdmeh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270403
 DTEND;VALUE=DATE:20270404
-SUMMARY:YAL BOWLING EVENT (TBD)
+SUMMARY:YAL Bowling Event (TBD)
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -2934,11 +2934,11 @@ DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:162fed7-pmfkzd@greek-community-events
+UID:1akq5bv-pmfkzd@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270410
 DTEND;VALUE=DATE:20270412
-SUMMARY:BASKETBALL TOURNAMENT
+SUMMARY:Basketball Tournament
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
@@ -2974,11 +2974,11 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:5ztnhm-1e0u5f9@greek-community-events
+UID:evx85m-1e0u5f9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270421T204500Z
 DTEND:20270421T234500Z
-SUMMARY:GREEK SCHOOL- Easter Program in Class for all students & crafts
+SUMMARY:Greek School- Easter Program in Class for all students & crafts
 LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
 DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
   Easter Program in Classfor all students & crafts\nSaint Nicholas Greek O
@@ -3190,11 +3190,11 @@ DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:qja8hd-vbaqhk@greek-community-events
+UID:1jfggz5-vbaqhk@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270514
 DTEND;VALUE=DATE:20270517
-SUMMARY:ANNUAL FESTIVAL
+SUMMARY:Annual Festival
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
