@@ -68,6 +68,9 @@ main{position:relative;z-index:3;margin-top:-40px;background:var(--sheet);border
 .body .stack{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:20px;font:500 11.5px/1.6 var(--mono);letter-spacing:.04em;color:var(--soft)}
 .stack span+span::before{content:"·";margin-right:14px;color:rgba(236,235,230,.2)}
 .stack .hub{color:var(--accent)}
+.body .now{margin-top:18px;font-size:14px;line-height:1.55;color:var(--muted)}
+.now a{display:inline-block;padding:4px 0;text-decoration-color:rgba(236,235,230,.28);text-underline-offset:4px;transition:color .2s}.now a:hover{color:var(--fg)}
+.now a::before{content:"";display:inline-block;width:7px;height:7px;margin:0 10px 1px 0;border-radius:50%;background:var(--accent)}
 
 footer{padding:clamp(64px,10vh,112px) 0 max(56px,env(safe-area-inset-bottom))}
 footer p{max-width:40rem;margin:0;font:400 clamp(22px,2.2vw,30px)/1.3 var(--serif);letter-spacing:-.01em}
@@ -142,6 +145,8 @@ footer p.label{margin-top:40px;font:500 11px/1.2 var(--mono)}
     <p class="label">Theodore Konstantopoulos</p>
   </footer>
 </main>
+<script src="assets/fresh.js"></script>
+<script type="module" src="assets/now.js"></script>
 <script type="application/json" id="graph-data">{"projects": [{"name": "tSearch", "id": "tsearch", "terms": ["Java", "Laravel", "Python", "tf-idf + LSA + PageRank", "knowledge graph", "RAG"]}, {"name": "Argus", "id": "argus", "terms": ["Python", "manifest-driven", "SSRF-hardened", "data firewall", "TDD"]}, {"name": "Greek Community Events", "id": "greek-community-events", "terms": ["Python", "BeautifulSoup", "schema.org JSON-LD", "iCalendar", "ICS export", "bilingual"]}, {"name": "Stock Trends", "id": "stock-trends", "terms": ["Docker Compose", "MongoDB", "Next.js", "options analytics"]}, {"name": "0DTE Research Lab", "id": "0dte-research-lab", "terms": ["Python", "ThetaData", "Interactive Brokers", "backtesting"]}, {"name": "GetMyCoat", "id": "getmycoat", "terms": ["Laravel", "React Native", "QR"]}, {"name": "Dev Env AI", "id": "dev-env-ai", "terms": ["VS Code", "Ollama", "DeepSeek Coder", "offline"]}], "hubs": ["Python", "Laravel"]}</script>
 <script>
 (()=>{

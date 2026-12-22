@@ -1,4 +1,0 @@
-// Temporary probe: what the added organizers give.
-import { execFileSync } from 'node:child_process'; import fs from 'node:fs';
-fs.cpSync('data/greek-events', '/tmp/ev', { recursive: true }); const log = execFileSync('node', ['scripts/greek-events.mjs', '--city', process.argv[2], '--out', '/tmp/ev', '--minutes', '5'], { encoding: 'utf8', maxBuffer: 1e8 }); for (const l of log.split('\n')) if (/Hellenic League|Observatory|Antipodes|Festival of Sydney/.test(l)) console.log('##', l.slice(0, 300));
-for (const c of process.argv[2].split(',')) { const d = JSON.parse(fs.readFileSync(`/tmp/ev/${c}.json`)); console.log('##', c, d.events.length); for (const s of d.sources) if (/Hellenic League|Observatory|Antipodes|Festival of Sydney/.test(s.name)) { console.log('##', s.name, s.status, s.events, s.why || ''); for (const e of d.events.filter(e => e.source === s.name)) console.log('##   ', e.start, e.end || '', e.kind, '|', e.title, '|', e.place, '|', e.url); } }

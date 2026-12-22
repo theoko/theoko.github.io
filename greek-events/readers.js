@@ -47,13 +47,15 @@ const HEAD = /<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>|<a\b[^>]*class\s*=\s*["'][^"']
 const heads = html => [...html.matchAll(HEAD)].map(m => ({ i: m.index, end: m.index + m[0].length, text: clean(m[1] ?? m[2], 200), href: m[0].match(/href\s*=\s*["']([^"'#][^"']*)["']/i)?.[1] })).filter(x => x.text.length > 2 && !LABEL.test(x.text));
 const bare = html => html.replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1>/gi, m => ' '.repeat(m.length)).replace(/<!--[\s\S]*?-->/g, m => ' '.repeat(m.length));
 /** Dates in <time datetime>, as Squarespace and many themes write them. A post carries the day it was written, which is never ahead, so only days after today count. */
+// Many sites write 00:00 into the tag when they only know the day.
+const MIDNIGHT = /[T ]00:00(?::00(?:\.0+)?)?Z?$/;
 export function timeEvents(html, opt) {
   const src = bare(html), hs = heads(src), out = [], times = [...src.matchAll(/<time\b([^>]*)>([\s\S]*?)<\/time>/gi)].map(m => ({ i: m.index, end: m.index + m[0].length, v: attr(' ' + m[1], 'datetime'), text: clean(m[2], 80) })).filter(x => /^\d{4}-\d\d-\d\d/.test(x.v)), groups = [];
   // Times with no heading and no new article between them belong to one event. Its title is the nearer heading, above or below.
   for (const x of times) { const g = groups.at(-1); if (g && !hs.some(h => h.i > g.at(-1).i && h.i < x.i) && !/<\/?article\b/i.test(src.slice(g.at(-1).end, x.i))) g.push(x); else groups.push([x]); }
   groups.forEach((g, n) => {
     const from = n ? groups[n - 1].at(-1).end : 0, to = groups[n + 1]?.[0].i ?? src.length, before = hs.filter(h => h.i >= from && h.end <= g[0].i).at(-1), after = hs.find(h => h.i > g.at(-1).i && h.i < to), up = before ? g[0].i - before.end : Infinity, down = after ? after.i - g.at(-1).end : Infinity, title = up <= down ? before : after; if (!title || Math.min(up, down) > 4000 || MENU.test(title.text)) return;
-    const day = g[0].v.slice(0, 10); if (day <= opt.from) return; const last = g.map(x => x.v.slice(0, 10)).sort().at(-1), exact = g.map(x => wall(x.v, opt.tz)).filter(x => x?.length > 10), said = g.map(x => clock(x.text)).filter(x => x != null);
+    const day = g[0].v.slice(0, 10); if (day <= opt.from) return; const last = g.map(x => x.v.slice(0, 10)).sort().at(-1), exact = g.filter(x => !(MIDNIGHT.test(x.v) && clock(x.text) == null)).map(x => wall(x.v, opt.tz)).filter(x => x?.length > 10), said = g.map(x => clock(x.text)).filter(x => x != null);
     const start = exact[0] || (said.length ? at(day, said[0]) : day); let end = exact[1] > start ? exact[1] : said.length > 1 && !exact.length ? at(last, said[1]) : null; if (end && end <= start) end = null; if (start.length === 10 && last > day) end = next(last);
     const block = src.slice(g[0].i, Math.min(to, g[0].i + 6000)), where = block.match(/class\s*=\s*["'][^"']*(?:address|venue|location)[^"']*["'][^>]*>([\s\S]{0,400}?)<\/(?:li|div|p|span|address)>/i)?.[1] || '';
     out.push(...make({ title: title.text, start, end, place: clean(where.replace(/<a\b[\s\S]*?<\/a>/gi, ' ')), about: '', url: title.href ? link(title.href, opt.page) : opt.page }, opt));
@@ -80,6 +82,11 @@ export function oneEvent(html, opt) {
   const src = bare(html), h1 = src.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i); if (!h1) return []; const text = clean(src.slice(h1.index + h1[0].length, h1.index + 12000), 3000), m = [...text.matchAll(WRITTEN)][0]; if (!m) return [];
   const d = `${m[3] || m[6]}-${pad(month(m[1] || m[5]))}-${pad(m[2] || m[4])}`; if (Number.isNaN(Date.parse(d + 'T00:00Z')) || new Date(d + 'T00:00Z').toISOString().slice(0, 10) !== d) return [];
   const min = clock(text.slice(m.index + m[0].length, m.index + m[0].length + 60)); return make({ title: clean(h1[1], 200), start: min == null ? d : at(d, min), place: '', about: '', url: opt.page }, opt);
+}
+/** The site of one festival repeats its dates next to all kinds of headings. This makes one event of them: its first run of days, without a gap of more than three. */
+export function festivalOf(events, { title, place, url, source }) {
+  const days = [...new Set(events.map(e => e.start.slice(0, 10)))].sort(); if (!days.length) return []; let last = days[0]; for (const d of days) if (Date.parse(d) - Date.parse(last) <= 3 * DAY) last = d;
+  return [{ title, start: days[0], end: next(last), allDay: true, place, url, about: '', kind: 'event', source }];
 }
 /** A list often has the hour that the event's own page leaves out: "16 Jan at 19:30". It counts only when it stands behind the same day. */
 export function hourFor(text = '', day) {

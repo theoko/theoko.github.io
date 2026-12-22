@@ -11,7 +11,7 @@ import { card } from './cards.js';
 import { SOURCES as FILM, rank, clock } from './videos.js';
 
 const CATS = [['web', 'WEB'], ['ai', '✦ AI'], ['images', 'IMAGES'], ['videos', 'VIDEOS'], ['notes', 'NOTES'], ['news', 'NEWS'], ['forums', 'FORUMS'], ['finance', 'FINANCE'], ['projects', 'PROJECTS'], ['maps', 'MAPS']];
-const TRY = [['NVDA', 'web'], ['rebetiko', 'web'], ['weather Athens', 'web'], ['100 dollars in euros', 'web'], ['machine learning', 'web'], ['how are Plato and Aristotle connected', 'web'], ['ρεμπέτικο', 'web'], ['Stock Trends', 'web'], ['GetMyCoat', 'web']];
+const TRY = [['NVDA', 'web'], ['rebetiko', 'web'], ['weather Athens', 'web'], ['100 dollars in euros', 'web'], ['machine learning', 'web'], ['how are Plato and Aristotle connected', 'web'], ['Greece vs Portugal', 'web'], ['ρεμπέτικο', 'web'], ['Stock Trends', 'web'], ['GetMyCoat', 'web']];
 let E = null, cat = 'web', query = '', turn = 0, waiting = null, talk = [];
 const out = $('#results'), qHome = $('#q-home'), qRes = $('#q-res');
 const pieces = (s, q) => mark(s, q).map(([t, m]) => (m ? h('b', {}, t) : t)), ext = { target: '_blank', rel: 'noopener' };

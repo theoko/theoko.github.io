@@ -91,9 +91,33 @@ jobs:
         if: steps.collect.outcome == 'failure'
         run: exit 1
 
+  home:
+    # The lines on the home page come from what the jobs above wrote.
+    name: Home page
+    needs: collect
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/home.mjs
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/home
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -q -m "chore(data): refresh home page"
+          git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"
+
   publish:
     # GitHub Pages does not rebuild by itself after a push made with the workflow token.
-    needs: collect
+    needs: [collect, home]
     if: always() && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     permissions:

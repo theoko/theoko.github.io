@@ -21,7 +21,7 @@ python3 -m http.server 8000      # then open http://localhost:8000
 node --test tests/*.test.mjs     # Node 22.7 or newer
 ```
 
-Shared styles and helpers are in `assets/`. `index.html` is the home page.
+Shared styles and helpers are in `assets/`. `index.html` is the home page; its lines about each app come from `data/home/index.json`, which `scripts/home.mjs` writes after the other collectors.
 
 ## Data
 
