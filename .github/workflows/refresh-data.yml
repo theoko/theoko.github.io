@@ -47,6 +47,7 @@ jobs:
           - { name: Search index, folder: tsearch, run: "node scripts/tsearch.mjs --max-age 6 --minutes 60" }
           - { name: Backtest, folder: backtest, run: "node scripts/backtest.mjs --quarters 20" }
           - { name: Gamma readings, folder: gamma, run: "node scripts/gamma.mjs" }
+          - { name: Tool versions, folder: versions, run: "node scripts/versions.mjs" }
           - { name: Fund holdings, folder: funds, run: "node --max-old-space-size=8192 scripts/funds.mjs" }
     steps:
       - uses: actions/checkout@v5

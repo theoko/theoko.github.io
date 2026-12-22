@@ -1,15 +1,17 @@
 import { $, $$, h, fill, toast, download } from '../assets/lib/dom.js';
-import { OS, detect, readProject, plan, script, ask, promptFix } from './planner.js';
+import { loadData } from '../assets/lib/data.js';
+import { OS, detect, readProject, guideAsks, plan, script, ask, promptFix } from './planner.js';
+import { SLUGS, probe, readProbe, support } from './doctor.js';
 import { TOOLS } from './registry.js';
 import { isGuide, readGuide, forOs, envFile, SAMPLE } from './guide.js';
 import { explain, isError, SAMPLE as BROKEN } from './errors.js';
 import { OLLAMA, MODELS, ollamaModels, ollamaChat, browserChat, forget } from './ai.js';
 
-const ua = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent; let os = /win/i.test(ua) ? 'win' : /mac|iphone|ipad/i.test(ua) ? 'mac' : 'linux', cur = null, trouble = '';
+const ua = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent; let os = /win/i.test(ua) ? 'win' : /mac|iphone|ipad/i.test(ua) ? 'mac' : 'linux', cur = null, trouble = '', found = null, ends = null; // found: what the visitor's own terminal said is installed
 const copy = async s => { try { await navigator.clipboard.writeText(s); toast('Copied.'); } catch { toast('Copying is blocked here. Select the text instead.'); } };
 const cmd = c => h('div', { class: 'cmd' }, h('pre', {}, c), h('button', { class: 'btn sm', type: 'button', onclick: () => copy(c) }, 'Copy'));
 for (const [k, n] of Object.entries(OS)) $('#os').append(h('button', { class: 'btn sm', type: 'button', 'data-os': k, 'aria-pressed': k === os, onclick: () => setOs(k) }, n));
-function setOs(k) { os = k; for (const b of $$('#os button')) b.setAttribute('aria-pressed', b.dataset.os === k); $('#sOs').textContent = OS[os]; if (cur) show(); else if (trouble) fix(trouble); }
+function setOs(k) { if (found && found.os !== k) found = null; os = k; for (const b of $$('#os button')) b.setAttribute('aria-pressed', b.dataset.os === k); $('#sOs').textContent = OS[os]; if (cur) show(); else if (trouble) fix(trouble); else if (onPc) welcome(); }
 
 // ---------- the editor around it ----------
 const mac = /mac|iphone|ipad/i.test(ua), lines = [], file = () => (os === 'win' ? 'setup.ps1' : 'setup.sh'); let text = '', tab = 'plan', pane = 'output', shownPlan = null;
@@ -19,7 +21,7 @@ function log(line) { lines.push([new Date().toLocaleTimeString('en-GB'), line]);
 function panel() {
   fill($('#ptabs'), [['output', 'Output'], ['terminal', 'Terminal']].map(([k, n]) => h('button', { type: 'button', role: 'tab', 'aria-selected': pane === k, onclick: () => { pane = k; panel(); } }, n)), h('span', {}, pane === 'output' ? 'Dev Env AI' : 'Paste these in your own terminal'));
   const box = $('#log'); if (pane === 'output') { fill(box, lines.map(([at, l]) => h('div', {}, h('span', { class: 't' }, at), l))); box.scrollTop = box.scrollHeight; return; }
-  const all = shownPlan ? shownPlan.steps.flatMap(x => x.commands || []) : []; fill(box, all.length ? all.map(c => h('div', {}, h('span', { class: 'pr' }, os === 'win' ? 'PS> ' : '$ '), c)) : 'No commands yet.');
+  const all = shownPlan || []; fill(box, all.length ? all.map(c => h('div', {}, h('span', { class: 'pr' }, os === 'win' ? 'PS> ' : '$ '), c)) : 'No commands yet.');
 }
 const paint = l => (/^\s*#/.test(l) ? h('span', { class: 'c' }, l) : l.split(/("[^"]*"|'[^']*'|\s+)/).filter(Boolean).map((w, i) => (/^["']/.test(w) ? h('span', { class: 's' }, w) : i === 0 && !/^\s/.test(w) ? h('span', { class: 'k' }, w) : /^--?\w/.test(w) ? h('span', { class: 'o' }, w) : w)));
 function editor() {
@@ -27,13 +29,13 @@ function editor() {
   $('#out').hidden = tab !== 'plan'; $('#code').hidden = tab !== 'code'; $('#edit').classList.toggle('code', tab === 'code'); if (tab === 'code') fill($('#code'), text.replace(/\n$/, '').split('\n').map(l => h('div', {}, paint(l))));
 }
 /** Shows something in the plan tab that is not a plan: the welcome page, a note or a model's answer. */
-function page(...kids) { cur = shownPlan = null; text = trouble = ''; tab = 'plan'; fill($('#out'), kids); editor(); panel(); }
+function page(...kids) { onPc = false; cur = shownPlan = null; text = trouble = ''; tab = 'plan'; fill($('#out'), kids); editor(); panel(); }
 const EXAMPLES = ['Set up Python development environment with Django and PostgreSQL', 'Install Node.js and npm', 'I want to install Docker', 'React front end with a Go API and Redis'];
 const link = (t, onclick) => h('button', { class: 'lnk', type: 'button', onclick }, t), request = q => { $('#what').value = q; make(); };
-const welcome = () => page(h('div', { class: 'welcome' }, h('h1', {}, 'Dev Env AI', h('small', {}, 'Say what you want to build, or open a project you already have.')), h('div', { class: 'cols2' }, h('div', {}, h('h2', {}, 'Start'), link('Ask to Install Software…', () => palette('ask')), link('Open a project folder…', () => $('#folder').click()), link('Paste a setup guide…', paste), link('Something failed? Paste the error…', pasteError), link('Select AI Model…', model), link('Show all commands', () => palette())), h('div', {}, h('h2', {}, 'Examples'), EXAMPLES.map(q => link(q, () => request(q))))), h('p', { class: 'muted' }, 'You get the install commands for your system, in the right order, as a script you can read before you run it.')));
+const welcome = () => page(h('div', { class: 'welcome' }, h('h1', {}, 'Dev Env AI', h('small', {}, 'Say what you want to build, or open a project you already have.')), h('div', { class: 'cols2' }, h('div', {}, h('h2', {}, 'Start'), link('Ask to Install Software…', () => palette('ask')), link('Open a project folder…', () => $('#folder').click()), link('Paste a setup guide…', paste), link('Something failed? Paste the error…', pasteError), link('See what this computer has…', checkPc), link('Select AI Model…', model), link('Show all commands', () => palette())), h('div', {}, h('h2', {}, 'Examples'), EXAMPLES.map(q => link(q, () => request(q))))), h('p', { class: 'muted' }, 'You get the install commands for your system, in the right order, as a script you can read before you run it.')));
 function model() { $('#secModel').scrollIntoView({ block: 'nearest' }); $('#engine').focus(); }
 
-const COMMANDS = () => [['Dev Env AI: Ask to Install Software', () => palette('ask')], ['Dev Env AI: Select AI Model', model], ['Dev Env AI: Read a Project Folder', () => $('#folder').click()], ['Dev Env AI: Read a Setup Guide', paste], ['Dev Env AI: Explain an Error', pasteError], ...Object.entries(OS).filter(([k]) => k !== os).map(([k, n]) => [`Dev Env AI: Switch to ${n}`, () => setOs(k)]), ...(text ? [['Dev Env AI: Download the Script', save], ['Dev Env AI: Copy the Script', () => copy(text)]] : []), ['Dev Env AI: Start Over', welcome]];
+const COMMANDS = () => [['Dev Env AI: Ask to Install Software', () => palette('ask')], ['Dev Env AI: Select AI Model', model], ['Dev Env AI: Read a Project Folder', () => $('#folder').click()], ['Dev Env AI: Read a Setup Guide', paste], ['Dev Env AI: Explain an Error', pasteError], ['Dev Env AI: See What This Computer Has', checkPc], ...Object.entries(OS).filter(([k]) => k !== os).map(([k, n]) => [`Dev Env AI: Switch to ${n}`, () => setOs(k)]), ...(text ? [['Dev Env AI: Download the Script', save], ['Dev Env AI: Copy the Script', () => copy(text)]] : []), ['Dev Env AI: Start Over', welcome]];
 const save = () => { download(file(), text, 'text/plain'); log(`💾 Downloaded ${file()}`); };
 /** The command palette. In "ask" mode it is the original's input box. */
 function palette(mode) {
@@ -44,17 +46,35 @@ function palette(mode) {
   d.addEventListener('close', () => d.remove()); d.addEventListener('click', e => { if (e.target === d) d.close(); }); document.body.append(d); d.showModal(); draw(); inp.focus();
 }
 $('#find').onclick = () => palette(); addEventListener('keydown', e => { if (e.key === 'F1' || ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'p')) { e.preventDefault(); palette(); } });
-const ICONS = [['Ask to install software', 'M4 5h16v11H9l-5 4Z', () => $('#what').focus()], ['Read a project', 'M3 6h6l2 2h10v11H3Z', () => $('#secProject').scrollIntoView({ block: 'nearest' })], ['Read a setup guide', 'M6 3h9l4 4v14H6ZM14 3v5h5M9 13h7M9 17h5', paste], ['Explain an error', 'M12 3 2.5 20h19ZM12 10v5M12 17.4v.2', pasteError], ['AI model', 'M8 8h8v8H8ZM10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3', model]];
+const ICONS = [['Ask to install software', 'M4 5h16v11H9l-5 4Z', () => $('#what').focus()], ['Read a project', 'M3 6h6l2 2h10v11H3Z', () => $('#secProject').scrollIntoView({ block: 'nearest' })], ['Read a setup guide', 'M6 3h9l4 4v14H6ZM14 3v5h5M9 13h7M9 17h5', paste], ['Explain an error', 'M12 3 2.5 20h19ZM12 10v5M12 17.4v.2', pasteError], ['See what this computer has', 'M3 5h18v11H3ZM9 20h6M12 16v4M8 10.5l2.5 2.5L16 8', checkPc], ['AI model', 'M8 8h8v8H8ZM10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3', model]];
 fill($('#act'), ICONS.map(([n, d, f], i) => h('button', { type: 'button', title: n, 'aria-label': n, 'aria-pressed': i === 0, onclick: e => { for (const b of $$('#act button')) b.setAttribute('aria-pressed', b === e.currentTarget); f(); } }, h('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, h('path', { d })))));
 $('#sOs').onclick = () => palette(); $('#sModel').onclick = model;
 
 /** Asks for a long text in a box large enough for a whole page. */
-function askText({ name, intro, hint, go, sample, onText }) {
-  $('dialog.pal')?.close(); const t = h('textarea', { rows: 14, spellcheck: 'false', 'aria-label': name, placeholder: hint }), d = h('dialog', { class: 'pal paste' }, h('p', {}, intro), t, h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { const v = t.value; if (!v.trim()) return t.focus(); d.close(); onText(v); } }, go), h('button', { class: 'btn', type: 'button', onclick: () => { t.value = sample; t.scrollTop = 0; } }, 'Fill in an example'), h('button', { class: 'btn', type: 'button', onclick: () => d.close() }, 'Cancel')));
+function askText({ name, intro, hint, go, sample, onText, first }) {
+  $('dialog.pal')?.close(); const t = h('textarea', { rows: first ? 7 : 14, spellcheck: 'false', 'aria-label': name, placeholder: hint }), d = h('dialog', { class: 'pal paste' }, h('p', {}, intro), first, t, h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { const v = t.value; if (!v.trim()) return t.focus(); d.close(); onText(v); } }, go), sample && h('button', { class: 'btn', type: 'button', onclick: () => { t.value = sample; t.scrollTop = 0; } }, 'Fill in an example'), h('button', { class: 'btn', type: 'button', onclick: () => d.close() }, 'Cancel')));
   d.addEventListener('close', () => d.remove()); document.body.append(d); d.showModal(); t.focus();
 }
 function paste() { askText({ name: 'Setup guide', intro: 'Paste the whole guide. It is read inside this page and sent nowhere.', hint: 'Paste a README, a wiki page or a colleague’s e-mail', go: 'Read it', sample: SAMPLE, onText: v => guide(v) }); }
 function pasteError() { askText({ name: 'Error', intro: 'Paste what the terminal says, with the lines around the error. It is read inside this page and sent nowhere.', hint: 'npm error code EACCES …', go: 'Explain it', sample: BROKEN, onText: fix }); }
+// ---------- what the computer already has ----------
+let onPc = false; const human = d => new Date(d + 'T12:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+function checkPc() {
+  askText({ name: 'What the terminal printed', intro: `Copy this command, run it in ${os === 'win' ? 'PowerShell' : 'the terminal'}, and paste below what it prints. It only asks each of ${TOOLS.length} tools for its version. It changes nothing, and the answer stays in this page.`, first: h('div', { class: 'cmd long' }, h('pre', {}, probe(os)), h('button', { class: 'btn sm primary', type: 'button', onclick: () => copy(probe(os)) }, 'Copy')), hint: 'devenv: …\ngit: 2.51.0\nnode: 24.4.1', go: 'Compare', onText: v => {
+    const r = readProbe(v); if (!r) return toast('That is not what the command prints. Its first line starts with “devenv:”.', 6000); found = r; log(`🔎 This computer has ${r.have.size - (r.have.has('brew') || r.have.has('winget') ? 1 : 0)} of ${TOOLS.length} tools`); if (r.os !== os) setOs(r.os); else if (cur) show(); if (!cur) pc(); toPlan(); dates();
+  } });
+}
+/** The dates come with the site's daily data. Without them the page says so and compares the versions only. */
+async function dates() { if (!ends || ends.failed) { try { ends = await loadData('versions/index.json'); } catch { ends = { failed: true, tools: {} }; } if (onPc) pc(); else if (cur) show(); } }
+const life = (id, v) => { const s = SLUGS[id] && ends && support(v, ends.tools[id]); return s && { ...s, text: s.over ? `Version ${s.line} gets no more fixes${s.ends ? `. They ended on ${human(s.ends)}` : ''}.` : s.ends ? `Version ${s.line} gets fixes until ${human(s.ends)}.` : '' }; };
+const badge = s => (s.state === 'missing' ? h('span', { class: 'tag' }, 'Not here yet') : s.state === 'old' ? h('span', { class: 'tag warn' }, `${s.version} is too old`) : s.state === 'other' ? h('span', { class: 'tag warn' }, `${s.version}, another version`) : h('span', { class: 'tag good' }, `✓ ${s.version}`));
+function pc() {
+  page(); onPc = true; const all = TOOLS.filter(t => found.have.has(t.id)).map(t => ({ t, v: found.have.get(t.id).version, l: life(t.id, found.have.get(t.id).version) })).sort((a, b) => Boolean(b.l?.over) - Boolean(a.l?.over)), over = all.filter(x => x.l?.over).length;
+  fill($('#out'), h('div', { class: 'row between' }, h('h3', {}, `This computer has ${all.length} of ${TOOLS.length} tools`), h('button', { class: 'btn sm', type: 'button', onclick: checkPc }, 'Check again')),
+    !ends ? h('p', { class: 'row muted small' }, h('span', { class: 'spin' }), 'Looking up how long each version gets fixes') : ends.failed ? h('div', { class: 'note' }, 'The dates when versions stop getting fixes did not load. The versions below are still right.') : over > 0 && h('div', { class: 'note warn' }, `${over} of them ${over === 1 ? 'gets' : 'get'} no more security fixes.`),
+    all.length > 0 && h('div', { class: 'tw' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Tool'), h('th', {}, 'Version'), h('th', {}, 'Fixes'))), h('tbody', {}, all.map(x => h('tr', {}, h('td', {}, x.t.name), h('td', { class: 'mono' }, x.v), h('td', { class: 'small' + (x.l?.over ? ' warn' : ' muted') }, x.l?.text || 'No date known')))))),
+    h('p', { class: 'small muted' }, 'Now say what you want to build, or open a project. The plan leaves out what is here and fits. ', ends?.updated && ['Dates from ', h('a', { href: 'https://endoflife.date', target: '_blank', rel: 'noopener' }, 'endoflife.date'), `, ${human(ends.updated.slice(0, 10))}.`]));
+}
 /** What went wrong and what to run. A model gets the errors that this page does not know. */
 function fix(source) {
   const l = explain(source, os), first = source !== trouble; page(); trouble = source;
@@ -69,7 +89,7 @@ function guide(source, from = 'the pasted text') {
   const g = readGuide(source), n = g.sections.reduce((k, s) => k + s.commands.length, 0); log(`📖 Read ${from}: ${source.split('\n').length} lines, ${n} commands, ${g.env.length} settings, ${g.tools.length} tools`); for (const c of g.sections.flatMap(s => s.commands)) if (c.risk) log(`⚠️ Held back: ${c.cmd}`);
   if (!g.tools.length && !n) { log('⚠️ No tool and no command in that text'); return page(h('div', { class: 'panel stack' }, h('h3', {}, 'No tool and no command in that text'), h('p', { class: 'muted' }, 'Paste the part of the guide with the commands, or write what you need in your own words.'))); }
   const notes = g.versions.map(v => (v.min ? `The guide asks for ${v.name.replace(/ (LTS|3)$/, '')} ${v.version} or newer, so look at the number after installing.` : `The guide names ${v.name.replace(/ (LTS|3)$/, '')} ${v.version}. The plan installs the current version, so look at the number after installing.`)); if (g.inDocker.length) notes.push(`Docker starts ${g.inDocker.join(' and ')}, so the plan does not install ${g.inDocker.length > 1 ? 'them' : 'it'}.`);
-  cur = { tools: g.tools, project: [], why: new Map([...g.why].map(([k, v]) => [k, `In the guide: “${v}”`])), notes, guide: g }; tab = 'plan'; show(); toPlan();
+  cur = { tools: g.tools, asks: guideAsks(g.versions), project: [], why: new Map([...g.why].map(([k, v]) => [k, `In the guide: “${v}”`])), notes, guide: g }; tab = 'plan'; show(); toPlan();
 }
 /** What the guide says beyond the tools: who to ask, what to type, what to fill in and where it opens. */
 function guideParts(g) {
@@ -81,15 +101,25 @@ function guideParts(g) {
     g.maybe.size > 0 && h('div', { class: 'panel stack' }, h('h3', {}, 'Only mentioned'), h('p', { class: 'small muted' }, 'The text names these without saying that you need them.'), h('div', { class: 'chips' }, [...g.maybe].map(([id, line]) => h('button', { class: 'btn sm', type: 'button', title: line, onclick: () => { cur.tools.push(id); cur.why.set(id, `In the guide: “${line}”`); g.maybe.delete(id); show(); } }, `Add ${TOOLS.find(t => t.id === id).name}`))))];
 }
 
+/** One tool of the plan that still needs something. */
+function step(s) {
+  const drop = () => { const g = cur.guide, gone = new Set([s.id]); let n; do { n = gone.size; for (const t of TOOLS) if (t.needs.some(x => gone.has(x))) gone.add(t.id); } while (gone.size > n); cur.tools = cur.tools.filter(x => !gone.has(x)); cur.tools.length || g ? show() : welcome(); };
+  const l = s.version && life(s.id, s.version), asks = s.want && `${s.from} asks for ${s.want}.`.replace(/^./, c => (s.from === 'the guide' ? c.toUpperCase() : c));
+  return h('div', { class: 'step' }, h('div', { class: 'row between' }, h('div', { class: 'row' }, h('h3', {}, s.name), s.state && badge(s)), h('button', { class: 'btn sm', type: 'button', 'aria-label': `Remove ${s.name}`, onclick: drop }, 'Remove')), h('p', { class: 'small muted' }, s.why), asks && s.state && h('p', { class: 'small' }, asks, s.state === 'other' ? (s.beside ? ' These commands get that version. The script leaves them out, so that nothing you use changes by itself.' : ' It may still work with yours. If it does not, install that version from the tool’s own site.') : ''), l?.over && h('p', { class: 'small warn' }, l.text),
+    s.state === 'other' ? s.beside?.map(cmd) : s.commands ? s.commands.map(cmd) : h('p', {}, `No package for ${OS[os]}. `, s.link && h('a', { href: s.link, target: '_blank', rel: 'noopener' }, 'Install it from its own site')), s.check && s.state !== 'other' && !s.commands?.some(c => c.startsWith('uv ')) && h('p', { class: 'small muted' }, 'Check it with ', h('span', { class: 'mono' }, s.check)));
+}
 function show() {
-  const g = cur.guide, p = plan(g ? { ...cur, project: g.sections.flatMap(s => s.commands).filter(c => !c.risk).map(c => forOs(c.cmd, os)) } : cur, os), picked = new Set(cur.tools), auto = p.steps.filter(s => !picked.has(s.id)), manual = p.steps.filter(s => !s.commands); const was = text; shownPlan = p; text = script(p);
-  if (text !== was) { log(`📋 ${p.steps.length} ${p.steps.length === 1 ? 'tool' : 'tools'} for ${OS[os]}: ${p.steps.map(s => s.name).join(', ')}`); if (auto.length) log(`➕ Added because others need ${auto.length === 1 ? 'it' : 'them'}: ${auto.map(s => s.name).join(', ')}`); for (const m of manual) log(`⚠️ ${m.name} has no package for ${OS[os]}`); log(`✅ ${file()} is ready. ${p.steps.flatMap(s => s.commands || []).length} commands, none was run.`); }
+  onPc = false;
+  const g = cur.guide, p = plan(g ? { ...cur, project: g.sections.flatMap(s => s.commands).filter(c => !c.risk).map(c => forOs(c.cmd, os)) } : cur, os, found?.have), picked = new Set(cur.tools), auto = p.steps.filter(s => !picked.has(s.id)), manual = p.steps.filter(s => !s.commands && s.state !== 'ok' && s.state !== 'other'), here = p.steps.filter(s => s.state === 'ok'), todo = p.steps.filter(s => s.state !== 'ok'), run = todo.filter(s => s.state !== 'other').flatMap(s => s.commands || []), notes = (cur.notes || []).filter(n => !p.steps.some(s => s.state && s.want && n.startsWith(`${s.from} asks for `))); const was = text; shownPlan = run; text = script(p);
+  if (text !== was) { log(`📋 ${p.steps.length} ${p.steps.length === 1 ? 'tool' : 'tools'} for ${OS[os]}: ${p.steps.map(s => s.name).join(', ')}`); if (auto.length) log(`➕ Added because others need ${auto.length === 1 ? 'it' : 'them'}: ${auto.map(s => s.name).join(', ')}`); for (const m of manual) log(`⚠️ ${m.name} has no package for ${OS[os]}`); log(`✅ ${file()} is ready. ${run.length} ${run.length === 1 ? 'command' : 'commands'}, none was run.`); }
   fill($('#out'), h('div', { class: 'row between' }, h('p', { class: 'muted' }, `${p.steps.length} ${p.steps.length === 1 ? 'tool' : 'tools'} for ${OS[os]}${auto.length ? `, ${auto.length} added because others need ${auto.length === 1 ? 'it' : 'them'}` : ''}.`), h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: () => { tab = 'code'; editor(); } }, `Open ${file()}`), h('button', { class: 'btn sm primary', type: 'button', onclick: save }, 'Download script'))),
-    cur.notes?.length > 0 && h('div', { class: 'note' }, cur.notes.map(n => h('div', {}, n))),
+    notes.length > 0 && h('div', { class: 'note' }, notes.map(n => h('div', {}, n))),
     g?.asks.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, 'Ask a person first'), h('ul', {}, g.asks.map(a => h('li', {}, a)))),
-    p.steps.length > 0 && h('div', { class: 'panel' }, p.steps.map(s => h('div', { class: 'step' }, h('div', { class: 'row between' }, h('h3', {}, s.name), h('button', { class: 'btn sm', type: 'button', 'aria-label': `Remove ${s.name}`, onclick: () => { const gone = new Set([s.id]); let n; do { n = gone.size; for (const t of TOOLS) if (t.needs.some(x => gone.has(x))) gone.add(t.id); } while (gone.size > n); cur.tools = cur.tools.filter(x => !gone.has(x)); cur.tools.length || g ? show() : welcome(); } }, 'Remove')), h('p', { class: 'small muted' }, s.why), s.commands ? s.commands.map(cmd) : h('p', {}, `No package for ${OS[os]}. `, s.link && h('a', { href: s.link, target: '_blank', rel: 'noopener' }, 'Install it from its own site')), s.check && h('p', { class: 'small muted' }, 'Check it with ', h('span', { class: 'mono' }, s.check))))),
+    p.steps.length > 0 && !found && h('div', { class: 'note row between' }, h('span', {}, 'Some of these may already be on this computer.'), h('button', { class: 'btn sm', type: 'button', onclick: checkPc }, 'Check this computer')),
+    here.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, todo.length ? 'Already here' : 'Everything is already here'), h('div', { class: 'tw' }, h('table', {}, h('tbody', {}, here.map(x => { const l = life(x.id, x.version); return h('tr', {}, h('td', {}, x.name), h('td', { class: 'mono' }, x.version), h('td', { class: 'small' + (l?.over ? ' warn' : ' muted') }, l?.over ? l.text : x.want ? `Fits ${x.want} from ${x.from}` : l?.text || '')); }))))),
+    todo.length > 0 && h('div', { class: 'panel' }, todo.map(step)),
     g ? guideParts(g) : p.project.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, 'Then, in your project folder'), cmd(p.project.join('\n'))),
-    h('p', { class: 'small muted' }, os === 'mac' ? ['These commands use Homebrew. ', h('a', { href: 'https://brew.sh', target: '_blank', rel: 'noopener' }, 'Install Homebrew'), ' first if you do not have it.'] : os === 'win' ? 'These commands use winget, which comes with Windows 10 and 11. It may ask you to accept a package’s terms.' : 'Run “sudo apt-get update” first. The script does it for you.', manual.length > 0 && ` ${manual.length} of the tools must be installed by hand.`),
+    h('p', { class: 'small muted' }, !run.length ? '' : os === 'mac' ? ['These commands use Homebrew. ', !found?.have.has('brew') && [h('a', { href: 'https://brew.sh', target: '_blank', rel: 'noopener' }, 'Install Homebrew'), found ? ' first, because this computer does not have it.' : ' first if you do not have it.']] : os === 'win' ? 'These commands use winget, which comes with Windows 10 and 11. It may ask you to accept a package’s terms.' : 'Run “sudo apt-get update” first. The script does it for you.', manual.length > 0 && ` ${manual.length} of the tools must be installed by hand.`),
     h('details', { class: 'panel' }, h('summary', {}, 'Add a tool'), h('div', { class: 'chips', style: 'margin-top:14px' }, TOOLS.filter(t => !p.steps.some(s => s.id === t.id)).map(t => h('button', { class: 'btn sm', type: 'button', onclick: () => { cur.tools.push(t.id); cur.why.set(t.id, 'You added it'); show(); } }, t.name)))));
   editor(); panel();
 }
@@ -107,7 +137,7 @@ async function read(list) {
   const files = [...list].map(f => ({ f, path: (f.webkitRelativePath || f.name).split('/').slice(f.webkitRelativePath ? 1 : 0).join('/') })).filter(x => WANT.test(x.path) && !/(^|\/)(node_modules|vendor|\.git)\//.test(x.path)).slice(0, 300); const doc = !files.length && [...list].find(f => /\.(md|markdown|txt|rst|adoc)$/i.test(f.name) && f.size < 2e6); if (doc) return guide(await doc.text(), doc.name); if (!files.length) return page(h('div', { class: 'note' }, 'There is no file here that says what the project needs, such as package.json or requirements.txt.'));
   const r = readProject(await Promise.all(files.map(async x => ({ path: x.path, text: NAME_ONLY.test(x.path) || x.f.size > 2e6 ? '' : await x.f.text() })))); if (!r.tools.length) return page(h('div', { class: 'note' }, 'The files were read, but none names a tool this page knows.')); log(`📂 Read ${files.length} ${files.length === 1 ? 'file' : 'files'}: ${files.slice(0, 6).map(x => x.path).join(', ')}${files.length > 6 ? ', …' : ''}`); tab = 'plan'; cur = { ...r, why: new Map(r.why) }; for (const [k, v] of cur.why) cur.why.set(k, 'From ' + v); show();
 }
-$('#guide').onclick = paste; $('#error').onclick = pasteError; $('#folder').onchange = $('#files').onchange = e => { const l = e.target.files; if (l.length) read(l).then(() => { e.target.value = ''; }); };
+$('#guide').onclick = paste; $('#error').onclick = pasteError; $('#pc').onclick = checkPc; $('#folder').onchange = $('#files').onchange = e => { const l = e.target.files; if (l.length) read(l).then(() => { e.target.value = ''; }); };
 
 // ---------- AI ----------
 let ready = false;
