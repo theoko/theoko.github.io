@@ -10,6 +10,7 @@ on:
       - "scripts/**"
       - "stock-trends/parse.js"
       - "stock-trends/backtest.js"
+      - "stock-trends/puts.js"
       - "greek-events/extract.js"
       - "greek-events/cities.js"
       - "tsearch/build.js"

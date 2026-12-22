@@ -2,6 +2,20 @@
 
 Newest first.
 
+## 3.3.0 (2026-12-22)
+
+### Stock Trends
+- New page Puts: for each company whose insiders bought, a put under what they paid. You choose the date and the risk, and the page finds the strike, its worth and the chance that it ends under it. The numbers come from how much the share moved over the last year in SEC closing prices, not from market quotes, and the page says so.
+- Type the bid of your broker and the card says whether it pays more or less than last year's movement justifies.
+- The Backtest job also writes how much each share moved over the last year.
+- The menu fits on a laptop screen.
+
+### Greek Events
+- Correct a title, a day, an hour or a place, hide an event, or hide everything from one organizer. It stays in your browser, and you can undo it.
+- Share a link that opens one event.
+- Show only this weekend, the next 7 or the next 30 days.
+- When an event names no place, the details show the address of its organizer.
+
 ## 3.2.0 (2026-12-22)
 
 ### tSearch
