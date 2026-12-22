@@ -1,0 +1,90 @@
+// Small SVG charts: one series each, hover read-out, resizes with its container.
+import { h, fill } from './dom.js';
+
+export const UP = '#1fa893', DOWN = '#e2725b', LINE = '#9cc9a8', GRID = 'rgba(236,235,230,.12)', INK = 'rgba(236,235,230,.66)';
+
+export function niceTicks(lo, hi, n = 4) {
+  if (lo === hi) { lo -= 1; hi += 1; }
+  const raw = (hi - lo) / n, p = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(m => m * p).find(s => s >= raw);
+  const out = [];
+  for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + step * 1e-9; v += step) out.push(+v.toPrecision(12));
+  return out;
+}
+
+/** Redraws on resize; `draw(width)` returns an <svg>. */
+export function mount(host, draw) {
+  const go = () => { const w = Math.floor(host.clientWidth); if (w > 40 && w !== host._w) { host._w = w; fill(host, draw(w)); } };
+  host._ro?.disconnect(); host._w = 0;
+  host._ro = new ResizeObserver(go); host._ro.observe(host); go();
+}
+
+function frame(w, H, { lo, hi, fmt, m }) {
+  const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+  const svg = h('svg', { class: 'chart', viewBox: `0 0 ${w} ${H}`, role: 'img' });
+  for (const t of niceTicks(lo, hi)) svg.append(h('line', { x1: m.l, x2: w - m.r, y1: y(t), y2: y(t), stroke: GRID }), h('text', { x: m.l - 8, y: y(t) + 4, 'text-anchor': 'end', fill: INK }, fmt(t)));
+  return { svg, y };
+}
+function readout(svg, w, H, m, n, x, text) {
+  const line = h('line', { y1: m.t, y2: H - m.b, stroke: INK, visibility: 'hidden' }), lab = h('text', { y: 12, fill: '#ecebe6', 'font-size': 12.5 });
+  svg.append(line, lab);
+  const at = e => {
+    const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) / b.width * w; let i = 0, best = Infinity;
+    for (let k = 0; k < n; k++) { const d = Math.abs(x(k) - px); if (d < best) { best = d; i = k; } }
+    line.setAttribute('x1', x(i)); line.setAttribute('x2', x(i)); line.setAttribute('visibility', 'visible');
+    lab.textContent = text(i); const right = x(i) > w / 2; lab.setAttribute('x', right ? w - m.r : m.l); lab.setAttribute('text-anchor', right ? 'end' : 'start');
+  };
+  svg.addEventListener('pointermove', at); svg.addEventListener('pointerdown', at);
+  svg.addEventListener('pointerleave', () => { line.setAttribute('visibility', 'hidden'); lab.textContent = ''; });
+}
+
+export function lineChart(host, { values, labels, label, fmt = String, height = 240, zero = true }) {
+  mount(host, w => {
+    const m = { l: 62, r: 14, t: 22, b: 26 }, H = height, n = values.length;
+    let lo = Math.min(...values, zero ? 0 : Infinity), hi = Math.max(...values, zero ? 0 : -Infinity); const pad = (hi - lo || 1) * .06; lo -= pad; hi += pad;
+    const { svg, y } = frame(w, H, { lo, hi, fmt, m }), x = i => m.l + (n < 2 ? .5 : i / (n - 1)) * (w - m.l - m.r);
+    svg.setAttribute('aria-label', label);
+    if (zero) svg.append(h('line', { x1: m.l, x2: w - m.r, y1: y(0), y2: y(0), stroke: INK }));
+    svg.append(h('path', { d: values.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(''), fill: 'none', stroke: LINE, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+    if (n) svg.append(h('circle', { cx: x(n - 1), cy: y(values[n - 1]), r: 4, fill: LINE }), h('text', { x: m.l, y: H - 8, fill: INK }, labels[0]), h('text', { x: w - m.r, y: H - 8, fill: INK, 'text-anchor': 'end' }, labels[n - 1]));
+    readout(svg, w, H, m, n, x, i => `${labels[i]}  ${fmt(values[i])}`);
+    return svg;
+  });
+}
+
+/** Columns around zero: teal above, orange below. Position carries the sign too, so color is never the only cue. */
+export function barChart(host, { values, labels, label, fmt = String, height = 220, every }) {
+  mount(host, w => {
+    const m = { l: 62, r: 14, t: 22, b: 26 }, H = height, n = values.length;
+    let lo = Math.min(...values, 0), hi = Math.max(...values, 0); const pad = (hi - lo || 1) * .06; if (lo < 0) lo -= pad; hi += pad;
+    const { svg, y } = frame(w, H, { lo, hi, fmt, m }), band = (w - m.l - m.r) / Math.max(n, 1), bw = Math.max(1, Math.min(24, band - 2)), x = i => m.l + (i + .5) * band;
+    svg.setAttribute('aria-label', label);
+    values.forEach((v, i) => { const a = y(Math.max(v, 0)), hgt = Math.abs(y(v) - y(0)); if (v) svg.append(h('rect', { x: x(i) - bw / 2, y: a, width: bw, height: Math.max(1, hgt), rx: Math.min(3, bw / 3), fill: v > 0 ? UP : DOWN })); });
+    svg.append(h('line', { x1: m.l, x2: w - m.r, y1: y(0), y2: y(0), stroke: INK }));
+    const step = every || Math.ceil(n / Math.max(2, Math.floor((w - m.l) / 74)));
+    labels.forEach((t, i) => { if (i % step === 0) svg.append(h('text', { x: x(i), y: H - 8, fill: INK, 'text-anchor': 'middle' }, t)); });
+    readout(svg, w, H, m, n, x, i => `${labels[i]}  ${fmt(values[i])}`);
+    return svg;
+  });
+}
+
+/** Candles with labelled horizontal levels and marked points. */
+export function candleChart(host, { bars, levels = [], marks = [], label, fmt = v => v.toFixed(2), time, height = 340 }) {
+  mount(host, w => {
+    const m = { l: 66, r: 96, t: 22, b: 26 }, H = height, n = bars.length;
+    let lo = Math.min(...bars.map(b => b.l)), hi = Math.max(...bars.map(b => b.h)); const span = hi - lo || 1;
+    for (const l of levels) if (l.v > lo - span && l.v < hi + span) { lo = Math.min(lo, l.v); hi = Math.max(hi, l.v); }
+    const pad = (hi - lo) * .05; lo -= pad; hi += pad;
+    const { svg, y } = frame(w, H, { lo, hi, fmt, m }), band = (w - m.l - m.r) / n, bw = Math.max(1, Math.min(9, band - 2)), x = i => m.l + (i + .5) * band;
+    svg.setAttribute('aria-label', label);
+    bars.forEach((b, i) => { const c = b.c >= b.o ? UP : DOWN, a = y(Math.max(b.o, b.c)); svg.append(h('line', { x1: x(i), x2: x(i), y1: y(b.h), y2: y(b.l), stroke: c }), h('rect', { x: x(i) - bw / 2, y: a, width: bw, height: Math.max(1, Math.abs(y(b.o) - y(b.c))), fill: c })); });
+    const placed = [];
+    for (const l of levels.filter(l => l.v > lo && l.v < hi).sort((a, b) => b.v - a.v)) {
+      let ty = y(l.v) + 4; if (placed.length && ty - placed[placed.length - 1] < 13) ty = placed[placed.length - 1] + 13; placed.push(ty);
+      svg.append(h('line', { x1: m.l, x2: w - m.r, y1: y(l.v), y2: y(l.v), stroke: INK, 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }), h('text', { x: w - m.r + 6, y: ty, fill: '#ecebe6' }, l.name));
+    }
+    for (const k of marks) { const i = bars.findIndex(b => b.min === k.min); if (i >= 0) svg.append(h('circle', { cx: x(i), cy: y(k.v), r: 5, fill: '#ecebe6', stroke: '#111215', 'stroke-width': 2 }, h('title', {}, k.name))); }
+    svg.append(h('text', { x: m.l, y: H - 8, fill: INK }, time(bars[0])), h('text', { x: w - m.r, y: H - 8, fill: INK, 'text-anchor': 'end' }, time(bars[n - 1])));
+    readout(svg, w, H, m, n, x, i => { const b = bars[i]; return `${time(b)}  O ${fmt(b.o)}  H ${fmt(b.h)}  L ${fmt(b.l)}  C ${fmt(b.c)}`; });
+    return svg;
+  });
+}

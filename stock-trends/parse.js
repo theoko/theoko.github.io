@@ -1,0 +1,78 @@
+// Parsers for the public filings behind Stock Trends. Pure functions, shared by the collector and the tests.
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+export const unescapeXml = s => String(s).replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => { try { return e[0] === '#' ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)) : ENT[e.toLowerCase()] ?? m; } catch { return m; } });
+const blocks = (x, tag) => [...x.matchAll(new RegExp(`<(?:\\w+:)?${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</(?:\\w+:)?${tag}>`, 'g'))].map(m => m[1]);
+/** Text of the first <tag>; EDGAR wraps most ownership fields in <value>. */
+export const tag = (x, t) => { const b = blocks(x, t)[0]; if (b == null) return null; const v = blocks(b, 'value')[0] ?? b; const s = unescapeXml(v.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim(); return s || null; };
+const num = s => { const n = parseFloat(String(s ?? '').replace(/[,$%]/g, '')); return Number.isFinite(n) ? n : null; };
+const truthy = s => /^(1|true|y)/i.test(s || '');
+const iso = s => { const t = String(s || ''); let m = t.match(/^(\d{4})-?(\d\d)-?(\d\d)/); if (m) return `${m[1]}-${m[2]}-${m[3]}`; m = t.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})/); return m ? `${m[3]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}` : null; };
+
+/** EDGAR daily form index: one line per form and entity. */
+export function parseFormIndex(text) {
+  const out = [];
+  for (const line of text.split(/\r?\n/)) {
+    const m = line.match(/^(\S.*?)\s{2,}(\S.*?)\s{2,}(\d{1,10})\s+(\d{8}|\d{4}-\d\d-\d\d)\s+(edgar\/\S+)\s*$/);
+    if (m) out.push({ form: m[1].trim(), company: m[2].trim(), cik: +m[3], date: iso(m[4]), path: m[5], acc: (m[5].match(/(\d{10}-\d\d-\d{6})/) || [])[1] || m[5] });
+  }
+  return out;
+}
+
+/** One Form 4 -> open-market purchases (P) and sales (S), summed per code. Grants, gifts, option exercises and tax withholding are left out. */
+export function parseForm4(doc) {
+  const x = blocks(doc, 'ownershipDocument')[0]; if (!x) return null;
+  const owners = blocks(x, 'reportingOwner').map(o => { const rel = blocks(o, 'reportingOwnerRelationship')[0] || ''; return { name: tag(o, 'rptOwnerName'), role: [truthy(tag(rel, 'isOfficer')) && (tag(rel, 'officerTitle') || 'Officer'), truthy(tag(rel, 'isDirector')) && 'Director', truthy(tag(rel, 'isTenPercentOwner')) && '10% owner'].filter(Boolean).join(', ') }; });
+  const sum = {};
+  for (const t of blocks(x, 'nonDerivativeTransaction')) {
+    const code = tag(t, 'transactionCode'); if (code !== 'P' && code !== 'S') continue;
+    const sh = num(tag(t, 'transactionShares')), px = num(tag(t, 'transactionPricePerShare')); if (!(sh > 0) || !(px > 0)) continue;
+    const s = sum[code] ||= { code, shares: 0, value: 0, date: null, after: null };
+    s.shares += sh; s.value += sh * px; const d = iso(tag(t, 'transactionDate')); if (d && (!s.date || d > s.date)) s.date = d; s.after = num(tag(t, 'sharesOwnedFollowingTransaction')) ?? s.after;
+  }
+  const ticker = (tag(x, 'issuerTradingSymbol') || '').toUpperCase().replace(/^(NONE|N\/A|NA)$/, '');
+  return { ticker, company: tag(x, 'issuerName'), cik: +tag(x, 'issuerCik') || null, owner: owners[0]?.name || null, owners: owners.length, role: owners[0]?.role || '', plan: truthy(tag(x, 'aff10b5One')), trades: Object.values(sum).map(s => ({ ...s, value: Math.round(s.value), shares: Math.round(s.shares), price: +(s.value / s.shares).toFixed(2) })) };
+}
+
+/** Schedule 13D or 13G, structured XML since December 2024. */
+export function parseHolder(doc) {
+  const head = (doc.match(/<SEC-HEADER>[\s\S]*?<\/SEC-HEADER>/) || [doc.slice(0, 6000)])[0];
+  const part = (label) => { const i = head.search(new RegExp(label + ':')); return i < 0 ? '' : head.slice(i, i + 700); };
+  const name = s => (s.match(/COMPANY CONFORMED NAME:\s*(.+)/) || [])[1]?.trim() || null, cik = s => +(s.match(/CENTRAL INDEX KEY:\s*(\d+)/) || [])[1] || null;
+  const sub = part('SUBJECT COMPANY'), by = part('FILED BY');
+  const pcts = [...doc.matchAll(/<(?:\w+:)?(?:percentOfClass|classPercent)[^>]*>\s*([\d.]+)\s*%?\s*</g)].map(m => +m[1]).filter(v => v >= 0 && v <= 100);
+  const shares = [...doc.matchAll(/<(?:\w+:)?(?:aggregateAmountOwned|reportingPersonBeneficiallyOwnedAggregateNumberOfShares)[^>]*>\s*([\d.,]+)\s*</g)].map(m => num(m[1])).filter(v => v != null);
+  if (!name(sub)) return null;
+  return { company: name(sub), cik: cik(sub), holder: name(by) || null, pct: pcts.length ? Math.max(...pcts) : null, shares: shares.length ? Math.round(Math.max(...shares)) : null };
+}
+
+/** The House Clerk's yearly index, XML inside a zip. FilingType P is a periodic transaction report. */
+export function parseHouseIndex(xml) {
+  return blocks(xml, 'Member').map(m => ({ name: [tag(m, 'First'), tag(m, 'Last'), tag(m, 'Suffix')].filter(Boolean).join(' '), type: tag(m, 'FilingType'), district: tag(m, 'StateDst'), year: +tag(m, 'Year') || null, filed: iso(tag(m, 'FilingDate')), id: tag(m, 'DocID') })).filter(m => m.type === 'P' && m.id);
+}
+
+const OWNER = { SP: 'Spouse', DC: 'Child', JT: 'Joint' };
+/** Text of a House PTR (pdftotext -layout) -> trades. Asset names and amounts wrap over several lines, so each trade is read as a block. */
+export function parsePtr(text) {
+  const lines = text.replace(/\u0000/g, '').split(/\r?\n/), out = [];
+  const HEAD = /^(.*?)\s+(P|S|E)(?:\s*\((partial)\))?\s+(\d{1,2}\/\d{1,2}\/\d{4})\s+(\d{1,2}\/\d{1,2}\/\d{4})\s+(\$[\d,]+(?:\.\d\d)?(?:\s*-\s*(?:\$[\d,]+)?)?|Over \$[\d,]+)/;
+  const META = /^\s*(F\S*\s*S\S*\s*:|S\S*\s*O\S*\s*:|D\S*\s*:|C\S*\s*:|L\S*\s*:|Filing Status|Subholding|Description|Comments|Location|\* For the|Initial Public|Certification|ID\s+Owner|Filing ID|Digitally|Asset Class)/i;
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(HEAD); if (!m) continue;
+    let asset = m[1], amount = m[6], k = i + 1;
+    for (; k < lines.length && k < i + 6; k++) {
+      const l = lines[k]; if (HEAD.test(l) || META.test(l)) break; if (!l.trim()) continue;
+      const hi = l.match(/\$[\d,]+/); if (hi && /-\s*$/.test(amount)) amount += ' ' + hi[0];
+      asset += ' ' + l.replace(/\$[\d,]+.*$/, '').replace(/\s(partial\))/i, ' ').trim();
+    }
+    asset = asset.replace(/\s+/g, ' ').trim(); const own = asset.match(/^(?:\d{6,}\s+)?(SP|DC|JT)\s+/); asset = asset.replace(/^(?:\d{6,}\s+)?(?:(SP|DC|JT)\s+)?/, '');
+    const tk = asset.match(/\(([A-Z][A-Z0-9.\-/]{0,6})\)/), kind = asset.match(/\[([A-Z]{2})\]/), v = (amount.match(/\$[\d,]+/g) || []).map(s => +s.replace(/[$,]/g, ''));
+    const partial = !!m[3] || /\(partial\)/i.test(lines[i] + (lines[i + 1] || ''));
+    out.push({ ticker: tk ? tk[1] : '', asset: asset.replace(/\s*\[[A-Z]{2}\].*$/, '').replace(/\s*\([A-Z0-9.\-/]{1,7}\)\s*$/, '').slice(0, 120), kind: kind ? kind[1] : '', side: m[2] === 'P' ? 'Buy' : m[2] === 'S' ? (partial ? 'Partial sale' : 'Sale') : 'Exchange', owner: own ? OWNER[own[1]] : 'Self', date: iso(m[4]), notified: iso(m[5]), lo: v[0] ?? null, hi: v[1] ?? null });
+  }
+  return out;
+}
+
+/** One page of the Lobbying Disclosure Act API. */
+export function parseLobby(json) {
+  return (json.results || []).map(f => ({ id: f.filing_uuid, posted: iso(f.dt_posted), type: f.filing_type_display, period: f.filing_period_display, year: f.filing_year, client: f.client?.name || null, firm: f.registrant?.name || null, amount: num(f.income) ?? num(f.expenses), issues: [...new Set((f.lobbying_activities || []).map(a => a.general_issue_code_display).filter(Boolean))], about: (f.lobbying_activities || []).map(a => a.description).filter(Boolean).join(' ').replace(/\s+/g, ' ').slice(0, 280), url: f.filing_document_url || null }));
+}

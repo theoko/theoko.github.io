@@ -1,0 +1,62 @@
+name: Refresh data
+
+on:
+  schedule:
+    - cron: "23 10 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/refresh-data.yml"
+      - "scripts/**"
+      - "stock-trends/parse.js"
+      - "greek-events/extract.js"
+      - "greek-events/cities.js"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: refresh-data-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install PDF tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils unzip
+      - name: Public filings
+        id: filings
+        continue-on-error: true
+        env:
+          SEC_CONTACT: ${{ vars.SEC_CONTACT }}
+        run: node scripts/stock-trends.mjs --days 5 --minutes 14
+      - name: Community events
+        id: events
+        continue-on-error: true
+        run: node scripts/greek-events.mjs --minutes 18
+      - name: Save what changed
+        id: save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -q -m "chore(data): refresh collected data"
+          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+      - name: Rebuild the site
+        # GitHub Pages does not rebuild by itself after a push made with the workflow token.
+        if: steps.save.outputs.changed == 'yes' && github.ref_name == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Report a failed collector
+        if: steps.filings.outcome == 'failure' || steps.events.outcome == 'failure'
+        run: exit 1

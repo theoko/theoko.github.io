@@ -1,0 +1,84 @@
+// Tiny DOM helpers shared by the apps. Text always goes in through textContent, never innerHTML,
+// so data from feeds and APIs cannot inject markup.
+export const $ = (s, root = document) => root.querySelector(s);
+export const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+
+const SVG = new Set(['svg', 'path', 'line', 'rect', 'circle', 'g', 'text', 'polyline', 'polygon', 'title']);
+
+export function h(tag, attrs, ...kids) {
+  const el = SVG.has(tag) ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.setAttribute('class', v);
+    else if (k === 'value') el.value = v;
+    else if (k === 'href') { const u = safeUrl(v); if (u) el.setAttribute('href', u); }
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  add(el, kids);
+  return el;
+}
+export function add(el, kids) {
+  for (const k of [kids].flat(Infinity)) if (k != null && k !== false) el.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return el;
+}
+export function fill(el, ...kids) { el.replaceChildren(); return add(el, kids); }
+
+/** Only http(s), mail, phone, sms and same-page/relative links survive; anything else is dropped. */
+export function safeUrl(u) {
+  const s = String(u).trim();
+  if (/^(https?:|mailto:|tel:|sms:|webcal:|viber:|blob:)/i.test(s)) return s;
+  return /^[a-z][a-z0-9+.-]*:/i.test(s) ? '' : s;
+}
+
+export function toast(msg, ms = 3200) {
+  $('.toast')?.remove();
+  const t = h('div', { class: 'toast', role: 'status' }, msg);
+  document.body.append(t);
+  setTimeout(() => t.remove(), ms);
+}
+
+export function download(name, text, type = 'text/plain') {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = h('a', { href: url, download: name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+/** Wire a .tabs bar: buttons carry data-tab, sections carry data-panel. Keeps the tab in the URL hash. */
+export function tabs(bar, onShow) {
+  const btns = $$('button[data-tab]', bar);
+  const show = (id, push) => {
+    if (!btns.some(b => b.dataset.tab === id)) id = btns[0].dataset.tab;
+    for (const b of btns) { const on = b.dataset.tab === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }
+    for (const p of $$('[data-panel]')) p.hidden = p.dataset.panel !== id;
+    if (push) history.replaceState(null, '', '#' + id);
+    onShow?.(id);
+  };
+  bar.setAttribute('role', 'tablist');
+  btns.forEach((b, i) => {
+    b.setAttribute('role', 'tab');
+    b.addEventListener('click', () => show(b.dataset.tab, true));
+    b.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { const n = btns[(i + d + btns.length) % btns.length]; n.focus(); show(n.dataset.tab, true); }
+    });
+  });
+  addEventListener('hashchange', () => show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+  return show;
+}
+
+export const money = (n, d = 0) => (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+export const compact = n => (n < 0 ? '−$' : '$') + Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(Math.abs(n));
+export const pct = (x, d = 1) => (x * 100).toFixed(d) + '%';
+
+export async function getJson(url, opts = {}) {
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), opts.timeout || 20000);
+  try {
+    const r = await fetch(url, { ...opts, signal: c.signal });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
