@@ -34,7 +34,7 @@ test('strategy results: closed form agrees with adding up the payoff numerically
   assert.equal(analyse([L('call', -1, 105)], m).min, -Infinity); assert.equal(analyse([L('put', -1, 95, 2)], m).max, 200); assert.deepEqual(analyse([L('put', -1, 95, 2)], m).breakevens, [93]);
 });
 
-import { rsi, fromAverage, sahm, standing, agents, verdict, buysByCompany, leaning, holding, together, indexReturn } from '../stock-trends/market.js'; import { parseFeed } from '../stock-trends/parse.js';
+import { rsi, fromAverage, sahm, standing, agents, verdict, buysByCompany, leaning, holding, together, indexReturn } from '../stock-trends/market.js'; import { parseFeed, isAd, headline } from '../stock-trends/parse.js';
 test('market: strength, average, Sahm rule and standing', () => {
   assert.equal(rsi([1, 2, 3], 14), null); assert.equal(rsi(Array.from({ length: 20 }, (_, i) => i + 1)), 100); near(rsi(Array.from({ length: 21 }, (_, i) => (i % 2 ? 11 : 10)), 20), 50); near(fromAverage([1, 1, 4], 3), 1); assert.equal(fromAverage([1], 3), null);
   near(sahm([...Array(14).fill(4), 4.6]), 0.2); near(sahm(Array(20).fill(4)), 0); assert.equal(sahm([4, 4]), null); near(standing([1, 2, 3, 4, 5, 6, 7, 8, 9]), 1); near(standing([9, 1, 2, 3, 4, 5, 6, 7, 0]), 0);
@@ -55,4 +55,9 @@ test('portfolio: shares, a sold put, equal weights and the index over the same d
 test('feeds: RSS and Atom, wrapped text, and no item without a date or a web link', () => {
   const x = parseFeed('<rss><channel><title>T</title><item><title><![CDATA[Rates &amp; <b>banks</b>]]></title><link>https://example.com/a?x=1&amp;y=2</link><pubDate>Mon, 21 Dec 2026 15:00:00 GMT</pubDate><description>&lt;p&gt;Hello&lt;/p&gt; there</description></item><item><title>No date</title><link>https://example.com/b</link></item><item><title>Bad</title><link>javascript:alert(1)</link><pubDate>Mon, 21 Dec 2026 15:00:00 GMT</pubDate></item></channel></rss>'); assert.deepEqual(x, [{ title: 'Rates & banks', url: 'https://example.com/a?x=1&y=2', at: '2026-12-21T15:00Z', text: 'Hello there' }]);
   assert.equal(parseFeed('<feed><entry><title>One</title><link rel="alternate" href="https://example.com/c"/><updated>2026-12-20T10:00:00Z</updated></entry></feed>')[0].url, 'https://example.com/c');
+});
+test('headlines: law firm advertising is left out, news about courts and investors stays, spaces are repaired', () => {
+  for (const t of ['Example LLP Announces a Class Action Against Acme', 'ACME Shareholder Alert: Lead Plaintiff Deadline', 'Investors With Losses May Seek to Lead']) assert.ok(isAd(t), t);
+  for (const t of ['Investors shrug off weak jobs report', 'Court clears the merger of two banks', 'Acme shareholders approve the plan']) assert.ok(!isAd(t), t);
+  assert.equal(headline('Acme . com ( ACM ) pays $1, 000 to Long - Term Holders , says CEO'), 'Acme.com (ACM) pays $1,000 to Long-Term Holders, says CEO'); assert.equal(headline('Outlook: Global Markets - The Paper'), 'Outlook: Global Markets - The Paper');
 });

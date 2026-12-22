@@ -3,7 +3,7 @@
 // Usage: node scripts/stock-trends.mjs [--days 5] [--minutes 12] [--only insiders,congress,lobbying,tickers,news] [--out data/stock-trends]
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { parseArgs } from 'node:util';
 import { Net, pool } from './lib/net.mjs';
-import { parseFormIndex, parseForm4, parseHolder, parseHouseIndex, parsePtr, PTR_VERSION, parseLobby, parseFeed } from '../stock-trends/parse.js';
+import { parseFormIndex, parseForm4, parseHolder, parseHouseIndex, parsePtr, PTR_VERSION, parseLobby, parseFeed, isAd, headline } from '../stock-trends/parse.js';
 const { values: a } = parseArgs({ options: { days: { type: 'string', default: '5' }, minutes: { type: 'string', default: '12' }, only: { type: 'string', default: 'insiders,congress,lobbying,tickers,news' }, out: { type: 'string', default: 'data/stock-trends' }, keep: { type: 'string', default: '45' } } });
 const OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, only = new Set(a.only.split(','));
 // SEC asks automated clients to name a contact. Set the repository variable SEC_CONTACT to do that; nothing personal is sent otherwise.
@@ -87,10 +87,10 @@ async function news() {
   for (const [from, url] of FEEDS) { const r = await net.get(url, { retries: 1 }), l = r.ok ? parseFeed(r.body) : []; if (!l.length) miss.push(`${from} ${r.error || 'empty'}`); for (const x of l) official.set(x.url, { from, ...x }); }
   for (const q of ['"stock market"', '"federal reserve" (rates OR inflation)', '(earnings OR guidance) (shares OR stock)']) {
     const r = await net.get('https://api.gdeltproject.org/api/v2/doc/doc?' + new URLSearchParams({ query: `${q} sourcelang:english sourcecountry:US`, mode: 'artlist', maxrecords: '40', timespan: '2d', sort: 'hybridrel', format: 'json' }), { retries: 2 }); let j = null; try { j = JSON.parse(r.body); } catch { miss.push(`GDELT ${r.error || 'not JSON'}`); }
-    for (const x of j?.articles || []) if (x.title && /^https?:/.test(x.url)) press.set(x.url, { from: x.domain, title: x.title.replace(/\s+([,.:;!?'’%])/g, '$1').replace(/\s+/g, ' ').trim(), url: x.url, at: x.seendate.replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d).*/, '$1-$2-$3T$4:$5Z') });
+    for (const x of j?.articles || []) if (x.title && /^https?:/.test(x.url)) press.set(x.url, { from: x.domain, title: headline(x.title), url: x.url, at: x.seendate.replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d).*/, '$1-$2-$3T$4:$5Z') });
   }
   const pick = (m, days, n) => { const seen = new Set(); return [...m.values()].filter(x => x.at >= day(days) && x.at <= new Date(Date.now() + 864e5).toISOString()).sort((x, y) => (x.at < y.at ? 1 : -1)).filter(x => { const k = x.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').slice(0, 9).join(' '); return !seen.has(k) && seen.add(k); }).slice(0, n); };
-  const out = { updated: new Date().toISOString().slice(0, 16) + 'Z', official: pick(official, 30, 80), press: pick(press, 4, 80) }; if (out.official.length || out.press.length) write('news.json', out);
+  const out = { updated: new Date().toISOString().slice(0, 16) + 'Z', official: pick(official, 30, 80), press: pick(new Map([...press].filter(([, x]) => !isAd(x.title)).map(([u, x]) => [u, { ...x, title: headline(x.title) }])), 4, 80) }; if (out.official.length || out.press.length) write('news.json', out);
   report.push(`news: ${out.official.length} announcements, ${out.press.length} headlines${miss.length ? ', no answer from ' + miss.join(', ') : ''}`); log(report.at(-1));
 }
 
