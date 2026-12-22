@@ -7,6 +7,7 @@ import { price, greeks, payoff, analyse } from './options.js';
 import { market } from './live.js';
 import { backtest } from './backtest-page.js';
 import { puts } from './puts-page.js';
+import { past } from './past-page.js';
 import { funds, ownersOf } from './funds-page.js';
 import { edgar, title } from './daily.js';
 import { dayList, dayPage } from './day-page.js';
@@ -94,9 +95,9 @@ async function lobbying() {
 listen(['#lq', '#lmin'], lobbying);
 
 // ---------- holders ----------
-const holdersAll = once(() => dayFiles('holders', 60)), HOLD = ['shares', 'known', 'five'];
+const holdersAll = once(() => dayFiles('holders', 60)), HOLD = ['shares', 'known', 'past', 'five'];
 /** Three views of one page: every share, the well-known funds, and who crossed 5%. */
-function holders(arg) { const view = HOLD.includes(arg) ? arg : 'shares'; $$('#htabs a').forEach((a, i) => (HOLD[i] === view ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); $('#hfive').hidden = view !== 'five'; $('#fundsOut').hidden = view === 'five'; return view === 'five' ? crossed() : funds($('#fundsOut'), view, { title }); }
+function holders(arg) { const view = HOLD.includes(arg) ? arg : 'shares'; $$('#htabs a').forEach((a, i) => (HOLD[i] === view ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); $('#hfive').hidden = view !== 'five'; $('#fundsOut').hidden = view === 'five'; const host = $('#fundsOut'); if (host.dataset.view !== view) { fill(host); host.dataset.view = view; } return view === 'five' ? crossed() : (view === 'past' ? past : (o, t) => funds(o, view, t))(host, { title }); }
 async function crossed() {
   const host = $('#hout'); if (!host.firstChild) spin(host, 'Loading filings'); let d; try { d = await holdersAll(); } catch { return fail(host, 'The holder filings did not load. Reload the page to try again.'); }
   const q = $('#hq').value.trim(), f = $('#hform').value, rows = d.rows.filter(r => (!f || r.form.startsWith(f)) && has(q, r.company, r.holder));

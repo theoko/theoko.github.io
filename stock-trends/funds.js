@@ -34,12 +34,12 @@ export function reports({ submissions, covers }, period) {
 }
 
 const median = l => { const s = [...l].sort((a, b) => a - b); return s[s.length >> 1]; };
-/** Adds up the holdings of one quarter. keyOf turns a CUSIP number into a ticker when it is known, so that a company keeps its row when its number changes. */
+/** Adds up the holdings of one quarter. keyOf turns a CUSIP number into a ticker when it is known, so that a company keeps its row when its number changes. unit is 1000 for reports that count in thousands of dollars. */
 export class Quarter {
-  constructor(list, keyOf = x => x) { Object.assign(this, { list, keyOf, shares: new Map(), odd: 0, rows: 0 }); }
+  constructor(list, keyOf = x => x, unit = 1) { Object.assign(this, { list, keyOf, unit, shares: new Map(), odd: 0, rows: 0 }); }
   add(r) {
     const m = this.list.of.get(r.ACCESSION_NUMBER); if (m === undefined || r.SSHPRNAMTTYPE !== 'SH' || r.PUTCALL) return; // options and bonds are not shares
-    const n = +r.SSHPRNAMT, v = +r.VALUE; if (!(n > 0) || !(v > 0)) return; this.rows++;
+    const n = +r.SSHPRNAMT, v = +r.VALUE * this.unit; if (!(n > 0) || !(v > 0)) return; this.rows++;
     const k = this.keyOf(r.CUSIP.toUpperCase().padStart(9, '0')); let s = this.shares.get(k); if (!s) this.shares.set(k, s = { own: new Map(), names: new Map(), fund: 0, rows: 0 });
     const o = s.own.get(m); if (o) { o[0] += n; o[1] += v; } else s.own.set(m, [n, v]);
     s.rows++; if (FUND.test(r.NAMEOFISSUER) || FUND_CLASS.test(r.TITLEOFCLASS)) s.fund++; if (s.names.has(r.NAMEOFISSUER) || s.names.size < 12) s.names.set(r.NAMEOFISSUER, (s.names.get(r.NAMEOFISSUER) || 0) + 1);

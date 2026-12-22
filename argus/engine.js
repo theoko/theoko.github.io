@@ -15,7 +15,9 @@ export async function get(url, { timeout = 15000, as = 'json', fetcher = fetch }
   } catch (e) { return { ok: false, error: e.name === 'AbortError' ? 'timeout' : 'unreachable' }; } finally { clearTimeout(t); }
 }
 
-const text = s => String(s ?? '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+const NAMED = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ' }, sign = n => (n > 31 && n < 0x110000 && (n < 0xd800 || n > 0xdfff) ? String.fromCodePoint(n) : ' ');
+/** Plain words from a snippet of HTML. */
+const text = s => String(s ?? '').replace(/<[^>]*>/g, ' ').replace(/&(?:#x([\da-f]{1,6})|#(\d{1,7})|(amp|quot|apos|lt|gt|nbsp));/gi, (_, x, d, n) => (n ? NAMED[n.toLowerCase()] : sign(x ? parseInt(x, 16) : +d))).replace(/\s+/g, ' ').trim();
 const day = v => { const d = typeof v === 'number' ? new Date(v * 1000) : new Date(v); return v && !Number.isNaN(+d) ? d.toISOString().slice(0, 10) : null; };
 const E = encodeURIComponent, since = d => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
 const abstract = inv => { if (!inv) return ''; const w = []; for (const [k, ps] of Object.entries(inv)) for (const p of ps) w[p] = k; return w.join(' '); };

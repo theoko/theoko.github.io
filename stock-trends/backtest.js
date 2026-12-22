@@ -44,7 +44,7 @@ export class Prices {
   constructor(want) { this.want = want; this.dates = new Set(); this.shares = new Map(); this.symbols = new Map(); }
   add(text) {
     for (const line of text.split('\n')) {
-      const f = line.split('|'); if (f.length < 6 || !/^\d{8}$/.test(f[0])) continue; this.dates.add(f[0]); const p = +f[5], t = f[2].replace(/[^A-Z]/g, ''), id = /^(?!0+$)[0-9A-Z]{9}$/.test(f[1]) ? f[1] : '~' + t, mine = this.want.has(t); if (!(p > 0)) continue;
+      const f = line.split('|'); if (f.length < 6 || !/^\d{8}$/.test(f[0])) continue; this.dates.add(f[0]); const p = +f[5], t = f[2].replace(/[^A-Z]/g, ''), id = /^(?!0+$)[0-9A-Z]{9}$/.test(f[1]) ? f[1] : '~' + t, mine = this.want.has(t) || this.want.has(id); if (!(p > 0)) continue;
       let x = this.shares.get(id); if (!x) { if (!mine) continue; this.shares.set(id, x = { id, name: f[4], rows: new Map() }); } x.rows.set(f[0], p);
       if (mine) { let m = this.symbols.get(t); if (!m) this.symbols.set(t, m = new Map()); const o = m.get(id); if (!o) m.set(id, [f[0], f[0]]); else { if (f[0] < o[0]) o[0] = f[0]; if (f[0] > o[1]) o[1] = f[0]; } }
     }

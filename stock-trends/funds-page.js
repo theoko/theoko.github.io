@@ -41,7 +41,7 @@ const about = d => h('div', { class: 'panel stack' }, h('h3', {}, 'Where the num
 export async function funds(host, view, { title }) {
   const tools = { title: n => title(n.replace(/ (DEL|NEW|THE)$/i, '')) };
   if (!host.firstChild) fill(host, h('div', { class: 'panel row' }, h('span', { class: 'spin' }), 'Loading the reports of the funds'));
-  let d; try { d = await loadFunds(); } catch { return fill(host, h('div', { class: 'note bad' }, 'The reports of the funds did not load. Reload the page to try again.')); }
+  const here = () => host.dataset.view === view; let d; try { d = await loadFunds(); } catch { return here() && fill(host, h('div', { class: 'note bad' }, 'The reports of the funds did not load. Reload the page to try again.')); } if (!here()) return;
   fill(host, h('p', { class: 'muted' }, `Holdings on ${day(d.quarters[1])}, the newest quarter that the SEC has published.`), view === 'known' ? known(d, tools) : shares(d, tools), about(d));
 }
 /** For the page of one company. */
