@@ -41,8 +41,10 @@ const MENU = /^\W*(((our|upcoming|latest|recent|all|parish|church|community|past
 /** The link that a heading stands in: a card is often one big link. */
 const around = (src, i) => { const a = src.lastIndexOf('<a ', i); return a < 0 || i - a > 3000 || src.slice(a, i).includes('</a>') ? '' : src.slice(a, src.indexOf('>', a) + 1).match(/\shref\s*=\s*["']([^"'#][^"']*)["']/i)?.[1] || ''; };
 const at = (d, min) => `${d}T${pad(Math.floor(min / 60))}:${pad(min % 60)}`;
+/** Headings that label a detail of the event. What stands under them belongs to the heading above. */
+const LABEL = /^\W*((event |start |end )?(dates?|times?)( (and|&) (time|place|location))?|when|where|who|location|venue|place|address|details|description|cost|price|tickets?|admission|organi[sz]ers?|information|info|rsvp|share|map|directions)\W*$/i;
 const HEAD = /<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>|<a\b[^>]*class\s*=\s*["'][^"']*title[^"']*["'][^>]*>([\s\S]*?)<\/a>/gi;
-const heads = html => [...html.matchAll(HEAD)].map(m => ({ i: m.index, end: m.index + m[0].length, text: clean(m[1] ?? m[2], 200), href: m[0].match(/href\s*=\s*["']([^"'#][^"']*)["']/i)?.[1] })).filter(x => x.text.length > 2);
+const heads = html => [...html.matchAll(HEAD)].map(m => ({ i: m.index, end: m.index + m[0].length, text: clean(m[1] ?? m[2], 200), href: m[0].match(/href\s*=\s*["']([^"'#][^"']*)["']/i)?.[1] })).filter(x => x.text.length > 2 && !LABEL.test(x.text));
 const bare = html => html.replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1>/gi, m => ' '.repeat(m.length)).replace(/<!--[\s\S]*?-->/g, m => ' '.repeat(m.length));
 /** Dates in <time datetime>, as Squarespace and many themes write them. A post carries the day it was written, which is never ahead, so only days after today count. */
 export function timeEvents(html, opt) {
