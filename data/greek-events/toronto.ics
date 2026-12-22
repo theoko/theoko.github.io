@@ -6,29 +6,29 @@ X-WR-CALNAME:Greek events: Toronto
 X-WR-TIMEZONE:America/Toronto
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1bvsxvf-1s2oftw@greek-community-events
+UID:nbvpyz-1s2oftw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T150000Z
 DTEND:20261224T163000Z
-SUMMARY:VESPERAL LITURGY OF ST. BASIL FOR NATIVITY
+SUMMARY:Vesperal Liturgy of St. Basil for Nativity
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
-UID:bj3g7v-dqwlih@greek-community-events
+UID:1jtcymz-dqwlih@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T000000Z
 DTEND:20261225T020000Z
-SUMMARY:ORTHROS & D. LITURGY OF THE NATIVITY
+SUMMARY:Orthros & D. Liturgy of the Nativity
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
-UID:pf0hxt-fwdnvl@greek-community-events
+UID:19ecn0x-fwdnvl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T133000Z
 DTEND:20261227T164500Z
-SUMMARY:ORTHROS & D. LITURGY
+SUMMARY:Orthros & D. Liturgy
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
@@ -42,47 +42,47 @@ DESCRIPTION:Greek Community Of Toronto
 URL:https://www.greekcommunity.org/blog/2027-nye-party
 END:VEVENT
 BEGIN:VEVENT
-UID:1q30aak-1fxoq5o@greek-community-events
+UID:b18dek-1fxoq5o@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T133000Z
 DTEND:20270103T164500Z
-SUMMARY:ORTHROS & D. LITURGY
+SUMMARY:Orthros & D. Liturgy
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
-UID:1llreek-1x8kmd8@greek-community-events
+UID:6jzhik-1x8kmd8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T133000Z
 DTEND:20270110T164500Z
-SUMMARY:ORTHROS & D. LITURGY
+SUMMARY:Orthros & D. Liturgy
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
-UID:v1xkq5-9mif7h@greek-community-events
+UID:1f19pt9-9mif7h@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T133000Z
 DTEND:20270117T164500Z
-SUMMARY:ORTHROS & D. LITURGY
+SUMMARY:Orthros & D. Liturgy
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
-UID:1cyyin-ivfrwv@greek-community-events
+UID:lcb3lr-ivfrwv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T133000Z
 DTEND:20270124T164500Z
-SUMMARY:ORTHROS & D. LITURGY
+SUMMARY:Orthros & D. Liturgy
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
-UID:1xaww29-6ead41@greek-community-events
+UID:i94z69-6ead41@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T133000Z
 DTEND:20270131T164500Z
-SUMMARY:ORTHROS & D. LITURGY
+SUMMARY:Orthros & D. Liturgy
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT

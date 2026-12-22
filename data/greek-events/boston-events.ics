@@ -51,11 +51,11 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ib5oeg-hp7ac2@greek-community-events
+UID:1piiiq0-hp7ac2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
-SUMMARY:ST. GEORGE LADIES CHRISTMAS BRUNCH
+SUMMARY:St. George Ladies Christmas Brunch
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgelynn.org/
 END:VEVENT
@@ -445,11 +445,11 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 03/05/2027 Saints and Feast
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:t6gdz-l1w5yc@greek-community-events
+UID:1svr1av-l1w5yc@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
-SUMMARY:MARDI GRAS - AHEPA
+SUMMARY:Mardi Gras - AHEPA
 DESCRIPTION:Bartender George G\nAnnunciation Of The Virgin Mary Greek Orth
  odox Church
 URL:https://www.annunciationwoburn.org/
@@ -797,11 +797,11 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholaslex.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:aun461-163wl0c@greek-community-events
+UID:x604ex-163wl0c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270425
 DTEND;VALUE=DATE:20270426
-SUMMARY:PALM SUNDAY BAKE SALE
+SUMMARY:Palm Sunday Bake Sale
 DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT

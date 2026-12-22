@@ -39,11 +39,11 @@ DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1v94i4l-ewox0b@greek-community-events
+UID:17msq05-ewox0b@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261231
-SUMMARY:DISTRICT EVENT: Winter Youth Rally
+SUMMARY:District Event: Winter Youth Rally
 LOCATION:Atlanta\, GA\, USA
 DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
@@ -243,11 +243,11 @@ DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1oy8vn7-16firvl@greek-community-events
+UID:56pker-16firvl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270208
-SUMMARY:GREEK FESTIVAL
+SUMMARY:Greek Festival
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT
@@ -280,11 +280,11 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:3ajkuv-1m8u4ov@greek-community-events
+UID:ks7k2f-1m8u4ov@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270219T000000Z
 DTEND:20270219T020000Z
-SUMMARY:GREEK COMEDY SHOW
+SUMMARY:Greek Comedy Show
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT

@@ -6,11 +6,11 @@ X-WR-CALNAME:Greek events: Sydney
 X-WR-TIMEZONE:Australia/Sydney
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1p1fsjy-gbp6wb@greek-community-events
+UID:4atfam-gbp6wb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261222T060000Z
 DTEND:20261222T081500Z
-SUMMARY:ST ANASTASIA THE GREAT MARTYR Matins and Divine Liturgy in English
+SUMMARY:St Anastasia the Great Martyr Matins and Divine Liturgy in English
 LOCATION:St Spyridon Parish\, 72 Gardeners Road Kingsford\, NSW\, 2032 Aus
  tralia
 DESCRIPTION:Parish of Saint Spyridon
@@ -18,11 +18,11 @@ URL:https://stspyridon.org.au/events/st-eleftherios-the-hieromartyr-matins
  -and-divine-liturgy-es6gr-z9faf
 END:VEVENT
 BEGIN:VEVENT
-UID:1tmntmu-v2sxir@greek-community-events
+UID:cuwbom-v2sxir@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261223T190000Z
 DTEND:20261223T220000Z
-SUMMARY:DAY BEFORE CHRISTMAS Matins\, Royal Hours\, and Vesperal Divine Li
+SUMMARY:Day Before Christmas Matins\, Royal Hours\, and Vesperal Divine Li
  turgy of St Basil
 LOCATION:St Spyridon Parish\, 72 Gardeners Road Kingsford\, NSW\, 2032 Aus
  tralia
@@ -31,11 +31,11 @@ URL:https://stspyridon.org.au/events/day-before-christmas-matins-royal-hou
  rs-and-vesperal-divine-liturgy-of-st-basil
 END:VEVENT
 BEGIN:VEVENT
-UID:jpr8ua-svo0b0@greek-community-events
+UID:ixr2ci-svo0b0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T190000Z
 DTEND:20261224T220000Z
-SUMMARY:CHRISTMAS DAY (THE NATIVITY OF OUR LORD JESUS CHRIST) Matins and H
+SUMMARY:Christmas Day (The Nativity of Our Lord Jesus Christ) Matins and H
  ierarchical Divine Liturgy of St Basil
 LOCATION:St Spyridon Parish\, 72 Gardeners Road Kingsford\, NSW\, 2032 Aus
  tralia
@@ -44,11 +44,11 @@ URL:https://stspyridon.org.au/events/christmas-day-the-nativity-of-our-lor
  d-jesus-christ-matins-and-hierarchical-divine-liturgy-of-st-basil-1
 END:VEVENT
 BEGIN:VEVENT
-UID:2hkw8x-1utyd47@greek-community-events
+UID:39vh41-1utyd47@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T203000Z
 DTEND:20261225T230000Z
-SUMMARY:THANKSGIVING TO THE THEOTOKOS\, MOTHER OF GOD Matins and Divine Li
+SUMMARY:Thanksgiving to the Theotokos\, Mother of God Matins and Divine Li
  turgy
 LOCATION:St Spyridon Parish\, 72 Gardeners Road Kingsford\, NSW\, 2032 Aus
  tralia
@@ -57,11 +57,11 @@ URL:https://stspyridon.org.au/events/st-eleftherios-the-hieromartyr-matins
  -and-divine-liturgy-es6gr-z9faf-hrf92
 END:VEVENT
 BEGIN:VEVENT
-UID:gqa5fe-dv7i90@greek-community-events
+UID:bhirga-dv7i90@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T203000Z
 DTEND:20261227T000000Z
-SUMMARY:SUNDAY AFTER CHRISTMAS – ST STEPHANOS THE FIRST MARTYR Matins an
+SUMMARY:Sunday After Christmas – St Stephanos the First Martyr Matins an
  d Divine Liturgy
 LOCATION:St Spyridon Parish\, 72 Gardeners Road Kingsford\, NSW\, 2032 Aus
  tralia
@@ -70,11 +70,11 @@ URL:https://stspyridon.org.au/events/sunday-of-the-forefathers-celebration
  -of-st-spyridon-matins-and-divine-liturgy-j7src-x2daw
 END:VEVENT
 BEGIN:VEVENT
-UID:m4pl7e-iqm42s@greek-community-events
+UID:1fv6i7u-iqm42s@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270227T230000Z
 DTEND:20270228T000000Z
-SUMMARY:GREEK FEST AT DARLING HARBOUR
+SUMMARY:Greek Fest at Darling Harbour
 LOCATION:Tumbalong Park\, Darling Harbour
 DESCRIPTION:Greek Festival of Sydney
 URL:https://greekfestivalofsydney.com.au/program/event/greek-fest-atdarlin
