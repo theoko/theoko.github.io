@@ -9,6 +9,7 @@ Newest first.
 - New tab "Verdict" in the backtest: three things that would make the idea wrong, fixed before the results. Enough trades, money left after costs, and a better average than all breakouts without a filter. A blind pick of the same number of days shows how much of the difference is luck.
 - 3:30 Spread: "Priced" splits the sessions into calm, middle and wild days by the volatility index and shows whether waiting for calm days pays.
 - "Use the live engine's filters" never gave a trade without a gamma file: the estimate of gamma needs a wide opening range and the cap allows only narrow ones. The GEX limit now stays off until a file is loaded, and the page says why.
+- While other prices load, the open page shows the progress instead of the old results, and two pages that need the same prices share one download.
 
 ### GetMyCoat
 - One ticket for all the coats of a guest. "One more coat on this ticket" keeps the phone number and the code, a scan finds every hanger, and one press gives all of them back. A ticket that was sent before the second coat came stays good.

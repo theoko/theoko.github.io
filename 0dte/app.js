@@ -30,7 +30,10 @@ const STALE = new Error('Another source was picked.');
 async function loadBars(status) {
   const src = $('#source').value, file = $('#csv').files[0];
   const key = src === 'csv' ? `csv:${file?.name}:${file?.size}:${file?.lastModified}` : src === 'sim' ? 'sim:' + $('#seed').value : `${src}:${$('#span').value}`;
-  S.want = key; if (S.key === key && S.bars) return; let bars, label;
+  S.want = key; if (S.key === key && S.bars) return; if (S.load?.key !== key) { const p = readBars(key, src, file, status).finally(() => { if (S.load?.p === p) S.load = null; }); S.load = { key, p }; } return S.load.p; // two pages that ask for the same prices share one download
+}
+async function readBars(key, src, file, status) {
+  let bars, label;
   if (src === 'csv') {
     if (!file) throw new Error('Choose a CSV file first.');
     const got = E.parseBars(await file.text()), bad = got.bad;
@@ -68,12 +71,12 @@ function donut(rows, total, word) {
 const hbars = rows => { const top = Math.max(...rows.map(r => r[1]), 1); return h('div', { class: 'hbars' }, rows.map(([k, n, t]) => h('div', {}, h('span', {}, k), h('div', { class: 'b', style: `width:${n / top * 100}%` }), h('span', { class: 'num' }, t ?? n)))); };
 
 async function run() {
-  const host = $('#out'), both = t => { busy(host, t); busy($('#homeOut'), t); }; both('Loading bars');
+  const host = $('#out'), seen = [host, $('#homeOut'), ...['spread', 'sets'].filter(k => !$(`[data-panel=${k}]`).hidden).map(k => $(`#${k}Out`))], both = t => { for (const x of seen) busy(x, t); }; both('Loading bars');
   try {
     await loadBars(both);
     S.cfg = config(); S.results = E.runBacktest(S.days, gex(S.cfg), S.cfg);
     render(); home(); if (!$('[data-panel=spread]').hidden) spread(); if (!$('[data-panel=forward]').hidden) forward.draw($('#fwdOut')); if (!$('[data-panel=replay]').hidden) replay.draw($('#replayOut'), S); if (!$('[data-panel=sets]').hidden) rulesPage.draw($('#setsOut'), S);
-  } catch (e) { if (e === STALE) return; for (const x of [host, $('#homeOut'), ...(S.results ? [] : [$('#replayOut'), $('#setsOut')])]) fill(x, h('div', { class: 'note bad' }, e.message, MARKETS[$('#source').value] && '. You can still run simulated sessions or your own file.')); }
+  } catch (e) { if (e === STALE) return; for (const x of new Set([...seen, ...(S.results ? [] : [$('#replayOut'), $('#setsOut')])])) fill(x, h('div', { class: 'note bad' }, e.message, MARKETS[$('#source').value] && '. You can still run simulated sessions or your own file.')); }
 }
 
 function render() {
