@@ -1,10 +1,6 @@
-// The new question to Wikipedia, and names that mean something else, with the real sources. Prints counts and words only.
-import { pass, add, meant } from '../argus/deep.js'; import { readManifest, score } from '../argus/engine.js';
+// Wikipedia: accents, and the exact phrase against its words. Counts only.
+import { fromWiki, score } from '../argus/engine.js';
 const say = (...a) => console.log('##', ...a), wait = ms => new Promise(r => setTimeout(r, ms));
-await Promise.all([['federated learning', 'collaborative learning'], ['large language model', 'LLM'], ['sourdough', 'Sour bread', 'Natural leaven'], ['covered call', 'buy-write', 'covered put'], ['opening range breakout', 'ORB'], ['heart attack', 'myocardial infarction'], ['electric car', 'e-car']].map(async ([p, ...names], i) => {
-  await wait(i * 6000); const m = readManifest({ name: p, search: { phrases: [p] }, sources: { use: ['hackernews', 'openalex', 'crossref', 'wikipedia', 'stackoverflow', 'bluesky', 'archive'] } }).manifest, a = await pass(m, [p]), r = add([], a.items, m).results, w = a.rows.find(x => x.id === 'wikipedia'), W = a.items.filter(x => x.source === 'wikipedia');
-  say(p, '| Wikipedia has', w.of, 'read', w.read, w.end, w.error || '', 'fit', W.filter(x => score(x, m).score >= 1).length, 'with leftovers of markup', W.filter(x => /[{}|[\]]|==|''|<|\w=\w/.test(x.about)).length, 'mean length', Math.round(W.reduce((s, x) => s + x.about.length, 0) / W.length), '| all that fit', r.length);
-  for (const n of names) { const M = { ...m, also: [n] }, b = (await pass(M, [n])).items, t = meant(r, b, m.phrases, n, M); say(`${p} / ${n}`, 'same', t.same, 'fit', b.filter(x => score(x, M).score >= 1).length, 'left out', t.left, '|', t.words.slice(0, 14).join(' ')); }
-}));
-process.exit(0);
-// again
+const ask = async (lang, q, n = 1) => { const r = await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=${n}&format=json&origin=*`), j = await r.json().catch(() => ({})); await wait(2200); return j.query ? { of: j.query.searchinfo.totalhits, l: j.query.search } : { of: r.status + '!', l: [] }; };
+for (const [lang, a, b] of [['en', 'creme brulee', 'crème brûlée'], ['el', 'ελαιολαδο', 'ελαιόλαδο'], ['es', 'inteligencia artificial', 'computacion cuantica']]) say(lang, a, '/', b, 'text', (await ask(lang, `"${a}"`)).of, (await ask(lang, `"${b}"`)).of, 'source', (await ask(lang, `insource:"${a}"`)).of, (await ask(lang, `insource:"${b}"`)).of);
+for (const p of ['vector database', 'large language model', 'coat check']) for (const [n, q] of [['exact', `"${p}" insource:"${p}"`], ['words', `"${p}" ${p.split(' ').map(w => 'insource:' + w).join(' ')}`]]) { const { of, l } = await ask('en', q, 100), m = { phrases: [p], prefer: [], require: [], exclude: [], days: 365 }; say(p, n, 'has', of, 'read', l.length, 'fit', l.filter(x => score({ title: x.title, about: fromWiki(x.snippet), source: 'wikipedia' }, m).score).length); }
