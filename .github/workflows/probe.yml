@@ -1,0 +1,44 @@
+name: Probe
+on:
+  push:
+    branches: ["claude/project-thread-760xqd"]
+    paths: ["tools/**"]
+permissions:
+  contents: read
+jobs:
+  funds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node --no-warnings --max-old-space-size=8192 tools/t/scripts/funds-past.mjs --out /tmp/out
+      - run: ls -la /tmp/out && gzip -9c /tmp/out/past.json | base64 -w 20000 | sed 's/^/B64 /'
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { s: web, run: "node --version && npm test" }
+          - { s: data, run: "python --version && node --version && pnpm --version && python -m pytest" }
+          - { s: api, run: "go version && go test ./... && terraform version" }
+          - { s: java, run: "java -version && mvn --batch-mode -q verify" }
+          - { s: old, run: "php --version && ruby --version && composer test && bundle exec rspec" }
+          - { s: net, run: "dotnet --version && dotnet run" }
+          - { s: rs, run: "cargo test" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: mkdir -p /tmp/v && cp data/versions/index.json /tmp/v/ && node --no-warnings tools/t/scripts/versions.mjs --out /tmp/v | grep image
+      - run: node --no-warnings tools/gen.mjs /tmp/v/index.json && cat tools/samples/${{ matrix.s }}/.devcontainer/devcontainer.json
+      - run: npm install -g @devcontainers/cli
+      - run: time devcontainer up --workspace-folder tools/samples/${{ matrix.s }}
+      - run: devcontainer exec --workspace-folder tools/samples/${{ matrix.s }} bash -lc '${{ matrix.run }}'
+      - if: matrix.s == 'web'
+        run: node -p "'IMG ' + JSON.stringify(JSON.parse(require('fs').readFileSync('/tmp/v/index.json')).images)"

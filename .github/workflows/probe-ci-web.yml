@@ -1,0 +1,37 @@
+name: Probe CI web
+on:
+  push:
+    paths: ["tools/**"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/samples/web
+    services:
+      postgres:
+        image: "postgres:19"
+        env:
+          POSTGRES_USER: dev
+          POSTGRES_PASSWORD: dev
+          POSTGRES_DB: app
+        ports:
+          - "5432:5432"
+        options: "--health-cmd \"pg_isready -U dev -d app\" --health-interval 5s --health-timeout 5s --health-retries 20"
+      redis:
+        image: "redis:8.12"
+        ports:
+          - "6379:6379"
+        options: "--health-cmd \"redis-cli ping\" --health-interval 5s --health-timeout 5s --health-retries 20"
+    env:
+      DATABASE_URL: "postgresql://dev:dev@127.0.0.1:5432/app"
+      REDIS_URL: "redis://127.0.0.1:6379"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+      - run: npm install
+      - run: npm run test
