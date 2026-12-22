@@ -486,15 +486,6 @@ DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
 URL:https://www.thecathedralnyc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1bi9q7x-nyqvyo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T000000Z
-DTEND:20261225T013000Z
-SUMMARY:Small Vespers (7pm) & Bible Study (7:30pm)
-DESCRIPTION:Archangel Michael Greek Orthodox Church
-URL:http://www.archangelmichaelchurch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:d9e6p-1z12st6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T000000Z
@@ -4307,11 +4298,11 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:111ghh5-rv5j5r@greek-community-events
+UID:hgng5p-rv5j5r@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270209T003000Z
 DTEND:20270209T023000Z
-SUMMARY:GOYA Valentine's Party-gym
+SUMMARY:GOYA Valentine's Party- HR - hosting Fr Nicholas Delavaris
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT

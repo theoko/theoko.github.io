@@ -95,15 +95,6 @@ DESCRIPTION:FAMILY ICE SKATING: HOLIDAY ESCAPADE 5:50 p.m. – 6:50 p.m. (
 URL:https://www.stdemetrioschicago.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:k7uhsp-hoh7zw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T010000Z
-DTEND:20261224T030000Z
-SUMMARY:YAL outing
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
-URL:https://www.ssconstantineandhelen.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1h4w83q-15ixwz3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T173000Z
@@ -181,10 +172,10 @@ DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1mserpv-4owa2x@greek-community-events
+UID:3j94lh-179ypen@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261230T220000Z
-DTEND:20261231T030000Z
+DTSTART:20261230T160000Z
+DTEND:20261230T200000Z
 SUMMARY:Prosphoro Workshop
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
@@ -621,6 +612,15 @@ DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις -
  ν Ἰουδαίους· Ἀμὴν ἀμὴν λέγω ὑμῖν\, \nSa
  int George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:vhb736-1np6iix@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T010000Z
+DTEND:20270120T030000Z
+SUMMARY:Ladies Bookclub
+DESCRIPTION:Saint Andrew's Greek Orthodox Church
+URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
 UID:199qso4-1ntf8fw@greek-community-events
@@ -1093,6 +1093,15 @@ DTEND:20270214T191500Z
 SUMMARY:International Sunday
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:l3jtdw-6ovk8a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T220000Z
+DTEND:20270215T040000Z
+SUMMARY:Fishermen's Super Bowl Party
+DESCRIPTION:Saint Andrew's Greek Orthodox Church
+URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
 UID:1eex764-1t5ay9e@greek-community-events
