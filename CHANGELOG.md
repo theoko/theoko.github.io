@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 3.15.1 (2026-12-22)
+
+- Argus: the lists in "Who is behind it?" start right under their headings, also when a longer one is open beside them.
+
 ## 3.15.0 (2026-12-22)
 
 ### Dev Env AI
