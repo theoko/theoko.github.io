@@ -69,4 +69,34 @@ DESCRIPTION:Parish of Saint Spyridon
 URL:https://stspyridon.org.au/events/sunday-of-the-forefathers-celebration
  -of-st-spyridon-matins-and-divine-liturgy-j7src-x2daw
 END:VEVENT
+BEGIN:VEVENT
+UID:1fp2rxf-596fvc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Applications close Friday
+DESCRIPTION:Greek Festival of Sydney
+URL:https://greekfestivalofsydney.com.au/program/event/greek-fest-atdarlin
+ g-harbour-2
+END:VEVENT
+BEGIN:VEVENT
+UID:m4pl7e-iqm42s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270227T230000Z
+DTEND:20270228T000000Z
+SUMMARY:GREEK FEST AT DARLING HARBOUR
+DESCRIPTION:Greek Festival of Sydney
+URL:https://greekfestivalofsydney.com.au/program/event/greek-fest-atdarlin
+ g-harbour-2
+END:VEVENT
+BEGIN:VEVENT
+UID:jyioas-iqm42s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270227T230000Z
+DTEND:20270228T000000Z
+SUMMARY:Tumbalong Park\, Darling Harbour
+DESCRIPTION:Greek Festival of Sydney
+URL:https://greekfestivalofsydney.com.au/program/event/greek-fest-atdarlin
+ g-harbour-2
+END:VEVENT
 END:VCALENDAR
