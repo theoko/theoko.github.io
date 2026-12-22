@@ -16,9 +16,11 @@ const TIME = ['1 month', '3 months', '6 months', '12 months'], INDEX = { SPY: ['
 const sign = (x, d = 1) => { if (x == null) return '—'; const t = Math.abs(x * 100).toFixed(d); return `${+t ? (x < 0 ? '−' : '+') : ''}${t}%`; }, tone = x => (x == null ? '' : x < 0 ? 'bad' : 'good'), num = n => n.toLocaleString('en-US'), date = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
 const got = {}, sets = { insiders: 'all', house: 'all', both: 'both' }; let data, who = 'insiders', hold = 1, index = 'SPY', shown = null;
 
+/** On a phone the open tab may be out of sight. */
+const bring = tabs => { const on = tabs.querySelector('.on'); tabs.scrollLeft = on.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2; };
 export function backtest(host, use, arg) {
   who = Object.hasOwn(WHOSE, arg || '') ? arg : 'insiders'; const w = WHOSE[who], mine = who, tabs = h('div', { class: 'tabs', role: 'group', 'aria-label': 'Whose purchases' }, Object.entries(WHOSE).map(([k, x]) => h('a', { href: '#backtest' + (k === 'insiders' ? '' : '=' + k), 'aria-current': k === who && 'true', class: k === who && 'on' }, x.tab)));
-  if (got[who]) { data = got[who]; if (shown !== who) { shown = who; draw(host, use); } return; } shown = null; fill(host, tabs, h('div', { class: 'panel row' }, h('span', { class: 'spin' }), 'Loading filings and prices'));
+  if (got[who]) { data = got[who]; if (shown !== who) { shown = who; draw(host, use); } return; } shown = null; fill(host, tabs, h('div', { class: 'panel row' }, h('span', { class: 'spin' }), 'Loading filings and prices')); bring(tabs);
   loadData(w.file).then(d => { got[mine] = { ...d, ...w.read(d), tabs, years: Math.round(d.days.length / 252) }; for (const e of [...got[mine].list, ...(got[mine].sells || [])]) e.c = d.names[e.t]; if (who === mine) { data = got[mine]; shown = mine; draw(host, use); } }, () => who === mine && fill(host, tabs, h('div', { class: 'note bad' }, 'The backtest did not load. Reload the page to try again.')));
 }
 
@@ -36,7 +38,7 @@ function draw(host, use) {
     who === 'house' && [sold(data, set, hold, ix, INDEX[index][1], TIME[hold]), members(data, hold, ix, INDEX[index][1], TIME[hold])],
     h('h2', {}, 'By holding time'), dataTable([{ h: 'Sold after', v: r => r.i, c: r => h('span', { class: 'nowrap' }, TIME[r.i]) }, { h: 'Purchases', v: r => r.n, c: r => num(r.n), r: true }, ...[['Average', 'mean'], ['Middle one', 'median'], [INDEX[index][0], 'market'], ['Difference', 'over']].map(([t, k]) => ({ h: t, v: r => r[k], c: r => h('span', { class: tone(r[k]) }, sign(r[k])), r: true })), { h: 'Range by chance', v: r => r.range?.[0] ?? -9, c: r => (r.range ? `${sign(r.range[0])} to ${sign(r.range[1])}` : 'too few periods'), r: true }, { h: 'Beat the index', v: r => r.won, c: r => `${Math.round(r.won * 100)}%`, r: true }], all.map((x, i) => x && { ...x, i }).filter(Boolean)),
     h('h2', {}, 'Every purchase counted'), dataTable([{ h: 'Filed', v: r => r.d, c: r => h('span', { class: 'nowrap' }, r.d) }, { h: 'Company', v: r => r.t, c: r => h('span', { class: 'wide', style: 'display:inline-block' }, h('a', { href: '#company=' + encodeURIComponent(r.t) }, h('strong', {}, r.t)), ' ', use.title(r.c)) }, who === 'house' ? { h: 'Members', v: r => r.who.join(', '), c: r => h('span', { class: 'wide', style: 'display:inline-block' }, r.who.join(', ')) } : null, who === 'both' ? null : { h: who === 'house' ? 'At least' : 'Bought', v: r => r.value, c: r => compact(r.value), r: true }, who === 'both' ? null : { h: 'Buyers', v: r => r.buyers, r: true }, who === 'house' ? { h: 'Days later', v: r => r.lag, r: true } : null, { h: TIME[hold], v: r => r.r[hold], c: r => h('span', { class: tone(r.r[hold]) }, sign(r.r[hold])), r: true }, { h: 'Against the index', v: r => r.o, c: r => h('span', { class: tone(r.o) }, sign(r.o)), r: true }].filter(Boolean), list.filter(e => e.r[hold] != null).map(e => ({ ...e, o: e.r[hold] - (ix[e.i + HOLDS[hold]] / ix[e.i] - 1) })).reverse(), { limit: 25 }),
-    w.how(data));
+    w.how(data)); bring(data.tabs);
 }
 
 function account(c) {
