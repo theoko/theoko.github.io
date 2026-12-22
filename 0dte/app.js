@@ -3,6 +3,7 @@ import { lineChart, barChart, candleChart } from '../assets/lib/chart.js';
 import { toCsv } from '../assets/lib/csv.js';
 import { chain, gammaByStrike } from '../assets/lib/deribit.js';
 import * as E from './engine.js';
+import { coin, halves } from './luck.js';
 import { simulate, btcBars } from './data.js';
 
 const S = { bars: null, days: null, label: '', gexText: null, results: null, cfg: null, key: '', sub: {} };
@@ -77,7 +78,7 @@ function render() {
       barChart(each, { values: traded.map(x => x.dollars), labels: traded.map(x => x.date), label: 'Profit and loss of each trade', fmt: v => money(v), height: 300 });
       if (months.size > 1) barChart(pl, { values: [...months.values()], labels: [...months.keys()], label: 'Profit and loss by month', fmt: v => money(v) });
     }],
-    ['trades', 'Trade log', box => fill(box, log(S.results))], ['sweep', 'Parameter sweep', sweep],
+    ['trades', 'Trade log', box => fill(box, log(S.results))], ['sweep', 'Parameter sweep', sweep], ['luck', 'Luck check', luck],
     ['chart', 'Chart', box => { const l = traded.length ? traded : S.results.filter(x => x.orbHigh != null), pick = h('select', { 'aria-label': 'Session', style: 'max-width:260px', onchange: () => showDay(l[+pick.value]) }, l.map((x, i) => h('option', { value: i }, `${x.date}, ${RESULT[x.result].toLowerCase()}`)).reverse()); fill(box, l.length ? [h('label', { class: 'f' }, 'Session', pick), h('div', { id: 'day' })] : h('div', { class: 'note' }, 'No session to draw.')); if (l.length) { const i = S.pick && l.findIndex(x => x.date === S.pick); pick.value = i >= 0 && i != null ? i : l.length - 1; showDay(l[+pick.value]); } }]]);
   fill($('#out'), parts, t.nodes); t.open();
 }
@@ -137,6 +138,22 @@ async function sweep(host) {
   if (S.sub.backtest !== 'sweep') return;
   fill(host, h('p', { class: 'muted' }, 'The same bars with one setting changed at a time. The best row of a sweep is usually partly luck, so treat the ranking as a question, not an answer.'),
     grid(['Variation', ...['Trades', 'Total', 'Average', 'Win rate', 'Profit factor', 'Sharpe', 'Drawdown'].map(t => ({ t, r: 1 }))], rows.map(({ label, s }) => [label === 'Your settings' ? h('b', {}, label) : label, s.trades, money(s.total), money(s.avg, 2), s.trades ? pct(s.winRate) : '—', s.profitFactor?.toFixed(2) ?? '—', s.sharpe?.toFixed(2) ?? '—', money(s.maxDrawdown)])));
+}
+
+// ---------- luck ----------
+async function luck(host) {
+  busy(host, 'Tossing coins'); await new Promise(r => setTimeout(r, 30)); const c = { ...S.cfg, fill: 'close' }, k = coin(S.days, E.runBacktest(S.days, gex(c), c), c), w = halves(S.days, gex, c, { least: 8 }); if (S.sub.backtest !== 'luck') return;
+  const box = h('div', { style: '--chart-up:#8494a7' }), avg = s => (s.trades ? money(s.avg, 2) : '—');
+  fill(host, S.cfg.fill === 'level' && h('div', { class: 'note' }, 'Both checks enter at the close of the bar that broke out, a price you could have had. So the totals differ from the other tabs.'),
+    h('h3', {}, 'Would a coin have done as well?'), !k ? h('div', { class: 'note' }, 'Fewer than 5 trades. Loosen the filters or load more days.') : [
+      h('p', {}, `The rules picked the side of ${k.n} trades and made ${money(k.real)}. Here a coin picks the side of the same trades, ${k.runs.toLocaleString('en-US')} times over. Nine times in ten the coin ended between ${money(k.low)} and ${money(k.high)}.`), box,
+      h('div', { class: 'note' + (k.p <= 0.05 ? ' good' : '') }, `${pct(k.p, k.p < 0.1 ? 1 : 0)} of the coin runs did at least as well. ${k.p <= 0.05 ? 'A coin rarely does this well. That is a reason to test more days, not a proof.' : 'A coin does this well often enough, so the direction rule shows no edge on these days.'}`)],
+    h('h3', {}, 'Does the best setting stay best?'), !w ? h('div', { class: 'note' }, 'This needs at least 40 sessions, and a setting with at least 8 trades in the first half.') : [
+      h('p', {}, `Before ${w.cut}, the best of the ${w.rows.length} settings was “${w.best.label}” with ${avg(w.best.first)} a trade. After it, the same setting made ${avg(w.best.second)} a trade`, w.best.second.trades ? ` and came in as number ${w.rank} of ${w.of}.` : ', because it did not trade.'),
+      grid(['Setting', { t: 'Trades before', r: 1 }, { t: 'Average before', r: 1 }, { t: 'Trades after', r: 1 }, { t: 'Average after', r: 1 }], [...w.rows].sort((a, b) => b.first.avg - a.first.avg).map(r => [r === w.best ? h('b', {}, r.label) : r.label, r.first.trades, avg(r.first), r.second.trades, avg(r.second)])),
+      h('p', { class: 'muted' }, 'A real edge keeps most of its size on days it was not chosen on. Many settings share the same trades, so close rows are not separate proof.')]);
+  if (!k) return; const bins = E.histogram([...k.totals, k.real], 41), at = bins.findIndex(b => k.real <= b.to);
+  barChart(box, { values: bins.map(b => b.n), labels: bins.map(b => money((b.from + b.to) / 2)), label: `Totals of ${k.runs} coin runs. The rules made ${money(k.real)}`, fmt: v => (Number.isInteger(v) ? v.toLocaleString('en-US') : ''), height: 300, mark: { i: at < 0 ? bins.length - 1 : at, name: 'The rules' } });
 }
 
 // ---------- 3:30 spread ----------

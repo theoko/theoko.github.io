@@ -10,6 +10,10 @@ Newest first.
 - The Backtest job also writes how much each share moved over the last year.
 - The menu fits on a laptop screen.
 
+### 0DTE
+- New tab Luck check in the backtest. It tosses a coin for the side of the same trades 5,000 times and shows how often the coin does as well as the rules.
+- It also picks the best setting on the first half of the days and shows how that setting did on the second half.
+
 ### Greek Events
 - Correct a title, a day, an hour or a place, hide an event, or hide everything from one organizer. It stays in your browser, and you can undo it.
 - Share a link that opens one event.
