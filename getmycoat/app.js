@@ -138,13 +138,15 @@ function pair(note) {
   fill(app, head(t('pairH')), h('div', { class: 'stack' }, box, h('p', { class: 'muted small' }, t('pairPriv')), h('p', { class: 'muted small' }, t('pairOdd'))));
   if (!globalThis.RTCPeerConnection) return fill(box, h('p', {}, t('pairNo')));
   if (link?.up) return fill(box, h('p', { class: 'big-line' }, light(), ' ', t('pairOn')), h('div', { class: 'row', style: 'justify-content:center' }, h('a', { class: 'btn primary', href: '#desk' }, t('desk')), btn(t('pairEnd'), () => ask(t('pairEndQ'), t('pairEnd'), () => { part(); const { pair: _, ...rest } = st; if (keep(rest)) draw(); }, true), 'danger')));
-  if (note) say(note); part(); const l = connect(0, () => { if (box.isConnected) { frame('app'); pair('pairFail'); } }), code = h('div', {}, h('p', { class: 'muted' }, t('pairWait'))), paste = h('input', { 'aria-label': t('pairPaste'), placeholder: '…#q=', autocomplete: 'off', spellcheck: 'false' }); let url = '';
+  if (note) say(note); part(); const l = connect(0, () => { if (box.isConnected) { frame('app'); pair('pairFail'); } }), code = h('div', {}, h('p', { class: 'muted' }, t('pairAllow'))), paste = h('input', { 'aria-label': t('pairPaste'), placeholder: '…#q=', autocomplete: 'off', spellcheck: 'false' }); let url = '';
   const take = async s => { const x = D.readPair(s); if (x?.kind !== 'answer') { say('pairBad'); return false; } try { if (await l.accept(x)) { fill(msg); return true; } } catch { /* said below */ } say('pairBad'); return false; };
   fill(box, h('p', {}, h('b', {}, '1. '), t('pair1')), code, h('p', {}, h('b', {}, '2. '), t('pair2')), cam, msg, h('details', {}, h('summary', {}, t('pairNoCam')), h('div', { class: 'stack' }, h('div', { class: 'row' }, btn(t('copy'), () => url && copy(url))), h('label', { class: 'f' }, t('pairPaste'), paste), btn(t('pairUse'), () => take(paste.value), 'primary'))));
   const gone = () => !box.isConnected;
   (async () => {
     // The camera comes first: once it is allowed, the code holds the address of this device, which more networks accept than a hidden one.
-    const v = h('video'); let last = ''; fill(cam, v); try { const stop = await scan(v, s => { const x = D.readPair(s); if (x?.kind !== 'answer' || s === last) return false; last = s; take(s).then(ok => { if (ok) { stop(); fill(cam); } }); return false; }); if (gone()) return stop(); stopCam = stop; } catch { fill(cam, h('p', { class: 'small muted' }, t('noCamPair'))); }
+    // Someone who leaves the browser's question unanswered gets the code all the same after eight seconds.
+    const v = h('video'); let last = ''; fill(cam, v); const camera = (async () => { try { const stop = await scan(v, s => { const x = D.readPair(s); if (x?.kind !== 'answer' || s === last) return false; last = s; take(s).then(ok => { if (ok) { stop(); fill(cam); } }); return false; }); if (gone()) return stop(); stopCam = stop; } catch { fill(cam, h('p', { class: 'small muted' }, t('noCamPair'))); } })();
+    await Promise.race([camera, new Promise(r => setTimeout(r, 8000))]); if (gone()) return;
     try { url = await l.invite(BASE, st.settings.venue, st.pair?.id); } catch { if (!gone()) say('pairNo'); return; } if (gone()) return; try { localStorage.setItem(INVITING, `${l.id} ${Date.now()}`); } catch { /* only a safeguard */ } fill(code, qr(url, 'L'));
   })();
 }
