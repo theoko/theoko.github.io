@@ -2,6 +2,24 @@
 
 Newest first.
 
+## 3.14.0 (2026-12-22)
+
+### Home page
+- One line under six of the projects says what the app holds right now: how large the search index is, the next open event and its city, what insiders filed on the last day, the newest versions of the main tools. Each line opens that page. It comes from the data the apps themselves show, and without data there is no line.
+
+### All pages
+- Right after a new version goes out, a browser can hold old files next to new ones, and then a page did not start. It now notices, fetches its files again and opens once more by itself.
+
+### tSearch
+- Comparisons find companies under their short name: "Tesla vs BMW", "Ford vs Toyota", "Chelsea vs Arsenal". When both names have another meaning, the pair that belongs together is taken, as in "Oracle vs SAP".
+- The card says what else a name can mean, and one click compares that instead.
+
+### Greek Events
+- New organizers: the Anglo-Hellenic League and the Hellenic Observatory of the LSE in London, the Antipodes Festival in Melbourne and the Greek Festival of Sydney.
+- The names of people who bake the altar bread or pay for a coffee hour are taken out of titles, as those of memorials already were.
+- A site that writes 00:00 because it only knows the day no longer gives an event at midnight.
+- A link can open a city: `greek-events/?city=chicago`. The city you picked yourself is remembered as before.
+
 ## 3.13.0 (2026-12-22)
 
 ### tSearch

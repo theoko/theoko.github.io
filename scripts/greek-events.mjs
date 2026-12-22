@@ -5,7 +5,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import dns from 'node:dns/promises'; import { parseArgs } from 'node:util';
 import { Net, pool } from './lib/net.mjs'; import { checkUrl, isPrivateAddress } from '../argus/guard.js';
 import { CITIES, MIRRORS, overpassQuery, nominatimUrls, fromNominatim, places } from '../greek-events/cities.js'; import { calendarHints, classify, discover, isShell, dedupe, icsEvents, jsonLdEvents, robotsAllows, toIcs, toLocal } from '../greek-events/extract.js';
-import { dayEvents, hourFor, jsonEvents, microEvents, oneEvent, scriptEvents, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { PUPILS, hostOf, siteOf, withSites } from '../greek-events/sites.js';
+import { dayEvents, festivalOf, hourFor, jsonEvents, microEvents, oneEvent, scriptEvents, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { PUPILS, hostOf, siteOf, withSites } from '../greek-events/sites.js';
 const { values: a } = parseArgs({ options: { city: { type: 'string' }, minutes: { type: 'string', default: '20' }, out: { type: 'string', default: 'data/greek-events' }, ahead: { type: 'string', default: '150' } } });
 const AGENT = 'GreekCommunityEvents', net = new Net({ ua: `${AGENT}/1.0`, perSec: { 'calendar.google.com': 3, 'nominatim.openstreetmap.org': 0.8 }, retries: 1, timeout: 25000 }), over = new Net({ ua: `${AGENT}/1.0`, defaultPerSec: 0.25, retries: 0, timeout: 45000 });
 const OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, wanted = a.city ? CITIES.filter(c => a.city.split(',').includes(c.id)) : CITIES;
@@ -27,7 +27,7 @@ const rules = new Map();
 function robots(origin) { if (!rules.has(origin)) rules.set(origin, safeGet(origin + '/robots.txt', { maxBytes: 5e5, retries: 0 }).then(r => (r.ok && !/<html/i.test(r.body) ? r.body : !r.ok && r.error === 'network' ? null : ''))); return rules.get(origin); }
 const may = async u => { const x = new URL(u); return x.hostname === 'calendar.google.com' || robotsAllows((await robots(x.origin)) || '', AGENT, x.pathname + x.search); };
 
-async function site(p, win, { pages: first = [], each, home: atHome } = {}) {
+async function site(p, win, { pages: first = [], each, home: atHome, festival } = {}) {
   if (PUPILS.has(hostOf(p.web))) return { status: 'pupils', events: [] };
   if ((await robots(new URL(p.web).origin)) == null) return { status: 'unreachable', events: [] }; if (!(await may(p.web))) return { status: 'robots', events: [] };
   const home = await safeGet(p.web, { maxBytes: 4e6 }); if (!home.ok) return { status: home.error || 'error', events: [] };
@@ -50,6 +50,7 @@ async function site(p, win, { pages: first = [], each, home: atHome } = {}) {
   for (const f of [...feeds].slice(0, 6)) { const r = await ask(f, 40e6); if (r && calendar(r)) feed(r.body); else if (r) no.set('not_a_calendar', (no.get('not_a_calendar') || 0) + 1); }
   if (!events.length) for (const u of [...json].slice(0, 2)) { const x = new URL(u); x.searchParams.set('start', win.from + 'T00:00:00'); x.searchParams.set('end', win.to + 'T00:00:00'); const r = await ask(x.href); if (r) events.push(...jsonEvents(r.body, { ...opt, page: base })); }
   if (!events.length) events.push(...(timed.length ? timed : written));
+  if (festival) events.splice(0, Infinity, ...festivalOf(events, { title: p.name, place: p.address || '', url: p.web, source: p.name }));
   // A page that refused may hold more than what was found, so what was known before stays next to it.
   const why = [...no].map(([k, n]) => `${n} ${k}`).join(', '), refused = [...no.keys()].some(k => !['robots', 'http_404', 'not_a_calendar'].includes(k)); return { status: 'ok', kept: refused, why, events, feeds: used, hints: [...hints].join(' ') };
 }

@@ -28,3 +28,9 @@ test('memorials and offerings lose the names of the people they are for', () => 
   const e = title => ({ title, about: '', place: '', start: '2027-01-10T10:00', source: 'S', kind: 'service' }); assert.deepEqual(classify(['Memorial Service: Jane Example', 'Busy', 'Great Vespers & Artoklasia for Jane Example', 'Προεόρτια τῶν Φώτων', '☦'].map(e)).map(x => x.title), ['Great Vespers', 'Προεόρτια τῶν Φώτων', '☦']);
 });
 test('a place that the map gives the website of another one is not read from there', () => { const at = id => withSites([{ id, name: 'Museum', web: 'https://www.nationalhellenicmuseum.org/', status: 'ok' }], 'san-francisco').find(p => p.id === id); assert.equal(at('node/368174453').web, ''); assert.equal(at('node/1').web, 'https://www.nationalhellenicmuseum.org/'); });
+test('who baked the altar bread or pays for a coffee hour is not told', () => {
+  for (const x of ['Prosforo: Maria Example', 'Prosphora - Maria and Nikos Example', 'Artoclasia: Nikos and Maria Example', 'Πρόσφορο: Μαρία Παράδειγμα']) assert.equal(withoutNames(x), '', x);
+  assert.equal(withoutNames('Divine Liturgy, Prosphoro baked by Maria Example'), 'Divine Liturgy, Prosphoro'); assert.equal(withoutNames('Example coffee hour'), 'Coffee hour'); assert.equal(withoutNames('Nikos & Maria Example Coffee Hour'), 'Coffee Hour');
+  assert.equal(withoutNames('Bring a dish. Prosforo: Maria Example. Coffee follows.', true), 'Bring a dish. Prosforo. Coffee follows.');
+  for (const x of ['Prosphoro Workshop', 'Prosforo: Baking class', 'Prosforo - Youth baking day', 'Community Coffee Hour', 'Go Red Coffee Hour', 'YAL Coffee Hour Pizza Fundraiser Sale', 'JOY - hall after coffee hour', 'Coffee Hour', 'Greek Dance Preview and coffee hour', 'Greek School ~ Artoclasia- 3 Hierarchs']) assert.equal(withoutNames(x), x, x);
+});

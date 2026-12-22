@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { clock, hourFor, microEvents, oneEvent, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { PUPILS, SITES, siteOf, hostOf, withSites } from '../greek-events/sites.js'; import { CITIES } from '../greek-events/cities.js'; import { checkUrl } from '../argus/guard.js';
+import { clock, festivalOf, hourFor, microEvents, oneEvent, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { PUPILS, SITES, siteOf, hostOf, withSites } from '../greek-events/sites.js'; import { CITIES } from '../greek-events/cities.js'; import { checkUrl } from '../argus/guard.js';
 const opt = { tz: 'Australia/Sydney', from: '2026-12-22', to: '2027-05-21', source: 'Sample Parish', page: 'https://example.org/events' }, short = l => l.map(e => [e.title, e.start, e.end, e.place, e.url]);
 
 test('Wix: the list in the page, in the time of the city, without cancelled or undated ones', () => {
@@ -44,4 +44,12 @@ test('a card that is one link, with its date in a heading of its own', () => {
 });
 test('the hour of a list counts only behind the same day', () => {
   const li = '<h2>New Year</h2><p>at the Centre on 16 Jan at 19:30</p><p>Doors 18:00</p>'; assert.equal(hourFor(li, '2027-01-16'), '2027-01-16T19:30'); assert.equal(hourFor(li, '2027-01-17'), '2027-01-17'); assert.equal(hourFor(li, '2027-06-16'), '2027-06-16'); assert.equal(hourFor('January 16th, 7 pm', '2027-01-16'), '2027-01-16T19:00'); assert.equal(hourFor('16 Jan', '2027-01-16'), '2027-01-16'); assert.equal(hourFor('', '2027-01-16'), '2027-01-16');
+});
+test('the site of a festival gives one event, not one for every heading next to its dates', () => {
+  const e = (start, title) => ({ start, title }), about = { title: 'Street Festival', place: 'Main Street', url: 'https://festival.test/', source: 'Street Festival' }, l = festivalOf([e('2027-02-28', 'Stages'), e('2027-02-27T11:00', 'Food'), e('2027-02-28', 'Parking'), e('2027-05-01', 'Applications')], about);
+  assert.equal(l.length, 1); assert.deepEqual([l[0].title, l[0].start, l[0].end, l[0].allDay, l[0].kind], ['Street Festival', '2027-02-27', '2027-03-01', true, 'event'], 'the end is the day after, as in a calendar file'); assert.deepEqual(festivalOf([], about), []);
+});
+test('00:00 in a time tag without an hour next to it means that only the day is known', () => {
+  const opt = { tz: 'Europe/London', from: '2027-01-01', to: '2027-06-01', page: 'https://example.org/', source: 'X' }, one = (v, text) => timeEvents(`<h3>Lecture on Rhodes</h3><time datetime="${v}">${text}</time>`, opt)[0];
+  assert.equal(one('2027-01-28T00:00:00', '28 January 2027').start, '2027-01-28'); assert.equal(one('2027-01-28T00:00:00Z', '28 January, 6.30pm').start.slice(0, 10), '2027-01-28'); assert.equal(one('2027-01-28T18:30:00', '28 January').start, '2027-01-28T18:30'); assert.equal(one('2027-04-30T00:00', '12:00 am').start, '2027-04-30T00:00');
 });
