@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="teddy.css">
 </head>
 <body>
-<div id="home">
+<main id="home">
   <h1 id="logo"><span class="t">t</span><span class="rest">eddy</span></h1>
   <p id="stats">loading index…</p>
   <form id="home-form" autocomplete="off" role="search">
@@ -30,7 +30,7 @@
   </form>
   <div class="cats" id="cats"></div>
   <div class="suggest"><span class="lead-in">TRY</span><div class="row" id="try"></div></div>
-  <a class="mapcard" href="graph.html" aria-label="Open the map">
+  <a class="mapcard" href="graph.html">
     <canvas id="mini" aria-hidden="true"></canvas>
     <span class="cap"><span class="th">✦ the map</span><span class="td" id="mapline">see how every page and idea in here connects to the others</span></span>
   </a>
@@ -45,9 +45,10 @@
     <span class="pipeline">crawl → index → rank → cite · it all runs in your browser · <a href="selftest.html">self-test</a> · <a href="claude.html">ask from Claude</a></span>
     <span class="foot-right"><a href="../">all projects</a><a href="https://gitlab.com/theoko/tsearch_public" rel="noopener">2018 source</a><button class="theme-toggle" type="button"></button></span>
   </div>
-</div>
+</main>
 
-<div id="results-view" hidden>
+<main id="results-view" hidden>
+  <h1 class="sr">Search results</h1>
   <div id="topbar">
     <a class="mini-logo" href="./" aria-label="teddy, home"><span class="t">t</span><span class="rest">eddy</span></a>
     <form id="res-form" autocomplete="off" role="search"><div class="ac-wrap"><input id="q-res" type="text" aria-label="Search"><div id="ac-res" class="ac-list"></div></div></form>
@@ -59,7 +60,7 @@
     <p>teddy is the revival of tSearch, which began in 2018 as a Laravel and Elasticsearch app with a Java crawler. This one keeps the idea and drops the server: a crawler reads its pages once a week, and your browser does the searching.</p>
     <p id="corpus"></p>
   </footer>
-</div>
+</main>
 <noscript><p style="text-align:center">teddy searches inside your browser, so it needs JavaScript.</p></noscript>
 <script type="module" src="app.js"></script>
 </body>

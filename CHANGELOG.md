@@ -2,6 +2,21 @@
 
 Newest first.
 
+## 3.21.0 (2026-12-22)
+
+### Stock Trends
+- Sentiment has a second tab, "Fear and greed": a number from 0 to 100 for every company, as the original had it for the market portal, with its weights. On a full year of prices it gives the same result. It opens with the companies that known funds own, the most fearful first. Every other share with enough prices can be looked up.
+- "Did it pay to buy fear?": every month since autumn 2022, the companies that funds owned by the reports of that time, sorted by their number, and what they did in the next one, three and six months against all of them. Companies that failed later are in it.
+- The page of a company shows its number.
+- Prices come from the SEC two to four weeks late, and the page says up to which day.
+
+### tSearch
+- "NVDA fear and greed", or just the ticker, shows the number on the card of the company.
+
+### All apps
+- Small grey text is darker in tSearch, Argus, Greek Events and Dev Env AI, so that it can be read (4.5 to 1 or more against the page). A test keeps it so.
+- Pages have headings in order, a main area and named menus, so that a screen reader can move through them. Months in Greek Events are headings.
+
 ## 3.20.0 (2026-12-22)
 
 ### Dev Env AI

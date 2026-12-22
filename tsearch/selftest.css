@@ -1,6 +1,6 @@
 /* The self-test page: tiles, a table for each group of searches, blue to violet bars for the most linked pages. */
 #wrap { max-width:960px; margin:0 auto; padding:0 16px 60px; } #wrap [hidden] { display:none; }
-#wrap #topbar { display:flex; align-items:center; gap:18px; padding:16px 0; margin:0; border-bottom:1px solid var(--line-hair); } #wrap .back { color:var(--brand); font-size:.86rem; text-decoration:none; } #wrap .theme-toggle { margin-left:auto; }
+#wrap #topbar { display:flex; align-items:center; gap:18px; padding:16px 0; margin:0; border-bottom:1px solid var(--line-hair); } #wrap .back { color:var(--brand-2); font-size:.86rem; text-decoration:none; } #wrap .theme-toggle { margin-left:auto; }
 .title { font-weight:300; font-size:1.9rem; margin:22px 0 2px; } #wrap .sub { color:var(--dim); font-size:.88rem; margin:0 0 14px; line-height:1.55; } #wrap .sub b { color:var(--ink); }
 .part { font-weight:400; font-size:1.15rem; margin:28px 0 4px; } .part span { color:var(--dim); font-size:.82rem; }
 .st-tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:10px; margin:0 0 18px; } .st-tile { border:1px solid var(--line-hair); border-radius:12px; padding:10px 12px; background:var(--surface); } .st-tile b { display:block; font-weight:500; font-size:1.15rem; color:var(--ink); font-variant-numeric:tabular-nums; } .st-tile span { color:var(--dim); font-size:.76rem; line-height:1.35; display:block; }

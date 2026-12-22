@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="map.css">
 </head>
 <body>
+<main>
 <canvas id="sky" tabindex="0" aria-label="Map of the pages. Arrow keys move, plus and minus zoom."></canvas>
 <div id="hud" class="glass">
   <div class="top"><a class="logo" href="./"><span class="t">t</span>eddy</a><a class="back" href="../">all projects</a></div>
@@ -27,11 +28,12 @@
 <aside id="sheet" class="glass" hidden></aside>
 <div id="legend" class="glass">
   <div class="leg-modes">colour by: <button class="lmode sel" type="button" data-m="com">what clusters together</button> · <button class="lmode" type="button" data-m="kind">kind of page</button></div>
-  <div id="leg-items"></div>
+  <div id="leg-items" tabindex="0" role="group" aria-label="Legend"></div>
   <div class="leg-help">bigger dot = more pages point to it · hover to light up its neighbours · click to open it</div>
 </div>
 <div id="zoom" class="glass"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zfit" aria-label="Show the whole map">⤢</button></div>
 <div id="tip" hidden></div>
+</main>
 <script type="module" src="map-page.js"></script>
 </body>
 </html>
