@@ -2,7 +2,14 @@
 import { HOLDS, pick, shift, stats } from './backtest.js';
 
 /** One person under every spelling of the first name: the last name with the state. */
-export function personOf(name, district = '') { const w = name.replace(/,?\s+(Jr|Sr|II|III|IV|MD|FACS|Dr)\.?(?=\s|$)/gi, '').trim().split(/\s+/); return `${(w.at(-1) || '').toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')} ${district.slice(0, 2)}`; }
+export function personOf(name, district = '') { const w = name.replace(/,?\s+(Jr|Sr|II|III|IV|MD|FACS|Dr)\.?(?=[\s,]|$)/gi, '').trim().split(/\s+/); return `${(w.at(-1) || '').toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')} ${district.slice(0, 2)}`; }
+/** The name as people say it. The index of the House puts titles in the middle of names. */
+export const shown = name => name.replace(/,?\s+(?:MD|FACS|Dr|Hon|Mr|Mrs|Ms)\b\.?,?(?=\s|$)/gi, '').replace(/\s+/g, ' ').trim();
+const KIND = /(?:\s*-)?\s+(?:\d?Class [A-Z]\b|(?:New )?Common\b|Ordinary\b|(?:American )?Depositary\b|(?:Un)?sponsored\b|UNSP\/ADR|ADR\b|N(?:ew )?Y(?:ork)? Registry|(?:[a-g] ){2,}).*$/i, KINDS = ['Class A Common Stock', 'Common Stock', 'Ordinary Shares', 'American Depositary Shares', 'Depositary Shares', 'New York Registry Shares'];
+/** A company without the kind of share behind its name. The reports are cut at forty letters, often in the middle of “Common Stock”. */
+export function company(name) {
+  let s = String(name || '').trim().replace(KIND, ''); if (s.length >= 34) for (const k of KINDS) for (let n = k.length; n > 0; n--) { const end = k.slice(0, n), dash = ' - ' + end; if (s.endsWith(dash)) return s.slice(0, -dash.length).trim(); if (n > 2 && s.endsWith(' ' + end)) return s.slice(0, -n - 1).trim(); } return s.replace(/[\s-]+$/, '') || name;
+}
 /** Tickers as the price files write them: BRK.B becomes BRKB. */
 export const symbolOf = t => (t || '').toUpperCase().replace(/[^A-Z]/g, '');
 
@@ -47,4 +54,4 @@ export function delay(list) { const l = list.filter(e => e.lag >= 0), g = l.filt
 const small = v => (v == null ? null : Math.round(v * 1000));
 /** Small rows for the page: ticker, filing day, thousands of dollars, buyers in 30 days, days since the trade, what the share did against the index in these days, the day it was bought, the returns, then the members by number. */
 export const pack = (e, no) => [e.t, e.d, Math.round(e.value / 1000), e.buyers, e.lag, small(e.before), e.i, ...e.r.map(small), ...(e.who || []).map(no)];
-export const unpack = (x, names = []) => ({ t: x[0], d: x[1], value: x[2] * 1000, buyers: x[3], lag: x[4], before: x[5] == null ? null : x[5] / 1000, i: x[6], r: x.slice(7, 7 + HOLDS.length).map(v => (v == null ? null : v / 1000)), who: x.slice(7 + HOLDS.length).map(n => names[n]) });
+export const unpack = (x, names = []) => ({ t: x[0], d: x[1], value: x[2] * 1000, buyers: x[3], lag: x[4], before: x[5] == null ? null : x[5] / 1000, i: x[6], r: x.slice(7, 7 + HOLDS.length).map(v => (v == null ? null : v / 1000)), who: x.slice(7 + HOLDS.length).map(n => shown(names[n] || '')) });

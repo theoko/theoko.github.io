@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { personOf, symbolOf, reported, consensus, lucky, delay, pack, unpack } from '../stock-trends/house.js';
+import { company, personOf, shown, symbolOf, reported, consensus, lucky, delay, pack, unpack } from '../stock-trends/house.js';
 import { HOLDS, alike } from '../stock-trends/backtest.js';
 // Every name, company and amount in this file is made up.
 const buy = (ticker, date, lo = 1001) => ({ ticker, side: 1, date, lo }), sell = (ticker, date, lo = 1001) => ({ ...buy(ticker, date, lo), side: 0 }), by = (name, filed, trades, district = 'ZZ01') => ({ name, district, filed, trades });
@@ -34,4 +34,9 @@ test('house: small rows keep what the page needs', () => {
 });
 test('house: a ticker that went to another company is noticed by the name', () => {
   for (const [a, b] of [['Acme Widgets Inc', 'ACME WIDGETS INC COM'], ['Example Holdings Corp.', 'EXAMPLE HLDGS CORP CL A']]) assert.ok(alike(a, b), a); assert.ok(!alike('Acme Widgets Inc', 'ZEBRA MINING LTD'));
+});
+test('house trades: a title inside a name makes no second person, and a company is called without its kind of share', () => {
+  for (const n of ['Example Pat MD, Facs Sample', 'Pat Sample, MD, FACS', 'Pat Dr Sample', 'Pat Hon Sample', 'Pat Sample Jr']) assert.equal(personOf(n, 'ZZ01'), 'sample ZZ', n);
+  assert.equal(shown('Pat Sample, MD, FACS'), 'Pat Sample'); assert.equal(shown('Pat  Dr Sample Jr'), 'Pat Sample Jr'); assert.equal(shown('Drew Msample'), 'Drew Msample');
+  for (const [a, b] of [['Example Works, Inc. Common Stock', 'Example Works, Inc.'], ['Example Works, Inc. - Class A Common Stoc', 'Example Works, Inc.'], ['Example Pharmaceuticals Incorporated - Co', 'Example Pharmaceuticals Incorporated'], ['Example Controls International plc Ordin', 'Example Controls International plc'], ['Example Trust, Inc. d e f g', 'Example Trust, Inc.'], ['Commons Example Bank', 'Commons Example Bank'], ['Example N.V. American Depositary Shar', 'Example N.V.'], ['Example Co', 'Example Co'], ['', '']]) assert.equal(company(a), b, a);
 });
