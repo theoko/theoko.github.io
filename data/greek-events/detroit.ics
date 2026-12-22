@@ -891,6 +891,15 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholastroy.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:d9idry-1197pgf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T163000Z
+DTEND:20270103T180000Z
+SUMMARY:Fellowship Hour
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:143lgcs-1ud70d4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T173000Z
