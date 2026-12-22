@@ -8,6 +8,8 @@ Newest first.
 - The map is a page of its own again. It draws every page, names its clusters, shows a page alone with its neighbours and finds the path between any two.
 - tSearch includes the notes of the original library, and its crawler first reads the articles those notes point to.
 - Questions such as "how are Plato and Aristotle connected" are answered with the chain of links between the two pages.
+- A search leaves out pages that have only the common half of the question, such as the Black Sea for "black holes".
+- The news tab shows links shared on Hacker News at once, while the slower GDELT archive answers.
 - Company rankings are back, counted from the public filings on this site.
 - Stock Trends has its original "Super Intelligence" look and pages again: start, brief, cycle, news, sentiment, build and portfolio, next to insiders, politics, options, company, holders, contracts and lobbying.
 - The brief and the cycle page read the market live in the visitor's browser: Fear & Greed and the S&P 500 from CNN, yields, jobs, prices, futures positions and crypto. Eight fixed rules vote on the mood, and each rule is printed on the page. A source that fails is named, and its rule does not vote.
