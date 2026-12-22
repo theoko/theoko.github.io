@@ -26,11 +26,13 @@ export function kindOf(title) { const t = plain(title); return WORSHIP.test(t) &
 // A filled-in booking form pasted into a calendar says who booked the hall, so its text is left out.
 const FORM = /full name|name\s*\*|(date|type) of event|contact (person|name)/i;
 const MEETING = /(?:https?:\/\/)?(?:[\w-]+\.)*(?:meet\.google\.com|zoom\.us|teams\.microsoft\.com|teams\.live\.com)\/\S*/gi, isMeeting = u => String(u || '').search(MEETING) >= 0;
+// The block that calendar programs add for an online meeting: links, numbers and codes until the end.
+const DIAL_IN = /(join with google meet|join (the )?zoom meeting|join zoom|[^.!?\n]{0,80}is inviting you to a scheduled zoom meeting|microsoft teams meeting)[\s\S]*$/i;
 export const withoutContacts = t => t.replace(MEETING, '…').replace(/\b(pass ?code|password|pwd|meeting id)\b[\s:#.=-]*(\d[\d ]{6,}\d|[^\s,;]+)/gi, '…').replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '…').replace(/\(?(?:\+?\d[\s.()-]*){9,}/g, '… ').replace(/(?:…\s*){2,}/g, '… ').trim();
 /** Drops cancelled dates and family occasions, takes out contact details, and moves whatever one organizer repeats four times or more out of the events. */
 export function classify(list) {
   const key = e => e.source + '|' + norm(e.title).replace(/\d+/g, ''), n = new Map(); for (const e of list) n.set(key(e), (n.get(key(e)) || 0) + 1);
-  return list.filter(e => { const t = plain(e.title); return !CANCELLED.test(t) && !FAMILY.test(t); }).map(e => ({ ...e, title: withoutContacts(e.title).replace(/\W*\b(sponsored by|in memory of)\b.*$/i, '') || e.title, about: FORM.test(e.about) ? '' : withoutContacts(e.about), place: isMeeting(e.place) ? 'Online' : e.place, kind: e.kind === 'event' && n.get(key(e)) > 3 ? 'regular' : e.kind }));
+  return list.filter(e => { const t = plain(e.title); return !CANCELLED.test(t) && !FAMILY.test(t); }).map(e => ({ ...e, title: withoutContacts(e.title).replace(/\W*\b(sponsored by|in memory of)\b.*$/i, '') || e.title, about: FORM.test(e.about) ? '' : withoutContacts(e.about.replace(DIAL_IN, '')), place: isMeeting(e.place) ? 'Online' : e.place, kind: e.kind === 'event' && n.get(key(e)) > 3 ? 'regular' : e.kind }));
 }
 
 // ---------- iCalendar ----------
