@@ -32,26 +32,3 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/check-registry.mjs
-  linux:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { system: linux, image: "ubuntu:24.04", ready: "apt-get update -qq && apt-get install -y -qq sudo git" }
-          - { system: fedora, image: "fedora:latest", ready: "dnf install -y -q sudo git tar gzip" }
-          - { system: arch, image: "archlinux:latest", ready: "pacman -Syu --noconfirm --needed sudo git" }
-    container: ${{ matrix.image }}
-    steps:
-      - run: ${{ matrix.ready }}
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-      - name: Every package for this Linux exists
-        if: matrix.system != 'linux'
-        run: node scripts/check-registry.mjs ${{ matrix.system }}
-      - name: The plan installs what it says
-        if: always()
-        run: node scripts/try-plan.mjs ${{ matrix.system }}

@@ -2,6 +2,22 @@
 
 Newest first.
 
+## 3.29.0 (2026-12-22)
+
+### Stock Trends
+- "Results ahead" on the insiders' page: which of the companies that insiders bought should publish results in the next 45 days, soonest first, and how far their shares went on the last ones. The days can go into your calendar.
+- The page of a company says how far its share went on its last results.
+- Puts and the wheel say whether results are expected before the put ends, and how often the share fell further than from here to the strike.
+- The days of past results come from the SEC, which your browser asks when you open the table. The moves come from prices that the SEC publishes, the same ones the backtest uses. A day ahead is an estimate from the day a year earlier, and the page says so.
+
+### Dev Env AI
+- Fedora and Arch Linux, next to macOS, Windows and Ubuntu or Debian. Each gets its own commands, the check of the computer knows both, and a command in a pasted guide or an error is translated.
+- The tools of the original that were missing: Poetry, Pipenv, Conda, Scala, sbt, Tomcat, Perl, Elixir and minikube, and the frameworks Nuxt, Astro, Ember and Phoenix. A plan for Spring Boot now fetches a project to start from.
+- A project with `poetry.lock`, `Pipfile`, `environment.yml`, `mix.exs`, `build.sbt` or `cpanfile` is read as what it is.
+- Four more errors are explained: a package that Fedora or Arch does not have, a locked package database and an unknown signing key.
+- The page remembers the system you chose.
+- Every plan for Linux was installed for real on Ubuntu, Fedora and Arch, one tool after the other, and each tool was asked for its version. This happens again every time a command changes.
+
 ## 3.28.0 (2026-12-22)
 
 ### 0DTE Research Lab

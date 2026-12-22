@@ -32,6 +32,8 @@ test('a put and the results: before the end, just after it, later, overdue and u
   const o = { today: '2026-12-22', days: 30, under: 0.1 }, past = [{ move: 0.12 }, { move: -0.14 }, { under: 0.04 }], at = day => ({ day, was: '2025-01-01' });
   const a = warn({ ...o, next: at('2027-01-14'), past }); assert.equal(a.inside, true); assert.equal(a.text, 'Results are expected around Jan 14, before this put ends. On the last three the share went +12%, −14% and under 4.0%. One time it fell further than from here to the strike.');
   assert.match(warn({ ...o, under: 0.15, next: at('2027-01-14'), past }).text, /It never fell as far as from here to the strike\.$/); assert.match(warn({ ...o, under: 0.01, next: at('2027-01-14'), past: [{ move: -0.1 }, { move: -0.2 }] }).text, /Each time it fell further/);
+  // "Under 4%" says nothing about a strike that is 2% away, so nothing is said.
+  assert.match(warn({ ...o, under: 0.02, next: at('2027-01-14'), past: [{ move: 0.1 }, { move: null, under: 0.04 }] }).text, /under 4\.0%\.$/);
   const b = warn({ ...o, next: at('2027-01-25'), past }); assert.equal(b.inside, null); assert.match(b.text, /just after this put ends\. The day is an estimate/);
   const c = warn({ ...o, next: at('2027-03-02'), past }); assert.equal(c.inside, false); assert.equal(c.text, 'No results are expected before this put ends. The next ones should come around Mar 2.');
   const d = warn({ ...o, next: at('2026-12-15'), past: [] }); assert.equal(d.inside, true); assert.equal(d.text, 'Results are expected any day now, before this put ends.'); assert.equal(warn({ ...o, next: null }).inside, null);

@@ -40,7 +40,7 @@ export function warn({ next, past = [], today, days, under }) {
   if (day > plus(end, 7)) return { inside: false, text: `No results are expected before this put ends. The next ones should come ${when}.` };
   const said = past.length ? ` ${past.length === 1 ? 'On the last ones' : `On the last ${NUMBER[past.length]}`} the share went ${moved(past)}.` : '', worse = past.filter(x => x.move != null && x.move < -under).length;
   if (day > end) return { inside: null, text: `Results are expected ${when}, just after this put ends. The day is an estimate, so they can also come before.${said}` };
-  return { inside: true, text: `Results are expected ${when}, before this put ends.${said}${past.length > 1 ? (worse ? ` ${worse === past.length ? 'Each time' : cap(NUMBER[worse]) + (worse === 1 ? ' time' : ' times')} it fell further than from here to the strike.` : ' It never fell as far as from here to the strike.') : ''}` };
+  return { inside: true, text: `Results are expected ${when}, before this put ends.${said}${past.length > 1 ? (worse ? ` ${worse === past.length ? 'Each time' : cap(NUMBER[worse]) + (worse === 1 ? ' time' : ' times')} it fell further than from here to the strike.` : past.some(x => x.move == null && Math.abs(x.under) > under) ? '' : ' It never fell as far as from here to the strike.') : ''}` };
 }
 const NUMBER = ['none', 'one', 'two', 'three', 'four'], cap = s => s[0].toUpperCase() + s.slice(1);
 

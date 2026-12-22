@@ -1,0 +1,44 @@
+name: Real installs
+
+# Installs every tool of Dev Env AI in an empty Ubuntu, Fedora and Arch, with the commands of the page, and asks each one for its version.
+# It takes some minutes, so it runs only when something about those commands changes, or when you start it by hand.
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - dev-env-ai/registry.js
+      - dev-env-ai/linux.js
+      - dev-env-ai/planner.js
+      - dev-env-ai/doctor.js
+      - scripts/try-plan.mjs
+      - scripts/check-registry.mjs
+      - .github/workflows/installs.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: linux, image: "ubuntu:24.04", ready: "apt-get update -qq && apt-get install -y -qq sudo git" }
+          - { system: fedora, image: "fedora:latest", ready: "dnf install -y -q sudo git tar gzip" }
+          - { system: arch, image: "archlinux:latest", ready: "pacman -Syu --noconfirm --needed sudo git" }
+    container: ${{ matrix.image }}
+    steps:
+      - run: ${{ matrix.ready }}
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Every package for this Linux exists
+        if: matrix.system != 'linux'
+        run: node scripts/check-registry.mjs ${{ matrix.system }}
+      - name: The plan installs what it says
+        if: always()
+        run: node scripts/try-plan.mjs ${{ matrix.system }}
