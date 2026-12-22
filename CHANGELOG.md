@@ -17,6 +17,7 @@ Newest first.
 ### Argus
 - A form for the subject: what to look for, what makes it better, what to leave out, how far back and where. It writes the manifest, and a manifest still fills the form.
 - Each subject you search for is saved in your browser. One button searches all of them and lists what is new in each.
+- A social post that mentions the subject no longer ranks above a paper or a page about it.
 - "Copy for Claude" copies the best results as a reading list with a question on top.
 
 ### tSearch

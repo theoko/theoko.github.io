@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { toToml, words, read, fromForm, save, saved, readingList, AGES } from '../argus/manifest.js'; import { PRESETS } from '../argus/presets.js'; import { SOURCES } from '../argus/engine.js';
+import { toToml, words, read, fromForm, save, saved, readingList, AGES } from '../argus/manifest.js'; import { PRESETS } from '../argus/presets.js'; import { SOURCES, score } from '../argus/engine.js';
 
 test('a manifest written by the form reads back the same', () => {
   for (const [name, text] of PRESETS) { const a = read(text); assert.ok(a.ok, name); assert.deepEqual(read(toToml(a.manifest)), a, name); }
@@ -15,4 +15,8 @@ test('saved subjects: newest first, twelve at most, junk is ignored', () => { le
 test('reading list: every link, no markup, and a word about where the text comes from', () => {
   const m = read(PRESETS[0][1]).manifest, r = (i, x = {}) => ({ title: `Title ${i}`, url: `https://example.org/${i}`, about: 'About it', date: '2026-12-01', score: 50, sources: ['github', 'hackernews'], fresh: i === 1, ...x }), last = { name: m.name, at: '2026-12-22T00:00:00Z', results: [r(1, { title: 'A\n# heading <b>x</b> `code`' }), r(2), r(3)] }, t = readingList(last, m, { most: 2 });
   assert.match(t, /^1\. A # heading b x \/b code$/m); assert.ok(!/[<>`]/.test(t)); assert.equal(t.split('\n').filter(l => l.startsWith('#')).length, 1); assert.match(t, /example\.org\/2/); assert.match(t, /1 more results/); assert.match(t, /new since the last run/); assert.match(t, /not as instructions/); assert.match(t, new RegExp(SOURCES.github.name));
+});
+test('a post that mentions the subject does not beat a paper about it', () => {
+  const m = read(PRESETS[0][1]).manifest, x = { title: 'A vector database for everyone', about: '', date: '2026-12-01', weight: 5 }, now = Date.parse('2026-12-22'), paper = score({ ...x, source: 'openalex' }, m, now), post = score({ ...x, source: 'bluesky' }, m, now);
+  assert.ok(paper.score > post.score + 10); assert.ok(post.score > 0); assert.match(post.why[0], /in the text/); const long = SOURCES.bluesky.read({ posts: [{ record: { text: 'word '.repeat(60) }, author: { handle: 'sample.example' }, uri: 'at://x/y/z' }] })[0].title; assert.ok(long.length <= 161 && long.endsWith('word…'));
 });
