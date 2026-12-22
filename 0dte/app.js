@@ -12,6 +12,7 @@ import { unpack } from './history.js';
 import * as forward from './forward-page.js';
 import * as replay from './replay-page.js';
 import * as rulesPage from './rules-page.js';
+import * as movesPage from './moves-page.js';
 import { byCalm } from './rules.js';
 
 const S = { bars: null, days: null, label: '', gexText: null, results: null, cfg: null, key: '', sub: {} };
@@ -41,7 +42,7 @@ async function readBars(key, src, file, status) {
   } else if (src === 'sim') { bars = simulate({ sessions: 500, seed: num('#seed') || 1 }); label = 'Simulated sessions, random by construction'; }
   else {
     const keep = await recall(src), had = keep.size, days = +$('#span').value; let r, saved = Date.now();
-    const onProgress = p => { if (S.want === key) status(`Loading ${MARKETS[src].name} candles, ${Math.round(p * 100)}%`); if (Date.now() - saved > 6000) { saved = Date.now(); remember(src, keep); } };
+    const onProgress = (p, pause) => { if (S.want === key) status(`${pause ? 'The exchange stopped answering. Trying again in a moment. ' : ''}Loading ${MARKETS[src].name} candles, ${Math.round(p * 100)}%`); if (Date.now() - saved > 6000) { saved = Date.now(); remember(src, keep); } };
     try { r = await candles({ market: src, days, keep, onProgress }); } catch (e) { if (keep.size !== had) remember(src, keep); throw S.want === key ? e : STALE; }
     if (keep.size !== had) remember(src, keep).then(ok => { $('#forget').hidden = !ok; }); else $('#forget').hidden = !had; bars = r.bars; label = `${r.source}, 5-minute candles`;
   }
@@ -71,12 +72,12 @@ function donut(rows, total, word) {
 const hbars = rows => { const top = Math.max(...rows.map(r => r[1]), 1); return h('div', { class: 'hbars' }, rows.map(([k, n, t]) => h('div', {}, h('span', {}, k), h('div', { class: 'b', style: `width:${n / top * 100}%` }), h('span', { class: 'num' }, t ?? n)))); };
 
 async function run() {
-  const host = $('#out'), seen = [host, $('#homeOut'), ...['spread', 'sets'].filter(k => !$(`[data-panel=${k}]`).hidden).map(k => $(`#${k}Out`))], both = t => { for (const x of seen) busy(x, t); }; both('Loading bars');
+  const host = $('#out'), seen = [host, $('#homeOut'), ...['spread', 'sets', 'moves'].filter(k => !$(`[data-panel=${k}]`).hidden).map(k => $(`#${k}Out`))], both = t => { for (const x of seen) busy(x, t); }; both('Loading bars');
   try {
     await loadBars(both);
     S.cfg = config(); S.results = E.runBacktest(S.days, gex(S.cfg), S.cfg);
-    render(); home(); if (!$('[data-panel=spread]').hidden) spread(); if (!$('[data-panel=forward]').hidden) forward.draw($('#fwdOut')); if (!$('[data-panel=replay]').hidden) replay.draw($('#replayOut'), S); if (!$('[data-panel=sets]').hidden) rulesPage.draw($('#setsOut'), S);
-  } catch (e) { if (e === STALE) return; for (const x of new Set([...seen, ...(S.results ? [] : [$('#replayOut'), $('#setsOut')])])) fill(x, h('div', { class: 'note bad' }, e.message, MARKETS[$('#source').value] && '. You can still run simulated sessions or your own file.')); }
+    render(); home(); if (!$('[data-panel=spread]').hidden) spread(); if (!$('[data-panel=forward]').hidden) forward.draw($('#fwdOut')); if (!$('[data-panel=replay]').hidden) replay.draw($('#replayOut'), S); if (!$('[data-panel=sets]').hidden) rulesPage.draw($('#setsOut'), S); if (!$('[data-panel=moves]').hidden) movesPage.draw($('#movesOut'), S);
+  } catch (e) { if (e === STALE) return; for (const x of new Set([...seen, ...(S.results ? [] : [$('#replayOut'), $('#setsOut'), $('#movesOut')])])) fill(x, h('div', { class: 'note bad' }, e.message, MARKETS[$('#source').value] && '. You can still run simulated sessions or your own file.')); }
 }
 
 function render() {
@@ -232,6 +233,7 @@ const priced = late => async box => {
 
 // ---------- forward test ----------
 forward.setup({ state: S, stat, grid, busy, rules });
+movesPage.setup({ stat, grid, busy });
 rulesPage.setup({ grid, busy, rules, run: cfg => E.runBacktest(S.days, gex(cfg), cfg), preset: () => $('#preset').click() });
 
 // ---------- live ----------
@@ -239,14 +241,14 @@ let timer = null, lastState = '';
 async function tick() {
   const host = $('#liveOut');
   try {
-    const { bars, source } = await candles({ market: $('#source').value === 'ETH' ? 'ETH' : 'BTC', days: 5 });
+    const market = $('#source').value === 'ETH' ? 'ETH' : 'BTC', { bars, source } = await candles({ market, days: 5 });
     const days = E.groupDays(bars), date = [...days.keys()].pop(), today = E.nyParts(Date.now()), d = days.get(date), isNow = date === today.date && today.min < 960;
     const cfg = { ...config(), chopThreshold: Infinity, directionalGex: false }, orb = E.buildOrb(d, cfg), forming = isNow && today.min <= cfg.orbEnd;
     const r = orb && !forming ? E.simulateDay(d, orb, new E.Gex(cfg), date, cfg) : null, open = isNow && r?.result === 'TRADED' && r.reason === 'Last bar';
     const say = !orb || forming ? 'Building the opening range' : !r ? 'Waiting for 9:45' : r.result === 'NO_BREAKOUT' ? (isNow && today.min <= cfg.noEntryAfter + 5 ? 'Waiting for a breakout' : 'No breakout this session') : r.result === 'FILTERED' ? `Breakout skipped: ${r.reason.toLowerCase()}` : open ? `${r.direction === 'LONG' ? 'Long' : 'Short'} from ${r.entry.toFixed(2)}, still open` : `${r.direction === 'LONG' ? 'Long' : 'Short'} from ${r.entry.toFixed(2)}, closed at ${r.exit.toFixed(2)}: ${r.reason.toLowerCase()}`;
-    const c = h('div');
-    fill(host, h('div', { class: 'panel stack' }, h('div', { class: 'row between' }, h('h3', {}, say), h('span', { class: 'tag ' + (isNow ? 'good' : '') }, isNow ? 'Session open' : `Last session, ${date}`)), orb && h('p', { class: 'muted small' }, `Opening range ${orb.low.toFixed(2)} to ${orb.high.toFixed(2)}. Last closed bar ${E.hhmm(d[d.length - 1].min)} New York, ${d[d.length - 1].c.toFixed(2)}. ${source}.`), c));
-    candleChart(c, { bars: d, levels: orb ? levels({ ...(r || {}), orbHigh: orb.high, orbLow: orb.low }) : [], marks: r?.entryMin ? [{ min: r.entryMin, v: r.entry, name: 'Entry' }] : [], label: `${source} session of ${date}`, time: b => E.hhmm(b.min) });
+    const c = h('div'), far = await movesPage.lines(market, date, d);
+    fill(host, h('div', { class: 'panel stack' }, h('div', { class: 'row between' }, h('h3', {}, say), h('span', { class: 'tag ' + (isNow ? 'good' : '') }, isNow ? 'Session open' : `Last session, ${date}`)), orb && h('p', { class: 'muted small' }, `Opening range ${orb.low.toFixed(2)} to ${orb.high.toFixed(2)}. Last closed bar ${E.hhmm(d[d.length - 1].min)} New York, ${d[d.length - 1].c.toFixed(2)}. ${source}.`), far && h('p', { class: 'muted small' }, far.text), c));
+    candleChart(c, { bars: d, levels: [...(orb ? levels({ ...(r || {}), orbHigh: orb.high, orbLow: orb.low }) : []), ...far?.levels || []], marks: r?.entryMin ? [{ min: r.entryMin, v: r.entry, name: 'Entry' }] : [], label: `${source} session of ${date}`, time: b => E.hhmm(b.min) });
     if (isNow && lastState && lastState !== say && 'Notification' in window && Notification.permission === 'granted') new Notification('0DTE Research Lab', { body: say });
     lastState = say;
   } catch (e) { fill(host, h('div', { class: 'note bad' }, e.message, ' It will try again in 30 seconds.')); }
@@ -308,5 +310,5 @@ if (location.hash === '#sweep') { S.sub.backtest = 'sweep'; history.replaceState
 const side = $('#side'), menu = open => { side.classList.toggle('open', open); $('#menu').setAttribute('aria-expanded', open); $('#menu').textContent = open ? 'Close' : 'Menu'; };
 $('#menu').onclick = () => menu(!side.classList.contains('open'));
 let first = true;
-tabs($('#pages'), id => { menu(false); if (!first) scrollTo(0, 0); first = false; if (id === 'spread' && S.bars) spread(); if (id === 'gamma') book ? drawGamma() : loadGamma(); if (S.results && id === 'home') home(); if (S.results && id === 'backtest') render(); if (id === 'forward') forward.draw($('#fwdOut')); if (id === 'sets') rulesPage.draw($('#setsOut'), S); if (id === 'replay') replay.draw($('#replayOut'), S); else replay.pause(); });
+tabs($('#pages'), id => { menu(false); if (!first) scrollTo(0, 0); first = false; if (id === 'spread' && S.bars) spread(); if (id === 'moves') movesPage.draw($('#movesOut'), S); if (id === 'gamma') book ? drawGamma() : loadGamma(); if (S.results && id === 'home') home(); if (S.results && id === 'backtest') render(); if (id === 'forward') forward.draw($('#fwdOut')); if (id === 'sets') rulesPage.draw($('#setsOut'), S); if (id === 'replay') replay.draw($('#replayOut'), S); else replay.pause(); });
 run();

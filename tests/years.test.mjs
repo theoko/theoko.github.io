@@ -22,8 +22,12 @@ test('candles: saved days of another exchange are not mixed in', async () => {
 test('candles: a source that fails is an error, and what was saved stays', async () => {
   const keep = new Map([['2026-12-18', rows(0, '2026-12-18')]]); keep.source = 'Test'; await assert.rejects(candles({ days: 5, now: NOW, keep, get: async () => { throw new Error('HTTP 451'); } }), /451/); assert.equal(keep.size, 1);
 });
+test('candles: an exchange that stops for a moment is asked again, and one that never answered is not', async () => {
+  let n = 0, pauses = 0; const seen = new Map(), get = async (m, d) => { seen.set(d, (seen.get(d) || 0) + 1); if (++n > 8 && n < 13) throw new Error('HTTP 429'); return rows(m, d); }, r = await candles({ days: 20, now: NOW, rest: 1, onProgress: (p, pause) => { if (pause) pauses++; }, get }); assert.equal(new Set(r.bars.map(b => b.date)).size, weekdays(NOW - 20 * 864e5, NOW).length); assert.equal(pauses, 4); assert.ok(Math.max(...seen.values()) <= 3);
+  let asked = 0; await assert.rejects(candles({ days: 20, now: NOW, rest: 1, get: async () => { asked++; throw new Error('HTTP 451'); } }), /451/); assert.ok(asked <= 4);
+});
 test('candles: a download that is cut short goes on where it stopped', async () => {
-  const keep = new Map(); let n = 0; await assert.rejects(candles({ days: 20, now: NOW, keep, get: async (m, d) => { if (++n > 9) throw new Error('offline'); return rows(m, d); } }), /offline/); const had = keep.size; assert.ok(had > 4 && had < 15);
+  const keep = new Map(); let n = 0; await assert.rejects(candles({ days: 20, now: NOW, keep, rest: 1, get: async (m, d) => { if (++n > 9) throw new Error('offline'); return rows(m, d); } }), /offline/); const had = keep.size; assert.ok(had > 4 && had < 15);
   const asked = [], r = await candles({ days: 20, now: NOW, keep, get: async (m, d) => { asked.push(d); return rows(m, d); } }), all = weekdays(NOW - 20 * 864e5, NOW); assert.equal(asked.length, all.length - had); assert.equal(new Set(r.bars.map(b => b.date)).size, all.length);
 });
 test('several: every item once, and the first error stops the rest', async () => {

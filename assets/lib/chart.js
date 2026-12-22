@@ -85,18 +85,20 @@ export function dotsChart(host, { points, line, named = [], label, fmtX = String
   });
 }
 
-export function barChart(host, { values, labels, label, fmt = String, height = 220, every, mark }) {
+/** `aside` holds a second number for each bar, drawn as a short line across it, such as what was expected. */
+export function barChart(host, { values, labels, label, fmt = String, height = 220, every, mark, aside, read = i => `${labels[i]}  ${fmt(values[i])}` }) {
   mount(host, w => {
     const m = { l: 62, r: 14, t: 22, b: 26 }, H = height, n = values.length;
-    let lo = Math.min(...values, 0), hi = Math.max(...values, 0); const pad = (hi - lo || 1) * .06; if (lo < 0) lo -= pad; hi += pad;
+    let lo = Math.min(...values, 0), hi = Math.max(...values, ...aside || [], 0); const pad = (hi - lo || 1) * .06; if (lo < 0) lo -= pad; hi += pad;
     const { svg, y } = frame(w, H, { lo, hi, fmt, m }), band = (w - m.l - m.r) / Math.max(n, 1), bw = Math.max(1, Math.min(24, band - 2)), x = i => m.l + (i + .5) * band;
     svg.setAttribute('aria-label', label);
     values.forEach((v, i) => { const a = y(Math.max(v, 0)), hgt = Math.abs(y(v) - y(0)); if (v) svg.append(h('rect', { x: x(i) - bw / 2, y: a, width: bw, height: Math.max(1, hgt), rx: Math.min(3, bw / 3), fill: v > 0 ? UP : DOWN })); });
     svg.append(h('line', { x1: m.l, x2: w - m.r, y1: y(0), y2: y(0), stroke: INK }));
+    aside?.forEach((v, i) => svg.append(h('line', { x1: x(i) - bw / 2 - 5, x2: x(i) + bw / 2 + 5, y1: y(v), y2: y(v), stroke: 'var(--chart-aside, currentColor)', 'stroke-width': 3, 'stroke-linecap': 'round' })));
     if (mark) { const right = mark.i > n / 2; svg.append(h('line', { x1: x(mark.i), x2: x(mark.i), y1: m.t, y2: H - m.b, stroke: 'currentColor', 'stroke-width': 2, 'stroke-dasharray': '5 4' }), h('text', { x: x(mark.i) + (right ? -7 : 7), y: m.t + 10, fill: 'currentColor', 'text-anchor': right ? 'end' : 'start' }, mark.name)); }
     const step = every || Math.ceil(n / Math.max(2, Math.floor((w - m.l) / 74)));
     labels.forEach((t, i) => { if (i % step === 0) svg.append(h('text', { x: x(i), y: H - 8, fill: INK, 'text-anchor': 'middle' }, t)); });
-    readout(svg, w, H, m, n, x, i => `${labels[i]}  ${fmt(values[i])}`);
+    readout(svg, w, H, m, n, x, read);
     return svg;
   });
 }

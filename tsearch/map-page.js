@@ -5,7 +5,8 @@ import { words } from './text.js';
 import { chain } from './answers.js';
 import { nf, pictures } from './chrome.js';
 import { hue } from './palette.js';
-import { StarMap, KINDS } from './map.js';
+import { StarMap, KINDS, warm } from './map.js';
+warm();
 
 let E, M, searching = false, step = 0, linking = false, from = -1; const note = (...t) => fill($('#note'), ...t), bare = t => t.split(' — ')[0], dot = c => h('span', { class: 'dot', style: `background:${c}` }), find = t => E.titles.get(words(t).join(' ')) ?? E.docs.find(d => bare(d.t) === t)?.i;
 const address = p => history.replaceState(null, '', location.pathname + (p ? '?' + new URLSearchParams(p) : ''));

@@ -36,16 +36,30 @@ export const OUT = 0, FADED = 33, SHOWN = 255;
 /** Colors as bytes for the graphics card. `of(i)` answers [color, strength from 0 to 255] for the i-th thing. */
 export function tints(n, of, into = new Uint8Array(n * 4)) { for (let i = 0, k = 0; i < n; i++, k += 4) { const [hex, a] = of(i), c = parts(hex); into[k] = c[0]; into[k + 1] = c[1]; into[k + 2] = c[2]; into[k + 3] = a; } return into; }
 
-export function lights(canvas, edges, n) {
+/** Some browsers hand out WebGL that the processor has to draw. Then our own drawing is several times quicker. */
+export const byProcessor = name => /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+/** Asks for the card and hands it the shaders. The browser compiles them on the side, so this is called before the data is here. */
+function start(canvas) {
   const gl = canvas.getContext('webgl2', { antialias: false, depth: false, stencil: false, alpha: true, premultipliedAlpha: true, failIfMajorPerformanceCaveat: true }); if (!gl) return null;
-  const program = (v, f) => { const p = gl.createProgram(); for (const [kind, text] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const s = gl.createShader(kind); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(p, s); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'The shader did not link.'); return { p, at: name => gl.getUniformLocation(p, name) }; };
-  let line, dot; try { line = program(LINE, LINE_INK); dot = program(DOT, DOT_INK); } catch (e) { console.warn(e); return null; }
+  let name = String(gl.getParameter(gl.RENDERER)); if (/^webkit webgl$/i.test(name)) { const info = gl.getExtension('WEBGL_debug_renderer_info'); if (info) name = String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)); }
+  if (byProcessor(name)) { gl.getExtension('WEBGL_lose_context')?.loseContext(); return null; }
+  const program = (v, f) => { const p = gl.createProgram(); for (const [kind, text] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const s = gl.createShader(kind); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(p, s); } gl.linkProgram(p); return p; };
+  return { canvas, gl, line: program(LINE, LINE_INK), dot: program(DOT, DOT_INK) };
+}
+let early; const open = () => { try { return start(document.createElement('canvas')); } catch (e) { console.warn(e); return null; } };
+export function warm() { if (early === undefined) early = open(); }
+
+export function lights(edges, n) {
+  const got = early === undefined ? open() : early; early = undefined; if (!got || got.gl.isContextLost()) return null; const { canvas, gl } = got;
+  const names = ['cam', 'area', 'wide', 'strength', 'size', 'glow', 'dim'], program = p => { if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'The shader did not link.'); const at = Object.fromEntries(names.map(x => [x, gl.getUniformLocation(p, x)])); return { p, at: x => at[x] }; };
+  let line, dot; try { line = program(got.line); dot = program(got.dot); } catch (e) { console.warn(e); return null; }
   const m = edges.length / 2, corners = (...v) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); return b; };
   // One small shape, repeated for every link and for every page with its own place and color.
   const set = (shape, wide) => { const vao = gl.createVertexArray(), place = gl.createBuffer(), tint = gl.createBuffer(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, shape); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ARRAY_BUFFER, place); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, wide, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(1, 1); gl.bindBuffer(gl.ARRAY_BUFFER, tint); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.UNSIGNED_BYTE, true, 0, 0); gl.vertexAttribDivisor(2, 1); return { vao, place, tint }; };
   const links = set(corners(0, -1, 1, -1, 0, 1, 1, 1), 4), pages = set(corners(-1, -1, 1, -1, -1, 1, 1, 1), 3), fill = (b, data) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW); };
   gl.enable(gl.BLEND);
   return {
+    canvas,
     /** Where everything is. Again after a page was dragged. */
     place(x, y, r) { const e = new Float32Array(m * 4), p = new Float32Array(n * 3); for (let k = 0; k < m; k++) { const a = edges[k * 2], b = edges[k * 2 + 1]; e[k * 4] = x[a]; e[k * 4 + 1] = y[a]; e[k * 4 + 2] = x[b]; e[k * 4 + 3] = y[b]; } for (let i = 0; i < n; i++) { p[i * 3] = x[i]; p[i * 3 + 1] = y[i]; p[i * 3 + 2] = r[i]; } fill(links.place, e); fill(pages.place, p); },
     /** What color everything has. Again when something else is chosen. */
