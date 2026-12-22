@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 3.17.0 (2026-12-22)
+
+### 0DTE Research Lab
+- New page "Four Rule Sets": the three strategies that this research tried first run next to the rules of the live engine, on the same days, with the same size and costs. Each one shows how often it wins, how often it would have to win to break even, how often a coin does as well, and every quarter or year on its own. The tests compare them trade by trade with the output of the Python originals.
+- New tab "Verdict" in the backtest: three things that would make the idea wrong, fixed before the results. Enough trades, money left after costs, and a better average than all breakouts without a filter. A blind pick of the same number of days shows how much of the difference is luck.
+- 3:30 Spread: "Priced" splits the sessions into calm, middle and wild days by the volatility index and shows whether waiting for calm days pays.
+- "Use the live engine's filters" never gave a trade without a gamma file: the estimate of gamma needs a wide opening range and the cap allows only narrow ones. The GEX limit now stays off until a file is loaded, and the page says why.
+
+### GetMyCoat
+- One ticket for all the coats of a guest. "One more coat on this ticket" keeps the phone number and the code, a scan finds every hanger, and one press gives all of them back. A ticket that was sent before the second coat came stays good.
+- A list for the closing rush. While a line is waiting the camera stays on, every ticket goes on "Bring these", and the coats stand there in the order they hang, with the longest wait marked. With two devices one person scans at the door and the other reads the list next to the coats.
+- The practice night has two tickets with several coats and a rush of four guests.
+
 ## 3.16.0 (2026-12-22)
 
 ### Dev Env AI
