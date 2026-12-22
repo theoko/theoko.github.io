@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { build, pagerank, louvain, svd } from '../tsearch/build.js'; import { Engine, sentences, mark, dist } from '../tsearch/engine.js'; import { tokens } from '../tsearch/text.js';
+import { build, pagerank, louvain, svd, wikiLinks } from '../tsearch/build.js'; import { Engine, sentences, mark, dist } from '../tsearch/engine.js'; import { tokens } from '../tsearch/text.js';
 const topic = (name, titles, words, el) => Array.from({ length: 12 }, (_, i) => ({ t: `${name} ${titles.split(' ')[i]}`, b: `${name} is about ${words[i % words.length]} and ${words[(i + 1) % words.length]}. It also covers ${words[(i + 2) % words.length]} in some detail. Nobody agrees on ${words[(i + 3) % words.length]}.`, e: i ? 0 : el }));
 const docs = [...topic('Astronomy', 'basics history theory observatory catalog missions clubs debates records methods sites future', ['planets', 'telescopes', 'galaxies', 'orbits', 'comets'], 'Αστρονομία'), ...topic('Cooking', 'basics recipes hygiene schools restaurants tools books regions markets menus festivals careers', ['bread', 'soup', 'ovens', 'spices', 'knives'], 'Μαγειρική')].map((d, i, a) => ({ ...d, links: a.map((_, j) => j).filter(j => j !== i && (j < 12) === (i < 12) && (j % 12 === 0 || (i + j) % 5 === 0)) }));
 const ix = build(docs, { k: 8 }), E = () => new Engine(docs.map(d => [d.t, d.b, d.e]), ix), top = (e, q) => e.search(q).hits[0]?.d.t;
@@ -14,3 +14,8 @@ test('maths: PageRank adds up to one, SVD finds the axes, Louvain splits two cli
   const adj = Array.from({ length: 8 }, (_, i) => new Map(Array.from({ length: 8 }, (_, j) => [j, 1]).filter(([j]) => j !== i && j >> 2 === i >> 2))); adj[0].set(4, 1); adj[4].set(0, 1); const c = louvain(adj); assert.equal(new Set(c.slice(0, 4)).size, 1); assert.equal(new Set(c.slice(4)).size, 1); assert.notEqual(c[0], c[4]);
 });
 test('text: abbreviations do not end a sentence, marks keep the text, edit distance counts swaps', () => { assert.equal(sentences('He met Dr. Smith in the U.S. Army camp near here. Then the whole group left for home.').length, 2); assert.equal(mark('Planets and planet.', tokens('planet')).map(x => x[0]).join(''), 'Planets and planet.'); assert.deepEqual(mark('Planets', tokens('planet')), [['Planets', true]]); assert.equal(dist('telescpoe', 'telescope', 2), 1); assert.equal(dist('abc', 'xyz', 1), 2); });
+
+test('links of a page: article names only, tidy, once, none from notes or comments', () => {
+  const w = "'''A''' is [[light|bright]] and [[Light]], see [[tf–idf#Uses|uses]], [[2001: A Space Odyssey]], [[machine_learning ]].<ref>[[Hidden note]]</ref><ref name=x /> <!-- [[Old]] --> [[File:X.png|thumb|a [[River]] view]] [[Category:Things]] [[:de:Licht]] [[#Here]] {{Infobox|x=[[Alan Turing]]}}";
+  assert.deepEqual(wikiLinks(w), ['Light', 'Tf–idf', '2001: A Space Odyssey', 'Machine learning', 'River', 'Alan Turing']); assert.deepEqual(wikiLinks(''), []);
+});

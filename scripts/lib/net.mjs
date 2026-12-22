@@ -10,7 +10,7 @@ export class Net {
   }
   /** Always resolves to { ok, status, error, body }. body is text, or a Buffer with { binary: true }. */
   async get(url, { binary = false, headers = {}, retries = this.retries, maxBytes = 40e6, method = 'GET', body, manual = false } = {}) {
-    const host = new URL(url).host; let out;
+    const host = new URL(url).host, s = this.stats[host] ||= { ok: 0, failed: 0, errors: {}, retried: {} }; let out;
     for (let i = 0; i <= retries; i++) {
       await this.slot(host);
       try {
@@ -20,10 +20,9 @@ export class Net {
         const buf = Buffer.from(await r.arrayBuffer());
         out = { ok: r.ok, status: r.status, error: r.ok ? null : `http_${r.status}`, url: r.url, type: r.headers.get('content-type') || '', body: buf.length > maxBytes ? '' : binary ? buf : buf.toString('utf8') };
         if (r.ok || ![408, 425, 429, 500, 502, 503, 504].includes(r.status)) break;
-        await wait(Math.min(60000, (+r.headers.get('retry-after') || 2 ** i * 2) * 1000));
-      } catch (e) { out = { ok: false, status: 0, error: e.name === 'TimeoutError' ? 'timeout' : 'network', body: '' }; await wait(2 ** i * 1000); }
+        s.retried[out.error] = (s.retried[out.error] || 0) + 1; await wait(Math.min(60000, (+r.headers.get('retry-after') || 2 ** i * 2) * 1000));
+      } catch (e) { out = { ok: false, status: 0, error: e.name === 'TimeoutError' ? 'timeout' : 'network', body: '' }; s.retried[out.error] = (s.retried[out.error] || 0) + 1; await wait(2 ** i * 1000); }
     }
-    const s = this.stats[host] ||= { ok: 0, failed: 0, errors: {} };
     out.ok ? s.ok++ : (s.failed++, s.errors[out.error] = (s.errors[out.error] || 0) + 1);
     return out;
   }

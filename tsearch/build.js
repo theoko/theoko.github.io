@@ -51,3 +51,9 @@ export function build(docs, { k = 64 } = {}) {
   const terms = [...vocab.keys()], names = order.slice(0, 40).map((_, c) => { const w = new Map(), top = []; rows.forEach((r, i) => { if (com[i] === c) for (const [j, v] of r) w.set(j, (w.get(j) || 0) + v); }); for (let i = 0; i < n; i++) if (com[i] === c) top.push(i); top.sort((a, b) => pr[b] - pr[a]); return { top: top.slice(0, 3), size: size.get(order[c]), terms: [...w].sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => terms[x[0]]) }; });
   const maxPr = Math.max(...pr); return { k: kk, sigma: S.map(x => +x.toFixed(4)), len: [...len].map(x => +x.toFixed(4)), vec: Buffer.from(vec.buffer).toString('base64'), pr: [...pr].map(x => +(x / maxPr).toFixed(4)), com, names, modularity: +q.toFixed(3), xy: layout(edges, com, n), edges: edges.flat() };
 }
+const OTHER_SPACE = /^:?\s*(file|image|media|category|help|wikipedia|wp|portal|template|special|draft|user|talk|module|mos|wikt|wiktionary|commons|species|[a-z]{2,3}(-[a-z]+)?)\s*:/i;
+/** Titles of the articles that a page's wikitext links to, in order, each once. Links inside notes and comments are left out. */
+export function wikiLinks(text) {
+  const out = new Set(); for (const m of text.replace(/<!--[\s\S]*?-->/g, '').replace(/<ref[^>]*\/>/gi, '').replace(/<ref[\s\S]*?<\/ref>/gi, '').matchAll(/\[\[([^[\]|#\n]+)(?:#[^[\]|\n]*)?(?:\|[^[\]]*)?\]\]/g)) { if (OTHER_SPACE.test(m[1])) continue; const t = m[1].replace(/_/g, ' ').replace(/\s+/g, ' ').replace(/^[:\s]+|\s+$/g, ''); if (t) out.add(t[0].toUpperCase() + t.slice(1)); }
+  return [...out];
+}
