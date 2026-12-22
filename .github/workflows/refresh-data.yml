@@ -25,7 +25,7 @@ jobs:
   collect:
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     permissions:
       contents: write
     concurrency:
@@ -37,7 +37,7 @@ jobs:
         include:
           - { name: Public filings, folder: stock-trends, run: "node scripts/stock-trends.mjs --days 5 --minutes 14" }
           - { name: Community events, folder: greek-events, run: "node scripts/greek-events.mjs --minutes 18" }
-          - { name: Search index, folder: tsearch, run: "node scripts/tsearch.mjs --max-age 6 --minutes 32" }
+          - { name: Search index, folder: tsearch, run: "node scripts/tsearch.mjs --max-age 6 --minutes 60" }
           - { name: Backtest, folder: backtest, run: "node scripts/backtest.mjs --quarters 20" }
     steps:
       - uses: actions/checkout@v5

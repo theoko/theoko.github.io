@@ -19,6 +19,9 @@ Newest first.
 - Each subject you search for is saved in your browser. One button searches all of them and lists what is new in each.
 - "Copy for Claude" copies the best results as a reading list with a question on top.
 
+### tSearch
+- The weekly crawl gets an hour instead of half of one, because the last one ran out of time at 4,866 of 6,200 articles. A crawl that ends early is tried again the next day.
+
 ### Greek Events
 - Correct a title, a day, an hour or a place, hide an event, or hide everything from one organizer. It stays in your browser, and you can undo it.
 - Share a link that opens one event.
