@@ -13,8 +13,15 @@ export const weekly = a => weeks(a.length).map(i => { for (let k = i; k > i - ST
 /** The week a day belongs to: the first one that ends on it or later. -1 before the first week and after the last. */
 export function weekOf(ends, day) { if (!ends.length || day > ends.at(-1) || day <= shift(ends[0], -7)) return -1; return ends.findIndex(d => day <= d); }
 
-/** Open-market trades of officers, directors and large owners by symbol and week: { TICKER: [[week, buyers, $ bought, sellers, $ sold], …] }. Trades that several filings report count once, and shares that go from one pocket to the other do not count. */
-export function insiderWeeks(ends, sets) {
+/** The price of a week, or the nearest one within two months. */
+const near = (a, w) => { for (let k = 0; a && k < 9; k++) { const p = a[w - k] || a[w + k]; if (p > 0) return p; } return 0; };
+/** Trades whose price cannot be right: over four times the price of that week or under a quarter of it. Some filings give the whole amount as the price of one share. When two filings agree on the distance, it is the scale of the share that has changed, as after a split. */
+function wrong(l, a) { const far = l.map(r => ({ r, q: r.p / near(a, r.w) })).filter(x => Number.isFinite(x.q) && (x.q > 4 || x.q < 0.25)); return new Set(far.filter(x => !far.some(y => y.r.id !== x.r.id && Math.abs(Math.log(x.q / y.q)) < 0.25)).map(x => x.r)); }
+/**
+ * Open-market trades of officers, directors and large owners by symbol and week: { TICKER: [[week, buyers, $ bought, sellers, $ sold], …] }. `v` holds the weekly prices.
+ * Trades that several filings report count once, and shares that go from one pocket to the other do not count. A trade at a price that cannot be right keeps its place without an amount.
+ */
+export function insiderWeeks(ends, sets, v = {}) {
   const by = new Map(), told = new Set();
   for (const { submissions, owners, trades } of sets) {
     const sub = new Map(), who = new Map(), rows = new Map(); for (const s of submissions) if (s.DOCUMENT_TYPE === '4') { const t = cleanTicker(s.ISSUERTRADINGSYMBOL); if (t) sub.set(s.ACCESSION_NUMBER, t); }
@@ -25,11 +32,14 @@ export function insiderWeeks(ends, sets) {
       for (const r of ok) if (r.b) { const s = ok.find(o => !o.b && !gone.has(o) && mirrored(r.n, r.p, o.n, o.p)); if (s) { gone.add(r); gone.add(s); } }
       const mine = new Set(); for (const r of ok) {
         if (gone.has(r)) continue; const same = [t, r.b, r.d, r.n, r.p, r.left].join('|'), w = weekOf(ends, r.d); if (w < 0 || (told.has(same) && !mine.has(same))) continue; told.add(same); mine.add(same);
-        let g = by.get(t); if (!g) by.set(t, g = new Map()); let c = g.get(w); if (!c) g.set(w, c = { B: new Set(), S: new Set(), b: 0, s: 0 }); c[r.b ? 'B' : 'S'].add(who.get(id) || id); c[r.b ? 'b' : 's'] += r.n * r.p;
+        const g = by.get(t), one = { w, id, b: r.b, n: r.n, p: r.p, who: who.get(id) || id }; if (g) g.push(one); else by.set(t, [one]);
       }
     }
   }
-  return Object.fromEntries([...by].map(([t, g]) => [t, [...g].sort((a, b) => a[0] - b[0]).map(([w, c]) => [w, c.B.size, Math.round(c.b), c.S.size, Math.round(c.s)])]));
+  return Object.fromEntries([...by].map(([t, l]) => {
+    const bad = wrong(l, Object.hasOwn(v, t) ? v[t] : null), g = new Map(); for (const r of l) { let c = g.get(r.w); if (!c) g.set(r.w, c = { B: new Set(), S: new Set(), b: 0, s: 0 }); c[r.b ? 'B' : 'S'].add(r.who); if (!bad.has(r)) c[r.b ? 'b' : 's'] += r.n * r.p; }
+    return [t, [...g].sort((a, b) => a[0] - b[0]).map(([w, c]) => [w, c.B.size, Math.round(c.b), c.S.size, Math.round(c.s)])];
+  }));
 }
 
 /** The files by letter: { A: { weeks, v: { TICKER: [price, …] }, i: { TICKER: [[week, …], …] } } }. Trades are kept only where there is a price to put them on. */

@@ -12,6 +12,10 @@ test('year: a trade told by two filings counts once, two equal ones in one filin
   assert.deepEqual(insiderWeeks(E, [set([['a1', 'S', '12-JAN-2026', 100, 10, '900'], ['b1', 'S', '12-JAN-2026', 100, 10, '900']])]), { ABC: [[1, 0, 0, 1, 1000]] });
   assert.deepEqual(insiderWeeks(E, [set([['a1', 'S', '12-JAN-2026', 100, 10, '900'], ['a1', 'S', '12-JAN-2026', 100, 10, '900']])]), { ABC: [[1, 0, 0, 1, 2000]] }); assert.deepEqual(insiderWeeks(E, [set([['a1', 'S', '12-JAN-2026', 100, 10], ['a1', 'P', '12-JAN-2026', 100, 10]])]), {});
 });
+test('year: a price that cannot be right leaves the amount out, unless two filings agree on it', () => {
+  const v = { ABC: [0, 10, 0, 12] }; assert.deepEqual(insiderWeeks(E, [set([['a1', 'S', '12-JAN-2026', 100, 1000], ['b1', 'S', '13-JAN-2026', 10, 10], ['c1', 'S', '29-JAN-2026', 5, 1]])], v), { ABC: [[1, 0, 0, 2, 100], [3, 0, 0, 1, 0]] });
+  assert.deepEqual(insiderWeeks(E, [set([['a1', 'S', '12-JAN-2026', 10, 100], ['b1', 'S', '13-JAN-2026', 10, 102], ['c1', 'S', '20-JAN-2026', 10, 11]])], v), { ABC: [[1, 0, 0, 2, 2020], [2, 0, 0, 1, 110]] });
+});
 const W = Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(2026, 0, 9 + 7 * i)).toISOString().slice(0, 10)), price = [0, 10, 11, 0, 13, 12, 9, 10, 11, 12, 14, 12.5];
 test('year: the page gets one list from the first price on, with the trades of both groups', () => {
   const f = files(W, { ABC: price, BRKB: price }, { ABC: [[2, 1, 500, 0, 0]], ZZZ: [[1, 1, 1, 0, 0]] }); assert.deepEqual(Object.keys(f), ['A', 'B']); assert.deepEqual(Object.keys(f.A.i), ['ABC']); assert.equal(letterOf('BRK.B'), 'B');
