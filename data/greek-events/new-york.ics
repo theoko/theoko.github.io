@@ -1104,15 +1104,6 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://saint-demetrios.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:wjrtjr-jc687c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261231T160000Z
-DTEND:20261231T170000Z
-SUMMARY:Paraklesis to the Theotokos
-DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
-URL:http://www.stnicholasbabylon.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:r3d0nn-at9yt2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T210000Z
@@ -1246,11 +1237,11 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:4nbj7n-5iwiu3@greek-community-events
+UID:d95lmf-5iwiu3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T140000Z
 DTEND:20270101T153000Z
-SUMMARY:Divine Liturgy- St Basil
+SUMMARY:Divine Liturgy- St. Basil the Great
 DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
