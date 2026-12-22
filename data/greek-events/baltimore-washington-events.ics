@@ -105,6 +105,18 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1d8qjjg-1bda8as@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T163000Z
+DTEND:20270107T173000Z
+SUMMARY:Golden Age Activity Center: Coffee Hour and "Come with me to Icela
+ nd" Presentation given by Ms. Dionysia Gumas
+LOCATION:AOC/Preston Hall-1-AOC Lobby - 1st Floor (50)\, AOC/Preston Hall-
+ 1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1j9pgy8-1q8e6py@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270109

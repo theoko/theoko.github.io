@@ -6,11 +6,11 @@ X-WR-CALNAME:Greek events: New York
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1he61z9-qjh2j5@greek-community-events
+UID:a6h99h-qjh2j5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261222T150000Z
 DTEND:20261222T170000Z
-SUMMARY:Nursery School Christmas Party--HR
+SUMMARY:Nursery School Christmas Party
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
@@ -183,11 +183,11 @@ DESCRIPTION:Church of the Holy Resurrection
 URL:https://www.resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1g3loho-dvhk6i@greek-community-events
+UID:55zeb1-dvhk6i@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T160000Z
 DTEND:20270110T173000Z
-SUMMARY:Maids of Athena--Bake Sale
+SUMMARY:Maids of Athena – Bake Sale
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
@@ -308,11 +308,11 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:15niffk-owe8ve@greek-community-events
+UID:sebw8s-owe8ve@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270126T000000Z
 DTEND:20270126T030000Z
-SUMMARY:GOYA movie night--HR
+SUMMARY:GOYA movie night
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
@@ -537,20 +537,20 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 02/13/2027 Saints and Feast
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:yetpw3-d3f095@greek-community-events
+UID:t6uo25-d3f095@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270214T160000Z
 DTEND:20270214T170000Z
-SUMMARY:Daughters of Penelope Bake Sale--
+SUMMARY:Daughters of Penelope Bake Sale
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1dlgt6t-1qn7b8d@greek-community-events
+UID:70zz11-1qn7b8d@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270214T200000Z
 DTEND:20270215T030000Z
-SUMMARY:Annual Superbowl Party--HR
+SUMMARY:Annual Superbowl Party
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
@@ -980,11 +980,11 @@ DESCRIPTION:Saint John the Theologian Cathedral
 URL:https://stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1z0bzae-i1c384@greek-community-events
+UID:1t3l9dh-i1c384@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270323T210000Z
 DTEND:20270324T000000Z
-SUMMARY:Greek Independence Day Celebration--Greek School
+SUMMARY:Greek Independence Day Celebration – Greek School
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
@@ -1043,11 +1043,11 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:n7fe5e-17qjf13@greek-community-events
+UID:1s13zri-17qjf13@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270325T153000Z
 DTEND:20270325T193000Z
-SUMMARY:St. Anna's Nistissimo Luncheon--CC
+SUMMARY:St. Anna's Nistissimo Luncheon
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
@@ -1185,11 +1185,11 @@ DESCRIPTION:Church of the Holy Resurrection
 URL:https://www.resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:8uzqqt-1007xzd@greek-community-events
+UID:e1rilf-1007xzd@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270411T220000Z
 DTEND:20270412T000000Z
-SUMMARY:Post Parade dinner--gym
+SUMMARY:Post Parade dinner\, gym
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
@@ -1300,20 +1300,20 @@ DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:932u7p-4hnewy@greek-community-events
+UID:14243t-4hnewy@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270426T150000Z
 DTEND:20270426T180000Z
-SUMMARY:Daughters of Penelope egg dyeing--HR
+SUMMARY:Daughters of Penelope egg dyeing
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:3r0suu-n8wobl@greek-community-events
+UID:adra6i-n8wobl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270427T150000Z
 DTEND:20270427T180000Z
-SUMMARY:Daughters of Penelope egg dyeing--HR
+SUMMARY:Daughters of Penelope egg dyeing
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
@@ -1393,11 +1393,11 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 05/06/2027 Saints and Feast
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1b6z818-edenjk@greek-community-events
+UID:14lgqhz-edenjk@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270509T150000Z
 DTEND:20270509T163000Z
-SUMMARY:Maids of Athena--Plant sale
+SUMMARY:Maids of Athena – Plant sale
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
@@ -1551,11 +1551,11 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 05/19/2027 Saints and Feast
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:dbyo2q-1qzif3a@greek-community-events
+UID:13mmzk2-1qzif3a@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270519T233000Z
 DTEND:20270520T010000Z
-SUMMARY:Daughters of Penelope--HR
+SUMMARY:Daughters of Penelope
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
@@ -1586,11 +1586,11 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 05/21/2027 Saints and Feast
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:rsyled-q08agh@greek-community-events
+UID:9mytzb-q08agh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270521T130000Z
 DTEND:20270522T020000Z
-SUMMARY:Gym lockdown--
+SUMMARY:Gym lockdown
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
