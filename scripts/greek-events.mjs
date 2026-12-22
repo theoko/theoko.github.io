@@ -4,7 +4,7 @@
 // Usage: node scripts/greek-events.mjs [--city boston,chicago] [--minutes 20] [--out data/greek-events]
 import fs from 'node:fs'; import path from 'node:path'; import dns from 'node:dns/promises'; import { parseArgs } from 'node:util';
 import { Net, pool } from './lib/net.mjs'; import { checkUrl, isPrivateAddress } from '../argus/guard.js';
-import { CITIES, MIRRORS, overpassQuery, nominatimUrls, fromNominatim, places } from '../greek-events/cities.js'; import { count, everywhere, withoutTwins } from '../greek-events/big.js'; import { calendarHints, classify, discover, isShell, dedupe, icsEvents, jsonLdEvents, plausible, robotsAllows, toIcs, toLocal } from '../greek-events/extract.js';
+import { CITIES, MIRRORS, overpassQuery, nominatimUrls, fromNominatim, places } from '../greek-events/cities.js'; import { count, everywhere, tally, withoutTwins } from '../greek-events/big.js'; import { calendarHints, classify, discover, isShell, dedupe, icsEvents, jsonLdEvents, plausible, robotsAllows, toIcs, toLocal } from '../greek-events/extract.js';
 import { dayEvents, festivalDays, festivalOf, festivalPages, hourFor, jsonEvents, microEvents, oneEvent, scriptEvents, tableEvents, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { PUPILS, hostOf, siteOf, withSites } from '../greek-events/sites.js';
 const { values: a } = parseArgs({ options: { city: { type: 'string' }, minutes: { type: 'string', default: '20' }, out: { type: 'string', default: 'data/greek-events' }, ahead: { type: 'string', default: '150' } } });
 const AGENT = 'GreekCommunityEvents', net = new Net({ ua: `${AGENT}/1.0`, perSec: { 'calendar.google.com': 3, 'nominatim.openstreetmap.org': 0.8 }, retries: 1, timeout: 25000 }), over = new Net({ ua: `${AGENT}/1.0`, defaultPerSec: 0.25, retries: 0, timeout: 45000 });
@@ -89,7 +89,7 @@ for (const c of wanted) {
   const ics = (f, l) => write(f, toIcs(l, { name: `Greek events: ${c.en}`, tz: c.tz, stamp: month })); ics(c.id + '.ics', final.filter(e => e.kind !== 'regular')); ics(c.id + '-events.ics', final.filter(e => e.kind === 'event'));
   report.push(`${c.id}: ${list.length} places, ${byHost.size} sites, ${ok.size} answered, ${final.length} dates (${final.filter(e => e.kind === 'event').length} events)`); console.log(report.at(-1)); if (process.env.GITHUB_ACTIONS) console.log('::notice title=greek-events::' + report.at(-1));
 }
-for (const c of CITIES) { const d = read(c.id + '.json'); if (d) index.push({ id: c.id, updated: d.updated, sources: d.sources.length, events: d.events.length }); }
+for (const c of CITIES) { const d = read(c.id + '.json'); if (d) index.push({ id: c.id, updated: d.updated, sources: d.sources.length, events: d.events.length, kinds: tally(d.events) }); }
 if (!index.length) process.exit(1); write('index.json', JSON.stringify(index) + '\n');
 // Festivals, parades, dances and shows of all cities in one file, for people who travel or have not chosen a city.
 { const all = everywhere(CITIES.map(c => ({ id: c.id, tz: c.tz, events: read(c.id + '.json')?.events || [] }))); write('everywhere.json', JSON.stringify({ updated: new Date().toISOString().slice(0, 16) + 'Z', events: all }) + '\n'); write('everywhere.ics', toIcs(all.map(e => ({ ...e, title: `${CITIES.find(c => c.id === e.city).en}: ${e.title}` })), { name: 'Greek festivals, parades and dances', tz: 'UTC', stamp: new Date().toISOString().slice(0, 8) + '01T00:00Z' })); console.log(`everywhere: ${all.length} events, ${JSON.stringify(count(all))}`); }

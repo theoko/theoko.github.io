@@ -1,11 +1,16 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { TYPES, ahead, around, count, everywhere, typeOf, withoutTwins } from '../greek-events/big.js'; import { tripWords, wait } from '../greek-events/trip.js'; import { festivalDays, festivalPages } from '../greek-events/readers.js'; import { toIcs } from '../greek-events/extract.js';
+import { TYPES, ahead, around, count, everywhere, tally, typeOf, withoutTwins } from '../greek-events/big.js'; import { tripWords, wait } from '../greek-events/trip.js'; import { festivalDays, festivalPages } from '../greek-events/readers.js'; import { toIcs } from '../greek-events/extract.js';
 // The parishes, addresses and events in this file are made up.
 const ev = (title, start = '2027-03-21T13:00', o = {}) => ({ title, start, end: null, allDay: start.length === 10, place: '', url: 'https://parish.example/x', about: '', kind: 'event', source: 'Saint Example', ...o });
 test('all cities: festivals, parades, dances, music and shows are picked, what is for the members is not', () => {
   for (const [t, k] of [['Greek Independence Day Parade', 'march'], ['Παρέλαση 25ης Μαρτίου', 'march'], ['Epiphany Cross Dive', 'cross'], ['Glendi Night', 'dance'], ['2027 NYE PARTY', 'dance'], ['Τσικνοπέμπτη', 'dance'], ['Annual Greek Fest', 'festival'], ['Rebetiko evening', 'music'], ['Film screening', 'stage']]) assert.equal(typeOf(ev(t)), k, t);
   for (const t of ['Festival Committee Meeting', 'Baking for the Festival', 'GOYA Dance Night', 'Cutting of the Vasilopita', 'Festival of the Oratorical Finalists: Oratorical Festival', 'Dance practice', 'Divine Liturgy', 'Greek School Glendi', 'CANCELLED: Glendi']) assert.equal(typeOf(ev(t)), '', t);
   assert.equal(typeOf(ev('Festival')), '', 'an evening called Festival is the committee'); assert.equal(typeOf(ev('Festival', '2027-06-04', { end: '2027-06-07' })), 'festival'); assert.equal(typeOf(ev('Glendi Liturgy', undefined, { kind: 'service' })), '');
+});
+test('city pills: the number beside a city is what the list shows for the chosen kind', () => {
+  assert.deepEqual(tally([]), { event: 0, service: 0, regular: 0, big: 0 });
+  const l = [ev('Glendi Night'), ev('Bible study'), ev('Divine Liturgy', undefined, { kind: 'service' }), ev('Greek dance class', undefined, { kind: 'regular' }), ev('Name day of the parish', undefined, { fixed: true, type: 'festival' })];
+  assert.deepEqual(tally(l), { event: 3, service: 1, regular: 1, big: 2 });
 });
 test('all cities: a parade that several parishes announce is one event that names the others', () => {
   const list = everywhere([{ id: 'aa', tz: 'America/New_York', events: [ev('Parade', '2027-04-04', { source: 'B' }), ev('Greek Parade on Example Avenue', '2027-04-04T13:00', { source: 'A', place: 'Example Avenue' }), ev('Bible study')] }, { id: 'bb', tz: 'America/Chicago', events: [ev('Greek Parade', '2027-04-04T14:00', { source: 'C' })] }]);
