@@ -28,47 +28,59 @@ export function purchases({ submissions, owners, trades }, { min = 100000 } = {}
 }
 export const shift = (d, n) => new Date(Date.parse(d + 'T00:00Z') + n * 864e5).toISOString().slice(0, 10);
 
-/** Closing prices of the wanted symbols, given file by file from the oldest. The price in a row is the close of the trading day before its settlement date. A share that changes its symbol is followed by its CUSIP number. */
+/**
+ * Closing prices from the SEC files. The price in a row is the close of the trading day before its settlement date. Prices are kept by CUSIP number,
+ * because a symbol can pass to another company, a company can change its symbol, and a reverse split gives the same company a new number.
+ */
 export class Prices {
-  constructor(want) { this.want = want; this.raw = new Map(); this.dates = new Set(); this.known = new Map(); }
-  add(text) { for (const line of text.split('\n')) { const f = line.split('|'); if (f.length < 6 || !/^\d{8}$/.test(f[0])) continue; this.dates.add(f[0]); const t = f[2].replace(/[^A-Z]/g, ''), p = +f[5], was = this.known.get(f[1]); if (!(p > 0)) continue; if (this.want.has(t)) { this.put(t, f, p); if (!was && /^(?!0+$)[0-9A-Z]{9}$/.test(f[1])) this.known.set(f[1], t); } if (was && was !== t) this.put(was, f, p); } }
-  put(t, f, p) { let m = this.raw.get(t); if (!m) this.raw.set(t, m = new Map()); m.set(f[0], [p, f[1]]); }
-  /** days: trading days. of(t): prices by day index, 0 where the SEC printed none. */
-  done() {
-    const s = [...this.dates].sort(), at = new Map(s.map((d, i) => [d, i])); this.days = s.slice(0, -1).map(d => `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}`); this.series = new Map(); this.jumps = new Map(); this.splits = 0; this.odd = 0;
-    for (const [t, m] of this.raw) { const a = new Float64Array(this.days.length), ids = []; for (const [d, [p, id]] of m) { const i = at.get(d) - 1; if (i >= 0) { a[i] = p; ids[i] = id; } } this.odd += misprints(a); const j = unsplit(a, ids); if (j.length) this.jumps.set(t, j); this.splits += j.length; this.series.set(t, a); } this.raw = null; return this;
+  constructor(want) { this.want = want; this.dates = new Set(); this.shares = new Map(); this.symbols = new Map(); }
+  add(text) {
+    for (const line of text.split('\n')) {
+      const f = line.split('|'); if (f.length < 6 || !/^\d{8}$/.test(f[0])) continue; this.dates.add(f[0]); const p = +f[5], t = f[2].replace(/[^A-Z]/g, ''), id = /^(?!0+$)[0-9A-Z]{9}$/.test(f[1]) ? f[1] : '~' + t, mine = this.want.has(t); if (!(p > 0)) continue;
+      let x = this.shares.get(id); if (!x) { if (!mine) continue; this.shares.set(id, x = { id, name: f[4], rows: new Map() }); } x.rows.set(f[0], p);
+      if (mine) { let m = this.symbols.get(t); if (!m) this.symbols.set(t, m = new Map()); const o = m.get(id); if (!o) m.set(id, [f[0], f[0]]); else { if (f[0] < o[0]) o[0] = f[0]; if (f[0] > o[1]) o[1] = f[0]; } }
+    }
   }
-  of(t) { return this.series.get(t); }
-  /** The price as it was printed that day, before later splits. */
-  printed(t, i) { return (this.jumps.get(t) || []).reduce((p, [at, f]) => (at > i ? p / f : p), this.of(t)[i]); }
+  /** days: trading days. A share's prices are 0 where the SEC printed none. */
+  done() {
+    const s = [...this.dates].sort(), at = new Map(s.map((d, i) => [d, i - 1])); this.days = s.slice(0, -1).map(d => `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}`); this.splits = 0; this.odd = 0;
+    for (const x of this.shares.values()) { const a = new Float64Array(this.days.length); for (const [d, p] of x.rows) if (at.get(d) >= 0) a[at.get(d)] = p; x.rows = null; this.odd += misprints(a); x.raw = Float64Array.from(a); this.splits += unsplit(a); x.a = a; x.first = a.findIndex(p => p); x.last = a.findLastIndex(p => p); }
+    for (const [t, m] of this.symbols) { const l = [...m].map(([id, [a, b]]) => ({ x: this.shares.get(id), from: Math.max(0, at.get(a)), to: at.get(b) })).filter(o => o.x.first >= 0).sort((a, b) => a.from - b.from); this.symbols.set(t, l); for (let i = 1; i < l.length; i++) this.link(l[i - 1].x, l[i].x); } return this;
+  }
+  /** Joins the old and the new number of one company. The prices after a reverse split are divided by it. */
+  link(a, b) {
+    if (a === b || a.next || b.first < a.first || a.last > b.first + 5 || b.first - a.last > 15 || !(a.id.slice(0, 6) === b.id.slice(0, 6) || word(a.name) === word(b.name))) return; let k = Math.min(b.first - 1, a.last); while (k >= 0 && !a.a[k]) k--; if (k < 0) return;
+    const r = b.a[b.first] / a.a[k], by = r > 1.6 ? CLEAN.reduce((x, c) => (Math.abs(Math.log(r / c)) < Math.abs(Math.log(r / x)) ? c : x)) : r > 0.6 ? 1 : 0; if (!by) return; a.next = { b, by }; if (by > 1) this.splits++;
+  }
+  /** The share that traded under a symbol on day i or in the next `wait` days, and that day. */
+  find(t, i, wait = 10) { for (let k = i; k < Math.min(i + wait, this.days.length); k++) for (const o of this.symbols.get(t) || []) if (k >= o.from && k <= o.to && o.x.raw[k]) return { x: o.x, i: k }; return null; }
+  /** All prices of a share on one scale, also under the numbers it got later. */
+  path(x) { if (!x.path) { x.path = Float64Array.from(x.a); if (x.next) { const p = this.path(x.next.b); for (let k = x.next.b.first; k < p.length; k++) x.path[k] = p[k] / x.next.by; } } return x.path; }
+  index(t) { const l = this.symbols.get(t); if (!l?.length) throw Error('no prices for ' + t); return this.path(l[0].x); }
   /** First trading day after a date. */
   after(d) { let lo = 0, hi = this.days.length; while (lo < hi) { const m = (lo + hi) >> 1; this.days[m] <= d ? lo = m + 1 : hi = m; } return lo; }
 }
+const word = n => (n || '').toUpperCase().replace(/^THE /, '').split(/[^A-Z0-9]+/)[0];
+const CLEAN = [2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 35, 40, 50, 60, 75, 100, 150, 200];
+
 /** Drops a price that is three times off for one day only. */
 export function misprints(a) {
   let n = 0, p = -1, q = -1; for (let i = 0; i < a.length; i++) { if (!a[i]) continue; if (p >= 0) { const out = a[q] / a[p], back = a[i] / a[p]; if ((out > 3 || out < 1 / 3) && back > 0.6 && back < 1.6) { a[q] = 0; q = p; n++; } } p = q; q = i; } return n;
 }
-/**
- * Puts the prices before a share split on the new scale. A reverse split gives the share a new CUSIP number, so a price that jumps up counts
- * as one only when the number changed too. A normal split keeps its number, so it is told from a crash by a clean fraction of a high price.
- */
-export function unsplit(a, ids = []) {
-  let last = -1; const jumps = [];
-  for (let i = 0; i < a.length; i++) { if (!a[i]) continue; if (last >= 0) { const r = a[i] / a[last], renamed = ids[i] !== ids[last]; let f = 0; if (r > 1.6 && renamed && i - last <= 15) f = CLEAN.reduce((x, k) => (Math.abs(Math.log(r / k)) < Math.abs(Math.log(r / x)) ? k : x)); else if (r < 0.7 && a[last] >= 40 && i - last <= 3) f = 1 / (CLEAN.find(k => Math.abs(r * k - 1) < 0.06) || Infinity); if (f) jumps.push([i, f]); } last = i; }
-  for (const [i, f] of jumps) for (let j = 0; j < i; j++) a[j] *= f; return jumps;
+/** Puts the prices before a normal share split on the new scale. The share keeps its number then, so a split is told from a crash by a clean fraction of a high price. */
+export function unsplit(a) {
+  let last = -1, n = 0; for (let i = 0; i < a.length; i++) { if (!a[i]) continue; if (last >= 0 && a[last] >= 40 && i - last <= 3) { const k = CLEAN.find(c => Math.abs(a[i] / a[last] * c - 1) < 0.06); if (k) { for (let j = 0; j < i; j++) a[j] /= k; n++; } } last = i; } return n;
 }
-const CLEAN = [2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 35, 40, 50, 60, 75, 100, 150, 200];
 
 export const HOLDS = [21, 63, 126, 252], COST = 0.002;
 /** What each purchase returned after 1, 3, 6 and 12 months. Bought at the first close after the filing became public. */
 export function outcomes(list, prices) {
   const out = [], lost = { price: 0, mismatch: 0, penny: 0 }, end = prices.days.length - 1;
   for (const e of list) {
-    const a = prices.of(e.t), i0 = prices.after(e.d); if (i0 > end) continue; let i = i0; while (a && i <= end && i < i0 + 10 && !a[i]) i++;
-    if (!a || i > end || i >= i0 + 10) { lost.price++; continue; }
+    const i0 = prices.after(e.d); if (i0 > end) continue; const f = prices.find(e.t, i0); if (!f) { lost.price++; continue; } const i = f.i, a = prices.path(f.x), seen = f.x.raw[i];
     // The insider's own price shows whether the ticker belongs to this company. Below one dollar a small investor could not trade at the printed price.
-    const seen = prices.printed(e.t, i); if (seen / e.price > 3 || seen / e.price < 1 / 3) { lost.mismatch++; continue; } if (seen < 1) { lost.penny++; continue; }
-    const r = HOLDS.map(h => { const j = i + h; if (j > end) return null; let k = j; while (k > i && !a[k]) k--; return k === i ? null : a[k] / a[i] - 1; }); out.push({ ...e, i, r });
+    if (seen / e.price > 3 || seen / e.price < 1 / 3) { lost.mismatch++; continue; } if (seen < 1) { lost.penny++; continue; }
+    const r = HOLDS.map(h => { const j = i + h; if (j > end) return null; let k = j; while (k > i && !a[k]) k--; return k === i ? null : a[k] / a[i] - 1; }); out.push({ ...e, i, r, a });
   }
   return { list: out, lost };
 }
@@ -91,9 +103,9 @@ export function stats(list, h, index, { cost = COST, draws = 1000 } = {}) {
   return { n: l.length, mean: mean(net), median: median(net), market: mean(same), over: mean(over), won: over.filter(x => x > 0).length / l.length, trimmed: l.length > 20 ? mean(sorted.slice(cut)) : null, range, months: [...months].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([m, x]) => ({ month: m, n: x.length, over: mean(x) })) };
 }
 /** One account that puts the same amount in every pick and sells it after `hold` trading days, day by day. With fewer than `least` picks it waits in cash. */
-export function curve(list, prices, { hold = 63, cost = COST, least = 5 } = {}) {
-  const n = prices.days.length, worth = new Float64Array(n), gain = new Float64Array(n), cnt = new Int32Array(n), fees = new Float64Array(n);
-  for (const e of list) { const a = prices.of(e.t), to = Math.min(n - 1, e.i + hold); let v = 1, last = a[e.i]; for (let k = e.i + 1; k <= to; k++) { const p = a[k] || last, g = v * (p / last - 1); worth[k] += v; gain[k] += g; cnt[k]++; v += g; last = p; } if (to > e.i) { fees[e.i + 1] += cost / 2; if (e.i + hold < n) fees[to] += v * cost / 2; } }
+export function curve(list, { hold = 63, cost = COST, least = 5 } = {}) {
+  const n = list[0]?.a.length || 0, worth = new Float64Array(n), gain = new Float64Array(n), cnt = new Int32Array(n), fees = new Float64Array(n);
+  for (const e of list) { const a = e.a, to = Math.min(n - 1, e.i + hold); let v = 1, last = a[e.i]; for (let k = e.i + 1; k <= to; k++) { const p = a[k] || last, g = v * (p / last - 1); worth[k] += v; gain[k] += g; cnt[k]++; v += g; last = p; } if (to > e.i) { fees[e.i + 1] += cost / 2; if (e.i + hold < n) fees[to] += v * cost / 2; } }
   const from = cnt.findIndex(c => c >= least); if (from < 0) return null; const value = [1]; for (let k = from; k < n; k++) value.push(value.at(-1) * (cnt[k] >= least ? 1 + (gain[k] - fees[k]) / worth[k] : 1));
   return { from: from - 1, value, held: [0, ...cnt.slice(from)] };
 }

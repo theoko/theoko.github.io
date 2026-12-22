@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Argus, the places tracker</title>
+<meta name="description" content="Spots worth going, city by city: a photo, the vibe, your notes, the opening hours and where you heard of it. Kept in your browser.">
+<meta name="theme-color" content="#74702a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/app.css"><link rel="stylesheet" href="../../assets/vendor/leaflet/leaflet.css"><link rel="stylesheet" href="../argus.css"><link rel="stylesheet" href="places.css">
+</head>
+<body>
+<main class="wrap">
+  <nav class="pagenav" aria-label="Argus"><a href="../../greek-events/">🎉 <span data-t="navEvents"></span></a><a href="./" class="on" aria-current="page">📍 <span data-t="navPlaces"></span></a><a href="../">👁 <span data-t="navArgus"></span></a><span class="end"><button class="btn" id="lang" type="button"></button><a href="../../#argus" class="opt" data-t="projects"></a></span></nav>
+  <header class="hero"><span class="hero-mark" aria-hidden="true">📍</span><div><h1>Argus <span data-t="title"></span></h1><p><span data-t="intro"></span> <b data-t="motto"></b></p></div></header>
+  <div id="gift"></div>
+  <div class="pills" id="cities" role="group" data-aria="cities"></div>
+  <form class="bar" id="newCity" hidden><label class="f"><span data-t="cityName"></span><input id="cityQ" type="search" autocomplete="off"></label><button class="btn primary" data-t="addCity"></button></form>
+  <div id="tools" class="tools"></div>
+  <div id="editor"></div>
+  <div id="map" hidden></div>
+  <div id="spots"></div>
+  <div id="ideas"></div>
+  <div id="keep"></div>
+</main>
+<footer class="foot"><div><span data-t="foot"></span><span>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="../../" data-t="projects"></a></span></div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
