@@ -19,6 +19,19 @@ test('Safari, Firefox and a missing file count, an ordinary error does not', asy
 test('without a connection the page stays as it is, and a later try is allowed', async () => { const p = page({ offline: true }); await p.error(MISFIT); assert.equal(p.opened, 0); assert.equal(p.kept.size, 0); });
 test('every page with modules has the script before its modules', () => {
   const pages = execFileSync('git', ['ls-files', '*.html'], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').filter(f => fs.readFileSync(new URL(f, ROOT), 'utf8').includes('type="module"')); assert.ok(pages.length >= 12);
-  for (const f of pages) { const s = fs.readFileSync(new URL(f, ROOT), 'utf8'), i = s.indexOf(`<script src="${'../'.repeat(f.split('/').length - 1)}assets/fresh.js"></script>`); assert.ok(i > 0 && i < s.indexOf('type="module"'), f); }
+  for (const f of pages) { const s = fs.readFileSync(new URL(f, ROOT), 'utf8'), i = s.search(new RegExp(`<script src="${'../'.repeat(f.split('/').length - 1)}assets/fresh\\.js\\?v=[0-9a-f]{8}"></script>`)); assert.ok(i > 0 && i < s.indexOf('type="module"'), f); }
   assert.ok(fs.readFileSync(new URL('getmycoat/sw.js', ROOT), 'utf8').includes("'../assets/fresh.js'"));
+});
+
+/** The offline copy of GetMyCoat in a browser that is not one: `net` answers for the network, or is null without a connection. */
+function desk() {
+  const at = 'https://site.test/getmycoat/', kept = new Map(), on = {}, asked = []; let net = null; const bare = u => u.split('?')[0], href = r => new URL(typeof r === 'string' ? r : r.url, at).href;
+  const cache = { addAll: async l => { for (const r of l) { asked.push([href(r), r.cache]); kept.set(href(r), 'first'); } }, put: async (r, x) => void kept.set(href(r), await x.text()), delete: async (r, o) => { for (const k of [...kept.keys()]) if (o?.ignoreSearch ? bare(k) === bare(href(r)) : k === href(r)) kept.delete(k); }, match: async (r, o) => { const k = [...kept.keys()].find(x => (o?.ignoreSearch ? bare(x) === bare(href(r)) : x === href(r))); return k && new Response(kept.get(k)); } };
+  vm.runInNewContext(fs.readFileSync(new URL('getmycoat/sw.js', ROOT), 'utf8'), { URL, Promise, AbortController, setTimeout, clearTimeout, Response, Request: class { constructor(u, o) { this.url = new URL(u, at).href; this.cache = o?.cache; } }, location: new URL(at), self: { addEventListener: (t, f) => (on[t] = f), skipWaiting() {}, clients: { claim() {} } }, caches: { open: async () => cache, keys: async () => [], delete: async () => true }, fetch: async r => { if (!net) throw new TypeError('Failed to fetch'); return new Response(net[r.url.slice(at.length)]); } });
+  const event = async (type, x = {}) => { const wait = []; let answer; on[type]({ ...x, waitUntil: p => wait.push(p), respondWith: p => (answer = p) }); const r = answer && (await answer); await Promise.all(wait); return r && r.text().catch(() => ''); };
+  return { kept, asked, install: () => event('install'), get: u => event('fetch', { request: { url: at + u, method: 'GET', mode: u ? 'no-cors' : 'navigate' } }), online: x => (net = x) };
+}
+test('GetMyCoat: the offline copy is filled from the site and not from what the browser kept', async () => { const d = desk(); await d.install(); assert.ok(d.asked.length > 20); assert.ok(d.asked.every(([, how]) => how === 'reload')); assert.equal(await d.get('app.js?v=11111111'), 'first', 'a version that was never seen is answered with the one that is there'); });
+test('GetMyCoat: a new version of a file takes the place of the old one', async () => {
+  const d = desk(); await d.install(); const n = d.kept.size; d.online({ 'app.js?v=1': 'one', 'app.js?v=2': 'two', '': 'page' }); assert.equal(await d.get('app.js?v=1'), 'one'); assert.equal(await d.get('app.js?v=2'), 'two'); await d.get(''); assert.equal(d.kept.size, n, 'nothing piles up'); d.online(null); assert.equal(await d.get('app.js?v=2'), 'two'); assert.equal(await d.get('app.js?v=1'), 'two'); assert.equal(await d.get(''), 'page');
 });

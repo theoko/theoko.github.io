@@ -4,9 +4,11 @@ import { checkUrl } from './guard.js'; import { merge, notesOf, taken } from './
 export const ERRORS = Object.freeze({ bad_url: 'The address is not valid', bad_scheme: 'Only http and https are allowed', blocked_host: 'The address is not on the public web', timeout: 'No answer in time', rate_limited: 'Too many requests, try later', not_found: 'Nothing at that address', refused: 'The source refused the request', server_error: 'The source had a problem', unreachable: 'The browser could not read it', bad_response: 'The answer could not be read' });
 const CODE = s => (s === 404 || s === 410 ? 'not_found' : s === 429 ? 'rate_limited' : s >= 500 ? 'server_error' : 'refused');
 
+/** When each host was asked lately, for the sources that allow only so many requests a minute. */
+export const calls = new Map();
 export async function get(url, { timeout = 15000, as = 'json', fetcher = fetch } = {}) {
   const c = checkUrl(url); if (!c.ok) return { ok: false, error: c.error };
-  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), timeout);
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), timeout), host = new URL(c.url).hostname; calls.set(host, [...(calls.get(host) || []).slice(-30), Date.now()]);
   try {
     // no-referrer and no credentials: sources learn the search and nothing about where it came from. Browsers follow redirects themselves, so the final address is checked again.
     const r = await fetcher(c.url, { signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
@@ -51,7 +53,7 @@ const count = (hay, term) => { const t = fold(term); if (!rx.has(t)) rx.set(t, n
 /** Title matches count most, then text; a post has no title, so its words count as text; preferred words add, age takes away. An excluded word, or a missing required one, scores zero. A retracted paper keeps two fifths. */
 export function score(item, m, now = Date.now()) {
   const post = item.source === 'bluesky', T = post ? '' : fold(item.title), B = fold(post ? `${item.title} ${item.about}` : item.about), why = []; if (m.exclude.some(x => count(T + ' ' + B, x))) return { score: 0, why: ['excluded'] }; if (m.require.length && !m.require.every(x => count(T + ' ' + B, x))) return { score: 0, why: ['required word missing'] };
-  let s = 0; for (const p of m.phrases) { const a = count(T, p), b = count(B, p); if (a) { s += 30; why.push(`“${p}” in the title`); } if (b) { s += 10 + Math.min(10, 3 * (b - 1)); why.push(`“${p}” in the text`); } if (!a && !b) { const w = fold(p).split(/\s+/); if (w.length > 1 && w.every(x => count(T + ' ' + B, x))) { s += 8; why.push(`all words of “${p}”`); } } }
+  let s = 0; for (const p of [...m.phrases, ...(m.also || [])]) { const a = count(T, p), b = count(B, p); if (a) { s += 30; why.push(`“${p}” in the title`); } if (b) { s += 10 + Math.min(10, 3 * (b - 1)); why.push(`“${p}” in the text`); } if (!a && !b) { const w = fold(p).split(/\s+/); if (w.length > 1 && w.every(x => count(T + ' ' + B, x))) { s += 8; why.push(`all words of “${p}”`); } } }
   if (!s) return { score: 0, why: [] }; for (const p of m.prefer) if (count(T + ' ' + B, p)) { s += 8; why.push(`“${p}”`); }
   s += Math.min(15, 3 * Math.log10(1 + Math.max(0, item.weight || 0))); if (item.date) { const age = (now - Date.parse(item.date)) / 864e5; if (age >= 0) s += 15 * Math.exp(-age / Math.max(30, m.days / 3)); }
   if (taken(item)) { s *= 0.4; why.push('retracted, so it counts less'); }
@@ -61,13 +63,19 @@ export function score(item, m, now = Date.now()) {
 export function keyOf(url) { try { const u = new URL(url); u.hash = ''; for (const k of [...u.searchParams.keys()]) if (/^(utm_|fbclid|gclid|mc_|ref$|ref_src|igshid)/i.test(k)) u.searchParams.delete(k); u.searchParams.sort(); return u.hostname.replace(/^www\./, '') + u.pathname.replace(/\/+$/, '') + (u.search || ''); } catch { return String(url); } }
 
 function readPage(html, url) { const T = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1], D = (html.match(/<meta[^>]+(?:name|property)=["'](?:og:)?description["'][^>]*content=["']([^"']*)/i) || [])[1]; return [{ title: text(T) || url, url, about: text(D) + ' ' + text(html.replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, ' ')).slice(0, 4000), date: null, weight: 0 }]; }
+/** One item from the answer of a source, or null when it cannot be shown. */
+export const itemOf = (x, id) => (x?.title && x.url && checkUrl(x.url).ok ? { title: text(x.title), url: x.url, about: text(x.about).slice(0, 400), date: day(x.date), weight: +x.weight || 0, source: id, notes: notesOf(id, x.raw) } : null);
+/** Items scored and put together, one result for each page. `into` holds results that are there already. */
+export function merged(items, m, into = []) {
+  const best = new Map(into.map(r => [r.key, { ...r, sources: [...r.sources] }])); for (const it of items) { const { score: s, why } = score(it, m); if (s < Math.max(1, m.minScore)) continue; const k = keyOf(it.url), o = best.get(k); if (!o) best.set(k, { ...it, key: k, score: s, why, sources: [it.source] }); else { o.notes = merge(o.notes, it.notes); if (!o.sources.includes(it.source)) { o.sources.push(it.source); o.score = Math.min(100, Math.max(o.score, s) + 5); } else if (s > o.score) Object.assign(o, { score: s, why, title: it.title, about: it.about }); } }
+  return [...best.values()].sort((a, b) => b.score - a.score || (b.date || '').localeCompare(a.date || ''));
+}
 /** Runs every source at once, never rejects. onLane reports each lane as it finishes. */
 export async function run(m, { onLane = () => {}, fetcher, known = new Set() } = {}) {
   const lanes = [...m.sources.map(id => ({ id, name: SOURCES[id].name, jobs: m.phrases.map(p => ({ url: SOURCES[id].url(p, m.perSource, m.days, m.language), read: j => SOURCES[id].read(j, m.language) })) })), ...(m.pages.length ? [{ id: 'web', name: 'Web pages', as: 'text', jobs: m.pages.map(p => ({ url: p.url, read: t => readPage(t, p.url) })) }] : [])], all = [];
   const status = await Promise.all(lanes.map(async l => {
-    const t0 = Date.now(), errors = [], items = []; for (const j of l.jobs) { const r = await get(j.url, { as: l.as || 'json', ...(fetcher && { fetcher }) }); if (!r.ok) { errors.push(r.error); continue; } try { for (const x of j.read(r.data)) if (x?.title && x.url && checkUrl(x.url).ok) items.push({ title: text(x.title), url: x.url, about: text(x.about).slice(0, 400), date: day(x.date), weight: +x.weight || 0, source: l.id, notes: notesOf(l.id, x.raw) }); } catch { errors.push('bad_response'); } }
+    const t0 = Date.now(), errors = [], items = []; for (const j of l.jobs) { const r = await get(j.url, { as: l.as || 'json', ...(fetcher && { fetcher }) }); if (!r.ok) { errors.push(r.error); continue; } try { for (const x of j.read(r.data)) { const it = itemOf(x, l.id); if (it) items.push(it); } } catch { errors.push('bad_response'); } }
     all.push(...items); const out = { id: l.id, name: l.name, found: items.length, errors: [...new Set(errors)], ms: Date.now() - t0 }; onLane(out); return out;
   }));
-  const best = new Map(); for (const it of all) { const { score: s, why } = score(it, m); if (s < Math.max(1, m.minScore)) continue; const k = keyOf(it.url), o = best.get(k); if (!o) best.set(k, { ...it, key: k, score: s, why, sources: [it.source] }); else { o.notes = merge(o.notes, it.notes); if (!o.sources.includes(it.source)) { o.sources.push(it.source); o.score = Math.min(100, Math.max(o.score, s) + 5); } else if (s > o.score) Object.assign(o, { score: s, why, title: it.title, about: it.about }); } }
-  const results = [...best.values()].map(r => ({ ...r, fresh: known.size > 0 && !known.has(r.key) })).sort((a, b) => b.score - a.score || (b.date || '').localeCompare(a.date || '')); return { name: m.name, at: new Date().toISOString(), lanes: status, results, seen: all.length };
+  const results = merged(all, m).map(r => ({ ...r, fresh: known.size > 0 && !known.has(r.key) })); return { name: m.name, at: new Date().toISOString(), lanes: status, results, seen: all.length };
 }
