@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { parseHours, openAt, category, fromMap, recheck, mapLink, ideas, cleanSpot, cleanCity, packList, unpackList, meters } from '../argus/places/logic.js';
+import { parseHours, openAt, category, fromMap, recheck, mapLink, ideas, mixed, cleanSpot, cleanCity, packList, unpackList, meters } from '../argus/places/logic.js';
 const at = (h, m = 0) => h * 60 + m;
 test('places: opening hours are understood, and what is not understood is unknown', () => {
   const a = 'Mo-Fr 08:00-18:00; Sa 10:00-14:00; Su off'; assert.equal(openAt(a, 0, at(9)), true); assert.equal(openAt(a, 5, at(15)), false); assert.equal(openAt(a, 6), false); assert.equal(openAt(a, 5), true); assert.equal(openAt(a, 0, at(18)), false);
@@ -17,7 +17,7 @@ test('places: map links give a name and a point', () => {
 });
 test('places: ideas are places one can visit, most read first', () => {
   const p = (title, description, n, extra) => ({ title, description, coordinates: [{ lat: 40, lon: -73 }], pageviews: { a: n, b: null }, fullurl: 'https://en.wikipedia.org/wiki/X', ...extra }), l = ideas({ query: { pages: { 1: p('Small Museum', 'museum in Sampletown', 5), 2: p('Big Park (Sampletown)', 'public park', 50), 3: p('Some Bank', 'bank in Sampletown', 900), 4: p('Sample Station', 'subway station', 900), 5: p('Old Theatre', 'former theatre', 900), 6: p('No Point', 'museum', 9, { coordinates: undefined }), 7: p('Kept Cafe', 'coffee shop', 70) } } }, { have: ['kept cafe'] });
-  assert.deepEqual(l.map(x => [x.name, x.cat, x.reads]), [['Big Park', 'outdoors', 50], ['Small Museum', 'culture', 5]]); assert.deepEqual(ideas({}), []); assert.deepEqual(ideas(null), []);
+  assert.deepEqual(l.map(x => [x.name, x.cat, x.reads]), [['Big Park', 'outdoors', 50], ['Small Museum', 'culture', 5]]); assert.deepEqual(mixed([{ cat: 'a', n: 1 }, { cat: 'a', n: 2 }, { cat: 'b', n: 3 }]).map(x => x.n), [1, 3, 2]); assert.deepEqual(ideas({}), []); assert.deepEqual(ideas(null), []);
 });
 test('places: a shared list carries no notes unless asked, and a broken one opens nothing', async () => {
   const city = { name: 'Sampletown', country: 'Nowhere', lat: 1, lon: 2 }, s = { name: 'Ένα μέρος', cat: 'eat', vibes: ['date', 'hacked'], notes: 'my secret', about: 'Good', status: 'been', img: 'javascript:1', lat: 1, lon: 2, hours: 'Mo 10:00-12:00' };

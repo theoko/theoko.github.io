@@ -1,5 +1,5 @@
 import { $, $$, h, fill, toast, download, getJson } from '../../assets/lib/dom.js';
-import { CATS, VIBES, openAt, parseHours, fromMap, recheck, mapLink, ideas, cleanSpot, cleanCity, packList, unpackList, meters } from './logic.js';
+import { CATS, VIBES, openAt, parseHours, fromMap, recheck, mapLink, ideas, ASK, mixed, cleanSpot, cleanCity, packList, unpackList, meters } from './logic.js';
 
 const T = {
   en: { navEvents: 'Greek events', navPlaces: 'Places', navArgus: 'Search', projects: 'All projects', title: 'the places tracker', intro: 'Spots worth going, city by city: a photo, the vibe, your notes, the hours and where you heard of it.', motto: 'You pick them. They stay in this browser.', foot: 'Hours come from OpenStreetMap or from you. Call before a long trip.', cities: 'Cities', cityName: 'City', addCity: 'Add city', newCity: '＋ City', docTitle: 'Argus, the places tracker',
@@ -104,19 +104,20 @@ function editor() {
 }
 
 // ---------- ideas ----------
-const pool = new Map(); let shown = 6;
+const pool = new Map(); let shown = 6, kind = '';
+async function wikipedia(c, words, pages, on) {
+  let more = {}; for (let i = 0; i < 5 && more; i++) { // the details come in portions, each with a token for the next one
+    const j = await getJson('https://en.wikipedia.org/w/api.php?' + new URLSearchParams({ action: 'query', format: 'json', origin: '*', generator: 'search', gsrsearch: `nearcoord:6km,${c.lat},${c.lon} ${words}`, gsrlimit: 50, gsrnamespace: 0, prop: 'coordinates|description|pageimages|info|pageviews', inprop: 'url', piprop: 'thumbnail', pithumbsize: 500, pvipdays: 30, colimit: 50, pilimit: 50, ...more }));
+    if (j.error) throw Error(j.error.code); for (const [k, p] of Object.entries(j.query?.pages || {})) pages[k] = { ...pages[k], ...p }; more = j.continue; } on();
+}
 async function hunt() {
-  shown = 6; if (!city) return suggestions(); const c = city; if (pool.has(c.id) && !pool.get(c.id).failed) return suggestions(); pool.set(c.id, { busy: true }); suggestions();
-  try {
-    const u = 'https://en.wikipedia.org/w/api.php?' + new URLSearchParams({ action: 'query', format: 'json', origin: '*', generator: 'geosearch', ggscoord: `${c.lat}|${c.lon}`, ggsradius: 6000, ggslimit: 500, prop: 'coordinates|description|pageimages|info|pageviews', inprop: 'url', piprop: 'thumbnail', pithumbsize: 500, pvipdays: 30, colimit: 500, pilimit: 50 }), merged = {}; let more = {};
-    // Wikipedia fills in the details in portions, each with a token for the next one.
-    for (let i = 0; i < 12 && more; i++) { const j = await getJson(u + (Object.keys(more).length ? '&' + new URLSearchParams(more) : '')); for (const [k, p] of Object.entries(j.query?.pages || {})) merged[k] = { ...merged[k], ...p }; more = j.continue || null; pool.set(c.id, { busy: Boolean(more), list: ideas({ query: { pages: merged } }) }); if (c === city) suggestions(); }
-    pool.set(c.id, { list: ideas({ query: { pages: merged } }) });
-  } catch { if (!pool.get(c.id)?.list?.length) pool.set(c.id, { failed: true }); else pool.get(c.id).busy = false; } if (c === city) suggestions();
+  shown = 6; kind = ''; if (!city) return suggestions(); const c = city, known = pool.get(c.id); if (known && !known.failed) return suggestions(); const p = { busy: true, list: [] }, pages = {}, left = [...ASK]; let ok = 0; pool.set(c.id, p); suggestions();
+  const worker = async () => { while (left.length && c === city) { const q = left.shift(); try { await wikipedia(c, q, pages, () => { ok++; p.list = mixed(ideas({ query: { pages } })); if (c === city) suggestions(); }); } catch { /* the other questions may still be answered */ } } }; await Promise.all([worker(), worker()]);
+  p.busy = false; p.failed = !ok || (left.length > 0); if (c === city) suggestions();
 }
 function suggestions() {
-  const host = $('#ideas'), p = pool.get(city?.id); if (!p) return fill(host); const mine = here(), l = (p.list || []).filter(x => !mine.some(s => s.name.toLowerCase() === x.name.toLowerCase() || (s.from && s.from === x.from))), km = x => `${(meters(city, x) / 1000).toFixed(1)} ${lang === 'el' ? 'χλμ.' : 'km'}`;
-  fill(host, h('section', { class: 'sec' }, h('h2', {}, t('ideas')), h('p', { class: 'muted small' }, t('ideasBy')), p.failed ? h('div', { class: 'note bad row' }, t('ideasFail'), h('button', { class: 'btn sm', type: 'button', onclick: hunt }, t('retry'))) : l.length ? h('div', { class: 'ideas' }, l.slice(0, shown).map(x => h('div', { class: 'idea' }, pic(x, 'th'), h('div', {}, h('a', { href: x.from, target: '_blank', rel: 'noopener noreferrer' }, x.name), h('p', {}, `${x.about} · ${km(x)}`)), h('button', { class: 'btn sm', type: 'button', onclick: () => { data.spots.push({ ...cleanSpot(x), id: uid(), city: city.id, added: new Date().toISOString(), checked: '', news: '' }); save(); shell(); tools(); list(); suggestions(); toast(t('saved')); } }, t('keepIt'))))) : !p.busy && h('p', { class: 'muted' }, t('noIdeas')), p.busy && h('p', { class: 'row muted small' }, h('span', { class: 'spin' }), t('loading')), l.length > shown && h('div', {}, h('button', { class: 'btn', type: 'button', onclick: () => { shown += 12; suggestions(); } }, t('moreIdeas')))));
+  const host = $('#ideas'), p = pool.get(city?.id); if (!p) return fill(host); const mine = here(), all = p.list.filter(x => !mine.some(s => s.name.toLowerCase() === x.name.toLowerCase() || (s.from && s.from === x.from))), cats = CATS.filter(k => all.some(x => x.cat === k)), l = kind ? all.filter(x => x.cat === kind) : all, km = x => `${(meters(city, x) / 1000).toFixed(1)} ${lang === 'el' ? 'χλμ.' : 'km'}`;
+  fill(host, h('section', { class: 'sec' }, h('h2', {}, t('ideas')), h('p', { class: 'muted small' }, t('ideasBy')), cats.length > 1 && h('div', { class: 'chips', role: 'group', 'aria-label': t('cat') }, [['', t('all')], ...cats.map(k => [k, `${ICON[k]} ${t(k)}`])].map(([k, text]) => h('button', { class: 'chip', type: 'button', 'aria-pressed': kind === k, onclick: () => { kind = k; shown = 6; suggestions(); } }, text))), p.failed && !all.length ? h('div', { class: 'note bad row' }, t('ideasFail'), h('button', { class: 'btn sm', type: 'button', onclick: hunt }, t('retry'))) : l.length ? h('div', { class: 'ideas' }, l.slice(0, shown).map(x => h('div', { class: 'idea' }, pic(x, 'th'), h('div', {}, h('a', { href: x.from, target: '_blank', rel: 'noopener noreferrer' }, x.name), h('p', {}, `${x.about} · ${km(x)}`)), h('button', { class: 'btn sm', type: 'button', onclick: () => { data.spots.push({ ...cleanSpot(x), id: uid(), city: city.id, added: new Date().toISOString(), checked: '', news: '' }); save(); shell(); tools(); list(); suggestions(); toast(t('saved')); } }, t('keepIt'))))) : !p.busy && h('p', { class: 'muted' }, t('noIdeas')), p.busy && h('p', { class: 'row muted small' }, h('span', { class: 'spin' }), t('loading')), l.length > shown && h('div', {}, h('button', { class: 'btn', type: 'button', onclick: () => { shown += 12; suggestions(); } }, t('moreIdeas')))));
 }
 
 // ---------- sharing, files, cities ----------

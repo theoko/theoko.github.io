@@ -49,14 +49,18 @@ export function mapLink(s) {
 }
 
 const NOT = /\b(street|avenue|road|station|neighbou?rhood|district|company|corporation|organi[sz]ation|agency|newspaper|magazine|school|university|college|hospital|bombing|attack|murder|shooting|riot|fire|battle|event|festival|television|radio|album|film|band|team|club|party|county|borough|municipality|city|town|village|suburb|embassy|consulate|law firm|bank|skyscraper|residential|apartment|hotel|prison|government)\b/i;
-const WORDS = [['coffee', /\b(caf[eé]|coffee|bakery|patisserie)\b/i], ['drink', /\b(bar|pub|tavern|nightclub|brewery|winery|jazz club)\b/i], ['eat', /\b(restaurant|taverna|diner|steakhouse|pizzeria|delicatessen|food (hall|market))\b/i], ['culture', /\b(museum|gallery|theat(re|er)|cinema|library|concert|opera|church|cathedral|mosque|synagogue|temple|monastery|monument|memorial|archaeological|ancient|castle|fort|palace|sculpture|statue|ruins|stoa|agora|arch|tower|observatory|planetarium|cultural)\b/i], ['outdoors', /\b(park|garden|beach|hill|mountain|lake|island|viewpoint|promenade|pier|zoo|square|plaza|cemetery|reserve|forest|trail|bridge|marina|waterfront)\b/i], ['shop', /\b(market|bookstore|bookshop|shop|store|bazaar|mall|arcade)\b/i]];
+const WORDS = [['coffee', /\b(caf[eé]|coffee|bakery|patisserie)\b/i], ['drink', /\b(bar|pub|tavern|nightclub|brewery|winery|jazz club)\b/i], ['eat', /\b(restaurant|taverna|diner|steakhouse|pizzeria|delicatessen|food (hall|market))\b/i], ['culture', /\b(museum|gallery|theat(re|er)|cinema|library|concert|opera|church|cathedral|mosque|synagogue|temple|monastery|monument|memorial|archa?eological|ancient|castle|citadel|fort|palace|statue in|sculpture in|ruins|stadium|stoa|agora|arch|tower|observatory|planetarium|cultural)\b/i], ['outdoors', /\b(park|garden|beach|hill|mountain|lake|island|viewpoint|promenade|pier|zoo|square|plaza|cemetery|reserve|forest|trail|bridge|marina|waterfront)\b/i], ['shop', /\b(market|bookstore|bookshop|shop|store|bazaar|mall|arcade)\b/i]];
 /** Wikipedia articles about places nearby, the most read first. Streets, companies and events are left out by their short description. */
 export function ideas(json, { have = [] } = {}) {
   const near = new Set(have.map(s => s.toLowerCase())), out = [];
-  for (const p of Object.values(json?.query?.pages || {})) { const c = p.coordinates?.[0], about = text(p.description, 200); if (!c || !about || near.has(p.title.toLowerCase())) continue; const cat = WORDS.find(([, re]) => re.test(about))?.[0]; if (!cat || (NOT.test(about) && !/\b(museum|gallery|park|restaurant|theat(re|er)|market|library|garden)\b/i.test(about)) || /\b(former|defunct|demolished|closed|proposed|destroyed)\b/i.test(about)) continue;
+  for (const p of Object.values(json?.query?.pages || {})) { const c = p.coordinates?.[0], about = text(p.description, 200); if (!c || !about || near.has(p.title.toLowerCase())) continue; const cat = WORDS.find(([, re]) => re.test(about))?.[0]; if (!cat || (NOT.test(about) && !/\b(museum|gallery|park|restaurant|theat(re|er)|market|library|garden)\b/i.test(about)) || /\b(former|defunct|demolished|closed|proposed|destroyed)\b(?!.*\bnow\b)/i.test(about)) continue;
     out.push({ name: p.title.replace(/ \([^)]*\)$/, ''), cat, about: about[0].toUpperCase() + about.slice(1), lat: +c.lat.toFixed(5), lon: +c.lon.toFixed(5), img: web(p.thumbnail?.source), from: web(p.fullurl), reads: Object.values(p.pageviews || {}).reduce((a, b) => a + (b || 0), 0) }); }
   return out.sort((a, b) => b.reads - a.reads);
 }
+
+/** What to ask Wikipedia for, and a mix that takes the most read of each kind in turn. */
+export const ASK = ['museum', 'restaurant', 'park garden', 'theatre', 'archaeological site monument', 'market', 'bar cocktail'];
+export function mixed(list) { const by = new Map(); for (const x of list) { if (!by.has(x.cat)) by.set(x.cat, []); by.get(x.cat).push(x); } const out = []; for (let i = 0; out.length < list.length; i++) for (const l of by.values()) if (l[i]) out.push(l[i]); return out; }
 
 /** Whatever arrives from a file or a link becomes a clean spot, or null. */
 export function cleanSpot(x) {
