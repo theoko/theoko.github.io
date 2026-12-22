@@ -2,6 +2,24 @@
 
 Newest first.
 
+## 3.32.0 (2026-12-22)
+
+### tSearch
+- A search that asks for one fact gets the fact, in large letters above the results: "capital of Italy", "how old was Einstein", "με ποιες χώρες συνορεύει η Ελλάδα", "tallest mountain". The page asks Wikidata at that moment and says so. The results, the overview and the panel beside them then follow the answer, so Rome comes before Milan. When Wikidata has no answer the card goes away.
+
+### Greek Events
+- The number beside a city is what its list shows for the kind you chose. Before, New York said 907, which counted every service, while the list showed 157 events.
+
+### Stock Trends
+- The start page shows the day in six small pictures: the companies that insiders bought and sold on each of ten trading days, the largest purchases, the shares that most House members traded, what the Treasury pays now and a year ago, the S&P 500, and fear and greed. The first four come from the files of this site and stand at once. The other two come from CNN, and are left out when CNN does not answer.
+
+### Dev Env AI
+- The welcome page lists everything there is a plan for, 49 tools and 29 frameworks in eight groups. Press what you need, and a line at the bottom says what will be installed on your system.
+- Typing only "Go", "R" or "C", or one of them in a list, is understood. "ASP.NET" also gives the commands for a new project.
+
+### 0DTE
+- "Stop and target" in the backtest: the same entries left at 49 pairs of stop and target, how the best pair of the first half did in the second, and how far each trade went against you and ahead before it closed.
+
 ## 3.31.0 (2026-12-22)
 
 ### tSearch
