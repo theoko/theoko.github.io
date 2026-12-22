@@ -1,0 +1,41 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { account, amount, brief, cleaned, matcher, meaning, stands } from '../stock-trends/holdings.js';
+import { readPositions } from '../stock-trends/broker.js';
+
+const ALL = [['AAPL', 1, 'Apple Inc.'], ['AMZN', 2, 'AMAZON COM INC'], ['APC', 3, 'Another Petroleum Co'], ['BRK-A', 4, 'BERKSHIRE HATHAWAY INC'], ['BRK-B', 4, 'BERKSHIRE HATHAWAY INC'], ['ACN', 5, 'Accenture plc'], ['IGLN', 6, 'Iguana Lines Inc'], ['KO', 7, 'COCA COLA CO']], today = '2026-12-21';
+const share = (t, q, v, more = {}) => ({ t, id: '', n: '', cur: 'USD', q, p: v == null ? null : v / q, v, cost: null, ...more }), opt = (t, put, K, q, exp = '2027-01-15', more = {}) => ({ t, exp, put, K, mult: 100, cur: 'USD', q, p: 1, v: 100 * q, cost: null, ...more });
+const file = (shares, options = [], more = {}) => ({ broker: '', day: today, base: '', rates: {}, shares, options, cash: {}, other: [], ...more }), run = f => account(f, { all: ALL, today });
+
+test('a line finds its company, and the same letters on another market do not', () => {
+  const find = matcher(ALL), t = r => find({ t: '', id: '', n: '', cur: 'USD', ...r })?.[0];
+  assert.equal(t({ t: 'AAPL' }), 'AAPL'); assert.equal(t({ t: 'BRKB' }), 'BRK-B'); assert.equal(t({ t: 'BRK-B' }), 'BRK-B'); assert.equal(t({ t: 'APC', cur: 'EUR', id: 'US0378331005', n: 'APPLE INC' }), 'AAPL'); assert.equal(t({ t: 'APC', cur: 'EUR' }), undefined);
+  assert.equal(t({ id: 'US0231351067', n: 'AMAZON.COM INC. - COMMON STOCK' }), 'AMZN'); assert.equal(t({ t: 'IGLN', id: 'IE00B4ND3602', n: 'ISHARES PHYSICAL GOLD ETC' }), undefined); assert.equal(t({ t: 'ACN', id: 'IE00B4BNMY34', n: 'ACCENTURE PLC-CL A' }), 'ACN'); assert.equal(t({ n: 'Coca-Cola Co' }), 'KO'); assert.equal(t({ n: '' }), undefined);
+});
+test('shares of the whole, the gain and how widely it is spread', () => {
+  const a = run(file([share('AAPL', 10, 6000, { cost: 4000 }), share('KO', 10, 2000, { cost: 3000 })], [], { cash: { USD: 2000 } })); assert.equal(a.total, 10000); assert.deepEqual(a.shares.map(x => [x.t, x.k, x.part]), [['AAPL', 1, 0.6], ['KO', 7, 0.2]]); assert.deepEqual(a.gain, { v: 1000, part: 1000 / 7000, n: 2, of: 2 }); assert.equal(a.cash, 2000); assert.equal(+a.alike.toFixed(3), 1.6); assert.equal(a.out, 0);
+});
+test('several currencies: with the rates of the file, and without them', () => {
+  const s = [share('AAPL', 1, 100), share('KO', 1, 100), share('XYZ', 1, 100, { cur: 'EUR' })], a = run(file(s, [], { base: 'EUR', rates: { USD: 0.5 } })), b = run(file(s)); assert.equal(a.main, 'EUR'); assert.equal(a.total, 200); assert.equal(a.out, 0); assert.equal(b.main, 'USD'); assert.equal(b.total, 200); assert.equal(b.out, 1); assert.equal(b.shares.find(x => x.t === 'XYZ').part, null);
+});
+test('a file without prices takes the last close of the SEC and names its day', () => {
+  const moves = { days: ['2025-11-17', '2026-11-27'], v: { AAPL: [26, 50, 1, 40, 60] } }, a = account(file([share('AAPL', 3, null), share('ZZZ', 3, null)]), { all: ALL, moves, trading: ['2026-11-26', '2026-11-27'], today }); assert.deepEqual([a.shares[0].v, a.shares[0].old, a.total, a.out, a.old], [150, '2026-11-26', 150, 1, '2026-11-26']); assert.equal(a.gain, null);
+});
+test('sold puts and calls: what they need, what covers them, what limits them', () => {
+  const a = run(file([share('AAPL', 150, 30000), share('KO', 100, 7000)], [opt('AAPL', true, 210, -1), opt('AAPL', false, 220, -2), opt('KO', true, 60, -1), opt('KO', true, 50, 1), opt('KO', false, 80, 1, '2026-12-18')])), by = (t, K) => a.options.find(o => o.t === t && o.K === K);
+  assert.deepEqual([by('AAPL', 210).inside, by('AAPL', 210).needs, by('AAPL', 210).worst], [true, 21000, null]); assert.equal(by('AAPL', 220).covered, 1); assert.deepEqual([by('KO', 60).inside, by('KO', 60).worst], [false, 1000]); assert.equal(by('KO', 80).days, -3); assert.equal(by('AAPL', 210).days, 25);
+  assert.match(meaning(by('AAPL', 210)), /under \$210 at the end, you buy 100 shares for \$21,000/); assert.match(meaning(by('AAPL', 220)), /For 1 contract you hold no shares, so the loss has no limit/); assert.match(meaning(by('KO', 60)), /limits the loss to \$1,000/); assert.match(meaning(by('KO', 50)), /right to sell 100 shares at \$50\. It ends worthless if the price is over \$50/); assert.match(meaning(by('KO', 80)), /has ended/);
+});
+test('two sold calls do not count the same shares twice', () => { const a = run(file([share('KO', 100, 7000)], [opt('KO', false, 80, -1, '2027-01-15'), opt('KO', false, 85, -1, '2027-02-19')])); assert.deepEqual(a.options.map(o => o.covered), [1, 0]); assert.match(meaning(a.options[0]), /You hold them/); assert.match(meaning(a.options[1]), /You hold no shares for it, so the loss has no limit/); });
+test('a strike is compared with the price of the share in the file, and without a price nothing is claimed', () => { const a = run(file([], [opt('AAPL', true, 100, -1)])); assert.deepEqual([a.options[0].S, a.options[0].inside, a.options[0].away], [null, null, null]); assert.equal(stands(a, { today }).length, 0); });
+test('what deserves a look, the pressing things first', () => {
+  const a = run(file([share('AAPL', 10, 3000), share('KO', 10, 1000)], [opt('AAPL', true, 310, -1, '2026-12-24'), opt('KO', false, 200, -1)], { cash: { USD: 500 } }));
+  const found = [{ k: 7, f: '2026-12-10', kind: 'insiders', up: 1, text: 'A Person bought $1M at $70.00', note: '', url: 'u' }, { k: 7, f: '2026-12-11', kind: 'insiders', up: -1, text: 'B sold', note: '', url: 'u' }, { k: 1, f: '2026-12-12', kind: 'filings', up: 0, text: 'News from the company: a write-down', note: '8-K', url: 'u' }, { k: 9, f: '2026-12-12', kind: 'insiders', up: 1, text: 'of another company', url: 'u' }];
+  const l = stands(a, { found, next: { 1: { day: '2026-12-30' }, 7: { day: '2027-02-20' } }, day: '2026-12-01', today }).map(x => `${x.t}: ${x.text}`);
+  assert.match(l[0], /20 days old/); assert.ok(l.some(x => /^KO: You sold 1 call at \$200 without the shares/.test(x))); assert.ok(l.some(x => /^AAPL: The price is under the strike of the put at \$310 that you sold, with 3 days left/.test(x))); assert.ok(l.some(x => /you need \$31,000\. The file shows \$500 in cash/.test(x)));
+  assert.ok(l.some(x => /^AAPL: It is \d+% of the account/.test(x))); assert.ok(l.some(x => /write-down, December 12/.test(x))); assert.ok(l.some(x => /^KO: A Person bought/.test(x))); assert.ok(l.some(x => /around December 30, by an estimate/.test(x))); assert.ok(!l.some(x => /another company|B sold/.test(x))); assert.equal(l.length, 8);
+});
+test('what is kept survives the way through the browser, and strange things do not', () => {
+  const r = readPositions('Symbol,Quantity,Price,Cost Basis\nAAPL,2,10,15\nAAPL 01/15/2027 150.00 P,-1,3,\n'), k = cleaned(JSON.parse(JSON.stringify({ ...r, account: 'U123', shares: [...r.shares, { t: 'X', q: 'many' }, null] }))); assert.deepEqual(k.shares.map(x => [x.t, x.q, x.v, x.cost]), [['AAPL', 2, 20, 15]]); assert.equal(k.options[0].K, 150); assert.ok(!JSON.stringify(k).includes('U123'));
+  for (const x of [null, {}, [], { shares: [], options: [] }, { shares: 'a', options: [] }]) assert.equal(cleaned(x), null);
+});
+test('money in other currencies', () => { assert.equal(amount(-1234.5, 'EUR', 2), '−€1,234.50'); assert.equal(brief(21000), '$21K'); assert.equal(amount(5, ''), '$5'); });
