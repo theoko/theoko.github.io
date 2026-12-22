@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { execFileSync } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { anyLinux, familyOf, onFamily } from '../dev-env-ai/linux.js'; import { TOOLS, STACKS } from '../dev-env-ai/registry.js'; import { OS, detect, plan, readProject, script, vet } from '../dev-env-ai/planner.js';
-import { beside, probe, readProbe, upgrade } from '../dev-env-ai/doctor.js'; import { explain } from '../dev-env-ai/errors.js'; import { readGuide, known } from '../dev-env-ai/guide.js'; import { projectFiles } from '../dev-env-ai/files.js'; import { editorFiles } from '../dev-env-ai/tasks.js'; import { WANT } from '../dev-env-ai/github.js';
+import { beside, probe, readProbe, upgrade } from '../dev-env-ai/doctor.js'; import { explain } from '../dev-env-ai/errors.js'; import { readGuide, known } from '../dev-env-ai/guide.js'; import { projectFiles } from '../dev-env-ai/files.js'; import { editorFiles } from '../dev-env-ai/tasks.js'; import { WANT } from '../dev-env-ai/github.js'; import { ended, pin } from '../scripts/lib/pins.mjs';
 const cmds = (tools, system) => plan({ tools }, system).steps.flatMap(s => s.commands || []), said = (text, system) => explain(text, system).flatMap(e => e.steps.map(s => s.cmd)).filter(Boolean).join('\n');
 
 test('each Linux gets its own package manager, and no other', () => {
@@ -48,4 +48,15 @@ test('projects of Poetry, Pipenv, Conda, Elixir, sbt and Perl are read from thei
 });
 test('the container for everyone has them too', () => {
   const dev = tools => JSON.parse(projectFiles({ tools }).files[0].text); assert.match(dev(['poetry']).postCreateCommand, /pipx install poetry/); assert.match(dev(['elixir']).postCreateCommand, /apt-get install -y elixir erlang-dev/); assert.deepEqual(Object.values(dev(['kubectl', 'helm', 'minikube']).features), [{}]); assert.deepEqual(Object.values(dev(['kubectl']).features), [{ helm: 'none', minikube: 'none' }]); assert.ok(Object.keys(dev(['conda']).features)[0].endsWith('conda:1')); assert.deepEqual(projectFiles({ tools: ['scala'] }).left, ['Scala']);
+});
+
+test('a pinned version that gets no more fixes is noticed', () => {
+  assert.deepEqual(['postgresql@17', 'Python.Python.3.14', 'openjdk-21-jdk', 'dotnet-sdk-10.0', 'git'].map(pin), ['17', '3.14', '21', '10.0', '']);
+  const lines = { net: [['10', '2028-11-14', ''], ['9', '2026-11-10', ''], ['8', '2026-11-10', '']], cat: [['10.1', null, ''], ['10.0', '2022-10-31', '']], lite: [['4', '2020-01-01', '']] };
+  const l = ended([{ id: 'net', winget: 'Net.SDK.9', apt: 'net-sdk-8.0', dnf: 'net-sdk-10.0' }, { id: 'cat', apt: 'tomcat10' }, { id: 'lite', apt: 'lite3' }], lines, '2026-12-22');
+  assert.deepEqual(l.map(x => [x.field, x.name, x.end]), [['winget', 'Net.SDK.9', '2026-11-10'], ['apt', 'net-sdk-8.0', '2026-11-10']]); assert.deepEqual(ended([{ id: 'net', winget: 'Net.SDK.9' }], lines, '2026-11-01'), []);
+});
+
+test('a system that brings another version says which', () => {
+  assert.equal(plan({ tools: ['java'] }, 'fedora').steps[0].name, 'Java 25'); assert.equal(plan({ tools: ['java'] }, 'arch').steps[0].name, 'Java 21 (Temurin)');
 });

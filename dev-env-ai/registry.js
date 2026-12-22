@@ -1,6 +1,6 @@
 // One entry per tool: how each system installs it and how to tell it is already there.
 // brew: formula, or "cask:" for apps. winget: package id. apt: Debian/Ubuntu packages, dnf: Fedora, pac: Arch. snap, npm and pipx are fallbacks on Linux. code: the extensions of VS Code that belong to it.
-// after: what comes next on every system. then: what comes next on one. checkWin and checkOn: where the question for the version is another one.
+// after: what comes next on every system. then: what comes next on one. checkWin and checkOn: where the question for the version is another one. nameOn: where a system brings another version.
 // scripts/check-registry.mjs looks every name up in the real package indexes.
 const P = (id, name, words, o) => ({ id, name, words, needs: [], ...o });
 export const TOOLS = [
@@ -11,13 +11,13 @@ export const TOOLS = [
   P('yarn', 'Yarn', ['yarn'], { needs: ['node'], brew: 'yarn', winget: 'Yarn.Yarn', npm: 'yarn', pac: 'yarn', check: 'yarn --version' }),
   P('bun', 'Bun', ['bun', 'bunjs'], { brew: 'oven-sh/bun/bun', winget: 'Oven-sh.Bun', npm: 'bun', pac: 'bun', check: 'bun --version', code: ['oven.bun-vscode'] }),
   P('deno', 'Deno', ['deno'], { brew: 'deno', winget: 'DenoLand.Deno', npm: 'deno', pac: 'deno', check: 'deno --version', code: ['denoland.vscode-deno'] }),
-  P('python', 'Python 3', ['python', 'python3', 'py', 'pip'], { brew: 'python@3.13', winget: 'Python.Python.3.13', apt: 'python3 python3-venv python3-pip', dnf: 'python3 python3-pip', pac: 'python python-pip', check: 'python3 --version', checkWin: 'python --version', code: ['ms-python.python'] }),
+  P('python', 'Python 3', ['python', 'python3', 'py', 'pip'], { brew: 'python@3.14', winget: 'Python.Python.3.14', apt: 'python3 python3-venv python3-pip', dnf: 'python3 python3-pip', pac: 'python python-pip', check: 'python3 --version', checkWin: 'python --version', code: ['ms-python.python'] }),
   P('uv', 'uv', ['uv'], { needs: ['python'], brew: 'uv', winget: 'astral-sh.uv', pipx: 'uv', dnf: 'uv', pac: 'uv', check: 'uv --version' }),
   P('jupyter', 'JupyterLab', ['jupyter', 'jupyterlab', 'notebook', 'notebooks'], { needs: ['python'], brew: 'jupyterlab', pipx: 'jupyterlab', pac: 'jupyterlab', check: 'jupyter-lab --version', code: ['ms-toolsai.jupyter'] }),
   P('poetry', 'Poetry', ['poetry'], { needs: ['python'], brew: 'poetry', pipx: 'poetry', dnf: 'poetry', pac: 'python-poetry', check: 'poetry --version' }),
-  P('pipenv', 'Pipenv', ['pipenv'], { needs: ['python'], brew: 'pipenv', pipx: 'pipenv', dnf: 'pipenv', pac: 'python-pipenv', check: 'pipenv --version' }),
+  P('pipenv', 'Pipenv', ['pipenv'], { needs: ['python'], brew: 'pipenv', pipx: 'pipenv', pac: 'python-pipenv', check: 'pipenv --version' }),
   P('conda', 'Conda (Miniforge)', ['conda', 'anaconda', 'miniconda', 'miniforge', 'mamba'], { brew: 'cask:miniforge', winget: 'CondaForge.Miniforge3', dnf: 'conda', link: 'https://conda-forge.org/download/', check: 'conda --version' }),
-  P('java', 'Java 21 (Temurin)', ['java', 'jdk', 'openjdk', 'jvm'], { brew: 'cask:temurin@21', winget: 'EclipseAdoptium.Temurin.21.JDK', apt: 'openjdk-21-jdk', dnf: 'java-21-openjdk-devel', pac: 'jdk21-openjdk', check: 'java -version', code: ['vscjava.vscode-java-pack'] }),
+  P('java', 'Java 21 (Temurin)', ['java', 'jdk', 'openjdk', 'jvm'], { brew: 'cask:temurin@21', winget: 'EclipseAdoptium.Temurin.21.JDK', apt: 'openjdk-21-jdk', dnf: 'java-25-openjdk-devel', nameOn: { fedora: 'Java 25' }, pac: 'jdk21-openjdk', check: 'java -version', code: ['vscjava.vscode-java-pack'] }),
   P('maven', 'Maven', ['maven', 'mvn'], { needs: ['java'], brew: 'maven', apt: 'maven', link: 'https://maven.apache.org/install.html', dnf: 'maven', pac: 'maven', check: 'mvn --version' }),
   P('gradle', 'Gradle', ['gradle'], { needs: ['java'], brew: 'gradle', apt: 'gradle', link: 'https://gradle.org/install/', pac: 'gradle', check: 'gradle --version' }),
   P('kotlin', 'Kotlin', ['kotlin'], { needs: ['java'], brew: 'kotlin', snap: 'kotlin --classic', link: 'https://kotlinlang.org/docs/command-line.html', pac: 'kotlin', check: 'kotlinc -version' }),
@@ -30,10 +30,10 @@ export const TOOLS = [
   P('cmake', 'CMake', ['cmake'], { needs: ['cpp'], brew: 'cmake', winget: 'Kitware.CMake', apt: 'cmake', dnf: 'cmake', pac: 'cmake', check: 'cmake --version', code: ['ms-vscode.cmake-tools'] }),
   P('php', 'PHP', ['php'], { brew: 'php', winget: 'PHP.PHP.8.4', apt: 'php-cli php-mbstring php-xml php-curl php-zip', dnf: 'php-cli php-mbstring php-xml php-pecl-zip', pac: 'php', check: 'php --version', code: ['xdebug.php-debug'] }),
   P('composer', 'Composer', ['composer'], { needs: ['php'], brew: 'composer', apt: 'composer', link: 'https://getcomposer.org/download/', dnf: 'composer', pac: 'composer', check: 'composer --version' }),
-  P('ruby', 'Ruby', ['ruby', 'gem', 'bundler'], { brew: 'ruby', winget: 'RubyInstallerTeam.RubyWithDevKit.3.3', apt: 'ruby-full', dnf: 'ruby ruby-devel rubygem-bundler', pac: 'ruby ruby-bundler', check: 'ruby --version', code: ['Shopify.ruby-lsp'] }),
+  P('ruby', 'Ruby', ['ruby', 'gem', 'bundler'], { brew: 'ruby', winget: 'RubyInstallerTeam.RubyWithDevKit.3.4', apt: 'ruby-full', dnf: 'ruby ruby-devel rubygem-bundler', pac: 'ruby ruby-bundler', check: 'ruby --version', code: ['Shopify.ruby-lsp'] }),
   P('perl', 'Perl', ['perl', 'cpan', 'cpanm'], { brew: 'perl', winget: 'StrawberryPerl.StrawberryPerl', apt: 'perl cpanminus', dnf: 'perl perl-App-cpanminus', pac: 'perl cpanminus', check: 'perl --version', then: { mac: ['brew install cpanminus'] } }),
   P('elixir', 'Elixir', ['elixir', 'erlang'], { brew: 'elixir', apt: 'elixir erlang-dev', dnf: 'elixir erlang', pac: 'elixir erlang', link: 'https://elixir-lang.org/install.html', check: 'elixir --short-version', after: 'mix local.hex --force', code: ['JakeBecker.elixir-ls'] }),
-  P('dotnet', '.NET SDK', ['.net', 'dotnet', 'c#', 'csharp', 'asp.net'], { brew: 'cask:dotnet-sdk', winget: 'Microsoft.DotNet.SDK.9', apt: 'dotnet-sdk-8.0', dnf: 'dotnet-sdk-9.0', pac: 'dotnet-sdk', check: 'dotnet --version', code: ['ms-dotnettools.csharp'] }),
+  P('dotnet', '.NET SDK', ['.net', 'dotnet', 'c#', 'csharp', 'asp.net'], { brew: 'cask:dotnet-sdk', winget: 'Microsoft.DotNet.SDK.10', apt: 'dotnet-sdk-10.0', dnf: 'dotnet-sdk-10.0', pac: 'dotnet-sdk', check: 'dotnet --version', code: ['ms-dotnettools.csharp'] }),
   P('r', 'R', ['r language', 'rstats', 'rstudio', 'tidyverse'], { brew: 'r', winget: 'RProject.R', apt: 'r-base', dnf: 'R', pac: 'r', check: 'R --version', code: ['REditorSupport.r'] }),
   P('docker', 'Docker', ['docker', 'container', 'containers', 'dockerfile', 'docker compose', 'docker-compose'], { brew: 'cask:docker-desktop', winget: 'Docker.DockerDesktop', apt: 'docker.io docker-compose-v2', dnf: 'moby-engine docker-cli docker-compose', pac: 'docker docker-compose', check: 'docker --version', then: { fedora: ['sudo systemctl enable --now docker'], arch: ['sudo systemctl enable --now docker'] }, code: ['ms-azuretools.vscode-containers'] }),
   P('postgres', 'PostgreSQL', ['postgres', 'postgresql', 'psql'], { brew: 'postgresql@17', winget: 'PostgreSQL.PostgreSQL.17', apt: 'postgresql', dnf: 'postgresql-server', pac: 'postgresql', check: 'psql --version', then: { mac: ['brew services start postgresql@17'], fedora: ['sudo postgresql-setup --initdb', 'sudo systemctl enable --now postgresql'], arch: ['sudo -iu postgres initdb -D /var/lib/postgres/data', 'sudo systemctl enable --now postgresql'] } }),

@@ -16,6 +16,7 @@ Newest first.
 - A project with `poetry.lock`, `Pipfile`, `environment.yml`, `mix.exs`, `build.sbt` or `cpanfile` is read as what it is.
 - Four more errors are explained: a package that Fedora or Arch does not have, a locked package database and an unknown signing key.
 - The page remembers the system you chose.
+- .NET 8 and 9 stopped getting fixes on 2026-11-10. The plan installs .NET 10 instead, Python 3.14 and Ruby 3.4. A check now looks at every version that the page names and says when its support ends within three months.
 - Every plan for Linux was installed for real on Ubuntu, Fedora and Arch, one tool after the other, and each tool was asked for its version. This happens again every time a command changes.
 
 ## 3.28.0 (2026-12-22)

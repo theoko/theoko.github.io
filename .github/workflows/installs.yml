@@ -12,6 +12,7 @@ on:
       - dev-env-ai/doctor.js
       - scripts/try-plan.mjs
       - scripts/check-registry.mjs
+      - scripts/lib/pins.mjs
       - .github/workflows/installs.yml
   workflow_dispatch:
 

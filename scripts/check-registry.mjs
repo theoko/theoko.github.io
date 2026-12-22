@@ -2,15 +2,15 @@
 // Looks up every package name in dev-env-ai/registry.js in the index it comes from. Exits 1 if one does not exist.
 // Usage: node scripts/check-registry.mjs   (apt names are checked when apt-cache is present, winget names need GH_TOKEN)
 //        node scripts/check-registry.mjs fedora|arch   (only the names for that Linux, with its own dnf or pacman)
-import { execFileSync } from 'node:child_process'; import { TOOLS } from '../dev-env-ai/registry.js'; import { Net, pool } from './lib/net.mjs';
+import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; import { TOOLS } from '../dev-env-ai/registry.js'; import { Net, pool } from './lib/net.mjs'; import { ended } from './lib/pins.mjs';
 const net = new Net({ defaultPerSec: 5, retries: 2 }), jobs = [], has = async (url, headers) => { const r = await net.get(url, { headers }); return r.ok ? true : r.status === 404 ? false : `could not check (${r.error})`; };
 const gh = process.env.GH_TOKEN && { authorization: 'Bearer ' + process.env.GH_TOKEN, accept: 'application/vnd.github+json' };
 /** Extensions that VS Code itself calls deprecated. They still answer, so they have to be looked up in its list. */
 let list; const retired = () => (list ||= net.get('https://main.vscode-cdn.net/extensions/marketplace.json').then(r => { try { return new Set(Object.keys(JSON.parse(r.body).deprecated).map(x => x.toLowerCase())); } catch { console.log(`The list of deprecated extensions did not load (${r.error || 'not JSON'})`); return new Set(); } }));
 /** Fedora and Arch answer for themselves, also when a package goes by another name now. */
-const own = { fedora: ['dnf', 'dnf', p => ['-q', 'repoquery', '--whatprovides', p], p => ['-q', 'repoquery', '--qf', '%{name}\\n', `${p}*`]], arch: ['pacman', 'pac', p => ['-Sp', '--print-format', '%n', p], p => ['-Ssq', `^${p}`]] }[process.argv[2]];
-/** Names that begin the same way as a missing one, so that the log says what to write instead. */
-const near = p => { try { return [...new Set(execFileSync(own[0], own[3](p.replace(/[\d.-].*/, '')), { stdio: ['ignore', 'pipe', 'ignore'] }).toString().split('\n').filter(Boolean))].slice(0, 12).join(', '); } catch { return ''; } };
+const own = { fedora: ['dnf', 'dnf', p => ['-q', 'repoquery', '--whatprovides', p], p => ['-q', 'repoquery', '--qf', '%{name}\\n', p.replace(/[\d.]+/g, '*')]], arch: ['pacman', 'pac', p => ['-Sp', '--print-format', '%n', p], p => ['-Ssq', `^${p.replace(/[\d.]+/g, '[0-9.]*')}`]] }[process.argv[2]];
+/** The names that differ from a missing one only in their numbers, so that the log says what to write instead. */
+const near = p => { try { return [...new Set(execFileSync(own[0], own[3](p), { stdio: ['ignore', 'pipe', 'ignore'] }).toString().split('\n').filter(Boolean))].slice(0, 12).join(', '); } catch { return ''; } };
 if (own) for (const t of TOOLS) for (const p of (t[own[1]] || '').split(' ').filter(Boolean)) jobs.push([own[0], p, async () => { try { return !!execFileSync(own[0], own[2](p), { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch (e) { return e.code === 'ENOENT' ? `could not check (no ${own[0]} here)` : false; } }]);
 for (const t of own ? [] : TOOLS) {
   if (t.brew?.startsWith('cask:')) jobs.push(['brew cask', t.brew.slice(5), () => has(`https://formulae.brew.sh/api/cask/${t.brew.slice(5)}.json`)]);
@@ -23,4 +23,8 @@ for (const t of own ? [] : TOOLS) {
   for (const p of (t.apt || '').split(' ').filter(Boolean)) jobs.push(['apt', p, async () => { try { return /^Package: /m.test(execFileSync('apt-cache', ['show', p], { stdio: ['ignore', 'pipe', 'ignore'] }).toString()); } catch (e) { return e.code === 'ENOENT' ? 'could not check (no apt here)' : false; } }]);
 }
 const { results } = await pool(jobs, 6, async ([k, n, f]) => [k, n, await f()]); const bad = results.filter(r => r[2] === false), unsure = results.filter(r => typeof r[2] === 'string');
-console.log(`${results.length} names checked, ${bad.length} missing, ${unsure.length} not checked`); for (const [k, n, r] of [...bad, ...unsure]) { console.log(`${r === false ? 'MISSING' : 'UNSURE'} ${k} ${n} ${r || (own ? `(there are: ${near(n) || 'none like it'})` : '')}`); if (process.env.GITHUB_ACTIONS) console.log(`::${r === false ? 'error' : 'warning'} title=registry::${k} ${n}: ${r === false ? 'does not exist' : r}`); } if (process.env.GITHUB_ACTIONS) console.log(`::notice title=registry::${results.length} names checked, ${bad.length} missing, ${unsure.length} not checked`); process.exit(bad.length ? 1 : 0);
+console.log(`${results.length} names checked, ${bad.length} missing, ${unsure.length} not checked`); for (const [k, n, r] of [...bad, ...unsure]) { console.log(`${r === false ? 'MISSING' : 'UNSURE'} ${k} ${n} ${r || (own ? `(there are: ${near(n) || 'none like it'})` : '')}`); if (process.env.GITHUB_ACTIONS) console.log(`::${r === false ? 'error' : 'warning'} title=registry::${k} ${n}: ${r === false ? 'does not exist' : r}`); } if (process.env.GITHUB_ACTIONS) console.log(`::notice title=registry::${results.length} names checked, ${bad.length} missing, ${unsure.length} not checked`); 
+// A version that ends in the next three months is only a warning: it still installs, but the page should name a newer one.
+const { tools: lines } = JSON.parse(fs.readFileSync(new URL('../data/versions/index.json', import.meta.url)));
+for (const x of ended(TOOLS, lines, new Date(Date.now() + 90 * 864e5).toISOString().slice(0, 10))) { console.log(`ENDS ${x.field} ${x.name} on ${x.end}`); if (process.env.GITHUB_ACTIONS) console.log(`::warning title=registry::${x.field} ${x.name} gets no more fixes after ${x.end}`); }
+process.exit(bad.length ? 1 : 0);
