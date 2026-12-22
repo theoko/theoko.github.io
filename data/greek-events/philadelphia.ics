@@ -348,11 +348,11 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 01/01/2027 Saints and Feast
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:17hwp55-138eeep@greek-community-events
+UID:1edeg1n-138eeep@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270201
-SUMMARY:Homeless Ministry Epiphany Water Drive (with HOPE/JOY?)
+SUMMARY:Homeless Ministry Epiphany Water Drive with HOPE/JOY
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
@@ -444,11 +444,11 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1bwkq1k-16jpxye@greek-community-events
+UID:1z0i8ap-16jpxye@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T133000Z
 DTEND:20270103T143000Z
-SUMMARY:MATINS presided by HE Metropolitan Athenagoras
+SUMMARY:Hierarchical Matins presided by HE Metropolitan Athenagoras
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
@@ -509,11 +509,12 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:zvdz2e-o2dcwr@greek-community-events
+UID:8fj83-o2dcwr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T143000Z
 DTEND:20270103T153000Z
-SUMMARY:DIVINE LITURGY presided by HE Metropolitan Athenagoras
+SUMMARY:Hierarchical Divine Liturgy presided by HE Metropolitan Athenagora
+ s
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT

@@ -52,6 +52,15 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.goassumption.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:tm9cif-1qqdn1r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T013000Z
+DTEND:20270101T060000Z
+SUMMARY:New Years Eve Party
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:4s5rix-46ay5a@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T143000Z
