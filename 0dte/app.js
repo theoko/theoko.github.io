@@ -11,6 +11,8 @@ import { fair, parts, stepFor, walk } from './years.js';
 import { unpack } from './history.js';
 import * as forward from './forward-page.js';
 import * as replay from './replay-page.js';
+import * as rulesPage from './rules-page.js';
+import { byCalm } from './rules.js';
 
 const S = { bars: null, days: null, label: '', gexText: null, results: null, cfg: null, key: '', sub: {} };
 const num = id => { const v = $(id).value.trim(); return v === '' ? null : +v; };
@@ -70,8 +72,8 @@ async function run() {
   try {
     await loadBars(both);
     S.cfg = config(); S.results = E.runBacktest(S.days, gex(S.cfg), S.cfg);
-    render(); home(); if (!$('[data-panel=spread]').hidden) spread(); if (!$('[data-panel=forward]').hidden) forward.draw($('#fwdOut')); if (!$('[data-panel=replay]').hidden) replay.draw($('#replayOut'), S);
-  } catch (e) { if (e === STALE) return; for (const x of [host, $('#homeOut'), ...(S.results ? [] : [$('#replayOut')])]) fill(x, h('div', { class: 'note bad' }, e.message, MARKETS[$('#source').value] && '. You can still run simulated sessions or your own file.')); }
+    render(); home(); if (!$('[data-panel=spread]').hidden) spread(); if (!$('[data-panel=forward]').hidden) forward.draw($('#fwdOut')); if (!$('[data-panel=replay]').hidden) replay.draw($('#replayOut'), S); if (!$('[data-panel=sets]').hidden) rulesPage.draw($('#setsOut'), S);
+  } catch (e) { if (e === STALE) return; for (const x of [host, $('#homeOut'), ...(S.results ? [] : [$('#replayOut'), $('#setsOut')])]) fill(x, h('div', { class: 'note bad' }, e.message, MARKETS[$('#source').value] && '. You can still run simulated sessions or your own file.')); }
 }
 
 function render() {
@@ -81,7 +83,7 @@ function render() {
   if (!s.days) return fill($('#out'), parts, h('div', { class: 'note warn' }, 'No session had enough bars between 9:30 and 9:44 New York time. Check the time zone of your file.'));
   const worst = s.trades ? Math.min(...traded.map(t => t.dollars)) : null, sure = s.ci && (s.ci[0] > 0 || s.ci[1] < 0);
   parts.push(h('div', { class: 'stats' }, stat('Trades', s.trades, `of ${s.days} days`), stat('Total P&L', money(s.total), `after ${money(s.trades * c.costPerTrade)} costs`), stat('Win rate', s.trades ? pct(s.winRate) : '—', s.trades ? `average win ${money(s.avgWin, 2)}` : ''), stat('Avg P&L', money(s.avg, 2), s.trades ? `average loss ${money(s.avgLoss, 2)}` : ''), stat('Worst trade', worst == null ? '—' : money(worst, 2), s.trades ? `drawdown ${money(s.maxDrawdown)}` : '')));
-  parts.push(h('div', { class: 'note' + (sure && s.avg > 0 ? ' good' : '') }, s.ci ? `The average trade is ${money(s.avg, 2)}, with a 95% range of ${money(s.ci[0], 2)} to ${money(s.ci[1], 2)}. ${sure ? 'That range excludes zero on this sample.' : 'That range includes zero, so this sample does not show an edge.'}` : s.trades ? 'One trade is too few to judge.' : 'No executed trades. The filters skipped every session, or nothing broke out. Loosen the range cap, the direction or the GEX limit.'));
+  parts.push(h('div', { class: 'note' + (sure && s.avg > 0 ? ' good' : '') }, s.ci ? `The average trade is ${money(s.avg, 2)}, with a 95% range of ${money(s.ci[0], 2)} to ${money(s.ci[1], 2)}. ${sure ? 'That range excludes zero on this sample.' : 'That range includes zero, so this sample does not show an edge.'}` : s.trades ? 'One trade is too few to judge.' : clash(c) ? 'No executed trades, because two filters exclude each other here. Without a gamma file, gamma is estimated from the opening range: low after a wide one, high after a narrow one. The GEX limit then lets through only wide ranges, and the cap only narrow ones. Clear one of the two, or load a gamma file.' : 'No executed trades. The filters skipped every session, or nothing broke out. Loosen the range cap, the direction or the GEX limit.'));
   const t = sub('backtest', [
     ['overview', 'Overview', box => {
       const eq = h('div'), each = h('div'), pl = h('div', { style: '--chart-up:#3498db' }), months = new Map(); for (const x of traded) months.set(x.date.slice(0, 7), (months.get(x.date.slice(0, 7)) || 0) + x.dollars);
@@ -92,10 +94,12 @@ function render() {
       barChart(each, { values: traded.map(x => x.dollars), labels: traded.map(x => x.date), label: 'Profit and loss of each trade', fmt: v => money(v), height: 300 });
       if (months.size > 1) barChart(pl, { values: [...months.values()], labels: [...months.keys()], label: 'Profit and loss by month', fmt: v => money(v) });
     }],
-    ['trades', 'Trade log', box => fill(box, log(S.results))], dates.length > 130 && ['years', 'Through time', years], ['sweep', 'Parameter sweep', sweep], ['luck', 'Luck check', luck],
+    ['trial', 'Verdict', box => rulesPage.trial(box, S, gex)], ['trades', 'Trade log', box => fill(box, log(S.results))], dates.length > 130 && ['years', 'Through time', years], ['sweep', 'Parameter sweep', sweep], ['luck', 'Luck check', luck],
     ['chart', 'Chart', box => { const l = traded.length ? traded : S.results.filter(x => x.orbHigh != null), pick = h('select', { 'aria-label': 'Session', style: 'max-width:260px', onchange: () => showDay(l[+pick.value]) }, l.map((x, i) => h('option', { value: i }, `${x.date}, ${RESULT[x.result].toLowerCase()}`)).reverse()); fill(box, l.length ? [h('label', { class: 'f' }, 'Session', pick), h('div', { id: 'day' })] : h('div', { class: 'note' }, 'No session to draw.')); if (l.length) { const i = S.pick && l.findIndex(x => x.date === S.pick); pick.value = i >= 0 && i != null ? i : l.length - 1; showDay(l[+pick.value]); } }]]);
   fill($('#out'), parts, t.nodes); t.open();
 }
+/** The limit on gamma and the cap on the range work against each other when gamma is only estimated from the range. */
+const clash = c => !S.gexText && Number.isFinite(c.chopThreshold) && !!(c.maxOrbRange || c.maxOrbPct);
 /** The filters in words, for the line above the results. */
 const rules = c => [c.direction ? `${c.direction === 'SHORT' ? 'Short' : 'Long'} only` : 'Both directions', `stop ${pct(c.stopPct)}`, `target ${pct(c.targetPct)}`, c.maxOrbRange && `range up to ${c.maxOrbRange} points`, c.maxOrbPct && `range up to ${pct(c.maxOrbPct, 2)} of the price`, Number.isFinite(c.chopThreshold) && `net GEX up to $${c.chopThreshold / 1e9}B`].filter(Boolean).join(', ') + '.';
 /** Every session with a filter, as in the original trade log. */
@@ -219,12 +223,13 @@ const priced = late => async box => {
   const a = h('div'), sure = one.ci[0] > 0 || one.ci[1] < 0, share = x => signed(x, 2).replace('+', ''); let t = 0;
   fill(box, h('h3', {}, 'What the spread would have brought in'), h('p', {}, `Each day at 3:30 PM the spread is priced from Deribit’s volatility index for ${MARKETS[mkt].name}, and settled at the 4:00 PM price. ${one.n} sessions have a reading.`),
     grid(['Short strike', { t: 'Average credit', r: 1 }, { t: 'Average loss', r: 1 }, { t: 'Left over', r: 1 }, { t: '95% range', r: 1 }], all.map(([c, x]) => [below(c), pct(x.credit, 2), pct(x.loss, 2), share(x.net), `${share(x.ci[0])} to ${share(x.ci[1])}`])), h('p', { class: 'muted small' }, 'All amounts are shares of the spread’s width, before costs.'), chart(`Left over, added up, strike ${below(0.0025).toLowerCase()} the price`.replace('below the price', 'below'), a),
-    h('div', { class: 'note' + (sure && one.net > 0 ? ' good' : '') }, `${sure ? (one.net > 0 ? 'At this price the seller kept something on average.' : 'At this price the seller lost on average.') : 'The range includes zero, so at this price neither side had a clear edge.'} The index looks thirty days ahead, and a real half-hour option has its own price. Read this as a yardstick for the credit you are offered.`));
+    h('div', { class: 'note' + (sure && one.net > 0 ? ' good' : '') }, `${sure ? (one.net > 0 ? 'At this price the seller kept something on average.' : 'At this price the seller lost on average.') : 'The range includes zero, so at this price neither side had a clear edge.'} The index looks thirty days ahead, and a real half-hour option has its own price. Read this as a yardstick for the credit you are offered.`), rulesPage.calm(byCalm(late.map(x => ({ date: x.date, ret: x.ret })), vols, 0.0025, l => E.pricedSpread(l, vols, 0.0025, WIDTH)), below(0.0025).toLowerCase()));
   lineChart(a, { values: one.rows.map(r => (t += r.net) * 100), labels: one.rows.map(r => r.date), label: 'Sum of what was left over each day, in percent of the width', fmt: v => `${Math.round(v)}%`, height: 280 });
 };
 
 // ---------- forward test ----------
 forward.setup({ state: S, stat, grid, busy, rules });
+rulesPage.setup({ grid, busy, rules, run: cfg => E.runBacktest(S.days, gex(cfg), cfg), preset: () => $('#preset').click() });
 
 // ---------- live ----------
 let timer = null, lastState = '';
@@ -293,12 +298,12 @@ $('#gex').onchange = async e => {
   const f = e.target.files[0]; if (!f) { S.gexText = null; return; }
   try { const t = await f.text(), n = new E.Gex().load(t); S.gexText = t; if ($('#chop').value === '') $('#chop').value = 1; toast(`${n} days of gamma exposure loaded.`); } catch (x) { S.gexText = null; e.target.value = ''; toast(x.message); }
 };
-$('#preset').onclick = () => { $('#direction').value = 'SHORT'; $('#stop').value = 0.5; $('#target').value = 1; units(); $('#maxOrb').value = live() ? 0.5 : 30; $('#chop').value = 1; $('#dirgex').checked = false; run(); };
+$('#preset').onclick = () => { $('#direction').value = 'SHORT'; $('#stop').value = 0.5; $('#target').value = 1; units(); $('#maxOrb').value = live() ? 0.5 : 30; $('#chop').value = S.gexText ? 1 : ''; $('#dirgex').checked = false; if (!S.gexText) toast('The GEX limit stays off until you load a gamma file. The estimate calls gamma low only after a wide opening range, and the cap allows only narrow ones.', 9000); run(); };
 $('#form').onsubmit = e => { e.preventDefault(); run(); };
 srcUi();
 if (location.hash === '#sweep') { S.sub.backtest = 'sweep'; history.replaceState(null, '', '#backtest'); }
 const side = $('#side'), menu = open => { side.classList.toggle('open', open); $('#menu').setAttribute('aria-expanded', open); $('#menu').textContent = open ? 'Close' : 'Menu'; };
 $('#menu').onclick = () => menu(!side.classList.contains('open'));
 let first = true;
-tabs($('#pages'), id => { menu(false); if (!first) scrollTo(0, 0); first = false; if (id === 'spread' && S.bars) spread(); if (id === 'gamma') book ? drawGamma() : loadGamma(); if (S.results && id === 'home') home(); if (S.results && id === 'backtest') render(); if (id === 'forward') forward.draw($('#fwdOut')); if (id === 'replay') replay.draw($('#replayOut'), S); else replay.pause(); });
+tabs($('#pages'), id => { menu(false); if (!first) scrollTo(0, 0); first = false; if (id === 'spread' && S.bars) spread(); if (id === 'gamma') book ? drawGamma() : loadGamma(); if (S.results && id === 'home') home(); if (S.results && id === 'backtest') render(); if (id === 'forward') forward.draw($('#fwdOut')); if (id === 'sets') rulesPage.draw($('#setsOut'), S); if (id === 'replay') replay.draw($('#replayOut'), S); else replay.pause(); });
 run();

@@ -15,7 +15,7 @@
 <body>
 <aside class="side" id="side">
   <div class="bar"><div class="brand"><span aria-hidden="true">📊</span>SPX 0DTE<br>Research</div><button class="btn sm menu" id="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button></div>
-  <div class="pages" id="pages" aria-label="Pages"><button data-tab="home"><i>🏠</i>Home</button><button data-tab="backtest"><i>📈</i>ORB + GEX Backtest</button><button data-tab="spread"><i>🕞</i>3:30 Spread</button><button data-tab="gamma"><i>🧲</i>GEX Data</button><button data-tab="replay"><i>🎮</i>Your Turn</button><button data-tab="forward"><i>🧪</i>Forward Test</button><button data-tab="live"><i>🔴</i>Live Session</button><button data-tab="rules"><i>📐</i>Rules and Limits</button></div>
+  <div class="pages" id="pages" aria-label="Pages"><button data-tab="home"><i>🏠</i>Home</button><button data-tab="backtest"><i>📈</i>ORB + GEX Backtest</button><button data-tab="sets"><i>⚖️</i>Four Rule Sets</button><button data-tab="spread"><i>🕞</i>3:30 Spread</button><button data-tab="gamma"><i>🧲</i>GEX Data</button><button data-tab="replay"><i>🎮</i>Your Turn</button><button data-tab="forward"><i>🧪</i>Forward Test</button><button data-tab="live"><i>🔴</i>Live Session</button><button data-tab="rules"><i>📐</i>Rules and Limits</button></div>
   <div class="source">
     <label class="f">Price data<select id="source"><option value="BTC">Bitcoin, live</option><option value="ETH">Ether, live</option><option value="sim">Simulated index sessions</option><option value="csv">My own CSV file</option></select></label>
     <label class="f" id="spanBox">How far back<select id="span"><option value="60">60 days</option><option value="365">1 year</option><option value="1096">3 years</option><option value="1826">5 years</option></select></label>
@@ -47,6 +47,8 @@
       </form>
     </details>
     <hr><div id="out" class="page" aria-live="polite"></div></section>
+
+  <section data-panel="sets" class="page" hidden><h1>Four Rule Sets</h1><p class="cap">The rules of the live engine next to the three that came before them, on the same days.</p><div id="setsOut" class="page"></div></section>
 
   <section data-panel="spread" class="page" hidden><h1>3:30 PM Bull Put Spread</h1><p class="cap">Same-day spread sold at 3:30 PM New York time and held to the 4:00 PM close.</p><div id="spreadOut" class="page"></div></section>
 
