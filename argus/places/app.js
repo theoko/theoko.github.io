@@ -1,5 +1,5 @@
 import { $, $$, h, fill, toast, download, getJson } from '../../assets/lib/dom.js';
-import { CATS, VIBES, openAt, parseHours, fromMap, recheck, mapLink, ideas, ASK, mixed, cleanSpot, cleanCity, packList, unpackList, meters } from './logic.js';
+import { CATS, VIBES, openAt, parseHours, fromMap, recheck, mapLink, ideas, ASK, mixed, cleanSpot, cleanCity, packList, unpackList, meters, addSpots, START } from './logic.js';
 
 const T = {
   en: { navEvents: 'Greek events', navPlaces: 'Places', navArgus: 'Search', projects: 'All projects', title: 'the places tracker', intro: 'Spots worth going, city by city: a photo, the vibe, your notes, the hours and where you heard of it.', motto: 'You pick them. They stay in this browser.', foot: 'Hours come from OpenStreetMap or from you. Call before a long trip.', cities: 'Cities', cityName: 'City', addCity: 'Add city', newCity: '＋ City', docTitle: 'Argus, the places tracker',
@@ -22,13 +22,13 @@ const T = {
     share: 'Στείλτε αυτή τη λίστα', shareNotes: 'Μαζί με τις σημειώσεις μου', shareP: 'Όλα ταξιδεύουν μέσα στον ίδιο τον σύνδεσμο. Δεν τα κρατά κανένας server. Όποιος έχει τον σύνδεσμο μπορεί να τα διαβάσει.', copy: 'Αντιγραφή συνδέσμου', copied: 'Ο σύνδεσμος αντιγράφηκε.', long: 'Η λίστα είναι μεγάλη για σύνδεσμο. Στείλτε το αρχείο.', exportB: 'Λήψη όλων', importB: 'Άνοιγμα αρχείου', importOk: 'μέρη προστέθηκαν.', importBad: 'Το αρχείο δεν έχει μέρη.', keep: 'Η λίστα σας', removeCity: 'Διαγραφή αυτής της πόλης', giftT: 'Σας έστειλαν μια λίστα', giftP: 'μέρη για', giftB: 'Να μπουν στα δικά μου', giftNo: 'Όχι, ευχαριστώ', noCity: 'Δεν βρέθηκε πόλη με αυτό το όνομα.', firstT: 'Ποια πόλη;', dup: 'Υπάρχει ήδη στη λίστα σας.', none: 'Προσθέστε μια πόλη για να ξεκινήσετε.' },
 };
 const ICON = { eat: '🍽', coffee: '☕', drink: '🍸', culture: '🏛', outdoors: '🌳', shop: '🛍', other: '📍' };
-const START = [['New York', 'United States', 40.7484, -73.9857], ['Athens', 'Greece', 37.9756, 23.7348], ['Boston', 'United States', 42.3554, -71.0605]], EL = { 'New York': 'Νέα Υόρκη', Athens: 'Αθήνα', Boston: 'Βοστώνη' };
+const EL = { 'New York': 'Νέα Υόρκη', Athens: 'Αθήνα', Boston: 'Βοστώνη' };
 const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, uid = () => Math.random().toString(36).slice(2, 9);
 let lang = read('greek-events:lang') || (/^el\b/i.test(navigator.language || '') ? 'el' : 'en'), warned = false;
 const t = k => T[lang][k] ?? k, cityName = c => (lang === 'el' && EL[c.name]) || c.name;
 
 const saved = read('argus:places') || {}, data = { cities: (saved.cities || []).map(c => { const k = cleanCity(c); return k && { ...k, id: String(c.id || uid()) }; }).filter(Boolean), last: saved.last, spots: [] };
-if (!data.cities.length) data.cities = START.map(([name, country, lat, lon]) => ({ id: name.toLowerCase().replace(/\W/g, '-'), name, country, lat, lon }));
+if (!data.cities.length) data.cities = START.map(c => ({ ...c }));
 data.spots = (saved.spots || []).map(s => { const k = cleanSpot(s); return k && data.cities.some(c => c.id === s.city) ? { ...k, id: String(s.id || uid()), city: s.city, added: s.added || '', checked: s.checked || '', news: s.news || '' } : null; }).filter(Boolean);
 let city = data.cities.find(c => c.id === data.last) || data.cities[0], view = 'all', day = null, clock = '', words = '', vibe = '', mapOn = false, draft = null, map, layer, job = 0;
 const here = () => data.spots.filter(s => s.city === city?.id);
@@ -126,11 +126,7 @@ function keep() {
   fill(host, h('section', { class: 'sec' }, h('h2', {}, t('share')), h('p', { class: 'muted small', style: 'max-width:46rem' }, t('shareP')), h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: async () => { if (!l().length) return toast(t('empty')); const { id, ...c } = city, u = new URL(location.pathname, location.origin).href + '#list=' + await packList(c, l(), { notes: notes.checked }); if (u.length > 30000) return toast(t('long')); try { await navigator.clipboard.writeText(u); toast(t('copied')); } catch { fill($('#gift'), h('div', { class: 'note' }, h('textarea', { readonly: true, value: u, 'aria-label': t('share') }))); $('#gift').scrollIntoView(); } } }, t('copy')), h('label', { class: 'row small', style: 'gap:8px' }, notes, t('shareNotes'))),
     h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: () => download('argus-places.json', JSON.stringify(data, null, 2), 'application/json') }, t('exportB')), h('label', { class: 'btn', tabindex: 0 }, t('importB'), h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async e => { const f = e.target.files[0]; if (!f) return; let j = null; try { j = JSON.parse(await f.text()); } catch { /* reported below */ } let n = 0; for (const c of Array.isArray(j?.cities) ? j.cities : []) n += take(cleanCity(c), (Array.isArray(j.spots) ? j.spots : []).filter(s => s?.city === c?.id)); toast(n ? `${n} ${t('importOk')}` : t('importBad')); e.target.value = ''; all(); } })), data.cities.length > 1 && h('button', { class: 'btn danger', type: 'button', onclick: e => { if (!e.target.dataset.sure && here().length) { e.target.dataset.sure = 1; e.target.textContent = t('sure'); return; } data.spots = data.spots.filter(s => s.city !== city.id); data.cities = data.cities.filter(c => c !== city); go(data.cities[0]); } }, t('removeCity')))));
 }
-/** Puts spots into the city of that name nearby, or into a new one. Known names are not added twice. */
-function take(c, spots) {
-  if (!c) return 0; let to = data.cities.find(x => meters(x, c) < 25000); if (!to) data.cities.push(to = { ...c, id: uid() }); let n = 0;
-  for (const s of spots.map(s => ({ clean: cleanSpot(s), added: s?.added })).filter(s => s.clean)) { if (data.spots.some(x => x.city === to.id && x.name.toLowerCase() === s.clean.name.toLowerCase())) continue; data.spots.push({ ...s.clean, id: uid(), city: to.id, added: typeof s.added === 'string' ? s.added : new Date().toISOString(), checked: '', news: '' }); n++; } if (n) city = to; save(); return n;
-}
+function take(c, spots) { const { n, city: to } = addSpots(data, c, spots, { uid }); if (n) city = to; if (to) save(); return n; }
 async function gift() {
   const m = /^#list=([\w-]+)$/.exec(location.hash); if (!m) return; const g = await unpackList(m[1]), done = () => { history.replaceState(null, '', location.pathname); fill($('#gift')); }; if (!g) return; const sent = g.spots.slice(0, 6).map(s => s.name).join(', ');
   fill($('#gift'), h('div', { class: 'panel stack', style: 'margin-bottom:20px;border-color:var(--gold)' }, h('h2', {}, t('giftT')), h('p', {}, `${g.spots.length} ${t('giftP')} ${cityName(g.city)}: ${sent}${g.spots.length > 6 ? '…' : ''}`), h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { const n = take(g.city, g.spots); done(); toast(n ? `${n} ${t('importOk')}` : t('dup')); all(); hunt(); } }, t('giftB')), h('button', { class: 'btn', type: 'button', onclick: done }, t('giftNo')))));
