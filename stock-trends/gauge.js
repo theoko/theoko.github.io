@@ -5,7 +5,7 @@ import { HOLDS, stats } from './backtest.js';
 /** The four price parts of the original with their weights. It added what funds and insiders do, which the page Agreement counts by itself. */
 export const PARTS = {
   trend: [22, 'Trend', 'the price next to its average of the last 125 trading days'],
-  range: [16, 'Year', 'where the price stands between the lowest and the highest of the last year'],
+  range: [16, 'Year range', 'where the price stands between the lowest and the highest of the last year'],
   rsi: [13, 'Two weeks', 'how much of the movement of about two weeks went up (RSI)'],
   calm: [12, 'Calm', 'how quiet the last month was next to the other months of the year'],
 };
