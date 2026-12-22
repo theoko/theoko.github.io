@@ -14,14 +14,20 @@ const near = (engine, a, b) => { const k = engine.ix.k; let s = 0; for (let c = 
 export function pairOf(engine, { a, b }) { const A = pagesOf(engine, a), B = pagesOf(engine, b); if (!A.length || !B.length) return [A[0] || null, B[0] || null]; let best = null; for (const x of A) for (const y of B) if (x !== y) { const s = near(engine, x.i, y.i); if (!best || s > best[2]) best = [x, y, s]; } return best ? best.slice(0, 2) : [A[0], null]; }
 
 /** What a short description says the subject is, as word beginnings: "Major river in South America" → river. Where it is from says nothing about what it is. */
-const PLAIN = new Set('american british english french german greek italian spanish european african asian south north east west southern northern eastern western central first second third major minor large largest small smallest common known used type form kind member part group several many various between which with from that their near former ancient modern world'.split(' '));
-const about = s => new Set(words(s || '').filter(w => w.length > 3 && !PLAIN.has(w)).map(w => w.slice(0, 5)));
+const PLAIN = new Set('the and for its was has one two new old born since who also than american british english french german greek italian spanish european african asian south north east west southern northern eastern western central first second third major minor large largest small smallest common known used type form kind member part group several many various between which with from that their near former ancient modern world'.split(' '));
+const about = s => new Set(words(s || '').filter(w => w.length > 2 && !PLAIN.has(w)).map(w => w.slice(0, 5)));
 export const alike = (a, b) => { const x = about(a), y = about(b); let n = 0; for (const w of x) if (y.has(w)) n++; return n; };
 /** Pages that only list what a name can mean. */
 export const vague = p => !p || /^(topics referred to|name list|(male |female |unisex )?(given|first) name|(family|sur)[ -]?name|surname|list of|wikimedia|σελίδα αποσαφήνισης|(ανδρικό |γυναικείο )?όνομα|επώνυμο)/i.test(p.about || '') || /^(list of|κατάλογος)\b/i.test(p.title);
-/** Of the pages found for a name, the one that is the same kind of thing as the other side: "cold" next to influenza is the common cold. sure: only with something in common. */
-export function kindred(found, name, other, sure = false) {
-  const k = words(name).join(' '), o = words(bare(other.title)).join(' '); let best = null; found.forEach((p, i) => { const t = words(bare(p.title)).join(' '), same = t === k; if (vague(p) || p.title === other.title || (' ' + t + ' ').includes(' ' + o + ' ') || !(same || t.startsWith(k + ' ') || t.endsWith(' ' + k))) return; const n = alike(p.about, other.about), s = n + (same ? 1.5 : 0) - i * 0.05; if ((n || (same && !sure)) && (!best || s > best.s)) best = { p, s }; }); return best?.p || null;
+/** Of the pages found for a name, the one that is the same kind of thing as the other side, and of those the one that is read most: "cold" next to influenza is the common cold.
+ *  now: the page that the name leads to by itself. Another one takes its place only when it has something in common with the other side and is not much less read. */
+export function kindred(found, name, other, now = null) {
+  const k = words(name), o = ' ' + words(bare(other.title)).join(' ') + ' '; let best = null;
+  for (const p of found) {
+    const t = words(bare(p.title)), same = t.join() === k.join(), part = t.length === k.length + 1 && (k.every((w, i) => t[i] === w) || k.every((w, i) => t[i + 1] === w)); if (vague(p) || p.title === other.title || p.title === now?.title || !(same || part) || (' ' + t.join(' ') + ' ').includes(o)) continue;
+    const n = alike(p.about, other.about); if ((!n && (now || !same)) || (now && (p.read || 0) * 5 < (now.read || 0))) continue; const s = n + (same ? 0.3 : 0) + Math.log10(1 + (p.read || 0)); if (!best || s > best.s) best = { p, s };
+  }
+  return best?.p || null;
 }
 
 /** Units by what they measure, with the size of one. The numbers after Q are Wikidata's. */
