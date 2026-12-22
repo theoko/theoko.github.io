@@ -10,8 +10,8 @@ import { MiniMap } from './mini.js';
 import { card } from './cards.js';
 import { SOURCES as FILM, rank, clock } from './videos.js';
 
-const CATS = [['web', 'WEB'], ['ai', '✦ AI'], ['images', 'IMAGES'], ['videos', 'VIDEOS'], ['notes', 'NOTES'], ['news', 'NEWS'], ['forums', 'FORUMS'], ['finance', 'FINANCE'], ['projects', 'PROJECTS'], ['maps', 'MAPS']];
-const TRY = [['NVDA', 'web'], ['rebetiko', 'web'], ['weather Athens', 'web'], ['100 dollars in euros', 'web'], ['machine learning', 'web'], ['how are Plato and Aristotle connected', 'web'], ['Greece vs Portugal', 'web'], ['ρεμπέτικο', 'web'], ['Stock Trends', 'web'], ['GetMyCoat', 'web']];
+// The ways to search stand in the page, so that they are there from the first moment.
+const CATS = $$('.cat-btn').map(b => [b.dataset.cat, b.textContent]);
 let E = null, cat = 'web', query = '', turn = 0, waiting = null, talk = [];
 const out = $('#results'), qHome = $('#q-home'), qRes = $('#q-res');
 const pieces = (s, q) => mark(s, q).map(([t, m]) => (m ? h('b', {}, t) : t)), ext = { target: '_blank', rel: 'noopener' };
@@ -180,9 +180,9 @@ $('#res-form').onsubmit = e => { e.preventDefault(); const q = qRes.value; qRes.
 // Results follow the typing on the tabs that are answered inside the page. The live services are asked only on Enter.
 let typing = 0; qRes.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => { const q = qRes.value.trim(); if (q.length > 1 && (cat === 'web' || cat === 'notes') && document.activeElement === qRes) { const url = '?' + new URLSearchParams(cat === 'web' ? { q } : { q, cat }); history.replaceState(null, '', url); const l = $('#ac-res').classList.contains('open'); go({ q }, false); if (l) $('#ac-res').classList.add('open'); } }, 260); });
 const small = matchMedia('(max-width:560px)'), ask = () => { qHome.placeholder = small.matches ? 'Ask anything…' : 'Ask anything: a topic, a question, a name'; }; ask(); small.addEventListener('change', ask);
-fill($('#cats'), CATS.map(([c, t]) => h('button', { class: 'cat-btn' + (c === 'ai' ? ' ai' : ''), type: 'button', onclick: () => { if (qHome.value.trim()) return go({ q: qHome.value, cat: c }); cat = c; if (c === 'projects') return go({ q: 'projects', cat: c }); qHome.placeholder = { ai: 'Ask a question, then a follow-up', images: 'Pictures of…', videos: 'Videos about…', notes: 'Search the library of notes', news: 'What happened with…', forums: 'What people say about…', finance: 'A ticker, a company or a person', maps: 'A place, a street, a city' }[c] || 'Ask anything…'; qHome.dataset.cat = c; $$('.cat-btn').forEach(b => b.classList.toggle('on', b.textContent === t && c !== 'web')); qHome.focus(); } }, t)));
+$$('.cat-btn').forEach(btn => { const c = btn.dataset.cat; btn.onclick = () => { if (qHome.value.trim()) return go({ q: qHome.value, cat: c }); cat = c; if (c === 'projects') return go({ q: 'projects', cat: c }); qHome.placeholder = { ai: 'Ask a question, then a follow-up', images: 'Pictures of…', videos: 'Videos about…', notes: 'Search the library of notes', news: 'What happened with…', forums: 'What people say about…', finance: 'A ticker, a company or a person', maps: 'A place, a street, a city' }[c] || 'Ask anything…'; qHome.dataset.cat = c; $$('.cat-btn').forEach(b => b.classList.toggle('on', b === btn && c !== 'web')); qHome.focus(); }; });
 $('#home-form').onsubmit = e => { e.preventDefault(); go({ q: qHome.value, cat: qHome.dataset.cat || 'web' }); };
-fill($('#res-tabs'), CATS.map(([c, t]) => h('button', { class: 'res-tab', type: 'button', role: 'tab', 'data-cat': c, onclick: () => go({ q: qRes.value || query, cat: c }) }, t))); fill($('#try'), TRY.map(([t, c]) => h('a', { href: '?q=' + encodeURIComponent(t), onclick: e => { if (plain(e)) { e.preventDefault(); go({ q: t, cat: c }); } } }, t)));
+fill($('#res-tabs'), CATS.map(([c, t]) => h('button', { class: 'res-tab', type: 'button', role: 'tab', 'data-cat': c, onclick: () => go({ q: qRes.value || query, cat: c }) }, t))); $$('#try a').forEach(a => { a.onclick = e => { if (plain(e)) { e.preventDefault(); go({ q: a.textContent, cat: 'web' }); } }; });
 $('.mini-logo').onclick = e => { if (plain(e)) { e.preventDefault(); go({}); } };
 addEventListener('keydown', e => { const typingNow = /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName); if (e.key === '/' && !typingNow && !e.metaKey && !e.ctrlKey) { e.preventDefault(); ($('#home').hidden ? qRes : qHome).focus(); } else if (e.key === 'Escape' && $('#home').hidden && !$('dialog[open]')) go({}); });
 

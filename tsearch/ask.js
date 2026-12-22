@@ -2,9 +2,10 @@
 import { Engine, sentences } from './engine.js';
 import { chain } from './answers.js';
 import { words } from './text.js';
-import { counted } from '../stock-trends/market.js';
+import { counted, symbolOf } from '../stock-trends/market.js';
 import { events, findCompany } from '../stock-trends/following.js';
 import { title as proper } from '../stock-trends/daily.js';
+import { BANDS, PARTS, bandOf, rowOf, verdict } from '../stock-trends/gauge.js';
 import { CITIES } from '../greek-events/cities.js';
 
 const text = (description, more = {}) => ({ type: 'string', minLength: 1, maxLength: 300, description, ...more }), whole = (description, minimum, maximum, def) => ({ type: 'integer', minimum, maximum, default: def, description }), day = d => text(d, { pattern: '^\\d{4}-\\d{2}-\\d{2}$' });
@@ -17,6 +18,7 @@ export const TOOLS = [
   tool('community_summary', 'The topic around a page', 'The group of closely linked pages that a page belongs to: how large it is, its main words and its most linked members.', { name: text('Title of any page of the group'), limit: whole('How many members', 1, 60, 20) }, ['name']),
   tool('company_filings', 'Public filings about a company', 'What was filed about a US listed company in the last four weeks or so: trades of its insiders (SEC Form 4), holders of over 5% (Schedules 13D and 13G) and trades of House members. Each line has the link to the filing. Research only, not advice.', { company: text('Ticker or name, such as NVDA or Apple') }, ['company']),
   tool('filings_day', 'The filings of one day', 'What insiders, House members and large holders filed on one trading day in the US, with links. Research only, not advice.', { day: day('The day as YYYY-MM-DD. Leave it out for the latest one') }),
+  tool('fear_and_greed', 'Fear and greed for one company', 'How a US listed company stands between 0, panic, and 100, euphoria, by its closing prices, and what came of buying at that level since 2022. Without a company: those that known funds own, the most fearful first. The prices are weeks old. Research only, not advice.', { company: text('Ticker or name. Leave it out for the list'), greedy: { type: 'boolean', default: false, description: 'The greediest first instead' }, limit: whole('How many companies of the list', 1, 50, 15) }),
   tool('greek_events', 'Greek community events', `Events of Greek parishes, associations, museums and festivals, read every day from their own calendars. Cities: ${CITIES.map(c => c.en).join(', ')}.`, { city: text('Name of the city, in English or Greek'), from: day('First day as YYYY-MM-DD. Leave it out for today in that city'), days: whole('How many days', 1, 60, 7), regular: { type: 'boolean', default: false, description: 'Also the regular programme, such as classes and office hours' } }, ['city']),
   tool('status', 'How fresh the data is', 'When each collection behind the other tools was last read, and how much it holds.', {}),
 ];
@@ -87,6 +89,19 @@ export function asker(get, clock = Date.now) {
       const l = await get('stock-trends/days.json'), x = d ? l.find(b => b.day === d) : l[0]; if (!x) throw new AskError(`There is no trading day ${d} here. The days run from ${l.at(-1).day} to ${l[0].day}, without weekends and holidays.`);
       return [`${x.day}. ${x.title}.`, ...x.parts.flatMap(p => ['', p.name + (p.about ? `. ${p.about}` : ''), ...p.lines.map(y => `- ${y.name}${y.of ? ` (${y.of})` : ''}: ${y.text}${y.url ? ` ${y.url}` : ''}`)]), '', 'From SEC EDGAR and the Clerk of the House. Research only, not advice.'].join('\n');
     },
+    async fear_and_greed({ company, greedy, limit }) {
+      const d = await get('backtest/gauge.json'), sign = x => `${x < 0 ? '−' : '+'}${Math.abs(x * 100).toFixed(1)}%`, usd = v => v.toLocaleString('en-US', { style: 'currency', currency: 'USD' }), band = r => BANDS[bandOf(r.score)][0].toLowerCase(), under = r => (r.below > -0.005 ? 'at its highest price of the year' : `${Math.round(-100 * r.below)}% under its highest price of the year`);
+      const last = 'The prices come from files of the SEC that appear two to four weeks late. It says how a price moved, not what a company is worth. Not the index of CNN. Research only, not advice.', page = `${SITE}/stock-trends/#sentiment=fear`;
+      if (!company) {
+        const names = new Map((await get('stock-trends/tickers.json')).map(x => [symbolOf(x[0]), x[2]])), good = Object.keys(d.good).map(t => rowOf(d, t)).filter(Boolean), l = good.sort((a, b) => (greedy ? b.score - a.score : a.score - b.score) || (a.t < b.t ? -1 : 1)).slice(0, limit), n = BANDS.map(([name], b) => `${good.filter(r => bandOf(r.score) === b).length} in ${name.toLowerCase()}`);
+        return [`${many(good.length, 'company', 'companies')} that known funds own, by closing prices up to ${d.day}: ${n.join(', ')}.`, `The ${greedy ? 'greediest' : 'most fearful'} first, from 0, panic, to 100, euphoria:`, ...l.map(r => `- ${r.t}, ${proper(names.get(r.key) || r.c).trim()}: ${r.score}, ${band(r)}, ${usd(r.price)}, ${under(r)}`), '', page, last].join('\n');
+      }
+      const all = await get('stock-trends/tickers.json'), c = findCompany(all, company), r = c && rowOf(d, c[0]); if (!c) throw new AskError(`No company at the SEC fits "${company}". Try its ticker.`); if (!r) return `${proper(c[2])} (${c[0]}) has no number. Its price is known on too few days of the last year.`;
+      const at = bandOf(r.score), s = d.past.spans[63], g = at < 2 ? s.fear : at > 2 ? s.greed : s.bands[2], who = at < 2 ? 'in fear' : at > 2 ? 'in greed' : 'at a neutral level', says = { better: 'That is more than the others, and the gap is larger than luck alone explains.', worse: 'That is less than the others, and the gap is larger than luck alone explains.', same: g && `A gap of ${sign(g.over)} can be luck.`, early: 'There are too few months to tell more.' };
+      return [`${proper(c[2])} (${c[0]}): ${r.score} of 100, ${band(r)}, by closing prices up to ${d.day}. 0 is panic, 100 is euphoria.`, `The price was ${usd(r.price)}, ${under(r)}.`, ...Object.values(PARTS).map(([w, name, what], i) => r.parts[i] != null && `- ${name}: ${r.parts[i]} of 100, counts for ${w}. It is ${what}.`).filter(Boolean),
+        ...(r.good ? [[r.funds && `It is among the ten largest positions of ${many(r.funds, 'known fund')}`, r.pickers && `${many(r.pickers, 'stock picker')} own it`].filter(Boolean).join('. ') + `, by the reports for the quarter to ${d.quarter}.`].filter(x => x[0] !== ',') : ['No known fund has it among its ten largest positions, so what is said below about the past comes from other companies.']),
+        ...(g ? ['', `Did it pay before? Between ${d.past.from} and ${d.past.to} companies that known funds owned stood ${who} at the start of a month ${nf(g.n)} times. 3 months later they had made ${sign(g.mean)} on average, all these companies together ${sign(g.all)} and the S&P 500 ${sign(g.market)}. ${says[verdict(g)]}`] : []), '', page, last].join('\n');
+    },
     async greek_events({ city, from, days, regular }) {
       const q = words(city).join(' '), c = CITIES.find(x => x.id === city || words(x.en).join(' ') === q || words(x.el).join(' ') === q) || CITIES.find(x => (' ' + words(`${x.en} ${x.el}`).join(' ') + ' ').includes(` ${q} `)); if (!c) throw new AskError(`No calendar for "${city}". Cities: ${CITIES.map(x => x.en).join(', ')}.`);
       const j = await get(`greek-events/${c.id}.json`), a = from || todayIn(j.tz || c.tz, clock()), z = plus(a, days), l = j.events.filter(e => e.start.slice(0, 10) < z && (e.start.slice(0, 10) >= a || (e.end || '').slice(0, 10) > a)), show = l.filter(e => regular || e.kind !== 'regular').sort((x, y) => x.start.localeCompare(y.start)), hid = l.length - show.length;
@@ -105,6 +120,8 @@ export async function freshness(get) {
     ['Public filings', '../stock-trends/', async () => { const x = await get('stock-trends/index.json'); return [x.updated, `${many(x.insiders.length, 'trading day')} of insiders and holders`]; }],
     ['House members', '../stock-trends/#congress', async () => { const x = await get('stock-trends/congress.json'); return [x.updated, many(Object.keys(x.filings).length, 'report')]; }],
     ['Fund holdings', '../stock-trends/#funds', async () => { const x = await get('funds/index.json'); return [x.updated, `${many(x.managers, 'manager')}, quarter to ${x.quarters.at(-1)}`]; }],
+    ['Fear and greed', '../stock-trends/#sentiment=fear', async () => { const x = await get('backtest/gauge.json'); return [x.updated, `${many(Object.keys(x.v).length, 'company', 'companies')}, prices to ${x.day}`]; }],
+    ['Interest rates', '../stock-trends/#cycle', async () => { const x = await get('rates/index.json'); return [x.updated, `${many(x.gaps.length, 'month')}, yields to ${x.now[0]}`]; }],
     ['Greek community events', '../greek-events/', async () => { const l = await get('greek-events/index.json'); return [l.map(x => x.updated).sort()[0], `${many(l.reduce((s, x) => s + x.events, 0), 'event')} in ${many(l.length, 'city', 'cities')}`]; }],
     ['Bitcoin gamma', '../0dte/', async () => { const x = await get('gamma/index.json'), n = Math.max(0, ...Object.values(x.days).map(l => l.length)); return [x.updated, `${many(n, 'day')} of readings`]; }],
     ['Tool versions', '../dev-env-ai/', async () => { const x = await get('versions/index.json'); return [x.updated, many(Object.keys(x.tools || {}).length, 'tool')]; }],

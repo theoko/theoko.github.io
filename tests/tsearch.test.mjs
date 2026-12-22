@@ -88,7 +88,11 @@ test('built in small steps, the engine is the same and lets the page breathe', a
   const pages = docs.map(d => [d.t, d.b, d.e]), whole = new Engine(pages, ix); let rests = 0; const slow = await Engine.build(pages, ix, { slice: -1, rest: async () => { rests++; } }); assert.ok(rests > 2, `${rests} breaks`);
   for (const q of ['galaxies orbits', 'cooking basics', 'αστρονομια', 'recipes telescopes', 'the of']) assert.deepEqual(slow.search(q), whole.search(q), q); assert.deepEqual([...slow.stemIds], [...whole.stemIds]); assert.deepEqual(slow.dl, whole.dl);
   assert.ok((await Engine.build(pages, ix)).search('cooking basics').hits.length > 0, 'with the breaks of a real page');
+  let early = 0; const e = await Engine.build(pages, ix, { linked: x => { early++; assert.equal(x.base, pages.length); assert.deepEqual(x.nb, whole.nb); assert.deepEqual([...x.titles], [...whole.titles]); assert.equal(x.names, undefined, 'before the text is read'); } }); assert.equal(early, 1); assert.ok(e.names);
 });
 test('the short way through a text without accents gives what the long way gives', () => {
   const long = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ς/g, 'σ'); for (let c = 0; c < 0xd800; c++) { const s = 'A' + String.fromCharCode(c) + 'b'; assert.equal(fold(s), long(s), c.toString(16)); }
+});
+test('map: colors for the graphics card, and no card at all is no error', async () => {
+  const { tints, lights, OUT, SHOWN } = await import('../tsearch/gl.js'); assert.deepEqual([...tints(2, i => [['#4fc3f7', '#5b7486'][i], [SHOWN, OUT][i]])], [79, 195, 247, 255, 91, 116, 134, 0]); assert.equal(lights({ getContext: () => null }, [0, 1], 2), null);
 });
