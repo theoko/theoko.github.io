@@ -69,6 +69,9 @@ export class Prices {
   after(d) { let lo = 0, hi = this.days.length; while (lo < hi) { const m = (lo + hi) >> 1; this.days[m] <= d ? lo = m + 1 : hi = m; } return lo; }
 }
 const word = n => (n || '').toUpperCase().replace(/^THE /, '').split(/[^A-Z0-9]+/)[0];
+const flat = s => (s || '').toUpperCase().replace(/^THE /, '').replace(/[^A-Z0-9 ]/g, ''), words = s => flat(s).split(' ').filter(w => w.length > 3 && !/^(CORP|CORPORATION|COMPANY|HOLDINGS?|GROUP|COMMON|STOCK|CLASS|SHARES?|ORDINARY|INCORPORATED|LIMITED|TRUST|INTERNATIONAL|AMERICAN|UNITED|NATIONAL|FIRST|GLOBAL)$/.test(w));
+/** Two spellings of one company: the same beginning, or a telling word in common. */
+export const alike = (a, b) => { const x = flat(a).replace(/ /g, ''), y = flat(b).replace(/ /g, ''); return !x || !y || x.slice(0, 4) === y.slice(0, 4) || words(a).some(w => words(b).some(v => v.slice(0, 5) === w.slice(0, 5))); };
 const CLEAN = [2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 35, 40, 50, 60, 75, 100, 150, 200];
 
 /** Drops a price that is three times off for one day only. */
@@ -81,13 +84,14 @@ export function unsplit(a) {
 }
 
 export const HOLDS = [21, 63, 126, 252], COST = 0.002;
-/** What each purchase returned after 1, 3, 6 and 12 months. Bought at the first close after the filing became public. */
-export function outcomes(list, prices) {
+/** What each purchase returned after 1, 3, 6 and 12 months. Bought at the first close after the filing became public. note(purchase, share) hears about tickers that belong to another company. */
+export function outcomes(list, prices, note = () => {}) {
   const out = [], lost = { price: 0, mismatch: 0, penny: 0 }, end = prices.days.length - 1;
   for (const e of list) {
     const i0 = prices.after(e.d); if (i0 > end) continue; const f = prices.find(e.t, i0); if (!f) { lost.price++; continue; } const i = f.i, a = prices.path(f.x), seen = f.x.raw[i];
     // The insider's own price shows whether the ticker belongs to this company. Below one dollar a small investor could not trade at the printed price.
-    if (seen / e.price > 3 || seen / e.price < 1 / 3) { lost.mismatch++; continue; } if (seen < 1) { lost.penny++; continue; }
+    // A report without a price names the company, and then the names have to agree.
+    if (e.price ? seen / e.price > 3 || seen / e.price < 1 / 3 : e.c && !alike(e.c, f.x.name)) { lost.mismatch++; note(e, f.x); continue; } if (seen < 1) { lost.penny++; continue; }
     const r = HOLDS.map(h => { const j = i + h; if (j > end) return null; let k = j; while (k > i && !a[k]) k--; return k === i ? null : a[k] / a[i] - 1; }); out.push({ ...e, i, r, a });
   }
   return { list: out, lost };
