@@ -10,7 +10,7 @@ test('movement: days without a price count, so a hole does not make a share look
   const day = 0.02, a = Array.from({ length: 250 }, (_, i) => 50 * Math.exp(day * Math.sqrt(i) * 0)); let x = Math.log(50); for (let i = 0; i < 250; i++) { a[i] = Math.exp(x); x += i % 4 < 2 ? day : -day; }
   const full = movement(a).vol, holes = movement(a.map((p, i) => (i % 5 === 3 ? 0 : p))).vol; near(full, day * Math.sqrt(252), 1e-9); assert.ok(Math.abs(holes / full - 1) < 0.25, `${holes} next to ${full}`);
 });
-test('movement: too few prices say nothing', () => { assert.equal(movement(zigzag(59, 1.01)), null); assert.equal(movement(new Float64Array(250)), null); });
+test('movement: too few prices say nothing', () => { assert.equal(movement(zigzag(39, 1.01)), null); assert.equal(movement(new Float64Array(250)), null); });
 
 const file = (days, rows) => ['SETTLEMENT DATE|CUSIP|SYMBOL|QUANTITY (FAILS)|DESCRIPTION|PRICE', ...days.flatMap((d, i) => rows.map(([cusip, t, f]) => `${d}|${cusip}|${t}|10|SAMPLE CO|${f(i)}`)), 'Trailer record count 1'].join('\n');
 const days = Array.from({ length: 251 }, (_, i) => new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10).replace(/-/g, ''));
@@ -18,6 +18,9 @@ test('SEC price files: a price belongs to the day before, and the newest share w
   const m = new Moves(); m.add(file(days, [['A1', 'AAA', i => (i % 2 ? 20.2 : 20)], ['P1', 'PENNY', () => 0.5], ['N1', 'NONE', () => '.']])); m.add(file(days.slice(0, 80), [['OLD', 'BBB', i => (i % 2 ? 90 : 60)]])); m.add(file(days.slice(90), [['NEW', 'BBB', i => (i % 2 ? 10.1 : 10)]]));
   const r = m.done(); assert.deepEqual(r.days, ['2026-01-01', '2026-09-07']); assert.deepEqual(Object.keys(r.v), ['AAA', 'BBB']);
   assert.equal(r.v.AAA[0], 16); assert.deepEqual(r.v.AAA.slice(2), [0, 20, 20.2]); assert.equal(r.v.BBB[1], 10); assert.equal(r.v.BBB[0], 16);
+});
+test('SEC price files: a company that changed its number keeps its year, a stranger with the same symbol does not join', () => {
+  const m = new Moves(), f = i => (i % 2 ? 20.2 : 20); m.add(file(days.slice(0, 210), [['A1', 'AAA', f], ['B1', 'BBB', f]])); m.add(file(days.slice(213), [['A2', 'AAA', f], ['B2', 'BBB', i => 3 * f(i)]])); const r = m.done().v; assert.equal(r.AAA[0], 16); assert.equal(r.AAA[1], 20.2); assert.equal(r.BBB, undefined);
 });
 test('SEC price files: a split is not a movement', () => { const m = new Moves(); m.add(file(days, [['A1', 'AAA', i => (i < 120 ? 100 : 50) * (i % 2 ? 1.01 : 1)]])); assert.equal(m.done().v.AAA[0], 16); });
 

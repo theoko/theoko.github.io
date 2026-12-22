@@ -53,7 +53,7 @@ export async function puts(host, tools) {
     try { [groups, moves] = await Promise.all([tools.groups(set.filed), loadData('backtest/moves.json')]); } catch { if (mine === turn) fill(out, h('div', { class: 'note bad' }, 'The filings or the price history did not load. Check your connection and try again.')); return; }
     if (mine !== turn) return;
     const bought = groups.filter(g => g.t && g.v >= set.min), l = finder(bought, moves, { days: set.days, risk: set.risk }).sort(ORDER[set.sort]);
-    fill(out, h('p', { class: 'muted' }, `${l.length} of the ${bought.length} companies whose insiders bought. ${bought.length > l.length ? 'The rest have no year of prices, a price that changed too much, or a put worth less than 5 cents.' : ''}`),
+    fill(out, h('p', { class: 'muted' }, `${l.length} of the ${bought.length} companies whose insiders bought. ${bought.length > l.length ? 'The rest cost under $2, have too few prices in the last year, changed too much, or have a put worth less than 5 cents.' : ''}`),
       l.length ? tools.more(l, 12, x => card(x, tools)) : h('div', { class: 'panel empty' }, 'Nothing fits. Try a later date, a higher risk or a smaller purchase.'), about(moves));
   }
   run();

@@ -5,7 +5,7 @@ import { price, cdf } from './options.js';
 /** Yearly movement of a share from closing prices with holes: every step counts for the days it spans. Null when the prices are too few to tell. */
 export function movement(a) {
   let last = -1, sum = 0, days = 0, n = 0, lo = Infinity, hi = 0; for (let i = 0; i < a.length; i++) { const p = a[i]; if (!(p > 0)) continue; if (last >= 0) { sum += Math.log(p / a[last]) ** 2; days += i - last; } last = i; n++; if (p < lo) lo = p; if (p > hi) hi = p; }
-  return n >= 60 && days >= 120 ? { vol: Math.sqrt(sum / days * 252), last, price: a[last], lo, hi, n } : null;
+  return n >= 40 && days >= 120 ? { vol: Math.sqrt(sum / days * 252), last, price: a[last], lo, hi, n } : null;
 }
 /** Reads the SEC price files of the last year for every symbol, not only for those that insiders bought. */
 export class Moves {
@@ -14,11 +14,12 @@ export class Moves {
   /** { days: [first, last], v: { TICKER: [yearly movement in %, last price, days since the last price, low, high] } }. A price belongs to the trading day before its settlement date. */
   done({ min = 2 } = {}) {
     const s = [...this.dates].sort(), at = new Map(s.map((d, i) => [d, i - 1])), iso = d => `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}`, v = {}, r = x => +x.toPrecision(5);
-    for (const [t, m] of [...this.by].sort((a, b) => (a[0] < b[0] ? -1 : 1))) { const rows = [...m.values()].map(x => [...x]).sort((a, b) => (newest(a) < newest(b) ? 1 : -1))[0], a = new Float64Array(Math.max(0, s.length - 1)); for (const [d, p] of rows) if (at.get(d) >= 0) a[at.get(d)] = p; misprints(a); unsplit(a); const x = movement(a); if (x && x.price >= min && x.vol > 0.02 && x.vol < 4) v[t] = [Math.round(x.vol * 100), r(x.price), a.length - 1 - x.last, r(x.lo), r(x.hi)]; }
+    for (const [t, m] of [...this.by].sort((a, b) => (a[0] < b[0] ? -1 : 1))) { const rows = oneShare([...m.values()].map(x => [...x].sort((a, b) => (a[0] < b[0] ? -1 : 1))), at), a = new Float64Array(Math.max(0, s.length - 1)); for (const [d, p] of rows) if (at.get(d) >= 0) a[at.get(d)] = p; misprints(a); unsplit(a); const x = movement(a); if (x && x.price >= min && x.vol > 0.02 && x.vol < 4) v[t] = [Math.round(x.vol * 100), r(x.price), a.length - 1 - x.last, r(x.lo), r(x.hi)]; }
     return { days: [iso(s[0]), iso(s.at(-2) || s[0])], v };
   }
 }
-const newest = rows => rows.reduce((m, [d]) => (d > m ? d : m), '');
+/** The newest share under a symbol. When a company changes its number at the SEC, an older one that stops just before, at about the same price, is the same share. */
+function oneShare(l, at) { l.sort((a, b) => (a.at(-1)[0] < b.at(-1)[0] ? 1 : -1)); let rows = l[0]; for (const o of l.slice(1)) { const [d, p] = o.at(-1), gap = at.get(rows[0][0]) - at.get(d), r = p / rows[0][1]; if (gap > 0 && gap <= 15 && r > 0.8 && r < 1.25) rows = [...o, ...rows]; } return rows; }
 
 /** Risk is the chance that the share ends under the strike. The last number is that chance on the normal curve. */
 export const LEVELS = { low: ['Lower, about 1 in 10', 0.1, -1.2816], mid: ['Middle, about 1 in 5', 0.2, -0.8416], high: ['Higher, about 1 in 3', 1 / 3, -0.4307] };
