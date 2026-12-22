@@ -7,6 +7,7 @@ import * as C from './store.js';
 import { T } from './i18n.js';
 import { COUNTRIES, G, LANGS, forgotText, fromPhone, homeCode, known, pick, ticketText } from './guest.js';
 import * as P from './prints.js';
+import { planner } from './plan-page.js';
 import { scan } from './scan.js';
 import { sampleNight, guest, rush, tick, TASKS } from './practice.js';
 import * as D from './pair.js';
@@ -146,7 +147,7 @@ function night() {
     left.length > 0 && h('div', { class: 'panel coats' }, h('div', { class: 'coats-h' }, h('h2', { class: 'h3' }, t('leftH')), h('span', { class: 'num' }, left.length)), list(left)),));
   if (s.series.length > 1) barChart(c, { values: s.series.map(x => x[1]), labels: s.series.map(x => clock(x[0])), label: t('byHour'), fmt: v => String(Math.round(v)) });
 }
-const which = () => h('nav', { class: 'seg noprint', 'aria-label': t('nightsH') }, [['night', 'night'], ['nights', 'nightsH']].map(([v, k]) => h('a', { href: '#' + v, 'aria-current': view === v ? 'page' : null }, t(k))));
+const which = () => h('nav', { class: 'seg noprint', 'aria-label': t('nightsH') }, [['night', 'night'], ['nights', 'nightsH'], ['plan', 'planH']].map(([v, k]) => h('a', { href: '#' + v, 'aria-current': view === v ? 'page' : null }, t(k))));
 /** Every night together. The numbers come from the coats on this device, and the page says from how many nights. */
 function nights() {
   const L = lang === 'el' ? 'el-GR' : 'en-GB', all = allNights(st), o = overview(all), num = (v, d = 0) => v.toLocaleString(L, { maximumFractionDigits: d }), hr = k => (k == null ? '–' : `${String(k).padStart(2, '0')}:00`), long = d => { const s = new Date(2023, 0, 1 + d).toLocaleDateString(L, { weekday: 'long' }); return s[0].toUpperCase() + s.slice(1); }, on = day => date(new Date(day + 'T12:00')), span = m => (m == null ? '–' : m < 60 ? `${Math.round(m)} ${t('min')}` : `${Math.floor(m / 60)} ${t('hrs')} ${Math.round(m % 60)} ${t('min')}`), fact = (k, v, sub) => h('div', {}, h('div', { class: 'k' }, k), h('div', { class: 'v' }, v), sub && h('div', { class: 'k sub' }, sub));
@@ -161,6 +162,7 @@ function nights() {
     h('div', { class: 'stack' }, h('h2', { class: 'h3' }, t('past')), h('div', { class: 'tw' }, h('table', {}, h('thead', {}, h('tr', {}, th('nNight', false), th('took'), th('nTop'), th('nPeak'), th('nStay'), th('kMoney'), th('left'))), h('tbody', {}, all.filter(n => n.over).map(n => h('tr', {}, h('td', {}, on(n.day)), td(num(n.coats)), td(n.bare ? '–' : hr(topHour(n.hours))), td(n.bare ? '–' : num(n.peak)), td(n.bare ? '–' : span(mid(n.stays))), td(cash(n.paid)), td(num(n.left))))))), h('div', { class: 'row' }, btn(t('csv'), () => download(`getmycoat-${practice ? 'practice-' : ''}nights.csv`, toCsv([['night', 'coats', 'pieces', 'first_coat', 'busiest_hour', 'most_at_once', 'typical_stay_minutes', 'paid', 'not_paid', 'left_behind'], ...all.map(n => (n.bare ? [n.day, n.coats, '', '', '', '', '', n.paid, '', n.left] : [n.day, n.coats, n.pieces, clock(n.first), hr(topHour(n.hours)), n.peak, mid(n.stays) ?? '', n.paid, n.unpaid, n.left]))]), 'text/csv'))))));
   if (shown.length > 1) barChart(chart, { values: shown.map(n => n.coats), labels: shown.map(n => new Date(n.day + 'T12:00').toLocaleDateString(L, { day: 'numeric', month: 'short' })), label: t('nChart'), fmt: v => num(v) });
 }
+const plan = () => planner({ st, t, lang, app, head, which, btn, cash, practice: !!practice, copy });
 const prints = () => h('nav', { class: 'seg noprint', 'aria-label': t('print') }, [['poster', 'poster'], ['numbers', 'tagsH']].map(([v, k]) => h('a', { href: '#' + v, 'aria-current': view === v ? 'page' : null }, t(k))));
 const poster = () => P.poster(lang, BASE), numbers = () => P.numbers(lang, BASE);
 function settings() {
@@ -257,7 +259,7 @@ function home() {
 }
 
 // ---------- frame ----------
-const VIEWS = { desk, items, night, poster, settings }, EXTRA = { pair, nights, numbers, fetch: rail }, ICON = { desk: 'M12 8V7a2 2 0 1 1 2-2M12 8 4 14.5A1.4 1.4 0 0 0 5 17h14a1.4 1.4 0 0 0 1-2.5Z', items: 'M4 6h16M4 12h16M4 18h16', night: 'M5 20V11M12 20V4M19 20v-6', poster: 'M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h2v2h-2ZM18 18h2v2h-2ZM18 14h2M14 18v2', settings: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4' };
+const VIEWS = { desk, items, night, poster, settings }, EXTRA = { pair, nights, plan, numbers, fetch: rail }, ICON = { desk: 'M12 8V7a2 2 0 1 1 2-2M12 8 4 14.5A1.4 1.4 0 0 0 5 17h14a1.4 1.4 0 0 0 1-2.5Z', items: 'M4 6h16M4 12h16M4 18h16', night: 'M5 20V11M12 20V4M19 20v-6', poster: 'M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h2v2h-2ZM18 18h2v2h-2ZM18 14h2M14 18v2', settings: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4' };
 P.setup({ t: k => t(k), btn, qr, app, copy, state: () => st, save: print => commit({ ok: true, state: { ...st, settings: { ...st.settings, print } } }), tab: () => prints(), head: x => head(x) });
 const head = title => h('div', { class: 'dash noprint' }, h('h1', {}, title), h('span', {}, st.pair && !practice && h('a', { class: 'far', href: '#pair', title: t(link?.up ? 'pairOn' : 'pairOff') }, light(), ' ', link?.up ? '2' : t('pairOff'), h('span', { class: 'sr' }, link?.up ? ` ${t('pairOn')}` : '')), `${date(Date.now())}, ${clock(Date.now())}`));
 /** Header, footer and labels. The landing page and a customer's ticket have no desk menu. */
@@ -265,7 +267,7 @@ function frame(kind) {
   halt(); if (pending) { const l = pending; pending = null; l.close(); } const guests = kind === 'guest'; if (guests || kind === 'customer') $('#practice').hidden = true; else banner(); document.documentElement.lang = lang; app.className = 'wrap'; app.removeAttribute('dir'); $('#glang').hidden = !guests; $('#lang').hidden = $('#theme').hidden = guests; document.body.toggleAttribute('data-app', kind === 'app'); $('#lang').textContent = lang === 'el' ? 'English' : 'Ελληνικά'; $('#theme').textContent = t(document.documentElement.dataset.theme === 'dark' ? 'themeL' : 'theme');
   const jump = (id, k) => h('a', { href: '#home', onclick: e => { e.preventDefault(); $('#' + id).scrollIntoView(); } }, t(k)), icon = d => h('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, h('path', { d }));
   $('#nav').parentElement.setAttribute('aria-label', t('menu'));
-  fill($('#nav'), kind === 'app' ? Object.keys(VIEWS).map(v => h('a', { href: '#' + v, 'aria-current': view === v || ((view === 'ticket' || view === 'fetch') && v === 'desk') || (view === 'nights' && v === 'night') || (view === 'numbers' && v === 'poster') ? 'page' : null, onclick: e => { if (location.hash === '#' + v) { e.preventDefault(); view = v; draw(); } } }, icon(ICON[v]), t(v))) : kind === 'home' ? [jump('features', 'navF'), jump('how', 'navH'), jump('pricing', 'navP'), h('a', { class: 'btn primary', href: '#desk' }, t('goB'))] : null);
+  fill($('#nav'), kind === 'app' ? Object.keys(VIEWS).map(v => h('a', { href: '#' + v, 'aria-current': view === v || ((view === 'ticket' || view === 'fetch') && v === 'desk') || ((view === 'nights' || view === 'plan') && v === 'night') || (view === 'numbers' && v === 'poster') ? 'page' : null, onclick: e => { if (location.hash === '#' + v) { e.preventDefault(); view = v; draw(); } } }, icon(ICON[v]), t(v))) : kind === 'home' ? [jump('features', 'navF'), jump('how', 'navH'), jump('pricing', 'navP'), h('a', { class: 'btn primary', href: '#desk' }, t('goB'))] : null);
   fill($('#foot'), guests ? h('div', {}, h('span', {}, 'GetMyCoat')) : h('div', {}, h('span', {}, `GetMyCoat. ${t('install')}`), h('nav', { 'aria-label': 'GetMyCoat' }, h('a', { href: '#home' }, t('home')), h('a', { href: '../#getmycoat' }, t('about')), h('a', { href: '../' }, t('projects')))));
 }
 function draw() { if (view === 'home') { frame('home'); return home(); } frame('app'); (VIEWS[view] || EXTRA[view] || desk)(); }
