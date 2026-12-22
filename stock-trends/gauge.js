@@ -11,19 +11,22 @@ export const PARTS = {
 };
 export const BANDS = [['Extreme fear', 0], ['Fear', 25], ['Neutral', 45], ['Greed', 55], ['Extreme greed', 75]];
 export const bandOf = score => BANDS.findLastIndex(b => score >= b[1]);
-const YEAR = 252, clip = x => Math.max(0, Math.min(100, x)), avg = l => l.reduce((a, b) => a + b, 0) / l.length;
+const YEAR = 252, LEAST = 84, clip = x => Math.max(0, Math.min(100, x));
 
 /**
- * The gauge on day i. a: closing prices with the splits taken out, 0 where none is known. A hole keeps the price before it.
- * Null when fewer than seven in ten days of the last year have a price, or none of the last five, because then the parts mean nothing.
+ * The gauge on day i. a: closing prices with the splits taken out, 0 where none is known, and that is every second day for most shares.
+ * With a price for every day it is the number of the original. Over a hole of d days a share moves about as far as the root of d days, so a step over a hole counts for that much, and for nothing more.
+ * Null when fewer than a third of the days of the last year have a price, or none of the last six, because then the parts mean nothing.
  */
 export function gauge(a, i = a.length - 1) {
-  const from = i - YEAR + 1; if (from < 0) return null; let n = 0, first = -1, last = -1; for (let k = from; k <= i; k++) if (a[k] > 0) { n++; if (first < 0) first = k; last = k; }
-  if (n < YEAR * 0.7 || i - last > 5) return null; const p = []; for (let k = first; k <= i; k++) p.push(a[k] > 0 ? a[k] : p.at(-1)); const now = p.at(-1), hi = Math.max(...p), lo = Math.min(...p);
-  const mean = avg(p.slice(-125)), r = p.slice(1).map((x, k) => x / p[k] - 1); let up = 0, down = 0; r.forEach((_, k) => { const d = p[k + 1] - p[k], g = Math.max(0, d), l = Math.max(0, -d); if (k) { up += (g - up) / 14; down += (l - down) / 14; } else { up = g; down = l; } });
-  const wild = []; for (let k = 20; k <= r.length; k++) { const w = r.slice(k - 20, k), m = avg(w); wild.push(Math.sqrt(w.reduce((s, x) => s + (x - m) ** 2, 0) / 19)); } const cur = wild.at(-1);
-  const x = { trend: clip(50 + (now / mean - 1) * 250), range: hi > lo ? (now - lo) / (hi - lo) * 100 : 50, rsi: up + down ? 100 * up / (up + down) : 50, calm: 100 - 100 * wild.filter(w => w < cur).length / wild.length };
-  const whole = Object.values(PARTS).reduce((s, q) => s + q[0], 0); return { ...x, score: Math.round(Object.entries(PARTS).reduce((s, [k, q]) => s + q[0] * x[k], 0) / whole), price: now, off: now / mean - 1, below: now / hi - 1, back: i - last };
+  const from = i - YEAR + 1; if (from < 0) return null; const at = []; for (let k = from; k <= i; k++) if (a[k] > 0) at.push(k); const first = at[0], last = at.at(-1); if (at.length < LEAST || i - last > 5) return null;
+  const now = a[last], known = at.map(k => a[k]), hi = Math.max(...known), lo = Math.min(...known), steps = at.slice(1).map((k, j) => ({ k, d: k - at[j], x: a[k] - a[at[j]], r: a[k] / a[at[j]] - 1 }));
+  let sum = 0, n = 0, j = at.length - 1; for (let k = i; k > i - 125 && k >= first; k--) { while (at[j] > k) j--; const l = at[j], r = at[j + 1]; sum += r === undefined ? a[l] : a[l] + (a[r] - a[l]) * (k - l) / (r - l); n++; } const mean = sum / n;
+  let up = 0, down = 0, begun = false; for (const { d, x } of steps) { const gross = Math.abs(x) / Math.sqrt(d), net = x / d, g = (gross + net) / 2, l = (gross - net) / 2; for (let k = 0; k < d; k++) { if (begun) { up += (g - up) / 14; down += (l - down) / 14; } else { up = g; down = l; begun = true; } } }
+  const wild = []; let lead = 0; for (let k = first + 20; k <= last; k++) { while (steps[lead].k <= k - 20) lead++; const w = []; for (let q = lead; q < steps.length && steps[q].k <= k; q++) w.push(steps[q]); if (w.length < 5) { if (k === last) wild.length = 0; continue; } const days = w.reduce((s, z) => s + z.d, 0), m = w.reduce((s, z) => s + z.r, 0) / days; wild.push(Math.sqrt(w.reduce((s, z) => s + (z.r - m * z.d) ** 2 / z.d, 0) / (w.length - 1))); }
+  const x = { trend: clip(50 + (now / mean - 1) * 250), range: hi > lo ? (now - lo) / (hi - lo) * 100 : 50, rsi: up + down ? 100 * up / (up + down) : 50, calm: wild.length < 20 ? null : 100 - 100 * wild.filter(w => w < wild.at(-1)).length / wild.length };
+  // As in the original, a part that is missing leaves its weight to the others.
+  const have = Object.keys(PARTS).filter(k => x[k] != null), whole = have.reduce((s, k) => s + PARTS[k][0], 0); return { ...x, score: Math.round(have.reduce((s, k) => s + PARTS[k][0] * x[k], 0) / whole), price: now, off: now / mean - 1, below: now / hi - 1, back: i - last };
 }
 
 /** Companies that known funds or many stock pickers owned, by the reports of one quarter. pick: one quarter of data/funds/past.json. Returns number → [known funds that have it among their ten largest, stock pickers that own it or null]. */

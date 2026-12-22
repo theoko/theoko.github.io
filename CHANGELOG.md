@@ -2,6 +2,17 @@
 
 Newest first.
 
+## 3.21.0 (2026-12-22)
+
+### Stock Trends
+- Sentiment has a second tab, "Fear and greed": a number from 0 to 100 for every company, as the original had it for the market portal, with its weights and the same results. It opens with the good companies that fell: those that known funds own, the most fearful first. Every other share with a year of prices can be looked up.
+- "Did it pay to buy fear?": every month since autumn 2022, the companies that funds owned by the reports of that time, sorted by their number, and what they did in the next one, three and six months. Companies that failed later are in it.
+- The page of a company shows its number.
+- Prices come from the SEC two to four weeks late, and the page says up to which day.
+
+### tSearch
+- "NVDA fear and greed", or just the ticker, shows the number on the card of the company.
+
 ## 3.20.0 (2026-12-22)
 
 ### Dev Env AI
