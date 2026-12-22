@@ -15,7 +15,7 @@
 <body>
 <aside class="side" id="side">
   <div class="bar"><div class="brand"><span aria-hidden="true">📊</span>SPX 0DTE<br>Research</div><button class="btn sm menu" id="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button></div>
-  <div class="pages" id="pages" aria-label="Pages"><button data-tab="home"><i>🏠</i>Home</button><button data-tab="backtest"><i>📈</i>ORB + GEX Backtest</button><button data-tab="spread"><i>🕞</i>3:30 Spread</button><button data-tab="gamma"><i>🧲</i>GEX Data</button><button data-tab="replay"><i>🎮</i>Your Turn</button><button data-tab="forward"><i>🧪</i>Forward Test</button><button data-tab="live"><i>🔴</i>Live Session</button><button data-tab="rules"><i>📐</i>Rules and Limits</button></div>
+  <div class="pages" id="pages" aria-label="Pages"><button data-tab="home"><i>🏠</i>Home</button><button data-tab="backtest"><i>📈</i>ORB + GEX Backtest</button><button data-tab="sets"><i>⚖️</i>Four Rule Sets</button><button data-tab="spread"><i>🕞</i>3:30 Spread</button><button data-tab="gamma"><i>🧲</i>GEX Data</button><button data-tab="replay"><i>🎮</i>Your Turn</button><button data-tab="forward"><i>🧪</i>Forward Test</button><button data-tab="live"><i>🔴</i>Live Session</button><button data-tab="rules"><i>📐</i>Rules and Limits</button></div>
   <div class="source">
     <label class="f">Price data<select id="source"><option value="BTC">Bitcoin, live</option><option value="ETH">Ether, live</option><option value="sim">Simulated index sessions</option><option value="csv">My own CSV file</option></select></label>
     <label class="f" id="spanBox">How far back<select id="span"><option value="60">60 days</option><option value="365">1 year</option><option value="1096">3 years</option><option value="1826">5 years</option></select></label>
@@ -48,6 +48,8 @@
     </details>
     <hr><div id="out" class="page" aria-live="polite"></div></section>
 
+  <section data-panel="sets" class="page" hidden><h1>Four Rule Sets</h1><p class="cap">The rules of the live engine next to the three that came before them, on the same days.</p><div id="setsOut" class="page"></div></section>
+
   <section data-panel="spread" class="page" hidden><h1>3:30 PM Bull Put Spread</h1><p class="cap">Same-day spread sold at 3:30 PM New York time and held to the 4:00 PM close.</p><div id="spreadOut" class="page"></div></section>
 
   <section data-panel="gamma" class="page" hidden><h1>Gamma Exposure (GEX)</h1><p class="cap">Where option hedging is likely to slow the price down or speed it up, from every open option on Deribit right now.</p>
@@ -63,7 +65,7 @@
 
   <section data-panel="rules" class="page" hidden><h1>Rules and Limits</h1>
     <div class="panel stack"><h3>What the engine does</h3><p>It records the high and low from 9:30 to 9:44 New York time, then waits for a bar to close beyond either one, up to the 10:15 bar. If the filters allow it, it enters once, checks the stop before the target on every later bar, and closes by 15:55. One trade a day.</p>
-    <p>Gamma exposure comes from your file if you load one. Each row is an end-of-day value, so it is applied to the next session only. Days without a row use an estimate from the size of the opening range.</p></div>
+    <p>Gamma exposure comes from your file if you load one. Each row is an end-of-day value, so it is applied to the next session only. Days without a row use an estimate from the size of the opening range: low gamma after a wide range, high gamma after a narrow one. With that estimate the GEX limit and the cap on the range exclude each other, so use only one of them until you load a file.</p></div>
     <div class="panel stack"><h3>Why the entry price matters</h3><p>The first version of this research booked entries at the opening-range level. By the time a bar has closed past that level, the price is no longer available. On simulated data with no edge at all, that assumption alone makes the strategy look profitable. Pick “Opening-range level” with simulated sessions to see it happen.</p></div>
     <div class="panel stack"><h3>What it is not</h3><p>This is a research tool, not trading advice. Bitcoin and Ether stand in because their intraday prices are public. S&amp;P 500 intraday and options data are licensed, so none is published here. Load your own file to test the index.</p><p class="muted small">Candles of Bitcoin and Ether: Binance, or Coinbase if Binance does not answer. Your browser downloads them once and keeps finished sessions on this device. Options and the volatility index: Deribit.</p></div></section>
 </main>

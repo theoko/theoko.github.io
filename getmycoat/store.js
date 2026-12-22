@@ -20,16 +20,33 @@ export function guestPhone(raw, code) {
 export const active = st => st.items.filter(i => i.status === 'active');
 /** The lowest free hanger. Of two paired devices one offers the odd numbers first and the other the even ones, so they do not pick the same hanger at the same moment. */
 export function nextHanger(st) { const used = new Set(active(st).map(i => i.hanger)), free = ok => { for (let n = 1; n <= st.settings.hangers; n++) if (!used.has(n) && ok(n)) return n; return null; }; return (st.pair && free(n => n % 2 !== st.pair.me)) ?? free(() => true); }
+/** The ticket of a coat as the guest gets it: the first hanger, the others next to it, and the pieces of all of them. */
+export function ticketOf(st, i) { const l = together(st, i), a = l[0] || i; return l.length < 2 ? a : { ...a, pieces: l.reduce((s, x) => s + x.pieces, 0), also: l.slice(1).map(x => x.hanger) }; }
 /** Every change returns { ok, state, item } or { ok: false, error } and leaves the old state untouched. */
-export function checkIn(st, { hanger, phone: p, name = '', note = '', pieces = 1, paid = false, lang = '' }, now = Date.now()) {
+export function checkIn(st, { hanger, phone: p, name = '', note = '', pieces = 1, paid = false, lang = '', party = '' }, now = Date.now()) {
   const n = Number(hanger), tel = p ? phone(p, st.settings.country) : ''; if (!Number.isInteger(n) || n < 1 || n > 99999) return { ok: false, error: 'badHanger' }; if (p && !tel) return { ok: false, error: 'badPhone' };
   if (active(st).some(i => i.hanger === n)) return { ok: false, error: 'hangerBusy' };
-  const item = { id: newId(), hanger: n, phone: tel, name: name.trim().slice(0, 60), note: note.trim().slice(0, 120), pieces: Math.max(1, Math.min(20, Math.round(+pieces) || 1)), paid: !!paid, price: st.settings.price, in: now, out: null, status: 'active', ...(known(lang) && { lang }) };
+  const item = { id: newId(), hanger: n, phone: tel, name: name.trim().slice(0, 60), note: note.trim().slice(0, 120), pieces: Math.max(1, Math.min(20, Math.round(+pieces) || 1)), paid: !!paid, price: st.settings.price, in: now, out: null, status: 'active', ...(known(lang) && { lang }), ...(party && { party }) };
   return { ok: true, item, state: { ...st, items: [...st.items, item] } };
 }
 const change = (st, id, need, patch) => { const it = st.items.find(i => i.id === id); if (!it) return { ok: false, error: 'unknown' }; if (need && it.status !== need) return { ok: false, error: it.status === 'collected' ? 'alreadyOut' : 'notActive', item: it }; const item = { ...it, ...patch(it) }; return { ok: true, item, state: { ...st, items: st.items.map(i => (i.id === id ? item : i)) } }; };
-export const giveBack = (st, id, now = Date.now()) => change(st, id, 'active', () => ({ status: 'collected', out: now }));
-export const cancel = (st, id, now = Date.now()) => change(st, id, 'active', () => ({ status: 'cancelled', out: now }));
+/** A coat that is no longer waiting for anybody. The mark goes away completely, so a list that never used it stays as it was. */
+const calm = ({ want, ...i }) => i, over = (st, id, status, now) => { const r = change(st, id, 'active', () => ({ status, out: now })); if (!r.ok || !r.item.want) return r; const item = calm(r.item); return { ...r, item, state: { ...r.state, items: r.state.items.map(i => (i.id === id ? item : i)) } }; };
+export const giveBack = (st, id, now = Date.now()) => over(st, id, 'collected', now);
+export const cancel = (st, id, now = Date.now()) => over(st, id, 'cancelled', now);
+/** What the coats of one ticket share: the id of the first one. A coat that hangs alone is its own ticket. */
+export const partyOf = i => i.party || i.id;
+/** Every coat on the ticket of this one, the first one first. Cancelled ones are not on it. */
+export const together = (st, i) => st.items.filter(x => partyOf(x) === partyOf(i) && x.status !== 'cancelled').sort((a, b) => a.in - b.in || a.hanger - b.hanger);
+const each = (st, ids, patch) => { const on = new Set(ids), hit = []; const items = st.items.map(i => { if (!on.has(i.id)) return i; const x = patch(i); if (x !== i) hit.push(x); return x; }); return hit.length ? { ok: true, items: hit, state: { ...st, items } } : { ok: false, error: 'alreadyOut' }; };
+/** Gives back every coat of the list that is still inside. */
+export const giveAll = (st, ids, now = Date.now()) => each(st, ids, i => (i.status === 'active' ? { ...calm(i), status: 'collected', out: now } : i));
+export const payAll = (st, ids, paid) => each(st, ids, i => (i.paid === paid ? i : { ...i, paid }));
+/** Puts coats on the list of what somebody has to bring. One that is on it already keeps its place in the line. */
+export const want = (st, ids, now = Date.now()) => each(st, ids, i => (i.status === 'active' && !i.want ? { ...i, want: now } : i));
+export const unwant = (st, ids) => each(st, ids, i => (i.want ? calm(i) : i));
+/** The list in the order the coats hang, so that one walk along the rail is enough. `first` marks the ticket that has waited longest, when there is a difference. */
+export function wanted(st) { const l = active(st).filter(i => i.want).sort((a, b) => a.hanger - b.hanger), times = l.map(i => i.want), longest = Math.min(...times), told = longest !== Math.max(...times); return l.map(i => ({ ...i, first: told && i.want === longest })); }
 export const togglePaid = (st, id) => change(st, id, null, i => ({ paid: !i.paid }));
 /** Whether there is a photo of the coat. The photo itself is kept apart, in photos.js. */
 export const mark = (st, id, shot) => change(st, id, null, () => ({ shot }));
@@ -43,11 +60,11 @@ export function stats(st, now = Date.now()) {
   return { inside: l.filter(i => i.status === 'active').length, total: l.length, returned: l.filter(i => i.status === 'collected').length, paid: l.filter(i => i.paid).reduce((s, i) => s + i.price, 0), unpaid: l.filter(i => !i.paid).length, free: Math.max(0, st.settings.hangers - active(st).length), series };
 }
 /** Closes the night. Phone numbers and names go unless the venue chose to keep them; coats still inside carry over. */
-export function closeNight(st, now = Date.now()) { const s = stats(st, now), left = active(st), scrub = i => (st.settings.keepPhones ? i : { ...i, phone: '', name: '' }); return { ...st, night: { started: now }, items: left, past: trim([{ from: st.night.started, to: now, total: s.total, returned: s.returned, left: left.length, paid: s.paid, items: st.items.filter(i => i.status !== 'active').map(scrub) }, ...st.past]) }; }
+export function closeNight(st, now = Date.now()) { const s = stats(st, now), left = active(st).map(i => (i.want ? calm(i) : i)), scrub = i => (st.settings.keepPhones ? i : { ...i, phone: '', name: '' }); return { ...st, night: { started: now }, items: left, past: trim([{ from: st.night.started, to: now, total: s.total, returned: s.returned, left: left.length, paid: s.paid, items: st.items.filter(i => i.status !== 'active').map(scrub) }, ...st.past]) }; }
 
 const enc = o => b64(new TextEncoder().encode(JSON.stringify(o))), dec = s => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
-/** What travels in a customer's link, after the # so it never reaches a server: ticket id, hanger, venue and time. No phone number. */
-export const ticketLink = (base, it, st) => `${base}#t=${enc([it.id, it.hanger, st.settings.venue.slice(0, 40), Math.round(it.in / 1000), it.pieces])}`;
+/** What travels in a customer's link, after the # so it never reaches a server: ticket id, hanger, venue and time, and the other hangers of the same ticket. No phone number. */
+export const ticketLink = (base, it, st) => `${base}#t=${enc([it.id, it.hanger, st.settings.venue.slice(0, 40), Math.round(it.in / 1000), it.pieces, ...(it.also?.length ? [it.also] : [])])}`;
 export const dropLink = (base, st) => `${base}#d=${enc([st.settings.venue.slice(0, 40), st.settings.country])}`;
 export const requestLink = (base, { phone: p, name, lang }) => `${base}#r=${enc([p, name.slice(0, 60), ...(lang ? [lang] : [])])}`;
 /** What stands on a printed number: it opens that hanger on the device of the desk and says nothing about a guest. */
@@ -55,7 +72,7 @@ export const hangerLink = (base, n) => `${base}#h=${n}`;
 /** Reads a scanned code or an opened link. Returns { kind: 'ticket' | 'drop' | 'request' | 'hanger', … } or null. */
 export function readLink(s) {
   const tag = String(s).match(/#h=(\d{1,5})$/); if (tag) return +tag[1] ? { kind: 'hanger', hanger: +tag[1] } : null; const m = String(s).match(/#([tdr])=([\w-]+)$/); if (!m) return null; try { const a = dec(m[2]); if (!Array.isArray(a)) return null;
-    if (m[1] === 't' && typeof a[0] === 'string' && Number.isInteger(a[1])) return { kind: 'ticket', id: a[0], hanger: a[1], venue: String(a[2] || ''), at: a[3] * 1000, pieces: a[4] || 1 }; if (m[1] === 'd') return { kind: 'drop', venue: String(a[0] || ''), country: String(a[1] || '').replace(/\D/g, '') }; if (m[1] === 'r' && typeof a[0] === 'string') return { kind: 'request', phone: a[0], name: String(a[1] || ''), ...(known(a[2]) && { lang: a[2] }) }; } catch { /* not ours */ } return null;
+    if (m[1] === 't' && typeof a[0] === 'string' && Number.isInteger(a[1])) return { kind: 'ticket', id: a[0], hanger: a[1], venue: String(a[2] || ''), at: a[3] * 1000, pieces: a[4] || 1, ...(Array.isArray(a[5]) && a[5].some(Number.isInteger) && { also: a[5].filter(Number.isInteger).slice(0, 19) }) }; if (m[1] === 'd') return { kind: 'drop', venue: String(a[0] || ''), country: String(a[1] || '').replace(/\D/g, '') }; if (m[1] === 'r' && typeof a[0] === 'string') return { kind: 'request', phone: a[0], name: String(a[1] || ''), ...(known(a[2]) && { lang: a[2] }) }; } catch { /* not ours */ } return null;
 }
 /** Accepts a backup only if it has the right shape. */
 export function readBackup(text) { const s = JSON.parse(text); if (s?.v !== 1 || !Array.isArray(s.items) || !Array.isArray(s.past) || !s.items.every(i => typeof i.id === 'string' && Number.isInteger(i.hanger) && ['active', 'collected', 'cancelled'].includes(i.status) && Number.isFinite(i.in))) throw new Error('shape'); return { ...fresh(), ...s, settings: { ...DEFAULTS, ...s.settings }, items: s.items.map(i => ({ note: '', pieces: 1, price: 0, out: null, ...i, name: String(i.name || ''), phone: String(i.phone || '') })) }; }
