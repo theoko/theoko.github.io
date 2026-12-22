@@ -60,6 +60,16 @@ DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:11pagf-y8m10y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T020000Z
+DTEND:20261224T040000Z
+SUMMARY:Vesperal Liturgy to Commemorate the Saints of the Week.
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://www.stbasil.com/new-events/2026/11/21/entrance-of-the-theotoko
+ s-into-the-temple-34zmn-awsff-zg5mz-m5ech-fzn23-89jmz-mw5s9
+END:VEVENT
+BEGIN:VEVENT
 UID:1kc3dh5-y8m10y@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T020000Z
@@ -146,6 +156,16 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:yoxea8-1yb9onc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T023000Z
+DTEND:20261225T033000Z
+SUMMARY:Great Vespers starting at 6:00pm - No Book Club
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://www.stbasil.com/new-events/2026/12/24/great-vespers-starting-a
+ t-600pm-no-book-club
+END:VEVENT
+BEGIN:VEVENT
 UID:1el12ro-1rvma6s@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T030000Z
@@ -154,6 +174,16 @@ SUMMARY:Divine Liturgy - Christmas Eve Night
 DESCRIPTION:If you are unable to attend service you can watch online here 
  .\nGreek Orthodox Church
 URL:https://www.goholycross.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fh2ewz-bijwxk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T163000Z
+DTEND:20261225T173000Z
+SUMMARY:Holy Nativity - Merry Christmas!
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://www.stbasil.com/new-events/2026/12/25/holy-nativity-merry-chri
+ stmas
 END:VEVENT
 BEGIN:VEVENT
 UID:13263o1-zzpmf5@greek-community-events
@@ -287,6 +317,16 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:t1287n-1bhyv67@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T161500Z
+DTEND:20261227T190000Z
+SUMMARY:Sunday after Nativity
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://www.stbasil.com/new-events/2026/9/30/5th-sunday-of-luke-ncs5s-
+ 6n5fb-zky3n-lb6by-24jsj-n3hms
+END:VEVENT
+BEGIN:VEVENT
 UID:1etu27z-5boy6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T163000Z
@@ -363,6 +403,16 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:ow2nzf-63s9cm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T020000Z
+DTEND:20261231T040000Z
+SUMMARY:Vesperal Liturgy to Commemorate the Saints of the Week.
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://www.stbasil.com/new-events/2026/11/21/entrance-of-the-theotoko
+ s-into-the-temple-34zmn-awsff-zg5mz-m5ech-fzn23-89jmz-mw5s9-zr5ye
+END:VEVENT
+BEGIN:VEVENT
 UID:y3wtmi-1igoxb3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T010000Z
@@ -406,6 +456,16 @@ DESCRIPTION:Friday\, January 1 – Saint Basil – 9:00 AM\, Matins\; 10 A
  M\, Divine Liturgy Tuesday\, January 5 – Eve of Theophany – 9:00 AM\,
   The \nGreek Orthodox Church
 URL:https://www.goholycross.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5gqul2-hsgs29@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T163000Z
+DTEND:20270101T193000Z
+SUMMARY:The Feast of St. Basil the Great and the Circumcision of Our Lord
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://www.stbasil.com/new-events/2026/11/10/the-feast-of-st-basil-th
+ e-great-and-the-circumcision-of-our-lord
 END:VEVENT
 BEGIN:VEVENT
 UID:1kpi0jc-1m7pw29@greek-community-events
@@ -743,6 +803,15 @@ DESCRIPTION:The St. Anastasia Fellowship (SAF) is the Addictions Ministry
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:101bpz4-10uvnmz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Married Couples Retreat
+DESCRIPTION:Resurrection Greek Orthodox Church
+URL:https://www.resurrectiongoc.com/news
+END:VEVENT
+BEGIN:VEVENT
 UID:14cim4l-12mr01t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270109T230000Z
@@ -883,6 +952,15 @@ SUMMARY:Philoptochos Vasilopita
 LOCATION:Oakland Room
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ah66qn-k9jdqm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T200000Z
+DTEND:20270110T210000Z
+SUMMARY:Vasilopita Family Luncheon
+DESCRIPTION:Resurrection Greek Orthodox Church
+URL:https://www.resurrectiongoc.com/news
 END:VEVENT
 BEGIN:VEVENT
 UID:k247bp-12i5q17@greek-community-events

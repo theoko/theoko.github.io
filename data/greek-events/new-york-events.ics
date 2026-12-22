@@ -15,6 +15,15 @@ DESCRIPTION:Hellenic Classical Charter School
 URL:https://www.hccs-nys.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1he61z9-qjh2j5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261222T150000Z
+DTEND:20261222T170000Z
+SUMMARY:Nursery School Christmas Party--HR
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ssmnur-w2lqi5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261222T184500Z
@@ -22,6 +31,15 @@ DTEND:20261222T194500Z
 SUMMARY:PS - Holiday Extravaganza
 DESCRIPTION:Hellenic Classical Charter School
 URL:https://www.hccs-nys.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14pwb0l-f169z7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T000000Z
+DTEND:20261223T013000Z
+SUMMARY:Women's Q&A with Father Panagiotis
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:19069zy-msdx9y@greek-community-events
@@ -65,6 +83,15 @@ DESCRIPTION:Register to attend online or in person\, Here! To attend:Onlin
 URL:https://stnicholaswtc.org/event/bible-sessions-in-person-or-online-33/
 END:VEVENT
 BEGIN:VEVENT
+UID:r3t420-1u8hch3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T140000Z
+DTEND:20261227T040000Z
+SUMMARY:Gym unavailable
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1z0qu4t-1a7e9pt@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261230T233000Z
@@ -77,6 +104,24 @@ DESCRIPTION:Register to attend online or in person\, Here! To attend:Onlin
  day of the session. In-Person: Kindly arrive at the church by 6:15pm\, 3r
  d Floor.\nSt. Nicholas Greek Orthodox Church
 URL:https://stnicholaswtc.org/event/bible-sessions-in-person-or-online-34/
+END:VEVENT
+BEGIN:VEVENT
+UID:pvjxtq-1x6kazy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T160000Z
+DTEND:20270103T170000Z
+SUMMARY:Cutting & Blessing of Vasilopita
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16sen44-c2q08@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T190000Z
+DTEND:20270104T010000Z
+SUMMARY:GOYA BB/VB Alumni Event
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1y0g3lo-1c0jvgh@greek-community-events
@@ -102,6 +147,123 @@ DESCRIPTION:Register to attend online or in person\, Here! To attend:Onlin
 URL:https://stnicholaswtc.org/event/bible-sessions-in-person-or-online-35/
 END:VEVENT
 BEGIN:VEVENT
+UID:scmlbe-1kk0xyt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T003000Z
+DTEND:20270109T020000Z
+SUMMARY:Jr. Joy/Joy Vasilopita Event - In Hall
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bzgdcw-af0m0b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T170000Z
+DTEND:20270109T210000Z
+SUMMARY:St Anna's Philoptochos fundraiser luncheon- HR
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1g3loho-dvhk6i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T160000Z
+DTEND:20270110T173000Z
+SUMMARY:Maids of Athena--Bake Sale
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:scgomp-1aihghq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T170000Z
+DTEND:20270110T200000Z
+SUMMARY:Philoptochos Vasilopita Luncheon
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hq7b8q-gryht6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T180000Z
+DTEND:20270110T193000Z
+SUMMARY:Epiphany Celebration at North Hempstead Beach Park
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1am2rtp-ykb4l7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T200000Z
+DTEND:20270111T010000Z
+SUMMARY:Hall In Use
+DESCRIPTION:Phyllis\nHoly Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xq7w34-1tol8nv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T160000Z
+DTEND:20270117T170000Z
+SUMMARY:GOYA Volleyball Souvlaki Sale
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1amfv3m-b1prv6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T000000Z
+DTEND:20270123T030000Z
+SUMMARY:Goya Bingo Event in Hall
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15niffk-owe8ve@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270126T000000Z
+DTEND:20270126T030000Z
+SUMMARY:GOYA movie night--HR
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2djgsc-e5cq9h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270129T000000Z
+DTEND:20270129T014500Z
+SUMMARY:GOYA comedy night fundraiser Governors
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vn51kw-1whrc5q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T130000Z
+DTEND:20270131T010000Z
+SUMMARY:Paradosi 2027
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sxgkkv-aag8ra@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T170000Z
+DTEND:20270130T180000Z
+SUMMARY:Little Angels/Hope - Vasilopita
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sh1bqm-qg1la0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T163000Z
+DTEND:20270131T174500Z
+SUMMARY:Godparents & Grandparents
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:172c58w-1pdljuq@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270203T140000Z
@@ -118,6 +280,15 @@ DTEND:20270203T233000Z
 SUMMARY:PS K-8 Open House
 DESCRIPTION:Hellenic Classical Charter School
 URL:https://www.hccs-nys.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1j0tqp9-1idl9r2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270204T003000Z
+DTEND:20270204T020000Z
+SUMMARY:Daughters of Penelope-HR
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1khj0ua-8gmbzv@greek-community-events
@@ -147,6 +318,24 @@ DESCRIPTION:Hellenic Classical Charter School
 URL:https://www.hccs-nys.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1nzsw3y-1k0pp3h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270205T130000Z
+DTEND:20270207T140000Z
+SUMMARY:Ski Trip 2027
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:111ghh5-rv5j5r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270209T003000Z
+DTEND:20270209T023000Z
+SUMMARY:GOYA Valentine's Party-gym
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:r2m658-1ymt6v1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270212T130000Z
@@ -165,6 +354,33 @@ DESCRIPTION:Hellenic Classical Charter School
 URL:https://www.hccs-nys.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:yetpw3-d3f095@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T160000Z
+DTEND:20270214T170000Z
+SUMMARY:Daughters of Penelope Bake Sale--
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dlgt6t-1qn7b8d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T200000Z
+DTEND:20270215T030000Z
+SUMMARY:Annual Superbowl Party--HR
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jjogzp-ewhdw1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270221T000000Z
+DTEND:20270221T010000Z
+SUMMARY:IOCC Reception
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:iebrg0-9dhbme@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270222T130000Z
@@ -172,6 +388,24 @@ DTEND:20270222T140000Z
 SUMMARY:HCCS reopens for instruction
 DESCRIPTION:Hellenic Classical Charter School
 URL:https://www.hccs-nys.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f9ttcj-q2nghq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270227T134500Z
+DTEND:20270227T221500Z
+SUMMARY:Cathedral Cup pre Lent Fr. Confirmed
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1m1j56p-1f482me@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270227T230000Z
+DTEND:20270228T040000Z
+SUMMARY:Gym unavailable
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:18to57j-th2j29@greek-community-events
@@ -183,6 +417,42 @@ DESCRIPTION:Hellenic Classical Charter School
 URL:https://www.hccs-nys.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:19f5gfm-44ljj9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270305T000000Z
+DTEND:20270305T010000Z
+SUMMARY:Tsiknopempti
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tgdy4d-iqkdgm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T154500Z
+DTEND:20270307T164500Z
+SUMMARY:St Anna's Philoptochos Diples Sale
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:135knh9-10ks4sj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270314T163000Z
+DTEND:20270314T190000Z
+SUMMARY:Oratorical Festival (Cathedral)
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:x5nkky-1ij15f7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270316T000000Z
+DTEND:20270316T020000Z
+SUMMARY:Tearing Icon Reception - CC
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:7hp4eg-11ri95i@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270318T120000Z
@@ -192,6 +462,159 @@ DESCRIPTION:Hellenic Classical Charter School
 URL:https://www.hccs-nys.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:gm57i5-vjry7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270320T150000Z
+DTEND:20270320T170000Z
+SUMMARY:St. Anna's Philoptochos Pyschosavato Brunch-HR
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1joegj1-1madaki@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270321T180000Z
+DTEND:20270321T190000Z
+SUMMARY:Viktoria Sophias
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1z0bzae-i1c384@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270323T210000Z
+DTEND:20270324T000000Z
+SUMMARY:Greek Independence Day Celebration--Greek School
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1a5cpmk-sl10w1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270325T143000Z
+DTEND:20270325T150000Z
+SUMMARY:Doxology for Greek Independence
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:n7fe5e-17qjf13@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270325T153000Z
+DTEND:20270325T193000Z
+SUMMARY:St. Anna's Nistissimo Luncheon--CC
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hdmz1p-1l6jicb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Gregory Palamas
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:61t81e-2447o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:John Climacos
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ht2i3s-10nraer@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270411T160000Z
+DTEND:20270412T001500Z
+SUMMARY:Greek Independence Day Parade
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8f9an7-1br90lk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270411T160000Z
+DTEND:20270411T190000Z
+SUMMARY:Greek Independence Day Parade-NYC
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:q9yp1x-1hg1abd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270411T163000Z
+DTEND:20270411T193000Z
+SUMMARY:Greek Parade
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8uzqqt-1007xzd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270411T220000Z
+DTEND:20270412T000000Z
+SUMMARY:Post Parade dinner--gym
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13iv6j5-1qo9jfx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270417T150000Z
+DTEND:20270417T190000Z
+SUMMARY:Kaousias (F.Hall/Kitchen) TBD
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1o9dbjk-myjec8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T150000Z
+DTEND:20270424T170000Z
+SUMMARY:Palm Cross Community Folding
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qd48ck-vv440f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T150000Z
+DTEND:20270425T160000Z
+SUMMARY:St. Anna's Philoptochos bake sale
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:932u7p-4hnewy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270426T150000Z
+DTEND:20270426T180000Z
+SUMMARY:Daughters of Penelope egg dyeing--HR
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3r0suu-n8wobl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270427T150000Z
+DTEND:20270427T180000Z
+SUMMARY:Daughters of Penelope egg dyeing--HR
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uk7act-1ne1map@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T100000Z
+DTEND:20270502T110000Z
+SUMMARY:Orthodox Easter/Pascha
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1u3it8b-1iwxumd@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270504T120000Z
@@ -199,5 +622,41 @@ DTEND:20270504T123000Z
 SUMMARY:HCCS reopens for instruction
 DESCRIPTION:Hellenic Classical Charter School
 URL:https://www.hccs-nys.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1b6z818-edenjk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270509T150000Z
+DTEND:20270509T163000Z
+SUMMARY:Maids of Athena--Plant sale
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:h6yni1-1h7h31h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270513T223000Z
+DTEND:20270514T023000Z
+SUMMARY:St. Anna's Philoptochos Annual Spring Dinner at Jericho Terrace
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dbyo2q-1qzif3a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270519T233000Z
+DTEND:20270520T010000Z
+SUMMARY:Daughters of Penelope--HR
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rsyled-q08agh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270521T130000Z
+DTEND:20270522T020000Z
+SUMMARY:Gym lockdown--
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
 END:VEVENT
 END:VCALENDAR

@@ -3794,6 +3794,15 @@ DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1ikn561-1a54i6r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T003000Z
+DTEND:20270116T023000Z
+SUMMARY:YAL Game Night
+DESCRIPTION:Saint Andrew's Greek Orthodox Church
+URL:https://www.standreworthodox.church/events/yal-game-night
+END:VEVENT
+BEGIN:VEVENT
 UID:vadp7t-1a54i6r@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270116T003000Z
@@ -4771,6 +4780,16 @@ DTEND:20270124T000000Z
 SUMMARY:Great Vespers
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jnu3tb-1va3rml@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T053000Z
+SUMMARY:Holy Smokes
+LOCATION:Saints Constantine & Helen Greek Orthodox Church
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.stconstantinehelen.org/events/holy-smokes-touchdowns
 END:VEVENT
 BEGIN:VEVENT
 UID:ktn55k-1va3rml@greek-community-events
@@ -6415,6 +6434,17 @@ DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις -
  ὐτῳ\; Η Σύναξις των Αγίων Νεομαρτύρων Ρ\
  nSaint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:7wwdy8-1abnqm1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T141500Z
+DTEND:20270207T200000Z
+SUMMARY:Godparent and Godchild Sunday
+LOCATION:Saints Constantine & Helen Greek Orthodox Church
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.stconstantinehelen.org/events/godparent-and-godchild-sunda
+ y-1
 END:VEVENT
 BEGIN:VEVENT
 UID:3ot5s5-1abnqm1@greek-community-events

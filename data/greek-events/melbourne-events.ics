@@ -6,6 +6,87 @@ X-WR-CALNAME:Greek events: Melbourne
 X-WR-TIMEZONE:Australia/Melbourne
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
+UID:15pqhmb-170e8gf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Ahmet\, Ahmad\, Efgenia
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:ljs1ak-16qemrg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Christos\, Christina\, Chrysa\, Chrysavgi\, Chrystalla
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1n15hgs-17kdfud@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Emmanuel\, Emmanuelle\, Manolis
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:pyokaa-17adu5e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Maurice\, Stephen
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rd8bl7-184cn8b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Domna\, Theofili
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cna0o0-1d42c7u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Joseph
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:11xep4d-1de1xwt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Melanie
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:2rk4cd-ktimy9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Basil\, Vasilis\, Telemachus\, Vasiliki
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:5x3mia-jzjtvc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Sylvester
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
 UID:15ajg0k-5embv7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270102T000000Z
@@ -15,5 +96,1068 @@ LOCATION:Hellenic Museum\, 280 William St\, Melbourne VIC 3000\, Australia
 DESCRIPTION:This session is now sold out\, but other sessions are still av
  ailable.\nHellenic Museum
 URL:https://www.hellenic.org.au/event-details/icons-in-focus-jan27
+END:VEVENT
+BEGIN:VEVENT
+UID:8tz1dx-k9jfkb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Genevieve\, Genovefa
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ozcfa5-lxh1q5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Theoni
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:y6pajs-l3i8n8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Theopoula\, Theofanis\, Jordan\, Urania\, Peristera\, Fani\, Fotin
+ i\, Fotis
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:zzllzt-ldhuc7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:John\, Ioannis\, Yannis\, Prodromos\, Ioanna
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:jk0jvl-ibm7pi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Dominic\, Parthena
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:71wewm-lxk784@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Theodosios
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:18ccghg-mrj0b1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Tatiana
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:cv5iqi-l3le57@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Nina
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1y9ki7d-edjdjm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T000000Z
+DTEND:20270116T010000Z
+SUMMARY:Icons in Focus: 'Divine Thresholds' Guided Tours
+LOCATION:Hellenic Museum\, 280 William St\, Melbourne VIC 3000\, Australia
+DESCRIPTION:NEW SESSION! Join us on the first Saturday of each month to ex
+ plore the rich history behind 'Divine Thresholds: Icons and the Orthodox 
+ Christian World'.\nHellenic Museum
+URL:https://www.hellenic.org.au/event-details/icons-in-focus-divine-thresh
+ olds-guided-tours-2027-01-16-11-00
+END:VEVENT
+BEGIN:VEVENT
+UID:1lcb8ja-ldkzu6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Anthony\, Antonia
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:19c9hds-3ynott@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T030000Z
+SUMMARY:Argonauts Day: Wild Spirits!
+LOCATION:Hellenic Museum\, 280 William St\, Melbourne VIC 3000\, Australia
+DESCRIPTION:Explore nature through the eyes of the ancient Greeks in a jam
+ -packed day of activities for young Argonauts aged 5–12\, and their fam
+ ilies.\nHellenic Museum
+URL:https://www.hellenic.org.au/event-details/argonauts-day-wild-spirits
+END:VEVENT
+BEGIN:VEVENT
+UID:1vsugu3-jzmzdb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Athanasios\, Theodoulos\, Kyrillos\, Thanasis\, Athanasia
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1au6m33-jpndoc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Efrasia\, Makarios
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:15ajq8i-1gq0f4c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Efthimios\, Fabian
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:164yt6w-1h000tb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Agnes\, Efgenios\, Maximus\, Neofytos\, Patroklos
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:a733kj-1h9zmia@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Timothy
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1frs3we-1hjz879@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Agathangelos
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1agku7b-1fm20cg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Zosimas\, Xeni
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:3uztyk-1fw1m1f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Gregory\, Margaret
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:14p86k2-1g617qe@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Xenofontas
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1syipog-1ixx8o4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Haris
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pwo9rj-tg38va@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T070000Z
+DTEND:20270128T083000Z
+SUMMARY:Worry (K)not: Komboloi Craft Activity
+LOCATION:Hellenic Museum\, 280 William St\, Melbourne VIC 3000\, Australia
+DESCRIPTION:Also known as worry beads\, learn about komboloi and their man
+ y uses\, before creating your very own!\nHellenic Museum
+URL:https://www.hellenic.org.au/event-details/worry-k-not-komboloi-craft-a
+ ctivity
+END:VEVENT
+BEGIN:VEVENT
+UID:lsfif6-ivi9lh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Chrysi
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1un29ft-ilinwi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Evdoxia\, Cyrus
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:pbe3e5-jggzp6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Tryphon
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qcegw8-iwhsb8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:Asimina\, Malamati\, Stamatis\, Simeon
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:kclow5-imi6m9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:Isidore
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:l72j7x-icikxa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:Agathe
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:cn87v7-wqctss@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T000000Z
+DTEND:20270206T010000Z
+SUMMARY:SOLD OUT | Icons in Focus: 'Divine Thresholds' Guided Tours
+LOCATION:Hellenic Museum\, 280 William St\, Melbourne VIC 3000\, Australia
+DESCRIPTION:This session is now sold out\, but other sessions are still av
+ ailable.\nHellenic Museum
+URL:https://www.hellenic.org.au/event-details/icons-in-focus-feb27
+END:VEVENT
+BEGIN:VEVENT
+UID:1wpbf8n-hsjdjc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Parthenis
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pzuoie-hijrud@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:Zachary
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:gauouq-h8k65e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+SUMMARY:Marcel\, Nicephore
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:ij0lqy-i2ftqc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:Charalambos\, Chariklia\, Charilaos
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ma0e5u-icfffb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:Avgi\, Vlassis
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:vbl99q-imf14a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Meletis
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:dqhjg3-iwemt9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:Priscilla
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:2yifgd-gyheyg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Valentine
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:7otxby-h8h0nf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Evsevios
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:gqna9v-fuj06k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:Agapitos\, Leo\, Leon
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1clnsbc-g4ilvj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:Philothei
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:o8t7yb-1ru7nuc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270220T000000Z
+DTEND:20270220T010000Z
+SUMMARY:Icons in Focus: 'Divine Thresholds' Guided Tours
+LOCATION:Hellenic Museum\, 280 William St\, Melbourne VIC 3000\, Australia
+DESCRIPTION:NEW SESSION! Join us on the first Saturday of each month to ex
+ plore the rich history behind 'Divine Thresholds: Icons and the Orthodox 
+ Christian World'.\nHellenic Museum
+URL:https://www.hellenic.org.au/event-details/icons-in-focus-divine-thresh
+ olds-guided-tours-2027-02-20-11-00
+END:VEVENT
+BEGIN:VEVENT
+UID:1r7kt0b-1e9f6p1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:Anthousa
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:mdc2fd-1dzfl02@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+SUMMARY:Polykarpos
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:rpnlx5-1cbhyu8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:Regina
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1odw4pv-1ur8s96@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270225T070000Z
+DTEND:20270225T083000Z
+SUMMARY:Aphrodite's Roses: Paper Posy Bouquet Workshop
+LOCATION:Hellenic Museum\, 280 William St\, Melbourne VIC 3000\, Australia
+DESCRIPTION:To close the month of love\, create a small posy of red roses\
+ , inspired by the myth of Aphrodite and Adonis.\nHellenic Museum
+URL:https://www.hellenic.org.au/event-details/aphrodites-roses-paper-posy-
+ bouquet-workshop
+END:VEVENT
+BEGIN:VEVENT
+UID:9ctuw3-1d5grx5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Anatoli\, Porfyrios
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:8z1a0c-1cvh686@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:39th Antipodes Festival
+LOCATION:Lonsdale Street
+DESCRIPTION:The date is set! Antipodes returns to Lonsdale Street on 27 + 
+ 28 February 2027. Mark your calendars.\nGreek Community of Melbourne
+URL:https://www.greekcommunity.com.au/events/39th-antipodes-festival-appli
+ cations-now-open
+END:VEVENT
+BEGIN:VEVENT
+UID:1710dgq-1cvh686@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Asklipios
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q66621-4mp1c7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270226T230000Z
+DTEND:20270227T000000Z
+SUMMARY:[FREE] 39th Antipodes Festival
+LOCATION:Lonsdale Street\, 168 Lonsdale Street\, Melbourne\, VIC
+DESCRIPTION:The date is set! Antipodes returns to Lonsdale Street on 27 + 
+ 28 February 2027. Mark your calendars.\nGreek Community of Melbourne
+URL:https://www.greekcommunity.com.au/events/39th-antipodes-festival-appli
+ cations-now-open
+END:VEVENT
+BEGIN:VEVENT
+UID:14ztbfv-4mp1c7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270226T230000Z
+DTEND:20270227T000000Z
+SUMMARY:39 th Antipodes Festival
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/events/39th-antipodes-festival-appli
+ cations-now-open
+END:VEVENT
+BEGIN:VEVENT
+UID:nq06gb-4mp1c7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270226T230000Z
+DTEND:20270227T000000Z
+SUMMARY:Greek Community Honours 2026 VCE High Achievers
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/news/greek-community-honours-2026-vc
+ e-high-achievers
+END:VEVENT
+BEGIN:VEVENT
+UID:7lk00q-4mp1c7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270226T230000Z
+DTEND:20270227T000000Z
+SUMMARY:Over 100 Women Unite at the Windsor to Preserve Melbourne’s Gree
+ k History
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/news/over-100-women-unite-at-the-win
+ dsor-to-preserve-melbournes-greek-history
+END:VEVENT
+BEGIN:VEVENT
+UID:112uaig-1fxcsuv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Kyra\, Mariana
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1up53w1-9j7j37@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Evdokia\, Paraskevas\, Charisios
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r29unb-9t74s6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270303
+SUMMARY:Efthalia
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:fcw1tf-a36qh5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270303
+DTEND;VALUE=DATE:20270304
+SUMMARY:Kleonikos
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:13m5ng1-an5xv3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:Archelaos\, Evlogios\, Konon
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1eqbh2k-1x7uasv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270306T020000Z
+DTEND:20270306T030000Z
+SUMMARY:Icons in Focus: 'Divine Thresholds' Guided Tours
+LOCATION:Hellenic Museum\, 280 William St\, Melbourne VIC 3000\, Australia
+DESCRIPTION:NEW SESSION! Join us on the first Saturday of each month to ex
+ plore the rich history behind 'Divine Thresholds: Icons and the Orthodox 
+ Christian World'.\nHellenic Museum
+URL:https://www.hellenic.org.au/event-details/icons-in-focus-mar27-pm
+END:VEVENT
+BEGIN:VEVENT
+UID:ll6eag-b75591@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:Efgenios
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kki3lk-bh4qy0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:Hermes\, Theofylaktos
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:5sg5ed-br4cmz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:Eliana\, Leontios\, Lysimachos\, Xanthos\, Sarantis\, Smaragdos\, 
+ Vivian
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uo2rse-an93d2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:Thales\, Sofronios
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1b9fugd-ad9ho3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:Theofanis
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:8q9fvf-a39vz4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Leandros\, Mario
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:53sdoc-c173tx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Benedict
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:105dusr-br7i4y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Agapios
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:b01h17-bh7wfz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270317
+SUMMARY:Julian\, Christodoulos
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:4y0b3d-b78ar0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:Alex
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:osrq5n-d55ilt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Edward
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cf385h-cv5wwu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270320
+SUMMARY:Daria\, Chrysanthos\, Chrysanthi
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mt3h6e-cl9gpu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:Theodoros\, Theodora
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:fqhvnz-c1a9bw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:Drosos
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:irm2nf-branmx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Ethnegersia\, Evangelos\, Eva\, Evangelia
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:4dhowz-b7bg8z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Lydia
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:15ceppb-svpwct@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:Titus
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:etssuv-rrrhkx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:Eftychios\, Eftychia
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:uqltk1-ptu9q4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270410
+SUMMARY:Efpsychios\, Joseph
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:bn2ji3-qnpxb2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:Dimosthenis\, Epamenondas\, Fokion\, Hercules\, Homer\, Isocrates\
+ , Miltiades\, Parmenion\, Pelopidas\, Periklis\, Philopoimin\, Pindarus\,
+  Polyvius\, Promitheus\, Sokrates\, Sofocles\, Themistokles\, Theofrastos
+ \, The
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vbn5jm-qxpj01@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:Antypas
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:6249ul-rroc2y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:Aristarchos\, Thomais
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hviwpr-s1nxrx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Leonidas\, Leo
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hlqhfv-r7p4p0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:Galene\, Nike\, Chionia
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hzbwit-oppjya@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270422
+SUMMARY:Alexandra
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qenbh7-ofpy9b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270423
+SUMMARY:Nathanael\, Nearchos
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:yhi2x-nvqqvd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:Achilles\, Doukas\, Elisabeth
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:hncfnk-nvqqvd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:Lazaros
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:ryqb3a-nlr56e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Nike
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1a8erj2-nlr56e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Vaios\, Vaia\, Daphne
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dearvl-qxmdi2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270430
+SUMMARY:Jason\, Kerkyra
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:12f4cs6-1mu7b64@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Asimina\, Donato\, Malamati
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:vvoinh-vuyz4l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Jeremy\, Jeremiah
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:15i3v1c-v1061o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:Lambros\, Lambrini\, Paschalis\, Anastasios\, Anastasia
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:22k3es-vazrqn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:George\, Georgios\, Giorgos\, Georgia
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fvo9a3-vazrqn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:Rodopi
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qy3ohm-uh0ynq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:Mark
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oh29hp-uh0ynq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:Melia
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mcrlg4-uh0ynq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:Raphael
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rsa9np-ur0kcp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270505
+DTEND;VALUE=DATE:20270506
+SUMMARY:Irene\, Efraim
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:m4x1dv-tx1r9s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:Serafeim
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qams9y-u71cyr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:Zoe\, Zisis
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:he13uu-xsw6ze@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:Theologos\, Melios
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:oequru-y2vsod@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:Isaiah\, Christopher
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ts35m4-y2vsod@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:Thomas
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1349566-x9053f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:Simon
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:125pee1-wz0jeg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270511
+DTEND;VALUE=DATE:20270512
+SUMMARY:Methodios\, Olympia\, Argyris
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:4n9bfw-xszchd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270513
+SUMMARY:Epifanios
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:105yv2l-xizqse@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270514
+SUMMARY:Glykeria
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:6cpr63-ycyjvb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270515
+SUMMARY:Aristotle\, Isidoros
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:12v68gw-y2yy6c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:Achillios\, Kali
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:9evlx1-ymy5ka@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:Andronikos\, June
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vkpvbn-v13bjn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:Galateia\, Julia
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:ro0rzm-ur3puo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:Theoktistos\, Patrick
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:24rwx5-1rrgrao@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Leeda\, Lydia
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1l9gsx7-1s1gczn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270522
+SUMMARY:Helen\, Constantine\, Eleni\, Konstantinos\, Kostas\, Konstantina
+DESCRIPTION:Greek Community of Melbourne
+URL:https://www.greekcommunity.com.au/
 END:VEVENT
 END:VCALENDAR

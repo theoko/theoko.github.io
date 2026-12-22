@@ -55,6 +55,16 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:19keazl-5scukq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Greek Night At The Farm 3rd Annual Tavli Tournament
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/greek-night-at-the-farm-3rd-annual-tavli-t
+ ournament/
+END:VEVENT
+BEGIN:VEVENT
 UID:1dxznv-1p913zx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270110

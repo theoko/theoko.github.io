@@ -15,6 +15,15 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:101bpz4-10uvnmz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Married Couples Retreat
+DESCRIPTION:Resurrection Greek Orthodox Church
+URL:https://www.resurrectiongoc.com/news
+END:VEVENT
+BEGIN:VEVENT
 UID:1o5vjx3-19vb00m@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270110
@@ -32,6 +41,15 @@ SUMMARY:Philoptochos Vasilopita
 LOCATION:Oakland Room
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ah66qn-k9jdqm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T200000Z
+DTEND:20270110T210000Z
+SUMMARY:Vasilopita Family Luncheon
+DESCRIPTION:Resurrection Greek Orthodox Church
+URL:https://www.resurrectiongoc.com/news
 END:VEVENT
 BEGIN:VEVENT
 UID:k247bp-12i5q17@greek-community-events

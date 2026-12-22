@@ -59,8 +59,7 @@ SUMMARY:Christmas Eve -Great Hours
 LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
  63\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://oramadesign.wixstudio.com/st-george/event-details/christmas-ev
- e-great-hours
+URL:https://oramadesign.wixstudio.com/st-george
 END:VEVENT
 BEGIN:VEVENT
 UID:17l6fel-lm3drk@greek-community-events
@@ -89,8 +88,7 @@ SUMMARY:Christmas Eve - Vesperal and Divine Liturgy (1)
 LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
  63\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://oramadesign.wixstudio.com/st-george/event-details/christmas-ev
- e-vesperal-and-divine-liturgy-1
+URL:https://oramadesign.wixstudio.com/st-george
 END:VEVENT
 BEGIN:VEVENT
 UID:2xa24m-10e3518@greek-community-events
@@ -138,8 +136,7 @@ SUMMARY:Christmas - Holy Nativity
 LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
  63\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://oramadesign.wixstudio.com/st-george/event-details/christmas-ho
- ly-nativity
+URL:https://oramadesign.wixstudio.com/st-george
 END:VEVENT
 BEGIN:VEVENT
 UID:oo8sox-kpmbul@greek-community-events
@@ -186,8 +183,7 @@ SUMMARY:Sunday after Nativity
 LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
  63\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://oramadesign.wixstudio.com/st-george/event-details/sunday-after
- -nativity-2
+URL:https://oramadesign.wixstudio.com/st-george
 END:VEVENT
 BEGIN:VEVENT
 UID:dkg9g2-1d3xd19@greek-community-events
@@ -224,6 +220,17 @@ DTEND:20270101T164500Z
 SUMMARY:Orthros and Divine Liturgy
 DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ycvls1-2ia6hh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T140000Z
+DTEND:20270101T163000Z
+SUMMARY:St. Basil the Great - Circumcision of our Lord Jesus Christ
+LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
+ 63\, USA
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://oramadesign.wixstudio.com/st-george
 END:VEVENT
 BEGIN:VEVENT
 UID:17hvjzs-6egddv@greek-community-events
@@ -278,6 +285,17 @@ DTEND:20270103T163000Z
 SUMMARY:Orthros and Divine Liturgy
 DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kqggoi-wgkrbf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T140000Z
+DTEND:20270103T163000Z
+SUMMARY:Sunday before Epiphany
+LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
+ 63\, USA
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://oramadesign.wixstudio.com/st-george
 END:VEVENT
 BEGIN:VEVENT
 UID:1h6xubj-1qz1dio@greek-community-events
@@ -372,6 +390,17 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:uv8jvs-axy9vk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T140000Z
+DTEND:20270106T163000Z
+SUMMARY:Holy Epiphany
+LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
+ 63\, USA
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://oramadesign.wixstudio.com/st-george
+END:VEVENT
+BEGIN:VEVENT
 UID:15b2lp8-1fglpnf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T143000Z
@@ -406,6 +435,17 @@ DTEND:20270107T164500Z
 SUMMARY:Orthros and Divine Liturgy
 DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:o1alzb-dvpzxz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T140000Z
+DTEND:20270107T163000Z
+SUMMARY:Synaxis of St. John the Baptist
+LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
+ 63\, USA
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://oramadesign.wixstudio.com/st-george
 END:VEVENT
 BEGIN:VEVENT
 UID:10pmdej-8vnoyk@greek-community-events
