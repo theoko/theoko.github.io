@@ -52,8 +52,11 @@ export function parseHouseIndex(xml) {
 
 const OWNER = { SP: 'Spouse', DC: 'Child', JT: 'Joint' };
 /** Text of a House PTR (pdftotext -layout) -> trades. Asset names and amounts wrap over several lines, so each trade is read as a block. */
+export const PTR_VERSION = 2; // raise it when parsePtr changes, so that stored reports are read again
 export function parsePtr(text) {
-  const lines = text.replace(/\u0000/g, '').split(/\r?\n/), out = [];
+  // The table header is printed again on every page, sometimes in the middle of a row that wraps. Without it the row reads on.
+  const header = l => /^\s*ID\s+Owner\s+Asset/.test(l) || !l.replace(/Transaction|Notification|Amount|Cap\.|Type|Date|Gains|\$200\?|>/g, '').trim();
+  const lines = text.replace(/[\u0000\f]/g, '').split(/\r?\n/).filter(l => !header(l)), out = [];
   const HEAD = /^(.*?)\s+(P|S|E)(?:\s*\((partial)\))?\s+(\d{1,2}\/\d{1,2}\/\d{4})\s+(\d{1,2}\/\d{1,2}\/\d{4})\s+(\$[\d,]+(?:\.\d\d)?(?:\s*-\s*(?:\$[\d,]+)?)?|Over \$[\d,]+)/;
   const META = /^\s*(F\S*\s*S\S*\s*:|S\S*\s*O\S*\s*:|D\S*\s*:|C\S*\s*:|L\S*\s*:|Filing Status|Subholding|Description|Comments|Location|\* For the|Initial Public|Certification|ID\s+Owner|Filing ID|Digitally|Asset Class)/i;
   for (let i = 0; i < lines.length; i++) {
@@ -67,7 +70,7 @@ export function parsePtr(text) {
     asset = asset.replace(/\s+/g, ' ').trim(); const own = asset.match(/^(?:\d{6,}\s+)?(SP|DC|JT)\s+/); asset = asset.replace(/^(?:\d{6,}\s+)?(?:(SP|DC|JT)\s+)?/, '');
     const tk = asset.match(/\(([A-Z][A-Z0-9.\-/]{0,6})\)/), kind = asset.match(/\[([A-Z]{2})\]/), v = (amount.match(/\$[\d,]+/g) || []).map(s => +s.replace(/[$,]/g, ''));
     const partial = !!m[3] || /\(partial\)/i.test(lines[i] + (lines[i + 1] || ''));
-    out.push({ ticker: tk ? tk[1] : '', asset: asset.replace(/\s*\[[A-Z]{2}\].*$/, '').replace(/\s*\([A-Z0-9.\-/]{1,7}\)\s*$/, '').slice(0, 120), kind: kind ? kind[1] : '', side: m[2] === 'P' ? 'Buy' : m[2] === 'S' ? (partial ? 'Partial sale' : 'Sale') : 'Exchange', owner: own ? OWNER[own[1]] : 'Self', date: iso(m[4]), notified: iso(m[5]), lo: v[0] ?? null, hi: v[1] ?? null });
+    out.push({ ticker: tk ? tk[1] : '', asset: asset.replace(/\s*\[[A-Z]{2}\].*$/, '').replace(/\s*\([A-Z0-9.\-/]{1,7}\)\s*$/, '').slice(0, 120), kind: kind ? kind[1] : '', side: m[2] === 'P' ? 'Buy' : m[2] === 'S' ? (partial ? 'Partial sale' : 'Sale') : 'Exchange', owner: own ? OWNER[own[1]] : 'Self', date: iso(m[4]), notified: iso(m[5]), lo: v[0] ?? null, hi: v[1] ?? (/^Over|-\s*$/.test(amount) ? null : v[0] ?? null) });
   }
   return out;
 }

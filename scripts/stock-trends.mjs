@@ -3,7 +3,7 @@
 // Usage: node scripts/stock-trends.mjs [--days 5] [--minutes 12] [--only insiders,congress,lobbying,tickers] [--out data/stock-trends]
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { parseArgs } from 'node:util';
 import { Net, pool } from './lib/net.mjs';
-import { parseFormIndex, parseForm4, parseHolder, parseHouseIndex, parsePtr, parseLobby } from '../stock-trends/parse.js';
+import { parseFormIndex, parseForm4, parseHolder, parseHouseIndex, parsePtr, PTR_VERSION, parseLobby } from '../stock-trends/parse.js';
 const { values: a } = parseArgs({ options: { days: { type: 'string', default: '5' }, minutes: { type: 'string', default: '12' }, only: { type: 'string', default: 'insiders,congress,lobbying,tickers' }, out: { type: 'string', default: 'data/stock-trends' }, keep: { type: 'string', default: '45' } } });
 const OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, only = new Set(a.only.split(','));
 // SEC asks automated clients to name a contact. Set the repository variable SEC_CONTACT to do that; nothing personal is sent otherwise.
@@ -37,7 +37,7 @@ async function edgar() {
 
 /** House members' stock trades: yearly index, then one PDF per report. */
 async function congress() {
-  const old = read('congress.json') || { filings: {} }, filings = { ...old.filings }, tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ptr-')), years = new Set([day(0).slice(0, 4), day(120).slice(0, 4)]);
+  const old = read('congress.json') || { filings: {} }, filings = { ...old.filings }, stale = id => !filings[id] || (filings[id].v || 1) < PTR_VERSION, tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ptr-')), years = new Set([day(0).slice(0, 4), day(120).slice(0, 4)]);
   let list = [];
   for (const y of years) {
     const z = await net.get(`https://disclosures-clerk.house.gov/public_disc/financial-pdfs/${y}FD.zip`, { binary: true }); if (!z.ok) { report.push(`congress ${y}: index ${z.error}`); continue; }
@@ -46,12 +46,12 @@ async function congress() {
   if (!list.length) return;
   list = list.filter(f => f.filed && f.filed >= day(120)).sort((x, y) => (x.filed < y.filed ? 1 : -1));
   let scanned = 0, fresh = 0;
-  await pool(list.filter(f => !filings[f.id]), 3, async f => {
+  await pool(list.filter(f => stale(f.id)), 3, async f => {
     const url = `https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/${f.year}/${f.id}.pdf`, r = await net.get(url, { binary: true }); if (!r.ok) return;
     const file = path.join(tmp, f.id + '.pdf'); fs.writeFileSync(file, r.body); let text = ''; try { text = execFileSync('pdftotext', ['-layout', file, '-'], { maxBuffer: 32e6, stdio: ['ignore', 'pipe', 'ignore'] }).toString('utf8'); } catch { return; }
     const trades = parsePtr(text); if (!trades.length) scanned++; fresh++;
     if (process.env.SAMPLE && fresh <= +process.env.SAMPLE) log(`--- ${f.id}\n${text.slice(0, 2500)}\n=> ${JSON.stringify(trades.slice(0, 4))}`);
-    filings[f.id] = { name: f.name, district: f.district, filed: f.filed, year: f.year, trades };
+    filings[f.id] = { name: f.name, district: f.district, filed: f.filed, year: f.year, v: PTR_VERSION, trades };
   }, until);
   for (const [id, f] of Object.entries(filings)) if (f.filed < day(120)) delete filings[id];
   write('congress.json', { updated: day(0), filings }); fs.rmSync(tmp, { recursive: true, force: true });
