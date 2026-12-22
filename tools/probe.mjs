@@ -1,0 +1,14 @@
+// Temporary: what is on the sites that answer the collector and give no dates. Same manners as the collector: robots.txt, one request a second per host.
+import fs from 'node:fs'; import { Net, pool } from '../scripts/lib/net.mjs'; import { checkUrl } from '../argus/guard.js'; import { discover, isShell, robotsAllows } from '../greek-events/extract.js';
+const net = new Net({ ua: 'GreekCommunityEvents/1.0', retries: 1, timeout: 25000 }), list = JSON.parse(fs.readFileSync(new URL('./probe.json', import.meta.url)));
+const MARK = /google\.com(?:\\?\/|%2F)calendar|\.ics\b|webcal|ical=|tribe-events|fullcalendar|eventbrite|teamup|elfsight|boomte|tockify|time\.ly|churchcenter|planningcenter|squarespace|wixstatic|trumba|weebly|duda|orthodoxws|internet ministries|ecwid|jotform|powr\.io|inffuse|styledcalendar|calendarwiz|breezechms|parishsoft|sociablekit|addevent|outlook\.(?:office|live)/gi;
+const show = (u, r) => { const b = r.body, seen = new Map(); for (const m of b.matchAll(MARK)) { const k = m[0].toLowerCase(); if (!seen.has(k)) seen.set(k, [0, b.slice(Math.max(0, m.index - 60), m.index + 150).replace(/\s+/g, ' ')]); seen.get(k)[0]++; }
+  const frames = [...b.matchAll(/<iframe\b[^>]*>/gi)].map(m => m[0].replace(/\s+/g, ' ').slice(0, 260)), dates = [...b.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').matchAll(/\b(?:dec(?:ember)?|jan(?:uary)?|feb(?:ruary)?|march|april)\.?\s+\d{1,2}(?!\d)/gi)].map(m => m.input.slice(Math.max(0, m.index - 50), m.index + 60));
+  return [`  ${u} ${r.status} ${r.type} ${b.length} shell=${isShell(b)} links=${(b.match(/<a\s/gi) || []).length}`, ...frames.slice(0, 4).map(x => '    F ' + x), ...[...seen].slice(0, 9).map(([k, [n, x]]) => `    M ${k} x${n}: ${x}`), ...(dates.length ? [`    D ${dates.length}: ${dates.slice(0, 3).join(' | ')}`] : [])]; };
+await pool(list, 10, async web => {
+  const out = [`== ${web}`]; if (!checkUrl(web).ok) return; const rob = await net.get(new URL(web).origin + '/robots.txt', { retries: 0, maxBytes: 5e5 }), rules = rob.ok && !/<html/i.test(rob.body) ? rob.body : '', may = u => robotsAllows(rules, 'GreekCommunityEvents', new URL(u).pathname + new URL(u).search);
+  if (!may(web)) return console.log(out[0], 'robots'); const r = await net.get(web, { maxBytes: 4e6 }); if (!r.ok) return console.log(out[0], r.error); out.push(...show(r.url, r)); const d = discover(r.body, r.url); out.push('  feeds ' + JSON.stringify(d.feeds), '  pages ' + JSON.stringify(d.pages.slice(0, 8)));
+  for (const u of d.pages.slice(0, 3)) { if (!may(u)) { out.push('  robots ' + u); continue; } const p = await net.get(u, { maxBytes: 4e6, retries: 0 }); if (p.ok) { out.push(...show(u, p)); const f = discover(p.body, u).feeds; if (f.length) out.push('  feeds ' + JSON.stringify(f)); } else out.push(`  ${u} ${p.error}`); }
+  console.log(out.join('\n'));
+});
+process.exit(0);
