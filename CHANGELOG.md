@@ -2,6 +2,23 @@
 
 Newest first.
 
+## 3.15.0 (2026-12-22)
+
+### Dev Env AI
+- The plan runs inside VS Code, step by step in its own terminal, as the original extension did. The page writes the tasks and saves them straight into the project folder, without touching a file that is there. A step that is already done is skipped, the list stops at the first step that fails, and one file holds the commands for macOS, Windows and Linux.
+- For a project that you open, installing its packages, its checks and its start are tasks too. Start opens each part in its own terminal, side by side.
+- The page also writes down the VS Code extensions that belong to the tools, and the dev container installs them. The daily check makes sure that each one exists and is not deprecated.
+- On Windows the script stopped when winget answered that a package was already there. It goes on now. The commands also name winget's own source, so the terms of the Microsoft Store no longer have to be accepted first.
+
+### Argus
+- "Who is behind it?": the people, institutions and journals with the most papers about a phrase in the last five years, and the sites whose stories Hacker News read most. A number opens what they wrote.
+
+### Greek Events
+- The same event from two sites is listed once, also when one of them writes "[FREE] 39th" in front of it. An entry that names all days of a festival goes before one that names an hour of the first.
+- 00:00 in a calendar is no longer shown as an hour, except on the nights that begin at midnight.
+- A last day for applications is no event, and neither is the name of the venue.
+- Under the list stand links to other sites with Greek events that the page does not read, because they forbid it or collect from others themselves.
+
 ## 3.14.0 (2026-12-22)
 
 ### Home page

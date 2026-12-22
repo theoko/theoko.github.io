@@ -185,7 +185,31 @@ export function robotsAllows(txt, agent, path) {
 
 // ---------- merging and export ----------
 export const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-export function dedupe(list) { const m = new Map(); for (const x of list) { const title = withoutSite(x.title, x.source), e = title === x.title ? x : { ...x, title }; const k = norm(e.title) + '|' + e.start.slice(0, 10) + '|' + (e.kind === 'event' ? '' : e.source), o = m.get(k); if (!o || (e.start.length > o.start.length) || (e.about.length + e.place.length > o.about.length + o.place.length && e.start.length >= o.start.length)) m.set(k, e); } return [...m.values()].sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : a.title.localeCompare(b.title))); }
+/** "[FREE] 39th Antipodes Festival" and "Antipodes Festival" on one day are the same event. */
+const core = title => norm(title.replace(/^\s*(?:[[(]\s*(?:free|new|sold out)\s*[\])]|sold out\s*[|:–-])\s*/i, '').replace(/\b\d+(?:st|nd|rd|th)\b|\bannual\b|\bthe\b/gi, ' ')) || norm(title);
+const long = e => e.allDay && e.end && Date.parse(e.end.slice(0, 10)) - Date.parse(e.start.slice(0, 10)) > DAY;
+/** One entry for each event. The one that says more stays, and one that names all the days of a festival goes before one that names an hour of the first. */
+export function dedupe(list) {
+  const m = new Map(), full = e => e.about.length + e.place.length;
+  for (const x of list) {
+    const title = withoutSite(x.title, x.source), e = title === x.title ? x : { ...x, title }, k = (e.kind === 'event' ? core(e.title) : norm(e.title)) + '|' + e.start.slice(0, 10) + '|' + (e.kind === 'event' ? '' : e.source), o = m.get(k);
+    if (!o) { m.set(k, e); continue; } const better = long(e) !== long(o) && (long(e) || long(o)) ? long(e) : e.start.length > o.start.length || (full(e) > full(o) && e.start.length >= o.start.length), [a, b] = better ? [e, o] : [o, e];
+    m.set(k, long(a) && !long(b) ? { ...a, about: a.about || b.about, place: a.place || b.place } : a);
+  }
+  return [...m.values()].sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : a.title.localeCompare(b.title)));
+}
+/** Titles that name a last day for papers and not something to go to. */
+const PAPERS = /^(?:(?:vendor|stall|dance|sponsor)\w*\s+)?(?:applications?|registrations?|submissions?|entries|nominations?)\s+(?:close[sd]?|due|end|open)\b|^(?:last day|deadline)\b/i, VENUE = /^[\p{L}\d'’. &-]*\b(?:park|hall|cent(?:re|er)|street|st|avenue|ave|road|square|reserve)\s*,\s*[\p{L}\d'’. ,-]+$/iu;
+/** Reading mistakes that show only when the dates of a site stand side by side: a last day for papers, an hour that nobody wrote, and the heading of the venue taken for a second event. */
+export function plausible(list) {
+  const key = e => [e.source, e.url, e.start].join('|'), at = new Map(); for (const e of list) (at.get(key(e)) || at.set(key(e), []).get(key(e))).push(e);
+  return list.filter(e => !(e.kind === 'event' && PAPERS.test(e.title)) && !(VENUE.test(e.title) && at.get(key(e)).some(x => !VENUE.test(x.title)))).map(e => {
+    const venue = !e.place && !VENUE.test(e.title) && at.get(key(e)).find(x => VENUE.test(x.title)), x = venue ? { ...e, place: venue.title } : e;
+    // Calendars write 00:00 when nobody filled in the hour. Only the Resurrection and New Year's Eve really start at midnight.
+    if (x.kind !== 'event' || !/T00:00/.test(x.start) || (x.end && !/T(?:00:00|23:59)/.test(x.end)) || /midnight|resurrection|anastasi|pascha|new year|μεσάνυχτα|ανάσταση|πάσχα|πρωτοχρον/i.test(x.title)) return x;
+    const start = x.start.slice(0, 10), last = x.end && ymd(Date.parse(x.end.slice(0, 10) + 'T00:00Z') + (/T23:59/.test(x.end) ? DAY : 0)), end = last > start && Date.parse(last) - Date.parse(start) > DAY ? last : null; return { ...x, start, end, allDay: true, ...(!end && { noHour: true }) };
+  });
+}
 const icsText = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 const fold = line => { const enc = new TextEncoder(), out = []; let cur = '', n = 0; for (const ch of line) { const b = enc.encode(ch).length; if (n + b > 74) { out.push(cur); cur = ' '; n = 1; } cur += ch; n += b; } out.push(cur); return out.join('\r\n'); };
 export function toIcs(events, { name, tz, stamp = new Date().toISOString(), by = 'Greek Community Events' }) {
