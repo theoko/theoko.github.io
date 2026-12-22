@@ -2,6 +2,33 @@
 
 Newest first.
 
+## 3.3.0 (2026-12-22)
+
+### Stock Trends
+- New page Puts: for each company whose insiders bought, a put under what they paid. You choose the date and the risk, and the page finds the strike, its worth and the chance that it ends under it. The numbers come from how much the share moved over the last year in SEC closing prices, not from market quotes, and the page says so.
+- Type the bid of your broker and the card says whether it pays more or less than last year's movement justifies.
+- The Backtest job also writes how much each share moved over the last year.
+- The menu fits on a laptop screen.
+
+### 0DTE
+- New tab Luck check in the backtest. It tosses a coin for the side of the same trades 5,000 times and shows how often the coin does as well as the rules.
+- It also picks the best setting on the first half of the days and shows how that setting did on the second half.
+
+### Argus
+- A form for the subject: what to look for, what makes it better, what to leave out, how far back and where. It writes the manifest, and a manifest still fills the form.
+- Each subject you search for is saved in your browser. One button searches all of them and lists what is new in each.
+- A social post that mentions the subject no longer ranks above a paper or a page about it.
+- "Copy for Claude" copies the best results as a reading list with a question on top.
+
+### tSearch
+- The weekly crawl gets an hour instead of half of one, because the last one ran out of time at 4,866 of 6,200 articles. A crawl that ends early is tried again the next day.
+
+### Greek Events
+- Correct a title, a day, an hour or a place, hide an event, or hide everything from one organizer. It stays in your browser, and you can undo it.
+- Share a link that opens one event.
+- Show only this weekend, the next 7 or the next 30 days.
+- When an event names no place, the details show the address of its organizer.
+
 ## 3.2.0 (2026-12-22)
 
 ### tSearch

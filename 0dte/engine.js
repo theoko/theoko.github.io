@@ -184,17 +184,18 @@ export function simulateDay(bars, orb, gex, date, cfg = DEFAULTS) {
   const tp = atWall ? wall - sg * cfg.wallOffset : far;
   const tpWhy = atWall ? (long ? 'Target at call wall' : 'Target at put wall') : 'Target';
 
-  let done = false;
-  for (const b of later) {
-    if (b.min <= trig.min) continue;
-    if (long ? b.l <= sl : b.h >= sl) { out.exit = sl; out.reason = 'Stop'; done = true; }        // stop first: the conservative order
-    else if (long ? b.h >= tp : b.l <= tp) { out.exit = tp; out.reason = tpWhy; done = true; }
-    else if (b.min >= cfg.eodClose) { out.exit = b.c; out.reason = 'End of day'; done = true; }
-    if (done) { out.exitMin = b.min; break; }
+  return { ...out, ...leave(bars, trig.min, { e, long, tp, sl, tpWhy }, cfg), result: 'TRADED', tp, sl };
+}
+/** How a position that opened at the close of the bar `min` ends, and what it makes. */
+export function leave(bars, min, { e, long, tp, sl, tpWhy = 'Target' }, cfg = DEFAULTS) {
+  const last = bars[bars.length - 1], out = { exit: last.c, exitMin: last.min, reason: 'Last bar' }, end = (exit, reason, b) => Object.assign(out, { exit, reason, exitMin: b.min });
+  for (const b of bars) {
+    if (b.min <= min || b.min < cfg.breakoutStart) continue;
+    if (long ? b.l <= sl : b.h >= sl) { end(sl, 'Stop', b); break; }        // stop first: the conservative order
+    if (long ? b.h >= tp : b.l <= tp) { end(tp, tpWhy, b); break; }
+    if (b.min >= cfg.eodClose) { end(b.c, 'End of day', b); break; }
   }
-  if (!done) { const last = bars[bars.length - 1]; out.exit = last.c; out.exitMin = last.min; out.reason = 'Last bar'; }
-  const pts = sg * (out.exit - e);
-  return { ...out, result: 'TRADED', tp, sl, points: round2(pts), dollars: round2(pts * cfg.multiplier * cfg.contracts - cfg.costPerTrade) };
+  const pts = (long ? 1 : -1) * (out.exit - e); return { ...out, points: round2(pts), dollars: round2(pts * cfg.multiplier * cfg.contracts - cfg.costPerTrade) };
 }
 
 // ---------- full run ----------

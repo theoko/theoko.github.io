@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import * as E from '../0dte/engine.js'; import { simulate, rng } from '../0dte/data.js';
+import * as E from '../0dte/engine.js'; import { simulate, rng } from '../0dte/data.js'; import { coin, halves } from '../0dte/luck.js';
 const want = JSON.parse(fs.readFileSync(new URL('./fixtures/orb-reference.json', import.meta.url))).configs;
 const configs = { live: {}, both_nocap: { direction: null, maxOrbRange: null }, dirgex: { direction: null, directionalGex: true, maxOrbRange: null }, nofilter: { direction: null, maxOrbRange: null, chopThreshold: 1e15 }, tight: { direction: null, maxOrbRange: null, stopPct: 0.002, targetPct: 0.003, chopThreshold: 1e15 } };
 const result = { NO_BREAKOUT: 'NO_BREAKOUT', GEX_FILTERED: 'GEX_FILTERED', FILTERED: 'CUSTOM_FILTERED', TRADED: 'TRADED' }, why = { Stop: 'STOP_LOSS', Target: 'TAKE_PROFIT (DEFAULT_1PCT)', 'Target at call wall': 'TAKE_PROFIT (CALL_WALL)', 'Target at put wall': 'TAKE_PROFIT (PUT_WALL)', 'End of day': 'EOD_AUTO_CLOSE', 'Last bar': 'EOD_FALLBACK' };
@@ -21,4 +21,19 @@ test('dashboard summaries: tallies, quantiles, cushions, weekdays and bins', asy
   const r = [-0.006, -0.002, 0, 0.001]; assert.deepEqual(E.byCushion(r, [0, 0.0025, 0.01]).map(x => x.wins), [1, 3, 4]); assert.deepEqual(E.lateStats(r).worst, -0.006);
   const late = [{ date: '2026-01-05', ret: 0 }, { date: '2026-01-05', ret: -0.01 }, { date: '2026-01-09', ret: 0.01 }]; assert.deepEqual(E.byWeekday(late, 0.0025).map(x => [x.day, x.n, x.rate]), [['Monday', 2, 0.5], ['Friday', 1, 1]]);
   const b = E.histogram([0, 1, 2, 3, 4], 4); assert.deepEqual(b.map(x => x.n), [1, 1, 1, 2]); assert.equal(E.histogram([2, 2], 3).reduce((s, x) => s + x.n, 0), 2);
+});
+
+const free = { ...E.DEFAULTS, direction: null, maxOrbRange: null, chopThreshold: Infinity };
+test('coin: a market without an edge does not look like one', () => {
+  let low = 0, sum = 0; const N = 30; for (let seed = 1; seed <= N; seed++) { const d = E.groupDays(simulate({ sessions: 80, seed, end: Date.UTC(2026, 10, 30) })), k = coin(d, E.runBacktest(d, new E.Gex(free), free), free, { runs: 400 }); sum += k.p; if (k.p < 0.05) low++; }
+  assert.ok(sum / N > 0.35 && sum / N < 0.65, `mean ${sum / N}`); assert.ok(low <= 5, `${low} of ${N} looked special`);
+});
+test('coin: a rule that always picks the right side stands out, and the wrong side is priced with the same rules', () => {
+  const d = E.groupDays(simulate({ sessions: 80, seed: 2, end: Date.UTC(2026, 10, 30) })), real = E.runBacktest(d, new E.Gex(free), free).filter(t => t.result === 'TRADED'), side = (t, long) => { const e = t.entry; return { ...t, direction: long ? 'LONG' : 'SHORT', ...E.leave(d.get(t.date), t.entryMin, { e, long, sl: e * (1 + (long ? -1 : 1) * free.stopPct), tp: e * (1 + (long ? 1 : -1) * free.targetPct) }, free) }; };
+  const flat = { ...free, slipEntry: 0 }, wise = real.map(t => { const a = side(t, true), b = side(t, false); return a.dollars > b.dollars ? a : b; }), k = coin(d, wise, flat); assert.equal(k.p, 0); assert.ok(k.other < k.real && k.mid < k.real); assert.ok(Math.abs(k.mid - (k.real + k.other) / 2) < Math.abs(k.real - k.other) / 10);
+  assert.deepEqual(coin(d, wise, flat).p, k.p); assert.equal(coin(d, wise.slice(0, 4), flat), null);
+});
+test('halves: the winner is chosen before the cut and judged after it', () => {
+  const gexOf = c => new E.Gex(c), w = halves(days, gexOf, free, { least: 5 }), dates = [...days.keys()]; assert.equal(w.cut, dates[60]); assert.ok(w.rows.every(r => r.first.trades < 5 || r.first.avg <= w.best.first.avg)); assert.ok(w.rank >= 1 && w.rank <= w.of);
+  const late = new Map([...days].filter(([d]) => d >= w.cut)), cfg = E.sweepGrid(free).find(v => v.label === w.best.label).cfg; assert.equal(w.best.second.total, E.summarize(E.runBacktest(late, gexOf(cfg), cfg)).total); assert.equal(halves(new Map([...days].slice(0, 30)), gexOf, free), null);
 });

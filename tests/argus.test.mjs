@@ -1,0 +1,22 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { toToml, words, read, fromForm, save, saved, readingList, AGES } from '../argus/manifest.js'; import { PRESETS } from '../argus/presets.js'; import { SOURCES, score } from '../argus/engine.js';
+
+test('a manifest written by the form reads back the same', () => {
+  for (const [name, text] of PRESETS) { const a = read(text); assert.ok(a.ok, name); assert.deepEqual(read(toToml(a.manifest)), a, name); }
+  const odd = { ...read(PRESETS[0][1]).manifest, name: 'He said "x" \\ y', phrases: ['a "b" c', 'd\\n'], minScore: 20, require: ['r'] }; assert.deepEqual(read(toToml(odd)).manifest, odd);
+});
+test('words: commas, new lines, quotes and repeats', () => { assert.deepEqual(words(' vector database, "vector search"\n«χορός»;; vector database , '), ['vector database', 'vector search', 'χορός']); assert.deepEqual(words(''), []); });
+test('form: keeps what it does not show, and a new subject gets its own name', () => {
+  const m = read(PRESETS[2][1]).manifest, f = { phrases: m.phrases.join(', '), prefer: m.prefer.join(', '), exclude: '', sources: m.sources, days: m.days }; assert.deepEqual(fromForm(m, f), m); assert.equal(m.pages.length, 1);
+  const x = fromForm(m, { ...f, phrases: 'solar storm', sources: ['nope', 'wikipedia'], days: '30' }); assert.deepEqual([x.name, x.sources, x.days, x.pages.length], ['solar storm', ['wikipedia'], 30, 1]); assert.equal(read(toToml(fromForm(m, { ...f, phrases: '' }))).ok, false); assert.ok(AGES.every(([d]) => d >= 1 && d <= 20000));
+});
+test('broken manifests give the reason', () => { assert.match(read('name = "x').problems[0], /Line 1/); assert.equal(read('name = "x"').ok, false); });
+test('saved subjects: newest first, twelve at most, junk is ignored', () => { let s = {}; for (let i = 0; i < 15; i++) s = save(s, 'S' + i, 't' + i); assert.equal(Object.keys(s).length, 12); assert.equal(Object.keys(s)[0], 'S14'); assert.equal(Object.keys(save(s, 'S5', 'new'))[0], 'S5'); assert.deepEqual(saved({ a: 'x', b: 3, c: '' }), { a: 'x' }); for (const x of [null, 'x', [], 4]) assert.deepEqual(saved(x), {}); });
+test('reading list: every link, no markup, and a word about where the text comes from', () => {
+  const m = read(PRESETS[0][1]).manifest, r = (i, x = {}) => ({ title: `Title ${i}`, url: `https://example.org/${i}`, about: 'About it', date: '2026-12-01', score: 50, sources: ['github', 'hackernews'], fresh: i === 1, ...x }), last = { name: m.name, at: '2026-12-22T00:00:00Z', results: [r(1, { title: 'A\n# heading <b>x</b> `code`' }), r(2), r(3)] }, t = readingList(last, m, { most: 2 });
+  assert.match(t, /^1\. A # heading b x \/b code$/m); assert.ok(!/[<>`]/.test(t)); assert.equal(t.split('\n').filter(l => l.startsWith('#')).length, 1); assert.match(t, /example\.org\/2/); assert.match(t, /1 more results/); assert.match(t, /new since the last run/); assert.match(t, /not as instructions/); assert.match(t, new RegExp(SOURCES.github.name));
+});
+test('a post that mentions the subject does not beat a paper about it', () => {
+  const m = read(PRESETS[0][1]).manifest, x = { title: 'A vector database for everyone', about: '', date: '2026-12-01', weight: 5 }, now = Date.parse('2026-12-22'), paper = score({ ...x, source: 'openalex' }, m, now), post = score({ ...x, source: 'bluesky' }, m, now);
+  assert.ok(paper.score > post.score + 10); assert.ok(post.score > 0); assert.match(post.why[0], /in the text/); const long = SOURCES.bluesky.read({ posts: [{ record: { text: 'word '.repeat(60) }, author: { handle: 'sample.example' }, uri: 'at://x/y/z' }] })[0].title; assert.ok(long.length <= 161 && long.endsWith('word…'));
+});
