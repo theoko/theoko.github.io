@@ -2,7 +2,7 @@ import { h, fill, compact } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
 import { dataTable } from '../assets/lib/table.js';
 import { linesChart, barChart } from '../assets/lib/chart.js';
-import { PRESETS, HOLDS, pick, stats, unpack, answer, drawdown } from './backtest.js'; import * as house from './house.js'; import { howBoth, howHouse, members, sold, waited } from './house-page.js';
+import { PRESETS, HOLDS, pick, stats, unpack, answer, drawdown } from './backtest.js'; import * as house from './house.js'; import { howBoth, howHouse, members, sold, waited } from './house-page.js'; import { putsPast } from './puts-past-page.js';
 
 const NAMES = { all: ['Every purchase', 'purchases of $100,000 or more'], cluster: ['Three or more buyers', 'purchases where at least three insiders bought within 30 days'], top: ['Top officers', 'purchases by a chief executive, finance chief, president or chair'], big: ['$1M or more', 'purchases of $1 million or more'] };
 const HOUSE = { all: ['Every purchase', 'purchases by members of the House'], big: ['$50K or more', 'purchases reported at more than $50,000'], several: ['Several members', 'purchases where at least two members bought within 30 days'] };
@@ -11,6 +11,7 @@ const WHOSE = {
   insiders: { tab: 'Company insiders', file: 'backtest/insiders.json', names: NAMES, presets: PRESETS, read: d => ({ list: d.trades.map(x => unpack(x)), curves: d.curves }), how: d => how(d) },
   house: { tab: 'House members', file: 'house/past.json', names: HOUSE, presets: house.PRESETS, read: d => ({ list: d.buys.map(x => house.unpack(x, d.people)), sells: d.sells.map(x => house.unpack(x, d.people)), curves: d.curves }), how: howHouse },
   both: { tab: 'Both at once', file: 'house/past.json', names: { both: ['Both at once', 'companies that insiders and members of the House bought within 90 days of each other'] }, presets: { both: { min: 0 } }, read: d => ({ list: d.both.map(x => house.unpack(x)), curves: d.curves }), how: howBoth },
+  puts: { tab: 'Selling puts', file: 'backtest/puts.json', page: putsPast },
 };
 const TIME = ['1 month', '3 months', '6 months', '12 months'], INDEX = { SPY: ['S&P 500', 'the S&P 500'], IWM: ['Small companies', 'the Russell 2000 index of small companies'] };
 const sign = (x, d = 1) => { if (x == null) return '—'; const t = Math.abs(x * 100).toFixed(d); return `${+t ? (x < 0 ? '−' : '+') : ''}${t}%`; }, tone = x => (x == null ? '' : x < 0 ? 'bad' : 'good'), num = n => n.toLocaleString('en-US'), date = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
@@ -21,6 +22,7 @@ const bring = tabs => { const on = tabs.querySelector('.on'); tabs.scrollLeft = 
 export function backtest(host, use, arg) {
   who = Object.hasOwn(WHOSE, arg || '') ? arg : 'insiders'; const w = WHOSE[who], mine = who, tabs = h('div', { class: 'tabs', role: 'group', 'aria-label': 'Whose purchases' }, Object.entries(WHOSE).map(([k, x]) => h('a', { href: '#backtest' + (k === 'insiders' ? '' : '=' + k), 'aria-current': k === who && 'true', class: k === who && 'on' }, x.tab)));
   if (got[who]) { data = got[who]; if (shown !== who) { shown = who; draw(host, use); } return; } shown = null; fill(host, tabs, h('div', { class: 'panel row' }, h('span', { class: 'spin' }), 'Loading filings and prices')); bring(tabs);
+  if (w.page) return void loadData(w.file).then(d => { if (who === mine) { fill(host, tabs, w.page(d)); bring(tabs); } }, () => who === mine && fill(host, tabs, h('div', { class: 'note bad' }, 'The backtest did not load. Reload the page to try again.')));
   loadData(w.file).then(d => { got[mine] = { ...d, ...w.read(d), tabs, years: Math.round(d.days.length / 252) }; for (const e of [...got[mine].list, ...(got[mine].sells || [])]) e.c = mine === 'insiders' ? d.names[e.t] : house.company(d.names[e.t]); if (who === mine) { data = got[mine]; shown = mine; draw(host, use); } }, () => who === mine && fill(host, tabs, h('div', { class: 'note bad' }, 'The backtest did not load. Reload the page to try again.')));
 }
 
