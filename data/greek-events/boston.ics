@@ -6,6 +6,32 @@ X-WR-CALNAME:Greek events: Boston
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
+UID:knclu8-6rd4vr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:☦️ Forefeast of the Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/22/2026 Saints and Feast
+ s: Forefeast of the Nativity\; Great Martyr Anastasia of Rome\; Martyrs C
+ hrysogonus and Theodota\; Church of the Holy Sepulchre Strict Fast Epistl
+ e Reading: Hebrews 9:8-23 Brethren\, by this the Holy Spir\nAnnunciation 
+ Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:knclu8-1p3qp4w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:☦️ Forefeast of the Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/22/2026 Saints and Feast
+ s: Forefeast of the Nativity\; Great Martyr Anastasia of Rome\; Martyrs C
+ hrysogonus and Theodota\; Church of the Holy Sepulchre Strict Fast Epistl
+ e Reading: Hebrews 9:8-23 Brethren\, by this the Holy Spir\nSaint John th
+ e Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:c3gflp-147b2ol@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261222
@@ -13,6 +39,32 @@ DTEND;VALUE=DATE:20261223
 SUMMARY:HAA XMAS Program
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:kxc7j7-6hdj6s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:☦️ Forefeast of the Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/23/2026 Saints and Feast
+ s: Forefeast of the Nativity\; 10 Martyrs of Crete\; Paul of Neo-Caesarea
+ \; Founding of Agia Sophia\; Naoum the Illuminator\; Nicholas & John the 
+ New Martyrs Strict Fast Epistle Reading: Hebrews 10:1-18 Br\nAnnunciation
+  Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kxc7j7-1pdqatv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:☦️ Forefeast of the Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/23/2026 Saints and Feast
+ s: Forefeast of the Nativity\; 10 Martyrs of Crete\; Paul of Neo-Caesarea
+ \; Founding of Agia Sophia\; Naoum the Illuminator\; Nicholas & John the 
+ New Martyrs Strict Fast Epistle Reading: Hebrews 10:1-18 Br\nSaint John t
+ he Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1wbb5gw-t3xltt@greek-community-events
@@ -24,6 +76,41 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:etof5f-67dxht@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:☦️ Eve of the Nativity of Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/24/2026 Saints and Feast
+ s: Eve of the Nativity of Christ\; Martyr Eugenia and those with her Stri
+ ct Fast Epistle Reading: Hebrews 1:1-12 IN MANY AND VARIOUS WAYS God spok
+ e of old to our fathers by the prophets\; but in these l\nAnnunciation Of
+  The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:etof5f-1qrobaq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:☦️ Eve of the Nativity of Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/24/2026 Saints and Feast
+ s: Eve of the Nativity of Christ\; Martyr Eugenia and those with her Stri
+ ct Fast Epistle Reading: Hebrews 1:1-12 IN MANY AND VARIOUS WAYS God spok
+ e of old to our fathers by the prophets\; but in these l\nSaint John the 
+ Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fcm7s6-adkvcm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Christmas Eve
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:199mfsn-c50jsi@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T140000Z
@@ -31,6 +118,45 @@ DTEND:20261224T160000Z
 SUMMARY:Royal Hours
 DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kndn50-1oq7bhl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T140000Z
+DTEND:20261224T150000Z
+SUMMARY:Royal Hours of Christmas
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mg9mqf-1ak3qta@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T150000Z
+DTEND:20261224T160000Z
+SUMMARY:The Great and Royal Hours of Christmas
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationbrockton.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1b18rv0-8dqn1m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T213000Z
+DTEND:20261224T223000Z
+SUMMARY:Vesperal Liturgy
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tu7dw2-3eqdyz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T220000Z
+DTEND:20261224T230000Z
+SUMMARY:🙏 Eve of Nativity Vesperal Liturgy
+DESCRIPTION:Follow along the service: https://dcs.goarch.org/goa/dcs/dcs.h
+ tml Or find the App: The Digital Chant Stand of the Greek Orthodox Archdi
+ ocese of America https://apps.apple.com/us/app/digital-chant-stand/id…\
+ nSaint Philip Greek Orthodox Church
+URL:https://www.stphilipnashua.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:jvfrpp-d6815c@greek-community-events
@@ -79,6 +205,24 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1ft9ryc-165h19p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T233000Z
+DTEND:20261225T003000Z
+SUMMARY:Vesperal Divine Liturgy of St. Basil the Great
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationbrockton.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1m42qsu-1v3ugg0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T233000Z
+DTEND:20261225T020000Z
+SUMMARY:VESPERAL DIVINE LITURGY- Christmas Eve
+DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
+URL:https://www.bostoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:12snmjr-8ayh6v@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261225
@@ -86,6 +230,15 @@ DTEND;VALUE=DATE:20261226
 SUMMARY:Christmas
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1txzlup-ankh1l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Christmas Day
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:10sv70-129duts@greek-community-events
@@ -96,6 +249,32 @@ SUMMARY:Holy Nativity of Our Lord and Savior Jesus Christ - Ή Γέννη
  σις Τού Κυρίου ημών Ιησού Χριστού
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tvnapm-5xebsu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:The Nativity of Our Lord and Savior\, Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/25/2026 Saints and Feast
+ s: The Nativity of Our Lord and Savior\, Jesus Christ\; The Adoration of 
+ the Magi\; The Commemoration of the Shepherds Fast Free Matins Gospel Rea
+ ding: Matthew 1:18-25 The birth of Jesus Christ took plac\nAnnunciation O
+ f The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tvnapm-1r1nwzp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:The Nativity of Our Lord and Savior\, Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/25/2026 Saints and Feast
+ s: The Nativity of Our Lord and Savior\, Jesus Christ\; The Adoration of 
+ the Magi\; The Commemoration of the Shepherds Fast Free Matins Gospel Rea
+ ding: Matthew 1:18-25 The birth of Jesus Christ took plac\nSaint John the
+  Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:13m0a2a-9xhp5t@greek-community-events
@@ -116,6 +295,33 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:11xzieh-1yjt2b9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T133000Z
+DTEND:20261225T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationbrockton.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11xzieh-1xtt22c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T133000Z
+DTEND:20261225T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:175vhom-15pqmls@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T133000Z
+DTEND:20261225T163000Z
+SUMMARY:ORTHROS @ DIVINE LITURGY- The Nativity of our Lord
+DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
+URL:https://www.bostoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:vo16ao-1yvftaw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T133000Z
@@ -123,6 +329,18 @@ DTEND:20261225T160000Z
 SUMMARY:Orthros and Liturgy for the Nativity
 DESCRIPTION:Saint John the Baptist Hellenic Orthodox Church
 URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:w2u76b-12oyqx1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T140000Z
+DTEND:20261225T151500Z
+SUMMARY:🌟 Nativity Liturgy (no othros/matins)
+DESCRIPTION:Follow along the service: https://dcs.goarch.org/goa/dcs/dcs.h
+ tml Or\, download the App: The Digital Chant Stand of the Greek Orthodox 
+ Archdiocese of America https://apps.apple.com/us/app/digital-chant-stand/
+ id…\nSaint Philip Greek Orthodox Church
+URL:https://www.stphilipnashua.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:yriarz-9m3ho4@greek-community-events
@@ -152,6 +370,15 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:34i578-13xw6yp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T143000Z
+DTEND:20261225T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1h5suee-g7m0n9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T150000Z
@@ -160,6 +387,41 @@ SUMMARY:Christmas Liturgy (The Nativity of Jesus Christ)
 DESCRIPTION:Christmas Day Services are Orthros at 9:00am with Divine Litur
  gy at 10:00 am.\nHoly Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:4ktsgi-1qa25u1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T150000Z
+DTEND:20261225T160000Z
+SUMMARY:The Nativity of Our Lord Divine Liturgy
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationbrockton.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ytyvr-5neq3v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Afterfeast of the Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/26/2026 Saints and Feast
+ s: Afterfeast of the Nativity\; Synaxis of the Theotokos\; Euthemios the 
+ Confessor\; Hieromartyr Constantine of Russia\; Constantius the Holy Mart
+ yr\; Barlaam of Valaam Fast Free Epistle Reading: I Timothy\nAnnunciation
+  Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ytyvr-1q7p3ws@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Afterfeast of the Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/26/2026 Saints and Feast
+ s: Afterfeast of the Nativity\; Synaxis of the Theotokos\; Euthemios the 
+ Confessor\; Hieromartyr Constantine of Russia\; Constantius the Holy Mart
+ yr\; Barlaam of Valaam Fast Free Epistle Reading: I Timothy\nSaint John t
+ he Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:fnkl9x-5df4ew@greek-community-events
@@ -171,6 +433,41 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1qtbsar-j0m75g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Orthros 9am Divine Liturgy 10am
+DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church
+URL:https://www.stphilipnashua.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:55t03n-5df4ew@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Sunday after Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/27/2026 Saints and Feast
+ s: Sunday after Nativity\; Afterfeast of the Nativity\; Protomartyr Steve
+ n\; Theodore the Branded\; Theodore\, Patriarch of Constantinople Fast Fr
+ ee Plagal of the First Tone Eothinon 8 Matins Gospel Readin\nAnnunciation
+  Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:55t03n-1qhoplr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Sunday after Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/27/2026 Saints and Feast
+ s: Sunday after Nativity\; Afterfeast of the Nativity\; Protomartyr Steve
+ n\; Theodore the Branded\; Theodore\, Patriarch of Constantinople Fast Fr
+ ee Plagal of the First Tone Eothinon 8 Matins Gospel Readin\nSaint John t
+ he Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:j6twn8-172kyvv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T130000Z
@@ -178,6 +475,15 @@ DTEND:20261227T140000Z
 SUMMARY:Orthros
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1etu27z-1gnpydn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationbrockton.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1etu27z-rs5m3m@greek-community-events
@@ -188,6 +494,25 @@ SUMMARY:Orthros
 DESCRIPTION:8:30am Orthros followed by 9:45 Divine Liturgy\nSaint John the
   Baptist Hellenic Orthodox Church
 URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1etu27z-7dlnjy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:n7iio4-nnrn2y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T163000Z
+SUMMARY:Orthros & Divine Liturgy
+LOCATION:The Cathedral-Boston
+DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
+URL:https://www.bostoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:n7iio4-d1cv3d@greek-community-events
@@ -235,6 +560,15 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:dkg9g2-j1im1f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T143000Z
+DTEND:20261227T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1gp5or2-1wukzhj@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T144500Z
@@ -251,6 +585,84 @@ DTEND:20261227T170000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:8594i6-53fipx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:20\,000 Martyrs burned in Nicomedia
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/28/2026 Saints and Feast
+ s: 20\,000 Martyrs burned in Nicomedia\; Martyr Glycerus\; Simon of Simon
+ opetra\; Afterfeast of the Nativity Fast Free Epistle Reading: Hebrews 11
+ :17-31 Brethren\, by faith Abraham\, when he was tested\, off\nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8594i6-1rvmq2m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:20\,000 Martyrs burned in Nicomedia
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/28/2026 Saints and Feast
+ s: 20\,000 Martyrs burned in Nicomedia\; Martyr Glycerus\; Simon of Simon
+ opetra\; Afterfeast of the Nativity Fast Free Epistle Reading: Hebrews 11
+ :17-31 Brethren\, by faith Abraham\, when he was tested\, off\nSaint John
+  the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:105nnpe-4tfx0y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:14\,000 infants (Holy Innocents) slain by Herod in Bethlehem
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/29/2026 Saints and Feast
+ s: 14\,000 infants (Holy Innocents) slain by Herod in Bethlehem\; Abbot M
+ arcellus\; Thaddeus the Confessor\; Afterfeast of the Nativity\; George\,
+  Bishop of Nicomedia Fast Free Epistle Reading: Hebrews 2:11\nAnnunciatio
+ n Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:105nnpe-1s5mbrl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:14\,000 infants (Holy Innocents) slain by Herod in Bethlehem
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/29/2026 Saints and Feast
+ s: 14\,000 infants (Holy Innocents) slain by Herod in Bethlehem\; Abbot M
+ arcellus\; Thaddeus the Confessor\; Afterfeast of the Nativity\; George\,
+  Bishop of Nicomedia Fast Free Epistle Reading: Hebrews 2:11\nSaint John 
+ the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v29lso-5nbklw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Great Martyr Anysia
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/30/2026 Saints and Feast
+ s: Great Martyr Anysia\; Gideon the New\; Martyr Philetaerus\; Archimandr
+ ite Leondus\; Afterfeast of the Nativity Fast Free Epistle Reading: James
+  1:1-18 James\, a servant of God and of the Lord Jesus Chri\nAnnunciation
+  Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v29lso-rt7qzz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Great Martyr Anysia
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/30/2026 Saints and Feast
+ s: Great Martyr Anysia\; Gideon the New\; Martyr Philetaerus\; Archimandr
+ ite Leondus\; Afterfeast of the Nativity Fast Free Epistle Reading: James
+  1:1-18 James\, a servant of God and of the Lord Jesus Chri\nSaint John t
+ he Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1s4vuku-1wtk1s@greek-community-events
@@ -280,6 +692,32 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:v7awcn-5xb6av@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Apodosis of Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/31/2026 Saints and Feast
+ s: Apodosis of Nativity\; Righteous Melania\; Zoticus\, Patron of Orphans
+  Fast Free Epistle Reading: James 1:19-27 My beloved brethren\, let every
+  man be quick to hear\, slow to speak\, slow to anger\, for t\nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:v7awcn-rj85b0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Apodosis of Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/31/2026 Saints and Feast
+ s: Apodosis of Nativity\; Righteous Melania\; Zoticus\, Patron of Orphans
+  Fast Free Epistle Reading: James 1:19-27 My beloved brethren\, let every
+  man be quick to hear\, slow to speak\, slow to anger\, for t\nSaint John
+  the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:16ayfaa-8b1mou@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261231
@@ -298,6 +736,32 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:i127x4-15u691f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Circumcision of Our Lord and Savior Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/01/2027 Saints and Feast
+ s: Circumcision of Our Lord and Savior Jesus Christ\; Basil the Great\; E
+ mmelia\; Gregory\, Bishop of Nanzianzos\; Peter the New Martyr of the Pel
+ oponnesos\; Theodotos the Martyr\; Righteous Theodosios\; Mart\nAnnunciat
+ ion Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:i127x4-sjuqf4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Circumcision of Our Lord and Savior Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/01/2027 Saints and Feast
+ s: Circumcision of Our Lord and Savior Jesus Christ\; Basil the Great\; E
+ mmelia\; Gregory\, Bishop of Nanzianzos\; Peter the New Martyr of the Pel
+ oponnesos\; Theodotos the Martyr\; Righteous Theodosios\; Mart\nSaint Joh
+ n the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1mv1y6x-t3r2fx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270101
@@ -307,6 +771,24 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:qhgxae-x5hovw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Feast of Circumcision
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jiky1u-x5hovw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:St. Basil
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:fpawz4-skg6se@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T133000Z
@@ -314,6 +796,16 @@ DTEND:20270101T154500Z
 SUMMARY:New Year's Orthros & Divine Litrugy
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:luj684-ddbf55@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T133000Z
+DTEND:20270101T163000Z
+SUMMARY:ORTHROS & DIVINE LITURGY: St. Basil the Great\, New Year\, Circumc
+ ision of our Lord
+DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
+URL:https://www.bostoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:wjf1rz-u56kta@greek-community-events
@@ -352,6 +844,67 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:srw62r-1645uqe@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Forefeast of Epiphany Begins
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/02/2027 Saints and Feast
+ s: Forefeast of Epiphany Begins\; Pope Sylvester\; Cosmas\, Abp. of Const
+ antinople\; Seraphim of Sarov\; Juliana of Lazarevskoe\; Hieromartyr Thea
+ genes of Parios\; Theopemptos\; Theodota\, Mother of the Holy A\nAnnuncia
+ tion Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:srw62r-tdtji1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Forefeast of Epiphany Begins
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/02/2027 Saints and Feast
+ s: Forefeast of Epiphany Begins\; Pope Sylvester\; Cosmas\, Abp. of Const
+ antinople\; Seraphim of Sarov\; Juliana of Lazarevskoe\; Hieromartyr Thea
+ genes of Parios\; Theopemptos\; Theodota\, Mother of the Holy A\nSaint Jo
+ hn the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qu1e82-fw0tcd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Orthros 9am Divine Liturgy 10am
+DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church
+URL:https://www.stphilipnashua.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:7ki2dt-16e5gfd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Sunday before Epiphany
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/03/2027 Saints and Feast
+ s: Sunday before Epiphany\; Forefeast of the Theophany\; Prophet Malachi\
+ ; Martyr Gordios\; Genevieve of Paris\; Peter of Atroas\; Akakios the Won
+ derworker\; Thomais of Lesbos Fast Free Plagal of the Second \nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7ki2dt-t3txt2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Sunday before Epiphany
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/03/2027 Saints and Feast
+ s: Sunday before Epiphany\; Forefeast of the Theophany\; Prophet Malachi\
+ ; Martyr Gordios\; Genevieve of Paris\; Peter of Atroas\; Akakios the Won
+ derworker\; Thomais of Lesbos Fast Free Plagal of the Second \nSaint John
+  the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1vpnmex-1rxy8om@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T130000Z
@@ -369,6 +922,25 @@ SUMMARY:Orthros
 DESCRIPTION:8:30am Orthros followed by 9:45 Divine Liturgy\nSaint John the
   Baptist Hellenic Orthodox Church
 URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xv5gw2-14ddkzv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T133000Z
+DTEND:20270103T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lxcceh-q95yyn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T133000Z
+DTEND:20270103T163000Z
+SUMMARY:Orthros & Divine Liturgy
+LOCATION:The Cathedral-Boston
+DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
+URL:https://www.bostoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ijoehn-1h6pf6c@greek-community-events
@@ -416,6 +988,15 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1h6xubj-1muq61i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T143000Z
+DTEND:20270103T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1fsbjr3-z06nvi@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T144500Z
@@ -434,6 +1015,32 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1ek42cd-16o524c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Forefeast of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/04/2027 Saints and Feast
+ s: Forefeast of the Theophany of Our Lord and Saviour Jesus Christ\; Syna
+ xis of the 70 Apostles\; Theoctistus the Righteous\; Nikephoros the Leper
+ \; Monk Zosimos and Athanasios the Notary\; Righteous Apoll\nAnnunciation
+  Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ek42cd-txsqvz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Forefeast of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/04/2027 Saints and Feast
+ s: Forefeast of the Theophany of Our Lord and Saviour Jesus Christ\; Syna
+ xis of the 70 Apostles\; Theoctistus the Righteous\; Nikephoros the Leper
+ \; Monk Zosimos and Athanasios the Notary\; Righteous Apoll\nSaint John t
+ he Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1u65dvl-1wn7ogb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270104T204500Z
@@ -441,6 +1048,59 @@ DTEND:20270104T230000Z
 SUMMARY:Greek School-Vasilopita
 DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kz36wc-16y4ntb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:☦️ Eve of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/05/2027 Saints and Feast
+ s: Eve of the Theophany of Our Lord and Saviour Jesus Christ\; Martyrs Th
+ eopemptus and Theonas\; Syncletiki of Alexandria\; Gregory of Akrita\; Ap
+ ollinaria of Egypt Strict Fast Epistle Reading: I Corinthi\nAnnunciation 
+ Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kz36wc-tnt570@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:☦️ Eve of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/05/2027 Saints and Feast
+ s: Eve of the Theophany of Our Lord and Saviour Jesus Christ\; Martyrs Th
+ eopemptus and Theonas\; Syncletiki of Alexandria\; Gregory of Akrita\; Ap
+ ollinaria of Egypt Strict Fast Epistle Reading: I Corinthi\nSaint John th
+ e Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kaf3gg-w1ja40@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Epiphany Eve
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pbnfuo-1yech5b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T140000Z
+DTEND:20270105T150000Z
+SUMMARY:Royal Hours of Theophany
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gslwy-15qpjnc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T213000Z
+DTEND:20270105T223000Z
+SUMMARY:Vesperal Liturgy
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:zorjgh-bj0kt2@greek-community-events
@@ -461,6 +1121,41 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:q8nit7-wvi36x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Epiphany
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gmninv-17849ia@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:The Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/06/2027 Saints and Feast
+ s: The Theophany of Our Lord and Saviour Jesus Christ\; Theophan the Recl
+ use Fast Free Matins Gospel Reading: Mark 1:9-11 At that time\, Jesus cam
+ e from Nazareth of Galilee and was baptized by John in t\nAnnunciation Of
+  The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gmninv-uhry9x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:The Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/06/2027 Saints and Feast
+ s: The Theophany of Our Lord and Saviour Jesus Christ\; Theophan the Recl
+ use Fast Free Matins Gospel Reading: Mark 1:9-11 At that time\, Jesus cam
+ e from Nazareth of Galilee and was baptized by John in t\nSaint John the 
+ Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1nh0dwm-r5tul4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270106
@@ -477,6 +1172,15 @@ DTEND;VALUE=DATE:20270107
 SUMMARY:Theophany of Our Lord\, God and Savior Jesus Christ
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lu2b0x-fk2cpg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T133000Z
+DTEND:20270106T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1scah0v-t8w0gb@greek-community-events
@@ -515,6 +1219,15 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:15b2lp8-l6qme9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T143000Z
+DTEND:20270106T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1bjl1i5-1x2m0n1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T150000Z
@@ -551,6 +1264,41 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:18ktpry-wlihhy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:St. John
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dvo2rf-17i3v79@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Synaxis of John the Holy Glorious Prophet\, Baptist\, & Forerunner
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/07/2027 Saints and Feast
+ s: Synaxis of John the Holy Glorious Prophet\, Baptist\, & Forerunner\; A
+ fterfeast of the Theophany\; Cedd\, Bishop of Scotland\; Abbot Fursey of 
+ Lagny Epistle Reading: Acts 19:1-8 In those days\, while Apol\nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dvo2rf-u7scky@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Synaxis of John the Holy Glorious Prophet\, Baptist\, & Forerunner
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/07/2027 Saints and Feast
+ s: Synaxis of John the Holy Glorious Prophet\, Baptist\, & Forerunner\; A
+ fterfeast of the Theophany\; Cedd\, Bishop of Scotland\; Abbot Fursey of 
+ Lagny Epistle Reading: Acts 19:1-8 In those days\, while Apol\nSaint John
+  the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1jl76yy-yl1ozs@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T133000Z
@@ -560,6 +1308,43 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:10pmdej-20w6tu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T143000Z
+DTEND:20270107T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1s9j6u0-17s3gw8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
+ hrist
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/08/2027 Saints and Feast
+ s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; Geo
+ rge of Hozeva\; Dominica the Righteous\; Attikos and Cyrus of Constantino
+ ple\; Emilianos the Confessor\, Bishop of Cyzikos\; Gregory \nAnnunciatio
+ n Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1s9j6u0-v1r5nv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
+ hrist
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/08/2027 Saints and Feast
+ s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; Geo
+ rge of Hozeva\; Dominica the Righteous\; Attikos and Cyrus of Constantino
+ ple\; Emilianos the Confessor\, Bishop of Cyzikos\; Gregory \nSaint John 
+ the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:12qt06a-1dsanqt@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270108T230000Z
@@ -567,6 +1352,76 @@ DTEND:20270109T000000Z
 SUMMARY:Vespers
 DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bdjreo-18232l7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Martyr Polyeuctus
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/09/2027 Saints and Feast
+ s: Martyr Polyeuctus\; Eustratios the Wonderworker\; Peter\, Bishop of Se
+ baste\; Theophany Afterfeast\; Philip\, Metropolitan of Moscow Epistle Re
+ ading: Ephesians 6:10-17 Brethren\, be strong in the Lord and\nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bdjreo-urrjyw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Martyr Polyeuctus
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/09/2027 Saints and Feast
+ s: Martyr Polyeuctus\; Eustratios the Wonderworker\; Peter\, Bishop of Se
+ baste\; Theophany Afterfeast\; Philip\, Metropolitan of Moscow Epistle Re
+ ading: Ephesians 6:10-17 Brethren\, be strong in the Lord and\nSaint John
+  the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ib5oeg-hp7ac2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:ST. GEORGE LADIES CHRISTMAS BRUNCH
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgelynn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pdfw2u-gq2rx9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Orthros 9am Divine Liturgy 10am
+DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church
+URL:https://www.stphilipnashua.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:10nu9io-1787f09@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Sunday after Epiphany
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/10/2027 Saints and Feast
+ s: Sunday after Epiphany\; Gregory of Nyssa\; Dometian\, Bishop of Melite
+ ne\; Theosebia the Deaconess\; Theophany Afterfeast\; Markianos\, Priest 
+ of the Great Church Grave Tone Eothinon 10 Matins Gospel Read\nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10nu9io-101gune@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Sunday after Epiphany
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/10/2027 Saints and Feast
+ s: Sunday after Epiphany\; Gregory of Nyssa\; Dometian\, Bishop of Melite
+ ne\; Theosebia the Deaconess\; Theophany Afterfeast\; Markianos\, Priest 
+ of the Great Church Grave Tone Eothinon 10 Matins Gospel Read\nSaint John
+  the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:y1s536-1787f09@greek-community-events
@@ -604,6 +1459,25 @@ SUMMARY:Orthros
 DESCRIPTION:8:30am Orthros followed by 9:45 Divine Liturgy\nSaint John the
   Baptist Hellenic Orthodox Church
 URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2wnw1i-quoe6f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T133000Z
+DTEND:20270110T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gxivi1-1iqfpsb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T133000Z
+DTEND:20270110T163000Z
+SUMMARY:Orthros & Divine Liturgy
+LOCATION:The Cathedral-Boston
+DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
+URL:https://www.bostoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:gxivi1-1yhlbdw@greek-community-events
@@ -651,6 +1525,15 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1ki5txf-nqx4ci@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T143000Z
+DTEND:20270110T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1lc7sib-1glqnre@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T144500Z
@@ -678,6 +1561,86 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholaslex.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:pjspa1-16y7tba@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/11/2027 Saints and Feast
+ s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; The
+ odosius the Cenobiarch\; Martyr Nikephoros of Crete\; Vitalis of Gaza Mat
+ ins Gospel Reading: Luke 6:17-23 At that time\, Jesus stoo\nAnnunciation 
+ Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pjspa1-10bggcd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/11/2027 Saints and Feast
+ s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; The
+ odosius the Cenobiarch\; Martyr Nikephoros of Crete\; Vitalis of Gaza Mat
+ ins Gospel Reading: Luke 6:17-23 At that time\, Jesus stoo\nSaint John th
+ e Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:optw74-16o87mb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/12/2027 Saints and Feast
+ s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; Mar
+ tyr Tatiana\; Hieromartyrs Basil and John\; Martyr Mertios\; Euthasia the
+  Virgin-Martyr\; Peter of Absalom\; Benedict Epistle Reading\nAnnunciatio
+ n Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:optw74-zhhn9g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/12/2027 Saints and Feast
+ s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; Mar
+ tyr Tatiana\; Hieromartyrs Basil and John\; Martyr Mertios\; Euthasia the
+  Virgin-Martyr\; Peter of Absalom\; Benedict Epistle Reading\nSaint John 
+ the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rd5eog-16e8lxc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
+ hrist
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/13/2027 Saints and Feast
+ s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; The
+  Holy Martyrs Hermylus and Stratonicus\; Theotokos - Mediatress\; Maximos
+  the Righteous\; Hilary of Poitiers\; Kentigern\, Bishop of \nAnnunciatio
+ n Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rd5eog-zrh8yf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
+ hrist
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/13/2027 Saints and Feast
+ s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; The
+  Holy Martyrs Hermylus and Stratonicus\; Theotokos - Mediatress\; Maximos
+  the Righteous\; Hilary of Poitiers\; Kentigern\, Bishop of \nSaint John 
+ the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1me5ige-12508es@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270113T144500Z
@@ -696,6 +1659,45 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:11uxkxe-18c5ts5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Leavetaking of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/14/2027 Saints and Feast
+ s: Leavetaking of the Theophany of Our Lord and Saviour Jesus Christ\; Ho
+ ly Fathers Slain at Sinai and Raitho\; Hieromartyrs Plato\, Michael and N
+ icholas\; Agnes the Virgin-martyr\; Sabbas (Sava)\, Archbish\nAnnunciatio
+ n Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11uxkxe-yxifvi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Leavetaking of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/14/2027 Saints and Feast
+ s: Leavetaking of the Theophany of Our Lord and Saviour Jesus Christ\; Ho
+ ly Fathers Slain at Sinai and Raitho\; Hieromartyrs Plato\, Michael and N
+ icholas\; Agnes the Virgin-martyr\; Sabbas (Sava)\, Archbish\nSaint John 
+ the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c30s5g-1826836@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:☦️ Paul of Thebes
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/15/2027 Saints and Feast
+ s: Paul of Thebes\; John the Hut-Dweller\; Pansophios the Martyr Strict F
+ ast Epistle Reading: Galatians 5:22-26\;6:1-2 Brethren\, the fruit of the
+  Spirit is love\, joy\, peace\, patience\, kindness\, goodness\,\nAnnunci
+ ation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1optmr0-1cgrv37@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270115T230000Z
@@ -705,6 +1707,32 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1hzkn7c-17s6me7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Veneration of Apostle Peter's Precious Chains
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/16/2027 Saints and Feast
+ s: Veneration of Apostle Peter's Precious Chains\; Righteous Makarios of 
+ Kalogeras\; Romilo the Monk\; New-Martyr Nicholas of Mytilene\; Peusippos
+ \, Elasippos\, Mesippos\, and Neonilla Epistle Reading: Acts \nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hzkn7c-ydj8hk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Veneration of Apostle Peter's Precious Chains
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/16/2027 Saints and Feast
+ s: Veneration of Apostle Peter's Precious Chains\; Righteous Makarios of 
+ Kalogeras\; Romilo the Monk\; New-Martyr Nicholas of Mytilene\; Peusippos
+ \, Elasippos\, Mesippos\, and Neonilla Epistle Reading: Acts \nSaint John
+  the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1q495pw-1oe5b2v@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270116T230000Z
@@ -712,6 +1740,41 @@ DTEND:20270117T000000Z
 SUMMARY:Trivia Night
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:t7qcb4-17i70p8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:12th Sunday of Luke
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/17/2027 Saints and Feast
+ s: 12th Sunday of Luke\; Anthony the Great\; Anthony the New of Veria\; N
+ ew Martyr George of Ioannina\; Theodosius the Emperor Plagal of the Fourt
+ h Tone Eothinon 11 Matins Gospel Reading: John 21:14-25 At\nAnnunciation 
+ Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:t7qcb4-yniu6j@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:12th Sunday of Luke
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/17/2027 Saints and Feast
+ s: 12th Sunday of Luke\; Anthony the Great\; Anthony the New of Veria\; N
+ ew Martyr George of Ioannina\; Theodosius the Emperor Plagal of the Fourt
+ h Tone Eothinon 11 Matins Gospel Reading: John 21:14-25 At\nSaint John th
+ e Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:q7ep5r-es5k2g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Orthros 9am Divine Liturgy 10am
+DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church
+URL:https://www.stphilipnashua.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:vio6fc-1n3pi3b@greek-community-events
@@ -731,6 +1794,25 @@ SUMMARY:Orthros
 DESCRIPTION:8:30am Orthros followed by 9:45 Divine Liturgy\nSaint John the
   Baptist Hellenic Orthodox Church
 URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r5oc03-uh9cua@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T133000Z
+DTEND:20270117T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16ybqkg-1i1zw4e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T133000Z
+DTEND:20270117T163000Z
+SUMMARY:Orthros & Divine Liturgy
+LOCATION:The Cathedral-Boston
+DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
+URL:https://www.bostoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:16ybqkg-c89e9x@greek-community-events
@@ -778,6 +1860,15 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1q3r606-xl0mo7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T143000Z
+DTEND:20270117T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:ryoa6q-sbjai3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T144500Z
@@ -796,6 +1887,32 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:a1v5k4-19g48k1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Athanasios and Cyril\, Patriarchs of Alexandria
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/18/2027 Saints and Feast
+ s: Athanasios and Cyril\, Patriarchs of Alexandria\; Zenia the Martyr Mat
+ ins Gospel Reading: John 10:1-9 The Lord said to the Jews who had come to
+  him\, "Truly\, truly\, I say to you\, he who does not enter\nAnnunciatio
+ n Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:a1v5k4-xtk13m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Athanasios and Cyril\, Patriarchs of Alexandria
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/18/2027 Saints and Feast
+ s: Athanasios and Cyril\, Patriarchs of Alexandria\; Zenia the Martyr Mat
+ ins Gospel Reading: John 10:1-9 The Lord said to the Jews who had come to
+  him\, "Truly\, truly\, I say to you\, he who does not enter\nSaint John 
+ the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1vezaxk-1egksqk@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270118T133000Z
@@ -803,6 +1920,19 @@ DTEND:20270118T160000Z
 SUMMARY:Othros & Divine Liturgy for St. Athanasios
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tnx6xu-1964mv2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Macarius the Great of Egypt
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/19/2027 Saints and Feast
+ s: Macarius the Great of Egypt\; Makarios of Alexandria\; Mark\, Bp. Of E
+ phesus\; Hierodeacon Makarios of Kalogera\; Arsenius of Corfu\; Relics of
+  Gregory the Theologian\; Branwallader\, Bishop of Jersey Epis\nAnnunciat
+ ion Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:89zqdd-18fqg31@greek-community-events
@@ -813,6 +1943,32 @@ SUMMARY:Kali Parea (St. Paisios) Watch Party & Potluck
 LOCATION:small hall
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zdivfd-9dp9he@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:🍇 Righteous Euthymius the Great
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/20/2027 Saints and Feast
+ s: Righteous Euthymius the Great\; Hieromartyr John\; Zacharias the New M
+ artyr of Patra Fast Day (Wine and Oil Allowed) Epistle Reading: II Corint
+ hians 4:6-15 Brethren\, it is the God who said\, "Let ligh\nAnnunciation 
+ Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zdivfd-ydg2zl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:🍇 Righteous Euthymius the Great
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/20/2027 Saints and Feast
+ s: Righteous Euthymius the Great\; Hieromartyr John\; Zacharias the New M
+ artyr of Patra Fast Day (Wine and Oil Allowed) Epistle Reading: II Corint
+ hians 4:6-15 Brethren\, it is the God who said\, "Let ligh\nSaint John th
+ e Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1vqhnn6-1tebiaz@greek-community-events
@@ -833,6 +1989,32 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:s6x8pp-9nov6d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Maximus the Confessor
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/21/2027 Saints and Feast
+ s: Maximus the Confessor\; Neophytos\, Agnes\, Patroclus\, Maximus and Eu
+ gene\; Martyr Neophytos\; Patroclus of Troyes Epistle Reading: Philippian
+ s 1:12-20 Brethren\, I want you to know that what has happene\nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lyo5h6-8tq23g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:🍇 Timothy the Apostle of the 70
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/22/2027 Saints and Feast
+ s: Timothy the Apostle of the 70\; Martyr Anastasius the Persian\; Joseph
+  the Sanctified Fast Day (Wine and Oil Allowed) Epistle Reading: II Timot
+ hy 1:3-8 Timothy\, my son\, I thank God whom I serve with \nAnnunciation 
+ Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1m0e2wy-1f7cl5d@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270122T230000Z
@@ -840,6 +2022,85 @@ DTEND:20270123T000000Z
 SUMMARY:Vespers
 DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dzwt8s-nr2qvp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270122T233000Z
+DTEND:20270123T003000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1das82u-93pnsf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Hieromartyr Clement\, Bishop of Ancyra
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/23/2027 Saints and Feast
+ s: Hieromartyr Clement\, Bishop of Ancyra\; Martyr Agathangelus\; Dionysi
+ us of Olympus Epistle Reading: Philippians 3:20-21\;4:1-3 Brethren\, our 
+ commonwealth is in heaven\, and from it we await a Savior\, t\nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1das82u-xjh9wo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Hieromartyr Clement\, Bishop of Ancyra
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/23/2027 Saints and Feast
+ s: Hieromartyr Clement\, Bishop of Ancyra\; Martyr Agathangelus\; Dionysi
+ us of Olympus Epistle Reading: Philippians 3:20-21\;4:1-3 Brethren\, our 
+ commonwealth is in heaven\, and from it we await a Savior\, t\nSaint John
+  the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ow1lio-89qupi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:14th Sunday of Luke
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/24/2027 Saints and Feast
+ s: 14th Sunday of Luke\; Xenia\, Deaconess of Rome\; Hieromartyr Babylas\
+ ; Xenia of Petersburg\; Bishop Philo the Wonderworker Tone One Eothinon 1
+  Matins Gospel Reading: Matthew 28:16-20 At that time\, the \nAnnunciatio
+ n Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ow1lio-zhehrh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:14th Sunday of Luke
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/24/2027 Saints and Feast
+ s: 14th Sunday of Luke\; Xenia\, Deaconess of Rome\; Hieromartyr Babylas\
+ ; Xenia of Petersburg\; Bishop Philo the Wonderworker Tone One Eothinon 1
+  Matins Gospel Reading: Matthew 28:16-20 At that time\, the \nSaint John 
+ the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vh3zu9-1a4zsya@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Orthros 9am Divine Liturgy 10am
+DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church
+URL:https://www.stphilipnashua.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:hoocil-1a4zsya@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Stewardship Luncheon
+DESCRIPTION:Saint Philip Greek Orthodox Church
+URL:https://www.stphilipnashua.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:2tkufi-1ox4nj9@greek-community-events
@@ -859,6 +2120,25 @@ SUMMARY:Orthros
 DESCRIPTION:8:30am Orthros followed by 9:45 Divine Liturgy\nSaint John the
   Baptist Hellenic Orthodox Church
 URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10o2zyd-1076sjg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T133000Z
+DTEND:20270124T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fxb1gy-16fbxq0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T133000Z
+DTEND:20270124T163000Z
+SUMMARY:Orthros & Divine Liturgy
+LOCATION:The Cathedral-Boston
+DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
+URL:https://www.bostoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:fxb1gy-tz2drr@greek-community-events
@@ -906,6 +2186,15 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:199q1c-1634omh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T143000Z
+DTEND:20270124T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:2nw0ls-nnp5uh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T144500Z
@@ -933,6 +2222,82 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:c1nthd-8jqgeh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Gregory the Theologian\, Archbishop of Constantinople
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/25/2027 Saints and Feast
+ s: Gregory the Theologian\, Archbishop of Constantinople\; Kastinos\, Arc
+ hbishop of Constantinople Matins Gospel Reading: John 10:1-9 The Lord sai
+ d to the Jews who had come to him\, "Truly\, truly\, I say t\nAnnunciatio
+ n Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:c1nthd-z7ew2i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Gregory the Theologian\, Archbishop of Constantinople
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/25/2027 Saints and Feast
+ s: Gregory the Theologian\, Archbishop of Constantinople\; Kastinos\, Arc
+ hbishop of Constantinople Matins Gospel Reading: John 10:1-9 The Lord sai
+ d to the Jews who had come to him\, "Truly\, truly\, I say t\nSaint John 
+ the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1b100ao-22jw72@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:St. Gregory
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ljjuk7-7prnbk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Xenophon & his Companions
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/26/2027 Saints and Feast
+ s: Xenophon & his Companions\; Symeon the Elder Epistle Reading: Romans 1
+ 0:1-10 Brethren\, my heart's desire and prayer to God for Israel is that 
+ they may be saved. I bear them witness that they have a \nAnnunciation Of
+  The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19w1z3p-7zr90j@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:🍇 Removal of the Relics of John Chrysostom\, Archbishop of Cons
+ tantinople
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/27/2027 Saints and Feast
+ s: Removal of the Relics of John Chrysostom\, Archbishop of Constantinopl
+ e\; Peter the Righteous of Egypt\; Demetrios the New Martyr of Constantin
+ ople Fast Day (Wine and Oil Allowed) Matins Gospel Readin\nAnnunciation O
+ f The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19w1z3p-ynfook@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:🍇 Removal of the Relics of John Chrysostom\, Archbishop of Cons
+ tantinople
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/27/2027 Saints and Feast
+ s: Removal of the Relics of John Chrysostom\, Archbishop of Constantinopl
+ e\; Peter the Righteous of Egypt\; Demetrios the New Martyr of Constantin
+ ople Fast Day (Wine and Oil Allowed) Matins Gospel Readin\nSaint John the
+  Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1n8qp95-iaic6b@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270127T144500Z
@@ -951,6 +2316,45 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:dzuhuu-blm316@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Ephraim the Syrian
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/28/2027 Saints and Feast
+ s: Ephraim the Syrian\; Isaac the Syrian\; James the Righteous\; Palladio
+ s the Hermit\; Theodosius of Totma\; Grace Epistle Reading: Galatians 5:2
+ 2-26\;6:1-2 Brethren\, the fruit of the Spirit is love\, joy\, \nAnnuncia
+ tion Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wred4p-bvloq5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:☦️ Removal of the Relics of Ignatius the God-bearer
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/29/2027 Saints and Feast
+ s: Removal of the Relics of Ignatius the God-bearer\; Ignatius and Nicand
+ rus of Sinai\; Laurence the Recluse\; Gildas the Wise Strict Fast Epistle
+  Reading: Hebrews 10:32-38 Brethren\, recall the former da\nAnnunciation 
+ Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wred4p-vvjnqu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:☦️ Removal of the Relics of Ignatius the God-bearer
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/29/2027 Saints and Feast
+ s: Removal of the Relics of Ignatius the God-bearer\; Ignatius and Nicand
+ rus of Sinai\; Laurence the Recluse\; Gildas the Wise Strict Fast Epistle
+  Reading: Hebrews 10:32-38 Brethren\, recall the former da\nSaint John th
+ e Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1s69qyv-1bsibdk@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270129T230000Z
@@ -958,6 +2362,43 @@ DTEND:20270130T000000Z
 SUMMARY:Vespers
 DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hbciuu-1sh504@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:3 Hierarchs
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12xwjfn-b1q157@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theo
+ logian\, & John Chrysostom
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/30/2027 Saints and Feast
+ s: Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theologi
+ an\, & John Chrysostom\; Hippolytos\, Pope of Rome\; Athanasia the Martyr
+  & her 3 daughters Matins Gospel Reading: John 10:9-16 The \nAnnunciation
+  Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12xwjfn-1w7y8ig@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theo
+ logian\, & John Chrysostom
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/30/2027 Saints and Feast
+ s: Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theologi
+ an\, & John Chrysostom\; Hippolytos\, Pope of Rome\; Athanasia the Martyr
+  & her 3 daughters Matins Gospel Reading: John 10:9-16 The \nSaint John t
+ he Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1r9lz3a-r5qp35@greek-community-events
@@ -1015,6 +2456,41 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:zvf4n7-arqfg8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:15th Sunday of Luke
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/31/2027 Saints and Feast
+ s: 15th Sunday of Luke\; Unmercenaries Cyrus & John\; Martyrs Theodote\, 
+ Theoctiste & Eudoxia\; Arsenios of Parus\; New-Martyr Elias Ardounis\; Ae
+ d from Ferns Tone Two Eothinon 2 Matins Gospel Reading: Mark\nAnnunciatio
+ n Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zvf4n7-1whxu7f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:15th Sunday of Luke
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/31/2027 Saints and Feast
+ s: 15th Sunday of Luke\; Unmercenaries Cyrus & John\; Martyrs Theodote\, 
+ Theoctiste & Eudoxia\; Arsenios of Parus\; New-Martyr Elias Ardounis\; Ae
+ d from Ferns Tone Two Eothinon 2 Matins Gospel Reading: Mark\nSaint John 
+ the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:v718nb-1af2k58@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Orthros 9am Divine Liturgy 10am
+DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church
+URL:https://www.stphilipnashua.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1detogs-5q7z2n@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T130000Z
@@ -1032,6 +2508,25 @@ SUMMARY:Orthros
 DESCRIPTION:8:30am Orthros followed by 9:45 Divine Liturgy\nSaint John the
   Baptist Hellenic Orthodox Church
 URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ievzg7-6h6n7u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T133000Z
+DTEND:20270131T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nmq7ts-79oari@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T133000Z
+DTEND:20270131T163000Z
+SUMMARY:Orthros & Divine Liturgy
+LOCATION:The Cathedral-Boston
+DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
+URL:https://www.bostoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1nmq7ts-buhivd@greek-community-events
@@ -1079,6 +2574,15 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:uj2szu-10h5e1b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T143000Z
+DTEND:20270131T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1os4y3q-ldaoi3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T144500Z
@@ -1106,6 +2610,41 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:16fyxx-1ninaxc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Trypho the Martyr
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/01/2027 Saints and Feast
+ s: Trypho the Martyr\; Forefeast of the Meeting of the Lord\; Martyr Perp
+ etua & Companions\; Basil\, Abp. Of Thessolonica\; New Martyr Anastasios 
+ of Nauplios\; Martyrs Andrianus\, Polyeuktos\, Plato and Georg\nAnnunciat
+ ion Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16fyxx-1twf86r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Trypho the Martyr
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/01/2027 Saints and Feast
+ s: Trypho the Martyr\; Forefeast of the Meeting of the Lord\; Martyr Perp
+ etua & Companions\; Basil\, Abp. Of Thessolonica\; New Martyr Anastasios 
+ of Nauplios\; Martyrs Andrianus\, Polyeuktos\, Plato and Georg\nSaint Joh
+ n the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ec3jh4-1iing0y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Presentation of Our Lord
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:19soo7w-f2qucz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270202
@@ -1113,6 +2652,32 @@ DTEND;VALUE=DATE:20270203
 SUMMARY:The Presentation of Christ in the Temple
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:576vf-1ocm409@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:The Presentation of Our Lord and Savior in the Temple
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/02/2027 Saints and Feast
+ s: The Presentation of Our Lord and Savior in the Temple\; Gabriel the Ne
+ w Martyr\; Jordan the New Martyr\; Agathadoros the Martyr Matins Gospel R
+ eading: Luke 2:25-32 At that time\, there was a man in Jer\nAnnunciation 
+ Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:576vf-1u6etvq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:The Presentation of Our Lord and Savior in the Temple
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/02/2027 Saints and Feast
+ s: The Presentation of Our Lord and Savior in the Temple\; Gabriel the Ne
+ w Martyr\; Jordan the New Martyr\; Agathadoros the Martyr Matins Gospel R
+ eading: Luke 2:25-32 At that time\, there was a man in Jer\nSaint John th
+ e Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1pik7p1-hy42lw@greek-community-events
@@ -1144,6 +2709,34 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1w4myr7-1o2miba@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:☦️ Afterfeast of the Presentation of Our Lord and Savior in th
+ e Temple
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/03/2027 Saints and Feast
+ s: Afterfeast of the Presentation of Our Lord and Savior in the Temple\; 
+ Symeon & Anna\; New Martyrs John\, Nicholas and Stamatios\; Theotokos\; N
+ icholas\, Archbishop of Japan\; Ansgar of Hamburg-Bremen Stri\nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1w4myr7-1ugefkp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:☦️ Afterfeast of the Presentation of Our Lord and Savior in th
+ e Temple
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/03/2027 Saints and Feast
+ s: Afterfeast of the Presentation of Our Lord and Savior in the Temple\; 
+ Symeon & Anna\; New Martyrs John\, Nicholas and Stamatios\; Theotokos\; N
+ icholas\, Archbishop of Japan\; Ansgar of Hamburg-Bremen Stri\nSaint John
+  the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1u2x9li-1sg7d87@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270203T150000Z
@@ -1151,6 +2744,45 @@ DTEND:20270203T160000Z
 SUMMARY:Matins
 DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ik1vog-1owlbe7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:Isidore of Pelusium
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/04/2027 Saints and Feast
+ s: Isidore of Pelusium\; Nicholas the Confessor\; Hieromartyr Abramius\; 
+ John the Righteous\; Theodosios the Righteous\; Joseph the New Martyr\; A
+ fterfeast of the Presentation Epistle Reading: James 1:19-27\nAnnunciatio
+ n Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1crstvb-1omlpp8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:☦️ Martyr Agatha
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/05/2027 Saints and Feast
+ s: Martyr Agatha\; Polyectus\, Pat. Of Constantinople\; Antonios the New 
+ Martyr\; Theodosios\, Archbishop of Chernigov\; Afterfeast of the Present
+ ation\; Theodosios of Antioch Strict Fast Epistle Reading: Ja\nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1crstvb-1v0dmyn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:☦️ Martyr Agatha
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/05/2027 Saints and Feast
+ s: Martyr Agatha\; Polyectus\, Pat. Of Constantinople\; Antonios the New 
+ Martyr\; Theodosios\, Archbishop of Chernigov\; Afterfeast of the Present
+ ation\; Theodosios of Antioch Strict Fast Epistle Reading: Ja\nSaint John
+  the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:7g5g5q-azurwx@greek-community-events
@@ -1198,6 +2830,45 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:dddp1e-uxp2z8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:☦️ Meletius\, Abp. Of Antioch
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/12/2027 Saints and Feast
+ s: Meletius\, Abp. Of Antioch\; Antonius\, Abp. Of Constantinople\; Melet
+ ios of Ypseni\; Christos the New Martyr Strict Fast Epistle Reading: I Pe
+ ter 1:1-25\;2:1-10 Peter\, an apostle of Jesus Christ\, to the\nAnnunciat
+ ion Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17qmwm5-v7ooo7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:Martinian of Palestine
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/13/2027 Saints and Feast
+ s: Martinian of Palestine\; Apostles Aquila and Priscilla\; Eulogios\, Pa
+ triarch of Alexandria\; Symeon the Myrrhbearer of Serbia Epistle Reading:
+  I Thessalonians 5:14-23 Brethren\, we exhort you\, admonish\nAnnunciatio
+ n Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ahm5no-unpha9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Onesimus of the 70
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/15/2027 Saints and Feast
+ s: Onesimus of the 70\; Righteous Anthimus\; Onesimos\, Patriarch of Cons
+ tantinople\; Eusebius the Righteous of Syria\; Major the Martyr Epistle R
+ eading: Philemon 1:1-25 PAUL\, a prisoner for Christ Jesus\, \nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1mraw3f-1gaim27@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270216T170000Z
@@ -1208,6 +2879,110 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:h0u8kd-t9rgte@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:Leo the Great
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/18/2027 Saints and Feast
+ s: Leo the Great\; Agapetus the Confessor\; Flavian the Confessor Epistle
+  Reading: I Peter 4:12-19\;5:1-5 BELOVED\, do not be surprised at the fie
+ ry ordeal which comes upon you to prove you\, as though som\nAnnunciation
+  Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hh8b5l-tjr2id@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:☦️ Philemon & Archippus\, of the 70
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/19/2027 Saints and Feast
+ s: Philemon & Archippus\, of the 70\; Philothei of Athens\; Niketas the Y
+ ounger Strict Fast Epistle Reading: II Peter 1:1-10 SIMON PETER\, a serva
+ nt and apostle of Jesus Christ\, To those who have obtained\nAnnunciation
+  Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:134uvvs-ttnipd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Leo\, Bp. Of Catania
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/20/2027 Saints and Feast
+ s: Leo\, Bp. Of Catania\; Agathus of Rome\; Bessarion the Great\; Hieroma
+ rtyr Sadok and Companions\; Plotinus Epistle Reading: II Timothy 2:11-19 
+ TIMOTHY\, my son\, the saying is sure: If we have died with h\nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xj1hw5-t9obbf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:Uncovering of Relics at Eugenius
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/22/2027 Saints and Feast
+ s: Uncovering of Relics at Eugenius\; Righteous Thalassius and Baradatus\
+ ; Anthousa the Martyr & her 12 Servants Fast Free Epistle Reading: II Pet
+ er 1:20-21\;2:1-9 Beloved\, first of all you must understa\nAnnunciation 
+ Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zos1hn-uxlxh9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:First & Second Finding of the Venerable Head of John the Baptist
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/24/2027 Saints and Feast
+ s: First & Second Finding of the Venerable Head of John the Baptist\; Rom
+ anos\, Prince of Uglich\; Abbot Boswell of Melrose Abbey\; Abbot Cumine o
+ f Iona Fast Free Matins Gospel Reading: Luke 7:17-30 At th\nAnnunciation 
+ Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:senk6v-udmq3b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Porphyrius\, Bp. of Gaza
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/26/2027 Saints and Feast
+ s: Porphyrius\, Bp. of Gaza\; Photine\, the Samaritan Woman\; Martyr Theo
+ kletus\; John Claphas the new Martyr Fast Free Epistle Reading: I John 2:
+ 7-17 Brethren\, I am writing you no new commandment\, but an \nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1b1snra-u3n4ec@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Procopius the Confessor
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/27/2027 Saints and Feast
+ s: Procopius the Confessor\; Ephraim of Katounakia\; Raphael\, Bishop of 
+ Brooklyn\; Stephen the Monk\; Martyr Gelasios the Actor\; Nesios the Mart
+ yr Fast Free Epistle Reading: I Timothy 6:11-16 Timothy\, my \nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bmi087-llvdca@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Gerasimus of the Jordan
+DESCRIPTION:Saints\, Feasts\, and Readings for 03/04/2027 Saints and Feast
+ s: Gerasimus of the Jordan\; Martyrs Paul and Julianna\; Daniel\, Prince 
+ of Moscow\; Gregory\, Bishop of Constance Epistle Reading: I John 4:20-21
+ \;5:1-21 Beloved\, if any one says\, "I love God\," and hates h\nAnnuncia
+ tion Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:vc965p-urquqp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270304T170000Z
@@ -1216,6 +2991,19 @@ SUMMARY:Kali Parea (St. Paisios) Watch Party & Potluck
 LOCATION:small hall
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:40u1v9-lvuz19@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:☦️ Conon the Gardener
+DESCRIPTION:Saints\, Feasts\, and Readings for 03/05/2027 Saints and Feast
+ s: Conon the Gardener\; Martyr Parthenios of Didymoteichos\; Mark the Asc
+ etic\; Righteous Father Mark of Athens\; John the Bulgarian\; Mark the Fa
+ ster\; New-Martyr George of Rapsani\; Eulogios the Martyr\; Eu\nAnnunciat
+ ion Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:t6gdz-l1w5yc@greek-community-events
@@ -1247,6 +3035,58 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:kw5nko-ia050m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:🧀 Cheesefare Monday
+DESCRIPTION:Saints\, Feasts\, and Readings for 03/08/2027 Saints and Feast
+ s: Cheesefare Monday\; Theophylact \, Bp. of Nicomedea\; Hermas the Apost
+ le of the 70\; Dometios the Righteous\; Paul the Confessor\; Felix\, Enli
+ ghtener of East Anglia Fast Day (Dairy\, Eggs\, and Fish Allowe\nAnnuncia
+ tion Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:159m9jp-1lej9bo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:🧀 Sophronius\, Pat. Of Jerusalem
+DESCRIPTION:Saints\, Feasts\, and Readings for 03/11/2027 Saints and Feast
+ s: Sophronius\, Pat. Of Jerusalem\; Theodora the Righteous\; Pionios the 
+ Presbyter\; George the New Wonderworker of Constantinople\; Martyrs Troph
+ imos and Thallos Fast Day (Dairy\, Eggs\, and Fish Allowed) E\nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11zhiug-1m8i2el@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:🧀 Theophanes the Confessor
+DESCRIPTION:Saints\, Feasts\, and Readings for 03/12/2027 Saints and Feast
+ s: Theophanes the Confessor\; Symeon the New Theologian\; Gregory Dialogo
+ s\, Bishop of Rome\; Phineas\, grandson of Prophet Aaron\; Paul Aurelian\
+ , Bishop of Brittany Fast Day (Dairy\, Eggs\, and Fish Allowed)\nAnnuncia
+ tion Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jp7pzb-1lyigpm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:🧀 Cheesefare Saturday
+DESCRIPTION:Saints\, Feasts\, and Readings for 03/13/2027 Saints and Feast
+ s: Cheesefare Saturday\; Nicephorus\, Pat. Of Constantinople\; Pouplios t
+ he Martyr\, Bishop of Athens\; Martyr Christina of Persia\; Gerald\, Bish
+ op of Mayo Fast Day (Dairy\, Eggs\, and Fish Allowed) Epistle R\nAnnuncia
+ tion Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:i6hbz5-1ej7gex@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270314
@@ -1262,6 +3102,32 @@ DTSTART:20270314T151500Z
 DTEND:20270314T161500Z
 SUMMARY:Oratorical Festival
 DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mhkqvo-1kuk1xq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:☦️ Alexis the Man of God
+DESCRIPTION:Saints\, Feasts\, and Readings for 03/17/2027 Saints and Feast
+ s: Alexis the Man of God\; Martyr Paul\; Patrick\, Enlightener of Ireland
+ \; Marinos the Martyr\; Theocteristos the Confessor Strict Fast Old Testa
+ ment Reading: Isaiah 2:3-11 Thus say the people: "Come\, let\nAnnunciatio
+ n Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16bmot2-1jgm1gv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:☦️ Cyril\, Abp. Of Jerusalem
+DESCRIPTION:Saints\, Feasts\, and Readings for 03/18/2027 Saints and Feast
+ s: Cyril\, Abp. Of Jerusalem\; Trophimos & Eukarpion\, Monk-martyrs\; Kin
+ g Edward the Martyr Strict Fast Old Testament Reading: Isaiah 2:11-21 The
+  haughty looks of man shall be brought low\, and the pride \nAnnunciation
+  Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1303,6 +3169,45 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:7tsjtb-itw6wl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+SUMMARY:☦️ John Climacus
+DESCRIPTION:Saints\, Feasts\, and Readings for 03/30/2027 Saints and Feast
+ s: John Climacus\; Sosthenes\, Apollos\, Cephas\, Caesar\, & Epaphroditos
+ \, the Apostles of the 70\; Zacharias the New Martyr Strict Fast Old Test
+ ament Reading: Isaiah 9:9-10:4 Thus says the LORD: "And all t\nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1frh1bh-b0ysbi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:☦️ Mary of Egypt
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/01/2027 Saints and Feast
+ s: Mary of Egypt\; Euthemios of Suzdal\; Martyrs Gerontius and Basilides 
+ Strict Fast Old Testament Reading: Isaiah 11:10-12:2 Thus says the LORD: 
+ In that day the root of Jesse shall stand as an ensign t\nAnnunciation Of
+  The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:142bybk-aqz6mj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:☦️ Titus the Wonderworker
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/02/2027 Saints and Feast
+ s: Titus the Wonderworker\; Theodora the Virgin-martyr of Palestine\; Amp
+ hianos & Aedesios the Martyrs of Lycia Strict Fast Old Testament Reading:
+  Isaiah 13:2-13 On a bare hill raise a signal\, cry aloud\nAnnunciation O
+ f The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:tcfl29-1ea12fr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270404
@@ -1310,6 +3215,85 @@ DTEND;VALUE=DATE:20270405
 SUMMARY:31st Boston Greek Independence Day Parade
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:a13tk3-buxlef@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:☦️ Eutychius\, Pat. Of Constantinople
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/06/2027 Saints and Feast
+ s: Eutychius\, Pat. Of Constantinople\; 120 Martyrs of Persia\; Gregory o
+ f Sinai\; Nun Platonis of Nisibis Strict Fast Old Testament Reading: Isai
+ ah 25:1-9 O LORD\, thou art my God\; I will exalt thee\, I wi\nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wzh9nh-931kgp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270409
+SUMMARY:☦️ Herodion\, Agabus\, Rufus\, Asyncritus of the 70
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/08/2027 Saints and Feast
+ s: Herodion\, Agabus\, Rufus\, Asyncritus of the 70\; Martyr John the Shi
+ p-Builder\; Rufus the Obedient\; Celestine\, Pope of Rome Strict Fast Old
+  Testament Reading: Isaiah 28:14-22 Thus says the LORD\, you s\nAnnunciat
+ ion Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4wvcy0-a6wtqm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+SUMMARY:☦️ Basil the Confessor
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/12/2027 Saints and Feast
+ s: Basil the Confessor\; Sergius II\, Patriarch of Constantinople\; Mothe
+ r Anthousa\; Akakios of Kavsokalyvia Strict Fast Old Testament Reading: I
+ saiah 37:33-38:6 "Therefore thus says the LORD concerning \nAnnunciation 
+ Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xbizv-agwffl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
+SUMMARY:☦️ Martin the Confessor
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/13/2027 Saints and Feast
+ s: Martin the Confessor\; Theodosios the Martyr\; Zoilos the Martyr Stric
+ t Fast Old Testament Reading: Isaiah 40:18-31 Thus says the LORD: To whom
+  then will you liken God\, or what likeness compare with \nAnnunciation O
+ f The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t20t0s-aqw14k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:☦️ Aristarchus\, Pudens\, & Trophimus of the 70
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/14/2027 Saints and Feast
+ s: Aristarchus\, Pudens\, & Trophimus of the 70\; Thomais the Martyr of A
+ lexandria\; Martyr Ardalion the Actor\; New-Martyr Demetrios of Arcadia S
+ trict Fast Old Testament Reading: Isaiah 41:4-14 Who has pe\nAnnunciation
+  Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:q0l1ma-b0vmtj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:🍇 5th Thursday of Lent: The Great Canon of Saint Andrew of Cret
+ e
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/15/2027 Saints and Feast
+ s: 5th Thursday of Lent: The Great Canon of Saint Andrew of Crete\; Marty
+ r Crescens\; Hieromartyr Leonidas\; Michael the New Martyr of Smyrna\; Th
+ e 9 Monk-martyrs of Corinth\; Padarn of Wales Fast Day (Win\nAnnunciation
+  Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:3tff0r-g891gt@greek-community-events
@@ -1328,6 +3312,32 @@ DTEND;VALUE=DATE:20270419
 SUMMARY:Spring General Assembly
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1743m9m-159xrxf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:☦️ Theodore Trichinas
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/20/2027 Saints and Feast
+ s: Theodore Trichinas\; Apostle Zachaias\; Gregory & Anastasios\, Patriar
+ chs of Antioch\; Athanasios\, Founder of Meteora Strict Fast Old Testamen
+ t Reading: Isaiah 49:6-10 Thus says the LORD: "I will give \nAnnunciation
+  Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uliy1b-15twzbd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270423
+SUMMARY:☦️ Theodore of Sykeon
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/22/2027 Saints and Feast
+ s: Theodore of Sykeon\; Holy Apostle Nathaniel\; Gregory Gravanos of Nisy
+ ros\; Nearchos the Martyr Strict Fast Old Testament Reading: Isaiah 65:8-
+ 16 Thus says the LORD: "As the wine is found in the clust\nAnnunciation O
+ f The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:15kdjvz-16dw6pb@greek-community-events
@@ -1366,6 +3376,45 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:143b5sa-1y87hrh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:Renewal Monday
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/03/2027 Saints and Feast
+ s: Renewal Monday\; George the Great Martyr and Triumphant\; Martyrs Timo
+ thy and Maura\; Peter the Wonderworker\; Theophan\, Bishop of Peritheorio
+ n\; Xenia of Kalamata the Great Martyr\; Father Theodosius\, A\nAnnunciat
+ ion Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ztvyaq-1wk9vln@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270505
+DTEND;VALUE=DATE:20270506
+SUMMARY:Renewal Wednesday
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/05/2027 Saints and Feast
+ s: Renewal Wednesday\; Removal of the Relics of St. Athanasius the Great\
+ ; Great Martyr Irene\; Martyrs Neophytus\, Gaius and Gianus\; Martyr Ephr
+ aim the Younger\; Euthymios the Wonderworker\; Ephraim the Ne\nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:oq01mn-1wu9ham@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:Renewal Thursday
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/06/2027 Saints and Feast
+ s: Renewal Thursday\; Prophet Job\; Seraphim the Struggler\; Sophia of Kl
+ eisoura Fast Free Epistle Reading: Acts 2:38-43 In those days\, Peter sai
+ d to the people\, "Repent and be baptized every one of you \nAnnunciation
+  Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:gwxmcl-1mmfgyx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270508T140000Z
@@ -1384,12 +3433,155 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholaslex.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:z008hi-15ed9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:Simon the Zealot & Apostle
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/10/2027 Saints and Feast
+ s: Simon the Zealot & Apostle\; Laurence of Egypt\; Isodora of Egypt Epis
+ tle Reading: I Corinthians 4:9-16 Brethren\, God has exhibited us apostle
+ s as last of all\, like men sentenced to death\; because we\nAnnunciation
+  Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:329ly0-1ys9une@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270511
+DTEND;VALUE=DATE:20270512
+SUMMARY:2nd Tuesday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/11/2027 Saints and Feast
+ s: 2nd Tuesday after Pascha\; Renewal of Constantinople\; Hieromartyr Moc
+ ius\; Cyril and Methodius\; Theopemptos the Martyr & his Companions\; Dio
+ scoros the New Martyr\; New-Martyr Argyrios of Epanomi Epist\nAnnunciatio
+ n Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1b3k0lb-1yia8yf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270513
+SUMMARY:🍇 2nd Wednesday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/12/2027 Saints and Feast
+ s: 2nd Wednesday after Pascha\; Epiphanius\, Bp. Of Cyprus\; Germanos\, A
+ bp. Of Constantinople\; Relics of Joachim of Vatopaidi\; Theodoros of Cyt
+ hera Fast Day (Wine and Oil Allowed) Epistle Reading: Acts 4\nAnnunciatio
+ n Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yovi3j-1y8an9g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270514
+SUMMARY:2nd Thursday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/13/2027 Saints and Feast
+ s: 2nd Thursday after Pascha\; Martyr Glyceria\; Sergios the Confessor\; 
+ Alexandros the Martyr\; Pausikakos\, Bishop of Synnada Epistle Reading: A
+ cts 4:23-31 In those days\, when the apostles were released \nAnnunciatio
+ n Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qyp8b8-1xyb1kh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270515
+SUMMARY:🍇 2nd Friday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/14/2027 Saints and Feast
+ s: 2nd Friday after Pascha\; Martyr Isidore\; Hieromartyr Therapontus\; N
+ ew Martyrs Mark and John\; Leontius\, Patriarch of Jerusalem\; Serapion t
+ he Holy Martyr Fast Day (Wine and Oil Allowed) Epistle Readi\nAnnunciatio
+ n Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fjkkay-1xobfvi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:2nd Saturday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/15/2027 Saints and Feast
+ s: 2nd Saturday after Pascha\; Pachomius the Great\; Achillius\, Abp. Of 
+ Larissa\; Honorable Head of the Apostle Titus\; Barbaros the Myrrhbearer 
+ of Kerkyra\; Andrew the Hermit & Wonderworker Epistle Readin\nAnnunciatio
+ n Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:wiztw-qpxjzg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270515T210000Z
 DTEND:20270516T000000Z
 SUMMARY:GOYA end of year event
 DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uw08e6-1x4c8hk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:3rd Monday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/17/2027 Saints and Feast
+ s: 3rd Monday after Pascha\; Andronicus and Junia\; Theophanes and Nektar
+ ios\, Builders of the Holy Monastery of Varlaam of Meteora\; Martyr Nicho
+ las the Younger\; Theodotos the Martyr of Ancyra & the 7 Vi\nAnnunciation
+  Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:u39uam-1wucmsl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:3rd Tuesday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/18/2027 Saints and Feast
+ s: 3rd Tuesday after Pascha\; Martyrs Peter\, Dionysius & Paul\; Stephen 
+ I\, Patriarch of Constantinople\; Julian the Martyr\; Euphrasia the Marty
+ r of Nicea Epistle Reading: Acts 8:5-17 In those days\, Phili\nAnnunciati
+ on Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2igph3-1wkd13m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:🍇 3rd Wednesday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/19/2027 Saints and Feast
+ s: 3rd Wednesday after Pascha\; Hieromartyr Patrick of Prusa\; Memnonus t
+ he Wonderworker\; Theotima & Kyriake the Martyrs Fast Day (Wine and Oil A
+ llowed) Epistle Reading: Acts 8:18-25 In those days\, when\nAnnunciation 
+ Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13hl6qy-1rumxt2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:3rd Thursday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/20/2027 Saints and Feast
+ s: 3rd Thursday after Pascha\; Martyr Thalleleus\; Lydia\, Equal to the A
+ postles\; Mark the Hermit\; Father Alexis\, Met. of Moscow\; Monks John\,
+  Joseph\, and Nikitas Epistle Reading: Acts 8:26-39 In those da\nAnnuncia
+ tion Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i71gtx-1s4mji1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270522
+SUMMARY:🍇 Constantine and Helen\, Equal-to-the Apostles
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/21/2027 Saints and Feast
+ s: Constantine and Helen\, Equal-to-the Apostles\; Pachomios the Righteou
+ s New Martyr Fast Day (Wine and Oil Allowed) Matins Gospel Reading: John 
+ 10:9-16 The Lord said\, "I am the door\; if any one enters\nAnnunciation 
+ Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 END:VCALENDAR

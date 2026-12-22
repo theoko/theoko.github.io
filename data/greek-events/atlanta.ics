@@ -48,8 +48,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20261224T143000Z
 DTEND:20261224T161500Z
 SUMMARY:The Great Hours of Christmas
+LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:82id6x-1yh6h99@greek-community-events
@@ -58,8 +59,9 @@ DTSTART:20261224T223000Z
 DTEND:20261225T003000Z
 SUMMARY:Christmas Eve\, The Nativity of Christ-Divine Liturgy of St. Basil
   the Great
+LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1gzd40c-ia1rxf@greek-community-events
@@ -86,8 +88,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20261225T140000Z
 DTEND:20261225T150000Z
 SUMMARY:Orthros
+LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:18gqajo-bka8i@greek-community-events
@@ -95,8 +98,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20261225T150000Z
 DTEND:20261225T163000Z
 SUMMARY:Divine Liturgy-Nativity of Christ
+LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:td9u4p-lqgjg@greek-community-events
@@ -113,8 +117,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20261226T220000Z
 DTEND:20261226T230000Z
 SUMMARY:Great Vespers
+LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:p694zx-g5z88f@greek-community-events
@@ -140,17 +145,19 @@ DTSTAMP:20261201T000000Z
 DTSTART:20261227T134500Z
 DTEND:20261227T150000Z
 SUMMARY:Orthros
+LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:9xuyy8-1ahowjg@greek-community-events
+UID:16p8otm-1ahowjg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T150000Z
 DTEND:20261227T164500Z
-SUMMARY:Divine Liturgy | Men’s Choir
+SUMMARY:Divine Liturgy | Men's Choir
+LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1m058tm-lxfv4@greek-community-events
@@ -203,8 +210,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20261231T230000Z
 DTEND:20270101T000000Z
 SUMMARY:Great Vespers-Circumcision of Christ\, St. Basil the Great
+LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1fd3z0q-fhawuc@greek-community-events
@@ -216,13 +224,14 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
-UID:ijwt64-zu9k3t@greek-community-events
+UID:17aeqbg-zu9k3t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T140000Z
 DTEND:20270101T150000Z
-SUMMARY:Orthros-Christ’s Circumcision and St. Basil’s Feastday
+SUMMARY:Orthros-Christ's Circumcision and St. Basil's Feastday
+LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ypjeox-keujbr@greek-community-events
@@ -230,8 +239,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270101T150000Z
 DTEND:20270101T163000Z
 SUMMARY:Divine Liturgy-Circumcision of Christ\, St. Basil the Great
+LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:8pzfgt-1n3tux9@greek-community-events
@@ -248,8 +258,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270102T220000Z
 DTEND:20270102T230000Z
 SUMMARY:Great Vespers
+LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:162w0mn-go7cb6@greek-community-events
@@ -266,8 +277,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270103T134500Z
 DTEND:20270103T150000Z
 SUMMARY:Orthros
+LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:148es2e-ly4j6t@greek-community-events
@@ -275,8 +287,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270103T150000Z
 DTEND:20270103T164500Z
 SUMMARY:Divine Liturgy
+LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1bksdw3-1327k6z@greek-community-events
@@ -302,8 +315,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270105T143000Z
 DTEND:20270105T161500Z
 SUMMARY:The Great Hours of Theophany
+LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:5a20y3-1sj5yj7@greek-community-events
@@ -311,8 +325,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270105T230000Z
 DTEND:20270106T000000Z
 SUMMARY:Great Vespers of Holy Theophany
+LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:4bjfjp-13ffu29@greek-community-events
@@ -329,8 +344,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270106T133000Z
 DTEND:20270106T144500Z
 SUMMARY:Orthros
+LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:106c45b-v6ccwn@greek-community-events
@@ -339,8 +355,9 @@ DTSTART:20270106T144500Z
 DTEND:20270106T164500Z
 SUMMARY:Divine Liturgy followed by the Great Ayiasmos (Blessing of the Wat
  ers)
+LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1q7k1d9-1m4waae@greek-community-events
@@ -348,8 +365,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270106T230000Z
 DTEND:20270107T000000Z
 SUMMARY:Great Vespers for Synaxis of St. John the Forerunner
+LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1wzmzlh-10m84gm@greek-community-events
@@ -366,8 +384,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270107T140000Z
 DTEND:20270107T150000Z
 SUMMARY:Orthros-Synaxis of St. John the Baptist
+LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1r4ujpm-pyzfxb@greek-community-events
@@ -394,8 +413,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270109T220000Z
 DTEND:20270109T230000Z
 SUMMARY:Great Vespers
+LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1xr6k7m-n81936@greek-community-events
@@ -412,8 +432,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270110T134500Z
 DTEND:20270110T150000Z
 SUMMARY:Orthros
+LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1yrbu7e-shyfyt@greek-community-events
@@ -421,8 +442,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270110T150000Z
 DTEND:20270110T164500Z
 SUMMARY:Divine Liturgy
+LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1cmb3mj-3anqkj@greek-community-events
@@ -515,8 +537,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270116T220000Z
 DTEND:20270116T230000Z
 SUMMARY:Great Vespers
+LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:8mdwl1-zrvk77@greek-community-events
@@ -543,8 +566,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270117T134500Z
 DTEND:20270117T150000Z
 SUMMARY:Orthros
+LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1jfeqxn-4k9iwo@greek-community-events
@@ -552,8 +576,9 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270117T150000Z
 DTEND:20270117T164500Z
 SUMMARY:Divine Liturgy
+LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1utcavi-1rvy0oa@greek-community-events
@@ -594,6 +619,54 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:14wwk9m-4pf4ft@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T133000Z
+DTEND:20270121T143000Z
+SUMMARY:Orthros-Maximus the Confessor
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:6np71j-1y6yuq4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T143000Z
+DTEND:20270121T161500Z
+SUMMARY:Divine Liturgy-Maximus the Confessor
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k0ukzf-zeuvbw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T220000Z
+DTEND:20270123T230000Z
+SUMMARY:Great Vespers
+LOCATION:Main Sanctuary
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:4741ap-1y0v2bq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T134500Z
+DTEND:20270124T150000Z
+SUMMARY:Orthros
+LOCATION:Main Church
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sdy22p-1kt8ls6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T150000Z
+DTEND:20270124T164500Z
+SUMMARY:Divine Liturgy
+LOCATION:Main Church
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
 UID:gf2pux-1vwtvyh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270126T132000Z
@@ -614,12 +687,135 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:196oq16-krglp4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T140000Z
+DTEND:20270128T150000Z
+SUMMARY:Orthros-St. Ephraim the Syrian
+LOCATION:Main Sanctuary
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:bxtz0c-1unmrju@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T150000Z
+DTEND:20270128T160000Z
+SUMMARY:Divine Liturgy-St. Ephraim the Syrian
+LOCATION:Main Sanctuary
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k3cwyq-1e0h0al@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270129T230000Z
+DTEND:20270130T000000Z
+SUMMARY:Great Vespers-Three Hierarchs
+LOCATION:Main Sanctuary
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cg0tm9-t3kvqj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T134500Z
+DTEND:20270130T150000Z
+SUMMARY:Orthros-Feast of the Three Hierarchs
+LOCATION:Main Church
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1ekzl-142j34r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T150000Z
+DTEND:20270130T161500Z
+SUMMARY:Divine Liturgy-Feast of the Three Hierarchs
+LOCATION:Main Church
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:vn2a2z-1s6cx5c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T220000Z
+DTEND:20270130T230000Z
+SUMMARY:Great Vespers
+LOCATION:Main Sanctuary
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h09ovr-1g92xw8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T134500Z
+DTEND:20270131T150000Z
+SUMMARY:Orthros
+LOCATION:Main Church
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oovy9r-wwh4d4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T150000Z
+DTEND:20270131T164500Z
+SUMMARY:Divine Liturgy
+LOCATION:Main Church
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1muh3wj-12o3rjh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270201T160000Z
+DTEND:20270201T170000Z
+SUMMARY:Agiasmos—the Blessing of the Waters
+LOCATION:Main Church
+DESCRIPTION:We offer this sacramental service at the beginning of each mon
+ th. In it we ask God to bless water that we then sprinkle upon the heads 
+ of those gathered for the service\, and then throughout the church buildi
+ ng. At the end of the service\, we invite the faithful\nHoly Transfigurat
+ ion Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:2drmmb-n3n9zs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270201T230000Z
+DTEND:20270202T000000Z
+SUMMARY:Great Vespers-The Presentation of the Lord to the Temple
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
 UID:kvxdb8-16qcxtw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270202T132000Z
 DTEND:20270202T142500Z
 SUMMARY:TOA Divine Liturgy & Fellowship
 LOCATION:Lighthouse
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:5uvoc0-31rgmx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T134500Z
+DTEND:20270202T150000Z
+SUMMARY:Orthros-Presentation of the Lord
+LOCATION:Main Church
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mbzsco-oma3pt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T150000Z
+DTEND:20270202T163000Z
+SUMMARY:Divine Liturgy-Presentation of the Lord
+LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
@@ -738,6 +934,16 @@ DTSTART:20270425T163000Z
 DTEND:20270425T173000Z
 SUMMARY:Palm Sunday Luncheon
 LOCATION:PLC Banquet Hall
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:ucze6o-dsq2i9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T030000Z
+DTEND:20270502T040000Z
+SUMMARY:The Canon of Pascha
+LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT

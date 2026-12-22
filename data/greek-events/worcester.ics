@@ -15,6 +15,15 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
 URL:https://spyridoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1xbmtmf-1weung1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T233000Z
+DTEND:20261224T003000Z
+SUMMARY:Paraclesis Service
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:as84h-1c13a59@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T133000Z
@@ -22,6 +31,24 @@ DTEND:20261224T160000Z
 SUMMARY:Great Hours Christmas Eve
 DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
 URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:199mfsn-hp3f7p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T140000Z
+DTEND:20261224T150000Z
+SUMMARY:Royal Hours
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:x6b4qw-1ix4aq0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T220000Z
+DTEND:20261225T000000Z
+SUMMARY:Christmas Liturgy
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1a2tf62-re2lw2@greek-community-events
@@ -40,6 +67,33 @@ DTEND:20261225T163000Z
 SUMMARY:Orthros & Divine Liturgy~Christmas Day
 DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
 URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1eolo6g-30azqo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T150000Z
+DTEND:20261225T160000Z
+SUMMARY:Divine Liturgy Matins 9:00
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nj85mz-d9rwsi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T220000Z
+DTEND:20261226T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8wk9km-1bs0kx6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T143000Z
+SUMMARY:Matins\; 9:30 Divine Liturgy w/ 2 Chrismations
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1etu27z-1aicd8w@greek-community-events
@@ -61,6 +115,24 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
 URL:https://spyridoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:r99znr-l1gk51@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261230T233000Z
+DTEND:20261231T003000Z
+SUMMARY:Paraclesis Service
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gxsygp-7pnu61@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T230000Z
+DTEND:20270101T000000Z
+SUMMARY:Vespers
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:a71wea-q2tus5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T140000Z
@@ -68,6 +140,33 @@ DTEND:20270101T153000Z
 SUMMARY:Orthros & Divine Liturgy of St. Basil
 DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
 URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1e0ku6-10n0ez1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T150000Z
+DTEND:20270101T160000Z
+SUMMARY:Liturgy 9:00 Matins St Basil
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dyu4im-tolrzj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T220000Z
+DTEND:20270102T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1g1tdt3-1f3whn3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T133000Z
+DTEND:20270103T143000Z
+SUMMARY:Matins\; 9:30 Divine Liturgy
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:xv5gw2-1tjbgwt@greek-community-events
@@ -116,6 +215,33 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
 URL:https://spyridoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1msxrh5-xzerbn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T233000Z
+DTEND:20270107T003000Z
+SUMMARY:Paraclesis Service
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q6njbz-14d2oz2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T220000Z
+DTEND:20270109T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1187o1f-1jzs717@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T133000Z
+DTEND:20270110T143000Z
+SUMMARY:Matins\; 9:30 Divine Liturgy
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:2wnw1i-1c24nyl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T133000Z
@@ -147,6 +273,24 @@ DESCRIPTION:rounds\, 4 long tables and bar\nSaint Spyridon Greek Orthodox
 URL:https://spyridoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:afedhn-bn37h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T233000Z
+DTEND:20270114T003000Z
+SUMMARY:Paraclesis Service
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nako7b-5q4p7i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T220000Z
+DTEND:20270116T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:19ruihe-1cc8jq9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270117
@@ -154,6 +298,15 @@ DTEND;VALUE=DATE:20270118
 SUMMARY:Anthony the Great
 DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
 URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1no4e92-p7f99q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T133000Z
+DTEND:20270117T143000Z
+SUMMARY:Matins\; 9:30 Divine Liturgy
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1r5oc03-1cqqmdo@greek-community-events
@@ -216,6 +369,33 @@ DESCRIPTION:2 long tables in center with 20 chairs\nSaint Spyridon Greek O
 URL:https://spyridoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:nazsxx-136ux87@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T233000Z
+DTEND:20270121T003000Z
+SUMMARY:Paraclesis Service
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k0ukzf-x2giku@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T220000Z
+DTEND:20270123T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:p6didc-1pqsfd4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T133000Z
+DTEND:20270124T143000Z
+SUMMARY:Matins\; 9:30 Divine Liturgy
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:10o2zyd-1b8k85a@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T133000Z
@@ -244,6 +424,15 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
 URL:https://spyridoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:xvlj1o-1bb1pru@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T233000Z
+DTEND:20270128T003000Z
+SUMMARY:Paraclesis Service
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:w9ty0j-172mejq@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270130
@@ -269,6 +458,24 @@ DTEND:20270130T153000Z
 SUMMARY:Liturgy~Three Hierarchs
 DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
 URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vn2a2z-1fa3jjy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T220000Z
+DTEND:20270130T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:doyyiu-181lwsu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T133000Z
+DTEND:20270131T143000Z
+SUMMARY:Matins\; 9:30 Divine Liturgy
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ievzg7-3t8r8k@greek-community-events
@@ -308,6 +515,15 @@ LOCATION:Apex Entertainment Marlborough\, 21 Apex Dr\, Marlborough\, MA 01
  752\, USA
 DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
 URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ojejk9-117aqzz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270203T233000Z
+DTEND:20270204T003000Z
+SUMMARY:Paraclesis Service
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:xkbjld-z2bipn@greek-community-events

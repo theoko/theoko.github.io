@@ -190,6 +190,16 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:ucze6o-dsq2i9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T030000Z
+DTEND:20270502T040000Z
+SUMMARY:The Canon of Pascha
+LOCATION:Main Church
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ewgqnd-ia5xz7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270502T060000Z

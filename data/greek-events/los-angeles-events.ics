@@ -82,6 +82,15 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:4d42z0-4urj5k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Vasilopita Sunday
+DESCRIPTION:Saint Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1lkl9d1-1m0f4ax@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270114T003000Z
@@ -89,6 +98,19 @@ DTEND:20270114T023000Z
 SUMMARY:Greek School Vasilopita
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:szncoz-rc9e9n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T020000Z
+DTEND:20270117T040000Z
+SUMMARY:EVE OF THE FEAST OF ST. ANTHONY Great Vesper Service / Artoklasia 
+ 7:00 p.m. Dinner will follow\, hosted by Philoptochos.
+LOCATION:Church Ballrom
+DESCRIPTION:EVE OF THE FEAST OF ST. ANTHONY Great Vesper Service / Artokla
+ sia 7:00 p.m. Dinner will follow\, hosted by Philoptochos.\nSaint Anthony
+  Greek Orthodox Church
+URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:pskhai-1nb3w54@greek-community-events
@@ -127,6 +149,15 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1czo5mo-inmmwv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T013000Z
+DTEND:20270124T053000Z
+SUMMARY:Greek Dance Preview night starts at 5:30
+DESCRIPTION:Saint Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1t9c1ql-18543x1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T193000Z
@@ -144,6 +175,15 @@ SUMMARY:AHEPA Conference
 LOCATION:Hall
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qg7vw3-86t2h6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Save for Lisa
+DESCRIPTION:Saint Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:11mxd21-ss3wx5@greek-community-events
@@ -177,15 +217,6 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:d2fujw-1d32c7l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270211
-DTEND;VALUE=DATE:20270215
-SUMMARY:FDF
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.assumptionlb.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:bqil83-1hgap5c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270211
@@ -195,6 +226,15 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:utcwzd-1gr7vd9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270211T180000Z
+DTEND:20270215T183000Z
+SUMMARY:FDF
+DESCRIPTION:Saint Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1r5cqz1-m3a59k@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270220
@@ -202,6 +242,24 @@ DTEND;VALUE=DATE:20270221
 SUMMARY:Cretans Omonia of Orange County Glendi
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jvmlwr-qg2834@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270227T010000Z
+DTEND:20270227T050000Z
+SUMMARY:Customs Return and Pizza Party
+DESCRIPTION:Saint Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f4jld8-6701lx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Lisa
+DESCRIPTION:Saint Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1c2908z-mao9di@greek-community-events
@@ -247,6 +305,25 @@ DTEND;VALUE=DATE:20270315
 SUMMARY:General Assembly
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:116k1ve-1lbo46p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270314T190000Z
+DTEND:20270314T210000Z
+SUMMARY:GS - March 25th Program
+DESCRIPTION:Saint Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:81kpv4-1g64805@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:Lisa - CB
+DESCRIPTION:Seminar\, it will finish by 1pm\nSaint Anthony Greek Orthodox 
+ Church
+URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:uqnkot-1i9inl9@greek-community-events
@@ -295,6 +372,15 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:1heznpc-11vyyx8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:Godparent Sunday
+DESCRIPTION:Saint Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1l88t9c-1we0bos@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270406T183000Z
@@ -324,6 +410,15 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:s7wtbv-4bjklb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+SUMMARY:GOYA - Lenten Retreat
+DESCRIPTION:Saint Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1baydse-1sx30uo@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270424T000000Z
@@ -332,6 +427,27 @@ SUMMARY:Holy Week & Easter Retreat
 LOCATION:Church & Hall
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tlutsq-3hkrie@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:GOYA - Lenten Retreat
+DESCRIPTION:Saint Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:peetk1-3hkrie@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:Saturday Of Lazarus - 9 am Orthros\, 10 am Divine Liturgy - Breakf
+ ast Palm Crosses
+DESCRIPTION:SATURDAY OFLAZARUS – April 4 Orthros 9:00 a.m. DivineLiturgy
+  10:00 a.m. Breakfastand making palm crosses.\nSaint Anthony Greek Orthod
+ ox Church
+URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1mc1yfj-1gemxof@greek-community-events
@@ -343,6 +459,15 @@ LOCATION:St. John the Baptist Greek Orthodox Church\, 405 Dale St\, Anahei
  m\, CA 92801\, USA
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18cok90-3rkd7d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Palm Sunday Luncheon by Parish Council
+DESCRIPTION:Saint Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:pmzg6a-1ba92v0@greek-community-events
@@ -395,6 +520,15 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:z052x5-1pr8pg3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T220000Z
+DTEND:20270430T230000Z
+SUMMARY:The Descent from the Cross3:00 p.m.
+DESCRIPTION:Saint Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1svgc4m-s4mbya@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270501T010000Z
@@ -404,6 +538,29 @@ LOCATION:St. John the Baptist Greek Orthodox Church\, 405 Dale St\, Anahei
  m\, CA 92801\, USA
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ksrurl-13txqxm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270501T010000Z
+DTEND:20270501T030000Z
+SUMMARY:The Graveside Lamentations6:00 p.m.
+DESCRIPTION:Saint Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:w9xej9-1h0ot3t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T060000Z
+DTEND:20270502T080000Z
+SUMMARY:Vigil for the Holy Resurrection11:00 p.m. “Come Receive the Ligh
+ t” – The Resurrection Service & Divine Liturgy 11:45 p.m. Mageiritsa 
+ Dinner follows. All faithful are cordially invited to partake.
+DESCRIPTION:Vigil for the Holy Resurrection 11:00 p.m. “Come Receive the
+  Light” – The Resurrection Service & Divine Liturgy 11:45 p.m. Magiri
+ tsa Dinner follows. All faithful are cordially invited to partake.\nSaint
+  Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1iat6f9-1lle2zu@greek-community-events
@@ -467,6 +624,15 @@ URL:https://www.lagreektheatre.com/event/an-evening-with-wilco-wilcoworld-
  tour-2027/224/
 END:VEVENT
 BEGIN:VEVENT
+UID:1xkaiez-sowbvp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:GOYA Vollyball Tournament
+DESCRIPTION:Saint Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:n2ezfx-eq1vtl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270508T210000Z
@@ -474,5 +640,14 @@ DTEND:20270508T220000Z
 SUMMARY:Church Event
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kg3ntn-1olsxng@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270522
+SUMMARY:Philoptochos Tea/Rummage
+DESCRIPTION:Saint Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
 END:VEVENT
 END:VCALENDAR

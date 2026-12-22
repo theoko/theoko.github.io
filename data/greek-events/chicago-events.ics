@@ -36,6 +36,15 @@ DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1tub7bq-18h59zd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261222T170000Z
+DTEND:20261222T210000Z
+SUMMARY:Blood Drive
+DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
+URL:https://www.saintdemetrioselmhurst.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:afa4lk-z15tpg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261222T193000Z
@@ -548,6 +557,17 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:qm68h2-i0kl8e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T183000Z
+DTEND:20270117T203000Z
+SUMMARY:Parish Vasilopita Cutting and 60th Anniversary Kick off Luncheon
+LOCATION:Empress Banquet 200 E Lake St\, Addison\, IL 60101\, United State
+ s
+DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
+URL:https://www.saintdemetrioselmhurst.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1363cqi-gb64d8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270118
@@ -751,6 +771,17 @@ DTEND:20270131T040000Z
 SUMMARY:Paint Night
 DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.st-sophia.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:b6z9xf-adbits@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T234500Z
+DTEND:20270131T014500Z
+SUMMARY:Dive for the Cross
+LOCATION:Oak Brook Park District 1450 Forest Gate Rd\, Oak Brook\, IL 6052
+ 3\, United States
+DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
+URL:https://www.saintdemetrioselmhurst.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:rjjouo-18htlqk@greek-community-events
@@ -1064,6 +1095,15 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:b3m8wc-1s7y88w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270220T220000Z
+DTEND:20270220T230000Z
+SUMMARY:Agrafon Metropolis Wide Greek School Program
+DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
+URL:https://www.saintdemetrioselmhurst.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1q4y9kb-1yggzcq@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270220T230000Z
@@ -1162,6 +1202,17 @@ DTEND;VALUE=DATE:20270302
 SUMMARY:Sr. Goya SanFran trip
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ib9izh-359p90@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270227T000000Z
+DTEND:20270227T010000Z
+SUMMARY:Annual Philoptochos Fashion Show
+LOCATION:Empress Banquet 200 E Lake St\, Addison\, IL 60101\, United State
+ s
+DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
+URL:https://www.saintdemetrioselmhurst.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1dcazc7-147k0fj@greek-community-events
@@ -1376,6 +1427,15 @@ DTEND:20270307T183000Z
 SUMMARY:Oratorical Festival (Upper Room)
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:px0cmi-n6akje@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T180000Z
+DTEND:20270307T220000Z
+SUMMARY:Apokriatiko Community Luncheon
+DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
+URL:https://www.saintdemetrioselmhurst.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:ptw54x-ikjdy1@greek-community-events
@@ -1830,6 +1890,15 @@ DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:70wjw0-18evrrz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270404T170000Z
+DTEND:20270404T190000Z
+SUMMARY:Shrimp Luncheon
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:dcmlta-1o3xf7j@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270404T233000Z
@@ -2108,6 +2177,19 @@ DTEND:20270424T180000Z
 SUMMARY:Saturday of Lazaros Family Retreat
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10874vp-aeshjk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T153000Z
+DTEND:20270424T170000Z
+SUMMARY:Lenten Breakfast
+LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
+ go\, IL 60614\, USA
+DESCRIPTION:The Ladies Educational Society will sponsoring a Lenten Breakf
+ ast to the entire congregation following Divine Liturgy.\nSaint George Gr
+ eek Orthodox Church
+URL:https://www.stgeorgechicago.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:cps500-m041l1@greek-community-events
@@ -2429,6 +2511,15 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
+UID:1dufe0q-1t0z6k4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270503T173000Z
+DTEND:20270503T180000Z
+SUMMARY:Celebratory Luncheon will be served following Service
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:9man7e-w70y7g@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270505T153000Z
@@ -2695,6 +2786,15 @@ DTEND:20270516T163000Z
 SUMMARY:Sunday Church School End-of-Year & Teacher Recognition Program
 DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:9nvxkj-hxxj0y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270516T170000Z
+DTEND:20270516T180000Z
+SUMMARY:Godparent Godchild Sunday
+DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
+URL:https://www.saintdemetrioselmhurst.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1gonvzf-19f2hgz@greek-community-events

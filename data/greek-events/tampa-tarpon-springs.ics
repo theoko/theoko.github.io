@@ -254,6 +254,20 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:q0cha7-1bbzal@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T230000Z
+DTEND:20261228T040000Z
+SUMMARY:Greek Year-End Event\, A Festive Night of Greek Music\, Dancing an
+ d Giving
+LOCATION:The Athenian Academy Charter School\, 2289 N Hercules Ave\, Clear
+ water\, FL 33763\, USA
+DESCRIPTION:A fundraising Event Benefitting Saints Raphael\, Nicholas & Ir
+ ene with proceeds going toward paying off the church's floor.\nSaints Rap
+ hael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:syegz9-nfhly5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261228T143000Z
