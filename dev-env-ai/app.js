@@ -4,7 +4,7 @@ import { address, readRepo, ASIDE, WANT, NAME_ONLY } from './github.js';
 import { holesBox } from './holes-box.js';
 import { OS, detect, readProject, guideAsks, plan, script, ask, promptFix } from './planner.js';
 import { SLUGS, probe, readProbe, support } from './doctor.js';
-import { TOOLS } from './registry.js';
+import { TOOLS } from './registry.js'; import { catalog, gather } from './catalog.js';
 import { hasHeadings, isGuide, readGuide, forOs, envFile, SAMPLE } from './guide.js';
 import { explain, isError, SAMPLE as BROKEN } from './errors.js';
 import { projectFiles, zip } from './files.js'; import { editorFiles, putInto } from './tasks.js';
@@ -15,7 +15,7 @@ const ua = navigator.userAgentData?.platform || navigator.platform || navigator.
 const copy = async s => { try { await navigator.clipboard.writeText(s); toast('Copied.'); } catch { toast('Copying is blocked here. Select the text instead.'); } };
 const cmd = c => h('div', { class: 'cmd' }, h('pre', {}, c), h('button', { class: 'btn sm', type: 'button', onclick: () => copy(c) }, 'Copy'));
 for (const [k, n] of Object.entries(OS)) $('#os').append(h('button', { class: 'btn sm', type: 'button', 'data-os': k, 'aria-pressed': k === os, onclick: () => { setOs(k); try { localStorage.setItem(KEEP, k); } catch { /* without storage the page guesses again next time */ } } }, n));
-function setOs(k) { if (found && found.os !== k) found = null; os = k; for (const b of $$('#os button')) b.setAttribute('aria-pressed', b.dataset.os === k); $('#sOs').textContent = OS[os]; if (cur) show(); else if (trouble) fix(trouble); else if (onPc) welcome(); }
+function setOs(k) { if (found && found.os !== k) found = null; os = k; for (const b of $$('#os button')) b.setAttribute('aria-pressed', b.dataset.os === k); $('#sOs').textContent = OS[os]; if (cur) show(); else if (trouble) fix(trouble); else if (onPc || $('.shelf')) welcome(); }
 
 // ---------- the editor around it ----------
 const mac = /mac|iphone|ipad/i.test(ua), lines = [], file = () => (os === 'win' ? 'setup.ps1' : 'setup.sh'); let text = '', tab = 'plan', made = [], opened = new Set(), pane = 'output', shownPlan = null;
@@ -37,7 +37,16 @@ function editor() {
 function page(...kids) { onPc = false; cur = shownPlan = null; text = trouble = ''; tab = 'plan'; made = []; opened.clear(); fill($('#out'), kids); editor(); panel(); }
 const EXAMPLES = ['Set up Python development environment with Django and PostgreSQL', 'Install Node.js and npm', 'I want to install Docker', 'React front end with a Go API and Redis'];
 const link = (t, onclick) => h('button', { class: 'lnk', type: 'button', onclick }, t), request = q => { $('#what').value = q; make(); };
-const welcome = () => page(h('div', { class: 'welcome' }, h('h1', {}, 'Dev Env AI', h('small', {}, 'Say what you want to build, or open a project you already have.')), h('div', { class: 'cols2' }, h('div', {}, h('h2', {}, 'Start'), link('Ask to Install Software…', () => palette('ask')), link('Open a project folder…', () => $('#folder').click()), link('Read a project on GitHub…', askRepo), link('Paste a setup guide…', paste), link('Something failed? Paste the error…', pasteError), link('See what this computer has…', checkPc), link('Select AI Model…', model), link('Show all commands', () => palette())), h('div', {}, h('h2', {}, 'Examples'), EXAMPLES.map(q => link(q, () => request(q))))), h('p', { class: 'muted' }, 'You get the install commands for your system, in the right order, as a script you can read before you run it.')));
+const welcome = () => page(h('div', { class: 'welcome' }, h('h1', {}, 'Dev Env AI', h('small', {}, 'Say what you want to build, or open a project you already have.')), h('div', { class: 'cols2' }, h('div', {}, h('h2', {}, 'Start'), link('Ask to Install Software…', () => palette('ask')), link('Open a project folder…', () => $('#folder').click()), link('Read a project on GitHub…', askRepo), link('Paste a setup guide…', paste), link('Something failed? Paste the error…', pasteError), link('See what this computer has…', checkPc), link('Select AI Model…', model), link('Show all commands', () => palette())), h('div', {}, h('h2', {}, 'Examples'), EXAMPLES.map(q => link(q, () => request(q))), h('p', { class: 'muted', style: 'margin-top:12px' }, 'You get the install commands for your system, in the right order, as a script you can read before you run it.'))), shelf()));
+/** Everything there is a plan for, to press instead of typing. What is pressed stays pressed until it is cleared. */
+const picked = new Set();
+function shelf() {
+  const chips = [], sum = h('div', { class: 'picks', role: 'status' }), draw = () => {
+    for (const [b, n] of chips) b.setAttribute('aria-pressed', picked.has(n)); sum.hidden = !picked.size; if (!picked.size) return fill(sum); const d = gather(picked), p = plan({ tools: d.tools, why: d.why }, os), more = p.steps.filter(s => !d.asked.has(s.id)).map(s => s.name);
+    fill(sum, h('div', {}, h('b', {}, [...picked].join(', ')), h('p', {}, `${p.steps.length} ${p.steps.length === 1 ? 'thing' : 'things'} to install on ${OS[os]}${more.length ? `, with ${more.join(', ')} as part of it` : ''}.`)), h('button', { class: 'btn primary', type: 'button', onclick: () => { const names = [...picked].join(', '); $('#what').value = names; log(`🔍 Picked: ${names}`); planFor(gather(picked)); } }, 'Make the plan'), h('button', { class: 'btn', type: 'button', onclick: () => { picked.clear(); draw(); chips[0][0].focus(); } }, 'Clear'));
+  };
+  const node = h('div', { class: 'shelf' }, h('h2', {}, 'Or pick what you need'), catalog().map(g => h('div', { class: 'shelf-row', role: 'group', 'aria-label': g.name }, h('h3', {}, g.name), h('div', { class: 'chips' }, g.items.map(n => { const b = h('button', { class: 'pick', type: 'button', onclick: () => { picked.has(n) ? picked.delete(n) : picked.add(n); draw(); } }, n); chips.push([b, n]); return b; })))), sum); draw(); return node;
+}
 function model() { $('#secModel').scrollIntoView({ block: 'nearest' }); $('#engine').focus(); }
 
 const COMMANDS = () => [['Dev Env AI: Ask to Install Software', () => palette('ask')], ['Dev Env AI: Select AI Model', model], ['Dev Env AI: Read a Project Folder', () => $('#folder').click()], ['Dev Env AI: Read a Project on GitHub', askRepo], ['Dev Env AI: Read a Setup Guide', paste], ['Dev Env AI: Explain an Error', pasteError], ['Dev Env AI: See What This Computer Has', checkPc], ...(cur?.holes ? [['Dev Env AI: Look for Known Security Holes', () => { tab = 'plan'; editor(); cur.holes.scrollIntoView({ block: 'nearest' }); cur.holes.querySelector('button')?.focus(); }]] : []), ...Object.entries(OS).filter(([k]) => k !== os).map(([k, n]) => [`Dev Env AI: Switch to ${n}`, () => setOs(k)]), ...(text ? [['Dev Env AI: Download the Script', save], ['Dev Env AI: Copy the Script', () => copy(text)]] : []), ['Dev Env AI: Start Over', welcome]];
@@ -46,7 +55,7 @@ const save = () => { download(file(), text, 'text/plain'); log(`💾 Downloaded 
 function palette(mode) {
   $('dialog.pal')?.close(); let at = 0, items = []; const ul = h('ul', { role: 'listbox', id: 'pl' }), inp = h('input', { type: 'text', role: 'combobox', 'aria-controls': 'pl', 'aria-expanded': 'true', autocomplete: 'off', spellcheck: 'false', 'aria-label': mode === 'ask' ? 'What development environment would you like to set up?' : 'Command', placeholder: mode === 'ask' ? 'e.g., Set up Python development environment with Django and PostgreSQL' : 'Type a command, or say what to install' }), d = h('dialog', { class: 'pal' }, inp, mode === 'ask' && h('p', {}, 'What development environment would you like to set up? Press Enter to confirm or Escape to cancel.'), ul);
   const go = i => { const f = items[i]?.[1]; d.close(); f?.(); }, mark = () => { [...ul.children].forEach((li, i) => { li.setAttribute('aria-selected', i === at); if (i === at) li.scrollIntoView({ block: 'nearest' }); }); };
-  const draw = () => { const q = inp.value.trim(), w = q.toLowerCase().replace(/^>\s*/, ''), cmds = mode === 'ask' ? [] : COMMANDS().filter(c => w.split(/\s+/).every(x => c[0].toLowerCase().includes(x))), ask = w ? [[`Make a plan: ${q.replace(/^>\s*/, '')}`, () => request(q.replace(/^>\s*/, ''))]] : EXAMPLES.map(x => [x, () => request(x), 'example']); items = mode === 'ask' ? ask : [...cmds, ...(w && detect(w).tools.length ? ask : cmds.length ? [] : ask)]; at = 0; fill(ul, items.map(([n, , small], i) => h('li', { role: 'option', onclick: () => go(i), onpointermove: () => { if (at !== i) { at = i; mark(); } } }, n, small && h('small', {}, small)))); mark(); };
+  const draw = () => { const q = inp.value.trim(), w = q.toLowerCase().replace(/^>\s*/, ''), cmds = mode === 'ask' ? [] : COMMANDS().filter(c => w.split(/\s+/).every(x => c[0].toLowerCase().includes(x))), ask = w ? [[`Make a plan: ${q.replace(/^>\s*/, '')}`, () => request(q.replace(/^>\s*/, ''))]] : EXAMPLES.map(x => [x, () => request(x), 'example']); items = mode === 'ask' ? ask : [...cmds, ...(w && detect(w, true).tools.length ? ask : cmds.length ? [] : ask)]; at = 0; fill(ul, items.map(([n, , small], i) => h('li', { role: 'option', onclick: () => go(i), onpointermove: () => { if (at !== i) { at = i; mark(); } } }, n, small && h('small', {}, small)))); mark(); };
   inp.oninput = draw; inp.onkeydown = e => { const m = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (m) { e.preventDefault(); at = (at + m + items.length) % items.length; mark(); } else if (e.key === 'Enter') { e.preventDefault(); go(at); } };
   d.addEventListener('close', () => d.remove()); d.addEventListener('click', e => { if (e.target === d) d.close(); }); document.body.append(d); d.showModal(); draw(); inp.focus();
 }
@@ -166,8 +175,12 @@ function show() {
   editor(); panel();
 }
 function make() {
-  const q = $('#what').value.trim(); if (!q) return toast('Describe your project first.'); if (/github\.com[/:]/i.test(q) && address(q)) return repo(q); if (isError(q) && !(isGuide(q) && hasHeadings(q))) return fix(q); if (isGuide(q)) return guide(q); log(`🔍 Request: ${q}`); const d = detect(q);
+  const q = $('#what').value.trim(); if (!q) return toast('Describe your project first.'); if (/github\.com[/:]/i.test(q) && address(q)) return repo(q); if (isError(q) && !(isGuide(q) && hasHeadings(q))) return fix(q); if (isGuide(q)) return guide(q); log(`🔍 Request: ${q}`); const d = detect(q, true);
   if (!d.tools.length) { log('⚠️ No known tool in that text'); return page(h('div', { class: 'panel stack' }, h('h3', {}, 'No known tool in that text'), h('p', { class: 'muted' }, 'Name the languages, frameworks or databases you want, for example “Flask with SQLite”. For anything unusual, ask the AI model.'))); }
+  planFor(d);
+}
+/** The plan for { tools, stacks, why }, however they were chosen. */
+function planFor(d) {
   const fresh = begin(d.stacks, d.tools); cur = { tools: d.tools, project: fresh.project, begin: fresh.starts, asks: fresh.asks, why: d.why, notes: [] }; tab = 'plan'; show(); toPlan();
 }
 /** On a phone the plan sits under the form, so bring it into view. */
