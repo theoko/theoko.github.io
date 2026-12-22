@@ -11,7 +11,7 @@ export const rates = () => (kept ||= loadData('rates/index.json').catch(e => { k
 /** The four numbers that the other parts of the site use. */
 export const yields = () => rates().then(d => read(d.now));
 const long = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }), month = m => new Date(m + '-15T12:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-const pc = (v, d = 2) => (v == null ? '—' : `${v.toFixed(d)}%`), points = v => `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(2)}`, grew = v => `${v < 0 ? '−' : '+'}${Math.abs(v * 100).toFixed(0)}%`, say = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? n;
+const pc = (v, d = 2) => (v == null ? '—' : `${v.toFixed(d)}%`), points = v => (v ? `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(2)}` : '0'), grew = v => `${v < 0 ? '−' : '+'}${Math.abs(v * 100).toFixed(0)}%`, say = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? n;
 
 /** d: data/rates/index.json, shares: [[quarter, value of all public shares]] or nothing. */
 export function curveBlock(d, shares = []) {

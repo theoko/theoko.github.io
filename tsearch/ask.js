@@ -121,6 +121,7 @@ export async function freshness(get) {
     ['House members', '../stock-trends/#congress', async () => { const x = await get('stock-trends/congress.json'); return [x.updated, many(Object.keys(x.filings).length, 'report')]; }],
     ['Fund holdings', '../stock-trends/#funds', async () => { const x = await get('funds/index.json'); return [x.updated, `${many(x.managers, 'manager')}, quarter to ${x.quarters.at(-1)}`]; }],
     ['Fear and greed', '../stock-trends/#sentiment=fear', async () => { const x = await get('backtest/gauge.json'); return [x.updated, `${many(Object.keys(x.v).length, 'company', 'companies')}, prices to ${x.day}`]; }],
+    ['Interest rates', '../stock-trends/#cycle', async () => { const x = await get('rates/index.json'); return [x.updated, `${many(x.gaps.length, 'month')}, yields to ${x.now[0]}`]; }],
     ['Greek community events', '../greek-events/', async () => { const l = await get('greek-events/index.json'); return [l.map(x => x.updated).sort()[0], `${many(l.reduce((s, x) => s + x.events, 0), 'event')} in ${many(l.length, 'city', 'cities')}`]; }],
     ['Bitcoin gamma', '../0dte/', async () => { const x = await get('gamma/index.json'), n = Math.max(0, ...Object.values(x.days).map(l => l.length)); return [x.updated, `${many(n, 'day')} of readings`]; }],
     ['Tool versions', '../dev-env-ai/', async () => { const x = await get('versions/index.json'); return [x.updated, many(Object.keys(x.tools || {}).length, 'tool')]; }],

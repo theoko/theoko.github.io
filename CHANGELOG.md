@@ -10,6 +10,10 @@ Newest first.
 - Claude can ask for the fear and greed of one company, what came of buying at that level, and the list of the most fearful or the greediest companies that known funds own.
 - The ways to search and the examples stand in the page itself, so nothing jumps when the script arrives.
 
+### Stock Trends
+- Cycle has a new part, "What the government pays to borrow": the yields from one month to thirty years next to those of a year before, the gap between ten years and two for every month since 1990, and what unemployment and all shares did after each time the gap was below zero, next to what they did after any month.
+- The yields come from the daily table of the U.S. Treasury, which is one day old, in place of a copy that was over a week behind. The first page loads about 1.4 MB less for it.
+
 ### All pages
 - The first text is as quick as before 3.22.0 again. The rules of the fonts are in the head of each page, and the text no longer waits for the font files.
 - Amounts of money are written faster in long tables.
