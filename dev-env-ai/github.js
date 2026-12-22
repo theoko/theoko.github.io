@@ -1,7 +1,7 @@
 // Reads a public project from its GitHub address, without downloading it: the list of its files, and then only those that say what it needs. The requests go from the visitor's browser to GitHub.
 export const WANT = /(^|\/)(package\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|\.nvmrc|\.node-version|\.python-version|requirements\.txt|pyproject\.toml|uv\.lock|go\.mod|Cargo\.toml|pom\.xml|build\.gradle(\.kts)?|gradlew|composer\.json|Gemfile|pubspec\.yaml|CMakeLists\.txt|Chart\.yaml|Dockerfile[^/]*|(docker-)?compose[^/]*\.ya?ml|[^/]+\.(csproj|fsproj|sln|tf|ipynb))$/, NAME_ONLY = /(lock|lockb|gradlew|\.ipynb|\.sln|pnpm-lock\.yaml)$/;
 /** Folders that hold somebody else's code or small samples, whose needs are not those of the project. */
-const ASIDE = /(^|\/)(node_modules|vendor|third[-_]party|\.git|examples?|samples?|fixtures?|testdata|test-data|__fixtures__|templates?|e2e|docs?)\//i;
+export const ASIDE = /(^|\/)(node_modules|vendor|third[-_]party|\.git|examples?|samples?|fixtures?|testdata|test-data|__fixtures__|templates?|e2e|docs?)\//i;
 const GUIDE = /^(docs\/|\.github\/)?(install(ation|ing)?|setup|getting[-_ ]?started|development|developing|hacking|contributing|readme)\.(md|markdown|rst|txt)$/i, BEST = ['development', 'developing', 'setup', 'getting', 'install', 'hacking', 'contributing', 'readme'];
 const NAME = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/, REPO = /^[A-Za-z0-9._-]{1,100}$/;
 

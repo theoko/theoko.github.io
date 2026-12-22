@@ -2,6 +2,17 @@
 
 Newest first.
 
+## 3.25.0 (2026-12-22)
+
+### Dev Env AI
+- "Known security holes in its packages": for a project that you open, or a public one on GitHub, the page reads the lock files and looks every package up on OSV.dev. It says which ones have known holes, the worst first, which package of yours brought each one in, which version closes them and with which command. The version to move to is looked up as well, and when it is a big step the page also names the furthest small one.
+- It reads the lock files of npm, Yarn, pnpm, Bun, uv, Poetry, PDM, Pipenv, pip, Go, Cargo, Bundler, Composer, NuGet, Maven, Gradle and Dart. The first thirteen except pip wrote real lock files for the test, and the page’s commands were run with those twelve tools.
+- Nothing is asked before you press the button. Then OSV.dev gets names and versions and nothing else, and the names of packages from a private registry stay on the page unless you say otherwise.
+- Long commands can be scrolled with the keyboard.
+
+### GetMyCoat
+- "Plan a night": how many people the desk needs, half hour by half hour, so that nobody waits longer than you accept, how many hangers the night fills, and what happens with one person fewer. The page plays the night up to 60 times, with the times of your own earlier nights when there are three of them, and says what it assumes when there are not.
+
 ## 3.24.0 (2026-12-22)
 
 ### 0DTE
