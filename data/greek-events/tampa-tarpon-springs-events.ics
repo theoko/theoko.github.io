@@ -207,15 +207,6 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:5mkwo2-1b6oaib@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T163000Z
-DTEND:20270110T170000Z
-SUMMARY:40 Day Blessing McKenna Bulleit
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:16e3ed2-1csopze@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270114

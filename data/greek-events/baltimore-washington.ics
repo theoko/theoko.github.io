@@ -15,9 +15,9 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://www.saint-katherines.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1bl647b-16f5zfc@greek-community-events
+UID:1fmztuh-1qe96im@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261222T140000Z
+DTSTART:20261222T133000Z
 DTEND:20261222T160000Z
 SUMMARY:Orthros & Divine Liturgy for St. Anastasia the Great Martyr
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
@@ -1058,15 +1058,6 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://www.saint-katherines.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1uwy12v-zxrt6c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T133000Z
-DTEND:20270107T160000Z
-SUMMARY:Orthros & Divine Liturgy for St. John the Forerunner
-DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
-URL:https://www.stspeterpaul.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:kibuuk-103ml9c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T133000Z
@@ -1083,6 +1074,15 @@ DTEND:20270107T163000Z
 SUMMARY:The Honorable Glorious Prophet and Forerunner John the Baptist.
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q55zl5-7pvpqi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T140000Z
+DTEND:20270107T163000Z
+SUMMARY:Orthros & Divine Liturgy for St. John the Forerunner
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:1n8mi3-8ffjeg@greek-community-events
@@ -2210,10 +2210,10 @@ DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:f445q1-1nov635@greek-community-events
+UID:w0fob6-qsubx6@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270201T230000Z
-DTEND:20270202T000000Z
+DTSTART:20270201T220000Z
+DTEND:20270201T230000Z
 SUMMARY:Vespers for the Meeting of our Lord
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/

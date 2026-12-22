@@ -185,15 +185,6 @@ DESCRIPTION:If you are unable to attend service you can watch online here
 URL:https://www.goholycross.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:r8xf1i-12rpcy5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T163000Z
-DTEND:20261224T190000Z
-SUMMARY:Vesperal Liturgy of Eve of the Nativity
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.saintnicholas.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1ygzg69-17z7ywj@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T170000Z
@@ -220,6 +211,15 @@ DTEND:20261224T193000Z
 SUMMARY:Royal Hours for the Nativity of Christ
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jokg3z-1gklvik@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T003000Z
+DTEND:20261225T023000Z
+SUMMARY:Vesperal Liturgy of Eve of the Nativity
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1xjwmn7-1dhnxv3@greek-community-events
@@ -1352,6 +1352,16 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1lu2b0x-6vsnvo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T163000Z
+DTEND:20270106T174500Z
+SUMMARY:Orthros
+LOCATION:Annunciation Cathedral
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1lu2b0x-vta0r2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T163000Z
@@ -1388,16 +1398,6 @@ DTEND:20270106T180000Z
 SUMMARY:Matins
 DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:9ayfzz-e6hp8a@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T170000Z
-DTEND:20270106T181500Z
-SUMMARY:Orthros
-LOCATION:Annunciation Cathedral
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1w7o7ld-4ga5ib@greek-community-events
