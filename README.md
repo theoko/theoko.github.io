@@ -9,8 +9,8 @@ My home page and seven projects that run in the browser. There is no server: Git
 | [/greek-events/](https://theoko.github.io/greek-events/) | Greek community events and places, with calendars to subscribe to | Collected daily; places anywhere from OpenStreetMap, live |
 | [/stock-trends/](https://theoko.github.io/stock-trends/) | Insider trades, Congress, contracts, lobbying, large holders, option strategies, a backtest of insider purchases | Collected daily from SEC, House and Senate filings; contracts, company lookup and option chains live |
 | [/0dte/](https://theoko.github.io/0dte/) | Opening-range backtester, parameter sweep, live BTC session, gamma map | Binance, Coinbase and Deribit, live; or your own CSV |
-| [/getmycoat/](https://theoko.github.io/getmycoat/) | Coat check with QR tickets, works offline, in Greek and English | Stays on the device |
-| [/dev-env-ai/](https://theoko.github.io/dev-env-ai/) | Turns a stack or a project folder into an install script | Built-in package list; optional Ollama or in-browser model |
+| [/getmycoat/](https://theoko.github.io/getmycoat/) | Coat check with QR tickets, works offline, in Greek and English, with a practice night to try it on | Stays on the device |
+| [/dev-env-ai/](https://theoko.github.io/dev-env-ai/) | Turns a stack, a project folder or a pasted setup guide into an install script | Built-in package list; optional Ollama or in-browser model |
 
 ## Work on it
 
