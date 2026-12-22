@@ -16,11 +16,11 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:17mlfgu-47exzj@greek-community-events
+UID:ejn33u-47exzj@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261222T160000Z
 DTEND:20261222T170000Z
-SUMMARY:3rd Annual Winter Camp - Day 2 — St. George Chicago
+SUMMARY:3rd Annual Winter Camp - Day 2
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/events/3rd-annual-winter-camp-day-1-tj
  6rj
@@ -95,33 +95,6 @@ DESCRIPTION:Santa at St. George\nSaint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:bhzn2a-15ixwz3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T173000Z
-DTEND:20261224T183000Z
-SUMMARY:Santa Visits St. George — St. George Chicago
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/events/santa-visits-st-george-1-5rfde-
- wkycy-n5bl5-wtr9e-x66p3
-END:VEVENT
-BEGIN:VEVENT
-UID:ejkomq-k5n4gn@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:Ἡ Γέννησις τοῦ Σωτήρος ημων Iησοῦ Χ
- ριστοῦ
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Παρασκευή\, 25 Δεκεμβρίου 2026 Ἅγιοι καὶ ἑ
- ορταί: Ἡ Γέννησις τοῦ Σωτήρος ημων Iησο
- ῦ Χριστοῦ\; Λατρεία τῶν μάγων\; Τῶν θεα
- σαμένων Ποιμένων τὸν Κύριον Κατάλυσι
- ς Πάντων Ἀνάγνωσις Εὐαγγελίου Ὄρθρου: 
- Κατὰ Ματθαῖον 1:18-25 Τοῦ δὲ ᾿Ιησοῦ Χ\nSain
- t George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:1a0vwnw-1sziye7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T173000Z
@@ -188,29 +161,13 @@ DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:3j94lh-179ypen@greek-community-events
+UID:1mserpv-4owa2x@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261230T160000Z
-DTEND:20261230T200000Z
+DTSTART:20261230T220000Z
+DTEND:20261231T030000Z
 SUMMARY:Prosphoro Workshop
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ni644r-jx43vu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:Περιτομή του Ιησού Χριστού
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Παρασκευή\, 1 Ιανουαρίου 2027 Ἅγιοι καὶ ἑ
- ορταί: Περιτομή του Ιησού Χριστού\; Βασι
- λείου του Μεγάλου\; Ἐμμέλεια Μήτηρ τοῦ 
- Βασιλείου τοῦ Μεγάλου\; Γρηγόριος Ἐπίσ
- κοπος Νανζιανοῦ\; \; Θεόδοτος Μάρτυς\; Ὅσ
- ιος Θεοδόσιος Τριγλίας\; Τελέμαχος Μά\nSai
- nt George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:szhkuc-wfoebd@greek-community-events
@@ -221,39 +178,6 @@ SUMMARY:Feast of St. Basil-Circumcision ofChrist-Orthos-Divine Liturgy Dox
  ology-Cutting of the Vasilopita
 DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
 URL:https://www.stconstantinehelen.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:8g3hg0-1ygy4jb@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T143000Z
-DTEND:20270101T173000Z
-SUMMARY:O & DL: St. Basil & Circumcision
-LOCATION:Main Church
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:3kvyl0-1xr6xnw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
-SUMMARY:Repose of Venerable Seraphim\, Wonderworker of Sarov
-DESCRIPTION:https://www.oca.org/saints/lives/2024/01/02\nHoly Taxiarhai an
- d Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:n6ppv6-dos98q@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
-SUMMARY:Sylvester\, Pope of Rome
-DESCRIPTION:Saint Sylvester\, Bishop of Rome (314-335) was born at Rome of
-  Christian parents named Rufinus and Justa. His father soon died\, and th
- e saint remained in the care of his mother. Sylvester’s teacher\, the p
- resbyter Quirinus\, gave him a fine education and raised h\nSaint Spyrido
- n Greek Orthodox Church
-URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:njpbd6-1olatep@greek-community-events
@@ -276,31 +200,6 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
-UID:qppqe8-1efs7ez@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
-SUMMARY:Nikiphoros the Leper
-DESCRIPTION:Saint Andrew's Greek Orthodox Church
-URL:https://www.standreworthodox.church/
-END:VEVENT
-BEGIN:VEVENT
-UID:1spyq9b-it5p3y@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
-SUMMARY:Προεόρτια τῶν Φώτων
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Τρίτη\, 5 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορτα
- ί: Προεόρτια τῶν Φώτων\; Θεόμεμπτος και 
- Θεόνας Μαρτύρων\; Συγκλίτου Οσίου\; Γρηγ
- όριος ὁ ἐν Ἀκρίτᾳ\; Ἀπολλιναρία Αἰγύπ
- του Αυστηρή Νηστεία Ἀνάγνωσις Ἐπιστολ
- ῆς: Α’ Κορινθ. 9:19-27 Ἀδελφοί\, ἐλεύθε\nSaint
-  George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:549lqr-1ezresx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270106
@@ -308,32 +207,6 @@ DTEND;VALUE=DATE:20270107
 SUMMARY:Ephiphany
 DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
-END:VEVENT
-BEGIN:VEVENT
-UID:q1dmj8-i96hq0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270107
-DTEND;VALUE=DATE:20270108
-SUMMARY:Σύναξις τοῦ τιμίου Ιωάννου τοῦ Προ
- δρόμου
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Πέμπτη\, 7 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορτ
- αί: Σύναξις τοῦ τιμίου Ιωάννου τοῦ Προδ
- ρόμου\; Μεθεόρτια τῶν Φώτων\; Σέντ Ἐπίσκ
- οπος Σκωτίας\; Ἀνάγνωσις Ἐπιστολῆς: Πρ
- άξ. 19:1-8 Ἐν ταῖς ἡμεραῖς ἐκείναις\, ἐγέ
- νετο δέ\, ἐν τῷ τὸν Ἀπολλὼ εἶναι ἐν\nSai
- nt George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:wxm08g-1iup5ed@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T143000Z
-DTEND:20270107T170000Z
-SUMMARY:O & DL: St. John the Baptist
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1192li3-5cqvza@greek-community-events
@@ -597,15 +470,6 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/events/yal-game-night
 END:VEVENT
 BEGIN:VEVENT
-UID:vadp7t-1a54i6r@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270116T003000Z
-DTEND:20270116T023000Z
-SUMMARY:YAL Game Night — St. Andrew's Greek Orthodox Church
-DESCRIPTION:Saint Andrew's Greek Orthodox Church
-URL:https://www.standreworthodox.church/events/yal-game-night
-END:VEVENT
-BEGIN:VEVENT
 UID:1alh786-158udij@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270116T010000Z
@@ -708,16 +572,6 @@ DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις -
  ν Ἰουδαίους· Ἀμὴν ἀμὴν λέγω ὑμῖν\, \nSa
  int George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:9a42hj-7rot9u@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270118T140000Z
-DTEND:20270118T170000Z
-SUMMARY:O & DL: St. Athanasios
-LOCATION:Main Church
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:199qso4-1ntf8fw@greek-community-events
@@ -825,16 +679,6 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
-UID:11mywbk-1hte6za@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270125T140000Z
-DTEND:20270125T170000Z
-SUMMARY:O & DL: St. Gregory the Theologian
-LOCATION:Main Church
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:yb0cl7-11rf9z4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270126T010000Z
@@ -876,15 +720,6 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 SUMMARY:Pan Orthodox Day School Gathering - GAODS hosting
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:18tc692-1lgv8t1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270128T140000Z
-DTEND:20270128T163000Z
-SUMMARY:O&DL: St. Ephraim the Syrian
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
@@ -996,16 +831,6 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
-UID:6qgazg-iy9kf6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270206T140000Z
-DTEND:20270206T170000Z
-SUMMARY:O & DL: St. Photios
-LOCATION:Main Church
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:zwozg8-8s4e9i@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270206T150000Z
@@ -1038,17 +863,6 @@ DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις -
  ὐτῳ\; Η Σύναξις των Αγίων Νεομαρτύρων Ρ\
  nSaint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:7wwdy8-1abnqm1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270207T141500Z
-DTEND:20270207T200000Z
-SUMMARY:Godparent and Godchild Sunday
-LOCATION:Saints Constantine & Helen Greek Orthodox Church
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
-URL:https://www.stconstantinehelen.org/events/godparent-and-godchild-sunda
- y-1
 END:VEVENT
 BEGIN:VEVENT
 UID:3ot5s5-1abnqm1@greek-community-events
@@ -1124,15 +938,6 @@ DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις -
  ρθρου: Κατὰ Λουκᾶν 21:12-19 Εἶπεν ὁ\nSaint Georg
  e Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:w9twvl-dit4c5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270210T140000Z
-DTEND:20270210T170000Z
-SUMMARY:O&DL: St. Haralambos
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:jdhhv4-13fw33l@greek-community-events
@@ -1241,19 +1046,6 @@ DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις -
 URL:https://www.stgeorgechicago.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:nmrfnd-znjr9y@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270218
-DTEND;VALUE=DATE:20270219
-SUMMARY:Leo the Great\, Pope of Rome
-DESCRIPTION:According to some\, this Saint was born in Rome\, but accordin
- g to others in Tyrrenia (Tuscany)\, and was consecrated to the archiepisc
- opal throne of Rome in 440. In 448\, when Saint Flavian\, Archbishop of C
- onstantinople\, summoned Eutyches\, an archimandrite in Con\nSaint Spyrid
- on Greek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:8ilp7v-18u9e6x@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270218T180000Z
@@ -1270,15 +1062,6 @@ DTEND:20270219T003000Z
 SUMMARY:Agape: Daddy & Me Event
 DESCRIPTION:Saints Peter & Paul Greek Orthodox Church
 URL:https://ssppglenview.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1yiwbw-gcb43m@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270219T140000Z
-DTEND:20270219T170000Z
-SUMMARY:O&DL: St. Philothei
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:v20cle-1a1eqqy@greek-community-events
@@ -1381,17 +1164,6 @@ DESCRIPTION:https://www.oca.org/saints/lives/2024/02/24\nHoly Taxiarhai an
 URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:81ht68-18bcy2e@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270224T140000Z
-DTEND:20270224T170000Z
-SUMMARY:O & DL: 1st & 2nd Finding
-LOCATION:Main Church
-DESCRIPTION:of the Head of St. John the Baptist\nSaint John the Baptist Gr
- eek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:n37n2r-qomoqt@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270226
@@ -1399,15 +1171,6 @@ DTEND;VALUE=DATE:20270302
 SUMMARY:Sr. Goya SanFran trip
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:b62ds3-7z07l4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270226T140000Z
-DTEND:20270226T170000Z
-SUMMARY:O&DL: St. Photini the Samaritan & Sisters
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1dcazc7-147k0fj@greek-community-events
@@ -1466,15 +1229,6 @@ DESCRIPTION:Saint Nicholas Planas was born in 1851 A.D. on the island of N
  he assumed the burden of being a widowed father and \nSaint Spyridon Gree
  k Orthodox Church
 URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1abkz8p-9cohg3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270302T140000Z
-DTEND:20270302T163000Z
-SUMMARY:O & DL: St. Nicholas Planas
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:q0yndv-1p7811i@greek-community-events
@@ -1821,16 +1575,6 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:ub071i-1lppkqx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270317T130000Z
-DTEND:20270317T160000Z
-SUMMARY:O & DL: St. Alexios
-LOCATION:Main Church
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:t4gmua-1x7fmgi@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270318T000000Z
@@ -1920,32 +1664,6 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:1hgynk4-1uoefui@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270325
-DTEND;VALUE=DATE:20270326
-SUMMARY:Εὐαγγελισμός τῆς Θεοτόκου
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Πέμπτη\, 25 Μαρτίου 2027 Ἅγιοι καὶ ἑορταί: 
- Εὐαγγελισμός τῆς Θεοτόκου Ημέρα Νηστε
- ίας (Κατάλυσις ιχθύος\, ελαίου και οίνου)
-  Ἀνάγνωσις Εὐαγγελίου Ὄρθρου: Κατὰ Λο
- υκᾶν 1:39-49\, 56 Ἐν ταῖς ἡμέρας ἐκείνας\, 
- ἀναστᾶσα δὲ Μαριὰμ ἐν ταῖς ἡμέρ\nSaint 
- George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1yqzams-bfhgyc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270325T130000Z
-DTEND:20270325T160000Z
-SUMMARY:O & DL: Annunciation
-LOCATION:Main Church
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1tqx1u-1gblfqg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270327
@@ -2011,18 +1729,6 @@ DESCRIPTION:This Saint gave himself over to the ascetical life from his ea
  onastery at Mount Sinai and wrote a book containing t\nSaint Spyridon Gre
  ek Orthodox Church
 URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:5p4gc-1ghtaz0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270331
-DTEND;VALUE=DATE:20270401
-SUMMARY:Repose of Saint Innocent\, Metropolitan of Moscow\, Enlightener of
-  the Aleuts\, Apostle to the Americas
-DESCRIPTION:https://www.oca.org/saints/lives/2024/03/31/100954-repose-of-s
- aint-innocent-metropolitan-of-moscow-enlightener-of-t\nHoly Taxiarhai and
-  Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1m4r8c3-hcwctz@greek-community-events
@@ -2225,19 +1931,6 @@ DTEND:20270412T190000Z
 SUMMARY:Golden Circlev
 DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.st-sophia.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:15kka90-alovgt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270413
-DTEND;VALUE=DATE:20270414
-SUMMARY:Martin the Confessor\, Pope of Rome
-DESCRIPTION:Saint Martin was born in Tuscany. He had been the papal delega
- te at Constantinople\; upon the death of Pope Theodore\, Saint Martin was
-  elected his successor. At this time the Emperor Constans II\, also known
-  as Constantine Pogonatus (reigned 641-668)\, was seekin\nSaint Spyridon 
- Greek Orthodox Church
-URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:17gcvc7-8nrnm0@greek-community-events
@@ -2768,15 +2461,6 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
-UID:18pw21z-ti757y@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270503T130000Z
-DTEND:20270503T160000Z
-SUMMARY:O&DL: St. George
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1dufe0q-1t0z6k4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270503T173000Z
@@ -2785,25 +2469,6 @@ SUMMARY:Celebratory Luncheon will be served following Service
 DESCRIPTION:Offered by our Parish\, Philoptochos and Ladies Educational So
  ciety\nSaint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:q7tzij-ys1hrz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270504T130000Z
-DTEND:20270504T160000Z
-SUMMARY:O&DL: Sts. Nicholas\, Irene & Raphael
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1u1crlx-ke0s8c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270505T130000Z
-DTEND:20270505T160000Z
-SUMMARY:O & DL: St. Irene
-LOCATION:Guardian Angel Chapel
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:9man7e-w70y7g@greek-community-events
@@ -2833,18 +2498,6 @@ DTEND;VALUE=DATE:20270508
 SUMMARY:Pythagoras Bright Friday Glendi
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:okt1kf-14l873b@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270507
-DTEND;VALUE=DATE:20270508
-SUMMARY:Repose of Saint Alexis Toth\, Confessor and Defender of Orthodoxy 
- in America
-DESCRIPTION:https://www.oca.org/saints/lives/2024/05/07/101300-repose-of-s
- aint-alexis-toth-confessor-and-defender-of-orthodoxy\nHoly Taxiarhai and 
- Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1nzqr7v-1v46ims@greek-community-events
@@ -3162,15 +2815,5 @@ SUMMARY:Equal of the Apostles and Emperor Constantine with his Mother Hele
 DESCRIPTION:https://www.oca.org/saints/lives/2024/05/21\nHoly Taxiarhai an
  d Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:6yti8b-stdheu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270521T130000Z
-DTEND:20270521T160000Z
-SUMMARY:O & DL: Sts. Constantine & Helen
-LOCATION:Main Church
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 END:VCALENDAR
