@@ -3,6 +3,8 @@
 // Usage: node scripts/stock-trends.mjs [--days 30] [--minutes 45] [--only insiders,congress,lobbying,tickers,news] [--out data/stock-trends]
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { parseArgs } from 'node:util';
 import { Net, pool } from './lib/net.mjs';
+import { daysOf as briefs, feedXml, feedJson } from '../stock-trends/daily.js';
+import { limits } from '../stock-trends/market.js';
 import { parseFormIndex, parseForm4, parseHolder, parseHouseIndex, parsePtr, PTR_VERSION, parseLobby, parseFeed, isAd, headline } from '../stock-trends/parse.js';
 const { values: a } = parseArgs({ options: { days: { type: 'string', default: '30' }, minutes: { type: 'string', default: '45' }, only: { type: 'string', default: 'insiders,congress,lobbying,tickers,news' }, out: { type: 'string', default: 'data/stock-trends' }, keep: { type: 'string', default: '45' } } });
 const OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, only = new Set(a.only.split(','));
@@ -97,6 +99,14 @@ async function news() {
 const jobs = []; if (only.has('news')) jobs.push(news()); if (only.has('insiders')) jobs.push(edgar()); if (only.has('congress')) jobs.push(congress()); if (only.has('lobbying')) jobs.push(lobbying()); if (only.has('tickers')) jobs.push(tickers());
 for (const r of await Promise.allSettled(jobs)) if (r.status === 'rejected') report.push('failed: ' + r.reason?.stack?.split('\n').slice(0, 2).join(' '));
 const daysOf = d => { try { return fs.readdirSync(path.join(OUT, d)).filter(f => /^\d{4}.*\.json$/.test(f)).map(f => f.slice(0, 10)).sort().reverse(); } catch { return []; } };
-write('index.json', { updated: new Date().toISOString().slice(0, 16) + 'Z', insiders: daysOf('insiders'), holders: daysOf('holders') });
+const have = { insiders: daysOf('insiders'), holders: daysOf('holders') }; write('index.json', { updated: new Date().toISOString().slice(0, 16) + 'Z', ...have });
+/** Every trading day on file in words: one file for the page, two for feed readers. */
+if (have.insiders.length) {
+  const files = k => Object.fromEntries(have[k].map(d => [d, read(`${k}/${d}.json`) || []])), insiders = files('insiders'); let known = null, highs = {}; try { known = JSON.parse(fs.readFileSync(path.join(OUT, '../backtest/moves.json'), 'utf8')); } catch { report.push('highs: no prices to compare with'); }
+  // The highest price of the last year, only for the shares whose filings name a price far above it.
+  if (known) { highs = limits(Object.values(insiders).flat(), t => known.v[t]?.[4] ?? known.top?.[t]); write('highs.json', highs); report.push(`highs: ${Object.keys(highs).length} shares filed at a price they did not have`); }
+  const days = briefs({ highs, insiders, holders: files('holders'), congress: read('congress.json')?.filings, news: read('news.json')?.official }), site = 'https://theoko.github.io';
+  write('days.json', days); for (const [f, text] of [['feed.xml', feedXml(days, site)], ['feed.json', feedJson(days, site)]]) fs.writeFileSync(path.join(OUT, f), text); report.push(`feed: ${days.length} days, the last one ${days[0].day}`);
+}
 log(JSON.stringify({ report, net: net.stats }, null, 1));
 if (process.env.GITHUB_ACTIONS) for (const r of report) console.log(`::notice title=stock-trends::${r}`);

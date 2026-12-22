@@ -13,7 +13,7 @@ const links = async (page, re) => { const r = await net.get(page); if (!r.ok) th
 const quarter = await links(PAGES.insiders, /(\d{4}q[1-4])_form345/i), half = await links(PAGES.fails, /cnsfails(\d{6}[ab])/i);
 const qs = [...quarter.keys()].sort().slice(-a.quarters), start = qs[0] && `${qs[0].slice(0, 4)}${String((qs[0].slice(5) - 1) * 3 + 1).padStart(2, '0')}a`, hs = [...half.keys()].sort().filter(k => k >= start);
 console.log(`insider quarters ${qs.join(' ')}\nprice files ${hs[0]} to ${hs.at(-1)}, ${hs.length}`); if (qs.length < 4 || hs.length < 12) throw Error('too few files listed');
-const inputs = [...qs, hs.at(-1), 'v6'].join(' '), old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null; if (old?.inputs === inputs && !a.force) { console.log('Nothing new.'); process.exit(0); }
+const inputs = [...qs, hs.at(-1), 'v8'].join(' '), old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null; if (old?.inputs === inputs && !a.force) { console.log('Nothing new.'); process.exit(0); }
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'backtest-'));
 const zip = async (url, name) => { const r = await net.get(url, { binary: true, maxBytes: 80e6 }); if (!r.ok || !r.body.length) throw Error(`${name}: ${r.error || 'too large'}`); const p = path.join(tmp, name + '.zip'); fs.writeFileSync(p, r.body); return p; };
@@ -21,7 +21,7 @@ const member = (p, name) => execFileSync('unzip', name ? ['-p', '-C', p, name] :
 try {
   let all = [];
   for (const q of qs) {
-    const p = await zip(quarter.get(q), q), l = purchases({ submissions: tsv(member(p, 'SUBMISSION.tsv'), ['ACCESSION_NUMBER', 'FILING_DATE', 'DOCUMENT_TYPE', 'ISSUERNAME', 'ISSUERTRADINGSYMBOL']), owners: tsv(member(p, 'REPORTINGOWNER.tsv'), ['ACCESSION_NUMBER', 'RPTOWNERCIK', 'RPTOWNER_RELATIONSHIP', 'RPTOWNER_TITLE']), trades: tsv(member(p, 'NONDERIV_TRANS.tsv'), ['ACCESSION_NUMBER', 'SECURITY_TITLE', 'TRANS_CODE', 'TRANS_SHARES', 'TRANS_PRICEPERSHARE', 'TRANS_ACQUIRED_DISP_CD']) });
+    const p = await zip(quarter.get(q), q), l = purchases({ submissions: tsv(member(p, 'SUBMISSION.tsv'), ['ACCESSION_NUMBER', 'FILING_DATE', 'DOCUMENT_TYPE', 'ISSUERNAME', 'ISSUERTRADINGSYMBOL']), owners: tsv(member(p, 'REPORTINGOWNER.tsv'), ['ACCESSION_NUMBER', 'RPTOWNERCIK', 'RPTOWNER_RELATIONSHIP', 'RPTOWNER_TITLE']), trades: tsv(member(p, 'NONDERIV_TRANS.tsv'), ['ACCESSION_NUMBER', 'SECURITY_TITLE', 'TRANS_CODE', 'TRANS_SHARES', 'TRANS_PRICEPERSHARE', 'TRANS_ACQUIRED_DISP_CD', 'TRANS_DATE', 'SHRS_OWND_FOLWNG_TRANS']) });
     fs.unlinkSync(p); all = all.concat(l); console.log(`${q}: ${l.length} company days with purchases of $100,000 or more`);
   }
   const prices = new Prices(new Set([...all.map(e => e.t), 'SPY', 'IWM'])), moves = new Moves(), year = new Set(hs.slice(-25));
