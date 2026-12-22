@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GetMyCoat: ψηφιακά εισιτήρια γκαρνταρόμπας</title>
-<meta name="description" content="A coat check that runs on a phone or tablet, or on two that share one list: QR tickets, instant lookup and a nightly summary. Works offline, in Greek and English.">
+<meta name="description" content="A coat check that runs on a phone or tablet, or on two that share one list: QR tickets, instant lookup and a nightly summary. Works offline, in Greek and English. Guests read their page in thirteen languages.">
 <meta name="theme-color" content="#2563eb">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="app.webmanifest">
@@ -14,7 +14,7 @@
 <script>try{if(localStorage.getItem('getmycoat:theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 </head>
 <body>
-<header class="site"><nav aria-label="GetMyCoat"><a class="logo" href="#home">GetMyCoat</a><div class="nav-links" id="nav"></div><div class="nav-side"><button class="btn sm" id="lang" type="button"></button><button class="btn sm" id="theme" type="button"></button></div></nav></header>
+<header class="site"><nav aria-label="GetMyCoat"><a class="logo" href="#home">GetMyCoat</a><div class="nav-links" id="nav"></div><div class="nav-side"><select id="glang" aria-label="Language" hidden></select><button class="btn sm" id="lang" type="button"></button><button class="btn sm" id="theme" type="button"></button></div></nav></header>
 <aside class="noprint" id="practice" hidden></aside>
 <main class="wrap" id="app"></main>
 <footer class="foot" id="foot"></footer>
