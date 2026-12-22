@@ -16,9 +16,11 @@ export function h(tag, attrs, ...kids) {
     else if (k === 'href') { const u = safeUrl(v); if (u) el.setAttribute('href', u); }
     else el.setAttribute(k, v === true ? '' : v);
   }
-  add(el, kids);
+  add(el, kids); if (attrs?.class === 'tw') sides?.observe(el);
   return el;
 }
+/** A table that is wider than its place scrolls sideways. Then the keyboard has to be able to reach it, and only then. */
+const sides = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(l => { for (const { target: t } of l) if (t.scrollWidth > t.clientWidth + 1) { t.tabIndex = 0; t.setAttribute('role', 'group'); t.setAttribute('aria-label', document.documentElement.lang === 'el' ? 'Πίνακας, κυλάει στο πλάι' : 'Table, scrolls sideways'); } else for (const a of ['tabindex', 'role', 'aria-label']) t.removeAttribute(a); });
 export function add(el, kids) {
   for (const k of [kids].flat(Infinity)) if (k != null && k !== false) el.append(k.nodeType ? k : document.createTextNode(String(k)));
   return el;

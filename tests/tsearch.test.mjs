@@ -94,5 +94,10 @@ test('the short way through a text without accents gives what the long way gives
   const long = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ς/g, 'σ'); for (let c = 0; c < 0xd800; c++) { const s = 'A' + String.fromCharCode(c) + 'b'; assert.equal(fold(s), long(s), c.toString(16)); }
 });
 test('map: colors for the graphics card, and no card at all is no error', async () => {
-  const { tints, lights, OUT, SHOWN } = await import('../tsearch/gl.js'); assert.deepEqual([...tints(2, i => [['#4fc3f7', '#5b7486'][i], [SHOWN, OUT][i]])], [79, 195, 247, 255, 91, 116, 134, 0]); assert.equal(lights({ getContext: () => null }, [0, 1], 2), null);
+  const { byProcessor, tints, lights, OUT, SHOWN } = await import('../tsearch/gl.js'); assert.deepEqual([...tints(2, i => [['#4fc3f7', '#5b7486'][i], [SHOWN, OUT][i]])], [79, 195, 247, 255, 91, 116, 134, 0]);
+  const had = globalThis.document, asked = [], page = gl => ({ createElement: () => ({ getContext: (...a) => { asked.push(a); return gl; } }) }); try {
+    globalThis.document = page(null); assert.equal(lights([0, 1], 2), null); assert.equal(asked[0][0], 'webgl2'); assert.equal(asked[0][1].failIfMajorPerformanceCaveat, true);
+    let lost = 0, drawn = 0; const slow = { RENDERER: 1, getParameter: x => (x === 1 ? 'WebKit WebGL' : 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)'), getExtension: x => (x === 'WEBGL_lose_context' ? { loseContext: () => { lost++; } } : { UNMASKED_RENDERER_WEBGL: 2 }), createProgram: () => { drawn++; } }; globalThis.document = page(slow); assert.equal(lights([0, 1], 2), null); assert.deepEqual([lost, drawn], [1, 0]);   // the processor would have to draw it
+  } finally { if (had === undefined) delete globalThis.document; else globalThis.document = had; }
+  assert.ok(['llvmpipe (LLVM 15)', 'Microsoft Basic Render Driver', 'Apple Software Renderer'].every(byProcessor)); assert.ok(!['Apple GPU', 'Adreno (TM) 740', 'Mali-G715', 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11)', 'Intel Iris OpenGL Engine'].some(byProcessor));
 });

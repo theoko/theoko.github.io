@@ -43,15 +43,17 @@ export async function several(items, n, fn, gap = 0) { let i = 0, bad = null; aw
 /**
  * Real five-minute candles of the New York stock-market session on weekdays, closed ones only. Sessions in `keep` (a Map of day to rows of [ms, o, h, l, c]) are not asked for again,
  * and finished sessions are added to it. Falls back from Binance to Coinbase.
+ * An exchange that has answered and then stops is asked again after a pause, because both allow only so many questions a minute.
  */
-export async function candles({ market = 'BTC', days = 60, now = Date.now(), onProgress, keep = new Map(), get } = {}) {
+export async function candles({ market = 'BTC', days = 60, now = Date.now(), onProgress, keep = new Map(), get, rest = 20000 } = {}) {
   const m = MARKETS[market], all = weekdays(now - days * 864e5, now), errors = [], today = nyParts(now).date;
   for (const [name, n, gap, ask] of get ? [['Test', 4, 0, get]] : FEEDS) {
     const got = new Map(), old = keep.source && keep.source !== name ? new Map() : keep, need = all.filter(d => !old.has(d)); let done = 0;
     try {
       // What arrives goes into `keep` at once, so a download that is cut short goes on from there the next time.
       const store = (d, rows) => { if (d < today && rows.length) { keep.source = name; keep.set(d, rows); } };
-      await several(need, n, async d => { const rows = (await ask(m, d)).filter(r => r[0] + STEP <= now).sort((a, b) => a[0] - b[0]); got.set(d, rows); if (old === keep) store(d, rows); onProgress?.(++done / need.length); }, gap);
+      const patient = async d => { for (let k = 1; ; k++) try { return await ask(m, d); } catch (e) { if (!done || k === 3) throw e; onProgress?.(done / need.length, true); await wait(rest * k); } };
+      await several(need, n, async d => { const rows = (await patient(d)).filter(r => r[0] + STEP <= now).sort((a, b) => a[0] - b[0]); got.set(d, rows); if (old === keep) store(d, rows); onProgress?.(++done / need.length); }, gap);
       if (old !== keep) { keep.clear(); for (const [d, rows] of got) store(d, rows); }
       const bars = []; for (const d of [...all].reverse()) for (const r of got.get(d) || old.get(d) || []) { const b = makeBar(...r); if (inSession(b)) bars.push(b); }
       if (bars.length) return { bars, source: `${name} ${market}`, asked: need.length }; errors.push(`${name}: no candles`);
@@ -60,11 +62,21 @@ export async function candles({ market = 'BTC', days = 60, now = Date.now(), onP
   throw new Error('No exchange answered: ' + errors.join('; '));
 }
 
-/** Deribit's volatility index (DVOL) at the last full hour before 3:30 PM New York, in percent a year, for each day it exists. It starts in March 2021. */
-export async function volatility({ market = 'BTC', days, keep = new Map(), onProgress, get } = {}) {
+/** Candles of whole days, midnight to midnight UTC, weekends included, from `from` to yesterday. Rows of [ms, o, h, l, c], oldest first. */
+export async function wholeDays({ market = 'BTC', from, now = Date.now(), get } = {}) {
+  const m = MARKETS[market], D = 864e5, end = Math.floor(now / D) * D - 1, errors = [];
+  const ways = get ? [['Test', 1000, get]] : [['Binance', 1000, async (a, b) => (await getJson(`https://data-api.binance.vision/api/v3/klines?symbol=${m.binance}&interval=1d&startTime=${a}&endTime=${b}&limit=1000`)).map(k => [k[0], +k[1], +k[2], +k[3], +k[4]])], ['Coinbase', 300, async (a, b) => (await getJson(`https://api.exchange.coinbase.com/products/${m.coinbase}/candles?granularity=86400&start=${new Date(a).toISOString()}&end=${new Date(b).toISOString()}`)).map(([t, l, h, o, c]) => [t * 1000, o, h, l, c])]];
+  for (const [name, n, ask] of ways) try {
+    const rows = []; for (let a = Date.parse(from + 'T00:00Z'); a < end; a += n * D) rows.push(...await ask(a, Math.min(a + n * D - 1, end))); if (rows.length) return rows.sort((a, b) => a[0] - b[0]); errors.push(`${name}: no candles`);
+  } catch (e) { errors.push(`${name}: ${e.message}`); }
+  throw new Error('No exchange answered: ' + errors.join('; '));
+}
+
+/** Deribit's volatility index (DVOL) at the last full hour before a half hour of the New York day, in percent a year, for each day it exists. `at` is that minute: 3:30 PM, or 570 for the open at 9:30. It starts in March 2021. */
+export async function volatility({ market = 'BTC', days, keep = new Map(), onProgress, get, at = 930 } = {}) {
   const need = days.filter(d => !keep.has(d) && d >= '2021-03-24'), H = 36e5, ask = get || (async (cur, a, b) => (await getJson(`https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=${cur}&start_timestamp=${a}&end_timestamp=${b}&resolution=3600`)).result?.data || []);
   // Forty days of hours fit into one answer.
   const parts = []; for (const d of [...need].sort()) { const p = parts.at(-1); if (p && Date.parse(d) - Date.parse(p[0]) < 40 * 864e5) p.push(d); else parts.push([d]); } let done = 0;
-  await several(parts, 3, async p => { const rows = new Map((await ask(market, Date.parse(p[0] + 'T00:00Z'), Date.parse(p.at(-1) + 'T23:00Z'))).map(r => [r[0], r[4]])); for (const d of p) { const half = Date.parse(d + (nyParts(Date.parse(d + 'T19:30Z')).min === 930 ? 'T19:30Z' : 'T20:30Z')), v = rows.get(half - 1.5 * H); if (v > 0) keep.set(d, v); } onProgress?.(++done / parts.length); }, 120);
+  await several(parts, 3, async p => { const rows = new Map((await ask(market, Date.parse(p[0] + 'T00:00Z'), Date.parse(p.at(-1) + 'T23:00Z'))).map(r => [r[0], r[4]])); for (const d of p) { const summer = Date.parse(d + 'T00:00Z') + (at + 240) * 6e4, half = nyParts(summer).min === at ? summer : summer + H, v = rows.get(half - 1.5 * H); if (v > 0) keep.set(d, v); } onProgress?.(++done / parts.length); }, 120);
   return keep;
 }

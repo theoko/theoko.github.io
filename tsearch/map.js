@@ -1,6 +1,7 @@
 // Draws the map: positions and clusters come from the index, this moves the camera and paints. It repaints only when something changed.
 import { hue, REST } from './palette.js';
 import { lights, tints, OUT, FADED, SHOWN } from './gl.js';
+export { warm } from './gl.js';
 const TAU = Math.PI * 2, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), ease = p => 1 - (1 - p) ** 3;
 export const KINDS = [['note', '#ffb74d', 'notes from the library'], ['web', '#4fc3f7', 'encyclopedia pages']];
 export class StarMap {
@@ -37,7 +38,7 @@ export class StarMap {
   rad(i) { return Math.max(0.9, this.r[i] * clamp(Math.sqrt(this.view.k) * 1.08, 0.42, 2.3)); }
   /** A second canvas under this one, where the graphics card draws the links and the pages. Only a map with many links needs it. */
   under() {
-    if (this.ix.edges.length < 8000) return null; const low = document.createElement('canvas'); low.className = 'under'; low.setAttribute('aria-hidden', 'true'); const card = lights(low, this.ix.edges, this.n); if (!card) return null;
+    if (this.ix.edges.length < 8000) return null; const card = lights(this.ix.edges, this.n); if (!card) return null; const low = card.canvas; low.className = 'under'; low.setAttribute('aria-hidden', 'true');
     low.addEventListener('webglcontextlost', () => { low.remove(); this.card = null; this.paint(); }); this.canvas.before(low); return { ...card, low };
   }
   /** Hands over what changed since the last picture: places after a drag, colors after a choice. */
