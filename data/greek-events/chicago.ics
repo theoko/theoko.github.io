@@ -1557,10 +1557,10 @@ DESCRIPTION:https://www.oca.org/saints/lives/2023/12/30\nHoly Taxiarhai an
 URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:3j94lh-179ypen@greek-community-events
+UID:1mserpv-4owa2x@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261230T160000Z
-DTEND:20261230T200000Z
+DTSTART:20261230T220000Z
+DTEND:20261231T030000Z
 SUMMARY:Prosphoro Workshop
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
@@ -8510,5 +8510,39 @@ DTEND:20270520T233000Z
 SUMMARY:Agape: Graduation for Apostles & Saints
 DESCRIPTION:Saints Peter & Paul Greek Orthodox Church
 URL:https://ssppglenview.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bmhq1i-ofdabp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270522
+SUMMARY:Constantine and Helen\, Equal-to-the Apostles
+DESCRIPTION:This great and renowned sovereign of the Christians was the so
+ n of Constantius Chlorus (the ruler of the westernmost parts of the Roman
+  empire)\, and of the blessed Helen. He was born in 272\, in (according t
+ o some authorities) Naissus of Dardania\, a city on the\nSaint Spyridon G
+ reek Orthodox Church
+URL:https://saint-spyridon.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:jh7407-10p7gdr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270522
+SUMMARY:Equal of the Apostles and Emperor Constantine with his Mother Hele
+ n
+DESCRIPTION:https://www.oca.org/saints/lives/2024/05/21\nHoly Taxiarhai an
+ d Saint Haralambos Greek Orthodox Church
+URL:https://saintharalambosgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6yti8b-stdheu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270521T130000Z
+DTEND:20270521T160000Z
+SUMMARY:O & DL: Sts. Constantine & Helen
+LOCATION:Main Church
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 END:VCALENDAR
