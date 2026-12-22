@@ -1,6 +1,6 @@
 // "Is this everything?" Reads every source on until it has nothing more, or as far as it lets a visitor read, then again under the other names of the subject, and counts how much was new each time. No DOM.
 import { SOURCES, calls, get, itemOf, keyOf, merged, score } from './engine.js';
-import { again } from './learn.js';
+import { COMMON, again } from './learn.js';
 
 /** For each source: results on a page, pages at most for one phrase, the address of page p, how many it says exist, and how many requests it takes in a minute. */
 export const DEPTH = {
@@ -46,8 +46,26 @@ export function add(results, items, m) {
 /** passes: [{ name, keys }] in their order, with found and fresh added: how many pages each one had, and how many none before it had. */
 export function counted(passes) { const all = new Set(); return passes.map(p => { let fresh = 0; for (const k of p.keys) if (!all.has(k)) { all.add(k); fresh++; } return { ...p, found: p.keys.size, fresh }; }); }
 
+// ---------- the same words, another subject ----------
+const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, ''), one = w => (w.length > 4 ? w.replace(/ies$/, 'y').replace(/([^s])s$/, '$1') : w);
+/** Words that any subject has: they say nothing about which one it is. */
+const ANY = new Set('data model learning based approach system paper study result method using analysis research proposed propose show different provide performance application information work process time high number important framework problem order review star vote answer point comment python typescript javascript java rust http https github wikipedia however existing including various across also used first within several large'.split(' ').map(one)), ENOUGH = 30, SAME = 0.7;
+/** The telling words of a result, each with the form it was written in. */
+const terms = (x, not) => new Map([...fold(x.source === 'bluesky' || x.sources?.includes('bluesky') ? x.title : `${x.title} ${x.about}`).matchAll(/[\p{L}][\p{L}\p{N}-]{3,}/gu)].map(m => [one(m[0]), m[0]]).filter(([k, w]) => !COMMON.has(w) && !COMMON.has(k) && !ANY.has(k) && !not.has(k)));
+/**
+ * Whether what was found under another name speaks of the same subject. "Collaborative learning" is another name for federated learning, and also a way to teach a class.
+ * It compares words: which ones do the subject's own results share, and do the new ones have any of them? Returns { same, items, left, words }.
+ * same: true when they do about as often, false when they do not, and then only the ones with two such words stay; null with too few results to tell.
+ */
+export function meant(results, items, phrases, name, m) {
+  const not = new Set([...phrases, name].flatMap(p => fold(p).match(/[\p{L}\p{N}]+/gu) || []).map(one)), n = new Map(), form = new Map(), own = again(results, { ...m, also: [] }), all = { same: null, items, left: 0, words: [] }; if (own.length < ENOUGH) return all;
+  const lists = own.map(r => terms(r, not)); for (const l of lists) for (const [k, w] of l) { n.set(k, (n.get(k) || 0) + 1); if (!form.has(k)) form.set(k, w); } const words = [...n].filter(x => x[1] >= Math.max(3, own.length * 0.02)).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 40).map(x => x[0]), W = new Set(words), has = l => [...l.keys()].filter(k => W.has(k)).length, said = words.map(k => form.get(k));
+  const fits = new Map(items.filter(x => score(x, m).score >= Math.max(1, m.minScore)).map(x => [keyOf(x.url), has(terms(x, not))])), part = l => l.filter(k => k > 0).length / l.length; if (fits.size < 5 || words.length < 5) return { ...all, words: said }; const there = new Set(own.map(r => r.key));
+  if (part([...fits.values()]) >= SAME * part(lists.map(has))) return { ...all, same: true, words: said }; const stays = k => there.has(k) || fits.get(k) >= 2; return { same: false, items: items.filter(x => stays(keyOf(x.url))), left: [...fits.keys()].filter(k => !stays(k)).length, words: said };
+}
+
 // ---------- other names ----------
-const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, ''), plain = s => fold(s).replace(/[^\p{L}\p{N}+#]+/gu, ' ').trim().split(' ').map(w => (w.length > 3 ? w.replace(/ies$/, 'y').replace(/([^s])s$/, '$1') : w)).join(' ');
+const plain = s => fold(s).replace(/[^\p{L}\p{N}+#]+/gu, ' ').trim().split(' ').map(w => (w.length > 3 ? w.replace(/ies$/, 'y').replace(/([^s])s$/, '$1') : w)).join(' ');
 /** Letters that have to change to turn one word into the other, or 3 when it is more than two. */
 function apart(a, b) {
   if (Math.abs(a.length - b.length) > 2) return 3; let row = Array.from({ length: b.length + 1 }, (_, i) => i);
