@@ -5,7 +5,7 @@ Newest first.
 ## 3.19.0 (2026-12-22)
 
 ### tSearch
-- A second map, "who owns what", as the original drew the funds: 35 well-known funds and the members of the House on one side, the companies that at least two of them have on the other. The more owners, the larger the dot. A click lists who has a company and how much, or what a fund or member has in common with others. Funds come from their Form 13F reports, members from their transaction reports of the last twelve months.
+- A second map, "who owns what", as the original drew the funds: 33 well-known funds and the members of the House on one side, the companies that at least two of them have on the other. The more owners, the larger the dot. A click lists who has a company and how much, or what a fund or member has in common with others. Funds come from their Form 13F reports, members from their transaction reports of the last twelve months.
 - The way between two owners: pick one, press "Connect with…" and pick another, and the map shows the shares and funds that join them. Its address can be sent to somebody.
 - Two kinds of shares of one company are one company on the map, and index funds are left out.
 
