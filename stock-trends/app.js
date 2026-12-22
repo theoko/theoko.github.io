@@ -255,7 +255,7 @@ async function portfolio() {
 }
 
 // ---------- pages, keys, theme ----------
-const PAGES = { start, brief, cycle, news: newsPage, insiders, sentiment, politics: congress, build, portfolio, backtest: () => backtest($('#xout'), { title, sym }), options: () => {}, company: () => {}, holders, contracts: () => kLoaded || contracts(), lobbying }, OLD = { congress: 'politics' };
+const PAGES = { start, brief, cycle, news: newsPage, insiders, sentiment, politics: congress, build, portfolio, backtest: () => backtest($('#xout'), { title }), options: () => {}, company: () => {}, holders, contracts: () => kLoaded || contracts(), lobbying }, OLD = { congress: 'politics' };
 function route(e) {
   let [id, arg] = decodeURIComponent(location.hash.slice(1)).split(/=(.*)/s); id = OLD[id] || id; if (!PAGES[id]) id = 'start'; for (const p of $$('[data-panel]')) p.hidden = p.dataset.panel !== id; for (const a of $$('#links a')) a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   $('#nav').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false'); const on = $('#links [aria-current]'), bar = $('#links'); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = on.offsetLeft - bar.offsetLeft - 40; document.title = `${id === 'start' ? 'Market Super Intelligence Engine' : on?.firstChild.textContent.trim() || 'Stock Trends'} · Stock Trends`; if (e) scrollTo(0, 0);
