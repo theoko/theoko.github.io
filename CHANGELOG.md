@@ -2,6 +2,20 @@
 
 Newest first.
 
+## 3.9.0 (2026-12-22)
+
+### 0DTE
+- "Forward Test": the rules are frozen today and only sessions after that count. Before it starts, the page says what the backtest promises for the chosen number of trades and how often rules without any edge would pass. At that trade it says whether the promise held. Everything stays in the browser and no order is sent.
+
+### GetMyCoat
+- The guest's pages come in thirteen languages and open in the one of the guest's phone: Greek, English, German, French, Italian, Spanish, Dutch, Polish, Romanian, Turkish, Russian, Chinese and Arabic. The translations were written without a native speaker's check.
+- The desk picks the language of a guest's messages, and a phone number from another country keeps its country code.
+- "Poster" prints an A4 sheet or four table cards with the code that guests scan, in up to six languages. "Hanger numbers" prints numbers in three sizes with a code each, whole or in two halves, and scanning one opens that hanger at the desk.
+
+### tSearch
+- Claude can ask tSearch: `tsearch/mcp.mjs` answers over the Model Context Protocol with nine tools, for the pages and their links, public filings, Greek events and the age of the data. It runs on the visitor's computer, opens no port and needs no package.
+- "Ask from Claude" shows how to connect it, runs the same tools in the page, and lists what the main collections of the site hold and when they were read.
+
 ## 3.8.0 (2026-12-22)
 
 ### Stock Trends

@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import * as C from '../getmycoat/store.js'; import * as P from '../dev-env-ai/planner.js'; import { TOOLS, STACKS } from '../dev-env-ai/registry.js'; import * as N from '../getmycoat/practice.js'; import * as G from '../dev-env-ai/guide.js'; import { T } from '../getmycoat/i18n.js'; import fs from 'node:fs';
+import * as C from '../getmycoat/store.js'; import * as P from '../dev-env-ai/planner.js'; import { TOOLS, STACKS } from '../dev-env-ai/registry.js'; import * as N from '../getmycoat/practice.js'; import { LANGS, forgotText, ticketText } from '../getmycoat/guest.js'; import * as G from '../dev-env-ai/guide.js'; import { T } from '../getmycoat/i18n.js'; import fs from 'node:fs';
 import * as A from '../argus/engine.js'; import { parseToml } from '../argus/toml.js'; import { PRESETS } from '../argus/presets.js';
 
 // ---------- GetMyCoat ----------
@@ -25,8 +25,8 @@ test('coats: links carry the ticket but never the phone number', () => {
   assert.ok(!/2025550143|Sam/.test(body)); assert.deepEqual(C.readLink(l), { kind: 'ticket', id: r.item.id, hanger: 7, venue: 'Μπαρ "Α"', at: 1.79e12, pieces: 2 }); assert.deepEqual(C.readLink(C.requestLink('https://x.example/', { phone: '+12025550143', name: 'Σαμ' })), { kind: 'request', phone: '+12025550143', name: 'Σαμ' }); for (const bad of ['', 'https://x.example/#t=%%%', 'https://x.example/#t=e30', 'WIFI:S:x;;']) assert.equal(C.readLink(bad), null);
 });
 test('coats: the two messages carry the number, the venue and the pick-up hours, and work without them', () => {
-  const st = C.fresh(), it = { hanger: 25 }; for (const el of [true, false]) { const bare = C.ticketText(it, st, 'https://x.example/#t=a', el) + C.forgotText(it, st, el); assert.ok(!/undefined|null|  /.test(bare), bare); assert.equal(bare.match(/25/g).length, 2); }
-  st.settings.venue = 'Bar'; st.settings.pickup = '11:00 - 15:00'; assert.equal(C.forgotText(it, st, true), 'Bar: Περάσατε τόσο ωραία που ξεχάσατε το παλτό σας!\nΔεν χρειάζεται να καλέσετε, απλά περάστε μεταξύ 11:00 - 15:00 αυτή την εβδομάδα για να το παραλάβετε! 😊\nΑριθμός Επιβεβαίωσης: 25'); assert.match(C.ticketText(it, st, 'https://x.example/#t=a', false), /^Welcome to Bar!\nConfirmation number: 25\nYour ticket: https:/);
+  const st = C.fresh(), it = { hanger: 25 }; for (const l of LANGS) { const bare = ticketText(it, st, 'https://x.example/#t=a', l) + forgotText(it, st, l); assert.ok(!/undefined|null|  /.test(bare), bare); assert.equal(bare.match(/25/g).length, 2); }
+  st.settings.venue = 'Bar'; st.settings.pickup = '11:00 - 15:00'; assert.equal(forgotText(it, st, 'el'), 'Bar: Περάσατε τόσο ωραία που ξεχάσατε το παλτό σας!\nΔεν χρειάζεται να καλέσετε, απλά περάστε μεταξύ 11:00 - 15:00 αυτή την εβδομάδα για να το παραλάβετε! 😊\nΑριθμός Επιβεβαίωσης: 25'); assert.match(ticketText(it, st, 'https://x.example/#t=a', 'en'), /^Welcome to Bar!\nConfirmation number: 25\nYour ticket: https:/);
 });
 test('coats: closing the night drops personal details and keeps coats that are still inside', () => {
   let st = C.fresh(); const a = into(st, { hanger: 1, phone: '+12025550143', name: 'Sam', paid: true }), b = into(a.state, { hanger: 2, phone: '+12025550144' }); st = C.closeNight(C.giveBack(b.state, a.item.id).state);
