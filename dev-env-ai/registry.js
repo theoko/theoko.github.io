@@ -5,7 +5,7 @@
 const P = (id, name, words, o) => ({ id, name, words, needs: [], ...o });
 export const TOOLS = [
   P('git', 'Git', ['git', 'github', 'gitlab', 'version control'], { brew: 'git', winget: 'Git.Git', apt: 'git', dnf: 'git', pac: 'git', check: 'git --version' }),
-  P('node', 'Node.js LTS', ['node', 'nodejs', 'node.js', 'npm', 'javascript', 'js'], { brew: 'node', winget: 'OpenJS.NodeJS.LTS', apt: 'nodejs npm', dnf: 'nodejs npm', pac: 'nodejs-lts-krypton npm', check: 'node --version', then: { linux: ['sudo npm install -g n', 'sudo n lts'] } }),
+  P('node', 'Node.js LTS', ['node', 'nodejs', 'node.js', 'npm', 'javascript', 'js'], { brew: 'node', winget: 'OpenJS.NodeJS.LTS', apt: 'nodejs npm curl', dnf: 'nodejs npm', pac: 'nodejs-lts-krypton npm', check: 'node --version', then: { linux: ['sudo npm install -g n', 'sudo n lts'] } }),
   P('typescript', 'TypeScript', ['typescript', 'ts', 'tsc'], { needs: ['node'], npm: 'typescript', pac: 'typescript', check: 'tsc --version' }),
   P('pnpm', 'pnpm', ['pnpm'], { needs: ['node'], brew: 'pnpm', winget: 'pnpm.pnpm', npm: 'pnpm', pac: 'pnpm', check: 'pnpm --version' }),
   P('yarn', 'Yarn', ['yarn'], { needs: ['node'], brew: 'yarn', winget: 'Yarn.Yarn', npm: 'yarn', pac: 'yarn', check: 'yarn --version' }),
