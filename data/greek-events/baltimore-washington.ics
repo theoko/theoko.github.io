@@ -6,22 +6,13 @@ X-WR-CALNAME:Greek events: Baltimore and Washington
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1bdzhh3-11auzqo@greek-community-events
+UID:17qqzcv-17h0hps@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261222T194500Z
-DTEND:20261222T200000Z
+DTSTART:20261222T201500Z
+DTEND:20261222T203000Z
 SUMMARY:Busy
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholasmd.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:6xjt70-13skqj8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T133000Z
-DTEND:20261224T160000Z
-SUMMARY:Forefeast of the Nativity of Christ
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:192bpzg-1emndrk@greek-community-events
@@ -54,24 +45,6 @@ DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
 URL:https://www.schgochurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1an4y97-7pw8n@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T233000Z
-DTEND:20261225T013000Z
-SUMMARY:Vigil for the Nativity of Christ
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:14a49hj-1hgaza@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:Nativity of Christ
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:pi46s4-1jy8sxu@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T130000Z
@@ -91,15 +64,6 @@ DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
 URL:https://www.schgochurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:19528u5-xh3lc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:Feast of St. Stephen
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:zw40ee-5suu8k@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T130000Z
@@ -108,15 +72,6 @@ SUMMARY:Orthros 8am / Divine Liturgy 9:30am
 LOCATION:Cathedral-2-Church (900)
 DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1etu27z-1wmiz35@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T133000Z
-DTEND:20261227T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1etu27z-2jxj40@greek-community-events
@@ -162,15 +117,6 @@ DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
 URL:https://www.schgochurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:13rldwb-1qzupec@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T160000Z
-SUMMARY:Divine Liturgy: Sunday After the Nativity
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1vi4izb-99obv1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T150000Z
@@ -190,15 +136,6 @@ SUMMARY:Golden Age Activity Center: Recorder Demonstration and Christmas M
 LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
 DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ow83vp-agf6or@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:Circumcision of Our Lord and St Basil the Great
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:pzlcsj-1c94bwo@greek-community-events
@@ -221,33 +158,6 @@ DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:wapdk7-14q0sua@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T150000Z
-DTEND:20270101T160000Z
-SUMMARY:Orthros: Circumcision of Our Lord and St. Basil the Great
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:17yfxu2-12ii0h3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T160000Z
-DTEND:20270101T170000Z
-SUMMARY:Divine Liturgy: Circumcision of Our Lord and St. Basil the Great
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:14pr6cc-b0ee2p@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
-SUMMARY:Vasilopita Sunday
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:16fkwsr-sk59l5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T130000Z
@@ -256,15 +166,6 @@ SUMMARY:Orthros 8am / Divine Liturgy 9:30am
 LOCATION:Cathedral-2-Church (900)
 DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:xv5gw2-xmpze4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T133000Z
-DTEND:20270103T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:xv5gw2-zmzmfh@greek-community-events
@@ -310,15 +211,6 @@ DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
 URL:https://www.schgochurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1kd5fc6-7632u1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T143000Z
-DTEND:20270103T160000Z
-SUMMARY:Divine Liturgy: Sunday Before Epiphany
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:148es2e-12ivwtw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T150000Z
@@ -354,15 +246,6 @@ DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
 URL:https://stnicholasmd.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:tb4j7a-1wdzz9m@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270105T133000Z
-DTEND:20270105T143000Z
-SUMMARY:Orthros: Forefeast of Epiphany
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:qtkjmm-r2wycq@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T140000Z
@@ -373,15 +256,6 @@ DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ntc1pg-rcuo3z@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270105T143000Z
-DTEND:20270105T160000Z
-SUMMARY:Divine Liturgy/Agiasmos: Forefeast of Epiphany
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1fow8g8-1a8etp8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T230000Z
@@ -390,24 +264,6 @@ SUMMARY:Great Vespers For The Theophany Of Our Lord
 LOCATION:Cathedral-2-Church (900)
 DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1aqs8gx-bud75m@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:Holy Theophany
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1s561wb-p9lxab@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T133000Z
-DTEND:20270106T143000Z
-SUMMARY:Orthros: Holy Theophany
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1y93upc-19iy33x@greek-community-events
@@ -429,33 +285,6 @@ DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1s7xz2b-1gmlsj2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T143000Z
-DTEND:20270106T160000Z
-SUMMARY:Divine Liturgy/Agiasmos: Holy Theophany
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1mqybsg-c4csul@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270107
-DTEND;VALUE=DATE:20270108
-SUMMARY:St John the Baptist
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:kibuuk-103ml9c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T133000Z
-DTEND:20270107T143000Z
-SUMMARY:Orthros: St. John the Baptist
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1n8mi3-8ffjeg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T140000Z
@@ -464,15 +293,6 @@ SUMMARY:Orthros and Divine Liturgy for St. John the Baptist
 LOCATION:Cathedral
 DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:18jaep-f3d0ct@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T143000Z
-DTEND:20270107T160000Z
-SUMMARY:Divine Liturgy: St. John the Baptist
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:gfdxb3-qlk6mu@greek-community-events
@@ -504,15 +324,6 @@ SUMMARY:Orthros 8am / Divine Liturgy 9:30am
 LOCATION:Cathedral-2-Church (900)
 DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:2wnw1i-1exlvlo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T133000Z
-DTEND:20270110T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:2wnw1i-u03x4t@greek-community-events
@@ -558,15 +369,6 @@ DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
 URL:https://www.schgochurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:u3wr7x-1ktjrop@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T143000Z
-DTEND:20270110T160000Z
-SUMMARY:Divine Liturgy: Sunday After Epiphany
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1yrbu7e-1q1syv8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T150000Z
@@ -575,15 +377,6 @@ SUMMARY:Divine Liturgy
 DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
  xChurch\nSaints Constantine and Helen Greek Orthodox Church
 URL:https://www.schgochurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:scfsbn-ed8j6l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T200000Z
-DTEND:20270110T220000Z
-SUMMARY:Oratorical Festival Workshop
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:13gvh1j-11v4ec7@greek-community-events
@@ -629,24 +422,6 @@ DESCRIPTION:We have relics\nCathedral of the Annunciation Greek Orthodox C
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:fcksom-cefk1j@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270118
-SUMMARY:Wilmington Basketball Tournament??
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1dsv1i9-c4fyck@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
-SUMMARY:St. Anthony the Great
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:95q2te-17p52mw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T130000Z
@@ -655,15 +430,6 @@ SUMMARY:Orthros 8am / Divine Liturgy 9:30am
 LOCATION:Cathedral-2-Church (900)
 DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1r5oc03-1qcnqf1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T133000Z
-DTEND:20270117T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1r5oc03-il22bg@greek-community-events
@@ -709,15 +475,6 @@ DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
 URL:https://www.schgochurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1pqa65t-cbt9cg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T143000Z
-DTEND:20270117T160000Z
-SUMMARY:Divine Liturgy: 12th Sunday of Luke
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1jfeqxn-55kox5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T150000Z
@@ -760,24 +517,6 @@ DESCRIPTION:As part of the Capital Campaign effort\, we will gather in pra
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:dws04q-1297diq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270122T233000Z
-DTEND:20270123T020000Z
-SUMMARY:SS Prosforo Baking - Kitchen
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:wj1o71-1xh1g8e@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270123T230000Z
-DTEND:20270124T010000Z
-SUMMARY:H&J Movie Night
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1fueptc-1t5n17i@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T130000Z
@@ -786,15 +525,6 @@ SUMMARY:Orthros 8am / Divine Liturgy 9:30am
 LOCATION:Cathedral-2-Church (900)
 DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:10o2zyd-kh15b@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270124T133000Z
-DTEND:20270124T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:10o2zyd-1ql5f72@greek-community-events
@@ -838,15 +568,6 @@ SUMMARY:Orthros
 DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
  xChurch\nSaints Constantine and Helen Greek Orthodox Church
 URL:https://www.schgochurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:b1dhzt-15lmcay@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270124T143000Z
-DTEND:20270124T160000Z
-SUMMARY:Divine Liturgy: 14th Sunday of Luke
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1sdy22p-70y7d3@greek-community-events
@@ -893,33 +614,6 @@ DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
 URL:https://stnicholasmd.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1t6atrw-1b35191@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270129
-DTEND;VALUE=DATE:20270131
-SUMMARY:Dance Troupe Recital - GH
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:5fpwbk-15tfqkj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
-SUMMARY:GOYA Ski Trip??
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:12dodf0-1ifcue6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270130T133000Z
-DTEND:20270130T143000Z
-SUMMARY:Orthros: Feast of the Three Hierarchs
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:15mo598-jmsxqy@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T140000Z
@@ -931,24 +625,6 @@ DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:16juf4x-qpzer7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270130T143000Z
-DTEND:20270130T160000Z
-SUMMARY:Divine Liturgy: Feast of the Three Hierarchs
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1lhqs3x-15jg4vk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270131
-DTEND;VALUE=DATE:20270201
-SUMMARY:SS 5th Grade - Incense & Food Drive
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:13x6zv2-1plakoc@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T130000Z
@@ -957,15 +633,6 @@ SUMMARY:Orthros 8am / Divine Liturgy 9:30am
 LOCATION:Cathedral-2-Church (900)
 DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ievzg7-1n4fobl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270131T133000Z
-DTEND:20270131T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ievzg7-194bvh0@greek-community-events
@@ -1011,15 +678,6 @@ DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
 URL:https://www.schgochurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:18951pu-1hhrems@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270131T143000Z
-DTEND:20270131T160000Z
-SUMMARY:Divine Liturgy: 15th Sunday of Luke
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1oovy9r-oypjl9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T150000Z
@@ -1040,15 +698,6 @@ DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:6y8nug-1jg7tt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270202
-DTEND;VALUE=DATE:20270203
-SUMMARY:Presentation of our Lord
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1m3vlok-v8qezq@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270202T133000Z
@@ -1060,33 +709,6 @@ DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:joodm-14gidjg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270202T133000Z
-DTEND:20270202T143000Z
-SUMMARY:Orthros: Presentation of our Lord
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:p3vrcn-1a02p89@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270202T143000Z
-DTEND:20270202T160000Z
-SUMMARY:Divine Liturgy: Presentation of our Lord
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1kt9it6-2nemlp@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270206
-DTEND;VALUE=DATE:20270207
-SUMMARY:GOYA Ski Trip??
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1rmhuks-rwfgou@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270206T230000Z
@@ -1096,33 +718,6 @@ LOCATION:AOC/Preston Hall-3-Balcony (100)\, AOC/Preston Hall-1-AOC Lobby -
   1st Floor (50)\, AOC/Preston Hall-2-Kitchen (20)
 DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:12dqnan-2df0wq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270207
-DTEND;VALUE=DATE:20270208
-SUMMARY:Godparent Sunday
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1eba4o3-1c2gldd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270207T170000Z
-DTEND:20270207T190000Z
-SUMMARY:Oratorical Festival Workshop
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:yb4cy2-1c2gldd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270207T170000Z
-DTEND:20270207T190000Z
-SUMMARY:Philoptochos Tea & Membership Drive
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:womlqp-1o8y98e@greek-community-events
@@ -1145,24 +740,6 @@ DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:q9l6sy-yjzk9r@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270213
-DTEND;VALUE=DATE:20270216
-SUMMARY:MDF Dance Festival
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:pw0wfe-vnn0l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270214T170000Z
-DTEND:20270214T183000Z
-SUMMARY:Daughters of Penelope Bake Sale
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:pznogy-1rmwch8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270220T003000Z
@@ -1171,15 +748,6 @@ SUMMARY:Women's Guild/YAL Taverna Night
 LOCATION:AOC/Preston Hall-1-AOC Lobby - 1st Floor (50)
 DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:xevwn5-x5yeax@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270220
-DTEND;VALUE=DATE:20270222
-SUMMARY:Holy Trinity Basketball Tournament
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1vwfdnk-1r43o4s@greek-community-events
@@ -1203,69 +771,6 @@ DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:wmbax2-xfxzzw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270227
-DTEND;VALUE=DATE:20270228
-SUMMARY:GOYA Ski Trip ???
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:13m70rx-xfxzzw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270227
-DTEND;VALUE=DATE:20270228
-SUMMARY:Sight and Sounds??
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:iiwioe-14ebrh8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270306
-DTEND;VALUE=DATE:20270308
-SUMMARY:St. C&H Basketball Tournament???
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:exdhmn-cqc0wq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270306T220000Z
-DTEND:20270307T010000Z
-SUMMARY:Oratorical Festival (Elementary Division)
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:5sh8yq-14obd67@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270307
-DTEND;VALUE=DATE:20270308
-SUMMARY:Oratorical Festival
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:h9ehzp-z1f20a@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270311T233000Z
-DTEND:20270312T020000Z
-SUMMARY:Men's Fellowship - FH/CH
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1h0kznf-162cj51@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270312
-DTEND;VALUE=DATE:20270313
-SUMMARY:Apokriatiko Glendi - GH
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:192n4lb-64svl3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270313
@@ -1273,15 +778,6 @@ DTEND;VALUE=DATE:20270314
 SUMMARY:Philoptochos Apokreatiko Event
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholasmd.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:46ek62-15scxg2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270315
-SUMMARY:St. Demetrios Basketball Tournament
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:kwjbib-5au2i6@greek-community-events
@@ -1302,15 +798,6 @@ SUMMARY:GREEK SCHOOL- Godparents Sunday/ Spaghetti Luncheon
 DESCRIPTION:GREEK SCHOOL- Godparents Sunday/ Spaghetti Luncheon\nSaint Nic
  holas Greek Orthodox Church
 URL:https://stnicholasmd.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1um8kxi-144fba8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270315
-DTEND;VALUE=DATE:20270425
-SUMMARY:Lent
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:ot5rt8-5kto75@greek-community-events
@@ -1335,42 +822,6 @@ DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
 URL:https://stnicholasmd.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1mm9olx-zffqbe@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270317T230000Z
-DTEND:20270318T010000Z
-SUMMARY:Presanctified Dinner - FH
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:5hxgyb-1yodpg6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270318T140000Z
-DTEND:20270318T160000Z
-SUMMARY:Pre-School Independence Day Program
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1f5h10i-1xy30p7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270320T130000Z
-DTEND:20270320T170000Z
-SUMMARY:Greek School Independence Day Program - GH
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:t5or30-15wxv5l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270320T220000Z
-DTEND:20270321T000000Z
-SUMMARY:Pre-School Independence Day Program - GH
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:jmwyuz-7cwia1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270324T204500Z
@@ -1382,15 +833,6 @@ DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
   School Program\, 25th of March\, Greek Independence Day Celebration.\nSa
  int Nicholas Greek Orthodox Church
 URL:https://stnicholasmd.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:13l0uou-9bdyse@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270326
-DTEND;VALUE=DATE:20270403
-SUMMARY:MCPS Spring Break
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1lpq0rw-ggsm5b@greek-community-events
@@ -1480,15 +922,6 @@ DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:lqsrmm-38jrwl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270417
-DTEND;VALUE=DATE:20270418
-SUMMARY:GOYA TBD Offsite Event
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:5ztnhm-1e0u5f9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270421T204500Z
@@ -1501,33 +934,6 @@ DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
 URL:https://stnicholasmd.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:w7n7fb-16x8elj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270424
-DTEND;VALUE=DATE:20270425
-SUMMARY:Lenten Retreat/Palm Making
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1u4b8c-1fqvdz0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270424T160000Z
-DTEND:20270424T190000Z
-SUMMARY:(tentative) youth retreat/palm folding
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:i2ngnd-16n8swk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270425
-DTEND;VALUE=DATE:20270426
-SUMMARY:Bake Sale Distribution
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:910ci5-145p56t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270425
@@ -1536,60 +942,6 @@ SUMMARY:Palm Sunday / Philoptochos Tsourekia Bake Sale
 LOCATION:Church
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholasmd.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:v3xe7h-dto3ze@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270429T120000Z
-DTEND:20270429T200000Z
-SUMMARY:Red Egg Dying & Distribution - FH/K
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1c4uo4h-145985u@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270430
-DTEND;VALUE=DATE:20270501
-SUMMARY:Kouvouklion Decorating
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:4iuwag-1gc2mkq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270430T190000Z
-DTEND:20270430T203000Z
-SUMMARY:Apokathelosis/Taking Down From the Cross
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1o14m39-1qjowuc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270501T160000Z
-DTEND:20270501T180000Z
-SUMMARY:Beautification of the Church
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:x1yhlp-1xu70z0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270502T030000Z
-DTEND:20270502T060000Z
-SUMMARY:Vigil for Pascha
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:160ejcj-1ldhzqq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270502
-DTEND;VALUE=DATE:20270503
-SUMMARY:H&J Easter Egg Hunt
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ump598-153b292@greek-community-events
@@ -1601,32 +953,5 @@ LOCATION:St. George Greek Orthodox Cathedral\, 256 S 8th St\, Philadelphia
  \, PA 19107\, USA
 DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1bzmxux-trno6e@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270508T120000Z
-DTEND:20270508T200000Z
-SUMMARY:Festival Baking
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:sapjrf-1xj19wc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270515T120000Z
-DTEND:20270515T200000Z
-SUMMARY:Festival Baking
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tdaefr-3oqgsv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270515T220000Z
-DTEND:20270516T010000Z
-SUMMARY:Mission Team Cookout: FH
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
 END:VEVENT
 END:VCALENDAR
