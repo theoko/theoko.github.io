@@ -103,7 +103,7 @@ const OPENS = new RegExp(`^\\W*${DAY_AT}\\s*(.*)$`, 'i'), CLOSES = new RegExp(`^
 const HOUR = '(?:\\d{1,2}(?::\\d\\d)?\\s*[ap]\\.?\\s?m\\b\\.?|\\b(?:[01]?\\d|2[0-3]):\\d\\d\\b|\\b12\\s*noon\\b|\\bnoon\\b)', HOURS = new RegExp(`(?:\\b(?:at|from)\\s+|@\\s*)?(?:\\b\\d{1,2}(?::\\d\\d)?\\s*(?:[–-]|to)\\s*)?${HOUR}(?:\\s*(?:[–-]|to|until)\\s*${HOUR})?`, 'gi');
 /** The day a list names. The weekday has to fit the date. Without a year it is the nearest one ahead where it does, so an old list gives nothing. */
 function namedDay(wd, mon, day, year, from) {
-  for (const y of year ? [+year] : [+from.slice(0, 4), +from.slice(0, 4) + 1]) { const d = `${y}-${pad(month(mon))}-${pad(day)}`, t = new Date(d + 'T00:00Z'); if (Number.isNaN(+t) || t.toISOString().slice(0, 10) !== d) continue; if (WDAY[t.getUTCDay()] === wd.slice(0, 3).toLowerCase() && (year || (d >= from && +t - Date.parse(from + 'T00:00Z') < 200 * DAY))) return d; }
+  for (const y of year ? [+year] : [+from.slice(0, 4), +from.slice(0, 4) + 1]) { const d = `${y}-${pad(month(mon))}-${pad(day)}`, t = new Date(d + 'T00:00Z'); if (Number.isNaN(+t) || t.toISOString().slice(0, 10) !== d) continue; if ((!wd || WDAY[t.getUTCDay()] === wd.slice(0, 3).toLowerCase()) && (year || (d >= from && +t - Date.parse(from + 'T00:00Z') < 200 * DAY))) return d; }
   return null;
 }
 /** Sentences, prayers with names and offerings are not titles. */
@@ -135,6 +135,22 @@ export function dayEvents(html, opt) {
     if (open && r.h && !new RegExp(HOURS.source, 'i').test(r.text)) { open = false; day = null; }
     if (!day || (!open && r.block !== block) || (open && ++lines > 14)) return; if (r.text.length < 260 && (new RegExp(HOURS.source, 'i').test(r.text) || r.block === block)) out.push(...lineEvent(r.text, day, opt, url(r)));
   });
+  return out.filter(e => !isFamily(e.title));
+}
+
+/** Rows of a table: "19 December 2026 | Christmas Celebration", or "5 SAT. | Savvas the Sanctified, Divine Liturgy | 8:30 a.m." under a heading with the month. A row that names only a number and a weekday counts when the two fit the month. */
+export function tableEvents(html, opt) {
+  const src = bare(html).replace(/<\/?(?:strong|b|em|i|u|font|span|sup)\b[^>]*>/gi, ''), out = [], full = new RegExp(`^(?:${WEEK},?\\s+)?${WRITTEN.source}\\W*$`, 'i'), short = new RegExp(`^(?:(\\d{1,2})(?:st|nd|rd|th)?\\.?,?\\s+${WEEK}|${WEEK},?\\s+(\\d{1,2})(?:st|nd|rd|th)?)\\W*$`, 'i');
+  for (const t of src.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)) {
+    const rows = t[1].split(/<tr\b[^>]*>/i).slice(1).map(r => [...r.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)(?=<t[dh]\b|<\/tr\b|$)/gi)].map(c => clean(c[1].replace(/<\/p>\s*<p\b[^>]*>|<br\b[^>]*>/gi, ' – '), 400)));
+    const over = [...clean(src.slice(Math.max(0, t.index - 1500), t.index), 3000).matchAll(new RegExp(`\\b(${MONTH})\\.?,?\\s+(20\\d\\d)\\b`, 'gi'))].at(-1); let m = over && month(over[1]), y = over && +over[2], last = 0;
+    for (const cells of rows) {
+      const i = cells.findIndex(c => full.test(c) || short.test(c)); if (i < 0) continue; const f = cells[i].match(full), s = !f && cells[i].match(short); let day;
+      if (f) day = namedDay(null, f[2] || f[6], f[3] || f[5], f[4] || f[7], opt.from);
+      else { if (!m) continue; const n = +(s[1] || s[4]); if (n < last && ++m > 12) { m = 1; y++; } last = n; day = namedDay(s[2] || s[3], M.slice(m * 3 - 3, m * 3), n, y, opt.from); }
+      if (day) out.push(...lineEvent(cells.slice(i + 1).filter(Boolean).join(' – '), day, opt, opt.page));
+    }
+  }
   return out.filter(e => !isFamily(e.title));
 }
 

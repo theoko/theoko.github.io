@@ -1,5 +1,5 @@
 // Organizers that OpenStreetMap does not list, or lists without a website. Each address is the organizer's own site. `pages` are read first, before the ones the home page links to.
-// `each` finds the pages that hold one event each, for a list that leaves the year out. `home` says that the home page itself writes its events with full dates. `festival` says that the whole site is about one festival.
+// `each` finds the pages that hold one event each, for a list that leaves the year out. `home` says that the home page itself writes its events with full dates. `festival` says that the whole site is about one festival. `skip` leaves out titles that another organizer decides about.
 import { norm } from './extract.js';
 const S = (name, kind, web, address = '', pages = [], more = {}) => ({ name, kind, web, address, pages, ...more });
 export const SITES = {
@@ -29,7 +29,10 @@ export const SITES = {
     S('Hellenic Home for The Aged', 'association', 'http://www.hellenichome.org/', 'Toronto'),
     S('Hellenic Heritage Foundation', 'association', 'https://hhf.ca/', 'Toronto'),
   ],
-  montreal: [S('Hellenic Community of Greater Montreal', 'association', 'https://hcgm.org/', 'Montreal', ['https://hcgm.org/category/event/', 'https://hcgm.org/latest-news/'])],
+  montreal: [
+    S('Hellenic Community of Greater Montreal', 'association', 'https://hcgm.org/', 'Montreal', ['https://hcgm.org/category/event/', 'https://hcgm.org/latest-news/']),
+    S('Greek Orthodox Community of West Island of Montreal', 'church', 'https://greekwestisland.org/', 'Brunswick, Dollard-des-Ormeaux', ['https://greekwestisland.org/our-church/http-www-greekwestisland-org-wp-content-uploads-2020-11-devineliturgies_nov_2020-pdf/', 'https://greekwestisland.org/greek-school/events/'], { skip: /parade/i }), // Its school puts the city's parade on a Monday.
+  ],
   london: [
     S('The Hellenic Centre', 'venue', 'https://helleniccentre.org/', 'Paddington Street, Marylebone', ['https://helleniccentre.org/events-culture/', 'https://helleniccentre.org/events/our-programme/', 'https://helleniccentre.org/events/member-society-events/'], { each: /\/event\/[^/]+\/?$/ }),
     S('Greek Orthodox Church of St Panteleimon', 'church', 'https://st-panteleimon.org/', 'Harrow'),

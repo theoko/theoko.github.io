@@ -59,10 +59,17 @@ export function withoutSite(title, source) { const m = title.match(/^(.{4,}) —
 /** "Basil, Vasilis, Vasiliki": who celebrates that day. A calendar full of these is a list of name days and not of events. */
 const NAMES = /^\p{Lu}[\p{L}’'-]+(, ?\p{Lu}[\p{L}’'-]+)*$/u;
 /** Drops cancelled dates, family occasions and rented halls, and lists of name days, takes out contact details, and moves whatever one organizer repeats four times or more out of the events. */
+/** A title in capitals, or one that begins with a line of them, in normal letters. Short names of groups stay as they are, and so do Greek capitals, which carry no accents to give back. */
+const SHORT = /^(GOYA|YAL|AHEPA|OYAA|TGIS|PT[AO]|TB[AD]|OCF|USA|UK|DOP|AGM|HALC|GOA|GOMA|YAC|YA|AI|AA|II+|IV|VI+|IX)$/, SMALL = /^(a|an|and|as|at|by|for|from|in|into|of|on|or|the|to|with)$/, TITLES = /^(STS?|SS|FR|DR|MRS?|MS|TH|ND|RD)$/;
+export function calm(title) {
+  const lead = title.match(/^(?:[^\p{Ll}\s]+\s+)+[^\p{Ll}\s]+(?=\s+\p{Lu}\p{Ll})/u)?.[0]; if (lead) return calm(lead) + title.slice(lead.length);
+  const l = title.replace(/\d+(?:st|nd|rd|th)(?!\p{L})|(?<!\p{L})(?:Sts?|Fr|Dr|Mrs?)(?=[\s.])/gu, '').replace(/[^\p{L}]/gu, ''); if (l.length < 10 || l !== l.toUpperCase() || /[^\p{Script=Latin}]/u.test(l)) return title;
+  return title.replace(/\p{L}[\p{L}’']*/gu, (w, i) => { const low = w.toLowerCase(), before = title.slice(0, i); return SHORT.test(w) || (w.length > 1 && !/[AEIOUYÀ-Ý]/.test(w) && !TITLES.test(w)) ? w : /\d$/.test(before) || (SMALL.test(low) && /[\p{L}\d]/u.test(before) && !/[:–—|(]\s*$/.test(before)) ? low : w[0] + low.slice(1); });
+}
 export function classify(list) {
   const key = e => e.source + '|' + norm(e.title).replace(/\d+/g, ''), n = new Map(); for (const e of list) n.set(key(e), (n.get(key(e)) || 0) + 1);
   const names = new Map(), isName = e => e.allDay && !e.place && NAMES.test(e.title); for (const e of list) if (isName(e)) names.set(e.source, (names.get(e.source) || 0) + 1);
-  return list.map(e => ({ ...e, title: withoutNames(e.title) })).filter(e => { const t = plain(e.title); return t && !NOTHING.test(t) && !RENTED.test(t) && !CANCELLED.test(t) && !FAMILY.test(t) && !(isName(e) && names.get(e.source) > 9); }).map(e => ({ ...e, title: withoutContacts(e.title) || e.title, about: FORM.test(e.about) ? '' : withoutNames(withoutContacts(e.about.replace(DIAL_IN, '')), true), place: isMeeting(e.place) ? 'Online' : e.place, kind: e.kind === 'event' && n.get(key(e)) > 3 ? 'regular' : e.kind }));
+  return list.map(e => ({ ...e, title: withoutNames(e.title) })).filter(e => { const t = plain(e.title); return t && !NOTHING.test(t) && !RENTED.test(t) && !CANCELLED.test(t) && !FAMILY.test(t) && !(isName(e) && names.get(e.source) > 9); }).map(e => ({ ...e, title: calm(withoutContacts(e.title) || e.title), about: FORM.test(e.about) ? '' : withoutNames(withoutContacts(e.about.replace(DIAL_IN, '')), true), place: isMeeting(e.place) ? 'Online' : e.place, kind: e.kind === 'event' && n.get(key(e)) > 3 ? 'regular' : e.kind }));
 }
 
 // ---------- iCalendar ----------
