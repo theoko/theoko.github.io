@@ -99,7 +99,7 @@
   .suggest a { cursor:pointer; border:1px solid transparent; border-radius:16px; padding:4px 12px;
     font-size:.82rem; color:var(--link); background:var(--surface); transition:border-color .15s, background .15s, color .15s; }
   .suggest a:hover { border-color:var(--brand-soft); background:var(--tint); color:var(--brand-2); }
-  .tiles { display:flex; gap:12px; margin-top:34px; text-align:left; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; margin-top:34px; text-align:left; }
   .tile { flex:1; display:block; padding:16px 18px; border:1px solid var(--line); border-radius:16px;
     background:var(--surface); text-decoration:none;
     transition:border-color .15s, background .15s, box-shadow .15s, transform .15s; }

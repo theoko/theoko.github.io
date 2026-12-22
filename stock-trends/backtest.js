@@ -92,7 +92,7 @@ export function outcomes(list, prices, note = () => {}) {
     // The insider's own price shows whether the ticker belongs to this company. Below one dollar a small investor could not trade at the printed price.
     // A report without a price names the company, and then the names have to agree.
     if (e.price ? seen / e.price > 3 || seen / e.price < 1 / 3 : e.c && !alike(e.c, f.x.name)) { lost.mismatch++; note(e, f.x); continue; } if (seen < 1) { lost.penny++; continue; }
-    const r = HOLDS.map(h => { const j = i + h; if (j > end) return null; let k = j; while (k > i && !a[k]) k--; return k === i ? null : a[k] / a[i] - 1; }); out.push({ ...e, i, r, a });
+    const r = HOLDS.map(h => { const j = i + h; if (j > end) return null; let k = j; while (k > i && !a[k]) k--; return k === i ? null : a[k] / a[i] - 1; }); out.push({ ...e, i, r, a, p: seen });
   }
   return { list: out, lost };
 }
