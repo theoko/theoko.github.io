@@ -4,7 +4,7 @@ import { barChart } from '../assets/lib/chart.js';
 import { MARKETS, volatility, wholeDays } from './data.js';
 import { nyParts } from './engine.js';
 import { recall, remember } from './keep.js';
-import { SESSION, byLevel, byYear, expected, held, inside, left, moves, shape, sum, touched, whole } from './moves.js';
+import { SESSION, byLevel, byYear, expected, held, inside, left, moves, shape, shared, sum, touched, whole } from './moves.js';
 
 let tools, job = 0; export const setup = t => { tools = t; };
 const of100 = x => `${Math.round(x * 100)} of 100`, p2 = x => pct(x, 2), diff = x => `${x < 0 ? '−' : '+'}${pct(Math.abs(x), 2)}`, range = c => `${diff(c[0])} to ${diff(c[1])}`;
@@ -20,14 +20,16 @@ export function hours(s, d, part) {
   return `Over whole days ${said}: it closed inside on ${of100(d.in1)}.${part ? ` The session is ${pct(even, 0)} of the day’s hours and held ${pct(part.part, 0)} of its movement.` : ''}${a === 'more' && b !== 'more' ? ' So the options were not too cheap. The session is the lively part of the day, and one number for all hours expects too little of it.' : a === 'less' && b === 'more' ? ' So the session is the quiet part of the day here.' : ''}`;
 }
 async function round(box, mkt, rows, s, vols) {
-  const d = whole(await wholeDays({ market: mkt, from: rows[0].date }), vols), x = sum(d); if (!x || x.n < 20) return fill(box);
-  fill(box, h('h3', {}, 'Is it the price, or the hours?'), h('p', {}, hours(s, x, held(rows, d))), tools.grid(['Time', { t: 'Days', r: 1 }, { t: 'Expected distance', r: 1 }, { t: 'Real distance', r: 1 }, { t: 'Closed inside', r: 1 }, { t: 'Seller kept', r: 1 }], [['The session, 9:30 AM to 4:00 PM', s], ['The whole day, weekends included', x]].map(([n, y]) => [n, y.n.toLocaleString('en-US'), p2(y.wait), p2(y.real), pct(y.in1, 0), h('span', { class: y.kept > 0 ? 'good' : 'bad' }, diff(y.kept))])), h('p', { class: 'muted small' }, 'Whole days run from midnight to midnight UTC and use the reading of the last weekday morning before them. Movement is counted as squared distance, the way volatility adds up.'));
+  const d = whole(await wholeDays({ market: mkt, from: rows[0].date }), vols), x = sum(d); if (!x || x.n < 20) return fill(box); const part = held(rows, d), y2 = part && sum(shared(rows, part.part));
+  fill(box, h('h3', {}, 'Is it the price, or the hours?'), h('p', {}, hours(s, x, part)), tools.grid(['Time', { t: 'Days', r: 1 }, { t: 'Expected distance', r: 1 }, { t: 'Real distance', r: 1 }, { t: 'Closed inside', r: 1 }, { t: 'Seller kept', r: 1 }], [['The session, 9:30 AM to 4:00 PM', s], ['The whole day, weekends included', x], y2 && [`The session, given ${pct(part.part, 0)} of the day`, y2]].filter(Boolean).map(([n, y]) => [n, y.n.toLocaleString('en-US'), p2(y.wait), p2(y.real), pct(y.in1, 0), h('span', { class: y.kept > 0 ? 'good' : 'bad' }, diff(y.kept))])), h('p', { class: 'muted small' }, 'Whole days run from midnight to midnight UTC and use the reading of the last weekday morning before them. Movement is counted as squared distance, the way volatility adds up. The last row uses a share that was known only afterwards.'));
+  return part;
 }
 /** Today: how far options expect the price to go until 4 PM, from the index of this moment. */
-async function today(box, mkt) {
+async function today(box, mkt, part) {
   const now = Date.now(), get = q => getJson('https://www.deribit.com/api/v2/public/' + q, { timeout: 12000 }), [p, v] = await Promise.all([get(`get_index_price?index_name=${mkt.toLowerCase()}_usd`), get(`get_volatility_index_data?currency=${mkt}&start_timestamp=${now - 6 * 36e5}&end_timestamp=${now}&resolution=3600`)]);
   const price = p.result.index_price, vol = v.result.data.at(-1)?.[4]; if (!(price > 0) || !(vol > 0)) throw new Error('no reading'); const at = nyParts(now), day = new Date(at.date + 'T12:00Z').getUTCDay(), open = day > 0 && day < 6 && at.min >= 570 && at.min < 960, s = expected(vol, SESSION * (open ? left(at.min) : 1)), d = price > 10000 ? 0 : 2;
   fill(box, h('h3', {}, open ? 'Until 4 PM today' : 'Over one session from here'), h('div', { class: 'stats' }, tools.stat(MARKETS[mkt].name, money(price, d)), tools.stat('Expected move', p2(s), `${money(price * s, d)} either way`), tools.stat('Two times in three', `${money(price * (1 - s), d)} to ${money(price * (1 + s), d)}`), tools.stat('19 times in 20', `${money(price * (1 - 2 * s), d)} to ${money(price * (1 + 2 * s), d)}`)), h('p', { class: 'muted small' }, `From Deribit’s volatility index at ${vol.toFixed(1)}. ${open ? `${Math.floor((960 - at.min) / 60)} h ${(960 - at.min) % 60} min of the session are left.` : 'A session lasts six and a half hours, 9:30 AM to 4:00 PM in New York.'}`));
+  const more = await part; if (more && Math.abs(more.part - SESSION * 365) > 0.03) { const real = s * Math.sqrt(more.part / (SESSION * 365)); box.append(h('p', {}, `The index gives every hour the same weight. In the ${more.n.toLocaleString('en-US')} sessions below, these hours held ${pct(more.part, 0)} of a day’s movement and not ${pct(SESSION * 365, 0)}. Counted that way the expected move is `, h('b', {}, `${p2(real)}, ${money(price * real, d)} either way`), '.')); }
 }
 /** For Live Session: two levels one expected move above and below the open, and a sentence on where the last bar stands. Null without a reading, so the session shows without them. */
 const morning = { BTC: new Map(), ETH: new Map() };
@@ -50,6 +52,6 @@ export async function draw(host, S) {
     target > 0 && h('div', { class: 'note' }, `The breakout rules aim for ${pct(target, 1)}. That is ${(target / s.sigma).toFixed(1)} expected moves on an average day, and the price went that far from the open, on one side or the other, on ${of100(hit)} days.`),
     h('p', { class: 'muted small' }, 'Expected moves come from Deribit’s volatility index, read at the last full hour before the open. It looks thirty days ahead, around the clock and over weekends. A real option for one day has its own price, with a spread and fees. The expected distance is 80% of the expected move, the average of a bell curve.'));
   barChart(c, { values: steps.map(x => x.n), aside: steps.map(x => x.bell), labels: steps.map(name), label: 'Share of the sessions by how far they closed from the open, next to what a bell curve gives', fmt: v => pct(v, 0), height: 280, read: i => `${name(steps[i])}  ${pct(steps[i].n)}, expected ${pct(steps[i].bell)}` });
-  round(day, mkt, rows, s, vols).catch(e => fill(day, h('div', { class: 'note' }, `The comparison with whole days is missing. ${e.message}`)));
-  today(live, mkt).catch(() => fill(live, h('div', { class: 'note' }, 'Deribit gave no price for this moment. The past below is complete.')));
+  const part = round(day, mkt, rows, s, vols).catch(e => { fill(day, h('div', { class: 'note' }, `The comparison with whole days is missing. ${e.message}`)); });
+  today(live, mkt, part).catch(() => fill(live, h('div', { class: 'note' }, 'Deribit gave no price for this moment. The past below is complete.')));
 }

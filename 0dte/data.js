@@ -43,15 +43,17 @@ export async function several(items, n, fn, gap = 0) { let i = 0, bad = null; aw
 /**
  * Real five-minute candles of the New York stock-market session on weekdays, closed ones only. Sessions in `keep` (a Map of day to rows of [ms, o, h, l, c]) are not asked for again,
  * and finished sessions are added to it. Falls back from Binance to Coinbase.
+ * An exchange that has answered and then stops is asked again after a pause, because both allow only so many questions a minute.
  */
-export async function candles({ market = 'BTC', days = 60, now = Date.now(), onProgress, keep = new Map(), get } = {}) {
+export async function candles({ market = 'BTC', days = 60, now = Date.now(), onProgress, keep = new Map(), get, rest = 20000 } = {}) {
   const m = MARKETS[market], all = weekdays(now - days * 864e5, now), errors = [], today = nyParts(now).date;
   for (const [name, n, gap, ask] of get ? [['Test', 4, 0, get]] : FEEDS) {
     const got = new Map(), old = keep.source && keep.source !== name ? new Map() : keep, need = all.filter(d => !old.has(d)); let done = 0;
     try {
       // What arrives goes into `keep` at once, so a download that is cut short goes on from there the next time.
       const store = (d, rows) => { if (d < today && rows.length) { keep.source = name; keep.set(d, rows); } };
-      await several(need, n, async d => { const rows = (await ask(m, d)).filter(r => r[0] + STEP <= now).sort((a, b) => a[0] - b[0]); got.set(d, rows); if (old === keep) store(d, rows); onProgress?.(++done / need.length); }, gap);
+      const patient = async d => { for (let k = 1; ; k++) try { return await ask(m, d); } catch (e) { if (!done || k === 3) throw e; onProgress?.(done / need.length, true); await wait(rest * k); } };
+      await several(need, n, async d => { const rows = (await patient(d)).filter(r => r[0] + STEP <= now).sort((a, b) => a[0] - b[0]); got.set(d, rows); if (old === keep) store(d, rows); onProgress?.(++done / need.length); }, gap);
       if (old !== keep) { keep.clear(); for (const [d, rows] of got) store(d, rows); }
       const bars = []; for (const d of [...all].reverse()) for (const r of got.get(d) || old.get(d) || []) { const b = makeBar(...r); if (inSession(b)) bars.push(b); }
       if (bars.length) return { bars, source: `${name} ${market}`, asked: need.length }; errors.push(`${name}: no candles`);

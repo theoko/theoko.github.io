@@ -2,6 +2,27 @@
 
 Newest first.
 
+## 3.24.0 (2026-12-22)
+
+### 0DTE
+- New page "Expected Move": how far Deribit's volatility index expects Bitcoin or Ether to go until 4 PM today, and for every session of the last five years how far it expected and how far the price went, by year and for calm and wild mornings.
+- The same question for whole days tells a wrong price from livelier hours: from December 2021 to December 2026 Bitcoin closed inside the expected move on 64 of 100 sessions and on 80 of 100 whole days, because the session held 48% of a day's movement in 27% of its hours. The page shows today's expected move both ways.
+- Live Session draws the expected move above and below the open, and says where the last bar stands in it.
+- A long download waits and goes on when the exchange stops answering for a moment. Before, it gave up and asked the next one.
+
+### Greek Events
+- The next feast has its services: every church of the city with its hours on the evening before and on the day, all of them or only the Liturgy, and one file for your calendar. The line above the events says in how many churches there is a Liturgy. The same opens under any feast that churches have in their calendars.
+
+### Argus
+- Each result says what to know before you open it: retracted, a preprint, the journal, free to read with a link to the text, a repository that is archived or has no licence, a question without an accepted answer, the discussion on Hacker News. The filter finds these words too.
+- "Was anything retracted?": the retracted papers about a phrase, which a normal search leaves out without saying so, how many they are among all of them, and newer papers that still cite one.
+
+### All pages
+- The keyboard reaches a table that is wider than the screen and moves it sideways.
+
+### tSearch
+- The map no longer stops the page for about two seconds on a computer without a graphics card. There 3.23.0 let the processor imitate one. A real card gets its programs while the data is still on the way.
+
 ## 3.23.0 (2026-12-22)
 
 ### tSearch

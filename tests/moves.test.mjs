@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { HALF, SESSION, byLevel, byYear, expected, held, inside, left, moves, shape, sum, touched, whole, wilson } from '../0dte/moves.js'; import { headline, hours } from '../0dte/moves-page.js'; import { volatility, wholeDays } from '../0dte/data.js';
+import { HALF, SESSION, byLevel, byYear, expected, held, inside, left, moves, shape, shared, sum, touched, whole, wilson } from '../0dte/moves.js'; import { headline, hours } from '../0dte/moves-page.js'; import { volatility, wholeDays } from '../0dte/data.js';
 const near = (a, b, e = 1e-3) => assert.ok(Math.abs(a - b) < e, `${a} is not near ${b}`);
 /** A session with its first bar, its furthest points and its last close. Every number is made up. */
 const day = (open, high, low, close, last = 955) => [{ min: 570, o: open, h: open, l: open, c: open }, { min: 700, o: open, h: high, l: low, c: open }, { min: last, o: open, h: open, l: open, c: close }, { min: 965, o: open, h: open * 2, l: open, c: open * 2 }];
@@ -45,4 +45,7 @@ test('whole days come in parts, end yesterday, and say so when nobody answers', 
 });
 test('the range of a share for few days: 34 of 42 is not yet a difference, 170 of 210 is', () => {
   const [a, b] = wilson(34 / 42, 42); near(a, 0.667, 1e-3); near(b, 0.900, 1e-3); assert.ok(a < inside(1)); assert.ok(wilson(170 / 210, 210)[0] > inside(1)); assert.ok(wilson(1, 10)[0] < 0.75); near(wilson(1, 10)[1], 1, 1e-9);
+});
+test('the day shared out as the price moves: twice the share of the hours makes the expected move the root of two larger', () => {
+  const l = rows([1, -1.4, 3]), even = SESSION * 365, r = shared(l, 2 * even); near(r[0].sigma, 0.01 * Math.SQRT2, 1e-9); near(r[0].z, Math.SQRT1_2, 1e-9); near(r[2].reach, 3 / Math.SQRT2, 1e-9); assert.equal(sum(l).in1, 1 / 3); assert.equal(sum(r).in1, 2 / 3); assert.deepEqual(shared(l, even).map(x => x.z), l.map(x => x.z)); assert.equal(l[0].sigma, 0.01);
 });

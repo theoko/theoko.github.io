@@ -42,7 +42,7 @@ async function readBars(key, src, file, status) {
   } else if (src === 'sim') { bars = simulate({ sessions: 500, seed: num('#seed') || 1 }); label = 'Simulated sessions, random by construction'; }
   else {
     const keep = await recall(src), had = keep.size, days = +$('#span').value; let r, saved = Date.now();
-    const onProgress = p => { if (S.want === key) status(`Loading ${MARKETS[src].name} candles, ${Math.round(p * 100)}%`); if (Date.now() - saved > 6000) { saved = Date.now(); remember(src, keep); } };
+    const onProgress = (p, pause) => { if (S.want === key) status(`${pause ? 'The exchange stopped answering. Trying again in a moment. ' : ''}Loading ${MARKETS[src].name} candles, ${Math.round(p * 100)}%`); if (Date.now() - saved > 6000) { saved = Date.now(); remember(src, keep); } };
     try { r = await candles({ market: src, days, keep, onProgress }); } catch (e) { if (keep.size !== had) remember(src, keep); throw S.want === key ? e : STALE; }
     if (keep.size !== had) remember(src, keep).then(ok => { $('#forget').hidden = !ok; }); else $('#forget').hidden = !had; bars = r.bars; label = `${r.source}, 5-minute candles`;
   }

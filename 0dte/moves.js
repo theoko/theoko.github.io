@@ -25,6 +25,8 @@ export function whole(candles, vols) {
 }
 /** The part of a day's movement, as squared distance, that fell into the session, over the days that both lists hold. A price that moves evenly gives 6.5 of 24 hours. */
 export function held(rows, days) { const by = new Map(days.map(d => [d.date, d])), both = rows.filter(r => by.has(r.date)); return both.length < 20 ? null : { n: both.length, part: both.reduce((s, r) => s + r.move ** 2, 0) / both.reduce((s, r) => s + by.get(r.date).move ** 2, 0) }; }
+/** The same sessions when the expected move of a whole day is shared out as the price really moves: `part` of it in the session, in place of 6.5 of 24 hours. */
+export const shared = (rows, part) => { const k = Math.sqrt(part / (SESSION * 365)); return rows.map(r => ({ ...r, sigma: r.sigma * k, z: r.z / k, reach: r.reach / k })); };
 /** The 95% range of a share, after Wilson, which also holds for few days and for shares near 0 or 1. */
 export function wilson(p, n) { const z = 1.96, d = 1 + z * z / n, m = (p + z * z / (2 * n)) / d, e = z / d * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)); return [Math.max(0, m - e), Math.min(1, m + e)]; }
 /** What the rows say together. in1, in2: closed within one and two expected moves. out: went further than one at some moment. kept: what the seller of a fair straddle kept on average, as a share of the price. size: real distance against the expected one. */

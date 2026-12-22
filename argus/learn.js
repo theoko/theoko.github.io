@@ -5,7 +5,7 @@ const MOST = 400, fold = s => String(s || '').toLowerCase().normalize('NFD').rep
 /** Marks of one subject: { key: { v: 'keep' | 'drop', ...the result } }. The same mark again takes it away. The oldest left-out results go first when the list is full. */
 export function mark(marks, r, v) {
   const { [r.key]: was, ...rest } = marks || {}; if (was?.v === v) return rest;
-  const all = { ...rest, [r.key]: { v, key: r.key, url: r.url, title: String(r.title).slice(0, 240), about: String(r.about || '').slice(0, 260), date: r.date || null, sources: r.sources, score: r.score, why: r.why || [] } }, keys = Object.keys(all); if (keys.length <= MOST) return all;
+  const all = { ...rest, [r.key]: { v, key: r.key, url: r.url, title: String(r.title).slice(0, 240), about: String(r.about || '').slice(0, 260), date: r.date || null, sources: r.sources, score: r.score, why: r.why || [], ...(r.notes?.length && { notes: r.notes }) } }, keys = Object.keys(all); if (keys.length <= MOST) return all;
   const out = new Set([...keys.filter(k => all[k].v === 'drop'), ...keys.filter(k => all[k].v === 'keep')].slice(0, keys.length - MOST)); return Object.fromEntries(keys.filter(k => !out.has(k)).map(k => [k, all[k]]));
 }
 export const view = (results, marks = {}) => ({ all: results.filter(r => marks[r.key]?.v !== 'drop'), fresh: results.filter(r => r.fresh && marks[r.key]?.v !== 'drop'), kept: Object.values(marks).filter(m => m.v === 'keep').map(m => results.find(r => r.key === m.key) || m).reverse(), out: Object.values(marks).filter(m => m.v === 'drop').reverse() });
