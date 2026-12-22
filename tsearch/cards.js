@@ -1,0 +1,51 @@
+// The card above the results that answers the question itself. See instant.js for what counts as a question.
+import { h, fill, getJson } from '../assets/lib/dom.js';
+import { instant, show, sky, fahrenheit } from './instant.js';
+
+const ext = { target: '_blank', rel: 'noopener' }, long = s => new Date(s + 'T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }), greek = s => /\p{Script=Greek}/u.test(s), fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const today = () => new Date().toLocaleDateString('sv'), big = (...t) => h('div', { class: 'in-big' }, ...t), say = (...t) => h('div', { class: 'in-say' }, ...t), note = (...t) => h('div', { class: 'in-note' }, ...t), link = (href, text) => h('a', { href, ...ext }, text);
+/** Free services are busy at times, so a question is asked twice before the card gives up. */
+const ask = async url => { try { return await getJson(url, { timeout: 8000 }); } catch { await new Promise(r => setTimeout(r, 1200)); return getJson(url, { timeout: 8000 }); } };
+
+const spots = new Map();
+/** The best known place with this name. A loose question ("london weather") needs a town that people have heard of. */
+async function spot({ place, loose }) {
+  const key = fold(place) + !!loose; if (!spots.has(key)) spots.set(key, (async () => { const [name, area] = place.split(/\s*,\s*/), r = await ask('https://geocoding-api.open-meteo.com/v1/search?' + new URLSearchParams({ name, count: 10, language: greek(place) ? 'el' : 'en', format: 'json' })), l = (r.results || []).filter(x => x.timezone && (!loose || (x.population || 0) > 20000)); return l.find(x => area && [x.admin1, x.country, x.country_code].some(y => y && fold(y).startsWith(fold(area)))) || l[0] || null; })()); spots.get(key).catch(() => spots.delete(key)); return spots.get(key);
+}
+const called = p => [p.name, p.admin1 !== p.name && p.admin1, p.country].filter(Boolean).join(', ');
+
+const CARDS = {
+  sum: q => ['CALCULATOR', say(q.text, ' ='), big(show(q.value))],
+  unit: (q, box, go) => ['UNITS', say(q.from, ' ='), big(q.to), h('button', { class: 'linkish', type: 'button', onclick: () => go(q.back) }, 'The other way round')],
+  days: q => ['DATE', say(q.name ? `${q.name[0].toUpperCase()}${q.name.slice(1)}: ` : '', long(q.date)), big(q.days === 0 ? 'Today' : q.days === 1 ? 'Tomorrow' : q.days === -1 ? 'Yesterday' : `${Math.abs(q.days).toLocaleString('en-US')} days ${q.days < 0 ? 'ago' : 'from today'}`)],
+  easter: q => ['EASTER ' + q.year, big(long(q.orthodox).replace(/, \d{4}$/, '')), say(q.orthodox === q.western ? 'Orthodox and Western churches celebrate together.' : ['Orthodox Easter. The Western churches celebrate on ', h('b', {}, long(q.western).replace(/, \d{4}$/, '')), '.'])],
+  money: (q, box) => {
+    const out = big('…'), n = note('Asking for the rate…'), amount = h('input', { type: 'number', min: 0, step: 'any', value: q.v, 'aria-label': `Amount in ${q.from}` }); let rate = 0; const draw = () => { if (rate) fill(out, `${(+amount.value * rate).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: +amount.value * rate < 1 ? 5 : 2 })} ${q.to}`); }; amount.oninput = draw;
+    ask(`https://api.frankfurter.dev/v2/providers/ecb/rate/${q.from}/${q.to}`.toLowerCase()).then(r => { if (!(r.rate > 0)) throw new Error('no rate'); rate = r.rate; draw(); fill(n, `1 ${q.from} = ${r.rate} ${q.to}, the European Central Bank’s reference rate of ${long(r.date)}, from `, link('https://frankfurter.dev/', 'Frankfurter'), '. A bank or a card adds its own margin.'); }, () => { fill(out, 'No rate'); fill(n, 'The rate service did not answer. Search again in a moment.'); });
+    return ['CURRENCY', say(amount, ` ${q.from} =`), out, n];
+  },
+  time: (q, box, go, live) => {
+    const out = big('…'), at = say('Looking for ' + q.place); spot(q).then(p => { if (!p) return box.remove(); box.classList.add('sure'); const tick = () => { const d = new Date(); fill(out, d.toLocaleTimeString('en-US', { timeZone: p.timezone, hour: 'numeric', minute: '2-digit' })); fill(at, `${d.toLocaleDateString('en-US', { timeZone: p.timezone, weekday: 'long', month: 'long', day: 'numeric' })}, in ${called(p)}`); if (live()) setTimeout(tick, 60000 - (Date.now() % 60000) + 50); }; tick(); }, () => { fill(out, 'No answer'); fill(at, 'The place service did not answer. Search again in a moment.'); });
+    return ['TIME', out, at, note('Place from ', link('https://open-meteo.com/', 'Open-Meteo'), ', clock from your device.')];
+  },
+  weather: (q, box) => {
+    if (!q.place) return ['WEATHER', say('Add a place, such as ', h('b', {}, 'weather Athens'), '.')];
+    const body = h('div', {}, say('Looking for ' + q.place)); box.hidden = !!q.loose; spot(q).then(async p => {
+      if (!p) return box.remove(); const w = await ask('https://api.open-meteo.com/v1/forecast?' + new URLSearchParams({ latitude: p.latitude, longitude: p.longitude, current: 'temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day', daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max', forecast_days: 6, timezone: 'auto' })), c = w.current, d = w.daily, s = sky(c.weather_code, c.is_day), deg = v => `${Math.round(v)}°`; box.hidden = false; box.classList.add('sure');
+      fill(body, say(called(p)), h('div', { class: 'in-now' }, h('span', { class: 'in-sky', 'aria-hidden': 'true' }, s.icon), big(`${Math.round(c.temperature_2m)}°C`, h('small', {}, ` ${fahrenheit(c.temperature_2m)}°F`)), h('div', { class: 'in-say' }, h('b', {}, s.text), h('br'), `Feels like ${deg(c.apparent_temperature)}, humidity ${c.relative_humidity_2m}%, wind ${Math.round(c.wind_speed_10m)} km/h`)),
+        h('div', { class: 'in-days' }, d.time.map((day, i) => { const x = sky(d.weather_code[i]); return h('div', { title: x.text }, h('span', {}, i ? new Date(day + 'T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short' }) : 'Today'), h('span', { class: 'in-sky', role: 'img', 'aria-label': x.text }, x.icon), h('b', {}, deg(d.temperature_2m_max[i])), h('span', {}, deg(d.temperature_2m_min[i])), h('span', { class: 'in-rain' }, d.precipitation_probability_max[i] == null ? '' : `${d.precipitation_probability_max[i]}% rain`)); })));
+    }).catch(() => (q.loose ? box.remove() : fill(body, say('The weather service did not answer. Search again in a moment.'))));
+    return ['WEATHER', body, note('Forecast by ', link('https://open-meteo.com/', 'Open-Meteo.com'), ' (', link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0'), ').')];
+  },
+  word: (q, box) => {
+    const body = h('div'), text = html => { const d = new DOMParser().parseFromString(html, 'text/html'); for (const x of d.querySelectorAll('style,script,.maintenance-line,ol,ul,dl')) x.remove(); return d.body.textContent.replace(/\s+/g, ' ').trim(); }, get = w => getJson('https://en.wiktionary.org/api/rest_v1/page/definition/' + encodeURIComponent(w.replace(/ /g, '_')), { timeout: 9000 });
+    box.hidden = true; get(q.word).catch(() => get(q.word.toLowerCase())).then(r => {
+      const lang = [greek(q.word) ? 'el' : 'en', 'en', ...Object.keys(r)].find(k => r[k]?.length), kinds = (r[lang] || []).map(x => ({ kind: x.partOfSpeech, lang: x.language, l: x.definitions.map(d => text(d.definition)).filter(Boolean).slice(0, 3) })).filter(x => x.l.length).slice(0, 3); if (!kinds.length) return box.remove(); box.hidden = false;
+      fill(body, big(q.word), lang !== 'en' && say(kinds[0].lang), kinds.map(k => h('div', { class: 'in-word' }, h('i', {}, k.kind.toLowerCase()), h('ol', {}, k.l.map(x => h('li', {}, x))))), note('From ', link('https://en.wiktionary.org/wiki/' + encodeURIComponent(q.word.replace(/ /g, '_')), 'Wiktionary'), ' (', link('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0'), ').'));
+    }).catch(() => box.remove()); return ['MEANING', body];
+  },
+};
+/** { settled, el } for a search that has an answer of its own, else null. Settled means that the answer is certain at once, so the page adds no overview of its own. */
+export function card(query, go, live) {
+  const q = instant(query, today()); if (!q) return null; const el = h('div', { class: 'overview instant', role: 'region', 'aria-label': 'Answer' }), [label, ...body] = CARDS[q.kind](q, el, go, live); fill(el, h('div', { class: 'ov-label' }, '✦ ' + label), body); return { settled: /^(sum|unit|money|days|easter)$/.test(q.kind), el };
+}
