@@ -1908,6 +1908,15 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:8dbbrv-1jmrvzu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:Greek Independence Day Parade
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:24em9x-1jmrvzu@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270411
@@ -1943,15 +1952,6 @@ DTEND:20270411T183000Z
 SUMMARY:Parish Oratorical Festival
 DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:xu6bqd-1ju9zhz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270411T193000Z
-DTEND:20270411T203000Z
-SUMMARY:Greek Independence Day Parade
-DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1g3yy0q-knq3vm@greek-community-events

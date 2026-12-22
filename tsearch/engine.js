@@ -17,7 +17,7 @@ export class Engine {
     this.ids = new Map(); this.weight = []; const box = this.box = unpack(this.ready, this.docs); this.ready = null; this.stemIds = box?.ids || new Map(); this.posts = Array(this.stemIds.size); this.dl = box?.dl || []; yield;
     if (!box) for (let i = 0; i < this.docs.length; i++) { this.index(this.docs[i]); if (i % 20 === 19) yield; } this.avg = this.dl.reduce((a, b) => a + b, 0) / (this.dl.length || 1);
     // Titles by their stems, so "black holes" and "kubernets" reach Black hole and Kubernetes.
-    this.stems = new Map(); this.cases = new Cases(i => ix.pr[i]); this.kin = null; for (const d of this.docs) if (!d.note) { if (d.e) this.cases.add(tokens(d.e), d.i); for (const t of [d.t, d.e]) { const k = t && tokens(t).join(' '); if (k && !(this.stems.has(k) && words(t).length > tokens(t).length)) this.stems.set(k, d.i); if (d.i % 200 === 199) yield; } }
+    this.stems = new Map(); this.bare = new Map(); this.cases = new Cases(i => ix.pr[i]); this.kin = null; for (const d of this.docs) if (!d.note) { if (d.e) this.cases.add(tokens(d.e), d.i); for (const t of [d.t, d.e]) if (t && t.endsWith(')')) { const k = tokens(t.replace(/\s*\([^)]*\)$/, '')).join(' '), at = this.bare.get(k); if (k && (at == null || ix.pr[d.i] > ix.pr[at])) this.bare.set(k, d.i); } for (const t of [d.t, d.e]) { const k = t && tokens(t).join(' '); if (k && !(this.stems.has(k) && words(t).length > tokens(t).length)) this.stems.set(k, d.i); if (d.i % 200 === 199) yield; } }
     this.names = new Names(this.docs, this.titles, ix.also, this.cases);
   }
   index(d) {
@@ -55,8 +55,8 @@ export class Engine {
   cosTo(v, i) { const k = this.ix.k; let s = 0; for (let c = 0; c < k; c++) s += v[c] * this.vec[i * k + c]; return s / 127; }
   /** The query with other names written out: "ww2 battles" is "World War II battles". `plain` searches for the words as typed. */
   read(query) { const w = words(query), found = this.names.find(query); return { found, text: found.length ? w.flatMap((x, i) => { const f = found.find(f => i >= f.from && i < f.to); return f ? (i === f.from ? [this.docs[f.i].t.replace(/\s*\([^)]*\)$/, '')] : []) : [x]; }).join(' ') : query, whole: found.length === 1 && w.every((x, i) => (i >= found[0].from && i < found[0].to) || !tokens(x).length) ? found[0].i : null }; }
-  /** The page whose title is the query, with or without the small words around it: "what is a black hole" is Black hole. A Greek title may stand in another case. */
-  title(query) { const w = words(query), at = this.titles.get(w.join(' ')); if (at != null) return at; while (w.length && !tokens(w[0]).length) w.shift(); while (w.length && !tokens(w.at(-1)).length) w.pop(); return this.titles.get(w.join(' ')) ?? this.stems.get(tokens(query).join(' ')) ?? this.cases.get(tokens(query)); }
+  /** The page whose title is the query, with or without the small words around it: "what is a black hole" is Black hole. A Greek title may stand in another case. "Mercury" is the best known of the pages called Mercury (…). */
+  title(query) { const w = words(query), at = this.titles.get(w.join(' ')); if (at != null) return at; while (w.length && !tokens(w[0]).length) w.shift(); while (w.length && !tokens(w.at(-1)).length) w.pop(); return this.titles.get(w.join(' ')) ?? this.stems.get(tokens(query).join(' ')) ?? this.cases.get(tokens(query)) ?? this.bare.get(tokens(query).join(' ')); }
   search(query, { limit = 60, plain = false } = {}) {
     const { found, text, whole } = plain ? { found: [], text: query, whole: null } : this.read(query); query = text;
     const q = [...new Set(tokens(query))]; if (!q.length) return { q, hits: [], total: 0, found }; const bm = new Map(), hit = new Map();

@@ -44,15 +44,6 @@ DESCRIPTION:Church of the Holy Resurrection
 URL:https://www.resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:dkomfe-1qqdn1r@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T013000Z
-DTEND:20270101T060000Z
-SUMMARY:Detroit: New Years Eve Party
-DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
-URL:https://www.nativitygochurch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:op9dlt-xyni01@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270108
@@ -647,6 +638,15 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:16d9qfn-1jmrvzu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:Chicago: Greek Independence Day Parade
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1hwt7am-1br90lk@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270411T160000Z
@@ -654,15 +654,6 @@ DTEND:20270411T190000Z
 SUMMARY:New York: Greek Independence Day Parade-NYC
 DESCRIPTION:Saint John the Theologian Cathedral
 URL:https://stjohntenafly.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:on4odp-1ju9zhz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270411T193000Z
-DTEND:20270411T203000Z
-SUMMARY:Chicago: Greek Independence Day Parade
-DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:200xb4-6zcrus@greek-community-events

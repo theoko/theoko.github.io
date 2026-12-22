@@ -22,11 +22,13 @@ Newest first.
 - Titles without the shorthand of a parish calendar: "--NO--Greek Dance" reads "No Greek Dance", and room letters like "--HR" are gone.
 
 ### tSearch
-- 843 everyday subjects join the list the crawler starts from: elements, organs, countries, inventors, sports people, food, animals, films. The index grows from 4,866 to 7,600 articles.
-- Greek words are found in every case and number: "νεφρού", "μέλισσες" and "της Αθήνας" lead to Kidney, Bee and Athens. The same holds in your own files. 25 everyday pages that Wikipedia does not connect to a Greek one have a Greek name here.
-- Where Wikipedia's Greek title is the formal word, the everyday one works too: "συκώτι", "φεγγάρι", "τένις", "λουλούδι".
+- 1,416 everyday subjects join the list the crawler starts from: organs, countries, inventors, food, animals and films, and the plain words that hardly any page links to, such as earth, house, summer and government. The index grows from 4,866 to 8,000 articles, and the crawler takes the pages first that are linked most.
+- Greek words are found in every case and number: "νεφρού", "μέλισσες" and "της Αθήνας" lead to Kidney, Bee and Athens. The same holds in your own files.
+- 82 pages that Wikipedia does not connect to a Greek one have a Greek name here. Where its Greek title is the formal word, the everyday one works too: "συκώτι", "φεγγάρι", "τένις", "λουλούδι".
 - Corrections of Greek words are rarer and better. A Greek word is only corrected when it stands alone and one letter is off, it keeps its accent, and the words that are right stay as you typed them. Before, a Greek question could lose a correct word to one that looked like it.
-- The list of all words now comes ready from the crawler, instead of being made anew in every browser. In a test with a slow phone (4G, a quarter of a computer's speed) the search was ready in under 7 seconds instead of 11 with the larger index. When the file is missing or belongs to other pages, the browser makes the list itself as before.
+- The list of all words now comes ready from the crawler, instead of being made anew in every browser. In a test with a slow phone (4G, a quarter of a computer's speed) the search was ready after 7 seconds instead of 10 with the larger index. When the file is missing or belongs to other pages, the browser makes the list itself as before.
+- A name leads to its page also where Wikipedia adds something in brackets: "κρόνος" is Saturn, "spring" the season.
+- The crawler asks about ten times a minute. Before, it asked faster and was told to wait after every ten requests.
 - The self-test asks 28 more questions, 16 of them in Greek.
 
 ### 0DTE Research Lab
