@@ -1,0 +1,181 @@
+// Finds events in web pages (schema.org JSON-LD) and calendar feeds (iCalendar), and writes them back out as one calendar.
+// An event: { title, start, end, allDay, place, url, about, kind, source }. start and end are local wall time in the city, "2026-12-25T09:00" or "2026-12-25".
+const pad = n => String(n).padStart(2, '0');
+const fmts = new Map();
+const fmt = tz => { if (!fmts.has(tz)) fmts.set(tz, new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })); return fmts.get(tz); };
+const validTz = tz => { try { fmt(tz); return true; } catch { return false; } };
+export function toLocal(ms, tz) { const p = {}; for (const x of fmt(tz).formatToParts(new Date(ms))) p[x.type] = x.value; return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`; }
+/** Wall time in a zone -> UTC ms. Two passes settle daylight-saving changes. */
+export function toUtc(wall, tz) { const t = Date.parse(wall.slice(0, 16) + ':00Z'); let g = t; for (let i = 0; i < 2; i++) g = t - (Date.parse(toLocal(g, tz) + ':00Z') - g); return g; }
+const NAMED = { nbsp: ' ', quot: '"', apos: '’', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', ndash: '–', mdash: '—', hellip: '…', bull: '•', middot: '·', eacute: 'é', egrave: 'è', agrave: 'à', ccedil: 'ç', deg: '°', shy: '', laquo: '«', raquo: '»', times: '×', sup2: '²' }, point = n => { try { return String.fromCodePoint(n); } catch { return ''; } };
+// Older pages write Greek letter by letter: &Kappa;&upsilon;&rho;…
+'alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigmaf sigma tau upsilon phi chi psi omega'.split(' ').forEach((k, i) => { NAMED[k] = String.fromCharCode(0x3b1 + i); if (k !== 'sigmaf') NAMED[k[0].toUpperCase() + k.slice(1)] = String.fromCharCode(0x391 + i); });
+export const clean = (s, n = 400) => String(s ?? '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&#0?39;|&#8217;/g, '’').replace(/&#x([\da-f]+);/gi, (m, d) => point(parseInt(d, 16))).replace(/&#(\d+);/g, (m, d) => point(+d)).replace(/&([a-z]+);/gi, (m, k) => NAMED[k] ?? NAMED[k.toLowerCase()] ?? m).replace(/\s+/g, ' ').trim().slice(0, n);
+
+// What a date is, from its title: something to go to ("event"), a church service or feast ("service"), or the parish's own routine ("regular": classes, practices, meetings, office hours).
+// Titles are compared without accents, so the Greek patterns have none.
+const plain = t => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const CANCELLED = /^\W*cancel|\bcancel+ed\b|ακυρω/;
+/** Family occasions name private people and are not open to everyone, so they are never kept. */
+const FAMILY = /\b(baptisms?|christening|chrismation|weddings?|bridal|funerals?|wakes?|viewing|visitation|trisagion|burial|birthdays?|showers?|engagement|memorial( services?)? (for|of)|\d+.?days? memorial|makaria)\b|βαπτισ|γαμο[ςυσ]|κηδει|μνημοσυν/;
+const ROUTINE = /\b(prep|preparation|set.?up|clean.?up|planning|committee|rehearsals?|practice|meetings?|office|closed|deadline|sign.?ups?|due|rentals?|private|parking|training|hold|unavailable|in use|half.?term|inset day|bank holiday|dress.?(down|up) day|opens for instruction)\b|^\W*no\b|\bno (greek )?(school|class|classes)\b|^(fwd?|re):/;
+const SPECIAL = /festiv|\bfest\b|dinner|lunch|brunch|breakfast|\bgala\b|glendi|\bparty|parties|concert|parade|picnic|\bbbq|barbecue|tournament|\bgolf|lecture|exhibit|\bfairs?\b|bazaar|\bsale\b|fundrais|auction|retreat|\bnight\b|\btrip\b|\btour\b|celebrat|vasilopit|santa\b|program\b|pageant|\bshow\b|\bfilm|movie|\btea\b|tasting|cook-?off|cooking|workshop|conference|performance|recital|reception|gathering|get.?together|open house|\bcamp\b|bowling|bake|market|dive for the cross|\bevent\b|εκδηλωσ|εορταστ|γιορτ|χορο|γλεντι|πανηγυρι|παρελασ|συναυλ|διαλεξ|βασιλοπιτ|γευμα|δειπνο|εκθεσ/;
+const SERVICE = /\bo ?(&|and|\+) ?dl\b|γεννησ[ιε]|περιτομ|προεορτ|συναξ|αποδοσ|κοιμησ|ευαγγελισμ|θεοφανει|επιφανει|repose of|popes? of|the leper\b|liturg|ort?h?ros\b|orthos\b|matins|vespers|esperinos|parakl[ei]+sis|supplication|akathist|salutations|compline|apodeipno|unction|memorials?\b|presanctified|(royal|great|holy) hours|^\W*good friday\W*$|veneration of|apokathilosis|blessing of (the )?waters?|confession|\bservices?\b|triodion|pentecostarion|forefeast|afterfeast|apodosis|leave.?taking|lent begins|clean monday|(great and )?holy (week|monday|tuesday|wednesday|thursday|friday|saturday)|bright (week|monday|tuesday|wednesday|thursday|friday|saturday)|palm sunday|lazarus saturday|saturday of( the)? souls|sunday (of|after|before) |forgiveness sunday|of the cross\b|twelve gospels|fast(ing)? (day|free)|strict fast|feast (day|of)|the prophet\b|martyrs?\b|(arch)?bishops? of|patriarchs? of|nun of|deaconess of|righteous father|the (younger|cenobiarch|god-bearer|tyro)\W*$|saturday of lent|lazarus?\W*$|(thomas|judgment|judgement|meatfare|cheesefare) sunday|holy pascha|akathyst|holy innocents|hierarchs\W*$|of our lord|theotokos|λειτουργ|ορθρος|εσπεριν|παρακλησ|χαιρετισμ|αποδειπν|αγιασμ|θεοφαν|κυριακη (των|της|του|προ|μετα)|παραμονη|εορτη|του μεγαλου|αποστολου|προφητου|μαρτυρ|χριστουγεννα|πασχα|^\W*αγι[οα][ςυσ]?\s/;
+const FEAST = /^\W*(the |eve of (the )?|\d+(st|nd|rd|th) )?(sts?|ss|saints?|holy|venerable|apostles?|righteous|synaxis|conception|beheading|circumcision|nativity|presentation|commemoration|elevation|exaltation|dormition|annunciation|transfiguration|entrance|ascension|pentecost|epiphany|theophany|pascha|easter|christmas|three hierarchs)\b/;
+const REGULAR = /\b(school|class(es)?|lessons?|study|studies|catechism|basketball|volleyball|soccer|softball|b.?ball|scouts?|choir|dance|dancers?|preschool|daycare|day care|yoga|zumba|exercise|council|board|staff|bingo|collection|tray|philoptochos|goya|hope (and|&) joy|new year'?s (eve|day)|valentine'?s day|presidents'? day|labor day|memorial day|daylight sav\w*)\b|κατηχητ|σχολει|μαθημα/;
+/** True when the title itself names something to go to, like a dinner, a sale or a concert. */
+export const isSpecial = title => SPECIAL.test(plain(title)); export const isFamily = title => FAMILY.test(plain(title));
+const WORSHIP = /^\W*(divine lit|orthros|(great )?vespers|matins|liturgy|royal )/, MEAL = /dinner|lunch|brunch|breakfast|vasilopit|reception|party/;
+export function kindOf(title) { const t = plain(title); return WORSHIP.test(t) && !MEAL.test(t) ? 'service' : ROUTINE.test(t) ? 'regular' : SPECIAL.test(t) ? 'event' : /\b(labor|memorial) day\b/.test(t) ? 'regular' : SERVICE.test(t) ? 'service' : REGULAR.test(t) ? 'regular' : FEAST.test(t) ? 'service' : 'event'; }
+/** Phone numbers, meeting codes and e-mail addresses in a description belong to volunteers. The link leads to the organizer's own page. */
+// A filled-in booking form pasted into a calendar says who booked the hall, so its text is left out.
+const FORM = /full name|name\s*\*|(date|type) of event|contact (person|name)/i;
+const MEETING = /(?:https?:\/\/)?(?:[\w-]+\.)*(?:meet\.google\.com|zoom\.us|teams\.microsoft\.com|teams\.live\.com)\/\S*/gi, isMeeting = u => String(u || '').search(MEETING) >= 0;
+// The block that calendar programs add for an online meeting: links, numbers and codes until the end.
+const DIAL_IN = /(join with google meet|join (the )?zoom meeting|join zoom|[^.!?\n]{0,80}is inviting you to a scheduled zoom meeting|microsoft teams meeting)[\s\S]*$/i;
+export const withoutContacts = t => t.replace(MEETING, '…').replace(/\b(pass ?code|password|pwd|meeting id)\b[\s:#.=-]*(\d[\d ]{6,}\d|[^\s,;]+)/gi, '…').replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '…').replace(/\(?(?:\+?\d[\s.()-]*){9,}/g, '… ').replace(/(?:…\s*){2,}/g, '… ').trim();
+/** Site builders put their own name behind every title: "Vespers — St. George Chicago". It goes when most of its words are the organizer's. */
+const saint = s => norm(s || '').replace(/\bsts?\b/g, 'saint').split(' ');
+export function withoutSite(title, source) { const m = title.match(/^(.{4,}) — ([^—]+)$/); if (!m) return title; const own = new Set(saint(source)), w = saint(m[2]), n = w.filter(x => own.has(x)).length; return n > 1 && n > w.length / 2 ? m[1].trim() : title; }
+/** "Basil, Vasilis, Vasiliki": who celebrates that day. A calendar full of these is a list of name days and not of events. */
+const NAMES = /^\p{Lu}[\p{L}’'-]+(, ?\p{Lu}[\p{L}’'-]+)*$/u;
+/** Drops cancelled dates and family occasions, and lists of name days, takes out contact details, and moves whatever one organizer repeats four times or more out of the events. */
+export function classify(list) {
+  const key = e => e.source + '|' + norm(e.title).replace(/\d+/g, ''), n = new Map(); for (const e of list) n.set(key(e), (n.get(key(e)) || 0) + 1);
+  const names = new Map(), isName = e => e.allDay && !e.place && NAMES.test(e.title); for (const e of list) if (isName(e)) names.set(e.source, (names.get(e.source) || 0) + 1);
+  return list.filter(e => { const t = plain(e.title); return !CANCELLED.test(t) && !FAMILY.test(t) && !(isName(e) && names.get(e.source) > 9); }).map(e => ({ ...e, title: withoutContacts(e.title).replace(/\W*\b(sponsored by|in memory of)\b.*$/i, '') || e.title, about: FORM.test(e.about) ? '' : withoutContacts(e.about.replace(DIAL_IN, '')), place: isMeeting(e.place) ? 'Online' : e.place, kind: e.kind === 'event' && n.get(key(e)) > 3 ? 'regular' : e.kind }));
+}
+
+// ---------- iCalendar ----------
+const unesc = s => s.replace(/\\n/gi, ' ').replace(/\\([,;\\])/g, '$1');
+function icsDate(prop, tz) { // -> { local, allDay }
+  const v = prop.value.trim(), m = v.match(/^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)(\d\d)?(Z)?)?$/); if (!m) return null;
+  if (!m[4]) return { local: `${m[1]}-${m[2]}-${m[3]}`, allDay: true };
+  const wall = `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}`; if (m[7]) return { local: toLocal(Date.parse(wall + ':00Z'), tz), allDay: false };
+  const own = prop.params.TZID; return { local: own && own !== tz && validTz(own) ? toLocal(toUtc(wall, own), tz) : wall, allDay: false };
+}
+export function parseIcs(text, tz) {
+  const lines = text.replace(/\r?\n[ \t]/g, '').split(/\r?\n/), out = []; let ev = null, depth = 0;
+  for (const line of lines) {
+    if (/^BEGIN:VEVENT/i.test(line)) { ev = { ex: [] }; depth = 0; continue; }
+    if (!ev) continue;
+    if (/^BEGIN:/i.test(line)) { depth++; continue; } if (/^END:VEVENT/i.test(line)) { if (ev.start) out.push(ev); ev = null; continue; } if (/^END:/i.test(line)) { depth--; continue; } if (depth) continue;
+    const m = line.match(/^([A-Z0-9-]+)((?:;[^:;=]+=(?:"[^"]*"|[^:;]*))*):(.*)$/i); if (!m) continue;
+    const params = Object.fromEntries([...m[2].matchAll(/;([^=]+)=("[^"]*"|[^;]*)/g)].map(p => [p[1].toUpperCase(), p[2].replace(/"/g, '')])), prop = { params, value: m[3] };
+    switch (m[1].toUpperCase()) {
+      case 'SUMMARY': ev.title = clean(unesc(m[3]), 200); break; case 'LOCATION': ev.place = clean(unesc(m[3]), 200); break; case 'DESCRIPTION': ev.about = clean(unesc(m[3])); break;
+      case 'URL': ev.url = m[3].trim(); break; case 'UID': ev.uid = m[3].trim(); break; case 'RRULE': ev.rrule = m[3].trim(); break; case 'STATUS': ev.status = m[3].trim().toUpperCase(); break;
+      case 'DTSTART': { const d = icsDate(prop, tz); if (d) { ev.start = d.local; ev.allDay = d.allDay; } break; } case 'DTEND': { const d = icsDate(prop, tz); if (d) ev.end = d.local; break; }
+      case 'EXDATE': for (const v of m[3].split(',')) { const d = icsDate({ params, value: v }, tz); if (d) ev.ex.push(d.local); } break;
+      case 'RECURRENCE-ID': { const d = icsDate(prop, tz); if (d) ev.recur = d.local; break; }
+    }
+  }
+  return out;
+}
+const DAY = 864e5, ymd = ms => new Date(ms).toISOString().slice(0, 10), WD = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+/** Occurrence dates of a repeating event inside [from, to]. Handles the rules calendars really use: daily, weekly, monthly, yearly, with INTERVAL, COUNT, UNTIL, BYDAY and BYMONTHDAY. */
+export function occurrences(start, rrule, from, to) {
+  const R = Object.fromEntries(rrule.split(';').map(x => x.split('='))), every = Math.max(1, +R.INTERVAL || 1), max = R.COUNT ? +R.COUNT : Infinity, until = R.UNTIL ? `${R.UNTIL.slice(0, 4)}-${R.UNTIL.slice(4, 6)}-${R.UNTIL.slice(6, 8)}` : '9999';
+  const s0 = Date.parse(start.slice(0, 10) + 'T00:00Z'), by = (R.BYDAY || '').split(',').filter(Boolean), out = []; let n = 0;
+  const end = until < to ? until : to, hit = d => { if (d < start.slice(0, 10) || d > end || n >= max) return; n++; if (d >= from) out.push(d); };
+  if (R.FREQ === 'DAILY') for (let t = s0; ymd(t) <= end && n < max; t += every * DAY) { if (!by.length || by.includes(WD[new Date(t).getUTCDay()])) hit(ymd(t)); }
+  else if (R.FREQ === 'WEEKLY') { const days = (by.length ? by : [WD[new Date(s0).getUTCDay()]]).map(x => (WD.indexOf(x.slice(-2)) + 6) % 7).filter(x => x >= 0).sort(), mon = s0 - ((new Date(s0).getUTCDay() + 6) % 7) * DAY; for (let w = mon; ymd(w) <= end && n < max; w += every * 7 * DAY) for (const d of days) hit(ymd(w + d * DAY)); }
+  else if (R.FREQ === 'MONTHLY' || R.FREQ === 'YEARLY') {
+    const s = new Date(s0); for (let i = 0; i < 1200 && n < max; i += every) {
+      const y = s.getUTCFullYear() + (R.FREQ === 'YEARLY' ? i : 0), mo = s.getUTCMonth() + (R.FREQ === 'MONTHLY' ? i : 0), first = Date.UTC(y, mo, 1), len = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate(); if (ymd(first) > end) break;
+      const list = []; if (by.length && R.FREQ === 'MONTHLY') for (const b of by) { const m = b.match(/^([+-]?\d+)?(\w\w)$/); if (!m) continue; const all = []; for (let d = 1; d <= len; d++) if (WD[new Date(first + (d - 1) * DAY).getUTCDay()] === m[2]) all.push(d); const pos = m[1] ? [+m[1]] : R.BYSETPOS ? [+R.BYSETPOS] : null; list.push(...(pos ? pos.map(p => (p > 0 ? all[p - 1] : all[all.length + p])).filter(Boolean) : all)); }
+      else for (const d of (R.BYMONTHDAY || String(s.getUTCDate())).split(',').map(Number)) { const x = d < 0 ? len + d + 1 : d; if (x >= 1 && x <= len) list.push(x); }
+      for (const d of [...new Set(list)].sort((a, b) => a - b)) hit(ymd(first + (d - 1) * DAY));
+    }
+  }
+  return out;
+}
+/** Everything in a feed that starts between two dates, repeats included, moved and cancelled dates respected. */
+export function icsEvents(text, { tz, from, to, source, page }) {
+  const raw = parseIcs(text, tz), moved = new Map(); for (const e of raw) if (e.recur) { if (!moved.has(e.uid)) moved.set(e.uid, new Set()); moved.get(e.uid).add(e.recur.slice(0, 10)); }
+  const out = [];
+  for (const e of raw) {
+    if (!e.title || e.status === 'CANCELLED') continue;
+    const dates = e.rrule && !e.recur ? occurrences(e.start, e.rrule, from, to).filter(d => !moved.get(e.uid)?.has(d) && !e.ex.some(x => x.slice(0, 10) === d)) : [e.start.slice(0, 10)];
+    const span = e.end ? Date.parse(e.end.slice(0, 10) + 'T00:00Z') - Date.parse(e.start.slice(0, 10) + 'T00:00Z') : 0;
+    for (const d of dates) { if (d < from || d > to) continue; const time = e.start.slice(10), endD = ymd(Date.parse(d + 'T00:00Z') + span); out.push({ title: e.title, start: d + time, end: e.end ? endD + e.end.slice(10) : null, allDay: !!e.allDay, place: e.place || '', url: /^https?:/.test(e.url || '') && !isMeeting(e.url) ? e.url : page, about: e.about || '', kind: kindOf(e.title), source }); }
+  }
+  return out;
+}
+
+// ---------- schema.org ----------
+const isEvent = t => [t].flat().some(x => /(^|\/|:)(\w*Event|Festival)$/.test(String(x || '')));
+export function jsonLdEvents(html, { tz, from, to, source, page }) {
+  const out = [], seen = new Set();
+  const when = v => { const s = String(v || '').trim(); let m = s.match(/^(\d{4}-\d\d-\d\d)$/); if (m) return m[1]; m = s.match(/^(\d{4}-\d\d-\d\d)[T ](\d\d:\d\d)(?::\d\d(?:\.\d+)?)?\s*(Z|[+-]\d\d:?\d\d)?/); if (!m) return null; if (!m[3]) return `${m[1]}T${m[2]}`; const t = Date.parse(`${m[1]}T${m[2]}:00${m[3].replace(/^([+-]\d\d)(\d\d)$/, '$1:$2')}`); return Number.isNaN(t) ? null : toLocal(t, tz); };
+  // iCalendar's all-day end is the morning after; schema.org's is the last day itself. Keep the iCalendar meaning everywhere.
+  const lastDay = (e, st) => (e && st.length === 10 ? ymd(Date.parse(e.slice(0, 10) + 'T00:00Z') + DAY) : e);
+  const place = l => { l = [l].flat()[0]; if (!l) return ''; if (typeof l === 'string') return clean(l, 200); const a = l.address, addr = typeof a === 'string' ? a : a ? [a.streetAddress, a.addressLocality, a.addressRegion].filter(Boolean).join(', ') : ''; return clean([l.name, addr].filter(Boolean).join(', ') || (l.url && 'Online') || '', 200); };
+  const walk = (n, d = 0) => {
+    if (!n || typeof n !== 'object' || d > 12) return; if (Array.isArray(n)) return n.forEach(x => walk(x, d + 1));
+    if (isEvent(n['@type']) && n.name && n.startDate) {
+      const start = when([n.startDate].flat()[0]), key = clean(n.name, 200) + start;
+      if (start && start.slice(0, 10) >= from && start.slice(0, 10) <= to && !seen.has(key) && !/Cancelled/i.test(n.eventStatus || '')) { seen.add(key); const t = clean(n.name, 200), u = [n.url].flat()[0]; let url = page; try { if (u && !isMeeting(u)) url = new URL(u, page).href; } catch { /* keep the page */ } out.push({ title: t, start, end: lastDay(when([n.endDate].flat()[0]), start), allDay: start.length === 10, place: place(n.location), url, about: clean(n.description), kind: kindOf(t), source }); }
+    }
+    for (const k in n) if (k !== '@context') walk(n[k], d + 1);
+  };
+  for (const m of html.matchAll(/<script[^>]*type\s*=\s*["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script>/gi)) { const s = m[1].replace(/^\s*(?:<!--|\/\*<!\[CDATA\[\*\/)|(?:-->|\/\*\]\]>\*\/)\s*$/g, ''); try { walk(JSON.parse(s)); } catch { try { walk(JSON.parse(s.replace(/[\u0000-\u001f]+/g, ' '))); } catch { /* broken markup on their side */ } } }
+  return out;
+}
+
+// ---------- where a site keeps its events ----------
+const LOOKS = /event|calendar|festival|whats-?on|agenda|program|εκδηλ|ημερολ|φεστιβ|πρόγραμμα/i;
+/** { feeds, pages }: calendar feeds the page links or embeds, and same-site pages that look like event listings. */
+/** Some hosts answer an automated visitor with an empty shell or a puzzle and call it a success. Such a page has no links, and it says nothing about the calendar behind it. */
+export const isShell = html => /\/\.well-known\/sgcaptcha|_Incapsula_Resource/i.test(html) || !/<a\s[^>]*href/i.test(html);
+/** What a page without readable dates uses to show them. For the log only, to see which reader is missing. */
+export const calendarHints = html => ['fullcalendar', 'tockify', 'teamup', 'elfsight', 'churchcenter', 'breezechms', 'parishsoft', 'trumba', 'time.ly', 'localist', 'boomte.ch', 'eventbrite', 'calendarwiz', 'wixstatic', 'squarespace', 'office365', 'facebook.com/plugins', 'embedsocial', 'eventscalendar.co', 'googleCalendarId', 'calendar.google', 'sociablekit', 'ticketleap', 'zeffy', 'givebutter', 'mec-', 'eventon'].filter(k => html.toLowerCase().includes(k.toLowerCase())).join(' ');
+export function discover(html, page) {
+  // Pages write addresses with entities, and scripts write them with \u0026 and \/. What stands in a comment was taken off the page by its owner, so it is not read.
+  html = html.replace(/<!--(?!\[if)[\s\S]*?-->/g, ' ').replace(/\\u0026(?:amp;)?/gi, '&').replace(/\\u003[ce]|\\"/gi, ' ').replace(/\\\//g, '/');
+  const base = new URL(page), feeds = new Set(), pages = new Map(), dec = s => s.replace(/&#x([\da-f]{2,4});/gi, (m, d) => String.fromCharCode(parseInt(d, 16))).replace(/&#0?38;|&amp;/g, '&').replace(/&#(\d{2,4});/g, (m, d) => String.fromCharCode(+d));
+  const gcal = src => { let id = src; try { id = decodeURIComponent(src); } catch { /* already plain */ } if (!id.includes('@')) { try { const d = atob(id.replace(/-/g, '+').replace(/_/g, '/')); if (/^[\w.%+#-]+@[\w.-]+$/.test(d)) id = d; } catch { /* not base64 */ } } if (/^[^\s@/]+@[\w.-]+$/.test(id) && !/holiday@|#holiday/.test(id)) feeds.add(`https://calendar.google.com/calendar/ical/${encodeURIComponent(id)}/public/basic.ics`); };
+  for (const m of html.matchAll(/(?:calendar|www)\.google\.com\/calendar\/(?:u\/\d+\/)?(?:b\/\d+\/)?(?:embed|r|render)?\?([^"'\s<>]+)/gi)) for (const s of dec(m[1]).matchAll(/(?:^|&)(?:src|cid)=([^&]+)/g)) gcal(s[1]);
+  // Calendars that their owners published on Outlook, Teamup and Tockify, with the feed that each service offers next to the page.
+  for (const m of html.matchAll(/(https:\/\/outlook\.(?:office365|office|live)\.com\/owa\/calendar\/[\w@.%-]+\/[\w-]+\/(?:[\w-]+\/)*)calendar\.(?:html|ics)/gi)) feeds.add(m[1] + 'calendar.ics');
+  for (const m of html.matchAll(/https:\/\/teamup\.com\/(ks\w{12,24})\b/g)) feeds.add(`https://ics.teamup.com/feed/${m[1]}/0.ics`);
+  for (const m of html.matchAll(/data-tockify-calendar\s*=\s*["']([\w.-]+)["']|https:\/\/tockify\.com\/([\w.-]+)\/(?:agenda|monthly|pinboard|detail)/gi)) feeds.add(`https://tockify.com/api/feeds/ics/${m[1] || m[2]}`);
+  // The calendar widget of the Archdiocese's parish sites, and others built on FullCalendar, name a public Google calendar in the page.
+  for (const m of html.matchAll(/["']?googleCalendarId["']?\s*:\s*["']([^"'\s]+@[\w.-]+)["']/g)) gcal(m[1]);
+  for (const m of html.matchAll(/<(?:a|link|iframe)\b[^>]*?(?:href|src)\s*=\s*["']([^"']+)["'][^>]*>([\s\S]{0,120}?)(?=<\/a>|<)/gi)) {
+    let u; try { u = new URL(dec(m[1]).replace(/^webcal:/i, 'https:'), page); } catch { continue; } if (!/^https?:$/.test(u.protocol)) continue; u.hash = '';
+    if (/\.ics($|\?)|[?&]ical=1|outlook-ical|\/ical\/|ai1ec_exporter_controller.*export_events/i.test(u.href)) { if (!/\/private-/.test(u.pathname)) feeds.add(u.href); continue; }
+    if (u.hostname.replace(/^www\./, '') !== base.hostname.replace(/^www\./, '') || /\.(pdf|jpe?g|png|gif|zip|docx?|mp[34]|webp|svg|css|js)$/i.test(u.pathname)) continue;
+    const hay = decodeURI2(u.pathname) + ' ' + clean(m[2], 80); if (LOOKS.test(hay)) pages.set(u.href, (pages.get(u.href) || 0) + (/calendar|events?\b|εκδηλ|ημερολ/i.test(hay) ? 2 : 1) - u.pathname.split('/').length * 0.2);
+  }
+  // A calendar script that asks its own site for the dates.
+  const json = []; if (/fullcalendar/i.test(html)) for (const m of html.matchAll(/\bevents\s*:\s*(?:\{\s*url\s*:\s*)?["']([^"'\s]+)["']/g)) try { const u = new URL(m[1], page); if (u.host === base.host && /^https?:$/.test(u.protocol) && !json.includes(u.href)) json.push(u.href); } catch { /* not an address */ }
+  // A calendar comes before the file of a single event, which many lists put next to each title.
+  const one = u => (/\/events?\/.*\d.*\.ics|format=ical|[?&](?:event|instance)_?id=|cat_ids=/i.test(u) ? 1 : 0); return { json: json.slice(0, 2), feeds: [...feeds].sort((a, b) => one(a) - one(b)).slice(0, 6), pages: [...pages].sort((a, b) => b[1] - a[1]).map(x => x[0]) };
+}
+const decodeURI2 = s => { try { return decodeURIComponent(s); } catch { return s; } };
+
+/** Allow or refuse a path under robots.txt; the longest matching rule wins and Allow wins ties. */
+export function robotsAllows(txt, agent, path) {
+  const groups = []; let g = null, open = false;
+  for (const raw of (txt || '').split(/\r?\n/)) { const m = raw.replace(/#.*/, '').match(/^\s*([\w-]+)\s*:\s*(.*?)\s*$/); if (!m) continue; const k = m[1].toLowerCase(), v = m[2]; if (k === 'user-agent') { if (!open) { g = { ua: [], rules: [] }; groups.push(g); open = true; } g.ua.push(v.toLowerCase()); } else { open = false; if (g && (k === 'allow' || k === 'disallow')) g.rules.push([k === 'allow', v]); } }
+  const own = groups.filter(x => x.ua.some(u => u !== '*' && agent.toLowerCase().includes(u))), use = own.length ? own : groups.filter(x => x.ua.includes('*'));
+  let best = [true, -1]; for (const x of use) for (const [ok, rule] of x.rules) { if (!rule) continue; const re = new RegExp('^' + rule.replace(/[.+?^{}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\\?\$$/, '$')); if (re.test(path) && (rule.length > best[1] || (rule.length === best[1] && ok))) best = [ok, rule.length]; }
+  return best[0];
+}
+
+// ---------- merging and export ----------
+export const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+export function dedupe(list) { const m = new Map(); for (const x of list) { const title = withoutSite(x.title, x.source), e = title === x.title ? x : { ...x, title }; const k = norm(e.title) + '|' + e.start.slice(0, 10) + '|' + (e.kind === 'event' ? '' : e.source), o = m.get(k); if (!o || (e.start.length > o.start.length) || (e.about.length + e.place.length > o.about.length + o.place.length && e.start.length >= o.start.length)) m.set(k, e); } return [...m.values()].sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : a.title.localeCompare(b.title))); }
+const icsText = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+const fold = line => { const enc = new TextEncoder(), out = []; let cur = '', n = 0; for (const ch of line) { const b = enc.encode(ch).length; if (n + b > 74) { out.push(cur); cur = ' '; n = 1; } cur += ch; n += b; } out.push(cur); return out.join('\r\n'); };
+export function toIcs(events, { name, tz, stamp = new Date().toISOString() }) {
+  const z = ms => new Date(ms).toISOString().replace(/[-:]|\.\d+/g, ''), hash = s => { let a = 0x811c9dc5; for (const c of s) { a ^= c.codePointAt(0); a = Math.imul(a, 0x01000193); } return (a >>> 0).toString(36); }, L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Greek Community Events//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + icsText(name), 'X-WR-TIMEZONE:' + tz, 'REFRESH-INTERVAL;VALUE=DURATION:P1D'];
+  for (const e of events) {
+    L.push('BEGIN:VEVENT', `UID:${hash(e.title + e.start)}-${hash(e.source + e.start)}@greek-community-events`, 'DTSTAMP:' + z(Date.parse(stamp)));
+    if (e.start.length === 10) { const last = e.end && e.end.slice(0, 10) > e.start ? e.end.slice(0, 10) : ymd(Date.parse(e.start + 'T00:00Z') + DAY); L.push('DTSTART;VALUE=DATE:' + e.start.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + last.replace(/-/g, '')); }
+    else { const s = toUtc(e.start, tz), en = e.end && e.end.length > 10 ? toUtc(e.end, tz) : 0; L.push('DTSTART:' + z(s), 'DTEND:' + z(en > s ? en : s + 36e5)); }
+    L.push('SUMMARY:' + icsText(e.title)); if (e.place) L.push('LOCATION:' + icsText(e.place)); if (e.about || e.source) L.push('DESCRIPTION:' + icsText([e.about, e.source].filter(Boolean).join('\n'))); if (e.url) L.push('URL:' + e.url); L.push('END:VEVENT');
+  }
+  return [...L, 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
+}

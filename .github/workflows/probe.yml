@@ -8,10 +8,15 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        city: [boston, worcester, new-york, chicago, montreal, toronto, melbourne, sydney, london, tampa-tarpon-springs, detroit, los-angeles, san-francisco, philadelphia, baltimore-washington, houston, atlanta]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: node --no-warnings tools/probe.mjs
+      - run: node --no-warnings tools/probe.mjs ${{ matrix.city }}
