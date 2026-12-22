@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 3.13.0 (2026-12-22)
+
+### tSearch
+- Two subjects side by side: "Greece vs Portugal", "compare coffee and tea" or "difference between gold and silver" shows both with a picture, their first sentence and the facts that Wikidata has about both, with a bar where a number can be compared. It works for any page of Wikipedia, in the AI tab too, and in Greek ("σύγκριση Ελλάδα με Κύπρο").
+- When a name has several meanings, the other name decides: "Rust vs Go" is about the languages and "Mercury vs Venus" about the planets.
+
+### 0DTE
+- New page Your Turn: trade a past session candle by candle, with the date and the price hidden, the same stop, target and costs as the rules and one trade a day. Then the page shows which day it was and what the rules did. It adds up both over the sessions you played and says whether the gap is more than luck. The score stays in the browser.
+
+### Argus
+- "Is it growing?": how much was written about a phrase in each of the last ten years, out of every 100,000 papers, on Hacker News and in views of its Wikipedia page, with the last full year next to the one five years before. A change that chance could bring is not called growth.
+
 ## 3.12.0 (2026-12-22)
 
 ### Stock Trends

@@ -10,6 +10,7 @@ import { recall, remember, forget } from './keep.js';
 import { fair, parts, stepFor, walk } from './years.js';
 import { unpack } from './history.js';
 import * as forward from './forward-page.js';
+import * as replay from './replay-page.js';
 
 const S = { bars: null, days: null, label: '', gexText: null, results: null, cfg: null, key: '', sub: {} };
 const num = id => { const v = $(id).value.trim(); return v === '' ? null : +v; };
@@ -69,8 +70,8 @@ async function run() {
   try {
     await loadBars(both);
     S.cfg = config(); S.results = E.runBacktest(S.days, gex(S.cfg), S.cfg);
-    render(); home(); if (!$('[data-panel=spread]').hidden) spread(); if (!$('[data-panel=forward]').hidden) forward.draw($('#fwdOut'));
-  } catch (e) { if (e === STALE) return; for (const x of [host, $('#homeOut')]) fill(x, h('div', { class: 'note bad' }, e.message, MARKETS[$('#source').value] && '. You can still run simulated sessions or your own file.')); }
+    render(); home(); if (!$('[data-panel=spread]').hidden) spread(); if (!$('[data-panel=forward]').hidden) forward.draw($('#fwdOut')); if (!$('[data-panel=replay]').hidden) replay.draw($('#replayOut'), S);
+  } catch (e) { if (e === STALE) return; for (const x of [host, $('#homeOut'), ...(S.results ? [] : [$('#replayOut')])]) fill(x, h('div', { class: 'note bad' }, e.message, MARKETS[$('#source').value] && '. You can still run simulated sessions or your own file.')); }
 }
 
 function render() {
@@ -299,5 +300,5 @@ if (location.hash === '#sweep') { S.sub.backtest = 'sweep'; history.replaceState
 const side = $('#side'), menu = open => { side.classList.toggle('open', open); $('#menu').setAttribute('aria-expanded', open); $('#menu').textContent = open ? 'Close' : 'Menu'; };
 $('#menu').onclick = () => menu(!side.classList.contains('open'));
 let first = true;
-tabs($('#pages'), id => { menu(false); if (!first) scrollTo(0, 0); first = false; if (id === 'spread' && S.bars) spread(); if (id === 'gamma') book ? drawGamma() : loadGamma(); if (S.results && id === 'home') home(); if (S.results && id === 'backtest') render(); if (id === 'forward') forward.draw($('#fwdOut')); });
+tabs($('#pages'), id => { menu(false); if (!first) scrollTo(0, 0); first = false; if (id === 'spread' && S.bars) spread(); if (id === 'gamma') book ? drawGamma() : loadGamma(); if (S.results && id === 'home') home(); if (S.results && id === 'backtest') render(); if (id === 'forward') forward.draw($('#fwdOut')); if (id === 'replay') replay.draw($('#replayOut'), S); else replay.pause(); });
 run();

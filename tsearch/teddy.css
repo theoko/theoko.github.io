@@ -175,6 +175,31 @@
   .ov-src { border:1px solid var(--line); border-radius:16px; padding:3px 11px; font-size:.74rem; color:var(--ink-2); background:var(--surface-2); }
   .ov-src:hover { border-color:var(--violet-line); color:var(--violet-2); }
   .ov-note { color:var(--muted); font-size:.69rem; margin-top:9px; }
+  .vs-head { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .vs-side { display:flex; gap:12px; min-width:0; }
+  .vs-side > div { min-width:0; }
+  .vs-side img { flex:none; width:64px; height:64px; object-fit:cover; border-radius:10px; background:var(--sunken); }
+  .vs-none { flex:none; width:64px; height:64px; border-radius:10px; background:var(--violet-soft); color:var(--violet-2); font-size:1.7rem; line-height:64px; text-align:center; }
+  .vs-side h5 { margin:0; font-size:1.1rem; color:var(--ink); overflow-wrap:anywhere; }
+  .vs-side h5 a:hover { text-decoration:underline; }
+  .vs-side .src { color:var(--muted); font-size:.76rem; }
+  .vs-side p { margin:6px 0 0; color:var(--ink-2); font-size:.84rem; line-height:1.5; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; overflow:hidden; }
+  .vs-rows { margin-top:14px; }
+  .vs-rows table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:.88rem; }
+  .vs-rows th, .vs-rows td { padding:8px 10px 8px 0; border:0; border-top:1px solid var(--line); text-align:left; vertical-align:top; overflow-wrap:break-word; }
+  .vs-rows thead th { border-top:0; padding-top:0; color:var(--ink); font-weight:600; }
+  .vs-rows thead th:first-child { width:26%; }
+  .vs-rows tbody th { color:var(--muted); font-weight:400; }
+  .vs-rows td { color:var(--ink); font-variant-numeric:tabular-nums; }
+  .vs-rows small { color:var(--muted); font-size:.74rem; }
+  .vs-same { color:var(--ink-2) !important; }
+  .vs-times { margin-left:8px; color:var(--violet-2); font-size:.74rem; font-weight:600; white-space:nowrap; }
+  .vs-bar { display:block; height:4px; margin-top:6px; border-radius:2px; background:var(--sunken); overflow:hidden; }
+  .vs-bar i { display:block; height:100%; border-radius:2px; background:var(--violet-line); }
+  .vs-hide { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .vs-link { margin-top:12px; color:var(--ink-2); font-size:.84rem; }
+  .vs-link .kg-chip { margin-top:0; }
+  @media (max-width:600px){ .vs-side{ flex-direction:column; gap:8px } .vs-head{ gap:12px } .vs-rows table{ font-size:.82rem } .vs-times{ display:block; margin-left:0 } }
   .ov-deeper { display:inline-block; margin-top:11px; background:none; border:0; padding:2px 0; cursor:pointer;
     font-family:inherit; color:var(--violet-2); font-size:.78rem; font-weight:600; letter-spacing:.2px; }
   .ov-deeper:hover { color:var(--violet-3); text-decoration:underline; }

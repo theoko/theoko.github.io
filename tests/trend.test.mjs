@@ -1,0 +1,25 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { change, forgetAll, headline, papers, says, show, span, trend, views } from '../argus/trend.js';
+
+const now = new Date('2026-12-22T10:00:00Z'), rows = o => Object.entries(o).map(([y, n]) => ({ y: +y, n, v: n }));
+test('ten years are shown and papers are a share of all papers of their year', () => {
+  assert.deepEqual(span(now), [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]); const p = papers(new Map([[2024, 5], [2025, 10]]), new Map([[2023, 1e6], [2024, 1e6], [2025, 4e6]]), [2023, 2024, 2025, 2026]); assert.deepEqual(p, [{ y: 2023, n: 0, v: 0 }, { y: 2024, n: 5, v: 0.5 }, { y: 2025, n: 10, v: 0.25 }, { y: 2026, n: 0, v: 0 }]);
+});
+test('views are averaged over the months that exist', () => { assert.deepEqual(views([{ timestamp: '2024110100', views: 100 }, { timestamp: '2024120100', views: 300 }, { timestamp: '2025010100', views: 50 }], [2023, 2024, 2025]), [{ y: 2024, n: 400, v: 200 }, { y: 2025, n: 50, v: 50 }]); assert.deepEqual(views(undefined, [2024]), []); });
+test('the last full year is compared with five years before, and chance is not called growth', () => {
+  const c = (a, b, counted = true) => change(rows({ 2020: a, 2025: b, 2026: 9999 }), counted, now); assert.equal(c(14, 848).way, 'up'); assert.equal(c(14, 848).to, 2025); assert.equal(c(400, 100).way, 'down'); assert.equal(c(1000, 1050).way, 'same');
+  assert.equal(c(3, 9).way, 'few'); assert.equal(c(20, 30).way, 'same', 'ten more of so few can be chance'); assert.equal(c(200, 300).way, 'up'); assert.equal(c(0, 102).way, 'up'); assert.equal(c(0, 102).times, null); assert.equal(c(40, 0).way, 'down');
+  assert.equal(c(20, 30, false).way, 'up', 'views a month are no small count'); assert.equal(change(rows({ 2023: 5, 2025: 7 }), false, now).way, 'none');
+});
+test('the sentences say what was counted', () => {
+  const c = (a, b, counted) => change(rows({ 2020: a, 2025: b }), counted, now); assert.equal(says(c(100, 440, true)), '440 in 2025, 100 in 2020. 4.4 times as many.'); assert.equal(says(c(4000, 1000)), '1,000 in 2025, 4,000 in 2020. Down by 75%.'); assert.equal(says(c(0, 102, true)), '102 in 2025, 0 in 2020.'); assert.match(says(c(1000, 1001)), /About the same\.$/); assert.match(says(c(1, 2, true)), /^Too few/); assert.match(says(change([], false, now)), /no number for 2020/);
+  assert.equal(show(0.1313), '0.13'); assert.equal(show(5.79), '5.8'); assert.equal(show(12345.6), '12,346'); assert.equal(show(0), '0');
+  const w = (p, s, v) => headline({ papers: { way: p }, stories: { way: s }, views: { way: v } }); assert.equal(w('up', 'up', 'up'), 'More than five years ago: papers, Hacker News and Wikipedia views.'); assert.equal(w('up', 'few', 'down'), 'Up in papers, down in Wikipedia views, compared with five years ago.'); assert.equal(w('few', 'few', 'none'), 'Too little is written about it to say.'); assert.equal(w('same', 'few', 'few'), 'About the same as five years ago: papers.'); assert.equal(w('down', 'few', 'few'), 'Less than five years ago: papers.');
+});
+test('each place is asked for the exact phrase, and one that fails does not stop the others', async () => {
+  forgetAll(); const asked = [], json = (o, status = 200) => ({ ok: status < 400, status, url: '', json: async () => o }); let hn = 200, page = { title: 'Made-up thing' };
+  const fetcher = async u => { asked.push(decodeURIComponent(u)); if (/openalex/.test(u)) return json({ group_by: /filter/.test(u) ? [{ key: '2020', count: 100 }, { key: '2025', count: 900 }] : [{ key: '2020', count: 1e6 }, { key: '2025', count: 1e6 }] }); if (/algolia/.test(u)) return json({ nbHits: 30 }, hn); if (/api\.php/.test(u)) return json({ query: { pages: [page] } }); return json({ items: [2020, 2025].map(y => ({ timestamp: y + '010100', views: 500 })) }); };
+  let r = await trend('made-up  "thing"', { now, fetcher }); assert.equal(r.papers.change.way, 'up'); assert.equal(r.stories.rows.length, 10); assert.equal(r.stories.change.way, 'same'); assert.equal(r.views.page, 'Made-up thing'); assert.equal(r.views.change.way, 'same'); assert.ok(asked.some(u => u.includes('title_and_abstract.search:"made-up thing"'))); assert.ok(asked.some(u => u.includes('/en.wikipedia/all-access/user/Made-up_thing/monthly/2017010100/2026123100')));
+  const before = asked.filter(u => /openalex/.test(u)).length; hn = 429; page = { title: 'X', missing: true }; r = await trend('other', { now, fetcher, lang: 'el' }); assert.equal(asked.filter(u => /openalex/.test(u)).length, before + 1, 'the count of all papers is asked once'); assert.deepEqual(r.stories, { error: 'rate_limited' }); assert.match(r.views.none, /no page/); assert.equal(r.papers.change.way, 'up'); assert.ok(asked.some(u => u.startsWith('https://el.wikipedia.org/')));
+  page = { title: 'X', pageprops: { disambiguation: '' } }; assert.match((await trend('x', { now, fetcher })).views.none, /several pages/); assert.deepEqual(await trend(' "" ', { now, fetcher }), {}); forgetAll();
+});

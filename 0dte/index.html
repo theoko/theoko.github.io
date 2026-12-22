@@ -14,7 +14,7 @@
 <body>
 <aside class="side" id="side">
   <div class="bar"><div class="brand"><span aria-hidden="true">📊</span>SPX 0DTE<br>Research</div><button class="btn sm menu" id="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button></div>
-  <div class="pages" id="pages" aria-label="Pages"><button data-tab="home"><i>🏠</i>Home</button><button data-tab="backtest"><i>📈</i>ORB + GEX Backtest</button><button data-tab="spread"><i>🕞</i>3:30 Spread</button><button data-tab="gamma"><i>🧲</i>GEX Data</button><button data-tab="forward"><i>🧪</i>Forward Test</button><button data-tab="live"><i>🔴</i>Live Session</button><button data-tab="rules"><i>📐</i>Rules and Limits</button></div>
+  <div class="pages" id="pages" aria-label="Pages"><button data-tab="home"><i>🏠</i>Home</button><button data-tab="backtest"><i>📈</i>ORB + GEX Backtest</button><button data-tab="spread"><i>🕞</i>3:30 Spread</button><button data-tab="gamma"><i>🧲</i>GEX Data</button><button data-tab="replay"><i>🎮</i>Your Turn</button><button data-tab="forward"><i>🧪</i>Forward Test</button><button data-tab="live"><i>🔴</i>Live Session</button><button data-tab="rules"><i>📐</i>Rules and Limits</button></div>
   <div class="source">
     <label class="f">Price data<select id="source"><option value="BTC">Bitcoin, live</option><option value="ETH">Ether, live</option><option value="sim">Simulated index sessions</option><option value="csv">My own CSV file</option></select></label>
     <label class="f" id="spanBox">How far back<select id="span"><option value="60">60 days</option><option value="365">1 year</option><option value="1096">3 years</option><option value="1826">5 years</option></select></label>
@@ -52,6 +52,8 @@
   <section data-panel="gamma" class="page" hidden><h1>Gamma Exposure (GEX)</h1><p class="cap">Where option hedging is likely to slow the price down or speed it up, from every open option on Deribit right now.</p>
     <form class="row" id="gammaForm"><label class="f">Market<select id="gCur"><option value="BTC">Bitcoin</option><option value="ETH">Ether</option></select></label><label class="f">Expiries<select id="gExp"></select></label><button class="btn" type="submit" style="align-self:end">Refresh</button></form>
     <div id="gammaOut" class="page"></div></section>
+
+  <section data-panel="replay" class="page" hidden><h1>Your Turn</h1><p class="cap">Trade a past session candle by candle, without knowing which day it is. Then see what the rules did.</p><div id="replayOut" class="page"></div></section>
 
   <section data-panel="forward" class="page" hidden><h1>Forward Test</h1><p class="cap">Freeze the rules today, and only the sessions that come after count. A backtest can be fitted to the past. This cannot.</p><div id="fwdOut" class="page"></div></section>
 
