@@ -34,18 +34,6 @@ DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:mg6dnw-1fufsff@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T000000Z
-DTEND:20270110T040000Z
-SUMMARY:Greek Night At The Farm 3rd Annual Tavli Tournament
-LOCATION:Farmakis Farms (29932 Camino Capistrano\, San Juan Capistrano\, C
- A 92675)
-DESCRIPTION:Saint Basil Greek Orthodox Church
-URL:https://stbasiloc.org/event/greek-night-at-the-farm-3rd-annual-tavli-t
- ournament/
-END:VEVENT
-BEGIN:VEVENT
 UID:mv65sp-1p913zx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270110
@@ -154,18 +142,6 @@ SUMMARY:AHEPA Conference
 LOCATION:Hall
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1xtqd8o-1wlccx4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270131T010000Z
-DTEND:20270131T050000Z
-SUMMARY:Greek Glendi (Dining\, Dancing\, Fellowship)
-LOCATION:The Huffington at Saint Sophia\, 1324 Normandie Ave\, Los Angeles
- \, CA 90006\, USA
-DESCRIPTION:&lt\;p&gt\;RSVP Here&lt\;/p&gt\;\\n\nSaint Sophia Greek Orthod
- ox Cathedral
-URL:https://saintsophia.org/event/greek-glendi-dining-dancing-fellowship/
 END:VEVENT
 BEGIN:VEVENT
 UID:1dxpr1p-smuwnv@greek-community-events
