@@ -68,6 +68,22 @@ export function linesChart(host, { series, labels, label, fmt = String, height =
 }
 
 /** Columns around zero: teal above, orange below. Position carries the sign too, so color is never the only cue. */
+/** Dots on two scales. `line` marks one place on the lower scale, and `named` writes a word next to a few of the dots. The dot nearest to the pointer says what it is. */
+export function dotsChart(host, { points, line, named = [], label, fmtX = String, fmtY = String, titleX = '', height = 300 }) {
+  mount(host, w => {
+    const m = { l: 62, r: 14, t: 26, b: 44 }, H = height, xs = [...points.map(p => p.x), ...(line ? [line.x] : [])], ys = points.map(p => p.y), px = (Math.max(...xs) - Math.min(...xs) || 1) * .04, py = (Math.max(...ys) - Math.min(...ys) || 1) * .08;
+    const x0 = Math.min(...xs) - px, x1 = Math.max(...xs) + px, { svg, y } = frame(w, H, { lo: Math.min(...ys) - py, hi: Math.max(...ys) + py, fmt: fmtY, m }), x = v => m.l + (v - x0) / (x1 - x0) * (w - m.l - m.r); svg.setAttribute('aria-label', label);
+    for (const t of niceTicks(x0, x1, w < 480 ? 3 : 6)) svg.append(h('text', { x: x(t), y: H - 24, fill: INK, 'text-anchor': 'middle' }, fmtX(t))); if (titleX) svg.append(h('text', { x: m.l + (w - m.l - m.r) / 2, y: H - 6, fill: INK, 'text-anchor': 'middle' }, titleX));
+    if (Math.min(...ys) < 0) svg.append(h('line', { x1: m.l, x2: w - m.r, y1: y(0), y2: y(0), stroke: INK }));
+    for (const p of points) svg.append(h('circle', { cx: x(p.x), cy: y(p.y), r: 4, fill: LINE, 'fill-opacity': .5 }));
+    if (line) svg.append(h('line', { x1: x(line.x), x2: x(line.x), y1: m.t, y2: H - m.b, stroke: TEXT, 'stroke-dasharray': '4 4' }), h('text', { x: x(line.x) - 6, y: m.t + 12, fill: TEXT, 'text-anchor': 'end' }, line.text));
+    for (const { point: p, text } of named) { const right = x(p.x) > w * .7; svg.append(h('circle', { cx: x(p.x), cy: y(p.y), r: 5, fill: LINE, stroke: TEXT, 'stroke-width': 1.5 }), h('text', { x: x(p.x) + (right ? -9 : 9), y: y(p.y) + 4, fill: TEXT, 'text-anchor': right ? 'end' : 'start', style: 'paint-order:stroke;stroke:var(--sheet,transparent);stroke-width:4px;stroke-linejoin:round' }, text)); }
+    const ring = h('circle', { r: 6, fill: 'none', stroke: TEXT, 'stroke-width': 2, visibility: 'hidden' }), lab = h('text', { x: m.l, y: 13, fill: TEXT, 'font-size': 12.5 }); svg.append(ring, lab);
+    const at = e => { const b = svg.getBoundingClientRect(), cx = (e.clientX - b.left) / b.width * w, cy = (e.clientY - b.top) / b.height * H; let best = null, far = Infinity; for (const p of points) { const d = (x(p.x) - cx) ** 2 + (y(p.y) - cy) ** 2; if (d < far) { far = d; best = p; } } if (!best) return; ring.setAttribute('cx', x(best.x)); ring.setAttribute('cy', y(best.y)); ring.setAttribute('visibility', 'visible'); lab.textContent = best.text; };
+    svg.addEventListener('pointermove', at); svg.addEventListener('pointerdown', at); svg.addEventListener('pointerleave', () => { ring.setAttribute('visibility', 'hidden'); lab.textContent = ''; }); return svg;
+  });
+}
+
 export function barChart(host, { values, labels, label, fmt = String, height = 220, every, mark }) {
   mount(host, w => {
     const m = { l: 62, r: 14, t: 22, b: 26 }, H = height, n = values.length;
