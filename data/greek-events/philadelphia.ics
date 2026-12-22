@@ -59,8 +59,7 @@ SUMMARY:Christmas Eve -Great Hours
 LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
  63\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://oramadesign.wixstudio.com/st-george/event-details/christmas-ev
- e-great-hours
+URL:https://oramadesign.wixstudio.com/st-george
 END:VEVENT
 BEGIN:VEVENT
 UID:17l6fel-lm3drk@greek-community-events
@@ -89,8 +88,7 @@ SUMMARY:Christmas Eve - Vesperal and Divine Liturgy (1)
 LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
  63\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://oramadesign.wixstudio.com/st-george/event-details/christmas-ev
- e-vesperal-and-divine-liturgy-1
+URL:https://oramadesign.wixstudio.com/st-george
 END:VEVENT
 BEGIN:VEVENT
 UID:2xa24m-10e3518@greek-community-events
@@ -101,6 +99,17 @@ SUMMARY:Vespers Liturgy of St. Basil the Great followed by the singing of
  the Kalanda/Christmas Carols
 DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:45la23-1xyz6a0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T010000Z
+DTEND:20261225T023000Z
+SUMMARY:Christmas Eve - Vesperal and Divine Liturgy
+LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
+ 63\, USA
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://oramadesign.wixstudio.com/st-george/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:1oyzsh3-kvpfky@greek-community-events
@@ -138,8 +147,7 @@ SUMMARY:Christmas - Holy Nativity
 LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
  63\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://oramadesign.wixstudio.com/st-george/event-details/christmas-ho
- ly-nativity
+URL:https://oramadesign.wixstudio.com/st-george
 END:VEVENT
 BEGIN:VEVENT
 UID:oo8sox-kpmbul@greek-community-events
@@ -186,8 +194,7 @@ SUMMARY:Sunday after Nativity
 LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
  63\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://oramadesign.wixstudio.com/st-george/event-details/sunday-after
- -nativity-2
+URL:https://oramadesign.wixstudio.com/st-george
 END:VEVENT
 BEGIN:VEVENT
 UID:dkg9g2-1d3xd19@greek-community-events
@@ -197,6 +204,17 @@ DTEND:20261227T153000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ixmotn-1x01ctd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T140000Z
+DTEND:20261231T163000Z
+SUMMARY:Apodosis of the Nativity of Christ
+LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
+ 63\, USA
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://oramadesign.wixstudio.com/st-george/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:c5lhyd-8kwn43@greek-community-events
@@ -224,6 +242,17 @@ DTEND:20270101T164500Z
 SUMMARY:Orthros and Divine Liturgy
 DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ycvls1-2ia6hh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T140000Z
+DTEND:20270101T163000Z
+SUMMARY:St. Basil the Great - Circumcision of our Lord Jesus Christ
+LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
+ 63\, USA
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://oramadesign.wixstudio.com/st-george
 END:VEVENT
 BEGIN:VEVENT
 UID:17hvjzs-6egddv@greek-community-events
@@ -278,6 +307,17 @@ DTEND:20270103T163000Z
 SUMMARY:Orthros and Divine Liturgy
 DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kqggoi-wgkrbf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T140000Z
+DTEND:20270103T163000Z
+SUMMARY:Sunday before Epiphany
+LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
+ 63\, USA
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://oramadesign.wixstudio.com/st-george
 END:VEVENT
 BEGIN:VEVENT
 UID:1h6xubj-1qz1dio@greek-community-events
@@ -372,6 +412,17 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:uv8jvs-axy9vk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T140000Z
+DTEND:20270106T163000Z
+SUMMARY:Holy Epiphany
+LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
+ 63\, USA
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://oramadesign.wixstudio.com/st-george
+END:VEVENT
+BEGIN:VEVENT
 UID:15b2lp8-1fglpnf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T143000Z
@@ -406,6 +457,17 @@ DTEND:20270107T164500Z
 SUMMARY:Orthros and Divine Liturgy
 DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:o1alzb-dvpzxz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T140000Z
+DTEND:20270107T163000Z
+SUMMARY:Synaxis of St. John the Baptist
+LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
+ 63\, USA
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://oramadesign.wixstudio.com/st-george
 END:VEVENT
 BEGIN:VEVENT
 UID:10pmdej-8vnoyk@greek-community-events
@@ -616,15 +678,6 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1m4a3hv-czh71i@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
-SUMMARY:DOP-Fundraiser
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:w9ty0j-czh71i@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270130
@@ -778,33 +831,6 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1w9sr0g-16qmjct@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270212
-DTEND;VALUE=DATE:20270213
-SUMMARY:MDF
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1wjscpf-16gmxnu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270213
-DTEND;VALUE=DATE:20270214
-SUMMARY:MDF
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1xxqd6a-152ox6z@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270214
-DTEND;VALUE=DATE:20270215
-SUMMARY:MDF
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1v4pelp-152ox6z@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270214
@@ -900,15 +926,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270228T050000Z
 DTEND:20270301T050000Z
 SUMMARY:PTO SPANAKOPITA-TIROPITA SALE
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:121pfz2-pw9dhb@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270304
-DTEND;VALUE=DATE:20270305
-SUMMARY:TSIKNOPEMPTI
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
@@ -1183,15 +1200,6 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:nf6gcj-1tg5qyz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270511
-DTEND;VALUE=DATE:20270515
-SUMMARY:ELLINOMATHEIA
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1ejb9tz-piimjm@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270515T100000Z
@@ -1215,15 +1223,6 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270517
 SUMMARY:ORATORICAL FESTIVAL
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1urb2u5-ps28vn@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270520
-DTEND;VALUE=DATE:20270524
-SUMMARY:FESTIVAL
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT

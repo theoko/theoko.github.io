@@ -5,4 +5,23 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Greek events: Toronto
 X-WR-TIMEZONE:America/Toronto
 REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:1sovzsh-17g0xxn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:2027 NYE PARTY
+DESCRIPTION:Greek Community Of Toronto
+URL:https://www.greekcommunity.org/blog/2027-nye-party
+END:VEVENT
+BEGIN:VEVENT
+UID:1rdcyno-1159ne8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:13th Annual APOKRIES Dinner Dance Fundraiser
+DESCRIPTION:Greek Community Of Toronto
+URL:https://www.greekcommunity.org/blog/13th-annual-apokries-dinner-dance-
+ fundraiser
+END:VEVENT
 END:VCALENDAR

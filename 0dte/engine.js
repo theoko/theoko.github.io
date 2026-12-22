@@ -13,12 +13,14 @@ export const DEFAULTS = Object.freeze({
   direction: 'SHORT',                    // 'SHORT' | 'LONG' | null for both
   directionalGex: false,                 // short only in negative gamma, long only in positive
   maxOrbRange: 30,                       // points, null for no cap
+  maxOrbPct: null,                       // the same cap as a share of the price, for markets whose price has moved a lot
   fill: 'close',                         // 'close': fill at the trigger bar's close. 'level': fill at the ORB level, as the
                                          // original did. The bar has already closed past the level by then, so 'level' books
                                          // a price that was no longer available and shows a profit even on random data.
   slipEntry: 0.25,                       // points of slippage added to the fill
   wallOffset: 1.0,                       // exit this far before a wall
   contracts: 1, multiplier: 5,           // MES: $5 a point
+  cash: null,                            // dollars put into every trade; replaces contracts and multiplier when set
   costPerTrade: 0,                       // round trip, dollars
   proxyLookback: 20, gexMaxStaleDays: 4,
 });
@@ -176,6 +178,7 @@ export function simulateDay(bars, orb, gex, date, cfg = DEFAULTS) {
   if (cfg.direction && out.direction !== cfg.direction) return { ...out, result: 'FILTERED', reason: `${out.direction} blocked` };
   if (cfg.directionalGex && (long ? g.net < 0 : g.net > 0)) return { ...out, result: 'FILTERED', reason: `${out.direction} against the gamma sign` };
   if (cfg.maxOrbRange && out.orbRange > cfg.maxOrbRange) return { ...out, result: 'FILTERED', reason: `Opening range over ${cfg.maxOrbRange} points` };
+  if (cfg.maxOrbPct && out.orbRange > cfg.maxOrbPct * bars[0].o) return { ...out, result: 'FILTERED', reason: `Opening range over ${+(cfg.maxOrbPct * 100).toFixed(2)}% of the price` };
 
   const e = out.entry, sg = long ? 1 : -1;
   const sl = e * (1 - sg * cfg.stopPct), far = e * (1 + sg * cfg.targetPct);
@@ -195,7 +198,7 @@ export function leave(bars, min, { e, long, tp, sl, tpWhy = 'Target' }, cfg = DE
     if (long ? b.h >= tp : b.l <= tp) { end(tp, tpWhy, b); break; }
     if (b.min >= cfg.eodClose) { end(b.c, 'End of day', b); break; }
   }
-  const pts = (long ? 1 : -1) * (out.exit - e); return { ...out, points: round2(pts), dollars: round2(pts * cfg.multiplier * cfg.contracts - cfg.costPerTrade) };
+  const pts = (long ? 1 : -1) * (out.exit - e); return { ...out, points: round2(pts), dollars: round2(pts * (cfg.cash ? cfg.cash / e : cfg.multiplier * cfg.contracts) - cfg.costPerTrade) };
 }
 
 // ---------- full run ----------
@@ -231,8 +234,9 @@ export function sweepGrid(base) {
   for (const x of [0.6, 0.8, 1.2, 1.5]) g.push(v(`Stop ${(base.stopPct * x * 100).toFixed(2)}%`, { stopPct: base.stopPct * x }));
   for (const x of [0.5, 0.7, 1.5, 2]) g.push(v(`Target ${(base.targetPct * x * 100).toFixed(2)}%`, { targetPct: base.targetPct * x }));
   if (rng) { g.push(v(`Opening range ≤ ${Math.round(rng * .8)}`, { maxOrbRange: Math.round(rng * .8) }), v(`Opening range ≤ ${Math.round(rng * 1.2)}`, { maxOrbRange: Math.round(rng * 1.2) }), v('No opening-range cap', { maxOrbRange: null })); }
+  if (base.maxOrbPct) { const p = x => (base.maxOrbPct * x * 100).toFixed(2); g.push(v(`Opening range ≤ ${p(.8)}%`, { maxOrbPct: base.maxOrbPct * .8 }), v(`Opening range ≤ ${p(1.2)}%`, { maxOrbPct: base.maxOrbPct * 1.2 }), v('No opening-range cap', { maxOrbPct: null })); }
   for (const d of ['SHORT', 'LONG', null]) if (d !== base.direction) g.push(v(d ? `${d[0]}${d.slice(1).toLowerCase()} only` : 'Both directions', { direction: d }));
-  g.push(v('Direction follows gamma sign', { direction: null, directionalGex: true }), v('No GEX filter', { chopThreshold: Infinity }), v('No filters at all', { chopThreshold: Infinity, direction: null, directionalGex: false, maxOrbRange: null }));
+  g.push(v('Direction follows gamma sign', { direction: null, directionalGex: true }), v('No GEX filter', { chopThreshold: Infinity }), v('No filters at all', { chopThreshold: Infinity, direction: null, directionalGex: false, maxOrbRange: null, maxOrbPct: null }));
   return g;
 }
 
@@ -245,6 +249,14 @@ export function lateReturns(days) {
     if (at && last && last.min > 930) out.push({ date, p330: at.o, close: last.c, ret: last.c / at.o - 1 });
   }
   return out;
+}
+const cdf = x => { const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989422804014327 * Math.exp(-x * x / 2), p = d * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return x > 0 ? 1 - p : p; };
+/** Black and Scholes price of a put with half an hour left, as a share of the spot price. `vol` is a yearly rate such as 0.5, and the market of the option never closes. */
+export function halfHourPut(cushion, vol) { const k = 1 - cushion, sd = vol * Math.sqrt(0.5 / 8760); if (!(sd > 0)) return Math.max(k - 1, 0); const d1 = (-Math.log(k) + sd * sd / 2) / sd; return k * cdf(sd - d1) - cdf(-d1); }
+/** The spread sold at a price made from each day's volatility reading, and what it paid back. `late` holds { date, ret }, `vols` a Map of day to percent a year. Amounts are shares of the width. */
+export function pricedSpread(late, vols, cushion, width, times = 1) {
+  const rows = late.filter(x => vols.has(x.date)).map(x => { const v = vols.get(x.date) / 100 * times, credit = (halfHourPut(cushion, v) - halfHourPut(cushion + width, v)) / width, loss = Math.min(Math.max(-(x.ret + cushion), 0), width) / width; return { date: x.date, credit, loss, net: credit - loss }; }), n = rows.length; if (!n) return null;
+  const mean = k => rows.reduce((s, r) => s + r[k], 0) / n, net = mean('net'), sd = n > 1 ? Math.sqrt(rows.reduce((s, r) => s + (r.net - net) ** 2, 0) / (n - 1)) : 0; return { n, rows, credit: mean('credit'), loss: mean('loss'), net, ci: [net - 1.96 * sd / Math.sqrt(n), net + 1.96 * sd / Math.sqrt(n)] };
 }
 /** Loss given breach for a spread `width` wide with the short strike `cushion` out of the money (both as fractions of spot). */
 export function spreadExpectancy(rets, cushion, width) {

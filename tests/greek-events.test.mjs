@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { icsEvents, jsonLdEvents, occurrences, discover, robotsAllows, dedupe, classify, kindOf, withoutContacts, toIcs, toUtc, toLocal } from '../greek-events/extract.js'; import { places, fromNominatim, nominatimUrls, overpassQuery, CITIES } from '../greek-events/cities.js';
+import { clean, icsEvents, jsonLdEvents, occurrences, discover, robotsAllows, isShell, dedupe, classify, kindOf, withoutContacts, withoutSite, toIcs, toUtc, toLocal } from '../greek-events/extract.js'; import { places, fromNominatim, nominatimUrls, overpassQuery, CITIES } from '../greek-events/cities.js';
 const win = { tz: 'America/New_York', from: '2026-12-22', to: '2027-04-10', source: 'Sample Parish', page: 'https://parish.example/' }, cal = (...e) => 'BEGIN:VCALENDAR\r\n' + e.map(x => `BEGIN:VEVENT\r\n${x}\r\nEND:VEVENT`).join('\r\n') + '\r\nEND:VCALENDAR';
 test('calendar feeds: repeats, exceptions, moved dates, other time zones, folded lines', () => {
   const l = icsEvents(cal('UID:a\r\nDTSTART;TZID=America/New_York:20261206T100000\r\nRRULE:FREQ=WEEKLY;UNTIL=20270117T235959Z\r\nEXDATE;TZID=America/New_York:20261227T100000\r\nSUMMARY:Divine Liturgy', 'UID:a\r\nRECURRENCE-ID;TZID=America/New_York:20270103T100000\r\nDTSTART;TZID=America/New_York:20270103T110000\r\nSUMMARY:Divine Liturgy', 'UID:b\r\nDTSTART:20270109T000000Z\r\nSUMMARY:Vasilopita\\, all\r\n  welcome', 'DTSTART;TZID=Europe/Athens:20270110T200000\r\nSUMMARY:Online talk', 'DTSTART;VALUE=DATE:20270325\r\nDTEND;VALUE=DATE:20270327\r\nSUMMARY:Greek Parade', 'DTSTART:20270201T000000Z\r\nSTATUS:CANCELLED\r\nSUMMARY:Off', 'DTSTART:20200101T000000Z\r\nSUMMARY:Old'), win);
@@ -36,3 +36,19 @@ test('a meeting link never becomes the link of an event', () => {
   const ics = url => `BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:a\r\nDTSTART:20270110T190000\r\nSUMMARY:Talk\r\nURL:${url}\r\nEND:VEVENT\r\nEND:VCALENDAR`, read = url => icsEvents(ics(url), { tz: 'America/New_York', from: '2027-01-01', to: '2027-02-01', source: 'S', page: 'https://parish.example.com/' })[0].url;
   assert.equal(read('https://us02web.zoom.us/j/1?pwd=x'), 'https://parish.example.com/'); assert.equal(read('https://parish.example.com/talk'), 'https://parish.example.com/talk');
 });
+test('titles: the name of the site goes, and what belongs to the title stays', () => {
+  const src = 'Saint George Greek Orthodox Church'; assert.equal(withoutSite('Santa Visits — St. George Chicago', src), 'Santa Visits'); assert.equal(withoutSite('Winter Camp - Day 2 — St. George Chicago', src), 'Winter Camp - Day 2'); assert.equal(withoutSite('Feast — St. Basil the Great', src), 'Feast — St. Basil the Great'); assert.equal(withoutSite('Vespers — Panigyri', src), 'Vespers — Panigyri');
+  const e = (title, more) => ({ title, start: '2027-01-09T10:00', end: null, allDay: false, place: '', url: '', about: '', kind: 'event', source: src, ...more }); assert.deepEqual(dedupe([e('Santa Visits'), e('Santa Visits — St. George Chicago', { place: 'Hall' })]).map(x => [x.title, x.place]), [['Santa Visits', 'Hall']]); assert.equal(dedupe([e('A — B C', { source: undefined })]).length, 1);
+});
+test('a calendar of name days is not a list of events, and a single name is left alone', () => {
+  const day = (n, title, source) => ({ title, start: `2027-01-${String(n).padStart(2, '0')}`, end: null, allDay: true, place: '', url: '', about: '', kind: 'event', source }), l = Array.from({ length: 12 }, (_, i) => day(i + 1, i % 2 ? 'Basil, Vasilis, Vasiliki' : 'Agnes', 'Community'));
+  assert.deepEqual(classify([...l, day(20, 'Antipodes Festival', 'Community'), day(21, 'Paradosi', 'Parish')]).map(e => e.title), ['Antipodes Festival', 'Paradosi']);
+});
+test('kinds: services in short and in Greek, and a hall that is taken', () => {
+  for (const [t, k] of [['O & DL: St. Basil & Circumcision', 'service'], ['Περιτομή του Ιησού Χριστού', 'service'], ['Ἡ Γέννησις τοῦ Σωτῆρος', 'service'], ['Repose of Venerable Seraphim', 'service'], ['Gym unavailable', 'regular'], ['Hall In Use', 'regular'], ['Half term', 'regular'], ['Χριστουγεννιάτικη γιορτή', 'event'], ['Rock & DL Trio concert', 'event']]) assert.equal(kindOf(t), k, t);
+});
+test('a puzzle or an empty shell is told apart from a page', () => {
+  assert.ok(isShell('<html><head><meta http-equiv="refresh" content="0;/.well-known/sgcaptcha/?r=%2F"></head></html>')); assert.ok(isShell('<html><body><div id="root"></div><script src="app.js"></script></body></html>')); assert.ok(isShell(''));
+  assert.ok(!isShell('<html><body><nav><a class="x" href="/events">Events</a></nav></body></html>')); assert.ok(!isShell('<a\nhref="/">Home</a>'));
+});
+test('named and numbered characters are written out', () => { assert.equal(clean('A &bull; B &ndash; C&rsquo;s &#x3b1;&#946; &amp; D&nbsp;E &unknown;'), 'A • B – C’s αβ & D E &unknown;'); });

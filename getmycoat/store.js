@@ -1,4 +1,5 @@
 // Coat-check rules and state. No DOM in here, so the rules can be tested on their own.
+import { trim } from './nights.js';
 const b64 = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 export const newId = () => b64(crypto.getRandomValues(new Uint8Array(12)));
 export const DEFAULTS = { venue: '', hangers: 300, price: 3, currency: 'EUR', country: '30', keepPhones: false, pickup: '' };
@@ -31,7 +32,7 @@ export function stats(st, now = Date.now()) {
   return { inside: l.filter(i => i.status === 'active').length, total: l.length, returned: l.filter(i => i.status === 'collected').length, paid: l.filter(i => i.paid).reduce((s, i) => s + i.price, 0), unpaid: l.filter(i => !i.paid).length, free: Math.max(0, st.settings.hangers - active(st).length), series };
 }
 /** Closes the night. Phone numbers and names go unless the venue chose to keep them; coats still inside carry over. */
-export function closeNight(st, now = Date.now()) { const s = stats(st, now), left = active(st), scrub = i => (st.settings.keepPhones ? i : { ...i, phone: '', name: '' }); return { ...st, night: { started: now }, items: left, past: [{ from: st.night.started, to: now, total: s.total, returned: s.returned, left: left.length, paid: s.paid, items: st.items.filter(i => i.status !== 'active').map(scrub) }, ...st.past].slice(0, 60) }; }
+export function closeNight(st, now = Date.now()) { const s = stats(st, now), left = active(st), scrub = i => (st.settings.keepPhones ? i : { ...i, phone: '', name: '' }); return { ...st, night: { started: now }, items: left, past: trim([{ from: st.night.started, to: now, total: s.total, returned: s.returned, left: left.length, paid: s.paid, items: st.items.filter(i => i.status !== 'active').map(scrub) }, ...st.past]) }; }
 
 /** The two messages of the original service. They are written here and sent by the venue from its own phone. */
 export const ticketText = (it, st, url, el) => (el ? `Καλώς ήρθατε${st.settings.venue ? ` στο ${st.settings.venue}` : ''}!\nΑριθμός Επιβεβαίωσης: ${it.hanger}\nΤο εισιτήριό σας: ${url}\nΚαλή διασκέδαση!` : `Welcome${st.settings.venue ? ` to ${st.settings.venue}` : ''}!\nConfirmation number: ${it.hanger}\nYour ticket: ${url}\nHave a good time!`);

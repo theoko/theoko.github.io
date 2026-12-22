@@ -6,49 +6,74 @@ X-WR-CALNAME:Greek events: New York
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:ezzozx-mxrgbw@greek-community-events
+UID:1ui9zlp-19h0i74@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261222T143000Z
-DTEND:20261222T153000Z
-SUMMARY:SI - Holiday Extravaganza - #3 - families O - Z
-DESCRIPTION:Hellenic Classical Charter School
-URL:https://www.hccs-nys.org/
+DTSTART:20261222T130000Z
+DTEND:20261222T150000Z
+SUMMARY:Feast of St. Anastasia (Orthros 8:00am\, Liturgy 9:00am)
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ssmnur-w2lqi5@greek-community-events
+UID:1ph3hty-1abkob1@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261222T184500Z
-DTEND:20261222T194500Z
-SUMMARY:PS - Holiday Extravaganza
-DESCRIPTION:Hellenic Classical Charter School
-URL:https://www.hccs-nys.org/
+DTSTART:20261222T133000Z
+DTEND:20261222T143000Z
+SUMMARY:St Anastasia the Great Martyr Orthros & Divine Liturgy Nameday of 
+ our Chapel - St. Anastasia
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:19069zy-msdx9y@greek-community-events
+UID:1he61z9-qjh2j5@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261223T133000Z
-DTEND:20261223T143000Z
-SUMMARY:PS & SI - Ugly Sweater Day - schoolwide
-DESCRIPTION:Hellenic Classical Charter School
-URL:https://www.hccs-nys.org/
+DTSTART:20261222T150000Z
+DTEND:20261222T170000Z
+SUMMARY:Nursery School Christmas Party--HR
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:7xvayn-msdx9y@greek-community-events
+UID:14pwb0l-f169z7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T000000Z
+DTEND:20261223T013000Z
+SUMMARY:Women's Q&A with Father Panagiotis
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:159fx7z-a3k4jc@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261223T133000Z
 DTEND:20261223T153000Z
-SUMMARY:PS & SI Middle school holiday breakfast
-DESCRIPTION:Hellenic Classical Charter School
-URL:https://www.hccs-nys.org/
+SUMMARY:Feast of the 10 Martyrs of Crete: (Orthros 8:30am\, Liturgy 9:30am
+ )
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:exjqrf-yh4e1c@greek-community-events
+UID:1spiw21-1ti30y5@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261223T140000Z
-DTEND:20261223T150000Z
-SUMMARY:PS & SI - Pre-K & K Winterfest
-DESCRIPTION:Hellenic Classical Charter School
-URL:https://www.hccs-nys.org/
+DTSTART:20261223T230000Z
+DTEND:20261224T000000Z
+SUMMARY:Paraklesis (St. Demetrios)
+DESCRIPTION:Saint Demetrios Cathedral
+URL:https://saintdemetriosastoria.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vsh7bz-ifx3z2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T230000Z
+DTEND:20261224T000000Z
+SUMMARY:Sacrament of Holy Unction
+LOCATION:Transfiguration of Christ Greek Orthodox Church\, 38-05 98th Stre
+ et\, Corona\, New York
+DESCRIPTION:&lt\;p&gt\;Celebration of the Sacrament of Holy Unction for th
+ e healing of soul and body in preparation for the Nativity of Christ.&lt\
+ ;/p&gt\;\\n\nTransfiguration of Christ Greek Orthodox Church
+URL:https://transfigurationcorona.com/parish-calendar/sacrament-of-holy-un
+ ction-3/
 END:VEVENT
 BEGIN:VEVENT
 UID:1fuabgp-tf95a5@greek-community-events
@@ -63,6 +88,48 @@ DESCRIPTION:Register to attend online or in person\, Here! To attend:Onlin
  day of the session. In-Person: Kindly arrive at the church by 6:15pm\, 3r
  d Floor.\nSt. Nicholas Greek Orthodox Church
 URL:https://stnicholaswtc.org/event/bible-sessions-in-person-or-online-33/
+END:VEVENT
+BEGIN:VEVENT
+UID:g5jhn0-2j23lh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T130000Z
+DTEND:20261224T163000Z
+SUMMARY:Great Hours
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kwx8ek-cmqpld@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T133000Z
+DTEND:20261224T153000Z
+SUMMARY:Royal Hours of Christmas (8:30am)\, Vesporal Divine Liturgy (9:30a
+ m)
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1x35xwo-i9mt8h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T140000Z
+DTEND:20261224T153000Z
+SUMMARY:CHRISTMAS HOLY HOURS
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ufx11t-1u2knch@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T140000Z
+DTEND:20261224T153000Z
+SUMMARY:Royal Hours of the Nativity
+LOCATION:Transfiguration of Christ Greek Orthodox Church\, 38-05 98th Stre
+ et\, Corona\, New York
+DESCRIPTION:&lt\;p&gt\;The service of the Royal Hours in preparation for t
+ he Nativity of Our Lord Jesus Christ.&lt\;/p&gt\;\\n\nTransfiguration of 
+ Christ Greek Orthodox Church
+URL:https://transfigurationcorona.com/parish-calendar/royal-hours-of-the-n
+ ativity/
 END:VEVENT
 BEGIN:VEVENT
 UID:1j5g3mt-19g1a9y@greek-community-events
@@ -83,6 +150,44 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.saintspyridon.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:1mg6xr9-esfqak@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T220000Z
+DTEND:20261225T000000Z
+SUMMARY:CHRISTMAS EVE VESPERAL DIVINE LITURGY
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:z1d3ce-1tl7fft@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T223000Z
+DTEND:20261224T233000Z
+SUMMARY:Christmas Eve Vesperal Divine Liturgy
+DESCRIPTION:Sts. Constantine and Helen Greek Orthodox Cathedral
+URL:https://stconstantinecathedral.org/event/24548460-2026-12-24-christmas
+ -eve-vesperal-divine-liturgy/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gp5bhx-1i690zl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T224500Z
+DTEND:20261225T013000Z
+SUMMARY:Feast of Christmas: Orthros & Divine Liturgy of St. Basil (Orthros
+  5:45pm\, Liturgy 7:00pm)
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bi9q7x-nyqvyo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T000000Z
+DTEND:20261225T013000Z
+SUMMARY:Small Vespers (7pm) & Bible Study (7:30pm)
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:d9e6p-1z12st6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T000000Z
@@ -91,6 +196,66 @@ SUMMARY:Vesperal Liturgy of St Basil the Great (Christmas Eve Service)
 DESCRIPTION:St. Nicholas Greek Orthodox Church
 URL:https://stnicholaswtc.org/event/vesperal-liturgy-of-st-basil-the-great
  -christmas-eve-service/
+END:VEVENT
+BEGIN:VEVENT
+UID:19if9oq-11powde@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T020000Z
+DTEND:20261225T050000Z
+SUMMARY:Orthros and Liturgy of Christmas
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7yus5f-1vvb1q6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Nativity of our Lord
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f2on0b-14vx3mv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T131500Z
+DTEND:20261225T141500Z
+SUMMARY:Christmas Day - The Nativity of Our Lord and Savior\, Jesus Christ
+DESCRIPTION:Sts. Constantine and Helen Greek Orthodox Cathedral
+URL:https://stconstantinecathedral.org/event/24548475-2026-12-25-christmas
+ -day-the-nativity-of-our-lord-and-savior-jesus-christ/
+END:VEVENT
+BEGIN:VEVENT
+UID:173vn5l-15e5ncz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T131500Z
+DTEND:20261225T160000Z
+SUMMARY:The Feast of Christmas: Orthros 8:15am\, Divine Liturgy 9:30am)
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nq44ya-t80dz0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T133000Z
+DTEND:20261225T160000Z
+SUMMARY:Nativity of Our Lord Jesus Christ – Orthros & Divine Liturgy
+LOCATION:Transfiguration of Christ Greek Orthodox Church\, 38-05 98th Stre
+ et\, Corona\, New York
+DESCRIPTION:&lt\;p&gt\;Orthros and Divine Liturgy celebrating the Nativity
+  of Our Lord and Savior Jesus Christ.&lt\;/p&gt\;\\n\nTransfiguration of 
+ Christ Greek Orthodox Church
+URL:https://transfigurationcorona.com/parish-calendar/nativity-of-our-lord
+ -jesus-christ-orthros-divine-liturgy/
+END:VEVENT
+BEGIN:VEVENT
+UID:n4tqg8-12bip4h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T140000Z
+DTEND:20261225T160000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1rpexzz-1jeba8l@greek-community-events
@@ -139,6 +304,101 @@ URL:https://stnicholaswtc.org/event/the-nativity-of-our-lord-divine-liturg
  y/
 END:VEVENT
 BEGIN:VEVENT
+UID:1jkz4li-1qa3zbe@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T140000Z
+DTEND:20261226T160000Z
+SUMMARY:Synaxis of the Theotokos - Orthros and Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sy4f29-1vbbuc8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:St. Stephen the Protomartyr
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cpy6kf-1ltdxi9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T124500Z
+DTEND:20261227T160000Z
+SUMMARY:Orthros 7:45am / Divine Liturgy 9:00am
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:awobo7-1hsg1j3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T130000Z
+DTEND:20261227T160000Z
+SUMMARY:Orthros 8am\, Divine Liturgy 9:30am
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1etu27z-1l3nns9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:l5a70k-1qbgkon@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T143000Z
+SUMMARY:Orthros -
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:n7iio4-1l3nns9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T153000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1p5ec6-1f3aoie@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T143000Z
+SUMMARY:St Stephen the Deacon First Martyr Orthros Divine Liturgy
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gp58yk-1f3aoie@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T160000Z
+SUMMARY:ST. STEPHAN - Orthros followed by the Divine Liturgy 8:30am
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hhciya-19r5tdy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T160000Z
+SUMMARY:Sunday Orthros & Divine Liturgy
+LOCATION:Transfiguration of Christ Greek Orthodox Church\, 38-05 98th Stre
+ et\, Corona\, New York
+DESCRIPTION:&lt\;p&gt\;Join us every Sunday for our regular worship servic
+ es. Winter Schedule&lt\;/p&gt\;\\n\nTransfiguration of Christ Greek Ortho
+ dox Church
+URL:https://transfigurationcorona.com/parish-calendar/sunday-orthros-divin
+ e-liturgy-13/
+END:VEVENT
+BEGIN:VEVENT
 UID:hepn02-ebht3f@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T140000Z
@@ -146,6 +406,24 @@ DTEND:20261227T150000Z
 SUMMARY:Sunday after Nativity (Orthros)
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:dkg9g2-1n7pauq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T143000Z
+DTEND:20261227T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dkg9g2-1f7prp8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T143000Z
+DTEND:20261227T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:ktvbei-qy1g3n@greek-community-events
@@ -179,6 +457,24 @@ DESCRIPTION:St. Nicholas Greek Orthodox Church
 URL:https://stnicholaswtc.org/event/divine-liturgy-36/
 END:VEVENT
 BEGIN:VEVENT
+UID:lcy9vq-1bktkqr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261230T153000Z
+DTEND:20261230T163000Z
+SUMMARY:Paraklesis to the Theotokos
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fk7zw9-15w543h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261230T230000Z
+DTEND:20261231T000000Z
+SUMMARY:Paraklesis (St. Demetrios)
+DESCRIPTION:Saint Demetrios Cathedral
+URL:https://saintdemetriosastoria.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1z0qu4t-1a7e9pt@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261230T233000Z
@@ -191,6 +487,144 @@ DESCRIPTION:Register to attend online or in person\, Here! To attend:Onlin
  day of the session. In-Person: Kindly arrive at the church by 6:15pm\, 3r
  d Floor.\nSt. Nicholas Greek Orthodox Church
 URL:https://stnicholaswtc.org/event/bible-sessions-in-person-or-online-34/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yaccvr-1lrv2y6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T000000Z
+DTEND:20270101T013000Z
+SUMMARY:Small Vespers (7pm) & Bible Study (7:30pm)
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yzmj1t-wqywzn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:St. Basil the Great/Circumcision of Christ
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2g6qln-1wb8z4q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T131500Z
+DTEND:20270101T141500Z
+SUMMARY:New Year’s Day - Saints Basil’s Liturgy
+DESCRIPTION:Sts. Constantine and Helen Greek Orthodox Cathedral
+URL:https://stconstantinecathedral.org/event/24554942-2027-01-01-new-years
+ -day-saints-basils-liturgy/
+END:VEVENT
+BEGIN:VEVENT
+UID:z6wf1b-r134im@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T133000Z
+DTEND:20270101T153000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lahcos-1uiy8jq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T140000Z
+DTEND:20270101T160000Z
+SUMMARY:Orthros & Divine Liturgy of St. Basil the Great
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hv5s7w-sz5uh7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T140000Z
+DTEND:20270101T150000Z
+SUMMARY:St. Basil the Great – Orthros & Divine Liturgy
+LOCATION:Transfiguration of Christ Greek Orthodox Church\, 38-05 98th Stre
+ et\, Corona\, New York
+DESCRIPTION:&lt\;p&gt\;Orthros and Divine Liturgy commemorating St. Basil 
+ the Great and the Circumcision of Our Lord Jesus Christ.&lt\;/p&gt\;\\n\n
+ Transfiguration of Christ Greek Orthodox Church
+URL:https://transfigurationcorona.com/parish-calendar/st-basil-the-great-o
+ rthros-divine-liturgy/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r0rn5l-ywwyi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T143000Z
+DTEND:20270101T170000Z
+SUMMARY:Feast of the Circumcision of Christ & Feastday of St. Baisl the Gr
+ eat: (Orthos 9:30am\, Liturgy 10:30am)
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:agtlq-1liy18w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T124500Z
+DTEND:20270103T160000Z
+SUMMARY:Orthros 7:45am / Divine Liturgy 9:00am
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1snvd7u-mjahci@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T130000Z
+DTEND:20270103T160000Z
+SUMMARY:Orthros 8am\, Divine Liturgy 9:30am
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xv5gw2-1e2lyvo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T133000Z
+DTEND:20270103T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jv40qx-hbkeoq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T133000Z
+DTEND:20270103T143000Z
+SUMMARY:Orthros -
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t1fp13-180mnn7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T133000Z
+DTEND:20270103T160000Z
+SUMMARY:Sunday Orthros & Divine Liturgy
+LOCATION:Transfiguration of Christ Greek Orthodox Church\, 38-05 98th Stre
+ et\, Corona\, New York
+DESCRIPTION:&lt\;p&gt\;Join us every Sunday for our regular worship servic
+ es. Winter Schedule&lt\;/p&gt\;\\n\nTransfiguration of Christ Greek Ortho
+ dox Church
+URL:https://transfigurationcorona.com/parish-calendar/sunday-orthros-divin
+ e-liturgy-14/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h6xubj-1ehha1r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T143000Z
+DTEND:20270103T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h6xubj-1jpa8kh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T143000Z
+DTEND:20270103T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:10ywqpz-1y6i6rq@greek-community-events
@@ -215,13 +649,90 @@ DESCRIPTION:St. Nicholas Greek Orthodox Church
 URL:https://stnicholaswtc.org/event/divine-liturgy-37/
 END:VEVENT
 BEGIN:VEVENT
-UID:1y0g3lo-1c0jvgh@greek-community-events
+UID:pvjxtq-1x6kazy@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270104T130000Z
-DTEND:20270104T140000Z
-SUMMARY:HCCS opens for instruction
-DESCRIPTION:Hellenic Classical Charter School
-URL:https://www.hccs-nys.org/
+DTSTART:20270103T160000Z
+DTEND:20270103T170000Z
+SUMMARY:Cutting & Blessing of Vasilopita
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16sen44-c2q08@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T190000Z
+DTEND:20270104T010000Z
+SUMMARY:GOYA BB/VB Alumni Event
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1040et5-xuxbrj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Eve of Theophany
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1m0jqgi-1dk6bjb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T123000Z
+DTEND:20270105T163000Z
+SUMMARY:Forefeast of Epiphany - Royal Hours\, Orthros\, Divine Liturgy and
+  Great Blessing of the Waters
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6na117-1hy39ir@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T133000Z
+DTEND:20270105T160000Z
+SUMMARY:Forefeast of the Ephiphany: (Royal Hours 8:30am\, Vesperal Liturgy
+  9:30am with Blessing of the Waters)
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:j8srvb-iev7a1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T133000Z
+DTEND:20270105T163000Z
+SUMMARY:PRE-EPIPHANY - VESPERAL DIVINE LITURGY & SMALL BLESSING OF THE WAT
+ ERS
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:104w14h-1u5utv0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T133000Z
+DTEND:20270106T163000Z
+SUMMARY:EPIPHANY - ORTHROS\, DIVINE LITURGY & GREAT BLESSING OF THE WATERS
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:puq1ag-1w8pxru@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T133000Z
+DTEND:20270106T163000Z
+SUMMARY:Feast of the Epiphany of our Lord & Savior Jesus Christ & Blessing
+  of the Waters (Orthros 8:30am\, Liturgy 9:30am)
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6cih1b-1n2o7e1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T133000Z
+DTEND:20270106T163000Z
+SUMMARY:The Holy Theophany of our Lord - Orthros\, Divine Liturgy and Grea
+ t Blessing of the Waters
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:3qvml4-100uc29@greek-community-events
@@ -231,6 +742,15 @@ DTEND:20270106T164500Z
 SUMMARY:Service: Holy Theophany of Our Lord
 DESCRIPTION:St. Nicholas Greek Orthodox Church
 URL:https://stnicholaswtc.org/event/service-holy-theophany-of-our-lord/
+END:VEVENT
+BEGIN:VEVENT
+UID:1plyhdv-c8vwkf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T230000Z
+DTEND:20270107T000000Z
+SUMMARY:Paraklesis (St. Demetrios)
+DESCRIPTION:Saint Demetrios Cathedral
+URL:https://saintdemetriosastoria.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1cj4ky3-k6wzvr@greek-community-events
@@ -247,6 +767,34 @@ DESCRIPTION:Register to attend online or in person\, Here! To attend:Onlin
 URL:https://stnicholaswtc.org/event/bible-sessions-in-person-or-online-35/
 END:VEVENT
 BEGIN:VEVENT
+UID:1olz11n-1rawzcf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T133000Z
+DTEND:20270107T160000Z
+SUMMARY:ST. JOHN THE BAPTIST - ORTHROS & LITURGY
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:e50z93-1cethnh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T133000Z
+DTEND:20270107T160000Z
+SUMMARY:The Synaxis of St. John the Baptist (Orthros 8:30 am\, Liturgy 9:3
+ 0 am)
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lpm0y7-17og@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T140000Z
+DTEND:20270107T160000Z
+SUMMARY:Synaxis of St. John the Baptist Orthros & Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:e3g77x-ailxfm@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T143000Z
@@ -255,6 +803,87 @@ SUMMARY:Service: Synaxis of St. John the Forerunner & Baptist
 DESCRIPTION:St. Nicholas Greek Orthodox Church
 URL:https://stnicholaswtc.org/event/service-synaxis-of-st-john-the-forerun
  ner-baptist/
+END:VEVENT
+BEGIN:VEVENT
+UID:cv5ubt-an71bg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270108T000000Z
+DTEND:20270108T013000Z
+SUMMARY:Small Vespers (7pm) & Bible Study (7:30pm)
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:scmlbe-1kk0xyt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T003000Z
+DTEND:20270109T020000Z
+SUMMARY:Jr. Joy/Joy Vasilopita Event - In Hall
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bzgdcw-af0m0b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T170000Z
+DTEND:20270109T210000Z
+SUMMARY:St Anna's Philoptochos fundraiser luncheon- HR
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i0ozda-zuyb90@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T124500Z
+DTEND:20270110T160000Z
+SUMMARY:Orthros 7:45am / Divine Liturgy 9:00am
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:137i1qy-1h2258i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T130000Z
+DTEND:20270110T160000Z
+SUMMARY:Orthros 8am\, Divine Liturgy 9:30am
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2wnw1i-17is23o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T133000Z
+DTEND:20270110T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:evajuh-1ua8zri@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T133000Z
+DTEND:20270110T143000Z
+SUMMARY:Orthros -
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ki5txf-12x94ir@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T143000Z
+DTEND:20270110T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ki5txf-1d5gbsh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T143000Z
+DTEND:20270110T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:jlgnsb-yoxenm@greek-community-events
@@ -279,102 +908,780 @@ DESCRIPTION:St. Nicholas Greek Orthodox Church
 URL:https://stnicholaswtc.org/event/divine-liturgy-38/
 END:VEVENT
 BEGIN:VEVENT
-UID:172c58w-1pdljuq@greek-community-events
+UID:1g3loho-dvhk6i@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270203T140000Z
-DTEND:20270203T150000Z
-SUMMARY:PS Pre-K Open House
-DESCRIPTION:Hellenic Classical Charter School
-URL:https://www.hccs-nys.org/
+DTSTART:20270110T160000Z
+DTEND:20270110T173000Z
+SUMMARY:Maids of Athena--Bake Sale
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1113q01-13jo7g4@greek-community-events
+UID:scgomp-1aihghq@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270203T223000Z
-DTEND:20270203T233000Z
-SUMMARY:PS K-8 Open House
-DESCRIPTION:Hellenic Classical Charter School
-URL:https://www.hccs-nys.org/
+DTSTART:20270110T170000Z
+DTEND:20270110T200000Z
+SUMMARY:Philoptochos Vasilopita Luncheon
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1khj0ua-8gmbzv@greek-community-events
+UID:klwsez-1l60ets@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270204T140000Z
-DTEND:20270204T150000Z
-SUMMARY:SI Pre-K Open House
-DESCRIPTION:Hellenic Classical Charter School
-URL:https://www.hccs-nys.org/
+DTSTART:20270110T180000Z
+DTEND:20270110T201500Z
+SUMMARY:Blessing of the waters at North Hempstead Beach Park
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:lol7rb-11ba7jt@greek-community-events
+UID:1hq7b8q-gryht6@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270204T223000Z
-DTEND:20270204T233000Z
-SUMMARY:SI K-8 Open House
-DESCRIPTION:Hellenic Classical Charter School
-URL:https://www.hccs-nys.org/
+DTSTART:20270110T180000Z
+DTEND:20270110T193000Z
+SUMMARY:Epiphany Celebration at North Hempstead Beach Park
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1h52b75-10azyht@greek-community-events
+UID:1t0qt8k-7rlvfh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270112T150000Z
+DTEND:20270112T160000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oco756-1i6wjxj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T153000Z
+DTEND:20270113T163000Z
+SUMMARY:Paraklesis to the Theotokos
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15j7ly5-1ebthkh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T230000Z
+DTEND:20270114T000000Z
+SUMMARY:Paraklesis (St. Demetrios)
+DESCRIPTION:Saint Demetrios Cathedral
+URL:https://saintdemetriosastoria.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:u61qjd-1yc3nbw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270115T000000Z
+DTEND:20270115T013000Z
+SUMMARY:Small Vespers (7pm) & Bible Study (7:30pm)
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5qskzr-1m1isb2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T143000Z
+DTEND:20270116T163000Z
+SUMMARY:Challenge Liturgy & Vasilpita & Pizza Chef (Orthros 9:30 am\, Divi
+ ne Liturgy 10:30 am)
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ozc5sz-1f2neql@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T124500Z
+DTEND:20270117T160000Z
+SUMMARY:Orthros 7:45am / Divine Liturgy 9:00am
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:v4pptf-bdshnf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T130000Z
+DTEND:20270117T160000Z
+SUMMARY:Orthros 8am\, Divine Liturgy 9:30am
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r5oc03-945xz9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T133000Z
+DTEND:20270117T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14w3eww-61r7f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T133000Z
+DTEND:20270117T143000Z
+SUMMARY:Orthros -
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:v2ab6b-1ig3zei@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T133000Z
+DTEND:20270117T160000Z
+SUMMARY:ST. ANTHONY - ORTHROS & DIVINE LITURGY
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q3r606-1enlkhy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T143000Z
+DTEND:20270117T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q3r606-1z0a1bs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T143000Z
+DTEND:20270117T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xq7w34-1tol8nv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T160000Z
+DTEND:20270117T170000Z
+SUMMARY:GOYA Volleyball Souvlaki Sale
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3bkgzy-co3mbl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T133000Z
+DTEND:20270118T153000Z
+SUMMARY:Feast of Saints Athanasios & Cyril (Orthros 8:30am\, Liturgy 9:30a
+ m)
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3g51u5-11z9pp0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270119T150000Z
+DTEND:20270119T160000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1avcua4-1id4fzl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T153000Z
+DTEND:20270120T163000Z
+SUMMARY:Paraklesis to the Theotokos
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14hsrn-5wp0d3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T230000Z
+DTEND:20270121T000000Z
+SUMMARY:Paraklesis (St. Demetrios)
+DESCRIPTION:Saint Demetrios Cathedral
+URL:https://saintdemetriosastoria.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2iolup-187gz0g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270122T000000Z
+DTEND:20270122T013000Z
+SUMMARY:Small Vespers (7pm) & Bible Study (7:30pm)
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1amfv3m-b1prv6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T000000Z
+DTEND:20270123T030000Z
+SUMMARY:Goya Bingo Event in Hall
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:141p7jb-1pla4gk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T120000Z
+DTEND:20270124T160000Z
+SUMMARY:Youth Liturgy
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19d1y2t-ksjxhr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T124500Z
+DTEND:20270124T160000Z
+SUMMARY:Orthros 7:45am / Divine Liturgy 9:00am
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:l880wx-d77n3d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T130000Z
+DTEND:20270124T160000Z
+SUMMARY:Orthros 8am\, Divine Liturgy 9:30am
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10o2zyd-quyxh3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T133000Z
+DTEND:20270124T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dv2pte-pmjujh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T133000Z
+DTEND:20270124T143000Z
+SUMMARY:Orthros -
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:199q1c-1amtfg0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T143000Z
+DTEND:20270124T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:199q1c-nr7nn6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T143000Z
+DTEND:20270124T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oza7mv-1d1yf7b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T133000Z
+DTEND:20270125T160000Z
+SUMMARY:ST. GREGORY THE THEOLOGIAN - ORTHROS & DIVINE LITURGY
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15niffk-owe8ve@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270126T000000Z
+DTEND:20270126T030000Z
+SUMMARY:GOYA movie night--HR
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tfjo6r-gunoje@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270126T150000Z
+DTEND:20270126T160000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4eqsud-1bmipw0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T153000Z
+DTEND:20270127T163000Z
+SUMMARY:Paraklesis to the Theotokos
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rjp70y-hwqla@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T230000Z
+DTEND:20270128T000000Z
+SUMMARY:Paraklesis (St. Demetrios)
+DESCRIPTION:Saint Demetrios Cathedral
+URL:https://saintdemetriosastoria.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2djgsc-e5cq9h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270129T000000Z
+DTEND:20270129T014500Z
+SUMMARY:GOYA comedy night fundraiser Governors
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1il5my-4rd9r3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270129T000000Z
+DTEND:20270129T013000Z
+SUMMARY:Small Vespers (7pm) & Bible Study (7:30pm)
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:h5pea0-fmt6l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T130000Z
+DTEND:20270130T153000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vn51kw-1whrc5q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T130000Z
+DTEND:20270131T010000Z
+SUMMARY:Paradosi 2027
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v5fidf-1bqmx4z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T133000Z
+DTEND:20270130T153000Z
+SUMMARY:Feast of the Three Hierarch (Orthros 8:30am\, Liturgy 9:30am)
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1don5u1-vb5fph@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T133000Z
+DTEND:20270130T160000Z
+SUMMARY:THREE HIERARCHS - ORTHROS & DIVINE LITURGY
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sxgkkv-aag8ra@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T170000Z
+DTEND:20270130T180000Z
+SUMMARY:Little Angels/Hope - Vasilopita
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:knh6f7-87um51@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T124500Z
+DTEND:20270131T160000Z
+SUMMARY:Orthros 7:45am / Divine Liturgy 9:00am
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tlwo9f-s26ywr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T130000Z
+DTEND:20270131T160000Z
+SUMMARY:Orthros 8am\, Divine Liturgy 9:30am
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ievzg7-1jwsbk9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T133000Z
+DTEND:20270131T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lkhw68-1ib9alr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T133000Z
+DTEND:20270131T143000Z
+SUMMARY:Orthros -
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uj2szu-ono46i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T143000Z
+DTEND:20270131T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uj2szu-1ed7zvg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T143000Z
+DTEND:20270131T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sh1bqm-qg1la0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T163000Z
+DTEND:20270131T174500Z
+SUMMARY:Godparents & Grandparents
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8ikf4w-2igncz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T133000Z
+DTEND:20270202T160000Z
+SUMMARY:PRESENTATION OF OUR LORD - ORTHROS & DIVINE LITURGY
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mvob8m-fbl27c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T140000Z
+DTEND:20270202T163000Z
+SUMMARY:Orthros & Divine Liturgy of The Presentation of Christ in the Temp
+ le
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dk5w6w-ysrhth@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270203T153000Z
+DTEND:20270203T163000Z
+SUMMARY:Paraklesis to the Theotokos
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v1whfj-14l8flv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270203T230000Z
+DTEND:20270204T000000Z
+SUMMARY:Paraklesis (St. Demetrios)
+DESCRIPTION:Saint Demetrios Cathedral
+URL:https://saintdemetriosastoria.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1j0tqp9-1idl9r2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270204T003000Z
+DTEND:20270204T020000Z
+SUMMARY:Daughters of Penelope-HR
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jtv4uf-xuu4ay@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270205T000000Z
+DTEND:20270205T013000Z
+SUMMARY:Small Vespers (7pm) & Bible Study (7:30pm)
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nzsw3y-1k0pp3h@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270205T130000Z
-DTEND:20270205T140000Z
-SUMMARY:PS & SI M/S Dress down day #4
-DESCRIPTION:Hellenic Classical Charter School
-URL:https://www.hccs-nys.org/
+DTEND:20270207T140000Z
+SUMMARY:Ski Trip 2027
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:r2m658-1ymt6v1@greek-community-events
+UID:111ghh5-rv5j5r@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270212T130000Z
-DTEND:20270212T140000Z
-SUMMARY:PS & SI - Dress down day - pink & red
-DESCRIPTION:Hellenic Classical Charter School
-URL:https://www.hccs-nys.org/
+DTSTART:20270209T003000Z
+DTEND:20270209T023000Z
+SUMMARY:GOYA Valentine's Party-gym
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:14fn9k-4f6ni8@greek-community-events
+UID:yetpw3-d3f095@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270212T140000Z
-DTEND:20270212T150000Z
-SUMMARY:PS & SI 2nd Grade Storytelling contest
-DESCRIPTION:Hellenic Classical Charter School
-URL:https://www.hccs-nys.org/
+DTSTART:20270214T160000Z
+DTEND:20270214T170000Z
+SUMMARY:Daughters of Penelope Bake Sale--
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:iebrg0-9dhbme@greek-community-events
+UID:1dlgt6t-1qn7b8d@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270222T130000Z
-DTEND:20270222T140000Z
-SUMMARY:HCCS reopens for instruction
-DESCRIPTION:Hellenic Classical Charter School
-URL:https://www.hccs-nys.org/
+DTSTART:20270214T200000Z
+DTEND:20270215T030000Z
+SUMMARY:Annual Superbowl Party--HR
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:18to57j-th2j29@greek-community-events
+UID:jjogzp-ewhdw1@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270303T223000Z
-DTEND:20270303T233000Z
-SUMMARY:K - 8 Open House
-DESCRIPTION:Hellenic Classical Charter School
-URL:https://www.hccs-nys.org/
+DTSTART:20270221T000000Z
+DTEND:20270221T010000Z
+SUMMARY:IOCC Reception
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:7hp4eg-11ri95i@greek-community-events
+UID:1f9ttcj-q2nghq@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270318T120000Z
-DTEND:20270318T153000Z
-SUMMARY:Half day - dress down day & Parent Teacher Conferences
-DESCRIPTION:Hellenic Classical Charter School
-URL:https://www.hccs-nys.org/
+DTSTART:20270227T134500Z
+DTEND:20270227T221500Z
+SUMMARY:Cathedral Cup pre Lent Fr. Confirmed
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1u3it8b-1iwxumd@greek-community-events
+UID:19f5gfm-44ljj9@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270504T120000Z
-DTEND:20270504T123000Z
-SUMMARY:HCCS reopens for instruction
-DESCRIPTION:Hellenic Classical Charter School
-URL:https://www.hccs-nys.org/
+DTSTART:20270305T000000Z
+DTEND:20270305T010000Z
+SUMMARY:Tsiknopempti
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tgdy4d-iqkdgm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T154500Z
+DTEND:20270307T164500Z
+SUMMARY:St Anna's Philoptochos Diples Sale
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:135knh9-10ks4sj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270314T163000Z
+DTEND:20270314T190000Z
+SUMMARY:Oratorical Festival (Cathedral)
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:x5nkky-1ij15f7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270316T000000Z
+DTEND:20270316T020000Z
+SUMMARY:Tearing Icon Reception - CC
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gm57i5-vjry7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270320T150000Z
+DTEND:20270320T170000Z
+SUMMARY:St. Anna's Philoptochos Pyschosavato Brunch-HR
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1joegj1-1madaki@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270321T180000Z
+DTEND:20270321T190000Z
+SUMMARY:Viktoria Sophias
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1z0bzae-i1c384@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270323T210000Z
+DTEND:20270324T000000Z
+SUMMARY:Greek Independence Day Celebration--Greek School
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1a5cpmk-sl10w1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270325T143000Z
+DTEND:20270325T150000Z
+SUMMARY:Doxology for Greek Independence
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:n7fe5e-17qjf13@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270325T153000Z
+DTEND:20270325T193000Z
+SUMMARY:St. Anna's Nistissimo Luncheon--CC
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hdmz1p-1l6jicb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Gregory Palamas
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:61t81e-2447o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:John Climacos
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ht2i3s-10nraer@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270411T160000Z
+DTEND:20270412T001500Z
+SUMMARY:Greek Independence Day Parade
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8f9an7-1br90lk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270411T160000Z
+DTEND:20270411T190000Z
+SUMMARY:Greek Independence Day Parade-NYC
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:q9yp1x-1hg1abd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270411T163000Z
+DTEND:20270411T193000Z
+SUMMARY:Greek Parade
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8uzqqt-1007xzd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270411T220000Z
+DTEND:20270412T000000Z
+SUMMARY:Post Parade dinner--gym
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13iv6j5-1qo9jfx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270417T150000Z
+DTEND:20270417T190000Z
+SUMMARY:Kaousias (F.Hall/Kitchen) TBD
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1o9dbjk-myjec8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T150000Z
+DTEND:20270424T170000Z
+SUMMARY:Palm Cross Community Folding
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qd48ck-vv440f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T150000Z
+DTEND:20270425T160000Z
+SUMMARY:St. Anna's Philoptochos bake sale
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:932u7p-4hnewy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270426T150000Z
+DTEND:20270426T180000Z
+SUMMARY:Daughters of Penelope egg dyeing--HR
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3r0suu-n8wobl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270427T150000Z
+DTEND:20270427T180000Z
+SUMMARY:Daughters of Penelope egg dyeing--HR
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uk7act-1ne1map@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T100000Z
+DTEND:20270502T110000Z
+SUMMARY:Orthodox Easter/Pascha
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1b6z818-edenjk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270509T150000Z
+DTEND:20270509T163000Z
+SUMMARY:Maids of Athena--Plant sale
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:h6yni1-1h7h31h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270513T223000Z
+DTEND:20270514T023000Z
+SUMMARY:St. Anna's Philoptochos Annual Spring Dinner at Jericho Terrace
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dbyo2q-1qzif3a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270519T233000Z
+DTEND:20270520T010000Z
+SUMMARY:Daughters of Penelope--HR
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rsyled-q08agh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270521T130000Z
+DTEND:20270522T020000Z
+SUMMARY:Gym lockdown--
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
 END:VEVENT
 END:VCALENDAR
