@@ -1,5 +1,5 @@
-import { chromium } from 'playwright';
-const b = await chromium.launch(), p = await b.newPage(); await p.goto('https://theoko.github.io/dev-env-ai/');
+import { createRequire } from 'node:module'; const { chromium } = createRequire(process.cwd() + '/work/')('playwright-core');
+const b = await chromium.launch({ channel: 'chrome' }), p = await b.newPage(); await p.goto('https://theoko.github.io/dev-env-ai/');
 const out = await p.evaluate(async () => {
   const say = [], Q = [['npm', 'lodash', '4.17.15'], ['npm', 'minimist', '1.2.0'], ['PyPI', 'requests', '2.19.0'], ['Go', 'golang.org/x/net', '0.7.0'], ['crates.io', 'time', '0.1.42'], ['RubyGems', 'rack', '2.0.6'], ['Packagist', 'guzzlehttp/guzzle', '6.5.0'], ['NuGet', 'Newtonsoft.Json', '12.0.1'], ['Maven', 'org.apache.logging.log4j:log4j-core', '2.14.0'], ['Pub', 'http', '0.13.0'], ['npm', 'react', '19.0.0'], ['npm', 'nothing-like-this-xyz', '1.0.0']];
   const body = JSON.stringify({ queries: Q.map(([ecosystem, name, version]) => ({ package: { ecosystem, name }, version })) });
