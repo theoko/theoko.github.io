@@ -21,8 +21,7 @@ DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Married Couples Retreat
 DESCRIPTION:Resurrection Greek Orthodox Church
-URL:https://www.resurrectiongoc.com/post/married-couples-retreat-january-9
- -2027
+URL:https://www.resurrectiongoc.com/news
 END:VEVENT
 BEGIN:VEVENT
 UID:1o5vjx3-19vb00m@greek-community-events
@@ -50,8 +49,7 @@ DTSTART:20270110T200000Z
 DTEND:20270110T210000Z
 SUMMARY:Vasilopita Family Luncheon
 DESCRIPTION:Resurrection Greek Orthodox Church
-URL:https://www.resurrectiongoc.com/post/vasilopita-family-luncheon-januar
- y-10-2027
+URL:https://www.resurrectiongoc.com/news
 END:VEVENT
 BEGIN:VEVENT
 UID:k247bp-12i5q17@greek-community-events
