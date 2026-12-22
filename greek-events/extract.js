@@ -224,7 +224,7 @@ export function toIcs(events, { name, tz, stamp = new Date().toISOString(), by =
   for (const e of events) {
     L.push('BEGIN:VEVENT', `UID:${hash(e.title + e.start)}-${hash(e.source + e.start)}@${by.toLowerCase().replace(/ /g, '-')}`, 'DTSTAMP:' + z(Date.parse(stamp)));
     if (e.start.length === 10) { const last = e.end && e.end.slice(0, 10) > e.start ? e.end.slice(0, 10) : ymd(Date.parse(e.start + 'T00:00Z') + DAY); L.push('DTSTART;VALUE=DATE:' + e.start.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + last.replace(/-/g, '')); }
-    else { const s = toUtc(e.start, tz), en = e.end && e.end.length > 10 ? toUtc(e.end, tz) : 0; L.push('DTSTART:' + z(s), 'DTEND:' + z(en > s ? en : s + 36e5)); }
+    else { const at = e.tz || tz, s = toUtc(e.start, at), en = e.end && e.end.length > 10 ? toUtc(e.end, at) : 0; L.push('DTSTART:' + z(s), 'DTEND:' + z(en > s ? en : s + 36e5)); }
     L.push('SUMMARY:' + icsText(e.title)); if (e.place) L.push('LOCATION:' + icsText(e.place)); if (e.about || e.source) L.push('DESCRIPTION:' + icsText([e.about, e.source].filter(Boolean).join('\n'))); if (e.url) L.push('URL:' + e.url); L.push('END:VEVENT');
   }
   return [...L, 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';

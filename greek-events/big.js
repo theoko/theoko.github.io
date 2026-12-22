@@ -1,0 +1,36 @@
+// What kind of outing an event is, from its title. Most dates on a parish calendar are for its own members: meetings, rehearsals, bake days. This picks the ones that somebody from another town would come for. No DOM.
+import { lastDay } from './mine.js';
+const NOT = /oratorical|bak(e|ing)\b|cook(ing)? (for|day)|workshop|meeting|volunteer|appreciation|committee|prepar|\bprep\b|set[- ]?up|clean[- ]?up|tear[- ]?down|practi[cs]e|rehearsal|planning|registration|deadline|tickets? (on|go)|\bsell(ing)?\b|\bsales?\b|vas+ilop[ie]?t|βασιλόπιτ|visit to|preview|retreat|nursery|kindergarten|cancel|no (greek )?(school|dance|class)|class(es)?\b|lesson|group\b|seminar|conference|camp\b|due\b|debrief|follow[- ]?up|^post\b|πρόβα|ακύρωσ|συνεδρ|συνάντηση/i;
+/** Children, pupils and youth groups have dances of their own. */
+const YOUNG = /\bgoya\b|\bhope\b|\bjoy\b|\bh\s?&\s?j\b|\byah\b|\byouth\b|school|elementary|children|\bkids\b|gymnasium|σχολ|παιδ/i;
+/** In this order: the first that fits names the event. */
+const KINDS = [
+  ['march', /\bparade\b|παρέλαση|independence day (celebration|dinner|gala|dance|luncheon)|25η? μαρτίου/i],
+  ['cross', /cross dive|div(e|ing) for the cross|(epiphany|theophany) (celebration|dive)|κατάδυση/i],
+  ['festival', /\bfest(ival)?\b|\b\w+fest\b|panigh?[iy]ri|πανηγ[υύ]ρι|taste of (greece|the danforth)|φεστιβάλ|greek (food )?fair\b|\bbaza?ar\b/i],
+  ['dance', /glend[iy]|γλέντι|apokri|αποκρι|dinner[- ]?dance|dance (night|social|party)|\bgala\b|\bball\b|χοροεσπερίδα|horoesperida|greek night|taverna|masquerade|carnival|t[sz]iknopempti|τσικνοπέμπτη|new year'?s eve|new year celebration|koulouma|κούλουμα/i],
+  ['music', /concert|συναυλία|live (greek )?music|r[ea]mpetik|r[ea]betik|ρεμπέτικ|bouzouki|μπουζούκι|\bopera\b|recital|symphon|\bcarols?\b|κάλαντα|musical evening|μουσική βραδιά/i],
+  ['stage', /theat(re|er)|θέατρ|θεατρικ|παράσταση|\bfilm\b|cinema|κινηματογράφ|screening|προβολή|exhibition|έκθεση|book (launch|presentation)|παρουσίαση βιβλίου|comedy/i],
+];
+export const TYPES = KINDS.map(k => k[0]);
+/** 'festival', 'dance', 'music' and so on, or '' for a date that is mostly for the members. */
+export function typeOf(e) {
+  const t = String(e.title || '').trim(); if (/^festival$/i.test(t) && !(e.end && lastDay(e) > e.start.slice(0, 10))) return ''; // a monthly evening called “Festival” is its committee
+  if ((e.kind && e.kind !== 'event') || NOT.test(t)) return ''; for (const [k, re] of KINDS) if (re.test(t)) return YOUNG.test(t) && !/\bparade\b|παρέλαση/i.test(t) ? '' : k; return '';
+}
+/** One list for all cities. cities: [{ id, tz, events }]. A parade that several parishes announce is one event with the names of the others. */
+export function everywhere(cities) {
+  const out = [], parade = new Map();
+  for (const c of cities) for (const e of c.events) {
+    const type = typeOf(e); if (!type) continue; const x = { title: e.title, start: e.start, end: e.end || null, allDay: !!e.allDay, ...(e.noHour ? { noHour: true } : {}), place: e.place || '', url: e.url || '', about: String(e.about || '').slice(0, 160), source: e.source, kind: 'event', type, city: c.id, tz: c.tz };
+    if (type === 'march' && /parade|παρέλαση/i.test(e.title)) { const k = c.id + e.start.slice(0, 10), o = parade.get(k); if (o) { const full = z => (z.start.length > 10 ? 2 : 0) + (z.place ? 2 : 0) + z.title.length / 100, best = full(x) > full(o) ? x : { ...o }, also = [...new Set([...(o.also || []), o.source, x.source])].filter(s => s !== best.source); for (const p of Object.keys(o)) delete o[p]; Object.assign(o, best, also.length ? { also } : {}); continue; } parade.set(k, x); }
+    out.push(x);
+  }
+  return out.sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : a.city.localeCompare(b.city) || a.title.localeCompare(b.title)));
+}
+/** The festival's own page and the parish calendar often name the same days. The calendar says more, so its entry stays. */
+export function withoutTwins(list) {
+  const cal = list.filter(e => !e.fair && typeOf(e) === 'festival'); return list.filter(e => !e.fair || !cal.some(x => x.source === e.source && x.start.slice(0, 10) <= lastDay(e) && lastDay(x) >= e.start.slice(0, 10))).map(({ fair, ...e }) => e);
+}
+/** How many of each kind, for the buttons. */
+export const count = l => Object.fromEntries(TYPES.map(k => [k, l.filter(e => e.type === k).length]));

@@ -4,8 +4,8 @@
 // Usage: node scripts/greek-events.mjs [--city boston,chicago] [--minutes 20] [--out data/greek-events]
 import fs from 'node:fs'; import path from 'node:path'; import dns from 'node:dns/promises'; import { parseArgs } from 'node:util';
 import { Net, pool } from './lib/net.mjs'; import { checkUrl, isPrivateAddress } from '../argus/guard.js';
-import { CITIES, MIRRORS, overpassQuery, nominatimUrls, fromNominatim, places } from '../greek-events/cities.js'; import { calendarHints, classify, discover, isShell, dedupe, icsEvents, jsonLdEvents, plausible, robotsAllows, toIcs, toLocal } from '../greek-events/extract.js';
-import { dayEvents, festivalOf, hourFor, jsonEvents, microEvents, oneEvent, scriptEvents, tableEvents, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { PUPILS, hostOf, siteOf, withSites } from '../greek-events/sites.js';
+import { CITIES, MIRRORS, overpassQuery, nominatimUrls, fromNominatim, places } from '../greek-events/cities.js'; import { count, everywhere, withoutTwins } from '../greek-events/big.js'; import { calendarHints, classify, discover, isShell, dedupe, icsEvents, jsonLdEvents, plausible, robotsAllows, toIcs, toLocal } from '../greek-events/extract.js';
+import { dayEvents, festivalDays, festivalOf, festivalPages, hourFor, jsonEvents, microEvents, oneEvent, scriptEvents, tableEvents, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { PUPILS, hostOf, siteOf, withSites } from '../greek-events/sites.js';
 const { values: a } = parseArgs({ options: { city: { type: 'string' }, minutes: { type: 'string', default: '20' }, out: { type: 'string', default: 'data/greek-events' }, ahead: { type: 'string', default: '150' } } });
 const AGENT = 'GreekCommunityEvents', net = new Net({ ua: `${AGENT}/1.0`, perSec: { 'calendar.google.com': 3, 'nominatim.openstreetmap.org': 0.8 }, retries: 1, timeout: 25000 }), over = new Net({ ua: `${AGENT}/1.0`, defaultPerSec: 0.25, retries: 0, timeout: 45000 });
 const OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, wanted = a.city ? CITIES.filter(c => a.city.split(',').includes(c.id)) : CITIES;
@@ -44,6 +44,8 @@ async function site(p, win, { pages: first = [], each, home: atHome, festival, s
     calendarHints(html).split(' ').forEach(x => x && hints.add(x)); const d = discover(html, page); d.feeds.forEach(f => feeds.add(f)); d.json.forEach(u => json.add(u)); for (const u of d.pages) if (!seen.has(u)) { seen.add(u); queue.push(u); }
   };
   if (isShell(home.body)) no.set('shell', 1); else look(home.body, base);
+  // The yearly festival has a page or a site of its own, and its days are known up to a year before.
+  const fairs = [], year = { from: win.from, to: toLocal(Date.now() + 400 * 864e5, win.tz).slice(0, 10), source: p.name, place: p.address || '' }; if (!festival && !isShell(home.body)) { for (const u of festivalPages(home.body, base)) { const r = await ask(u); if (r && /html/i.test(r.type || 'html')) fairs.push(...festivalDays(r.body, { ...year, page: r.url || u })); } if (!fairs.length) fairs.push(...festivalDays(home.body, { ...year, page: base, own: false })); }
   const calendar = r => /BEGIN:VCALENDAR/.test(r.body.slice(0, 2000));
   for (let n = 0; n < 5 + first.length && queue.length; n++) { const u = queue.shift(), r = await ask(u); if (!r) continue; if (calendar(r)) feed(r.body); else if (/html/i.test(r.type || 'html')) look(r.body, r.url || u); }
   for (const u of single) { const r = await ask(u); if (r) look(r.body, u); }
@@ -53,7 +55,7 @@ async function site(p, win, { pages: first = [], each, home: atHome, festival, s
   if (skip) events.splice(0, Infinity, ...events.filter(e => !skip.test(e.title)));
   if (festival) events.splice(0, Infinity, ...festivalOf(events, { title: p.name, place: p.address || '', url: p.web, source: p.name }));
   // A page that refused may hold more than what was found, so what was known before stays next to it.
-  const why = [...no].map(([k, n]) => `${n} ${k}`).join(', '), refused = [...no.keys()].some(k => !['robots', 'http_404', 'not_a_calendar'].includes(k)); return { status: 'ok', kept: refused, why, events, feeds: used, hints: [...hints].join(' ') };
+  const why = [...no].map(([k, n]) => `${n} ${k}`).join(', '), refused = [...no.keys()].some(k => !['robots', 'http_404', 'not_a_calendar'].includes(k)); return { status: 'ok', kept: refused, why, events, fairs, feeds: used, hints: [...hints].join(' ') };
 }
 
 const index = [], report = [], down = new Map(), DAY = 864e5;
@@ -77,15 +79,17 @@ for (const c of wanted) {
   const today = toLocal(Date.now(), c.tz).slice(0, 10), win = { tz: c.tz, from: today, to: toLocal(Date.now() + a.ahead * 864e5, c.tz).slice(0, 10) };
   const withWeb = list.filter(p => p.web), byHost = new Map(); for (const p of withWeb) { const h = hostOf(p.web); if (!/facebook|instagram|google\./.test(h) && !byHost.has(h)) byHost.set(h, p); }
   const got = await pool([...byHost.values()], 8, async p => ({ p, r: await site(p, win, siteOf(c.id, p.web)).catch(e => ({ status: 'error', why: e.message, events: [] })) }), until);
-  const events = [], ok = new Set(); for (const x of got.results) if (x) { console.log(`  ${c.id} ${hostOf(x.p.web)} ${x.r.status} ${x.r.feeds || 0} feeds, ${x.r.events.length} dates${x.r.why ? ` (${x.r.why})` : ''}${!x.r.events.length && x.r.hints ? ` [${x.r.hints}]` : ''}`); x.p.status = x.r.status; x.p.events = x.r.events.length; events.push(...x.r.events); if ((x.r.status === 'ok' && !x.r.kept) || x.r.status === 'pupils') ok.add(x.p.name); }
+  const events = [], ok = new Set(); for (const x of got.results) if (x) { console.log(`  ${c.id} ${hostOf(x.p.web)} ${x.r.status} ${x.r.feeds || 0} feeds, ${x.r.events.length} dates${x.r.why ? ` (${x.r.why})` : ''}${!x.r.events.length && x.r.hints ? ` [${x.r.hints}]` : ''}`); x.p.status = x.r.status; x.p.events = x.r.events.length; events.push(...x.r.events, ...(x.r.fairs || [])); for (const f of x.r.fairs || []) console.log(`  festival: ${c.id}, ${f.source}: ${f.title}, ${f.start} to ${f.end}, ${f.url}`); if ((x.r.status === 'ok' && !x.r.kept) || x.r.status === 'pupils') ok.add(x.p.name); }
   // A site that did not answer today keeps the events it had, so one bad night does not empty the calendar.
   for (const e of old?.events || []) if (!ok.has(e.source) && e.start.slice(0, 10) >= today) events.push(e);
   const soon = toLocal(Date.now() + 45 * DAY, c.tz).slice(0, 10), stamp = new Date().toISOString().slice(0, 16) + 'Z', month = stamp.slice(0, 8) + '01T00:00Z';
   // Services and weekly activities repeat, so six weeks ahead is enough for them. Events are kept as far as they are known.
-  const final = dedupe(classify(dedupe(plausible(events)))).filter(e => e.kind === 'event' || e.start.slice(0, 10) <= soon).map(e => ({ ...e, about: e.about.slice(0, 260) })).slice(0, 3000);
+  const final = withoutTwins(dedupe(classify(dedupe(plausible(events))))).filter(e => e.kind === 'event' || e.start.slice(0, 10) <= soon).map(e => ({ ...e, about: e.about.slice(0, 260) })).slice(0, 3000);
   write(c.id + '.json', JSON.stringify({ city: c.id, updated: stamp, directory: directoryAt, tz: c.tz, sources: list, events: final }) + '\n'); // The time stamp inside the calendars moves once a month, so that a day without news leaves the files as they are.
   const ics = (f, l) => write(f, toIcs(l, { name: `Greek events: ${c.en}`, tz: c.tz, stamp: month })); ics(c.id + '.ics', final.filter(e => e.kind !== 'regular')); ics(c.id + '-events.ics', final.filter(e => e.kind === 'event'));
   report.push(`${c.id}: ${list.length} places, ${byHost.size} sites, ${ok.size} answered, ${final.length} dates (${final.filter(e => e.kind === 'event').length} events)`); console.log(report.at(-1)); if (process.env.GITHUB_ACTIONS) console.log('::notice title=greek-events::' + report.at(-1));
 }
 for (const c of CITIES) { const d = read(c.id + '.json'); if (d) index.push({ id: c.id, updated: d.updated, sources: d.sources.length, events: d.events.length }); }
 if (!index.length) process.exit(1); write('index.json', JSON.stringify(index) + '\n');
+// Festivals, parades, dances and shows of all cities in one file, for people who travel or have not chosen a city.
+{ const all = everywhere(CITIES.map(c => ({ id: c.id, tz: c.tz, events: read(c.id + '.json')?.events || [] }))); write('everywhere.json', JSON.stringify({ updated: new Date().toISOString().slice(0, 16) + 'Z', events: all }) + '\n'); write('everywhere.ics', toIcs(all.map(e => ({ ...e, title: `${CITIES.find(c => c.id === e.city).en}: ${e.title}` })), { name: 'Greek festivals, parades and dances', tz: 'UTC', stamp: new Date().toISOString().slice(0, 8) + '01T00:00Z' })); console.log(`everywhere: ${all.length} events, ${JSON.stringify(count(all))}`); }

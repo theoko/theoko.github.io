@@ -168,3 +168,31 @@ export function jsonEvents(body, opt) {
   let l; try { l = JSON.parse(body); } catch { return []; } if (!Array.isArray(l)) l = l?.events || l?.data || []; if (!Array.isArray(l)) return [];
   return l.slice(0, 3000).flatMap(x => { const start = wall(x?.start, opt.tz), end = wall(x?.end, opt.tz), whole = x?.allDay === true; return start && typeof x.title === 'string' ? make({ title: x.title, start: whole ? start.slice(0, 10) : start, end: end && !whole && end > start ? end : null, place: typeof x.location === 'string' ? x.location : '', about: typeof x.description === 'string' ? x.description : '', url: typeof x.url === 'string' && x.url ? link(x.url, opt.page) : opt.page }, opt) : []; });
 }
+
+// ---------- the page about the yearly festival ----------
+/** Parishes give their festival a page or a site of its own, and put next year's days there long before they are on any calendar. */
+export function festivalPages(html, page, max = 2) {
+  const base = hostName(page), out = new Map(); for (const m of html.replace(/<!--[\s\S]*?-->/g, ' ').matchAll(/<a\b[^>]*?href\s*=\s*["']([^"'#]+)[^"']*["'][^>]*>([\s\S]{0,300}?)<\/a>/gi)) {
+    let u; try { u = new URL(m[1].replace(/&amp;/g, '&'), page); } catch { continue; } if (!/^https?:$/.test(u.protocol) || /\.(pdf|jpe?g|png|gif|webp|docx?|ics)$/i.test(u.pathname)) continue; const text = clean(m[2], 80), path = decodeURIComponent(u.pathname.replace(/%(?![\da-f]{2})/gi, '')), hay = `${path} ${text}`;
+    if (!/fest(?!ivit|ive)/i.test(hay + ' ' + u.hostname) || /oratorical|film|sponsor|volunteer|vendor|photo|gallery|video|menu|parking|sign-?up|donat|committee|raffle|folk|fdf|shop|store|recipe|baking|youth|archive|history|\b20[01]\d\b/i.test(hay)) continue;
+    const other = hostName(u.href) !== base; if (other && !/fest/i.test(u.hostname) || /facebook|instagram|twitter|eventbrite|youtube|google|ticket/i.test(u.hostname)) continue; const k = u.origin + u.pathname; if (k === new URL(page).origin + new URL(page).pathname) continue;
+    if (!out.has(k)) out.set(k, (/greek/i.test(hay + u.hostname) ? 0 : 1) + path.split('/').filter(Boolean).length * 0.5);
+  }
+  return [...out].sort((a, b) => a[1] - b[1]).slice(0, max).map(x => x[0]);
+}
+const hostName = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const DAYNAME = '(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\\.?,?\\s*)?', TH = '(?:st|nd|rd|th)?', JOIN = '\\s*(?:,\\s*(?:and|&)?|and|&|-|–|—|to|through|thru|until)\\s*';
+const MONTH_FIRST = new RegExp(`\\b(${MONTH})\\b\\.?\\s*(\\d{1,2})${TH}(?!\\d|:)((?:${JOIN}${DAYNAME}(?:(?:${MONTH})\\b\\.?\\s*)?\\d{1,2}${TH}(?!\\d|:|\\s*[ap]\\.?m))*)(?:\\s*,?\\s*(20\\d\\d)\\b)?`, 'gi'), DAY_FIRST_RANGE = new RegExp(`(?<![\\d:])(\\d{1,2})${TH}(?:\\s*(${MONTH})\\b\\.?)?${JOIN}${DAYNAME}(\\d{1,2})${TH}\\s+(${MONTH})\\b\\.?,?\\s+(20\\d\\d)\\b`, 'gi');
+/** The days of a festival as its page writes them: "September 17, 18 & 19, 2027", "Oct 7 – Oct 9, 2027", "2027 Greek Festival, June 4-6". Without a year next to them they do not count, because the page may still speak of the last one. own: the page is about the festival. On any other page the word has to stand next to the days. */
+export function festivalDays(html, { from, to, source, page, place = '', own = true }) {
+  const bare = html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(script|style|noscript|svg)\b[\s\S]*?<\/\1>/gi, ' '), text = clean(bare, 60000), found = new Map(), ymd = (y, m, d) => { const s = `${y}-${pad(m)}-${pad(d)}`; return new Date(Date.UTC(y, m - 1, d)).toISOString().slice(0, 10) === s ? s : null; };
+  const add = (a, b, at, end) => { if (!a || !b || b < a || a < from || a > to || Date.parse(b) - Date.parse(a) > 9 * DAY) return; if ((a === b || !own) && !/fest|glendi|save the date/i.test(text.slice(Math.max(0, at - 120), end + 80))) return; if (/film|oratorical|folk dance|last day|deadline|register/i.test(text.slice(Math.max(0, at - 60), at))) return; if (![...found.values()].some(([x, y]) => a <= y && b >= x)) found.set(a, [a, b]); };
+  for (const m of text.matchAll(MONTH_FIRST)) {
+    let y = +m[4] || 0; if (!y) { const near = text.slice(Math.max(0, m.index - 90), m.index), w = [...near.matchAll(/\b(20\d\d)\b/g)].at(-1); if (!w || !/fest/i.test(near)) continue; y = +w[1]; }
+    let mo = month(m[1]), last = [mo, +m[2]]; for (const x of m[3].matchAll(new RegExp(`(?:(${MONTH})\\b\\.?\\s*)?(\\d{1,2})`, 'gi'))) { if (x[1]) mo = month(x[1]); last = [mo, +x[2]]; } add(ymd(y, month(m[1]), +m[2]), ymd(y, ...last), m.index, m.index + m[0].length);
+  }
+  for (const m of text.matchAll(DAY_FIRST_RANGE)) add(ymd(+m[5], month(m[2] || m[4]), +m[1]), ymd(+m[5], month(m[4]), +m[3]), m.index, m.index + m[0].length);
+  const heads = [...bare.matchAll(/<h[12]\b[^>]*>([\s\S]*?)<\/h[12]>/gi)].map(m => clean(m[1], 120)), named = [...heads, ...[...html.matchAll(/<meta\b[^>]*property=["']og:title["'][^>]*>/gi)].map(m => clean(attr(m[0], 'content'), 120)), clean(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1], 120)].flatMap(t => t.split(/\s+[|•·–—-]\s+/)).map(t => t.replace(/\b20\d\d\b|\bsave the date\b|\bannual\b:?$/gi, '').replace(/\s+/g, ' ').trim()).find(t => /\bfest|\w+fest\b/i.test(t) && t.length > 5 && t.length < 70 && !/welcome|information|schedule|thank/i.test(t));
+  const title = !named || /^(the |our |annual )?(food )?fest(ival)?$/i.test(named) ? 'Greek Festival' : named;
+  return [...found.values()].slice(0, 3).map(([a, b]) => ({ title, start: a, end: next(b), allDay: true, place, url: page, about: '', kind: 'event', source, fair: 1 }));
+}
