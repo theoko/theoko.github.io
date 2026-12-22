@@ -1,6 +1,7 @@
 // Fear and greed for one company at a time, from its closing prices: 0 is panic, 100 is euphoria. And what came of buying at each level.
 // The original scored about ninety companies this way. Pure functions: the collector, the page and the tests share them.
 import { HOLDS, stats } from './backtest.js';
+import { symbolOf } from './market.js';
 
 /** The four price parts of the original with their weights. It added what funds and insiders do, which the page Agreement counts by itself. */
 export const PARTS = {
@@ -59,5 +60,7 @@ export function past(list, days, index) {
   const h = HOLDS.indexOf(63), years = [...new Set(list.filter(e => e.r[h] != null).map(e => e.d.slice(0, 4)))].map(y => { const all = list.filter(e => e.d.startsWith(y)), a = group(all.filter(side.fear), all, h, index), b = group(all.filter(side.greed), all, h, index); return { y, n: a?.n || 0, fear: a?.mean ?? null, greed: b?.mean ?? null, all: r4(stats(all, h, index, { cost: 0 }).mean) }; });
   return { from: list[0]?.d, to: list.at(-1)?.d, n: list.length, companies: new Set(list.map(e => e.k)).size, months: new Set(list.map(e => e.d)).size, spans, years };
 }
+/** One company of data/backtest/gauge.json as an object, or null when it has no number. */
+export function rowOf(d, ticker) { const t = symbolOf(ticker), v = Object.hasOwn(d.v, t) && d.v[t]; if (!v) return null; const own = Object.hasOwn(d.good, t) ? d.good[t] : null; return { key: t, t: own?.[0] || ticker, c: own?.[1] || '', score: v[0], parts: v.slice(1, 5), price: v[5], off: v[6] / 100, below: v[7] / 100, funds: own?.[2] || 0, pickers: own?.[3] || null, good: Boolean(own) }; }
 /** What the numbers allow one to say about a group. */
 export const verdict = s => (!s?.range ? 'early' : s.range[0] > 0 ? 'better' : s.range[1] < 0 ? 'worse' : 'same');

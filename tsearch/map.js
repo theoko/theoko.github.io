@@ -1,5 +1,6 @@
 // Draws the map: positions and clusters come from the index, this moves the camera and paints. It repaints only when something changed.
 import { hue, REST } from './palette.js';
+import { lights, tints, OUT, FADED, SHOWN } from './gl.js';
 const TAU = Math.PI * 2, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), ease = p => 1 - (1 - p) ** 3;
 export const KINDS = [['note', '#ffb74d', 'notes from the library'], ['web', '#4fc3f7', 'encyclopedia pages']];
 export class StarMap {
@@ -20,7 +21,8 @@ export class StarMap {
   look(x, y, k) { const p = this.pad(); return { k, x: x - (p.l - p.r) / 2 / k, y: y - (p.t - p.b) / 2 / k }; }
   paint() { if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0; this.draw(); }); }
   move(v, ms = 750) { cancelAnimationFrame(this.fly); if (this.still || !ms) { this.view = v; return this.paint(); } const a = { ...this.view }, t0 = performance.now(), far = Math.hypot(v.x - a.x, v.y - a.y) * Math.min(a.k, v.k) / this.w, dip = clamp(far - 0.7, 0, 2) * 0.34; const step = t => { const p = Math.min(1, (t - t0) / ms), e = p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2; this.view = { x: a.x + (v.x - a.x) * e, y: a.y + (v.y - a.y) * e, k: a.k * (v.k / a.k) ** e * (1 - dip * Math.sin(Math.PI * p)) }; this.draw(); if (p < 1) this.fly = requestAnimationFrame(step); }; this.fly = requestAnimationFrame(step); }
-  open() { if (this.still) return this.paint(); const t0 = performance.now(); this.grow = 0; const step = t => { const p = Math.min(1, (t - t0) / 1500); this.grow = ease(p); this.draw(); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+  /** Lets the map grow out of its middle. A machine that cannot keep up shows it whole at once. */
+  open() { if (this.still) return this.paint(); const t0 = performance.now(); let last = 0, slow = 0; this.grow = 0; const step = t => { if (last && t - last > 150) slow++; last = t; const p = slow > 1 ? 1 : Math.min(1, (t - t0) / 1500); this.grow = ease(p); this.draw(); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
   fit() { this.move(this.whole()); }
   zoom(f, px = this.w / 2, py = this.h / 2, ms = 0) { const v = this.view, k = clamp(v.k * f, 0.1, 14), wx = (px - this.w / 2) / v.k + v.x, wy = (py - this.h / 2) / v.k + v.y, to = { k, x: wx - (px - this.w / 2) / k, y: wy - (py - this.h / 2) / k }; if (ms) this.move(to, ms); else { cancelAnimationFrame(this.fly); this.view = to; this.paint(); } }
   /** Frame a set of pages. */
@@ -33,16 +35,28 @@ export class StarMap {
   cluster(c) { this.club = c; if (c < 0) return this.fit(); const o = this.centers[c], p = this.pad(), k = Math.min(this.w - p.l - p.r, this.h - p.t - p.b) / 2.5 / Math.max(60, this.spread[c]); this.move(this.look(o.x, o.y, Math.min(3, k))); }
   at(px, py) { const v = this.view, wx = (px - this.w / 2) / v.k + v.x, wy = (py - this.h / 2) / v.k + v.y; let best = -1, bd = 12; for (let i = 0; i < this.n; i++) { if (this.only && !this.only.has(i)) continue; const d = Math.hypot(this.x[i] - wx, this.y[i] - wy) * v.k - this.rad(i); if (d < bd) { bd = d; best = i; } } return best; }
   rad(i) { return Math.max(0.9, this.r[i] * clamp(Math.sqrt(this.view.k) * 1.08, 0.42, 2.3)); }
+  /** A second canvas under this one, where the graphics card draws the links and the pages. Only a map with many links needs it. */
+  under() {
+    if (this.ix.edges.length < 8000) return null; const low = document.createElement('canvas'); low.className = 'under'; low.setAttribute('aria-hidden', 'true'); const card = lights(low, this.ix.edges, this.n); if (!card) return null;
+    low.addEventListener('webglcontextlost', () => { low.remove(); this.card = null; this.paint(); }); this.canvas.before(low); return { ...card, low };
+  }
+  /** Hands over what changed since the last picture: places after a drag, colors after a choice. */
+  light(lit, faded) {
+    const { card, ix, E } = this, look = [this.mode, this.club, this.only, lit && [...lit].join()], e = ix.edges, out = i => this.only && !this.only.has(i); if (card.low.width !== this.canvas.width || card.low.height !== this.canvas.height) { card.low.width = this.canvas.width; card.low.height = this.canvas.height; }
+    if (!card.placed) { card.place(this.x, this.y, this.r); card.placed = true; }
+    if (!card.look || look.some((x, k) => x !== card.look[k])) { card.look = look; card.paint(tints(e.length / 2, k => { const a = e[k * 2], b = e[k * 2 + 1], same = ix.com[a] === ix.com[b]; return [this.mode === 'com' && same ? this.color(a) : '#5b7486', out(a) || out(b) ? OUT : 255 * (lit ? 0.22 : this.club >= 0 && !(same && ix.com[a] === this.club) ? 0.16 : same ? 1 : 0.55)]; }), tints(this.n, i => [this.color(i), out(i) || lit?.has(i) ? OUT : faded(i) ? FADED : SHOWN])); }
+  }
   draw() {
-    const { c, w, h, view: v, ix, E, grow: g } = this; if (!c) return; const nb = E.nb, X = i => (this.x[i] * g - v.x) * v.k + w / 2, Y = i => (this.y[i] * g - v.y) * v.k + h / 2, seen = (x, y, m = 30) => x > -m && y > -m && x < w + m && y < h + m, focus = this.hot >= 0 ? this.hot : this.sel; c.clearRect(0, 0, w, h);
+    const { c, w, h, view: v, ix, E, grow: g } = this; if (!c) return; if (this.card === undefined) this.card = this.under(); const { card } = this; const nb = E.nb, X = i => (this.x[i] * g - v.x) * v.k + w / 2, Y = i => (this.y[i] * g - v.y) * v.k + h / 2, seen = (x, y, m = 30) => x > -m && y > -m && x < w + m && y < h + m, focus = this.hot >= 0 ? this.hot : this.sel; c.clearRect(0, 0, w, h);
     const lit = this.path ? new Set(this.path) : focus >= 0 ? new Set([focus, ...nb[focus]]) : null, faded = i => (lit && !lit.has(i)) || (this.club >= 0 && !lit && ix.com[i] !== this.club), e = ix.edges, by = new Map();
     // links, one stroke per color
-    for (let n = 0; n < e.length; n += 2) { const a = e[n], b = e[n + 1]; if (this.only && !(this.only.has(a) && this.only.has(b))) continue; const ax = X(a), ay = Y(a), bx = X(b), by2 = Y(b); if (!(seen(ax, ay) || seen(bx, by2))) continue; const same = ix.com[a] === ix.com[b], key = this.mode === 'com' && same ? this.color(a) : '#5b7486', dim = this.club >= 0 && !lit && !(same && ix.com[a] === this.club), id = (dim ? '-' : same ? '+' : '~') + key; let l = by.get(id); if (!l) by.set(id, l = []); l.push(ax, ay, bx, by2); }
-    c.lineWidth = clamp(v.k * 0.7, 0.45, 1.3); const base = clamp(0.13 + v.k * 0.1, 0.13, 0.42) * g * this.bold; for (const [id, l] of by) { c.globalAlpha = lit ? base * 0.22 : id[0] === '-' ? base * 0.16 : id[0] === '~' ? base * 0.55 : base; c.strokeStyle = id.slice(1); c.beginPath(); for (let n = 0; n < l.length; n += 4) { c.moveTo(l[n], l[n + 1]); c.lineTo(l[n + 2], l[n + 3]); } c.stroke(); }
+    const wide = clamp(v.k * 0.7, 0.45, 1.3), base = clamp(0.13 + v.k * 0.1, 0.13, 0.42) * g * this.bold; if (card) { this.light(lit, faded); card.draw({ w, h, d: card.low.width / w, view: v, grow: g, wide, strength: base, scale: clamp(Math.sqrt(v.k) * 1.08, 0.42, 2.3), glow: 0.17 }); }
+    else for (let n = 0; n < e.length; n += 2) { const a = e[n], b = e[n + 1]; if (this.only && !(this.only.has(a) && this.only.has(b))) continue; const ax = X(a), ay = Y(a), bx = X(b), by2 = Y(b); if (!(seen(ax, ay) || seen(bx, by2))) continue; const same = ix.com[a] === ix.com[b], key = this.mode === 'com' && same ? this.color(a) : '#5b7486', dim = this.club >= 0 && !lit && !(same && ix.com[a] === this.club), id = (dim ? '-' : same ? '+' : '~') + key; let l = by.get(id); if (!l) by.set(id, l = []); l.push(ax, ay, bx, by2); }
+    c.lineWidth = wide; for (const [id, l] of by) { c.globalAlpha = lit ? base * 0.22 : id[0] === '-' ? base * 0.16 : id[0] === '~' ? base * 0.55 : base; c.strokeStyle = id.slice(1); c.beginPath(); for (let n = 0; n < l.length; n += 4) { c.moveTo(l[n], l[n + 1]); c.lineTo(l[n + 2], l[n + 3]); } c.stroke(); }
     if (this.path) { c.globalAlpha = 1; c.lineCap = c.lineJoin = 'round'; for (const [lw, st] of [[7, 'rgba(179,157,219,.28)'], [2.4, '#d1c4e9']]) { c.lineWidth = lw; c.strokeStyle = st; c.beginPath(); this.path.forEach((i, n) => (n ? c.lineTo(X(i), Y(i)) : c.moveTo(X(i), Y(i)))); c.stroke(); } }
     else if (focus >= 0) { c.lineWidth = 1.5; for (const j of nb[focus]) { if (this.only && !this.only.has(j)) continue; c.globalAlpha = 0.85; c.strokeStyle = this.color(j); c.beginPath(); c.moveTo(X(focus), Y(focus)); c.lineTo(X(j), Y(j)); c.stroke(); } }
     // pages: a soft light around the large ones, then the dots
-    const show = []; for (let i = 0; i < this.n; i++) { if (this.only && !this.only.has(i)) continue; const x = X(i), y = Y(i), r = this.rad(i); if (seen(x, y, r * 4)) show.push([i, x, y, r]); }
+    const show = []; for (const i of card ? lit || [] : Array(this.n).keys()) { if (this.only && !this.only.has(i)) continue; const x = X(i), y = Y(i), r = this.rad(i); if (seen(x, y, r * 4)) show.push([i, x, y, r]); }
     c.globalCompositeOperation = 'lighter'; for (const [i, x, y, r] of show) { if (r < 3.6 && !lit?.has(i)) continue; const f = faded(i); if (f) continue; c.globalAlpha = lit ? 0.3 : 0.17; c.drawImage(this.halo(this.color(i)), x - r * 3.6, y - r * 3.6, r * 7.2, r * 7.2); } c.globalCompositeOperation = 'source-over';
     for (const [i, x, y, r] of show) { c.globalAlpha = faded(i) ? 0.13 : r < 1.6 ? 0.85 : 1; c.fillStyle = this.color(i); c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); if (i === this.sel || i === this.hot) { c.globalAlpha = 1; c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke(); } } c.globalAlpha = 1;
     if (g < 0.98) return; const used = [], put = (t, x, y, size, color, weight = 400, alpha = 1, force = false) => { c.font = `${weight} ${size}px Roboto,Helvetica,Arial,sans-serif`; const m = c.measureText(t).width / 2 + 5, hh = size * 0.72; if (!force && used.some(b => Math.abs(b[0] - x) < b[2] + m && Math.abs(b[1] - y) < b[3] + hh)) return false; used.push([x, y, m, hh]); c.globalAlpha = alpha; c.lineWidth = size > 14 ? 5 : 3.6; c.strokeStyle = 'rgba(12,16,22,.9)'; c.strokeText(t, x, y); c.fillStyle = color; c.fillText(t, x, y); c.globalAlpha = 1; return true; }; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
@@ -66,6 +80,6 @@ export class StarMap {
   }
   glide(vx, vy) { let last = performance.now(); const step = t => { const dt = Math.min(40, t - last); last = t; this.view.x -= vx * dt / this.view.k; this.view.y -= vy * dt / this.view.k; const f = Math.exp(-dt / 260); vx *= f; vy *= f; this.draw(); if (Math.hypot(vx, vy) > 0.02) this.fly = requestAnimationFrame(step); }; this.fly = requestAnimationFrame(step); }
   /** Dragging a page brings its neighbours along, less with every step away from it. */
-  pull(i, dx, dy) { const done = new Map([[i, 1]]); let ring = [i]; for (const f of [0.42, 0.14]) { const next = []; for (const a of ring) for (const b of this.E.nb[a]) if (!done.has(b)) { done.set(b, f); next.push(b); } ring = next; } for (const [j, f] of done) { this.x[j] += dx * f; this.y[j] += dy * f; } this.paint(); }
+  pull(i, dx, dy) { const done = new Map([[i, 1]]); let ring = [i]; for (const f of [0.42, 0.14]) { const next = []; for (const a of ring) for (const b of this.E.nb[a]) if (!done.has(b)) { done.set(b, f); next.push(b); } ring = next; } for (const [j, f] of done) { this.x[j] += dx * f; this.y[j] += dy * f; } if (this.card) this.card.placed = false; this.paint(); }
 }
 export { REST };

@@ -5,18 +5,18 @@ const K1 = 1.3, B = 0.6, NONE = [];
 export class Engine {
   /** docs: [[title, text, greekTitle | 0, noteName?, sourceTitles?]], ix: output of build.js */
   constructor(docs, ix) { for (const _ of this.steps(docs, ix)); }
-  /** The same engine, built in short steps with a break between them, so that a phone can draw and answer the finger while it reads six thousand pages. */
-  static async build(docs, ix, { slice = 12, rest = breath } = {}) { const e = Object.create(Engine.prototype), run = e.steps(docs, ix); let t = performance.now(); while (!run.next().done) if (performance.now() - t > slice) { await rest(); t = performance.now(); } return e; }
+  /** The same engine, built in short steps with a break between them, so that a phone can draw and answer the finger while it reads six thousand pages. `linked` is called early, when titles and links are known and only the search is missing. */
+  static async build(docs, ix, { slice = 12, rest = breath, linked } = {}) { const e = Object.create(Engine.prototype), run = e.steps(docs, ix); let t = performance.now(); for (let s; !(s = run.next()).done;) { if (s.value === 'linked') linked?.(e); if (performance.now() - t > slice) { await rest(); t = performance.now(); } } return e; }
   *steps(docs, ix) {
-    this.docs = docs.map(([t, b, e, note, src], i) => ({ i, t, b, e: e || '', note: note || '', src: src || [], url: note ? '?note=' + encodeURIComponent(note) : 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.replace(/ /g, '_')) })); this.ix = ix; const raw = atob(ix.vec); this.vec = new Int8Array(raw.length); for (let i = 0; i < raw.length; i++) this.vec[i] = raw.charCodeAt(i); yield;
+    this.docs = docs.map(([t, b, e, note, src], i) => ({ i, t, b, e: e || '', note: note || '', src: src || [], url: note ? '?note=' + encodeURIComponent(note) : 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.replace(/ /g, '_')) })); this.ix = ix; const raw = atob(ix.vec); this.vec = new Int8Array(raw.length); for (let i = 0; i < raw.length; i++) this.vec[i] = raw.charCodeAt(i); this.base = this.docs.length; yield;
+    this.nb = Array.from({ length: this.base }, () => []); for (let i = 0; i < ix.edges.length; i += 2) { this.nb[ix.edges[i]].push(ix.edges[i + 1]); this.nb[ix.edges[i + 1]].push(ix.edges[i]); }
+    this.titles = new Map(); for (const d of this.docs) { for (const t of [d.t, d.e]) if (t) { const k = words(t).join(' '); if (!d.note || !this.titles.has(k)) this.titles.set(k, d.i); } if (d.i % 200 === 199) yield; } yield 'linked';
     // word → its number, and by that number: the stem it is searched by (-1 for the small words), the pages that use it, the last page that did.
     this.ids = new Map(); this.stemOf = []; this.used = []; this.last = []; this.stemIds = new Map(); this.posts = []; this.weight = []; this.dl = [];
-    for (let i = 0; i < this.docs.length; i++) { this.index(this.docs[i]); if (i % 20 === 19) yield; } this.avg = this.dl.reduce((a, b) => a + b, 0) / (this.dl.length || 1); this.base = this.docs.length;
-    this.titles = new Map(); for (const d of this.docs) for (const t of [d.t, d.e]) if (t) { const k = words(t).join(' '); if (!d.note || !this.titles.has(k)) this.titles.set(k, d.i); } yield;
+    for (let i = 0; i < this.docs.length; i++) { this.index(this.docs[i]); if (i % 20 === 19) yield; } this.avg = this.dl.reduce((a, b) => a + b, 0) / (this.dl.length || 1);
     // Titles by their stems, so "black holes" and "kubernets" reach Black hole and Kubernetes.
     this.stems = new Map(); for (const d of this.docs) if (!d.note) for (const t of [d.t, d.e]) { const k = t && tokens(t).join(' '); if (k && !(this.stems.has(k) && words(t).length > tokens(t).length)) this.stems.set(k, d.i); if (d.i % 200 === 199) yield; }
-    this.names = new Names(this.docs, this.titles, ix.also); yield;
-    this.nb = Array.from({ length: this.base }, () => []); for (let i = 0; i < ix.edges.length; i += 2) { this.nb[ix.edges[i]].push(ix.edges[i + 1]); this.nb[ix.edges[i + 1]].push(ix.edges[i]); }
+    this.names = new Names(this.docs, this.titles, ix.also);
   }
   index(d) {
     const { ids, stemOf, used, last, weight, posts } = this, hit = []; let n = 0;

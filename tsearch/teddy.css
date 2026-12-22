@@ -1,5 +1,4 @@
 /* teddy: the look of the original tSearch front end (2026), served from this site. Type sizes come from the Materialize sheet it was built on. */
-@import url("../assets/vendor/roboto/roboto.css");
   *, *::before, *::after { box-sizing:border-box; }
   html { font:400 14px/1.5 Roboto,Helvetica,Arial,sans-serif; -webkit-text-size-adjust:100%; }
   @media (min-width:992px){ html { font-size:14.5px } } @media (min-width:1200px){ html { font-size:15px } }
