@@ -21,8 +21,8 @@ export function findProjects(query, loose = false) {
 const CUES = new Set(words('connect connected connects connection related relate relates relationship relation versus compare comparison linked link links between vs path common σχεση συνδεονται συνδεεται συνδεση μεταξυ κοινο'));
 /** Pages a query names, longest names first, in the order they appear. */
 export function named(engine, query) {
-  const w = words(query), used = Array(w.length).fill(false), out = [];
-  for (let n = Math.min(6, w.length); n > 0; n--) for (let i = 0; i + n <= w.length; i++) { if (used.slice(i, i + n).some(Boolean)) continue; if (n === 1 && (w[i].length < 3 || CUES.has(w[i]))) continue; const d = engine.titles.get(w.slice(i, i + n).join(' ')); if (d == null || out.some(o => o.d === d)) continue; out.push({ d, at: i }); used.fill(true, i, i + n); }
+  const w = words(query), used = Array(w.length).fill(false), out = [], short = engine.names?.find(query) || [];
+  for (let n = Math.min(6, w.length); n > 0; n--) for (let i = 0; i + n <= w.length; i++) { if (used.slice(i, i + n).some(Boolean)) continue; const k = w.slice(i, i + n).join(' '), other = short.find(f => f.from === i && f.to === i + n); if (n === 1 && !other && (w[i].length < 3 || CUES.has(w[i]))) continue; const d = other ? other.i : engine.titles.get(k); if (d == null || out.some(o => o.d === d)) continue; out.push({ d, at: i }); used.fill(true, i, i + n); }
   return out.sort((a, b) => a.at - b.at).map(o => o.d);
 }
 /** Shortest chain of links between two pages, going around the pages everyone links to when another way of the same length exists. */

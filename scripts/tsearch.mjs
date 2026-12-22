@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Reads the opening section of Wikipedia articles through its public API: first the seeds and everything the notes in tsearch/notes.json point to, then the links they share. Then it builds the tSearch index of notes and articles.
 // Uses the API that Wikipedia offers to programs instead of fetching its pages: one request at a time, compressed, with maxlag, and it backs off when asked to.
-// Usage: node scripts/tsearch.mjs [--size 5200] [--max-age 7] [--minutes 28]
+// Usage: node scripts/tsearch.mjs [--size 6200] [--max-age 7] [--minutes 28]
 import fs from 'node:fs'; import path from 'node:path'; import { parseArgs } from 'node:util';
-import { Net } from './lib/net.mjs'; import { build, wikiLinks, choose, topics, withNotes } from '../tsearch/build.js'; import { tidy } from '../tsearch/text.js'; import { SEEDS } from '../tsearch/seeds.js';
-const { values: a } = parseArgs({ options: { size: { type: 'string', default: '5200' }, 'max-age': { type: 'string', default: '0' }, minutes: { type: 'string', default: '28' }, out: { type: 'string', default: 'data/tsearch' } } }), OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, N = +a.size;
-const VERSION = 3; // Raise it when the crawl changes, so that the next run does not wait for the old index to age.
+import { Net } from './lib/net.mjs'; import { build, wikiLinks, choose, topics, withNotes } from '../tsearch/build.js'; import { tidy } from '../tsearch/text.js'; import { SEEDS } from '../tsearch/seeds.js'; import { otherNames } from '../tsearch/names.js'; import { Engine } from '../tsearch/engine.js'; import { CASES, check } from '../tsearch/cases.js';
+const { values: a } = parseArgs({ options: { size: { type: 'string', default: '6200' }, 'max-age': { type: 'string', default: '0' }, minutes: { type: 'string', default: '28' }, out: { type: 'string', default: 'data/tsearch' } } }), OUT = path.resolve(a.out), start = Date.now(), N = +a.size; let until = start + (a.minutes - 4) * 60000; // The last four minutes belong to the other names and the index.
+const VERSION = 4; // Raise it when the crawl changes, so that the next run does not wait for the old index to age.
 const age = () => { try { const d = JSON.parse(fs.readFileSync(path.join(OUT, 'docs.json'), 'utf8')); return d.version === VERSION ? (Date.now() - Date.parse(d.updated)) / 864e5 : Infinity; } catch { return Infinity; } }; if (age() < +a['max-age']) { console.log('index is recent, nothing to do'); process.exit(0); }
 const AGENT = 'tSearchCrawler', net = new Net({ ua: `${AGENT}/2.0`, perSec: { 'en.wikipedia.org': 6 }, retries: 4 }), API = 'https://en.wikipedia.org/w/api.php', say = m => { console.log(m); if (process.env.GITHUB_ACTIONS) console.log('::notice title=tsearch::' + m); };
 const trouble = {}, api = async p => {
@@ -25,6 +25,11 @@ async function pages(titles) {
   for (const [t, g] of got) if (!g.off && g.x.length > 200) out.set(t, { t, e: g.el, b: tidy(g.x.replace(/\s*\((?:[^()]*(?:listen|pronounced|\/[^()]*\/|IPA)[^()]*)\)/g, '')), to: wikiLinks(g.w) });
   return out;
 }
+/** The other spellings that lead to each page ("WW2", "Flu"), from the redirects that Wikipedia lists for it. */
+async function others(titles) {
+  const got = new Map(titles.map(t => [t, []])); for (let i = 0; i < titles.length; i += 50) { let c = {}; for (let n = 0; n < 12 && c; n++) { const j = await api({ prop: 'redirects', rdprop: 'title', rdnamespace: '0', rdlimit: 'max', titles: titles.slice(i, i + 50).join('|'), ...c }); if (!j) break; c = j.continue; for (const p of j.query?.pages || []) got.get(p.title)?.push(...(p.redirects || []).map(r => r.title)); } }
+  return new Map([...got].map(([t, l]) => [t, otherNames(t, l)]));
+}
 const cut = s => { if (s.length <= 720) return s; const x = s.slice(0, 720), i = Math.max(x.lastIndexOf('. '), x.lastIndexOf('; ')); return i > 300 ? x.slice(0, i + 1) : x.replace(/\s+\S*$/, '') + '…'; };
 const NOTES = JSON.parse(fs.readFileSync(new URL('../tsearch/notes.json', import.meta.url), 'utf8')), alias = new Map(), real = t => { for (let i = 0; i < 4 && alias.has(t); i++) t = alias.get(t); return t; }, docs = new Map(), votes = new Map(), tried = new Set(), links = new Map(), from = new Map(SEEDS.map(t => [t, t])), size = new Map(); let queue = [...new Set([...SEEDS, ...topics(NOTES)])]; for (const t of queue) if (!from.has(t)) from.set(t, t);
 while (docs.size < N && queue.length && Date.now() < until) {
@@ -37,7 +42,8 @@ while (docs.size < N && queue.length && Date.now() < until) {
 }
 const list = [...docs.values()], at = new Map(list.map((d, i) => [d.t, i])); if (list.length < Math.min(300, N * 0.5)) { say(`only ${list.length} pages, index not replaced ${JSON.stringify(trouble)}`); console.log(JSON.stringify({ ...net.stats, trouble })); process.exit(1); }
 for (const d of list) { d.links = [...new Set((links.get(d.t) || []).map(t => at.get(real(t))).filter(i => i != null))]; d.b = cut(d.b); }
-const articles = list.length, all = withNotes(list, NOTES, t => at.get(real(t)));
-const t0 = Date.now(), ix = build(all); fs.mkdirSync(OUT, { recursive: true }); const write = (f, v) => { fs.writeFileSync(path.join(OUT, f + '.tmp'), JSON.stringify(v) + '\n'); fs.renameSync(path.join(OUT, f + '.tmp'), path.join(OUT, f)); };
+until = start + a.minutes * 60000; const also = await others(list.map(d => d.t)), articles = list.length, all = withNotes(list, NOTES, t => at.get(real(t)));
+const t0 = Date.now(), ix = build(all); ix.also = list.map(d => (also.get(d.t) || []).join('|') || 0); fs.mkdirSync(OUT, { recursive: true }); const write = (f, v) => { fs.writeFileSync(path.join(OUT, f + '.tmp'), JSON.stringify(v) + '\n'); fs.renameSync(path.join(OUT, f + '.tmp'), path.join(OUT, f)); };
 write('docs.json', { version: VERSION, updated: new Date().toISOString().slice(0, 16) + 'Z', docs: all.map(d => (d.n ? [d.t, d.b, d.e || 0, d.n, ...(d.src.length ? [d.src] : [])] : [d.t, d.b, d.e || 0])) }); write('index.json', ix);
-say(`${articles} articles and ${all.length - articles} notes, ${all.reduce((s, d) => s + d.links.length, 0)} links, ${new Set(ix.com).size} communities, modularity ${ix.modularity}, built in ${((Date.now() - t0) / 1000).toFixed(1)} s`); console.log(JSON.stringify({ ...net.stats, trouble }));
+say(`${articles} articles with ${ix.also.reduce((s, x) => s + (x ? x.split('|').length : 0), 0)} other names and ${all.length - articles} notes, ${all.reduce((s, d) => s + d.links.length, 0)} links, ${new Set(ix.com).size} communities, modularity ${ix.modularity}, built in ${((Date.now() - t0) / 1000).toFixed(1)} s`); console.log(JSON.stringify({ ...net.stats, trouble }));
+const E = new Engine(JSON.parse(fs.readFileSync(path.join(OUT, 'docs.json'), 'utf8')).docs, ix), miss = CASES.map(c => [c, check(E, c)]).filter(x => !x[1].ok); say(`self-test: ${CASES.length - miss.length} of ${CASES.length} searches put the right page first${miss.length ? '. Missed: ' + miss.map(([c, r]) => `${c.q} → ${r.got?.t || 'nothing'}${r.place ? ` (wanted page number ${r.place})` : r.known ? '' : ' (page not in the index)'}`).join('; ') : ''}`);

@@ -2,6 +2,24 @@
 
 Newest first.
 
+## 3.2.0 (2026-12-22)
+
+### tSearch
+- Short forms and other names lead to the right page: `ww2`, `flu`, `gpu`, `ml`, `ΗΠΑ`, `ΑΕΠ`. Most come from the other spellings that Wikipedia lists for each page. The page says how it read the word, and the words as typed are one click away.
+- Everyday subjects joined the index: health, music, food, sports, cities, countries, animals, companies and Greek places.
+- "What is a black hole" and "black holes" open with the page Black hole.
+- New self-test page: 61 searches run in your browser against the live index, misses included, and a look at how the score of any search adds up.
+- The page builds its index about 40% faster.
+
+### GetMyCoat
+- A practice night with made-up guests: send someone to the desk, take and give back coats, find one without a ticket, remind a guest, close the night. It has its own place in the tab, so the venue's coats are never touched, and it sends nothing.
+
+### Dev Env AI
+- Reads a whole setup guide, pasted or opened as a file: the tools for your own system, the versions it asks for, the commands in order, the settings to fill in, the ports and the people to ask. Commands that delete, switch a protection off or run a downloaded script are held back, and values that look like real secrets are left out.
+
+### Stock Trends
+- Headlines read normally again: "The Tug-of-War", "NASDAQ-100", "$1.1B" instead of the spaces that the news index puts around punctuation.
+
 ## 3.1.0 (2026-12-22)
 
 - Stock Trends has a Backtest page: five years of insider purchases from SEC data sets against closing prices the SEC publishes, next to the S&P 500 and small companies. A new daily job collects it and does nothing while the SEC has no new file.

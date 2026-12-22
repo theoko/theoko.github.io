@@ -31,18 +31,19 @@ const fromUrl = () => { const p = new URLSearchParams(location.search); go({ q: 
 addEventListener('popstate', fromUrl);
 
 // ---------- web and notes ----------
-function web(live, only) {
-  const t0 = performance.now(); let r = E.search(query, { limit: 400 }), asked = ''; const better = E.suggest(query);
+function web(live, only, plain = false) {
+  const t0 = performance.now(); let r = E.search(query, { limit: 400, plain }), asked = ''; const better = plain ? null : E.suggest(query);
   if (better && better !== words(query).join(' ')) { const r2 = E.search(better, { limit: 400 }); if (r2.hits.length && r2.hits[0].score > (r.hits[0]?.score || 0) * 0.8) { asked = query; r = r2; } }
   const now = asked ? better : query, hits = only ? r.hits.filter(x => only(x.d)) : r.hits, ms = performance.now() - t0, q = r.q, rel = !only && relation(E, now, sentences), sure = hits[0] && (r.exact || hits[0].parts.words > 0.3);
   const list = h('div', {}), more = h('button', { class: 'more', type: 'button', onclick: () => rows() }, 'more results'); let n = 0; const rows = () => { list.append(...hits.slice(n, n + 15).map(x => row(x.d, q))); n += 15; more.hidden = n >= hits.length; }; rows();
   const cards = h('div', {}), left = h('div', { class: 'main' }, meta(hits.length ? `About ${nf(hits.length)} ${hits.length === 1 ? 'result' : 'results'} (${Math.max(0.001, ms / 1000).toFixed(3)}s)` : 'No results'),
-    asked && h('div', { class: 'corrected' }, 'Showing results for ', h('b', {}, better), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => { E.exactly = asked; exact(asked, only); } }, `Search instead for “${asked}”`)),
+    asked && h('div', { class: 'corrected' }, 'Showing results for ', h('b', {}, better), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(asked, only) }, `Search instead for “${asked}”`)),
+    r.found.length > 0 && h('div', { class: 'corrected' }, r.found.map((f, i) => [i ? ', ' : '', `“${f.name}” read as `, h('b', {}, bare(E.docs[f.i].t))]), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(query, only) }, 'Search for the words as typed')),
     cards, rel ? relationCard(rel) : hits.length > 1 && overview(E.overview({ ...r, hits }, 8), q), hits.length ? [list, more] : nothing(`Nothing in here matches “${now}”.`, ['Try other words, ask ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'news' }) }, 'the news'), ', ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'forums' }) }, 'the forums'), ' or ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'maps' }) }, 'the map of the world'), '.']));
   fill(out, h('div', { class: 'split' }, left, !only && sure && !hits[0].d.own && panel(hits[0].d, live)));
   if (!only) { const p = findProjects(now); if (p.length) cards.append(...p.map(projectCard)); if (/^[A-Za-z.]{1,6}$/.test(query) || /\b(stock|shares?|insiders?|ticker)\b/i.test(query)) filings().then(f => { const c = live() && companyCard(f, query); if (c) cards.append(c); }, () => {}); }
 }
-function exact(q, only) { const s = E.suggest; E.suggest = () => null; try { query = q; const mine = ++turn; web(() => mine === turn, only); } finally { E.suggest = s; } }
+function exact(q, only) { query = q; const mine = ++turn; web(() => mine === turn, only, true); }
 const row = (d, q) => h('div', { class: 'result' }, h('div', { class: 'url' }, where(d)), h('h6', {}, h(d.own ? 'span' : 'a', open(d), pieces(d.t, q)), ' ', h('span', { class: 'chip-cat' }, '· ' + kind(d)), d.e && [' ', h('a', { class: 'el', lang: 'el', href: 'https://el.wikipedia.org/wiki/' + encodeURIComponent(d.e.replace(/ /g, '_')), ...ext }, d.e)]), h('div', { class: 'snip' }, pieces(E.snippet(d, q, 260), q)));
 /** Sentences taken from the pages, each with the number of its source. The second half opens on request, as in the original. */
 function overview(picked, q, label = '✦ TEDDY OVERVIEW') {

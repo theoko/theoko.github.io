@@ -1,7 +1,7 @@
 // Tokenizer shared by the index builder and the page. Accents are dropped so "Αθηνα" finds "Αθήνα".
 const STOP = new Set(('a an the of to in is are and or for on with at by from as it its how what who when where why which do does did done be been being was were am will would could should can may might i you we they he she him her his them me my your our their this that these those there here about all any some much many s t d ll m re ve also such than then into other more most one two first known used not has have had between during both each including often usually ' +
   'ο η το οι τα του της των τον την τη στο στη στην στον στους στις στα σε με για από απο και είναι ειναι ήταν ηταν ένα ενα μια ένας ενας που πως τι ποιος ποια ποιο δεν μην να θα ως κατά κατα').split(' '));
-export const fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ς/g, 'σ');
+export const fold = s => (/[^\x00-\x7f]/.test(s) ? s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ς/g, 'σ') : s.toLowerCase());
 const STOPF = new Set([...STOP].map(fold));
 /** Light English stemming: plurals and -ing/-ed only, so terms stay readable. Greek words are left alone. */
 export function stem(w) {

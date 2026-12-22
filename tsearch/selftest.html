@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>teddy: self-test</title>
+<meta name="description" content="Real searches, run in your browser against the live index, with the page each one must put first.">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10151a" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>try{var t=localStorage.getItem("teddy-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="teddy.css">
+<link rel="stylesheet" href="selftest.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="topbar">
+    <a class="mini-logo" href="./" aria-label="teddy, home"><span class="t">t</span><span class="rest">eddy</span></a>
+    <a class="back" href="graph.html">✦ knowledge graph</a>
+    <button class="theme-toggle" type="button"></button>
+  </div>
+  <h1 class="title">Self-test</h1>
+  <p class="sub" id="sub">loading the index…</p>
+  <div class="st-tiles" id="tiles" hidden></div>
+  <form class="look" id="look" hidden>
+    <input id="q" type="search" placeholder="Try your own words" aria-label="Try your own words" autocomplete="off" spellcheck="false">
+    <button type="submit">look inside</button>
+  </form>
+  <div id="mine" class="st" aria-live="polite"></div>
+  <div id="board" class="st"></div>
+  <h2 class="part">Most linked pages</h2>
+  <p class="sub">PageRank over the links inside this index. The pages that many others lead to stand higher when two pages fit a search equally well.</p>
+  <div id="hubs" class="st"></div>
+</div>
+<script type="module" src="selftest.js"></script>
+</body>
+</html>
