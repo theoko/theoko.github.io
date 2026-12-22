@@ -171,15 +171,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnickaa.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:j3fpt6-151yrl8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270112T170000Z
-DTEND:20270112T190000Z
-SUMMARY:Senior Citizens Luncheon and Ins Speaker
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.goassumption.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:chet55-1eebcb5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270115T140000Z
@@ -227,6 +218,15 @@ DTEND;VALUE=DATE:20270125
 SUMMARY:GOYO
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15v2h6l-1uv27jo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270125
+SUMMARY:GOYO Grand Rapids
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:v8xmvj-1j5d08i@greek-community-events
@@ -277,15 +277,6 @@ DTEND;VALUE=DATE:20270129
 SUMMARY:Registration for Assumption begins for 2027/2028
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.goassumption.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:2utpom-1t74ldu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270129
-DTEND;VALUE=DATE:20270130
-SUMMARY:??? GOYO at Holy Trinity Grand Rapids
-DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
-URL:https://www.nativitygochurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:18a8rst-r6r327@greek-community-events
@@ -380,16 +371,6 @@ DTEND:20270209T180000Z
 SUMMARY:New Visions (Seniors)
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnickaa.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:5qscfl-mi5hor@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270209T170000Z
-DTEND:20270209T190000Z
-SUMMARY:Senior Citizens Luncheon
-DESCRIPTION:Seniors will have Vasilopita and new board will be seated\nAss
- umption Greek Orthodox Church
-URL:https://www.goassumption.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:ih6ddb-1v8erah@greek-community-events
@@ -719,16 +700,6 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 03/08/2027 Saints and Feast
 URL:https://www.goassumption.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:b80ncg-lvev6y@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270309T170000Z
-DTEND:20270309T190000Z
-SUMMARY:Senior Citizens Luncheon
-DESCRIPTION:Seniors will have Vasilopita and new board will be seated\nAss
- umption Greek Orthodox Church
-URL:https://www.goassumption.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:159m9jp-n464d4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270311
@@ -1024,16 +995,6 @@ DTEND:20270411T180000Z
 SUMMARY:2027 SGA
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnickaa.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:5fcepc-1o5xiy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270413T160000Z
-DTEND:20270413T180000Z
-SUMMARY:Senior Citizens Luncheon
-DESCRIPTION:Seniors will have Vasilopita and new board will be seated\nAss
- umption Greek Orthodox Church
-URL:https://www.goassumption.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1t20t0s-133u860@greek-community-events
