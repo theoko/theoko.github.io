@@ -23,8 +23,8 @@ Newest first.
 
 ### tSearch
 - 843 everyday subjects join the list the crawler starts from: elements, organs, countries, inventors, sports people, food, animals, films. The index grows from 4,866 to 7,600 articles.
-- Greek words are found in every case and number: "νεφρού", "μέλισσες" and "της Αθήνας" lead to Kidney, Bee and Athens. The same holds in your own files. About thirty everyday pages that Wikipedia does not connect to a Greek one have a Greek name here, and a corrected Greek word keeps its accent.
-- The list of all words now comes ready from the crawler, instead of being made anew in every browser. In a test with a slow phone (4G, a quarter of a computer's speed) the search was ready after 6.5 seconds instead of 11 with the larger index. When the file is missing or belongs to other pages, the browser makes the list itself as before.
+- Greek words are found in every case and number: "νεφρού", "μέλισσες" and "της Αθήνας" lead to Kidney, Bee and Athens. The same holds in your own files. 25 everyday pages that Wikipedia does not connect to a Greek one have a Greek name here, and a corrected Greek word keeps its accent.
+- The list of all words now comes ready from the crawler, instead of being made anew in every browser. In a test with a slow phone (4G, a quarter of a computer's speed) the search was ready in under 7 seconds instead of 11 with the larger index. When the file is missing or belongs to other pages, the browser makes the list itself as before.
 - The self-test asks 28 more questions, 16 of them in Greek.
 
 ## 3.29.0 (2026-12-22)
