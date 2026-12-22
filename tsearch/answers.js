@@ -33,7 +33,10 @@ export function chain(nb, weight, a, b, max = 7) {
 }
 /** "How is A connected to B": the chain of links, shared neighbours and a sentence that names both, when there is one. */
 export function relation(engine, query, sentences) {
-  if (!words(query).some(w => CUES.has(w))) return null; const [a, b] = named(engine, query); if (a == null || b == null) return null;
+  if (!words(query).some(w => CUES.has(w))) return null; const [a, b] = named(engine, query); return a == null || b == null ? null : between(engine, a, b, sentences);
+}
+/** How two pages connect: the chain of links, the pages both link to, and a sentence that names both. */
+export function between(engine, a, b, sentences) {
   const { nb, ix, docs } = engine, path = chain(nb, ix.pr, a, b), shared = nb[a].filter(i => nb[b].includes(i)).sort((x, y) => ix.pr[y] - ix.pr[x]).slice(0, 6), key = i => words(docs[i].t.replace(/\s*\(.*$/, '')).join(' '), ka = key(a), kb = key(b); let quote = null;
   // On a third page, "his writings" is about somebody else, so only sentences that stand alone are quoted from there.
   for (const i of [a, b, ...shared, ...nb[a], ...nb[b]]) { const s = sentences(docs[i].b).find(s => { if (i !== a && i !== b && /\b(he|she|his|her|him|it|its|they|their|them|this|these)\b/i.test(s)) return false; const f = ' ' + words(s).join(' ') + ' '; return f.includes(' ' + ka + ' ') && f.includes(' ' + kb + ' '); }); if (s) { quote = { s, d: docs[i] }; break; } }
