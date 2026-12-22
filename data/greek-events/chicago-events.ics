@@ -26,15 +26,6 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:1x1uvt0-1fbfkvm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261221T160000Z
-DTEND:20261221T200000Z
-SUMMARY:3rd Annual Winter Camp - Day 1 — St. George Chicago
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/events/3rd-annual-winter-camp-day-1
-END:VEVENT
-BEGIN:VEVENT
 UID:vdhnih-1vszgo8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261221T230000Z
@@ -150,6 +141,16 @@ LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
  go\, IL 60614\, USA
 DESCRIPTION:Santa at St. George\nSaint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:bhzn2a-15ixwz3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T173000Z
+DTEND:20261224T183000Z
+SUMMARY:Santa Visits St. George — St. George Chicago
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgechicago.net/events/santa-visits-st-george-1-5rfde-
+ wkycy-n5bl5-wtr9e-x66p3
 END:VEVENT
 BEGIN:VEVENT
 UID:ejkomq-k5n4gn@greek-community-events

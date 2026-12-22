@@ -69,6 +69,34 @@ DESCRIPTION:Hellenic Classical Charter School
 URL:https://www.hccs-nys.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1fuabgp-tf95a5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T233000Z
+DTEND:20261224T010000Z
+SUMMARY:Bible Sessions - In Person or Online
+LOCATION:St. Nicholas National Shrine\, 130 Liberty St\, New York\, NY 100
+ 06\, USA
+DESCRIPTION:Register to attend online or in person\, Here! To attend:Onlin
+ e: Those who register using the above link will receive the Zoomlink the 
+ day of the session. In-Person: Kindly arrive at the church by 6:15pm\, 3r
+ d Floor.\nSt. Nicholas Greek Orthodox Church
+URL:https://stnicholaswtc.org/event/bible-sessions-in-person-or-online-33/
+END:VEVENT
+BEGIN:VEVENT
+UID:1z0qu4t-1a7e9pt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261230T233000Z
+DTEND:20261231T010000Z
+SUMMARY:Bible Sessions - In Person or Online
+LOCATION:St. Nicholas National Shrine\, 130 Liberty St\, New York\, NY 100
+ 06\, USA
+DESCRIPTION:Register to attend online or in person\, Here! To attend:Onlin
+ e: Those who register using the above link will receive the Zoomlink the 
+ day of the session. In-Person: Kindly arrive at the church by 6:15pm\, 3r
+ d Floor.\nSt. Nicholas Greek Orthodox Church
+URL:https://stnicholaswtc.org/event/bible-sessions-in-person-or-online-34/
+END:VEVENT
+BEGIN:VEVENT
 UID:1y0g3lo-1c0jvgh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270104T130000Z
@@ -76,6 +104,20 @@ DTEND:20270104T140000Z
 SUMMARY:HCCS opens for instruction
 DESCRIPTION:Hellenic Classical Charter School
 URL:https://www.hccs-nys.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cj4ky3-k6wzvr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T233000Z
+DTEND:20270107T010000Z
+SUMMARY:Bible Sessions - In Person or Online
+LOCATION:St. Nicholas National Shrine\, 130 Liberty St\, New York\, NY 100
+ 06\, USA
+DESCRIPTION:Register to attend online or in person\, Here! To attend:Onlin
+ e: Those who register using the above link will receive the Zoomlink the 
+ day of the session. In-Person: Kindly arrive at the church by 6:15pm\, 3r
+ d Floor.\nSt. Nicholas Greek Orthodox Church
+URL:https://stnicholaswtc.org/event/bible-sessions-in-person-or-online-35/
 END:VEVENT
 BEGIN:VEVENT
 UID:172c58w-1pdljuq@greek-community-events
