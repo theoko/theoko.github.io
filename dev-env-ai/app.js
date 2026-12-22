@@ -3,7 +3,7 @@ import { loadData } from '../assets/lib/data.js';
 import { OS, detect, readProject, guideAsks, plan, script, ask, promptFix } from './planner.js';
 import { SLUGS, probe, readProbe, support } from './doctor.js';
 import { TOOLS } from './registry.js';
-import { isGuide, readGuide, forOs, envFile, SAMPLE } from './guide.js';
+import { hasHeadings, isGuide, readGuide, forOs, envFile, SAMPLE } from './guide.js';
 import { explain, isError, SAMPLE as BROKEN } from './errors.js';
 import { projectFiles, zip } from './files.js'; import { editorFiles, putInto } from './tasks.js';
 import { OLLAMA, MODELS, ollamaModels, ollamaChat, browserChat, forget } from './ai.js';
@@ -126,8 +126,9 @@ function inEditor() {
   return h('div', { class: 'panel stack' }, h('div', { class: 'row between' }, h('h3', {}, 'Run it in VS Code, step by step'), saveButtons(l, 'vscode-tasks.zip', fresh ? 'Save into a folder' : undefined)), already(l),
     h('p', {}, 'VS Code runs this plan in its own terminal, one step after the other. It skips what is already on the computer and stops at the first step that fails. The same file works on macOS, Windows and Linux.'),
     cur.guide && h('p', {}, `The steps of the guide are in it too, each in the folder where it belongs. An .env file that is there stays as it is.${t.waits ? ' Where a person has to decide or fill something in, the terminal says so and waits.' : ''}`),
+    t.parts?.length > 1 && h('details', { class: 'pick', open: t.parts.length < 9 || !!cur.chosen }, h('summary', {}, (n => `${n} of the ${t.parts.length} parts of the guide ${n === 1 ? 'runs' : 'run'} in order`)(t.parts.filter(x => x.on).length)), t.parts.map((x, i) => h('label', {}, h('input', { type: 'checkbox', id: `part${i}`, checked: x.on, onchange: e => { (cur.chosen ||= new Map()).set(i, e.target.checked); show(); $(`#part${i}`)?.focus({ preventScroll: true }); } }), h('span', {}, x.title, h('span', { class: 'small muted' }, x.detail)))), h('p', { class: 'small muted' }, 'Tick what “Follow the guide” should do. Each part is also a task of its own. Tests, clean-up and other parts that not everyone needs are not ticked at first.')),
     h('ol', { class: 'steps' }, h('li', {}, h('p', {}, fresh ? ['Save the files in an empty folder, and open that folder in VS Code. The guide fetches ', h('span', { class: 'mono' }, fresh), ' into it. If you have the project already, save them there.'] : 'Save the files in the project folder, and open that folder in VS Code.')), h('li', {}, h('p', {}, 'Press ', h('span', { class: 'mono' }, mac ? '⇧⌘P' : 'Ctrl+Shift+P'), ', choose “Tasks: Run Task”, and then one of these:'), h('div', { class: 'chips' }, t.main.map(n => h('span', { class: 'tag' }, n)))), t.main[0] === 'Set up this computer' && h('li', {}, h('p', {}, { mac: 'Watch the terminal. Homebrew may ask for your password there.', win: 'Watch the terminal. winget may ask there whether you accept a package’s terms, and Windows whether the installer may run.', linux: 'Watch the terminal. It asks for your password before it installs something.' }[os]))),
-    t.aside?.length > 0 && h('p', { class: 'small muted' }, `Not in the sequence, because not everyone needs them: ${t.aside.join(', ')}. You can still pick them.`), t.left?.length > 0 && h('p', { class: 'small muted' }, 'No task runs ', t.left.map((x, i) => [i ? ', ' : '', h('span', { class: 'mono' }, x.cmd)]), `, because ${t.left.length > 1 ? 'they delete' : 'it deletes'} something for good.`), fileRows(l), os === 'win' && h('p', { class: 'small muted' }, 'For these tasks PowerShell also runs script files that are on this computer, because npm and Python come with some. The setting of Windows stays as it is.'));
+    t.left?.length > 0 && h('p', { class: 'small muted' }, 'No task runs ', t.left.map((x, i) => [i ? ', ' : '', h('span', { class: 'mono' }, x.cmd)]), `, because ${t.left.length > 1 ? 'they delete' : 'it deletes'} something for good.`), fileRows(l), os === 'win' && h('p', { class: 'small muted' }, 'For these tasks PowerShell also runs script files that are on this computer, because npm and Python come with some. The setting of Windows stays as it is.'));
 }
 /** Files that give everyone on the project the same tools. They are drawn from the same plan and nothing is written before the visitor saves them. */
 function shared() {
@@ -155,7 +156,7 @@ function show() {
   editor(); panel();
 }
 function make() {
-  const q = $('#what').value.trim(); if (!q) return toast('Describe your project first.'); if (isError(q)) return fix(q); if (isGuide(q)) return guide(q); log(`🔍 Request: ${q}`); const d = detect(q);
+  const q = $('#what').value.trim(); if (!q) return toast('Describe your project first.'); if (isError(q) && !(isGuide(q) && hasHeadings(q))) return fix(q); if (isGuide(q)) return guide(q); log(`🔍 Request: ${q}`); const d = detect(q);
   if (!d.tools.length) { log('⚠️ No known tool in that text'); return page(h('div', { class: 'panel stack' }, h('h3', {}, 'No known tool in that text'), h('p', { class: 'muted' }, 'Name the languages, frameworks or databases you want, for example “Flask with SQLite”. For anything unusual, ask the AI model.'))); }
   cur = { tools: d.tools, project: d.stacks.flatMap(s => s.project), why: d.why, notes: [] }; tab = 'plan'; show(); toPlan();
 }

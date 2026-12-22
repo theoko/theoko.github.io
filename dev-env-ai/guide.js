@@ -13,13 +13,15 @@ const CMD = [
   ['do', /^docker(-| )compose \S|^docker (build|pull|network|volume|run|exec|start|ps)\b|^(kubectl|helm|terraform|minikube|kind|skaffold|tilt) \w/], ['do', /^make( [\w.-]+)*$|^(just|task|rake|bin\/|\.\/)[\w./-]*( \S+)*$|^(sh|bash|zsh) \S+\.sh\b/],
   ['do', /^go (mod|install|get|generate|build)\b|^go (run|test) \S|^cargo \w+|^(mvn|\.\/mvnw|gradle|\.\/gradlew) \S|^dotnet \w+|^(composer|bundle|gem|bundler) \w+|^(flutter|dart) \w+|^(createdb|createuser|psql|mysql|mongosh|redis-cli|redis-server|pg_ctl|alembic|flyway|prisma|django-admin)\b( -?\S+)*$/], ['do', /^(curl|wget|Invoke-WebRequest|iwr|irm) \S*-?\S*/], ['do', /^(sudo )?(rm|systemctl|service|launchctl|chown|kill|killall|dd|mkfs\S*) \S/], ['do', /^code (\.|--install-extension)/],
 ];
+/** A script of the project, by any name. */
+const SCRIPT = /^(npm|pnpm|yarn|bun) (?!publish|unpublish|version|owner|token|deprecate)(run )?[a-z@][\w@:./-]*( \S+)*$/;
 const PROSE = /[a-z]\. |[.:!?]$|\b(the|your|you|this|then|that|sure|please|should|will|is|are)\b/i, PROMPT = /^\s*(?:\$|>|%|❯|➜|PS(?: [A-Z]:[^>]*)?>|C:\\[^>]*>|[\w.-]+@[\w.-]+:?[^$#]*[$#])\s+(?=\S)/;
 const kindOf = (s, sure) => { if (s.length > 400 || (!sure && PROSE.test(s.replace(/(["']).*?\1/g, '')))) return null; return CMD.find(([, re]) => re.test(s))?.[0] || null; };
 
 /** Why a person should read a command twice before running it, or nothing. */
 export function risk(c) {
   if (/\b(curl|wget|iwr|irm|invoke-webrequest)\b.*(\|\s*(sudo\s+)?(ba|z|da)?sh\b|\|\s*(sudo\s+)?(python3?|node|perl|iex)\b|iex)|(ba|z)?sh -c ["']?\$\((curl|wget)|<\((curl|wget)/i.test(c)) return 'It downloads a script and runs it at once. Open the address first and read it.';
-  if (/\brm\s+(-\w*[rf]\w*\s+)+|\bdel \/|\bformat [a-z]:|\bmkfs|\bdd if=|remove-item.*-recurse|drop (database|table)|docker system prune|down (-\w+ )*(-v|--volumes)|terraform destroy|kubectl delete|helm uninstall|\bflush(all|db)\b|git (reset --hard|clean -\w*f)/i.test(c)) return 'It deletes something for good.';
+  if (/\brm\s+(-\w*[rf]\w*\s+)+|\bdel \/|\bformat [a-z]:|\bmkfs|\bdd if=|remove-item.*-recurse|drop (database|table)|docker system prune|down (-\w+ )*(-v|--volumes)|(volume|image|container|builder|network) prune|terraform destroy|kubectl delete|helm uninstall|\bflush(all|db)\b|git (reset --hard|clean -\w*f)/i.test(c)) return 'It deletes something for good.';
   if (/chmod (-R )?(777|a\+rwx)|--no-check-certificate|curl .*(\s-k\b|--insecure)|strict-ssl false|sslverify false|--privileged|set-executionpolicy (bypass|unrestricted)|NODE_TLS_REJECT_UNAUTHORIZED=0/i.test(c)) return 'It switches a protection off.';
   if (/^sudo (?!apt|snap|dnf|yum|pacman|systemctl|service|npm)/.test(c)) return 'It runs with full rights on your computer.'; return '';
 }
@@ -38,6 +40,9 @@ const NEED = /\b(need|needs|needed|require[sd]?|requirements?|prerequisites?|ins
 /** True for text that is a guide and not a wish: several lines with a command among them. */
 export const isGuide = text => { const l = text.split('\n').filter(x => x.trim()); return l.length > 2 && (text.length > 600 || l.some(x => kindOf(x.replace(PROMPT, '').trim(), PROMPT.test(x)))); };
 
+/** A README often quotes an error message. Its headings say that it is a guide all the same. */
+export const hasHeadings = text => (text.match(/^#{1,4} \S/gm) || []).length > 1;
+
 export function readGuide(text) {
   const lines = String(text).replace(/\r/g, '').replace(/\u00a0/g, ' ').split('\n').slice(0, 1500), sections = [], env = new Map(), ports = new Map(), versions = new Map(), asks = [], why = new Map(), maybe = new Map(), own = new Set(), extra = []; let title = '', fence = null, console_ = false, held = '';
   const add = (cmd, kind) => { let s = sections.at(-1); if (!s || s.title !== title) sections.push(s = { title, commands: [] }); if (!s.commands.slice(s.commands.findLastIndex(c => c.kind === 'cd') + 1).some(c => c.cmd === cmd) && s.commands.at(-1)?.cmd !== cmd) s.commands.push({ cmd, kind, risk: risk(cmd) }); }, tool = (id, line) => { if (NAME.has(id) && !why.has(id)) why.set(id, short(line)); };
@@ -50,12 +55,12 @@ export function readGuide(text) {
     const e = line.match(/^(?:export |set |setx |\$env:)?([A-Z][A-Z0-9_]{2,}) ?[=:] ?(.*)$/); if (e && (/=/.test(line) || (inside && /ya?ml|env/.test(fence))) && !/^\s*[A-Z]+:\s*\w+ \w+ \w+/.test(line)) { setting(e[1], e[2], /^(export |set |setx |\$env:)/.test(line)); return; }
     if (!inside && !typed) {
       const h = raw.match(/^\s{0,3}#{1,5}\s+(.+?)\s*#*$/) || raw.match(/^\s*(?:step\s*)?\d+[.):]\s+([^`]{3,70})$/i) || (/^[A-ZΑ-Ω][^.`]{2,60}:?$/.test(raw.trim()) && !(lines[n - 1] || '').trim() ? [0, raw.trim()] : null); if (h && !kindOf(h[1].trim(), false)) title = short(h[1].replace(/:$/, ''), 70);
-      for (const m of raw.matchAll(/`([^`]+)`/g)) { const c = m[1].replace(PROMPT, '').trim(), k = kindOf(c, true); if (/^[A-Z][A-Z0-9]*_[A-Z0-9_]+$/.test(c)) setting(c, null); else if (k && /\s/.test(c)) take(c, k, raw); }
+      for (const m of raw.matchAll(/`([^`]+)`/g)) { const c = m[1].replace(PROMPT, '').trim(), k = kindOf(c, true), x = c.match(/^(?:export |set |setx |\$env:)([A-Z][A-Z0-9_]{2,}) ?= ?(.+)$/); if (x) setting(x[1], x[2], true); else if (/^[A-Z][A-Z0-9]*_[A-Z0-9_]+$/.test(c)) setting(c, null); else if (k && /\s/.test(c)) take(c, k, raw); }
       if (/(?<![-\w])(ask (your|the|a|an|someone|somebody|in|on|for (access|an? )|[@#])|request (access|an? invit|permission)|contact (your|the|[@#])|(need|get|have) (access|permission|an invit)|(added|invited) to the)|\bvpn\b|\blicen[cs]e key\b/i.test(raw) && raw.trim().length > 12 && asks.length < 8 && !/^\s{0,3}#/.test(raw)) asks.push(short(raw, 180));
     }
     const bullet = line.replace(/^[-*•]\s+|^\d+[.)]\s+/, ''), c = inside ? line : bullet, k = inside && !shell ? null : console_ && inside && !typed ? null : kindOf(c.replace(/\s+#\s.*$/, ''), inside || typed); if (k) take(c.replace(/\s+#\s.*$/, ''), k, raw);
     // A line of a shell block that is none of the known commands is still a step of the guide, so it must not get lost.
-    else if ((typed || (inside && !console_ && /^(sh|bash|shell|zsh|powershell|ps1|bat|cmd)$/.test(fence))) && /^[a-z][\w.-]*(\s+\S|$)/i.test(line)) add(line.replace(/\s+#\s.*$/, ''), 'other');
+    else if (inside ? typed || (!console_ && /^(sh|bash|shell|zsh|powershell|ps1|bat|cmd)$/.test(fence)) : typed && !/^\s*>/.test(raw) && !PROSE.test(line)) { const own = line.replace(/\s+#\s.*$/, ''); if (/^[a-z][\w.-]*(\s+\S|$)/i.test(own)) add(own, SCRIPT.test(own) ? 'do' : 'other'); }
     for (const m of raw.matchAll(/(?:localhost|127\.0\.0\.1|0\.0\.0\.0):(\d{2,5})(\/[\w/-]*)?|\bport[s:]?\s+`?(\d{4,5})\b/gi)) { const p = +(m[1] || m[3]); if (p < 65536 && !ports.has(p)) ports.set(p, { port: p, path: m[2] || '', line: short(raw) }); }
     if (inside && !shell) return; const said = raw.replace(NOT, ' ').replace(/<\/?[a-z][^>]*>/gi, ' ').replace(/\]\([^)]*\)/g, '] ').replace(/https?:\/\/\S+/g, ' '), needed = !!k || typed || NEED.test(said) || NEED.test(title);
     for (const m of said.matchAll(VERSION)) { const k = m[1].toLowerCase(), id = ID[k] || k; if (k === 'go' && !/go(lang)?\s*(version\s*)?v?\d+\.\d+/i.test(m[0])) continue; if (/^(npm|pnpm|yarn)$/.test(k)) { tool(id, raw); continue; } if (id === 'python' && /^[23]$/.test(m[2])) continue; tool(id, raw); if (!versions.has(id)) versions.set(id, { id, name: NAME.get(id) || m[1], version: m[2], min: !!m[3] || />|≥|\^|~/.test(m[0]) }); }

@@ -2,6 +2,21 @@
 
 Newest first.
 
+## 3.16.0 (2026-12-22)
+
+### Dev Env AI
+- A pasted setup guide runs inside VS Code too, as the original extension did it. Its steps become tasks that run one after the other, each in the folder where the guide has it, with the Python environment open and the settings that the guide types. Programs that keep running, such as a web server, start in terminals of their own.
+- The terminal waits for you where a person has to decide or fill something in: a script that comes straight from the internet, a cluster or cloud account, a command that this page does not know, an empty line in the .env file. An .env file that is there already stays as it is.
+- You tick which parts of the guide run. Tests, clean-up, deployment and other parts that not everyone needs are not ticked at first. No task deletes something by itself.
+- The page reads guides more completely: "cd web && npm install" and the same command in a second folder were lost before. A README that quotes an error message is read as a guide.
+
+### Stock Trends
+- Cycle: "What the market costs". The value of all public U.S. shares against GDP in every quarter since 1952, their price against ten years of profits, and how much shares grew in the ten years after each quarter. The numbers come from the Federal Reserve's Financial Accounts, and the page says what they do not prove. It has no vote on where the cycle stands.
+
+### Greek Events
+- Montreal: the services of the Greek Orthodox Community of West Island and two celebrations of its school, read from its own pages.
+- Titles that a site writes in capitals are easier to read now.
+
 ## 3.15.1 (2026-12-22)
 
 - Argus: the lists in "Who is behind it?" start right under their headings, also when a longer one is open beside them.
