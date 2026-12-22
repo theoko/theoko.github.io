@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { build, pagerank, louvain, svd, wikiLinks, choose } from '../tsearch/build.js'; import { Engine, sentences, mark, dist } from '../tsearch/engine.js'; import { tokens, tidy } from '../tsearch/text.js';
+import { build, pagerank, louvain, svd, wikiLinks, choose } from '../tsearch/build.js'; import { Engine, sentences, mark, dist } from '../tsearch/engine.js'; import { tokens, tidy, words } from '../tsearch/text.js'; import { otherNames, Names, SHORT } from '../tsearch/names.js'; import { CASES, check, fits } from '../tsearch/cases.js';
 const topic = (name, titles, words, el) => Array.from({ length: 12 }, (_, i) => ({ t: `${name} ${titles.split(' ')[i]}`, b: `${name} is about ${words[i % words.length]} and ${words[(i + 1) % words.length]}. It also covers ${words[(i + 2) % words.length]} in some detail. Nobody agrees on ${words[(i + 3) % words.length]}.`, e: i ? 0 : el }));
 const docs = [...topic('Astronomy', 'basics history theory observatory catalog missions clubs debates records methods sites future', ['planets', 'telescopes', 'galaxies', 'orbits', 'comets'], 'Αστρονομία'), ...topic('Cooking', 'basics recipes hygiene schools restaurants tools books regions markets menus festivals careers', ['bread', 'soup', 'ovens', 'spices', 'knives'], 'Μαγειρική')].map((d, i, a) => ({ ...d, links: a.map((_, j) => j).filter(j => j !== i && (j < 12) === (i < 12) && (j % 12 === 0 || (i + j) % 5 === 0)) }));
 const ix = build(docs, { k: 8 }), E = () => new Engine(docs.map(d => [d.t, d.b, d.e]), ix), top = (e, q) => e.search(q).hits[0]?.d.t;
@@ -60,4 +60,26 @@ test('answers: projects by name only, follow-ups keep their subject', () => {
 test('rankings: people count once, buying weighs more than selling, holders match by company name', () => {
   const r = rankCompanies({ insiders: [{ t: 'AA', c: 'Alpha Inc', o: 'P', b: 1, v: 5, f: '2026-01-02' }, { t: 'AA', c: 'Alpha Inc', o: 'P', b: 1, v: 5, f: '2026-01-03' }, { t: 'BB', c: 'Beta Corp', o: 'Q', b: 0, v: 9, f: '2026-01-02' }], congress: [{ ticker: 'BB', asset: 'Beta', name: 'R', filed: '2026-01-04' }], holders: [{ company: 'ALPHA, INC.', holder: 'H', f: '2026-01-05' }] });
   assert.deepEqual(r.map(x => [x.t, x.score, x.last]), [['AA', 5, '2026-01-05'], ['BB', 3, '2026-01-04']]); assert.equal(r[0].bought, 10); assert.equal(r[0].share, 1);
+});
+
+const small = (pages, also) => { const l = pages.map(([t, b, e]) => ({ t, b: `${t}. ${b}`, e: e || 0, links: [] })), ix = build(l, { k: 4 }); ix.also = also; return new Engine(l.map(d => [d.t, d.b, d.e]), ix); };
+const PAGES = [['World War II', 'A global conflict of the last century.', 'Βʹ Παγκόσμιος Πόλεμος'], ['Influenza', 'An illness of the airways that comes every winter.', 'Γρίπη'], ['Machine learning', 'Programs that learn from data.'], ['ML (programming language)', 'ML is a language. ML has types, and ML came from a lab.'], ['United States', 'A country in North America.'], ['World Health Organization', 'An agency for health.'], ['Black hole', 'A star that fell in.'], ['Flute', 'A flu flu sound comes from this instrument.'], ['UK garage', 'A kind of dance music.'], ['United Kingdom', 'A country in Europe.']], ALSO = ['WW2|WWII|Second World War', 'Flu|The flu', 0, 0, 'USA', 'WHO', 0, 0, 0, 'UK|Britain'];
+test('other names: short forms lead to the page, the words as typed stay one click away', () => {
+  const e = small(PAGES, ALSO), first = (q, o) => e.search(q, o).hits[0]?.d.t;
+  for (const [q, t] of [['ww2', 'World War II'], ['WWII', 'World War II'], ['what was the second world war', 'World War II'], ['flu', 'Influenza'], ['ml', 'Machine learning'], ['usa', 'United States'], ['ΗΠΑ', 'United States'], ['γριπη', 'Influenza'], ['uk', 'United Kingdom'], ['who', 'World Health Organization']]) assert.equal(first(q), t, q);
+  assert.equal(first('ml', { plain: true }), 'ML (programming language)'); assert.equal(first('flu', { plain: true }), 'Flute'); assert.deepEqual(e.search('ww2').found.map(f => [f.name, e.docs[f.i].t]), [['ww2', 'World War II']]); assert.equal(e.suggest('wwii'), null); assert.equal(e.complete('ww2')[0], 'World War II');
+  assert.deepEqual(named(e, 'how are ww2 and the uk connected').map(i => e.docs[i].t), ['World War II', 'United Kingdom']);
+});
+test('other names: a title is never rewritten, and small words stay words', () => {
+  const e = small(PAGES, ALSO), read = q => e.read(q).text; assert.equal(read('uk garage'), 'uk garage'); assert.equal(read('who is tired'), 'who is tired'); assert.equal(read('tell us more'), 'tell us more'); assert.match(read('WHO health report'), /^World Health Organization/); assert.match(read('us health'), /^United States/); assert.equal(read('the flute'), 'the flute'); assert.equal(read(''), '');
+  assert.equal(e.search('what is a black hole').hits[0].d.t, 'Black hole'); assert.equal(e.search('black holes').hits[0].d.t, 'Black hole'); assert.equal(e.search('black holes').exact, true);
+});
+test('other names: only spellings that add something are kept', () => {
+  assert.deepEqual(otherNames('World War II', ['World war ii', 'WW2', 'World War 2', 'Second World War', 'WWII', 'Causes of World War II', 'The World War II', 'WW2 (film)', 'A very long name that nobody would ever type here', '1939']).sort(), ['Second World War', 'WW2', 'WWII', 'World War 2']);
+  assert.ok(otherNames('X', Array.from({ length: 40 }, (_, i) => 'Name ' + String.fromCharCode(97 + i % 26) + i)).length <= 8);
+  const all = Object.values(SHORT).flatMap(s => s.split('|')); assert.ok(all.every(s => words(s).length && words(s).length <= 5)); assert.equal(new Names([], new Map()).find('ww2').length, 0);
+});
+test('self-test: knows a hit, a near miss and a page that is not there', () => {
+  const e = small(PAGES, ALSO); assert.deepEqual([check(e, { q: 'ww2', want: 'World War II' }).ok, check(e, { q: 'machine learnin', want: 'Machine *' }).ok], [true, true]); const miss = check(e, { q: 'ml', want: 'ML (programming language)' }); assert.equal(miss.ok, false); assert.equal(miss.known, true); assert.equal(check(e, { q: 'flu', want: 'Opera' }).known, false);
+  assert.ok(fits('Python *', 'Python (programming language)') && fits('* Commission', 'Trade Commission') && !fits('Film', 'Film editing')); assert.ok(CASES.length > 50); assert.equal(new Set(CASES.map(c => c.q)).size, CASES.length);
 });
