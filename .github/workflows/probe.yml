@@ -14,4 +14,4 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: node tools/wd.mjs
+      - run: node tools/wb.mjs
