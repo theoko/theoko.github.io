@@ -5,7 +5,7 @@ const web = [{ path: 'requirements.txt', text: 'django\npytest\n' }, { path: 'we
 
 test('the plan as tasks: every step on every system, in the order in which they need each other', () => {
   const j = read({ tools: ['typescript', 'postgres'] }), all = task(j, 'Set up this computer'); assert.equal(j.version, '2.0.0'); assert.equal(all.dependsOrder, 'sequence'); assert.deepEqual(all.dependsOn, ['Check the package manager', 'Install Node.js LTS', 'Install TypeScript', 'Install PostgreSQL', 'Look for every tool']);
-  for (const n of all.dependsOn) for (const s of SYSTEMS) assert.ok(task(j, n)[s].command, `${n} on ${s}`); const node = task(j, 'Install Node.js LTS'); assert.match(node.osx.command, /brew install node; fi$/); assert.match(node.windows.command, /winget install --source winget --exact --id OpenJS\.NodeJS\.LTS/); assert.match(node.linux.command, /^if command -v apt-get [^;]+; then .*sudo apt-get install -y nodejs npm; fi; elif command -v dnf /);
+  for (const n of all.dependsOn) for (const s of SYSTEMS) assert.ok(task(j, n)[s].command, `${n} on ${s}`); const node = task(j, 'Install Node.js LTS'); assert.match(node.osx.command, /brew install node; fi$/); assert.match(node.windows.command, /winget install --source winget --exact --id OpenJS\.NodeJS\.LTS/); assert.match(node.linux.command, /^if command -v apt-get [^;]+; then .*sudo apt-get install -y nodejs npm && sudo npm install -g n && sudo n lts; fi; elif command -v dnf /);
   assert.ok(!j.tasks.some(t => /the project/.test(t.label))); assert.deepEqual(editorFiles({ tools: [] }), []);
 });
 test('no command holds what VS Code or its PowerShell line would read in another way', () => {

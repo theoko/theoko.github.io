@@ -5,7 +5,7 @@
 const P = (id, name, words, o) => ({ id, name, words, needs: [], ...o });
 export const TOOLS = [
   P('git', 'Git', ['git', 'github', 'gitlab', 'version control'], { brew: 'git', winget: 'Git.Git', apt: 'git', dnf: 'git', pac: 'git', check: 'git --version' }),
-  P('node', 'Node.js LTS', ['node', 'nodejs', 'node.js', 'npm', 'javascript', 'js'], { brew: 'node', winget: 'OpenJS.NodeJS.LTS', apt: 'nodejs npm', dnf: 'nodejs npm', pac: 'nodejs-lts-krypton npm', check: 'node --version' }),
+  P('node', 'Node.js LTS', ['node', 'nodejs', 'node.js', 'npm', 'javascript', 'js'], { brew: 'node', winget: 'OpenJS.NodeJS.LTS', apt: 'nodejs npm', dnf: 'nodejs npm', pac: 'nodejs-lts-krypton npm', check: 'node --version', then: { linux: ['sudo npm install -g n', 'sudo n lts'] } }),
   P('typescript', 'TypeScript', ['typescript', 'ts', 'tsc'], { needs: ['node'], npm: 'typescript', pac: 'typescript', check: 'tsc --version' }),
   P('pnpm', 'pnpm', ['pnpm'], { needs: ['node'], brew: 'pnpm', winget: 'pnpm.pnpm', npm: 'pnpm', pac: 'pnpm', check: 'pnpm --version' }),
   P('yarn', 'Yarn', ['yarn'], { needs: ['node'], brew: 'yarn', winget: 'Yarn.Yarn', npm: 'yarn', pac: 'yarn', check: 'yarn --version' }),
@@ -19,7 +19,7 @@ export const TOOLS = [
   P('conda', 'Conda (Miniforge)', ['conda', 'anaconda', 'miniconda', 'miniforge', 'mamba'], { brew: 'cask:miniforge', winget: 'CondaForge.Miniforge3', dnf: 'conda', link: 'https://conda-forge.org/download/', check: 'conda --version' }),
   P('java', 'Java 21 (Temurin)', ['java', 'jdk', 'openjdk', 'jvm'], { brew: 'cask:temurin@21', winget: 'EclipseAdoptium.Temurin.21.JDK', apt: 'openjdk-21-jdk', dnf: 'java-25-openjdk-devel', nameOn: { fedora: 'Java 25' }, pac: 'jdk21-openjdk', check: 'java -version', code: ['vscjava.vscode-java-pack'] }),
   P('maven', 'Maven', ['maven', 'mvn'], { needs: ['java'], brew: 'maven', apt: 'maven', link: 'https://maven.apache.org/install.html', dnf: 'maven', pac: 'maven', check: 'mvn --version' }),
-  P('gradle', 'Gradle', ['gradle'], { needs: ['java'], brew: 'gradle', apt: 'gradle', link: 'https://gradle.org/install/', pac: 'gradle', check: 'gradle --version' }),
+  P('gradle', 'Gradle', ['gradle'], { needs: ['java'], brew: 'gradle', link: 'https://gradle.org/install/', pac: 'gradle', check: 'gradle --version' }),
   P('kotlin', 'Kotlin', ['kotlin'], { needs: ['java'], brew: 'kotlin', snap: 'kotlin --classic', link: 'https://kotlinlang.org/docs/command-line.html', pac: 'kotlin', check: 'kotlinc -version' }),
   P('scala', 'Scala', ['scala'], { needs: ['java'], brew: 'scala', link: 'https://www.scala-lang.org/download/', check: 'scalac -version', code: ['scalameta.metals'] }),
   P('sbt', 'sbt', ['sbt'], { needs: ['java'], brew: 'sbt', winget: 'sbt.sbt', pac: 'sbt', link: 'https://www.scala-sbt.org/download', check: 'sbt --script-version', code: ['scalameta.metals'] }),

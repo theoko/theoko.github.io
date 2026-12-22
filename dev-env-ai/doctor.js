@@ -2,11 +2,11 @@
 import { TOOLS, checkOf } from './registry.js'; import { familyOf, install, isLinux } from './linux.js';
 const byId = new Map(TOOLS.map(t => [t.id, t]));
 
-// "t" asks one tool. Only the number is kept of what a tool says, because some also print settings and addresses.
-const ASK_WIN = String.raw`function t($n, $c, $a) { $x = Get-Command $c -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1; if ($x -and ($n -eq 'winget' -or $x.Source -notlike '*\WindowsApps\*')) { $o = (& $x.Source $a 2>&1 | ForEach-Object { "$_" } | Where-Object { $_ -notmatch '^Picked up' }) -join ' '; "$($n): " + [regex]::Match($o, '\d+\.\d+(\.\d+)*').Value } }`;
+// "t" asks one tool. Only the number is kept of what a tool says, because some also print settings and addresses. A tool that fails can name the version of another one, so lines with an error do not count.
+const ASK_WIN = String.raw`function t($n, $c, $a) { $x = Get-Command $c -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1; if ($x -and ($n -eq 'winget' -or $x.Source -notlike '*\WindowsApps\*')) { $o = (& $x.Source $a 2>&1 | ForEach-Object { "$_" } | Where-Object { $_ -notmatch '^Picked up|could not|error' }) -join ' '; "$($n): " + [regex]::Match($o, '\d+\.\d+(\.\d+)*').Value } }`;
 // On a Mac without the developer tools, git, cc and python3 are stand-ins in /usr/bin that open an installer window, and java is one without Java. Those are asked only when the real thing is there.
 const STAND_IN = 'case "$(command -v "$1")" in /usr/bin/git|/usr/bin/cc|/usr/bin/python3) xcode-select -p >/dev/null 2>&1 || return 0;; /usr/bin/java) /usr/libexec/java_home >/dev/null 2>&1 || return 0;; esac; ';
-const askSh = mac => `t() { n=$1; shift; command -v "$1" >/dev/null 2>&1 || return 0; ${mac ? STAND_IN : ''}echo "$n: $("$@" 2>&1 </dev/null | grep -v '^Picked up' | grep -oE '[0-9]+[.][0-9]+([.][0-9]+)*' | head -n 1)"; }`;
+const askSh = mac => `t() { n=$1; shift; command -v "$1" >/dev/null 2>&1 || return 0; ${mac ? STAND_IN : ''}echo "$n: $("$@" 2>&1 </dev/null | grep -viE '^picked up|could not|error' | grep -oE '[0-9]+[.][0-9]+([.][0-9]+)*' | head -n 1)"; }`;
 /** One command for the terminal. It prints "tool: version" for each tool it finds and changes nothing. */
 export function probe(os, ids = TOOLS.map(t => t.id)) {
   const list = ids.map(id => byId.get(id)).map(t => [t.id, checkOf(t, os)]).filter(x => x[1]);

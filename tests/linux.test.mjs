@@ -60,3 +60,16 @@ test('a pinned version that gets no more fixes is noticed', () => {
 test('a system that brings another version says which', () => {
   assert.equal(plan({ tools: ['java'] }, 'fedora').steps[0].name, 'Java 25'); assert.equal(plan({ tools: ['java'] }, 'arch').steps[0].name, 'Java 21 (Temurin)');
 });
+
+test('what a real installation on Ubuntu showed', () => {
+  // Ubuntu 24.04 has Node 18, which gets no more fixes, and a Gradle of 2018 that stops at Java 21.
+  assert.deepEqual(plan({ tools: ['node'] }, 'linux').steps[0].commands, ['sudo apt-get install -y nodejs npm', 'sudo npm install -g n', 'sudo n lts']);
+  const gradle = plan({ tools: ['gradle'] }, 'linux').steps.at(-1); assert.equal(gradle.commands, null); assert.equal(gradle.link, 'https://gradle.org/install/');
+  const [e] = explain("** (Mix) You're trying to run :phx_new on Elixir v1.14.0 but it has declared in its mix.exs file it supports only Elixir ~> 1.15", 'linux'); assert.match(e.why, /wants Elixir 1\.15 or newer/); assert.match(e.steps[0].cmd, /ppa:rabbitmq/); assert.match(explain('Phoenix v1.8.1 requires at least Elixir v1.15', 'arch')[0].steps[0].cmd, /^sudo pacman -Syu elixir erlang$/);
+});
+
+test('an error is not a version', { skip: process.platform === 'win32' }, () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'probe-')), put = (n, s) => { fs.writeFileSync(path.join(dir, n), `#!/bin/sh\n${s}\n`); fs.chmodSync(path.join(dir, n), 0o755); };
+  put('gradle', `echo "Could not determine java version from '21.0.13.1'." >&2; exit 1`); put('mvn', "echo 'Apache Maven 3.9.11'");
+  const got = readProbe(execFileSync('sh', ['-c', probe('linux', ['gradle', 'maven'])], { env: { PATH: `${dir}:${process.env.PATH}` } }).toString()); assert.equal(got.have.get('maven').version, '3.9.11'); assert.equal(got.have.has('gradle'), false);
+});
