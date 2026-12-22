@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { dedupe, plausible } from '../greek-events/extract.js'; import { elsewhere } from '../greek-events/elsewhere.js';
-import { clock, festivalOf, hourFor, microEvents, oneEvent, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { PUPILS, SITES, siteOf, hostOf, withSites } from '../greek-events/sites.js'; import { CITIES } from '../greek-events/cities.js'; import { checkUrl } from '../argus/guard.js';
+import { calm, dedupe, plausible } from '../greek-events/extract.js'; import { elsewhere } from '../greek-events/elsewhere.js';
+import { clock, festivalOf, hourFor, microEvents, oneEvent, tableEvents, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { PUPILS, SITES, siteOf, hostOf, withSites } from '../greek-events/sites.js'; import { CITIES } from '../greek-events/cities.js'; import { checkUrl } from '../argus/guard.js';
 const opt = { tz: 'Australia/Sydney', from: '2026-12-22', to: '2027-05-21', source: 'Sample Parish', page: 'https://example.org/events' }, short = l => l.map(e => [e.title, e.start, e.end, e.place, e.url]);
 
 test('Wix: the list in the page, in the time of the city, without cancelled or undated ones', () => {
@@ -63,3 +63,14 @@ test('one event for each event: marks and counts in front of a title, festivals 
   assert.equal(t('Anastasi at Midnight', '2027-05-02T00:00', null)[0], '2027-05-02T00:00'); assert.equal(t('Liturgy', '2027-05-02T00:00', null, 'service')[0], '2027-05-02T00:00'); assert.equal(t('Party', '2027-01-02T00:00', '2027-01-02T03:00')[0], '2027-01-02T00:00');
 });
 test('links to sites that are not read: every city has one, and all are web addresses', () => { for (const c of [...CITIES.map(c => c.id), 'custom', 'constructor']) { const l = elsewhere(c); assert.ok(l.length); for (const x of l) { assert.match(x.web, /^https:\/\//); assert.ok(x.name && x.en && x.el); } } assert.ok(!Object.values(SITES).flat().some(s => ['empiria.events', 'cypriotfederation.org.uk', 'greekorthodox.org.au', 'thegreekend.com'].some(h => s.web.includes(h)))); });
+test('tables: full dates, and numbers with a weekday under the name of a month', () => {
+  const row = (...c) => `<tr>${c.map(x => `<td style="width: 9%">${x}</td>`).join('')}</tr>`, read = (html, from = '2026-12-22') => tableEvents(html, { ...opt, from }).map(e => [e.start, e.title]);
+  // Its own row of headings, a number in front, and days on which a school is only closed.
+  assert.deepEqual(read(`<table><thead><tr><th>#</th><th>Date</th><th>Events</th></tr></thead><tbody>${row(1, '19 December 2026', 'Christmas Celebration')}${row(2, '9 January 2027', 'School opens')}${row(3, 'Sat, 13 March 2027', 'Apokries Dinner')}${row('', '', '')}</tbody></table>`), [['2027-03-13', 'Apokries Dinner']]);
+  const list = `<h2>Program</h2><p><strong>DECEMBER</strong><strong> 202</strong><strong>6   and   the twelve days</strong></p><table>${row('24 THU.', 'Royal Hours</p><p>Vespers', '<strong>5:00 p.m.</strong>')}${row('26 Fri', 'Divine Liturgy', '8:30 a.m.')}${row('27 SUN.', 'Sunday after the Nativity', '8:30 a.m.')}${row('1 FRI.', 'Feast of Saint Basil', '8:30 a.m.')}${row('Wed 6', 'Theophany', '8:30 a.m.')}</table>`;
+  assert.deepEqual(read(list), [['2026-12-24T17:00', 'Royal Hours – Vespers'], ['2026-12-27T08:30', 'Sunday after the Nativity'], ['2027-01-01T08:30', 'Feast of Saint Basil'], ['2027-01-06T08:30', 'Theophany']]); // The 26th is no Friday.
+  assert.deepEqual(read(list.replace('202</strong><strong>6', '202</strong><strong>5')), []); assert.deepEqual(read(`<table>${row('27 SUN.', 'Divine Liturgy', '8:30 a.m.')}</table>`), []); // An old program, and one without a month.
+});
+test('titles in capitals are written in normal letters, names of groups stay', () => {
+  for (const [a, b] of [['EVE OF THEOPHANY - ROYAL HOURS', 'Eve of Theophany - Royal Hours'], ['GOYA @ THE ICE RINK', 'GOYA @ the Ice Rink'], ['SUNDAY 14TH OF LUKE', 'Sunday 14th of Luke'], ['St. JOHN THE BAPTIST – DIVINE LITURGY', 'St. John the Baptist – Divine Liturgy'], ['CHRISTMAS DAY Matins and Divine Liturgy', 'Christmas Day Matins and Divine Liturgy'], ['HALL: THE BIG DINNER', 'Hall: The Big Dinner'], ['AHEPA', 'AHEPA'], ['ΠΑΝΗΓΥΡΙ ΤΟΥ ΑΓΙΟΥ', 'ΠΑΝΗΓΥΡΙ ΤΟΥ ΑΓΙΟΥ'], ['PTO and YAL Dinner', 'PTO and YAL Dinner'], ['A Greek Night', 'A Greek Night']]) assert.equal(calm(a), b);
+});

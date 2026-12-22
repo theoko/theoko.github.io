@@ -1,11 +1,9 @@
 // The plan as tasks that VS Code runs one after the other in its own terminal. Pure functions that return text, nothing in here runs.
 // One file serves everyone on a project: each task holds the command for macOS, Windows and Linux, and VS Code picks the right one.
-import { ALREADY, plan } from './planner.js'; import { extensions, safe } from './files.js';
+import { ALREADY, plan } from './planner.js'; import { extensions, safe } from './files.js'; import { follow, line, PATH, STOP } from './follow.js';
 const SYSTEMS = [['osx', 'mac'], ['windows', 'win'], ['linux', 'linux']], IN = /^cd "([^"]+)" && (.+)$/;
 // VS Code puts the whole command between double quotes for PowerShell, and reads ${…} as a name of its own. So neither may be in a command.
 const q = (s, os) => `'${String(s).replace(/'/g, os === 'win' ? "''" : "'\\''")}'`;
-/** A program that winget has just installed is not in the Path that VS Code started with. */
-const PATH = "$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')", STOP = 'if ($LASTEXITCODE) { exit $LASTEXITCODE }';
 const found = (s, os) => { const bin = s.check?.split(' ')[0]; return !bin ? '' : os === 'win' ? `$c = Get-Command ${bin} -ErrorAction SilentlyContinue; if ($c -and $c.Source -notlike '*\\WindowsApps\\*')` : os === 'mac' && s.id === 'cpp' ? 'if xcode-select -p >/dev/null 2>&1' : `if command -v ${bin} >/dev/null 2>&1`; };
 
 /** Installs one tool, or says which version is already there. */
@@ -36,23 +34,33 @@ export async function putInto(dir, files) {
   }
   return { put, kept };
 }
+/** The steps of a pasted guide as tasks. Returns { tasks, main, left, aside, root, waits }. aside: the names of the parts that are not for everyone. root: the folder that the guide fetches. waits: a step needs a person. */
+function fromGuide(guide, task, all) {
+  const on = Object.fromEntries(SYSTEMS.map(([, os]) => [os, follow(guide, os)])), { steps, starts, asks, left } = on.mac, text = s => s.replace(/\$\{/g, '$ {'), make = (key, i) => os => line(on[os][key][i], on[os], os), tasks = [], main = [];
+  const many = (key, word, more, together) => { const l = on.mac[key].map((x, i) => task(text(`${word}: ${x.cmd}${on.mac[key].slice(0, i).some(y => y.cmd === x.cmd) ? ` (${i + 1})` : ''}`), `In ${x.way.findLast(p => p.go || p.root)?.go || x.way.findLast(p => p.root)?.root || 'the open folder'}`, make(key, i), more)); tasks.push(...l); if (l.length > 1 && together) tasks.push(all(together, 'Side by side, each in its own terminal', l.map(t => t.label))); return l.length > 1 && together ? [together] : l.map(t => t.label); };
+  const own = steps.map((s, i) => task(text(`Guide ${i + 1}: ${s.title}`), text(s.parts.flatMap(p => p.run || p.clone || p.hand || (p.copy ? `cp ${p.copy.join(' ')}` : [])).join(', ')), make('steps', i), { presentation: { panel: 'shared', focus: true, showReuseMessage: false, echo: false } })); tasks.push(...own);
+  const inOrder = own.filter((t, i) => !steps[i].aside), aside = own.filter((t, i) => steps[i].aside).map(t => t.label);
+  if (inOrder.length > 1) { tasks.push(all('Follow the guide', `${inOrder.length} steps, one after the other. It stops at the first one that fails.`, inOrder.map(t => t.label), { dependsOrder: 'sequence' })); main.push('Follow the guide'); } else main.push(...inOrder.map(t => t.label));
+  main.push(...many('starts', 'Start', { isBackground: true, presentation: { panel: 'dedicated', showReuseMessage: false, echo: false } }, 'Start the project'), ...many('asks', 'Check', {})); return { tasks, main, left, aside, root: on.mac.root, waits: steps.some(x => x.parts.some(p => p.hand || p.fill?.length)) };
+}
 /**
- * What readProject returns, or the tools and commands of a wish. real: the folder holds a project already.
+ * What readProject returns, or the tools and commands of a wish. real: the folder holds a project already. guide: what readGuide found in a pasted text.
  * Returns the files for the .vscode folder as { path, text, about }. The first one also has main, the names of the tasks that a person picks.
  */
-export function editorFiles({ tools, asks = new Map(), project = [], tests = [], starts = [], real = false }) {
-  const on = Object.fromEntries(SYSTEMS.map(([, os]) => [os, plan({ tools, asks, project: [] }, os)])), steps = on.mac.steps, commands = [...new Set(project)], own = commands.filter(c => c !== 'VENV' && safe(c)), checks = tests.filter(safe), start = starts.filter(safe), env = commands.includes('VENV'); if (!steps.length) return [];
+export function editorFiles({ tools, asks = new Map(), project = [], tests = [], starts = [], real = false, guide = null }) {
+  const on = Object.fromEntries(SYSTEMS.map(([, os]) => [os, plan({ tools, asks, project: [] }, os)])), steps = on.mac.steps, commands = [...new Set(project)], own = commands.filter(c => c !== 'VENV' && safe(c)), checks = tests.filter(safe), start = starts.filter(safe), env = commands.includes('VENV'); if (!steps.length && !guide?.sections.length) return [];
   const each = f => Object.fromEntries(SYSTEMS.map(([k, os]) => [k, { command: f(os) }])), task = (label, detail, f, more) => ({ label, detail, type: 'shell', ...each(f), problemMatcher: [], presentation: { panel: 'shared', focus: true, showReuseMessage: false }, ...more }), all = (label, detail, dependsOn, more) => ({ label, detail, dependsOn, problemMatcher: [], ...more });
   // The environment is made by the first command that needs it. Later tasks only open it.
   const venv = (os, make) => (!env ? [] : plan({ tools, asks, project: ['VENV'] }, os).project.slice(make ? 0 : 1)), python = c => /^(python|pip|django-admin|jupyter)\b/.test(c.match(IN)?.[2] || c), group = kind => ({ group: { kind, isDefault: true } }), names = steps.map(s => `Install ${s.name}`);
-  const tasks = [all('Set up this computer', `${names.length + 2} steps. It stops at the first one that fails.`, ['Check the package manager', ...names, 'Look for every tool'], { dependsOrder: 'sequence' }), task('Check the package manager', 'Homebrew, winget or apt-get', os => manager[os]),
+  const tasks = !steps.length ? [] : [all('Set up this computer', `${names.length + 2} steps. It stops at the first one that fails.`, ['Check the package manager', ...names, 'Look for every tool'], { dependsOrder: 'sequence' }), task('Check the package manager', 'Homebrew, winget or apt-get', os => manager[os]),
     ...steps.map((s, i) => task(names[i], 'Skipped when it is already here', os => install(on[os].steps.find(x => x.id === s.id), os))), task('Look for every tool', 'Says what is here and what is missing', os => summary(on[os].steps, os))];
   if (own.length || env) tasks.push(task(real ? 'Install the project' : 'Create the project', own.join(', ') || 'Makes the Python environment', os => inside(own, os, venv(os, true)), real ? group('build') : {}));
   const run = (word, list, more, last) => { const l = list.map(c => { const m = c.match(IN); return task(`${word}: ${m ? `${m[2]} (${m[1]})` : c}`, `In ${m ? m[1] : 'the project folder'}`, os => inside([c], os, python(c) ? venv(os) : []), more); }); if (l.length === 1) Object.assign(l[0], last); tasks.push(...l); return l.map(t => t.label); };
   const checked = run('Check', checks, {}, group('test')); if (checked.length > 1) tasks.push(all('Check the project', checked.length + ' checks, one after the other', checked, { dependsOrder: 'sequence', ...group('test') }));
   const started = run('Start', start, { isBackground: true, presentation: { panel: 'dedicated', showReuseMessage: false } }); if (started.length > 1) tasks.push(all('Start the project', 'Side by side, each in its own terminal', started));
-  const main = ['Set up this computer', ...tasks.filter(t => /^(Install|Create) the project$/.test(t.label)).map(t => t.label), ...(checked.length > 1 ? ['Check the project'] : checked), ...(started.length > 1 ? ['Start the project'] : started)];
+  const led = guide && fromGuide(guide, task, all); if (led) tasks.push(...led.tasks);
+  const main = [...(steps.length ? ['Set up this computer'] : []), ...(led?.main || []), ...tasks.filter(t => /^(Install|Create) the project$/.test(t.label)).map(t => t.label), ...(checked.length > 1 ? ['Check the project'] : checked), ...(started.length > 1 ? ['Start the project'] : started)];
   const shell = (executable, ...args) => ({ options: { shell: { executable, args } } }), recommendations = extensions(tools);
-  return [{ path: '.vscode/tasks.json', main, about: 'One task for each step of the plan, with the command for macOS, Windows and Linux.', text: JSON.stringify({ version: '2.0.0', osx: shell('/bin/bash', '-c'), linux: shell('/bin/bash', '-c'), windows: shell('powershell.exe', '-NoProfile', '-ExecutionPolicy', 'RemoteSigned', '-Command'), tasks }, null, 2) + '\n' },
+  return [{ path: '.vscode/tasks.json', main, ...(led && { left: led.left, aside: led.aside, root: led.root, waits: led.waits }), about: 'One task for each step of the plan, with the command for macOS, Windows and Linux.', text: JSON.stringify({ version: '2.0.0', osx: shell('/bin/bash', '-c'), linux: shell('/bin/bash', '-c'), windows: shell('powershell.exe', '-NoProfile', '-ExecutionPolicy', 'RemoteSigned', '-Command'), tasks }, null, 2) + '\n' },
     ...(recommendations.length ? [{ path: '.vscode/extensions.json', about: 'VS Code offers these extensions to everyone who opens the folder, and installs none by itself.', text: JSON.stringify({ recommendations }, null, 2) + '\n' }] : [])];
 }
