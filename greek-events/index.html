@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Argus, the Greek events radar</title>
-<meta name="description" content="Greek festivals, church events and community gatherings by city, collected daily from the organizers' own sites. Subscribe to a city's calendar.">
+<meta name="description" content="Greek festivals, church events and community gatherings by city, collected daily from the organizers' own sites. Feast days with the churches that celebrate them. Subscribe to a city's calendar.">
 <meta name="theme-color" content="#74702a">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,8 +16,9 @@
   <nav class="pagenav" aria-label="Argus"><a href="./" class="on" aria-current="page">🎉 <span data-t="navEvents"></span></a><a href="../argus/places/">📍 <span data-t="navPlaces"></span></a><a href="../argus/">👁 <span data-t="navArgus"></span></a><span class="end"><button class="btn" id="lang" type="button"></button><a href="../#greek-community-events" class="opt" data-t="about"></a></span></nav>
   <header class="hero"><span class="hero-mark" aria-hidden="true">🎉</span><div><h1>Argus <span data-t="title"></span></h1><p><span data-t="intro"></span> <b data-t="motto"></b></p></div></header>
   <div class="pills" id="cities" role="group" data-aria="city"></div>
-  <div class="tabs" aria-label="Sections"><button data-tab="events" data-t="tEvents"></button><button data-tab="places" data-t="tPlaces"></button><button data-tab="calendar" data-t="tCalendar"></button></div>
-  <section data-panel="events"><div class="bar"><div class="seg" id="seg" role="group" data-aria="plan"></div><select id="kind" data-aria="show"><option value="event" data-t="kEvent"></option><option value="service" data-t="kService"></option><option value="regular" data-t="kRegular"></option><option value="" data-t="kAll"></option></select><select id="when" data-aria="when"><option value="" data-t="wAny"></option><option value="weekend" data-t="wEnd"></option><option value="week" data-t="wWeek"></option><option value="month" data-t="wMonth"></option></select><input id="q" type="search" data-aria="search"></div><div id="events"></div></section>
+  <div class="tabs" aria-label="Sections"><button data-tab="events" data-t="tEvents"></button><button data-tab="feasts" data-t="tFeasts"></button><button data-tab="places" data-t="tPlaces"></button><button data-tab="calendar" data-t="tCalendar"></button></div>
+  <section data-panel="events"><div class="bar"><div class="seg" id="seg" role="group" data-aria="plan"></div><select id="kind" data-aria="show"><option value="event" data-t="kEvent"></option><option value="service" data-t="kService"></option><option value="regular" data-t="kRegular"></option><option value="" data-t="kAll"></option></select><select id="when" data-aria="when"><option value="" data-t="wAny"></option><option value="weekend" data-t="wEnd"></option><option value="week" data-t="wWeek"></option><option value="month" data-t="wMonth"></option></select><input id="q" type="search" data-aria="search"></div><div id="soon"></div><div id="events"></div></section>
+  <section data-panel="feasts" hidden><div id="feasts"></div></section>
   <section data-panel="places" class="stack" hidden><div id="map"></div><div id="places"></div><form id="other" class="bar"><label class="f"><span data-t="other"></span><input id="place" type="search" autocomplete="off"></label><button class="btn" data-t="findPlaces" style="align-self:end"></button></form></section>
   <section data-panel="calendar" class="stack" hidden><div id="calendar" class="stack"></div></section>
 </main>

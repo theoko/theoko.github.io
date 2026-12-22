@@ -13,6 +13,8 @@ on:
       - "stock-trends/puts.js"
       - "stock-trends/funds.js"
       - "greek-events/extract.js"
+      - "assets/lib/deribit.js"
+      - "0dte/history.js"
       - "greek-events/cities.js"
       - "tsearch/build.js"
       - "tsearch/text.js"
@@ -40,6 +42,7 @@ jobs:
           - { name: Community events, folder: greek-events, run: "node scripts/greek-events.mjs --minutes 18" }
           - { name: Search index, folder: tsearch, run: "node scripts/tsearch.mjs --max-age 6 --minutes 60" }
           - { name: Backtest, folder: backtest, run: "node scripts/backtest.mjs --quarters 20" }
+          - { name: Gamma readings, folder: gamma, run: "node scripts/gamma.mjs" }
           - { name: Fund holdings, folder: funds, run: "node --max-old-space-size=8192 scripts/funds.mjs" }
     steps:
       - uses: actions/checkout@v5

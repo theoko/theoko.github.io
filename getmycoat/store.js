@@ -10,7 +10,8 @@ export function phone(raw, country) {
   if (plus) return '+' + s; if (s.length < 10) return null; const cc = String(country || ''); if (cc && s.startsWith(cc) && s.length >= 10 + cc.length) return '+' + s; return '+' + cc + (cc === '30' ? s : s.replace(/^0/, ''));
 }
 export const active = st => st.items.filter(i => i.status === 'active');
-export function nextHanger(st) { const used = new Set(active(st).map(i => i.hanger)); for (let n = 1; n <= st.settings.hangers; n++) if (!used.has(n)) return n; return null; }
+/** The lowest free hanger. Of two paired devices one offers the odd numbers first and the other the even ones, so they do not pick the same hanger at the same moment. */
+export function nextHanger(st) { const used = new Set(active(st).map(i => i.hanger)), free = ok => { for (let n = 1; n <= st.settings.hangers; n++) if (!used.has(n) && ok(n)) return n; return null; }; return (st.pair && free(n => n % 2 !== st.pair.me)) ?? free(() => true); }
 /** Every change returns { ok, state, item } or { ok: false, error } and leaves the old state untouched. */
 export function checkIn(st, { hanger, phone: p, name = '', note = '', pieces = 1, paid = false }, now = Date.now()) {
   const n = Number(hanger), tel = p ? phone(p, st.settings.country) : ''; if (!Number.isInteger(n) || n < 1 || n > 99999) return { ok: false, error: 'badHanger' }; if (p && !tel) return { ok: false, error: 'badPhone' };
