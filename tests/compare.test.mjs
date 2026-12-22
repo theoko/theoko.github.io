@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { sides, pagesOf, pairOf, dateText, fact, rowsOf, wanted, times, alike, vague, kindred, FACTS } from '../tsearch/compare.js';
+import { sides, pagesOf, pairOf, dateText, fact, rowsOf, wanted, times, alike, vague, kindred, pairUp, FACTS } from '../tsearch/compare.js';
 import { gather } from '../tsearch/compare-card.js';
 import { Engine } from '../tsearch/engine.js'; import { build } from '../tsearch/build.js';
 
@@ -72,4 +72,15 @@ test('a name with several meanings is looked up again, and a name without a page
     const n = await gather(sides('opal vs zzz'), [null, null]); assert.equal(n.x.title, 'Opal'); assert.equal(n.y, null); assert.deepEqual(n.rows, []);
     const o = await gather(sides('opal vs onyx'), [null, null]); assert.deepEqual([o.x.title, o.y.title], ['Opal', 'Onyx'], 'two things of a different kind stay as they are when nothing fits better');
   } finally { globalThis.fetch = real; }
+});
+test('a company is found under its short name, and cars and vehicles are the same kind of thing', () => {
+  const p = (title, about, read = 100) => ({ title, about, read }), bmw = p('BMW', 'German automotive manufacturer', 13000);
+  assert.equal(alike('German automotive manufacturer', 'American electric vehicle and clean energy company'), 2);
+  assert.equal(kindred([p('Tesla Automation', 'German automotive engineering company', 90), p('Tesla, Inc.', 'American electric vehicle and clean energy company', 11600), p('Nikola Tesla', 'Engineer and inventor', 32000), p('Tesla Model Y', 'Electric compact crossover', 5300)], 'tesla', bmw).title, 'Tesla, Inc.');
+  assert.equal(kindred([p('Ford (crossing)', 'Shallow place in a river', 900), p('Ford Motor Company', 'American automobile manufacturer', 9000)], 'ford', bmw).title, 'Ford Motor Company');
+});
+test('when both names were read wrongly, the two pages that belong together are taken', () => {
+  const p = (title, about, read = 100) => ({ title, about, read }), oracle = p('Oracle', 'Provider of prophecies', 1500), sap = p('Sap', 'Fluid in plants', 400), A = [oracle, p('Oracle Corporation', 'American software company', 6000), p('Oracle Park', 'Baseball stadium', 2000)], B = [sap, p('SAP', 'German software company', 5000), p('Sap green', 'Color', 50)];
+  assert.deepEqual(pairUp(A, B, ['oracle', 'sap'], [oracle, sap]).map(x => x.title), ['Oracle Corporation', 'SAP']); assert.deepEqual(pairUp(A, B, ['oracle', 'sap']).map(x => x.title), ['Oracle Corporation', 'SAP'], 'also when neither name leads to a page');
+  assert.equal(pairUp(A, [sap, p('Sap green', 'Color', 5000)], ['oracle', 'sap'], [oracle, sap]), null, 'nothing in common, nothing changes'); assert.equal(pairUp(A, [sap, p('SAP', 'German software company', 40)], ['oracle', 'sap'], [oracle, sap]), null, 'a page that is hardly read is not what was meant');
 });

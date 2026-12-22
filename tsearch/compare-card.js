@@ -2,7 +2,7 @@
 import { h, fill, getJson, safeUrl } from '../assets/lib/dom.js';
 import { sentences } from './engine.js';
 import { words } from './text.js';
-import { alike, kindred, pairOf, rowsOf, sides, times, vague, wanted } from './compare.js';
+import { alike, kindred, pairOf, pairUp, rowsOf, sides, times, vague, wanted } from './compare.js';
 
 const bare = t => t.replace(/\s*\([^)]*\)$/, ''), greek = s => /\p{Script=Greek}/u.test(s), ext = { target: '_blank', rel: 'noopener' };
 const api = (host, o) => getJson(`https://${host}/w/api.php?` + new URLSearchParams({ format: 'json', formatversion: '2', origin: '*', ...o }), { timeout: 12000 });
@@ -11,14 +11,19 @@ const page = (wiki, p) => (p && !p.missing && p.pageprops && !('disambiguation' 
 /** The pages of one wiki that the names lead to. null for a name with several meanings or without a page. */
 async function look(wiki, names) { const { query: q } = await api(`${wiki}.wikipedia.org`, { action: 'query', titles: names.join('|'), redirects: '1', ...WANT }), step = (l, t) => l?.find(x => x.from === t)?.to || t; return names.map(n => { const t = step(q.redirects, step(q.normalized, n)), p = page(wiki, q.pages?.find(x => x.title === t)); return vague(p) ? null : p; }); }
 /** Pages with this name in their title: the ones that Wikipedia offers first, and those that also mention the other subject. */
-async function among(wiki, name, other, now) {
-  const ask = o => api(`${wiki}.wikipedia.org`, { action: 'query', redirects: '1', ...o, ...WANT }).then(j => (j.query?.pages || []).map(p => page(wiki, p)).filter(Boolean)), l = await Promise.all([ask({ generator: 'prefixsearch', gpssearch: name, gpslimit: '15' }), ask({ generator: 'search', gsrsearch: `intitle:"${name.replace(/"/g, '')}" ${bare(other.title)}`, gsrlimit: '15' })]); return kindred(l.flat(), name, other, now);
+async function among(wiki, name, other) {
+  const ask = o => api(`${wiki}.wikipedia.org`, { action: 'query', redirects: '1', ...o, ...WANT }).then(j => (j.query?.pages || []).map(p => page(wiki, p)).filter(Boolean)); return (await Promise.all([ask({ generator: 'prefixsearch', gpssearch: name, gpslimit: '15' }), ask({ generator: 'search', gsrsearch: `intitle:"${name.replace(/"/g, '')}" ${bare(other)}`, gsrlimit: '15' })])).flat();
 }
 async function find({ a, b }, pair) {
   const both = pair[0] && pair[1], own = (d, n) => d && (both || words(bare(d.t)).join() === words(n).join()), names = [a, b].map((n, i) => (own(pair[i], n) && !(greek(a) && greek(b) && !both) ? pair[i].t : n[0].toUpperCase() + n.slice(1))), wiki = names.map(n => (greek(n) ? 'el' : 'en')), out = wiki[0] === wiki[1] ? await look(wiki[0], names) : (await Promise.all(names.map((n, i) => look(wiki[i], [n])))).flat();
-  for (const i of [0, 1]) if (!out[i]) out[i] = await among(wiki[i], [a, b][i], out[1 - i] || { title: [a, b][1 - i], about: '' }, null);
-  // Two things of a different kind: perhaps one of the names was read wrongly. "Nile vs Amazon" is about the river.
-  if (out[0] && out[1] && wiki[0] === wiki[1] && out[0].about && out[1].about && !alike(out[0].about, out[1].about)) for (const i of [1, 0]) { const p = await among(wiki[i], [a, b][i], out[1 - i], out[i]).catch(() => null); if (p) { out[i] = p; break; } }
+  const said = [a, b], one = wiki[0] === wiki[1], lists = [], list = i => (lists[i] ||= among(wiki[i], said[i], out[1 - i]?.title || said[1 - i]));
+  if (!out[0] && !out[1]) { const l = await Promise.all([list(0), list(1)]), p = one && pairUp(...l, said); if (p) return p; }
+  for (const i of [0, 1]) if (!out[i]) out[i] = kindred(await list(i), said[i], out[1 - i] || { title: said[1 - i], about: '' });
+  // Two things of a different kind: perhaps one of the names was read wrongly, or both. "Nile vs Amazon" is about the river.
+  if (out[0] && out[1] && one && out[0].about && out[1].about && !alike(out[0].about, out[1].about)) {
+    for (const i of [1, 0]) { const p = kindred(await list(i).catch(() => []), said[i], out[1 - i], out[i]); if (p) { out[i] = p; return out; } }
+    return pairUp(await list(0).catch(() => []), await list(1).catch(() => []), said, out) || out;
+  }
   return out;
 }
 async function facts(x, y) {

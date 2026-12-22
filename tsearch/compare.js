@@ -7,6 +7,8 @@ const ASK = /^(?:compare|comparison(?:\s+of|\s+between)?|(?:what(?:['’]s|\s+is
 export function sides(query) { const q = query.trim().replace(/\s+/g, ' '); for (const [re, loose] of [[ASK, false], [VS, false], [OR, true]]) { const m = re.exec(q), a = m && trimmed(m[1]), b = m && trimmed(m[2]); if (a && b && a.length < 60 && b.length < 60 && words(a).join() !== words(b).join()) return { a, b, loose }; } return null; }
 
 const bare = t => t.replace(/\s*\([^)]*\)$/, '');
+/** The words of a title without what only says the legal form: "Tesla, Inc." is called Tesla. */
+const LEGAL = new Set('inc corp corporation company co ltd plc llc ag sa se nv spa group holdings'.split(' ')), called = t => { const w = words(bare(t)); while (w.length > 1 && LEGAL.has(w.at(-1))) w.pop(); return w; };
 /** The pages of the index that carry this name, in English or in Greek. */
 export function pagesOf(engine, name) { const k = words(name).join(' '), out = engine.docs.filter(d => !d.note && !d.own && d.i < engine.base && [d.t, bare(d.t), d.e, bare(d.e)].some(t => t && words(t).join(' ') === k)); if (out.length) return out; const s = engine.names.find(name).find(f => f.from === 0 && f.to === words(name).length), i = s?.i ?? engine.stems.get(words(name).map(w => engine.stem(w)).filter(Boolean).join(' ')); return i == null || engine.docs[i].note ? [] : [engine.docs[i]]; }
 const near = (engine, a, b) => { const k = engine.ix.k; let s = 0; for (let c = 0; c < k; c++) s += engine.vec[a * k + c] * engine.vec[b * k + c]; return s; };
@@ -15,19 +17,26 @@ export function pairOf(engine, { a, b }) { const A = pagesOf(engine, a), B = pag
 
 /** What a short description says the subject is, as word beginnings: "Major river in South America" → river. Where it is from says nothing about what it is. */
 const PLAIN = new Set('the and for its was has one two new old born since who also than american british english french german greek italian spanish european african asian south north east west southern northern eastern western central first second third major minor large largest small smallest common known used type form kind member part group several many various between which with from that their near former ancient modern world'.split(' '));
-const about = s => new Set(words(s || '').filter(w => w.length > 2 && !PLAIN.has(w)).map(w => w.slice(0, 5)));
+const KIND = new Map(Object.entries({ car: 'automotive automobile automaker carmaker vehicle vehicles car cars', firm: 'company corporation manufacturer manufacturing conglomerate retailer' }).flatMap(([k, l]) => l.split(' ').map(w => [w, k])));
+const about = s => new Set(words(s || '').filter(w => w.length > 2 && !PLAIN.has(w)).map(w => KIND.get(w) || w.slice(0, 5)));
 export const alike = (a, b) => { const x = about(a), y = about(b); let n = 0; for (const w of x) if (y.has(w)) n++; return n; };
 /** Pages that only list what a name can mean. */
 export const vague = p => !p || /^(topics referred to|name list|(male |female |unisex )?(given|first) name|(family|sur)[ -]?name|surname|list of|wikimedia|σελίδα αποσαφήνισης|(ανδρικό |γυναικείο )?όνομα|επώνυμο)/i.test(p.about || '') || /^(list of|κατάλογος)\b/i.test(p.title);
+/** The pages that a name can mean: called just that, or with one more word. A page that is read much less than the one the name leads to (now) is left out. */
+function carry(found, name, now) {
+  const k = words(name); return found.flatMap(p => { const t = called(p.title), same = t.join() === k.join(), part = t.length === k.length + 1 && (k.every((w, i) => t[i] === w) || k.every((w, i) => t[i + 1] === w)); return vague(p) || p.title === now?.title || !(same || part) || (now && (p.read || 0) * 5 < (now.read || 0)) ? [] : [{ p, same }]; });
+}
+const spaced = p => ' ' + words(bare(p.title)).join(' ') + ' ', includes = (p, other) => spaced(p).includes(spaced(other)), weight = (p, same) => (same ? 0.3 : 0) + Math.log10(1 + (p.read || 0));
 /** Of the pages found for a name, the one that is the same kind of thing as the other side, and of those the one that is read most: "cold" next to influenza is the common cold.
  *  now: the page that the name leads to by itself. Another one takes its place only when it has something in common with the other side and is not much less read. */
 export function kindred(found, name, other, now = null) {
-  const k = words(name), o = ' ' + words(bare(other.title)).join(' ') + ' '; let best = null;
-  for (const p of found) {
-    const t = words(bare(p.title)), same = t.join() === k.join(), part = t.length === k.length + 1 && (k.every((w, i) => t[i] === w) || k.every((w, i) => t[i + 1] === w)); if (vague(p) || p.title === other.title || p.title === now?.title || !(same || part) || (' ' + t.join(' ') + ' ').includes(o)) continue;
-    const n = alike(p.about, other.about); if ((!n && (now || !same)) || (now && (p.read || 0) * 5 < (now.read || 0))) continue; const s = n + (same ? 0.3 : 0) + Math.log10(1 + (p.read || 0)); if (!best || s > best.s) best = { p, s };
-  }
+  let best = null; for (const { p, same } of carry(found, name, now)) { if (p.title === other.title || includes(p, other)) continue; const n = alike(p.about, other.about); if (!n && (now || !same)) continue; const s = n + weight(p, same); if (!best || s > best.s) best = { p, s }; }
   return best?.p || null;
+}
+/** When both names were read wrongly, or neither leads to a page by itself: the two pages that belong together. "Oracle vs SAP" is about two companies, not about a prophet and a tree. */
+export function pairUp(A, B, [a, b], [x, y] = [null, null]) {
+  let best = null; const right = carry(B, b, y); for (const l of carry(A, a, x)) for (const r of right) { const n = l.p.title === r.p.title || includes(l.p, r.p) || includes(r.p, l.p) ? 0 : alike(l.p.about, r.p.about); if (!n) continue; const s = n + weight(l.p, l.same) + weight(r.p, r.same); if (!best || s > best.s) best = { pair: [l.p, r.p], s }; }
+  return best?.pair || null;
 }
 
 /** Units by what they measure, with the size of one. The numbers after Q are Wikidata's. */
