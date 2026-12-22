@@ -29,6 +29,12 @@ Newest first.
 - The list of all words now comes ready from the crawler, instead of being made anew in every browser. In a test with a slow phone (4G, a quarter of a computer's speed) the search was ready in under 7 seconds instead of 11 with the larger index. When the file is missing or belongs to other pages, the browser makes the list itself as before.
 - The self-test asks 28 more questions, 16 of them in Greek.
 
+### 0DTE Research Lab
+- When no exchange answers, for example behind a company's firewall, the page offers what still works: try again, run simulated sessions, or open your own file. Before, it only said so.
+
+### All pages
+- A page that cannot load all its parts says so and offers to try again, in Greek where the page is Greek. Before, the coat check stayed empty.
+
 ## 3.29.0 (2026-12-22)
 
 ### Stock Trends
