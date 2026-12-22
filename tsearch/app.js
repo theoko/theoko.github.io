@@ -2,7 +2,9 @@ import { $, $$, h, fill, toast, getJson, compact } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
 import { Engine, mark, sentences } from './engine.js';
 import { words } from './text.js';
-import { findProjects, relation, followUp } from './answers.js';
+import { between, findProjects, relation, followUp } from './answers.js';
+import { compareCard } from './compare-card.js';
+import { sides } from './compare.js';
 import { theme, icon, nf, pictures, filings } from './chrome.js';
 import { MiniMap } from './mini.js';
 import { card } from './cards.js';
@@ -37,16 +39,16 @@ let quick = null;
 /** The card that answers the search itself. It is kept while the index loads, so nothing is asked twice. */
 function answer() { if (quick?.q !== query || !quick.el?.childNodes.length) { const q = query; quick = { q, ...(card(q, x => go({ q: x, cat: 'web' }), () => query === q && !!quick?.el?.isConnected) || {}) }; } return quick; }
 function web(live, only, plain = false) {
-  const own = only ? {} : answer(), settled = !!own.settled; plain ||= settled;
-  const t0 = performance.now(); let r = E.search(query, { limit: 400, plain }), asked = ''; const better = plain ? null : E.suggest(query);
+  const own = only ? {} : answer(), settled = !!own.settled, vs = !only && !settled && !plain && compareCard(E, query, beside); plain ||= settled;
+  const t0 = performance.now(), two = vs && sides(query); let r = E.search(two ? two.a + ' ' + two.b : query, { limit: 400, plain }), asked = ''; const better = plain || vs ? null : E.suggest(query);
   if (better && better !== words(query).join(' ')) { const r2 = E.search(better, { limit: 400 }); if (r2.hits.length && r2.hits[0].score > (r.hits[0]?.score || 0) * 0.8) { asked = query; r = r2; } }
-  const now = asked ? better : query, hits = only ? r.hits.filter(x => only(x.d)) : r.hits, ms = performance.now() - t0, q = r.q, rel = !only && relation(E, now, sentences), sure = hits[0] && (r.exact || hits[0].parts.words > 0.3);
+  const now = asked ? better : query, hits = only ? r.hits.filter(x => only(x.d)) : r.hits, ms = performance.now() - t0, q = r.q, rel = !only && !vs && relation(E, now, sentences), sure = hits[0] && (r.exact || hits[0].parts.words > 0.3);
   const list = h('div', {}), more = h('button', { class: 'more', type: 'button', onclick: () => rows() }, 'more results'); let n = 0; const rows = () => { list.append(...hits.slice(n, n + 15).map(x => row(x.d, q))); n += 15; more.hidden = n >= hits.length; }; rows();
   const cards = h('div', {}), left = h('div', { class: 'main' }, meta(hits.length ? `About ${nf(hits.length)} ${hits.length === 1 ? 'result' : 'results'} (${Math.max(0.001, ms / 1000).toFixed(3)}s)` : 'No results'),
     asked && h('div', { class: 'corrected' }, 'Showing results for ', h('b', {}, better), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(asked, only) }, `Search instead for “${asked}”`)),
-    r.found.length > 0 && h('div', { class: 'corrected' }, r.found.map((f, i) => [i ? ', ' : '', `“${f.name}” read as `, h('b', {}, bare(E.docs[f.i].t))]), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(query, only) }, 'Search for the words as typed')),
-    own.el, cards, settled ? null : rel ? relationCard(rel) : hits.length > 1 && overview(E.overview({ ...r, hits }, 8), q), hits.length ? [list, more] : !settled && nothing(`Nothing in here matches “${now}”.`, ['Try other words, ask ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'news' }) }, 'the news'), ', ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'forums' }) }, 'the forums'), ' or ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'maps' }) }, 'the map of the world'), '.']));
-  fill(out, h('div', { class: 'split' }, left, !only && !settled && sure && !hits[0].d.own && panel(hits[0].d, live)));
+    !vs && r.found.length > 0 && h('div', { class: 'corrected' }, r.found.map((f, i) => [i ? ', ' : '', `“${f.name}” read as `, h('b', {}, bare(E.docs[f.i].t))]), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(query, only) }, 'Search for the words as typed')),
+    own.el, cards, settled ? null : vs ? vs : rel ? relationCard(rel) : hits.length > 1 && overview(E.overview({ ...r, hits }, 8), q), hits.length ? [list, more] : !settled && !vs && nothing(`Nothing in here matches “${now}”.`, ['Try other words, ask ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'news' }) }, 'the news'), ', ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'forums' }) }, 'the forums'), ' or ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'maps' }) }, 'the map of the world'), '.']));
+  fill(out, h('div', { class: 'split' }, left, !only && !settled && !vs && sure && !hits[0].d.own && panel(hits[0].d, live)));
   if (!only) { const p = findProjects(now); if (p.length) cards.append(...p.map(projectCard)); if (/^[A-Za-z.]{1,6}$/.test(query) || /\b(stock|shares?|insiders?|ticker)\b/i.test(query)) filings().then(f => { const c = live() && companyCard(f, query); if (c) cards.append(c); }, () => {}); }
 }
 function exact(q, only) { query = q; const mine = ++turn; web(() => mine === turn, only, true); }
@@ -58,6 +60,8 @@ function overview(picked, q, label = '✦ TEDDY OVERVIEW') {
   const btn = rest.length > 0 && h('button', { class: 'ov-deeper', type: 'button', 'aria-expanded': 'false', onclick: () => { const on = more.hidden; more.hidden = !on; extra.forEach(e => { e.hidden = !on; }); btn.setAttribute('aria-expanded', on); fill(btn, on ? 'show less ▴' : 'dive deeper ▾'); told(on ? src.length : first.size); } }, 'dive deeper ▾');
   return h('div', { class: 'overview' }, h('div', { class: 'ov-label' }, label), h('div', { class: 'ov-text' }, say(vis), more), h('div', { class: 'ov-sources' }, [...first].map(source), extra), btn, note);
 }
+/** What a comparison borrows from this page: how a name opens, and the line that says how the two connect. */
+const beside = { open: d => ({ href: '?q=' + encodeURIComponent(bare(d.t)), onclick: e => { if (plain(e)) { e.preventDefault(); go({ q: bare(d.t), cat: 'web' }); } } }), below: (a, b) => { const { path, shared } = between(E, a, b, sentences), map = path && h('a', { href: `graph.html?path=${encodeURIComponent(E.docs[a].t)}|${encodeURIComponent(E.docs[b].t)}`, style: 'text-decoration:underline' }, 'See the path on the map'); return h('div', { class: 'vs-link' }, path?.length > 2 ? ['They connect through ', path.slice(1, -1).map(chip), ' '] : path ? ['Their pages link to each other. ', shared.length > 0 && ['Both also link to ', shared.slice(0, 4).map(chip), ' ']] : 'No chain of links joins them in this index.', map); } };
 function relationCard({ a, b, path, shared, quote }) {
   const name = i => bare(E.docs[i].t), step = i => h('button', { class: 'kg-chip' + (i === a || i === b ? ' end' : ''), type: 'button', onclick: () => go({ q: name(i), cat: 'web' }) }, name(i));
   return h('div', { class: 'overview' }, h('div', { class: 'ov-label' }, '✦ HOW THEY CONNECT'), h('div', { class: 'ov-text' }, path ? (path.length === 2 ? [h('b', {}, name(a)), ' and ', h('b', {}, name(b)), ' are linked directly.'] : [h('b', {}, name(a)), ' reaches ', h('b', {}, name(b)), ` in ${path.length - 1} steps.`]) : [`No chain of links joins `, h('b', {}, name(a)), ' and ', h('b', {}, name(b)), ' in this index.'],
@@ -73,8 +77,8 @@ function panel(d, live) {
 // ---------- AI: a conversation made of the pages ----------
 function ai() {
   const last = talk.at(-1); if (last?.asked !== query) { const full = followUp(query, last?.topic), r = E.search(full, { limit: 60 }), rel = relation(E, full, sentences), fix = E.suggest(full), use = !rel && !r.hits.length && fix ? E.search(fix, { limit: 60 }) : r, top = use.hits[0]?.d;
-    talk.push({ asked: query, topic: rel ? E.docs[rel.a].t : top && !top.own ? bare(top.t) : last?.topic, r: use, rel, full }); if (talk.length > 12) talk.shift(); }
-  const answer = t => (t.rel ? relationCard(t.rel) : overview(E.overview(t.r, 7), t.r.q, '✦ TEDDY') || h('div', { class: 'overview' }, h('div', { class: 'ov-text' }, t.r.hits.length ? ['I have pages near this, but none with a sentence that answers it: ', t.r.hits.slice(0, 5).map(x => chip(x.d.i))] : 'I have read nothing about that yet. Try other words, or the NEWS and FORUMS tabs.')));
+    talk.push({ asked: query, vs: !!sides(query), topic: rel ? E.docs[rel.a].t : top && !top.own ? bare(top.t) : last?.topic, r: use, rel, full }); if (talk.length > 12) talk.shift(); }
+  const answer = t => (t.vs && compareCard(E, t.asked, beside)) || (t.rel ? relationCard(t.rel) : overview(E.overview(t.r, 7), t.r.q, '✦ TEDDY') || h('div', { class: 'overview' }, h('div', { class: 'ov-text' }, t.r.hits.length ? ['I have pages near this, but none with a sentence that answers it: ', t.r.hits.slice(0, 5).map(x => chip(x.d.i))] : 'I have read nothing about that yet. Try other words, or the NEWS and FORUMS tabs.')));
   const input = h('input', { type: 'text', 'aria-label': 'Ask a follow-up', placeholder: 'Ask a follow-up…', autocomplete: 'off' }), form = h('form', { class: 'chat-follow', onsubmit: e => { e.preventDefault(); if (input.value.trim()) go({ q: input.value, cat: 'ai' }); } }, input, h('button', { class: 'btn', type: 'submit' }, 'ask'));
   const turns = talk.map(t => [h('div', { class: 'chat-q' }, t.asked), h('div', { class: 'chat-a' }, t.full !== t.asked && meta(`read as “${t.full}”`), answer(t), t.r.hits[0] && !t.r.hits[0].d.own && h('div', { style: 'margin:8px 0 14px' }, E.nb[t.r.hits[0].d.i].slice(0, 4).map(chip)))]);
   fill(out, meta('✦ a conversation with the pages. Answers are quoted from them, with their sources.'), turns, form); $$('.chat-q', out).at(-1)?.scrollIntoView({ block: 'start' }); scrollBy(0, -130); if (matchMedia('(hover:hover)').matches) input.focus({ preventScroll: true });
