@@ -42,11 +42,11 @@ export function baskets(before, after, { size = SPARE, least = 3 } = {}) {
   const whole = [...after.shares].filter(x => !x[1].fund).map(([k, s]) => [k, Math.round([...s.own.values()].reduce((a, c) => a + c, 0) * s.price / 1e9)]).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, size);
   return { pickers: pickers.size, [GIANTS]: whole, held: top(x => x.own), best: top(x => x.best), ...(before && { bought: top(x => x.opened - x.closed), sold: top(x => x.closed - x.opened) }) };
 }
-/** The ten largest shares of each known fund with their part of the ten. Exchange-traded funds stay out. */
+/** The ten largest shares of each known fund with their part of the ten, in thousandths. Exchange-traded funds stay out. */
 export function copies(after, { size = 10 } = {}) {
   const A = after.list.managers, out = {}; for (const [label, re] of KNOWN) {
     const m = A.map((_, i) => i).filter(i => re.test(A[i].name) && after.count[i]).sort((x, y) => after.worth[y] - after.worth[x])[0]; if (m === undefined) continue;
-    const l = []; for (const [k, s] of after.shares) { const c = !s.fund && s.own.get(m); if (c) l.push([k, c * s.price]); } l.sort((a, b) => b[1] - a[1]); const ten = l.slice(0, size), sum = ten.reduce((a, x) => a + x[1], 0); if (ten.length >= 3) out[label] = ten.map(([k, v]) => [k, v / sum]);
+    const l = []; for (const [k, s] of after.shares) { const c = !s.fund && s.own.get(m); if (c) l.push([k, c * s.price]); } l.sort((a, b) => b[1] - a[1]); const ten = l.slice(0, size), sum = ten.reduce((a, x) => a + x[1], 0); if (ten.length >= 3) out[label] = ten.map(([k, v]) => [k, Math.round(1000 * v / sum) / 1000]); // as it is kept in the file, so that a later run counts the same
   }
   return out;
 }

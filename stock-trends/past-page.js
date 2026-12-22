@@ -62,7 +62,7 @@ function how(years) {
     li('Prices: closing prices that the SEC prints next to shares that were not delivered on time. ', a('https://www.sec.gov/data/foiadocsfailsdatahtm', 'Fails-to-deliver data'), '. Shares are bought at the first closing price after the day the reports are due.'),
     li('Buying and selling costs 0.2% together. Taxes are not counted. Dividends are left out on both sides, so shares that pay a lot look worse here than they were. When a company splits off a part of itself, that part is lost here, which also makes the account look worse.'),
     li('A share that nobody traded near the day of the purchase is passed over for the next on the list. A share that stops trading later keeps its last printed price until the next purchase.'),
-    li('A company whose number changed, after a merger or a move, is recognized by its symbol and name. A wrong guess there is possible.'),
+    li('A company whose number changed, after a merger or a move, is recognized by its symbol and name, and a share split from the prices. A wrong guess there is possible.'),
     li('The 20 giants are the shares in which all managers together have the most money. They are bought on the same days and at the same cost.'),
     li(`“Could truly be” is the 95% range around the average quarter (Student’s t). It is wider because ${Object.keys(BASKETS).length} lists and ${data.funds.length} funds are compared side by side, and one of many always looks special. ${years.toFixed(1).replace(/\.0$/, '')} years are a short time with one kind of market. The past does not promise anything, and this is not advice.`),
     li('A fund whose report came late keeps its older list for that quarter, as somebody who follows it would.')));
