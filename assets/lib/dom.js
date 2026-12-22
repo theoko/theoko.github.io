@@ -8,6 +8,7 @@ const SVG = new Set(['svg', 'path', 'line', 'rect', 'circle', 'g', 'text', 'poly
 export function h(tag, attrs, ...kids) {
   const el = SVG.has(tag) ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
+    if (k.startsWith('aria-') && v != null) { el.setAttribute(k, v); continue; } // aria states are the words "true" and "false"
     if (v == null || v === false) continue;
     if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
     else if (k === 'class') el.setAttribute('class', v);

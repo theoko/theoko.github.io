@@ -43,8 +43,8 @@ input[type=file]{padding:8px;font-size:14px}label.check{display:flex;gap:10px;al
 ::placeholder{color:rgba(236,235,230,.5)}
 .fields{display:grid;gap:14px}.fields.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.metrics>div{background:var(--sheet);padding:14px 16px}.metrics dt,.metrics .k{font-size:12.5px;color:var(--muted)}.metrics dd,.metrics .v{margin:4px 0 0;font:500 21px/1.2 var(--sans);font-variant-numeric:tabular-nums}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--sheet);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.metrics>div{box-shadow:0 0 0 1px var(--line);padding:14px 16px}.metrics dt,.metrics .k{font-size:12.5px;color:var(--muted)}.metrics dd,.metrics .v{margin:4px 0 0;font:500 21px/1.2 var(--sans);font-variant-numeric:tabular-nums}
 
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
@@ -65,3 +65,4 @@ details>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.top,.foot,.tabs,.noprint{display:none!important}}
 button.th{appearance:none;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;min-height:28px;white-space:nowrap}button.th:hover{color:var(--fg)}
+@media (max-width:440px){.top .home i{display:none}}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Greek Community Events — by city</title>
+<meta name="description" content="Greek festivals, church events and community gatherings by city, collected daily from the organizers' own sites. Subscribe to a city's calendar.">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css"><link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
+<style>
+.filters{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));align-items:end}
+.ev{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:16px;padding:16px 0;border-top:1px solid var(--line);align-items:start}.ev:first-of-type{border-top:0}.ev .d{display:grid;gap:2px;justify-items:start}.ev .d b{font:400 34px/1 var(--serif)}.ev a{font-weight:500}.ev p{overflow-wrap:anywhere}
+.month{margin:26px 0 4px}#map{height:min(58vh,520px);border-radius:16px;border:1px solid var(--line);background:var(--sheet);z-index:0}
+.leaflet-tile{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.88) saturate(.5)}.leaflet-container{font:400 14px/1.45 var(--sans)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--raise);color:var(--fg)}.leaflet-container a{color:var(--accent)}.leaflet-bar a{background:var(--raise);color:var(--fg);border-color:var(--line2)}.leaflet-control-attribution{background:rgba(10,11,13,.75)!important;color:var(--muted)}
+.src{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--line)}.src:first-child{border-top:0}
+@media(max-width:640px){.ev{grid-template-columns:62px minmax(0,1fr)}.ev>.btn{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<header class="top"><a class="home" href="../">Theodore <i>Konstantopoulos</i></a><nav aria-label="Site"><button class="btn sm" id="lang" type="button"></button><a href="../#greek-community-events" data-t="about"></a></nav></header>
+<main class="wrap">
+  <div class="intro"><h1 data-t="title"></h1><p data-t="intro"></p></div>
+  <div class="panel filters" style="margin-bottom:22px"><label class="f"><span data-t="city"></span><select id="city"></select></label><form id="other" style="display:contents"><label class="f"><span data-t="other"></span><input id="place" type="search" autocomplete="off"></label><button class="btn" data-t="findPlaces"></button></form></div>
+  <div class="tabs" aria-label="Sections"><button data-tab="events" data-t="tEvents"></button><button data-tab="places" data-t="tPlaces"></button><button data-tab="calendar" data-t="tCalendar"></button></div>
+  <section data-panel="events" class="stack"><div class="filters"><label class="f"><span data-t="show"></span><select id="kind"><option value="event" data-t="kEvent"></option><option value="service" data-t="kService"></option><option value="" data-t="kAll"></option></select></label><label class="f"><span data-t="search"></span><input id="q" type="search"></label></div><div id="events"></div></section>
+  <section data-panel="places" class="stack" hidden><div id="map"></div><div id="places"></div></section>
+  <section data-panel="calendar" class="stack" hidden><div id="calendar" class="stack"></div></section>
+</main>
+<footer class="foot"><div><span data-t="foot"></span><span>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
