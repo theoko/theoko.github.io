@@ -21,7 +21,7 @@ export const CITIES = [
 
 const NAME = 'Greek|Hellenic|Hellenism|Ελλην|Έλλην|Cypriot|Cyprus Community|AHEPA|Pontian|Cretan';
 export const MIRRORS = ['https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass-api.de/api/interpreter'];
-const box = ({ lat, lon, km }) => { const a = km / 111.2, o = a / Math.cos(lat * Math.PI / 180); return { s: (lat - a).toFixed(4), w: (lon - o).toFixed(4), n: (lat + a).toFixed(4), e: (lon + o).toFixed(4) }; };
+export const box = ({ lat, lon, km }) => { const a = km / 111.2, o = a / Math.cos(lat * Math.PI / 180); return { s: (lat - a).toFixed(4), w: (lon - o).toFixed(4), n: (lat + a).toFixed(4), e: (lon + o).toFixed(4) }; };
 /** Overpass finds every tagged place, also churches without "Greek" in the name, but its servers are often busy. */
 export function overpassQuery(c) {
   const b = box(c);
