@@ -145,7 +145,7 @@ function pair(note) {
   (async () => {
     // The camera comes first: once it is allowed, the code holds the address of this device, which more networks accept than a hidden one.
     // Someone who leaves the browser's question unanswered gets the code all the same after eight seconds.
-    const v = h('video'); let last = ''; fill(cam, v); const camera = (async () => { try { const stop = await scan(v, s => { const x = D.readPair(s); if (x?.kind !== 'answer' || s === last) return false; last = s; take(s).then(ok => { if (ok) { stop(); fill(cam); } }); return false; }); if (gone()) return stop(); stopCam = stop; } catch { fill(cam, h('p', { class: 'small muted' }, t('noCamPair'))); } })();
+    const v = h('video'); let last = ''; fill(cam, v); const camera = (async () => { try { const stop = await scan(v, s => { const x = D.readPair(s); if (x?.kind !== 'answer' || s === last) return false; last = s; take(s).then(ok => { if (ok) { stop(); fill(cam); } }); return false; }); if (gone()) return stop(); stopCam = stop; } catch { cam.className = 'note'; fill(cam, t('noCamPair')); const other = $('details', box); if (other) other.open = true; } })();
     await Promise.race([camera, new Promise(r => setTimeout(r, 8000))]); if (gone()) return;
     try { url = await l.invite(BASE, st.settings.venue, st.pair?.id); } catch { if (!gone()) say('pairNo'); return; } if (gone()) return; try { localStorage.setItem(INVITING, `${l.id} ${Date.now()}`); } catch { /* only a safeguard */ } fill(code, qr(url, 'L'));
   })();

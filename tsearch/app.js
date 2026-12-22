@@ -5,10 +5,11 @@ import { words } from './text.js';
 import { findProjects, relation, followUp } from './answers.js';
 import { theme, icon, nf, pictures, filings } from './chrome.js';
 import { MiniMap } from './mini.js';
+import { card } from './cards.js';
 import { SOURCES as FILM, rank, clock } from './videos.js';
 
 const CATS = [['web', 'WEB'], ['ai', '✦ AI'], ['images', 'IMAGES'], ['videos', 'VIDEOS'], ['notes', 'NOTES'], ['news', 'NEWS'], ['forums', 'FORUMS'], ['finance', 'FINANCE'], ['projects', 'PROJECTS'], ['maps', 'MAPS']];
-const TRY = [['NVDA', 'web'], ['rebetiko', 'web'], ['machine learning', 'web'], ['how are Plato and Aristotle connected', 'web'], ['ρεμπέτικο', 'web'], ['Stock Trends', 'web'], ['GetMyCoat', 'web']];
+const TRY = [['NVDA', 'web'], ['rebetiko', 'web'], ['weather Athens', 'web'], ['100 dollars in euros', 'web'], ['machine learning', 'web'], ['how are Plato and Aristotle connected', 'web'], ['ρεμπέτικο', 'web'], ['Stock Trends', 'web'], ['GetMyCoat', 'web']];
 let E = null, cat = 'web', query = '', turn = 0, waiting = null, talk = [];
 const out = $('#results'), qHome = $('#q-home'), qRes = $('#q-res');
 const pieces = (s, q) => mark(s, q).map(([t, m]) => (m ? h('b', {}, t) : t)), ext = { target: '_blank', rel: 'noopener' };
@@ -25,14 +26,18 @@ function go({ q = '', cat: c = cat, note = '' }, push = true) {
   cat = CATS.some(x => x[0] === c) ? c : 'web'; query = q.trim(); const home = !query && !note; $('#home').hidden = !home; $('#results-view').hidden = home; if (document.activeElement !== qRes) qRes.value = query; closeLists();
   for (const b of $$('.res-tab')) { const on = b.dataset.cat === cat && !note; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'center' }); }
   if (home) { document.title = 'teddy'; qHome.value = ''; if (push) qHome.focus({ preventScroll: true }); mini?.start(); scrollTo(0, 0); return; } mini?.stop(); document.title = (note ? 'note' : query) + ' · teddy';
-  if (!E && cat !== 'maps' && cat !== 'forums' && cat !== 'news' && cat !== 'videos' && cat !== 'projects') { waiting = { q, cat, note }; fill(out, h('div', { class: 'wait' }, 'Loading the index. Your search runs in a moment…')); return; }
+  if (!E && cat !== 'maps' && cat !== 'forums' && cat !== 'news' && cat !== 'videos' && cat !== 'projects') { waiting = { q, cat, note }; if (note) quick = null; else answer(); fill(out, cat === 'web' && quick?.el, h('div', { class: 'wait' }, 'Loading the index. Your search runs in a moment…')); return; }
   const mine = ++turn, live = () => mine === turn; if (push) scrollTo(0, 0); if (note) return showNote(note); ({ web: () => web(live), ai: () => ai(), images: () => images(live), videos: () => videos(live), notes: () => web(live, d => d.note), news: () => news(live), forums: () => forums(live), finance: () => finance(live), projects: () => projects(), maps: () => maps(live) })[cat]();
 }
 const fromUrl = () => { const p = new URLSearchParams(location.search); go({ q: p.get('q') || '', cat: p.get('cat') || 'web', note: p.get('note') || '' }, false); };
 addEventListener('popstate', fromUrl);
 
 // ---------- web and notes ----------
+let quick = null;
+/** The card that answers the search itself. It is kept while the index loads, so nothing is asked twice. */
+function answer() { if (quick?.q !== query || !quick.el?.childNodes.length) { const q = query; quick = { q, ...(card(q, x => go({ q: x, cat: 'web' }), () => query === q && !!quick?.el?.isConnected) || {}) }; } return quick; }
 function web(live, only, plain = false) {
+  const own = only ? {} : answer(), settled = !!own.settled; plain ||= settled;
   const t0 = performance.now(); let r = E.search(query, { limit: 400, plain }), asked = ''; const better = plain ? null : E.suggest(query);
   if (better && better !== words(query).join(' ')) { const r2 = E.search(better, { limit: 400 }); if (r2.hits.length && r2.hits[0].score > (r.hits[0]?.score || 0) * 0.8) { asked = query; r = r2; } }
   const now = asked ? better : query, hits = only ? r.hits.filter(x => only(x.d)) : r.hits, ms = performance.now() - t0, q = r.q, rel = !only && relation(E, now, sentences), sure = hits[0] && (r.exact || hits[0].parts.words > 0.3);
@@ -40,8 +45,8 @@ function web(live, only, plain = false) {
   const cards = h('div', {}), left = h('div', { class: 'main' }, meta(hits.length ? `About ${nf(hits.length)} ${hits.length === 1 ? 'result' : 'results'} (${Math.max(0.001, ms / 1000).toFixed(3)}s)` : 'No results'),
     asked && h('div', { class: 'corrected' }, 'Showing results for ', h('b', {}, better), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(asked, only) }, `Search instead for “${asked}”`)),
     r.found.length > 0 && h('div', { class: 'corrected' }, r.found.map((f, i) => [i ? ', ' : '', `“${f.name}” read as `, h('b', {}, bare(E.docs[f.i].t))]), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(query, only) }, 'Search for the words as typed')),
-    cards, rel ? relationCard(rel) : hits.length > 1 && overview(E.overview({ ...r, hits }, 8), q), hits.length ? [list, more] : nothing(`Nothing in here matches “${now}”.`, ['Try other words, ask ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'news' }) }, 'the news'), ', ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'forums' }) }, 'the forums'), ' or ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'maps' }) }, 'the map of the world'), '.']));
-  fill(out, h('div', { class: 'split' }, left, !only && sure && !hits[0].d.own && panel(hits[0].d, live)));
+    own.el, cards, settled ? null : rel ? relationCard(rel) : hits.length > 1 && overview(E.overview({ ...r, hits }, 8), q), hits.length ? [list, more] : !settled && nothing(`Nothing in here matches “${now}”.`, ['Try other words, ask ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'news' }) }, 'the news'), ', ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'forums' }) }, 'the forums'), ' or ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'maps' }) }, 'the map of the world'), '.']));
+  fill(out, h('div', { class: 'split' }, left, !only && !settled && sure && !hits[0].d.own && panel(hits[0].d, live)));
   if (!only) { const p = findProjects(now); if (p.length) cards.append(...p.map(projectCard)); if (/^[A-Za-z.]{1,6}$/.test(query) || /\b(stock|shares?|insiders?|ticker)\b/i.test(query)) filings().then(f => { const c = live() && companyCard(f, query); if (c) cards.append(c); }, () => {}); }
 }
 function exact(q, only) { query = q; const mine = ++turn; web(() => mine === turn, only, true); }

@@ -2,11 +2,15 @@ import { $, h, fill, tabs, download, toast } from '../assets/lib/dom.js';
 import { toCsv } from '../assets/lib/csv.js';
 import { checkUrl } from './guard.js';
 import { ERRORS, SOURCES, run } from './engine.js';
+import { ADVICE, again, hints, mark, tally, view, worth } from './learn.js';
 import { AGES, fromForm, read, readingList, save, saved, toToml } from './manifest.js';
 import { PRESETS } from './presets.js';
 
 const KEY = 'argus:v1', store = { get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch { return false; } } };
 let data = store.get(), last = null, lastOf = null, busy = false; data.known ||= {}; data.saved = saved(data.saved);
+// By subject: what the visitor kept or left out, what each source brought, and when it last ran.
+for (const k of ['marks', 'ledger', 'ran']) if (!data[k] || typeof data[k] !== 'object' || Array.isArray(data[k])) data[k] = {};
+const marksOf = n => data.marks[n] || {}, keptIn = n => Object.values(marksOf(n)).filter(x => x.v === 'keep').length, results = n => `${n} ${n === 1 ? 'result' : 'results'}`;
 const box = $('#manifest'), seen = new Map(), mine = () => Object.entries(data.saved);
 box.value = data.manifest || PRESETS[0][1];
 /** Examples and saved subjects as pills. A text that is neither is the visitor's draft. */
@@ -14,11 +18,11 @@ function pills() {
   const now = box.value, known = !now || [...mine(), ...PRESETS].some(p => p[1] === now), go = text => { if (!known) data.mine = box.value; box.value = text; keep(true); };
   const pill = ([n, text], own) => h('button', { class: 'pill-b', type: 'button', 'aria-pressed': text === now, onclick: () => go(text) }, n, own && seen.get(n)?.fresh > 0 && h('i', {}, `${seen.get(n).fresh} new`));
   fill($('#presets'), h('button', { class: 'pill-b', type: 'button', 'aria-pressed': !now, onclick: blank }, '+ New'), mine().map(p => pill(p, true)), PRESETS.filter(p => !mine().some(([, x]) => x === p[1])).map(p => pill(p)), (!known || (data.mine && ![...mine(), ...PRESETS].some(p => p[1] === data.mine))) && h('button', { class: 'pill-b', type: 'button', 'aria-pressed': !known, onclick: () => { if (known) go(data.mine); } }, 'My draft'));
-  fill($('#saved'), mine().length > 0 && h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', disabled: busy, onclick: all }, mine().length > 1 ? `Search all ${mine().length} saved subjects` : 'Search the saved subject'), mine().some(p => p[1] === now) && h('button', { class: 'btn sm', type: 'button', onclick: () => { const n = mine().find(p => p[1] === now)[0]; delete data.saved[n]; delete data.known[n]; seen.delete(n); keep(); toast(`“${n}” is no longer saved.`); } }, 'Forget this one')));
+  fill($('#saved'), mine().length > 0 && h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', disabled: busy, onclick: all }, mine().length > 1 ? `Search all ${mine().length} saved subjects` : 'Search the saved subject'), mine().some(p => p[1] === now) && h('button', { class: 'btn sm', type: 'button', onclick: () => { const n = mine().find(p => p[1] === now)[0]; for (const k of ['saved', 'known', 'marks', 'ledger', 'ran']) delete data[k][n]; seen.delete(n); keep(true); toast(`“${n}” is no longer saved.`); } }, (k => k ? `Forget this one and the ${results(k)} you kept` : 'Forget this one')(keptIn(mine().find(p => p[1] === now)[0])))));
 }
-function keep(show) {
-  data.manifest = box.value; store.set(data); pills(); const m = parse(); form(m); if (!show) return; const r = m && seen.get(m.name);
-  if (r) { last = r.last; lastOf = m; render(); } else { last = null; fill($('#results'), h('div', { class: 'empty' }, 'Press “Open the eyes” to search. Results stay in this browser.')); rest(); }
+function keep(open) {
+  data.manifest = box.value; store.set(data); pills(); const m = parse(); form(m); if (!open) return; const r = m && seen.get(m.name);
+  if (r) { last = r.last; lastOf = m; render(); } else if (m && keptIn(m.name)) { last = { name: m.name, at: data.ran[m.name], lanes: [], results: [], seen: 0 }; lastOf = m; show = 'kept'; render(); rest(); } else { last = null; fill($('#results'), h('div', { class: 'empty' }, 'Press “Open the eyes” to search. Results stay in this browser.')); rest(); }
 }
 function parse() { const r = read(box.value); fill($('#problems'), !r.ok && h('div', { class: 'note bad' }, r.problems.map(p => h('div', {}, p)))); return r.ok ? r.manifest : null; }
 let t; box.addEventListener('input', () => { clearTimeout(t); t = setTimeout(keep, 350); });
@@ -42,7 +46,8 @@ for (const i of Object.values(F)) i.addEventListener('input', () => { clearTimeo
 /** Searches one subject and remembers what it found. */
 async function look(m, onLane) {
   const known = new Set(data.known[m.name] || []), r = await run(m, { known, onLane });
-  data.known = { ...data.known, [m.name]: [...new Set([...r.results.map(x => x.key), ...known])].slice(0, 3000) }; const names = Object.keys(data.known); if (names.length > 20) delete data.known[names.find(n => !data.saved[n]) ?? names[0]];
+  data.known = { ...data.known, [m.name]: [...new Set([...r.results.map(x => x.key), ...known])].slice(0, 3000) }; const names = Object.keys(data.known); if (names.length > 20) { const n = names.find(n => !data.saved[n]) ?? names[0]; delete data.known[n]; delete data.ledger[n]; }
+  data.ledger = { ...data.ledger, [m.name]: tally(data.ledger[m.name], r) }; data.ran = { ...data.ran, [m.name]: r.at };
   seen.set(m.name, { last: r, fresh: r.results.filter(x => x.fresh).length }); return r;
 }
 const kept = () => { if (!store.set(data)) toast('This browser is not saving results, so the next run cannot show what is new.'); };
@@ -52,7 +57,7 @@ $('#form').onsubmit = async e => {
   fill($('#lanes'), h('div', { class: 'eyes' }, names.map(([id, n]) => { const note = h('span', {}, 'looking'), c = eye(n, note, 'look'); cells.set(id, [c, note]); return c; })));
   fill($('#results'), h('div', { class: 'panel row' }, h('span', { class: 'spin' }), 'Searching')); below();
   if (!PRESETS.some(p => p[1] === box.value)) { data.saved = save(data.saved, m.name, box.value); if (data.mine === box.value) delete data.mine; }
-  try { last = await look(m, l => { const [c, note] = cells.get(l.id); note.textContent = l.found || !l.errors.length ? `${l.found} found${l.errors.length ? `, ${l.errors.join(', ')}` : ''}` : l.errors.join(', '); c.title = l.errors.map(e => ERRORS[e]).join('. '); c.className = `eye ${l.errors.length && !l.found ? 'err' : 'found'}`; }); lastOf = m; kept(); render(); }
+  try { last = await look(m, l => { const [c, note] = cells.get(l.id); note.textContent = l.found || !l.errors.length ? `${l.found} found${l.errors.length ? `, ${l.errors.join(', ')}` : ''}` : l.errors.join(', '); c.title = l.errors.map(e => ERRORS[e]).join('. '); c.className = `eye ${l.errors.length && !l.found ? 'err' : 'found'}`; }); lastOf = m; if (show !== 'fresh') show = 'all'; kept(); render(); }
   finally { busy = false; $('#go').disabled = false; pills(); }
 };
 /** Every saved subject, one after the other, so that no source gets many requests at once. */
@@ -65,18 +70,42 @@ async function all() {
 /** On a phone the results are under the form. */
 const below = () => { if (matchMedia('(max-width:900px)').matches) $('#lanes').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
 const rest = () => fill($('#lanes'), h('div', { class: 'eyes' }, Object.values(SOURCES).map(x => eye(x.name, h('span', {}, 'at rest')))));
-async function forClaude() { const only = last.results.filter(r => !onlyNew || r.fresh), text = readingList(last, lastOf, { only }); try { await navigator.clipboard.writeText(text); toast('The reading list is copied. Paste it into Claude.'); } catch { download('argus-reading-list.md', text, 'text/markdown'); } }
+async function forClaude() { const only = shown(), text = readingList(last, lastOf, { only }); try { await navigator.clipboard.writeText(text); toast('The reading list is copied. Paste it into Claude.'); } catch { download('argus-reading-list.md', text, 'text/markdown'); } }
 /** One eye per source: closed at rest, open while it looks, gold when it found something. */
 const eye = (name, note, state = '') => h('div', { class: `eye ${state}` }, h('svg', { viewBox: '0 0 46 30', 'aria-hidden': 'true' }, h('path', { class: 'shut', d: 'M3 13Q23 27 43 13M9 18l-3 5M17 21l-1.5 5.5M29 21l1.5 5.5M37 18l3 5', fill: 'none', stroke: 'currentColor', 'stroke-width': 2.2, 'stroke-linecap': 'round' }), h('g', { class: 'lid' }, h('path', { d: 'M2 15Q23-9 44 15 23 39 2 15Z', fill: 'none', stroke: 'currentColor', 'stroke-width': 2.4, 'stroke-linejoin': 'round' }), h('g', { class: 'iris' }, h('circle', { cx: 23, cy: 15, r: 7, fill: 'currentColor' }), h('circle', { cx: 25.4, cy: 12.6, r: 1.9, fill: '#fff' })))), h('strong', {}, name), note);
-let onlyNew = false, find = '';
+let show = 'all', find = '';
+const VIEWS = [['all', 'All'], ['fresh', 'New'], ['kept', 'Kept'], ['out', 'Left out']], NONE = { all: 'Nothing scored high enough. Add phrases, or lower min_score under [limits].', fresh: 'Nothing new since your last run.', kept: 'You have not kept anything yet.', out: 'You have not left anything out.' };
+/** The rows on the screen: the chosen view, through the filter. */
+function shown() { const w = find.toLowerCase(), rows = view(last.results, marksOf(last.name))[show]; return w ? rows.filter(r => (r.title + r.about).toLowerCase().includes(w)) : rows; }
 function render() {
-  const list = h('div'), fresh = last.results.filter(r => r.fresh).length;
-  const draw = () => { const w = find.toLowerCase(), rows = last.results.filter(r => (!onlyNew || r.fresh) && (!w || (r.title + r.about).toLowerCase().includes(w))); fill(list, rows.length ? rows.slice(0, 150).map(r => h('div', { class: 'hit' }, h('span', { class: 'score', title: 'Score out of 100' }, r.score), h('div', { class: 'row', style: 'gap:8px' }, h('span', { class: 'label' }, `${r.sources.map(s => SOURCES[s]?.name || 'Web page').join(' + ')}${r.date ? ' · ' + r.date : ''}`), r.fresh && h('span', { class: 'tag good' }, 'New')), h('a', { href: r.url, target: '_blank', rel: 'noopener noreferrer' }, r.title), h('div', {}, h('p', { class: 'small muted' }, r.about.slice(0, 260)), h('p', { class: 'small', style: 'color:var(--accent)' }, r.why.join(', ')))))  : h('div', { class: 'empty' }, last.results.length ? 'Nothing matches this filter.' : 'Nothing scored high enough. Add phrases, or lower min_score under [limits].')); };
-  fill($('#results'), h('div', { class: 'stack' }, h('div', { class: 'row between' }, h('p', { class: 'muted' }, `${last.results.length} results from ${last.seen} found${fresh ? `, ${fresh} new since your last run` : ''}.`), h('div', { class: 'row' }, last.results.length > 0 && h('button', { class: 'btn sm', onclick: forClaude, title: 'A reading list of the best results, with a question for Claude' }, 'Copy for Claude'), h('button', { class: 'btn sm', onclick: () => download('argus-results.json', JSON.stringify(last, null, 2), 'application/json') }, 'JSON'), h('button', { class: 'btn sm', onclick: () => download('argus-results.csv', toCsv([['score', 'date', 'title', 'url', 'sources', 'why', 'new'], ...last.results.map(r => [r.score, r.date, r.title, r.url, r.sources.join(' '), r.why.join('; '), r.fresh ? 'yes' : 'no'])]), 'text/csv') }, 'CSV'))), h('div', { class: 'row' }, h('input', { type: 'search', placeholder: 'Filter results', 'aria-label': 'Filter results', value: find, style: 'max-width:300px', oninput: e => { find = e.target.value; draw(); } }), h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: onlyNew, onchange: e => { onlyNew = e.target.checked; draw(); } }), 'Only new')), list)); draw();
+  const list = h('div'), seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Show' }), side = h('div', { class: 'stack' }), ran = last.lanes.length > 0;
+  const choose = (r, v, at) => {
+    data.marks = { ...data.marks, [last.name]: mark(marksOf(last.name), r, v) }; if (!Object.keys(data.marks[last.name]).length) delete data.marks[last.name]; if (!store.set(data)) toast('This browser is not saving, so this choice is lost when you leave.'); draw(); learned(); pills();
+    const rows = [...list.children], row = rows.find(x => x.dataset?.key === r.key) || rows[Math.min(at, rows.length - 1)]; (row?.querySelector(`[data-v=${v}]`) || seg.querySelector('[aria-pressed=true]')).focus({ preventScroll: true });
+  };
+  const button = (r, v, name, at) => h('button', { type: 'button', 'data-v': v, 'aria-pressed': marksOf(last.name)[r.key]?.v === v, onclick: () => choose(r, v, at) }, name);
+  const draw = () => {
+    const v = view(last.results, marksOf(last.name)), rows = shown(), count = Object.fromEntries(Object.entries(v).map(([k, l]) => [k, l.length]));
+    fill(seg, VIEWS.filter(([k]) => ran || k === 'kept' || k === 'out').map(([k, n]) => h('button', { type: 'button', 'aria-pressed': k === show, onclick: () => { show = k; draw(); seg.querySelector('[aria-pressed=true]').focus(); } }, n, h('b', {}, count[k]))));
+    fill(list, rows.length ? rows.slice(0, 150).map((r, i) => h('div', { class: 'hit', 'data-key': r.key }, h('span', { class: 'score', title: 'Score out of 100' }, r.score), h('div', { class: 'row between' }, h('div', { class: 'row', style: 'gap:8px' }, h('span', { class: 'label' }, `${r.sources.map(s => SOURCES[s]?.name || 'Web page').join(' + ')}${r.date ? ' · ' + r.date : ''}`), r.fresh && h('span', { class: 'tag good' }, 'New')), h('div', { class: 'marks', role: 'group', 'aria-label': r.title }, button(r, 'keep', 'Keep', i), button(r, 'drop', 'Leave out', i))), h('a', { href: r.url, target: '_blank', rel: 'noopener noreferrer' }, r.title), h('div', {}, h('p', { class: 'small muted' }, r.about.slice(0, 260)), h('p', { class: 'small', style: 'color:var(--accent)' }, r.why.join(', '))))) : h('div', { class: 'empty' }, v[show].length ? 'Nothing matches this filter.' : show === 'all' && last.results.length ? 'You left out everything this run found.' : NONE[show]));
+  };
+  /** What the choices and the past runs say, with one button for each change. Nothing changes by itself. */
+  const learned = () => {
+    const marks = marksOf(last.name), ids = [...lastOf.sources, ...(lastOf.pages.length ? ['web'] : [])], rows = worth(data.ledger[last.name], marks, ids), w = hints(marks, lastOf), bad = rows.filter(r => r.advice), runs = Math.max(0, ...rows.map(r => r.runs));
+    const change = (more, said) => { const from = base?.name === lastOf.name ? base : lastOf; if (from === lastOf && box.value && ![...mine(), ...PRESETS].some(p => p[1] === box.value)) data.mine = box.value; const m = { ...from, ...more(from) }; box.value = toToml(m); if (data.saved[m.name]) data.saved = save(data.saved, m.name, box.value); lastOf = m; last = { ...last, results: again(last.results, m) }; if (seen.has(m.name)) seen.get(m.name).last = last; keep(); render(); toast(said); };
+    const add = (k, word, sign) => h('button', { class: 'pill-b', type: 'button', onclick: () => change(m => ({ [k]: [...m[k], word] }), k === 'prefer' ? `Results that mention “${word}” now score higher.` : `Results that mention “${word}” are now left out.`) }, `${sign} ${word}`);
+    const drop = r => r.id !== 'web' && lastOf.sources.length > 1 && h('button', { class: 'btn sm', type: 'button', onclick: () => change(m => ({ sources: m.sources.filter(x => x !== r.id) }), `${r.name} is off for this subject. Turn it on again in the form.`) }, 'Stop asking it');
+    fill(side, (w.prefer.length > 0 || w.exclude.length > 0) && h('div', { class: 'panel stack learned' }, h('h3', {}, 'From what you chose'), w.prefer.length > 0 && h('div', { class: 'row' }, h('span', { class: 'small muted' }, 'You keep results that mention'), w.prefer.map(x => add('prefer', x, '+'))), w.exclude.length > 0 && h('div', { class: 'row' }, h('span', { class: 'small muted' }, 'You leave out results that mention'), w.exclude.map(x => add('exclude', x, '−'))), h('p', { class: 'small muted' }, 'Press a word to score it higher or leave it out. It goes into the form, where you can take it away.')),
+      bad.length > 0 && h('div', { class: 'note warn stack' }, bad.map(r => h('div', { class: 'row between' }, h('span', {}, h('b', {}, r.name), `. ${ADVICE[r.advice](r)}.`), drop(r)))),
+      rows.length > 0 && h('details', { class: 'panel source', open: opened, ontoggle: e => { opened = e.currentTarget.open; } }, h('summary', {}, `What each source brings, after ${runs} ${runs === 1 ? 'run' : 'runs'}`), h('div', { class: 'tw' }, h('table', {}, h('thead', {}, h('tr', {}, ['Source', 'Found', 'Kept', 'Only here', 'Left out', 'Last found something'].map((x, i) => h('th', { class: i > 0 && i < 5 && 'num' }, x)))), h('tbody', {}, rows.map(r => h('tr', {}, h('td', {}, r.name), [r.found, r.kept, r.only, r.dropped].map(n => h('td', { class: 'num' }, n)), h('td', {}, r.last || 'Never')))))), h('p', { class: 'small muted' }, 'Found counts everything a source returned in all runs, before scoring. Only here counts the kept results that no other source had.')));
+  };
+  const fresh = last.results.filter(r => r.fresh).length, file = () => shown().map(r => ({ ...r, kept: marksOf(last.name)[r.key]?.v === 'keep' }));
+  fill($('#results'), h('div', { class: 'stack' }, h('div', { class: 'row between' }, h('p', { class: 'muted' }, ran ? `${last.results.length} results from ${last.seen} found${fresh ? `, ${fresh} new since your last run` : ''}.` : `The results you kept${last.at ? `. You last searched this on ${last.at.slice(0, 10)}` : ''}. Open the eyes to see what is new.`), h('div', { class: 'row' }, h('button', { class: 'btn sm', onclick: forClaude, title: 'A reading list of the results on the screen, with a question for Claude' }, 'Copy for Claude'), h('button', { class: 'btn sm', onclick: () => download('argus-results.json', JSON.stringify({ ...last, results: file() }, null, 2), 'application/json') }, 'JSON'), h('button', { class: 'btn sm', onclick: () => download('argus-results.csv', toCsv([['score', 'date', 'title', 'url', 'sources', 'why', 'new', 'kept'], ...file().map(r => [r.score, r.date, r.title, r.url, r.sources.join(' '), r.why.join('; '), r.fresh ? 'yes' : 'no', r.kept ? 'yes' : 'no'])]), 'text/csv') }, 'CSV'))), side, h('div', { class: 'row' }, seg, h('input', { type: 'search', placeholder: 'Filter results', 'aria-label': 'Filter results', value: find, style: 'max-width:240px', oninput: e => { find = e.target.value; draw(); } })), list)); draw(); learned();
 }
+let opened = false;
 
 const verdict = u => { const c = checkUrl(u); return c.ok ? [h('span', { class: 'tag good' }, 'Allowed'), ' ', h('span', { class: 'mono small' }, c.url)] : [h('span', { class: 'tag bad' }, c.error), ' ', c.why]; };
 const g = () => fill($('#gout'), h('p', {}, verdict($('#gurl').value))); $('#gurl').oninput = g; g();
 fill($('#gtable'), ['https://example.org/', 'http://2130706433/', 'http://0177.0.0.1/', 'http://[::ffff:10.0.0.1]/', 'http://169.254.169.254/latest/meta-data/', 'http://127.0.0.1.nip.io/', 'file:///etc/passwd', 'http://printer/'].map(u => h('tr', {}, h('td', { class: 'mono small' }, u), h('td', {}, verdict(u)))));
 fill($('#etable'), Object.entries(ERRORS).map(([k, v]) => h('tr', {}, h('td', { class: 'mono small' }, k), h('td', {}, v))));
-rest(); keep(); tabs($('.tabs'));
+rest(); keep(true); tabs($('.tabs'));

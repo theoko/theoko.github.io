@@ -2,6 +2,23 @@
 
 Newest first.
 
+## 3.6.0 (2026-12-22)
+
+### tSearch
+- The search box answers on its own: sums and percentages, units, currencies, the days until or between dates, Easter, the time and the weather of a town, and what a word means. It understands English and Greek. Sums, units and dates are worked out in the browser. Weather comes from Open-Meteo, rates from the European Central Bank through Frankfurter, and meanings from Wiktionary.
+
+### Argus
+- Each result can be kept or left out. Kept results stay when a source stops showing them, and left-out ones do not come back. Once there are enough choices, Argus names the words that set the two groups apart and adds one to the search when you press it.
+- A table shows what each source brought over all runs, how much of it you kept, and which sources stopped answering or never found anything. A run without a connection counts against none of them.
+
+### Stock Trends
+- Every trading day has its own page: what insiders bought and sold, companies that several insiders bought within a week, House members' reports, new holders over 5% and official announcements. The same days come as an RSS and a JSON feed.
+- Mistakes and repeats inside the filings no longer count. A trade that several holders of the same shares each report counts once, a price over ten times the highest of the last year is set aside (one filing named $1.7 million a share), and so are shares that one filing reports as sold and as bought at the same price. In the last 28 filing days this set aside 66 of 6,293 trades and brought the reported purchases from $110.7 billion down to $3.3 billion. The page lists the ones it left out, with links. The backtest counts repeats once and drops the same transfers.
+
+### Fixes
+- Greek Events: a link to a tab no longer opens the page scrolled past its header.
+- GetMyCoat: when the camera is refused while a second device is being connected, the message is readable and the other way opens by itself.
+
 ## 3.5.0 (2026-12-22)
 
 ### GetMyCoat
