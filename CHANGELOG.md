@@ -7,6 +7,7 @@ Newest first.
 ### Stock Trends
 - Large holders now shows what 8,700 large managers own, from the SEC's Form 13F data for the last two quarters: which shares the stock pickers bought and sold, what 36 well-known funds hold, and which funds hold each company. Investment firms file these up to 45 days after a quarter ends, and the page says so.
 - The page of a company lists the known funds that own it.
+- Share classes work under every spelling: BRK.B, as House members write it, now opens the company page and counts their trades, and Puts finds its prices.
 - The collector goes back 30 trading days instead of five, a part on each run until it has them all.
 
 ### Dev Env AI

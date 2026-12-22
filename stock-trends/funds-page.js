@@ -46,6 +46,6 @@ export async function funds(host, view, { title }) {
 }
 /** For the page of one company. */
 export async function ownersOf(ticker) {
-  let d; try { d = await loadFunds(); } catch { return null; } const s = d.by.get(ticker.replace(/[^A-Z]/g, '')); if (!s) return null; const who = d.known.filter(f => f.hold.some(x => x.k === s.k)), t = s.all;
+  let d; try { d = await loadFunds(); } catch { return null; } const s = d.by.get(ticker); if (!s) return null; const who = d.known.filter(f => f.hold.some(x => x.k === s.k)), t = s.all;
   return h('div', { class: 'panel stack' }, h('h3', {}, 'Large funds'), h('p', {}, `${num(t.own)} of ${num(d.managers)} managers owned it on ${day(d.quarters[1])}. In that quarter ${num(t.opened)} started and ${num(t.closed)} left, ${num(t.added)} bought more and ${num(t.cut)} sold some. Among stock pickers, ${num(s.few.own)} own it, ${num(s.few.opened)} of them new.`), who.length > 0 && h('p', {}, `One of the largest holdings of ${who.map(f => f.label).join(', ')}.`), h('p', { class: 'small' }, h('a', { href: '#holders' }, 'All shares by owners')));
 }
