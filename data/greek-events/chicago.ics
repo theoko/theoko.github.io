@@ -95,6 +95,25 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:fpdcut-2vfjq7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261222T153000Z
+DTEND:20261222T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetrioschicago.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18m8erq-2vfjq7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261222T153000Z
+DTEND:20261222T163000Z
+SUMMARY:Θεία Λειτουργία
+DESCRIPTION:Θεία Λειτουργία 9:30 π.μ.\nSaint Demetrios Gre
+ ek Orthodox Church
+URL:https://www.stdemetrioschicago.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:ejn33u-47exzj@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261222T160000Z
@@ -249,6 +268,25 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:n7vzo6-zfmxqo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T153000Z
+DTEND:20261223T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetrioschicago.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xfsumd-zfmxqo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T153000Z
+DTEND:20261223T163000Z
+SUMMARY:Θεία Λειτουργία
+DESCRIPTION:Θεία Λειτουργία 9:30 π.μ.\nSaint Demetrios Gre
+ ek Orthodox Church
+URL:https://www.stdemetrioschicago.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:lcn13m-wp68my@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261223T190000Z
@@ -256,6 +294,17 @@ DTEND:20261223T200000Z
 SUMMARY:Ifest Dancing
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saint-spyridon.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:15zvdbo-t3rxvj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T235000Z
+DTEND:20261224T005000Z
+SUMMARY:Family Ice Skating: Holiday Escapade
+DESCRIPTION:FAMILY ICE SKATING: HOLIDAY ESCAPADE 5:50 p.m. – 6:50 p.m. (
+ 9340 Weber Park Place\, Skokie\, IL)\nSaint Demetrios Greek Orthodox Chur
+ ch
+URL:https://www.stdemetrioschicago.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:k7uhsp-hoh7zw@greek-community-events
@@ -417,6 +466,15 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:1bh585u-17iyxsn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T140000Z
+DTEND:20261224T150000Z
+SUMMARY:Royal Hours
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetrioschicago.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:pjyp0a-1o3w79t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T140000Z
@@ -549,6 +607,27 @@ DTEND:20261224T170000Z
 SUMMARY:Vesperal Divine Liturgy of St. Basil the Great
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2naqg2-8w9e3t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T153000Z
+DTEND:20261224T163000Z
+SUMMARY:Vesperal Divine Liturgy of St. Basil the Great
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetrioschicago.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1n9668-8w9e3t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T153000Z
+DTEND:20261224T163000Z
+SUMMARY:Μέγας Εσπερινός & Θεία Λειτουργία Με
+ γάλου Βασιλείου
+DESCRIPTION:Μέγας Εσπερινός & Θεία Λειτουργία 
+ Μεγάλου Βασιλείου 9:30 π.μ.\nSaint Demetrios Greek Orth
+ odox Church
+URL:https://www.stdemetrioschicago.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:3rx4w6-bvcqju@greek-community-events
@@ -845,6 +924,16 @@ DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
 URL:https://www.ssconstantineandhelen.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:18y7uth-1rqkxac@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T140000Z
+DTEND:20261225T150000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:ORTHROS 8 a.m. & DIVINE LITURGY 9:30 a.m.\nSaint Demetrios Gre
+ ek Orthodox Church
+URL:https://www.stdemetrioschicago.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1wuocxi-zu6dpw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T140000Z
@@ -1021,6 +1110,18 @@ DTEND:20261225T170000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:e3lpmw-1tdmc1m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T153000Z
+DTEND:20261225T163000Z
+SUMMARY:ΓΕΝΝΗΣΙΣ ΤΟΥ ΙΗΣΟΥ ΧΡΙΣΤΟΥ – Όρθρος
+  8 π.μ. & Θεία Λειτουργία
+DESCRIPTION:ΓΕΝΝΗΣΙΣ ΤΟΥ ΙΗΣΟΥ ΧΡΙΣΤΟΥ – Όρθρ
+ ος 8 π.μ. & Θεία Λειτουργία 9:30 π.μ.\nSaint Demetrio
+ s Greek Orthodox Church
+URL:https://www.stdemetrioschicago.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:eqvkot-h71xp3@greek-community-events
@@ -3283,6 +3384,15 @@ DESCRIPTION:The Synaxis of the Venerable and Illustrious Prophet\, Forerun
 URL:https://www.assumptionchicago.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1gtwnkj-1fsf3ko@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270108T000000Z
+DTEND:20270108T013000Z
+SUMMARY:Faith and Joy Fellowship
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.st-sophia.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1192li3-5cqvza@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270108T010000Z
@@ -3979,6 +4089,15 @@ DESCRIPTION:Saint Sabbas (Sava)\, the first Archbishop and teacher of the
  ja\, the ruler of Serbia\, who is better known as Saint Sy\nSaint Spyrido
  n Greek Orthodox Church
 URL:https://saint-spyridon.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:aa24gg-1laqw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270115T000000Z
+DTEND:20270115T010000Z
+SUMMARY:Goya Service Event
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.st-sophia.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:154q37b-19qcqa8@greek-community-events
@@ -4903,6 +5022,15 @@ DESCRIPTION:https://www.oca.org/saints/lives/2024/01/21\nHoly Taxiarhai an
 URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:8801de-666atc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T233000Z
+DTEND:20270122T010000Z
+SUMMARY:Starlight Hope Group
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.st-sophia.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1tl8go9-s13c3v@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270122T003000Z
@@ -5515,6 +5643,15 @@ LOCATION:Annunciation Greek Orthodox Cathedral\, 1017 N La Salle Dr\, Chic
  ago\, IL 60610\, USA
 DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ha56uo-16a14tx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T000000Z
+DTEND:20270127T010000Z
+SUMMARY:Faith and Joy Service Event
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.st-sophia.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:17b92hu-17xr8un@greek-community-events
@@ -6832,6 +6969,15 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:8230wv-uegqts@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270212T000000Z
+DTEND:20270212T013000Z
+SUMMARY:Faith and Joy Fellowship
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.st-sophia.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:47b4do-jkvnd3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270212T150000Z
@@ -7007,6 +7153,15 @@ DTEND:20270223T170000Z
 SUMMARY:The Hellenic Foundation St. Paisios Movie
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16szvw-439wfx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270224T000000Z
+DTEND:20270224T010000Z
+SUMMARY:Faith and Joy Service Event
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.st-sophia.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:zos1hn-z3hee1@greek-community-events
