@@ -411,6 +411,15 @@ DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1vi4izb-xf70f5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T180000Z
+DTEND:20261227T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1vi4izb-11uwxm8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T180000Z
@@ -419,15 +428,6 @@ SUMMARY:Divine Liturgy
 LOCATION:R - Sanctuary
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vi4izb-xf70f5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T180000Z
-DTEND:20261227T193000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://saintspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:crlanh-xf70f5@greek-community-events
@@ -626,6 +626,15 @@ DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:148es2e-1hggbs0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T180000Z
+DTEND:20270103T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:148es2e-fuw0nl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T180000Z
@@ -634,15 +643,6 @@ SUMMARY:Divine Liturgy
 LOCATION:R - Sanctuary
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:148es2e-1hggbs0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T180000Z
-DTEND:20270103T193000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://saintspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:r61rl7-puoy87@greek-community-events
@@ -1076,6 +1076,15 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1yrbu7e-1djfw6o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T180000Z
+DTEND:20270110T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1yrbu7e-173xs3l@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T180000Z
@@ -1084,15 +1093,6 @@ SUMMARY:Divine Liturgy
 LOCATION:R - Sanctuary
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:1yrbu7e-1djfw6o@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T180000Z
-DTEND:20270110T193000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://saintspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:e2qzzb-9a0ejn@greek-community-events
@@ -1287,6 +1287,15 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1jfeqxn-1rg3p8t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T180000Z
+DTEND:20270117T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1jfeqxn-6s1wcc@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T180000Z
@@ -1295,15 +1304,6 @@ SUMMARY:Divine Liturgy
 LOCATION:R - Sanctuary
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jfeqxn-1rg3p8t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T180000Z
-DTEND:20270117T193000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://saintspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:fgho7i-clgnbm@greek-community-events
@@ -1538,6 +1538,15 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1sdy22p-ni9ukr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T180000Z
+DTEND:20270124T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1sdy22p-1dhbk8a@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T180000Z
@@ -1546,15 +1555,6 @@ SUMMARY:Divine Liturgy
 LOCATION:R - Sanctuary
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:1sdy22p-ni9ukr@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270124T180000Z
-DTEND:20270124T193000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://saintspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:859f4s-1dnt3dc@greek-community-events
@@ -1888,6 +1888,15 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1oovy9r-apdn6h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T180000Z
+DTEND:20270131T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1oovy9r-1f3gu04@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T180000Z
@@ -1896,15 +1905,6 @@ SUMMARY:Divine Liturgy
 LOCATION:R - Sanctuary
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:1oovy9r-apdn6h@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270131T180000Z
-DTEND:20270131T193000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://saintspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1udg9ty-p99rua@greek-community-events
