@@ -27,15 +27,15 @@ export function readPair(s) {
 // ---------- one list ----------
 /** Marks what a change touched with its time, so the later of two changes wins on both devices. */
 export function stamp(old, next, now = Date.now()) { const was = new Map(old.items.map(i => [i.id, i])); if (next.items.every(i => was.get(i.id) === i)) return next; return { ...next, items: next.items.map(i => (was.get(i.id) === i ? i : { ...i, u: Math.max(now, (was.get(i.id)?.u || 0) + 1) })) }; }
-/** A coat as the other device gets it. The guest's name and number stay where the coat was taken; `far` says that there is one. */
-export const outward = i => ({ id: i.id, hanger: i.hanger, note: i.note, pieces: i.pieces, paid: i.paid, price: i.price, in: i.in, out: i.out, status: i.status, u: i.u || i.in, far: !!(i.phone || i.name) });
+/** A coat as the other device gets it. The guest's name and number stay where the coat was taken; `far` says that there is one. `shot` says that there is a photo, which only goes over when somebody there asks to see it. */
+export const outward = i => ({ id: i.id, hanger: i.hanger, note: i.note, pieces: i.pieces, paid: i.paid, price: i.price, in: i.in, out: i.out, status: i.status, u: i.u || i.in, far: !!(i.phone || i.name), shot: !!i.shot });
 const num = (v, lo, hi) => Number.isFinite(v) && v >= lo && v <= hi;
 const sane = i => i && typeof i.id === 'string' && i.id.length < 40 && Number.isInteger(i.hanger) && num(i.hanger, 1, 99999) && ['active', 'collected', 'cancelled'].includes(i.status) && num(i.in, 1, 9e15) && num(i.u, 1, 9e15) && (i.out == null || num(i.out, 1, 9e15));
 const RANK = { active: 0, cancelled: 1, collected: 2 };
 export function merge(st, list) {
   const by = new Map(st.items.map(i => [i.id, i])); let n = 0;
   for (const x of Array.isArray(list) ? list : []) { if (!sane(x)) continue; const mine = by.get(x.id), at = mine && (mine.u || mine.in); if (mine && (at > x.u || (at === x.u && RANK[mine.status] >= RANK[x.status]))) continue; n++;
-    by.set(x.id, { id: x.id, hanger: x.hanger, phone: mine?.phone || '', name: mine?.name || '', note: String(x.note || '').slice(0, 120), pieces: num(x.pieces, 1, 20) ? Math.round(x.pieces) : 1, paid: !!x.paid, price: num(x.price, 0, 1e4) ? x.price : 0, in: x.in, out: x.out ?? null, status: x.status, u: x.u, far: mine ? !!mine.far : !!x.far, ...(mine?.lang && { lang: mine.lang }) }); }
+    by.set(x.id, { id: x.id, hanger: x.hanger, phone: mine?.phone || '', name: mine?.name || '', note: String(x.note || '').slice(0, 120), pieces: num(x.pieces, 1, 20) ? Math.round(x.pieces) : 1, paid: !!x.paid, price: num(x.price, 0, 1e4) ? x.price : 0, in: x.in, out: x.out ?? null, status: x.status, u: x.u, far: mine ? !!mine.far : !!x.far, shot: typeof x.shot === 'boolean' ? x.shot : !!mine?.shot, ...(mine?.lang && { lang: mine.lang }) }); }
   return n ? { ...st, items: [...by.values()] } : st;
 }
 /** From a night that is closed here, only the coats that carried over still matter. */

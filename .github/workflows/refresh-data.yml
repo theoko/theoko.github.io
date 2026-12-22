@@ -15,6 +15,7 @@ on:
       - "stock-trends/puts.js"
       - "stock-trends/funds.js"
       - "stock-trends/funds-past.js"
+      - "stock-trends/agree.js"
       - "greek-events/extract.js"
       - "greek-events/readers.js"
       - "greek-events/sites.js"

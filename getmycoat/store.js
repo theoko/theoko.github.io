@@ -31,6 +31,8 @@ const change = (st, id, need, patch) => { const it = st.items.find(i => i.id ===
 export const giveBack = (st, id, now = Date.now()) => change(st, id, 'active', () => ({ status: 'collected', out: now }));
 export const cancel = (st, id, now = Date.now()) => change(st, id, 'active', () => ({ status: 'cancelled', out: now }));
 export const togglePaid = (st, id) => change(st, id, null, i => ({ paid: !i.paid }));
+/** Whether there is a photo of the coat. The photo itself is kept apart, in photos.js. */
+export const mark = (st, id, shot) => change(st, id, null, () => ({ shot }));
 /** The language of the messages to this guest. */
 export const speak = (st, id, lang) => change(st, id, null, () => ({ lang: known(lang) ? lang : 'en' }));
 export function undo(st, id) { const it = st.items.find(i => i.id === id); if (it && it.status !== 'active' && active(st).some(i => i.hanger === it.hanger)) return { ok: false, error: 'hangerBusy' }; return change(st, id, null, () => ({ status: 'active', out: null })); }

@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 3.12.0 (2026-12-22)
+
+### Stock Trends
+- New page Agreement: shares that several kinds of filings speak for at the same time, out of insiders, House members, stock pickers, well-known funds and new owners of more than 5%, with what each of them says. It says how many such shares luck alone would bring, among companies of the same size.
+- The page also looks back: when insiders bought a share since 2022, did it help that stock pickers were buying it too? The past does not say so. The shares stood lower after three months and higher after twelve.
+- The page of a company shows what the five kinds of filings say about it.
+- The menu fits at every width again.
+
+### GetMyCoat
+- The desk can take a photo of a coat, when taking it in or later on its ticket. It shows next to the coat in every list and opens in full size, so nobody has to argue about which coat it is.
+- A photo stays on the device that took it. It is made small, loses what the camera wrote into the file, is in no link, code or backup, and is erased once the coat is given back and the night is closed. A paired device sees that there is one and gets it only when somebody opens it there.
+
 ## 3.11.0 (2026-12-22)
 
 ### Stock Trends

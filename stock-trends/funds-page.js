@@ -2,12 +2,10 @@
 import { h, fill, compact } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
 import { dataTable } from '../assets/lib/table.js';
-import { unpackFunds, isTicker, PICKER } from './funds.js';
+import { unpackFunds, isTicker, net, PICKER } from './funds.js';
 
 let kept; export const loadFunds = () => (kept ||= loadData('funds/index.json').then(unpackFunds).catch(e => { kept = null; throw e; }));
 const num = n => n.toLocaleString('en-US'), pc = (x, d = 0) => `${(100 * x).toFixed(d)}%`, signed = n => (n > 0 ? '+' : n < 0 ? '−' : '') + num(Math.abs(n)), day = s => new Date(s + 'T12:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-/** More buyers than sellers, or fewer. */
-export const net = t => t.opened + t.added - t.closed - t.cut;
 const share = (k, name) => (isTicker(k) ? h('a', { class: 't', href: '#company=' + k }, k) : h('span', { class: 'muted' }, name));
 const set = { who: 'few', show: 'own', q: '', funds: false };
 const SHOW = { own: ['Most owned', (a, b) => b.own - a.own], buy: ['More buyers than sellers', (a, b) => net(b) - net(a)], sell: ['More sellers than buyers', (a, b) => net(a) - net(b)], opened: ['Most new owners', (a, b) => b.opened - a.opened], closed: ['Most owners gone', (a, b) => b.closed - a.closed] };
