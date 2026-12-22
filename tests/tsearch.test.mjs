@@ -26,7 +26,7 @@ test('links of a page: article names only, tidy, once, none from notes or commen
 
 test('the crawl gives every seed its share, best voted pages first', () => {
   const v = new Map([['Ring', { Algebra: 3 }], ['Field', { Algebra: 2 }], ['Group', { Algebra: 5 }], ['Bean', { Coffee: 0.1 }], ['Cup', { Coffee: 0.2, Algebra: 0.1 }]].map(([t, m]) => [t, new Map(Object.entries(m))]));
-  assert.deepEqual(choose(v, new Map([['Algebra', 2], ['Coffee', 1]]), 4), [['Cup', 'Coffee'], ['Group', 'Algebra'], ['Bean', 'Coffee'], ['Ring', 'Algebra']]); assert.equal(choose(v, new Map(), 99).length, 5); assert.deepEqual(choose(new Map(), new Map(), 3), []);
+  assert.deepEqual(choose(v, new Map([['Algebra', 2], ['Coffee', 1]]), 4), [['Cup', 'Coffee'], ['Group', 'Algebra'], ['Bean', 'Coffee'], ['Ring', 'Algebra']]); v.set('Earth', new Map([['Algebra', 4], ['Coffee', 3]])); assert.deepEqual(choose(v, new Map([['Algebra', 900], ['Coffee', 1]]), 3).map(x => x[0]), ['Cup', 'Earth', 'Bean'], 'a page that everyone points to does not wait for its seed'); assert.equal(choose(v, new Map(), 99).length, 6); assert.deepEqual(choose(new Map(), new Map(), 3), []);
 });
 
 test('holes left by pronunciations are closed, real parentheses stay', () => {
