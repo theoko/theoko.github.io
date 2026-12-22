@@ -10,7 +10,7 @@ export const DEPTH = {
   crossref: { size: 100, pages: 3, at: (p, n) => `&offset=${p * n}`, loose: true },
   stackoverflow: { size: 100, pages: 3, at: p => `&page=${p + 1}`, more: j => j.has_more },
   bluesky: { size: 100, pages: 1, at: () => '' },
-  wikipedia: { size: 100, pages: 3, at: (p, n) => `&sroffset=${p * n}`, of: j => j.query?.searchinfo?.totalhits },
+  wikipedia: { size: 100, pages: 3, at: (p, n) => (p ? `&sroffset=${p * n}&gsroffset=${p * n}` : ''), of: j => j.query?.searchinfo?.totalhits },
   archive: { size: 250, pages: 2, at: p => `&page=${p + 1}`, of: j => j.response?.numFound },
 };
 /** Waits, and looks twice a second whether someone pressed Stop. */
@@ -50,18 +50,21 @@ export function counted(passes) { const all = new Set(); return passes.map(p => 
 const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, ''), one = w => (w.length > 4 ? w.replace(/ies$/, 'y').replace(/([^s])s$/, '$1') : w);
 /** Words that any subject has: they say nothing about which one it is. */
 const ANY = new Set('data model learning based approach system paper study result method using analysis research proposed propose show different provide performance application information work process time high number important framework problem order review star vote answer point comment python typescript javascript java rust http https github wikipedia however existing including various across also used first within several large'.split(' ').map(one)), ENOUGH = 30, SAME = 0.7;
+const from = x => x.source || x.sources?.[0] || '';
 /** The telling words of a result, each with the form it was written in. */
 const terms = (x, not) => new Map([...fold(x.source === 'bluesky' || x.sources?.includes('bluesky') ? x.title : `${x.title} ${x.about}`).matchAll(/[\p{L}][\p{L}\p{N}-]{3,}/gu)].map(m => [one(m[0]), m[0]]).filter(([k, w]) => !COMMON.has(w) && !COMMON.has(k) && !ANY.has(k) && !not.has(k)));
 /**
  * Whether what was found under another name speaks of the same subject. "Collaborative learning" is another name for federated learning, and also a way to teach a class.
  * It compares words: which ones do the subject's own results share, and do the new ones have any of them? Returns { same, items, left, words }.
  * same: true when they do about as often, false when they do not, and then only the ones with two such words stay; null with too few results to tell.
+ * As often as the subject's own results of the same source do: a headline has fewer words than the summary of a paper. The same title many times (a band that plays every month) counts once.
  */
 export function meant(results, items, phrases, name, m) {
   const not = new Set([...phrases, name].flatMap(p => fold(p).match(/[\p{L}\p{N}]+/gu) || []).map(one)), n = new Map(), form = new Map(), own = again(results, { ...m, also: [] }), all = { same: null, items, left: 0, words: [] }; if (own.length < ENOUGH) return all;
-  const lists = own.map(r => terms(r, not)); for (const l of lists) for (const [k, w] of l) { n.set(k, (n.get(k) || 0) + 1); if (!form.has(k)) form.set(k, w); } const words = [...n].filter(x => x[1] >= Math.max(3, own.length * 0.02)).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 40).map(x => x[0]), W = new Set(words), has = l => [...l.keys()].filter(k => W.has(k)).length, said = words.map(k => form.get(k));
-  const fits = new Map(items.filter(x => score(x, m).score >= Math.max(1, m.minScore)).map(x => [keyOf(x.url), has(terms(x, not))])), part = l => l.filter(k => k > 0).length / l.length; if (fits.size < 5 || words.length < 5) return { ...all, words: said }; const there = new Set(own.map(r => r.key));
-  if (part([...fits.values()]) >= SAME * part(lists.map(has))) return { ...all, same: true, words: said }; const stays = k => there.has(k) || fits.get(k) >= 2; return { same: false, items: items.filter(x => stays(keyOf(x.url))), left: [...fits.keys()].filter(k => !stays(k)).length, words: said };
+  const lists = own.map(r => terms(r, not)), seen = new Set(); for (const [i, l] of lists.entries()) { const t = fold(own[i].title).replace(/[^\p{L}]+/gu, ' '); if (seen.has(t)) continue; seen.add(t); for (const [k, w] of l) { n.set(k, (n.get(k) || 0) + 1); if (!form.has(k)) form.set(k, w); } } const words = [...n].filter(x => x[1] >= Math.max(3, own.length * 0.02)).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 40).map(x => x[0]), W = new Set(words), has = l => [...l.keys()].filter(k => W.has(k)).length, said = words.map(k => form.get(k));
+  const fits = new Map(items.filter(x => score(x, m).score >= Math.max(1, m.minScore)).map(x => [keyOf(x.url), { n: has(terms(x, not)), from: from(x) }])); if (fits.size < 5 || words.length < 5) return { ...all, words: said }; const there = new Set(own.map(r => r.key));
+  const base = {}; for (const [i, l] of lists.entries()) for (const s of ['', from(own[i])]) { const b = (base[s] ||= { n: 0, of: 0 }); b.of++; if (has(l)) b.n++; }
+  const usual = s => { const b = base[s]?.of >= 10 ? base[s] : base['']; return b.n / b.of; }, f = [...fits.values()]; if (f.filter(x => x.n).length >= SAME * f.reduce((a, x) => a + usual(x.from), 0)) return { ...all, same: true, words: said }; const stays = k => there.has(k) || fits.get(k).n >= 2; return { same: false, items: items.filter(x => stays(keyOf(x.url))), left: [...fits.keys()].filter(k => !stays(k)).length, words: said };
 }
 
 // ---------- other names ----------

@@ -1,9 +1,9 @@
-// Wikipedia: which form of the question leaves out navigation boxes and still finds the plural? And do short descriptions come along? Counts and words only.
-const say = (...a) => console.log('##', ...a), clean = s => s.replace(/<[^>]+>/g, '').replace(/&\w+;/g, ' ').toLowerCase(), wait = ms => new Promise(r => setTimeout(r, ms));
-for (const [p, s] of [['electric car', 'electric cars'], ['large language model', 'large language models'], ['vector database', 'vector databases']]) {
-  for (const [n, q] of Object.entries({ now: `"${p}"`, both: `"${p}" insource:"${p}"`, words: `"${p}" ${p.split(' ').map(w => 'insource:' + w).join(' ')}`, or: `insource:"${p}" OR insource:"${s}"`, plural: `insource:"${s}"` })) {
-    const t = Date.now(), r = await fetch(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=100&prop=description&list=search&srsearch=${encodeURIComponent(q)}&srlimit=100&format=json&formatversion=2&origin=*`), j = await r.json().catch(() => ({})); if (!j.query) { say(p, n, r.status, JSON.stringify(j).slice(0, 200)); await wait(4000); continue; }
-    const l = j.query.search, d = new Map((j.query.pages || []).map(x => [x.title, x.description]));
-    say(p, '|', n, 'total', j.query.searchinfo?.totalhits, 'read', l.length, 'phrase in snippet or title', l.filter(x => clean(x.snippet).includes(p) || x.title.toLowerCase().includes(p)).length, 'plural', l.filter(x => clean(x.snippet).includes(s)).length, 'with a description', l.filter(x => d.get(x.title)).length, 'ms', Date.now() - t, 'continue', Object.keys(j.continue || {}).join(','), 'warn', JSON.stringify(j.warnings || 0).slice(0, 200)); await wait(2500);
-  }
-}
+// The new question to Wikipedia, and names that mean something else, with the real sources. Prints counts and words only.
+import { pass, add, meant } from '../argus/deep.js'; import { readManifest, score } from '../argus/engine.js';
+const say = (...a) => console.log('##', ...a), wait = ms => new Promise(r => setTimeout(r, ms));
+await Promise.all([['federated learning', 'collaborative learning'], ['large language model', 'LLM'], ['sourdough', 'Sour bread', 'Natural leaven'], ['covered call', 'buy-write', 'covered put'], ['opening range breakout', 'ORB'], ['heart attack', 'myocardial infarction'], ['electric car', 'e-car']].map(async ([p, ...names], i) => {
+  await wait(i * 6000); const m = readManifest({ name: p, search: { phrases: [p] }, sources: { use: ['hackernews', 'openalex', 'crossref', 'wikipedia', 'stackoverflow', 'bluesky', 'archive'] } }).manifest, a = await pass(m, [p]), r = add([], a.items, m).results, w = a.rows.find(x => x.id === 'wikipedia'), W = a.items.filter(x => x.source === 'wikipedia');
+  say(p, '| Wikipedia has', w.of, 'read', w.read, w.end, w.error || '', 'fit', W.filter(x => score(x, m).score >= 1).length, 'with leftovers of markup', W.filter(x => /[{}|[\]]|==|''|<|\w=\w/.test(x.about)).length, 'mean length', Math.round(W.reduce((s, x) => s + x.about.length, 0) / W.length), '| all that fit', r.length);
+  for (const n of names) { const M = { ...m, also: [n] }, b = (await pass(M, [n])).items, t = meant(r, b, m.phrases, n, M); say(`${p} / ${n}`, 'same', t.same, 'fit', b.filter(x => score(x, M).score >= 1).length, 'left out', t.left, '|', t.words.slice(0, 14).join(' ')); }
+}));
+process.exit(0);
