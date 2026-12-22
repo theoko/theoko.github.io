@@ -15,6 +15,8 @@ export const setup = t => { tools = t; }, following = () => mine.list.length > 0
 /** Other tabs may have changed the list, so it is read again before every change. */
 function change(f) { mine = clean(read(KEY, mine)); f(); save(); marks(); }
 function add(l) { let room = true; change(() => { for (const x of l) if (!follows(x.k)) { if (mine.list.length >= MOST) { room = false; break; } mine.list.push({ ...x, c: title(x.c), n: 1 }); } }); if (!room) toast(`The list holds ${MOST} companies. Remove one to add another.`); }
+/** Adds companies to the list from another page and says how many were new. */
+export function follow(l) { const before = mine.list.length; if (l.some(x => !follows(x.k))) add(l); return mine.list.length - before; }
 const drop = k => change(() => { mine.list = mine.list.filter(x => x.k !== k); });
 const marks = () => { for (const b of document.querySelectorAll('[data-follow]')) paint(b); }, paint = b => { const on = follows(+b.dataset.follow); b.setAttribute('aria-pressed', on); b.firstChild.textContent = on ? '★' : '☆'; if (b.childNodes[1]) b.childNodes[1].textContent = on ? ' Following' : ' Follow'; };
 /** The star of one company. With `words` it says what it does, without them it is only the star. */
@@ -24,13 +26,13 @@ export function star(x, words) { if (!Number.isInteger(x.k)) return null; const 
 async function filingsNow(list) {
   const kept = read(LATEST, {}), out = {}, next = {}, failed = new Set(), todo = [], today = new Date().toISOString().slice(0, 10), since = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10); for (const { k } of list) kept[k] && 'r' in kept[k] && Date.now() - kept[k].at < HOUR ? (out[k] = kept[k].l) : todo.push(k);
   await Promise.all(Array.from({ length: 4 }, async () => { while (todo.length) { const k = todo.shift(); try { const a = await getJson(`https://data.sec.gov/submissions/CIK${String(k).padStart(10, '0')}.json`); out[k] = filingsOf(a, k, since); kept[k] = { at: Date.now(), l: out[k], r: nextResults(a, today) }; } catch { failed.add(k); if (kept[k]) out[k] = kept[k].l; } } }));
-  write(LATEST, Object.fromEntries(list.filter(x => kept[x.k]).map(x => [x.k, kept[x.k]]))); for (const x of list) if (kept[x.k]?.r) next[x.k] = kept[x.k].r; return { out, next, failed };
+  write(LATEST, Object.fromEntries([...new Set([...mine.list, ...list].map(x => x.k))].filter(k => kept[k]).map(k => [k, kept[k]]))); for (const x of list) if (kept[x.k]?.r) next[x.k] = kept[x.k].r; return { out, next, failed };
 }
-/** Everything about the companies of the list. What did not load is named, and never taken for "nothing was filed". */
-async function gather() {
-  const list = mine.list, none = {}, or = (name, p, v) => p.catch(() => { none[name] = true; return v; });
+/** Everything about the companies of a list, by default those that you follow. What did not load is named, and never taken for "nothing was filed". */
+export async function gather(list = mine.list) {
+  const none = {}, or = (name, p, v) => p.catch(() => { none[name] = true; return v; });
   const [all, i, o, c, f] = await Promise.all([or('names', tools.tick(), []), or('insiders', tools.insiders(), { rows: [], days: [] }), or('holders', tools.holders(), { rows: [] }), or('house', tools.house(), { filings: {} }), filingsNow(list)]);
-  const found = events(list, { all, insiders: i.rows, holders: o.rows, house: c.filings, filings: f.out }), lost = Object.keys(none).length > 0; for (const e of unseen(mine.list, mine.seen, found)) fresh.add(e.id);
+  const found = events(list, { all, insiders: i.rows, holders: o.rows, house: c.filings, filings: f.out }), lost = Object.keys(none).length > 0; if (list === mine.list) for (const e of unseen(mine.list, mine.seen, found)) fresh.add(e.id);
   return { list, found, days: i.days, none, next: f.next, failed: f.failed, loaded: new Set(lost ? [] : list.map(x => x.k).filter(k => !f.failed.has(k))) };
 }
 const mark = n => { const b = $('#followNew'); if (b) { b.hidden = !n; b.textContent = n || ''; b.title = `${n} new`; } }, news = d => d.found.filter(e => fresh.has(e.id));

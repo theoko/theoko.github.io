@@ -29,7 +29,7 @@
       <div id="ac-home" class="ac-list"></div>
     </div></div>
   </form>
-  <div class="cats" id="cats"><button class="cat-btn" type="button" data-cat="web">WEB</button><button class="cat-btn ai" type="button" data-cat="ai">✦ AI</button><button class="cat-btn" type="button" data-cat="images">IMAGES</button><button class="cat-btn" type="button" data-cat="videos">VIDEOS</button><button class="cat-btn" type="button" data-cat="notes">NOTES</button><button class="cat-btn" type="button" data-cat="news">NEWS</button><button class="cat-btn" type="button" data-cat="forums">FORUMS</button><button class="cat-btn" type="button" data-cat="finance">FINANCE</button><button class="cat-btn" type="button" data-cat="projects">PROJECTS</button><button class="cat-btn" type="button" data-cat="maps">MAPS</button></div>
+  <div class="cats" id="cats"><button class="cat-btn" type="button" data-cat="web">WEB</button><button class="cat-btn ai" type="button" data-cat="ai">✦ AI</button><button class="cat-btn" type="button" data-cat="images">IMAGES</button><button class="cat-btn" type="button" data-cat="videos">VIDEOS</button><button class="cat-btn" type="button" data-cat="notes">NOTES</button><button class="cat-btn" type="button" data-cat="news">NEWS</button><button class="cat-btn" type="button" data-cat="forums">FORUMS</button><button class="cat-btn" type="button" data-cat="finance">FINANCE</button><button class="cat-btn" type="button" data-cat="projects">PROJECTS</button><button class="cat-btn" type="button" data-cat="maps">MAPS</button><button class="cat-btn" type="button" data-cat="files">YOUR FILES</button></div>
   <div class="suggest"><span class="lead-in">TRY</span><div class="row" id="try"><a href="?q=NVDA">NVDA</a><a href="?q=rebetiko">rebetiko</a><a href="?q=weather%20Athens">weather Athens</a><a href="?q=100%20dollars%20in%20euros">100 dollars in euros</a><a href="?q=machine%20learning">machine learning</a><a href="?q=how%20are%20Plato%20and%20Aristotle%20connected">how are Plato and Aristotle connected</a><a href="?q=Greece%20vs%20Portugal">Greece vs Portugal</a><a href="?q=%CF%81%CE%B5%CE%BC%CF%80%CE%AD%CF%84%CE%B9%CE%BA%CE%BF">ρεμπέτικο</a><a href="?q=Stock%20Trends">Stock Trends</a><a href="?q=GetMyCoat">GetMyCoat</a></div></div>
   <a class="mapcard" href="graph.html">
     <canvas id="mini" aria-hidden="true"></canvas>
@@ -38,10 +38,9 @@
   <div class="tiles">
     <a class="tile" href="money.html"><span class="th">✦ who owns what</span><span class="td">well-known funds and members of Congress on a map, with the companies they have in common</span></a>
     <a class="tile" href="rankings.html"><span class="th">✦ company rankings</span><span class="td">which companies come up most in this week’s public filings</span></a>
-    <button class="tile" id="files-tile" type="button"><span class="th">✦ your files</span><span class="td" id="files-line">drop your own documents in and search them too. They never leave this page</span></button>
+    <button class="tile" id="files-tile" type="button"><span class="th">✦ your files</span><span class="td" id="files-line">add your PDFs, notes, books and bookmarks and search them too. They never leave this browser</span></button>
     <a class="tile" id="lucky" href="?q=" ><span class="th">✦ a page from the library</span><span class="td" id="lucky-line">one of the notes teddy has read, picked for you</span></a>
   </div>
-  <input type="file" id="own" multiple hidden accept=".txt,.md,.csv,.json,.html,.htm,.log,.tex,.py,.js,.ts,.java,.php,.css,.xml,.yml,.yaml,.toml">
   <div id="home-foot">
     <span class="pipeline">crawl → index → rank → cite · it all runs in your browser · <a href="selftest.html">self-test</a> · <a href="claude.html">ask from Claude</a></span>
     <span class="foot-right"><a href="../">all projects</a><a href="https://gitlab.com/theoko/tsearch_public" rel="noopener">2018 source</a><button class="theme-toggle" type="button"></button></span>
