@@ -1,6 +1,6 @@
 // 0DTE over years: which sessions are asked for, what is kept, and that the past alone chooses the settings.
 import test from 'node:test'; import assert from 'node:assert/strict';
-import * as E from '../0dte/engine.js'; import { weekdays, candles, volatility, several, simulate } from '../0dte/data.js'; import { parts, stepFor, walk } from '../0dte/years.js';
+import * as E from '../0dte/engine.js'; import { weekdays, candles, volatility, several, simulate } from '../0dte/data.js'; import { fair, parts, stepFor, walk } from '../0dte/years.js';
 const near = (a, b, d = 1e-9) => assert.ok(Math.abs(a - b) <= d, `${a} is not near ${b}`), NOW = Date.parse('2026-12-22T17:02Z');   // a Tuesday, 12:02 in New York
 const rows = (_, day) => { const a = Date.parse(day + 'T13:30Z'); return Array.from({ length: 90 }, (_, i) => [a + i * 3e5, 100, 101, 99, 100 + i / 100]); };
 
@@ -22,6 +22,10 @@ test('candles: saved days of another exchange are not mixed in', async () => {
 test('candles: a source that fails is an error, and what was saved stays', async () => {
   const keep = new Map([['2026-12-18', rows(0, '2026-12-18')]]); keep.source = 'Test'; await assert.rejects(candles({ days: 5, now: NOW, keep, get: async () => { throw new Error('HTTP 451'); } }), /451/); assert.equal(keep.size, 1);
 });
+test('candles: a download that is cut short goes on where it stopped', async () => {
+  const keep = new Map(); let n = 0; await assert.rejects(candles({ days: 20, now: NOW, keep, get: async (m, d) => { if (++n > 9) throw new Error('offline'); return rows(m, d); } }), /offline/); const had = keep.size; assert.ok(had > 4 && had < 15);
+  const asked = [], r = await candles({ days: 20, now: NOW, keep, get: async (m, d) => { asked.push(d); return rows(m, d); } }), all = weekdays(NOW - 20 * 864e5, NOW); assert.equal(asked.length, all.length - had); assert.equal(new Set(r.bars.map(b => b.date)).size, all.length);
+});
 test('several: every item once, and the first error stops the rest', async () => {
   const seen = []; await several([1, 2, 3, 4, 5], 2, async x => { seen.push(x); }); assert.deepEqual(seen.sort(), [1, 2, 3, 4, 5]); let n = 0; await assert.rejects(several([1, 2, 3, 4, 5, 6], 1, async x => { n++; if (x === 2) throw new Error('stop'); }), /stop/); assert.equal(n, 2);
 });
@@ -38,6 +42,7 @@ test('parts: calendar steps, sums and the step that fits the length', () => {
   const t = (date, dollars) => ({ date, result: 'TRADE', dollars, points: dollars, direction: 'LONG' }), l = [t('2025-12-30', 5), t('2026-01-02', -2), t('2026-04-01', 4)]; assert.deepEqual(parts(l, 'year').map(p => p.part), ['2025', '2026']); assert.deepEqual(parts(l, 'quarter').map(p => p.part), ['2025 Q4', '2026 Q1', '2026 Q2']);
   assert.equal(stepFor(['2023-12-22', '2026-12-21']), 'year'); assert.equal(stepFor(['2025-12-22', '2026-12-21']), 'quarter'); assert.equal(stepFor(['2026-08-01', '2026-12-21']), 'month');
 });
+test('fair: a year of six trades is shown and not counted', () => { const y = (part, trades) => ({ part, s: { trades, total: 1 } }), f = fair([y('2023', 6), y('2024', 228), y('2025', 226), y('2026', 210)]); assert.deepEqual([f.whole.map(x => x.part), f.thin.map(x => x.part)], [['2024', '2025', '2026'], ['2023']]); assert.deepEqual(fair([y('2026', 0)]).whole, []); assert.deepEqual(fair([]), { whole: [], thin: [] }); });
 test('walk: a quarter is traded with what was best before it, and changing its own candles does not change the choice', () => {
   const cfg = { ...E.DEFAULTS, direction: null, maxOrbRange: null, chopThreshold: Infinity }, days = E.groupDays(simulate({ sessions: 420, seed: 11, end: NOW })), gex = c => new E.Gex(c), w = walk(days, gex, cfg);
   assert.ok(w.rows.length >= 2); const last = w.rows.at(-1).part, inLast = d => `${d.slice(0, 4)} Q${Math.ceil(+d.slice(5, 7) / 3)}` === last;

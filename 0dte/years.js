@@ -5,6 +5,8 @@ const MONTHS = { year: d => d.slice(0, 4), quarter: d => `${d.slice(0, 4)} Q${Ma
 export const stepFor = dates => { const days = (Date.parse(dates.at(-1)) - Date.parse(dates[0])) / 864e5; return days > 900 ? 'year' : days > 200 ? 'quarter' : 'month'; };
 /** One summary for each part of the calendar, oldest first. */
 export function parts(results, step) { const m = new Map(); for (const r of results) { const k = MONTHS[step](r.date); if (!m.has(k)) m.set(k, []); m.get(k).push(r); } return [...m].map(([part, l]) => ({ part, s: summarize(l) })); }
+/** Parts with less than half the usual number of trades, such as the first weeks of a download, do not count as a good or a bad year. */
+export function fair(l) { const n = l.map(x => x.s.trades).sort((a, b) => a - b), usual = n[n.length >> 1] || 0, whole = l.filter(x => x.s.trades > 0 && x.s.trades * 2 >= usual); return { whole, thin: l.filter(x => !whole.includes(x)) }; }
 /**
  * Every quarter is traded with the setting that made the most per trade over the `back` quarters before it, and never with one that was chosen knowing the quarter itself.
  * Settings with fewer than `least` trades in those quarters cannot be chosen. The first and the last quarter may be incomplete.

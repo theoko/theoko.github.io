@@ -7,7 +7,7 @@ import * as E from './engine.js';
 import { coin, halves } from './luck.js';
 import { simulate, candles, volatility, MARKETS } from './data.js';
 import { recall, remember, forget } from './keep.js';
-import { parts, stepFor, walk } from './years.js';
+import { fair, parts, stepFor, walk } from './years.js';
 import { unpack } from './history.js';
 
 const S = { bars: null, days: null, label: '', gexText: null, results: null, cfg: null, key: '', sub: {} };
@@ -33,8 +33,9 @@ async function loadBars(status) {
     bars = got.bars; label = `${file.name}${bad ? `, ${bad} unreadable rows skipped` : ''}`;
   } else if (src === 'sim') { bars = simulate({ sessions: 500, seed: num('#seed') || 1 }); label = 'Simulated sessions, random by construction'; }
   else {
-    const keep = await recall(src), had = keep.size, days = +$('#span').value; let r;
-    try { r = await candles({ market: src, days, keep, onProgress: p => S.want === key && status(`Loading ${MARKETS[src].name} candles, ${Math.round(p * 100)}%`) }); } catch (e) { throw S.want === key ? e : STALE; }
+    const keep = await recall(src), had = keep.size, days = +$('#span').value; let r, saved = Date.now();
+    const onProgress = p => { if (S.want === key) status(`Loading ${MARKETS[src].name} candles, ${Math.round(p * 100)}%`); if (Date.now() - saved > 6000) { saved = Date.now(); remember(src, keep); } };
+    try { r = await candles({ market: src, days, keep, onProgress }); } catch (e) { if (keep.size !== had) remember(src, keep); throw S.want === key ? e : STALE; }
     if (keep.size !== had) remember(src, keep).then(ok => { $('#forget').hidden = !ok; }); else $('#forget').hidden = !had; bars = r.bars; label = `${r.source}, 5-minute candles`;
   }
   if (S.want !== key) throw STALE; S.bars = bars; S.label = label; S.days = E.groupDays(bars); S.key = key; S.live = MARKETS[src] ? src : null;
@@ -177,8 +178,8 @@ async function luck(host) {
 // ---------- through time ----------
 async function years(host) {
   busy(host, 'Running every quarter'); await new Promise(r => setTimeout(r, 30)); const c = S.cfg, dates = [...S.days.keys()], step = stepFor(dates), l = parts(S.results, step), w = walk(S.days, gex, c, { least: 15 }), a = h('div', { style: '--chart-up:#3498db' }), b = h('div'), avg = s => (s.trades ? money(s.total / s.trades, 2) : '—'); if (S.sub.backtest !== 'years') return;
-  const good = l.filter(x => x.s.total > 0).length, some = l.filter(x => x.s.trades).length, name = { year: 'years', quarter: 'quarters', month: 'months' }[step];
-  fill(host, h('h3', {}, 'Your settings through time'), h('p', {}, `They made money in ${good} of ${some} ${name}. An edge that is real shows up in most of them, not in one good stretch.`), a,
+  const { whole, thin } = fair(l), good = whole.filter(x => x.s.total > 0).length, some = whole.length, name = { year: 'years', quarter: 'quarters', month: 'months' }[step];
+  fill(host, h('h3', {}, 'Your settings through time'), h('p', {}, `They made money in ${good} of ${some} ${name}. An edge that is real shows up in most of them, not in one good stretch.${thin.length ? ` ${thin.map(x => x.part).join(' and ')} ${thin.length > 1 ? 'have' : 'has'} too few trades to count.` : ''}`), a,
     grid([step[0].toUpperCase() + step.slice(1), ...['Sessions', 'Trades', 'Win rate', 'Average', 'Total', 'Drawdown'].map(t => ({ t, r: 1 }))], l.map(({ part, s }) => [part, s.days, s.trades, s.trades ? pct(s.winRate) : '—', avg(s), money(s.total), money(s.maxDrawdown)])),
     h('h3', {}, 'What if you had picked the best setting every quarter?'), !w ? h('div', { class: 'note' }, 'This needs at least six quarters of data. Pick three years or more in the sidebar.') : [
       h('p', {}, `Before each quarter, the best of ${w.of} settings over the four quarters behind it is chosen, and then traded for three months. Nothing from the quarter itself is used to choose.`), b,

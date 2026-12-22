@@ -35,7 +35,7 @@ const STEP = 3e5, inSession = b => b.min >= 570 && b.min < 960, wait = ms => new
 const span = day => [Date.parse(day + 'T13:30Z'), Date.parse(day + 'T21:00Z') - STEP];
 export const MARKETS = { BTC: { name: 'Bitcoin', binance: 'BTCUSDT', coinbase: 'BTC-USD' }, ETH: { name: 'Ether', binance: 'ETHUSDT', coinbase: 'ETH-USD' } };
 const FEEDS = [
-  ['Binance', 10, 0, async (m, day) => { const [a, b] = span(day), rows = await getJson(`https://data-api.binance.vision/api/v3/klines?symbol=${m.binance}&interval=5m&startTime=${a}&endTime=${b}&limit=100`); if (!Array.isArray(rows)) throw new Error('no candles'); return rows.map(k => [k[0], +k[1], +k[2], +k[3], +k[4]]); }],
+  ['Binance', 24, 0, async (m, day) => { const [a, b] = span(day), rows = await getJson(`https://data-api.binance.vision/api/v3/klines?symbol=${m.binance}&interval=5m&startTime=${a}&endTime=${b}&limit=100`); if (!Array.isArray(rows)) throw new Error('no candles'); return rows.map(k => [k[0], +k[1], +k[2], +k[3], +k[4]]); }],
   ['Coinbase', 2, 230, async (m, day) => { const [a, b] = span(day), rows = await getJson(`https://api.exchange.coinbase.com/products/${m.coinbase}/candles?granularity=300&start=${new Date(a).toISOString()}&end=${new Date(b).toISOString()}`); return rows.map(([t, l, h, o, c]) => [t * 1000, o, h, l, c]); }],   // its public limit is about 10 requests a second
 ];
 /** Runs `fn` over the items, `n` at a time. The first error stops the rest. */
@@ -49,8 +49,10 @@ export async function candles({ market = 'BTC', days = 60, now = Date.now(), onP
   for (const [name, n, gap, ask] of get ? [['Test', 4, 0, get]] : FEEDS) {
     const got = new Map(), old = keep.source && keep.source !== name ? new Map() : keep, need = all.filter(d => !old.has(d)); let done = 0;
     try {
-      await several(need, n, async d => { got.set(d, (await ask(m, d)).filter(r => r[0] + STEP <= now).sort((a, b) => a[0] - b[0])); onProgress?.(++done / need.length); }, gap);
-      if (old !== keep) keep.clear(); keep.source = name; for (const [d, rows] of got) if (d < today && rows.length) keep.set(d, rows);
+      // What arrives goes into `keep` at once, so a download that is cut short goes on from there the next time.
+      const store = (d, rows) => { if (d < today && rows.length) { keep.source = name; keep.set(d, rows); } };
+      await several(need, n, async d => { const rows = (await ask(m, d)).filter(r => r[0] + STEP <= now).sort((a, b) => a[0] - b[0]); got.set(d, rows); if (old === keep) store(d, rows); onProgress?.(++done / need.length); }, gap);
+      if (old !== keep) { keep.clear(); for (const [d, rows] of got) store(d, rows); }
       const bars = []; for (const d of [...all].reverse()) for (const r of got.get(d) || old.get(d) || []) { const b = makeBar(...r); if (inSession(b)) bars.push(b); }
       if (bars.length) return { bars, source: `${name} ${market}`, asked: need.length }; errors.push(`${name}: no candles`);
     } catch (e) { errors.push(`${name}: ${e.message}`); }
