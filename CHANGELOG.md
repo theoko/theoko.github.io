@@ -2,6 +2,23 @@
 
 Newest first.
 
+## 3.27.0 (2026-12-22)
+
+### Argus
+- "Is this everything?": a search reads the first results of each source. This reads on until a source has nothing more, or as far as it lets a visitor read, and then looks under the other names of the subject. It says how many results were new each time, so that you can see when more looking brings nothing. The first Argus did this for its list of places, and called it saturation.
+- The other names come from Wikipedia: what the first lines of the article call the subject, and the titles that lead to the same article. You can take a name out again, write your own, or use the names in every search.
+- A table says for each source how much it has, how much was read, and where it ended.
+- Thousands of results are put together by subject about eight times faster than before.
+
+### All pages
+- Right after a new version, a page could show new parts that did not work yet, because the browser still had some of the old files for up to ten minutes. Every script and stylesheet now has an address that changes with it.
+
+### GetMyCoat
+- The copy for a night without internet is filled from the site itself and keeps one version of each file.
+
+### tSearch
+- A PDF that was printed from a page without a title takes the name of its file, not "about:blank".
+
 ## 3.26.0 (2026-12-22)
 
 ### Stock Trends
