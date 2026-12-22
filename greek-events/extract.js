@@ -7,7 +7,7 @@ const validTz = tz => { try { fmt(tz); return true; } catch { return false; } };
 export function toLocal(ms, tz) { const p = {}; for (const x of fmt(tz).formatToParts(new Date(ms))) p[x.type] = x.value; return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`; }
 /** Wall time in a zone -> UTC ms. Two passes settle daylight-saving changes. */
 export function toUtc(wall, tz) { const t = Date.parse(wall.slice(0, 16) + ':00Z'); let g = t; for (let i = 0; i < 2; i++) g = t - (Date.parse(toLocal(g, tz) + ':00Z') - g); return g; }
-const clean = (s, n = 400) => String(s ?? '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#0?39;|&rsquo;|&#8217;/g, '’').replace(/&quot;/g, '"').replace(/&#(\d+);/g, (m, d) => { try { return String.fromCodePoint(+d); } catch { return ''; } }).replace(/\s+/g, ' ').trim().slice(0, n);
+export const clean = (s, n = 400) => String(s ?? '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#0?39;|&rsquo;|&#8217;/g, '’').replace(/&quot;/g, '"').replace(/&#(\d+);/g, (m, d) => { try { return String.fromCodePoint(+d); } catch { return ''; } }).replace(/\s+/g, ' ').trim().slice(0, n);
 
 // What a date is, from its title: something to go to ("event"), a church service or feast ("service"), or the parish's own routine ("regular": classes, practices, meetings, office hours).
 // Titles are compared without accents, so the Greek patterns have none.
@@ -139,7 +139,7 @@ export function robotsAllows(txt, agent, path) {
 }
 
 // ---------- merging and export ----------
-const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+export const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 export function dedupe(list) { const m = new Map(); for (const e of list) { const k = norm(e.title) + '|' + e.start.slice(0, 10) + '|' + (e.kind === 'event' ? '' : e.source), o = m.get(k); if (!o || (e.start.length > o.start.length) || (e.about.length + e.place.length > o.about.length + o.place.length && e.start.length >= o.start.length)) m.set(k, e); } return [...m.values()].sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : a.title.localeCompare(b.title))); }
 const icsText = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 const fold = line => { const enc = new TextEncoder(), out = []; let cur = '', n = 0; for (const ch of line) { const b = enc.encode(ch).length; if (n + b > 74) { out.push(cur); cur = ' '; n = 1; } cur += ch; n += b; } out.push(cur); return out.join('\r\n'); };
