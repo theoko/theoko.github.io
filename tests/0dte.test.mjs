@@ -15,3 +15,10 @@ for (const [name, o] of Object.entries(configs)) test(`matches the original Pyth
 });
 test('New York clock in winter and summer', () => { assert.deepEqual(E.nyParts(Date.UTC(2026, 0, 5, 14, 30)), { date: '2026-01-05', min: 570, dow: 1 }); assert.deepEqual(E.nyParts(Date.UTC(2026, 6, 6, 13, 30)), { date: '2026-07-06', min: 570, dow: 1 }); });
 test('the same seed gives the same market', () => { const a = rng(3), b = rng(3); assert.equal(a(), b()); assert.deepEqual(simulate({ sessions: 2, seed: 5, end: 1.7e12 }), simulate({ sessions: 2, seed: 5, end: 1.7e12 })); });
+
+test('dashboard summaries: tallies, quantiles, cushions, weekdays and bins', async () => {
+  const E = await import('../0dte/engine.js'); assert.deepEqual(E.tally([{ r: 'a' }, { r: 'b' }, { r: 'b' }], 'r'), [['b', 2], ['a', 1]]); assert.equal(E.quantile([], 0.5), null); assert.equal(E.quantile([4, 1, 3, 2], 0.5), 2.5); assert.equal(E.quantile([1, 2, 3], 1), 3); assert.equal(E.lateStats([]), null);
+  const r = [-0.006, -0.002, 0, 0.001]; assert.deepEqual(E.byCushion(r, [0, 0.0025, 0.01]).map(x => x.wins), [1, 3, 4]); assert.deepEqual(E.lateStats(r).worst, -0.006);
+  const late = [{ date: '2026-01-05', ret: 0 }, { date: '2026-01-05', ret: -0.01 }, { date: '2026-01-09', ret: 0.01 }]; assert.deepEqual(E.byWeekday(late, 0.0025).map(x => [x.day, x.n, x.rate]), [['Monday', 2, 0.5], ['Friday', 1, 1]]);
+  const b = E.histogram([0, 1, 2, 3, 4], 4); assert.deepEqual(b.map(x => x.n), [1, 1, 1, 2]); assert.equal(E.histogram([2, 2], 3).reduce((s, x) => s + x.n, 0), 2);
+});

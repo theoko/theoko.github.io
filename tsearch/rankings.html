@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>teddy: company rankings</title>
+<meta name="description" content="Which companies come up most in recent public filings: insiders, members of the House and large holders.">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10151a" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>try{var t=localStorage.getItem("teddy-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="teddy.css">
+<link rel="stylesheet" href="rankings.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="topbar">
+    <a class="mini-logo" href="./" aria-label="teddy, home"><span class="t">t</span><span class="rest">eddy</span></a>
+    <a class="back" href="graph.html">✦ knowledge graph</a>
+    <button class="theme-toggle" type="button"></button>
+  </div>
+  <h1 class="title">Most reported companies</h1>
+  <p class="sub" id="sub">reading the filings…</p>
+  <p class="warn"><b>Not a tip.</b> The order shows how many separate people and firms filed something about a company. It does not say that the price will move, and a filing can be weeks old.</p>
+  <div id="hero" hidden></div>
+  <div class="controls" id="controls" role="group" aria-label="Sort by"></div>
+  <div class="filters" id="filters" hidden>
+    <input id="q" type="search" placeholder="Filter by ticker or company" aria-label="Filter by ticker or company" autocomplete="off" spellcheck="false">
+    <span id="count"></span>
+  </div>
+  <div id="board"></div>
+  <p class="note" id="note"></p>
+</div>
+<script type="module" src="rankings.js"></script>
+</body>
+</html>

@@ -2,6 +2,25 @@
 
 Newest first.
 
+## 3.0.0 (2026-12-22)
+
+- tSearch has its original look again: the teddy home page, results with a cited overview and a knowledge panel, AI, images, news, forums, finance, projects and maps, in light and dark.
+- The map is a page of its own again. It draws every page, names its clusters, shows a page alone with its neighbours and finds the path between any two.
+- tSearch includes the notes of the original library, and its crawler first reads the articles those notes point to.
+- Questions such as "how are Plato and Aristotle connected" are answered with the chain of links between the two pages.
+- A search leaves out pages that have only the common half of the question, such as the Black Sea for "black holes".
+- The news tab shows links shared on Hacker News at once, while the slower GDELT archive answers.
+- Company rankings are back, counted from the public filings on this site.
+- Stock Trends has its original "Super Intelligence" look and pages again: start, brief, cycle, news, sentiment, build and portfolio, next to insiders, politics, options, company, holders, contracts and lobbying.
+- The brief and the cycle page read the market live in the visitor's browser: Fear & Greed and the S&P 500 from CNN, yields, jobs, prices, futures positions and crypto. Eight fixed rules vote on the mood, and each rule is printed on the page. A source that fails is named, and its rule does not vote.
+- Build and Portfolio keep their positions in the browser. Prices of today are typed in, because no free source lets a page without a server read stock prices.
+- GetMyCoat has its original look again: the landing page with the phone, the dashboard with its table, the QR page with the four steps, and the ticket. It can now write the "you forgot your coat" message of the original, for the venue to send, and it has a dark theme for the night.
+- 0DTE Research Lab has its original dashboard again: the sidebar, the status line, the two strategies side by side, session outcomes, equity curve, trade log, sweep and chart. The 3:30 page has its distribution, weekday and expectancy tabs back, and the GEX page shows live gamma by strike and by expiry.
+- Greek Community Events has the look of the original Argus radar again: cities as tabs, months and weeks, details under each event, and a plan of what you go to, may go to or skip. The plan stays in the browser and downloads as a calendar file.
+- Argus shares that look. Each source is an eye that opens while it searches.
+- Dev Env AI looks like the editor its original extension runs in, with the command palette, the output channel, the terminal and the script in a tab.
+- The daily run also collects announcements of the Fed, the SEC, the CFTC, the BEA, the EIA and the ECB, and headlines.
+
 ## 2.0.0 (2026-12-22)
 
 - Every project on the home page opens a working app at its own address: tSearch, Argus, Greek Community Events, Stock Trends, 0DTE Research Lab, GetMyCoat and Dev Env AI.

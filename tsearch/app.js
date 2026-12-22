@@ -1,50 +1,163 @@
-import { $, h, fill, tabs, toast } from '../assets/lib/dom.js';
+import { $, $$, h, fill, toast, getJson, compact } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
-import { Engine, mark } from './engine.js';
+import { Engine, mark, sentences } from './engine.js';
 import { words } from './text.js';
-import { SEEDS } from './seeds.js';
-import { Graph } from './graph.js';
+import { findProjects, relation, followUp } from './answers.js';
+import { theme, icon, nf, pictures, filings } from './chrome.js';
+import { MiniMap } from './mini.js';
 
-let E = null, G = null, shown = 10, last = null, show;
-const pieces = (s, q) => mark(s, q).map(([t, m]) => (m ? h('mark', {}, t) : t)), nf = n => n.toLocaleString('en-US');
-const url = d => d.own ? null : d.url;
+const CATS = [['web', 'WEB'], ['ai', '✦ AI'], ['images', 'IMAGES'], ['notes', 'NOTES'], ['news', 'NEWS'], ['forums', 'FORUMS'], ['finance', 'FINANCE'], ['projects', 'PROJECTS'], ['maps', 'MAPS']];
+const TRY = [['NVDA', 'web'], ['rebetiko', 'web'], ['machine learning', 'web'], ['how are Plato and Aristotle connected', 'web'], ['ρεμπέτικο', 'web'], ['Stock Trends', 'web'], ['GetMyCoat', 'web']];
+let E = null, cat = 'web', query = '', turn = 0, waiting = null, talk = [];
+const out = $('#results'), qHome = $('#q-home'), qRes = $('#q-res');
+const pieces = (s, q) => mark(s, q).map(([t, m]) => (m ? h('b', {}, t) : t)), ext = { target: '_blank', rel: 'noopener' };
+const open = d => (d.own ? {} : d.note ? { href: '?note=' + encodeURIComponent(d.note), onclick: e => { if (plain(e)) { e.preventDefault(); go({ note: d.note }); } } } : { href: d.url, ...ext });
+const plain = e => !(e.metaKey || e.ctrlKey || e.shiftKey || e.button), short = (t, n) => (t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t), bare = t => t.split(' — ')[0];
+const kind = d => (d.own ? 'your file' : d.note ? 'note' : 'web'), where = d => (d.own ? 'this device · ' + d.t : d.note ? 'teddy › notes › ' + d.note : 'en.wikipedia.org/wiki/' + d.t.replace(/ /g, '_'));
+const chip = i => h('button', { class: 'kg-chip', type: 'button', onclick: () => go({ q: bare(E.docs[i].t), cat: 'web' }) }, short(bare(E.docs[i].t), 34));
+const nothing = (title, ...more) => h('div', { id: 'noresults' }, h('h5', {}, title), more.map(m => h('p', {}, m)));
+const meta = (...t) => h('div', { class: 'meta' }, ...t), fails = what => nothing(`${what} did not answer.`, 'Check your connection, wait a moment and search again.');
 
-function run(query, push = true) {
-  query = query.trim(); $('#q').value = query; hide(); if (!E) return; if (!query) { last = null; return fill($('#out'), ideas()); }
-  if (push) history.pushState(null, '', '?q=' + encodeURIComponent(query) + '#search'); document.title = query + ' — tSearch'; const t0 = performance.now(), r = E.search(query, { limit: 200 }), ms = performance.now() - t0; last = { ...r, query, ms }; shown = 10; draw();
+// ---------- moving around ----------
+function go({ q = '', cat: c = cat, note = '' }, push = true) {
+  const p = new URLSearchParams(); if (note) p.set('note', note); else if (q) { p.set('q', q); if (c !== 'web') p.set('cat', c); } const url = location.pathname + (p.size ? '?' + p : ''); if (push && url !== location.pathname + location.search) history.pushState(null, '', url);
+  cat = CATS.some(x => x[0] === c) ? c : 'web'; query = q.trim(); const home = !query && !note; $('#home').hidden = !home; $('#results-view').hidden = home; if (document.activeElement !== qRes) qRes.value = query; closeLists();
+  for (const b of $$('.res-tab')) { const on = b.dataset.cat === cat && !note; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+  if (home) { document.title = 'teddy'; qHome.value = ''; if (push) qHome.focus({ preventScroll: true }); mini?.start(); scrollTo(0, 0); return; } mini?.stop(); document.title = (note ? 'note' : query) + ' · teddy';
+  if (!E && cat !== 'maps' && cat !== 'forums' && cat !== 'news' && cat !== 'projects') { waiting = { q, cat, note }; fill(out, h('div', { class: 'wait' }, 'Loading the index. Your search runs in a moment…')); return; }
+  const mine = ++turn, live = () => mine === turn; if (push) scrollTo(0, 0); if (note) return showNote(note); ({ web: () => web(live), ai: () => ai(), images: () => images(live), notes: () => web(live, d => d.note), news: () => news(live), forums: () => forums(live), finance: () => finance(live), projects: () => projects(), maps: () => maps(live) })[cat]();
 }
-function draw() {
-  const r = last, q = r.q, sug = E.suggest(r.query), again = (t, label = t) => h('a', { href: '?q=' + encodeURIComponent(t), onclick: e => { e.preventDefault(); run(t); } }, label);
-  if (!r.hits.length) return fill($('#out'), h('div', { class: 'panel empty', style: 'margin-top:24px' }, sug ? ['Nothing matches. Did you mean ', again(sug), '?'] : 'Nothing in this index matches. Try other words, or browse the knowledge graph.'));
-  const ov = E.overview(r), src = ov ? [...new Set(ov.map(o => o.d))] : [], first = r.hits[0].d, near = E.related(first.i, 7);
-  fill($('#out'), h('p', { class: 'small muted', style: 'margin-top:18px' }, `${nf(r.total)} ${r.total === 1 ? 'page' : 'pages'} in ${r.ms < 1 ? 'under 1' : Math.round(r.ms)} ms`, sug && ['. Did you mean ', again(sug), '?']), h('div', { class: 'res' }, h('div', { class: 'stack' },
-    ov && h('div', { class: 'panel stack ans' }, h('p', { class: 'label' }, 'From the pages'), h('p', {}, ov.map(o => [pieces(o.s, q), h('sup', {}, h('a', { href: url(o.d) || '#', title: o.d.t, ...(url(o.d) && { target: '_blank', rel: 'noopener' }) }, `[${src.indexOf(o.d) + 1}]`)), ' '])), h('p', { class: 'small muted' }, src.map((d, i) => [i ? ' · ' : '', `[${i + 1}] `, d.t]))),
-    h('div', {}, r.hits.slice(0, shown).map(x => h('article', { class: 'r' }, h('h3', {}, url(x.d) ? h('a', { href: x.d.url, target: '_blank', rel: 'noopener' }, pieces(x.d.t, q)) : pieces(x.d.t, q)), h('p', { class: 'small muted' }, x.d.own ? 'Your file' : ['en.wikipedia.org', x.d.e && [' · ', h('a', { href: 'https://el.wikipedia.org/wiki/' + encodeURIComponent(x.d.e.replace(/ /g, '_')), target: '_blank', rel: 'noopener', lang: 'el' }, x.d.e)]]), h('p', {}, pieces(E.snippet(x.d, q), q)), h('div', { class: 'parts small muted' }, `Words ${Math.round(x.parts.words * 100)}`, h('span', {}, `Meaning ${Math.round(x.parts.meaning * 100)}`), h('span', {}, `Standing ${Math.round(x.parts.rank * 100)}`), !x.d.own && h('a', { href: '#graph', onclick: e => { e.preventDefault(); show('graph', true); G?.fly(x.d.i); } }, 'Show in graph'))))),
-    r.hits.length > shown && h('button', { class: 'btn', style: 'justify-self:start', onclick: () => { shown += 10; draw(); } }, 'More results')),
-    near.length > 0 && h('aside', { class: 'panel stack' }, h('h3', {}, `Near “${first.t}”`), h('div', { class: 'stack', style: 'gap:10px' }, near.map(d => h('div', {}, again(d.t)))))));
+const fromUrl = () => { const p = new URLSearchParams(location.search); go({ q: p.get('q') || '', cat: p.get('cat') || 'web', note: p.get('note') || '' }, false); };
+addEventListener('popstate', fromUrl);
+
+// ---------- web and notes ----------
+function web(live, only) {
+  const t0 = performance.now(); let r = E.search(query, { limit: 400 }), asked = ''; const better = E.suggest(query);
+  if (better && better !== words(query).join(' ')) { const r2 = E.search(better, { limit: 400 }); if (r2.hits.length && r2.hits[0].score > (r.hits[0]?.score || 0) * 0.8) { asked = query; r = r2; } }
+  const now = asked ? better : query, hits = only ? r.hits.filter(x => only(x.d)) : r.hits, ms = performance.now() - t0, q = r.q, rel = !only && relation(E, now, sentences), sure = hits[0] && (r.exact || hits[0].parts.words > 0.3);
+  const list = h('div', {}), more = h('button', { class: 'more', type: 'button', onclick: () => rows() }, 'more results'); let n = 0; const rows = () => { list.append(...hits.slice(n, n + 15).map(x => row(x.d, q))); n += 15; more.hidden = n >= hits.length; }; rows();
+  const cards = h('div', {}), left = h('div', { class: 'main' }, meta(hits.length ? `About ${nf(hits.length)} ${hits.length === 1 ? 'result' : 'results'} (${Math.max(0.001, ms / 1000).toFixed(3)}s)` : 'No results'),
+    asked && h('div', { class: 'corrected' }, 'Showing results for ', h('b', {}, better), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => { E.exactly = asked; exact(asked, only); } }, `Search instead for “${asked}”`)),
+    cards, rel ? relationCard(rel) : hits.length > 1 && overview(E.overview({ ...r, hits }, 8), q), hits.length ? [list, more] : nothing(`Nothing in here matches “${now}”.`, ['Try other words, ask ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'news' }) }, 'the news'), ', ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'forums' }) }, 'the forums'), ' or ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'maps' }) }, 'the map of the world'), '.']));
+  fill(out, h('div', { class: 'split' }, left, !only && sure && !hits[0].d.own && panel(hits[0].d, live)));
+  if (!only) { const p = findProjects(now); if (p.length) cards.append(...p.map(projectCard)); if (/^[A-Za-z.]{1,6}$/.test(query) || /\b(stock|shares?|insiders?|ticker)\b/i.test(query)) filings().then(f => { const c = live() && companyCard(f, query); if (c) cards.append(c); }, () => {}); }
 }
-const ideas = () => h('div', { class: 'row', style: 'margin-top:22px' }, ['how does gravity bend light', 'who invented the computer', 'why do prices rise', 'κρήτη', 'what makes a hash table fast', 'poets who won the nobel prize'].map(t => h('button', { class: 'btn sm', type: 'button', onclick: () => run(t) }, t)));
+function exact(q, only) { const s = E.suggest; E.suggest = () => null; try { query = q; const mine = ++turn; web(() => mine === turn, only); } finally { E.suggest = s; } }
+const row = (d, q) => h('div', { class: 'result' }, h('div', { class: 'url' }, where(d)), h('h6', {}, h(d.own ? 'span' : 'a', open(d), pieces(d.t, q)), ' ', h('span', { class: 'chip-cat' }, '· ' + kind(d)), d.e && [' ', h('a', { class: 'el', lang: 'el', href: 'https://el.wikipedia.org/wiki/' + encodeURIComponent(d.e.replace(/ /g, '_')), ...ext }, d.e)]), h('div', { class: 'snip' }, pieces(E.snippet(d, q, 260), q)));
+/** Sentences taken from the pages, each with the number of its source. The second half opens on request, as in the original. */
+function overview(picked, q, label = '✦ TEDDY OVERVIEW') {
+  if (!picked?.length) return null; const vis = picked.slice(0, 4), rest = picked.slice(4), src = [...new Set(picked.map(p => p.d))], first = new Set(vis.map(p => p.d)), say = l => l.map(p => [pieces(p.s, q), h('a', { class: 'ov-cite', title: p.d.t, ...open(p.d) }, src.indexOf(p.d) + 1), ' ']), source = d => h('a', { class: 'ov-src', ...open(d) }, `${src.indexOf(d) + 1} · ${short(bare(d.t), 44)}`);
+  const more = rest.length > 0 && h('span', { hidden: true }, say(rest)), extra = src.filter(d => !first.has(d)).map(source), note = h('div', { class: 'ov-note' }), told = n => fill(note, `Every sentence comes from the ${n === 1 ? 'page' : n + ' pages'} cited above, word for word. Nothing is generated.`); extra.forEach(e => { e.hidden = true; }); told(first.size);
+  const btn = rest.length > 0 && h('button', { class: 'ov-deeper', type: 'button', 'aria-expanded': 'false', onclick: () => { const on = more.hidden; more.hidden = !on; extra.forEach(e => { e.hidden = !on; }); btn.setAttribute('aria-expanded', on); fill(btn, on ? 'show less ▴' : 'dive deeper ▾'); told(on ? src.length : first.size); } }, 'dive deeper ▾');
+  return h('div', { class: 'overview' }, h('div', { class: 'ov-label' }, label), h('div', { class: 'ov-text' }, say(vis), more), h('div', { class: 'ov-sources' }, [...first].map(source), extra), btn, note);
+}
+function relationCard({ a, b, path, shared, quote }) {
+  const name = i => bare(E.docs[i].t), step = i => h('button', { class: 'kg-chip' + (i === a || i === b ? ' end' : ''), type: 'button', onclick: () => go({ q: name(i), cat: 'web' }) }, name(i));
+  return h('div', { class: 'overview' }, h('div', { class: 'ov-label' }, '✦ HOW THEY CONNECT'), h('div', { class: 'ov-text' }, path ? (path.length === 2 ? [h('b', {}, name(a)), ' and ', h('b', {}, name(b)), ' are linked directly.'] : [h('b', {}, name(a)), ' reaches ', h('b', {}, name(b)), ` in ${path.length - 1} steps.`]) : [`No chain of links joins `, h('b', {}, name(a)), ' and ', h('b', {}, name(b)), ' in this index.'],
+    path && h('div', { class: 'path' }, path.map((i, n) => [n > 0 && h('i', { 'aria-hidden': 'true' }, '→'), step(i)])), quote && h('p', { style: 'margin:10px 0 0' }, quote.s, h('a', { class: 'ov-cite', title: quote.d.t, ...open(quote.d) }, '1')), shared.length > 0 && path?.length !== 3 && h('p', { style: 'margin:10px 0 0' }, 'Both link to ', shared.map(chip))),
+    h('div', { class: 'ov-note' }, 'From the links between the pages. ', path && h('a', { href: `graph.html?path=${encodeURIComponent(E.docs[a].t)}|${encodeURIComponent(E.docs[b].t)}`, style: 'text-decoration:underline' }, 'See the path on the map')));
+}
+function panel(d, live) {
+  const nb = E.nb[d.i].slice().sort((x, y) => E.ix.pr[y] - E.ix.pr[x]).slice(0, 8), about = h('span', {}, d.note ? 'from the teddy library' : 'en.wikipedia.org'), box = h('aside', { class: 'kpanel' }, h('h5', {}, bare(d.t)), h('div', { class: 'src' }, about, ` · rank #${nf(E.rank(d.i))} · ${E.nb[d.i].length} links`), h('div', { class: 'lead' }, short(sentences(d.b)[0] || d.b, 330)), h('div', { class: 'acts' }, h('a', open(d), 'read it'), h('a', { href: 'graph.html?focus=' + encodeURIComponent(d.t) }, 'see it on the map')),
+    nb.length > 0 && h('div', { class: 'rel' }, h('div', { class: 'rel-h' }, 'RELATED IN GRAPH'), nb.map(chip)), h('div', { class: 'ov-note' }, 'Pages this one links to, or that link to it, among the pages teddy has read.'));
+  if (!d.note) pictures([d.t]).then(m => { const p = m.get(d.t); if (!live()) return; if (p.src) box.prepend(h('img', { src: p.src, alt: '', referrerpolicy: 'no-referrer', onerror: e => e.target.remove() })); if (p.about) fill(about, p.about); }, () => {}); return box;
+}
 
-// ---------- suggestions ----------
-let sel = -1; const hide = () => { $('#sug').hidden = true; $('#q').setAttribute('aria-expanded', 'false'); sel = -1; };
-$('#q').addEventListener('input', () => { if (!E) return; const l = E.complete($('#q').value); if (!l.length) return hide(); sel = -1; fill($('#sug'), l.map(t => h('button', { type: 'button', role: 'option', onclick: () => run(t) }, t))); $('#sug').hidden = false; $('#q').setAttribute('aria-expanded', 'true'); });
-$('#q').addEventListener('keydown', e => { const b = [...$('#sug').children]; if (e.key === 'Escape') return hide(); if ($('#sug').hidden || !['ArrowDown', 'ArrowUp'].includes(e.key)) return; e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + b.length + 1) % (b.length + 1); if (sel === b.length) sel = -1; b.forEach((x, i) => x.setAttribute('aria-selected', i === sel)); if (sel >= 0) $('#q').value = b[sel].textContent; });
-document.addEventListener('click', e => { if (!e.target.closest('.box')) hide(); });
-$('#form').onsubmit = e => { e.preventDefault(); run($('#q').value); $('#q').blur(); };
-addEventListener('popstate', () => { const q = new URLSearchParams(location.search).get('q'); if ((q || '') !== (last?.query || '')) run(q || '', false); });
+// ---------- AI: a conversation made of the pages ----------
+function ai() {
+  const last = talk.at(-1); if (last?.asked !== query) { const full = followUp(query, last?.topic), r = E.search(full, { limit: 60 }), rel = relation(E, full, sentences), fix = E.suggest(full), use = !rel && !r.hits.length && fix ? E.search(fix, { limit: 60 }) : r, top = use.hits[0]?.d;
+    talk.push({ asked: query, topic: rel ? E.docs[rel.a].t : top && !top.own ? bare(top.t) : last?.topic, r: use, rel, full }); if (talk.length > 12) talk.shift(); }
+  const answer = t => (t.rel ? relationCard(t.rel) : overview(E.overview(t.r, 7), t.r.q, '✦ TEDDY') || h('div', { class: 'overview' }, h('div', { class: 'ov-text' }, t.r.hits.length ? ['I have pages near this, but none with a sentence that answers it: ', t.r.hits.slice(0, 5).map(x => chip(x.d.i))] : 'I have read nothing about that yet. Try other words, or the NEWS and FORUMS tabs.')));
+  const input = h('input', { type: 'text', 'aria-label': 'Ask a follow-up', placeholder: 'Ask a follow-up…', autocomplete: 'off' }), form = h('form', { class: 'chat-follow', onsubmit: e => { e.preventDefault(); if (input.value.trim()) go({ q: input.value, cat: 'ai' }); } }, input, h('button', { class: 'btn', type: 'submit' }, 'ask'));
+  const turns = talk.map(t => [h('div', { class: 'chat-q' }, t.asked), h('div', { class: 'chat-a' }, t.full !== t.asked && meta(`read as “${t.full}”`), answer(t), t.r.hits[0] && !t.r.hits[0].d.own && h('div', { style: 'margin:8px 0 14px' }, E.nb[t.r.hits[0].d.i].slice(0, 4).map(chip)))]);
+  fill(out, meta('✦ a conversation with the pages. Answers are quoted from them, with their sources.'), turns, form); $$('.chat-q', out).at(-1)?.scrollIntoView({ block: 'start' }); scrollBy(0, -130); if (matchMedia('(hover:hover)').matches) input.focus({ preventScroll: true });
+}
 
-// ---------- your files ----------
-$('#own').onchange = async e => {
-  if (!E) return; const out = [], bad = []; for (const f of e.target.files) { if (f.size > 5e6) { bad.push(f.name); continue; } let s = await f.text(); if (/\u0000/.test(s.slice(0, 4000))) { bad.push(f.name); continue; } if (/\.html?$/i.test(f.name)) { const d = new DOMParser().parseFromString(s, 'text/html'); d.querySelectorAll('script,style,noscript').forEach(x => x.remove()); s = d.body.textContent; } s = s.replace(/\s+/g, ' ').trim(); if (!s) { bad.push(f.name); continue; } const parts = s.match(/[\s\S]{1,6000}(?:\s|$)/g) || [s]; parts.forEach((p, i) => out.push({ name: parts.length > 1 ? `${f.name}, part ${i + 1}` : f.name, text: p })); }
-  e.target.value = ''; E.addFiles(out); const own = E.docs.filter(d => d.own); fill($('#ownOut'), own.length > 0 && h('p', { class: 'good' }, `${own.length} ${own.length === 1 ? 'piece' : 'pieces'} of your files can be searched now.`), bad.length > 0 && h('p', { class: 'warn' }, `Not added, because they are empty, over 5 MB or not text: ${bad.join(', ')}.`), own.length > 0 && h('button', { class: 'btn', type: 'button', style: 'margin-top:10px', onclick: () => { show('search', true); $('#q').focus(); } }, 'Search'));
-};
+// ---------- the other tabs ----------
+async function images(live) {
+  const hits = E.search(query, { limit: 90 }).hits.filter(x => !x.d.own && !x.d.note).slice(0, 50); if (!hits.length) return fill(out, nothing(`No pictures for “${query}”.`)); fill(out, meta('looking for pictures…'));
+  try { const m = await pictures(hits.map(x => x.d.t)); if (!live()) return; const l = hits.filter(x => m.get(x.d.t).src); fill(out, meta(`${l.length} pictures from Wikipedia. Each one opens the page it belongs to, where its author and license are.`), h('div', { class: 'img-grid' }, l.map(({ d }) => { const p = m.get(d.t); return h('div', { class: 'img-card' }, h('a', { href: d.url, ...ext }, h('img', { src: p.src, alt: d.t, loading: 'lazy', referrerpolicy: 'no-referrer', onerror: e => e.target.closest('.img-card').remove() })), h('a', { class: 'cap', href: d.url, ...ext }, d.t), h('div', { class: 'src' }, p.about)); }))); } catch { if (live()) fill(out, fails('Wikipedia')); }
+}
+/** Two sources: Hacker News answers at once with links of the last month, GDELT covers the world's press but may take half a minute. */
+async function news(live) {
+  const q = /\s/.test(query) ? `"${query.replace(/"/g, '')}"` : query, press = h('div', {}, meta('asking GDELT, the archive of the world’s press. It can take half a minute…')), shared = h('div', {}); fill(out, press, shared);
+  const day = s => new Date(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), story = (url, title, from, when, more) => h('div', { class: 'result' }, h('div', { class: 'url' }, from, h('span', { style: 'color:var(--muted)' }, `· ${day(when)}${more ? ' · ' + more : ''}`)), h('h6', {}, h('a', { href: url, ...ext }, title)));
+  const month = Math.floor(Date.now() / 1000) - 30 * 86400;
+  const links = getJson('https://hn.algolia.com/api/v1/search?' + new URLSearchParams({ query, tags: 'story', hitsPerPage: '15', numericFilters: 'created_at_i>' + month }), { timeout: 12000 }).then(j => { const l = (j.hits || []).filter(x => x.url && x.title); if (live() && l.length) fill(shared, meta(`${l.length} links shared on Hacker News in the last month`), l.map(x => story(x.url, x.title, new URL(x.url).hostname.replace(/^www\./, ''), x.created_at, `▲ ${x.points | 0}`))); return l.length; }).catch(() => 0);
+  try {
+    const j = await getJson('https://api.gdeltproject.org/api/v2/doc/doc?' + new URLSearchParams({ query: `${q} sourcelang:${/[α-ωά-ώ]/i.test(query) ? 'greek' : 'english'}`, mode: 'artlist', maxrecords: '40', sort: 'hybridrel', timespan: '14d', format: 'json' }), { timeout: 35000 }); if (!live()) return; const seen = new Set(), l = (j.articles || []).filter(a => { const k = words(a.title).slice(0, 8).join(' '); return a.title && !seen.has(k) && seen.add(k); });
+    if (l.length) return fill(press, meta(`${l.length} stories of the last two weeks, from GDELT`), l.map(a => story(a.url, a.title.replace(/\s+([,.:;!?'’%])/g, '$1'), a.domain, a.seendate.replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d).*/, '$1-$2-$3T$4:$5Z'), a.sourcecountry)));
+    fill(press, await links ? meta('GDELT has nothing on this from the last two weeks.') : nothing(`No news about “${query}” in the last two weeks.`, 'Shorter searches find more.'));
+  } catch { const n = await links; if (live()) fill(press, n ? meta('GDELT did not answer this time.') : nothing('The news archive did not answer.', 'GDELT takes one question every few seconds. Wait a moment and try again.'), h('button', { class: 'more', type: 'button', onclick: () => go({ q: query, cat: 'news' }) }, 'ask GDELT again')); }
+}
+async function forums(live) {
+  fill(out, meta('searching Hacker News…')); try { const j = await getJson('https://hn.algolia.com/api/v1/search?' + new URLSearchParams({ query, tags: 'story', hitsPerPage: '25' }), { timeout: 12000 }); if (!live()) return; const l = j.hits || [], talkUrl = x => 'https://news.ycombinator.com/item?id=' + encodeURIComponent(x.objectID);
+    fill(out, l.length ? [meta(`${l.length} threads, live from Hacker News`), l.map(x => h('div', { class: 'hn-row' }, h('a', { class: 'hn-title', href: x.url || talkUrl(x), ...ext }, x.title || '(untitled)'), h('div', { class: 'hn-meta' }, `▲ ${x.points | 0} · by ${x.author} · `, h('a', { href: talkUrl(x), ...ext }, `${x.num_comments | 0} comments`), ` · ${(x.created_at || '').slice(0, 10)}`)))] : nothing(`No Hacker News threads for “${query}”.`)); } catch { if (live()) fill(out, fails('Hacker News')); }
+}
+const projectCard = p => h('a', { class: 'project', href: `../${p.id}/` }, h('b', {}, '✦ ' + p.name), p.about, ' ', h('small', {}, `theoko.github.io/${p.id}`));
+function projects() { const l = findProjects(query, true); fill(out, l.length ? [meta(`${l.length} ${l.length === 1 ? 'project' : 'projects'} on this site`), l.map(projectCard)] : [meta(/^(all )?(your |my )?projects?$/i.test(query) ? 'Everything on this site' : 'No project matches. These are all of them.'), findProjects('', true).map(projectCard)]); }
+
+const money = r => (r.v != null ? compact(r.v) : r.lo ? `${compact(r.lo)}${r.hi ? '–' + compact(r.hi) : '+'}` : ''), edgar = u => 'https://www.sec.gov/Archives/edgar/data/' + u.replace(/\/(\d{10})-(\d\d)-(\d{6})\.txt$/, '/$1$2$3/$1-$2-$3-index.htm');
+/** Filings about one ticker or company name. A ticker must match whole. */
+function company(f, q) {
+  const w = words(q).filter(x => !/^(stock|stocks|share|shares|insider|insiders|ticker|price)$/.test(x)), sym = w.join('').toUpperCase(), t = f.tickers.find(x => x[0] === sym) || (w.join('').length > 3 && f.tickers.find(x => (' ' + words(x[2]).join(' ') + ' ').startsWith(' ' + w.join(' ') + ' '))); if (!t || !w.length) return null;
+  return { t: t[0], name: t[2], rows: [...f.insiders.filter(r => r.t === t[0]).map(r => ({ buy: !!r.b, who: r.o, role: r.r, amt: money(r), day: r.d, url: edgar(r.u), src: 'SEC Form 4' })), ...f.congress.filter(r => r.ticker === t[0]).map(r => ({ buy: r.side === 'Buy', who: r.name, role: `House, ${r.dist}`, amt: money(r), day: r.date, url: `https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/${r.year}/${r.id}.pdf`, src: 'House report' }))].sort((a, b) => (a.day < b.day ? 1 : -1)) };
+}
+const finRow = r => h('div', { class: 'fin' }, h('span', { class: 'badge ' + (r.buy ? 'buy' : 'sell') }, r.buy ? 'bought' : 'sold'), h('a', { href: r.url, ...ext }, r.t ? h('b', {}, r.t + ' ') : null, r.who), h('span', { class: 'amt' }, r.amt), h('span', { class: 'sub' }, [r.role, r.day, r.src].filter(Boolean).join(' · ')));
+function companyCard(f, q) { const c = company(f, q); return c && h('div', { class: 'overview' }, h('div', { class: 'ov-label' }, `✦ ${c.t} · ${c.name}`), c.rows.length ? c.rows.slice(0, 3).map(finRow) : h('div', { class: 'ov-text' }, 'No insider or House trades in the filings on this site.'), h('div', { class: 'ov-note' }, `Insider filings from ${f.from} to ${f.to}, House reports of the last 120 days. `, h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: c.t, cat: 'finance' }) }, 'All of them'), ' · ', h('a', { href: '../stock-trends/', style: 'text-decoration:underline' }, 'Stock Trends'))); }
+async function finance(live) {
+  fill(out, meta('reading the filings…')); let f; try { f = await filings(); } catch { if (live()) fill(out, fails('The filings')); return; } if (!live()) return; const c = company(f, query), w = words(query);
+  const loose = c ? [] : [...f.insiders.filter(r => w.every(x => words(`${r.t} ${r.c} ${r.o}`).includes(x))).map(r => ({ t: r.t, buy: !!r.b, who: `${r.c} · ${r.o}`, role: r.r, amt: money(r), day: r.d, url: edgar(r.u), src: 'SEC Form 4' })), ...f.congress.filter(r => w.every(x => words(`${r.ticker} ${r.asset} ${r.name}`).includes(x))).map(r => ({ t: r.ticker, buy: r.side === 'Buy', who: `${r.name} · ${short(r.asset || '', 60)}`, role: `House, ${r.dist}`, amt: money(r), day: r.date, url: `https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/${r.year}/${r.id}.pdf`, src: 'House report' }))], rows = c ? c.rows : loose;
+  const pages = E ? E.search(query + ' finance').hits.filter(x => x.d.note && x.parts.words > 0.25).slice(0, 5) : [];
+  fill(out, h('a', { class: 'project', href: 'rankings.html' }, h('b', {}, '✦ company rankings'), 'Which companies come up most in the filings of the last days.'), meta(c ? `${c.name} (${c.t}): ${rows.length} trades reported` : `${rows.length} trades reported`), rows.slice(0, 60).map(finRow), !rows.length && nothing(`No filing on this site mentions “${query}”.`, `Insider filings cover ${f.from} to ${f.to}, House reports the last 120 days. Try a ticker, a company or a person.`), pages.length > 0 && [h('div', { class: 'meta', style: 'margin-top:26px' }, 'From the notes'), pages.map(x => row(x.d, words(query)))], h('div', { class: 'ov-note' }, 'Not investment advice.'));
+}
+let leaf = null, world = null; const leaflet = () => (leaf ||= new Promise((ok, no) => { document.head.append(h('link', { rel: 'stylesheet', href: '../assets/vendor/leaflet/leaflet.css' })); const s = h('script', { src: '../assets/vendor/leaflet/leaflet.js' }); s.onload = () => ok(window.L); s.onerror = () => { leaf = null; no(new Error('leaflet')); }; document.head.append(s); }));
+async function maps(live) {
+  fill(out, meta('searching OpenStreetMap…')); try {
+    const [l, L] = await Promise.all([getJson('https://nominatim.openstreetmap.org/search?' + new URLSearchParams({ format: 'jsonv2', limit: '8', q: query }), { timeout: 12000 }), leaflet()]); if (!live()) return; world?.remove(); world = null; const box = h('div', { id: 'osm-map' }), list = h('div', {}); fill(out, meta(l.length ? `${l.length} ${l.length === 1 ? 'place' : 'places'} from OpenStreetMap` : 'OpenStreetMap'), box, list); const m = (world = L.map(box)); L.Icon.Default.imagePath = '../assets/vendor/leaflet/images/'; L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
+    if (!l.length) { m.setView([30, 10], 2); return fill(list, nothing(`No place called “${query}” was found.`)); } const pins = l.map(p => L.circleMarker([+p.lat, +p.lon], { radius: 9, color: '#fff', weight: 2, fillColor: '#2f7fd6', fillOpacity: 1 }).addTo(m).bindPopup(h('span', {}, p.display_name))); if (l.length === 1 || l[0].importance > 0.5) { const b = l[0].boundingbox?.map(Number); b ? m.fitBounds([[b[0], b[2]], [b[1], b[3]]]) : m.setView([+l[0].lat, +l[0].lon], 13); } else m.fitBounds(L.latLngBounds(l.map(p => [+p.lat, +p.lon])), { padding: [34, 34] });
+    fill(list, l.map((p, i) => h('button', { class: 'osm-hit', type: 'button', onclick: () => { m.setView([+p.lat, +p.lon], 14); pins[i].openPopup(); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, h('b', {}, p.name || p.display_name.split(',')[0]), h('span', {}, p.display_name))));
+  } catch { if (live()) fill(out, fails('OpenStreetMap')); }
+}
+
+// ---------- a note from the library ----------
+function showNote(slug) {
+  const d = E.docs.find(x => x.note === slug); if (!d) return fill(out, nothing('This note is not in the library.')); document.title = bare(d.t) + ' · teddy'; const parts = d.b.split('\n\n'), gloss = parts.find(p => p.startsWith('Glossary:')), terms = gloss ? [...gloss.slice(9).matchAll(/([A-Z][^:.]{1,44}): (.+?)(?=\s[A-Z][^:.]{1,44}: |$)/g)] : [], [head, ...tail] = d.t.split(' — ');
+  fill(out, h('article', { class: 'note-page' }, h('div', { class: 'crumb' }, 'teddy › notes'), h('h2', {}, head), tail.length > 0 && h('p', { style: 'color:var(--ink-2)' }, tail.join(' — ')), parts.filter(p => p !== gloss).map(p => h('p', {}, p)), gloss && (terms.length ? h('dl', {}, terms.map(m => [h('dt', {}, m[1]), h('dd', {}, m[2])])) : h('p', {}, gloss)),
+    h('div', { class: 'acts', style: 'margin:18px 0 4px' }, h('a', { href: 'graph.html?focus=' + encodeURIComponent(d.t) }, '✦ see it on the map')), E.nb[d.i].length > 0 && [h('div', { class: 'rel-h kp', style: 'color:var(--violet);font-size:.72rem;font-weight:600;letter-spacing:.7px;margin-top:16px' }, 'GOES WITH'), E.nb[d.i].map(chip)], h('div', { class: 'ov-note', style: 'margin-top:18px' }, d.src.length ? ['A note from the library that teddy was built with. Its sources: ', d.src.map((t, i) => [i > 0 && ', ', h('a', { href: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.replace(/ /g, '_')), style: 'text-decoration:underline', ...ext }, t)]), '.'] : 'A note from the library that teddy was built with. It names no source, so check anything you mean to rely on.')));
+}
+
+// ---------- your own files ----------
+async function addFiles(files) {
+  if (!E) return; const good = [], bad = []; for (const f of files) { let s = ''; if (f.size <= 5e6) s = await f.text().catch(() => ''); if (!s || /\u0000/.test(s.slice(0, 4000))) { bad.push(f.name); continue; } if (/\.html?$/i.test(f.name)) { const d = new DOMParser().parseFromString(s, 'text/html'); d.querySelectorAll('script,style,noscript').forEach(x => x.remove()); s = d.body.textContent; } s = s.replace(/\s+/g, ' ').trim(); const parts = s.match(/[\s\S]{1,1400}(?:\s|$)/g) || []; parts.slice(0, 400).forEach((p, i) => good.push({ name: parts.length > 1 ? `${f.name} (${i + 1})` : f.name, text: p })); }
+  if (good.length) E.addFiles(good); const n = E.docs.filter(d => d.own).length; fill($('#files-line'), n ? `${n} ${n === 1 ? 'piece' : 'pieces'} of your files can be searched now, until you close this page` : 'drop your own documents in and search them too. They never leave this page'); toast(bad.length ? `Not added, because they are empty, over 5 MB or not text: ${bad.join(', ')}` : 'Added. Search for something in them.');
+}
+$('#files-tile').onclick = () => $('#own').click(); $('#own').onchange = e => { addFiles([...e.target.files]); e.target.value = ''; };
+let deep = 0; const hasFiles = e => [...(e.dataTransfer?.types || [])].includes('Files'); addEventListener('dragenter', e => { if (hasFiles(e) && !$('#home').hidden) { deep++; document.documentElement.classList.add('drop'); } }); addEventListener('dragleave', e => { if (hasFiles(e) && --deep <= 0) { deep = 0; document.documentElement.classList.remove('drop'); } }); addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); }); addEventListener('drop', e => { if (!hasFiles(e)) return; e.preventDefault(); deep = 0; document.documentElement.classList.remove('drop'); addFiles([...e.dataTransfer.files]); });
+
+// ---------- search boxes ----------
+const lists = []; const closeLists = () => lists.forEach(f => f());
+function complete(input, list, pick) {
+  let sel = -1, items = []; const close = () => { list.classList.remove('open'); sel = -1; items = []; }, paint = () => [...list.children].forEach((b, i) => b.classList.toggle('sel', i === sel)); lists.push(close);
+  input.addEventListener('input', () => { items = E ? E.complete(input.value, 8) : []; sel = -1; if (!items.length) return close(); fill(list, items.map(t => { const i = E.titles.get(words(t).join(' ')), n = i == null ? 0 : E.nb[i].length; return h('div', { class: 'ac-item', onmousedown: e => { e.preventDefault(); pick(t); } }, h('span', { style: 'display:flex;align-items:center;gap:9px;min-width:0' }, icon('search'), h('span', { style: 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap' }, t)), h('span', { class: 'freq' }, `${n} links`)); })); list.classList.add('open'); });
+  input.addEventListener('keydown', e => { if (!items.length) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; paint(); } else if (e.key === 'Enter' && sel >= 0) { e.preventDefault(); pick(items[sel]); } else if (e.key === 'Escape') { e.stopPropagation(); close(); } }); input.addEventListener('blur', () => setTimeout(close, 120));
+}
+complete(qHome, $('#ac-home'), t => go({ q: bare(t), cat: qHome.dataset.cat || 'web' })); complete(qRes, $('#ac-res'), t => { qRes.blur(); go({ q: bare(t) }); });
+$('#res-form').onsubmit = e => { e.preventDefault(); const q = qRes.value; qRes.blur(); if (q.trim()) go({ q }); };
+// Results follow the typing on the tabs that are answered inside the page. The live services are asked only on Enter.
+let typing = 0; qRes.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => { const q = qRes.value.trim(); if (q.length > 1 && (cat === 'web' || cat === 'notes') && document.activeElement === qRes) { const url = '?' + new URLSearchParams(cat === 'web' ? { q } : { q, cat }); history.replaceState(null, '', url); const l = $('#ac-res').classList.contains('open'); go({ q }, false); if (l) $('#ac-res').classList.add('open'); } }, 260); });
+const small = matchMedia('(max-width:560px)'), ask = () => { qHome.placeholder = small.matches ? 'Ask anything…' : 'Ask anything: a topic, a question, a name'; }; ask(); small.addEventListener('change', ask);
+fill($('#cats'), CATS.map(([c, t]) => h('button', { class: 'cat-btn' + (c === 'ai' ? ' ai' : ''), type: 'button', onclick: () => { if (qHome.value.trim()) return go({ q: qHome.value, cat: c }); cat = c; if (c === 'projects') return go({ q: 'projects', cat: c }); qHome.placeholder = { ai: 'Ask a question, then a follow-up', images: 'Pictures of…', notes: 'Search the library of notes', news: 'What happened with…', forums: 'What people say about…', finance: 'A ticker, a company or a person', maps: 'A place, a street, a city' }[c] || 'Ask anything…'; qHome.dataset.cat = c; $$('.cat-btn').forEach(b => b.classList.toggle('on', b.textContent === t && c !== 'web')); qHome.focus(); } }, t)));
+$('#home-form').onsubmit = e => { e.preventDefault(); go({ q: qHome.value, cat: qHome.dataset.cat || 'web' }); };
+fill($('#res-tabs'), CATS.map(([c, t]) => h('button', { class: 'res-tab', type: 'button', role: 'tab', 'data-cat': c, onclick: () => go({ q: qRes.value || query, cat: c }) }, t))); fill($('#try'), TRY.map(([t, c]) => h('a', { href: '?q=' + encodeURIComponent(t), onclick: e => { if (plain(e)) { e.preventDefault(); go({ q: t, cat: c }); } } }, t)));
+$('.mini-logo').onclick = e => { if (plain(e)) { e.preventDefault(); go({}); } };
+addEventListener('keydown', e => { const typingNow = /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName); if (e.key === '/' && !typingNow && !e.metaKey && !e.ctrlKey) { e.preventDefault(); ($('#home').hidden ? qRes : qHome).focus(); } else if (e.key === 'Escape' && $('#home').hidden) go({}); });
 
 // ---------- start ----------
-fill($('#out'), h('div', { class: 'panel row', style: 'margin-top:24px' }, h('span', { class: 'spin' }), 'Loading the index'));
-show = tabs($('.tabs'), id => { if (id === 'graph') G?.start(); });
+theme(); let mini = null; fromUrl();
 Promise.all([loadData('tsearch/docs.json'), loadData('tsearch/index.json')]).then(([d, ix]) => {
-  E = new Engine(d.docs, ix); G = new Graph($('#g canvas'), $('#gcard'), E, t => { show('search', true); run(t); }); const when = new Date(d.updated).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }), links = ix.edges.length / 2;
-  $('#sub').textContent = `${nf(d.docs.length)} encyclopedia pages, searched by words, meaning and links. The whole engine runs in this page.`; $('#corpus').textContent = `A crawler starts from ${SEEDS.length} topics and follows the links they share until it has ${nf(d.docs.length)} English Wikipedia pages. It keeps the opening section and the Greek title of each, so a Greek name finds the page too. This index was built on ${when}; the graph shows its ${nf(links)} strongest links.`;
-  G.legend($('#legend')); $('#gq').oninput = () => fill($('#glist'), E.complete($('#gq').value, 10).map(t => h('option', { value: t }))); $('#gform').onsubmit = e => { e.preventDefault(); const q = $('#gq').value, i = E.titles.get(words(q).join(' ')) ?? E.search(q).hits.find(x => !x.d.own)?.d.i; i == null ? toast('No page with that name.') : G.fly(i); };
-  $('#zin').onclick = () => G.zoom(1.5); $('#zout').onclick = () => G.zoom(1 / 1.5); $('#zfit').onclick = () => G.fit(); if (location.hash === '#graph') G.start(); run(new URLSearchParams(location.search).get('q') || '', false);
-}).catch(() => { $('#sub').textContent = 'A search engine that runs in this page.'; fill($('#out'), h('div', { class: 'note bad', style: 'margin-top:24px' }, 'The index did not load. Check your connection and reload the page.')); });
+  E = new Engine(d.docs, ix); const notes = d.docs.filter(x => x[3]).length, when = new Date(d.updated).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); fill($('#stats'), `${nf(d.docs.length)} pages indexed`); fill($('#mapline'), `${nf(d.docs.length)} pages and ${nf(ix.edges.length / 2)} connections. See how every idea in here connects to the others`);
+  fill($('#corpus'), `${nf(d.docs.length - notes)} Wikipedia articles (opening section, CC BY-SA)${notes ? ` and ${nf(notes)} notes from the original library` : ''}, read on ${when}.`); mini = new MiniMap($('#mini'), ix); if (!$('#home').hidden) mini.start();
+  const lib = E.docs.filter(x => x.note), day = Math.floor(Date.now() / 864e5), pick = lib[(day * 7919) % (lib.length || 1)]; if (pick) { fill($('#lucky-line'), bare(pick.t)); Object.assign($('#lucky'), { href: '?note=' + pick.note, onclick: e => { if (plain(e)) { e.preventDefault(); go({ note: pick.note }); } } }); } else $('#lucky').hidden = true;
+  if (waiting) { const w = waiting; waiting = null; go(w, false); }
+}).catch(e => { console.error(e); fill($('#stats'), 'the index did not load. Check your connection and reload the page'); if (waiting) fill(out, fails('The index')); });

@@ -31,14 +31,15 @@ export function louvain(adj, seed = 1) {
 }
 export function modularity(adj, com) { let m2 = 0, q = 0; const deg = adj.map(m => { let s = 0; for (const x of m.values()) s += x; m2 += s; return s; }), tot = new Map(); deg.forEach((d, i) => tot.set(com[i], (tot.get(com[i]) || 0) + d)); adj.forEach((m, i) => { for (const [j, x] of m) if (com[i] === com[j]) q += x; }); for (const t of tot.values()) q -= t * t / m2; return q / m2; }
 
-/** Force layout: links pull, a grid of cell averages pushes, communities start on a circle. Coordinates end up in ±1000. */
+/** Force layout: links pull, a grid of cell averages pushes, communities start on a spiral, the largest in the middle. Coordinates end up in ±1000. */
 export function layout(edges, com, n, { iters = 260, seed = 3 } = {}) {
-  const rnd = rng(seed), k = Math.max(...com) + 1, x = new Float64Array(n), y = new Float64Array(n), R = 30 * Math.sqrt(n); for (let i = 0; i < n; i++) { const a = com[i] / k * 2 * Math.PI; x[i] = Math.cos(a) * R * 0.6 + (rnd() - 0.5) * R * 0.5; y[i] = Math.sin(a) * R * 0.6 + (rnd() - 0.5) * R * 0.5; }
-  const deg = new Float64Array(n); for (const [a, b] of edges) { deg[a]++; deg[b]++; } for (let t = 0; t < iters; t++) {
-    const fx = new Float64Array(n), fy = new Float64Array(n), cool = 1 - t / iters, cell = 90, cells = new Map(); for (let i = 0; i < n; i++) { const key = Math.floor(x[i] / cell) * 100003 + Math.floor(y[i] / cell); let c = cells.get(key); if (!c) cells.set(key, c = { x: 0, y: 0, n: 0, m: [], gx: Math.floor(x[i] / cell), gy: Math.floor(y[i] / cell) }); c.x += x[i]; c.y += y[i]; c.n++; c.m.push(i); } const cs = [...cells.values()]; for (const c of cs) { c.x /= c.n; c.y /= c.n; }
+  const rnd = rng(seed), k = Math.max(...com) + 1, x = new Float64Array(n), y = new Float64Array(n), R = 30 * Math.sqrt(n); for (let i = 0; i < n; i++) { const a = com[i] * 2.39996, d = Math.sqrt((com[i] + 0.5) / k) * 1.1; x[i] = Math.cos(a) * R * d + (rnd() - 0.5) * R * 0.5; y[i] = Math.sin(a) * R * d + (rnd() - 0.5) * R * 0.5; }
+  const deg = new Float64Array(n); for (const [a, b] of edges) { deg[a]++; deg[b]++; } let span = 2 * R; for (let t = 0; t < iters; t++) {
+    const fx = new Float64Array(n), fy = new Float64Array(n), cool = 1 - t / iters, cell = Math.max(90, span / 34), cells = new Map(); for (let i = 0; i < n; i++) { const key = Math.floor(x[i] / cell) * 100003 + Math.floor(y[i] / cell); let c = cells.get(key); if (!c) cells.set(key, c = { x: 0, y: 0, n: 0, m: [], gx: Math.floor(x[i] / cell), gy: Math.floor(y[i] / cell) }); c.x += x[i]; c.y += y[i]; c.n++; c.m.push(i); } const cs = [...cells.values()]; for (const c of cs) { c.x /= c.n; c.y /= c.n; }
     for (const c of cs) for (const o of cs) { if (Math.abs(c.gx - o.gx) <= 1 && Math.abs(c.gy - o.gy) <= 1) { for (const i of c.m) for (const j of o.m) if (i !== j) { const dx = x[i] - x[j], dy = y[i] - y[j], d2 = dx * dx + dy * dy + 25, f = 900 / d2; fx[i] += dx * f; fy[i] += dy * f; } } else { const dx = c.x - o.x, dy = c.y - o.y, f = 900 * o.n / (dx * dx + dy * dy); for (const i of c.m) { fx[i] += dx * f; fy[i] += dy * f; } } }
     for (const [a, b] of edges) { const dx = x[b] - x[a], dy = y[b] - y[a], f = 0.09 / Math.sqrt(Math.min(deg[a], deg[b])) * (com[a] === com[b] ? 1.6 : 0.5); fx[a] += dx * f; fy[a] += dy * f; fx[b] -= dx * f; fy[b] -= dy * f; }
     for (let i = 0; i < n; i++) { fx[i] -= x[i] * 0.012; fy[i] -= y[i] * 0.012; const s = Math.hypot(fx[i], fy[i]) || 1, step = Math.min(s, 60 * cool + 1); x[i] += fx[i] / s * step; y[i] += fy[i] / s * step; }
+    span = 0; for (let i = 0; i < n; i++) span = Math.max(span, Math.abs(x[i]) * 2, Math.abs(y[i]) * 2); // cells grow with the map, so their number stays bounded
   } const r = [...x].map((v, i) => Math.hypot(v, y[i])).sort((a, b) => a - b)[Math.floor(n * 0.98)] || 1; return [...x].map((v, i) => [Math.round(v / r * 1000), Math.round(y[i] / r * 1000)]);
 }
 /** docs: [{ t, b, e, links: [index] }] -> the two files the page loads. */
@@ -47,9 +48,11 @@ export function build(docs, { k = 64 } = {}) {
   const cos = (a, b) => { let s = 0; for (let c = 0; c < kk; c++) s += vec[a * kk + c] * vec[b * kk + c]; return s / 16129; }, links = docs.map((d, i) => [...new Set(d.links)].filter(j => j !== i && j >= 0 && j < n)), pr = pagerank(links), indeg = new Uint32Array(n); for (const l of links) for (const j of l) indeg[j]++;
   // The full link graph is a hairball. Keep each page's most telling links: close in meaning and not pointing at a page everyone links to.
   const seen = new Set(), edges = []; links.forEach((l, i) => l.map(j => [j, Math.max(0, cos(i, j)) + (links[j].includes(i) ? 0.25 : 0) - 0.04 * Math.log1p(indeg[j])]).sort((a, b) => b[1] - a[1]).slice(0, 5).forEach(([j]) => { const key = i < j ? i * n + j : j * n + i; if (!seen.has(key)) { seen.add(key); edges.push([Math.min(i, j), Math.max(i, j)]); } }));
+  // A page without any link would float alone. Tie it to the two pages closest in meaning.
+  const tied = new Uint8Array(n); for (const [a, b] of edges) tied[a] = tied[b] = 1; for (let i = 0; i < n; i++) if (!tied[i]) { let a = -1, b = -1, ca = 0.2, cb = 0.2; for (let j = 0; j < n; j++) if (j !== i) { const c = cos(i, j); if (c > ca) { b = a; cb = ca; a = j; ca = c; } else if (c > cb) { b = j; cb = c; } } for (const j of [a, b]) if (j >= 0) { const key = i < j ? i * n + j : j * n + i; if (!seen.has(key)) { seen.add(key); edges.push([Math.min(i, j), Math.max(i, j)]); } } }
   const adj = Array.from({ length: n }, () => new Map()); for (const [a, b] of edges) { const w = 0.2 + Math.max(0, cos(a, b)); adj[a].set(b, w); adj[b].set(a, w); } const raw = louvain(adj), size = new Map(); raw.forEach(c => size.set(c, (size.get(c) || 0) + 1)); const order = [...size].sort((a, b) => b[1] - a[1]).map(x => x[0]), com = raw.map(c => order.indexOf(c)), q = modularity(adj, com);
-  const terms = [...vocab.keys()], names = order.slice(0, 40).map((_, c) => { const w = new Map(), top = []; rows.forEach((r, i) => { if (com[i] === c) for (const [j, v] of r) w.set(j, (w.get(j) || 0) + v); }); for (let i = 0; i < n; i++) if (com[i] === c) top.push(i); top.sort((a, b) => pr[b] - pr[a]); return { top: top.slice(0, 3), size: size.get(order[c]), terms: [...w].sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => terms[x[0]]) }; });
-  const maxPr = Math.max(...pr); return { k: kk, sigma: S.map(x => +x.toFixed(4)), len: [...len].map(x => +x.toFixed(4)), vec: Buffer.from(vec.buffer).toString('base64'), pr: [...pr].map(x => +(x / maxPr).toFixed(4)), com, names, modularity: +q.toFixed(3), xy: layout(edges, com, n), edges: edges.flat() };
+  const terms = [...vocab.keys()], best = Math.max(...pr), names = order.slice(0, 40).map((_, c) => { const w = new Map(), top = []; rows.forEach((r, i) => { if (com[i] === c) for (const [j, v] of r) w.set(j, (w.get(j) || 0) + v); }); for (let i = 0; i < n; i++) if (com[i] === c && !docs[i].n) top.push(i); if (!top.length) for (let i = 0; i < n; i++) if (com[i] === c) top.push(i); const hold = new Map(top.map(i => { let s = 0; for (const [j, x] of adj[i]) if (com[j] === c) s += x; return [i, s * (0.4 + Math.sqrt(pr[i] / best))]; })); top.sort((a, b) => hold.get(b) - hold.get(a)); return { top: top.slice(0, 3), size: size.get(order[c]), terms: [...w].sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => terms[x[0]]) }; });
+  return { k: kk, sigma: S.map(x => +x.toFixed(4)), len: [...len].map(x => +x.toFixed(4)), vec: Buffer.from(vec.buffer).toString('base64'), pr: [...pr].map(x => +(x / best).toFixed(4)), com, names, modularity: +q.toFixed(3), xy: layout(edges, com, n), edges: edges.flat() };
 }
 const OTHER_SPACE = /^:?\s*(file|image|media|category|help|wikipedia|wp|portal|template|special|draft|user|talk|module|mos|wikt|wiktionary|commons|species|[a-z]{2,3}(-[a-z]+)?)\s*:/i;
 /** Titles of the articles that a page's wikitext links to, in order, each once. Links inside notes and comments are left out. */
@@ -63,4 +66,14 @@ export function choose(votes, size, n) {
   for (const l of by.values()) l.sort((a, b) => b[1] - a[1]); const count = new Map([...by.keys()].map(o => [o, size.get(o) || 0])), out = [];
   while (out.length < n && by.size) { let seed = null, low = Infinity; for (const o of by.keys()) if (count.get(o) < low) { low = count.get(o); seed = o; } const l = by.get(seed); out.push([l.shift()[0], seed]); count.set(seed, low + 1); if (!l.length) by.delete(seed); }
   return out;
+}
+/** What the notes point to, most wanted first, as Wikipedia writes titles. These articles are read before any link is followed. */
+export function topics(notes) {
+  const n = new Map(); for (const [, , , links, src = []] of notes) for (const t of new Set([...src, ...links])) { const k = t[0].toUpperCase() + t.slice(1); n.set(k, (n.get(k) || 0) + 1); }
+  return [...n].sort((a, b) => b[1] - a[1]).map(x => x[0]);
+}
+/** Articles followed by the notes. A note links to the articles it names and to notes with that title; find() turns a name into an article's place. */
+export function withNotes(articles, notes, find) {
+  const base = articles.length, title = new Map(notes.map(([t], i) => [t.toLowerCase(), base + i]));
+  return [...articles, ...notes.map(([t, b, n, links, src = []]) => ({ t, b, e: 0, n, src, links: [...new Set([...src, ...links].map(x => find(x[0].toUpperCase() + x.slice(1)) ?? title.get(x.toLowerCase())).filter(i => i != null))] }))];
 }
