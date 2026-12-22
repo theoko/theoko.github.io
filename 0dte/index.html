@@ -3,70 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>0DTE Research Lab — opening-range backtester</title>
+<title>SPX 0DTE Research Dashboard</title>
 <meta name="description" content="Backtest an opening-range breakout with gamma-exposure filters in your browser, on live BTC candles, simulated sessions or your own intraday CSV.">
-<meta name="theme-color" content="#0a0b0d">
+<meta name="theme-color" content="#0e1117">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/app.css">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css"><link rel="stylesheet" href="lab.css">
 </head>
 <body>
-<header class="top"><a class="home" href="../">Theodore <i>Konstantopoulos</i></a><nav aria-label="Site"><a href="../#0dte-research-lab">About this project</a></nav></header>
-<main class="wrap">
-  <div class="intro"><h1>0DTE Research Lab</h1><p>Test a 15-minute opening-range breakout with gamma-exposure filters. Everything runs in this page, and files you open stay on your device.</p></div>
-  <div class="tabs" aria-label="Sections"><button data-tab="backtest">Backtest</button><button data-tab="sweep">Parameter sweep</button><button data-tab="spread">3:30 spread</button><button data-tab="live">Live session</button><button data-tab="gamma">Gamma map</button><button data-tab="rules">Rules and limits</button></div>
+<aside class="side" id="side">
+  <div class="bar"><div class="brand"><span aria-hidden="true">📊</span>SPX 0DTE<br>Research</div><button class="btn sm menu" id="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button></div>
+  <div class="pages" id="pages" aria-label="Pages"><button data-tab="home"><i>🏠</i>Home</button><button data-tab="backtest"><i>📈</i>ORB + GEX Backtest</button><button data-tab="spread"><i>🕞</i>3:30 Spread</button><button data-tab="gamma"><i>🧲</i>GEX Data</button><button data-tab="live"><i>🔴</i>Live Session</button><button data-tab="rules"><i>📐</i>Rules and Limits</button></div>
+  <div class="source">
+    <label class="f">Price data<select id="source"><option value="btc">BTC, last 60 days, live</option><option value="sim">Simulated index sessions</option><option value="csv">My own CSV file</option></select></label>
+    <label class="f" id="csvBox" hidden>Intraday bars: Datetime, Open, High, Low, Close<input type="file" id="csv" accept=".csv,text/csv"></label>
+    <label class="f" id="simBox" hidden>Random seed<input type="number" id="seed" value="7" step="1"></label>
+    <p class="small muted">Files you open stay on your device.</p>
+  </div>
+  <div class="links"><a href="../">All projects</a><a href="../#0dte-research-lab">About this project</a><a href="../stock-trends/#cycle">Market cycle</a></div>
+</aside>
+<main class="main">
+  <section data-panel="home" class="page"><h1>SPX 0DTE Research Dashboard</h1><p class="cap">ORB + GEX morning futures, and the 3:30 PM bull put spread. Everything runs in this page.</p><div id="homeOut" class="page"></div></section>
 
-  <section data-panel="backtest" class="cols">
-    <form id="form" class="panel fields">
-      <label class="f">Price data
-        <select id="source"><option value="btc">BTC, last 60 days (live from an exchange)</option><option value="sim">Simulated index sessions (random)</option><option value="csv">My own CSV file</option></select></label>
-      <label class="f" id="csvBox" hidden>Intraday bars: Datetime, Open, High, Low, Close<input type="file" id="csv" accept=".csv,text/csv"></label>
-      <label class="f" id="simBox" hidden>Random seed<input type="number" id="seed" value="7" step="1"></label>
-      <label class="f">Direction<select id="direction"><option value="">Both</option><option value="SHORT">Short only</option><option value="LONG">Long only</option></select></label>
-      <div class="fields two">
-        <label class="f">Stop, %<input id="stop" type="number" step="any" min="0.05" value="0.5" required></label>
-        <label class="f">Target, %<input id="target" type="number" step="any" min="0.05" value="1.0" required></label>
-        <label class="f">Widest opening range, points<input id="maxOrb" type="number" step="any" min="0" placeholder="No cap"></label>
-        <label class="f">Skip above net GEX, $B<input id="chop" type="number" step="any" placeholder="Off"></label>
-        <label class="f">Dollars per point<input id="mult" type="number" step="any" min="0.01" value="0.1" required></label>
-        <label class="f">Cost per trade, $<input id="cost" type="number" step="any" min="0" value="5" required></label>
-      </div>
-      <label class="check"><input type="checkbox" id="dirgex">Only trade with the gamma sign</label>
-      <label class="f">Entry price<select id="fill"><option value="close">Close of the breakout bar (realistic)</option><option value="level">Opening-range level (optimistic)</option></select></label>
-      <label class="f">Gamma exposure by day, optional CSV: date, net_gex, call_wall, put_wall<input type="file" id="gex" accept=".csv,text/csv"></label>
-      <div class="row"><button class="btn primary" type="submit">Run backtest</button><button class="btn" type="button" id="preset">Use the live engine's filters</button></div>
-    </form>
-    <div id="out" class="stack" aria-live="polite"></div>
-  </section>
+  <section data-panel="backtest" class="page" hidden><h1>ORB + GEX Backtest</h1><p class="cap">15-minute opening range breakout with gamma exposure filters.</p>
+    <details class="exp" id="setup"><summary>Run backtest</summary>
+      <form id="form" class="stack">
+        <div class="grid3">
+          <label class="f">Direction<select id="direction"><option value="">Both</option><option value="SHORT">Short only</option><option value="LONG">Long only</option></select></label>
+          <label class="f">Stop, %<input id="stop" type="number" step="any" min="0.05" value="0.5" required></label>
+          <label class="f">Target, %<input id="target" type="number" step="any" min="0.05" value="1.0" required></label>
+          <label class="f">Widest opening range, points<input id="maxOrb" type="number" step="any" min="0" placeholder="No cap"></label>
+          <label class="f">Skip above net GEX, $B<input id="chop" type="number" step="any" placeholder="Off"></label>
+          <label class="f">Dollars per point<input id="mult" type="number" step="any" min="0.01" value="0.1" required></label>
+          <label class="f">Cost per trade, $<input id="cost" type="number" step="any" min="0" value="5" required></label>
+          <label class="f">Entry price<select id="fill"><option value="close">Close of the breakout bar (realistic)</option><option value="level">Opening-range level (optimistic)</option></select></label>
+          <label class="f">GEX CSV, optional: date, net_gex, call_wall, put_wall<input type="file" id="gex" accept=".csv,text/csv"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="dirgex">Only trade with the gamma sign</label>
+        <div class="row"><button class="btn primary" type="submit">Run backtest</button><button class="btn" type="button" id="preset">Use the live engine's filters</button></div>
+      </form>
+    </details>
+    <hr><div id="out" class="page" aria-live="polite"></div></section>
 
-  <section data-panel="sweep" class="stack" hidden><p class="muted">Re-runs the same bars with one setting changed at a time. The best row of a sweep is usually partly luck, so treat the ranking as a question, not an answer.</p><div class="row"><button class="btn primary" id="runSweep">Run sweep</button></div><div id="sweepOut"></div></section>
+  <section data-panel="spread" class="page" hidden><h1>3:30 PM Bull Put Spread</h1><p class="cap">Same-day spread sold at 3:30 PM New York time and held to the 4:00 PM close.</p><div id="spreadOut" class="page"></div></section>
 
-  <section data-panel="spread" class="stack" hidden>
-    <p class="muted">Sell a put spread at 3:30 PM New York time and hold to the 4:00 PM close. Uses the bars loaded in the Backtest tab to work out how much credit the trade needs to break even.</p>
-    <div class="panel fields two" id="spreadForm"><label class="f">Short strike below spot, %<input id="cushion" type="number" step="any" min="0" value="0.25"></label><label class="f">Spread width, % of spot<input id="width" type="number" step="any" min="0.05" value="0.95"></label><label class="f">Credit received, % of width<input id="credit" type="number" step="any" min="0" max="100" value="20"></label></div>
-    <div id="spreadOut" class="stack"></div>
-  </section>
+  <section data-panel="gamma" class="page" hidden><h1>Gamma Exposure (GEX)</h1><p class="cap">Where option hedging is likely to slow the price down or speed it up, from every open option on Deribit right now.</p>
+    <form class="row" id="gammaForm"><label class="f">Market<select id="gCur"><option value="BTC">Bitcoin</option><option value="ETH">Ether</option></select></label><label class="f">Expiries<select id="gExp"></select></label><button class="btn" type="submit" style="align-self:end">Refresh</button></form>
+    <div id="gammaOut" class="page"></div></section>
 
-  <section data-panel="live" class="stack" hidden>
-    <p class="muted">Runs the same rules on today's BTC session as bars close, 9:30 AM to 4:00 PM New York time on weekdays. It places no orders.</p>
-    <div class="row"><button class="btn primary" id="liveBtn">Start watching</button><button class="btn" id="notifyBtn">Alert me on this device</button></div><div id="liveOut" class="stack"></div>
-  </section>
+  <section data-panel="live" class="page" hidden><h1>Live Session</h1><p class="cap">Runs the same rules on today's BTC session as bars close, 9:30 AM to 4:00 PM New York time on weekdays. It places no orders.</p>
+    <div class="row"><button class="btn primary" id="liveBtn">Start watching</button><button class="btn" id="notifyBtn">Alert me on this device</button></div><div id="liveOut" class="page"></div></section>
 
-  <section data-panel="gamma" class="stack" hidden>
-    <p class="muted">Where option hedging is likely to slow the price down or speed it up, from every open option on Deribit right now.</p>
-    <form class="row" id="gammaForm"><label class="field">Market<select id="gCur"><option value="BTC">Bitcoin</option><option value="ETH">Ether</option></select></label><label class="field">Expiries<select id="gExp"></select></label><button class="btn" type="submit">Refresh</button></form>
-    <div id="gammaOut" class="stack"></div>
-  </section>
-
-  <section data-panel="rules" class="stack" hidden>
-    <div class="panel stack"><h2>What the engine does</h2><p>It records the high and low from 9:30 to 9:44 New York time, then waits for a bar to close beyond either one, up to the 10:15 bar. If the filters allow it, it enters once, checks the stop before the target on every later bar, and closes by 15:55. One trade a day.</p>
+  <section data-panel="rules" class="page" hidden><h1>Rules and Limits</h1>
+    <div class="panel stack"><h3>What the engine does</h3><p>It records the high and low from 9:30 to 9:44 New York time, then waits for a bar to close beyond either one, up to the 10:15 bar. If the filters allow it, it enters once, checks the stop before the target on every later bar, and closes by 15:55. One trade a day.</p>
     <p>Gamma exposure comes from your file if you load one. Each row is an end-of-day value, so it is applied to the next session only. Days without a row use an estimate from the size of the opening range.</p></div>
-    <div class="panel stack"><h2>Why the entry price matters</h2><p>The first version of this research booked entries at the opening-range level. By the time a bar has closed past that level, the price is no longer available. On simulated data with no edge at all, that assumption alone makes the strategy look profitable. Pick “Opening-range level” with simulated sessions to see it happen.</p></div>
-    <div class="panel stack"><h2>What it is not</h2><p>This is a research tool, not trading advice. BTC stands in because its intraday prices are public. S&amp;P 500 intraday and options data are licensed, so none is published here; load your own file to test the index.</p></div>
-  </section>
+    <div class="panel stack"><h3>Why the entry price matters</h3><p>The first version of this research booked entries at the opening-range level. By the time a bar has closed past that level, the price is no longer available. On simulated data with no edge at all, that assumption alone makes the strategy look profitable. Pick “Opening-range level” with simulated sessions to see it happen.</p></div>
+    <div class="panel stack"><h3>What it is not</h3><p>This is a research tool, not trading advice. BTC stands in because its intraday prices are public. S&amp;P 500 intraday and options data are licensed, so none is published here. Load your own file to test the index.</p><p class="muted small">BTC candles: Binance public data, or Coinbase if Binance does not answer. Options: Deribit.</p></div></section>
 </main>
-<footer class="foot"><div><span>Research only. No orders are placed.</span><span>BTC candles: Binance public data, or Coinbase if Binance does not answer. Options: Deribit.</span></div></footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>

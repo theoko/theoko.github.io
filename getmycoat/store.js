@@ -1,7 +1,7 @@
 // Coat-check rules and state. No DOM in here, so the rules can be tested on their own.
 const b64 = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 export const newId = () => b64(crypto.getRandomValues(new Uint8Array(12)));
-export const DEFAULTS = { venue: '', hangers: 300, price: 3, currency: 'EUR', country: '30', keepPhones: false };
+export const DEFAULTS = { venue: '', hangers: 300, price: 3, currency: 'EUR', country: '30', keepPhones: false, pickup: '' };
 export const fresh = () => ({ v: 1, settings: { ...DEFAULTS }, night: { started: Date.now() }, items: [], past: [] });
 
 /** National or international number -> "+30…", or null. Ten digits is the shortest number the original accepted. */
@@ -31,6 +31,10 @@ export function stats(st, now = Date.now()) {
 }
 /** Closes the night. Phone numbers and names go unless the venue chose to keep them; coats still inside carry over. */
 export function closeNight(st, now = Date.now()) { const s = stats(st, now), left = active(st), scrub = i => (st.settings.keepPhones ? i : { ...i, phone: '', name: '' }); return { ...st, night: { started: now }, items: left, past: [{ from: st.night.started, to: now, total: s.total, returned: s.returned, left: left.length, paid: s.paid, items: st.items.filter(i => i.status !== 'active').map(scrub) }, ...st.past].slice(0, 60) }; }
+
+/** The two messages of the original service. They are written here and sent by the venue from its own phone. */
+export const ticketText = (it, st, url, el) => (el ? `Καλώς ήρθατε${st.settings.venue ? ` στο ${st.settings.venue}` : ''}!\nΑριθμός Επιβεβαίωσης: ${it.hanger}\nΤο εισιτήριό σας: ${url}\nΚαλή διασκέδαση!` : `Welcome${st.settings.venue ? ` to ${st.settings.venue}` : ''}!\nConfirmation number: ${it.hanger}\nYour ticket: ${url}\nHave a good time!`);
+export const forgotText = (it, st, el) => { const v = st.settings.venue, h = st.settings.pickup; return el ? `${v ? v + ': ' : ''}Περάσατε τόσο ωραία που ξεχάσατε το παλτό σας!\nΔεν χρειάζεται να καλέσετε, απλά περάστε ${h ? `μεταξύ ${h} ` : ''}αυτή την εβδομάδα για να το παραλάβετε! 😊\nΑριθμός Επιβεβαίωσης: ${it.hanger}` : `${v ? v + ': ' : ''}You had such a good time that you forgot your coat!\nNo need to call, just come by ${h ? `between ${h} ` : ''}this week to pick it up! 😊\nConfirmation number: ${it.hanger}`; };
 
 const enc = o => b64(new TextEncoder().encode(JSON.stringify(o))), dec = s => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
 /** What travels in a customer's link, after the # so it never reaches a server: ticket id, hanger, venue and time. No phone number. */

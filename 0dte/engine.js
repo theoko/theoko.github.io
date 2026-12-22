@@ -251,3 +251,15 @@ export function spreadExpectancy(rets, cushion, width) {
   const expLoss = depth.reduce((a, b) => a + b, 0) / n / width;
   return { n, pBreach: depth.filter(d => d > 0).length / n, pMax: depth.filter(d => d >= width).length / n, breakeven: expLoss, ev: credit => credit - expLoss };
 }
+
+// ---------- summaries for the dashboard ----------
+/** How often each value of `key` appears, most frequent first. */
+export function tally(rows, key) { const m = new Map(); for (const r of rows) m.set(r[key], (m.get(r[key]) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1]); }
+/** Quantile with linear interpolation between the two nearest values. */
+export function quantile(values, q) { const s = [...values].sort((a, b) => a - b); if (!s.length) return null; const p = (s.length - 1) * q, i = Math.floor(p); return s[i] + ((s[i + 1] ?? s[i]) - s[i]) * (p - i); }
+export const lateStats = rets => (rets.length ? { n: rets.length, mean: rets.reduce((a, b) => a + b, 0) / rets.length, p5: quantile(rets, 0.05), worst: Math.min(...rets) } : null);
+/** Share of sessions that closed above a short strike `c` below the 3:30 price. */
+export const byCushion = (rets, cushions) => cushions.map(c => { const wins = rets.filter(r => r > -c).length; return { c, wins, n: rets.length, rate: rets.length ? wins / rets.length : 0 }; });
+export function byWeekday(late, c) { return ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map((day, i) => { const l = late.filter(x => new Date(x.date + 'T12:00Z').getUTCDay() === i + 1), wins = l.filter(x => x.ret > -c).length; return { day, n: l.length, wins, rate: l.length ? wins / l.length : null }; }).filter(x => x.n); }
+/** Equal-width bins from the lowest to the highest value; the highest value falls in the last bin. */
+export function histogram(values, bins) { const lo = Math.min(...values), hi = Math.max(...values), w = (hi - lo) / bins || 1, out = Array.from({ length: bins }, (_, i) => ({ from: lo + i * w, to: lo + (i + 1) * w, n: 0 })); for (const v of values) out[Math.min(bins - 1, Math.floor((v - lo) / w))].n++; return out; }

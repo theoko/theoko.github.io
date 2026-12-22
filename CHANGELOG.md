@@ -12,6 +12,8 @@ Newest first.
 - Stock Trends has its original "Super Intelligence" look and pages again: start, brief, cycle, news, sentiment, build and portfolio, next to insiders, politics, options, company, holders, contracts and lobbying.
 - The brief and the cycle page read the market live in the visitor's browser: Fear & Greed and the S&P 500 from CNN, yields, jobs, prices, futures positions and crypto. Eight fixed rules vote on the mood, and each rule is printed on the page. A source that fails is named, and its rule does not vote.
 - Build and Portfolio keep their positions in the browser. Prices of today are typed in, because no free source lets a page without a server read stock prices.
+- GetMyCoat has its original look again: the landing page with the phone, the dashboard with its table, the QR page with the four steps, and the ticket. It can now write the "you forgot your coat" message of the original, for the venue to send, and it has a dark theme for the night.
+- 0DTE Research Lab has its original dashboard again: the sidebar, the status line, the two strategies side by side, session outcomes, equity curve, trade log, sweep and chart. The 3:30 page has its distribution, weekday and expectancy tabs back, and the GEX page shows live gamma by strike and by expiry.
 - The daily run also collects announcements of the Fed, the SEC, the CFTC, the BEA, the EIA and the ECB, and headlines.
 
 ## 2.0.0 (2026-12-22)

@@ -1,7 +1,7 @@
 // Small SVG charts: one series each, hover read-out, resizes with its container.
 import { h, fill } from './dom.js';
 
-export const UP = '#1fa893', DOWN = '#e2725b', LINE = 'var(--chart-line, #9cc9a8)', GRID = 'var(--chart-grid, rgba(236,235,230,.12))', INK = 'var(--chart-ink, rgba(236,235,230,.66))', TEXT = 'var(--fg, #ecebe6)';
+export const UP = 'var(--chart-up, #1fa893)', DOWN = '#e2725b', LINE = 'var(--chart-line, #9cc9a8)', GRID = 'var(--chart-grid, rgba(236,235,230,.12))', INK = 'var(--chart-ink, rgba(236,235,230,.66))', TEXT = 'var(--fg, #ecebe6)';
 
 export function niceTicks(lo, hi, n = 4) {
   if (lo === hi) { lo -= 1; hi += 1; }
