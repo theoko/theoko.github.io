@@ -180,14 +180,13 @@ export function simulateDay(bars, orb, gex, date, cfg = DEFAULTS) {
   if (cfg.maxOrbRange && out.orbRange > cfg.maxOrbRange) return { ...out, result: 'FILTERED', reason: `Opening range over ${cfg.maxOrbRange} points` };
   if (cfg.maxOrbPct && out.orbRange > cfg.maxOrbPct * bars[0].o) return { ...out, result: 'FILTERED', reason: `Opening range over ${+(cfg.maxOrbPct * 100).toFixed(2)}% of the price` };
 
-  const e = out.entry, sg = long ? 1 : -1;
-  const sl = e * (1 - sg * cfg.stopPct), far = e * (1 + sg * cfg.targetPct);
-  const wall = long ? g.callWall : g.putWall;
-  const atWall = long ? e < wall && wall <= far : e > wall && wall >= far;
-  const tp = atWall ? wall - sg * cfg.wallOffset : far;
-  const tpWhy = atWall ? (long ? 'Target at call wall' : 'Target at put wall') : 'Target';
-
-  return { ...out, ...leave(bars, trig.min, { e, long, tp, sl, tpWhy }, cfg), result: 'TRADED', tp, sl };
+  const { sl, tp, tpWhy } = aims(out, cfg);
+  return { ...out, ...leave(bars, trig.min, { e: out.entry, long, tp, sl, tpWhy }, cfg), result: 'TRADED', tp, sl };
+}
+/** Where a trade { entry, direction, callWall, putWall } gets out: the stop, and the target or the gamma wall before it. */
+export function aims({ entry: e, direction, callWall, putWall }, cfg = DEFAULTS) {
+  const long = direction === 'LONG', sg = long ? 1 : -1, sl = e * (1 - sg * cfg.stopPct), far = e * (1 + sg * cfg.targetPct), wall = long ? callWall : putWall;
+  const atWall = long ? e < wall && wall <= far : e > wall && wall >= far; return { sl, tp: atWall ? wall - sg * cfg.wallOffset : far, tpWhy: atWall ? (long ? 'Target at call wall' : 'Target at put wall') : 'Target' };
 }
 /** How a position that opened at the close of the bar `min` ends, and what it makes. */
 export function leave(bars, min, { e, long, tp, sl, tpWhy = 'Target' }, cfg = DEFAULTS) {

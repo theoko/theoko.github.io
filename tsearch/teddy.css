@@ -174,6 +174,7 @@
   .ov-src { border:1px solid var(--line); border-radius:16px; padding:3px 11px; font-size:.74rem; color:var(--ink-2); background:var(--surface-2); }
   .ov-src:hover { border-color:var(--violet-line); color:var(--violet-2); }
   .ov-note { color:var(--muted); font-size:.69rem; margin-top:9px; }
+  .fact-in { display:flex; justify-content:space-between; gap:18px; align-items:flex-start; } .fact p { margin:0; } .fact-of { color:var(--muted); font-size:.84rem; } .fact-is { color:var(--ink); font-size:1.9rem; line-height:1.25; margin:2px 0 0 !important; overflow-wrap:anywhere; } .fact-is.many { font-size:1.2rem; line-height:1.45; } .fact-is a { color:var(--link); } .fact-is a:hover { text-decoration:underline; } .fact-is small { color:var(--muted); font-size:.84rem; } .fact-said { color:var(--ink-2); font-size:.88rem; line-height:1.55; margin-top:6px !important; } .fact-pic img { display:block; width:104px; height:104px; object-fit:cover; border-radius:12px; background:var(--sunken); }
   .vs-head { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
   .vs-side { display:flex; gap:12px; min-width:0; }
   .vs-side > div { min-width:0; }
@@ -304,7 +305,7 @@
 
 /* The answer above the results: sums, units, money, dates, time, weather, words */
 .instant { margin-bottom:14px; }
-.instant.sure ~ .overview, .split:has(.instant.sure) .kpanel { display:none; }
+.instant.sure ~ .overview, .instant.sure ~ .said, .split:has(.instant.sure) .kpanel { display:none; } @media (max-width:1020px){ .split:has(.fact) .kpanel { display:none; } }
 .in-big { font-size:2rem; line-height:1.25; color:var(--ink); font-weight:400; letter-spacing:-.01em; overflow-wrap:anywhere; }
 .in-big small { font-size:1rem; color:var(--dim); letter-spacing:0; }
 .in-say { color:var(--ink-2); font-size:.95rem; line-height:1.5; margin:2px 0; }

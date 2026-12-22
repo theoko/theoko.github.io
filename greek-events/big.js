@@ -36,6 +36,8 @@ export function withoutTwins(list) {
 }
 /** How many of each kind, for the buttons. */
 export const count = l => Object.fromEntries(TYPES.map(k => [k, l.filter(e => e.type === k).length]));
+/** How many dates a city has under each choice of the list: events, big events, services and weekly activities. */
+export const tally = l => ({ event: 0, service: 0, regular: 0, ...l.reduce((n, e) => ({ ...n, [e.kind]: (n[e.kind] || 0) + 1 }), {}), big: l.filter(e => (e.fixed ? typeOf(e) || e.type : e.type || typeOf(e))).length });
 /** The next big events of a city, soonest first. What the visitor corrected is judged by its new title. */
 export const ahead = (list, today) => list.map(e => ({ ...e, type: e.fixed ? typeOf(e) || e.type : e.type || typeOf(e) })).filter(e => e.type && lastDay(e) >= today).sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));
 const NEAR = 450e3, FAR = 750e3;

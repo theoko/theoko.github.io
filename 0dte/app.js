@@ -13,7 +13,7 @@ import * as forward from './forward-page.js';
 import * as replay from './replay-page.js';
 import * as rulesPage from './rules-page.js';
 import * as movesPage from './moves-page.js';
-import * as livePage from './live-page.js';
+import * as livePage from './live-page.js'; import * as exitsPage from './exits-page.js';
 import { byCalm } from './rules.js';
 
 const S = { bars: null, days: null, label: '', gexText: null, results: null, cfg: null, key: '', sub: {} };
@@ -102,7 +102,7 @@ function render() {
       barChart(each, { values: traded.map(x => x.dollars), labels: traded.map(x => x.date), label: 'Profit and loss of each trade', fmt: v => money(v), height: 300 });
       if (months.size > 1) barChart(pl, { values: [...months.values()], labels: [...months.keys()], label: 'Profit and loss by month', fmt: v => money(v) });
     }],
-    ['trial', 'Verdict', box => rulesPage.trial(box, S, gex)], ['trades', 'Trade log', box => fill(box, log(S.results))], dates.length > 130 && ['years', 'Through time', years], ['sweep', 'Parameter sweep', sweep], ['luck', 'Luck check', luck],
+    ['trial', 'Verdict', box => rulesPage.trial(box, S, gex)], ['trades', 'Trade log', box => fill(box, log(S.results))], dates.length > 130 && ['years', 'Through time', years], s.trades > 0 && ['exits', 'Stop and target', box => exitsPage.draw(box, S, { grid })], ['sweep', 'Parameter sweep', sweep], ['luck', 'Luck check', luck],
     ['chart', 'Chart', box => { const l = traded.length ? traded : S.results.filter(x => x.orbHigh != null), pick = h('select', { 'aria-label': 'Session', style: 'max-width:260px', onchange: () => showDay(l[+pick.value]) }, l.map((x, i) => h('option', { value: i }, `${x.date}, ${RESULT[x.result].toLowerCase()}`)).reverse()); fill(box, l.length ? [h('label', { class: 'f' }, 'Session', pick), h('div', { id: 'day' })] : h('div', { class: 'note' }, 'No session to draw.')); if (l.length) { const i = S.pick && l.findIndex(x => x.date === S.pick); pick.value = i >= 0 && i != null ? i : l.length - 1; showDay(l[+pick.value]); } }]]);
   fill($('#out'), parts, t.nodes); t.open();
 }

@@ -1,0 +1,22 @@
+// Everything Dev Env AI has a plan for, in groups, for people who would rather press than type. No DOM.
+import { TOOLS, STACKS } from './registry.js';
+
+const GROUPS = [
+  ['Pages and apps', ['React', 'Next.js', 'Vue', 'Nuxt', 'Astro', 'Svelte', 'Angular', 'Ember', 'React Native', 'flutter', 'Electron', 'Tauri']],
+  ['Servers and sites', ['Express', 'NestJS', 'Django', 'Flask', 'FastAPI', 'Laravel', 'Symfony', 'WordPress', 'Ruby on Rails', 'Spring Boot', 'ASP.NET', 'Phoenix', 'MERN stack', 'LAMP stack']],
+  ['Data and AI', ['Data science', 'jupyter', 'Streamlit', 'PyTorch', 'TensorFlow', 'ollama', 'conda', 'r']],
+  ['Languages', ['node', 'typescript', 'python', 'java', 'kotlin', 'scala', 'go', 'rust', 'cpp', 'dotnet', 'php', 'ruby', 'perl', 'elixir', 'deno', 'bun']],
+  ['Databases', ['postgres', 'mysql', 'mongodb', 'redis', 'sqlite']],
+  ['Packages and builds', ['pnpm', 'yarn', 'uv', 'poetry', 'pipenv', 'composer', 'maven', 'gradle', 'sbt', 'cmake']],
+  ['Containers and cloud', ['docker', 'kubectl', 'helm', 'minikube', 'terraform', 'awscli', 'nginx', 'tomcat']],
+  ['For every day', ['git', 'gh', 'vscode', 'androidstudio', 'ffmpeg']],
+];
+const tool = new Map(TOOLS.map(t => [t.id, t])), byName = new Map([...TOOLS.map(t => [t.name, { tool: t }]), ...STACKS.map(s => [s.name, { stack: s }])]);
+/** [{ name, items: [names] }]. A name that the registry no longer has is left out. */
+export const catalog = () => GROUPS.map(([name, l]) => ({ name, items: l.map(x => tool.get(x)?.name || x).filter(n => byName.has(n)) }));
+/** What detect() would say of a text, for names that were pressed: { tools, stacks, why }. `asked` holds the ids of the tools that were pressed themselves. */
+export function gather(names) {
+  const tools = new Set(), stacks = [], why = new Map(), asked = new Set();
+  for (const n of names) { const { stack, tool: t } = byName.get(n) || {}; if (t) { tools.add(t.id); asked.add(t.id); why.set(t.id, 'You asked for it'); } if (stack) { stacks.push(stack); for (const x of stack.tools) { tools.add(x); if (!why.has(x)) why.set(x, stack.name); } } }
+  return { tools: [...tools], stacks, why, asked };
+}

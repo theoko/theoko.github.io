@@ -3,7 +3,7 @@ import { loadData } from '../assets/lib/data.js';
 import { KINDS, asSpot, food, foodQuery, isGreek, opening } from './food.js'; import { START, addSpots, cleanCity, meters } from '../argus/places/logic.js';
 import { CITIES, MIRRORS, overpassQuery, nominatimUrls, fromNominatim, places } from './cities.js';
 import { dedupe, icsEvents, toIcs, toLocal } from './extract.js'; import { elsewhere } from './elsewhere.js';
-import { agenda } from './feasts.js'; import { hoursOf, liturgies } from './hours.js'; import { TYPES, ahead, around, count, typeOf } from './big.js'; import { tripBox } from './trip.js';
+import { agenda } from './feasts.js'; import { hoursOf, liturgies } from './hours.js'; import { TYPES, ahead, around, count, tally, typeOf } from './big.js'; import { tripBox } from './trip.js';
 import { keyOf, idOf, lastDay, read, apply, toForm, fromForm, span, within, toLink, readLink, visit } from './mine.js'; import { addPanel, addWords } from './add.js';
 
 const T = {
@@ -34,7 +34,7 @@ const t = k => T[lang][k] ?? k, loc = () => (lang === 'el' ? 'el-GR' : 'en-US');
 const own = () => { const l = mem.get('own'); return Array.isArray(l) ? l : []; };
 // The visitor's plan: { key: [mark, event, city] }. It stays in this browser, and past events leave it.
 const MARKS = ['go', 'maybe', 'no'], NAME = { go: 'pGo', maybe: 'pMaybe', no: 'pNo' };
-let plan = mem.get('plan') || {}, only = '', counts = {}, closed = new Set(), open = null;
+let plan = mem.get('plan') || {}, only = '', counts = {}, pills = '', closed = new Set(), open = null;
 { const now = new Date(Date.now() - 864e5).toISOString().slice(0, 10); plan = Object.fromEntries(Object.entries(plan).filter(([, v]) => Array.isArray(v) && MARKS.includes(v[0]) && String(v[1]?.end || v[1]?.start).slice(0, 10) >= now)); }
 // Every event knows its city when all of them are on the page, and otherwise it is the one that is open.
 const EVERY = { id: 'all', every: true, en: 'All cities', el: 'Όλες οι πόλεις' }, home = e => CITIES.find(c => c.id === (e.city || cur.id)) || cur; let type = '';
@@ -64,11 +64,13 @@ function look() { if (cur.failed || cur.custom) { fresh = new Set(); return; } c
 function words() {
   document.documentElement.lang = lang; $('#lang').textContent = lang === 'el' ? 'English' : 'Ελληνικά'; for (const e of $$('[data-t]')) e.textContent = t(e.dataset.t); for (const e of $$('[data-aria]')) e.setAttribute('aria-label', t(e.dataset.aria)); $('#q').placeholder = t('search'); document.title = t('docTitle'); cities();
 }
-/** The cities as pills with the number of dates each one has. New York and Boston lead, as in the original, then the largest. */
+/** How many dates of the chosen kind a city has: as the list below counts them for the open city, as last night's run counted them for the others. */
+function many(c, kind = cur?.every ? 'big' : $('#kind').value) { const n = (cur?.id === c.id && cur.tally) || counts[c.id]?.kinds; return kind ? n?.[kind] || 0 : n ? n.event + n.service + n.regular : counts[c.id]?.events || 0; }
+/** The cities as pills with the number of dates that the list would show. New York and Boston lead, as in the original, then those with the most events. */
 function cities() {
-  const top = c => (c.id === 'new-york' ? 2 : c.id === 'boston' ? 1 : 0), l = [...CITIES].sort((a, b) => top(b) - top(a) || (counts[b.id] || 0) - (counts[a.id] || 0) || a[lang].localeCompare(b[lang], loc()));
-  fill($('#cities'), h('button', { class: 'pill-b', type: 'button', 'aria-pressed': !!cur?.every, onclick: () => choose('all') }, t('all')), l.map(c => h('button', { class: 'pill-b', type: 'button', 'aria-pressed': !cur?.custom && cur?.id === c.id, onclick: () => choose(c.id) }, c[lang], counts[c.id] > 0 && h('i', {}, counts[c.id]))), cur?.custom && h('button', { class: 'pill-b', type: 'button', 'aria-pressed': true }, cur.name));
-  const row = $('#cities'), on = $('[aria-pressed=true]', row); if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - row.offsetLeft - 24;
+  const top = c => (c.id === 'new-york' ? 2 : c.id === 'boston' ? 1 : 0), l = [...CITIES].sort((a, b) => top(b) - top(a) || (counts[b.id]?.kinds?.event || 0) - (counts[a.id]?.kinds?.event || 0) || a[lang].localeCompare(b[lang], loc())), held = $('#cities').contains(document.activeElement);
+  fill($('#cities'), h('button', { class: 'pill-b', type: 'button', 'aria-pressed': !!cur?.every, onclick: () => choose('all') }, t('all')), l.map(c => h('button', { class: 'pill-b', type: 'button', 'aria-pressed': !cur?.custom && cur?.id === c.id, onclick: () => choose(c.id) }, c[lang], many(c) > 0 && h('i', {}, many(c)))), cur?.custom && h('button', { class: 'pill-b', type: 'button', 'aria-pressed': true }, cur.name));
+  const row = $('#cities'), on = $('[aria-pressed=true]', row); if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - row.offsetLeft - 24; if (held) on?.focus({ preventScroll: true });
 }
 
 async function choose(id, keep = true) {
@@ -124,7 +126,7 @@ function form(e) {
 function drawEvents() {
   const host = $('#eventsOut'); if (!cur) return; const okSites = cur.every ? new Set(cur.events.map(e => e.source)).size : cur.sources.filter(s => s.status === 'ok').length; if (cur.loading) return fill(host, h('div', { class: 'row', style: 'padding:24px 0' }, h('span', { class: 'spin' }), t('loading'))); fill($('#soon'), soon()); $('#kind').hidden = !!cur.every;
   const kind = cur.every ? 'big' : $('#kind').value, big = kind === 'big', q = $('#q').value.trim().toLowerCase(), { list: all, hidden } = apply(upcoming(), mine), days = span(when, today()), wide = all.map(e => (big ? { ...e, type: e.fixed ? typeOf(e) || e.type : e.type || typeOf(e) } : e)).filter(e => (!kind || (big ? e.type : e.kind === kind)) && within(e, days) && (!q || [e.title, e.place, e.source, e.about, cur.every && home(e).en, cur.every && home(e).el].join(' ').toLowerCase().includes(q))), kinds = big ? count(wide) : {}, pool = big && type ? wide.filter(e => e.type === type) : wide, is = (e, m) => (m === 'new' ? !plan[keyOf(e)] : plan[keyOf(e)]?.[0] === m), isNew = e => !e.added && e.kind === 'event' && fresh.has(idOf(keyOf(e))), news = pool.filter(isNew).length; if (!news) onlyNew = false; const list = pool.filter(e => (!only || is(e, only)) && (!onlyNew || isNew(e)));
-  fill($('#seg'), [['', 'pAll'], ['new', 'pNew'], ['go', 'pGo'], ['maybe', 'pMaybe'], ['no', 'pNo']].map(([m, k]) => [m, k, m ? pool.filter(e => is(e, m)).length : pool.length]).map(([m, k, n]) => h('button', { type: 'button', class: m, 'aria-pressed': only === m, onclick: () => { only = m; shown = 40; drawEvents(); } }, t(k), (n > 0 || !m) && h('b', {}, n))));
+  fill($('#seg'), [['', 'pAll'], ['new', 'pNew'], ['go', 'pGo'], ['maybe', 'pMaybe'], ['no', 'pNo']].map(([m, k]) => [m, k, m ? pool.filter(e => is(e, m)).length : pool.length]).map(([m, k, n]) => h('button', { type: 'button', class: m, 'aria-pressed': only === m, onclick: () => { only = m; shown = 40; drawEvents(); } }, t(k), (n > 0 || !m) && h('b', {}, n)))); if (!cur.every && !cur.custom && !cur.failed) cur.tally = tally(all); const now = `${kind} ${cur.id} ${JSON.stringify(cur.tally || 0)}`; if (now !== pills) { pills = now; cities(); }
   const picks = big && wide.length > 0 && h('div', { class: 'pills types', role: 'group', 'aria-label': t('bigOf') }, ['', ...TYPES.filter(k => kinds[k] || k === type)].map(k => h('button', { class: 'pill-b', type: 'button', 'aria-pressed': type === k, onclick: () => { type = k; shown = 40; drawEvents(); } }, t(k ? 'y_' + k : 'pAll'), h('i', {}, k ? kinds[k] : wide.length))));
   if (cur.custom && !all.length) return fill(host, h('div', { class: 'note' }, t('onlyPlaces'))); if (cur.failed && !all.length) return fill(host, h('div', { class: 'note bad' }, t('loadFail')));
   if (!list.length) return fill(host, picks, h('div', { class: 'empty stack', style: 'justify-items:center' }, h('p', {}, t(only && pool.length ? 'noPlan' : q ? 'noMatch' : when && all.length ? 'noDays' : 'noEvents')), kind === 'event' && !q && all.length > 0 && !pool.length && h('button', { class: 'btn sm', onclick: () => { $('#kind').value = ''; drawEvents(); } }, t('trySvc'))), others(), away(hidden));
@@ -254,5 +256,5 @@ $('#kind').onchange = $('#when').onchange = $('#q').oninput = () => { when = $('
 $('#lang').onclick = () => { lang = lang === 'el' ? 'en' : 'el'; mem.set('lang', lang); words(); drawAdd(); draw(); };
 // A link can name the city, greek-events/?city=chicago. The visitor's own city is remembered as before.
 const asked = new URLSearchParams(location.search).get('city'), known = id => id === 'all' || CITIES.some(c => c.id === id); words(); const start = known(asked) ? asked : known(mem.get('city')) ? mem.get('city') : 'new-york';
-loadData('greek-events/index.json').then(l => { counts = Object.fromEntries(l.map(x => [x.id, x.events])); cities(); }).catch(() => { /* the pills work without counts */ });
+loadData('greek-events/index.json').then(l => { counts = Object.fromEntries(l.map(x => [x.id, x])); cities(); }).catch(() => { /* the pills work without counts */ });
 const show = tabs($('.tabs'), id => { tab = id; if (cur) draw(); }); if (!fromLink()) choose(start, start !== asked); addEventListener('hashchange', fromLink);

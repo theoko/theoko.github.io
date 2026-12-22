@@ -4,11 +4,15 @@ import { beside, bounded, state, upgrade } from './doctor.js';
 import { FIRST, MANAGER, PIPX, install as add, isLinux } from './linux.js';
 export const OS = { mac: 'macOS', win: 'Windows', linux: 'Ubuntu or Debian', fedora: 'Fedora', arch: 'Arch Linux' };
 const byId = new Map(TOOLS.map(t => [t.id, t])), esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-/** Whole words only: "django" is not "go", "display" is not "play". Longer names win, so "react native" is not also "react". */
-export function detect(text) {
+const SHORT = { go: 'go', r: 'r', c: 'cpp' };
+/** Languages whose name is a plain word or a single letter. In a wish they count where an item of the list is nothing else: "install Go", "Docker, R and C". */
+const shortNames = text => text.toLowerCase().replace(/^\s*(?:please\s+)?(?:(?:i|we)\s+(?:want|need)\s+(?:to\s+)?)?(?:(?:install|learn|use|try|get|need|want|set ?up)\s+)?/, '').split(/[,;\n&+]|\b(?:and|with|plus)\b/).map(x => SHORT[x.trim().replace(/[.!?]+$/, '')]).filter(Boolean);
+/** Whole words only: "django" is not "go", "display" is not "play". Longer names win, so "react native" is not also "react". `wish` says that the text is what somebody typed as a request, not a guide. */
+export function detect(text, wish = false) {
   let s = ' ' + text.toLowerCase().replace(/\s+/g, ' ') + ' '; const tools = new Set(), stacks = new Set(), why = new Map();
   const all = [...STACKS.flatMap(k => k.words.map(w => ({ w, k }))), ...TOOLS.flatMap(t => t.words.map(w => ({ w, t })))].sort((a, b) => b.w.length - a.w.length);
   for (const { w, k, t } of all) { const re = new RegExp(`(?<![\\w.+#-])${esc(w)}(?![\\w+#-]|\\.\\w)`, 'g'); if (!re.test(s)) continue; if (w === 'go' && !/\bgo\b\s*(?:\d|,|\.|and\b|with\b|app|api|backend|server|service|project|module|cli|lang)|(?:in|using|with|and|,)\s+go\b/.test(s)) continue; s = s.replace(re, m => ' '.repeat(m.length)); if (k) { stacks.add(k); for (const x of k.tools) { tools.add(x); if (!why.has(x)) why.set(x, k.name); } } else { tools.add(t.id); why.set(t.id, 'You asked for it'); } }
+  if (wish) for (const id of shortNames(text)) if (!why.has(id)) { tools.add(id); why.set(id, 'You asked for it'); }
   return { tools: [...tools], stacks: [...stacks], why };
 }
 
