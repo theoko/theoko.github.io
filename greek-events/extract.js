@@ -121,6 +121,8 @@ export function jsonLdEvents(html, { tz, from, to, source, page }) {
 // ---------- where a site keeps its events ----------
 const LOOKS = /event|calendar|festival|whats-?on|agenda|program|εκδηλ|ημερολ|φεστιβ|πρόγραμμα/i;
 /** { feeds, pages }: calendar feeds the page links or embeds, and same-site pages that look like event listings. */
+/** Some hosts answer an automated visitor with an empty shell or a puzzle and call it a success. Such a page has no links, and it says nothing about the calendar behind it. */
+export const isShell = html => /\/\.well-known\/sgcaptcha|_Incapsula_Resource/i.test(html) || !/<a\s[^>]*href/i.test(html);
 export function discover(html, page) {
   const base = new URL(page), feeds = new Set(), pages = new Map(), dec = s => s.replace(/&amp;/g, '&').replace(/&#038;/g, '&');
   const gcal = src => { let id = src; try { id = decodeURIComponent(src); } catch { /* already plain */ } if (!id.includes('@')) { try { const d = atob(id.replace(/-/g, '+').replace(/_/g, '/')); if (/^[\w.%+#-]+@[\w.-]+$/.test(d)) id = d; } catch { /* not base64 */ } } if (/@/.test(id) && !/holiday@|#holiday/.test(id)) feeds.add(`https://calendar.google.com/calendar/ical/${encodeURIComponent(id)}/public/basic.ics`); };

@@ -4,7 +4,7 @@
 // Usage: node scripts/greek-events.mjs [--city boston,chicago] [--minutes 20] [--out data/greek-events]
 import fs from 'node:fs'; import path from 'node:path'; import dns from 'node:dns/promises'; import { parseArgs } from 'node:util';
 import { Net, pool } from './lib/net.mjs'; import { checkUrl, isPrivateAddress } from '../argus/guard.js';
-import { CITIES, MIRRORS, overpassQuery, nominatimUrls, fromNominatim, places } from '../greek-events/cities.js'; import { classify, discover, dedupe, icsEvents, jsonLdEvents, robotsAllows, toIcs, toLocal } from '../greek-events/extract.js';
+import { CITIES, MIRRORS, overpassQuery, nominatimUrls, fromNominatim, places } from '../greek-events/cities.js'; import { classify, discover, isShell, dedupe, icsEvents, jsonLdEvents, robotsAllows, toIcs, toLocal } from '../greek-events/extract.js';
 import { hourFor, microEvents, oneEvent, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { PUPILS, hostOf, siteOf, withSites } from '../greek-events/sites.js';
 const { values: a } = parseArgs({ options: { city: { type: 'string' }, minutes: { type: 'string', default: '20' }, out: { type: 'string', default: 'data/greek-events' }, ahead: { type: 'string', default: '150' } } });
 const AGENT = 'GreekCommunityEvents', net = new Net({ ua: `${AGENT}/1.0`, perSec: { 'calendar.google.com': 3, 'nominatim.openstreetmap.org': 0.8 }, retries: 1, timeout: 25000 }), over = new Net({ ua: `${AGENT}/1.0`, defaultPerSec: 0.25, retries: 0, timeout: 45000 });
@@ -32,7 +32,7 @@ async function site(p, win, { pages: first = [], each, home: atHome } = {}) {
   if ((await robots(new URL(p.web).origin)) == null) return { status: 'unreachable', events: [] }; if (!(await may(p.web))) return { status: 'robots', events: [] };
   const home = await safeGet(p.web, { maxBytes: 4e6 }); if (!home.ok) return { status: home.error || 'error', events: [] };
   const base = home.url || p.web, events = [], timed = [], written = [], feeds = new Set(), no = new Map(), seen = new Set([base, ...first]), queue = [...first], single = [], near = new Map(), opt = { ...win, source: p.name }; let used = 0;
-  const ask = async (u, maxBytes = 4e6) => { const r = Date.now() >= until ? { error: 'time' } : !(await may(u)) ? { error: 'robots' } : await safeGet(u, { maxBytes, retries: 0 }); if (r.ok) return r; no.set(r.error, (no.get(r.error) || 0) + 1); return null; };
+  const ask = async (u, maxBytes = 4e6) => { const r = Date.now() >= until ? { error: 'time' } : !(await may(u)) ? { error: 'robots' } : await safeGet(u, { maxBytes, retries: 0 }); const why = !r.ok ? r.error : /html/i.test(r.type || 'html') && !/BEGIN:VCALENDAR/.test(r.body.slice(0, 2000)) && isShell(r.body) ? 'shell' : null; if (!why) return r; no.set(why, (no.get(why) || 0) + 1); return null; };
   const feed = body => { used++; try { events.push(...icsEvents(body, { ...opt, page: p.web })); } catch (e) { console.log('feed', p.name, e.message); } };
   // Calendars and marked-up events first. Dates in <time> count only where the site has neither, and dates in plain text only where it has nothing better.
   const look = (html, page) => {
@@ -43,14 +43,14 @@ async function site(p, win, { pages: first = [], each, home: atHome } = {}) {
     }
     const d = discover(html, page); d.feeds.forEach(f => feeds.add(f)); for (const u of d.pages) if (!seen.has(u)) { seen.add(u); queue.push(u); }
   };
-  look(home.body, base);
+  if (isShell(home.body)) no.set('shell', 1); else look(home.body, base);
   const calendar = r => /BEGIN:VCALENDAR/.test(r.body.slice(0, 2000));
   for (let n = 0; n < 5 + first.length && queue.length; n++) { const u = queue.shift(), r = await ask(u); if (!r) continue; if (calendar(r)) feed(r.body); else if (/html/i.test(r.type || 'html')) look(r.body, r.url || u); }
   for (const u of single) { const r = await ask(u); if (r) look(r.body, u); }
   for (const f of [...feeds].slice(0, 6)) { const r = await ask(f, 12e6); if (r && calendar(r)) feed(r.body); }
   if (!events.length) events.push(...(timed.length ? timed : written));
-  // Nothing found while inner pages refused is not an empty calendar: what was known before stays.
-  const why = [...no].map(([k, n]) => `${n} ${k}`).join(', '), refused = [...no.keys()].some(k => k !== 'robots' && k !== 'http_404'); return { status: 'ok', kept: !events.length && refused, why, events, feeds: used };
+  // A page that refused may hold more than what was found, so what was known before stays next to it.
+  const why = [...no].map(([k, n]) => `${n} ${k}`).join(', '), refused = [...no.keys()].some(k => k !== 'robots' && k !== 'http_404'); return { status: 'ok', kept: refused, why, events, feeds: used };
 }
 
 const index = [], report = [], down = new Map(), DAY = 864e5;
