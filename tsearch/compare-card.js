@@ -27,7 +27,7 @@ async function facts(x, y) {
 }
 /** What is known about the two sides: the Wikipedia page of each (null when a name is not clear) and the rows. rows is null when Wikidata did not answer. */
 export async function gather(s, pair) { const [x, y] = await find(s, pair); return { x, y, rows: x && y ? await facts(x, y).catch(() => null) : [] }; }
-const kept = new Map(), answer = (key, s, pair) => { if (!kept.has(key)) kept.set(key, gather(s, pair).catch(e => { kept.delete(key); throw e; })); return kept.get(key); };
+const kept = new Map(), answer = (key, s, pair) => { if (!kept.has(key)) kept.set(key, gather(s, pair).then(r => { if (!r.rows) kept.delete(key); return r; }, e => { kept.delete(key); throw e; })); return kept.get(key); };
 
 /** The card for a search that names two subjects, or null. tools: { open(doc), below(a, b) } where below() draws how the two pages connect. */
 export function compareCard(engine, query, { open, below }) {
@@ -38,7 +38,7 @@ export function compareCard(engine, query, { open, below }) {
   answer(query, s, pair).then(({ x, y, rows }) => {
     pair = [x, y].map((p, i) => (p ? (p.wiki === 'en' && engine.docs.find(d => d.t === p.title && !d.note && !d.own)) || null : pair[i])); if (x && y && pair[0] && pair[1]) fill(link, below(pair[0].i, pair[1].i));
     side(0, x); side(1, y); const lost = [!x && s.a, !y && s.b].filter(Boolean); if (lost.length) { fill(table, h('p', {}, `Wikipedia has no page that is clearly called ${lost.map(n => `“${n}”`).join(' or ')}. Try its full name.`)); return; }
-    if (!rows) fill(table, h('p', {}, 'Wikidata did not answer. Search again in a moment to see the facts.')); else if (!rows.length) fill(table, h('p', {}, 'Wikidata has no fact that can be compared for these two.')); else draw(rows, bare(x.title), bare(y.title));
+    if (x.title === y.title && x.wiki === y.wiki) fill(table, h('p', {}, 'Both names lead to the same page.')); else if (!rows) fill(table, h('p', {}, 'Wikidata did not answer. Search again in a moment to see the facts.')); else if (!rows.length) fill(table, h('p', {}, 'Wikidata has no fact that can be compared for these two.')); else draw(rows, bare(x.title), bare(y.title));
     const L = (href, t) => h('a', { href, ...ext }, t); fill(note, rows?.length ? ['Facts from ', L(`https://www.wikidata.org/wiki/${x.id}`, `Wikidata: ${bare(x.title)}`), ' and ', L(`https://www.wikidata.org/wiki/${y.id}`, bare(y.title)), ' (CC0), asked just now. Only what is known about both is shown. '] : '', 'Descriptions from Wikipedia (', L('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0'), ').');
   }, () => { if (!pair[0] && !pair[1]) box.remove(); else fill(table, h('p', {}, 'Wikipedia did not answer. Search again in a moment to see the facts.')); });
   function draw(rows, a, b) {
