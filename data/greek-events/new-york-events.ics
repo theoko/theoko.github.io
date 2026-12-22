@@ -69,43 +69,6 @@ DESCRIPTION:Hellenic Classical Charter School
 URL:https://www.hccs-nys.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1fuabgp-tf95a5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T233000Z
-DTEND:20261224T010000Z
-SUMMARY:Bible Sessions - In Person or Online
-LOCATION:St. Nicholas National Shrine\, 130 Liberty St\, New York\, NY 100
- 06\, USA
-DESCRIPTION:Register to attend online or in person\, Here! To attend:Onlin
- e: Those who register using the above link will receive the Zoomlink the 
- day of the session. In-Person: Kindly arrive at the church by 6:15pm\, 3r
- d Floor.\nSt. Nicholas Greek Orthodox Church
-URL:https://stnicholaswtc.org/event/bible-sessions-in-person-or-online-33/
-END:VEVENT
-BEGIN:VEVENT
-UID:r3t420-1u8hch3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T140000Z
-DTEND:20261227T040000Z
-SUMMARY:Gym unavailable
-DESCRIPTION:Cathedral of Saint Paul
-URL:https://www.stpaulhempstead.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1z0qu4t-1a7e9pt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261230T233000Z
-DTEND:20261231T010000Z
-SUMMARY:Bible Sessions - In Person or Online
-LOCATION:St. Nicholas National Shrine\, 130 Liberty St\, New York\, NY 100
- 06\, USA
-DESCRIPTION:Register to attend online or in person\, Here! To attend:Onlin
- e: Those who register using the above link will receive the Zoomlink the 
- day of the session. In-Person: Kindly arrive at the church by 6:15pm\, 3r
- d Floor.\nSt. Nicholas Greek Orthodox Church
-URL:https://stnicholaswtc.org/event/bible-sessions-in-person-or-online-34/
-END:VEVENT
-BEGIN:VEVENT
 UID:pvjxtq-1x6kazy@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T160000Z
@@ -131,20 +94,6 @@ DTEND:20270104T140000Z
 SUMMARY:HCCS opens for instruction
 DESCRIPTION:Hellenic Classical Charter School
 URL:https://www.hccs-nys.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1cj4ky3-k6wzvr@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T233000Z
-DTEND:20270107T010000Z
-SUMMARY:Bible Sessions - In Person or Online
-LOCATION:St. Nicholas National Shrine\, 130 Liberty St\, New York\, NY 100
- 06\, USA
-DESCRIPTION:Register to attend online or in person\, Here! To attend:Onlin
- e: Those who register using the above link will receive the Zoomlink the 
- day of the session. In-Person: Kindly arrive at the church by 6:15pm\, 3r
- d Floor.\nSt. Nicholas Greek Orthodox Church
-URL:https://stnicholaswtc.org/event/bible-sessions-in-person-or-online-35/
 END:VEVENT
 BEGIN:VEVENT
 UID:scmlbe-1kk0xyt@greek-community-events
@@ -190,15 +139,6 @@ DTEND:20270110T193000Z
 SUMMARY:Epiphany Celebration at North Hempstead Beach Park
 DESCRIPTION:Archangel Michael Greek Orthodox Church
 URL:http://www.archangelmichaelchurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1am2rtp-ykb4l7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T200000Z
-DTEND:20270111T010000Z
-SUMMARY:Hall In Use
-DESCRIPTION:Phyllis\nHoly Trinity Greek Orthodox Church
-URL:http://holytrinityhicksville.ny.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:xq7w34-1tol8nv@greek-community-events
@@ -395,15 +335,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270227T134500Z
 DTEND:20270227T221500Z
 SUMMARY:Cathedral Cup pre Lent Fr. Confirmed
-DESCRIPTION:Cathedral of Saint Paul
-URL:https://www.stpaulhempstead.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1m1j56p-1f482me@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270227T230000Z
-DTEND:20270228T040000Z
-SUMMARY:Gym unavailable
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT

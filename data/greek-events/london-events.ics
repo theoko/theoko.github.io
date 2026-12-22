@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: London
 X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:onk1i8-cigdq6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T113000Z
-DTEND:20270101T120000Z
-SUMMARY:Blessing of the Vasilopita
-DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
-URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
-END:VEVENT
-BEGIN:VEVENT
 UID:18s7sly-1hy78pk@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T090000Z
@@ -23,15 +14,6 @@ SUMMARY:Open Morning
 DESCRIPTION:St Cyprian's Greek Orthodox Primary Academy
 URL:https://www.stcypriansprimaryacademy.co.uk/school-calendar/open-mornin
  g-5/
-END:VEVENT
-BEGIN:VEVENT
-UID:njj5or-4uuf5l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
-SUMMARY:Yorkos the Comically Cypriot
-DESCRIPTION:Theatro Technis
-URL:https://www.theatrotechnis.com/whatson/yorkos-the-comically-cypriot
 END:VEVENT
 BEGIN:VEVENT
 UID:1388i4r-gttwz6@greek-community-events
