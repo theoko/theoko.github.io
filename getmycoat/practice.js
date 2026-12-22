@@ -1,5 +1,6 @@
 // A made-up night to learn the desk on. The page keeps it apart from the venue's real coats and drops it when the tab closes. No DOM here.
 import { fresh, newId, active } from './store.js';
+import { nightOf } from './nights.js';
 
 const NAMES = { en: ['Alex', 'Sam', 'Maria', 'Nick', 'Joan', 'Chris', 'Anna', 'Leo', 'Rita', 'Tom', 'Ivy', 'Max'], el: ['Άλκης', 'Μαρία', 'Νίκος', 'Ελένη', 'Χρήστος', 'Άννα', 'Λεωνίδας', 'Ρίτα', 'Θωμάς', 'Ίρις', 'Μάξιμος', 'Δάφνη'] };
 const NOTES = { en: ['Black, long', 'Grey parka', 'Red scarf inside', 'Denim jacket', 'Coat and umbrella', 'Beige trench', 'Leather jacket', 'Blue, small', 'Helmet and jacket', 'Green, wool'], el: ['Μαύρο, μακρύ', 'Γκρι παρκά', 'Κόκκινο κασκόλ μέσα', 'Τζιν μπουφάν', 'Παλτό και ομπρέλα', 'Μπεζ καπαρντίνα', 'Δερμάτινο', 'Μπλε, μικρό', 'Κράνος και μπουφάν', 'Πράσινο, μάλλινο'] };
@@ -13,8 +14,10 @@ const HOUR = 36e5, SHARE = [0.22, 0.4, 0.26, 0.12], pick = (l, rnd) => l[Math.fl
 export function sampleNight(now = Date.now(), lang = 'en', rnd = Math.random) {
   const s = fresh(), start = now - 4 * HOUR - 12 * 6e4, total = 56, times = []; SHARE.forEach((x, h) => { for (let i = 0; i < Math.round(total * x); i++) times.push(start + 6e5 + (h + rnd()) * HOUR); }); times.sort((a, b) => a - b);
   const items = times.map((at, n) => { const early = n < total * 0.6, out = early && rnd() < 0.35 ? Math.min(now - 6e4, at + (1 + rnd() * 2) * HOUR) : null; return { id: newId(), hanger: n + 1, phone: rnd() < 0.8 ? fakePhone(rnd) : '', name: rnd() < 0.5 ? pick(NAMES[lang] || NAMES.en, rnd) : '', note: rnd() < 0.45 ? pick(NOTES[lang] || NOTES.en, rnd) : '', pieces: rnd() < 0.12 ? 2 : 1, paid: rnd() < 0.93, price: 3, in: Math.round(at), out: out && Math.round(out), status: out ? 'collected' : 'active' }; });
-  const night = (days, count, left) => ({ from: start - days * 24 * HOUR, to: start - days * 24 * HOUR + 7 * HOUR, total: count, returned: count - left, left, paid: (count - 2) * 3, items: [] });
-  return { ...s, settings: { ...s.settings, venue: lang === 'el' ? 'Μαγαζί για εξάσκηση' : 'Practice venue', hangers: 80, country: '999', pickup: '11:00 - 15:00' }, night: { started: start }, items, past: [night(7, 71, 2), night(14, 48, 0)], practice: { done: [] } };
+  // The nights before it: the same weekday and the day before it, four weeks back. A coat that was left is picked up two days later.
+  const eve = back => { const d = new Date(nightOf(start) + 'T21:30'); d.setDate(d.getDate() - back); return +d; };
+  const night = (back, count, left) => { const from = eve(back), list = Array.from({ length: count }, (_, n) => { let r = rnd(), hr = 0; while (hr < 3 && r > SHARE[hr]) r -= SHARE[hr++]; const at = Math.round(from + (hr + rnd()) * HOUR), out = n < left ? at + 40 * HOUR : Math.round(Math.min(from + 6.5 * HOUR, at + (1 + rnd() * 3.5) * HOUR)); return { id: newId(), hanger: n + 1, phone: '', name: '', note: '', pieces: rnd() < 0.12 ? 2 : 1, paid: rnd() < 0.95, price: 3, in: at, out, status: 'collected' }; }); return { from, to: from + 7 * HOUR, total: count, returned: count - left, left, paid: list.filter(i => i.paid).length * 3, items: list }; };
+  return { ...s, settings: { ...s.settings, venue: lang === 'el' ? 'Μαγαζί για εξάσκηση' : 'Practice venue', hangers: 80, country: '999', pickup: '11:00 - 15:00' }, night: { started: start }, items, past: [[1, 34, 1], [7, 71, 2], [8, 29, 0], [14, 64, 1], [15, 41, 0], [21, 52, 3], [22, 37, 1], [28, 60, 0]].map(x => night(...x)), practice: { done: [] } };
 }
 /** Guests who walk up to the desk. `back` holds a ticket, `lost` only remembers the end of a number, `new` scanned the poster. */
 export function guest(st, kind, lang = 'en', rnd = Math.random) {

@@ -2,6 +2,22 @@
 
 Newest first.
 
+## 3.7.0 (2026-12-22)
+
+### 0DTE
+- The backtest covers up to five years of five-minute candles of Bitcoin or Ether, where it had 60 days of Bitcoin. The visitor's browser downloads them from Binance (Coinbase if Binance does not answer) and keeps finished sessions on the device, with a button that deletes them.
+- "Through time" shows the result of the rules year by year, and what happens when every quarter is traded with the setting that was best over the four quarters before it.
+- The 3:30 spread has a price: each day's credit is calculated from Deribit's volatility index as it stood before 3:30, and set against what the spread paid back at the close.
+- Position size in dollars and a range cap in percent, because a point means something else at every price.
+
+### GetMyCoat
+- "All nights" adds up every night on the device: when people come by weekday and hour, how many coats hang at once, the fastest quarter hour, how long coats stay, takings and what was left behind, with a CSV. It warns when the hangers nearly ran out. The practice night has eight made-up nights behind it to show the page.
+- Up to 400 nights are kept, up from 60. Beyond the newest 60 only the summary stays, without names or notes.
+
+### Greek Events
+- Events also come from the organizers' own sites in New York, Toronto, Montreal, London, Melbourne and Sydney, among them sites that publish no calendar: the dates are read from the page itself.
+- Calendars of day schools, lists of name days, menu headings and the same event under two titles are left out. Services written in short ("O & DL") or in Greek count as services.
+
 ## 3.6.0 (2026-12-22)
 
 ### tSearch
