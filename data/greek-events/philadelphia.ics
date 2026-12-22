@@ -101,17 +101,6 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:45la23-1xyz6a0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T010000Z
-DTEND:20261225T023000Z
-SUMMARY:Christmas Eve - Vesperal and Divine Liturgy
-LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
- 63\, USA
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://oramadesign.wixstudio.com/st-george/calendar
-END:VEVENT
-BEGIN:VEVENT
 UID:1oyzsh3-kvpfky@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T030000Z
@@ -204,17 +193,6 @@ DTEND:20261227T153000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:ixmotn-1x01ctd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261231T140000Z
-DTEND:20261231T163000Z
-SUMMARY:Apodosis of the Nativity of Christ
-LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
- 63\, USA
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://oramadesign.wixstudio.com/st-george/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:c5lhyd-8kwn43@greek-community-events
