@@ -2,7 +2,7 @@
 
 Newest first.
 
-## 3.1.0, 2026-12-22
+## 3.1.0 (2026-12-22)
 
 - Stock Trends has a Backtest page: five years of insider purchases from SEC data sets against closing prices the SEC publishes, next to the S&P 500 and small companies. A new daily job collects it and does nothing while the SEC has no new file.
 - Argus has a Places page: your own spots per city with photo, vibes, notes and opening hours, an "open then" filter, a map, ideas from Wikipedia, a check that a place still exists, and lists that travel inside a link. Spots stay in the browser.
