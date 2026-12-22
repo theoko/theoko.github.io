@@ -46,7 +46,7 @@ export const todayIn = (tz, now) => { const p = {}; for (const x of new Intl.Dat
 export function asker(get, clock = Date.now) {
   let known = null;
   /** The engine is built once for each version of the index. */
-  async function engine() { const [d, ix] = await Promise.all([get('tsearch/docs.json'), get('tsearch/index.json')]); if (known?.d !== d) known = { d, E: new Engine(d.docs, ix), updated: d.updated }; return known.E; }
+  async function engine() { const [d, ix] = await Promise.all([get('tsearch/docs.json'), get('tsearch/index.json')]); if (known?.d !== d) known = { d, E: Engine.build(d.docs, ix), updated: d.updated }; return known.E; }
   function find(E, name) {
     const r = E.read(name), i = r.whole ?? E.title(name) ?? E.docs.find(d => d.t.split(' — ')[0].toLowerCase() === name.toLowerCase())?.i; if (i != null) return E.docs[i];
     const near = [...new Set([...E.complete(name, 5), ...E.search(E.suggest(name) || name, { limit: 5 }).hits.map(x => x.d.t)])].slice(0, 6); throw new AskError(`tSearch has no page called "${name}".${near.length ? ` Close ones: ${near.join('; ')}.` : ''}`);

@@ -7,16 +7,16 @@
 <meta name="description" content="Greek festivals, church events and community gatherings by city, collected daily from the organizers' own sites. Feast days with the churches that celebrate them. Subscribe to a city's calendar.">
 <meta name="theme-color" content="#74702a">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/vendor/fonts/fonts.css">
 <script src="../assets/fresh.js"></script>
 <link rel="stylesheet" href="../assets/app.css"><link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css"><link rel="stylesheet" href="../argus/argus.css">
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin><link rel="modulepreload" href="app.js"><link rel="modulepreload" href="../assets/lib/dom.js"><link rel="modulepreload" href="../assets/lib/data.js"><link rel="modulepreload" href="food.js"><link rel="modulepreload" href="cities.js"><link rel="modulepreload" href="../argus/places/logic.js"><link rel="modulepreload" href="extract.js"><link rel="modulepreload" href="elsewhere.js"><link rel="modulepreload" href="feasts.js"><link rel="modulepreload" href="big.js"><link rel="modulepreload" href="mine.js"><link rel="modulepreload" href="add.js"><link rel="modulepreload" href="found.js">
 </head>
 <body>
 <main class="wrap">
   <nav class="pagenav" aria-label="Argus"><a href="./" class="on" aria-current="page">🎉 <span data-t="navEvents"></span></a><a href="../argus/places/">📍 <span data-t="navPlaces"></span></a><a href="../argus/">👁 <span data-t="navArgus"></span></a><span class="end"><button class="btn" id="lang" type="button"></button><a href="../#greek-community-events" class="opt" data-t="about"></a></span></nav>
-  <header class="hero"><span class="hero-mark" aria-hidden="true">🎉</span><div><h1>Argus <span data-t="title"></span></h1><p><span data-t="intro"></span> <b data-t="motto"></b></p></div></header>
-  <div class="pills" id="cities" role="group" data-aria="city"></div>
+  <header class="hero tall"><span class="hero-mark" aria-hidden="true">🎉</span><div><h1>Argus <span data-t="title"></span></h1><p><span data-t="intro"></span> <b data-t="motto"></b></p></div></header>
+  <div class="pills many" id="cities" role="group" data-aria="city"></div>
   <div class="tabs" aria-label="Sections"><button data-tab="events" data-t="tEvents"></button><button data-tab="feasts" data-t="tFeasts"></button><button data-tab="food" data-t="tFood"></button><button data-tab="places" data-t="tPlaces"></button><button data-tab="calendar" data-t="tCalendar"></button></div>
   <section data-panel="events"><div class="bar"><div class="seg" id="seg" role="group" data-aria="plan"></div><select id="kind" data-aria="show"><option value="event" data-t="kEvent"></option><option value="big" data-t="kBig"></option><option value="service" data-t="kService"></option><option value="regular" data-t="kRegular"></option><option value="" data-t="kAll"></option></select><select id="when" data-aria="when"><option value="" data-t="wAny"></option><option value="weekend" data-t="wEnd"></option><option value="week" data-t="wWeek"></option><option value="month" data-t="wMonth"></option></select><input id="q" type="search" data-aria="search"></div><div id="add"></div><div id="soon"></div><div id="eventsOut"></div></section>
   <section data-panel="feasts" hidden><div id="feastsOut"></div></section>
