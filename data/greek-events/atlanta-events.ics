@@ -26,13 +26,13 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:y9kr43-yeu9u9@greek-community-events
+UID:p694zx-g5z88f@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261231
+DTSTART:20261227T050000Z
+DTEND:20261231T045900Z
 SUMMARY:Metropolis Winter Youth Rally
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/
+URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:1m058tm-lxfv4@greek-community-events
@@ -44,6 +44,25 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:1cmb3mj-3anqkj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T164500Z
+DTEND:20270110T170000Z
+SUMMARY:Vasilopita (Philoptochos 2nd Tray benefiting St. Basil’s Academy
+ )
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
+UID:1of1ypa-4vrw81@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270115T050000Z
+DTEND:20270116T045900Z
+SUMMARY:☦️ Paul of Thebes
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:8mdwl1-zrvk77@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270116T230000Z
@@ -52,6 +71,15 @@ SUMMARY:Hope & Joy PJ Party+Activities
 LOCATION:PLC/Atrium/Kitchen
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fc3jbs-1qtntxh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270119T050000Z
+DTEND:20270120T045900Z
+SUMMARY:Macarius the Great of Egypt
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:111klcz-1je3e9v@greek-community-events

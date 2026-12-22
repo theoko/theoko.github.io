@@ -16,4 +16,113 @@ DESCRIPTION:This session is now sold out\, but other sessions are still av
  ailable.\nHellenic Museum
 URL:https://www.hellenic.org.au/event-details/icons-in-focus-jan27
 END:VEVENT
+BEGIN:VEVENT
+UID:1y9ki7d-edjdjm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T000000Z
+DTEND:20270116T010000Z
+SUMMARY:Icons in Focus: 'Divine Thresholds' Guided Tours
+LOCATION:Hellenic Museum\, 280 William St\, Melbourne VIC 3000\, Australia
+DESCRIPTION:NEW SESSION! Join us on the first Saturday of each month to ex
+ plore the rich history behind 'Divine Thresholds: Icons and the Orthodox 
+ Christian World'.\nHellenic Museum
+URL:https://www.hellenic.org.au/event-details/icons-in-focus-divine-thresh
+ olds-guided-tours-2027-01-16-11-00
+END:VEVENT
+BEGIN:VEVENT
+UID:19c9hds-3ynott@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T030000Z
+SUMMARY:Argonauts Day: Wild Spirits!
+LOCATION:Hellenic Museum\, 280 William St\, Melbourne VIC 3000\, Australia
+DESCRIPTION:Explore nature through the eyes of the ancient Greeks in a jam
+ -packed day of activities for young Argonauts aged 5–12\, and their fam
+ ilies.\nHellenic Museum
+URL:https://www.hellenic.org.au/event-details/argonauts-day-wild-spirits
+END:VEVENT
+BEGIN:VEVENT
+UID:1pwo9rj-tg38va@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T070000Z
+DTEND:20270128T083000Z
+SUMMARY:Worry (K)not: Komboloi Craft Activity
+LOCATION:Hellenic Museum\, 280 William St\, Melbourne VIC 3000\, Australia
+DESCRIPTION:Also known as worry beads\, learn about komboloi and their man
+ y uses\, before creating your very own!\nHellenic Museum
+URL:https://www.hellenic.org.au/event-details/worry-k-not-komboloi-craft-a
+ ctivity
+END:VEVENT
+BEGIN:VEVENT
+UID:cn87v7-wqctss@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T000000Z
+DTEND:20270206T010000Z
+SUMMARY:SOLD OUT | Icons in Focus: 'Divine Thresholds' Guided Tours
+LOCATION:Hellenic Museum\, 280 William St\, Melbourne VIC 3000\, Australia
+DESCRIPTION:This session is now sold out\, but other sessions are still av
+ ailable.\nHellenic Museum
+URL:https://www.hellenic.org.au/event-details/icons-in-focus-feb27
+END:VEVENT
+BEGIN:VEVENT
+UID:o8t7yb-1ru7nuc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270220T000000Z
+DTEND:20270220T010000Z
+SUMMARY:Icons in Focus: 'Divine Thresholds' Guided Tours
+LOCATION:Hellenic Museum\, 280 William St\, Melbourne VIC 3000\, Australia
+DESCRIPTION:NEW SESSION! Join us on the first Saturday of each month to ex
+ plore the rich history behind 'Divine Thresholds: Icons and the Orthodox 
+ Christian World'.\nHellenic Museum
+URL:https://www.hellenic.org.au/event-details/icons-in-focus-divine-thresh
+ olds-guided-tours-2027-02-20-11-00
+END:VEVENT
+BEGIN:VEVENT
+UID:1odw4pv-1ur8s96@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270225T070000Z
+DTEND:20270225T083000Z
+SUMMARY:Aphrodite's Roses: Paper Posy Bouquet Workshop
+LOCATION:Hellenic Museum\, 280 William St\, Melbourne VIC 3000\, Australia
+DESCRIPTION:To close the month of love\, create a small posy of red roses\
+ , inspired by the myth of Aphrodite and Adonis.\nHellenic Museum
+URL:https://www.hellenic.org.au/event-details/aphrodites-roses-paper-posy-
+ bouquet-workshop
+END:VEVENT
+BEGIN:VEVENT
+UID:8z1a0c-1cvh686@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:39th Antipodes Festival
+LOCATION:Lonsdale Street
+DESCRIPTION:The date is set! Antipodes returns to Lonsdale Street on 27 + 
+ 28 February 2027. Mark your calendars.\nGreek Community of Melbourne
+URL:https://www.greekcommunity.com.au/events/39th-antipodes-festival-appli
+ cations-now-open
+END:VEVENT
+BEGIN:VEVENT
+UID:1q66621-4mp1c7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270226T230000Z
+DTEND:20270227T000000Z
+SUMMARY:[FREE] 39th Antipodes Festival
+LOCATION:Lonsdale Street\, 168 Lonsdale Street\, Melbourne\, VIC
+DESCRIPTION:The date is set! Antipodes returns to Lonsdale Street on 27 + 
+ 28 February 2027. Mark your calendars.\nGreek Community of Melbourne
+URL:https://www.greekcommunity.com.au/events/39th-antipodes-festival-appli
+ cations-now-open
+END:VEVENT
+BEGIN:VEVENT
+UID:1eqbh2k-1x7uasv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270306T020000Z
+DTEND:20270306T030000Z
+SUMMARY:Icons in Focus: 'Divine Thresholds' Guided Tours
+LOCATION:Hellenic Museum\, 280 William St\, Melbourne VIC 3000\, Australia
+DESCRIPTION:NEW SESSION! Join us on the first Saturday of each month to ex
+ plore the rich history behind 'Divine Thresholds: Icons and the Orthodox 
+ Christian World'.\nHellenic Museum
+URL:https://www.hellenic.org.au/event-details/icons-in-focus-mar27-pm
+END:VEVENT
 END:VCALENDAR

@@ -6,19 +6,6 @@ X-WR-CALNAME:Greek events: Los Angeles
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:rorqse-1ot6voh@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261221T080000Z
-DTEND:20261222T075900Z
-SUMMARY:Forefeast of the Nativity
-DESCRIPTION:&lt\;p&gt\;Saints\, Feasts\, and Readings for 12/21/2026Saints
-  and Feasts: Forefeast of the Nativity\; Martyr Juliana of Nicomedia\; Ri
- ghteous Themistocles\; Peter\, Met. of MoscowStrict FastEpistle Reading: 
- Hebrews 8:7-13Brethren\, if that first covenant had been faul\nSaint Soph
- ia Greek Orthodox Cathedral
-URL:https://saintsophia.org/event/forefeast-of-the-nativity-2/
-END:VEVENT
-BEGIN:VEVENT
 UID:1xr94am-kfur6b@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261222
@@ -79,6 +66,19 @@ DTEND;VALUE=DATE:20261225
 SUMMARY:CHRISTMAS EVE
 DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bt0ngs-84c6ki@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T080000Z
+DTEND:20261225T075900Z
+SUMMARY:Eve of the Nativity of Christ
+DESCRIPTION:&lt\;p&gt\;Saints\, Feasts\, and Readings for 12/24/2026Saints
+  and Feasts: Eve of the Nativity of Christ\; Martyr Eugenia and those wit
+ h herStrict FastEpistle Reading: Hebrews 1:1-12 IN MANY AND VARIOUS WAYS 
+ God spoke of old to our fathers by the prophets\; but in t\nSaint Sophia 
+ Greek Orthodox Cathedral
+URL:https://saintsophia.org/event/eve-of-the-nativity-of-christ-3/
 END:VEVENT
 BEGIN:VEVENT
 UID:1bh585u-1v2nz7a@greek-community-events

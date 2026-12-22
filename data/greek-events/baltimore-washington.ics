@@ -110,15 +110,6 @@ DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1etu27z-1wmiz35@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T133000Z
-DTEND:20261227T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1etu27z-2jxj40@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T133000Z
@@ -128,6 +119,15 @@ LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
  timore\, Md. 21224
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1etu27z-1wmiz35@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Greek Orthodox Church of Saint George
+URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:92xvzt-3yjtog@greek-community-events
@@ -258,15 +258,6 @@ DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:xv5gw2-xmpze4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T133000Z
-DTEND:20270103T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:xv5gw2-zmzmfh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T133000Z
@@ -276,6 +267,15 @@ LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
  timore\, Md. 21224
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xv5gw2-xmpze4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T133000Z
+DTEND:20270103T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Greek Orthodox Church of Saint George
+URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:pa3py8-1tbhfjt@greek-community-events
@@ -491,8 +491,8 @@ DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Philoptochos Vasilopita Cutting and Special Tray
 LOCATION:Church
-DESCRIPTION:Special tray benefits St. Basil&#x27\;s Academy.\nSaint Nichol
- as Greek Orthodox Church
+DESCRIPTION:Special tray benefits St. Basil's Academy.\nSaint Nicholas Gre
+ ek Orthodox Church
 URL:https://stnicholasmd.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -506,15 +506,6 @@ DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:2wnw1i-1exlvlo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T133000Z
-DTEND:20270110T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:2wnw1i-u03x4t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T133000Z
@@ -524,6 +515,15 @@ LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
  timore\, Md. 21224
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2wnw1i-1exlvlo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T133000Z
+DTEND:20270110T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Greek Orthodox Church of Saint George
+URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:ov965s-1nolq95@greek-community-events
@@ -657,15 +657,6 @@ DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1r5oc03-1qcnqf1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T133000Z
-DTEND:20270117T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1r5oc03-il22bg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T133000Z
@@ -675,6 +666,15 @@ LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
  timore\, Md. 21224
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r5oc03-1qcnqf1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T133000Z
+DTEND:20270117T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Greek Orthodox Church of Saint George
+URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:o5inyt-hr03qk@greek-community-events
@@ -788,15 +788,6 @@ DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:10o2zyd-kh15b@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270124T133000Z
-DTEND:20270124T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:10o2zyd-1ql5f72@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T133000Z
@@ -806,6 +797,15 @@ LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
  timore\, Md. 21224
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10o2zyd-kh15b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T133000Z
+DTEND:20270124T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Greek Orthodox Church of Saint George
+URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:109lg5n-sg2jdm@greek-community-events
@@ -959,15 +959,6 @@ DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ievzg7-1n4fobl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270131T133000Z
-DTEND:20270131T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1ievzg7-194bvh0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T133000Z
@@ -977,6 +968,15 @@ LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
  timore\, Md. 21224
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ievzg7-1n4fobl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T133000Z
+DTEND:20270131T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Greek Orthodox Church of Saint George
+URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:sarngh-18a9ww4@greek-community-events

@@ -60,12 +60,11 @@ DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1kc3dh5-y8m10y@greek-community-events
+UID:11pagf-y8m10y@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T020000Z
 DTEND:20261224T040000Z
-SUMMARY:Vesperal Liturgy to Commemorate the Saints of the Week. — St. Ba
- sil the Great Greek Orthodox Church
+SUMMARY:Vesperal Liturgy to Commemorate the Saints of the Week.
 DESCRIPTION:Saint Basil Greek Orthodox Church
 URL:https://www.stbasil.com/new-events/2026/11/21/entrance-of-the-theotoko
  s-into-the-temple-34zmn-awsff-zg5mz-m5ech-fzn23-89jmz-mw5s9
@@ -619,16 +618,6 @@ DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1lu2b0x-6vsnvo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T163000Z
-DTEND:20270106T174500Z
-SUMMARY:Orthros
-LOCATION:Annunciation Cathedral
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:https://www.annunciation.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1lu2b0x-vta0r2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T163000Z
@@ -647,6 +636,16 @@ SUMMARY:Orthros - Theophany of Our Lord and Savior Jesus Christ
 LOCATION:Ascension Cathedral\, 4700 Lincoln Ave\, Oakland\, CA 94602\, USA
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:9ayfzz-e6hp8a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T170000Z
+DTEND:20270106T181500Z
+SUMMARY:Orthros
+LOCATION:Annunciation Cathedral
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1w7o7ld-4ga5ib@greek-community-events
@@ -741,6 +740,16 @@ DESCRIPTION:The St. Anastasia Fellowship (SAF) is the Addictions Ministry
  the Deliverer from Potions as an intercessor in addi\nGreek Orthodox Chur
  ch of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:101bpz4-10uvnmz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Married Couples Retreat
+DESCRIPTION:Resurrection Greek Orthodox Church
+URL:https://www.resurrectiongoc.com/post/married-couples-retreat-january-9
+ -2027
 END:VEVENT
 BEGIN:VEVENT
 UID:14cim4l-12mr01t@greek-community-events
@@ -883,6 +892,16 @@ SUMMARY:Philoptochos Vasilopita
 LOCATION:Oakland Room
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ah66qn-k9jdqm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T200000Z
+DTEND:20270110T210000Z
+SUMMARY:Vasilopita Family Luncheon
+DESCRIPTION:Resurrection Greek Orthodox Church
+URL:https://www.resurrectiongoc.com/post/vasilopita-family-luncheon-januar
+ y-10-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:k247bp-12i5q17@greek-community-events
