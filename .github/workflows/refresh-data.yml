@@ -20,6 +20,7 @@ on:
       - "stock-trends/funds-past.js"
       - "stock-trends/agree.js"
       - "stock-trends/value.js"
+      - "stock-trends/curve.js"
       - "greek-events/extract.js"
       - "greek-events/readers.js"
       - "greek-events/big.js"
@@ -61,6 +62,7 @@ jobs:
           - { name: Greek food, folder: greek-food, run: "node scripts/greek-food.mjs --minutes 40" }
           - { name: Tool versions, folder: versions, run: "node scripts/versions.mjs" }
           - { name: Market value, folder: valuation, run: "node scripts/valuation.mjs" }
+          - { name: Interest rates, folder: rates, run: "node scripts/rates.mjs" }
           - { name: Fund holdings, folder: funds, run: "node --max-old-space-size=8192 scripts/funds.mjs && node --max-old-space-size=8192 scripts/funds-past.mjs" }
     steps:
       - uses: actions/checkout@v5

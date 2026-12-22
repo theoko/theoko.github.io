@@ -1,4 +1,5 @@
-const say = (...a) => console.log('##', ...a), get = async u => { try { const r = await fetch(u, { headers: { 'user-agent': 'StockTrends/1.0' }, signal: AbortSignal.timeout(25000) }), t = await r.text(); return [r.status, t, r.headers.get('content-type')]; } catch (e) { return [0, String(e), '']; } };
-const B = 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/';
-for (const y of [2026, 2025, 2006, 1990]) { const [s, t, c] = await get(`${B}daily-treasury-rates.csv/${y}/all?type=daily_treasury_yield_curve&field_tdr_date_value=${y}&page&_format=csv`), l = t.trim().split('\n'); say(y, s, c, t.length, l.length); for (const x of [0, 1, 2, l.length - 1]) say('   ', (l[x] || '').slice(0, 260)); }
-const [s, t, c] = await get(`${B}daily-treasury-rates.csv/all/all?type=daily_treasury_yield_curve&_format=csv`); say('all', s, c, t.length, t.slice(0, 200).replace(/\s+/g, ' '));
+// Runs the collector of the yields once and prints a summary and its file, to look at before it is used.
+import { execFileSync } from 'node:child_process'; import fs from 'node:fs';
+const say = (...a) => console.log('##', ...a); for (const u of ['https://api.bls.gov/robots.txt', 'https://home.treasury.gov/robots.txt']) { const r = await fetch(u); say(u, r.status, (await r.text()).slice(0, 200).replace(/\s+/g, ' ')); }
+try { say(execFileSync('node', ['scripts/rates.mjs', '--out', 'work/rates'], { encoding: 'utf8' }).replace(/\n/g, ' | ')); } catch (e) { say('failed', e.stdout); }
+const s = fs.readFileSync('work/rates/index.json', 'utf8'); say(s.length); for (let i = 0; i < s.length; i += 900) say('F', s.slice(i, i + 900));
