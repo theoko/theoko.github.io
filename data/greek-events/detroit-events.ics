@@ -862,13 +862,13 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 03/18/2027 Saints and Feast
 URL:https://www.goassumption.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:10vkhnj-kw9atc@greek-community-events
+UID:q57q73-ahjka3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270319
-DTEND;VALUE=DATE:20270320
-SUMMARY:OYAA BASKETBALL TOURNAMENT
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.goassumption.org/
+DTEND;VALUE=DATE:20270322
+SUMMARY:OYAA Basketball Tournament
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:ed8y06-121915q@greek-community-events
