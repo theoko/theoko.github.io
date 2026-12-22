@@ -13,7 +13,7 @@ Newest first.
 
 ### Stock Trends
 - Every trading day has its own page: what insiders bought and sold, companies that several insiders bought within a week, House members' reports, new holders over 5% and official announcements. The same days come as an RSS and a JSON feed.
-- Shares that one filing reports as sold and as bought at the same price no longer count as a purchase. On December 21 this was $176.5M of $332.8M. The backtest follows the same rule.
+- Mistakes and repeats inside the filings no longer count. A trade that several holders of the same shares each report counts once, a price over ten times the highest of the last year is set aside (one filing named $1.7 million a share), and so are shares that one filing reports as sold and as bought at the same price. In the last 28 filing days this set aside 64 of 6,293 trades and brought the reported purchases from $110.7 billion down to under $7 billion. The page lists the ones it left out, with links. The backtest counts repeats once and drops the same transfers.
 
 ### Fixes
 - Greek Events: a link to a tab no longer opens the page scrolled past its header.

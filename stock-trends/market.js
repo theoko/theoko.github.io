@@ -42,6 +42,18 @@ export function transfers(rows) {
   const out = new Set(), moved = []; for (const r of rows) if (r.b) { const s = rows.find(x => !x.b && x.u === r.u && !out.has(x) && mirrored(r.s, r.p, x.s, x.p)); if (s) { out.add(r).add(s); moved.push(r); } }
   return { rows: out.size ? rows.filter(r => !out.has(r)) : rows, moved };
 }
+export const symbolOf = t => (t || '').toUpperCase().replace(/[^A-Z]/g, '');
+/** A price no buyer of the listed share could have paid: over ten times its highest price of the last year, or $10,000 where that is unknown. Only one listed share costs more. */
+export const impossible = (r, highs = {}) => Boolean(r.t) && (highs[symbolOf(r.t)] ? r.p > 10 * highs[symbolOf(r.t)] : r.p >= 10000 && !/^BRK/i.test(r.t));
+/**
+ * The trades of some days as they should count. Left out: prices that cannot be right, a trade that several holders of the same shares report each in a
+ * filing of its own, and transfers. Such reports agree in the holding that is left as well. Two people who bought their first shares, or sold their last, agree in
+ * that by chance, so there it takes two large owners. `highs` holds the highest price of the last year by ticker.
+ */
+export function counted(rows, highs) {
+  const odd = rows.filter(r => impossible(r, highs)), first = new Map(), twice = [], left = rows.filter(r => { if (impossible(r, highs)) return false; if ((!r.a || r.a === r.s) && !/10% owner/i.test(r.r)) return true; const k = [r.k || r.c, r.d, r.b, r.s, r.p, r.a].join('|'), u = first.get(k); if (u && u !== r.u) { twice.push(r); return false; } first.set(k, r.u); return true; });
+  return { ...transfers(left), twice, odd };
+}
 
 /** Purchases of one company put together: who bought, for how much, at what average price. */
 export function buysByCompany(rows, min = 0) {

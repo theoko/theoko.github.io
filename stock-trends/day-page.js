@@ -6,7 +6,7 @@ import { daysOf, dayText, longDay } from './daily.js';
 const SEEN = 'stock-trends:day', FEED = 'https://theoko.github.io/data/stock-trends/feed.xml';
 let all; const days = () => (all ||= (async () => {
   const index = await loadData('stock-trends/index.json'), get = f => loadData('stock-trends/' + f), files = async k => Object.fromEntries((await Promise.all(index[k].slice(0, 34).map(d => get(`${k}/${d}.json`).then(l => [d, l], () => null)))).filter(Boolean));
-  const [insiders, holders, congress, news] = await Promise.all([files('insiders'), files('holders'), get('congress.json').then(d => d.filings, () => ({})), get('news.json').then(d => d.official, () => [])]); const l = daysOf({ insiders, holders, congress, news }); if (!l.length) throw new Error('none'); return l;
+  const [insiders, holders, congress, news, highs] = await Promise.all([files('insiders'), files('holders'), get('congress.json').then(d => d.filings, () => ({})), get('news.json').then(d => d.official, () => []), get('highs.json').catch(() => ({}))]); const l = daysOf({ insiders, holders, congress, news, highs }); if (!l.length) throw new Error('none'); return l;
 })().catch(e => { all = null; throw e; }));
 const seen = () => { try { return localStorage.getItem(SEEN) || ''; } catch { return ''; } }, was = seen(), see = d => { if (d > seen()) try { localStorage.setItem(SEEN, d); } catch { /* private window: every day stays unmarked */ } };
 const copy = (text, said, name) => navigator.clipboard.writeText(text).then(() => toast(said), () => download(name, text)), wait = t => h('div', { class: 'row muted' }, h('span', { class: 'spin' }), t), sorry = 'The filings did not load. Reload the page to try again.';

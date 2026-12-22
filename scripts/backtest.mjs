@@ -21,7 +21,7 @@ const member = (p, name) => execFileSync('unzip', name ? ['-p', '-C', p, name] :
 try {
   let all = [];
   for (const q of qs) {
-    const p = await zip(quarter.get(q), q), l = purchases({ submissions: tsv(member(p, 'SUBMISSION.tsv'), ['ACCESSION_NUMBER', 'FILING_DATE', 'DOCUMENT_TYPE', 'ISSUERNAME', 'ISSUERTRADINGSYMBOL']), owners: tsv(member(p, 'REPORTINGOWNER.tsv'), ['ACCESSION_NUMBER', 'RPTOWNERCIK', 'RPTOWNER_RELATIONSHIP', 'RPTOWNER_TITLE']), trades: tsv(member(p, 'NONDERIV_TRANS.tsv'), ['ACCESSION_NUMBER', 'SECURITY_TITLE', 'TRANS_CODE', 'TRANS_SHARES', 'TRANS_PRICEPERSHARE', 'TRANS_ACQUIRED_DISP_CD']) });
+    const p = await zip(quarter.get(q), q), l = purchases({ submissions: tsv(member(p, 'SUBMISSION.tsv'), ['ACCESSION_NUMBER', 'FILING_DATE', 'DOCUMENT_TYPE', 'ISSUERNAME', 'ISSUERTRADINGSYMBOL']), owners: tsv(member(p, 'REPORTINGOWNER.tsv'), ['ACCESSION_NUMBER', 'RPTOWNERCIK', 'RPTOWNER_RELATIONSHIP', 'RPTOWNER_TITLE']), trades: tsv(member(p, 'NONDERIV_TRANS.tsv'), ['ACCESSION_NUMBER', 'SECURITY_TITLE', 'TRANS_CODE', 'TRANS_SHARES', 'TRANS_PRICEPERSHARE', 'TRANS_ACQUIRED_DISP_CD', 'TRANS_DATE', 'SHRS_OWND_FOLWNG_TRANS']) });
     fs.unlinkSync(p); all = all.concat(l); console.log(`${q}: ${l.length} company days with purchases of $100,000 or more`);
   }
   const prices = new Prices(new Set([...all.map(e => e.t), 'SPY', 'IWM'])), moves = new Moves(), year = new Set(hs.slice(-25));

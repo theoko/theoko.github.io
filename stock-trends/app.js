@@ -10,7 +10,7 @@ import { puts } from './puts-page.js';
 import { funds, ownersOf } from './funds-page.js';
 import { edgar, title } from './daily.js';
 import { dayList, dayPage } from './day-page.js';
-import { agents, verdict, transfers, buysByCompany, leaning, holding, together, indexReturn } from './market.js';
+import { agents, verdict, counted, buysByCompany, leaning, holding, together, indexReturn } from './market.js';
 
 const once = f => { let p; return () => (p ||= f().catch(e => { p = null; throw e; })); };
 const index = once(() => loadData('stock-trends/index.json'));
@@ -21,7 +21,8 @@ const metric = (k, v, c) => h('div', {}, h('div', { class: 'k' }, k), h('div', {
 const has = (q, ...f) => !q || q.toLowerCase().split(/\s+/).every(w => f.some(x => String(x || '').toLowerCase().includes(w)));
 const debounce = (f, ms = 180) => { let t; return () => { clearTimeout(t); t = setTimeout(f, ms); }; };
 const listen = (ids, f) => { const d = debounce(f); for (const i of ids) $(i).addEventListener('input', d); };
-const dayFiles = async (kind, n) => { const days = (await index())[kind].slice(0, n), out = await Promise.all(days.map(d => loadData(`stock-trends/${kind}/${d}.json`).then(l => l.map(x => ({ ...x, f: d })), () => null))); const good = out.filter(Boolean); if (!good.length) throw new Error('none'); if (kind !== 'insiders') return { days, rows: good.flat() }; const split = good.map(transfers); return { days, rows: split.flatMap(x => x.rows), moved: split.flatMap(x => x.moved) }; };
+const highs = once(() => loadData('stock-trends/highs.json').catch(() => ({})));
+const dayFiles = async (kind, n) => { const days = (await index())[kind].slice(0, n), out = await Promise.all(days.map(d => loadData(`stock-trends/${kind}/${d}.json`).then(l => l.map(x => ({ ...x, f: d })), () => null))); const good = out.filter(Boolean); if (!good.length) throw new Error('none'); if (kind !== 'insiders') return { days, rows: good.flat() }; const H = await highs(), split = good.map(l => counted(l, H)), of = k => split.flatMap(x => x[k]); return { days, rows: of('rows'), moved: of('moved'), twice: of('twice'), odd: of('odd') }; };
 
 /** Cards that grow on request. */
 function more(list, step, card) { let n = step; const grid = h('div', { class: 'cards' }), btn = h('button', { class: 'btn', type: 'button', onclick: () => { n += step * 2; draw(); } }), box = h('div', { class: 'stack' }, grid, h('div', { class: 'row' }, btn)); const draw = () => { fill(grid, list.slice(0, n).map(card)); btn.hidden = list.length <= n; btn.textContent = `Show more (${(list.length - n).toLocaleString('en-US')} left)`; }; draw(); return box; }
@@ -36,6 +37,11 @@ function buyCard(g, extra) {
 
 // ---------- insiders ----------
 let iNo = 0;
+/** What does not count, and why, with the filings behind it. */
+function leftOut({ moved, twice, odd }) {
+  const list = l => l.slice(0, 12).map((r, i) => [i > 0 && ', ', link(edgar(r.u), `${r.t || title(r.c)} ${compact(r.v)}`)]), row = (l, text) => l.length > 0 && h('li', {}, h('b', {}, `${l.length} ${l.length === 1 ? 'trade' : 'trades'}`), ` ${text} `, list([...l].sort((a, b) => b.v - a.v)), l.length > 12 && `, and ${l.length - 12} more`, '.');
+  return moved.length + twice.length + odd.length > 0 && h('details', { class: 'panel left-out' }, h('summary', {}, `${moved.length + twice.length + odd.length} trades in these filings do not count here`), h('ul', { class: 'small muted' }, row(odd, 'at a price the listed share did not have. It is another class of share or a mistake of the filer.'), row(twice, 'reported again by another holder of the same shares. The first report counts.'), row(moved, 'where one filing reports the same shares as sold and as bought, at one price. Such shares usually move inside a family or a fund.')));
+}
 async function insiders() {
   const host = $('#iout'), no = ++iNo; if (!host.firstChild) spin(host, 'Loading filings');
   let d; try { d = await dayFiles('insiders', +$('#idays').value); } catch { return fail(host, 'The insider filings did not load. Reload the page to try again.'); } if (no !== iNo) return;
@@ -44,7 +50,7 @@ async function insiders() {
   fill(host, h('div', { class: 'metrics' }, metric('Filed', `${day0(d.days.at(-1))} to ${day0(d.days[0])}`), metric('Purchases', `${buys.length} for ${compact(buys.reduce((s, r) => s + r.v, 0))}`), metric('Sales', `${all.length - buys.length} for ${compact(all.filter(r => !r.b).reduce((s, r) => s + r.v, 0))}`), metric('Companies with several buyers', groups.filter(g => g.who.length > 1).length)),
     side !== '0' && groups.length > 0 && more(groups, 9, g => buyCard(g)), side !== '0' && groups.length > 0 && h('h2', {}, 'Every trade'),
     dataTable([{ h: 'Filed', v: r => r.f }, { h: 'Company', v: r => r.t || r.c, c: r => h('span', { class: 'wide', style: 'display:inline-block' }, h('strong', {}, r.t || '—'), ' ', title(r.c)) }, { h: 'Insider', v: r => r.o, c: r => h('span', { class: 'wide', style: 'display:inline-block' }, title(r.o), h('br'), h('span', { class: 'muted small' }, r.r)) }, { h: 'Side', v: r => r.b, c: r => h('span', { class: 'tag ' + (r.b ? 'good' : 'bad') }, r.b ? 'Buy' : 'Sell') }, { h: 'Shares', v: r => r.s, c: r => r.s.toLocaleString('en-US'), r: true }, { h: 'Price', v: r => r.p, c: r => money(r.p, 2), r: true }, { h: 'Value', v: r => r.v, c: r => money(r.v), r: true }, { h: 'Plan', v: r => r.x, c: r => (r.x ? '10b5-1' : '') }, { h: 'Filing', v: r => r.u, c: r => link(edgar(r.u), 'Form 4') }], rows, { sort: 6, empty: 'No trade matches these filters.' }),
-    h('p', { class: 'muted small' }, 'Open-market trades only: grants, gifts and option exercises are left out, and sales are kept from $100,000 up. A 10b5-1 plan means the trade was scheduled in advance. Very large amounts are often transfers between related holders, which the filing explains.', d.moved.length > 0 && [` Left out: ${d.moved.length === 1 ? 'one purchase' : `${d.moved.length} purchases`} that the same filing also reports as a sale, at the same price. Such shares usually move inside a family or a fund: `, d.moved.map((r, i) => [i > 0 && ', ', link(edgar(r.u), `${r.t || title(r.c)} ${compact(r.v)}`)]), '.']));
+    h('p', { class: 'muted small' }, 'Open-market trades only: grants, gifts and option exercises are left out, and sales are kept from $100,000 up. A 10b5-1 plan means the trade was scheduled in advance. Very large amounts are often transfers between related holders, which the filing explains.'), leftOut(d));
 }
 listen(['#iq', '#iside', '#imin', '#idays'], insiders);
 

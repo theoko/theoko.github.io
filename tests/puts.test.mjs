@@ -16,7 +16,7 @@ const file = (days, rows) => ['SETTLEMENT DATE|CUSIP|SYMBOL|QUANTITY (FAILS)|DES
 const days = Array.from({ length: 251 }, (_, i) => new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10).replace(/-/g, ''));
 test('SEC price files: a price belongs to the day before, and the newest share wins a symbol that was used twice', () => {
   const m = new Moves(); m.add(file(days, [['A1', 'AAA', i => (i % 2 ? 20.2 : 20)], ['P1', 'PENNY', () => 0.5], ['N1', 'NONE', () => '.']])); m.add(file(days.slice(0, 80), [['OLD', 'BBB', i => (i % 2 ? 90 : 60)]])); m.add(file(days.slice(90), [['NEW', 'BBB', i => (i % 2 ? 10.1 : 10)]]));
-  const r = m.done(); assert.deepEqual(r.days, ['2026-01-01', '2026-09-07']); assert.deepEqual(Object.keys(r.v), ['AAA', 'BBB']);
+  const r = m.done(); assert.deepEqual(r.days, ['2026-01-01', '2026-09-07']); assert.deepEqual(Object.keys(r.v), ['AAA', 'BBB']); assert.deepEqual(r.top, { PENNY: 0.5 });
   assert.equal(r.v.AAA[0], 16); assert.deepEqual(r.v.AAA.slice(2), [0, 20, 20.2]); assert.equal(r.v.BBB[1], 10); assert.equal(r.v.BBB[0], 16);
 });
 test('SEC price files: a company that changed its number keeps its year, a stranger with the same symbol does not join', () => {

@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { dayOf, daysOf, dayText, feedJson, feedXml, title } from '../stock-trends/daily.js'; import { transfers } from '../stock-trends/market.js'; import { purchases } from '../stock-trends/backtest.js';
+import { dayOf, daysOf, dayText, feedJson, feedXml, title } from '../stock-trends/daily.js'; import { counted, impossible, transfers } from '../stock-trends/market.js'; import { purchases } from '../stock-trends/backtest.js';
 const row = (t, o, b, s, p, u, more = {}) => ({ t, c: `${t} SAMPLE INC`, k: t, o, r: 'Director', b, d: '2026-01-05', s, p, v: s * p, a: 0, x: 0, u: `1/${u}.txt`, ...more }), part = (b, id) => b.parts.find(p => p.id === id);
 
 test('shares that one filing sells and buys at one price are not a purchase', () => {
@@ -8,8 +8,17 @@ test('shares that one filing sells and buys at one price are not a purchase', ()
   const twice = transfers([row('AAA', 'x', 1, 50, 20, 'f'), row('AAA', 'x', 1, 50, 20, 'f'), row('AAA', 'x', 0, 50, 20, 'f')]); assert.equal(twice.moved.length, 1); assert.equal(twice.rows.length, 1);
 });
 test('the backtest leaves the same shares out', () => {
-  const tr = (code, n, p, acc = '1') => ({ ACCESSION_NUMBER: acc, SECURITY_TITLE: 'Common Stock', TRANS_CODE: code, TRANS_SHARES: String(n), TRANS_PRICEPERSHARE: String(p), TRANS_ACQUIRED_DISP_CD: code === 'P' ? 'A' : 'D' }), sub = n => ({ ACCESSION_NUMBER: n, FILING_DATE: '05-JAN-2026', DOCUMENT_TYPE: '4', ISSUERNAME: 'Sample', ISSUERTRADINGSYMBOL: 'AAA' }), own = n => ({ ACCESSION_NUMBER: n, RPTOWNERCIK: n, RPTOWNER_RELATIONSHIP: 'Director', RPTOWNER_TITLE: '' });
-  const go = trades => purchases({ submissions: [sub('1'), sub('2')], owners: [own('1'), own('2')], trades }).map(x => x.value); assert.deepEqual(go([tr('P', 10000, 20), tr('S', 10000, 20)]), []); assert.deepEqual(go([tr('S', 10000, 20), tr('P', 10000, 20), tr('P', 9000, 20)]), [180000]); assert.deepEqual(go([tr('P', 10000, 20), tr('S', 10000, 20, '2')]), [200000]);
+  const tr = (code, n, p, acc = '1', left = '') => ({ TRANS_DATE: '02-JAN-2026', SHRS_OWND_FOLWNG_TRANS: left, ACCESSION_NUMBER: acc, SECURITY_TITLE: 'Common Stock', TRANS_CODE: code, TRANS_SHARES: String(n), TRANS_PRICEPERSHARE: String(p), TRANS_ACQUIRED_DISP_CD: code === 'P' ? 'A' : 'D' }), sub = n => ({ ACCESSION_NUMBER: n, FILING_DATE: '05-JAN-2026', DOCUMENT_TYPE: '4', ISSUERNAME: 'Sample', ISSUERTRADINGSYMBOL: 'AAA' }), own = n => ({ ACCESSION_NUMBER: n, RPTOWNERCIK: n, RPTOWNER_RELATIONSHIP: 'Director', RPTOWNER_TITLE: '' });
+  const go = trades => purchases({ submissions: [sub('1'), sub('2')], owners: [own('1'), own('2')], trades }).map(x => x.value); assert.deepEqual(go([tr('P', 10000, 20), tr('S', 10000, 20)]), []); assert.deepEqual(go([tr('S', 10000, 20), tr('P', 10000, 20), tr('P', 9000, 20)]), [180000]); assert.deepEqual(go([tr('P', 10000, 20), tr('S', 10000, 20, '2')]), [200000]); assert.deepEqual(go([tr('P', 10000, 20, '1', '70000'), tr('P', 10000, 20, '2', '70000')]), [200000]); assert.deepEqual(go([tr('P', 10000, 20, '1', '10000'), tr('P', 10000, 20, '2', '10000')]), [400000]);
+});
+test('a trade that two holders of the same shares report counts once, equal trades of two people count twice', () => {
+  const both = (a, r, more = {}) => counted([row('AAA', 'x', 1, 500, 20, 'f1', { a, r, ...more }), row('AAA', 'y', 1, 500, 20, 'f2', { a, r })]).rows.length;
+  assert.equal(both(9000, 'Director'), 1); assert.equal(both(9000, 'Director', { a: 8000 }), 2); assert.equal(both(500, 'Director'), 2, 'the first shares of two people'); assert.equal(both(0, 'Chief Financial Officer'), 2, 'the last shares of two people'); assert.equal(both(0, '10% owner'), 1); assert.equal(both(9000, 'Director', { d: '2026-01-04' }), 2);
+  const one = counted([row('AAA', 'x', 1, 500, 20, 'f1', { a: 9000 }), row('AAA', 'x', 1, 500, 20, 'f1', { a: 9000 })]); assert.equal(one.rows.length, 2, 'one filing may list equal trades');
+});
+test('a price far above the market is not counted, and a dear share is', () => {
+  const at = (p, t = 'AAA') => row(t, 'x', 1, 10, p, 'f'); assert.equal(impossible(at(99), { AAA: 10 }), false); assert.equal(impossible(at(101), { AAA: 10 }), true); assert.equal(impossible(at(9000)), false); assert.equal(impossible(at(1731429)), true); assert.equal(impossible(at(750000, 'BRK.A')), false); assert.equal(impossible(at(30000, '')), false, 'a private fund has no market price');
+  const b = dayOf('2026-01-06', { insiders: [at(2000), at(9, 'BBB')], highs: { AAA: 12 } }); assert.equal(b.title, 'Insiders bought $90 in 1 company'); assert.equal(part(b, 'odd').lines[0].text, 'bought at $2,000 a share in the filing, while the highest price of the last year was $12.00');
 });
 test('a day in words: sums, several insiders within a week, late House trades, first reports only', () => {
   const b = dayOf('2026-01-06', { insiders: [row('AAA', 'x', 1, 1000, 20, 'f1'), row('BBB', 'z', 1, 10, 9, 'f2', { r: 'See Remarks' }), row('CCC', 'q', 0, 50000, 4, 'f3', { x: 1, r: 'Chief Executive Officer, Director' })], earlier: [row('AAA', 'y', 1, 1000, 30, 'e1'), row('DDD', 'y', 1, 1000, 30, 'e2'), row('DDD', 'w', 1, 1000, 30, 'e3')],
