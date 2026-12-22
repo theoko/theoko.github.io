@@ -24,6 +24,28 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1ta9lg9-bn2gm2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T030000Z
+DTEND:20270107T050000Z
+SUMMARY:Orthodox Theology Course - in person
+LOCATION:Education Center Classroom
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6dnw-1fufsff@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T040000Z
+SUMMARY:Greek Night At The Farm 3rd Annual Tavli Tournament
+LOCATION:Farmakis Farms (29932 Camino Capistrano\, San Juan Capistrano\, C
+ A 92675)
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/greek-night-at-the-farm-3rd-annual-tavli-t
+ ournament/
+END:VEVENT
+BEGIN:VEVENT
 UID:mv65sp-1p913zx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270110
@@ -31,6 +53,16 @@ DTEND;VALUE=DATE:20270111
 SUMMARY:Epiphany Celebration at Mother's Beach
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19keazl-5scukq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Greek Night At The Farm 3rd Annual Tavli Tournament
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/greek-night-at-the-farm-3rd-annual-tavli-t
+ ournament/
 END:VEVENT
 BEGIN:VEVENT
 UID:1dxznv-1p913zx@greek-community-events
@@ -105,6 +137,15 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1t9c1ql-18543x1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T193000Z
+DTEND:20270124T213000Z
+SUMMARY:Folk Dance Festival Preview Luncheon in Event Center
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1lh78ef-hajyv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270129T160000Z
@@ -123,6 +164,18 @@ SUMMARY:AHEPA Conference
 LOCATION:Hall
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xtqd8o-1wlccx4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T010000Z
+DTEND:20270131T050000Z
+SUMMARY:Greek Glendi (Dining\, Dancing\, Fellowship)
+LOCATION:The Huffington at Saint Sophia\, 1324 Normandie Ave\, Los Angeles
+ \, CA 90006\, USA
+DESCRIPTION:&lt\;p&gt\;RSVP Here&lt\;/p&gt\;\\n\nSaint Sophia Greek Orthod
+ ox Cathedral
+URL:https://saintsophia.org/event/greek-glendi-dining-dancing-fellowship/
 END:VEVENT
 BEGIN:VEVENT
 UID:1dxpr1p-smuwnv@greek-community-events
@@ -159,6 +212,15 @@ DTEND;VALUE=DATE:20270221
 SUMMARY:Cretans Omonia of Orange County Glendi
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c2908z-mao9di@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T010000Z
+DTEND:20270307T075900Z
+SUMMARY:Harvesting Hope -
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:8jw3y-1vmscsk@greek-community-events

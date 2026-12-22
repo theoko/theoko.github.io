@@ -971,6 +971,17 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnickaa.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:17u8vc0-6f9gbn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T000000Z
+DTEND:20270113T010000Z
+SUMMARY:Orthodox Life in the Hellenic Room
+LOCATION:Assumption Greek Orthodox Church
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.goassumption.org/new-events/orthodox-life-in-the-hellenic-
+ room-lt5fy-lm5m8-2jkbk-yca5x-kx9yr
+END:VEVENT
+BEGIN:VEVENT
 UID:65y7w-6f9gbn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270113T000000Z
