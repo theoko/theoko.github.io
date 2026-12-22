@@ -31,7 +31,7 @@ export function climb(jobs, m) {
 }
 /** How much the value of all public shares changed in the two years after the quarter of a month. shares: [[quarter, value]]. */
 export function twoYears(shares, m) { const i = shares.findIndex(([q]) => q === `${m.slice(0, 4)}-Q${Math.ceil(+m.slice(5, 7) / 3)}`), b = shares[i + 8]; return i < 0 || !b ? null : b[1] / shares[i][1] - 1; }
-/** The same two numbers for every month, so that one can see what is usual. */
+/** The averages of these two numbers over some months, or over all of them to see what is usual. Months with less than three years behind them do not count for unemployment. */
 export function usual(gaps, jobs, shares) {
   const mean = l => (l.length ? l.reduce((s, x) => s + x, 0) / l.length : null), c = gaps.map(([m]) => climb(jobs, m)).filter(x => x?.whole), g = gaps.map(([m]) => twoYears(shares, m)).filter(x => x != null); return { climb: mean(c.map(x => x.high - x.now)), shares: mean(g) };
 }
