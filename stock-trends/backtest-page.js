@@ -2,32 +2,43 @@ import { h, fill, compact } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
 import { dataTable } from '../assets/lib/table.js';
 import { linesChart, barChart } from '../assets/lib/chart.js';
-import { PRESETS, HOLDS, pick, stats, unpack, answer, drawdown } from './backtest.js';
+import { PRESETS, HOLDS, pick, stats, unpack, answer, drawdown } from './backtest.js'; import * as house from './house.js'; import { howBoth, howHouse, members, sold, waited } from './house-page.js';
 
 const NAMES = { all: ['Every purchase', 'purchases of $100,000 or more'], cluster: ['Three or more buyers', 'purchases where at least three insiders bought within 30 days'], top: ['Top officers', 'purchases by a chief executive, finance chief, president or chair'], big: ['$1M or more', 'purchases of $1 million or more'] };
+const HOUSE = { all: ['Every purchase', 'purchases by members of the House'], big: ['$50K or more', 'purchases reported at more than $50,000'], several: ['Several members', 'purchases where at least two members bought within 30 days'] };
+/** Whose purchases. The page is the same for all of them. */
+const WHOSE = {
+  insiders: { tab: 'Company insiders', file: 'backtest/insiders.json', names: NAMES, presets: PRESETS, read: d => ({ list: d.trades.map(x => unpack(x)), curves: d.curves }), how: d => how(d) },
+  house: { tab: 'House members', file: 'house/past.json', names: HOUSE, presets: house.PRESETS, read: d => ({ list: d.buys.map(x => house.unpack(x, d.people)), sells: d.sells.map(x => house.unpack(x, d.people)), curves: d.curves }), how: howHouse },
+  both: { tab: 'Both at once', file: 'house/past.json', names: { both: ['Both at once', 'companies that insiders and members of the House bought within 90 days of each other'] }, presets: { both: { min: 0 } }, read: d => ({ list: d.both.map(x => house.unpack(x)), curves: d.curves }), how: howBoth },
+};
 const TIME = ['1 month', '3 months', '6 months', '12 months'], INDEX = { SPY: ['S&P 500', 'the S&P 500'], IWM: ['Small companies', 'the Russell 2000 index of small companies'] };
-const sign = (x, d = 1) => (x == null ? '—' : `${x < 0 ? '−' : '+'}${Math.abs(x * 100).toFixed(d)}%`), tone = x => (x == null ? '' : x < 0 ? 'bad' : 'good'), num = n => n.toLocaleString('en-US'), date = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
-let data, set = 'all', hold = 1, index = 'SPY', loading;
+const sign = (x, d = 1) => { if (x == null) return '—'; const t = Math.abs(x * 100).toFixed(d); return `${+t ? (x < 0 ? '−' : '+') : ''}${t}%`; }, tone = x => (x == null ? '' : x < 0 ? 'bad' : 'good'), num = n => n.toLocaleString('en-US'), date = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+const got = {}, sets = { insiders: 'all', house: 'all', both: 'both' }; let data, who = 'insiders', hold = 1, index = 'SPY', shown = null;
 
-export function backtest(host, use) {
-  if (data) return host.firstChild || draw(host, use);
-  if (loading) return; loading = true; fill(host, h('div', { class: 'panel row' }, h('span', { class: 'spin' }), 'Loading filings and prices'));
-  loadData('backtest/insiders.json').then(d => { data = { ...d, list: d.trades.map(x => { const e = unpack(x); e.c = d.names[e.t]; return e; }), years: Math.round(d.days.length / 252) }; draw(host, use); }, () => fill(host, h('div', { class: 'note bad' }, 'The backtest did not load. Reload the page to try again.'))).finally(() => { loading = false; });
+/** On a phone the open tab may be out of sight. */
+const bring = tabs => { const on = tabs.querySelector('.on'); tabs.scrollLeft = on.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2; };
+export function backtest(host, use, arg) {
+  who = Object.hasOwn(WHOSE, arg || '') ? arg : 'insiders'; const w = WHOSE[who], mine = who, tabs = h('div', { class: 'tabs', role: 'group', 'aria-label': 'Whose purchases' }, Object.entries(WHOSE).map(([k, x]) => h('a', { href: '#backtest' + (k === 'insiders' ? '' : '=' + k), 'aria-current': k === who && 'true', class: k === who && 'on' }, x.tab)));
+  if (got[who]) { data = got[who]; if (shown !== who) { shown = who; draw(host, use); } return; } shown = null; fill(host, tabs, h('div', { class: 'panel row' }, h('span', { class: 'spin' }), 'Loading filings and prices')); bring(tabs);
+  loadData(w.file).then(d => { got[mine] = { ...d, ...w.read(d), tabs, years: Math.round(d.days.length / 252) }; for (const e of [...got[mine].list, ...(got[mine].sells || [])]) e.c = mine === 'insiders' ? d.names[e.t] : house.company(d.names[e.t]); if (who === mine) { data = got[mine]; shown = mine; draw(host, use); } }, () => who === mine && fill(host, tabs, h('div', { class: 'note bad' }, 'The backtest did not load. Reload the page to try again.')));
 }
 
 function draw(host, use) {
-  const again = f => v => { f(v); draw(host, use); }, list = pick(data.list, PRESETS[set]), ix = data.index[index], all = HOLDS.map((_, i) => stats(list, i, ix)), s = all[hold], [mood, says] = answer(s), c = data.curves[set];
+  const again = f => v => { f(v); draw(host, use); }, w = WHOSE[who], set = sets[who], names = w.names, list = pick(data.list, w.presets[set]), ix = data.index[index], all = HOLDS.map((_, i) => stats(list, i, ix)), s = all[hold], [mood, says] = answer(s), c = data.curves[set];
   const choose = (label, value, options, f) => h('label', { class: 'f' }, label, h('select', { onchange: e => again(f)(e.target.value) }, options.map(([v, t]) => h('option', { value: v, selected: String(v) === String(value) }, t))));
-  fill(host,
-    h('div', { class: 'picks', role: 'group', 'aria-label': 'Which purchases' }, Object.keys(PRESETS).map(k => h('button', { class: 'btn' + (k === set ? ' on' : ''), type: 'button', 'aria-pressed': k === set, onclick: () => again(() => { set = k; })() }, NAMES[k][0]))),
+  fill(host, data.tabs,
+    Object.keys(names).length > 1 && h('div', { class: 'picks', role: 'group', 'aria-label': 'Which purchases' }, Object.keys(names).map(k => h('button', { class: 'btn' + (k === set ? ' on' : ''), type: 'button', 'aria-pressed': k === set, onclick: () => again(() => { sets[who] = k; })() }, names[k][0]))),
     h('div', { class: 'panel filters' }, choose('Sell after', hold, TIME.map((t, i) => [i, t]), v => { hold = +v; }), choose('Compare with', index, Object.entries(INDEX).map(([k, [t]]) => [k, `${t} (${k})`]), v => { index = v; })),
-    h('div', { class: 'block' }, h('p', { class: 'answer' }, says), s && h('p', { class: 'muted' }, `${num(s.n)} ${NAMES[set][1]}, sold after ${TIME[hold]}, earned ${sign(s.mean)} on average. Money put in ${INDEX[index][1]} on the same days earned ${sign(s.market)}. `, s.range ? `Chance alone could move the difference of ${sign(s.over)} anywhere between ${sign(s.range[0])} and ${sign(s.range[1])}.` : `The difference of ${sign(s.over)} rests on too few separate periods to call.`, mood === 'yes' && s.trimmed < 0 && ' Without the best one in a hundred the advantage is gone.')),
+    h('div', { class: 'block' }, h('p', { class: 'answer' }, says), s && h('p', { class: 'muted' }, `${num(s.n)} ${names[set][1]}, sold after ${TIME[hold]}, earned ${sign(s.mean)} on average. Money put in ${INDEX[index][1]} on the same days earned ${sign(s.market)}. `, s.range ? `Chance alone could move the difference of ${sign(s.over)} anywhere between ${sign(s.range[0])} and ${sign(s.range[1])}.` : `The difference of ${sign(s.over)} rests on too few separate periods to call.`, mood === 'yes' && s.trimmed < 0 && ' Without the best one in a hundred the advantage is gone.')),
     s && h('div', { class: 'metrics' }, [['Average', sign(s.mean), tone(s.mean)], ['Middle one', sign(s.median), tone(s.median)], [INDEX[index][0], sign(s.market), tone(s.market)], ['Beat the index', `${Math.round(s.won * 100)}%`], ['Difference without the best 1%', sign(s.trimmed), tone(s.trimmed)]].map(([k, v, t]) => h('div', {}, h('div', { class: 'k' }, k), h('div', { class: 'v ' + (t || '') }, v)))),
+    who === 'house' && waited(data),
     c && account(c),
     s?.months.length > 1 && months(s),
+    who === 'house' && [sold(data, set, hold, ix, INDEX[index][1], TIME[hold]), members(data, hold, ix, INDEX[index][1], TIME[hold])],
     h('h2', {}, 'By holding time'), dataTable([{ h: 'Sold after', v: r => r.i, c: r => h('span', { class: 'nowrap' }, TIME[r.i]) }, { h: 'Purchases', v: r => r.n, c: r => num(r.n), r: true }, ...[['Average', 'mean'], ['Middle one', 'median'], [INDEX[index][0], 'market'], ['Difference', 'over']].map(([t, k]) => ({ h: t, v: r => r[k], c: r => h('span', { class: tone(r[k]) }, sign(r[k])), r: true })), { h: 'Range by chance', v: r => r.range?.[0] ?? -9, c: r => (r.range ? `${sign(r.range[0])} to ${sign(r.range[1])}` : 'too few periods'), r: true }, { h: 'Beat the index', v: r => r.won, c: r => `${Math.round(r.won * 100)}%`, r: true }], all.map((x, i) => x && { ...x, i }).filter(Boolean)),
-    h('h2', {}, 'Every purchase counted'), dataTable([{ h: 'Filed', v: r => r.d, c: r => h('span', { class: 'nowrap' }, r.d) }, { h: 'Company', v: r => r.t, c: r => h('span', { class: 'wide', style: 'display:inline-block' }, h('a', { href: '#company=' + encodeURIComponent(r.t) }, h('strong', {}, r.t)), ' ', use.title(r.c)) }, { h: 'Bought', v: r => r.value, c: r => compact(r.value), r: true }, { h: 'Buyers', v: r => r.buyers, r: true }, { h: TIME[hold], v: r => r.r[hold], c: r => h('span', { class: tone(r.r[hold]) }, sign(r.r[hold])), r: true }, { h: 'Against the index', v: r => r.o, c: r => h('span', { class: tone(r.o) }, sign(r.o)), r: true }], list.filter(e => e.r[hold] != null).map(e => ({ ...e, o: e.r[hold] - (ix[e.i + HOLDS[hold]] / ix[e.i] - 1) })).reverse(), { limit: 25 }),
-    how());
+    h('h2', {}, 'Every purchase counted'), dataTable([{ h: 'Filed', v: r => r.d, c: r => h('span', { class: 'nowrap' }, r.d) }, { h: 'Company', v: r => r.t, c: r => h('span', { class: 'wide', style: 'display:inline-block' }, h('a', { href: '#company=' + encodeURIComponent(r.t) }, h('strong', {}, r.t)), ' ', use.title(r.c)) }, who === 'house' ? { h: 'Members', v: r => r.who.join(', '), c: r => h('span', { class: 'wide', style: 'display:inline-block' }, r.who.join(', ')) } : null, who === 'both' ? null : { h: who === 'house' ? 'At least' : 'Bought', v: r => r.value, c: r => compact(r.value), r: true }, who === 'both' ? null : { h: 'Buyers', v: r => r.buyers, r: true }, who === 'house' ? { h: 'Days later', v: r => r.lag, r: true } : null, { h: TIME[hold], v: r => r.r[hold], c: r => h('span', { class: tone(r.r[hold]) }, sign(r.r[hold])), r: true }, { h: 'Against the index', v: r => r.o, c: r => h('span', { class: tone(r.o) }, sign(r.o)), r: true }].filter(Boolean), list.filter(e => e.r[hold] != null).map(e => ({ ...e, o: e.r[hold] - (ix[e.i + HOLDS[hold]] / ix[e.i] - 1) })).reverse(), { limit: 25 }),
+    w.how(data)); bring(data.tabs);
 }
 
 function account(c) {
@@ -42,8 +53,8 @@ function months(s) {
   barChart(chart, { values: l.map(m => m.over), labels: l.map(m => name(m.month)), label: 'Average difference from the index by month of purchase', fmt: v => (v ? sign(v, Math.abs(v) < 0.1 ? 1 : 0) : '0%') });
   return h('div', { class: 'block' }, h('h3', {}, 'Month by month'), h('p', { class: 'muted small', style: 'margin:4px 0 10px;max-width:46rem' }, `Average difference from ${INDEX[index][1]}, by the month the purchase was reported. Ahead in ${won} of ${l.length} months.`), chart);
 }
-function how() {
-  const d = data, L = d.lost, li = (...t) => h('li', {}, ...t), a = (href, t) => h('a', { href, target: '_blank', rel: 'noopener' }, t);
+function how(d) {
+  const L = d.lost, li = (...t) => h('li', {}, ...t), a = (href, t) => h('a', { href, target: '_blank', rel: 'noopener' }, t);
   return h('div', { class: 'block' }, h('h3', {}, 'How this is counted'), h('ul', { class: 'lines', style: 'margin-top:8px' },
     li('Purchases: open-market buys by officers and directors in SEC Form 4, ', `filed ${date(d.filed[0])} to ${date(d.filed[1])}, added up per company and day. `, a('https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets', 'Insider data sets')),
     li('Prices: closing prices that the SEC prints next to shares that were not delivered on time. ', a('https://www.sec.gov/data/foiadocsfailsdatahtm', 'Fails-to-deliver data'), '. A quiet company is missing on some days, and then the last printed price counts.'),

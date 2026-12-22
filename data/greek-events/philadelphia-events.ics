@@ -787,19 +787,6 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitywilmington.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:142bybk-1balnt9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270402
-DTEND;VALUE=DATE:20270403
-SUMMARY:☦️ Titus the Wonderworker
-DESCRIPTION:Saints\, Feasts\, and Readings for 04/02/2027 Saints and Feast
- s: Titus the Wonderworker\; Theodora the Virgin-martyr of Palestine\; Amp
- hianos & Aedesios the Martyrs of Lycia Strict Fast Old Testament Reading:
-  Isaiah 13:2-13 On a bare hill raise a signal\, cry aloud\nAnnunciation G
- reek Orthodox Church
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1y182r6-1vsi8dm@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270402T160000Z

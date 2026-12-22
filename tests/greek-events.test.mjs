@@ -52,3 +52,8 @@ test('a puzzle or an empty shell is told apart from a page', () => {
   assert.ok(!isShell('<html><body><nav><a class="x" href="/events">Events</a></nav></body></html>')); assert.ok(!isShell('<a\nhref="/">Home</a>'));
 });
 test('named and numbered characters are written out', () => { assert.equal(clean('A &bull; B &ndash; C&rsquo;s &#x3b1;&#946; &amp; D&nbsp;E &unknown;'), 'A • B – C’s αβ & D E &unknown;'); });
+test('a saint of the day is a service, a dinner at a church of that name is not', () => {
+  const e = (title, o = {}) => ({ title, start: '2027-03-12', end: null, allDay: true, place: '', url: '', about: '', kind: 'event', source: 'A', ...o }), kinds = l => classify(l).map(x => x.kind);
+  assert.deepEqual(kinds([e('Theophanes the Confessor'), e('☦️ Titus the Wonderworker'), e('Prophet Isaiah'), e('Mark the Apostle and Evangelist')]), ['service', 'service', 'service', 'service']);
+  assert.deepEqual(kinds([e('St. John the Theologian Festival'), e('Dinner at Saint John the Theologian'), e('John the Theologian', { allDay: false, start: '2027-03-12T19:00' }), e('Glendi of the Prophet Elias Parish')]), ['event', 'event', 'event', 'event']);
+});

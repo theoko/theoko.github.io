@@ -1,5 +1,5 @@
 // Organizers that OpenStreetMap does not list, or lists without a website. Each address is the organizer's own site. `pages` are read first, before the ones the home page links to.
-// `each` finds the pages that hold one event each, for a list that leaves the year out. `home` says that the home page itself writes its events with full dates. `festival` says that the whole site is about one festival. `skip` leaves out titles that another organizer decides about.
+// `each` finds the pages that hold one event each, for a list that leaves the year out. `home` says that the home page itself writes its events with full dates. `festival` says that the whole site is about one festival. `fair` says that the site only announces the days of one festival. `skip` leaves out titles that another organizer decides about.
 import { norm } from './extract.js';
 const S = (name, kind, web, address = '', pages = [], more = {}) => ({ name, kind, web, address, pages, ...more });
 export const SITES = {
@@ -50,6 +50,9 @@ export const SITES = {
     S('Parish of Saint Spyridon', 'church', 'https://stspyridon.org.au/', 'Gardeners Road, Kingsford', ['https://stspyridon.org.au/events']),
     S('Parish of All Saints', 'church', 'https://www.allsaints.com.au/', 'Belmore'),
     S('Greek Festival of Sydney', 'association', 'https://greekfestivalofsydney.com.au/', 'Sydney', ['https://greekfestivalofsydney.com.au/program'], { each: /\/program\/event\/[^/]+\/?$/ }),
+  ],
+  houston: [
+    S('The Original Greek Festival', 'association', 'https://www.greekfestival.org/', '3511 Yoakum Blvd, Houston', ['https://www.greekfestival.org/pages/attending'], { fair: true }),
   ],
 };
 export const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };

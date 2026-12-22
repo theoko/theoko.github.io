@@ -3657,19 +3657,6 @@ DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1b1snra-hjxahj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270227
-DTEND;VALUE=DATE:20270228
-SUMMARY:Procopius the Confessor
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/27/2027 Saints and Feast
- s: Procopius the Confessor\; Ephraim of Katounakia\; Raphael\, Bishop of 
- Brooklyn\; Stephen the Monk\; Martyr Gelasios the Actor\; Nesios the Mart
- yr Fast Free Epistle Reading: I Timothy 6:11-16 Timothy\, my \nAnnunciati
- on Greek Orthodox Cathedral
-URL:https://www.annunciation.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:w4e940-nuxo91@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270228T194500Z
@@ -3748,19 +3735,6 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 03/11/2027 Saints and Feast
  Presbyter\; George the New Wonderworker of Constantinople\; Martyrs Troph
  imos and Thallos Fast Day (Dairy\, Eggs\, and Fish Allowed) E\nAnnunciati
  on Greek Orthodox Cathedral
-URL:https://www.annunciation.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:11zhiug-1symwbq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270312
-DTEND;VALUE=DATE:20270313
-SUMMARY:🧀 Theophanes the Confessor
-DESCRIPTION:Saints\, Feasts\, and Readings for 03/12/2027 Saints and Feast
- s: Theophanes the Confessor\; Symeon the New Theologian\; Gregory Dialogo
- s\, Bishop of Rome\; Phineas\, grandson of Prophet Aaron\; Paul Aurelian\
- , Bishop of Brittany Fast Day (Dairy\, Eggs\, and Fish Allowed)\nAnnuncia
- tion Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -3893,19 +3867,6 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 04/01/2027 Saints and Feast
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:142bybk-vdafm8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270402
-DTEND;VALUE=DATE:20270403
-SUMMARY:☦️ Titus the Wonderworker
-DESCRIPTION:Saints\, Feasts\, and Readings for 04/02/2027 Saints and Feast
- s: Titus the Wonderworker\; Theodora the Virgin-martyr of Palestine\; Amp
- hianos & Aedesios the Martyrs of Lycia Strict Fast Old Testament Reading:
-  Isaiah 13:2-13 On a bare hill raise a signal\, cry aloud\nAnnunciation G
- reek Orthodox Cathedral
-URL:https://www.annunciation.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:trxcqf-1wqocdi@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270403T020000Z
@@ -3948,32 +3909,6 @@ DTEND:20270410T033000Z
 SUMMARY:4th Salutation
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.saintnicholas.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:4wvcy0-y59m1x@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270412
-DTEND;VALUE=DATE:20270413
-SUMMARY:☦️ Basil the Confessor
-DESCRIPTION:Saints\, Feasts\, and Readings for 04/12/2027 Saints and Feast
- s: Basil the Confessor\; Sergius II\, Patriarch of Constantinople\; Mothe
- r Anthousa\; Akakios of Kavsokalyvia Strict Fast Old Testament Reading: I
- saiah 37:33-38:6 "Therefore thus says the LORD concerning \nAnnunciation 
- Greek Orthodox Cathedral
-URL:https://www.annunciation.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:xbizv-xva0cy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270413
-DTEND;VALUE=DATE:20270414
-SUMMARY:☦️ Martin the Confessor
-DESCRIPTION:Saints\, Feasts\, and Readings for 04/13/2027 Saints and Feast
- s: Martin the Confessor\; Theodosios the Martyr\; Zoilos the Martyr Stric
- t Fast Old Testament Reading: Isaiah 40:18-31 Thus says the LORD: To whom
-  then will you liken God\, or what likeness compare with \nAnnunciation G
- reek Orthodox Cathedral
-URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1t20t0s-whbzw3@greek-community-events
@@ -4095,19 +4030,6 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 05/06/2027 Saints and Feast
  s: Renewal Thursday\; Prophet Job\; Seraphim the Struggler\; Sophia of Kl
  eisoura Fast Free Epistle Reading: Acts 2:38-43 In those days\, Peter sai
  d to the people\, "Repent and be baptized every one of you \nAnnunciation
-  Greek Orthodox Cathedral
-URL:https://www.annunciation.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:z008hi-qww8vm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270510
-DTEND;VALUE=DATE:20270511
-SUMMARY:Simon the Zealot & Apostle
-DESCRIPTION:Saints\, Feasts\, and Readings for 05/10/2027 Saints and Feast
- s: Simon the Zealot & Apostle\; Laurence of Egypt\; Isodora of Egypt Epis
- tle Reading: I Corinthians 4:9-16 Brethren\, God has exhibited us apostle
- s as last of all\, like men sentenced to death\; because we\nAnnunciation
   Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
@@ -4240,5 +4162,23 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 05/21/2027 Saints and Feast
  10:9-16 The Lord said\, "I am the door\; if any one enters\nAnnunciation 
  Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:w6dico-1i0wqvz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270531
+SUMMARY:Marin Greek Festival
+DESCRIPTION:Nativity of Christ Greek Orthodox Church
+URL:https://www.nativityofchrist.org/marin-greek-festival
+END:VEVENT
+BEGIN:VEVENT
+UID:hjjcfk-vbsn5d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270906
+SUMMARY:Belmont Greek Festival
+DESCRIPTION:Greek Orthodox Church
+URL:https://www.belmontgreekfestival.com/
 END:VEVENT
 END:VCALENDAR
