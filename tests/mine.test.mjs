@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { keyOf, idOf, lastDay, read, apply, toForm, fromForm, span, within, EMPTY } from '../greek-events/mine.js';
+import { keyOf, idOf, lastDay, read, apply, toForm, fromForm, span, within, nextDays, EMPTY } from '../greek-events/mine.js';
 import { toIcs, icsEvents } from '../greek-events/extract.js';
 const ev = (title, start, end = null, x = {}) => ({ title, start, end, allDay: start.length === 10, place: '', about: '', url: '', source: 'Sample Parish', kind: 'event', ...x });
 
@@ -31,3 +31,9 @@ test('days: week, weekend and month include events that run over them', () => {
 });
 test('links: short, the same for everyone, different for each event', () => { const ids = new Set(); for (let i = 0; i < 5000; i++) ids.add(idOf(`2027-01-09|Sample Parish|Event ${i}`)); assert.equal(ids.size, 5000); assert.match(idOf('Χορός|Σύλλογος'), /^[a-z0-9]{6,14}$/); assert.equal(idOf('a'), idOf('a')); });
 test('a corrected event goes to the calendar file as corrected', () => { const x = { ...ev('A', '2027-01-09'), ...fromForm({ title: 'Χορός', place: 'Hall', first: '2027-01-09', last: '2027-01-10', from: '', to: '' }) }, [r] = icsEvents(toIcs([x], { name: 'n', tz: 'America/New_York' }), { tz: 'America/New_York', from: '2027-01-01', to: '2027-02-01', source: 'S', page: '' }); assert.deepEqual([r.title, r.start, r.end, r.place], ['Χορός', '2027-01-09', '2027-01-11', 'Hall']); });
+test('mine: one day can be chosen, and the strip counts what is on each of the next days', () => {
+  assert.deepEqual(span('2026-12-25', '2026-12-22'), ['2026-12-25', '2026-12-25']); assert.equal(span('2026-13-45', '2026-12-22'), null);
+  const l = [ev('A', '2026-12-22T19:00'), ev('B', '2026-12-31T21:00', '2027-01-01T03:00'), ev('C', '2026-12-30', '2027-01-02'), ev('D', '2027-01-20T10:00')], d = nextDays(l, '2026-12-22', [{ date: '2026-12-25', id: 'x' }, { date: '2027-03-25', id: 'y' }]);
+  assert.equal(d.length, 14); assert.deepEqual(d.map(x => x.n), [1, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 0, 0, 0], 'a festival counts on each of its days, a dance after midnight on one'); assert.equal(d.at(-1).day, '2027-01-04');
+  assert.deepEqual(d.filter(x => x.feasts.length).map(x => [x.day, x.feasts[0].id]), [['2026-12-25', 'x']]);
+});

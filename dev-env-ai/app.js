@@ -2,7 +2,7 @@ import { $, $$, h, fill, toast, download } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
 import { address, readRepo, ASIDE, WANT, NAME_ONLY } from './github.js';
 import { holesBox } from './holes-box.js';
-import { OS, detect, readProject, guideAsks, plan, script, ask, promptFix } from './planner.js';
+import { OS, detect, readProject, guideAsks, plan, script, ask, promptFix } from './planner.js'; import { undo, undoScript } from './undo.js';
 import { SLUGS, probe, readProbe, support } from './doctor.js';
 import { TOOLS } from './registry.js'; import { catalog, gather } from './catalog.js';
 import { hasHeadings, isGuide, readGuide, forOs, envFile, SAMPLE } from './guide.js';
@@ -151,6 +151,13 @@ function shared() {
     h('p', { class: 'small muted' }, !ends ? 'Looking up which versions still get fixes.' : ends.failed ? 'The list of versions did not load, so the files name only what the project asks for.' : ['Where the project leaves a choice, it is the version that gets fixes the longest and has an image to download. From ', h('a', { href: 'https://endoflife.date', target: '_blank', rel: 'noopener' }, 'endoflife.date'), ' and the image registries of Microsoft and Docker.']),
     r.left.length > 0 && h('p', { class: 'small muted' }, `${r.left.join(', ')} ${r.left.length > 1 ? 'stay' : 'stays'} on your own computer.`), r.skipped.length > 0 && h('p', { class: 'small warn' }, `Left out because of unusual signs in a folder name: ${r.skipped.join(', ')}`));
 }
+/** The way back: a script that takes away what the setup script installed. */
+function goBack() {
+  const all = plan(cur, os), l = undo(all), name = os === 'win' ? 'undo.ps1' : 'undo.sh', off = l.filter(s => !s.stays), stay = l.filter(s => s.stays && !s.byHand), hand = l.filter(s => s.byHand), names = x => x.map(s => s.name).join(', '), way = undoScript(all); if (!off.length) return null;
+  return h('details', { class: 'panel' }, h('summary', {}, 'Take it all away again'), h('div', { class: 'stack', style: 'margin-top:14px' }, h('p', {}, `The setup script notes what it installs. This one goes through the ${off.length === 1 ? 'tool' : `${off.length} tools`} in the opposite order, asks before it removes something, and tells you when a tool was on the computer before. Projects, settings and databases stay.`),
+    (stay.length > 0 || hand.length > 0) && h('p', { class: 'small muted' }, stay.length > 0 && `${names(stay)} ${stay.length > 1 ? 'stay' : 'stays'}, because ${os === 'mac' ? 'Homebrew' : 'the system'} needs ${stay.length > 1 ? 'them' : 'it'}. `, hand.length > 0 && `${names(hand)} did not come from the script, so remove ${hand.length > 1 ? 'them' : 'it'} the way you installed ${hand.length > 1 ? 'them' : 'it'}.`),
+    h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: () => { download(name, way, 'text/plain'); log(`💾 Downloaded ${name}`); } }, `Download ${name}`)), h('p', { class: 'small' }, 'Run it in the folder where you saved it:'), cmd(os === 'win' ? `powershell -ExecutionPolicy Bypass -File .\\${name}` : `bash ${name}`), h('details', {}, h('summary', { class: 'small' }, 'Read it first'), h('pre', { tabindex: 0, 'aria-label': name }, way))));
+}
 /** The last step of a new project: what to save first, what starts it, and where it answers. */
 const starting = (s, many) => h('div', { class: 'panel stack' }, h('h3', {}, many ? `Start ${s.name}${s.part ? `, ${s.part}` : ''}` : 'Then start it'), s.file && [h('p', {}, 'Save this in the project folder as ', h('span', { class: 'mono' }, s.file.path), ':'), cmd(s.file.text.trimEnd())], cmd(typing(s, os).join('\n')),
   h('p', {}, s.at ? ['When it runs, open ', h('a', { href: s.at, target: '_blank', rel: 'noopener' }, s.at.replace('http://', '')), '. '] : '', s.says), h('p', { class: 'small muted' }, 'The terminal is busy while it runs. Ctrl+C stops it.'));
@@ -169,7 +176,7 @@ function show() {
     p.begin.map(s => starting(s, p.begin.length > 1)), clashes(p.begin).map(([a, b, port]) => h('div', { class: 'note' }, `${a} and ${b} both answer on port ${port}, so start only one of them, or give one another port.`)),
     cur.holes,
     cur.repo?.guides.length > 0 && guidesOf(cur.repo),
-    (p.steps.length > 0 || g) && inEditor(), p.steps.length > 0 && shared(),
+    (p.steps.length > 0 || g) && inEditor(), p.steps.length > 0 && shared(), p.steps.length > 0 && goBack(),
     h('p', { class: 'small muted' }, !run.length ? '' : os === 'mac' ? ['These commands use Homebrew. ', !found?.have.has('brew') && [h('a', { href: 'https://brew.sh', target: '_blank', rel: 'noopener' }, 'Install Homebrew'), found ? ' first, because this computer does not have it.' : ' first if you do not have it.']] : os === 'win' ? 'These commands use winget, which comes with Windows 10 and 11. It may ask you to accept a package’s terms.' : os === 'fedora' ? 'These commands use dnf, and ask for your password.' : `Run “${FIRST[os]}” first. The script does it for you.${os === 'arch' ? ' Arch wants the whole system up to date before something new comes in.' : ''}`, manual.length > 0 && ` ${manual.length} of the tools must be installed by hand.`),
     h('details', { class: 'panel' }, h('summary', {}, 'Add a tool'), h('div', { class: 'chips', style: 'margin-top:14px' }, TOOLS.filter(t => !p.steps.some(s => s.id === t.id)).map(t => h('button', { class: 'btn sm', type: 'button', onclick: () => { cur.tools.push(t.id); cur.why.set(t.id, 'You added it'); show(); } }, t.name)))));
   editor(); panel();

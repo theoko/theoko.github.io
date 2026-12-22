@@ -1,6 +1,6 @@
 name: Real installs
 
-# Installs every tool of Dev Env AI in an empty Ubuntu, Fedora and Arch, with the commands of the page, and asks each one for its version.
+# Installs every tool of Dev Env AI in an empty Ubuntu, Fedora and Arch, with the commands of the page, and asks each one for its version. Then it takes them away again.
 # Then it makes a new project with every framework, starts it, and asks its address for an answer.
 # It takes some minutes, so it runs only when something about those commands changes, or when you start it by hand.
 on:
@@ -12,6 +12,7 @@ on:
       - dev-env-ai/planner.js
       - dev-env-ai/doctor.js
       - dev-env-ai/start.js
+      - dev-env-ai/undo.js
       - scripts/try-plan.mjs
       - scripts/try-start.mjs
       - scripts/check-registry.mjs
@@ -44,7 +45,7 @@ jobs:
       - name: Every package for this Linux exists
         if: matrix.system != 'linux'
         run: node scripts/check-registry.mjs ${{ matrix.system }}
-      - name: The plan installs what it says
+      - name: The plan installs what it says, and the way back takes it away
         if: ${{ !cancelled() }}
         run: node scripts/try-plan.mjs ${{ matrix.system }}
 

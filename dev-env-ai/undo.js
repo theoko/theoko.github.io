@@ -1,0 +1,75 @@
+// The way back: a script that takes away what the setup script installed, in the opposite order. Pure functions, no DOM.
+// The setup script notes what it installs. The way back asks before each tool, and says so when a tool was here before.
+/** Where the setup script writes down what it installed, one id in each line, under the home folder. */
+export const NOTES = '.dev-env-ai/installed';
+
+/** Packages that other parts of the system need, so they stay whoever installed them. A tool whose first package is one of these stays altogether. */
+const KEEP = new Set(['curl', 'software-properties-common', 'pipx', 'python-pipx', 'python3', 'python3-venv', 'python3-pip', 'python', 'python-pip', 'perl', 'base-devel']), KEEP_ON = { arch: new Set(['sqlite']) };
+const own = (list, os) => { const l = list.split(' '), stays = p => KEEP.has(p) || KEEP_ON[os]?.has(p); return stays(l[0]) ? [] : l.filter(p => !stays(p)); }, quiet = ' >/dev/null 2>&1';
+const system = remove => (m, os) => { const l = own(m[1], os); return l.length ? { off: [remove(l.join(' '))], here: `there ${l[0]}` } : { off: [] }; };
+/** One line for every way in which this page installs something: what undoes it, and how to tell that it is still here. The first line that fits a command counts. */
+const BACK = [
+  [/^sudo apt-get install -y (.+)$/, system(p => `sudo apt-get remove --auto-remove $yes ${p}`)],
+  [/^sudo dnf install -y (.+)$/, system(p => `sudo dnf remove $yes ${p}`)],
+  [/^sudo pacman -S --needed --noconfirm (.+)$/, system(p => `sudo pacman -Rs \${yes:+--noconfirm} ${p}`)],
+  [/^sudo snap install (\S+)/, m => ({ off: [`sudo snap remove ${m[1]}`], here: `snap list ${m[1]}${quiet}` })],
+  [/^sudo npm install -g n$/, () => ({ off: ['sudo npm uninstall -g n'] })],
+  [/^sudo n \S+$/, () => ({ off: ["printf 'y\\n' | sudo n uninstall", 'sudo rm -rf /usr/local/n'] })],
+  [/^(sudo )?npm install -g (\S+)$/, (m, os) => ({ off: [`${m[1] || ''}npm uninstall -g ${m[2]}`], here: os === 'win' ? null : `npm ls -g ${m[2]}${quiet}` })],
+  [/^pipx install (\S+)$/, m => ({ off: [`pipx uninstall ${m[1]}`], here: `pipx list --short 2>/dev/null | grep -q '^${m[1]} '` })],
+  [/^pip install (\S+)$/, m => ({ off: [`pip uninstall -y ${m[1]}`] })],
+  [/^brew install (--cask )?(\S+)$/, m => ({ off: [`brew uninstall ${m[1] || ''}${m[2]}`], here: `there ${m[2]}` })],
+  [/^winget install --source winget --exact --id (\S+)$/, m => ({ off: [`winget uninstall --source winget --exact --id ${m[1]}`], here: `There '${m[1]}'` })],
+  [/^brew services start (\S+)$/, m => ({ off: [`brew services stop ${m[1]}`] })],
+  [/^sudo systemctl enable --now (\S+)$/, m => ({ off: [`sudo systemctl disable --now ${m[1]}`] })],
+  [/^rustup default stable$/, (m, os) => ({ off: os === 'win' ? [] : ['rustup toolchain uninstall stable'] })],
+  [/^rustup-init -y$/, () => ({ off: ['"$HOME/.cargo/bin/rustup" self uninstall -y'] })],
+  [/^uv python install (\S+)$/, m => ({ off: [`uv python uninstall ${m[1]}`] })],
+  [/^(if grep .*; then sudo add-apt-repository) -y (ppa:\S+); fi$/, m => ({ off: [`${m[1]} -y --remove ${m[2]}; fi`] })],
+  [/ \| sudo tee (\/etc\/php\/\S+)$/, m => ({ off: [`sudo rm -f ${m[1]}`] })],
+  // The databases themselves, and the small helper of Elixir in the home folder, stay.
+  [/^sudo postgresql-setup --initdb$|^sudo -iu postgres initdb |^sudo mariadb-install-db |^mix local\.hex --force$|^xcode-select --install$/, () => ({ off: [] })],
+];
+/** What undoes one command: { off: [command, …], here? }, or null for a command that nobody has thought about yet. */
+export function back(command, os) { for (const [re, make] of BACK) { const m = re.exec(command); if (m) return make(m, os); } return null; }
+
+const LEAVES = { postgres: 'your databases', mysql: 'your databases', mongodb: 'your databases', redis: 'the saved data', docker: 'images, containers and volumes', ollama: 'the downloaded models', minikube: 'the clusters in your home folder', vscode: 'your settings and extensions' };
+/** The tools of a plan in the opposite order: { id, name, bin, commands, here, leaves } or, for one that stays, { id, name, stays }. */
+export function undo(p) {
+  return [...p.steps].reverse().map(s => {
+    const base = { id: s.id, name: s.name, bin: s.check?.split(' ')[0] || '' }; if (!s.commands) return { ...base, byHand: true, stays: `did not come from the setup script${s.link ? `, see ${s.link}` : ''}` };
+    const l = [...s.commands].reverse().map(c => back(c, p.os)), commands = l.flatMap(x => x?.off || []); if (!commands.length) return { ...base, stays: p.os === 'mac' ? 'stays, because Homebrew needs it' : 'stays, because the system needs it' };
+    return { ...base, commands, here: l.map(x => x?.here).filter(Boolean).at(-1) || '', ...(LEAVES[s.id] && { leaves: LEAVES[s.id] }) };
+  });
+}
+
+const HAVE = { mac: 'brew list "$1"' + quiet, linux: `dpkg-query -W -f='\${db:Status-Abbrev}' "$1" 2>/dev/null | grep -q '^ii'`, fedora: 'rpm -q --whatprovides "$1"' + quiet, arch: 'pacman -Q "$1"' + quiet };
+const TELL = ['It asks before each tool. With --yes it asks nothing, and takes away only what the setup script noted when it installed it.', 'Your projects, settings and data stay.'];
+/** The way back as a script for bash or PowerShell. */
+export function undoScript(p) {
+  const steps = undo(p), win = p.os === 'win', q = s => `'${s.replace(/'/g, win ? "''" : "'\\''")}'`, L = [];
+  if (win) {
+    L.push('# Takes away what the setup script installed, the last tool first. Run it in PowerShell.', ...TELL.map(x => '# ' + x), `$Notes = Join-Path $HOME '${NOTES.replace('/', '\\')}'`, "$Sure = $args -contains '--yes'",
+      'function Has($name) { $c = Get-Command $name -ErrorAction SilentlyContinue; [bool]($c -and $c.Source -notlike "*\\WindowsApps\\*") }', 'function There($id) { winget list --source winget --exact --id $id | Out-Null; -not $LASTEXITCODE }', 'function Noted($id) { (Test-Path $Notes) -and (@(Get-Content $Notes) -contains $id) }',
+      'function Wanted($id, $name) { if ($Sure) { if (Noted $id) { return $true }; Write-Host "$name stays, because the setup script has no note that it installed it."; return $false }; $q = if (Noted $id) { "Remove $($name)?" } else { "The setup script has no note that it installed $name, so it may have been here before. Remove it all the same?" }; (Read-Host "$q [y/N]") -like "y*" }',
+      'function Gone($id, $name, $here) { if ($here) { Write-Host "$name is still here. The lines above say why." } else { Write-Host "$name is gone."; if (Test-Path $Notes) { Set-Content $Notes (@(Get-Content $Notes) -ne $id) } } }', '');
+    for (const s of steps) { if (s.stays) { L.push(`Write-Host ${q(`${s.name} ${s.stays}`)}`, ''); continue; } const here = s.here ? `(${s.here})` : s.bin ? `(Has '${s.bin}')` : ''; L.push(...(here ? [`if (-not ${here}) { Write-Host ${q(`${s.name} is not here`)} } elseif (Wanted '${s.id}' ${q(s.name)}) {`] : [`if (Wanted '${s.id}' ${q(s.name)}) {`]), ...s.commands.map(c => '  ' + c), `  Gone '${s.id}' ${q(s.name)} ${here || '$false'}`, ...(s.leaves ? [`  Write-Host ${q(`What stays on the disk: ${s.leaves}.`)}`] : []), '}', ''); }
+    L.push("Write-Host 'Done.'"); return L.join('\r\n') + '\r\n';
+  }
+  L.push('#!/usr/bin/env bash', '# Takes away what the setup script installed, the last tool first.', ...TELL.map(x => '# ' + x), 'set -uo pipefail', `notes="$HOME/${NOTES}"; sure=\${1:-}; yes=; [ "$sure" = --yes ] && yes=-y`, `there() { ${HAVE[p.os]}; }`, 'noted() { grep -qx "$1" "$notes" 2>/dev/null; }',
+    'wanted() {', '  if [ "$sure" = --yes ]; then noted "$1" && return 0; echo "$2 stays, because the setup script has no note that it installed it."; return 1; fi', '  if noted "$1"; then printf \'Remove %s? [y/N] \' "$2"; else printf \'The setup script has no note that it installed %s, so it may have been here before. Remove it all the same? [y/N] \' "$2"; fi', '  read -r answer || return 1; case "$answer" in [yY]*) return 0;; *) return 1;; esac', '}',
+    'gone() { # id, name, program', '  hash -r; echo "$2 is gone."; if [ -n "$3" ] && command -v "$3" >/dev/null 2>&1; then echo "Another copy still answers: $(command -v "$3")"; fi', '  if [ -f "$notes" ]; then grep -vx "$1" "$notes" > "$notes.new"; mv "$notes.new" "$notes"; fi', '}', 'left() { echo "$1 is still here. The lines above say why."; }', '');
+  for (const s of steps) {
+    if (s.stays) { L.push(`echo ${q(`${s.name} ${s.stays}`)}`, ''); continue; } const here = s.here || (s.bin ? `command -v ${s.bin}${quiet}` : ''), end = [`gone ${s.id} ${q(s.name)} ${q(s.bin)}`, ...(s.leaves ? [`echo ${q(`What stays on the disk: ${s.leaves}.`)}`] : [])].join('; ');
+    L.push(...(here ? [`if ! { ${here}; }; then echo ${q(`${s.name} is not here`)}`, `elif wanted ${s.id} ${q(s.name)}; then`] : [`if wanted ${s.id} ${q(s.name)}; then`]), ...s.commands.map(c => '  ' + c), here ? `  if { ${here}; }; then left ${q(s.name)}; else ${end}; fi` : `  ${end}`, 'fi', '');
+  }
+  L.push("echo 'Done.'"); return L.join('\n') + '\n';
+}
+
+/** The lines that the setup script needs for its notes: { head, before, after }, where before and after stand around the install commands of a step. A step whose program cannot be asked for gets no note. */
+export function noting(os, s) {
+  const pkg = os === 'mac' && s.commands?.map(c => /^brew install (?:--cask )?(\S+)$/.exec(c)?.[1]).find(Boolean); if (os === 'win') return { before: [], after: [`if (-not $LASTEXITCODE) { Note '${s.id}' }`] };
+  // Homebrew keeps some tools out of the path, so a package that was here before shows only in its own list.
+  return pkg ? { before: [`brew list ${pkg}${quiet} || note ${s.id}`], after: [] } : { before: [], after: [`note ${s.id}`] };
+}
+export const NOTE = os => (os === 'win' ? ['# Writes down what this script installs, for the script that takes it away again.', `function Note($id) { New-Item -ItemType Directory -Force (Join-Path $HOME '${NOTES.split('/')[0]}') | Out-Null; Add-Content (Join-Path $HOME '${NOTES.replace('/', '\\')}') $id }`] : ['# Writes down what this script installs, for the script that takes it away again.', `note() { mkdir -p "$HOME/${NOTES.split('/')[0]}" && echo "$1" >> "$HOME/${NOTES}"; }`]);
