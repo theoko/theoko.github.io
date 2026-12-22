@@ -46,9 +46,9 @@ export function readManifest(m) {
 
 const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), rx = new Map();
 const count = (hay, term) => { const t = fold(term); if (!rx.has(t)) rx.set(t, new RegExp('(?<![\\p{L}\\p{N}])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+') + 's?(?![\\p{L}\\p{N}])', 'gu')); return (hay.match(rx.get(t)) || []).length; };
-/** Title matches count most, then text; preferred words add, age takes away. An excluded word, or a missing required one, scores zero. */
+/** Title matches count most, then text; a post has no title, so its words count as text; preferred words add, age takes away. An excluded word, or a missing required one, scores zero. */
 export function score(item, m, now = Date.now()) {
-  const post = item.source === 'bluesky', T = post ? '' : fold(item.title), B = fold(post ? `${item.title} ${item.about}` : item.about), why = []; // A post has no title: its words count as text. if (m.exclude.some(x => count(T + ' ' + B, x))) return { score: 0, why: ['excluded'] }; if (m.require.length && !m.require.every(x => count(T + ' ' + B, x))) return { score: 0, why: ['required word missing'] };
+  const post = item.source === 'bluesky', T = post ? '' : fold(item.title), B = fold(post ? `${item.title} ${item.about}` : item.about), why = []; if (m.exclude.some(x => count(T + ' ' + B, x))) return { score: 0, why: ['excluded'] }; if (m.require.length && !m.require.every(x => count(T + ' ' + B, x))) return { score: 0, why: ['required word missing'] };
   let s = 0; for (const p of m.phrases) { const a = count(T, p), b = count(B, p); if (a) { s += 30; why.push(`“${p}” in the title`); } if (b) { s += 10 + Math.min(10, 3 * (b - 1)); why.push(`“${p}” in the text`); } if (!a && !b) { const w = fold(p).split(/\s+/); if (w.length > 1 && w.every(x => count(T + ' ' + B, x))) { s += 8; why.push(`all words of “${p}”`); } } }
   if (!s) return { score: 0, why: [] }; for (const p of m.prefer) if (count(T + ' ' + B, p)) { s += 8; why.push(`“${p}”`); }
   s += Math.min(15, 3 * Math.log10(1 + Math.max(0, item.weight || 0))); if (item.date) { const age = (now - Date.parse(item.date)) / 864e5; if (age >= 0) s += 15 * Math.exp(-age / Math.max(30, m.days / 3)); }
