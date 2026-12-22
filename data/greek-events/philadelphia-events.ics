@@ -24,11 +24,11 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:17hwp55-138eeep@greek-community-events
+UID:1edeg1n-138eeep@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270201
-SUMMARY:Homeless Ministry Epiphany Water Drive (with HOPE/JOY?)
+SUMMARY:Homeless Ministry Epiphany Water Drive with HOPE/JOY
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
@@ -177,13 +177,14 @@ DESCRIPTION:2700 Riva Road Annapolis MD Springhill Suites 189 Admiral Coch
 URL:https://holytrinitywilmington.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1jn5m7l-14lvnrv@greek-community-events
+UID:pemrxe-1spphsg@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270116T180000Z
-DTEND:20270116T190000Z
+DTSTART:20270116T190000Z
+DTEND:20270116T220000Z
 SUMMARY:HOPE/JOY Epiphany Dive for the Cross event
 LOCATION:Local pool tbd
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:https://www.anngoc.org/ministry-life/hope-joy\nAnnunciation Gr
+ eek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -334,6 +335,16 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270202T163000Z
 DTEND:20270202T173000Z
 SUMMARY:Young @ Heart fellowship get-together
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rj7zz9-86wxcf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270204T220000Z
+DTEND:20270205T020000Z
+SUMMARY:Greek Dance Workshop - Hellenic Circle
+LOCATION:Church Hall
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
