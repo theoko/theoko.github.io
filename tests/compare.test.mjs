@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { sides, pagesOf, pairOf, dateText, fact, rowsOf, wanted, times, alike, vague, kindred, FACTS } from '../tsearch/compare.js';
+import { sides, pagesOf, pairOf, dateText, fact, rowsOf, wanted, times, alike, vague, kindred, pairUp, besides, FACTS } from '../tsearch/compare.js';
 import { gather } from '../tsearch/compare-card.js';
 import { Engine } from '../tsearch/engine.js'; import { build } from '../tsearch/build.js';
 
@@ -57,7 +57,7 @@ test('the kind of thing decides between pages with the same name, and then how m
   assert.equal(alike('Major river in Africa', 'American technology company'), 0); assert.equal(alike('Greek philosopher', 'Greek football club'), 0, 'where it is from does not count'); assert.equal(alike('Major river in Africa', 'River of South America'), 1); assert.equal(alike('Large cat of Africa', 'Species of large cat'), 1);
   assert.equal(kindred([amazon, p('Amazon River', 'River of South America')], 'amazon', nile, amazon).title, 'Amazon River'); assert.equal(kindred([p('Cold (film)', '1990 film'), p('Common cold', 'Common viral infection')], 'cold', flu, p('Cold', 'Low temperature')).title, 'Common cold');
   assert.equal(kindred([p('Cold river Nile', 'River'), p('Cold', 'Topics referred to by the same term'), p('Coldness', 'River'), p('Very cold river', 'River')], 'cold', nile), null, 'not a page about both, no list of meanings, no longer word, no longer name');
-  assert.equal(kindred([p('Amazon Creek', 'River', 40)], 'amazon', nile, amazon), null, 'a page that is hardly read does not take the place of a known one'); assert.equal(kindred([p('Cold (film)', '1990 film')], 'cold', nile, p('Cold', 'Low temperature')), null); assert.equal(kindred([p('Cold (film)', '1990 film')], 'cold', nile).title, 'Cold (film)');
+  assert.equal(kindred([p('Amazon Creek', 'River', 20)], 'amazon', nile, amazon), null, 'a page that is hardly read does not take the place of a known one'); assert.equal(kindred([p('Cold (film)', '1990 film')], 'cold', nile, p('Cold', 'Low temperature')), null); assert.equal(kindred([p('Cold (film)', '1990 film')], 'cold', nile).title, 'Cold (film)');
   assert.equal(kindred([p('Cold (village)', 'Place on the river', 10), p('Cold (brook)', 'River', 9000)], 'cold', nile).title, 'Cold (brook)');
   assert.ok(vague(p('Ronaldo', 'Name list'))); assert.ok(vague(null)); assert.ok(vague(p('List of rivers', ''))); assert.ok(!vague(p('Listeria', 'Genus of bacteria')));
 });
@@ -72,4 +72,21 @@ test('a name with several meanings is looked up again, and a name without a page
     const n = await gather(sides('opal vs zzz'), [null, null]); assert.equal(n.x.title, 'Opal'); assert.equal(n.y, null); assert.deepEqual(n.rows, []);
     const o = await gather(sides('opal vs onyx'), [null, null]); assert.deepEqual([o.x.title, o.y.title], ['Opal', 'Onyx'], 'two things of a different kind stay as they are when nothing fits better');
   } finally { globalThis.fetch = real; }
+});
+test('a company is found under its short name, and cars and vehicles are the same kind of thing', () => {
+  const p = (title, about, read = 100) => ({ title, about, read }), bmw = p('BMW', 'German automotive manufacturer', 13000);
+  assert.equal(alike('German automotive manufacturer', 'American electric vehicle and clean energy company'), 2);
+  assert.equal(kindred([p('Tesla Automation', 'German automotive engineering company', 90), p('Tesla, Inc.', 'American electric vehicle and clean energy company', 11600), p('Nikola Tesla', 'Engineer and inventor', 32000), p('Tesla Model Y', 'Electric compact crossover', 5300)], 'tesla', bmw).title, 'Tesla, Inc.');
+  assert.equal(kindred([p('Ford (crossing)', 'Shallow place in a river', 900), p('Ford Motor Company', 'American automobile manufacturer', 9000)], 'ford', bmw).title, 'Ford Motor Company');
+  assert.equal(kindred([p('Amazon River', 'Major river in South America', 6300)], 'amazon', p('Nile', 'Major river in Africa', 9400), p('Amazon (company)', 'American technology company', 32500)).title, 'Amazon River', 'the numbers of a week in December 2026');
+  assert.equal(kindred([p('Puma (tank)', 'Infantry fighting machine', 9000), p('Puma (genus)', 'Genus of the cat family', 900)], 'puma', p('Jaguar', 'Large cat of the Americas')).title, 'Puma (genus)', 'the same kind counts more than being read more');
+});
+test('what else a name can mean: pages called just that, most read first', () => {
+  const p = (title, read, about = 'Something') => ({ title, about, read }), l = [p('Delta (letter)', 50), p('Delta Air Lines', 900), p('Delta', 10, 'Topics referred to by the same term'), p('Delta blues', 800), p('Delta F.C.', 70), p('Delta Air Lines', 900), p('Delta Inc.', 60), p('Delta (rocket)', 40)];
+  assert.deepEqual(besides(l, 'delta', p('Delta Inc.', 60)), ['Delta Air Lines', 'Delta F.C.', 'Delta (letter)']); assert.deepEqual(besides([p('Vitamin C', 5), p('Company', 5)], 'vitamin', null), [], 'a letter is part of a name'); assert.deepEqual(besides([p('Company', 5)], 'company', null), ['Company']);
+});
+test('when both names were read wrongly, the two pages that belong together are taken', () => {
+  const p = (title, about, read = 100) => ({ title, about, read }), oracle = p('Oracle', 'Provider of prophecies', 1500), sap = p('Sap', 'Fluid in plants', 400), A = [oracle, p('Oracle Corporation', 'American software company', 6000), p('Oracle Park', 'Baseball stadium', 2000)], B = [sap, p('SAP', 'German software company', 5000), p('Sap green', 'Color', 50)];
+  assert.deepEqual(pairUp(A, B, ['oracle', 'sap'], [oracle, sap]).map(x => x.title), ['Oracle Corporation', 'SAP']); assert.deepEqual(pairUp(A, B, ['oracle', 'sap']).map(x => x.title), ['Oracle Corporation', 'SAP'], 'also when neither name leads to a page');
+  assert.equal(pairUp(A, [sap, p('Sap green', 'Color', 5000)], ['oracle', 'sap'], [oracle, sap]), null, 'nothing in common, nothing changes'); assert.equal(pairUp(A, [sap, p('SAP', 'German software company', 30)], ['oracle', 'sap'], [oracle, sap]), null, 'a page that is hardly read is not what was meant'); assert.equal(pairUp([oracle, p('Oracle Singer', 'American singer', 5000)], [sap, p('Sap Star', 'Dutch singer', 5000)], ['oracle', 'sap'], [oracle, sap]), null, 'two longer names do not take the place of two pages with exactly these names');
 });

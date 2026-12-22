@@ -199,6 +199,8 @@
   .vs-hide { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
   .vs-link { margin-top:12px; color:var(--ink-2); font-size:.84rem; }
   .vs-link .kg-chip { margin-top:0; }
+  .vs-also { margin-top:10px; color:var(--muted); font-size:.8rem; }
+  .vs-also a { color:var(--ink-2); text-decoration:underline; text-underline-offset:2px; }
   @media (max-width:600px){ .vs-side{ flex-direction:column; gap:8px } .vs-head{ gap:12px } .vs-rows table{ font-size:.82rem } .vs-times{ display:block; margin-left:0 } }
   .ov-deeper { display:inline-block; margin-top:11px; background:none; border:0; padding:2px 0; cursor:pointer;
     font-family:inherit; color:var(--violet-2); font-size:.78rem; font-weight:600; letter-spacing:.2px; }

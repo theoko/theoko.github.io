@@ -65,8 +65,8 @@ function cities() {
   const row = $('#cities'), on = $('[aria-pressed=true]', row); if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - row.offsetLeft - 24;
 }
 
-async function choose(id) {
-  const c = CITIES.find(x => x.id === id), no = ++job; if (!c) return; mem.set('city', id); cur = { ...c, name: c[lang], loading: true, sources: [], events: [] }; shown = 40; open = editing = null; closed.clear(); cities(); if (!given) adding = false; drawAdd(); draw();
+async function choose(id, keep = true) {
+  const c = CITIES.find(x => x.id === id), no = ++job; if (!c) return; if (keep) mem.set('city', id); cur = { ...c, name: c[lang], loading: true, sources: [], events: [] }; shown = 40; open = editing = null; closed.clear(); cities(); if (!given) adding = false; drawAdd(); draw();
   try { const d = await loadData(`greek-events/${id}.json`); if (no !== job) return; Object.assign(cur, d, { loading: false }); } catch { if (no !== job) return; Object.assign(cur, { loading: false, failed: true }); directory(cur, no); } if (want && cur.failed) want = null; onlyNew = false; look(); land(); drawAdd(); draw();
 }
 /** Opens the event that a shared link names, whatever the filters say. */
@@ -214,6 +214,7 @@ function drawCalendar() {
 const draw = () => ({ events: drawEvents, feasts: drawFeasts, food: drawFood, places: drawPlaces, calendar: drawCalendar })[tab]();
 $('#kind').onchange = $('#when').onchange = $('#q').oninput = () => { when = $('#when').value; shown = 40; drawEvents(); };
 $('#lang').onclick = () => { lang = lang === 'el' ? 'en' : 'el'; mem.set('lang', lang); words(); drawAdd(); draw(); };
-words(); const start = CITIES.some(c => c.id === mem.get('city')) ? mem.get('city') : 'new-york';
+// A link can name the city, greek-events/?city=chicago. The visitor's own city is remembered as before.
+const asked = new URLSearchParams(location.search).get('city'), known = id => CITIES.some(c => c.id === id); words(); const start = known(asked) ? asked : known(mem.get('city')) ? mem.get('city') : 'new-york';
 loadData('greek-events/index.json').then(l => { counts = Object.fromEntries(l.map(x => [x.id, x.events])); cities(); }).catch(() => { /* the pills work without counts */ });
-const show = tabs($('.tabs'), id => { tab = id; if (cur) draw(); }); if (!fromLink()) choose(start); addEventListener('hashchange', fromLink);
+const show = tabs($('.tabs'), id => { tab = id; if (cur) draw(); }); if (!fromLink()) choose(start, start !== asked); addEventListener('hashchange', fromLink);
