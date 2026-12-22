@@ -2,6 +2,23 @@
 
 Newest first.
 
+## 3.28.0 (2026-12-22)
+
+### 0DTE Research Lab
+- Live Session now works like the engine of the original. It follows the price while the New York session is open (Binance every 2 seconds, Coinbase with every trade) and needs no reload. If the line breaks it connects again, and meanwhile it asks for the price every 30 seconds and says so.
+- "The rules, one by one": the opening range, its size, a close outside it before the cutoff, the direction and gamma, each with where it stands now.
+- An open trade shows its entry, stop and target, how far the price is from each, and the profit or loss of the moment.
+- "What the engine wrote": a log of every step with its time, from the first bar to the exit.
+- For Bitcoin and Ether the gamma rule uses the reading of the same morning, taken before the open. Without a reading the rule is off, and the page says so.
+- The last five sessions with the same rules are under it. If you turn alerts on, your browser tells you about a breakout, an entry or an exit while you look at another tab.
+- The live decisions come from the same code as the backtest. A test plays 260 made-up sessions with four sets of rules bar by bar and compares every one.
+
+### Greek Events
+- "Worth going out for": the next festivals, parades, dances, concerts and shows of a city stand above its full list, which begins with everything a parish writes in its calendar. Under them are the next ones of the cities around, with the distance.
+- A link to an event that was not among the first 40 of its city opened the city and not the event. Now it opens the event.
+- "NYE" in a title is New Year's Eve.
+- On a phone the row with your decisions fits on one line.
+
 ## 3.27.0 (2026-12-22)
 
 ### Argus

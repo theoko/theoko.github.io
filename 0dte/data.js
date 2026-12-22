@@ -62,6 +62,30 @@ export async function candles({ market = 'BTC', days = 60, now = Date.now(), onP
   throw new Error('No exchange answered: ' + errors.join('; '));
 }
 
+/** What each exchange sends while the market trades, and how to read it as [ms of the bar, o, h, l, c, closed]. Binance sends the bar every two seconds. Coinbase sends single trades, so its bar is put together here. */
+const LIVE = {
+  Binance: { url: m => `wss://data-stream.binance.vision/ws/${m.binance.toLowerCase()}@kline_5m`, read: j => { const k = j.k; return k && [k.t, +k.o, +k.h, +k.l, +k.c, !!k.x]; } },
+  Coinbase: { url: () => 'wss://ws-feed.exchange.coinbase.com', hello: m => ({ type: 'subscribe', product_ids: [m.coinbase], channels: ['ticker'] }), read: (j, was) => { const v = +j.price, t = Math.floor(Date.parse(j.time) / STEP) * STEP; if (j.type !== 'ticker' || !(v > 0) || !t) return null; return was && was[0] === t ? [t, was[1], Math.max(was[2], v), Math.min(was[3], v), v, false] : [t, v, v, v, v, false]; } },
+};
+/** How long to wait before the nth try to connect again: longer each time, at most a minute. */
+export const patience = n => Math.min(60, 1.5 * 2 ** n) * 1000;
+/**
+ * The bar that is forming, as the price moves. onBar gets [ms, o, h, l, c, closed]; onState gets 'live' at the first price and 'lost' when the line drops. It connects again by itself. Returns a function that ends it.
+ * An exchange that goes quiet without closing the line counts as lost after `quiet` ms.
+ */
+export function stream({ market = 'BTC', source = 'Binance', onBar, onState = () => {}, Socket = globalThis.WebSocket, quiet = 45000 }) {
+  const m = MARKETS[market], feed = LIVE[source]; let ws, tries = 0, over = !feed || !Socket, live = false, was = null, again, watch;
+  const lost = () => { clearTimeout(watch); if (over) return; if (ws) ws.onmessage = ws.onclose = ws.onerror = null; try { ws?.close(); } catch { /* it was closed already */ } if (live || !tries) onState('lost'); live = false; clearTimeout(again); again = setTimeout(open, patience(tries++)); };
+  const heard = () => { clearTimeout(watch); watch = setTimeout(lost, quiet); };
+  function open() {
+    if (over) return; try { ws = new Socket(feed.url(m)); } catch { return lost(); } heard();
+    ws.onopen = () => feed.hello && ws.send(JSON.stringify(feed.hello(m)));
+    ws.onmessage = e => { let b; try { b = feed.read(JSON.parse(e.data), was); } catch { return; } if (!b || !b.slice(0, 5).every(Number.isFinite)) return; was = b; heard(); if (!live) { live = true; tries = 0; onState('live'); } onBar(b); };
+    ws.onclose = ws.onerror = lost;
+  }
+  open(); return () => { over = true; clearTimeout(again); clearTimeout(watch); try { ws?.close(); } catch { /* it was closed already */ } };
+}
+
 /** Candles of whole days, midnight to midnight UTC, weekends included, from `from` to yesterday. Rows of [ms, o, h, l, c], oldest first. */
 export async function wholeDays({ market = 'BTC', from, now = Date.now(), get } = {}) {
   const m = MARKETS[market], D = 864e5, end = Math.floor(now / D) * D - 1, errors = [];
