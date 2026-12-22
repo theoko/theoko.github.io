@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { tsv, isoDate, cleanTicker, purchases, Prices, unsplit, outcomes, pick, stats, curve, drawdown, filled, pack, unpack } from '../stock-trends/backtest.js';
+import { tsv, isoDate, cleanTicker, purchases, Prices, unsplit, outcomes, pick, stats, curve, drawdown, filled, answer, pack, unpack } from '../stock-trends/backtest.js';
 const weekdays = n => { const out = []; let t = Date.UTC(2025, 0, 2); while (out.length < n) { const d = new Date(t); if (d.getUTCDay() % 6) out.push(d.toISOString().slice(0, 10).replace(/-/g, '')); t += 864e5; } return out; };
 /** Rows as the SEC prints them. at(t, i) is the close of trading day i, printed on the next settlement day. */
 const book = (days, syms, at, id = () => '000000000') => { const p = new Prices(new Set(syms)); let s = 'SETTLEMENT DATE|CUSIP|SYMBOL|QUANTITY (FAILS)|DESCRIPTION|PRICE\r\n'; for (let i = 0; i < days.length; i++) for (const t of syms) { const v = at(t, Math.max(0, i - 1)); if (v !== null) s += `${days[i]}|${id(t, i - 1)}|${t}|10|MADE UP INC|${v}\r\n`; } p.add(s + 'Trailer record count 1\r\n'); return p.done(); };
@@ -35,4 +35,7 @@ test('backtest: picks, averages after costs, and the account day by day', () => 
   const many = Array.from({ length: 240 }, (_, i) => E('T' + i, `2025-${String(1 + i % 12).padStart(2, '0')}-05`, 2e5, 1, 0.05 + (i % 7) / 100)).sort((a, b) => (a.d < b.d ? -1 : 1)), big = stats(many, 0, up); assert.ok(big.range[0] < big.over && big.over < big.range[1]); assert.deepEqual(stats(many, 0, up).range, big.range);
   const days = weekdays(40), p = book(days, ['A', 'B', 'SPY'], (t, i) => (t === 'SPY' ? 100 : t === 'A' ? 10 * 1.01 ** i : 10)), c = curve([{ t: 'A', i: 5 }, { t: 'B', i: 5 }], p, { hold: 10, cost: 0, least: 2 }); assert.equal(c.from, 5); near(c.value[10], (1.01 ** 10 + 1) / 2, 1e-6); near(c.value.at(-1), c.value[10]); assert.equal(c.value.length, p.days.length - 5); assert.equal(curve([{ t: 'A', i: 5 }], p, { least: 2 }), null);
   const paid = curve([{ t: 'B', i: 5 }], p, { hold: 10, cost: 0.02, least: 1 }); near(paid.value.at(-1), 0.99 * 0.99); near(drawdown([1, 2, 1, 3]), -0.5);
+});
+test('backtest: the page claims a difference only when the whole range agrees', () => {
+  assert.equal(answer({ range: [0.001, 0.02] })[0], 'yes'); assert.equal(answer({ range: [-0.02, -0.001] })[0], 'no'); assert.equal(answer({ range: [-0.01, 0.03] })[0], 'same'); assert.equal(answer({ range: null })[0], 'wait'); assert.equal(answer(null)[0], 'none');
 });

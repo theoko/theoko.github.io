@@ -98,3 +98,9 @@ export const drawdown = l => { let top = -Infinity, low = 0; for (const x of l) 
 /** Small rows for the page: ticker, name, filing day, thousands of dollars, buyers, top officer, the day it was bought, then the returns in tenths of a percent. */
 export const pack = e => [e.t, e.c, e.d, Math.round(e.value / 1000), e.buyers, e.top ? 1 : 0, e.i, ...e.r.map(v => (v == null ? null : Math.round(v * 1000)))];
 export const unpack = x => ({ t: x[0], c: x[1], d: x[2], value: x[3] * 1000, buyers: x[4], top: !!x[5], i: x[6], r: x.slice(7, 7 + HOLDS.length).map(v => (v == null ? null : v / 1000)) });
+
+/** What the numbers allow one to say, in words. */
+export function answer(s) {
+  if (!s) return ['none', 'No purchases fit.']; if (!s.range) return ['wait', 'Too early to tell.'];
+  return s.range[0] > 0 ? ['yes', 'Yes, these purchases did better.'] : s.range[1] < 0 ? ['no', 'No, these purchases did worse.'] : ['same', 'No clear difference.'];
+}
