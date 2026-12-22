@@ -6,6 +6,19 @@ X-WR-CALNAME:Greek events: Los Angeles
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
+UID:rorqse-1ot6voh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261221T080000Z
+DTEND:20261222T075900Z
+SUMMARY:Forefeast of the Nativity
+DESCRIPTION:&lt\;p&gt\;Saints\, Feasts\, and Readings for 12/21/2026Saints
+  and Feasts: Forefeast of the Nativity\; Martyr Juliana of Nicomedia\; Ri
+ ghteous Themistocles\; Peter\, Met. of MoscowStrict FastEpistle Reading: 
+ Hebrews 8:7-13Brethren\, if that first covenant had been faul\nSaint Soph
+ ia Greek Orthodox Cathedral
+URL:https://saintsophia.org/event/forefeast-of-the-nativity-2/
+END:VEVENT
+BEGIN:VEVENT
 UID:1xr94am-kfur6b@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261222
@@ -13,6 +26,19 @@ DTEND;VALUE=DATE:20261223
 SUMMARY:St. Anastasia
 DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19htlsz-1c9a83s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261222T080000Z
+DTEND:20261223T075900Z
+SUMMARY:Forefeast of the Nativity
+DESCRIPTION:&lt\;p&gt\;Saints\, Feasts\, and Readings for 12/22/2026Saints
+  and Feasts: Forefeast of the Nativity\; Great Martyr Anastasia of Rome\;
+  Martyrs Chrysogonus and Theodota\; Church of the Holy SepulchreStrict Fa
+ stEpistle Reading: Hebrews 9:8-23Brethren\, by this the Holy\nSaint Sophi
+ a Greek Orthodox Cathedral
+URL:https://saintsophia.org/event/forefeast-of-the-nativity/
 END:VEVENT
 BEGIN:VEVENT
 UID:19e9jk6-1gl7lvs@greek-community-events
@@ -391,6 +417,17 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church Program - November and De
 URL:https://saintspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1cc4xzu-1i7hlke@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T180000Z
+DTEND:20261227T190000Z
+SUMMARY:Liturgy
+LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
+  Capistrano\, CA\, 92675\, United States
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/liturgy-3/2026-12-27/
+END:VEVENT
+BEGIN:VEVENT
 UID:6ejkz6-1b0bhzw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T000000Z
@@ -565,6 +602,17 @@ DTEND:20270103T193000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:r61rl7-puoy87@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T180000Z
+DTEND:20270103T190000Z
+SUMMARY:Liturgy
+LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
+  Capistrano\, CA\, 92675\, United States
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/liturgy-3/2027-01-03/
 END:VEVENT
 BEGIN:VEVENT
 UID:o0dwze-wdutge@greek-community-events
@@ -805,6 +853,18 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:mg6dnw-1fufsff@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T040000Z
+SUMMARY:Greek Night At The Farm 3rd Annual Tavli Tournament
+LOCATION:Farmakis Farms (29932 Camino Capistrano\, San Juan Capistrano\, C
+ A 92675)
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/greek-night-at-the-farm-3rd-annual-tavli-t
+ ournament/
+END:VEVENT
+BEGIN:VEVENT
 UID:1bx71lx-jjgsnq@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T013000Z
@@ -935,6 +995,17 @@ DTEND:20270110T193000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:e2qzzb-9a0ejn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T180000Z
+DTEND:20270110T190000Z
+SUMMARY:Liturgy
+LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
+  Capistrano\, CA\, 92675\, United States
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/liturgy-3/2027-01-10/
 END:VEVENT
 BEGIN:VEVENT
 UID:1n4ab4a-1vo24by@greek-community-events
@@ -1108,6 +1179,17 @@ DTEND:20270117T193000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fgho7i-clgnbm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T180000Z
+DTEND:20270117T190000Z
+SUMMARY:Liturgy
+LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
+  Capistrano\, CA\, 92675\, United States
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/liturgy-3/2027-01-17/
 END:VEVENT
 BEGIN:VEVENT
 UID:1d1rgrr-1m9pc2b@greek-community-events
@@ -1327,6 +1409,17 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:859f4s-1dnt3dc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T180000Z
+DTEND:20270124T190000Z
+SUMMARY:Liturgy
+LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
+  Capistrano\, CA\, 92675\, United States
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/liturgy-3/2027-01-24/
+END:VEVENT
+BEGIN:VEVENT
 UID:1t9c1ql-18543x1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T193000Z
@@ -1517,6 +1610,18 @@ DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1xtqd8o-1wlccx4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T010000Z
+DTEND:20270131T050000Z
+SUMMARY:Greek Glendi (Dining\, Dancing\, Fellowship)
+LOCATION:The Huffington at Saint Sophia\, 1324 Normandie Ave\, Los Angeles
+ \, CA 90006\, USA
+DESCRIPTION:&lt\;p&gt\;RSVP Here&lt\;/p&gt\;\\n\nSaint Sophia Greek Orthod
+ ox Cathedral
+URL:https://saintsophia.org/event/greek-glendi-dining-dancing-fellowship/
+END:VEVENT
+BEGIN:VEVENT
 UID:1mu7w6t-el4ebq@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T013000Z
@@ -1611,6 +1716,17 @@ DTEND:20270131T193000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1udg9ty-p99rua@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T180000Z
+DTEND:20270131T190000Z
+SUMMARY:Liturgy
+LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
+  Capistrano\, CA\, 92675\, United States
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/liturgy-3/2027-01-31/
 END:VEVENT
 BEGIN:VEVENT
 UID:2oo2df-1cu4ll3@greek-community-events
