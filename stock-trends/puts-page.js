@@ -42,7 +42,7 @@ function card({ g, m, K }, { title }) {
 }
 /** The answers for the cards that are shown, four companies at a time. */
 let line = [], timer = 0; const results = k => new Promise(ok => { line.push([k, ok]); clearTimeout(timer); timer = setTimeout(() => { const l = line; line = []; const file = leapsFile(); ask(l.map(x => x[0]), async (k, a) => { const f = await file; for (const [n, ok] of l) if (n === k) ok([a, f]); }); }, 30); });
-const about = moves => h('div', { class: 'panel stack' }, h('h3', {}, 'Where the numbers come from'),
+const about = moves => h('div', { class: 'panel stack' }, h('h2', { class: 'h3' }, 'Where the numbers come from'),
   h('p', {}, `These are not market quotes, because quotes for stock options cannot be shown here for free. Each put is priced with the Black-Scholes formula from two things: how much the share moved between ${day(moves.days[0])} and ${day(moves.days[1])}, in closing prices that the SEC publishes, and what the insiders paid, taken as today’s price.`),
   h('p', {}, 'So use it as a yardstick. Look up the same put at your broker and type its bid. The card then says whether the market pays more or less than last year’s movement justifies.'),
   h('p', {}, h('a', { href: '#backtest=puts' }, 'Did these odds hold?'), ' Five years of insider purchases with a put sold on each one.'),

@@ -28,8 +28,8 @@ export function usual(list) {
 
 const DAY = 864e5, plus = (d, n) => new Date(Date.parse(d + 'T00:00Z') + n * DAY).toISOString().slice(0, 10), pc = x => `${(100 * Math.abs(x)).toFixed(Math.abs(x) < 0.0995 ? 1 : 0)}%`;
 export const near = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-/** “+12%, −8.1%, under 4.2% and +15%”, newest first. */
-export function moved(list) { const w = list.map(x => (x.move == null ? `under ${pc(x.under)}` : `${x.move < 0 ? '−' : '+'}${pc(x.move)}`)); return w.length < 2 ? w.join('') : `${w.slice(0, -1).join(', ')} and ${w.at(-1)}`; }
+/** “+12%, −8.1%, under 4.2% and +15%”, newest first, or “less than 4.2% each time”. */
+export function moved(list) { if (list.length > 1 && list.every(x => x.move == null)) return `less than ${pc(Math.max(...list.map(x => x.under)))} ${list.length === 2 ? 'both times' : 'each time'}`; const w = list.map(x => (x.move == null ? `under ${pc(x.under)}` : `${x.move < 0 ? '−' : '+'}${pc(x.move)}`)); return w.length < 2 ? w.join('') : `${w.slice(0, -1).join(', ')} and ${w.at(-1)}`; }
 /**
  * What the expected results mean for a put that ends in `days` days with a strike `under` (a fraction) below the price: { inside, text }.
  * next is the estimate of nextResults(), or null when the past reports give none, and past the record of the share.

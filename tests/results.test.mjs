@@ -26,7 +26,7 @@ test('a day of results: two steps next to each other count together, and unknown
 });
 test('usual move and words: the middle of the last results, and “under” stays “under”', () => {
   const l = [{ move: 0.12 }, { move: -0.081 }, { under: 0.042 }, { move: 0.15 }]; assert.deepEqual(usual(l), { size: 0.081, atMost: false }); assert.deepEqual(usual([{ under: 0.04 }, { under: 0.05 }, { move: 0.2 }]), { size: 0.05, atMost: true }); assert.equal(usual([{ move: 0.1 }]), null);
-  assert.equal(moved(l), '+12%, −8.1%, under 4.2% and +15%'); assert.equal(moved([{ move: -0.2 }]), '−20%'); assert.equal(moved([]), '');
+  assert.equal(moved(l), '+12%, −8.1%, under 4.2% and +15%'); assert.equal(moved([{ move: -0.2 }]), '−20%'); assert.equal(moved([]), ''); assert.equal(moved([{ under: 0.03 }, { under: 0.03 }, { under: 0.03 }]), 'less than 3.0% each time'); assert.equal(moved([{ under: 0.03 }, { under: 0.03 }]), 'less than 3.0% both times'); assert.equal(moved([{ under: 0.03 }]), 'under 3.0%');
 });
 test('a put and the results: before the end, just after it, later, overdue and unknown', () => {
   const o = { today: '2026-12-22', days: 30, under: 0.1 }, past = [{ move: 0.12 }, { move: -0.14 }, { under: 0.04 }], at = day => ({ day, was: '2025-01-01' });
