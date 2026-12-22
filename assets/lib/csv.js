@@ -1,5 +1,5 @@
-// RFC 4180-ish CSV: quoted fields, embedded commas/newlines, doubled quotes, CRLF, BOM.
-export function parseCsv(text) {
+// RFC 4180-ish CSV: quoted fields, embedded commas/newlines, doubled quotes, CRLF, BOM. `sep` is another separator than the comma.
+export function parseCsv(text, sep = ',') {
   const rows = []; let row = [], cur = '', q = false;
   const s = text.replace(/^\uFEFF/, '');
   for (let i = 0; i < s.length; i++) {
@@ -7,7 +7,7 @@ export function parseCsv(text) {
     if (q) {
       if (c === '"') { if (s[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c;
     } else if (c === '"') q = true;
-    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === sep) { row.push(cur); cur = ''; }
     else if (c === '\n' || c === '\r') { if (c === '\r' && s[i + 1] === '\n') i++; row.push(cur); cur = ''; if (row.length > 1 || row[0] !== '') rows.push(row); row = []; }
     else cur += c;
   }

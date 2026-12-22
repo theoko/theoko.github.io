@@ -18,6 +18,8 @@ const set = { least: 2, no: false, q: '' }, day = s => new Date(s + 'T12:00Z').t
 let kept; const read = load => (kept ||= load().then(d => ({ rows: voices(d), since: d.since, numberOf: d.numberOf })).catch(e => { kept = null; throw e; }));
 /** The five lines of one share. */
 const lines = (r, title) => h('ul', { class: 'voices' }, Object.entries(VOICES).map(([k, [n]]) => { const v = r.voices[k]; return h('li', { class: v ? (v.say > 0 ? 'yes' : 'no') : 'none' }, h('i', { 'aria-hidden': 'true' }, v ? (v.say > 0 ? '+' : '−') : '·'), h('span', {}, h('b', {}, n), h('small', {}, v ? words[k](v, title) : 'nothing either way'))); }));
+/** How many of the five speak for a share and how many against it, by its ticker. */
+export const leanings = load => read(load).then(d => new Map(d.rows.map(r => [r.t, r])), () => new Map());
 /** For the page of one company: what the five say about it, or nothing when none of them speaks. */
 export async function voicesOf(ticker, { load, title }) { let d; try { d = await read(load); } catch { return null; } const r = d.rows.find(x => x.t === ticker); return r && r.yes + r.no ? h('div', { class: 'panel stack' }, h('h3', {}, 'Five kinds of filings about it'), h('p', { class: 'muted' }, `${r.yes} for it, ${r.no} against it.`), lines(r, title), h('p', { class: 'small' }, h('a', { href: '#agreement' }, 'Shares that several of them agree on'))) : null; }
 

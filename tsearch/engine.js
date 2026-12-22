@@ -33,7 +33,12 @@ export class Engine {
   /** The pages that have a stem: page, weight, page, weight, … */
   pages(s) { const i = this.stemIds.get(s); return i === undefined ? NONE : this.posts[i]; }
   /** Adds the visitor's own files. They live in this page only and are ranked by words, since they have no place in the LSA space. */
-  addFiles(files) { for (const f of files) { const d = { i: this.docs.length, t: f.name, b: f.text, e: '', url: '', own: true }; this.docs.push(d); this.index(d); } this.avg = this.dl.reduce((a, b) => a + b, 0) / this.dl.length; }
+  addFiles(files) { for (const _ of this.adding(files)); }
+  /** The same in short steps, for hundreds of files at once. */
+  async grow(files, { slice = 12, rest = breath } = {}) { let t = performance.now(); for (const _ of this.adding(files)) if (performance.now() - t > slice) { await rest(); t = performance.now(); } }
+  *adding(files) { for (const [n, f] of files.entries()) { const { name, text, ...more } = f, d = { url: '', ...more, i: this.docs.length, t: name, b: text, e: '', own: true }; this.docs.push(d); this.index(d); if (n % 10 === 9) yield; } this.avg = this.dl.reduce((a, b) => a + b, 0) / this.dl.length; this.titled = null; }
+  /** Takes a file out again. Its words stay in the lists until the next visit, but no search finds them. */
+  dropFile(id) { for (const d of this.docs) if (d.own && d.file === id) { d.gone = true; d.b = ''; } this.titled = null; }
   idf(w) { const n = this.pages(w).length / 2; return n ? Math.log(1 + (this.docs.length - n + 0.5) / (n + 0.5)) : 0; }
   /** The query's place in LSA space, folded in through the pages that contain its words: u_q = Σ a(d,w) u_d / σ. */
   fold(q) {
@@ -48,17 +53,17 @@ export class Engine {
   search(query, { limit = 60, plain = false } = {}) {
     const { found, text, whole } = plain ? { found: [], text: query, whole: null } : this.read(query); query = text;
     const q = [...new Set(tokens(query))]; if (!q.length) return { q, hits: [], total: 0, found }; const bm = new Map(), hit = new Map();
-    q.forEach((w, n) => { const idf = this.idf(w); const p = this.pages(w); for (let j = 0; j < p.length; j += 2) { const i = p[j], f = p[j + 1]; bm.set(i, (bm.get(i) || 0) + idf * f * (K1 + 1) / (f + K1 * (1 - B + B * this.dl[i] / this.avg))); hit.set(i, (hit.get(i) || 0) | (1 << Math.min(n, 30))); } });
+    q.forEach((w, n) => { const idf = this.idf(w); const p = this.pages(w); for (let j = 0; j < p.length; j += 2) { const i = p[j], f = p[j + 1]; if (this.docs[i].gone) continue; bm.set(i, (bm.get(i) || 0) + idf * f * (K1 + 1) / (f + K1 * (1 - B + B * this.dl[i] / this.avg))); hit.set(i, (hit.get(i) || 0) | (1 << Math.min(n, 30))); } });
     const top = Math.max(1e-9, ...bm.values()), v = this.fold(q), out = [], phrase = words(query).join(' '), exact = whole ?? this.title(query), cnt = x => { let c = 0; for (; x; x &= x - 1) c++; return c; };
     // A page that has only the common half of the question ("black" of "black holes") is noise, unless it is close in meaning.
     const idfs = q.map(w => this.idf(w)), share = x => { let c = 0; q.forEach((_, n) => { if (x >> Math.min(n, 30) & 1) c += idfs[n]; }); return c; }; let full = 0; for (const x of hit.values()) full = Math.max(full, share(x));
-    for (const d of this.docs) { const b = (bm.get(d.i) || 0) / top, l = v && d.i < this.base ? Math.max(0, this.cosTo(v, d.i)) : 0; if (!b && l < 0.62) continue; if (b && d.i !== exact && l < 0.8 && share(hit.get(d.i)) < 0.5 * full) continue; const cover = cnt(hit.get(d.i) || 0) / Math.min(q.length, 30), pr = d.own ? 0 : Math.log1p(99 * this.ix.pr[d.i]) / Math.log(100); let s = b * (0.55 + 0.45 * cover) + 0.5 * l + 0.14 * pr * (b ? 1 : 0.5); if (d.i === exact) s += 1; else if (phrase.length > 3 && (' ' + words(d.t).join(' ') + ' ').includes(' ' + phrase + ' ')) s += 0.18; out.push({ d, score: s, parts: { words: b, meaning: l, rank: pr } }); }
+    for (const d of this.docs) { if (d.gone) continue; const b = (bm.get(d.i) || 0) / top, l = v && d.i < this.base ? Math.max(0, this.cosTo(v, d.i)) : 0; if (!b && l < 0.62) continue; if (b && d.i !== exact && l < 0.8 && share(hit.get(d.i)) < 0.5 * full) continue; const cover = cnt(hit.get(d.i) || 0) / Math.min(q.length, 30), pr = d.own ? 0 : Math.log1p(99 * this.ix.pr[d.i]) / Math.log(100); let s = b * (0.55 + 0.45 * cover) + 0.5 * l + 0.14 * pr * (b ? 1 : 0.5); if (d.i === exact) s += 1; else if (phrase.length > 3 && (' ' + words(d.t).join(' ') + ' ').includes(' ' + phrase + ' ')) s += 0.18; out.push({ d, score: s, parts: { words: b, meaning: l, rank: pr } }); }
     out.sort((a, b) => b.score - a.score || a.d.i - b.d.i); return { q, total: out.length, hits: out.slice(0, limit), exact: exact != null, found };
   }
   /** Closest known word for each unknown one, by edit distance, common words first. */
   suggest(query) {
     // A word that a single page uses is more often a typo than an answer, unless it is in a title.
-    const titled = this.titled ||= new Set(this.docs.flatMap(d => tokens(d.t)));
+    const titled = this.titled ||= new Set(this.docs.flatMap(d => (d.gone ? [] : tokens(d.t))));
     let changed = false; const out = words(query).map(w => { const s = stem(w); if (w.length < 4 || !tokens(w).length || this.stemIds.has(s) || this.names.get(w) != null) return w; let best = null, bs = Infinity; const max = w.length > 7 ? 2 : 1; for (const [t, k] of this.stemIds) { const n = this.posts[k].length / 2; if (Math.abs(t.length - s.length) > max || (n < 2 && !titled.has(t))) continue; const e = dist(s, t, max); if (e > max) continue; const x = e * 10 + (t[0] === s[0] ? 0 : 4) - Math.log(n); if (x < bs) { bs = x; best = t; } } if (!best) return w; changed = true; return this.spelled(best); }); return changed ? out.join(' ') : null;
   }
   /** The word that most pages use for a stem. */

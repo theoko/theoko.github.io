@@ -2,6 +2,21 @@
 
 Newest first.
 
+## 3.26.0 (2026-12-22)
+
+### Stock Trends
+- "Your account", under Portfolio: open the file of positions that your broker lets you download, or paste its table. The page reads the files of Fidelity, Interactive Brokers and Schwab and any other table with a symbol and a quantity. The file is read on your device and is not sent anywhere, and account numbers are dropped. Only the SEC is asked, about each company that you hold.
+- "What deserves a look" first: a sold option past its strike with two weeks or less left, sold calls without the shares for them, sold puts that need more money than the cash in the file, serious filings, a share that is a quarter of the account or more, results expected within two weeks, and insiders who bought.
+- A table says for each share what insiders, members of the House and five kinds of filings did with it, and its fear and greed.
+- Each option in one sentence: what you must or may do, until when, and how far the price is from there. A put or call that you hold behind a sold one counts as its limit.
+- Build and Following know the shares you hold.
+
+### tSearch
+- "Your files": add PDF, Word, OpenDocument, EPUB, Markdown, web pages, tables, code, a whole folder, or the bookmarks of your browser, and search them together with the pages. They are read in the page and stay in your browser, or are gone when you leave if you prefer that.
+- They have their own tab with an answer from your own words, a box above the normal results, and a page for every file that shows the places where your words stand. Notes that link to each other with [[names]] show their links both ways.
+- The list of pages that the first tSearch kept in JSON opens here too.
+- A PDF that is locked, that holds only pictures, or whose letters cannot be told says so and is left out.
+
 ## 3.25.0 (2026-12-22)
 
 ### Dev Env AI
