@@ -8,8 +8,8 @@ export function sides(query) { const q = query.trim().replace(/\s+/g, ' '); for 
 
 const bare = t => t.replace(/\s*\([^)]*\)$/, '');
 /** The words of a title without what only says that it is a company or a club: "Tesla, Inc." is called Tesla, "Delta Air Lines" Delta, "Chelsea F.C." Chelsea. */
-const FORM = /(?<=\S)[\s,]+(inc|corp|corporation|company|co|ltd|limited|plc|llc|ag|sa|se|nv|spa|group|holdings|air ?lines?|airways|(a\.?)?f\.?c)\.?$/i;
-const called = t => { let s = bare(t); while (FORM.test(s)) s = s.replace(FORM, ''); return words(s); };
+const FORM = /^(.*[^\s,])[\s,]+(?:inc|corp|corporation|company|co|ltd|limited|plc|llc|ag|sa|se|nv|spa|group|holdings|air ?lines?|airways|(?:a\.?)?f\.?c)\.?$/i;
+const called = t => { let s = bare(t); while (FORM.test(s)) s = s.replace(FORM, '$1'); return words(s); };
 /** The pages of the index that carry this name, in English or in Greek. */
 export function pagesOf(engine, name) { const k = words(name).join(' '), out = engine.docs.filter(d => !d.note && !d.own && d.i < engine.base && [d.t, bare(d.t), d.e, bare(d.e)].some(t => t && words(t).join(' ') === k)); if (out.length) return out; const s = engine.names.find(name).find(f => f.from === 0 && f.to === words(name).length), i = s?.i ?? engine.stems.get(words(name).map(w => engine.stem(w)).filter(Boolean).join(' ')); return i == null || engine.docs[i].note ? [] : [engine.docs[i]]; }
 const near = (engine, a, b) => { const k = engine.ix.k; let s = 0; for (let c = 0; c < k; c++) s += engine.vec[a * k + c] * engine.vec[b * k + c]; return s; };
