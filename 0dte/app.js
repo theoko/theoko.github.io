@@ -1,6 +1,7 @@
-import { $, h, fill, tabs, toast, download, money, pct } from '../assets/lib/dom.js';
+import { $, h, fill, tabs, toast, download, money, pct, compact } from '../assets/lib/dom.js';
 import { lineChart, barChart, candleChart } from '../assets/lib/chart.js';
 import { toCsv } from '../assets/lib/csv.js';
+import { chain, gammaByStrike } from '../assets/lib/deribit.js';
 import * as E from './engine.js';
 import { simulate, btcBars } from './data.js';
 
@@ -135,6 +136,24 @@ $('#liveBtn').onclick = e => {
 };
 $('#notifyBtn').onclick = async () => { if (!('Notification' in window)) return toast('This browser has no notifications.'); const p = await Notification.requestPermission(); toast(p === 'granted' ? 'Alerts are on while this page stays open.' : 'Alerts are blocked in your browser settings.'); };
 
+// ---------- gamma map ----------
+let book = null;
+async function loadGamma() {
+  const cur = $('#gCur').value; busy($('#gammaOut'), 'Loading open options from Deribit');
+  try { book = { cur, ...await chain(cur) }; } catch (e) { book = null; return fill($('#gammaOut'), h('div', { class: 'note bad' }, `The options did not load: ${e.message}. Try again in a minute.`)); }
+  const keep = $('#gExp').value, ex = [...new Set(book.rows.map(r => r.expiry))].sort((a, b) => a - b), name = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  fill($('#gExp'), h('option', { value: 'all' }, 'All expiries'), ex.map((t, i) => h('option', { value: t }, name(t) + (i ? '' : ' (next)')))); if ([...$('#gExp').options].some(o => o.value === keep)) $('#gExp').value = keep; drawGamma();
+}
+function drawGamma() {
+  if (!book) return; const v = $('#gExp').value, rows = v === 'all' ? book.rows : book.rows.filter(r => r.expiry === +v), g = gammaByStrike(rows, book.spot, book.at), near = g.list.filter(x => Math.abs(x.K / book.spot - 1) <= 0.2), c = h('div'), usd = n => '$' + n.toLocaleString('en-US', { maximumFractionDigits: 0 });
+  if (!g.list.length) return fill($('#gammaOut'), h('div', { class: 'note' }, 'Nobody holds options for this expiry.'));
+  fill($('#gammaOut'), h('div', { class: 'metrics' }, metric(book.cur + ' price', usd(book.spot)), metric('Net gamma for a 1% move', compact(g.net), g.net > 0 ? 'good' : 'bad'), metric('Call wall', usd(g.callWall)), metric('Put wall', usd(g.putWall))),
+    h('p', {}, g.net > 0 ? 'Net gamma is positive. Hedging tends to sell rallies and buy dips, which calms the price.' : 'Net gamma is negative. Hedging tends to chase the move, which makes swings larger.'),
+    h('div', { class: 'panel stack' }, h('h3', {}, `Net gamma by strike, within 20% of the price`), c), h('p', { class: 'muted small' }, `Read at ${new Date(book.at).toLocaleTimeString()} from ${rows.length.toLocaleString('en-US')} options. Nobody publishes who holds what, so this uses the common assumption that dealers are long calls and short puts.`));
+  near.length ? barChart(c, { values: near.map(x => x.net), labels: near.map(x => usd(x.K)), label: 'Net gamma in dollars for a 1% move, by strike', fmt: compact }) : fill(c, h('p', { class: 'muted' }, 'No strikes this close to the price.'));
+}
+$('#gammaForm').onsubmit = e => { e.preventDefault(); loadGamma(); }; $('#gCur').onchange = loadGamma; $('#gExp').onchange = drawGamma;
+
 // ---------- form ----------
 const srcUi = () => { const v = $('#source').value; $('#csvBox').hidden = v !== 'csv'; $('#simBox').hidden = v !== 'sim'; };
 $('#source').onchange = () => { srcUi(); $('#mult').value = $('#source').value === 'btc' ? 0.1 : 5; };
@@ -145,5 +164,5 @@ $('#gex').onchange = async e => {
 $('#preset').onclick = () => { $('#direction').value = 'SHORT'; $('#stop').value = 0.5; $('#target').value = 1; $('#maxOrb').value = 30; $('#chop').value = 1; $('#dirgex').checked = false; run(); };
 $('#form').onsubmit = e => { e.preventDefault(); run(); };
 srcUi();
-tabs($('.tabs'), id => { if (id === 'spread') spread(); });
+tabs($('.tabs'), id => { if (id === 'spread') spread(); if (id === 'gamma' && !book) loadGamma(); });
 run();

@@ -1,0 +1,31 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { parseFormIndex, parseForm4, parseHolder, parseHouseIndex, parsePtr, parseLobby } from '../stock-trends/parse.js';
+import { price, analyse, payoff } from '../stock-trends/options.js';
+const near = (a, b, e = 1e-3) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
+test('form index: names with spaces, both date styles', () => {
+  const r = parseFormIndex('Form Type   Company Name   CIK   Date Filed  File Name\n-----\n4                SAMPLE CO INC                    1234567     20261221    edgar/data/1234567/0001234567-26-000001.txt\nSCHEDULE 13D/A   OTHER CORP /DE/      99  2026-12-21  edgar/data/99/0000000099-26-000002.txt');
+  assert.deepEqual(r.map(x => [x.form, x.company, x.cik, x.date, x.acc]), [['4', 'SAMPLE CO INC', 1234567, '2026-12-21', '0001234567-26-000001'], ['SCHEDULE 13D/A', 'OTHER CORP /DE/', 99, '2026-12-21', '0000000099-26-000002']]);
+});
+const T = (code, sh, px) => `<nonDerivativeTransaction><transactionDate><value>2026-12-18</value></transactionDate><transactionCoding><transactionCode>${code}</transactionCode></transactionCoding><transactionAmounts><transactionShares><value>${sh}</value></transactionShares><transactionPricePerShare>${px === null ? '<footnoteId id="F1"/>' : `<value>${px}</value>`}</transactionPricePerShare></transactionAmounts><postTransactionAmounts><sharesOwnedFollowingTransaction><value>5000</value></sharesOwnedFollowingTransaction></postTransactionAmounts></nonDerivativeTransaction>`;
+test('Form 4: purchases are summed, grants and unpriced rows are not trades', () => {
+  const x = parseForm4(`<XML><ownershipDocument><issuer><issuerCik>0000000042</issuerCik><issuerName>A &amp; B Corp</issuerName><issuerTradingSymbol>abc</issuerTradingSymbol></issuer><reportingOwner><reportingOwnerId><rptOwnerName>Sample Person</rptOwnerName></reportingOwnerId><reportingOwnerRelationship><isDirector>1</isDirector><isOfficer>true</isOfficer><officerTitle>CFO</officerTitle></reportingOwnerRelationship></reportingOwner><aff10b5One>0</aff10b5One>${T('P', 100, 10)}${T('P', 300, 12)}${T('A', 999, 0)}${T('S', 50, null)}</ownershipDocument></XML>`);
+  assert.equal(x.ticker, 'ABC'); assert.equal(x.company, 'A & B Corp'); assert.equal(x.role, 'CFO, Director'); assert.equal(x.plan, false); assert.deepEqual(x.trades, [{ code: 'P', shares: 400, value: 4600, date: '2026-12-18', after: 5000, price: 11.5 }]); assert.equal(parseForm4('<html>not a filing</html>'), null);
+});
+test('13D and 13G: subject, holder and percent from either schema', () => {
+  const head = '<SEC-HEADER>\nSUBJECT COMPANY:\n COMPANY DATA:\n  COMPANY CONFORMED NAME:   TARGET INC\n  CENTRAL INDEX KEY:   0000000007\nFILED BY:\n COMPANY DATA:\n  COMPANY CONFORMED NAME:   BIG FUND LP\n  CENTRAL INDEX KEY:   0000000008\n</SEC-HEADER>';
+  assert.deepEqual(parseHolder(head + '<percentOfClass>5.1</percentOfClass><percentOfClass>9.9</percentOfClass><aggregateAmountOwned>1,200.00</aggregateAmountOwned>'), { company: 'TARGET INC', cik: 7, holder: 'BIG FUND LP', pct: 9.9, shares: 1200 }); assert.equal(parseHolder(head + '<ns1:classPercent>6.2</ns1:classPercent>').pct, 6.2); assert.equal(parseHolder('nothing'), null);
+});
+test('House reports: only trade reports, wrapped rows, partial sales, open-ended amounts', () => {
+  assert.deepEqual(parseHouseIndex('<FinancialDisclosure><Member><Last>Sample</Last><First>Pat</First><FilingType>P</FilingType><StateDst>ZZ01</StateDst><Year>2026</Year><FilingDate>1/5/2026</FilingDate><DocID>20000001</DocID></Member><Member><Last>Other</Last><FilingType>C</FilingType><DocID>2</DocID></Member></FinancialDisclosure>'), [{ name: 'Pat Sample', type: 'P', district: 'ZZ01', year: 2026, filed: '2026-01-05', id: '20000001' }]);
+  const t = parsePtr('       SP    Alphabet Inc. - Class A Common  S (partial)  12/02/2026 12/05/2026   $15,001 -\n             Stock (GOOGL) [ST]                                                   $50,000\n       F      S     : New\n       JT    Apple Inc. (AAPL) [ST]          P           12/03/2026 12/05/2026   $1,001 - $15,000\n');
+  assert.deepEqual(t.map(x => [x.ticker, x.asset, x.side, x.owner, x.date, x.lo, x.hi]), [['GOOGL', 'Alphabet Inc. - Class A Common Stock', 'Partial sale', 'Spouse', '2026-12-02', 15001, 50000], ['AAPL', 'Apple Inc.', 'Buy', 'Joint', '2026-12-03', 1001, 15000]]); assert.deepEqual(parsePtr('a scan without text'), []);
+});
+test('lobbying: income wins over expenses, missing amounts stay missing', () => { const r = parseLobby({ results: [{ filing_uuid: 'a', income: '50000.00', expenses: null, client: { name: 'C' }, registrant: { name: 'R' }, dt_posted: '2026-12-01T10:00:00-05:00', lobbying_activities: [{ general_issue_code_display: 'Trade', description: 'x' }, { general_issue_code_display: 'Trade' }] }, { filing_uuid: 'b', income: null, expenses: null }] }); assert.deepEqual([r[0].amount, r[0].issues, r[0].posted, r[1].amount], [50000, ['Trade'], '2026-12-01', null]); });
+test('option prices match the textbook values', () => { near(price({ type: 'call', S: 100, K: 100, T: 1, iv: 0.2, r: 0.05 }), 10.4506); near(price({ type: 'put', S: 100, K: 100, T: 1, iv: 0.2, r: 0.05 }), 5.5735); });
+test('strategy results: closed form agrees with adding up the payoff numerically', () => {
+  const m = { S: 100, T: 30 / 365, iv: 0.3, r: 0.04 }, P = (type, K) => price({ type, K, ...m }), L = (type, side, K, premium = type === 'stock' ? 100 : P(type, K)) => ({ type, side, K, premium, qty: 1 });
+  for (const legs of [[L('put', -1, 95)], [L('put', 1, 85), L('put', -1, 90), L('call', -1, 110), L('call', 1, 115)], [L('call', 1, 100), L('put', 1, 100)], [L('stock', 1, 0), L('call', -1, 105)], [L('call', -1, 105)]]) {
+    const a = analyse(legs, m), v = m.iv * Math.sqrt(m.T); let pop = 0, ev = 0; const n = 40001, h = 16 / (n - 1); for (let i = 0; i < n; i++) { const z = -8 + i * h, w = Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI) * h, y = payoff(legs, m.S * Math.exp(m.r * m.T - v * v / 2 + v * z)); if (y > 0) pop += w; ev += w * y * 100; } near(a.pop, pop, 2e-3); near(a.ev, ev, 0.05);
+  }
+  assert.equal(analyse([L('call', -1, 105)], m).min, -Infinity); assert.equal(analyse([L('put', -1, 95, 2)], m).max, 200); assert.deepEqual(analyse([L('put', -1, 95, 2)], m).breakevens, [93]);
+});

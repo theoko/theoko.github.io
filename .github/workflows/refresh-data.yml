@@ -15,8 +15,7 @@ on:
       - "tsearch/seeds.js"
 
 permissions:
-  contents: write
-  pages: write
+  contents: read
 
 concurrency:
   group: refresh-data-${{ github.ref }}
@@ -24,45 +23,62 @@ concurrency:
 
 jobs:
   collect:
+    name: ${{ matrix.name }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Public filings, folder: stock-trends, run: "node scripts/stock-trends.mjs --days 5 --minutes 14" }
+          - { name: Community events, folder: greek-events, run: "node scripts/greek-events.mjs --minutes 18" }
+          - { name: Search index, folder: tsearch, run: "node scripts/tsearch.mjs --max-age 6 --minutes 14" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+        with:
+          # The tip of the branch, not the commit that started the run: an earlier run may have added data since.
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Install PDF tools
+        if: matrix.folder == 'stock-trends'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils unzip
-      - name: Public filings
-        id: filings
+      - name: Collect
+        id: collect
         continue-on-error: true
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
-        run: node scripts/stock-trends.mjs --days 5 --minutes 14
-      - name: Community events
-        id: events
-        continue-on-error: true
-        run: node scripts/greek-events.mjs --minutes 18
-      - name: Search index
-        id: search
-        continue-on-error: true
-        run: node scripts/tsearch.mjs --max-age 6 --minutes 14
+        run: ${{ matrix.run }}
       - name: Save what changed
-        id: save
+        env:
+          FOLDER: ${{ matrix.folder }}
+          NAME: ${{ matrix.name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          if git diff --cached --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
-          git commit -q -m "chore(data): refresh collected data"
-          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
-          echo "changed=yes" >> "$GITHUB_OUTPUT"
-      - name: Rebuild the site
-        # GitHub Pages does not rebuild by itself after a push made with the workflow token.
-        if: steps.save.outputs.changed == 'yes' && github.ref_name == github.event.repository.default_branch
-        env:
+          mkdir -p "data/$FOLDER" && git add "data/$FOLDER"
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -q -m "chore(data): refresh ${NAME,,}"
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            git rebase --abort 2>/dev/null || true; sleep $((i * 4))
+          done
+          echo "::error::The collected data could not be pushed"; exit 1
+      - name: Report a failed collector
+        if: steps.collect.outcome == 'failure'
+        run: exit 1
+
+  publish:
+    # GitHub Pages does not rebuild by itself after a push made with the workflow token.
+    needs: collect
+    if: always() && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+    steps:
+      - env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
-      - name: Report a failed collector
-        if: steps.filings.outcome == 'failure' || steps.events.outcome == 'failure' || steps.search.outcome == 'failure'
-        run: exit 1

@@ -15,7 +15,7 @@
 <header class="top"><a class="home" href="../">Theodore <i>Konstantopoulos</i></a><nav aria-label="Site"><a href="../#0dte-research-lab">About this project</a></nav></header>
 <main class="wrap">
   <div class="intro"><h1>0DTE Research Lab</h1><p>Test a 15-minute opening-range breakout with gamma-exposure filters. Everything runs in this page, and files you open stay on your device.</p></div>
-  <div class="tabs" aria-label="Sections"><button data-tab="backtest">Backtest</button><button data-tab="sweep">Parameter sweep</button><button data-tab="spread">3:30 spread</button><button data-tab="live">Live session</button><button data-tab="rules">Rules and limits</button></div>
+  <div class="tabs" aria-label="Sections"><button data-tab="backtest">Backtest</button><button data-tab="sweep">Parameter sweep</button><button data-tab="spread">3:30 spread</button><button data-tab="live">Live session</button><button data-tab="gamma">Gamma map</button><button data-tab="rules">Rules and limits</button></div>
 
   <section data-panel="backtest" class="cols">
     <form id="form" class="panel fields">
@@ -53,6 +53,12 @@
     <div class="row"><button class="btn primary" id="liveBtn">Start watching</button><button class="btn" id="notifyBtn">Alert me on this device</button></div><div id="liveOut" class="stack"></div>
   </section>
 
+  <section data-panel="gamma" class="stack" hidden>
+    <p class="muted">Where option hedging is likely to slow the price down or speed it up, from every open option on Deribit right now.</p>
+    <form class="row" id="gammaForm"><label class="field">Market<select id="gCur"><option value="BTC">Bitcoin</option><option value="ETH">Ether</option></select></label><label class="field">Expiries<select id="gExp"></select></label><button class="btn" type="submit">Refresh</button></form>
+    <div id="gammaOut" class="stack"></div>
+  </section>
+
   <section data-panel="rules" class="stack" hidden>
     <div class="panel stack"><h2>What the engine does</h2><p>It records the high and low from 9:30 to 9:44 New York time, then waits for a bar to close beyond either one, up to the 10:15 bar. If the filters allow it, it enters once, checks the stop before the target on every later bar, and closes by 15:55. One trade a day.</p>
     <p>Gamma exposure comes from your file if you load one. Each row is an end-of-day value, so it is applied to the next session only. Days without a row use an estimate from the size of the opening range.</p></div>
@@ -60,7 +66,7 @@
     <div class="panel stack"><h2>What it is not</h2><p>This is a research tool, not trading advice. BTC stands in because its intraday prices are public. S&amp;P 500 intraday and options data are licensed, so none is published here; load your own file to test the index.</p></div>
   </section>
 </main>
-<footer class="foot"><div><span>Research only. No orders are placed.</span><span>BTC candles: Binance public data, or Coinbase if Binance does not answer.</span></div></footer>
+<footer class="foot"><div><span>Research only. No orders are placed.</span><span>BTC candles: Binance public data, or Coinbase if Binance does not answer. Options: Deribit.</span></div></footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>
