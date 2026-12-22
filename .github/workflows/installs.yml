@@ -26,12 +26,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # --init ends processes that were left behind, which the installer of MySQL waits for. On the other two it would be in the way of Docker's own packages.
         include:
-          - { system: linux, image: "ubuntu:24.04", ready: "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq sudo git tzdata && echo 'Defaults env_keep += DEBIAN_FRONTEND' > /etc/sudoers.d/quiet" }
-          - { system: fedora, image: "fedora:latest", ready: "dnf install -y -q sudo git tar gzip" }
-          - { system: arch, image: "archlinux:latest", ready: "pacman -Syu --noconfirm --needed sudo git" }
-    # --init ends processes that were left behind. MySQL waits for that when it is installed.
-    container: { image: "${{ matrix.image }}", options: --init }
+          - { system: linux, image: "ubuntu:24.04", options: "--init", ready: "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq sudo git tzdata && echo 'Defaults env_keep += DEBIAN_FRONTEND' > /etc/sudoers.d/quiet" }
+          - { system: fedora, image: "fedora:latest", options: "--hostname fedora", ready: "dnf install -y -q sudo git tar gzip" }
+          - { system: arch, image: "archlinux:latest", options: "--hostname arch", ready: "pacman -Syu --noconfirm --needed sudo git" }
+    container: { image: "${{ matrix.image }}", options: "${{ matrix.options }}" }
     steps:
       - run: ${{ matrix.ready }}
       - uses: actions/checkout@v5
