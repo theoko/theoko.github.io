@@ -6,18 +6,8 @@ X-WR-CALNAME:Greek events: London
 X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1e1teuo-k7vwxk@greek-community-events
-DTSTAMP:20261222T021600Z
-DTSTART:20270101T000000Z
-DTEND:20270101T235900Z
-SUMMARY:Bank Holiday
-DESCRIPTION:St Cyprian's Greek Orthodox Primary Academy
-URL:https://www.stcypriansprimaryacademy.co.uk/school-calendar/bank-holida
- y-21/
-END:VEVENT
-BEGIN:VEVENT
 UID:18s7sly-1hy78pk@greek-community-events
-DTSTAMP:20261222T021600Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270106T090000Z
 DTEND:20270106T100000Z
 SUMMARY:Open Morning
@@ -27,7 +17,7 @@ URL:https://www.stcypriansprimaryacademy.co.uk/school-calendar/open-mornin
 END:VEVENT
 BEGIN:VEVENT
 UID:1388i4r-gttwz6@greek-community-events
-DTSTAMP:20261222T021600Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270215T000000Z
 DTEND:20270219T235900Z
 SUMMARY:Half term
@@ -36,53 +26,13 @@ URL:https://www.stcypriansprimaryacademy.co.uk/school-calendar/half-term-3
  0/
 END:VEVENT
 BEGIN:VEVENT
-UID:unb8e1-127euxt@greek-community-events
-DTSTAMP:20261222T021600Z
-DTSTART:20270326T000000Z
-DTEND:20270326T235900Z
-SUMMARY:Bank Holiday
-DESCRIPTION:St Cyprian's Greek Orthodox Primary Academy
-URL:https://www.stcypriansprimaryacademy.co.uk/school-calendar/bank-holida
- y-22/
-END:VEVENT
-BEGIN:VEVENT
-UID:1612msk-wrxxek@greek-community-events
-DTSTAMP:20261222T021600Z
-DTSTART:20270328T230000Z
-DTEND:20270329T225900Z
-SUMMARY:Bank Holiday
-DESCRIPTION:St Cyprian's Greek Orthodox Primary Academy
-URL:https://www.stcypriansprimaryacademy.co.uk/school-calendar/bank-holida
- y-23/
-END:VEVENT
-BEGIN:VEVENT
-UID:airtjq-1qnnfjm@greek-community-events
-DTSTAMP:20261222T021600Z
-DTSTART:20270329T230000Z
-DTEND:20270409T225900Z
-SUMMARY:Easter Holiday
-DESCRIPTION:St Cyprian's Greek Orthodox Primary Academy
-URL:https://www.stcypriansprimaryacademy.co.uk/school-calendar/easter-holi
- day-6/
-END:VEVENT
-BEGIN:VEVENT
 UID:ia4yve-6732fd@greek-community-events
-DTSTAMP:20261222T021600Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270429T230000Z
 DTEND:20270430T225900Z
 SUMMARY:Inset Day
 DESCRIPTION:St Cyprian's Greek Orthodox Primary Academy
 URL:https://www.stcypriansprimaryacademy.co.uk/school-calendar/inset-day-1
  5/
-END:VEVENT
-BEGIN:VEVENT
-UID:4365wa-zpiag2@greek-community-events
-DTSTAMP:20261222T021600Z
-DTSTART:20270502T230000Z
-DTEND:20270503T225900Z
-SUMMARY:Bank Holiday
-DESCRIPTION:St Cyprian's Greek Orthodox Primary Academy
-URL:https://www.stcypriansprimaryacademy.co.uk/school-calendar/bank-holida
- y-24/
 END:VEVENT
 END:VCALENDAR
