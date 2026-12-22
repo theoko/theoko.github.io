@@ -24,6 +24,11 @@ function rate(v) { if (/^MAL-/.test(v.id)) return 'malicious'; const said = Stri
 export function same(list) {
   const groups = []; for (const v of list) { const ids = new Set([v.id, ...(v.aliases || [])]), hit = groups.filter(g => [...ids].some(i => g.ids.has(i))); const g = { ids, all: [v] }; for (const o of hit) { for (const i of o.ids) g.ids.add(i); g.all.push(...o.all); groups.splice(groups.indexOf(o), 1); } groups.push(g); } return groups;
 }
+const major = v => parseInt(v, 10);
+/** A version that may break what uses it: another first number, or another second one while the first is 0. */
+export const leap = (from, to) => !!to && (major(from) !== major(to) || (major(to) === 0 && from.split('.')[1] !== to.split('.')[1]));
+/** The furthest one can go without a big step, and how many holes that closes. null when the version that closes all of them is no big step. */
+function near(version, holes, fixes) { if (!leap(version, fixes.at(-1))) return null; const to = fixes.filter(f => !leap(version, f)).at(-1); return to ? { to, closes: holes.filter(x => x.fix && order(x.fix, to) <= 0).length } : null; }
 /** What the page says about one package: its holes, the worst first, and the version that closes all of them. */
 export function judge(p, found) {
   const holes = same(found.filter(v => v && !v.withdrawn)).map(({ ids, all }) => {
@@ -31,7 +36,7 @@ export function judge(p, found) {
     const text = (all.find(v => v.id === main.id)?.summary || all.find(v => v.summary)?.summary || (main.details || '').replace(/[#*`]/g, '').trim().split(/\n|(?<=\.)\s/)[0] || '').trim();
     return { id: main.id, cve: [...ids].filter(i => /^CVE-/.test(i)).sort()[0] || '', level, text: text.length > 220 ? `${text.slice(0, 217)}…` : text, fix: fixes.at(-1) || '', since: main.published?.slice(0, 10) || '' };
   }).sort((a, b) => RANK.indexOf(a.level) - RANK.indexOf(b.level) || (a.since < b.since ? 1 : -1));
-  const bad = holes.some(x => x.level === 'malicious'), fixes = holes.map(x => x.fix).filter(Boolean).sort(order); return { ...p, holes, worst: holes[0]?.level, to: bad ? '' : fixes.at(-1) || '', open: holes.filter(x => !x.fix).length };
+  const bad = holes.some(x => x.level === 'malicious' && !x.fix), fixes = holes.map(x => x.fix).filter(Boolean).sort(order); return { ...p, holes, worst: holes[0]?.level, to: bad ? '' : fixes.at(-1) || '', near: bad ? null : near(p.version, holes, fixes), open: holes.filter(x => !x.fix).length };
 }
 async function reach(get, url, body) { let r; try { r = await get(url, body && { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); } catch { throw Error('OSV.dev did not answer. Check your connection and try again.'); } if (!r.ok) throw Error(`OSV.dev answered with an error (${r.status}). Try again later.`); return r.json(); }
 /** The numbers of the holes of each package, in the order of the list. */
@@ -54,5 +59,9 @@ export function remedy(p) {
   if (!p.direct) return { npm: `npm update ${n}`, yarn2: `yarn up ${n} --recursive`, pnpm: `pnpm update ${n} --depth Infinity`, uv: `uv lock --upgrade-package ${n}`, poetry: `poetry update ${n}`, pdm: `pdm update --update-reuse ${n}`, pipenv: `pipenv upgrade ${n}`, go: `go get ${n}@v${to}`, cargo: `cargo update -p ${q(`${p.name}@${p.version}`)}`, bundler: `bundle update ${n} --conservative`, composer: `composer update ${n} -W`, dotnet: `dotnet add package ${n} --version ${to}`, pub: `dart pub upgrade ${n}` }[p.tool] || null;
   return { npm: `npm install ${n}@${to}${dev('--save-dev')}`, yarn: `yarn add ${n}@^${to}${dev('--dev')}`, yarn2: `yarn add ${n}@^${to}${dev('--dev')}`, pnpm: `pnpm add ${n}@^${to}${dev('--save-dev')}`, bun: `bun add ${n}@^${to}${dev('--dev')}`, uv: `uv add ${q(`${p.name}>=${to}`)}${dev('--dev')}`, poetry: `poetry add ${q(`${p.name}@>=${to}`)}${dev('--group dev')}`, pdm: `pdm add ${q(`${p.name}>=${to}`)}${dev('--dev')}`, pipenv: `pipenv install ${q(`${p.name}>=${to}`)}${dev('--dev')}`, go: `go get ${n}@v${to}`, cargo: `cargo add ${q(`${p.name}@${to}`)}`, composer: `composer require ${q(`${p.name}:^${to}`)}${dev('--dev')} -W`, dotnet: `dotnet add package ${n} --version ${to}`, pub: `dart pub add ${q(`${p.name}:^${to}`)}` }[p.tool] || null;
 }
+/** The same commands with as few lines as possible: tools that take several names get them at once. */
+export function together(commands) { const m = new Map(); for (const c of new Set(commands)) { const x = /^(npm update|poetry update|pipenv upgrade|dart pub upgrade) (\S+)$/.exec(c); if (!x) m.set(c, c); else m.set(x[1], m.has(x[1]) ? `${m.get(x[1])} ${x[2]}` : c); } return [...m.values()]; }
+/** The packages that the project asks for itself and that bring in the most of the others: [name, how many]. */
+export function bringers(hit) { const m = new Map(); for (const p of hit) if (!p.direct && p.via[0]) m.set(p.via[0], (m.get(p.via[0]) || 0) + 1); return [...m].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 3); }
 /** What to write where there is no command. */
 export const edit = p => (!p.to ? '' : { pip: `Write ${p.name}==${p.to} in ${p.files[0]}.`, maven: `Write version ${p.to} in ${p.files[0]}.`, gradle: `Ask for ${p.to} in the build file, then write the lock file again.`, bundler: `Ask for "~> ${p.to}" in the Gemfile, then run bundle install.`, yarn: `Add "resolutions": { "${p.name}": "^${p.to}" } to package.json, then run yarn install.`, bun: `Add "overrides": { "${p.name}": "^${p.to}" } to package.json, then run bun install.` }[p.tool] || '');

@@ -62,7 +62,7 @@ function bun(text) {
   for (const [k, x] of Object.entries(P)) { const [name, version] = nameOf(String(x?.[0] || '')), more = x.find?.(y => y && typeof y === 'object') || {}; s.add(k, name, version, { host: x[1] ? from('npm', x[1]) : '', needs: Object.keys({ ...more.dependencies, ...more.optionalDependencies }).map(n => find(k, n)).filter(Boolean) }); }
   return s;
 }
-const LOCAL = /source\s*=\s*\{\s*(editable|virtual|directory|path|git|url)\b/, tomlList = (t, k) => new RegExp(`^${k}\\s*=\\s*\\[([\\s\\S]*?)^\\]|^${k}\\s*=\\s*\\[(.*)\\]\\s*$`, 'm').exec(t), textIn = t => [...(t || '').matchAll(/"([^"]+)"/g)].map(m => m[1]);
+const LOCAL = /source\s*=\s*\{\s*(editable|virtual|directory|path|git|url)\b/, tomlList = (t, k) => new RegExp(`^${k}\\s*=\\s*\\[([\\s\\S]*?)^\\]|^${k}\\s*=\\s*\\[(.*)\\]\\s*$`, 'm').exec(t), textIn = t => [...(t || '').matchAll(/"((?:[^"\\]|\\.)+)"/g)].map(m => m[1]);
 const wants = t => /^[A-Za-z0-9][\w.-]*/.exec(t)?.[0] || '';
 /** The names that a pyproject.toml asks for, by the standard table or by Poetry's own. */
 function pyproject(t) {
