@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { clock, microEvents, oneEvent, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { PUPILS, SITES, siteOf, hostOf, withSites } from '../greek-events/sites.js'; import { CITIES } from '../greek-events/cities.js'; import { checkUrl } from '../argus/guard.js';
+import { clock, hourFor, microEvents, oneEvent, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { PUPILS, SITES, siteOf, hostOf, withSites } from '../greek-events/sites.js'; import { CITIES } from '../greek-events/cities.js'; import { checkUrl } from '../argus/guard.js';
 const opt = { tz: 'Australia/Sydney', from: '2026-12-22', to: '2027-05-21', source: 'Sample Parish', page: 'https://example.org/events' }, short = l => l.map(e => [e.title, e.start, e.end, e.place, e.url]);
 
 test('Wix: the list in the page, in the time of the city, without cancelled or undated ones', () => {
@@ -35,4 +35,11 @@ test('a page about one event: its heading and the first full date after it', () 
 test('headings that name a part of the page are not events', () => {
   for (const x of ['Follow Us', 'Upcoming Events', 'Our Parish Calendar', 'Contact', 'News']) { assert.deepEqual(textEvents(`<h3>${x}</h3><p>2 January 2027</p>`, opt), [], x); assert.deepEqual(timeEvents(`<h3>${x}</h3><time datetime="2027-01-02">2</time>`, opt), [], x); }
   assert.equal(textEvents('<h3>News from Epirus, a lecture</h3><p>2 January 2027</p>', opt).length, 1);
+});
+test('a card that is one link, with its date in a heading of its own', () => {
+  const card = (t, d, u) => `<div class="card"><a href="${u}" class="block"><div><h3 class="news">${t}</h3><img alt=""><h4 class="news date">${d}</h4></div><div>Read more</div></a></div>`, html = '<h2>News</h2>' + card('Community AGM', 'September 27, 2026', '/blog/agm') + card('2027 NYE&nbsp;Party', 'December 31, 2026', '/blog/nye') + card('Apokries Dinner Dance', 'March 6, 2027', '/blog/apokries');
+  assert.deepEqual(short(textEvents(html, opt)), [['2027 NYE Party', '2026-12-31', null, '', 'https://example.org/blog/nye'], ['Apokries Dinner Dance', '2027-03-06', null, '', 'https://example.org/blog/apokries']]);
+});
+test('the hour of a list counts only behind the same day', () => {
+  const li = '<h2>New Year</h2><p>at the Centre on 16 Jan at 19:30</p><p>Doors 18:00</p>'; assert.equal(hourFor(li, '2027-01-16'), '2027-01-16T19:30'); assert.equal(hourFor(li, '2027-01-17'), '2027-01-17'); assert.equal(hourFor(li, '2027-06-16'), '2027-06-16'); assert.equal(hourFor('January 16th, 7 pm', '2027-01-16'), '2027-01-16T19:00'); assert.equal(hourFor('16 Jan', '2027-01-16'), '2027-01-16'); assert.equal(hourFor('', '2027-01-16'), '2027-01-16');
 });
