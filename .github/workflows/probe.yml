@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 24 }
       - run: npm install --prefix work playwright-core
-      - run: node tools/live.mjs
+      - run: node tools/branch.mjs
       - if: always()
         uses: actions/upload-artifact@v5
         with: { name: shots, path: work/*.png }
