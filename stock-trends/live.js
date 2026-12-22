@@ -18,8 +18,10 @@ const ask = {
   futures: () => kept('futures', 12, async () => { const j = await getJson('https://publicreporting.cftc.gov/resource/gpe5-46if.json?' + new URLSearchParams({ $limit: '53', $order: 'report_date_as_yyyy_mm_dd DESC', cftc_contract_market_code: '13874A' }), { timeout: 15000 }), n = (r, k) => (+r[k + '_long'] || +r[k + '_long_all'] || 0) - (+r[k + '_short'] || +r[k + '_short_all'] || 0), l = j.map(r => ({ day: r.report_date_as_yyyy_mm_dd.slice(0, 10), open: +r.open_interest_all, dealer: n(r, 'dealer_positions'), asset: n(r, 'asset_mgr_positions'), funds: n(r, 'lev_money_positions') })).reverse(); if (l.length < 10) throw new Error('short'); return l; }),
   crypto: () => kept('crypto', 1, async () => { const [f, p, v] = await Promise.all([getJson('https://api.alternative.me/fng/?limit=1', { timeout: 12000 }), getJson('https://www.deribit.com/api/v2/public/get_index_price?index_name=btc_usd', { timeout: 12000 }), getJson(`https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=BTC&start_timestamp=${Date.now() - 2 * 864e5}&end_timestamp=${Date.now()}&resolution=43200`, { timeout: 12000 })]); return { score: +f.data[0].value, label: f.data[0].value_classification, btc: p.result.index_price, dvol: v.result.data.at(-1)?.[4] }; }),
 };
+let first; /** Only what CNN says about the mood and the S&P 500, for the page that does not wait for the others. */
+export const mood = () => (first ||= ask.mood());
 let all; /** Everything at once. Each entry is { v, at, stale } or null, next to the figures the rules use. */
 export const market = () => (all ||= (async () => {
-  const k = Object.keys(ask), got = Object.fromEntries((await Promise.all(k.map(x => ask[x]()))).map((v, i) => [k[i], v])), m = got.mood?.v, sp = m?.sp.map(x => x[1]), f = got.futures?.v;
+  const k = Object.keys(ask), got = Object.fromEntries((await Promise.all(k.map(x => (x === 'mood' ? mood() : ask[x]())))).map((v, i) => [k[i], v])), m = got.mood?.v, sp = m?.sp.map(x => x[1]), f = got.futures?.v;
   return { ...got, read: { mood: m?.score, vix: m?.vix, credit: m?.credit, trend: sp && fromAverage(sp), rsi: sp && rsi(sp), curve: got.curve ? got.curve.v.ten - got.curve.v.two : null, sahm: got.jobs?.v.sahm, funds: f && standing(f.map(x => x.funds / x.open)) } };
 })());
