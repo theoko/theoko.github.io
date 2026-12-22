@@ -11,8 +11,8 @@ let data, set = 'all', hold = 1, index = 'SPY', loading;
 
 export function backtest(host, { title, sym }) {
   if (data) return host.firstChild || draw(host, { title, sym });
-  if (loading) return; loading = true; fill(host, h('div', { class: 'panel row' }, h('span', { class: 'spin' }), 'Loading two years of filings and prices'));
-  loadData('backtest/insiders.json').then(d => { data = { ...d, list: d.trades.map(unpack) }; draw(host, { title, sym }); }, () => fill(host, h('div', { class: 'note bad' }, 'The backtest did not load. Reload the page to try again.'))).finally(() => { loading = false; });
+  if (loading) return; loading = true; fill(host, h('div', { class: 'panel row' }, h('span', { class: 'spin' }), 'Loading filings and prices'));
+  loadData('backtest/insiders.json').then(d => { data = { ...d, list: d.trades.map(x => { const e = unpack(x); e.c = d.names[e.t]; return e; }), years: Math.round(d.days.length / 252) }; draw(host, { title, sym }); }, () => fill(host, h('div', { class: 'note bad' }, 'The backtest did not load. Reload the page to try again.'))).finally(() => { loading = false; });
 }
 
 function draw(host, use) {
@@ -49,7 +49,7 @@ function how() {
     li('Prices: closing prices that the SEC prints next to shares that were not delivered on time. ', a('https://www.sec.gov/data/foiadocsfailsdatahtm', 'Fails-to-deliver data'), '. A quiet company is missing on some days, and then the last printed price counts.'),
     li('Bought at the first closing price after the filing day, so nothing uses information that was not public yet. A company bought in the last 30 days is not bought again.'),
     li(`${num(d.found)} purchases were found and ${num(d.list.length)} are counted. Left out: ${num(L.price)} without a public price, ${num(L.penny)} under $1 a share and ${num(L.mismatch)} whose ticker leads to another price.`),
-    li(`Buying and selling costs ${(d.cost * 100).toFixed(1)}% together. Dividends are left out on both sides. ${num(d.splits)} share splits were recognized from the prices, and a wrong guess there is possible.`),
-    li('Companies that stopped trading stay in, at their last printed price. The real result of a bankruptcy can be worse.'),
-    li('“By chance” redraws whole stretches of months a thousand times and shows where 95% of the averages fall. Two years are one kind of market. The past does not promise anything, and this is not advice.')));
+    li(`Buying and selling costs ${(d.cost * 100).toFixed(1)}% together. Dividends are left out on both sides. ${num(d.splits)} share splits were recognized from the prices, and a wrong guess there is possible. ${num(d.odd)} prices that were three times off for a single day were ignored.`),
+    li('Companies that stopped trading stay in at their last printed price. The real result of a bankruptcy can be worse.'),
+    li(`“By chance” redraws whole stretches of months a thousand times and shows where 95% of the averages fall. ${d.years} years are a short time. The past does not promise anything, and this is not advice.`)));
 }

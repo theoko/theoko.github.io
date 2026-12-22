@@ -1,8 +1,8 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { tsv, isoDate, cleanTicker, purchases, Prices, unsplit, outcomes, pick, stats, curve, drawdown, filled, answer, pack, unpack } from '../stock-trends/backtest.js';
+import { tsv, isoDate, cleanTicker, purchases, Prices, unsplit, misprints, outcomes, pick, stats, curve, drawdown, filled, answer, pack, unpack } from '../stock-trends/backtest.js';
 const weekdays = n => { const out = []; let t = Date.UTC(2025, 0, 2); while (out.length < n) { const d = new Date(t); if (d.getUTCDay() % 6) out.push(d.toISOString().slice(0, 10).replace(/-/g, '')); t += 864e5; } return out; };
 /** Rows as the SEC prints them. at(t, i) is the close of trading day i, printed on the next settlement day. */
-const book = (days, syms, at, id = () => '000000000') => { const p = new Prices(new Set(syms)); let s = 'SETTLEMENT DATE|CUSIP|SYMBOL|QUANTITY (FAILS)|DESCRIPTION|PRICE\r\n'; for (let i = 0; i < days.length; i++) for (const t of syms) { const v = at(t, Math.max(0, i - 1)); if (v !== null) s += `${days[i]}|${id(t, i - 1)}|${t}|10|MADE UP INC|${v}\r\n`; } p.add(s + 'Trailer record count 1\r\n'); return p.done(); };
+const book = (days, syms, at, id = t => t.padEnd(9, '1')) => { const p = new Prices(new Set(syms)); let s = 'SETTLEMENT DATE|CUSIP|SYMBOL|QUANTITY (FAILS)|DESCRIPTION|PRICE\r\n'; for (let i = 0; i < days.length; i++) for (const t of syms) { const v = at(t, Math.max(0, i - 1)); if (v !== null) s += `${days[i]}|${id(t, i - 1)}|${t}|10|MADE UP INC|${v}\r\n`; } p.add(s + 'Trailer record count 1\r\n'); return p.done(); };
 const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
 test('backtest: rows are read by column name, dates and hand-typed tickers are put right', () => {
   assert.deepEqual([...tsv('B\tA\tC\r\n1\t2\t3\r\n4\t5\t6', ['A', 'C'])], [{ A: '2', C: '3' }, { A: '5', C: '6' }]); assert.throws(() => [...tsv('A\n1', ['Z'])]);
@@ -17,6 +17,10 @@ test('backtest: a split is not a loss, and neither a crash nor a rally is a spli
   const F = Float64Array.from.bind(Float64Array), a = F([100, 101, 50.6, 51]); assert.equal(unsplit(a).length, 1); near(a[0], 50); near(a[1], 50.5);
   assert.equal(unsplit(F([100, 101, 58, 57])).length, 0); assert.equal(unsplit(F([8, 8, 4, 4])).length, 0, 'a cheap share that halves has crashed');
   assert.equal(unsplit(F([1, 1, 10, 10]), ['x', 'x', 'x', 'x']).length, 0, 'the same share rose tenfold'); const c = F([1, 1, 0, 8.9, 10]); assert.equal(unsplit(c, ['x', 'x', , 'y', 'y']).length, 1); near(c[0], 8);
+});
+test('backtest: a one-day misprint is dropped and a renamed share is followed', () => {
+  const a = Float64Array.from([10, 1, 10.2, 0, 90, 11]); assert.equal(misprints(a), 2); assert.deepEqual([...a], [10, 0, 10.2, 0, 0, 11]); assert.equal(misprints(Float64Array.from([10, 2, 2.1, 2])), 0);
+  const p = new Prices(new Set(['OLD'])); p.add(['20250102|C11111111|OLD|1|X|10', '20250103|C11111111|OLD|1|X|11', '20250106|C11111111|NEW|1|X|12', '20250107|C21111111|ELSE|1|X|99', '20250107|C11111111|NEW|1|X|13', '20250107|000000000|OLD|1|X|13', '20250108|000000000|JUNK|1|X|50'].join('\n')); p.done(); assert.deepEqual([...p.of('OLD')], [11, 12, 13, 0]); assert.equal(p.of('NEW'), undefined);
 });
 test('backtest: buys at the first close after the filing day, never on it, and measures the index over the same days', () => {
   const days = weekdays(300), iso = d => `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}`, p = book(days, ['AAA', 'SPY', 'ZZZ'], (t, i) => (t === 'SPY' ? 100 + i : t === 'ZZZ' ? 500 : i <= 10 ? 10 : 20 + (i - 11) * 0.1)), e = { t: 'AAA', c: 'Aaa', d: iso(days[10]), price: 15, value: 2e5, buyers: 1, top: false };

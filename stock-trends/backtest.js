@@ -28,20 +28,25 @@ export function purchases({ submissions, owners, trades }, { min = 100000 } = {}
 }
 export const shift = (d, n) => new Date(Date.parse(d + 'T00:00Z') + n * 864e5).toISOString().slice(0, 10);
 
-/** Closing prices of the wanted symbols. The price in a row is the close of the trading day before its settlement date. */
+/** Closing prices of the wanted symbols, given file by file from the oldest. The price in a row is the close of the trading day before its settlement date. A share that changes its symbol is followed by its CUSIP number. */
 export class Prices {
-  constructor(want) { this.want = want; this.raw = new Map(); this.dates = new Set(); }
-  add(text) { for (const line of text.split('\n')) { const f = line.split('|'); if (f.length < 6 || !/^\d{8}$/.test(f[0])) continue; this.dates.add(f[0]); const t = f[2].replace(/[^A-Z]/g, ''); if (!this.want.has(t)) continue; const p = +f[5]; if (!(p > 0)) continue; let m = this.raw.get(t); if (!m) this.raw.set(t, m = new Map()); m.set(f[0], [p, f[1]]); } }
+  constructor(want) { this.want = want; this.raw = new Map(); this.dates = new Set(); this.known = new Map(); }
+  add(text) { for (const line of text.split('\n')) { const f = line.split('|'); if (f.length < 6 || !/^\d{8}$/.test(f[0])) continue; this.dates.add(f[0]); const t = f[2].replace(/[^A-Z]/g, ''), p = +f[5], was = this.known.get(f[1]); if (!(p > 0)) continue; if (this.want.has(t)) { this.put(t, f, p); if (!was && /^(?!0+$)[0-9A-Z]{9}$/.test(f[1])) this.known.set(f[1], t); } if (was && was !== t) this.put(was, f, p); } }
+  put(t, f, p) { let m = this.raw.get(t); if (!m) this.raw.set(t, m = new Map()); m.set(f[0], [p, f[1]]); }
   /** days: trading days. of(t): prices by day index, 0 where the SEC printed none. */
   done() {
-    const s = [...this.dates].sort(), at = new Map(s.map((d, i) => [d, i])); this.days = s.slice(0, -1).map(d => `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}`); this.series = new Map(); this.jumps = new Map(); this.splits = 0;
-    for (const [t, m] of this.raw) { const a = new Float64Array(this.days.length), ids = []; for (const [d, [p, id]] of m) { const i = at.get(d) - 1; if (i >= 0) { a[i] = p; ids[i] = id; } } const j = unsplit(a, ids); if (j.length) this.jumps.set(t, j); this.splits += j.length; this.series.set(t, a); } this.raw = null; return this;
+    const s = [...this.dates].sort(), at = new Map(s.map((d, i) => [d, i])); this.days = s.slice(0, -1).map(d => `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}`); this.series = new Map(); this.jumps = new Map(); this.splits = 0; this.odd = 0;
+    for (const [t, m] of this.raw) { const a = new Float64Array(this.days.length), ids = []; for (const [d, [p, id]] of m) { const i = at.get(d) - 1; if (i >= 0) { a[i] = p; ids[i] = id; } } this.odd += misprints(a); const j = unsplit(a, ids); if (j.length) this.jumps.set(t, j); this.splits += j.length; this.series.set(t, a); } this.raw = null; return this;
   }
   of(t) { return this.series.get(t); }
   /** The price as it was printed that day, before later splits. */
   printed(t, i) { return (this.jumps.get(t) || []).reduce((p, [at, f]) => (at > i ? p / f : p), this.of(t)[i]); }
   /** First trading day after a date. */
   after(d) { let lo = 0, hi = this.days.length; while (lo < hi) { const m = (lo + hi) >> 1; this.days[m] <= d ? lo = m + 1 : hi = m; } return lo; }
+}
+/** Drops a price that is three times off for one day only. */
+export function misprints(a) {
+  let n = 0, p = -1, q = -1; for (let i = 0; i < a.length; i++) { if (!a[i]) continue; if (p >= 0) { const out = a[q] / a[p], back = a[i] / a[p]; if ((out > 3 || out < 1 / 3) && back > 0.6 && back < 1.6) { a[q] = 0; q = p; n++; } } p = q; q = i; } return n;
 }
 /**
  * Puts the prices before a share split on the new scale. A reverse split gives the share a new CUSIP number, so a price that jumps up counts
@@ -82,7 +87,7 @@ export function stats(list, h, index, { cost = COST, draws = 1000 } = {}) {
   l.forEach((e, i) => { const k = e.d.slice(0, 7); if (!months.has(k)) months.set(k, []); months.get(k).push(over[i]); });
   // Purchases of one month share one market, and a long holding time overlaps the next months, so whole stretches of that length are redrawn together.
   const M = [...months.values()].map(x => [x.reduce((a, b) => a + b, 0), x.length]), span = Math.max(1, Math.round(HOLDS[h] / 21)); let seed = 12345, range = null; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
-  if (M.length >= Math.max(6, 3 * span)) { const d = []; for (let k = 0; k < draws; k++) { let s = 0, n = 0; for (let got = 0; got < M.length; got += span) { const at = Math.floor(rnd() * (M.length - span + 1)); for (let j = at; j < at + span; j++) { s += M[j][0]; n += M[j][1]; } } d.push(s / n); } d.sort((a, b) => a - b); range = [d[Math.floor(draws * 0.025)], d[Math.floor(draws * 0.975)]]; }
+  if (M.length >= 6 * span) { const d = []; for (let k = 0; k < draws; k++) { let s = 0, n = 0; for (let got = 0; got < M.length; got += span) { const at = Math.floor(rnd() * M.length); for (let j = 0; j < span; j++) { const x = M[(at + j) % M.length]; s += x[0]; n += x[1]; } } d.push(s / n); } d.sort((a, b) => a - b); range = [d[Math.floor(draws * 0.025)], d[Math.floor(draws * 0.975)]]; }
   return { n: l.length, mean: mean(net), median: median(net), market: mean(same), over: mean(over), won: over.filter(x => x > 0).length / l.length, trimmed: l.length > 20 ? mean(sorted.slice(cut)) : null, range, months: [...months].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([m, x]) => ({ month: m, n: x.length, over: mean(x) })) };
 }
 /** One account that puts the same amount in every pick and sells it after `hold` trading days, day by day. With fewer than `least` picks it waits in cash. */
@@ -95,9 +100,9 @@ export function curve(list, prices, { hold = 63, cost = COST, least = 5 } = {}) 
 /** The deepest fall from a peak. */
 export const drawdown = l => { let top = -Infinity, low = 0; for (const x of l) { top = Math.max(top, x); low = Math.min(low, x / top - 1); } return low; };
 
-/** Small rows for the page: ticker, name, filing day, thousands of dollars, buyers, top officer, the day it was bought, then the returns in tenths of a percent. */
-export const pack = e => [e.t, e.c, e.d, Math.round(e.value / 1000), e.buyers, e.top ? 1 : 0, e.i, ...e.r.map(v => (v == null ? null : Math.round(v * 1000)))];
-export const unpack = x => ({ t: x[0], c: x[1], d: x[2], value: x[3] * 1000, buyers: x[4], top: !!x[5], i: x[6], r: x.slice(7, 7 + HOLDS.length).map(v => (v == null ? null : v / 1000)) });
+/** Small rows for the page: ticker, filing day, thousands of dollars, buyers, top officer, the day it was bought, then the returns in tenths of a percent. */
+export const pack = e => [e.t, e.d, Math.round(e.value / 1000), e.buyers, e.top ? 1 : 0, e.i, ...e.r.map(v => (v == null ? null : Math.round(v * 1000)))];
+export const unpack = x => ({ t: x[0], d: x[1], value: x[2] * 1000, buyers: x[3], top: !!x[4], i: x[5], r: x.slice(6, 6 + HOLDS.length).map(v => (v == null ? null : v / 1000)) });
 
 /** What the numbers allow one to say, in words. */
 export function answer(s) {
