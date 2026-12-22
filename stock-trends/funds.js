@@ -6,7 +6,7 @@ export const KNOWN = [
   ['Berkshire Hathaway', /^berkshire hathaway/i], ['Pershing Square', /^pershing square/i], ['Baupost', /^baupost/i], ['Appaloosa', /^appaloosa/i], ['Third Point', /^third point/i], ['Greenlight', /^(greenlight capital|dme capital)/i],
   ['Tiger Global', /^tiger global/i], ['Coatue', /^coatue/i], ['Lone Pine', /^lone pine/i], ['Viking Global', /^viking global/i], ['Duquesne', /^duquesne family/i], ['Soros Fund Management', /^soros fund/i], ['Icahn', /^icahn/i],
   ['ValueAct', /^valueact/i], ['Elliott', /^elliott investment/i], ['Starboard Value', /^starboard value/i], ['Trian', /^trian fund/i], ['TCI Fund', /^tci fund/i], ['Altimeter', /^altimeter/i], ['Dragoneer', /^dragoneer/i], ['D1 Capital', /^d1 capital/i],
-  ['Glenview', /^glenview/i], ['Akre', /^akre/i], ['Fundsmith', /^fundsmith/i], ['Himalaya Capital', /^himalaya capital/i], ['Dodge & Cox', /^dodge (&|and) cox/i], ['Gates Foundation Trust', /gates foundation trust/i], ['Harris Associates', /^harris associates/i],
+  ['Glenview', /^glenview capital/i], ['Akre', /^akre/i], ['Fundsmith', /^fundsmith/i], ['Himalaya Capital', /^himalaya capital/i], ['Dodge & Cox', /^dodge (&|and) cox/i], ['Gates Foundation Trust', /gates foundation trust/i], ['Harris Associates', /^harris associates/i],
   ['ARK', /^ark investment/i], ['Baillie Gifford', /^baillie gifford/i], ['Bridgewater', /^bridgewater/i], ['Renaissance', /^renaissance tech/i], ['Scion', /^scion asset/i], ['Situational Awareness', /^situational awareness/i], ['Sands Capital', /^sands capital/i], ['Abrams Capital', /^abrams capital/i],
 ];
 /** A stock picker holds few shares and enough money for each to matter. An index fund that owns everything says little about any one company. */

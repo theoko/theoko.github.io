@@ -7,6 +7,7 @@ import { price, greeks, payoff, analyse } from './options.js';
 import { market } from './live.js';
 import { backtest } from './backtest-page.js';
 import { puts } from './puts-page.js';
+import { funds, ownersOf } from './funds-page.js';
 import { agents, verdict, buysByCompany, leaning, holding, together, indexReturn } from './market.js';
 
 const once = f => { let p; return () => (p ||= f().catch(e => { p = null; throw e; })); };
@@ -85,13 +86,15 @@ async function lobbying() {
 listen(['#lq', '#lmin'], lobbying);
 
 // ---------- holders ----------
-const holdersAll = once(() => dayFiles('holders', 60));
-async function holders() {
+const holdersAll = once(() => dayFiles('holders', 60)), HOLD = ['shares', 'known', 'five'];
+/** Three views of one page: every share, the well-known funds, and who crossed 5%. */
+function holders(arg) { const view = HOLD.includes(arg) ? arg : 'shares'; $$('#htabs a').forEach((a, i) => (HOLD[i] === view ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); $('#hfive').hidden = view !== 'five'; $('#fundsOut').hidden = view === 'five'; return view === 'five' ? crossed() : funds($('#fundsOut'), view, { title }); }
+async function crossed() {
   const host = $('#hout'); if (!host.firstChild) spin(host, 'Loading filings'); let d; try { d = await holdersAll(); } catch { return fail(host, 'The holder filings did not load. Reload the page to try again.'); }
   const q = $('#hq').value.trim(), f = $('#hform').value, rows = d.rows.filter(r => (!f || r.form.startsWith(f)) && has(q, r.company, r.holder));
   fill(host, dataTable([{ h: 'Filed', v: r => r.f }, { h: 'Company', v: r => r.company, c: r => h('span', { class: 'wide', style: 'display:inline-block' }, title(r.company)) }, { h: 'Holder', v: r => r.holder, c: r => h('span', { class: 'wide', style: 'display:inline-block' }, title(r.holder) || 'Named in the filing') }, { h: 'Owns', v: r => r.pct, c: r => (r.pct == null ? '—' : r.pct.toFixed(1) + '%'), r: true }, { h: 'Shares', v: r => r.shares, c: r => (r.shares == null ? '—' : r.shares.toLocaleString('en-US')), r: true }, { h: 'Filing', v: r => r.form, c: r => link(edgar(r.u), r.form) }], rows, { sort: 0, empty: 'No filing matches.' }), h('p', { class: 'muted small' }, 'Anyone who passes 5% of a listed company has to file. 13D/A marks a change to an earlier 13D. Changes to 13G filings are left out.'));
 }
-listen(['#hq', '#hform'], holders);
+listen(['#hq', '#hform'], crossed);
 
 // ---------- company ----------
 const tick = once(() => loadData('stock-trends/tickers.json'));
@@ -101,8 +104,8 @@ async function company(e) {
   try {
     const l = await tick(), m = l.find(x => x[0] === q) || l.find(x => x[2].toUpperCase().startsWith(q)) || l.find(x => x[2].toUpperCase().includes(q)); if (!m) return fail(host, `No listed company matches “${$('#tq').value.trim()}”.`);
     const s = await getJson(`https://data.sec.gov/submissions/CIK${String(m[1]).padStart(10, '0')}.json`), R = s.filings.recent, f = $('#tform2').value, re = f && new RegExp(f), rows = R.form.map((x, i) => ({ form: x, date: R.filingDate[i], what: R.primaryDocDescription[i], items: R.items[i], acc: R.accessionNumber[i], doc: R.primaryDocument[i] })).filter(r => !re || re.test(r.form));
-    const [ins, con] = await Promise.all([dayFiles('insiders', 60).then(d => d.rows.filter(r => r.k === m[1]), () => []), house().then(d => Object.values(d.filings).flatMap(x => x.trades.filter(t => t.ticker === m[0]).map(t => x.name)), () => [])]);
-    fill(host, h('div', {}, h('h2', {}, s.name), h('p', { class: 'muted' }, [s.tickers?.join(', '), s.exchanges?.filter(Boolean)[0], s.sicDescription].filter(Boolean).join(' · '))), h('div', { class: 'metrics' }, metric('Insider purchases here', ins.filter(r => r.b).length), metric('Insider sales here', ins.filter(r => !r.b).length), metric('House members who traded it', new Set(con).size), metric('Filings shown', rows.length)),
+    const [own, ins, con] = await Promise.all([ownersOf(m[0]), dayFiles('insiders', 60).then(d => d.rows.filter(r => r.k === m[1]), () => []), house().then(d => Object.values(d.filings).flatMap(x => x.trades.filter(t => t.ticker === m[0]).map(t => x.name)), () => [])]);
+    fill(host, h('div', {}, h('h2', {}, s.name), h('p', { class: 'muted' }, [s.tickers?.join(', '), s.exchanges?.filter(Boolean)[0], s.sicDescription].filter(Boolean).join(' · '))), h('div', { class: 'metrics' }, metric('Insider purchases here', ins.filter(r => r.b).length), metric('Insider sales here', ins.filter(r => !r.b).length), metric('House members who traded it', new Set(con).size), metric('Filings shown', rows.length)), own,
       dataTable([{ h: 'Filed', v: r => r.date }, { h: 'Form', v: r => r.form, c: r => link(`https://www.sec.gov/Archives/edgar/data/${m[1]}/${r.acc.replace(/-/g, '')}/${r.doc || ''}`, r.form) }, { h: 'About', v: r => r.what, c: r => (r.what && r.what !== r.form ? r.what : '') }, { h: '8-K items', v: r => r.items }], rows, { sort: 0, empty: 'No filing of that kind.' }));
   } catch { fail(host, 'SEC EDGAR did not answer. Wait a moment and try again.'); }
 }
@@ -260,7 +263,7 @@ const PAGES = { start, brief, cycle, news: newsPage, insiders, sentiment, politi
 function route(e) {
   let [id, arg] = decodeURIComponent(location.hash.slice(1)).split(/=(.*)/s); id = OLD[id] || id; if (!PAGES[id]) id = 'start'; for (const p of $$('[data-panel]')) p.hidden = p.dataset.panel !== id; for (const a of $$('#links a')) a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   $('#nav').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false'); const on = $('#links [aria-current]'), bar = $('#links'); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = on.offsetLeft - bar.offsetLeft - 40; document.title = `${id === 'start' ? 'Market Super Intelligence Engine' : on?.firstChild.textContent.trim() || 'Stock Trends'} · Stock Trends`; if (e) scrollTo(0, 0);
-  PAGES[id](); if (id === 'company' && arg) { $('#tq').value = arg; company(); } if (id === 'options' && arg) { const [S, K, V, D] = arg.split(',').map(Number); if (S > 0 && K > 0) putAt(S, K, V, D); }
+  PAGES[id](arg); if (id === 'company' && arg) { $('#tq').value = arg; company(); } if (id === 'options' && arg) { const [S, K, V, D] = arg.split(',').map(Number); if (S > 0 && K > 0) putAt(S, K, V, D); }
 }
 addEventListener('hashchange', route); $('#burger').onclick = () => $('#burger').setAttribute('aria-expanded', $('#nav').classList.toggle('open'));
 addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return; const to = { h: 'start', b: 'brief', y: 'cycle', n: 'news', i: 'insiders', p: 'portfolio' }[e.key.toLowerCase()]; if (to) location.hash = to; else if (e.key.toLowerCase() === 'c' && location.hash === '#brief') $('#copyBrief')?.click(); });

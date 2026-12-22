@@ -12,7 +12,7 @@ const links = async (page, re) => { const r = await net.get(page); if (!r.ok) th
 const sets = await links('https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets', /(\d{2}[a-z]{3}\d{4}-\d{2}[a-z]{3}\d{4})_form13f/i), fails = await links('https://www.sec.gov/data/foiadocsfailsdatahtm', /cnsfails(\d{6}[ab])/i);
 const end = k => isoDate(k.split('-')[1].replace(/^(\d\d)([a-z]{3})(\d{4})$/i, '$1-$2-$3')), two = [...sets.keys()].sort((x, y) => (end(x) < end(y) ? -1 : 1)).slice(-2), hs = [...fails.keys()].sort().slice(-14);
 if (two.length < 2 || hs.length < 10) throw Error('too few files listed');
-const inputs = [...two, 'v1'].join(' '), old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null; if (old?.inputs === inputs && !a.force) { console.log('Nothing new.'); process.exit(0); }
+const inputs = [...two, 'v2'].join(' '), old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null; if (old?.inputs === inputs && !a.force) { console.log('Nothing new.'); process.exit(0); }
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'funds-'));
 const zip = async (url, name) => { const r = await net.get(url, { binary: true, maxBytes: 250e6 }); if (!r.ok || !r.body.length) throw Error(`${name}: ${r.error || 'too large'}`); const p = path.join(tmp, name + '.zip'); fs.writeFileSync(p, r.body); return p; };
