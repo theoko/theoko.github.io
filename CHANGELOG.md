@@ -17,6 +17,9 @@ Newest first.
 ### Dev Env AI
 - Reads a whole setup guide, pasted or opened as a file: the tools for your own system, the versions it asks for, the commands in order, the settings to fill in, the ports and the people to ask. Commands that delete, switch a protection off or run a downloaded script are held back, and values that look like real secrets are left out.
 
+### Stock Trends
+- Headlines read normally again: "The Tug-of-War", "NASDAQ-100", "$1.1B" instead of the spaces that the news index puts around punctuation.
+
 ## 3.1.0 (2026-12-22)
 
 - Stock Trends has a Backtest page: five years of insider purchases from SEC data sets against closing prices the SEC publishes, next to the S&P 500 and small companies. A new daily job collects it and does nothing while the SEC has no new file.
