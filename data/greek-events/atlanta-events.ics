@@ -224,8 +224,9 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270514
 DTEND;VALUE=DATE:20270517
 SUMMARY:Marietta Greek Festival
+LOCATION:3431 Trickum Road Northeast\, Marietta
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/
+URL:https://www.mariettagreekfestival.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:db949d-16s0ydg@greek-community-events
@@ -236,5 +237,15 @@ SUMMARY:TOA Commencement\, Brunch & Field Day
 LOCATION:Lighthouse\, Pavilion
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ms6xyk-1u9qh37@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20270927
+SUMMARY:Atlanta Greek Festival
+LOCATION:2500 Clairmont Road Northeast\, Atlanta
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://www.atlgoc.org/atlanta-greek-festival
 END:VEVENT
 END:VCALENDAR

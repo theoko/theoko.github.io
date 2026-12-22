@@ -170,10 +170,10 @@ DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1mserpv-4owa2x@greek-community-events
+UID:3j94lh-179ypen@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261230T220000Z
-DTEND:20261231T030000Z
+DTSTART:20261230T160000Z
+DTEND:20261230T200000Z
 SUMMARY:Prosphoro Workshop
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
@@ -600,19 +600,6 @@ DTSTART:20270120T163000Z
 DTEND:20270120T180000Z
 SUMMARY:Cherubs Toddler Playgroup
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:s6x8pp-17ds1gp@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270121
-DTEND;VALUE=DATE:20270122
-SUMMARY:Maximus the Confessor
-DESCRIPTION:The divine Maximus\, who was from Constantinople\, sprang from
-  an illustrious family. He was a lover of wisdom and an eminent theologia
- n. At first\, he was the chief private secretary of the Emperor Heraclius
-  and his grandson Constans. When the Monothelite heresy\nSaint Spyridon G
- reek Orthodox Church
 URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
@@ -1123,19 +1110,6 @@ DESCRIPTION:Saints Peter & Paul Greek Orthodox Church
 URL:https://ssppglenview.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:19gvl00-zxg7gy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270221
-DTEND;VALUE=DATE:20270222
-SUMMARY:Timothy the Righteous
-DESCRIPTION:Saint Timothy of Symbola\, was of Italian descent. He became a
-  monk at a young age and pursued asceticism at a monastery called “Symb
- ola\,” in Asia Minor near Mount Olympus. At that time Theoctistus was t
- he archimandrite of the monastery. St Timothy was the disc\nSaint Spyrido
- n Greek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:9n954m-1xzhvz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270221
@@ -1191,17 +1165,6 @@ SUMMARY:First & Second Finding of the Venerable Head of St. John the Bapti
  st
 DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:9wdmzk-q4nhcv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270224
-DTEND;VALUE=DATE:20270225
-SUMMARY:First and second finding of the Honorable Head of the Holy Gloriou
- s Prophet\, Forerunner\, and Baptist of the Lord\, John
-DESCRIPTION:https://www.oca.org/saints/lives/2024/02/24\nHoly Taxiarhai an
- d Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:n37n2r-qomoqt@greek-community-events
@@ -1279,19 +1242,6 @@ DESCRIPTION:Saint Nicholas Planas was born in 1851 A.D. on the island of N
  he diaconate and then the priesthood. His wife reposed soon after and so 
  he assumed the burden of being a widowed father and \nSaint Spyridon Gree
  k Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:q0yndv-1p7811i@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270304
-DTEND;VALUE=DATE:20270305
-SUMMARY:Gerasimus the Righteous of Jordan
-DESCRIPTION:This Saint\, who was from Lycia in Asia Minor\, lived there fo
- r many years as a hermit\, and then went to Palestine. There he built the
-  great Lavra by the Jordan River\, where a lion served him with great obe
- dience and devotion. One day the lion came looking for G\nSaint Spyridon 
- Greek Orthodox Church
 URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
@@ -1476,19 +1426,6 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.st-sophia.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1uxw20w-1sj6ev5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270312
-DTEND;VALUE=DATE:20270313
-SUMMARY:Theophanes the Confessor
-DESCRIPTION:Saint Theophanes\, who was born in 760\, was the son of illust
- rious parents. Assenting to their demand\, he married and became a member
-  of the Emperor's ceremonial bodyguard. Later\, with the consent of his w
- ife\, he forsook the world. Indeed\, both of them embraced\nSaint Spyrido
- n Greek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:1i9guej-14df6jn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270313T160000Z
@@ -1514,19 +1451,6 @@ DTEND:20270313T230000Z
 SUMMARY:AAGS-March 25th Program
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:zew72m-1t35m93@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270314
-DTEND;VALUE=DATE:20270315
-SUMMARY:Benedict the Righteous of Nursia
-DESCRIPTION:This Saint\, whose name means "blessed\," was born in 480 in N
- ursia\, a small town about seventy miles northeast of Rome. He struggled 
- in asceticism from his youth in deserted regions\, where his example drew
-  many who desired to emulate him. Hence\, he ascended Mou\nSaint Spyridon
-  Greek Orthodox Church
-URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:cd3zt9-m4xa5d@greek-community-events
@@ -1589,19 +1513,6 @@ SUMMARY:Clean Monday (Koulouma) Dinner
 LOCATION:St. Andrew's Greek Orthodox Church-L-President's Room (75)
 DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
-END:VEVENT
-BEGIN:VEVENT
-UID:bdqvwc-1tn4tn1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270316
-DTEND;VALUE=DATE:20270317
-SUMMARY:Christodulus the Wonderworker of Patmos
-DESCRIPTION:Saint Christodulus\, who was from the region of Nicaea of Bith
- ynia\, was the son of Theodore and Anna\, and was given the name John. He
-  assumed the monastic habit in his youth and was renamed Christodulus ("s
- lave of Christ" in Greek). At first\, he lived the ascet\nSaint Spyridon 
- Greek Orthodox Church
-URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:mpfzs6-ctxxnj@greek-community-events
@@ -1775,20 +1686,6 @@ DTEND:20270328T170000Z
 SUMMARY:Coffee Hour - Greek School Independence Day Program
 DESCRIPTION:All Saints Greek Orthodox Church
 URL:https://www.allsaintsjoliet.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1k13ejk-1on5o5l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270330
-DTEND;VALUE=DATE:20270331
-SUMMARY:John Climacus the Righteous\, author of The Divine Ladder of Ascen
- t
-DESCRIPTION:This Saint gave himself over to the ascetical life from his ea
- rly youth. Experienced both in the solitary life of the hermit and in the
-  communal life of cenobitic monasticism\, he was appointed Abbot of the M
- onastery at Mount Sinai and wrote a book containing t\nSaint Spyridon Gre
- ek Orthodox Church
-URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:1m4r8c3-hcwctz@greek-community-events
@@ -2220,19 +2117,6 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
-UID:60w90q-140s7hs@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270425
-DTEND;VALUE=DATE:20270426
-SUMMARY:Mark the Apostle and Evangelist
-DESCRIPTION:Mark was an idolater from Cyrene of Pentapolis\, which is near
-  Libya. Having come to the Faith of Christ through the Apostle Peter\, he
-  followed him to Rome. While there\, at the prompting of Peter himself an
- d at the request of the Christians living there\, he wro\nSaint Spyridon 
- Greek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:742xb1-zfswe7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270425T160000Z
@@ -2380,19 +2264,6 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:12orash-13qpgau@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270430
-DTEND;VALUE=DATE:20270501
-SUMMARY:James the Apostle and brother of St. John the Theologian
-DESCRIPTION:James was one of the Twelve\, like his brother John (celebrate
- d on Sept. 26)\, whom the Lord called "Sons of Thunder\," because they be
- came great preachers and because of their profound theology. It was the S
- aint's boldness in preaching the Gospel that Herod Agri\nSaint Spyridon G
- reek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:1juz0d7-eumtmn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270430
@@ -2455,16 +2326,6 @@ DTEND:20270501T013000Z
 SUMMARY:Lamentations
 DESCRIPTION:All Saints Greek Orthodox Church
 URL:https://www.allsaintsjoliet.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1y6l165-1418zpd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270501
-DTEND;VALUE=DATE:20270502
-SUMMARY:Prophet Jeremiah
-DESCRIPTION:https://www.oca.org/saints/lives/2024/05/01/101254-prophet-jer
- emiah\nHoly Taxiarhai and Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:l3iio1-1uk7b8u@greek-community-events
@@ -2594,19 +2455,6 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
-UID:1dd05h3-n18yuw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270508
-DTEND;VALUE=DATE:20270509
-SUMMARY:John the Apostle\, Evangelist\, & Theologian
-DESCRIPTION:The Church commemorates St John on this day because of the ann
- ual pilgrimage to his grave. When St John was more than one hundred years
-  old\, he took seven of his disciples and went to a spot outside the city
-  of Ephesus. There he told them to dig a grave in the\nSaint Spyridon Gre
- ek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:1ai9mok-nd6lzh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270508T150000Z
@@ -2634,16 +2482,6 @@ DESCRIPTION:Saints Peter & Paul Greek Orthodox Church
 URL:https://ssppglenview.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:sn10r5-11tc65l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270509
-DTEND;VALUE=DATE:20270510
-SUMMARY:Prophet Isaiah
-DESCRIPTION:https://www.oca.org/saints/lives/2024/05/09/101331-prophet-isa
- iah\nHoly Taxiarhai and Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:rackci-1scahp2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270509
@@ -2658,19 +2496,6 @@ DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις -
  ωνύμου τοῦ Σιμωνοπετρίτου\; Μάρτυς Νικ\n
  Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:z008hi-mhcwyx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270510
-DTEND;VALUE=DATE:20270511
-SUMMARY:Simon the Zealot & Apostle
-DESCRIPTION:This Apostle was one of the Twelve\, and was called Simon the 
- Cananite by Matthew\, but Simon the Zealot by Luke (Matt. 10:4\; Luke 6:1
- 5). The word "Cananite" used by Matthew is believed to be derived from ka
- na\, which in the Palestinian dialect of Aramaic means "\nSaint Spyridon 
- Greek Orthodox Church
-URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:as45lp-1ct43l1@greek-community-events
