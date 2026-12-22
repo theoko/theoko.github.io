@@ -7,3 +7,4 @@ await Promise.all([['federated learning', 'collaborative learning'], ['large lan
   for (const n of names) { const M = { ...m, also: [n] }, b = (await pass(M, [n])).items, t = meant(r, b, m.phrases, n, M); say(`${p} / ${n}`, 'same', t.same, 'fit', b.filter(x => score(x, M).score >= 1).length, 'left out', t.left, '|', t.words.slice(0, 14).join(' ')); }
 }));
 process.exit(0);
+// again
