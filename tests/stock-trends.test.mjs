@@ -33,3 +33,26 @@ test('strategy results: closed form agrees with adding up the payoff numerically
   }
   assert.equal(analyse([L('call', -1, 105)], m).min, -Infinity); assert.equal(analyse([L('put', -1, 95, 2)], m).max, 200); assert.deepEqual(analyse([L('put', -1, 95, 2)], m).breakevens, [93]);
 });
+
+import { rsi, fromAverage, sahm, standing, agents, verdict, buysByCompany, leaning, holding, together, indexReturn } from '../stock-trends/market.js'; import { parseFeed } from '../stock-trends/parse.js';
+test('market: strength, average, Sahm rule and standing', () => {
+  assert.equal(rsi([1, 2, 3], 14), null); assert.equal(rsi(Array.from({ length: 20 }, (_, i) => i + 1)), 100); near(rsi(Array.from({ length: 21 }, (_, i) => (i % 2 ? 11 : 10)), 20), 50); near(fromAverage([1, 1, 4], 3), 1); assert.equal(fromAverage([1], 3), null);
+  near(sahm([...Array(14).fill(4), 4.6]), 0.2); near(sahm(Array(20).fill(4)), 0); assert.equal(sahm([4, 4]), null); near(standing([1, 2, 3, 4, 5, 6, 7, 8, 9]), 1); near(standing([9, 1, 2, 3, 4, 5, 6, 7, 0]), 0);
+});
+test('market: every rule votes at its limits, and a missing source does not vote', () => {
+  const vote = (k, v) => agents({ [k]: v }).find(a => a.vote != null)?.vote; assert.deepEqual([25, 26, 74, 75].map(v => vote('mood', v)), [1, 0, 0, -1]); assert.deepEqual([18, 20, 25].map(v => vote('vix', v)), [1, 0, -1]); assert.deepEqual([-0.02, 0, 0.02].map(v => vote('trend', v)), [-1, 0, 1]); assert.deepEqual([-0.1, 0.1, 0.3].map(v => vote('curve', v)), [-1, 0, 1]); assert.deepEqual([0.1, 0.3, 0.5].map(v => vote('sahm', v)), [1, 0, -1]); assert.deepEqual([0.1, 0.5, 0.9].map(v => vote('funds', v)), [1, 0, -1]); assert.deepEqual([0.1, 0.2, 0.4].map(v => vote('insiders', v)), [-1, 0, 1]); assert.deepEqual([40, 50, 60].map(v => vote('credit', v)), [-1, 0, 1]);
+  assert.equal(verdict(agents({ mood: 10, vix: 12 })).way, null); assert.deepEqual(verdict(agents({ mood: 10, vix: 12, trend: 0.1, curve: 1 })), { way: 'bullish', conviction: 100, of: 4, up: 4, down: 0 }); assert.equal(verdict(agents({ mood: 50, vix: 20, trend: 0.1, curve: 0.1 })).way, 'leanUp'); assert.equal(verdict(agents({ mood: 90, vix: 12, trend: 0, curve: 0.1 })).way, 'neutral');
+});
+test('market: purchases are put together per company, and people count once', () => {
+  const g = buysByCompany([{ k: 1, t: 'AA', c: 'Alpha', o: 'P', r: 'CEO', b: 1, v: 100, s: 10, f: '2026-01-02' }, { k: 1, t: 'AA', c: 'Alpha', o: 'P', r: 'CEO', b: 1, v: 300, s: 10, f: '2026-01-03' }, { k: 1, t: 'AA', c: 'Alpha', o: 'Q', r: 'CFO', b: 1, v: 50, s: 5, f: '2026-01-01' }, { k: 2, t: 'BB', c: 'Beta', o: 'R', b: 1, v: 9000, s: 1, f: '2026-01-01' }, { k: 2, t: 'BB', c: 'Beta', o: 'S', b: 0, v: 9000, s: 1, f: '2026-01-01' }]);
+  assert.deepEqual(g.map(x => [x.t, x.who.length, x.v, x.last]), [['AA', 2, 450, '2026-01-03'], ['BB', 1, 9000, '2026-01-01']]); near(g[0].p, 18); assert.equal(g[0].who[0].v, 400);
+  const l = leaning([{ t: 'AA', c: 'Alpha', o: 'P', b: 1 }, { t: 'AA', c: 'Alpha', o: 'P', b: 1 }, { t: 'AA', c: 'Alpha', o: 'Q', b: 0 }], [{ ticker: 'AA', name: 'M', side: 'Buy' }, { ticker: 'AA', name: 'N', side: 'Partial sale' }]); assert.deepEqual([l[0].score, l[0].n, l[0].houseUp, l[0].insidersDown], [50, 4, 1, 1]);
+});
+test('portfolio: shares, a sold put, equal weights and the index over the same days', () => {
+  near(holding({ type: 'stock', price: 50, now: 55 }).ret, 0.1); assert.equal(holding({ type: 'stock', price: 50, now: null }).ret, null); near(holding({ type: 'put', strike: 100, premium: 2, now: 97 }).ret, -0.01); near(holding({ type: 'put', strike: 100, premium: 2, now: 120 }).ret, 0.02);
+  assert.deepEqual(together([{ type: 'stock', price: 10, now: 12 }, { type: 'stock', price: 10, now: 10 }, { type: 'stock', price: 10 }]), { ret: 0.09999999999999998, known: 2, of: 3 }); const s = [['2026-01-02', 100], ['2026-01-05', 104], ['2026-01-06', 110]]; near(indexReturn(s, '2026-01-04'), 0.1); assert.equal(indexReturn(s, '2025-12-01'), null);
+});
+test('feeds: RSS and Atom, wrapped text, and no item without a date or a web link', () => {
+  const x = parseFeed('<rss><channel><title>T</title><item><title><![CDATA[Rates &amp; <b>banks</b>]]></title><link>https://example.com/a?x=1&amp;y=2</link><pubDate>Mon, 21 Dec 2026 15:00:00 GMT</pubDate><description>&lt;p&gt;Hello&lt;/p&gt; there</description></item><item><title>No date</title><link>https://example.com/b</link></item><item><title>Bad</title><link>javascript:alert(1)</link><pubDate>Mon, 21 Dec 2026 15:00:00 GMT</pubDate></item></channel></rss>'); assert.deepEqual(x, [{ title: 'Rates & banks', url: 'https://example.com/a?x=1&y=2', at: '2026-12-21T15:00Z', text: 'Hello there' }]);
+  assert.equal(parseFeed('<feed><entry><title>One</title><link rel="alternate" href="https://example.com/c"/><updated>2026-12-20T10:00:00Z</updated></entry></feed>')[0].url, 'https://example.com/c');
+});

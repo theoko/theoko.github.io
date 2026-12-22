@@ -9,6 +9,10 @@ Newest first.
 - tSearch includes the notes of the original library, and its crawler first reads the articles those notes point to.
 - Questions such as "how are Plato and Aristotle connected" are answered with the chain of links between the two pages.
 - Company rankings are back, counted from the public filings on this site.
+- Stock Trends has its original "Super Intelligence" look and pages again: start, brief, cycle, news, sentiment, build and portfolio, next to insiders, politics, options, company, holders, contracts and lobbying.
+- The brief and the cycle page read the market live in the visitor's browser: Fear & Greed and the S&P 500 from CNN, yields, jobs, prices, futures positions and crypto. Eight fixed rules vote on the mood, and each rule is printed on the page. A source that fails is named, and its rule does not vote.
+- Build and Portfolio keep their positions in the browser. Prices of today are typed in, because no free source lets a page without a server read stock prices.
+- The daily run also collects announcements of the Fed, the SEC, the CFTC, the BEA, the EIA and the ECB, and headlines.
 
 ## 2.0.0 (2026-12-22)
 

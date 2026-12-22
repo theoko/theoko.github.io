@@ -79,3 +79,9 @@ export function parsePtr(text) {
 export function parseLobby(json) {
   return (json.results || []).map(f => ({ id: f.filing_uuid, posted: iso(f.dt_posted), type: f.filing_type_display, period: f.filing_period_display, year: f.filing_year, client: f.client?.name || null, firm: f.registrant?.name || null, amount: num(f.income) ?? num(f.expenses), issues: [...new Set((f.lobbying_activities || []).map(a => a.general_issue_code_display).filter(Boolean))], about: (f.lobbying_activities || []).map(a => a.description).filter(Boolean).join(' ').replace(/\s+/g, ' ').slice(0, 280), url: f.filing_document_url || null }));
 }
+
+/** RSS 2.0 or Atom into { title, url, at, text }. Items without a title, a web link or a date are left out. */
+export function parseFeed(xml) {
+  const clean = s => unescapeXml(unescapeXml(String(s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')).replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+  return [...blocks(xml, 'item'), ...blocks(xml, 'entry')].map(b => { const at = Date.parse(clean(blocks(b, 'pubDate')[0] || blocks(b, 'date')[0] || blocks(b, 'updated')[0] || blocks(b, 'published')[0])), url = clean(blocks(b, 'link')[0]) || (b.match(/<link\b[^>]*href="([^"]+)"/) || [])[1] || ''; return { title: clean(blocks(b, 'title')[0]), url: unescapeXml(url), at: Number.isFinite(at) ? new Date(at).toISOString().slice(0, 16) + 'Z' : null, text: clean(blocks(b, 'description')[0] || blocks(b, 'summary')[0]).slice(0, 260) }; }).filter(x => x.title && x.at && /^https?:\/\//.test(x.url));
+}
