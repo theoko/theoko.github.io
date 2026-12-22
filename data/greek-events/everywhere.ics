@@ -44,6 +44,15 @@ DESCRIPTION:Church of the Holy Resurrection
 URL:https://www.resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:dkomfe-1qqdn1r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T013000Z
+DTEND:20270101T060000Z
+SUMMARY:Detroit: New Years Eve Party
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:op9dlt-xyni01@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270108

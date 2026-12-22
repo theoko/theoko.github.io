@@ -607,6 +607,24 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 12/31/2026 Saints and Feast
 URL:https://www.goassumption.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1f79ut9-1nmjzfc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T000000Z
+DTEND:20270101T010000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tm9cif-1qqdn1r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T013000Z
+DTEND:20270101T060000Z
+SUMMARY:New Years Eve Party
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:i127x4-1nuzy13@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270101
