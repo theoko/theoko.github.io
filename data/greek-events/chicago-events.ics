@@ -6,54 +6,6 @@ X-WR-CALNAME:Greek events: Chicago
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:8934iw-vhllmz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261221
-DTEND;VALUE=DATE:20270102
-SUMMARY:Agape: Christmas Break
-DESCRIPTION:Saints Peter & Paul Greek Orthodox Church
-URL:https://ssppglenview.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:goq4mt-j1opor@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261221
-DTEND;VALUE=DATE:20261223
-SUMMARY:StG Winter Camp
-LOCATION:St. George Greek Orthodox Church 2701 N Sheffield Ave\, Chicago\,
-  IL 60614\, United States
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:vdhnih-1vszgo8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261221T230000Z
-DTEND:20261222T010000Z
-SUMMARY:Goya Bible study and Christmas party
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
-URL:https://www.ssconstantineandhelen.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1oo43s4-1lj6phd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T010000Z
-DTEND:20261222T030000Z
-SUMMARY:GOYA CHRISTMAS PARTY @ XANDOS
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
-URL:https://www.stconstantinehelen.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:nmemga-1mr2un@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T010000Z
-DTEND:20261222T030000Z
-SUMMARY:Introduction to Orthodoxy — St. George Chicago
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/events/xrijn7v1v8rmb0gpmd618klunwesra-
- crscr-cs9cp-3fbp2-hrkmx-j5hbg-5j49y-plnj5-8hxah-mh9ch
-END:VEVENT
-BEGIN:VEVENT
 UID:1va8tfi-gnl4n4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261222T150000Z
