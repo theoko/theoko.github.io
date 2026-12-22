@@ -1,0 +1,38 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { byDay, clean, events, filingsOf, findCompany, itemWords, lastClose, looked, readList, unseen } from '../stock-trends/following.js';
+
+// Made-up companies and people.
+const ALL = [['APX', 11, 'APPLEX HOSPITALITY TRUST, INC.'], ['AXL', 12, 'Applex Inc.'], ['BRQ-B', 13, 'BERKLEY QUARRY INC'], ['GOX', 14, 'Alphabrick Inc.'], ['GOXL', 14, 'Alphabrick Inc.'], ['ZED', 15, 'Zed & Co']];
+const row = (k, o, b, v, s, u, f, x = 0) => ({ t: 'X', c: 'X', k, o, r: 'Director, Other', b, d: f, s, p: v / s, v, a: 0, x, u, f });
+const LIST = [{ k: 12, t: 'AXL', c: 'Applex Inc.' }, { k: 14, t: 'GOX', c: 'Alphabrick Inc.' }];
+
+test('following: finds a company by ticker, by name and by a part of it, the shortest name first', () => {
+  assert.equal(findCompany(ALL, 'apx')[1], 11); assert.equal(findCompany(ALL, 'applex')[1], 12); assert.equal(findCompany(ALL, 'brq.b')[1], 13); assert.equal(findCompany(ALL, 'quarry')[1], 13); assert.equal(findCompany(ALL, 'qu'), null); assert.equal(findCompany(ALL, ' '), null);
+});
+test('following: reads tickers with spaces or commas, names with spaces, and says what it did not find', () => {
+  const a = readList(ALL, 'apx axl, berkley quarry; nothing here\nzed & co, AXL'); assert.deepEqual(a.found.map(x => x.t), ['APX', 'AXL', 'BRQ-B', 'ZED']); assert.deepEqual(a.missing, ['nothing here']); assert.deepEqual(readList(ALL, '').found, []);
+});
+test('following: keeps only what belongs in the list', () => {
+  const m = clean({ list: [{ k: 12, t: 'AXL', c: 'A', n: 1, junk: 5 }, { k: 12 }, { k: '14' }, null, { k: -1 }], seen: ['a', 5, 'b'] }); assert.deepEqual(m, { list: [{ k: 12, t: 'AXL', c: 'A', n: 1 }], seen: ['a', 'b'] }); assert.deepEqual(clean(null), { list: [], seen: [] }); assert.deepEqual(clean({ list: 'x', seen: {} }), { list: [], seen: [] });
+});
+test('following: an 8-K in words, without the attached documents', () => { assert.deepEqual(itemWords('2.02,9.01'), ['results']); assert.deepEqual(itemWords('5.02, 6.03,9.01'), ['directors or officers', 'item 6.03']); assert.deepEqual(itemWords(''), []); assert.deepEqual(itemWords('9.01'), []); });
+
+const ANSWER = { filings: { recent: { form: ['8-K', '4', '424B2', '424B2', '10-Q', '8-K', 'SC 13G'], filingDate: ['2026-05-08', '2026-05-07', '2026-05-07', '2026-05-07', '2026-05-01', '2026-01-02', '2026-05-07'], items: ['2.02,9.01', '', '', '', '', '8.01', ''], accessionNumber: ['0000000012-26-000009', 'a', '0000000012-26-000008', '0000000012-26-000007', '0000000012-26-000006', 'b', 'c'], primaryDocument: ['x.htm', '', 'p.htm', 'q.htm', '', '', ''] } } };
+test('following: the filings of the company itself, one line for many of a kind, nothing old and nothing that insiders or holders file', () => {
+  const l = filingsOf(ANSWER, 12, '2026-04-01'); assert.deepEqual(l.map(x => [x.form, x.f, x.n]), [['8-K', '2026-05-08', 1], ['424B2', '2026-05-07', 2], ['10-Q', '2026-05-01', 1]]); assert.equal(l[0].url, 'https://www.sec.gov/Archives/edgar/data/12/000000001226000009/x.htm'); assert.deepEqual(filingsOf({}, 12, ''), []);
+});
+
+const SOURCES = { all: ALL, insiders: [row(12, 'DOE JANE', 1, 1000, 100, '1/a.txt', '2026-05-07'), row(12, 'DOE JANE', 1, 3000, 100, '1/a.txt', '2026-05-07'), row(12, 'ROE SAM', 0, 500000, 1000, '1/b.txt', '2026-05-06', 1), row(99, 'NOBODY', 1, 5, 1, '1/c.txt', '2026-05-07')], holders: [{ company: 'Applex Inc.', cik: 12, holder: 'BIG FUND LP', pct: 6.25, shares: 1, form: '13D', u: '2/a.txt', f: '2026-05-07' }],
+  house: { 77: { name: 'Test Member', district: 'ZZ01', filed: '2026-05-08', year: 2026, trades: [{ ticker: 'GOXL', side: 'Buy', date: '2026-04-10', lo: 1001, hi: 15000 }, { ticker: 'GOX', side: 'Buy', date: '2026-04-02', lo: 1001, hi: 15000 }, { ticker: 'GOX', side: 'Sale (partial)', date: '2026-04-02', lo: 1001, hi: 15000 }, { ticker: null, side: 'Buy', lo: 1 }, { ticker: 'ZED', side: 'Buy', lo: 1001, hi: 15000 }] } }, filings: { 12: filingsOf(ANSWER, 12, '2026-04-01'), 99: filingsOf(ANSWER, 99, '2026-04-01') } };
+test('following: everything about the companies of the list and nothing about others, newest first', () => {
+  const l = events(LIST, SOURCES); assert.deepEqual(l.map(e => [e.f, e.k, e.kind, e.up]), [['2026-05-08', 14, 'house', 1], ['2026-05-08', 14, 'house', -1], ['2026-05-08', 12, 'filings', 0], ['2026-05-07', 12, 'insiders', 1], ['2026-05-07', 12, 'holders', 0], ['2026-05-07', 12, 'filings', 0], ['2026-05-06', 12, 'insiders', -1], ['2026-05-01', 12, 'filings', 0]]); assert.equal(new Set(l.map(e => e.id)).size, l.length);
+  assert.equal(l[0].text, 'Test Member (ZZ01) bought $2K to $30K'); assert.equal(l[0].note, '2 trades, traded Apr 2 to Apr 10'); assert.equal(l[2].text, 'News from the company: results'); assert.equal(l[3].text, 'Doe Jane (Director) bought $4K at $20.00'); assert.equal(l[4].text, 'Big Fund LP reported 6.3%'); assert.equal(l[5].note, '424B2, 2 of them'); assert.equal(l[6].note, 'On a plan set earlier'); assert.deepEqual(byDay(l).map(([d, x]) => [d, x.length]), [['2026-05-08', 3], ['2026-05-07', 3], ['2026-05-06', 1], ['2026-05-01', 1]]);
+});
+test('following: new means filed since the last look, and never what was there when the company was added', () => {
+  const l = events(LIST, SOURCES), mine = { list: LIST.map(x => ({ ...x, n: 1 })), seen: [] }; assert.deepEqual(unseen(mine.list, mine.seen, l), []);
+  const half = looked(mine, l.filter(e => e.k === 12), new Set([12])); assert.deepEqual(half.list.map(x => x.n), [undefined, 1]); assert.equal(half.seen.length, 6); assert.deepEqual(unseen(half.list, half.seen, l), []);
+  const done = looked(half, l, new Set([12, 14])); assert.deepEqual(done.list, LIST); assert.deepEqual(unseen(done.list, done.seen, l), []); const next = events(LIST, { ...SOURCES, insiders: [...SOURCES.insiders, row(14, 'POE ANN', 1, 10, 1, '1/z.txt', '2026-05-06')] }); assert.deepEqual(unseen(done.list, done.seen, next).map(e => e.text), ['Poe Ann (Director) bought $10 at $10.00']);
+});
+test('following: the last public close carries its day, or nothing', () => {
+  const m = { days: ['2025-05-01', '2026-05-07'], v: { AXL: [30, 12.5, 1, 9, 14], BRQB: [30, 400, 0, 300, 410], ZED: [30, 5, 9, 4, 6] } }, days = ['2026-05-08', '2026-05-07', '2026-05-06', '2026-05-05']; assert.deepEqual(lastClose(m, 'AXL', days), { price: 12.5, day: '2026-05-06', lo: 9, hi: 14 }); assert.equal(lastClose(m, 'BRQ-B', days).day, '2026-05-07'); assert.equal(lastClose(m, 'ZED', days), null); assert.equal(lastClose(m, 'NONE', days), null); assert.equal(lastClose(m, 'AXL', ['2026-06-01']), null); assert.equal(lastClose(null, 'AXL', days), null);
+});

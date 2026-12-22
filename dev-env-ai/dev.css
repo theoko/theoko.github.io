@@ -27,3 +27,5 @@ dialog.pal{position:fixed;top:40px;left:50%;transform:translateX(-50%);margin:0;
 /* The box for a pasted guide, wider than the palette and with a dimmed page behind it. */
 dialog.paste{width:min(94vw,760px);padding:12px}dialog.paste::backdrop{background:rgba(0,0,0,.5)}.paste textarea{width:100%;min-height:min(52vh,420px);font:400 13px/1.55 var(--mono);background:#1e1e1e;color:var(--fg);border:1px solid #454545;border-radius:4px;padding:10px 12px;resize:vertical}.paste .row{margin-top:10px}#out ul{margin:0;padding-left:20px}#out li+li{margin-top:4px}
 .steps{margin:0;padding-left:22px}.steps li+li{margin-top:14px}.steps li>*+*{margin-top:8px}.errline{border-left:3px solid var(--bad);white-space:pre-wrap;overflow-wrap:anywhere}
+/* The long command that asks for versions: only its start needs to show. */
+.cmd.long pre{max-height:7.4em;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.paste .cmd.long{margin:10px 0}.paste .cmd.long+textarea{min-height:min(30vh,220px)}

@@ -69,6 +69,14 @@ export function cleanSpot(x) {
 }
 export const cleanCity = c => { const name = text(c?.name, 80), lat = +c?.lat, lon = +c?.lon; return name && c.lat != null && c.lon != null && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? { name, country: text(c.country, 60), lat, lon } : null; };
 
+/** The cities that a new visitor starts with. */
+export const START = [['New York', 'United States', 40.7484, -73.9857], ['Athens', 'Greece', 37.9756, 23.7348], ['Boston', 'United States', 42.3554, -71.0605]].map(([name, country, lat, lon]) => ({ id: name.toLowerCase().replace(/\W/g, '-'), name, country, lat, lon }));
+/** Puts spots into the city of that name nearby, or into a new one. Known names are not added twice. Says how many were new and where they went. */
+export function addSpots(data, c, spots, { uid, now = new Date().toISOString() }) {
+  if (!c) return { n: 0, city: null }; let to = data.cities.find(x => meters(x, c) < 25000); if (!to) data.cities.push(to = { ...c, id: uid() }); let n = 0;
+  for (const { clean, added } of spots.map(s => ({ clean: cleanSpot(s), added: s?.added })).filter(s => s.clean)) { if (data.spots.some(x => x.city === to.id && x.name.toLowerCase() === clean.name.toLowerCase() && (!x.osm || !clean.osm || x.osm === clean.osm))) continue; data.spots.push({ ...clean, id: uid(), city: to.id, added: typeof added === 'string' ? added : now, checked: '', news: '' }); n++; } return { n, city: to };
+}
+
 const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }, bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const through = async (u, t) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(t)).arrayBuffer());
 /** One city's list as text for the part of a link after "#", which browsers do not send to the server. Notes travel only when asked. */

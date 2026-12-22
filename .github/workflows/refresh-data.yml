@@ -20,6 +20,8 @@ on:
       - "assets/lib/deribit.js"
       - "0dte/history.js"
       - "greek-events/cities.js"
+      - "greek-events/food.js"
+      - "dev-env-ai/doctor.js"
       - "tsearch/build.js"
       - "tsearch/text.js"
       - "tsearch/seeds.js"
@@ -47,6 +49,8 @@ jobs:
           - { name: Search index, folder: tsearch, run: "node scripts/tsearch.mjs --max-age 6 --minutes 60" }
           - { name: Backtest, folder: backtest, run: "node scripts/backtest.mjs --quarters 20" }
           - { name: Gamma readings, folder: gamma, run: "node scripts/gamma.mjs" }
+          - { name: Greek food, folder: greek-food, run: "node scripts/greek-food.mjs --minutes 40" }
+          - { name: Tool versions, folder: versions, run: "node scripts/versions.mjs" }
           - { name: Fund holdings, folder: funds, run: "node --max-old-space-size=8192 scripts/funds.mjs" }
     steps:
       - uses: actions/checkout@v5
