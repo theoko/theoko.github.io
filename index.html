@@ -10,9 +10,7 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a0b0d">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230071e3'/><path d='M8 22 L14 14 L18 18 L24 9' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/vendor/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/vendor/fonts/fonts.css">
 <style>
 html,body{background:#0a0b0d;color:#ecebe6}
 :root{--bg:#0a0b0d;--fg:#ecebe6;--muted:rgba(236,235,230,.62);--soft:rgba(236,235,230,.58);--line:rgba(236,235,230,.12);--sheet:#111215;--accent:#9cc9a8;
@@ -85,6 +83,7 @@ footer p.label{margin-top:40px;font:500 11px/1.2 var(--mono)}
 @media (max-width:900px){.row{grid-template-columns:44px minmax(0,1fr)}.body{grid-column:2}.legend{display:none}.nav .lnk{display:none}}
 @media (max-width:560px){body{font-size:16px}.eyebrow{letter-spacing:.12em;font-size:10px}.row{grid-template-columns:1fr;gap:14px}.body{grid-column:auto}.num{line-height:1}}
 </style>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin><link rel="modulepreload" href="assets/now.js"><link rel="modulepreload" href="assets/lib/dom.js"><link rel="modulepreload" href="assets/lib/data.js">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>

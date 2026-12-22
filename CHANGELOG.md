@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 3.22.0 (2026-12-22)
+
+### All pages, faster on a phone
+- The pages carry their own fonts (SIL Open Font License). No page asks Google for them any more, and GetMyCoat has its font without internet too.
+- Each page names all of its modules in its head, so that they come together and not one after the other. `scripts/heads.mjs` writes the list and a test keeps it right.
+- Room is kept for what is still loading. Text no longer jumps when it comes in Stock Trends, Greek Events, Argus and tSearch.
+
+### tSearch
+- The index is built in about half the time and in short steps, so the page answers the finger while it reads. The results are the same: 489 searches were compared with the version before.
+- The small map on the first page is drawn once and turned, instead of drawn again on every frame.
+- "Fear and greed" has its own answer, with or without a company, and "greed" is no longer read as "greek".
+
 ## 3.21.0 (2026-12-22)
 
 ### Stock Trends

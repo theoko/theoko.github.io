@@ -323,3 +323,5 @@
 .in-word i { color:var(--violet); font-style:italic; }
 .in-word ol { margin:3px 0 0; padding-left:1.4em; }
 @media (max-width:520px) { .in-days { grid-template-columns:repeat(3,minmax(0,1fr)); } .in-big { font-size:1.7rem; } }
+  /* Room for what is still on its way, so that nothing jumps when it comes. */
+  #results { min-height:100vh; }

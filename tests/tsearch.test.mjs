@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { build, pagerank, louvain, svd, wikiLinks, choose } from '../tsearch/build.js'; import { Engine, sentences, mark, dist } from '../tsearch/engine.js'; import { tokens, tidy, words } from '../tsearch/text.js'; import { otherNames, Names, SHORT } from '../tsearch/names.js'; import { CASES, check, fits } from '../tsearch/cases.js';
+import { build, pagerank, louvain, svd, wikiLinks, choose } from '../tsearch/build.js'; import { Engine, sentences, mark, dist } from '../tsearch/engine.js'; import { tokens, tidy, words, fold } from '../tsearch/text.js'; import { otherNames, Names, SHORT } from '../tsearch/names.js'; import { CASES, check, fits } from '../tsearch/cases.js';
 const topic = (name, titles, words, el) => Array.from({ length: 12 }, (_, i) => ({ t: `${name} ${titles.split(' ')[i]}`, b: `${name} is about ${words[i % words.length]} and ${words[(i + 1) % words.length]}. It also covers ${words[(i + 2) % words.length]} in some detail. Nobody agrees on ${words[(i + 3) % words.length]}.`, e: i ? 0 : el }));
 const docs = [...topic('Astronomy', 'basics history theory observatory catalog missions clubs debates records methods sites future', ['planets', 'telescopes', 'galaxies', 'orbits', 'comets'], 'Αστρονομία'), ...topic('Cooking', 'basics recipes hygiene schools restaurants tools books regions markets menus festivals careers', ['bread', 'soup', 'ovens', 'spices', 'knives'], 'Μαγειρική')].map((d, i, a) => ({ ...d, links: a.map((_, j) => j).filter(j => j !== i && (j < 12) === (i < 12) && (j % 12 === 0 || (i + j) % 5 === 0)) }));
 const ix = build(docs, { k: 8 }), E = () => new Engine(docs.map(d => [d.t, d.b, d.e]), ix), top = (e, q) => e.search(q).hits[0]?.d.t;
@@ -82,4 +82,13 @@ test('other names: only spellings that add something are kept', () => {
 test('self-test: knows a hit, a near miss and a page that is not there', () => {
   const e = small(PAGES, ALSO); assert.deepEqual([check(e, { q: 'ww2', want: 'World War II' }).ok, check(e, { q: 'machine learnin', want: 'Machine *' }).ok], [true, true]); const miss = check(e, { q: 'ml', want: 'ML (programming language)' }); assert.equal(miss.ok, false); assert.equal(miss.known, true); assert.equal(check(e, { q: 'flu', want: 'Opera' }).known, false);
   assert.ok(fits('Python *', 'Python (programming language)') && fits('* Commission', 'Trade Commission') && !fits('Film', 'Film editing')); assert.ok(CASES.length > 50); assert.equal(new Set(CASES.map(c => c.q)).size, CASES.length);
+});
+
+test('built in small steps, the engine is the same and lets the page breathe', async () => {
+  const pages = docs.map(d => [d.t, d.b, d.e]), whole = new Engine(pages, ix); let rests = 0; const slow = await Engine.build(pages, ix, { slice: -1, rest: async () => { rests++; } }); assert.ok(rests > 2, `${rests} breaks`);
+  for (const q of ['galaxies orbits', 'cooking basics', 'αστρονομια', 'recipes telescopes', 'the of']) assert.deepEqual(slow.search(q), whole.search(q), q); assert.deepEqual([...slow.stemIds], [...whole.stemIds]); assert.deepEqual(slow.dl, whole.dl);
+  assert.ok((await Engine.build(pages, ix)).search('cooking basics').hits.length > 0, 'with the breaks of a real page');
+});
+test('the short way through a text without accents gives what the long way gives', () => {
+  const long = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ς/g, 'σ'); for (let c = 0; c < 0xd800; c++) { const s = 'A' + String.fromCharCode(c) + 'b'; assert.equal(fold(s), long(s), c.toString(16)); }
 });
