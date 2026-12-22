@@ -45,6 +45,11 @@ export function transfers(rows) {
 export const symbolOf = t => (t || '').toUpperCase().replace(/[^A-Z]/g, '');
 /** A price no buyer of the listed share could have paid: over ten times its highest price of the last year, or $10,000 where that is unknown. Only one listed share costs more. */
 export const impossible = (r, highs = {}) => Boolean(r.t) && (highs[symbolOf(r.t)] ? r.p > 10 * highs[symbolOf(r.t)] : r.p >= 10000 && !/^BRK/i.test(r.t));
+/** The highest prices to check filings against, only for the shares that need it. When two filings agree on a price above it, the share has a new scale, as after a reverse split, and the old price says nothing. */
+export function limits(rows, high) {
+  const out = {}, by = new Map(); for (const r of rows) { const t = symbolOf(r.t), top = high(t); if (top && impossible(r, { [t]: top })) by.set(t, [...(by.get(t) || []), r]); }
+  for (const [t, l] of by) if (!l.some(a => l.some(b => a.u !== b.u && a.p <= b.p && b.p < 2 * a.p))) out[t] = high(t); return out;
+}
 /**
  * The trades of some days as they should count. Left out: prices that cannot be right, a trade that several holders of the same shares report each in a
  * filing of its own, and transfers. Such reports agree in the holding that is left as well. Two people who bought their first shares, or sold their last, agree in

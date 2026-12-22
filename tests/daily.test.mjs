@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { dayOf, daysOf, dayText, feedJson, feedXml, title } from '../stock-trends/daily.js'; import { counted, impossible, transfers } from '../stock-trends/market.js'; import { purchases } from '../stock-trends/backtest.js';
+import { dayOf, daysOf, dayText, feedJson, feedXml, title } from '../stock-trends/daily.js'; import { counted, impossible, limits, transfers } from '../stock-trends/market.js'; import { purchases } from '../stock-trends/backtest.js';
 const row = (t, o, b, s, p, u, more = {}) => ({ t, c: `${t} SAMPLE INC`, k: t, o, r: 'Director', b, d: '2026-01-05', s, p, v: s * p, a: 0, x: 0, u: `1/${u}.txt`, ...more }), part = (b, id) => b.parts.find(p => p.id === id);
 
 test('shares that one filing sells and buys at one price are not a purchase', () => {
@@ -19,6 +19,9 @@ test('a trade that two holders of the same shares report counts once, equal trad
 test('a price far above the market is not counted, and a dear share is', () => {
   const at = (p, t = 'AAA') => row(t, 'x', 1, 10, p, 'f'); assert.equal(impossible(at(99), { AAA: 10 }), false); assert.equal(impossible(at(101), { AAA: 10 }), true); assert.equal(impossible(at(9000)), false); assert.equal(impossible(at(1731429)), true); assert.equal(impossible(at(750000, 'BRK.A')), false); assert.equal(impossible(at(30000, '')), false, 'a private fund has no market price');
   const b = dayOf('2026-01-06', { insiders: [at(2000), at(9, 'BBB')], highs: { AAA: 12 } }); assert.equal(b.title, 'Insiders bought $90 in 1 company'); assert.equal(part(b, 'odd').lines[0].text, 'bought at $2,000 a share in the filing, while the highest price of the last year was $12.00');
+});
+test('two filings that agree on a new price show a reverse split, one filing alone a mistake', () => {
+  const at = (t, p, u) => row(t, 'x', 1, 10, p, u), high = t => ({ AAA: 2, BBB: 2, CCC: 2 })[t]; assert.deepEqual(limits([at('AAA', 0.6, 'f0'), at('AAA', 22, 'f1'), at('AAA', 24, 'f2'), at('BBB', 195, 'f3'), at('BBB', 195, 'f3'), at('CCC', 30, 'f4'), at('CCC', 9000, 'f5'), at('DDD', 9e6, 'f6')], high), { BBB: 2, CCC: 2 });
 });
 test('a day in words: sums, several insiders within a week, late House trades, first reports only', () => {
   const b = dayOf('2026-01-06', { insiders: [row('AAA', 'x', 1, 1000, 20, 'f1'), row('BBB', 'z', 1, 10, 9, 'f2', { r: 'See Remarks' }), row('CCC', 'q', 0, 50000, 4, 'f3', { x: 1, r: 'Chief Executive Officer, Director' })], earlier: [row('AAA', 'y', 1, 1000, 30, 'e1'), row('DDD', 'y', 1, 1000, 30, 'e2'), row('DDD', 'w', 1, 1000, 30, 'e3')],
