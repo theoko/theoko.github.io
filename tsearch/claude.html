@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>teddy: ask from Claude</title>
+<meta name="description" content="Connect Claude to tSearch, the public filings and the Greek community events, try the same tools in the page, and see how fresh the data is.">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10151a" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>try{var t=localStorage.getItem("teddy-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="teddy.css">
+<link rel="stylesheet" href="selftest.css">
+<link rel="stylesheet" href="claude.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="topbar">
+    <a class="mini-logo" href="./" aria-label="teddy, home"><span class="t">t</span><span class="rest">eddy</span></a>
+    <a class="back" href="graph.html">✦ knowledge graph</a>
+    <button class="theme-toggle" type="button"></button>
+  </div>
+  <h1 class="title">Ask from Claude</h1>
+  <p class="sub">Claude can ask tSearch by itself: search it, read a page, walk the links between two pages, and look up public filings and Greek community events. It gets the same answers as this site, with their sources.</p>
+  <h2 class="part">Connect it</h2>
+  <p class="sub">You need <a href="https://nodejs.org/">Node.js</a> 22.7 or newer and git. There is no account and no key.</p>
+  <ol class="steps" id="steps"></ol>
+  <h2 class="part">Try it here</h2>
+  <p class="sub">The same tools, running in this page. Below is the exact text that Claude gets.</p>
+  <div class="tools" id="tools" role="group" aria-label="Tools"></div>
+  <form class="ask" id="ask"></form>
+  <div class="answer" id="answer" aria-live="polite" hidden></div>
+  <h2 class="part">How fresh the data is</h2>
+  <p class="sub">Read by a scheduled job on GitHub. Each line is the time written in the file itself.</p>
+  <div id="fresh" class="st"><p class="sub">Loading…</p></div>
+  <p class="sub" id="runs"></p>
+</div>
+<script type="module" src="claude.js"></script>
+</body>
+</html>
