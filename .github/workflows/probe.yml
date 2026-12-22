@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        city: [boston, worcester, new-york, chicago, montreal, toronto, melbourne, sydney, london, tampa-tarpon-springs, detroit, los-angeles, san-francisco, philadelphia, baltimore-washington, houston, atlanta]
+        city: [boston, new-york, chicago, detroit, san-francisco, philadelphia, baltimore-washington, houston, atlanta, los-angeles]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
