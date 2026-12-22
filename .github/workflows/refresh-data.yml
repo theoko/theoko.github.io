@@ -22,6 +22,7 @@ on:
       - "stock-trends/agree.js"
       - "stock-trends/value.js"
       - "stock-trends/curve.js"
+      - "stock-trends/year.js"
       - "greek-events/extract.js"
       - "greek-events/readers.js"
       - "greek-events/big.js"

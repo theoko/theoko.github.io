@@ -3,7 +3,8 @@ import { tokens, words, fold, stem } from './text.js';
 import { Names } from './names.js';
 import { unpack } from './pack.js';
 import { Cases, isGreek, root, sameNoun } from './greek.js';
-const K1 = 1.3, B = 0.6, NONE = [];
+import { NEAR, alike, clause, says, superlative } from './told.js';
+const K1 = 1.3, B = 0.6, NONE = [], TOLD = 1.4;
 export class Engine {
   /** docs: [[title, text, greekTitle | 0, noteName?, sourceTitles?]], ix: output of build.js, ready: output of pack.js. Without it every page is read here. */
   constructor(docs, ix, ready = null) { this.ready = ready; for (const _ of this.steps(docs, ix)); }
@@ -18,7 +19,7 @@ export class Engine {
     if (!box) for (let i = 0; i < this.docs.length; i++) { this.index(this.docs[i]); if (i % 20 === 19) yield; } this.avg = this.dl.reduce((a, b) => a + b, 0) / (this.dl.length || 1);
     // Titles by their stems, so "black holes" and "kubernets" reach Black hole and Kubernetes.
     this.stems = new Map(); this.bare = new Map(); this.cases = new Cases(i => ix.pr[i]); this.kin = null; for (const d of this.docs) if (!d.note) { if (d.e) this.cases.add(tokens(d.e), d.i); for (const t of [d.t, d.e]) if (t && t.endsWith(')')) { const k = tokens(t.replace(/\s*\([^)]*\)$/, '')).join(' '), at = this.bare.get(k); if (k && (at == null || ix.pr[d.i] > ix.pr[at])) this.bare.set(k, d.i); if (t === d.e) this.cases.add(k.split(' '), d.i); } for (const t of [d.t, d.e]) { const k = t && tokens(t).join(' '); if (k && !(this.stems.has(k) && words(t).length > tokens(t).length)) this.stems.set(k, d.i); if (d.i % 200 === 199) yield; } }
-    this.leads = new WeakMap(); this.names = new Names(this.docs, this.titles, ix.also, this.cases);
+    this.leads = new WeakMap(); this.tops = new WeakMap(); this.names = new Names(this.docs, this.titles, ix.also, this.cases);
   }
   index(d) {
     const { ids, weight } = this, hit = []; let n = 0;
@@ -34,10 +35,11 @@ export class Engine {
   /** The stem of a word, or nothing for the small words that are not searched. */
   stem(w) { return tokens(w)[0] || ''; }
   /** The pages that have a stem: page, weight, page, weight, … A Greek word brings the pages of all its cases. */
-  pages(s) { if (isGreek(s)) return this.family(s); const i = this.stemIds.get(s); return i === undefined ? NONE : this.list(i); }
+  pages(s) { if (isGreek(s)) return this.family(s); const also = alike(s).map(w => this.stemIds.get(w)).filter(i => i !== undefined), i = this.stemIds.get(s); return also.length ? this.joined(i === undefined ? also : [i, ...also]) : i === undefined ? NONE : this.list(i); }
+  joined(l) { if (l.length === 1) return this.list(l[0]); const m = new Map(); for (const i of l) { const p = this.list(i); for (let j = 0; j < p.length; j += 2) m.set(p[j], (m.get(p[j]) || 0) + p[j + 1]); } return [...m].sort((a, b) => a[0] - b[0]).flat(); }
   family(w) {
     if (!this.kin) { this.kin = new Map(); for (const [t, i] of this.stemIds) if (isGreek(t)) { const r = root(t), l = this.kin.get(r); if (l) l.push(i); else this.kin.set(r, [i]); } }
-    const l = this.kin.get(root(w)); if (!l) return NONE; if (l.length === 1) return this.list(l[0]); const m = new Map(); for (const i of l) { const p = this.list(i); for (let j = 0; j < p.length; j += 2) m.set(p[j], (m.get(p[j]) || 0) + p[j + 1]); } return [...m].sort((a, b) => a[0] - b[0]).flat();
+    const l = this.kin.get(root(w)); return l ? this.joined(l) : NONE;
   }
   /** Adds the visitor's own files. They live in this page only and are ranked by words, since they have no place in the LSA space. */
   addFiles(files) { for (const _ of this.adding(files)); }
@@ -55,9 +57,9 @@ export class Engine {
   cosTo(v, i) { const k = this.ix.k; let s = 0; for (let c = 0; c < k; c++) s += v[c] * this.vec[i * k + c]; return s / 127; }
   /** The query with other names written out: "ww2 battles" is "World War II battles". `plain` searches for the words as typed. */
   read(query) {
-    const w = words(query), found = this.names.find(query); if (!found.length) return { found, text: query, whole: null };
+    const w = words(query), found = this.names.find(query); if (!found.length) return { found, text: w.some(x => superlative(x) !== x) ? w.map(superlative).join(' ') : query, whole: null };
     // What is left in Greek, such as "discovered", finds nothing in English texts, unless a title has it.
-    const idle = x => !tokens(x).length || (isGreek(x) && !this.noun(x)), text = w.flatMap((x, i) => { const f = found.find(f => i >= f.from && i < f.to); return f ? (i === f.from ? [this.docs[f.i].t.replace(/\s*\([^)]*\)$/, '')] : []) : idle(x) && isGreek(x) ? [] : [x]; }).join(' ');
+    const idle = x => !tokens(x).length || (isGreek(x) && !this.noun(x)), text = w.flatMap((x, i) => { const f = found.find(f => i >= f.from && i < f.to); return f ? (i === f.from ? [this.docs[f.i].t.replace(/\s*\([^)]*\)$/, '')] : []) : superlative(x) !== x ? [superlative(x)] : idle(x) && isGreek(x) ? [] : [x]; }).join(' ');
     return { found, text, whole: found.length === 1 && w.every((x, i) => (i >= found[0].from && i < found[0].to) || idle(x)) ? found[0].i : null };
   }
   /** Is the Greek word in a title, in any case? */
@@ -68,17 +70,22 @@ export class Engine {
     const { found, text, whole } = plain ? { found: [], text: query, whole: null } : this.read(query), typed = query; query = text;
     const q = [...new Set(tokens(query))]; if (!q.length) return { q, marks: q, hits: [], total: 0, found }; const bm = new Map(), hit = new Map();
     q.forEach((w, n) => { const idf = this.idf(w); const p = this.pages(w); for (let j = 0; j < p.length; j += 2) { const i = p[j], f = p[j + 1]; if (this.docs[i].gone) continue; bm.set(i, (bm.get(i) || 0) + idf * f * (K1 + 1) / (f + K1 * (1 - B + B * this.dl[i] / this.avg))); hit.set(i, (hit.get(i) || 0) | (1 << Math.min(n, 30))); } });
-    const top = Math.max(1e-9, ...bm.values()), v = this.fold(q), out = [], phrase = words(query).join(' '), exact = whole ?? this.title(query), kin = exact != null && exact < this.base ? new Set(this.nb[exact]) : null, cnt = x => { let c = 0; for (; x; x &= x - 1) c++; return c; };
+    const top = Math.max(1e-9, ...bm.values()), v = this.fold(q), out = [], phrase = words(query).join(' '), ask = q.length > 1 ? clause(query, /[α-ω]/.test(fold(typed))) : null, page = whole ?? this.title(query),
+      // "The first president of the united states" does not ask for the page about all of them.
+      exact = page != null && ask?.nth.some(w => !words(this.docs[page].t).includes(w)) ? null : page, kin = exact != null && exact < this.base ? new Set(this.nb[exact]) : null, cnt = x => { let c = 0; for (; x; x &= x - 1) c++; return c; };
     // A page that has only the common half of the question ("black" of "black holes") is noise, unless it is close in meaning.
     const idfs = q.map(w => this.idf(w)), share = x => { let c = 0; q.forEach((_, n) => { if (x >> Math.min(n, 30) & 1) c += idfs[n]; }); return c; }; let full = 0; for (const x of hit.values()) full = Math.max(full, share(x));
     for (const d of this.docs) { if (d.gone) continue; const b = (bm.get(d.i) || 0) / top, l = v && d.i < this.base ? Math.max(0, this.cosTo(v, d.i)) : 0; if (!b && l < 0.62) continue; if (b && d.i !== exact && l < 0.8 && share(hit.get(d.i)) < 0.5 * full) continue; const cover = cnt(hit.get(d.i) || 0) / Math.min(q.length, 30), pr = d.own ? 0 : Math.log1p(99 * this.ix.pr[d.i]) / Math.log(100); let s = b * (0.55 + 0.45 * cover) + 0.5 * l + 0.14 * pr * (b ? 1 : 0.5); if (d.i === exact) s += 1; else if (kin?.has(d.i)) s += 0.15; else if (phrase.length > 3 && (' ' + words(d.t).join(' ') + ' ').includes(' ' + phrase + ' ')) s += 0.18; out.push({ d, score: s, parts: { words: b, meaning: l, rank: pr } }); }
     const best = (a, b) => b.score - a.score || a.d.i - b.d.i; out.sort(best);
     // Two subjects in one question: "capital of france" is answered by the page whose first sentence has both, and the page called France comes before the ones that only mention it.
-    if (q.length > 1) { const all = idfs.reduce((a, b) => a + b, 0) || 1, part = t => { let c = 0; q.forEach((w, n) => { if (t.has(w)) c += idfs[n]; }); return c / all; }; for (const h of out.slice(0, 80)) { if (h.d.own) continue; const n = words(h.d.t.replace(/\s*\([^)]*\)$/, '')), t = new Set(tokens(n.join(' '))), l = this.lead(h.d), named = [...t].every(w => q.includes(w)) ? part(t) * (t.size > 1 && (' ' + phrase + ' ').includes(' ' + n.join(' ') + ' ') ? 1.5 : 1) : 0; h.score += 0.5 * named + 0.6 * part(l) ** 2; } out.sort(best); }
+    if (q.length > 1) { const all = idfs.reduce((a, b) => a + b, 0) || 1, part = t => { let c = 0; q.forEach((w, n) => { if (t.has(w) || alike(w).some(x => t.has(x))) c += idfs[n]; }); return c / all; }; for (const h of out.slice(0, 80)) { if (h.d.own) continue; const n = words(h.d.t.replace(/\s*\([^)]*\)$/, '')), t = new Set(tokens(n.join(' '))), l = this.lead(h.d), named = [...t].every(w => q.includes(w)) && (h.d.i !== page || exact != null) ? part(t) * (t.size > 1 && (' ' + phrase + ' ').includes(' ' + n.join(' ') + ' ') ? 1.5 : 1) : 0; h.score += 0.5 * named + 0.6 * part(l) ** 2; }
+      if (ask) for (const h of out.slice(0, 200)) if (!h.d.own && cnt(hit.get(h.d.i) || 0) >= Math.min(q.length, 30) - q.filter(w => NEAR.has(w)).length) h.score += TOLD * this.told(h.d, ask); out.sort(best); }
     // The visitor's own files are in the visitor's words, so a query that was read as something else is also looked up there as it was typed.
     if (found.length && this.docs.length > this.base) { const mine = this.search(typed, { limit: Infinity, plain: true }).hits.filter(h => h.d.own); if (mine.length) { const at = new Map(out.filter(h => h.d.own).map(h => [h.d, h])); for (const h of mine) { const x = at.get(h.d); if (!x) out.push(h); else if (h.score > x.score) Object.assign(x, h); } out.sort(best); } }
-    return { q, marks: found.length ? [...new Set([...q, ...tokens(typed)])] : q, total: out.length, hits: out.slice(0, limit), exact: exact != null, about: exact ?? null, found };
+    return { q, marks: found.length || q.some(w => alike(w).length) ? [...new Set([...q, ...q.flatMap(alike), ...tokens(typed)])] : q, total: out.length, hits: out.slice(0, limit), exact: exact != null, about: exact ?? null, found };
   }
+  /** Does the page say at its beginning that it is what the question asks for? The earlier, the more. */
+  told(d, ask) { let v = 0; let l = this.tops.get(d); if (!l) this.tops.set(d, l = sentences(d.b.slice(0, 1600)).slice(0, 7)); l.forEach((s, n) => { v = Math.max(v, says(s, ask) * (1 - 0.07 * n)); }); return v; }
   /** The words of the title and the first sentence, which says what the page is about. */
   lead(d) { return this.leads.get(d) || this.leads.set(d, new Set([...tokens(d.t), ...tokens(sentences(d.b.slice(0, 700))[0] || '').slice(0, 8)])).get(d); }
   /** Closest known word for each unknown one, by edit distance, common words first. The other words stay as typed. The texts are in English, so most Greek words are unknown without being wrong: only a long one that stands alone and is a single letter off is corrected. */
@@ -95,14 +102,14 @@ export class Engine {
   related(i, n = 6) { if (i >= this.base) return []; const k = this.ix.k, v = Float64Array.from({ length: k }, (_, c) => this.vec[i * k + c] / 127); return this.docs.slice(0, this.base).filter(d => d.i !== i).map(d => [d, this.cosTo(v, d.i) + (this.nb[i].includes(d.i) ? 0.1 : 0)]).sort((a, b) => b[1] - a[1]).slice(0, n).map(x => x[0]); }
   /** An answer made only of sentences that are in the pages, each with its source. Nothing is generated. */
   overview(res, max = 3) {
-    const q = res.q, W = new Map(q.map(w => [w, this.idf(w)])), sum = [...W.values()].reduce((a, b) => a + b, 0); if (!sum || !res.hits.length) return null; const cand = [], also = (res.marks || q).filter(w => !W.has(w)), part = (t, title) => { let c = 0; for (const w of q) if (t.has(w) || title?.has(w)) c += W.get(w); return c / sum; };
+    const q = res.q, W = new Map(q.map(w => [w, this.idf(w)])), sum = [...W.values()].reduce((a, b) => a + b, 0); if (!sum || !res.hits.length) return null; const cand = [], also = (res.marks || q).filter(w => !W.has(w)), part = (t, title) => { let c = 0; for (const w of q) if (t.has(w) || title?.has(w) || alike(w).some(x => t.has(x))) c += W.get(w); return c / sum; };
     // A search for one page stays with it and with the pages it is linked to: tech house says nothing about a house.
     const at = res.about ?? null, near = at != null && at < this.base ? new Set([at, ...this.nb[at]]) : null;
     const hits = res.hits.filter(h => !near || h.d.own || near.has(h.d.i)).slice(0, 8), lead = hits.find(h => !h.d.own)?.d; hits.forEach((h, r) => sentences(h.d.b).slice(0, 14).forEach((s, n) => { const t = new Set(tokens(s)), title = new Set(tokens(h.d.t + ' ' + h.d.e)); const c = Math.max(part(t, n === 0 ? title : null), h.d.own && also.length ? also.filter(w => t.has(w)).length / also.length : 0), opens = n === 0 && (h.d.i === at || (h.d === lead && h.parts.words > 0.3)); if (!opens && (c < 0.5 || s.length < 40)) return; cand.push({ s, d: h.d, n, c: opens ? 1 : c, x: (opens ? 2 : c) + 0.5 * h.score / res.hits[0].score - 0.07 * r - 0.05 * n - (s.length > 320 ? 0.2 : 0), t }); }));
     // Next to a sentence with the whole question, one with half of it is about something else.
     const full = Math.max(0, ...cand.map(c => c.c)); cand.sort((a, b) => b.x - a.x); const pick = []; for (const c of cand) { if (pick.length === max) break; if ((c.c < 0.7 * full && c.d !== lead) || pick.filter(p => p.d === c.d).length > (c.d.i === at ? 2 : 1) || pick.some(p => overlap(p.t, c.t) > 0.6)) continue; pick.push(c); } return pick.length ? pick.sort((a, b) => res.hits.findIndex(h => h.d === a.d) - res.hits.findIndex(h => h.d === b.d) || a.n - b.n) : null;
   }
-  snippet(d, q, max = 230) { const S = sentences(d.b); let best = 0, bs = -1; S.forEach((s, n) => { const t = new Set(tokens(s)); let c = 0; for (const w of q) if (t.has(w)) c += this.idf(w) + 0.5; c -= n * 0.02; if (c > bs) { bs = c; best = n; } }); let s = S[best] || d.b; if (s.length < 110 && S[best + 1]) s += ' ' + S[best + 1]; if (s.length <= max) return s; const at = words(s).length ? firstHit(s, q) : 0, from = Math.max(0, Math.min(at - 70, s.length - max)); return (from ? '…' + s.slice(from).replace(/^\S*\s/, '') : s).slice(0, max).replace(/\s+\S*$/, '') + '…'; }
+  snippet(d, q, max = 230) { const S = sentences(d.b); let best = 0, bs = -1; S.forEach((s, n) => { const t = new Set(tokens(s)); let c = 0; for (const w of q) if (t.has(w) || alike(w).some(x => t.has(x))) c += this.idf(w) + 0.5; c -= n * 0.02; if (c > bs) { bs = c; best = n; } }); let s = S[best] || d.b; if (s.length < 110 && S[best + 1]) s += ' ' + S[best + 1]; if (s.length <= max) return s; const at = words(s).length ? firstHit(s, q) : 0, from = Math.max(0, Math.min(at - 70, s.length - max)); return (from ? '…' + s.slice(from).replace(/^\S*\s/, '') : s).slice(0, max).replace(/\s+\S*$/, '') + '…'; }
 }
 /** Lets the page draw and take input. A message comes back at once, a timer would wait four milliseconds each time. */
 const breath = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });

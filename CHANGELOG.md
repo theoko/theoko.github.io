@@ -2,6 +2,24 @@
 
 Newest first.
 
+## 3.33.0 (2026-12-22)
+
+### Argus
+- Opens with results. The last run of each subject stays in this browser, and a subject whose results are older than half a day is searched again by itself. Someone who is reading gets a note about new results first, and the list stays where it is. This can be switched off under the subject.
+- The questions about a subject, such as "Is it growing?", stand in one row over the list, and one answer is open at a time. The four that need more sources ask them only when they are pressed.
+- A result carries the day it was first found. When no source answers, the earlier results stay.
+
+### tSearch
+- A question that one page answers finds that page first: "longest river in Africa", "first man on the moon", "capital of Turkey". Sentences that say what was asked count, not only the words. Of 37 new questions that nothing was tuned with, 28 now have the right page first, where 14 had before.
+- A stock symbol such as NVDA shows the page of the company.
+
+### Stock Trends
+- The page of a company starts with one year of its price and the weeks in which its insiders and members of the House bought or sold it. The prices are the closing prices that the SEC prints, one a week, and end about four weeks ago.
+- What this site knows about a company is there at once. The list of filings follows when the SEC answers, and when it does not, a button asks again.
+
+### 0DTE
+- When no exchange answers, the sessions that this device kept are used, with a note that says so. Without any, the home page still shows both strategies and the last gamma readings of this site, and so does the GEX page.
+
 ## 3.32.0 (2026-12-22)
 
 ### tSearch

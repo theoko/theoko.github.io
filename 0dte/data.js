@@ -40,6 +40,11 @@ const FEEDS = [
 ];
 /** Runs `fn` over the items, `n` at a time. The first error stops the rest. */
 export async function several(items, n, fn, gap = 0) { let i = 0, bad = null; await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length && !bad) { const k = i++; try { await fn(items[k], k); } catch (e) { bad ||= e; } if (gap) await wait(gap); } })); if (bad) throw bad; }
+const together = (days, at) => { const bars = []; for (const d of days) for (const r of at(d) || []) { const b = makeBar(...r); if (inSession(b)) bars.push(b); } return bars; };
+/** The sessions of the last `days` days that this device kept, for when no exchange answers. Null with fewer than five of them. */
+export function saved({ market = 'BTC', days = 60, now = Date.now(), keep }) {
+  const l = weekdays(now - days * 864e5, now).reverse().filter(d => keep?.get(d)?.length); return l.length < 5 ? null : { bars: together(l, d => keep.get(d)), source: `${keep.source || 'Exchange'} ${market}`, last: l.at(-1), sessions: l.length };
+}
 /**
  * Real five-minute candles of the New York stock-market session on weekdays, closed ones only. Sessions in `keep` (a Map of day to rows of [ms, o, h, l, c]) are not asked for again,
  * and finished sessions are added to it. Falls back from Binance to Coinbase.
@@ -55,7 +60,7 @@ export async function candles({ market = 'BTC', days = 60, now = Date.now(), onP
       const patient = async d => { for (let k = 1; ; k++) try { return await ask(m, d); } catch (e) { if (!done || k === 3) throw e; onProgress?.(done / need.length, true); await wait(rest * k); } };
       await several(need, n, async d => { const rows = (await patient(d)).filter(r => r[0] + STEP <= now).sort((a, b) => a[0] - b[0]); got.set(d, rows); if (old === keep) store(d, rows); onProgress?.(++done / need.length); }, gap);
       if (old !== keep) { keep.clear(); for (const [d, rows] of got) store(d, rows); }
-      const bars = []; for (const d of [...all].reverse()) for (const r of got.get(d) || old.get(d) || []) { const b = makeBar(...r); if (inSession(b)) bars.push(b); }
+      const bars = together([...all].reverse(), d => got.get(d) || old.get(d));
       if (bars.length) return { bars, source: `${name} ${market}`, asked: need.length }; errors.push(`${name}: no candles`);
     } catch (e) { errors.push(`${name}: ${e.message}`); }
   }

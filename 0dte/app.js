@@ -5,7 +5,7 @@ import { chain, gammaByStrike, gammaProfile } from '../assets/lib/deribit.js';
 import { loadData } from '../assets/lib/data.js';
 import * as E from './engine.js';
 import { coin, halves } from './luck.js';
-import { simulate, candles, volatility, MARKETS } from './data.js';
+import { simulate, candles, saved, volatility, MARKETS } from './data.js';
 import { recall, remember, forget } from './keep.js';
 import { fair, parts, stepFor, walk } from './years.js';
 import { unpack } from './history.js';
@@ -32,22 +32,22 @@ const STALE = new Error('Another source was picked.');
 async function loadBars(status) {
   const src = $('#source').value, file = $('#csv').files[0];
   const key = src === 'csv' ? `csv:${file?.name}:${file?.size}:${file?.lastModified}` : src === 'sim' ? 'sim:' + $('#seed').value : `${src}:${$('#span').value}`;
-  S.want = key; if (S.key === key && S.bars) return; if (S.load?.key !== key) { const p = readBars(key, src, file, status).finally(() => { if (S.load?.p === p) S.load = null; }); S.load = { key, p }; } return S.load.p; // two pages that ask for the same prices share one download
+  S.want = key; if (S.key === key && S.bars && !S.kept) return; if (S.load?.key !== key) { const p = readBars(key, src, file, status).finally(() => { if (S.load?.p === p) S.load = null; }); S.load = { key, p }; } return S.load.p; // two pages that ask for the same prices share one download
 }
 async function readBars(key, src, file, status) {
-  let bars, label;
+  let bars, label, kept = null;
   if (src === 'csv') {
     if (!file) throw new Error('Choose a CSV file first.');
     const got = E.parseBars(await file.text()), bad = got.bad;
     bars = got.bars; label = `${file.name}${bad ? `, ${bad} unreadable rows skipped` : ''}`;
   } else if (src === 'sim') { bars = simulate({ sessions: 500, seed: num('#seed') || 1 }); label = 'Simulated sessions, random by construction'; }
   else {
-    const keep = await recall(src), had = keep.size, days = +$('#span').value; let r, saved = Date.now();
-    const onProgress = (p, pause) => { if (S.want === key) status(`${pause ? 'The exchange stopped answering. Trying again in a moment. ' : ''}Loading ${MARKETS[src].name} candles, ${Math.round(p * 100)}%`); if (Date.now() - saved > 6000) { saved = Date.now(); remember(src, keep); } };
-    try { r = await candles({ market: src, days, keep, onProgress }); } catch (e) { if (keep.size !== had) remember(src, keep); throw S.want === key ? e : STALE; }
-    if (keep.size !== had) remember(src, keep).then(ok => { $('#forget').hidden = !ok; }); else $('#forget').hidden = !had; bars = r.bars; label = `${r.source}, 5-minute candles`;
+    const keep = await recall(src), had = keep.size, days = +$('#span').value; let r, last = Date.now();
+    const onProgress = (p, pause) => { if (S.want === key) status(`${pause ? 'The exchange stopped answering. Trying again in a moment. ' : ''}Loading ${MARKETS[src].name} candles, ${Math.round(p * 100)}%`); if (Date.now() - last > 6000) { last = Date.now(); remember(src, keep); } };
+    try { r = await candles({ market: src, days, keep, onProgress }); } catch (e) { if (keep.size !== had) remember(src, keep); if (S.want !== key) throw STALE; r = kept = saved({ market: src, days, keep }); if (!r) throw e; }
+    if (keep.size !== had) remember(src, keep).then(ok => { $('#forget').hidden = !ok; }); else $('#forget').hidden = !had; bars = r.bars; label = `${r.source}, 5-minute candles${kept ? ' that this device kept, because no exchange answered' : ''}`;
   }
-  if (S.want !== key) throw STALE; S.bars = bars; S.label = label; S.days = E.groupDays(bars); S.key = key; S.live = MARKETS[src] ? src : null;
+  if (S.want !== key) throw STALE; S.bars = bars; S.label = label; S.days = E.groupDays(bars); S.key = key; S.live = MARKETS[src] ? src : null; S.kept = kept;
 }
 
 const busy = (host, text) => fill(host, h('div', { class: 'panel row' }, h('span', { class: 'spin' }), h('span', {}, text)));
@@ -73,12 +73,12 @@ function donut(rows, total, word) {
 const hbars = rows => { const top = Math.max(...rows.map(r => r[1]), 1); return h('div', { class: 'hbars' }, rows.map(([k, n, t]) => h('div', {}, h('span', {}, k), h('div', { class: 'b', style: `width:${n / top * 100}%` }), h('span', { class: 'num' }, t ?? n)))); };
 
 async function run() {
-  const host = $('#out'), seen = [host, $('#homeOut'), ...['spread', 'sets', 'moves'].filter(k => !$(`[data-panel=${k}]`).hidden).map(k => $(`#${k}Out`))], both = t => { for (const x of seen) busy(x, t); }; both('Loading bars');
+  const host = $('#out'), seen = [host, ...['spread', 'sets', 'moves'].filter(k => !$(`[data-panel=${k}]`).hidden).map(k => $(`#${k}Out`))], both = t => { for (const x of seen) busy(x, t); early(h('div', { class: 'panel row', role: 'status' }, h('span', { class: 'spin' }), h('span', {}, t))); }; both('Loading bars');
   try {
     await loadBars(both);
     S.cfg = config(); S.results = E.runBacktest(S.days, gex(S.cfg), S.cfg);
     render(); home(); if (!$('[data-panel=spread]').hidden) spread(); if (!$('[data-panel=forward]').hidden) forward.draw($('#fwdOut')); if (!$('[data-panel=replay]').hidden) replay.draw($('#replayOut'), S); if (!$('[data-panel=sets]').hidden) rulesPage.draw($('#setsOut'), S); if (!$('[data-panel=moves]').hidden) movesPage.draw($('#movesOut'), S);
-  } catch (e) { if (e === STALE) return; for (const x of new Set([...seen, ...(S.results ? [] : [$('#replayOut'), $('#setsOut'), $('#movesOut')])])) fill(x, h('div', { class: 'note bad' }, e.message, live() && '. You can still run simulated sessions or your own file.'), live() && instead()); }
+  } catch (e) { if (e === STALE) return; const said = () => [h('div', { class: 'note bad' }, e.message, live() && '. You can still run simulated sessions or your own file.'), live() && instead()]; for (const x of new Set([...seen, ...(S.results ? [] : [$('#replayOut'), $('#setsOut'), $('#movesOut')])])) fill(x, said()); early(said(), true); }
 }
 /** What to do when no exchange answers, for example behind a firewall. */
 const pickSource = v => { $('#source').value = v; $('#source').onchange(); };
@@ -125,17 +125,25 @@ function log(all) {
 }
 
 // ---------- home ----------
+const step = rows => grid(['Step', 'Rule'], rows.map(([a, b]) => [h('b', {}, a), b]));
+/** The two strategies in words. `late` is what the sample says about the second one, when there is a sample. */
+const plans = (c, late) => h('div', { class: 'two' },
+  h('div', { class: 'stack' }, h('h2', {}, 'Morning: ORB + GEX'), h('p', {}, h('b', {}, 'What it does: '), `After a 15-minute opening range (9:30 to 9:44), watch for a bar that closes ${c.direction === 'SHORT' ? 'below the range low and go short' : c.direction === 'LONG' ? 'above the range high and go long' : 'outside the range and follow it'}, with filters from gamma exposure.`),
+    step([['ORB', 'Track high and low, 9:30 to 9:44'], ['Signal', c.direction === 'SHORT' ? 'Close below the ORB low, short only' : c.direction === 'LONG' ? 'Close above the ORB high, long only' : 'Close outside the ORB, both directions'], ['GEX filter', Number.isFinite(c.chopThreshold) ? `Skip if net GEX is above $${c.chopThreshold / 1e9}B (chop regime)` : 'Off'], ['Size filter', c.maxOrbRange ? `Skip if the ORB range is above ${c.maxOrbRange} points` : c.maxOrbPct ? `Skip if the ORB range is above ${pct(c.maxOrbPct, 2)} of the price` : 'Off'], ['Risk', `${pct(c.stopPct)} stop, ${pct(c.targetPct)} target, close at 15:55`]]), h('div', { class: 'row' }, h('a', { class: 'btn', href: '#backtest' }, 'Open the backtest'), h('a', { class: 'btn', href: '#live' }, 'Watch it live'))),
+  h('div', { class: 'stack' }, h('h2', {}, 'Afternoon: 3:30 bull put spread'), h('p', {}, h('b', {}, 'What it does: '), 'At 3:30 PM New York time, sell a same-day bull put spread and hold it to the 4:00 PM close.'),
+    step([['Entry', '3:30 PM New York time'], ['Structure', 'Short put 0.25 to 0.50% below the price'], ['Win', 'The price closes above the short strike'], ['Edge test', 'Credit received against the theoretical breakeven'], late && ['On this sample', late]].filter(Boolean)), h('div', { class: 'row' }, h('a', { class: 'btn', href: '#spread' }, 'Open the spread'))));
+/** The page while the prices are on their way, and when nobody sends any: the strategies, and the last gamma readings of this site. `top` says how the loading goes. */
+let head = null;
+function early(top, failed = false) {
+  if (head?.isConnected && !failed) return fill(head, top); head = h('div', { class: 'stack' }, top); const read = h('div', { class: 'page' }), words = plans(config());
+  fill($('#homeOut'), head, h('hr'), failed ? [read, words] : [words, read]); Promise.all(Object.keys(MARKETS).map(lastReading)).then(l => l.some(Boolean) && fill(read, l.filter(Boolean), onceADay()), () => {});
+}
 function home() {
-  const s = E.summarize(S.results), late = E.lateReturns(S.days), rets = late.map(x => x.ret), c = S.cfg, dates = [...S.days.keys()], last = dates.at(-1), btc = !!S.live, day = h('div'), der = h('div'), src = S.label.split(',')[0], w25 = rets.length ? E.byCushion(rets, [0.0025])[0] : null, row = S.results.find(r => r.date === last);
-  const step = rows => grid(['Step', 'Rule'], rows.map(([a, b]) => [h('b', {}, a), b]));
-  fill($('#homeOut'), h('div', { class: 'stats' }, stat('Price feed', btc ? 'Online' : 'Local', btc ? `↑ ${src}` : src, btc ? 'good' : ''), der, stat('ORB + GEX trades', s.trades, s.trades ? `${money(s.total)} on this sample` : 'none passed the filters'), stat('3:30 priced sessions', late.length, `${dates[0]} to ${last}`)), h('hr'),
-    h('div', { class: 'two' },
-      h('div', { class: 'stack' }, h('h2', {}, 'Morning: ORB + GEX'), h('p', {}, h('b', {}, 'What it does: '), `After a 15-minute opening range (9:30 to 9:44), watch for a bar that closes ${c.direction === 'SHORT' ? 'below the range low and go short' : c.direction === 'LONG' ? 'above the range high and go long' : 'outside the range and follow it'}, with filters from gamma exposure.`),
-        step([['ORB', 'Track high and low, 9:30 to 9:44'], ['Signal', c.direction === 'SHORT' ? 'Close below the ORB low, short only' : c.direction === 'LONG' ? 'Close above the ORB high, long only' : 'Close outside the ORB, both directions'], ['GEX filter', Number.isFinite(c.chopThreshold) ? `Skip if net GEX is above $${c.chopThreshold / 1e9}B (chop regime)` : 'Off'], ['Size filter', c.maxOrbRange ? `Skip if the ORB range is above ${c.maxOrbRange} points` : c.maxOrbPct ? `Skip if the ORB range is above ${pct(c.maxOrbPct, 2)} of the price` : 'Off'], ['Risk', `${pct(c.stopPct)} stop, ${pct(c.targetPct)} target, close at 15:55`]]), h('div', { class: 'row' }, h('a', { class: 'btn', href: '#backtest' }, 'Open the backtest'), h('a', { class: 'btn', href: '#live' }, 'Watch it live'))),
-      h('div', { class: 'stack' }, h('h2', {}, 'Afternoon: 3:30 bull put spread'), h('p', {}, h('b', {}, 'What it does: '), 'At 3:30 PM New York time, sell a same-day bull put spread and hold it to the 4:00 PM close.'),
-        step([['Entry', '3:30 PM New York time'], ['Structure', 'Short put 0.25 to 0.50% below the price'], ['Win', 'The price closes above the short strike'], ['Edge test', 'Credit received against the theoretical breakeven'], ['On this sample', w25 ? `${pct(w25.rate)} of ${w25.n} sessions closed above a strike 0.25% below` : 'No 3:30 prices in these bars']]), h('div', { class: 'row' }, h('a', { class: 'btn', href: '#spread' }, 'Open the spread')))),
+  const s = E.summarize(S.results), late = E.lateReturns(S.days), rets = late.map(x => x.ret), c = S.cfg, dates = [...S.days.keys()], last = dates.at(-1), btc = !!S.live, day = h('div'), der = h('div'), src = S.label.split(',')[0], w25 = rets.length ? E.byCushion(rets, [0.0025])[0] : null, row = S.results.find(r => r.date === last), old = S.kept;
+  fill($('#homeOut'), old && h('div', { class: 'note warn row between' }, `No exchange answered. What you see comes from the ${old.sessions} sessions that this device kept, up to ${old.last}.`, h('button', { class: 'btn sm', type: 'button', onclick: run }, 'Try again')), h('div', { class: 'stats' }, stat('Price feed', old ? 'Offline' : btc ? 'Online' : 'Local', old ? 'saved candles' : btc ? `↑ ${src}` : src, btc && !old ? 'good' : ''), der, stat('ORB + GEX trades', s.trades, s.trades ? `${money(s.total)} on this sample` : 'none passed the filters'), stat('3:30 priced sessions', late.length, `${dates[0]} to ${last}`)), h('hr'),
+    plans(c, w25 ? `${pct(w25.rate)} of ${w25.n} sessions closed above a strike 0.25% below` : 'No 3:30 prices in these bars'),
     h('hr'), h('h2', {}, `Last session, ${last}`), row && h('p', { class: 'muted' }, row.result === 'TRADED' ? `${row.direction === 'LONG' ? 'Long' : 'Short'} from ${row.entry.toFixed(2)} at ${E.hhmm(row.entryMin)}, closed at ${row.exit.toFixed(2)}: ${row.reason.toLowerCase()}, ${money(row.dollars, 2)}.` : `${RESULT[row.result]}.`), day, h('hr'), h('h2', {}, 'Data'),
-    grid(['Source', 'Description', 'Status', { t: 'Rows', r: 1 }, 'Up to'], [[btc ? `${S.live} candles` : src, btc ? `5-minute bars from ${src}, New York sessions` : 'The bars picked in the sidebar', '✅', S.bars.length.toLocaleString('en-US'), last], ['Gamma exposure', S.gexText ? 'Your file, applied to the next session' : 'Estimated from the size of the opening range', S.gexText ? '✅' : '—', S.gexText ? new E.Gex().load(S.gexText).toLocaleString('en-US') : '', ''], ['Open options', 'Deribit, read when you open GEX Data', book ? '✅' : '—', book ? book.rows.length.toLocaleString('en-US') : '', book ? new Date(book.at).toLocaleTimeString() : '']]),
+    grid(['Source', 'Description', 'Status', { t: 'Rows', r: 1 }, 'Up to'], [[btc ? `${S.live} candles` : src, btc ? `5-minute bars from ${src}, New York sessions${old ? ', kept on this device' : ''}` : 'The bars picked in the sidebar', '✅', S.bars.length.toLocaleString('en-US'), last], ['Gamma exposure', S.gexText ? 'Your file, applied to the next session' : 'Estimated from the size of the opening range', S.gexText ? '✅' : '—', S.gexText ? new E.Gex().load(S.gexText).toLocaleString('en-US') : '', ''], ['Open options', 'Deribit, read when you open GEX Data', book ? '✅' : '—', book ? book.rows.length.toLocaleString('en-US') : '', book ? new Date(book.at).toLocaleTimeString() : '']]),
     h('div', { class: 'note' }, 'S&P 500 intraday and options data are licensed, so Bitcoin and Ether stand in for them here. Load your own SPX bars from the sidebar to test the index.'));
   const put = () => der.replaceChildren(...stat('Options feed', book ? 'Online' : book === null ? 'Loading' : 'Offline', book ? `↑ Deribit, ${book.rows.length.toLocaleString('en-US')} open` : 'Deribit', book ? 'good' : '').childNodes); put();
   if (book === null && !S.asked) { S.asked = 1; loadGamma().then(() => home()); }
@@ -243,14 +251,22 @@ rulesPage.setup({ grid, busy, rules, run: cfg => E.runBacktest(S.days, gex(cfg),
 
 // ---------- gamma map ----------
 let book = null;
+const dollars = n => '$' + n.toLocaleString('en-US', { maximumFractionDigits: 0 });
+const gammaStats = (cur, x) => h('div', { class: 'stats' }, stat(cur + ' price', dollars(x.price)), stat('Net gamma, 1% move', compact(x.net), x.net > 0 ? 'calming' : 'speeding up', x.net > 0 ? 'good' : 'bad'), stat('Changes sign at', x.flip == null ? '—' : dollars(x.flip), x.flip == null ? 'not within 25%' : signed(x.flip / x.price - 1, 1)), stat('Call wall', dollars(x.callWall), signed(x.callWall / x.price - 1, 1)), stat('Put wall', dollars(x.putWall), signed(x.putWall / x.price - 1, 1)));
+const onceADay = () => h('p', { class: 'muted small' }, 'This site reads the open options on Deribit once a day and keeps the result. With positive net gamma, hedging tends to sell rallies and buy dips. With negative, it tends to chase the move.');
+/** The last daily reading that this site has collected, for when the exchange itself does not answer. Null when there is none. */
+async function lastReading(cur) {
+  const x = unpack(await loadData('gamma/index.json'), cur).at(-1); if (!x) return null; const day = new Date(x.date + 'T00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  return h('div', { class: 'stack' }, h('h2', {}, `${MARKETS[cur].name} gamma on ${day}`), gammaStats(cur, x));
+}
 async function loadGamma() {
   const cur = $('#gCur').value; busy($('#gammaOut'), 'Loading open options from Deribit');
-  try { book = { cur, ...await chain(cur) }; } catch (e) { book = undefined; return fill($('#gammaOut'), h('div', { class: 'note bad' }, `The options did not load: ${e.message}. Try again in a minute.`)); }
+  try { book = { cur, ...await chain(cur) }; } catch (e) { book = undefined; const old = h('div', { class: 'stack' }); fill($('#gammaOut'), h('div', { class: 'note bad row between' }, `Deribit did not send its open options: ${e.message}.`, h('button', { class: 'btn sm', type: 'button', onclick: loadGamma }, 'Try again')), old); return lastReading(cur).then(x => x && fill(old, x, onceADay()), () => {}); }
   const keep = $('#gExp').value, ex = [...new Set(book.rows.map(r => r.expiry))].sort((a, b) => a - b), name = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   fill($('#gExp'), h('option', { value: 'all' }, 'All expiries'), ex.map((t, i) => h('option', { value: t }, name(t) + (i ? '' : ' (next)')))); if ([...$('#gExp').options].some(o => o.value === keep)) $('#gExp').value = keep; drawGamma();
 }
 function drawGamma() {
-  if (!book) return; const v = $('#gExp').value, rows = v === 'all' ? book.rows : book.rows.filter(r => r.expiry === +v), g = gammaByStrike(rows, book.spot, book.at), near = g.list.filter(x => Math.abs(x.K / book.spot - 1) <= 0.2), usd = n => '$' + n.toLocaleString('en-US', { maximumFractionDigits: 0 }), short = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  if (!book) return; const v = $('#gExp').value, rows = v === 'all' ? book.rows : book.rows.filter(r => r.expiry === +v), g = gammaByStrike(rows, book.spot, book.at), near = g.list.filter(x => Math.abs(x.K / book.spot - 1) <= 0.2), usd = dollars, short = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
   if (!g.list.length) return fill($('#gammaOut'), h('div', { class: 'note' }, 'Nobody holds options for this expiry.'));
   const prof = gammaProfile(rows, book.spot, book.at), t = sub('gamma', [
     ['strike', 'By strike', box => { const c = h('div', { style: '--chart-up:#3498db' }); fill(box, h('p', {}, g.net > 0 ? 'Net gamma is positive. Hedging tends to sell rallies and buy dips, which calms the price.' : 'Net gamma is negative. Hedging tends to chase the move, which makes swings larger.'), chart('Net gamma by strike, within 20% of the price', c)); near.length ? barChart(c, { values: near.map(x => x.net), labels: near.map(x => usd(x.K)), label: 'Net gamma in dollars for a 1% move, by strike', fmt: compact, height: 320 }) : fill(c, h('p', { class: 'muted' }, 'No strikes this close to the price.')); }],
@@ -269,7 +285,7 @@ function drawGamma() {
       fill(box, h('div', { class: 'stats' }, stat('Trading days', l.length), stat('Avg net GEX', compact(avg)), stat('From', l[0].date), stat('To', l.at(-1).date)), chart('Daily net GEX', a), w.length > 1 && chart('Distance between the walls, last 60 days', b), grid(['Date', { t: 'Net GEX', r: 1 }, { t: 'Call wall', r: 1 }, { t: 'Put wall', r: 1 }], [...l].reverse().slice(0, 60).map(x => [x.date, compact(x.net), x.cw > 0 ? x.cw : '—', x.pw > 0 ? x.pw : '—'])));
       lineChart(a, { values: l.map(x => x.net), labels: l.map(x => x.date), label: 'Daily net gamma exposure', fmt: compact, height: 300 }); if (w.length > 1) lineChart(b, { values: w.map(x => x.cw - x.pw), labels: w.map(x => x.date), label: 'Call wall minus put wall, in points', fmt: q => String(Math.round(q)) });
     }]]);
-  fill($('#gammaOut'), h('div', { class: 'note good' }, `Deribit online. ${rows.length.toLocaleString('en-US')} open options, read at ${new Date(book.at).toLocaleTimeString()}.`), h('div', { class: 'stats' }, stat(book.cur + ' price', usd(book.spot)), stat('Net gamma, 1% move', compact(g.net), g.net > 0 ? 'calming' : 'speeding up', g.net > 0 ? 'good' : 'bad'), stat('Changes sign at', prof.flip == null ? '—' : usd(prof.flip), prof.flip == null ? 'not within 25%' : signed(prof.flip / book.spot - 1, 1)), stat('Call wall', usd(g.callWall), signed(g.callWall / book.spot - 1, 1)), stat('Put wall', usd(g.putWall), signed(g.putWall / book.spot - 1, 1))), t.nodes, h('p', { class: 'muted small' }, 'Nobody publishes who holds what, so this uses the common assumption that dealers are long calls and short puts.')); t.open();
+  fill($('#gammaOut'), h('div', { class: 'note good' }, `Deribit online. ${rows.length.toLocaleString('en-US')} open options, read at ${new Date(book.at).toLocaleTimeString()}.`), gammaStats(book.cur, { price: book.spot, net: g.net, flip: prof.flip, callWall: g.callWall, putWall: g.putWall }), t.nodes, h('p', { class: 'muted small' }, 'Nobody publishes who holds what, so this uses the common assumption that dealers are long calls and short puts.')); t.open();
 }
 $('#gammaForm').onsubmit = e => { e.preventDefault(); loadGamma(); }; $('#gCur').onchange = loadGamma; $('#gExp').onchange = drawGamma;
 

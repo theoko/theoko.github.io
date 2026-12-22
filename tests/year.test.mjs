@@ -1,0 +1,34 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { between, files, insiderWeeks, letterOf, quarterEnd, weekly, weekOf, weeks, yearOf } from '../stock-trends/year.js'; import { Moves } from '../stock-trends/puts.js';
+const E = ['2026-01-09', '2026-01-16', '2026-01-23', '2026-01-30'];
+test('year: weeks end on the last day, and each takes the last price printed in it', () => {
+  assert.deepEqual(weeks(12), [1, 6, 11]); assert.deepEqual(weekly([1, 2, 3, 0, 4, 0, 0, 0, 0, 0, 0, 0]), [2, 4, 0]); assert.deepEqual(weekly([]), []); assert.deepEqual(weekly([0, 123.456, 0, 0, 0, 0, 0]), [123.5, 0]);
+});
+test('year: a day belongs to the week that ends on it or after it', () => { assert.equal(weekOf(E, '2026-01-09'), 0); assert.equal(weekOf(E, '2026-01-10'), 1); assert.equal(weekOf(E, '2026-01-03'), 0); assert.equal(weekOf(E, '2026-01-02'), -1); assert.equal(weekOf(E, '2026-01-31'), -1); assert.equal(weekOf([], '2026-01-31'), -1); });
+const set = rows => ({ submissions: [...new Set(rows.map(r => r[0]))].map(id => ({ ACCESSION_NUMBER: id, DOCUMENT_TYPE: '4', FILING_DATE: '15-JAN-2026', ISSUERTRADINGSYMBOL: 'NYSE: ABC', ISSUERNAME: 'Sample' })), owners: [...new Set(rows.map(r => r[0]))].map(id => ({ ACCESSION_NUMBER: id, RPTOWNERCIK: 'o' + id[0] })), trades: rows.map(([id, code, d, n, p, left = '1']) => ({ ACCESSION_NUMBER: id, SECURITY_TITLE: 'Common Stock', TRANS_CODE: code, TRANS_SHARES: String(n), TRANS_PRICEPERSHARE: String(p), TRANS_ACQUIRED_DISP_CD: code === 'P' ? 'A' : 'D', TRANS_DATE: d, SHRS_OWND_FOLWNG_TRANS: left })) });
+test('year: insider trades add up by week, each person once', () => {
+  assert.deepEqual(insiderWeeks(E, [set([['a1', 'P', '12-JAN-2026', 100, 10], ['a2', 'P', '13-JAN-2026', 50, 10], ['b1', 'S', '14-JAN-2026', 10, 11], ['c1', 'S', '29-JAN-2026', 5, 12], ['c2', 'A', '29-JAN-2026', 5, 12], ['d1', 'S', '29-MAR-2026', 5, 12]])]), { ABC: [[1, 1, 1500, 1, 110], [3, 0, 0, 1, 60]] });
+});
+test('year: a trade told by two filings counts once, two equal ones in one filing twice, and pocket to pocket not at all', () => {
+  assert.deepEqual(insiderWeeks(E, [set([['a1', 'S', '12-JAN-2026', 100, 10, '900'], ['b1', 'S', '12-JAN-2026', 100, 10, '900']])]), { ABC: [[1, 0, 0, 1, 1000]] });
+  assert.deepEqual(insiderWeeks(E, [set([['a1', 'S', '12-JAN-2026', 100, 10, '900'], ['a1', 'S', '12-JAN-2026', 100, 10, '900']])]), { ABC: [[1, 0, 0, 1, 2000]] }); assert.deepEqual(insiderWeeks(E, [set([['a1', 'S', '12-JAN-2026', 100, 10], ['a1', 'P', '12-JAN-2026', 100, 10]])]), {});
+});
+test('year: a price that cannot be right leaves the amount out, unless two filings agree on it', () => {
+  const v = { ABC: [0, 10, 0, 12] }; assert.deepEqual(insiderWeeks(E, [set([['a1', 'S', '12-JAN-2026', 100, 1000], ['b1', 'S', '13-JAN-2026', 10, 10], ['c1', 'S', '29-JAN-2026', 5, 1]])], v), { ABC: [[1, 0, 0, 2, 100], [3, 0, 0, 1, 0]] });
+  assert.deepEqual(insiderWeeks(E, [set([['a1', 'S', '12-JAN-2026', 10, 100], ['b1', 'S', '13-JAN-2026', 10, 102], ['c1', 'S', '20-JAN-2026', 10, 11]])], v), { ABC: [[1, 0, 0, 2, 2020], [2, 0, 0, 1, 110]] });
+});
+const W = Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(2026, 0, 9 + 7 * i)).toISOString().slice(0, 10)), price = [0, 10, 11, 0, 13, 12, 9, 10, 11, 12, 14, 12.5];
+test('year: the page gets one list from the first price on, with the trades of both groups', () => {
+  const f = files(W, { ABC: price, BRKB: price }, { ABC: [[2, 1, 500, 0, 0]], ZZZ: [[1, 1, 1, 0, 0]] }); assert.deepEqual(Object.keys(f), ['A', 'B']); assert.deepEqual(Object.keys(f.A.i), ['ABC']); assert.equal(letterOf('BRK.B'), 'B');
+  const y = yearOf(f.A, 'ABC', [{ t: 'ABC', b: 1, d: W[5], who: 'One' }, { t: 'ABC', b: 1, d: W[5], who: 'One' }, { t: 'ABC', b: 0, d: W[5], who: 'Two' }, { t: 'XYZ', b: 0, d: W[5], who: 'Two' }, { t: 'ABC', b: 0, d: '2020-01-01', who: 'Two' }]);
+  assert.equal(y.list.length, 11); assert.equal(y.from.price, 10); assert.equal(y.to.price, 12.5); assert.equal(y.change, 0.25); assert.equal(y.low.price, 9); assert.equal(y.high.price, 14); assert.deepEqual(y.list[1].insiders, { buyers: 1, bought: 500, sellers: 0, sold: 0 }); assert.deepEqual(y.list[4].house, { bought: ['One'], sold: ['Two'] });
+  assert.equal(between(y.list, 2), 12); assert.ok(yearOf(f.B, 'BRK-B')); assert.equal(yearOf(f.A, 'NONE'), null); assert.equal(yearOf(null, 'ABC'), null); assert.equal(yearOf(files(W, { FEW: price.map((p, i) => (i < 4 ? p : 0)) }, {}).F, 'FEW'), null); assert.equal(yearOf(f.A, 'constructor'), null);
+});
+test('year: what was collected daily goes on where the last quarterly set ends, and the weeks between are marked', () => {
+  assert.deepEqual(['2026q1', '2026q2', '2026q3', '2025q4'].map(quarterEnd), ['2026-03-31', '2026-06-30', '2026-09-30', '2025-12-31']);
+  const f = files(W, { ABC: price.map(p => p || 10) }, { ABC: [[2, 1, 500, 0, 0]] }, '2026-02-10').A, day = (f, d, b, o, v) => ({ f, d, b, o, v }), rows = [day('2026-02-05', '2026-02-04', 1, 'One', 5), day('2026-03-10', '2026-03-09', 1, 'One', 100), day('2026-03-11', '2026-03-10', 1, 'One', 50), day('2026-03-11', '2026-03-10', 0, 'Two', 70)];
+  const y = yearOf(f, 'ABC', [], { since: '2026-03-04', rows }); assert.deepEqual(y.list.filter(x => x.insiders).map(x => [x.day, x.insiders.buyers, x.insiders.bought, x.insiders.sellers, x.insiders.sold]), [[W[2], 1, 500, 0, 0], [W[9], 1, 150, 1, 70]]);
+  assert.deepEqual(y.list.filter(x => x.dark).map(x => x.day), ['2026-02-13', '2026-02-20', '2026-02-27', '2026-03-06']); assert.equal(yearOf(f, 'ABC').list.filter(x => x.dark).length, 7); assert.ok(yearOf({ ...f, till: undefined }, 'ABC').list.every(x => !x.dark));
+});
+test('year: the collector gets the weeks from the price files', () => {
+  const days = Array.from({ length: 251 }, (_, i) => new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10).replace(/-/g, '')), m = new Moves(); m.add(days.map((d, i) => `${d}|A1|AAA|10|SAMPLE CO|${i % 2 ? 20.2 : 20}`).join('\n')); const { year } = m.done(); assert.equal(year.weeks.length, 50); assert.equal(year.weeks.at(-1), '2026-09-07'); assert.equal(year.v.AAA.length, 50); assert.ok(year.v.AAA.every(p => p === 20 || p === 20.2));
+});
