@@ -10,10 +10,16 @@ Newest first.
 - "Real installs" makes a project with every framework in an empty Ubuntu, Fedora and Arch, as a normal user, starts it and waits for its answer.
 - Fixed on the way: PHP gets its database drivers, so Laravel and WordPress start. Ubuntu gets an Elixir that Phoenix accepts. Rails and Tauri get the libraries they are built with. Notebooks see the packages of the project, because Jupyter is installed next to them. Phoenix begins with SQLite and needs no server, unless you name one.
 - Two frameworks in one wish get a folder each, and the page says when both want the same port.
+- TensorFlow has no packages for Python 3.15 yet. Where Fedora or Arch would bring that one, the plan gets Python 3.14 with uv, for this project only. The same now holds for every project that names an upper limit, and the newest Python under the limit is taken, not the oldest.
 - On Windows the two dashes in a command like "npm create" are in quotes, or PowerShell would swallow them.
 
 ### Stock Trends
+- Your account shows for each share how far it usually goes on the day of its results, in percent and in money, and for each option whether results are expected before it ends. A sold option that ends after them is listed under "What deserves a look" when the share went past the strike's distance on one of its last results.
+- Options on companies whose shares you do not hold now count there too, with what was filed about them.
 - "Results ahead" says for how many shares there are too few prices to tell the move, instead of only showing a dash.
+
+### Greek Events
+- Titles without the shorthand of a parish calendar: "--NO--Greek Dance" reads "No Greek Dance", and room letters like "--HR" are gone.
 
 ### tSearch
 - 843 everyday subjects join the list the crawler starts from: elements, organs, countries, inventors, sports people, food, animals, films. The index grows from about 4,900 to up to 7,600 articles.

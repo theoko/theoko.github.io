@@ -1,5 +1,5 @@
 // What is in an account: how large each position is, what the options oblige to, and what deserves a look. No DOM here.
-import { lastClose } from './following.js';
+import { lastClose } from './following.js'; import { NUMBER, moved, pc, usual } from './results.js';
 
 const DROP = new Set('THE INC INCORPORATED CORP CORPORATION CO COMPANY LTD LIMITED PLC LLC LP NV SA AG SE COM COMMON STOCK STK CAP CLASS CL A B C ORD ORDINARY SHARES SHS ADR ADS SPONSORED NEW DEL DE REG REGISTERED'.split(' '));
 const wordsOf = s => String(s || '').toUpperCase().replace(/[^A-Z0-9& ]+/g, ' ').split(' ').filter(w => w && !DROP.has(w)), key = s => wordsOf(s).join(' ');
@@ -55,15 +55,27 @@ export function meaning(o) {
 }
 
 const SERIOUS = ['bankruptcy', 'a cyber attack', 'a write-down', 'a listing at risk', 'earlier accounts that no longer hold', 'a change of control'], near = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
-/** What deserves a look, the most pressing first: { t, text, url, bad }. `found` holds what was filed, `next` the expected results by the number at the SEC. */
-export function stands(a, { found = [], next = {}, day = null, today }) {
-  const l = [], put = (rank, t, text, more = {}) => l.push({ rank, t, text, ...more }), of = new Map(a.shares.map(x => [x.k, x.t])), age = day ? days(day, today) : 0;
+/** What results usually do to a position, in words: “the share usually moves 5.1%, which is $1,530 here”. Empty for fewer than two past results. */
+export function usually(past, x, cur) { const u = usual(past || []); return u ? { size: u.size, atMost: u.atMost, text: `${u.atMost ? 'at most ' : ''}${pc(u.size)}`, money: x.v == null ? '' : amount(Math.abs(x.v) * u.size, x.cur || cur) } : null; }
+/**
+ * Whether a company is expected to publish results before an option ends, and how often the share went past the strike on the last ones: { inside, day, far, of }.
+ * far counts the moves larger than from the price now to the strike, down for a put and up for a call. Null without an estimate or without a price.
+ */
+export function before(o, next, past = [], today) {
+  if (!next || o.days < 0) return null; const day = next.day < today ? today : next.day, inside = days(today, day) <= o.days, go = o.S ? o.K / o.S - 1 : null;
+  return { inside, day: next.day, far: go == null || o.inside ? 0 : past.filter(x => x.move != null && (o.put ? x.move < go : x.move > go)).length, of: past.length };
+}
+/** What deserves a look, the most pressing first: { t, text, url, bad }. `found` holds what was filed, `next` the expected results and `past` the moves on the last ones, both by the number at the SEC. */
+export function stands(a, { found = [], next = {}, past = {}, day = null, today }) {
+  const l = [], put = (rank, t, text, more = {}) => l.push({ rank, t, text, ...more }), of = new Map([...a.options.filter(o => o.days >= 0), ...a.shares].filter(x => x.k).map(x => [x.k, x.t])), age = day ? days(day, today) : 0;
   if (age > 7) put(0, '', `The prices of the file are ${age} days old. Download a new one for the values of today.`, { bad: true });
   for (const o of a.options) { if (o.days < 0) continue; const what = `the ${o.put ? 'put' : 'call'} at ${cents(o.K, o.cur)} that you sold`; if (o.q < 0 && !o.put && o.covered < -o.q && o.worst == null) put(1, o.t, `You sold ${many(-o.q - o.covered, 'call')} at ${cents(o.K, o.cur)} without the shares for it. The loss has no limit.`, { bad: true }); if (o.q < 0 && o.inside && o.days <= 14) put(1, o.t, `The price is ${o.put ? 'under' : 'over'} the strike of ${what}, ${o.days === 0 ? 'and it ends today' : `with ${many(o.days, 'day')} left`}.${o.from ? ` The price is of ${near(o.from)}.` : ''}`, { bad: true }); }
   const needs = sum(a.options.filter(o => o.needs && o.days >= 0 && (o.cur || a.main) === a.main).map(o => o.worst ?? o.needs)); if (needs > 0 && a.cash != null && needs > a.cash) put(2, '', `If every put that you sold is used, you need ${amount(needs, a.main)}. The file shows ${amount(a.cash, a.main)} in cash.`, { bad: true });
   const big = a.shares[0]; if (big?.part >= 0.25 && a.shares.length > 1) put(3, big.t, `It is ${Math.round(big.part * 100)}% of the account.`);
   for (const e of found) { const t = of.get(e.k); if (!t) continue; if (e.kind === 'filings' && SERIOUS.some(s => e.text.includes(s))) put(2, t, `${e.text}, ${near(e.f)}.`, { url: e.url, bad: true }); else if (e.kind === 'insiders' && e.up > 0) put(4, t, `${e.text}, filed ${near(e.f)}.`, { url: e.url, good: true }); else if (e.kind === 'holders' && /influence$/.test(e.note) && /^May/.test(e.note)) put(4, t, `${e.text} and may seek influence, filed ${near(e.f)}.`, { url: e.url }); }
-  for (const x of a.shares) { const r = next[x.k]; if (!r) continue; const n = days(today, r.day); if (n <= 14) put(3, x.t, n < 0 ? 'Results are expected any day now, by an estimate.' : `Results are expected around ${near(r.day)}, by an estimate.`); }
+  const due = r => (r.day < today ? 'any day now' : `around ${near(r.day)}`);
+  for (const x of a.shares) { const r = next[x.k], p = past[x.k] || []; if (!r || days(today, r.day) > 14) continue; const u = usually(p, x, a.main); put(3, x.t, `Results are expected ${due(r)}, by an estimate.${p.length ? ` On the last ${p.length === 1 ? 'ones' : NUMBER[p.length]} the share went ${moved(p)}.` : ''}${u?.money ? ` The usual move is ${u.text}, here ${u.atMost ? 'at most ' : ''}${u.money}.` : ''}`); }
+  for (const o of a.options) { if (o.q >= 0) continue; const b = before(o, next[o.k], past[o.k], today); if (b?.inside && b.far) put(2, o.t, `Results are expected ${due(next[o.k])}, before the ${o.put ? 'put' : 'call'} at ${cents(o.K, o.cur)} that you sold ends. On ${NUMBER[b.far]} of the last ${NUMBER[b.of]} the share ${o.put ? 'fell' : 'rose'} further than from here to the strike.`, { bad: true }); }
   return l.sort((x, y) => x.rank - y.rank);
 }
 /** What stays in the browser: the tickers and names of the shares, numbers and days, and nothing else that a file or an older version may hold. */

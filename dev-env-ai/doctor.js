@@ -48,9 +48,11 @@ export function state(id, have, want) { const h = have.get(id); if (!h) return '
 export const upgrade = c => c.replace(/^(sudo )?npm install -g (.+)$/, '$1npm install -g $2@latest').replace(/^sudo snap install (\S+).*$/, 'sudo snap refresh $1').replace(/^sudo dnf install -y /, 'sudo dnf upgrade -y ').replace(/^sudo pacman -S --needed /, 'sudo pacman -Syu ').replace(/^pipx install /, 'pipx upgrade ').replace(/^pip install (?!--upgrade)/, 'pip install --upgrade ');
 /** Does a range end somewhere, so that the newest version may be past it? */
 export const bounded = range => !fits('9999.0.0', range);
+/** The newest line of Python under the end of a range, 3.14 for “>=3.10,<3.15”, or its lowest one when it has no such end. */
+const line = want => { const top = Math.max(...[...String(want).matchAll(/<\s*3\.(\d+)/g)].map(m => +m[1] - 1)), v = `3.${top}`; return top > 0 && fits(`${v}.0`, want) ? v : lowest(want); };
 /** One exact line of Node or Python next to the one that is there. For other tools there is no one way that fits every system. */
 export function beside(id, want, os) {
-  const v = nums(lowest(want)); if (!v.length) return null;
+  const v = nums(id === 'python' ? line(want) : lowest(want)); if (!v.length) return null;
   if (id === 'node') return os === 'win' ? ['winget install --source winget --exact --id Schniz.fnm', `fnm install ${v[0]}`, `fnm exec --using=${v[0]} node --version`] : [`${isLinux(os) ? 'sudo ' : ''}npm install -g n`, `sudo n ${v[0]}`];
   if (id === 'python') return [...(os === 'mac' ? ['brew install uv'] : os === 'win' ? ['winget install --source winget --exact --id astral-sh.uv'] : os === 'linux' ? ['sudo apt-get install -y pipx', 'pipx install uv'] : [install[os]('uv')]), `uv python install ${v.slice(0, 2).join('.')}`]; return null;
 }

@@ -24,7 +24,7 @@ async function answers(f, cwd, at, minutes) {
   try { process.kill(-p.pid, 'SIGTERM'); await sleep(1500); process.kill(-p.pid, 'SIGKILL'); } catch { /* it is gone already */ } return { status, out, over };
 }
 for (const s of stacks) {
-  const began = Date.now(), tools = s.tools.filter(t => !LEAVE.includes(t)), { project, starts } = begin([s], tools), p = plan({ tools, project, begin: starts }, system), cwd = path.join(dir, s.name.replace(/\W/g, '-')); fs.mkdirSync(cwd);
+  const began = Date.now(), tools = s.tools.filter(t => !LEAVE.includes(t)), { project, starts, asks } = begin([s], tools), p = plan({ tools, project, begin: starts, asks }, system), cwd = path.join(dir, s.name.replace(/\W/g, '-')); fs.mkdirSync(cwd);
   const say = (good, what, out) => { console.log(`${good ? 'ok  ' : 'FAIL'} ${what} (${Math.round((Date.now() - began) / 1000)} s)`); if (good) return; failed++; console.log(tail(out)); if (process.env.GITHUB_ACTIONS) console.log(`::error title=${s.name} on ${system}::${what}. ${tail(out, 6).replace(/\n/g, ' | ').slice(0, 900)}`); };
   const tool = typed(file(s.name + ' tools', script({ ...p, project: [], begin: [] })), cwd, 12); if (!tool.good) { say(false, `${s.name}: the tools did not install`, tool.out); continue; }
   const made = typed(file(s.name + ' make', ['set -e', ...p.project].join('\n') + '\n'), cwd, 15); if (!made.good) { say(false, `${s.name}: ${made.late ? 'nothing happened any more while it was made' : 'the project was not made'}`, made.out); continue; }

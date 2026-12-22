@@ -88,16 +88,20 @@ export const START = {
 /** Frameworks that can be told at the start which database server they get. */
 const DATABASE = { 'Ruby on Rails': { postgres: ' --database=postgresql', mysql: ' --database=mysql' }, Phoenix: { postgres: '', mysql: ' --database mysql', none: ' --database sqlite3' } };
 const SERVERS = { postgres: 'PostgreSQL', mysql: 'MySQL', mariadb: 'MariaDB' };
+/** The Pythons that a framework has packages for, where the newest one is not among them. scripts/check-registry.mjs says when this has changed. */
+export const PYTHON = { TensorFlow: '>=3.10,<3.15' };
 const slug = s => s.toLowerCase().replace(/\bon rails\b|\W/g, '');
 
 /**
  * The commands that make the projects of these frameworks, and the way each one starts. tools: the ids of the plan.
- * Two frameworks that would both make “my-app” get a folder with their own name each. Returns { project, starts }, both for every system.
+ * Two frameworks that would both make “my-app” get a folder with their own name each. Returns { project, starts, asks }, all for every system. asks holds the versions that a framework needs, as plan() reads them.
  */
 export function begin(stacks, tools = []) {
   const each = (c, f) => (typeof c === 'string' ? f(c) : Object.fromEntries(Object.entries(c).map(([os, x]) => [os, f(x)]))), own = stacks.filter(s => s.project.some(c => JSON.stringify(c).includes('my-app'))).length > 1, db = Object.keys(SERVERS).find(id => tools.includes(id));
   const of = s => { const to = c => (own ? c.replace(/\bmy-app\b/g, `${slug(s.name)}-app`) : c), d = DATABASE[s.name], flag = d ? d[db] ?? d.none ?? '' : ''; return { to, make: c => each(c, x => to(x) + (/^(mix phx\.new|gem exec rails new) /.test(x) ? flag : '')), served: d ? flag !== (d.none ?? '') : false }; };
+  const old = stacks.find(s => PYTHON[s.name]);
   return {
+    asks: new Map(old ? [['python', { range: PYTHON[old.name], from: old.name }]] : []),
     project: stacks.flatMap(s => s.project.map(of(s).make)),
     starts: stacks.flatMap(s => { const { to, served } = of(s); return (START[s.name] || []).map(({ data, ...x }) => ({ name: s.name, ...x, in: x.in && to(x.in), first: (x.first || []).map(to), run: to(x.run), says: [x.says, db && data && (served ? `It looks for ${SERVERS[db]} with the user and password in ${data}, so set yours there first.` : `It begins with SQLite, a database in one file. ${SERVERS[db]} is set in ${data}.`)].filter(Boolean).join(' ') })); }),
   };

@@ -22,6 +22,13 @@ test('start: two that want one port are named', () => { assert.deepEqual(clashes
 test('start: what only one system needs shows up there and nowhere else', () => {
   const { tools, project } = wish('Tauri'), on = os => plan({ tools, project }, os).project; assert.match(on('linux')[0], /^sudo apt-get install -y libwebkit2gtk/); assert.match(on('fedora')[0], /^sudo dnf/); assert.match(on('arch')[0], /^sudo pacman/); for (const os of ['mac', 'win']) assert.match(on(os)[0], /^npm create/); assert.equal(forSystem({ linux: 'x' }, 'mac'), '');
 });
+test('start: a framework without packages for the newest Python gets one that it supports, where the system brings the newest', () => {
+  const w = wish('TensorFlow'), on = (os, have) => plan(w, os, have), py = p => p.steps.find(s => s.id === 'python'); assert.deepEqual(w.asks.get('python'), { range: '>=3.10,<3.15', from: 'TensorFlow' });
+  assert.deepEqual(py(on('fedora')).commands, ['sudo dnf install -y python3 python3-pip', 'sudo dnf install -y uv', 'uv python install 3.14']); assert.equal(on('fedora').project[0], 'uv venv --seed --python 3.14 .venv'); assert.equal(on('arch').project[0], 'uv venv --seed --python 3.14 .venv');
+  for (const os of ['mac', 'linux']) { assert.equal(on(os).project[0], 'python3 -m venv .venv'); assert.ok(!py(on(os)).commands.join().includes('uv')); }
+  const is = v => new Map([['python', { version: v }]]); assert.equal(on('mac', is('3.15.1')).project[0], 'uv venv --seed --python 3.14 .venv'); assert.equal(on('fedora', is('3.14.2')).project[0], 'python3 -m venv .venv');
+  assert.equal(wish('PyTorch').asks.size, 0); const guide = new Map([['python', { range: '3.12', from: 'the guide' }]]); assert.ok(!py(plan({ tools: ['python'], asks: guide }, 'fedora')).commands.join().includes('uv'), 'a guide has its own commands');
+});
 test('start: PowerShell gets its two dashes in quotes', () => {
   for (const s of STACKS) { const b = begin([s]), p = plan({ tools: s.tools, project: b.project, begin: b.starts }, 'win'); for (const c of [...p.project, ...b.starts.flatMap(x => typing(x, 'win'))]) assert.doesNotMatch(c, / -- /, c); }
   assert.match(plan({ tools: ['node'], project: named('React').project }, 'mac').project[0], / -- --template/);

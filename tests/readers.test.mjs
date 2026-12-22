@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { calm, dedupe, plausible } from '../greek-events/extract.js'; import { elsewhere } from '../greek-events/elsewhere.js';
+import { plainly, calm, dedupe, plausible } from '../greek-events/extract.js'; import { elsewhere } from '../greek-events/elsewhere.js';
 import { clock, festivalOf, hourFor, microEvents, oneEvent, tableEvents, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { PUPILS, SITES, siteOf, hostOf, withSites } from '../greek-events/sites.js'; import { CITIES } from '../greek-events/cities.js'; import { checkUrl } from '../argus/guard.js';
 const opt = { tz: 'Australia/Sydney', from: '2026-12-22', to: '2027-05-21', source: 'Sample Parish', page: 'https://example.org/events' }, short = l => l.map(e => [e.title, e.start, e.end, e.place, e.url]);
 
@@ -72,5 +72,6 @@ test('tables: full dates, and numbers with a weekday under the name of a month',
   assert.deepEqual(read(list.replace('202</strong><strong>6', '202</strong><strong>5')), []); assert.deepEqual(read(`<table>${row('27 SUN.', 'Divine Liturgy', '8:30 a.m.')}</table>`), []); // An old program, and one without a month.
 });
 test('titles in capitals are written in normal letters, names of groups stay', () => {
+  for (const [a, b] of [['--NO--Greek Dance - Kefi - Ballroom', 'No Greek Dance - Kefi - Ballroom'], ['- NO -Sunday School Today', 'No Sunday School Today'], ['Annual Party--HR', 'Annual Party'], ['Parade dinner--gym', 'Parade dinner, gym'], ['Young at Heart--Luncheon--Gym', 'Young at Heart – Luncheon, gym'], ['Bake Sale--', 'Bake Sale'], ['Maids of Athena--Bake Sale', 'Maids of Athena – Bake Sale'], ['Christmas - Vespers', 'Christmas - Vespers'], ['Greek School – ABC', 'Greek School – ABC']]) assert.equal(plainly(a), b);
   for (const [a, b] of [['EVE OF THEOPHANY - ROYAL HOURS', 'Eve of Theophany - Royal Hours'], ['GOYA @ THE ICE RINK', 'GOYA @ the Ice Rink'], ['SUNDAY 14TH OF LUKE', 'Sunday 14th of Luke'], ['St. JOHN THE BAPTIST – DIVINE LITURGY', 'St. John the Baptist – Divine Liturgy'], ['CHRISTMAS DAY Matins and Divine Liturgy', 'Christmas Day Matins and Divine Liturgy'], ['HALL: THE BIG DINNER', 'Hall: The Big Dinner'], ['AHEPA', 'AHEPA'], ['ΠΑΝΗΓΥΡΙ ΤΟΥ ΑΓΙΟΥ', 'ΠΑΝΗΓΥΡΙ ΤΟΥ ΑΓΙΟΥ'], ['PTO and YAL Dinner', 'PTO and YAL Dinner'], ['A Greek Night', 'A Greek Night']]) assert.equal(calm(a), b);
 });
