@@ -1,0 +1,3601 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Baltimore and Washington
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:1vu6wxp-tj17nj@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20261221T214500Z
+DTEND:20261222T004500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bdzhh3-11auzqo@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20261222T194500Z
+DTEND:20261222T200000Z
+SUMMARY:Busy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v608ec-kbd9hv@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20261222T233000Z
+DTEND:20261223T020000Z
+SUMMARY:Evangelakia Dance Practice
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5sf2of-vb446l@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20261223T214500Z
+DTEND:20261224T004500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ywvzm7-1qptg4m@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20261224T000000Z
+DTEND:20261224T013000Z
+SUMMARY:Choir Practice
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wrqele-zo9wrg@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20261224T000000Z
+DTEND:20261224T013000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nze4qs-cui7ln@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Cathedral Office Closes at 12pm in Observance of Christmas
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mgs9sk-cui7ln@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Golden Age Activity Center: Closed
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:192bpzg-1emndrk@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20261224T140000Z
+DTEND:20261224T160000Z
+SUMMARY:Service of The Great Hours
+LOCATION:Cathedral
+DESCRIPTION:Parish Council Support\nCathedral of the Annunciation Greek Or
+ thodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:igoth-ckilwo@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Cathedral Office Closed in observance of Christmas
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mqrvhj-ckilwo@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Golden Age Activity Center: Closed
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:crsbus-18xvcn4@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20261225T221500Z
+DTEND:20261226T003000Z
+SUMMARY:No Greek School - Closed for Christmas
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:u7d9zr-l1bzwg@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20261227T180000Z
+DTEND:20261227T203000Z
+SUMMARY:Evangelakia Dance Practice
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1o4dchx-2aoee4@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20261227T220000Z
+DTEND:20261228T004500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vwhw46-1dlk9w8@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20261228T214500Z
+DTEND:20261229T004500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ef6ovi-1f9ry3g@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20261229T160000Z
+DTEND:20261229T170000Z
+SUMMARY:Golden Age Activity Center: Recorder Demonstration and Christmas M
+ usic by Ms. Dionysia Gumas
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:g88vda-1lxfoml@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20261230T170000Z
+DTEND:20261230T210000Z
+SUMMARY:Evangelakia Dance Practice
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1y9tdl7-1j3cxrx@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20261230T214500Z
+DTEND:20261231T004500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:b9l0gu-rr43t8@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20261231T000000Z
+DTEND:20261231T013000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mqv0zi-1c2ydld@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Golden Age Activity Center: Closed
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:h8jxqn-1rya1a4@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20261231T133000Z
+DTEND:20261231T143000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19atdl1-1imnto5@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Cathedral Office Closed – New Years Day
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tc3wsa-1imnto5@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Golden Age Activity Center: Closed
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4dbuh2-b6hopd@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270101T221500Z
+DTEND:20270102T003000Z
+SUMMARY:No Greek School - Closed for New Year
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:twj7e8-71h3rd@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270102T150000Z
+DTEND:20270102T190000Z
+SUMMARY:Philoptochos Preparation for Vasilopita Sunday
+LOCATION:AOC/Preston Hall-2-Kitchen (20)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tn1up8-rbp4rn@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270103T160000Z
+DTEND:20270103T161500Z
+SUMMARY:Vasilopita Cutting Ceremony
+LOCATION:Greek Orthodox Cathedral of the Annunciation\, 24 W Preston St\, 
+ Baltimore\, MD 21201\, USA
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1y02qgk-12af0f5@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270103T180000Z
+DTEND:20270103T203000Z
+SUMMARY:Greek Dance Practice
+LOCATION:AOC/Preston Hall-3-Balcony (100)\, AOC/Preston Hall-2-Grand Ballr
+ oom (350)
+DESCRIPTION:Evangelakia will use the ballroom. Evangelakia Jr. will use th
+ e balcony.\nCathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rmnukk-17g140l@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270103T220000Z
+DTEND:20270104T004500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sz5wx6-s6ednx@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270104T214500Z
+DTEND:20270105T004500Z
+SUMMARY:GREEK SCHOOL- School Reopens & Theophany Celebration: video/ craft
+  in class & Saint Basil's Bread (Vasilopita) cutting for the school
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+  School Reopens &Theophany Celebration: video/ craft in class & Saint Bas
+ il's Bread (Vasilopita) cutting for the school\nSaint Nicholas Greek Orth
+ odox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:n7m70h-1tfcgr8@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270104T230000Z
+DTEND:20270105T000000Z
+SUMMARY:Philoptochos General Meeting
+DESCRIPTION:End time is a one-hour placeholder\; the source did not specif
+ y a duration.\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mft138-1m2ntvl@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270105T003000Z
+DTEND:20270105T013000Z
+SUMMARY:Youth Ministries Committee Meeting
+DESCRIPTION:This meeting will be conducted virtually.\nCathedral of the An
+ nunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:l84bil-mrxbe6@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270105T170000Z
+DTEND:20270105T180000Z
+SUMMARY:Golden Age Activity Center: Coffee Hour
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15jh7qm-1dtuu47@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270105T234500Z
+DTEND:20270106T011500Z
+SUMMARY:Parish Council Executive Committee Meeting
+DESCRIPTION:This meeting will be held virtually.\nCathedral of the Annunci
+ ation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mbe9fy-1re0s6m@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270106T153000Z
+DTEND:20270106T193000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:z3772w-km0lc7@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270106T170000Z
+DTEND:20270106T180000Z
+SUMMARY:Golden Age Activity Center: Coffee Hour
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:v31e89-qebh4v@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270106T214500Z
+DTEND:20270107T004500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11p7b5l-1rsvl9c@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270107T000000Z
+DTEND:20270107T020000Z
+SUMMARY:AHEPA Meeting
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)\, AOC/Preston Hall-2-Kitc
+ hen (20)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:j80nj8-1d26svy@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270107T000000Z
+DTEND:20270107T013000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gtcauh-1vrt4m6@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270107T133000Z
+DTEND:20270107T143000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dhjh2z-1bda8as@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270107T163000Z
+DTEND:20270107T173000Z
+SUMMARY:Golden Age Activity Center: Coffee Hour
+LOCATION:AOC/Preston Hall-1-AOC Lobby - 1st Floor (50)\, AOC/Preston Hall-
+ 1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rypx37-nn99mh@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270107T233000Z
+DTEND:20270108T020000Z
+SUMMARY:Philoptochos Board Meeting
+LOCATION:AOC/Preston Hall-1-Schaefer Room (50)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14oneow-4cn9im@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270108T160000Z
+DTEND:20270108T170000Z
+SUMMARY:Golden Age Activity Center: Book Club - "Wounded by Love: The Life
+  and the Wisdom of Elder Porphyrios" Led By Mrs. Maria Gourgouliatou
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14r0bsw-18gwslh@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270108T210000Z
+DTEND:20270108T220000Z
+SUMMARY:Byzantine Chant Practice with Dr. Rachel Brashier
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Open to all\, held weekly on Fridays at 4pm.\nCathedral of the
+  Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:26wez3-p5i8yy@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270108T221500Z
+DTEND:20270109T003000Z
+SUMMARY:Greek School
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gfdxb3-qlk6mu@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270109T210000Z
+DTEND:20270109T230000Z
+SUMMARY:HOPE/JOY-Bowling at Stoneleigh Lanes
+LOCATION:Stoneleigh Lanes\, 6703 York Rd\, Baltimore\, MD 21212\, USA
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nmsude-oy5678@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Philoptochos Vasilopita Cutting and Special Tray
+LOCATION:Church
+DESCRIPTION:Special tray benefits St. Basil&#x27\;s Academy.\nSaint Nichol
+ as Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bqlsv1-mi1y4@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270110T163000Z
+DTEND:20270110T173000Z
+SUMMARY:GOYA General Meeting and Vasilopita Cutting Ceremony
+LOCATION:AOC/Preston Hall-1-Schaefer Room (50)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1y4w4v4-178836d@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270110T180000Z
+DTEND:20270110T203000Z
+SUMMARY:Greek Dance Practice
+LOCATION:AOC/Preston Hall-3-Balcony (100)\, AOC/Preston Hall-2-Grand Ballr
+ oom (350)
+DESCRIPTION:Evangelakia will use the ballroom. Evangelakia Jr. will use th
+ e balcony.\nCathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sefn20-122lzkx@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270110T220000Z
+DTEND:20270111T004500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:coe0et-1mkhmaj@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270111T163000Z
+DTEND:20270111T173000Z
+SUMMARY:Golden Age Activity Center: Coffee Hour/Agiasmos & Vasilopita Cutt
+ ing Ceremony
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:e6bhdn-kbp8ij@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270111T214500Z
+DTEND:20270112T004500Z
+SUMMARY:GREEK SCHOOL- 1st day of Review for midterm examination\; grades 1
+ st-6th
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+  1st day of Review formidterm examination\; grades 1st-6th\nSaint Nichola
+ s Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wn5pd-1t6oje0@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270112T000000Z
+DTEND:20270112T010000Z
+SUMMARY:Tech Committee Meeting
+DESCRIPTION:Join with Google Meet: https://meet.google.com/gip-rmnj-rgc Le
+ arn more about Meet at: https://support.google.com/a/users/answer/9282720
+ \nCathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fkm09g-57sutu@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270112T163000Z
+DTEND:20270112T193000Z
+SUMMARY:Hrisi Parea Gathering
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:164y879-1qpxyop@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270112T233000Z
+DTEND:20270113T023000Z
+SUMMARY:Parish Council Meeting
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nsl2ms-h6njp0@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270113T153000Z
+DTEND:20270113T193000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:88x9jq-1mbuqkh@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270113T163000Z
+DTEND:20270113T173000Z
+SUMMARY:Golden Age Activity Center: Coffee Hour
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1a45xch-hv65ih@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270113T214500Z
+DTEND:20270114T004500Z
+SUMMARY:GREEK SCHOOL- 2nd day of Review for midterm examination\; grades 1
+ st-6th
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+  2nd day of Review for midterm examination\; grades 1st-6th\nSaint Nichol
+ as Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:q9mdi6-1aeela8@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270114T000000Z
+DTEND:20270114T013000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:126znyx-1kd4wwq@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270114T133000Z
+DTEND:20270114T143000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ya6xhq-7uqela@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270114T230000Z
+DTEND:20270115T000000Z
+SUMMARY:Catechism Class
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qvqe6e-176or9w@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270115T160000Z
+DTEND:20270115T170000Z
+SUMMARY:Golden Age Activity Center: Book Club - "Wounded by Love: The Life
+  and the Wisdom of Elder Porphyrios" Led By Mrs. Maria Gourgouliatou
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:103h9su-77c2s7@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270115T210000Z
+DTEND:20270115T220000Z
+SUMMARY:Byzantine Chant Practice with Dr. Rachel Brashier
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Open to all\, held weekly on Fridays at 4pm.\nCathedral of the
+  Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2r7zst-c980ac@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270115T221500Z
+DTEND:20270116T003000Z
+SUMMARY:Greek School
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wvw09g-1u36vwa@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270116T170000Z
+DTEND:20270116T190000Z
+SUMMARY:Philoptochos General Meeting
+LOCATION:AOC/Preston Hall-1-Schaefer Room (50)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:148m7no-n7e3h3@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270116T194500Z
+DTEND:20270117T004500Z
+SUMMARY:GOYA Winter Sports Day
+LOCATION:2700 Mt Rose Ave\, East York\, PA 17402\, USA
+DESCRIPTION:Avalanchexpress.com\nCathedral of the Annunciation Greek Ortho
+ dox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qxi2i4-e0txth@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270117T163000Z
+DTEND:20270117T170000Z
+SUMMARY:Little Angels
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wqcvk9-f5ykok@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270117T180000Z
+DTEND:20270117T203000Z
+SUMMARY:Greek Dance Practice
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)\, AOC/Preston Hall-3-Balc
+ ony (100)
+DESCRIPTION:Evangelakia will use the ballroom. Evangelakia Jr. will use th
+ e balcony.\nCathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:whbig1-xzq46w@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270117T220000Z
+DTEND:20270118T004500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yzym2v-1hss637@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Cathedral Office Closed - Martin Luther King
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pq5x9o-1hss637@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Golden Age Activity Center: Closed
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gqn90q-1bndqhw@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270118T214500Z
+DTEND:20270119T004500Z
+SUMMARY:GREEK SCHOOL- Closed (Martin Luther King Day)
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+  Closed (Martin LutherKing Day)\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fq3l94-o326c6@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270119T233000Z
+DTEND:20270120T010000Z
+SUMMARY:Parish Council Meeting
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1evokmm-1abws3y@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270120T153000Z
+DTEND:20270120T193000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pagwxc-1p83toz@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270120T214500Z
+DTEND:20270121T004500Z
+SUMMARY:GREEK SCHOOL- Mid-term examination for grades 1st-6th
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+  Mid-term examination forgrades 1st-6th\nSaint Nicholas Greek Orthodox Ch
+ urch
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nr70vg-1qiy97i@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270121T000000Z
+DTEND:20270121T013000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ia116d-1w5vs8u@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270121T133000Z
+DTEND:20270121T143000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xfwztu-t7qlgi@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270121T230000Z
+DTEND:20270122T000000Z
+SUMMARY:Scripture Series led by Fr. George
+LOCATION:AOC/Preston Hall-1-Schaefer Room (50)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13qtc24-119h5si@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270122T160000Z
+DTEND:20270122T170000Z
+SUMMARY:Golden Age Activity Center: Book Club - "Wounded by Love: The Life
+  and the Wisdom of Elder Porphyrios" Led By Mrs. Maria Gourgouliatou
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18bvz2o-1vi002p@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270122T210000Z
+DTEND:20270122T220000Z
+SUMMARY:Byzantine Chant Practice with Dr. Rachel Brashier
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Open to all\, held weekly on Fridays at 4pm.\nCathedral of the
+  Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12qtii7-1vgojry@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270122T221500Z
+DTEND:20270123T003000Z
+SUMMARY:Greek School
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:piv867-kgsfs2@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270123T210000Z
+DTEND:20270124T000000Z
+SUMMARY:Evangelakia Jr. Dance Practice
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dcce2r-tk5f46@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270124T180000Z
+DTEND:20270124T203000Z
+SUMMARY:Greek Dance Practice
+LOCATION:AOC/Preston Hall-3-Balcony (100)\, AOC/Preston Hall-2-Grand Ballr
+ oom (350)
+DESCRIPTION:Evangelakia will use the ballroom. Evangelakia Jr. will use th
+ e balcony.\nCathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qdpj6j-17leswq@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270124T220000Z
+DTEND:20270125T004500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2hswzf-1j77bb4@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Philoptochos Event — To Be Announced
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1u249sz-1w3ikaw@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270125T163000Z
+DTEND:20270125T173000Z
+SUMMARY:Golden Age Activity Center: Coffee Hour
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:r0vqeq-117s4co@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270125T214500Z
+DTEND:20270126T004500Z
+SUMMARY:GREEK SCHOOL- Make-up Day for Exams
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+  Make-up Day for Exams\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f7chjg-q9hfco@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270126T233000Z
+DTEND:20270127T003000Z
+SUMMARY:Golden Age Activity Center Steering Committee Meeting
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Join with Google Meet: https://meet.google.com/yvv-dxgw-zxu Or
+  dial: (US) +1 336-933-1247 PIN: 800603573# More phone numbers: https://t
+ el.meet/yvv-dxgw-zxu?pin=7930102053014&hs=7 Learn more about Meet at: htt
+ ps://support.google.com/a/users/answer/9282720\nCathedral of the Annuncia
+ tion Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1l9clvn-1gpktcz@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270127T153000Z
+DTEND:20270127T193000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1989h6w-11knofq@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270127T214500Z
+DTEND:20270128T004500Z
+SUMMARY:GREEK SCHOOL- Report Cards Distributed & Parent-Teacher Conference
+ s before/ after class. Please email your teacher to schedule a time to me
+ et
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+  Report Cards Distributed& Parent-Teacher Conferences before/ after class
+ . Please email your teacherto schedule a time to meet\nSaint Nicholas Gre
+ ek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mkc5jl-1g4ac9j@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270128T000000Z
+DTEND:20270128T013000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:40wr7u-w4r3w9@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270128T133000Z
+DTEND:20270128T143000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wiy2o5-3k6591@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270128T230000Z
+DTEND:20270129T000000Z
+SUMMARY:Catechism Class
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:owd4f1-iwx407@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270129T160000Z
+DTEND:20270129T170000Z
+SUMMARY:Golden Age Activity Center: Book Club - "Wounded by Love: The Life
+  and the Wisdom of Elder Porphyrios" Led By Mrs. Maria Gourgouliatou
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:d2nlf1-1iw9shw@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270129T210000Z
+DTEND:20270129T220000Z
+SUMMARY:Byzantine Chant Practice with Dr. Rachel Brashier
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Open to all\, held weekly on Fridays at 4pm.\nCathedral of the
+  Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mayfrq-1il7oef@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270129T221500Z
+DTEND:20270130T003000Z
+SUMMARY:Greek School
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:w2p4y7-1a9jbn6@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270130T210000Z
+DTEND:20270131T000000Z
+SUMMARY:Evangelakia Jr. Dance Practice
+LOCATION:AOC/Preston Hall-3-Balcony (100)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12ay3pd-qnuah4@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270131T180000Z
+DTEND:20270131T210000Z
+SUMMARY:Greek Dance Practice
+LOCATION:AOC/Preston Hall-3-Balcony (100)\, AOC/Preston Hall-2-Grand Ballr
+ oom (350)
+DESCRIPTION:Evangelakia will use the ballroom. Evangelakia Jr. will use th
+ e balcony.\nCathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:csjubl-7u2qys@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270131T220000Z
+DTEND:20270201T004500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13gl1pr-18eemfx@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270201T214500Z
+DTEND:20270202T004500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1p8zx-1a4tsck@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270201T230000Z
+DTEND:20270202T000000Z
+SUMMARY:Philoptochos General Meeting
+DESCRIPTION:End time is a one-hour placeholder\; the source did not specif
+ y a duration.\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tu9eog-1r34nyv@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270202T160000Z
+DTEND:20270202T170000Z
+SUMMARY:Golden Age Activity Center: Coffee Hour
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f530vg-1oz2h6p@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270202T233000Z
+DTEND:20270203T010000Z
+SUMMARY:Parish Council Executive Committee Meeting
+DESCRIPTION:This meeting will be held virtually.\nCathedral of the Annunci
+ ation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ebbsx2-1fwb4au@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270203T153000Z
+DTEND:20270203T193000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3rxlp-1nwhxkf@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270203T214500Z
+DTEND:20270204T004500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12ao73f-17jh5ag@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270204T000000Z
+DTEND:20270204T020000Z
+SUMMARY:AHEPA Meeting @ Pappas Restaurant
+LOCATION:Pappas Restaurant and Sports Bar\, 550 Cranbrook Rd\, Cockeysvill
+ e\, MD 21030\, USA
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:o551is-13qc56@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270204T000000Z
+DTEND:20270204T013000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9e0ncz-1cx7900@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270204T133000Z
+DTEND:20270204T143000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:y9mvyk-1pkfof2@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270205T160000Z
+DTEND:20270205T170000Z
+SUMMARY:Golden Age Activity Center: Book Club - "Wounded by Love: The Life
+  and the Wisdom of Elder Porphyrios" Led By Mrs. Maria Gourgouliatou
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:q51oe4-unl5it@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270205T210000Z
+DTEND:20270205T220000Z
+SUMMARY:Byzantine Chant Practice with Dr. Rachel Brashier
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Open to all\, held weekly on Fridays at 4pm.\nCathedral of the
+  Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bg36kr-1ed3fmi@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270205T221500Z
+DTEND:20270206T003000Z
+SUMMARY:Greek School
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rmhuks-rwfgou@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270206T230000Z
+DTEND:20270207T020000Z
+SUMMARY:AHEPA/Golden Age Activity Center Fundraiser
+LOCATION:AOC/Preston Hall-3-Balcony (100)\, AOC/Preston Hall-1-AOC Lobby -
+  1st Floor (50)\, AOC/Preston Hall-2-Kitchen (20)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:womlqp-1o8y98e@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270207T180000Z
+DTEND:20270207T200000Z
+SUMMARY:Cathedral Concert Series: "Landscapes of Longing"
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)
+DESCRIPTION:An intimate concert with Natanya Sheva Washer and Sean Brennan
+ \nCathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14yaf43-tsxhn6@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270207T220000Z
+DTEND:20270208T004500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uj1thk-1fbu9fa@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270208T214500Z
+DTEND:20270209T004500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zl8us-34uxll@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270209T000000Z
+DTEND:20270209T010000Z
+SUMMARY:Tech Committee Meeting
+DESCRIPTION:Join with Google Meet: https://meet.google.com/gip-rmnj-rgc Le
+ arn more about Meet at: https://support.google.com/a/users/answer/9282720
+ \nCathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rd9b3e-1fkv6su@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270209T233000Z
+DTEND:20270210T023000Z
+SUMMARY:Parish Council Meeting
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1eq6cpi-38haye@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270210T153000Z
+DTEND:20270210T193000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jwq2gw-jxa2p7@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270210T163000Z
+DTEND:20270210T173000Z
+SUMMARY:Golden Age Activity Center: Coffee Hour
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yq9gj1-15lvzvv@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270210T214500Z
+DTEND:20270211T004500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4dwe04-1jk5ufq@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270211T000000Z
+DTEND:20270211T013000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ah2ghp-1pl7652@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270211T133000Z
+DTEND:20270211T143000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3p7u22-s3fb0a@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270211T230000Z
+DTEND:20270212T000000Z
+SUMMARY:Catechism Class
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qt9tej-qfejch@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270211T233000Z
+DTEND:20270212T020000Z
+SUMMARY:Philoptochos Board Meeting
+LOCATION:AOC/Preston Hall-1-Schaefer Room (50)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ujh9e5-x07qz2@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270216
+SUMMARY:MDF Weekend
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:q499ys-1ff94be@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270212T160000Z
+DTEND:20270212T170000Z
+SUMMARY:Golden Age Activity Center: Book Club - "Wounded by Love: The Life
+  and the Wisdom of Elder Porphyrios" Led By Mrs. Maria Gourgouliatou
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10b19m0-1nwofd@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270212T210000Z
+DTEND:20270212T220000Z
+SUMMARY:Byzantine Chant Practice with Dr. Rachel Brashier
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Open to all\, held weekly on Fridays at 4pm.\nCathedral of the
+  Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17znk9z-1pp64m@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270212T221500Z
+DTEND:20270213T003000Z
+SUMMARY:Greek School
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gdrx03-igq1oi@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270214T220000Z
+DTEND:20270215T004500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1n5yuze-hdd0ow@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270215T214500Z
+DTEND:20270216T004500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dyh0oi-16w9b4g@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270216T233000Z
+DTEND:20270217T010000Z
+SUMMARY:Parish Council Meeting
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:n5zhwr-1jibez@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270217T153000Z
+DTEND:20270217T193000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16y923l-k0uwgm@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270217T163000Z
+DTEND:20270217T173000Z
+SUMMARY:Golden Age Activity Center: Coffee Hour
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:k4l7b0-113j1m6@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270217T214500Z
+DTEND:20270218T004500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vbbgw9-6gyo5r@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270218T000000Z
+DTEND:20270218T013000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19u24z0-7pbib6@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270218T050000Z
+DTEND:20270219T050000Z
+SUMMARY:Taverna Night Set-up
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ry8ujm-12jy3k1@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270218T133000Z
+DTEND:20270218T143000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wep5a5-g18jwd@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270218T230000Z
+DTEND:20270219T000000Z
+SUMMARY:Scripture Series led by Fr. George
+LOCATION:AOC/Preston Hall-1-Schaefer Room (50)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i6isgl-1l0pfdr@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270219T160000Z
+DTEND:20270219T170000Z
+SUMMARY:Golden Age Activity Center: Book Club - "Wounded by Love: The Life
+  and the Wisdom of Elder Porphyrios" Led By Mrs. Maria Gourgouliatou
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mxo7ed-lpofi4@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270219T210000Z
+DTEND:20270219T220000Z
+SUMMARY:Byzantine Chant Practice with Dr. Rachel Brashier
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Open to all\, held weekly on Fridays at 4pm.\nCathedral of the
+  Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ujleim-1ho361r@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270219T221500Z
+DTEND:20270220T003000Z
+SUMMARY:Greek School
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-3-Balcony (100)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pznogy-1rmwch8@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270220T003000Z
+DTEND:20270220T043000Z
+SUMMARY:Women's Guild/YAL Taverna Night
+LOCATION:AOC/Preston Hall-1-AOC Lobby - 1st Floor (50)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vwfdnk-1r43o4s@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Philoptochos Concert — Georgios Giannas
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15xjhnq-1m29vwa@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270220T150000Z
+DTEND:20270220T160000Z
+SUMMARY:Effie Maistros Baptism
+LOCATION:Cathedral-2-Church (900)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:144tc9v-41gjfy@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270221T220000Z
+DTEND:20270222T004500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vgsn9o-135aema@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270222T214500Z
+DTEND:20270223T004500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:j3cbra-1u40g8a@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270224T000000Z
+DTEND:20270224T010000Z
+SUMMARY:Golden Age Activity Center Steering Committee Meeting
+DESCRIPTION:Join with Google Meet: https://meet.google.com/sfs-cfrc-mtp Or
+  dial: (US) +1 470-241-5168 PIN: 661578125# More phone numbers: https://t
+ el.meet/sfs-cfrc-mtp?pin=7501703575546&hs=7 Learn more about Meet at: htt
+ ps://support.google.com/a/users/answer/9282720\nCathedral of the Annuncia
+ tion Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nbz5dh-11phyvp@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270224T153000Z
+DTEND:20270224T193000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:a3s8zi-du0dig@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270224T214500Z
+DTEND:20270225T004500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:a3acr3-nmdw2d@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270225T000000Z
+DTEND:20270225T013000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:djyncu-rgxefp@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270225T133000Z
+DTEND:20270225T143000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cm37cx-14gqryp@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270225T230000Z
+DTEND:20270226T000000Z
+SUMMARY:Catechism Class
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tpyant-181vthq@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270226T163000Z
+DTEND:20270226T173000Z
+SUMMARY:Golden Age Activity Center: Coffee Hour and Book Club - "Wounded b
+ y Love: The Life and the Wisdom of Elder Porphyrios" Led By Mrs. Maria Go
+ urgouliatou
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1x0snbb-11s4fxq@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270226T210000Z
+DTEND:20270226T220000Z
+SUMMARY:Byzantine Chant Practice with Dr. Rachel Brashier
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Open to all\, held weekly on Fridays at 4pm.\nCathedral of the
+  Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:thsey8-1wi39m9@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270226T221500Z
+DTEND:20270227T003000Z
+SUMMARY:Greek School
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fuggns-iulkhd@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270228T220000Z
+DTEND:20270301T004500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13uvgop-12m3hg8@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270301T214500Z
+DTEND:20270302T004500Z
+SUMMARY:GREEK SCHOOL- March bracelets activity in class (Μάρτηδες)
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+  March bracelets activityin class (Μάρτηδες)\nSaint Nicholas Gree
+ k Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ey6710-auprgd@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270301T230000Z
+DTEND:20270302T000000Z
+SUMMARY:Philoptochos General Meeting
+DESCRIPTION:End time is a one-hour placeholder\; the source did not specif
+ y a duration.\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tfl7h9-1ni787k@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270302T233000Z
+DTEND:20270303T010000Z
+SUMMARY:Parish Council Executive Committee Meeting
+DESCRIPTION:This meeting will be held virtually.\nCathedral of the Annunci
+ ation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t74jor-i5g8i3@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270303T153000Z
+DTEND:20270303T193000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:cdx044-wtzojq@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270303T214500Z
+DTEND:20270304T004500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:42zm01-11lc3fj@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270304T000000Z
+DTEND:20270304T013000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:teiiqq-1md8n3t@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270304T133000Z
+DTEND:20270304T143000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:y39y88-vgog4e@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270304T233000Z
+DTEND:20270305T020000Z
+SUMMARY:Philoptochos Board Meeting
+LOCATION:AOC/Preston Hall-1-Schaefer Room (50)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:100xuy5-a3n9qc@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270305T210000Z
+DTEND:20270305T220000Z
+SUMMARY:Byzantine Chant Practice with Dr. Rachel Brashier
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Open to all\, held weekly on Fridays at 4pm.\nCathedral of the
+  Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lk4nj2-9sl5mv@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270305T221500Z
+DTEND:20270306T003000Z
+SUMMARY:Greek School
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gzpfvq-kwfy8x@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:Judgment Sunday (Meatfare Sunday)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15jrlgm-1jm60rz@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270307T220000Z
+DTEND:20270308T004500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qq43h5-ijkf7j@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270308T214500Z
+DTEND:20270309T004500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wcgtu1-1yebqjo@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270309T000000Z
+DTEND:20270309T010000Z
+SUMMARY:Tech Committee Meeting
+DESCRIPTION:Join with Google Meet: https://meet.google.com/gip-rmnj-rgc Le
+ arn more about Meet at: https://support.google.com/a/users/answer/9282720
+ \nCathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xi4rib-12mzdsn@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270309T233000Z
+DTEND:20270310T023000Z
+SUMMARY:Parish Council Meeting
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bbv33v-1ssrzkr@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270310T153000Z
+DTEND:20270310T193000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1u455vo-128e6d6@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270310T214500Z
+DTEND:20270311T004500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wk9r75-pqj4wz@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270311T000000Z
+DTEND:20270311T013000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:84s5ao-perlv7@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270311T133000Z
+DTEND:20270311T143000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nnd2uj-1gloiuz@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270311T230000Z
+DTEND:20270312T000000Z
+SUMMARY:Catechism Class
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:exucip-40lbf4@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270312T210000Z
+DTEND:20270312T220000Z
+SUMMARY:Byzantine Chant Practice with Dr. Rachel Brashier
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Open to all\, held weekly on Fridays at 4pm.\nCathedral of the
+  Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c74l3m-wk0pmz@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270312T221500Z
+DTEND:20270313T003000Z
+SUMMARY:Greek School
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:192n4lb-64svl3@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Philoptochos Apokreatiko Event
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:889vv4-t5lsj8@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270313T160000Z
+DTEND:20270313T190000Z
+SUMMARY:Life & Safety Committee Active Shooter Training
+DESCRIPTION:This will be a professional presentation training attendees on
+  reacting properly to an active shooter situation. Ministry leaders and P
+ arish Council members are especially encouraged to attend\, but it is ope
+ n to all parishioners.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1izzzbr-lqhwtt@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:🧀 Forgiveness Sunday
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kwjbib-5au2i6@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:GODPARENTS SUNDAY
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:GODPARENTS SUNDAY\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ai1iic-ec0f46@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270314T163000Z
+DTEND:20270314T183000Z
+SUMMARY:GREEK SCHOOL- Godparents Sunday/ Spaghetti Luncheon
+DESCRIPTION:GREEK SCHOOL- Godparents Sunday/ Spaghetti Luncheon\nSaint Nic
+ holas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:142c13q-gis7nj@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270314T210000Z
+DTEND:20270314T234500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:171cjcy-lgib4u@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Cathedral Office Closed - Great Lent Begins
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13d1dz7-lgib4u@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Clean Monday - Great Lent Begins
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14kyh29-lgib4u@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Golden Age Activity Center: Closed
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ot5rt8-5kto75@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Philoptochos Kathara Deftera (Clean Monday) Potluck Lenten Dinner
+DESCRIPTION:After church.\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1w5blug-5kto75@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:ΚΑΘΑΡΗ ΔΕΥΤΕΡΑ- CLEAN MONDAY
+DESCRIPTION:ΚΑΘΑΡΗ ΔΕΥΤΕΡΑ- CLEAN MONDAY\nSaint Nicholas Gree
+ k Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dib9j1-1pf5xot@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270315T204500Z
+DTEND:20270315T234500Z
+SUMMARY:GREEK SCHOOL- Clean Monday- Picnic in class with Lenten foods Bake
+  sale – LAGANES – Potential kite flying
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+  Clean Monday- Picnic inclass with Lenten foods Bake sale – LAGANES –
+  Potential kite flying\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9q7aoj-6jwcap@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270316T223000Z
+DTEND:20270317T000000Z
+SUMMARY:Parish Council Meeting
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1962lpi-lbusee@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270317T143000Z
+DTEND:20270317T183000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18oexcl-rai8in@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270317T204500Z
+DTEND:20270317T234500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ai9ymk-l0prf6@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270317T230000Z
+DTEND:20270318T003000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5zjn3v-bcing8@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270318T123000Z
+DTEND:20270318T133000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4apus0-1mydbdc@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270318T220000Z
+DTEND:20270318T230000Z
+SUMMARY:Scripture Series led by Fr. George
+LOCATION:AOC/Preston Hall-1-Schaefer Room (50)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2c44xw-17sgzql@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270319T200000Z
+DTEND:20270319T210000Z
+SUMMARY:Byzantine Chant Practice with Dr. Rachel Brashier
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Open to all\, held weekly on Fridays at 4pm.\nCathedral of the
+  Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jzty3v-1f3y33m@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270319T211500Z
+DTEND:20270319T233000Z
+SUMMARY:Greek School
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:v9i09p-fmtt2e@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:🍇 First Saturday of Lent: The Commemoration of the Miracle of K
+ ollyva wrought by Saint Theodore the Tyro
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fyfeqe-fwterd@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:🍇 Sunday of Orthodoxy
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f0plwa-1ap39pz@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270321T210000Z
+DTEND:20270321T234500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1glnbi1-3umzbj@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270322T204500Z
+DTEND:20270322T234500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3ivlkz-1vdebw7@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270323T230000Z
+DTEND:20270324T000000Z
+SUMMARY:Golden Age Activity Center Steering Committee Meeting
+DESCRIPTION:Join with Google Meet: https://meet.google.com/sfs-cfrc-mtp Or
+  dial: (US) +1 470-241-5168 PIN: 661578125# More phone numbers: https://t
+ el.meet/sfs-cfrc-mtp?pin=7501703575546&hs=7 Learn more about Meet at: htt
+ ps://support.google.com/a/users/answer/9282720\nCathedral of the Annuncia
+ tion Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pslmzk-vf6hs0@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270324T143000Z
+DTEND:20270324T183000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jmwyuz-7cwia1@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270324T204500Z
+DTEND:20270324T234500Z
+SUMMARY:GREEK SCHOOL- School Program\, 25th of March\, Greek Independence 
+ Day Celebration.
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+  School Program\, 25th of March\, Greek Independence Day Celebration.\nSa
+ int Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ni9hz6-1y376ow@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270324T230000Z
+DTEND:20270325T003000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fryalf-bonfrs@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270325T123000Z
+DTEND:20270325T133000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cs2ehs-e4lwz4@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270325T220000Z
+DTEND:20270325T230000Z
+SUMMARY:Catechism Class
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yivwiu-10r3wtr@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270326T200000Z
+DTEND:20270326T210000Z
+SUMMARY:Byzantine Chant Practice with Dr. Rachel Brashier
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Open to all\, held weekly on Fridays at 4pm.\nCathedral of the
+  Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dog0th-615358@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270326T211500Z
+DTEND:20270326T233000Z
+SUMMARY:Greek School
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qlaq9c-ggsm5b@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:🍇 Second Saturday of Lent
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lpq0rw-ggsm5b@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Cathedral Oratorical Festival
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ptrfsz-huqmm6@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Sunday of St. Gregory Palamas
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lahi6l-i7npnc@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270328T180000Z
+DTEND:20270328T190000Z
+SUMMARY:GREEK SCHOOL- MARYLAND Greek Independence Day Parade at 2 p.m.\; a
+ ll students and parents to attend
+DESCRIPTION:MARYLAN Greek IndependenceDay Parade at 2 p.m.\; all students 
+ and parents to attend\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1evq7t1-i7npnc@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270328T180000Z
+DTEND:20270328T190000Z
+SUMMARY:MARYLAND GREEK INDEPENDENCE DAY PARADE
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mg9wjh-15gyk24@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270328T210000Z
+DTEND:20270328T234500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1j74bas-1typsra@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270329T204500Z
+DTEND:20270329T234500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:27luj6-1b4g8mq@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270331T143000Z
+DTEND:20270331T183000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fpxx5p-14c33gf@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270331T204500Z
+DTEND:20270331T234500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kdoj8g-8o3ybi@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270331T230000Z
+DTEND:20270401T003000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:447ptc-18lchaf@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270501
+SUMMARY:No General Philoptochos Meeting in April
+DESCRIPTION:The Philoptochos calendar states there is no general meeting i
+ n April 2027.\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fkpt7e-1uy65hd@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270401T123000Z
+DTEND:20270401T133000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1igi25g-117u3ae@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270401T223000Z
+DTEND:20270402T010000Z
+SUMMARY:Philoptochos Board Meeting
+LOCATION:AOC/Preston Hall-1-Schaefer Room (50)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tcatk3-1mhk3tu@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270402T200000Z
+DTEND:20270402T210000Z
+SUMMARY:Byzantine Chant Practice with Dr. Rachel Brashier
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Open to all\, held weekly on Fridays at 4pm.\nCathedral of the
+  Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yhzqfo-gz1qjh@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270402T211500Z
+DTEND:20270402T233000Z
+SUMMARY:Greek School
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:v0ab8u-butdkm@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:🍇 Third Saturday of Lent
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:acaqwq-yhnm5d@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270403T200000Z
+DTEND:20270403T220000Z
+SUMMARY:Hope/Joy - Game Night
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ich08-cos6nj@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:Greek Indpendence Day Parade
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:110a12i-cos6nj@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:Sunday of the Holy Cross
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:l5rsgv-19cbeyp@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270404T170000Z
+DTEND:20270404T190000Z
+SUMMARY:Cathedral Concert Series
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1phh4h0-bh0otx@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270404T210000Z
+DTEND:20270404T234500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13zhdb1-6raadb@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270405T204500Z
+DTEND:20270405T234500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mg0hmm-1gh5eqj@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270406T223000Z
+DTEND:20270407T000000Z
+SUMMARY:Parish Council Executive Committee Meeting
+DESCRIPTION:This meeting will be held virtually.\nCathedral of the Annunci
+ ation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fj3gq8-1gnzvbk@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270407T143000Z
+DTEND:20270407T183000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jhkofj-8jd6wd@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270407T204500Z
+DTEND:20270407T234500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:div6hm-a4mr98@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270407T230000Z
+DTEND:20270408T003000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:92gudh-iyb63a@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270408T123000Z
+DTEND:20270408T133000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:l7ubu2-1khncxm@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270408T220000Z
+DTEND:20270408T230000Z
+SUMMARY:Catechism Class
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:i5p9ga-j7lzmj@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270409T200000Z
+DTEND:20270409T210000Z
+SUMMARY:Byzantine Chant Practice with Dr. Rachel Brashier
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Open to all\, held weekly on Fridays at 4pm.\nCathedral of the
+  Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18q4we9-pan64g@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270409T211500Z
+DTEND:20270409T233000Z
+SUMMARY:Greek School
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ix9a88-15kxtat@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270409T220000Z
+DTEND:20270410T010000Z
+SUMMARY:31st Nicholas Tsakalos Annual Lenten Retreat (Youth)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ubxfex-1iaz7lm@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:🍇 Fourth Saturday of Lent
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1d048tp-1iaz7lm@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:31st Nicholas Tsakalos Annual Lenten Retreat
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6k15yc-1iaz7lm@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:Maryland District St. John Chysostom Oratorical Festival
+LOCATION:Saints Mary Magdalene & Markella Greek Orthodox Church\, 3716 Dub
+ lin Rd\, Darlington\, MD 21034\, USA
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vwnumm-1ikytal@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:Sunday of St. John Climacus
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:u50tli-9ks1nf@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270411T210000Z
+DTEND:20270411T234500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:b5fp91-1myy4e3@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270412T204500Z
+DTEND:20270412T234500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2k0hk5-1k70ku4@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270412T230000Z
+DTEND:20270413T000000Z
+SUMMARY:Tech Committee Meeting
+DESCRIPTION:Join with Google Meet: https://meet.google.com/gip-rmnj-rgc Le
+ arn more about Meet at: https://support.google.com/a/users/answer/9282720
+ \nCathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17i8b6b-3qu7of@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270413T223000Z
+DTEND:20270414T013000Z
+SUMMARY:Parish Council Meeting
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1j4l9qc-1c16nz8@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270414T143000Z
+DTEND:20270414T183000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kfmvub-wbm0hp@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270414T204500Z
+DTEND:20270414T234500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rd8cxa-14nef58@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270414T230000Z
+DTEND:20270415T003000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xjhudr-dytvos@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270415T123000Z
+DTEND:20270415T133000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tl0pys-1d7k4l0@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270415T220000Z
+DTEND:20270415T230000Z
+SUMMARY:Scripture Series led by Fr. George
+LOCATION:AOC/Preston Hall-1-Schaefer Room (50)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5ipfb6-1loj54r@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270416T200000Z
+DTEND:20270416T210000Z
+SUMMARY:Byzantine Chant Practice with Dr. Rachel Brashier
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Open to all\, held weekly on Fridays at 4pm.\nCathedral of the
+  Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zeymsh-oqnhwg@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270416T211500Z
+DTEND:20270416T233000Z
+SUMMARY:Greek School
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4jwez0-1g32e1u@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:Sunday of St. Mary of Egypt
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fybgnd-1rrngsg@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270418T210000Z
+DTEND:20270418T234500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uzlbbk-g1f002@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270419T204500Z
+DTEND:20270419T234500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yom6bx-1dt819b@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270420T223000Z
+DTEND:20270421T000000Z
+SUMMARY:Parish Council Meeting
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1shlofo-pevmms@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270421T143000Z
+DTEND:20270421T183000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5ztnhm-1e0u5f9@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270421T204500Z
+DTEND:20270421T234500Z
+SUMMARY:GREEK SCHOOL- Easter Program in Class for all students & crafts
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+  Easter Program in Classfor all students & crafts\nSaint Nicholas Greek O
+ rthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mldsyu-1pyps40@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270421T230000Z
+DTEND:20270422T003000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1l2cfkx-y92w6e@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270422T123000Z
+DTEND:20270422T133000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14gvzu-1tnfq16@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270422T220000Z
+DTEND:20270422T230000Z
+SUMMARY:Catechism Class
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pkvqdy-ahczzf@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270423T200000Z
+DTEND:20270423T210000Z
+SUMMARY:Byzantine Chant Practice with Dr. Rachel Brashier
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Open to all\, held weekly on Fridays at 4pm.\nCathedral of the
+  Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hh4qlx-d22hjk@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270423T211500Z
+DTEND:20270423T233000Z
+SUMMARY:Greek School
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8lcaze-1hqwupp@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:Saturday of Lazarus
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1djsyq5-13vpjhu@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:SATURDAY OF LAZARUS- ΣΑΒΒΑΤΟ ΤΟΥ ΛΑΖΑΡΟΥ
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 Ponca St\, Baltimore\, M
+ D 21224\, USA
+DESCRIPTION:ΣΑΒΒΑΤΟ ΤΟΥ ΛΑΖΑΡΟΥ\nSaint Nicholas Greek Ort
+ hodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:u7ofq4-1hgx90q@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:🐟 Palm Sunday
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:f0731y-145p56t@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:PALM SUNDAY -ΚΥΡΙΑΚΗ ΤΩΝ ΒΑΪΩΝ
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 Ponca St\, Baltimore\, M
+ D 21224\, USA
+DESCRIPTION:PALM SUNDAY -ΚΥΡΙΑΚΗ ΤΩΝ ΒΑΪΩΝ\nSaint Nicholas 
+ Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:910ci5-145p56t@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Palm Sunday / Philoptochos Tsourekia Bake Sale
+LOCATION:Church
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3u31tx-fcv7a0@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270425T210000Z
+DTEND:20270425T234500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18qkfse-1arhlyl@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270425T230000Z
+DTEND:20270426T000000Z
+SUMMARY:GREEK SCHOOL- MYROFORES- SERVICE OF THE BRIDEGROOM
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 Ponca St\, Baltimore\, M
+ D 21224\, USA
+DESCRIPTION:MYROFORES- SERVICE OF THE BRIDEGROOM\nSaint Nicholas Greek Ort
+ hodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:due2gj-1h6xnbr@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270427
+SUMMARY:☦️Holy Monday
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pmkomj-13bqc3w@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270427
+SUMMARY:HOLY MONDAY -ΜΕΓΑΛΗ ΔΕΥΤΕΡΑ
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 Ponca St\, Baltimore\, M
+ D 21224\, USA
+DESCRIPTION:HOLY MONDAY -ΜΕΓΑΛΗ ΔΕΥΤΕΡΑ\nSaint Nicholas Greek
+  Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yxsbje-1he84h0@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270426T204500Z
+DTEND:20270426T234500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nyqwkn-1gwy1ms@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270427
+DTEND;VALUE=DATE:20270428
+SUMMARY:☦️Holy Tuesday
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5bysrs-foo6r0@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270427T230000Z
+DTEND:20270428T000000Z
+SUMMARY:Golden Age Activity Center Steering Committee Meeting
+DESCRIPTION:Join with Google Meet: https://meet.google.com/sfs-cfrc-mtp Or
+  dial: (US) +1 470-241-5168 PIN: 661578125# More phone numbers: https://t
+ el.meet/sfs-cfrc-mtp?pin=7501703575546&hs=7 Learn more about Meet at: htt
+ ps://support.google.com/a/users/answer/9282720\nCathedral of the Annuncia
+ tion Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ulol2d-1ef1me1@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270429
+SUMMARY:☦️ Holy Wednesday
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nm1i5r-hf8x3j@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270428T143000Z
+DTEND:20270428T183000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9f34dk-192iwta@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270428T204500Z
+DTEND:20270428T234500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lox1od-xspo8f@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270428T230000Z
+DTEND:20270429T003000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:svs6rc-1e520p2@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270430
+SUMMARY:☦️ Holy Thursday
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9s42ek-17pq1s7@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270429T123000Z
+DTEND:20270429T133000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zva8l7-1eyxoa0@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:☦️ Holy Friday
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12ibeyl-1eyxoa0@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Cathedral Office Closed - Orthodox Good Friday
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17fpgzz-1eyxoa0@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Golden Age Activity Center: Closed
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1g8imer-lvyxjw@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270430T130000Z
+DTEND:20270430T140000Z
+SUMMARY:Great and Holy Friday / Philoptochos Epitaphio Decorating
+DESCRIPTION:End time is a one-hour placeholder\; the source did not specif
+ y a duration.\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13uusva-1suuguz@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270430T200000Z
+DTEND:20270430T210000Z
+SUMMARY:Byzantine Chant Practice with Dr. Rachel Brashier
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Open to all\, held weekly on Fridays at 4pm.\nCathedral of the
+  Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gl14qt-1yxvncw@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270430T211500Z
+DTEND:20270430T233000Z
+SUMMARY:Greek School
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5zk9j6-17l7hht@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:☦️ Holy Saturday
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wq7hi6-16r8oew@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:☦️Great and Holy Pascha
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ubxdj7-1kp7fij@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:Pascha
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:60gt57-dkssg6@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270502T210000Z
+DTEND:20270502T234500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3aw8xb-1718a3v@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:Cathedral Office Closed - Bright Monday
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jwrhw8-1718a3v@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:Golden Age Activity Center: Closed
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1th4po2-15bxpzk@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270503T204500Z
+DTEND:20270503T234500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xin13d-73ck5c@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270504T223000Z
+DTEND:20270505T000000Z
+SUMMARY:Parish Council Executive Committee Meeting
+DESCRIPTION:This meeting will be held virtually.\nCathedral of the Annunci
+ ation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:141f2jf-1livkl7@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270505T143000Z
+DTEND:20270505T183000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:y768bc-zmw8yy@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270505T204500Z
+DTEND:20270505T234500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1iualup-30j3vz@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270505T230000Z
+DTEND:20270506T003000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17wii22-1jjio8t@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270506T123000Z
+DTEND:20270506T133000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yiqnux-i06heh@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270506T220000Z
+DTEND:20270506T230000Z
+SUMMARY:Catechism Class
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ld3ddh-4iel9s@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270507T200000Z
+DTEND:20270507T210000Z
+SUMMARY:Byzantine Chant Practice with Dr. Rachel Brashier
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Open to all\, held weekly on Fridays at 4pm.\nCathedral of the
+  Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dkiwvy-wpgf3f@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270507T211500Z
+DTEND:20270507T233000Z
+SUMMARY:Greek School
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ump598-153b292@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:Metropolis St. John Chrysostom Oratorical Festival
+LOCATION:St. George Greek Orthodox Cathedral\, 256 S 8th St\, Philadelphia
+ \, PA 19107\, USA
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bg5me2-1ira7nq@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:Mother's Day / Philoptochos Honors Mothers of the Community
+DESCRIPTION:The document lists &#x27\;20267&#x27\;\; interpreted as May 9\
+ , 2027\, based on its placement and Mother&#x27\;s Day.\nSaint Nicholas G
+ reek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wjm8oa-wwwshj@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270509T210000Z
+DTEND:20270509T234500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1b3i1me-10c4934@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270510T204500Z
+DTEND:20270510T234500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:b1ufnx-qsd5zp@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270510T220000Z
+DTEND:20270510T230000Z
+SUMMARY:Philoptochos General Elections
+DESCRIPTION:End time is a one-hour placeholder\; the source did not specif
+ y a duration.\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vlai9v-1454eew@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270510T230000Z
+DTEND:20270511T000000Z
+SUMMARY:Philoptochos Last General Meeting
+DESCRIPTION:End time is a one-hour placeholder\; the source did not specif
+ y a duration.\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tplauu-fz3gb7@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270510T230000Z
+DTEND:20270511T000000Z
+SUMMARY:Tech Committee Meeting
+DESCRIPTION:Join with Google Meet: https://meet.google.com/gip-rmnj-rgc Le
+ arn more about Meet at: https://support.google.com/a/users/answer/9282720
+ \nCathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5tvbro-hn0c6o@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270511T223000Z
+DTEND:20270512T013000Z
+SUMMARY:Parish Council Meeting
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fdmii3-tr5c0b@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270512T143000Z
+DTEND:20270512T183000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1aqmhjc-8vw10u@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270512T204500Z
+DTEND:20270512T234500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17e962x-1ar3eb7@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270512T230000Z
+DTEND:20270513T003000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i0ru2k-dqwcwz@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270513T123000Z
+DTEND:20270513T133000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ky4vsa-2s9qo@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270513T223000Z
+DTEND:20270514T010000Z
+SUMMARY:Philoptochos Board Meeting
+LOCATION:AOC/Preston Hall-1-Schaefer Room (50)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17zc129-lpcd8k@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270514T200000Z
+DTEND:20270514T210000Z
+SUMMARY:Byzantine Chant Practice with Dr. Rachel Brashier
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Open to all\, held weekly on Fridays at 4pm.\nCathedral of the
+  Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:d0y2eq-lea953@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270514T211500Z
+DTEND:20270514T233000Z
+SUMMARY:Greek School
+LOCATION:Annunciation Orthodox Center\, 25 W Preston St\, Baltimore\, MD 2
+ 1201\, USA\, AOC/Preston Hall-1-Golden Age Activity Center (40)\, AOC/Pre
+ ston Hall-1-Schaefer Room (50)\, AOC/Preston Hall-2-Grand Ballroom (3
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6wn7p6-174usb4@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270515T150000Z
+DTEND:20270515T200000Z
+SUMMARY:Philoptochos General Meeting
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uxyasm-1l93hei@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:Philoptochos Scholarship Awards
+LOCATION:Church
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1p95yki-1v7v4a7@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270516T210000Z
+DTEND:20270516T234500Z
+SUMMARY:AA and Al-Anon Meeting
+DESCRIPTION:Use Maryland Avenue Entrance (blue canopy)\nCathedral of the A
+ nnunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nkjxw3-1s8v96h@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270517T204500Z
+DTEND:20270517T234500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1usjuhb-2a2c25@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270518T223000Z
+DTEND:20270519T000000Z
+SUMMARY:Parish Council Meeting
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:a6mhle-xc9rea@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270519T143000Z
+DTEND:20270519T183000Z
+SUMMARY:Hellenic Heritage Museum of Maryland Work Session
+LOCATION:AOC/Preston Hall-1-Museum (20)
+DESCRIPTION:Please contact Harry C. Maistros at harry.maistros@comcast.net
+  for more information.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1462en1-3e8xcn@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270519T204500Z
+DTEND:20270519T234500Z
+SUMMARY:GREEK SCHOOL
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+ \nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1o91bi0-154xlri@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270519T230000Z
+DTEND:20270520T003000Z
+SUMMARY:GOYA Basketball Practice (church GYM)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qzr4z2-1bcp1ut@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270520T123000Z
+DTEND:20270520T133000Z
+SUMMARY:Capital Campaign Core Team Weekly Meeting
+LOCATION:https://us06web.zoom.us/j/89567469136?pwd=auIhDYExtbSaoDWQDMVPFsR
+ lhogbSo.1
+DESCRIPTION:Join Zoom Meeting https://us06web.zoom.us/j/89567469136?pwd=au
+ IhDYExtbSaoDWQDMVPFsRlhogbSo.1 Meeting ID: 895 6746 9136 Passcode: 566831
+  --- One tap mobile +13017158592\,\,89567469136#\,\,\,\,*566831# US (Wash
+ ington DC) +16469313860\,\,89567469136#\,\,\,\,*566831# US --- Dial by yo
+ ur location • +1 301 715 8592 US (Washington DC) • +1 646 931 3860 US
+  • +1 305 224 1968 US • +1 309 205 3325 US • +1 312 626 6799 U\nCat
+ hedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zoz6vl-ip057l@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270520T220000Z
+DTEND:20270520T230000Z
+SUMMARY:Catechism Class
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:z2gqld-ip057l@greek-community-events
+DTSTAMP:20261222T020900Z
+DTSTART:20270520T220000Z
+DTEND:20270520T230000Z
+SUMMARY:Scripture Series led by Fr. George
+LOCATION:AOC/Preston Hall-1-Schaefer Room (50)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+END:VCALENDAR

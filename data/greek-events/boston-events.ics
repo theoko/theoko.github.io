@@ -1,0 +1,3260 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Boston
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:cfy1w1-o38ik@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20261221T160000Z
+DTEND:20261221T173000Z
+SUMMARY:FW: Finalize Chart of Accounts
+LOCATION:Church Hall\; Holy Trinity Church
+DESCRIPTION:This in-policy resource request was forwarded to you for your 
+ approval. This request was forwarded to you for approval because the orga
+ nizer doesn't have permission to book this resource. ____________________
+ ____________ Sent by Microsoft 365 ______________________________________
+ __________________________________________ Microsoft Teams meeting Join: 
+ https://teams.microsoft.com/meet/2327179471908\nHoly Trinity Greek Orthod
+ ox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:755ole-ufww7p@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20261221T210000Z
+DTEND:20261222T000000Z
+SUMMARY:Greek School Christmas Program
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i5jf42-147b2ol@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:c3gflp-147b2ol@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:HAA XMAS Program
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qev98r-yfdbu8@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20261222T210000Z
+DTEND:20261222T230000Z
+SUMMARY:Greek School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ifj0t1-13xbgzm@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ghlsy8-12jdgir@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:199mfsn-c50jsi@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20261224T140000Z
+DTEND:20261224T160000Z
+SUMMARY:Royal Hours
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12snmjr-8ayh6v@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Christmas
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10sv70-129duts@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Holy Nativity of Our Lord and Savior Jesus Christ - Ή Γέννη
+ σις Τού Κυρίου ημών Ιησού Χριστού
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:9747tx-1osgeri@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Offices Closed- Christmas
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k3gmyv-15l935g@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1j9kzdx-2gpyue@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:5p70cj-tsdfzu@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20261230T153000Z
+DTEND:20261230T170000Z
+SUMMARY:St. Elizbeth Support Group
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:57g4j0-ftto02@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20261230T160000Z
+DTEND:20261230T170000Z
+SUMMARY:Philoptochos: Chair Yoga
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1izldoy-2qpkjd@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:142qe37-2qpkjd@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:HAA PTA New Year's Eve Dance
+LOCATION:Lenzi's Catering\, 810 Merrimack Ave\, Dracut\, MA 01826\, USA
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:16ayfaa-8b1mou@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270102
+SUMMARY:MBC NYE
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uun0up-po4a0z@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Offices Closed- New Year's Day
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dxfact-122sv9u@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270102T143000Z
+DTEND:20270102T160000Z
+SUMMARY:Agape Prayer Group
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:e4ab9l-q83hex@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Church School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lbk3o7-o5nnya@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270103T210000Z
+DTEND:20270103T220000Z
+SUMMARY:GOYA Boys Basketball Game
+LOCATION:Hellenic College and Holy Cross Greek Orthodox School Of Theology
+ \, 50 Goddard Ave\, Brookline\, MA 02445\, USA
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1u65dvl-1wn7ogb@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270104T204500Z
+DTEND:20270104T230000Z
+SUMMARY:Greek School-Vasilopita
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16zzpov-k20lrl@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270104T230000Z
+DTEND:20270104T233000Z
+SUMMARY:Greek Dance
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1crsftm-rzsno1@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:k492c7-15g57lk@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270105T210000Z
+DTEND:20270105T230000Z
+SUMMARY:Greek School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1chsu4n-r5tul4@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:4pesq3-r5tul4@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Epiphany (The Baptism of Christ)
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nh0dwm-r5tul4@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1roubrt-r22ahu@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Theophany of Our Lord\, God and Savior Jesus Christ
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16kxrhv-19p4xdc@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270106T153000Z
+DTEND:20270106T163000Z
+SUMMARY:Kali Parea Vasilopita Cutting
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pllb6a-wjd41p@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270106T210000Z
+DTEND:20270106T220000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15ftzdy-ji0n2r@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270106T230000Z
+DTEND:20270107T000000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c7t8fo-rftga3@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:3y7nn5-rftga3@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:John the Holy Glorious Prophet\, Baptist\, & Forerunner
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:css2dk-vfoy1l@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270108T190000Z
+DTEND:20270108T200000Z
+SUMMARY:Bereavement Circle
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:foywdy-1g9h86j@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270109T143000Z
+DTEND:20270109T180000Z
+SUMMARY:Matthew 25:35 Food Prep
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:eyc9uh-r25fzt@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Church School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:y1s536-1787f09@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Vasilopita
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4d42z0-r25fzt@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Vasilopita Sunday
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:124rklg-173xs3l@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270110T150000Z
+DTEND:20270110T160000Z
+SUMMARY:Vasilopita and Stewardship Sunday
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:y1zr7r-15gjk5u@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270110T210000Z
+DTEND:20270110T220000Z
+SUMMARY:GOYA Boys Basketball Game
+LOCATION:Hellenic College and Holy Cross Greek Orthodox School Of Theology
+ \, 50 Goddard Ave\, Brookline\, MA 02445\, USA
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ra68ak-1390rsn@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270110T220000Z
+DTEND:20270110T230000Z
+SUMMARY:GOYA Girls Basketball Game
+LOCATION:Hellenic College and Holy Cross Greek Orthodox School Of Theology
+ \, 50 Goddard Ave\, Brookline\, MA 02445\, USA
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:57tv5p-14tr5tj@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270110T220000Z
+DTEND:20270111T010000Z
+SUMMARY:GOYA Meeting- Take down Christmas Tree & Vasilopita
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1s3xnrq-1etkkc1@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270111T204500Z
+DTEND:20270111T230000Z
+SUMMARY:Greek School
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vmlvfp-1nuovz@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270111T230000Z
+DTEND:20270111T233000Z
+SUMMARY:Greek Dance
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:116lbxy-erq0d6@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270112T000000Z
+DTEND:20270112T010000Z
+SUMMARY:OrthodoxLife
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bb6xoe-1lopae1@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mjgin3-1908u98@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270112T210000Z
+DTEND:20270112T230000Z
+SUMMARY:Greek School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uuzwgg-rdfw39@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270112T234500Z
+DTEND:20270113T004500Z
+SUMMARY:St. Basil's Ministry meeting
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bl6jdd-1lepop2@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:16j31j4-1msph9e@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270113T160000Z
+DTEND:20270113T163000Z
+SUMMARY:Philoptochos: Chair Yoga
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qiiplt-1i4om2p@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270113T190000Z
+DTEND:20270113T213000Z
+SUMMARY:Dwelling Place Cooking
+LOCATION:Annunciation Greek Orthodox Church\, 70 Montvale Ave\, Woburn\, M
+ A 01801\, USA
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1no295o-4hfh37@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270113T210000Z
+DTEND:20270113T220000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11uj1rw-17vjdhk@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270113T213000Z
+DTEND:20270113T230000Z
+SUMMARY:Dwelling Place Serving
+LOCATION:United Methodist Church\, 523 Main St\, Woburn\, MA 01801\, USA
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bhhyzg-hiry25@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270113T230000Z
+DTEND:20270114T000000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:l064pe-ab5fiu@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270113T233000Z
+DTEND:20270114T010000Z
+SUMMARY:Parish Council Meeting
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bv652c-1m8ohrz@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:bz4mlp-1m8ohrz@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Parish Council Meeting 6:30pm
+LOCATION:Holy Trinity Church\, 62 Lewis St\, Lowell\, MA 01854\, USA
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:bzcm6o-1esqnl3@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270116T143000Z
+DTEND:20270116T160000Z
+SUMMARY:Agape Prayer Group
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1b1p2jp-gdxysx@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270116T180000Z
+DTEND:20270116T190000Z
+SUMMARY:Hellenic Nursing Home
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q495pw-1oe5b2v@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270116T230000Z
+DTEND:20270117T000000Z
+SUMMARY:Trivia Night
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17altjm-ta29jl@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Church Offices Closed
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10rjfv1-ezl75d@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270119T000000Z
+DTEND:20270119T010000Z
+SUMMARY:OrthodoxLife
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8taifn-1n2nauw@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:89zqdd-18fqg31@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270119T170000Z
+DTEND:20270119T190000Z
+SUMMARY:Kali Parea (St. Paisios) Watch Party & Potluck
+LOCATION:small hall
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13ih66u-ueh2ah@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270119T210000Z
+DTEND:20270119T230000Z
+SUMMARY:Greek School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dtasgg-65cqrg@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270119T233000Z
+DTEND:20270120T020000Z
+SUMMARY:Philoptochos Meeting
+DESCRIPTION:COMMUNITY CENTER\nAnnunciation Of The Virgin Mary Greek Orthod
+ ox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16e7vv7-phpxfc@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1l0932m-73tluo@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270120T160000Z
+DTEND:20270120T170000Z
+SUMMARY:Philoptochos: Chair Yoga
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:16kltva-ahjfkt@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270120T210000Z
+DTEND:20270120T220000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:um69vu-wmej03@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270120T230000Z
+DTEND:20270121T000000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ywz6a3-19q9uha@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270121T000000Z
+DTEND:20270121T020000Z
+SUMMARY:Parish Council
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1648a68-prpj4b@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:fiemqe-1r4sxo6@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Church School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nj0pnc-togogz@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270124T190000Z
+DTEND:20270124T200000Z
+SUMMARY:GOYA Girls Basketball Game
+LOCATION:Hellenic College and Holy Cross Greek Orthodox School Of Theology
+ \, 50 Goddard Ave\, Brookline\, MA 02445\, USA
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1taupqa-sl2xn3@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270124T230000Z
+DTEND:20270125T000000Z
+SUMMARY:GOYA Boys Basketball Game
+LOCATION:Hellenic College and Holy Cross Greek Orthodox School Of Theology
+ \, 50 Goddard Ave\, Brookline\, MA 02445\, USA
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hmfsz2-qvnxw7@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Athanasios the Great and Cyril\, Patriarchs of Alexandria
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:tuudwt-1x4w9ju@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270125T204500Z
+DTEND:20270125T230000Z
+SUMMARY:Greek School
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pxxcuu-1d37nr0@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270125T230000Z
+DTEND:20270125T233000Z
+SUMMARY:Greek Dance
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1eypeul-188fua1@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270126T000000Z
+DTEND:20270126T010000Z
+SUMMARY:OrthodoxLife
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1825i11-r5njl6@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:z61e5k-11jn2tv@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270126T210000Z
+DTEND:20270126T230000Z
+SUMMARY:Greek School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17s5wc2-rfn5a5@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jqpgw7-p7p1q5@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270127T160000Z
+DTEND:20270127T170000Z
+SUMMARY:Philoptochos: Chair Yoga
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1j5f5uj-1lu5tfg@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270127T210000Z
+DTEND:20270127T220000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f57vsr-3xnjj6@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270127T230000Z
+DTEND:20270128T000000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18m4pez-n9t3vk@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r9lz3a-r5qp35@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Three Hierarchs: Basil the Great\, Gregory the Theologian\, & John
+  Chrysostom
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:13zyv4r-ohpf41@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270130T233000Z
+DTEND:20270131T020000Z
+SUMMARY:Trivia Night
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:i0e7h4-1tmsiew@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Church School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cbxrjo-1c9ip2y@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270131T180000Z
+DTEND:20270131T190000Z
+SUMMARY:Metropolis Greek Letters Program
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:h4se7m-wg0zyh@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270131T190000Z
+DTEND:20270131T200000Z
+SUMMARY:GOYA Girls Basketball Game
+LOCATION:Hellenic College and Holy Cross Greek Orthodox School Of Theology
+ \, 50 Goddard Ave\, Brookline\, MA 02445\, USA
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3hh4lk-vn3rj3@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270201T204500Z
+DTEND:20270201T230000Z
+SUMMARY:Greek School
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19a0dp3-zsxxkt@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270201T230000Z
+DTEND:20270201T233000Z
+SUMMARY:Greek Dance
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17ut9lo-131p268@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270202T000000Z
+DTEND:20270202T010000Z
+SUMMARY:OrthodoxLife
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:g3loz0-f2qucz@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:19soo7w-f2qucz@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:The Presentation of Christ in the Temple
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ggbfl0-1io42up@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270202T160000Z
+DTEND:20270202T170000Z
+SUMMARY:Kali Parea Luncheon
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3aepo9-ofl8ki@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270202T210000Z
+DTEND:20270202T230000Z
+SUMMARY:Greek School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gdlanz-esr8o0@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:p905ge-pv4xwh@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270203T210000Z
+DTEND:20270203T220000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:827r0e-dt1bf3@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270203T230000Z
+DTEND:20270204T000000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fjmhl2-gqogit@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:matzww-ggoutu@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:HAA PTA Valentines Dance
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:9tldqi-1xu3e5x@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270206T143000Z
+DTEND:20270206T160000Z
+SUMMARY:Agape Prayer Group
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1j9ddky-1l4kgo2@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270206T233000Z
+DTEND:20270207T003000Z
+SUMMARY:Apokreatiko Glendi?
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tqpfs2-190iy2q@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Church School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tqucah-190iy2q@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Godparent's Sunday
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1w9epne-fwpnfw@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:HAA: Greek Letters Day Program
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:soj1uv-1n6hiye@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270207T150000Z
+DTEND:20270207T160000Z
+SUMMARY:Philoptochos Meeting
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yumez9-ftl3mu@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270207T160000Z
+DTEND:20270207T180000Z
+SUMMARY:GOYA Bake Sale
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:w84a9t-e1csax@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270207T170000Z
+DTEND:20270207T180000Z
+SUMMARY:Philoptochos Board Meeting
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jobykp-hbe7r0@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270207T180000Z
+DTEND:20270207T190000Z
+SUMMARY:GOYA Boys Basketball Game
+LOCATION:Hellenic College and Holy Cross Greek Orthodox School Of Theology
+ \, 50 Goddard Ave\, Brookline\, MA 02445\, USA
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11p26u8-1gmf7mn@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270207T190000Z
+DTEND:20270207T200000Z
+SUMMARY:GOYA Girls Basketball Game
+LOCATION:Hellenic College and Holy Cross Greek Orthodox School Of Theology
+ \, 50 Goddard Ave\, Brookline\, MA 02445\, USA
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1g70vur-humvap@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:Theodore the Commander & Great Martyr
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r4nfe7-41iv08@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270208T204500Z
+DTEND:20270208T230000Z
+SUMMARY:Greek School
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:oiod9o-1bv4ooq@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270208T230000Z
+DTEND:20270208T233000Z
+SUMMARY:Greek Dance
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i9bj5n-1ympevz@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270209T000000Z
+DTEND:20270209T010000Z
+SUMMARY:OrthodoxLife
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:j5hblp-hkn9lq@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yuya4s-90cxcr@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270209T210000Z
+DTEND:20270209T230000Z
+SUMMARY:Greek School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15h56on-zzvy2y@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270209T234500Z
+DTEND:20270210T004500Z
+SUMMARY:St. Basil's Ministry meeting
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:iblo0r-dypa34@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:13l1yvf-dypa34@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:Haralambos the Holy Martyr
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1obdguf-mvvdlz@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270210T190000Z
+DTEND:20270210T213000Z
+SUMMARY:Dwelling Place Cooking
+LOCATION:Annunciation Greek Orthodox Church\, 70 Montvale Ave\, Woburn\, M
+ A 01801\, USA
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oj7gby-omkeo5@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270210T210000Z
+DTEND:20270210T220000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uwra6a-1pt6b4e@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270210T213000Z
+DTEND:20270210T230000Z
+SUMMARY:Dwelling Place Serving
+LOCATION:United Methodist Church\, 523 Main St\, Woburn\, MA 01801\, USA
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9a1oia-6401xn@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270210T230000Z
+DTEND:20270211T000000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mk3oss-10mgo4w@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270210T233000Z
+DTEND:20270211T010000Z
+SUMMARY:Parish Council Meeting
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:i1m2bs-e8ovs3@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:y4omtx-e8ovs3@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:Parish Council Meeting 6:30pm
+LOCATION:Holy Trinity Church\, 62 Lewis St\, Lowell\, MA 01854\, USA
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pekxao-3modk5@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270212T190000Z
+DTEND:20270212T200000Z
+SUMMARY:Bereavement Circle
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1w2r43g-fcnajz@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Great Lent begins
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:jzja6l-fmmw8y@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mraw3f-1gaim27@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270216T170000Z
+DTEND:20270216T190000Z
+SUMMARY:Kali Parea (St. Paisios) Watch Party & Potluck
+LOCATION:small hall
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1x4nqka-1x8lla6@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270216T233000Z
+DTEND:20270217T020000Z
+SUMMARY:Philoptochos Meeting
+DESCRIPTION:COMMUNITY CENTER\nAnnunciation Of The Virgin Mary Greek Orthod
+ ox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jpjohm-fwmhxx@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f4uo2b-m0cjms@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270217T210000Z
+DTEND:20270217T220000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hvyc83-lfx57e@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270217T230000Z
+DTEND:20270218T000000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zdhpsy-56l1of@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270218T000000Z
+DTEND:20270218T020000Z
+SUMMARY:Parish Council
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:g3ougz-g6m3mw@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jf8wrm-1oys9zd@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270220T143000Z
+DTEND:20270220T160000Z
+SUMMARY:Agape Prayer Group
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nc97g7-2qimmj@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270220T180000Z
+DTEND:20270220T190000Z
+SUMMARY:Hellenic Nursing Home
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1x4whoe-ddlxzy@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Church School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:t2ffxf-1oq31hk@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270222T204500Z
+DTEND:20270222T230000Z
+SUMMARY:Greek School
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kgdusc-x678sq@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270222T230000Z
+DTEND:20270222T233000Z
+SUMMARY:Greek Dance
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1do13ax-j8r6ri@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:k5bgkw-a3xpn@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270223T210000Z
+DTEND:20270223T230000Z
+SUMMARY:Greek School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dy0ozw-k2pzuf@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:7rfool-1ug4epy@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270224T210000Z
+DTEND:20270224T220000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:h4q049-pc4zjc@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270224T230000Z
+DTEND:20270225T000000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1e80aov-jsqe5g@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xtw268-iw53a@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270227T130000Z
+DTEND:20270227T173000Z
+SUMMARY:Matthew 25:35 Outreach Service
+LOCATION:HOPE worldwide Massachusetts\, 214 Concord St\, Framingham\, MA 0
+ 1702\, USA
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v6z9tl-bfoq55@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Church School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:192afxq-1849ibn@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270228T180000Z
+DTEND:20270228T190000Z
+SUMMARY:GOYA Boys Basketball Game
+LOCATION:Hellenic College and Holy Cross Greek Orthodox School Of Theology
+ \, 50 Goddard Ave\, Brookline\, MA 02445\, USA
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gcsbxn-15l5hqw@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270228T190000Z
+DTEND:20270228T200000Z
+SUMMARY:GOYA Girls Basketball Game
+LOCATION:Hellenic College and Holy Cross Greek Orthodox School Of Theology
+ \, 50 Goddard Ave\, Brookline\, MA 02445\, USA
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1284h7d-yfrhu8@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Clean Monday
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oa4l25-slzgdu@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270301T204500Z
+DTEND:20270301T230000Z
+SUMMARY:Greek School
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8x80um-1xwhw@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270301T230000Z
+DTEND:20270301T233000Z
+SUMMARY:Greek Dance
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tgz2e5-1ej4awy@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270303
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1faut20-cqsbm3@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270302T210000Z
+DTEND:20270302T230000Z
+SUMMARY:Greek School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t6zgp6-1et3wlx@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270303
+DTEND;VALUE=DATE:20270304
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ufhrmb-1imc8ok@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270303T210000Z
+DTEND:20270303T220000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yf8knn-ijbpgq@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270303T230000Z
+DTEND:20270304T000000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rt1g8b-1cv6or4@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:vc965p-urquqp@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270304T170000Z
+DTEND:20270304T190000Z
+SUMMARY:Kali Parea (St. Paisios) Watch Party & Potluck
+LOCATION:small hall
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kbievq-1l2qnrl@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270305T230000Z
+DTEND:20270306T000000Z
+SUMMARY:Salutations
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1htyvle-1df5w52@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:1st Saturday of the Souls
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:t6gdz-l1w5yc@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:MARDI GRAS - AHEPA
+DESCRIPTION:Bartender George G\nAnnunciation Of The Virgin Mary Greek Orth
+ odox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fvihz3-1ucj6vk@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270306T143000Z
+DTEND:20270306T160000Z
+SUMMARY:Agape Prayer Group
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pelf4n-55tsmv@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:Church School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qp47d6-lbvrnb@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:GOYA SUNDAY
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7dr4z3-1dp5hu1@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:Meat Fare Sunday
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gqyqyq-o3bbxn@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270307T150000Z
+DTEND:20270307T160000Z
+SUMMARY:Philoptochos Meeting
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vv1qmf-o3bbxn@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270307T150000Z
+DTEND:20270307T160000Z
+SUMMARY:Youth Choir
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8xjej4-4867q8@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270307T163000Z
+DTEND:20270307T180000Z
+SUMMARY:Matthew 25 Prison Outreach Letter Wrtiting
+LOCATION:small hall
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xhyrry-afhprl@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270308T204500Z
+DTEND:20270308T230000Z
+SUMMARY:Greek School
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dirlpt-wavwan@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270308T230000Z
+DTEND:20270308T233000Z
+SUMMARY:Greek Dance
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qf3frg-1gh1irr@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:eqjxet-12gple@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270309T210000Z
+DTEND:20270309T230000Z
+SUMMARY:Greek School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lokefu-ommgqv@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270309T234500Z
+DTEND:20270310T004500Z
+SUMMARY:St. Basil's Ministry meeting
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r8z3ce-1fn5v6t@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:yllvsq-1kgdviy@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270310T190000Z
+DTEND:20270310T213000Z
+SUMMARY:Dwelling Place Cooking
+LOCATION:Annunciation Greek Orthodox Church\, 70 Montvale Ave\, Woburn\, M
+ A 01801\, USA
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vsjrur-p7ernk@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270310T210000Z
+DTEND:20270310T220000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:avf0pb-1tq27ff@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270310T213000Z
+DTEND:20270310T230000Z
+SUMMARY:Dwelling Place Serving
+LOCATION:United Methodist Church\, 523 Main St\, Woburn\, MA 01801\, USA
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wwaycf-1i1dpta@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270310T230000Z
+DTEND:20270311T000000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rvosz5-1gdcy5h@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270310T233000Z
+DTEND:20270311T010000Z
+SUMMARY:Parish Council Meeting
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1riyp1d-1fd69hu@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:o8yvb0-1fd69hu@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:Parish Council Meeting 6:30pm
+LOCATION:Holy Trinity Church\, 62 Lewis St\, Lowell\, MA 01854\, USA
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fo972x-yu0zd8@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270312T190000Z
+DTEND:20270312T200000Z
+SUMMARY:Bereavement Circle
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zw8efm-1uimk09@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270312T230000Z
+DTEND:20270313T000000Z
+SUMMARY:Salutations
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nj7v7g-1et723w@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:2nd Saturday of the Souls
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:i6hbz5-1ej7gex@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Cheese Fare Sunday
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:p4oyxn-14eih8b@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Church School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vvjz0c-cbx6hp@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270314T151500Z
+DTEND:20270314T161500Z
+SUMMARY:Oratorical Festival
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gmg1s0-ubuuh4@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270314T160000Z
+DTEND:20270314T170000Z
+SUMMARY:Philoptochos Board Meeting
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:j01s7w-1bojncq@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270314T220000Z
+DTEND:20270315T000000Z
+SUMMARY:GOYA Meeting
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mg0gr9-1e97upy@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Great Lent begins
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:gzw51c-jd4iyv@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270315T194500Z
+DTEND:20270315T220000Z
+SUMMARY:Greek School
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dxtjws-18juy48@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270315T230000Z
+DTEND:20270316T000000Z
+SUMMARY:OrthodoxLife
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rsyaqc-1dz890z@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270317
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:sm0e8h-18c41ze@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270316T200000Z
+DTEND:20270316T220000Z
+SUMMARY:Greek School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10zl7kr-16y4n7z@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270316T223000Z
+DTEND:20270317T010000Z
+SUMMARY:Philoptochos Meeting
+DESCRIPTION:COMMUNITY CENTER\nAnnunciation Of The Virgin Mary Greek Orthod
+ ox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1s2xwfb-1dp8nc0@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sed1zy-l910rt@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270317T200000Z
+DTEND:20270317T210000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:thaykm-zxtqzr@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270317T220000Z
+DTEND:20270317T230000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rng7xb-10km5c2@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270317T230000Z
+DTEND:20270318T010000Z
+SUMMARY:Parish Council
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1p129sm-1hv2oql@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:iunklz-1gqyxpc@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270319T220000Z
+DTEND:20270319T230000Z
+SUMMARY:Salutations
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15ilyz5-146if0b@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270319T220000Z
+DTEND:20270319T230000Z
+SUMMARY:Salutations to the Theotokos
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1liii1i-98jck1@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270319T220000Z
+DTEND:20270319T233000Z
+SUMMARY:Salutations to the Theotokos service
+DESCRIPTION:Youth Choir will be singing\nSaint Demetrios Greek Orthodox Ch
+ urch
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7yi8sd-1hb6mum@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:3rd Saturday of the Souls
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ufx2qb-7o1wwo@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270320T133000Z
+DTEND:20270320T150000Z
+SUMMARY:Agape Prayer Group
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h6q6nm-189e15i@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270320T170000Z
+DTEND:20270320T180000Z
+SUMMARY:Hellenic Nursing Home
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1l13llr-19t1xb@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Church School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1n2zd3m-xt1uy5@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270322T194500Z
+DTEND:20270322T220000Z
+SUMMARY:Greek School- Independence Day Practice
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:z3coi5-ldrg5f@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270322T220000Z
+DTEND:20270322T223000Z
+SUMMARY:Greek Dance
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q27vu-1uhtzvi@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270322T230000Z
+DTEND:20270323T000000Z
+SUMMARY:OrthodoxLife
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oqzilo-1h1715n@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270323
+DTEND;VALUE=DATE:20270324
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xlgybp-15bno3i@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270323T200000Z
+DTEND:20270323T220000Z
+SUMMARY:Greek School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ogzwwp-1if51mi@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270324
+DTEND;VALUE=DATE:20270325
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2rtmsg-1x0men7@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270324T200000Z
+DTEND:20270324T210000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:164nax0-1avrb7x@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270324T220000Z
+DTEND:20270324T230000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1o70b7q-1ip4nbh@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:xowo5u-1ip4nbh@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Feast of the Annunciation
+LOCATION:Holy Trinity Church\, 62 Lewis St\, Lowell\, MA 01854\, USA
+DESCRIPTION:Feast of the Annunciation Greek Independence Day Wednesday\, M
+ arch 25\, 2020 8:30 a.m. Orthros 9:30 a.m. Divine Liturgy and Doxology Ho
+ ly Trinity Hellenic Orthodox Church Lewis Street Lowell\, MA Procession t
+ o City Hall & Ceremonies Noon Sponsored by: The City of Lowell\, The Merr
+ imack Valley Council of Eastern Orthodox Churches and Philoptochos Societ
+ ies\, The Hellenic American Academy and the Greek A\nHoly Trinity Greek O
+ rthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:k2wig3-1ip4nbh@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Greek Independence Day Celebrations
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t74oun-1hz3w5d@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270325T143000Z
+DTEND:20270325T153000Z
+SUMMARY:Senior Guild Luncheon
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ocdbwd-1wd55ha@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270326T220000Z
+DTEND:20270326T230000Z
+SUMMARY:Salutations
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17bggkf-1i3ehft@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270326T220000Z
+DTEND:20270326T230000Z
+SUMMARY:Salutations to the Theotokos
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:v814v0-b1du5b@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270326T220000Z
+DTEND:20270326T233000Z
+SUMMARY:Salutations to the Theotokos service
+DESCRIPTION:Youth Choir will be singing\nSaint Demetrios Greek Orthodox Ch
+ urch
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:k2fa5z-1k2608h@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270326T233000Z
+DTEND:20270328T003000Z
+SUMMARY:Philoptochos Lenten Retreat
+LOCATION:St Methodios Faith & Heritage Center\, 329 Camp Merrimac Rd\, Con
+ toocook\, NH 03229\, USA
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:foc94k-gvvtjt@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Greek School Independence Day Program
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1odac0b-e92g78@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270329T194500Z
+DTEND:20270329T220000Z
+SUMMARY:Greek School
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:am1m90-1mzq45a@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270329T220000Z
+DTEND:20270329T223000Z
+SUMMARY:Greek Dance
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dfnrmn-1a8rx5v@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270329T230000Z
+DTEND:20270330T000000Z
+SUMMARY:OrthodoxLife
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nwxk0s-1iz7eif@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ygt48p-1yaew3y@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270330T200000Z
+DTEND:20270330T220000Z
+SUMMARY:Greek School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1o6x5pr-1ip7stg@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:s2auda-1r6ebgd@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270331T200000Z
+DTEND:20270331T210000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14ztdqm-1e51uhf@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270331T220000Z
+DTEND:20270331T230000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1agu9ir-1cw31yw@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:n9nvrs-uxiotn@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270402T220000Z
+DTEND:20270402T230000Z
+SUMMARY:Salutations
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dmx0o1-sl4dl6@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270402T220000Z
+DTEND:20270402T233000Z
+SUMMARY:Salutations to the Theotokos service
+DESCRIPTION:Youth Choir will be singing\nSaint Demetrios Greek Orthodox Ch
+ urch
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vtzomz-75kzz0@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270403T133000Z
+DTEND:20270403T150000Z
+SUMMARY:Agape Prayer Group
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tcfl29-1ea12fr@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:31st Boston Greek Independence Day Parade
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1g05dgd-1v9yvr1@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:Church School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ybzzv5-sztte5@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270404T140000Z
+DTEND:20270404T150000Z
+SUMMARY:Youth Choir
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lkuy8i-1l6v6ad@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270405T194500Z
+DTEND:20270405T220000Z
+SUMMARY:Greek School
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ywynu9-3ii4jf@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270405T220000Z
+DTEND:20270405T223000Z
+SUMMARY:Greek Dance
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pfo9du-13qxe2e@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270405T230000Z
+DTEND:20270406T000000Z
+SUMMARY:OrthodoxLife
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bus9zm-1eu09tp@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:9o36uj-odsl1s@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270406T200000Z
+DTEND:20270406T220000Z
+SUMMARY:Greek School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c4rvol-1ek0o4q@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270408
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:xsrxeg-iyw113@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270407T200000Z
+DTEND:20270407T210000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1s9qzvs-4a3at5@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270407T220000Z
+DTEND:20270407T230000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cerhdk-1ay5u43@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270409
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:47a0fl-1ay5u43@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270409
+SUMMARY:Parish Council Meeting 6:30pm
+LOCATION:Holy Trinity Church\, 62 Lewis St\, Lowell\, MA 01854\, USA
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1s77b32-4f5hir@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270409T180000Z
+DTEND:20270409T190000Z
+SUMMARY:Bereavement Circle
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ifn4rs-16cokf3@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270409T220000Z
+DTEND:20270409T233000Z
+SUMMARY:Salutations to the Theotokos service
+DESCRIPTION:Youth Choir will be singing\nSaint Demetrios Greek Orthodox Ch
+ urch
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1di5spn-1srzb0b@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:Church School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:etdbdq-1wxxvcz@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270411T140000Z
+DTEND:20270411T150000Z
+SUMMARY:Philoptochos Meeting
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ez1g9s-1dam2vc@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270411T160000Z
+DTEND:20270411T170000Z
+SUMMARY:Philoptochos Board Meeting
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2n99sg-1unavqy@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270411T220000Z
+DTEND:20270412T000000Z
+SUMMARY:GOYA Meeting
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1d2mqyy-1tnldxl@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270412T194500Z
+DTEND:20270412T220000Z
+SUMMARY:Greek School
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r5yecp-7q6qef@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270412T220000Z
+DTEND:20270412T223000Z
+SUMMARY:Greek Dance
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:881o0m-8cz4qq@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270412T230000Z
+DTEND:20270413T000000Z
+SUMMARY:OrthodoxLife
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1b0wmeo-1b82ab3@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:gu8afl-g4h1e2@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270413T200000Z
+DTEND:20270413T220000Z
+SUMMARY:Greek School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ahsmmm-dbvc27@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270413T224500Z
+DTEND:20270413T234500Z
+SUMMARY:St. Basil's Ministry meeting
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cytu9h-1ae3h86@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1eh48th-9ddm4l@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270414T180000Z
+DTEND:20270414T203000Z
+SUMMARY:Dwelling Place Cooking
+LOCATION:Annunciation Greek Orthodox Church\, 70 Montvale Ave\, Woburn\, M
+ A 01801\, USA
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11cvk24-7mol2f@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270414T200000Z
+DTEND:20270414T210000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10gvy8g-125579o@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270414T203000Z
+DTEND:20270414T220000Z
+SUMMARY:Dwelling Place Serving
+LOCATION:United Methodist Church\, 523 Main St\, Woburn\, MA 01801\, USA
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4kudvc-1ryzwtl@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270414T220000Z
+DTEND:20270414T230000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1xr6m-1tn0ohe@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270414T223000Z
+DTEND:20270415T000000Z
+SUMMARY:Parish Council Meeting
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cou8ki-1ao32x5@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:lfah8q-g891gt@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270417T133000Z
+DTEND:20270417T150000Z
+SUMMARY:Agape Prayer Group
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3tff0r-g891gt@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270417T133000Z
+DTEND:20270417T190000Z
+SUMMARY:Baking Workshop
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cpy42j-1h8wq27@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270417T170000Z
+DTEND:20270417T180000Z
+SUMMARY:Hellenic Nursing Home
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17612jm-17rgtph@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:Spring General Assembly
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16j1d63-1y3kwzr@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270419T230000Z
+DTEND:20270420T000000Z
+SUMMARY:OrthodoxLife
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1diw75e-abfzjt@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:gmzemt-1hxmcex@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270420T223000Z
+DTEND:20270421T010000Z
+SUMMARY:Philoptochos Meeting
+DESCRIPTION:COMMUNITY CENTER\nAnnunciation Of The Virgin Mary Greek Orthod
+ ox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dsvsud-a1gduu@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270422
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:v1tjio-jr8zf7@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270421T200000Z
+DTEND:20270421T210000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:m83uh4-wslge5@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270421T220000Z
+DTEND:20270421T230000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:j8b4rd-101ckzk@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270421T230000Z
+DTEND:20270422T010000Z
+SUMMARY:Parish Council
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cywzrg-9rgs5v@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270423
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:15kdjvz-16dw6pb@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:Family Retreat
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11yk04r-13vpjhu@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:Lazarus Saturday
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:877lrx-eida6z@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270424T140000Z
+DTEND:20270424T150000Z
+SUMMARY:Pancake Breakfast
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:78y1th-b5esmq@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Palm Sunday
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:aun461-163wl0c@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:PALM SUNDAY BAKE SALE
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1htl3su-avf6xr@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270427
+SUMMARY:Holy Monday
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:jevnw5-1ov6r5i@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270426T194500Z
+DTEND:20270426T220000Z
+SUMMARY:Greek School
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c4y6oj-alfl8s@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270427
+DTEND;VALUE=DATE:20270428
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:zgphjw-alfl8s@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270427
+DTEND;VALUE=DATE:20270428
+SUMMARY:Holy Tuesday
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fj0aee-1oksm3h@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270427T200000Z
+DTEND:20270427T220000Z
+SUMMARY:Greek School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fqt0p6-cjct3l@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270429
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:vikuxe-cjct3l@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270429
+SUMMARY:Holy Wednesday
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ak9c7j-a92950@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270428T200000Z
+DTEND:20270428T210000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:y5jzc3-18us7i2@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270428T220000Z
+DTEND:20270428T230000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1g0sme5-c9d7em@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270430
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:yserlh-c9d7em@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270430
+SUMMARY:Holy Thursday
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:17k1nz6-8nf7w0@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Holy Friday
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:bg7dae-cyz5oa@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Holy Friday Youth Retreat
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wrth03-10sa5w9@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Holy Saturday
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:cfs5pw-15uui27@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270501T133000Z
+DTEND:20270501T150000Z
+SUMMARY:Agape Prayer Group
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xod3q7-1hs5x22@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:Great and Holy Pascha
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xqrfn-1kp7fij@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:PASCHA
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kh82v6-zybctc@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:Pascha - Easter
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:y72vlp-1pzdh0e@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270503T194500Z
+DTEND:20270503T220000Z
+SUMMARY:Greek School
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ivvuoa-jng6ag@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270503T220000Z
+DTEND:20270503T223000Z
+SUMMARY:Greek Dance
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zpaxsh-11m8yz6@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:vuqwik-1w96uhn@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270504T200000Z
+DTEND:20270504T220000Z
+SUMMARY:Greek School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zfbc3i-11w8ko5@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270505
+DTEND;VALUE=DATE:20270506
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pjwdk7-1h4lhg@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270505T200000Z
+DTEND:20270505T210000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mj65lb-102ujui@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270505T220000Z
+DTEND:20270505T230000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:z5bqej-1129rl8@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:gwxmcl-1mmfgyx@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270508T140000Z
+DTEND:20270508T180000Z
+SUMMARY:Car Show
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:408r9r-1fa9htb@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:Church School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:124kyha-1ira7nq@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:Godparent Sunday
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vu4x0x-e38xim@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270510T194500Z
+DTEND:20270510T220000Z
+SUMMARY:Greek School- Graduation Practice
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1u4u1n2-12xqffs@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270510T220000Z
+DTEND:20270510T223000Z
+SUMMARY:Greek Dance
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zf86lj-11wbq64@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270511
+DTEND;VALUE=DATE:20270512
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:yf0u5u-112a0c5@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270511T200000Z
+DTEND:20270511T220000Z
+SUMMARY:Greek School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:n0a0fh-1g1iye8@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270511T224500Z
+DTEND:20270511T234500Z
+SUMMARY:St. Basil's Ministry meeting
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zp7sai-12qaj91@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270513
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:15va07e-1yb23hm@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270512T180000Z
+DTEND:20270512T203000Z
+SUMMARY:Dwelling Place Cooking
+LOCATION:Annunciation Greek Orthodox Church\, 70 Montvale Ave\, Woburn\, M
+ A 01801\, USA
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rdnz8v-16kgw5s@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270512T200000Z
+DTEND:20270512T210000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2bktd3-1bkj757@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270512T203000Z
+DTEND:20270512T220000Z
+SUMMARY:Dwelling Place Serving
+LOCATION:United Methodist Church\, 523 Main St\, Woburn\, MA 01801\, USA
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5t0n1f-zvupj2@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270512T220000Z
+DTEND:20270512T230000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9koxjt-y7txv9@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270512T223000Z
+DTEND:20270513T000000Z
+SUMMARY:Parish Council Meeting
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zz7dzh-12gaxk2@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270514
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:115u78s-12gaxk2@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270514
+SUMMARY:Parish Council Meeting 6:30pm
+LOCATION:Holy Trinity Church\, 62 Lewis St\, Lowell\, MA 01854\, USA
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1erbml5-1os9szk@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270514T180000Z
+DTEND:20270514T190000Z
+SUMMARY:Bereavement Circle
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lbef89-x9g90a@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270515T133000Z
+DTEND:20270515T150000Z
+SUMMARY:Agape Prayer Group
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1n24rj0-8dbua8@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270515T170000Z
+DTEND:20270515T180000Z
+SUMMARY:Hellenic Nursing Home
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wiztw-qpxjzg@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270515T210000Z
+DTEND:20270516T000000Z
+SUMMARY:GOYA end of year event
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5y94mj-1h89v63@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:Church School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ou0drq-sq21f7@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270516T140000Z
+DTEND:20270516T150000Z
+SUMMARY:Philoptochos Meeting
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ogsy1j-sq21f7@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270516T140000Z
+DTEND:20270516T150000Z
+SUMMARY:Youth Choir
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8mjval-1h9tot4@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270516T160000Z
+DTEND:20270516T170000Z
+SUMMARY:Philoptochos Meeting for Disbursements
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:90d93b-11trlb9@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270517T220000Z
+DTEND:20270517T223000Z
+SUMMARY:Greek Dance
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:cqey3-11trlb9@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270517T220000Z
+DTEND:20270518T001500Z
+SUMMARY:Greek School- Graduation
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wxbrcs-14e85ev@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wiuj09-i7s9ha@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270518T200000Z
+DTEND:20270518T220000Z
+SUMMARY:Greek School
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2qjg07-vh754b@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270518T223000Z
+DTEND:20270519T010000Z
+SUMMARY:Philoptochos Meeting
+DESCRIPTION:COMMUNITY CENTER\nAnnunciation Of The Virgin Mary Greek Orthod
+ ox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:x7bd1r-1448jpw@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:nliome-bb8ii5@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270519T200000Z
+DTEND:20270519T210000Z
+SUMMARY:Greek Conversational Class -Middle school level
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xmkqou-1xb03ib@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270519T220000Z
+DTEND:20270519T230000Z
+SUMMARY:Adult Greek Conversational Class
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1s3ptgn-17dyl9a@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART:20270519T230000Z
+DTEND:20270520T010000Z
+SUMMARY:Parish Council
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1us8qhb-6jb6ac@greek-community-events
+DTSTAMP:20261222T020800Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Church Office Hours- 10am-2pm
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+END:VCALENDAR
