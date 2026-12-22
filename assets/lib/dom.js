@@ -70,8 +70,10 @@ export function tabs(bar, onShow) {
   return show;
 }
 
-export const money = (n, d = 0) => (n < 0 && Math.abs(n) >= 0.5 / 10 ** d ? '−$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
-export const compact = n => (n < 0 ? '−$' : '$') + Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(Math.abs(n));
+// A formatter is kept, because making one for every number took a tenth of a second on a page with many of them.
+const written = new Map(), as = (k, opts) => { let f = written.get(k); if (!f) written.set(k, f = new Intl.NumberFormat('en-US', opts)); return f; };
+export const money = (n, d = 0) => (n < 0 && Math.abs(n) >= 0.5 / 10 ** d ? '−$' : '$') + as(d, { minimumFractionDigits: d, maximumFractionDigits: d }).format(Math.abs(n));
+export const compact = n => (n < 0 ? '−$' : '$') + as('compact', { notation: 'compact', maximumFractionDigits: 1 }).format(Math.abs(n));
 export const pct = (x, d = 1) => (x * 100).toFixed(d) + '%';
 
 export async function getJson(url, opts = {}) {

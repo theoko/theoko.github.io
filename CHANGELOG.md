@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 3.23.0 (2026-12-22)
+
+### tSearch
+- The graphics card draws the links and pages of the map, so it moves smoothly on a phone. It looks the same. Without a graphics card the page draws it as before.
+- The map appears as soon as the links are known. The search in the text is ready a moment later.
+- Claude can ask for the fear and greed of one company, what came of buying at that level, and the list of the most fearful or the greediest companies that known funds own.
+- The ways to search and the examples stand in the page itself, so nothing jumps when the script arrives.
+
+### All pages
+- The first text is as quick as before 3.22.0 again. The rules of the fonts are in the head of each page, and the text no longer waits for the font files.
+- Amounts of money are written faster in long tables.
+
 ## 3.22.0 (2026-12-22)
 
 ### All pages, faster on a phone
