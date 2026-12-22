@@ -4,13 +4,13 @@ My home page and seven projects that run in the browser. There is no server: Git
 
 | Address | What it does | Where its data comes from |
 |---|---|---|
-| [/tsearch/](https://theoko.github.io/tsearch/) | Search engine and knowledge graph over Wikipedia pages and your own files | Crawled weekly by GitHub Actions |
+| [/tsearch/](https://theoko.github.io/tsearch/) | Search engine and knowledge graph over Wikipedia pages and your own files, with pictures, news and free videos | Crawled weekly by GitHub Actions; pictures, news and videos live |
 | [/argus/](https://theoko.github.io/argus/) | Searches eight public sources from one TOML manifest and scores the results; [/argus/places/](https://theoko.github.io/argus/places/) keeps your own spots per city | Public APIs, OpenStreetMap and Wikipedia, live; spots stay on the device |
 | [/greek-events/](https://theoko.github.io/greek-events/) | Greek community events and places, with your own plan and calendars to subscribe to | Collected daily; places anywhere from OpenStreetMap, live |
-| [/stock-trends/](https://theoko.github.io/stock-trends/) | Insider trades, Congress, contracts, lobbying, large holders, option strategies, a backtest of insider purchases, puts under what insiders paid | Collected daily from SEC, House and Senate filings; contracts, company lookup and option chains live |
+| [/stock-trends/](https://theoko.github.io/stock-trends/) | Insider trades, Congress, contracts, lobbying, what large funds own, option strategies, a backtest of insider purchases, puts under what insiders paid | Collected daily from SEC, House and Senate filings, funds from the SEC's Form 13F data; contracts, company lookup and option chains live |
 | [/0dte/](https://theoko.github.io/0dte/) | Opening-range backtester, parameter sweep, live BTC session, gamma map | Binance, Coinbase and Deribit, live; or your own CSV |
 | [/getmycoat/](https://theoko.github.io/getmycoat/) | Coat check with QR tickets, works offline, in Greek and English, with a practice night to try it on | Stays on the device |
-| [/dev-env-ai/](https://theoko.github.io/dev-env-ai/) | Turns a stack, a project folder or a pasted setup guide into an install script | Built-in package list; optional Ollama or in-browser model |
+| [/dev-env-ai/](https://theoko.github.io/dev-env-ai/) | Turns a stack, a project folder or a pasted setup guide into an install script, and explains a pasted error | Built-in package list; optional Ollama or in-browser model |
 
 ## Work on it
 
