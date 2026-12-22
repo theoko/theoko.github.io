@@ -8,6 +8,8 @@ export function foodQuery(c) {
 }
 
 const KITCHEN = /^(greek|souvlaki|gyros|cypriot|cretan)$/, tokens = t => String(t.cuisine || '').toLowerCase().split(/[;,]/).map(x => x.trim().replace(/_/g, ' ')).filter(Boolean);
+/** Gyros are also sold next to falafel and kebab in places that are not Greek, and volunteers sometimes call any grill Greek. The name decides then. */
+export function isGreek({ name = '', el = '', food = '' }) { const c = food.toLowerCase().split(/, ?/), said = new RegExp(NAMED + '|gyro|hellas|athen|yeero|yiro', 'i').test(name + ' ' + el); return said || !(/\b(halal|kabobs?|chaap|shawarma|falafel|d[oö]ner)\b/i.test(name) || (!c.includes('greek') && c.some(x => /falafel|kebab|shawarma|halal|turkish|lebanese|arab|middle eastern|persian|indian/.test(x)))); }
 /** A taverna can be Italian and "Greek" can stand in "Greek Street", so a name alone counts only when the kitchen does not say something else. */
 function greek(t) {
   const c = tokens(t); if (c.some(x => KITCHEN.test(x))) return true; const name = [t.name, t['name:en'], t['name:el']].filter(Boolean).join(' '); if (!new RegExp(NAMED, 'i').test(name) && !/greek|greece/i.test(t.origin || '')) return false;
@@ -22,7 +24,7 @@ export function food(json) {
   for (const e of json?.elements || []) {
     const t = e.tags || {}, lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon, name = short(t.name || t['name:en'], 120), kind = kindOf(t); if (!name || lat == null || !kind || !greek(t) || t.disused === 'yes' || t.abandoned === 'yes' || /^(closed|off)$/i.test(t.opening_hours || '') || t.end_date) continue;
     const s = { id: e.type[0].toUpperCase() + e.id, name, kind, lat: +lat.toFixed(5), lon: +lon.toFixed(5) }, el = short(t['name:el'], 120), put = (k, v) => { if (v) s[k] = v; }; if (el !== name) put('el', el);
-    put('food', tokens(t).slice(0, 6).join(', ')); put('type', t.shop && kind !== 'eat' ? t.shop : ''); put('address', short([[t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), t['addr:city'] || t['addr:suburb']].filter(Boolean).join(', '), 160)); put('hours', short(t.opening_hours, 300)); put('web', web(t)); put('phone', short((t.phone || t['contact:phone'] || '').split(';')[0], 40)); if (yes(t.takeaway) || yes(t.delivery)) s.out = 1; if (yes(t.outdoor_seating)) s.air = 1; if (yes(t['diet:vegetarian']) || yes(t['diet:vegan'])) s.veg = 1;
+    put('food', tokens(t).slice(0, 6).join(', ')); if (!isGreek({ ...s, food: tokens(t).join(', ') })) continue; put('type', t.shop && kind !== 'eat' ? t.shop : ''); put('address', short([[t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), t['addr:city'] || t['addr:suburb']].filter(Boolean).join(', '), 160)); put('hours', short(t.opening_hours, 300)); put('web', web(t)); put('phone', short((t.phone || t['contact:phone'] || '').split(';')[0], 40)); if (yes(t.takeaway) || yes(t.delivery)) s.out = 1; if (yes(t.outdoor_seating)) s.air = 1; if (yes(t['diet:vegetarian']) || yes(t['diet:vegan'])) s.veg = 1;
     const twin = out.findIndex(x => x.name.toLowerCase() === name.toLowerCase() && Math.abs(x.lat - s.lat) < .0015 && Math.abs(x.lon - s.lon) < .002); if (twin < 0) out.push(s); else if (Object.keys(s).length > Object.keys(out[twin]).length) out[twin] = s;
   }
   // Greek kitchens first, then those that name it next to others. Inside each, the ones the map knows more about.

@@ -8,7 +8,7 @@ export class Net {
     const gap = 1000 / (this.perSec[host] || this.defaultPerSec), at = Math.max(Date.now(), this.next.get(host) || 0);
     this.next.set(host, at + gap); if (at > Date.now()) await wait(at - Date.now());
   }
-  /** Always resolves to { ok, status, error, body }. body is text, or a Buffer with { binary: true }. */
+  /** Always resolves to { ok, status, error, body }. An answer over maxBytes counts as a failure, too_big. body is text, or a Buffer with { binary: true }. */
   async get(url, { binary = false, headers = {}, retries = this.retries, maxBytes = 40e6, method = 'GET', body, manual = false } = {}) {
     const host = new URL(url).host, s = this.stats[host] ||= { ok: 0, failed: 0, errors: {}, retried: {} }; let out;
     for (let i = 0; i <= retries; i++) {
@@ -18,7 +18,7 @@ export class Net {
         // With { manual: true } the caller checks every hop itself before it is fetched.
         if (manual && r.status >= 300 && r.status < 400 && r.headers.get('location')) { await r.body?.cancel(); return { ok: false, status: r.status, error: null, location: r.headers.get('location'), body: '' }; }
         const buf = Buffer.from(await r.arrayBuffer());
-        out = { ok: r.ok, status: r.status, error: r.ok ? null : `http_${r.status}`, url: r.url, type: r.headers.get('content-type') || '', body: buf.length > maxBytes ? '' : binary ? buf : buf.toString('utf8') };
+        const big = buf.length > maxBytes; out = { ok: r.ok && !big, status: r.status, error: r.ok ? (big ? 'too_big' : null) : `http_${r.status}`, url: r.url, type: r.headers.get('content-type') || '', body: big ? '' : binary ? buf : buf.toString('utf8') };
         if (r.ok || ![408, 425, 429, 500, 502, 503, 504].includes(r.status)) break;
         s.retried[out.error] = (s.retried[out.error] || 0) + 1; await wait(Math.min(60000, (+r.headers.get('retry-after') || 2 ** i * 2) * 1000));
       } catch (e) { out = { ok: false, status: 0, error: e.name === 'TimeoutError' ? 'timeout' : 'network', body: '' }; s.retried[out.error] = (s.retried[out.error] || 0) + 1; await wait(2 ** i * 1000); }

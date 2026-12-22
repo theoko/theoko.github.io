@@ -36,6 +36,28 @@ export function filingsOf(answer, k, since) {
   return [...by.values()];
 }
 
+const DAY = 864e5, ms = d => Date.parse(d + 'T00:00Z'), shift = (d, n) => new Date(ms(d) + n * DAY).toISOString().slice(0, 10), RESULTS = /(^|,)\s*2\.02\s*(,|$)/;
+/** When a company published the results of each quarter, newest first: { end: last day of the quarter, day: results out, said: told in an 8-K before the report itself }. */
+export function quarters(answer, until = '9999') {
+  const R = answer?.filings?.recent, news = [], out = new Map(); if (!R?.form) return { list: [], news };
+  R.form.forEach((form, i) => { if (form === '8-K' && RESULTS.test(R.items?.[i] || '') && R.filingDate[i] <= until) news.push(R.filingDate[i]); });
+  R.form.forEach((form, i) => { const end = R.reportDate?.[i], f = R.filingDate[i]; if (!/^10-[QK]$/.test(form) || !end || f > until || ms(f) - ms(end) > 150 * DAY) return; const said = news.filter(d => d > end && d <= shift(f, 1)).sort().at(-1), day = said || f, old = out.get(end); if (!old || day < old.day) out.set(end, { end, day, said: Boolean(said) }); });
+  return { list: [...out.values()].sort((a, b) => (a.end < b.end ? 1 : -1)), news };
+}
+/**
+ * When the next results are likely: the day of the same quarter a year ago, moved by 52 weeks so that the day of the week stays. An estimate, the company sets the day.
+ * Null for a company without a year of quarters, or when the day is long past and nothing came.
+ */
+export function nextResults(answer, today, until = today) {
+  const { list, news } = quarters(answer, until); if (!list.length) return null; let end = list[0].end;
+  for (let n = 0; n < 2; n++) {
+    const before = shift(end, -274), q = list.find(x => Math.abs(ms(x.end) - ms(before)) < 21 * DAY); if (!q) return null; const day = shift(q.day, 364), next = shift(q.end, 364);
+    // The results can be out while the report itself is still to come. Then the quarter after it is next.
+    if (news.some(d => d > next && d > list[0].day && d >= shift(day, -25))) { end = next; continue; } return ms(today) - ms(day) > 14 * DAY ? null : { day, was: q.day, said: q.said };
+  }
+  return null;
+}
+
 const who = r => { const x = (r || '').split(',')[0].trim(); return x && !/remark|see |^other/i.test(x) ? ` (${x})` : ''; }, amount = l => { const lo = l.reduce((s, t) => s + (t.lo || 0), 0), hi = l.every(t => t.hi) && l.reduce((s, t) => s + t.hi, 0); return hi && hi > lo ? `${compact(lo)} to ${compact(hi)}` : lo ? (hi ? compact(lo) : `over ${compact(lo)}`) : 'an amount that the report does not give'; };
 /** Everything filed about the companies of a list, newest first: { id, k, f: day filed, kind, up: bought or sold, text, note, url }. */
 export function events(list, { all = [], insiders = [], holders = [], house = {}, filings = {} }) {
