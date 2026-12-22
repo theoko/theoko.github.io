@@ -1,5 +1,0 @@
-// Opens the published plan page and prints what it says and what GitHub answered.
-import { createRequire } from 'node:module';
-const { chromium } = createRequire(process.cwd() + '/work/x.js')('playwright-core'), say = (...a) => console.log('##', ...a), b = await chromium.launch({ channel: 'chrome' }), flat = s => s.replace(/\s*\n+\s*/g, ' | ');
-for (const w of [1280, 390]) { const p = await (await b.newContext({ viewport: { width: w, height: 900 } })).newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('response', async r => { if (/github(usercontent)?\.com/.test(r.url())) say('asked', r.status(), r.url().slice(8, 110), 'left', r.headers()['x-ratelimit-remaining'], 'of', r.headers()['x-ratelimit-limit']); }); p.on('requestfailed', r => say('failed', r.url().slice(0, 110), r.failure()?.errorText)); await p.goto('https://theoko.github.io/dev-env-ai/?repo=theoko/theoko.github.io'); await p.waitForTimeout(6000); say(w, errs, await p.inputValue('#repo'), '=>', flat(await p.locator('#out').innerText()).slice(0, 500)); }
-await b.close(); process.exit(0);

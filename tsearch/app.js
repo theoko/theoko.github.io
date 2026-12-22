@@ -19,7 +19,7 @@ const open = d => (d.own ? {} : d.note ? { href: '?note=' + encodeURIComponent(d
 const plain = e => !(e.metaKey || e.ctrlKey || e.shiftKey || e.button), short = (t, n) => (t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t), bare = t => t.split(' — ')[0];
 const kind = d => (d.own ? 'your file' : d.note ? 'note' : 'web'), where = d => (d.own ? 'this device · ' + d.t : d.note ? 'teddy › notes › ' + d.note : 'en.wikipedia.org/wiki/' + d.t.replace(/ /g, '_'));
 const chip = i => h('button', { class: 'kg-chip', type: 'button', onclick: () => go({ q: bare(E.docs[i].t), cat: 'web' }) }, short(bare(E.docs[i].t), 34));
-const nothing = (title, ...more) => h('div', { id: 'noresults' }, h('h5', {}, title), more.map(m => h('p', {}, m)));
+const nothing = (title, ...more) => h('div', { id: 'noresults' }, h('h2', { class: 'h5' }, title), more.map(m => h('p', {}, m)));
 const meta = (...t) => h('div', { class: 'meta' }, ...t), fails = what => nothing(`${what} did not answer.`, 'Check your connection, wait a moment and search again.');
 
 // ---------- moving around ----------
@@ -52,7 +52,7 @@ function web(live, only, plain = false) {
   if (!only) { const p = findProjects(now); if (p.length) cards.append(...p.map(projectCard)); if (/^[A-Za-z.]{1,6}$/.test(query) || /\b(stock|shares?|insiders?|ticker|fear|greed)\b/i.test(query)) filings().then(f => { const c = live() && companyCard(f, query); if (c) cards.append(c); }, () => {}); }
 }
 function exact(q, only) { query = q; const mine = ++turn; web(() => mine === turn, only, true); }
-const row = (d, q) => h('div', { class: 'result' }, h('div', { class: 'url' }, where(d)), h('h6', {}, h(d.own ? 'span' : 'a', open(d), pieces(d.t, q)), ' ', h('span', { class: 'chip-cat' }, '· ' + kind(d)), d.e && [' ', h('a', { class: 'el', lang: 'el', href: 'https://el.wikipedia.org/wiki/' + encodeURIComponent(d.e.replace(/ /g, '_')), ...ext }, d.e)]), h('div', { class: 'snip' }, pieces(E.snippet(d, q, 260), q)));
+const row = (d, q) => h('div', { class: 'result' }, h('div', { class: 'url' }, where(d)), h('h2', {}, h(d.own ? 'span' : 'a', open(d), pieces(d.t, q)), ' ', h('span', { class: 'chip-cat' }, '· ' + kind(d)), d.e && [' ', h('a', { class: 'el', lang: 'el', href: 'https://el.wikipedia.org/wiki/' + encodeURIComponent(d.e.replace(/ /g, '_')), ...ext }, d.e)]), h('div', { class: 'snip' }, pieces(E.snippet(d, q, 260), q)));
 /** Sentences taken from the pages, each with the number of its source. The second half opens on request, as in the original. */
 function overview(picked, q, label = '✦ TEDDY OVERVIEW') {
   if (!picked?.length) return null; const vis = picked.slice(0, 4), rest = picked.slice(4), src = [...new Set(picked.map(p => p.d))], first = new Set(vis.map(p => p.d)), say = l => l.map(p => [pieces(p.s, q), h('a', { class: 'ov-cite', title: p.d.t, ...open(p.d) }, src.indexOf(p.d) + 1), ' ']), source = d => h('a', { class: 'ov-src', ...open(d) }, `${src.indexOf(d) + 1} · ${short(bare(d.t), 44)}`);
@@ -69,7 +69,7 @@ function relationCard({ a, b, path, shared, quote }) {
     h('div', { class: 'ov-note' }, 'From the links between the pages. ', path && h('a', { href: `graph.html?path=${encodeURIComponent(E.docs[a].t)}|${encodeURIComponent(E.docs[b].t)}`, style: 'text-decoration:underline' }, 'See the path on the map')));
 }
 function panel(d, live) {
-  const nb = E.nb[d.i].slice().sort((x, y) => E.ix.pr[y] - E.ix.pr[x]).slice(0, 8), about = h('span', {}, d.note ? 'from the teddy library' : 'en.wikipedia.org'), box = h('aside', { class: 'kpanel' }, h('h5', {}, bare(d.t)), h('div', { class: 'src' }, about, ` · rank #${nf(E.rank(d.i))} · ${E.nb[d.i].length} links`), h('div', { class: 'lead' }, short(sentences(d.b)[0] || d.b, 330)), h('div', { class: 'acts' }, h('a', open(d), 'read it'), h('a', { href: 'graph.html?focus=' + encodeURIComponent(d.t) }, 'see it on the map')),
+  const nb = E.nb[d.i].slice().sort((x, y) => E.ix.pr[y] - E.ix.pr[x]).slice(0, 8), about = h('span', {}, d.note ? 'from the teddy library' : 'en.wikipedia.org'), box = h('aside', { class: 'kpanel' }, h('h2', { class: 'h5' }, bare(d.t)), h('div', { class: 'src' }, about, ` · rank #${nf(E.rank(d.i))} · ${E.nb[d.i].length} links`), h('div', { class: 'lead' }, short(sentences(d.b)[0] || d.b, 330)), h('div', { class: 'acts' }, h('a', open(d), 'read it'), h('a', { href: 'graph.html?focus=' + encodeURIComponent(d.t) }, 'see it on the map')),
     nb.length > 0 && h('div', { class: 'rel' }, h('div', { class: 'rel-h' }, 'RELATED IN GRAPH'), nb.map(chip)), h('div', { class: 'ov-note' }, 'Pages this one links to, or that link to it, among the pages teddy has read.'));
   if (!d.note) pictures([d.t]).then(m => { const p = m.get(d.t); if (!live()) return; if (p.src) box.prepend(h('img', { src: p.src, alt: '', referrerpolicy: 'no-referrer', onerror: e => e.target.remove() })); if (p.about) fill(about, p.about); }, () => {}); return box;
 }
@@ -108,7 +108,7 @@ function play(v) {
 /** Two sources: Hacker News answers at once with links of the last month, GDELT covers the world's press but may take half a minute. */
 async function news(live) {
   const q = /\s/.test(query) ? `"${query.replace(/"/g, '')}"` : query, press = h('div', {}, meta('asking GDELT, the archive of the world’s press. It can take half a minute…')), shared = h('div', {}); fill(out, press, shared);
-  const day = s => new Date(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), story = (url, title, from, when, more) => h('div', { class: 'result' }, h('div', { class: 'url' }, from, h('span', { style: 'color:var(--muted)' }, `· ${day(when)}${more ? ' · ' + more : ''}`)), h('h6', {}, h('a', { href: url, ...ext }, title)));
+  const day = s => new Date(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), story = (url, title, from, when, more) => h('div', { class: 'result' }, h('div', { class: 'url' }, from, h('span', { style: 'color:var(--muted)' }, `· ${day(when)}${more ? ' · ' + more : ''}`)), h('h2', {}, h('a', { href: url, ...ext }, title)));
   const month = Math.floor(Date.now() / 1000) - 30 * 86400;
   const links = getJson('https://hn.algolia.com/api/v1/search?' + new URLSearchParams({ query, tags: 'story', hitsPerPage: '15', numericFilters: 'created_at_i>' + month }), { timeout: 12000 }).then(j => { const l = (j.hits || []).filter(x => x.url && x.title); if (live() && l.length) fill(shared, meta(`${l.length} links shared on Hacker News in the last month`), l.map(x => story(x.url, x.title, new URL(x.url).hostname.replace(/^www\./, ''), x.created_at, `▲ ${x.points | 0}`))); return l.length; }).catch(() => 0);
   try {
