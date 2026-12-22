@@ -6,10 +6,10 @@ X-WR-CALNAME:Greek events: Baltimore and Washington
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1an4y97-7pw8n@greek-community-events
+UID:1ndk99-1uh1wq1@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261224T233000Z
-DTEND:20261225T013000Z
+DTSTART:20261225T000000Z
+DTEND:20261225T020000Z
 SUMMARY:Vigil for the Nativity of Christ
 DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
