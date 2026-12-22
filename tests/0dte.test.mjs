@@ -37,3 +37,13 @@ test('halves: the winner is chosen before the cut and judged after it', () => {
   const gexOf = c => new E.Gex(c), w = halves(days, gexOf, free, { least: 5 }), dates = [...days.keys()]; assert.equal(w.cut, dates[60]); assert.ok(w.rows.every(r => r.first.trades < 5 || r.first.avg <= w.best.first.avg)); assert.ok(w.rank >= 1 && w.rank <= w.of);
   const late = new Map([...days].filter(([d]) => d >= w.cut)), cfg = E.sweepGrid(free).find(v => v.label === w.best.label).cfg; assert.equal(w.best.second.total, E.summarize(E.runBacktest(late, gexOf(cfg), cfg)).total); assert.equal(halves(new Map([...days].slice(0, 30)), gexOf, free), null);
 });
+test('trade log: choices of one kind add up, and different kinds narrow each other', () => {
+  const r = (date, result, direction, reason) => ({ date, result, direction, reason }), all = [r('2026-01-05', 'TRADED', 'LONG', 'Target'), r('2026-01-06', 'TRADED', 'SHORT', 'Stop'), r('2026-01-06', 'NO_BREAKOUT'), r('2026-01-12', 'TRADED', 'SHORT', 'Target'), r('2026-01-13', 'FILTERED', 'LONG', 'Range too wide')];
+  const f = E.logFilters(all); assert.deepEqual(f.map(x => x[0]), ['result', 'side', 'reason', 'day']); assert.deepEqual(f[3][2], [['Monday', 2], ['Tuesday', 3]]); assert.deepEqual(f[2][2], [['Target', 2], ['Stop', 1]], 'why a session was skipped is not an exit');
+  const n = on => E.pickLog(all, Object.fromEntries(Object.entries(on).map(([k, v]) => [k, new Set(v)]))).length; assert.equal(n({}), 5); assert.equal(n({ side: [] }), 5); assert.equal(n({ side: ['Long', 'Short'] }), 4); assert.equal(n({ side: ['Short'], reason: ['Target'] }), 1); assert.equal(n({ result: ['TRADED'], day: ['Monday'] }), 2);
+});
+test('daily gamma: one reading a day, the first one stays, and the oldest go when it is full', async () => {
+  const { addDay, reading, unpack } = await import('../0dte/history.js'), g = { net: 1234.6, callWall: 110, putWall: 90 }, a = addDay([], reading('2026-01-02', 100.129, g, 99.6)), b = addDay(a, reading('2026-01-02', 1, g, null)); assert.equal(b, a);
+  const c = addDay(a, reading('2026-01-01', 50, g, null)); assert.deepEqual(c.map(x => x[0]), ['2026-01-01', '2026-01-02']); assert.deepEqual(addDay(c, reading('2026-01-03', 1, g, null), 2).map(x => x[0]), ['2026-01-02', '2026-01-03']);
+  assert.deepEqual(unpack({ days: { BTC: a } }, 'BTC'), [{ date: '2026-01-02', price: 100.13, net: 1235, callWall: 110, putWall: 90, flip: 100 }]); assert.deepEqual(unpack(null, 'BTC'), []);
+});
