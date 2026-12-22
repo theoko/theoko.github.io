@@ -1,5 +1,6 @@
 import { $, $$, h, fill, toast, download } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
+import { address, readRepo, WANT, NAME_ONLY } from './github.js';
 import { OS, detect, readProject, guideAsks, plan, script, ask, promptFix } from './planner.js';
 import { SLUGS, probe, readProbe, support } from './doctor.js';
 import { TOOLS } from './registry.js';
@@ -34,10 +35,10 @@ function editor() {
 function page(...kids) { onPc = false; cur = shownPlan = null; text = trouble = ''; tab = 'plan'; made = []; opened.clear(); fill($('#out'), kids); editor(); panel(); }
 const EXAMPLES = ['Set up Python development environment with Django and PostgreSQL', 'Install Node.js and npm', 'I want to install Docker', 'React front end with a Go API and Redis'];
 const link = (t, onclick) => h('button', { class: 'lnk', type: 'button', onclick }, t), request = q => { $('#what').value = q; make(); };
-const welcome = () => page(h('div', { class: 'welcome' }, h('h1', {}, 'Dev Env AI', h('small', {}, 'Say what you want to build, or open a project you already have.')), h('div', { class: 'cols2' }, h('div', {}, h('h2', {}, 'Start'), link('Ask to Install Software…', () => palette('ask')), link('Open a project folder…', () => $('#folder').click()), link('Paste a setup guide…', paste), link('Something failed? Paste the error…', pasteError), link('See what this computer has…', checkPc), link('Select AI Model…', model), link('Show all commands', () => palette())), h('div', {}, h('h2', {}, 'Examples'), EXAMPLES.map(q => link(q, () => request(q))))), h('p', { class: 'muted' }, 'You get the install commands for your system, in the right order, as a script you can read before you run it.')));
+const welcome = () => page(h('div', { class: 'welcome' }, h('h1', {}, 'Dev Env AI', h('small', {}, 'Say what you want to build, or open a project you already have.')), h('div', { class: 'cols2' }, h('div', {}, h('h2', {}, 'Start'), link('Ask to Install Software…', () => palette('ask')), link('Open a project folder…', () => $('#folder').click()), link('Read a project on GitHub…', askRepo), link('Paste a setup guide…', paste), link('Something failed? Paste the error…', pasteError), link('See what this computer has…', checkPc), link('Select AI Model…', model), link('Show all commands', () => palette())), h('div', {}, h('h2', {}, 'Examples'), EXAMPLES.map(q => link(q, () => request(q))))), h('p', { class: 'muted' }, 'You get the install commands for your system, in the right order, as a script you can read before you run it.')));
 function model() { $('#secModel').scrollIntoView({ block: 'nearest' }); $('#engine').focus(); }
 
-const COMMANDS = () => [['Dev Env AI: Ask to Install Software', () => palette('ask')], ['Dev Env AI: Select AI Model', model], ['Dev Env AI: Read a Project Folder', () => $('#folder').click()], ['Dev Env AI: Read a Setup Guide', paste], ['Dev Env AI: Explain an Error', pasteError], ['Dev Env AI: See What This Computer Has', checkPc], ...Object.entries(OS).filter(([k]) => k !== os).map(([k, n]) => [`Dev Env AI: Switch to ${n}`, () => setOs(k)]), ...(text ? [['Dev Env AI: Download the Script', save], ['Dev Env AI: Copy the Script', () => copy(text)]] : []), ['Dev Env AI: Start Over', welcome]];
+const COMMANDS = () => [['Dev Env AI: Ask to Install Software', () => palette('ask')], ['Dev Env AI: Select AI Model', model], ['Dev Env AI: Read a Project Folder', () => $('#folder').click()], ['Dev Env AI: Read a Project on GitHub', askRepo], ['Dev Env AI: Read a Setup Guide', paste], ['Dev Env AI: Explain an Error', pasteError], ['Dev Env AI: See What This Computer Has', checkPc], ...Object.entries(OS).filter(([k]) => k !== os).map(([k, n]) => [`Dev Env AI: Switch to ${n}`, () => setOs(k)]), ...(text ? [['Dev Env AI: Download the Script', save], ['Dev Env AI: Copy the Script', () => copy(text)]] : []), ['Dev Env AI: Start Over', welcome]];
 const save = () => { download(file(), text, 'text/plain'); log(`💾 Downloaded ${file()}`); };
 /** The command palette. In "ask" mode it is the original's input box. */
 function palette(mode) {
@@ -149,14 +150,16 @@ function show() {
     p.steps.length > 0 && !found && h('div', { class: 'note row between' }, h('span', {}, 'Some of these may already be on this computer.'), h('button', { class: 'btn sm', type: 'button', onclick: checkPc }, 'Check this computer')),
     here.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, todo.length ? 'Already here' : 'Everything is already here'), h('div', { class: 'tw' }, h('table', {}, h('tbody', {}, here.map(x => { const l = life(x.id, x.version); return h('tr', {}, h('td', {}, x.name), h('td', { class: 'mono' }, x.version), h('td', { class: 'small' + (l?.over ? ' warn' : ' muted') }, l?.over ? l.text : x.want ? `Fits ${x.want} from ${x.from}` : l?.text || '')); }))))),
     todo.length > 0 && h('div', { class: 'panel' }, todo.map(step)),
-    g ? guideParts(g) : p.project.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, 'Then, in your project folder'), cmd(p.project.join('\n'))),
+    cur.repo && h('div', { class: 'panel stack' }, h('h3', {}, 'Then get the project'), cmd(cur.repo.clone.join('\n'))),
+    g ? guideParts(g) : p.project.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, cur.repo ? 'And in its folder' : 'Then, in your project folder'), cmd(p.project.join('\n'))),
+    cur.repo?.guides.length > 0 && guidesOf(cur.repo),
     (p.steps.length > 0 || g) && inEditor(), p.steps.length > 0 && shared(),
     h('p', { class: 'small muted' }, !run.length ? '' : os === 'mac' ? ['These commands use Homebrew. ', !found?.have.has('brew') && [h('a', { href: 'https://brew.sh', target: '_blank', rel: 'noopener' }, 'Install Homebrew'), found ? ' first, because this computer does not have it.' : ' first if you do not have it.']] : os === 'win' ? 'These commands use winget, which comes with Windows 10 and 11. It may ask you to accept a package’s terms.' : 'Run “sudo apt-get update” first. The script does it for you.', manual.length > 0 && ` ${manual.length} of the tools must be installed by hand.`),
     h('details', { class: 'panel' }, h('summary', {}, 'Add a tool'), h('div', { class: 'chips', style: 'margin-top:14px' }, TOOLS.filter(t => !p.steps.some(s => s.id === t.id)).map(t => h('button', { class: 'btn sm', type: 'button', onclick: () => { cur.tools.push(t.id); cur.why.set(t.id, 'You added it'); show(); } }, t.name)))));
   editor(); panel();
 }
 function make() {
-  const q = $('#what').value.trim(); if (!q) return toast('Describe your project first.'); if (isError(q) && !(isGuide(q) && hasHeadings(q))) return fix(q); if (isGuide(q)) return guide(q); log(`🔍 Request: ${q}`); const d = detect(q);
+  const q = $('#what').value.trim(); if (!q) return toast('Describe your project first.'); if (/github\.com[/:]/i.test(q) && address(q)) return repo(q); if (isError(q) && !(isGuide(q) && hasHeadings(q))) return fix(q); if (isGuide(q)) return guide(q); log(`🔍 Request: ${q}`); const d = detect(q);
   if (!d.tools.length) { log('⚠️ No known tool in that text'); return page(h('div', { class: 'panel stack' }, h('h3', {}, 'No known tool in that text'), h('p', { class: 'muted' }, 'Name the languages, frameworks or databases you want, for example “Flask with SQLite”. For anything unusual, ask the AI model.'))); }
   cur = { tools: d.tools, project: d.stacks.flatMap(s => s.project), why: d.why, notes: [] }; tab = 'plan'; show(); toPlan();
 }
@@ -164,11 +167,24 @@ function make() {
 function toPlan() { if (matchMedia('(max-width:900px)').matches) $('#etabs').scrollIntoView({ behavior: 'smooth' }); }
 $('#form').onsubmit = e => { e.preventDefault(); make(); };
 
-const WANT = /(^|\/)(package\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|\.nvmrc|\.node-version|\.python-version|requirements\.txt|pyproject\.toml|uv\.lock|go\.mod|Cargo\.toml|pom\.xml|build\.gradle(\.kts)?|gradlew|composer\.json|Gemfile|pubspec\.yaml|CMakeLists\.txt|Chart\.yaml|Dockerfile[^/]*|(docker-)?compose[^/]*\.ya?ml|[^/]+\.(csproj|fsproj|sln|tf|ipynb))$/, NAME_ONLY = /(lock|lockb|gradlew|\.ipynb|\.sln|pnpm-lock\.yaml)$/;
 async function read(list) {
   const files = [...list].map(f => ({ f, path: (f.webkitRelativePath || f.name).split('/').slice(f.webkitRelativePath ? 1 : 0).join('/') })).filter(x => WANT.test(x.path) && !/(^|\/)(node_modules|vendor|\.git)\//.test(x.path)).slice(0, 300); const doc = !files.length && [...list].find(f => /\.(md|markdown|txt|rst|adoc)$/i.test(f.name) && f.size < 2e6); if (doc) return guide(await doc.text(), doc.name); if (!files.length) return page(h('div', { class: 'note' }, 'There is no file here that says what the project needs, such as package.json or requirements.txt.'));
   const r = readProject(await Promise.all(files.map(async x => ({ path: x.path, text: NAME_ONLY.test(x.path) || x.f.size > 2e6 ? '' : await x.f.text() })))); if (!r.tools.length) return page(h('div', { class: 'note' }, 'The files were read, but none names a tool this page knows.')); log(`📂 Read ${files.length} ${files.length === 1 ? 'file' : 'files'}: ${files.slice(0, 6).map(x => x.path).join(', ')}${files.length > 6 ? ', …' : ''}`); tab = 'plan'; cur = { ...r, real: true, there: new Set([...list].map(f => (f.webkitRelativePath || f.name).split('/').slice(f.webkitRelativePath ? 1 : 0).join('/'))), why: new Map(r.why) }; for (const [k, v] of cur.why) cur.why.set(k, 'From ' + v); show();
 }
+/** Reads a public project from its address on GitHub. */
+let asked = 0;
+async function repo(q) {
+  const a = address(q), mine = ++asked; if (!a) return page(h('div', { class: 'note' }, 'That is not the address of a project on GitHub. It looks like github.com/owner/project.')); const name = `${a.owner}/${a.repo}`; $('#repo').value = name + (a.ref ? `/tree/${a.ref}` : '');
+  page(h('p', { class: 'row muted' }, h('span', { class: 'spin' }), `Reading ${name}`)); log(`🌐 Asking GitHub for the files of ${name}`); toPlan(); let r; try { r = await readRepo(a); } catch (e) { if (mine !== asked) return; log(`⚠️ ${e.message}`); return page(h('div', { class: 'note bad' }, e.message)); } if (mine !== asked) return;
+  history.replaceState(null, '', '?repo=' + name + (a.ref ? '&branch=' + encodeURIComponent(a.ref) : '')); const x = readProject(r.files);
+  if (!x.tools.length) { log('⚠️ No file there names a tool this page knows'); return page(h('div', { class: 'note' }, `${name} has no file that names a tool this page knows, such as package.json or requirements.txt.`), r.guides.length > 0 && guidesOf(r)); }
+  log(`📂 Read ${r.files.length} of its ${r.there.size.toLocaleString('en-US')} files: ${r.files.slice(0, 6).map(f => f.path).join(', ')}${r.files.length > 6 ? ', …' : ''}`); tab = 'plan'; const why = new Map([...x.why].map(([k, v]) => [k, 'From ' + v])); if (!why.has('git')) why.set('git', 'Fetches the project from GitHub');
+  cur = { ...x, tools: [...new Set(['git', ...x.tools])], why, real: true, there: r.there, repo: r, notes: [...x.notes, r.left > 0 && `Only the ${r.files.length} files nearest to the top were read. ${r.left} more name tools too.`, r.aside > 0 && `${r.aside} ${r.aside === 1 ? 'file' : 'files'} in folders for examples, tests and documentation ${r.aside === 1 ? 'was' : 'were'} not counted.`, r.cut && 'GitHub shortened the list of files because the project is very large.'].filter(Boolean) }; show();
+}
+/** The pages of the project that explain how to set it up. */
+const guidesOf = r => h('div', { class: 'panel stack' }, h('h3', {}, 'What its own guide says'), h('p', { class: 'muted small' }, 'The commands above come from the project’s files. Its guide may ask for more, such as settings to fill in.'), h('div', { class: 'chips' }, r.guides.slice(0, 5).map(p => h('button', { class: 'btn sm', type: 'button', onclick: async e => { const b = e.currentTarget; b.disabled = true; try { guide(await r.text(p), p); } catch (x) { b.disabled = false; toast(x.message, 6000); } } }, `Read ${p}`))));
+function askRepo() { $('#secProject').scrollIntoView({ block: 'nearest' }); $('#repo').focus(); }
+$('#repoForm').onsubmit = e => { e.preventDefault(); repo($('#repo').value); };
 $('#guide').onclick = paste; $('#error').onclick = pasteError; $('#pc').onclick = checkPc; $('#folder').onchange = $('#files').onchange = e => { const l = e.target.files; if (l.length) read(l).then(() => { e.target.value = ''; }); };
 
 // ---------- AI ----------
@@ -192,4 +208,4 @@ async function askModel(q, write) {
     fill(out, h('div', { class: 'note warn' }, 'A model wrote these commands. It can name packages that do not exist, so read each one first.'), r.description && h('p', {}, r.description), good.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, `For ${OS[sys]}`), good.map(c => cmd(c.cmd)), h('div', {}, h('button', { class: 'btn sm', onclick: () => copy(good.map(c => c.cmd).join('\n')) }, 'Copy all'))), odd.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, 'Held back'), h('p', { class: 'muted small' }, 'These did not pass the safety check, so there is no copy button.'), odd.map(c => h('div', {}, h('pre', {}, c.cmd), h('p', { class: 'small warn' }, c.why)))));
   } catch (err) { fill(out, h('div', { class: 'note bad' }, `The model stopped: ${err.message || 'unknown reason'}. Check that it is running and try again.`)); } finally { b.disabled = false; }
 }
-log('Dev Env AI is ready.'); setOs(os); welcome();
+log('Dev Env AI is ready.'); setOs(os); { const q = new URLSearchParams(location.search), b = q.get('branch'); if (q.get('repo')) repo(q.get('repo') + (b ? `/tree/${b}` : '')); else welcome(); }
