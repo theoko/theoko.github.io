@@ -90,16 +90,6 @@ DESCRIPTION:Register to attend online or in person\, Here! To attend:Onlin
 URL:https://stnicholaswtc.org/event/bible-sessions-in-person-or-online-33/
 END:VEVENT
 BEGIN:VEVENT
-UID:1owuxhg-10txylg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:Event Coordinator &bull\; Father Evagoras Constantinides
-DESCRIPTION:Sts. Constantine and Helen Greek Orthodox Cathedral
-URL:https://stconstantinecathedral.org/event/24548460-2026-12-24-christmas
- -eve-vesperal-divine-liturgy/
-END:VEVENT
-BEGIN:VEVENT
 UID:g5jhn0-2j23lh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T130000Z
@@ -169,6 +159,16 @@ DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:z1d3ce-1tl7fft@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T223000Z
+DTEND:20261224T233000Z
+SUMMARY:Christmas Eve Vesperal Divine Liturgy
+DESCRIPTION:Sts. Constantine and Helen Greek Orthodox Cathedral
+URL:https://stconstantinecathedral.org/event/24548460-2026-12-24-christmas
+ -eve-vesperal-divine-liturgy/
+END:VEVENT
+BEGIN:VEVENT
 UID:1gp5bhx-1i690zl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T224500Z
@@ -207,16 +207,6 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:http://holytrinityhicksville.ny.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1p6uj6f-113xkaf@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:Event Coordinator &bull\; Father Evagoras Constantinides
-DESCRIPTION:Sts. Constantine and Helen Greek Orthodox Cathedral
-URL:https://stconstantinecathedral.org/event/24548475-2026-12-25-christmas
- -day-the-nativity-of-our-lord-and-savior-jesus-christ/
-END:VEVENT
-BEGIN:VEVENT
 UID:7yus5f-1vvb1q6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261225
@@ -224,6 +214,16 @@ DTEND;VALUE=DATE:20261226
 SUMMARY:Nativity of our Lord
 DESCRIPTION:Saint John the Theologian Cathedral
 URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f2on0b-14vx3mv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T131500Z
+DTEND:20261225T141500Z
+SUMMARY:Christmas Day - The Nativity of Our Lord and Savior\, Jesus Christ
+DESCRIPTION:Sts. Constantine and Helen Greek Orthodox Cathedral
+URL:https://stconstantinecathedral.org/event/24548475-2026-12-25-christmas
+ -day-the-nativity-of-our-lord-and-savior-jesus-christ/
 END:VEVENT
 BEGIN:VEVENT
 UID:173vn5l-15e5ncz@greek-community-events
@@ -498,16 +498,6 @@ DESCRIPTION:Archangel Michael Greek Orthodox Church
 URL:http://www.archangelmichaelchurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1oybilm-jsxetm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:Event Coordinator &bull\; Father Evagoras Constantinides
-DESCRIPTION:Sts. Constantine and Helen Greek Orthodox Cathedral
-URL:https://stconstantinecathedral.org/event/24554942-2027-01-01-new-years
- -day-saints-basils-liturgy/
-END:VEVENT
-BEGIN:VEVENT
 UID:yzmj1t-wqywzn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270101
@@ -515,6 +505,16 @@ DTEND;VALUE=DATE:20270102
 SUMMARY:St. Basil the Great/Circumcision of Christ
 DESCRIPTION:Saint John the Theologian Cathedral
 URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2g6qln-1wb8z4q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T131500Z
+DTEND:20270101T141500Z
+SUMMARY:New Year’s Day - Saints Basil’s Liturgy
+DESCRIPTION:Sts. Constantine and Helen Greek Orthodox Cathedral
+URL:https://stconstantinecathedral.org/event/24554942-2027-01-01-new-years
+ -day-saints-basils-liturgy/
 END:VEVENT
 BEGIN:VEVENT
 UID:z6wf1b-r134im@greek-community-events

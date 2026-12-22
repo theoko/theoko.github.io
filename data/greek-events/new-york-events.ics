@@ -38,26 +38,6 @@ DESCRIPTION:Register to attend online or in person\, Here! To attend:Onlin
 URL:https://stnicholaswtc.org/event/bible-sessions-in-person-or-online-33/
 END:VEVENT
 BEGIN:VEVENT
-UID:1owuxhg-10txylg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:Event Coordinator &bull\; Father Evagoras Constantinides
-DESCRIPTION:Sts. Constantine and Helen Greek Orthodox Cathedral
-URL:https://stconstantinecathedral.org/event/24548460-2026-12-24-christmas
- -eve-vesperal-divine-liturgy/
-END:VEVENT
-BEGIN:VEVENT
-UID:1p6uj6f-113xkaf@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:Event Coordinator &bull\; Father Evagoras Constantinides
-DESCRIPTION:Sts. Constantine and Helen Greek Orthodox Cathedral
-URL:https://stconstantinecathedral.org/event/24548475-2026-12-25-christmas
- -day-the-nativity-of-our-lord-and-savior-jesus-christ/
-END:VEVENT
-BEGIN:VEVENT
 UID:1z0qu4t-1a7e9pt@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261230T233000Z
@@ -70,16 +50,6 @@ DESCRIPTION:Register to attend online or in person\, Here! To attend:Onlin
  day of the session. In-Person: Kindly arrive at the church by 6:15pm\, 3r
  d Floor.\nSt. Nicholas Greek Orthodox Church
 URL:https://stnicholaswtc.org/event/bible-sessions-in-person-or-online-34/
-END:VEVENT
-BEGIN:VEVENT
-UID:1oybilm-jsxetm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:Event Coordinator &bull\; Father Evagoras Constantinides
-DESCRIPTION:Sts. Constantine and Helen Greek Orthodox Cathedral
-URL:https://stconstantinecathedral.org/event/24554942-2027-01-01-new-years
- -day-saints-basils-liturgy/
 END:VEVENT
 BEGIN:VEVENT
 UID:pvjxtq-1x6kazy@greek-community-events
