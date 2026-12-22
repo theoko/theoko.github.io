@@ -23,10 +23,12 @@ export const BASKETS = {
   best: ['Their largest positions', 'The 20 shares that stand most often among the five largest positions of a stock picker.'],
   sold: ['What most of them just sold', 'The 20 shares that the most stock pickers sold out of, less those that added them as new.'],
 };
+/** What the lists have to beat besides the index: the shares in which all managers together have the most money. Without it, a list of giants looks clever whenever giants do well. */
+export const GIANTS = 'giants';
 /** Twice as many are kept, because some no longer trade on the day of the purchase. The first twenty that do are bought. */
 export const SIZE = 20, SPARE = 40;
 
-/** The baskets that one quarter's reports lead to. before may be null, and then only the two baskets that need no earlier quarter come back. */
+/** The baskets that one quarter's reports lead to, and the giants next to them. before may be null, and then the two baskets that need an earlier quarter are missing. */
 export function baskets(before, after, { size = SPARE, least = 3 } = {}) {
   const A = after.list.managers, isPicker = m => after.count[m] >= PICKER.min && after.count[m] <= PICKER.max && after.worth[m] >= PICKER.value, pickers = new Set(A.map((_, m) => m).filter(isPicker)), n = new Map(), at = k => { let x = n.get(k); if (!x) n.set(k, x = { own: 0, best: 0, opened: 0, closed: 0, value: 0 }); return x; }, large = new Map();
   for (const [k, s] of after.shares) { if (s.fund) continue; for (const [m, c] of s.own) if (pickers.has(m)) { const x = at(k), v = c * s.price; x.own++; x.value += v; if (!large.has(m)) large.set(m, []); large.get(m).push([v, k]); } }
@@ -37,7 +39,8 @@ export function baskets(before, after, { size = SPARE, least = 3 } = {}) {
     for (const [k, s] of after.shares) { const b = before.shares.get(k); if (s.fund || !b) continue; for (const m of s.own.keys()) if (pickers.has(m) && was[m] >= 0 && !b.own.has(was[m])) at(k).opened++; for (const o of b.own.keys()) { const m = now.get(o); if (m !== undefined && pickers.has(m) && !s.own.has(m)) at(k).closed++; } }
   }
   const top = f => [...n].map(([k, x]) => [k, f(x), x.value]).filter(x => x[1] >= least).sort((a, b) => b[1] - a[1] || b[2] - a[2] || (a[0] < b[0] ? -1 : 1)).slice(0, size).map(([k, c]) => [k, c]);
-  return { pickers: pickers.size, held: top(x => x.own), best: top(x => x.best), ...(before && { bought: top(x => x.opened - x.closed), sold: top(x => x.closed - x.opened) }) };
+  const whole = [...after.shares].filter(x => !x[1].fund).map(([k, s]) => [k, Math.round([...s.own.values()].reduce((a, c) => a + c, 0) * s.price / 1e9)]).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, size);
+  return { pickers: pickers.size, [GIANTS]: whole, held: top(x => x.own), best: top(x => x.best), ...(before && { bought: top(x => x.opened - x.closed), sold: top(x => x.closed - x.opened) }) };
 }
 /** The ten largest shares of each known fund with their part of the ten. Exchange-traded funds stay out. */
 export function copies(after, { size = 10 } = {}) {
@@ -46,6 +49,15 @@ export function copies(after, { size = 10 } = {}) {
     const l = []; for (const [k, s] of after.shares) { const c = !s.fund && s.own.get(m); if (c) l.push([k, c * s.price]); } l.sort((a, b) => b[1] - a[1]); const ten = l.slice(0, size), sum = ten.reduce((a, x) => a + x[1], 0); if (ten.length >= 3) out[label] = ten.map(([k, v]) => [k, v / sum]);
   }
   return out;
+}
+
+/**
+ * A known fund from its first report on. Somebody who follows it keeps the old list when a report comes late, so a gap repeats the list before it.
+ * lists: one entry per quarter, undefined where the fund had not reported in time. Returns { start, lists, late }, or null when it was silent too often or has stopped.
+ */
+export function carry(lists, { most = 3, least = 4 } = {}) {
+  const start = lists.findIndex(Boolean); if (start < 0 || lists.length - start < least || !lists.slice(-2).some(Boolean)) return null; let late = 0, was = null;
+  const out = lists.slice(start).map(l => { if (!l) late++; return (was = l || was); }); return late > most ? null : { start, lists: out, late };
 }
 
 /**
@@ -65,11 +77,30 @@ export function follow(steps, price, n, { cost = COST, size = SIZE } = {}) {
   return { from: steps[0].i, value, quarters, bought, missing, asked };
 }
 const mean = l => l.reduce((a, b) => a + b, 0) / l.length;
-/** An account next to an index over the same days: both as a year's return, the quarters it won, and the range that the average gap would have if the quarters had come in another mix. Runs of two quarters are drawn together. */
-export function against(f, index, { draws = 2000 } = {}) {
-  const full = f.quarters.filter(q => q.to - q.i > 40), gap = full.map(q => q.r - (index[q.to] / index[q.i] - 1)), years = (f.value.length - 1) / 252, last = f.from + f.value.length - 1, a = f.value.at(-1), b = index[last] / index[f.from]; let seed = 20260814, range = null; const rnd = () => ((seed = (seed * 48271) % 2147483647) / 2147483647);
-  if (gap.length >= 8) { const d = []; for (let k = 0; k < draws; k++) { const l = []; while (l.length < gap.length) { const at = Math.floor(rnd() * gap.length); l.push(gap[at], gap[(at + 1) % gap.length]); } d.push(mean(l.slice(0, gap.length))); } d.sort((x, y) => x - y); range = [d[Math.floor(draws * 0.025)], d[Math.floor(draws * 0.975)]]; }
-  return { value: a, market: b, year: a ** (1 / years) - 1, marketYear: b ** (1 / years) - 1, quarters: full.length, won: gap.filter(x => x > 0).length, gap: gap.length ? mean(gap) : null, range };
+/** The value that a Student t variable with df degrees of freedom exceeds with probability p on one side. Found by halving, from the area under the curve. */
+export function student(p, df) {
+  const f = x => (1 + x * x / df) ** (-(df + 1) / 2), area = (a, b, n = 400) => { const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h); return s * h / 3; };
+  const g = u => f(u / (1 - u)) / (1 - u) ** 2, half = (() => { const n = 2000; let s = g(0); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * g(i / n); return s / n / 3; })(); let lo = 0, hi = 200; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (0.5 - area(0, m) / (2 * half) > p) lo = m; else hi = m; } return (lo + hi) / 2;
+}
+const cut = new Map(), at95 = (df, looks) => { const k = df + '/' + looks; if (!cut.has(k)) cut.set(k, student(0.025 / looks, df)); return cut.get(k); };
+/**
+ * An account next to an index over the same days: both as a year's return, the quarters it won, and the range around the average gap that chance leaves open.
+ * looks: how many accounts are compared side by side. The more there are, the more likely it is that one of them looks special by luck, so the range grows with them.
+ */
+export function against(f, index, { looks = 1 } = {}) {
+  const full = f.quarters.filter(q => q.to - q.i > 40), gap = full.map(q => q.r - (index[q.to] / index[q.i] - 1)), n = gap.length, years = (f.value.length - 1) / 252, last = f.from + f.value.length - 1, a = f.value.at(-1), b = index[last] / index[f.from], m = n ? mean(gap) : null;
+  const wide = n >= 8 ? at95(n - 1, looks) * Math.sqrt(gap.reduce((s, x) => s + (x - m) ** 2, 0) / (n - 1) / n) : null;
+  return { value: a, market: b, year: a ** (1 / years) - 1, marketYear: b ** (1 / years) - 1, quarters: n, won: gap.filter(x => x > 0).length, gap: m, range: wide == null ? null : [m - wide, m + wide] };
 }
 /** What the numbers allow one to say. */
 export const verdict = s => (!s.range ? 'early' : s.range[0] > 0 ? 'better' : s.range[1] < 0 ? 'worse' : 'same');
+
+/** The saved file as accounts that against() can read. A known fund is kept week by week, so its value stands still for the days between. */
+export function openPast(d) {
+  const quarters = l => l.map(([i, to, r, n, turn]) => ({ i, to, r, n, turn })), n = d.days.length;
+  return { ...d, baskets: Object.fromEntries(Object.entries(d.baskets).map(([k, f]) => [k, { ...f, quarters: quarters(f.quarters) }])), funds: Object.entries(d.funds).map(([label, f]) => { const size = n - f.from; return { label, ...f, quarters: quarters(f.quarters), value: Array.from({ length: size }, (_, i) => (i === size - 1 ? f.week.at(-1) : f.week[Math.floor(i / 5)])) }; }), periods: Object.keys(d.picks).sort(), index: { ...d.index, BIG: whole(d.baskets[GIANTS], n) } };
+}
+/** An account as an index: one value for every day, 1 before it starts. */
+const whole = (f, n) => Array.from({ length: n }, (_, i) => (i < f.from ? 1 : f.value[i - f.from]));
+/** The quarter whose reports led to a purchase on day i. */
+export const periodOf = (d, i) => d.periods.find(p => due(p, d.days)?.buy === i) || null;

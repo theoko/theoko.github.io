@@ -6,12 +6,15 @@ on:
 permissions:
   contents: read
 jobs:
-  argus:
+  funds:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: node --no-warnings tools/argus.mjs
+      - run: node --no-warnings --max-old-space-size=8192 tools/t/scripts/funds-past.mjs --out /tmp/out
+      - run: ls -la /tmp/out && gzip -9c /tmp/out/past.json | base64 -w 20000 | sed 's/^/B64 /'
+      # A second run with the first file in place: finished quarters are reused and nothing changes.
+      - run: sed -i 's/"inputs":"[^"]*"/"inputs":"older"/' /tmp/out/past.json && cp /tmp/out/past.json /tmp/first.json && node --no-warnings --max-old-space-size=8192 tools/t/scripts/funds-past.mjs --out /tmp/out && node -e "const r=f=>{const d=JSON.parse(require('fs').readFileSync(f));delete d.updated;delete d.inputs;return JSON.stringify(d)};console.log('REUSED', r('/tmp/first.json')===r('/tmp/out/past.json'))"
