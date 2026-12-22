@@ -1,5 +1,5 @@
 // What is already on the computer. The page cannot look, so it writes a command that only asks each tool for its version, and reads what the person pastes back. No DOM, and nothing in here runs a command.
-import { TOOLS } from './registry.js';
+import { TOOLS, checkOf } from './registry.js'; import { familyOf, install, isLinux } from './linux.js';
 const byId = new Map(TOOLS.map(t => [t.id, t]));
 
 // "t" asks one tool. Only the number is kept of what a tool says, because some also print settings and addresses.
@@ -9,9 +9,9 @@ const STAND_IN = 'case "$(command -v "$1")" in /usr/bin/git|/usr/bin/cc|/usr/bin
 const askSh = mac => `t() { n=$1; shift; command -v "$1" >/dev/null 2>&1 || return 0; ${mac ? STAND_IN : ''}echo "$n: $("$@" 2>&1 </dev/null | grep -v '^Picked up' | grep -oE '[0-9]+[.][0-9]+([.][0-9]+)*' | head -n 1)"; }`;
 /** One command for the terminal. It prints "tool: version" for each tool it finds and changes nothing. */
 export function probe(os, ids = TOOLS.map(t => t.id)) {
-  const list = ids.map(id => byId.get(id)).map(t => [t.id, os === 'win' ? t.checkWin ?? t.check : t.check]).filter(x => x[1]);
+  const list = ids.map(id => byId.get(id)).map(t => [t.id, checkOf(t, os)]).filter(x => x[1]);
   if (os === 'win') return `& { 'devenv: Windows'; ${[ASK_WIN, "t winget winget @('--version')", ...list.map(([id, c]) => { const [bin, ...a] = c.split(' '); return `t ${id} ${bin} @(${a.map(x => `'${x}'`).join(', ')})`; })].join('; ')} }`;
-  return `( echo "devenv: $(uname -sm)"; ${[askSh(os === 'mac'), ...(os === 'mac' ? ['t brew brew --version'] : []), ...list.map(([id, c]) => `t ${id} ${c}`)].join('; ')} )`;
+  return `( echo "devenv: $(uname -sm)${isLinux(os) ? ` $(grep -E '^ID(_LIKE)?=' /etc/os-release 2>/dev/null | tr '\\n' ' ')` : ''}"; ${[askSh(os === 'mac'), ...(os === 'mac' ? ['t brew brew --version'] : []), ...list.map(([id, c]) => `t ${id} ${c}`)].join('; ')} )`;
 }
 
 /** The first version number in a line. Java 8 still calls itself 1.8. */
@@ -19,7 +19,7 @@ export function versionOf(line) { const v = String(line).match(/\d+(?:\.\d+)+/)?
 /** The answer of the command, or null when it is something else. Tools that are not in it are not on the computer. */
 export function readProbe(text) {
   const have = new Map(); let system = null;
-  for (const raw of String(text).split(/\r?\n/)) { const m = raw.trim().match(/^([a-z]+): ?(.*)$/); if (!m) continue; if (m[1] === 'devenv') { system = /windows/i.test(m[2]) ? 'win' : /darwin/i.test(m[2]) ? 'mac' : 'linux'; continue; } if (!byId.has(m[1]) && m[1] !== 'brew' && m[1] !== 'winget') continue; const v = versionOf(m[2]); if (v) have.set(m[1], { version: v, line: m[2].slice(0, 160) }); }
+  for (const raw of String(text).split(/\r?\n/)) { const m = raw.trim().match(/^([a-z]+): ?(.*)$/); if (!m) continue; if (m[1] === 'devenv') { system = /windows/i.test(m[2]) ? 'win' : /darwin/i.test(m[2]) ? 'mac' : familyOf(m[2]); continue; } if (!byId.has(m[1]) && m[1] !== 'brew' && m[1] !== 'winget') continue; const v = versionOf(m[2]); if (v) have.set(m[1], { version: v, line: m[2].slice(0, 160) }); }
   return system ? { os: system, have } : null;
 }
 
@@ -45,18 +45,18 @@ export const lowest = range => String(range || '').split('||').flatMap(p => rule
 export function state(id, have, want) { const h = have.get(id); if (!h) return 'missing'; if (!want || fits(h.version, want)) return 'ok'; const low = lowest(want); return low && cmp(h.version, low) < 0 ? 'old' : 'other'; }
 
 /** The install command of a tool as the command that brings it up to date. brew, winget, apt-get and npm do that when asked to install again, also when the old copy came from elsewhere. */
-export const upgrade = c => c.replace(/^(sudo )?npm install -g (.+)$/, '$1npm install -g $2@latest').replace(/^sudo snap install (\S+).*$/, 'sudo snap refresh $1').replace(/^pipx install /, 'pipx upgrade ').replace(/^pip install (?!--upgrade)/, 'pip install --upgrade ');
+export const upgrade = c => c.replace(/^(sudo )?npm install -g (.+)$/, '$1npm install -g $2@latest').replace(/^sudo snap install (\S+).*$/, 'sudo snap refresh $1').replace(/^sudo dnf install -y /, 'sudo dnf upgrade -y ').replace(/^sudo pacman -S --needed /, 'sudo pacman -Syu ').replace(/^pipx install /, 'pipx upgrade ').replace(/^pip install (?!--upgrade)/, 'pip install --upgrade ');
 /** Does a range end somewhere, so that the newest version may be past it? */
 export const bounded = range => !fits('9999.0.0', range);
 /** One exact line of Node or Python next to the one that is there. For other tools there is no one way that fits every system. */
 export function beside(id, want, os) {
   const v = nums(lowest(want)); if (!v.length) return null;
-  if (id === 'node') return os === 'win' ? ['winget install --source winget --exact --id Schniz.fnm', `fnm install ${v[0]}`, `fnm exec --using=${v[0]} node --version`] : [`${os === 'linux' ? 'sudo ' : ''}npm install -g n`, `sudo n ${v[0]}`];
-  if (id === 'python') return [...(os === 'mac' ? ['brew install uv'] : os === 'win' ? ['winget install --source winget --exact --id astral-sh.uv'] : ['sudo apt-get install -y pipx', 'pipx install uv']), `uv python install ${v.slice(0, 2).join('.')}`]; return null;
+  if (id === 'node') return os === 'win' ? ['winget install --source winget --exact --id Schniz.fnm', `fnm install ${v[0]}`, `fnm exec --using=${v[0]} node --version`] : [`${isLinux(os) ? 'sudo ' : ''}npm install -g n`, `sudo n ${v[0]}`];
+  if (id === 'python') return [...(os === 'mac' ? ['brew install uv'] : os === 'win' ? ['winget install --source winget --exact --id astral-sh.uv'] : os === 'linux' ? ['sudo apt-get install -y pipx', 'pipx install uv'] : [install[os]('uv')]), `uv python install ${v.slice(0, 2).join('.')}`]; return null;
 }
 
 /** The names of our tools at endoflife.date. Rust is missing because the page asks rustup for its version, not the compiler. */
-export const SLUGS = { node: 'nodejs', python: 'python', java: 'eclipse-temurin', go: 'go', php: 'php', ruby: 'ruby', dotnet: 'dotnet', postgres: 'postgresql', mysql: 'mysql', mongodb: 'mongodb', redis: 'redis', nginx: 'nginx', kubectl: 'kubernetes', terraform: 'terraform', docker: 'docker-engine', gradle: 'gradle', maven: 'apache-maven', composer: 'composer', kotlin: 'kotlin', deno: 'deno', bun: 'bun' };
+export const SLUGS = { node: 'nodejs', python: 'python', java: 'eclipse-temurin', go: 'go', php: 'php', ruby: 'ruby', dotnet: 'dotnet', postgres: 'postgresql', mysql: 'mysql', mongodb: 'mongodb', redis: 'redis', nginx: 'nginx', kubectl: 'kubernetes', terraform: 'terraform', docker: 'docker-engine', gradle: 'gradle', maven: 'apache-maven', composer: 'composer', kotlin: 'kotlin', deno: 'deno', bun: 'bun', elixir: 'elixir', perl: 'perl', tomcat: 'tomcat' };
 /** An answer of its API as [line, end of fixes, newest version], newest line first. The end is a date, true when it is over without a date, or null when none is set. */
 export const releases = j => (Array.isArray(j?.result?.releases) ? j.result.releases : []).filter(r => /^[\d.]+$/.test(r.name)).map(r => [r.name, /^\d{4}-\d\d-\d\d$/.test(r.eolFrom) ? r.eolFrom : r.isEol === true ? true : null, /^\d[\w.+-]*$/.test(r.latest?.name) ? r.latest.name : '']);
 /** What endoflife.date says about the line that a version belongs to: { ends, over, latest, behind }. "lines" is [[line, end of fixes, newest], …], newest first. */

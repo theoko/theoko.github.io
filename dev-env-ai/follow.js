@@ -1,5 +1,5 @@
 // A pasted guide as steps that a terminal can follow: which folder each command belongs in, what runs by itself, what a person has to do, and what stays out. No DOM, and nothing in here runs a command.
-import { forOs } from './guide.js';
+import { forOs } from './guide.js'; import { isLinux } from './linux.js';
 
 /** Commands that keep running. They get a task of their own, or everything after them would wait forever. */
 const LONG = [
@@ -17,7 +17,7 @@ const JOINED = 'It joins several programs. Read it first, then run it yourself.'
 /** Why a person has to do a command by hand, or nothing. */
 function byHand(c, os) {
   const bare = c.replace(/(["']).*?\1/g, ''); if (/<[^>]*>|\byour[-_]\w|\bxxx+\b/i.test(c)) return BLANK; if (/`|\$\(/.test(c) || /[;|<>&"']/.test(bare)) return JOINED;
-  if (/^(kubectl|helm|terraform) (apply|create|install|upgrade|replace|patch|scale|rollout|import|set)\b/.test(c)) return CLOUD; if (/^(npm|pnpm|yarn|bun) (run )?(publish|deploy|release)\b|^git push\b|^(npx |bunx |pnpx )?(vercel|netlify|firebase|fly|flyctl|heroku|wrangler|gh-pages|serverless|sls|cdk|pulumi|eb)\b/.test(c)) return PUBLIC; if (/^(sudo )?(rm|rmdir|del|unlink|remove-item|kill|killall)\b/i.test(c)) return GONE; if (/^(sudo )?(systemctl|service)\b/.test(c) && os !== 'linux') return LINUX;
+  if (/^(kubectl|helm|terraform) (apply|create|install|upgrade|replace|patch|scale|rollout|import|set)\b/.test(c)) return CLOUD; if (/^(npm|pnpm|yarn|bun) (run )?(publish|deploy|release)\b|^git push\b|^(npx |bunx |pnpx )?(vercel|netlify|firebase|fly|flyctl|heroku|wrangler|gh-pages|serverless|sls|cdk|pulumi|eb)\b/.test(c)) return PUBLIC; if (/^(sudo )?(rm|rmdir|del|unlink|remove-item|kill|killall)\b/i.test(c)) return GONE; if (/^(sudo )?(systemctl|service)\b/.test(c) && !isLinux(os)) return LINUX;
   return os === 'win' && (/^(sudo |make\b|just\b|sh |bash |zsh |ln |direnv |wget )|^\.\/(?!gradlew|mvnw)|[{}()$]/.test(c) || (/"/.test(c) && /'/.test(c))) ? UNIX : '';
 }
 /** The folder that a clone makes: the one that is named, or the last part of the address. */

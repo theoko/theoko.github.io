@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { execFileSync } from 'node:child_process';
-import { beside, bounded, cmp, fits, lowest, probe, readProbe, releases, SLUGS, state, support, upgrade, versionOf } from '../dev-env-ai/doctor.js'; import { guideAsks, plan, readProject, script } from '../dev-env-ai/planner.js'; import { TOOLS } from '../dev-env-ai/registry.js';
+import { beside, bounded, cmp, fits, lowest, probe, readProbe, releases, SLUGS, state, support, upgrade, versionOf } from '../dev-env-ai/doctor.js'; import { OS, guideAsks, plan, readProject, script } from '../dev-env-ai/planner.js'; import { TOOLS, checkOf } from '../dev-env-ai/registry.js';
 const have = o => new Map(Object.entries(o).map(([k, version]) => [k, { version }]));
 
 test('version ranges as projects write them', () => {
@@ -12,7 +12,7 @@ test('the state of a tool against what the project asks', () => {
   const h = have({ node: '18.19.0', python: '3.13.1', git: '2.51.0' }); assert.deepEqual([state('node', h, '>=20'), state('python', h, '3.11'), state('git', h), state('go', h, '>=1.21'), state('node', h, '^18 || ^20')], ['old', 'other', 'ok', 'missing', 'ok']);
 });
 test('the command asks every tool that has a version and keeps only numbers', () => {
-  for (const os of ['mac', 'win', 'linux']) { const c = probe(os); for (const t of TOOLS) { const own = os === 'win' ? t.checkWin ?? t.check : t.check; assert.equal(new RegExp(`\\bt ${t.id} `).test(c), Boolean(own), `${os} ${t.id}`); } assert.ok(!/\n/.test(c)); assert.ok(!/\b(rm|install|sudo|curl|iex)\b/i.test(c.replace(/xcode-select/g, ''))); }
+  for (const os of Object.keys(OS)) { const c = probe(os); for (const t of TOOLS) { const own = checkOf(t, os); assert.equal(new RegExp(`\\bt ${t.id} `).test(c), Boolean(own), `${os} ${t.id}`); } assert.ok(!/\n/.test(c)); assert.ok(!/\b(rm|install|sudo|curl|iex)\b/i.test(c.replace(/xcode-select/g, ''))); }
   const out = execFileSync('sh', ['-c', probe('linux', ['git', 'node'])], { env: { PATH: process.env.PATH, HOME: '/nonexistent' } }).toString(), r = readProbe(out); assert.equal(r.have.get('node').version, process.versions.node); for (const l of out.trim().split('\n').slice(1)) assert.match(l, /^[a-z]+: [\d.]+$/);
 });
 test('reading what was pasted back', () => {
