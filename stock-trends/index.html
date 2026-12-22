@@ -22,7 +22,7 @@
     <div class="nav-links" id="links">
       <a href="#start">Start</a><a href="#brief">Brief</a><a href="#cycle">Cycle</a><a href="#news">News</a><i></i>
       <a href="#insiders">Insiders</a><a href="#sentiment">Sentiment</a><a href="#politics">Politics</a><i></i>
-      <a href="#build">Build <b class="badge">picks</b></a><a href="#portfolio">Portfolio</a><a href="#options">Options</a><i></i>
+      <a href="#build">Build <b class="badge">picks</b></a><a href="#portfolio">Portfolio</a><a href="#backtest">Backtest</a><a href="#options">Options</a><i></i>
       <a href="#company">Company</a><a href="#holders">Holders</a><a href="#contracts">Contracts</a><a href="#lobbying">Lobbying</a>
     </div>
     <button class="nav-theme" id="theme" type="button"></button>
@@ -38,6 +38,7 @@
   <section data-panel="politics" hidden><header class="hero"><h1>Politics</h1><p>Stock trades that members of the House of Representatives reported in the last 120 days.</p></header><div class="panel filters"><label class="f">Member, ticker or company<input id="cq" type="search"></label><label class="f">Show<select id="cside"><option value="">All trades</option><option>Buy</option><option value="Sale">Sales</option></select></label><label class="f">Smallest range starts at<select id="cmin"><option value="0">Any size</option><option value="15001">$15K</option><option value="50001">$50K</option><option value="250001">$250K</option></select></label></div><div id="cout" class="stack"></div></section>
   <section data-panel="build" hidden><header class="hero"><h1>Build your position</h1><p>Pick companies that insiders bought, split an amount equally between them and follow the result. Nothing is ordered anywhere.</p></header><div class="panel filters"><label class="f">Pick from<select id="bsrc"><option value="all">Every purchase over $100K</option><option value="many">Bought by several insiders</option><option value="both">Consensus: insiders and House members</option></select></label><label class="f">Company or ticker<input id="bq" type="search"></label><label class="f">Investment, $<input id="bsum" type="number" min="1" step="any" value="100000"></label></div><div id="bout" class="stack"></div><div class="summary-bar" id="bbar"></div></section>
   <section data-panel="portfolio" hidden><header class="hero"><h1>Portfolio</h1><p>The positions you built, equally weighted, next to the S&amp;P 500 over the same days. They are kept in this browser only.</p></header><div id="pout" class="stack"></div></section>
+  <section data-panel="backtest" hidden><header class="hero"><h1>Backtest</h1><p>What would have happened if you had bought every company its own officers and directors were buying, the day after they reported it.</p></header><div id="xout" class="stack"></div></section>
   <section data-panel="options" hidden><header class="hero"><h1>Options</h1><p>The odds, the cost and the worst case of a trade, before you place it anywhere.</p></header>
     <div class="cols"><div class="panel fields"><h3>Market</h3>
       <div class="row"><button class="btn sm" data-live="BTC">Load live BTC options</button><button class="btn sm" data-live="ETH">Load live ETH options</button></div><p class="small muted" id="liveNote">Or type the numbers from your broker's option chain.</p><label class="f" id="expBox" hidden>Expiration<select id="exp"></select></label>
