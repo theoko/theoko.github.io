@@ -648,6 +648,15 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:h7wt0o-1houo51@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:Detroit: Detroit Greektown Parade
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:in0v9v-cwmg9v@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270423

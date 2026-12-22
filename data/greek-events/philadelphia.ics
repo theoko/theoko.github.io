@@ -250,15 +250,6 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1etu27z-1y46xxs@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T133000Z
-DTEND:20261227T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1etu27z-1ekis4u@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T133000Z
@@ -266,6 +257,15 @@ DTEND:20261227T143000Z
 SUMMARY:Orthros
 DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
 URL:https://evangelismosbustleton.pa.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1etu27z-1y46xxs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1e6g0qx-fndhyl@greek-community-events
@@ -288,15 +288,6 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://oramadesign.wixstudio.com/st-george
 END:VEVENT
 BEGIN:VEVENT
-UID:dkg9g2-1d3xd19@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T153000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:dkg9g2-n7iww3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T143000Z
@@ -304,6 +295,15 @@ DTEND:20261227T160000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
 URL:https://evangelismosbustleton.pa.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dkg9g2-1d3xd19@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T143000Z
+DTEND:20261227T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:dkg9g2-3yhg6@greek-community-events
@@ -441,8 +441,8 @@ SUMMARY:Sunday before Epiphany
 DESCRIPTION:Saints\, Feasts\, and Readings for 01/03/2027 Saints and Feast
  s: Sunday before Epiphany\; Forefeast of the Theophany\; Prophet Malachi\
  ; Martyr Gordios\; Genevieve of Paris\; Peter of Atroas\; Akakios the Won
- derworker\; Thomais of Lesbos Fast Free Plagal of the Second\nAnnunciatio
- n Greek Orthodox Church
+ derworker\; Thomais of Lesbos Fast Free Plagal of the Second \nAnnunciati
+ on Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -464,15 +464,6 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:xv5gw2-15yrsm5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T133000Z
-DTEND:20270103T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:xv5gw2-13t5n97@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T133000Z
@@ -480,6 +471,15 @@ DTEND:20270103T143000Z
 SUMMARY:Orthros
 DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
 URL:https://evangelismosbustleton.pa.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xv5gw2-15yrsm5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T133000Z
+DTEND:20270103T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1fqvi9c-1wlgxo@greek-community-events
@@ -502,15 +502,6 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://oramadesign.wixstudio.com/st-george
 END:VEVENT
 BEGIN:VEVENT
-UID:1h6xubj-1qz1dio@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T143000Z
-DTEND:20270103T153000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1h6xubj-j9lekm@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T143000Z
@@ -518,6 +509,15 @@ DTEND:20270103T160000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
 URL:https://evangelismosbustleton.pa.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h6xubj-1qz1dio@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T143000Z
+DTEND:20270103T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:zvdz2e-o2dcwr@greek-community-events
@@ -843,15 +843,6 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:2wnw1i-ohkznx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T133000Z
-DTEND:20270110T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:2wnw1i-y2659z@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T133000Z
@@ -859,6 +850,15 @@ DTEND:20270110T143000Z
 SUMMARY:Orthros
 DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
 URL:https://evangelismosbustleton.pa.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2wnw1i-ohkznx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T133000Z
+DTEND:20270110T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:nz59og-j7hd58@greek-community-events
@@ -870,15 +870,6 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ki5txf-19hukkg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T143000Z
-DTEND:20270110T153000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1ki5txf-uyevg2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T143000Z
@@ -886,6 +877,15 @@ DTEND:20270110T160000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
 URL:https://evangelismosbustleton.pa.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ki5txf-19hukkg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T143000Z
+DTEND:20270110T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ki5txf-fzlm6n@greek-community-events
@@ -1034,15 +1034,6 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1r5oc03-p66y30@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T133000Z
-DTEND:20270117T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1r5oc03-1jksgoi@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T133000Z
@@ -1050,6 +1041,15 @@ DTEND:20270117T143000Z
 SUMMARY:Orthros
 DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
 URL:https://evangelismosbustleton.pa.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r5oc03-p66y30@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T133000Z
+DTEND:20270117T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1wfay79-dp75zd@greek-community-events
@@ -1061,15 +1061,6 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1q3r606-upr9rt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T143000Z
-DTEND:20270117T153000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1q3r606-1mojqif@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T143000Z
@@ -1077,6 +1068,15 @@ DTEND:20270117T160000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
 URL:https://evangelismosbustleton.pa.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q3r606-upr9rt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T143000Z
+DTEND:20270117T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1q3r606-dlnpii@greek-community-events
@@ -1173,8 +1173,8 @@ SUMMARY:14th Sunday of Luke
 DESCRIPTION:Saints\, Feasts\, and Readings for 01/24/2027 Saints and Feast
  s: 14th Sunday of Luke\; Xenia\, Deaconess of Rome\; Hieromartyr Babylas\
  ; Xenia of Petersburg\; Bishop Philo the Wonderworker Tone One Eothinon 1
-  Matins Gospel Reading: Matthew 28:16-20 At that time\, the\nAnnunciation
-  Greek Orthodox Church
+  Matins Gospel Reading: Matthew 28:16-20 At that time\, the \nAnnunciatio
+ n Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1205,15 +1205,6 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:10o2zyd-no0jum@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270124T133000Z
-DTEND:20270124T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:10o2zyd-ps6z70@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T133000Z
@@ -1221,6 +1212,15 @@ DTEND:20270124T143000Z
 SUMMARY:Orthros
 DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
 URL:https://evangelismosbustleton.pa.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10o2zyd-no0jum@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T133000Z
+DTEND:20270124T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1aqlzvf-1atbfjj@greek-community-events
@@ -1232,15 +1232,6 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:199q1c-zbxic3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270124T143000Z
-DTEND:20270124T153000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:199q1c-1yco4m1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T143000Z
@@ -1248,6 +1239,15 @@ DTEND:20270124T160000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
 URL:https://evangelismosbustleton.pa.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:199q1c-zbxic3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T143000Z
+DTEND:20270124T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:199q1c-fqaq1w@greek-community-events
@@ -1318,8 +1318,8 @@ SUMMARY:Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theo
 DESCRIPTION:Saints\, Feasts\, and Readings for 01/30/2027 Saints and Feast
  s: Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theologi
  an\, & John Chrysostom\; Hippolytos\, Pope of Rome\; Athanasia the Martyr
-  & her 3 daughters Matins Gospel Reading: John 10:9-16 The\nAnnunciation 
- Greek Orthodox Church
+  & her 3 daughters Matins Gospel Reading: John 10:9-16 The \nAnnunciation
+  Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1435,15 +1435,6 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ievzg7-rf3bxg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270131T133000Z
-DTEND:20270131T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1ievzg7-e2g4qi@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T133000Z
@@ -1451,6 +1442,15 @@ DTEND:20270131T143000Z
 SUMMARY:Orthros
 DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
 URL:https://evangelismosbustleton.pa.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ievzg7-rf3bxg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T133000Z
+DTEND:20270131T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:ioxvf5-xvkkml@greek-community-events
@@ -1462,15 +1462,6 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:uj2szu-x1rlm9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270131T143000Z
-DTEND:20270131T153000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:uj2szu-182evjz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T143000Z
@@ -1478,6 +1469,15 @@ DTEND:20270131T160000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
 URL:https://evangelismosbustleton.pa.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uj2szu-x1rlm9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T143000Z
+DTEND:20270131T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:uj2szu-c30pme@greek-community-events

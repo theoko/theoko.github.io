@@ -1034,8 +1034,8 @@ SUMMARY:Sunday before Epiphany
 DESCRIPTION:Saints\, Feasts\, and Readings for 01/03/2027 Saints and Feast
  s: Sunday before Epiphany\; Forefeast of the Theophany\; Prophet Malachi\
  ; Martyr Gordios\; Genevieve of Paris\; Peter of Atroas\; Akakios the Won
- derworker\; Thomais of Lesbos Fast Free Plagal of the Second\nSaints Cons
- tantine and Helen Greek Orthodox Church
+ derworker\; Thomais of Lesbos Fast Free Plagal of the Second \nSaints Con
+ stantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -1352,16 +1352,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1lu2b0x-6vsnvo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T163000Z
-DTEND:20270106T174500Z
-SUMMARY:Orthros
-LOCATION:Annunciation Cathedral
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:https://www.annunciation.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1lu2b0x-vta0r2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T163000Z
@@ -1398,6 +1388,16 @@ DTEND:20270106T180000Z
 SUMMARY:Matins
 DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:9ayfzz-e6hp8a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T170000Z
+DTEND:20270106T181500Z
+SUMMARY:Orthros
+LOCATION:Annunciation Cathedral
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1w7o7ld-4ga5ib@greek-community-events
@@ -1597,8 +1597,8 @@ SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
 DESCRIPTION:Saints\, Feasts\, and Readings for 01/08/2027 Saints and Feast
  s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; Geo
  rge of Hozeva\; Dominica the Righteous\; Attikos and Cyrus of Constantino
- ple\; Emilianos the Confessor\, Bishop of Cyzikos\; Gregory\nSaints Const
- antine and Helen Greek Orthodox Church
+ ple\; Emilianos the Confessor\, Bishop of Cyzikos\; Gregory \nSaints Cons
+ tantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -1983,8 +1983,8 @@ SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
 DESCRIPTION:Saints\, Feasts\, and Readings for 01/13/2027 Saints and Feast
  s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; The
   Holy Martyrs Hermylus and Stratonicus\; Theotokos - Mediatress\; Maximos
-  the Righteous\; Hilary of Poitiers\; Kentigern\, Bishop of\nSaints Const
- antine and Helen Greek Orthodox Church
+  the Righteous\; Hilary of Poitiers\; Kentigern\, Bishop of \nSaints Cons
+ tantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -2084,8 +2084,8 @@ SUMMARY:Veneration of Apostle Peter's Precious Chains
 DESCRIPTION:Saints\, Feasts\, and Readings for 01/16/2027 Saints and Feast
  s: Veneration of Apostle Peter's Precious Chains\; Righteous Makarios of 
  Kalogeras\; Romilo the Monk\; New-Martyr Nicholas of Mytilene\; Peusippos
- \, Elasippos\, Mesippos\, and Neonilla Epistle Reading: Acts\nSaints Cons
- tantine and Helen Greek Orthodox Church
+ \, Elasippos\, Mesippos\, and Neonilla Epistle Reading: Acts \nSaints Con
+ stantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -2656,8 +2656,8 @@ SUMMARY:14th Sunday of Luke
 DESCRIPTION:Saints\, Feasts\, and Readings for 01/24/2027 Saints and Feast
  s: 14th Sunday of Luke\; Xenia\, Deaconess of Rome\; Hieromartyr Babylas\
  ; Xenia of Petersburg\; Bishop Philo the Wonderworker Tone One Eothinon 1
-  Matins Gospel Reading: Matthew 28:16-20 At that time\, the\nSaints Const
- antine and Helen Greek Orthodox Church
+  Matins Gospel Reading: Matthew 28:16-20 At that time\, the \nSaints Cons
+ tantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -3021,8 +3021,8 @@ SUMMARY:Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theo
 DESCRIPTION:Saints\, Feasts\, and Readings for 01/30/2027 Saints and Feast
  s: Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theologi
  an\, & John Chrysostom\; Hippolytos\, Pope of Rome\; Athanasia the Martyr
-  & her 3 daughters Matins Gospel Reading: John 10:9-16 The\nSaints Consta
- ntine and Helen Greek Orthodox Church
+  & her 3 daughters Matins Gospel Reading: John 10:9-16 The \nSaints Const
+ antine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT

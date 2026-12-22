@@ -505,15 +505,6 @@ DESCRIPTION:Transfiguration Greek Othodox Church
 URL:https://www.transfigurationlowell.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:n7iio4-d1cv3d@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T133000Z
-DTEND:20261227T163000Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:n7iio4-nnrn2y@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T133000Z
@@ -522,6 +513,15 @@ SUMMARY:Orthros & Divine Liturgy
 LOCATION:The Cathedral-Boston
 DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
 URL:https://www.bostoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:n7iio4-d1cv3d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T163000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:abjcy3-bgmh2h@greek-community-events
@@ -900,8 +900,8 @@ SUMMARY:Sunday before Epiphany
 DESCRIPTION:Saints\, Feasts\, and Readings for 01/03/2027 Saints and Feast
  s: Sunday before Epiphany\; Forefeast of the Theophany\; Prophet Malachi\
  ; Martyr Gordios\; Genevieve of Paris\; Peter of Atroas\; Akakios the Won
- derworker\; Thomais of Lesbos Fast Free Plagal of the Second\nSaint John 
- the Baptist Hellenic Orthodox Church
+ derworker\; Thomais of Lesbos Fast Free Plagal of the Second \nSaint John
+  the Baptist Hellenic Orthodox Church
 URL:https://www.saintjohnthebaptist.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1340,8 +1340,8 @@ SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
 DESCRIPTION:Saints\, Feasts\, and Readings for 01/08/2027 Saints and Feast
  s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; Geo
  rge of Hozeva\; Dominica the Righteous\; Attikos and Cyrus of Constantino
- ple\; Emilianos the Confessor\, Bishop of Cyzikos\; Gregory\nSaint John t
- he Baptist Hellenic Orthodox Church
+ ple\; Emilianos the Confessor\, Bishop of Cyzikos\; Gregory \nSaint John 
+ the Baptist Hellenic Orthodox Church
 URL:https://www.saintjohnthebaptist.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1470,15 +1470,6 @@ DESCRIPTION:Transfiguration Greek Othodox Church
 URL:https://www.transfigurationlowell.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:gxivi1-1yhlbdw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T133000Z
-DTEND:20270110T163000Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:gxivi1-1iqfpsb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T133000Z
@@ -1487,6 +1478,15 @@ SUMMARY:Orthros & Divine Liturgy
 LOCATION:The Cathedral-Boston
 DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
 URL:https://www.bostoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gxivi1-1yhlbdw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T133000Z
+DTEND:20270110T163000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:eokbwq-1wwuxd0@greek-community-events
@@ -1636,8 +1636,8 @@ SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
 DESCRIPTION:Saints\, Feasts\, and Readings for 01/13/2027 Saints and Feast
  s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; The
   Holy Martyrs Hermylus and Stratonicus\; Theotokos - Mediatress\; Maximos
-  the Righteous\; Hilary of Poitiers\; Kentigern\, Bishop of\nSaint John t
- he Baptist Hellenic Orthodox Church
+  the Righteous\; Hilary of Poitiers\; Kentigern\, Bishop of \nSaint John 
+ the Baptist Hellenic Orthodox Church
 URL:https://www.saintjohnthebaptist.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1728,8 +1728,8 @@ SUMMARY:Veneration of Apostle Peter's Precious Chains
 DESCRIPTION:Saints\, Feasts\, and Readings for 01/16/2027 Saints and Feast
  s: Veneration of Apostle Peter's Precious Chains\; Righteous Makarios of 
  Kalogeras\; Romilo the Monk\; New-Martyr Nicholas of Mytilene\; Peusippos
- \, Elasippos\, Mesippos\, and Neonilla Epistle Reading: Acts\nSaint John 
- the Baptist Hellenic Orthodox Church
+ \, Elasippos\, Mesippos\, and Neonilla Epistle Reading: Acts \nSaint John
+  the Baptist Hellenic Orthodox Church
 URL:https://www.saintjohnthebaptist.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1805,15 +1805,6 @@ DESCRIPTION:Transfiguration Greek Othodox Church
 URL:https://www.transfigurationlowell.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:16ybqkg-c89e9x@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T133000Z
-DTEND:20270117T163000Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:16ybqkg-1i1zw4e@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T133000Z
@@ -1822,6 +1813,15 @@ SUMMARY:Orthros & Divine Liturgy
 LOCATION:The Cathedral-Boston
 DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
 URL:https://www.bostoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16ybqkg-c89e9x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T133000Z
+DTEND:20270117T163000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:x2ai7-anj091@greek-community-events
@@ -2080,8 +2080,8 @@ SUMMARY:14th Sunday of Luke
 DESCRIPTION:Saints\, Feasts\, and Readings for 01/24/2027 Saints and Feast
  s: 14th Sunday of Luke\; Xenia\, Deaconess of Rome\; Hieromartyr Babylas\
  ; Xenia of Petersburg\; Bishop Philo the Wonderworker Tone One Eothinon 1
-  Matins Gospel Reading: Matthew 28:16-20 At that time\, the\nSaint John t
- he Baptist Hellenic Orthodox Church
+  Matins Gospel Reading: Matthew 28:16-20 At that time\, the \nSaint John 
+ the Baptist Hellenic Orthodox Church
 URL:https://www.saintjohnthebaptist.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -2131,15 +2131,6 @@ DESCRIPTION:Transfiguration Greek Othodox Church
 URL:https://www.transfigurationlowell.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:fxb1gy-tz2drr@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270124T133000Z
-DTEND:20270124T163000Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:fxb1gy-16fbxq0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T133000Z
@@ -2148,6 +2139,15 @@ SUMMARY:Orthros & Divine Liturgy
 LOCATION:The Cathedral-Boston
 DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
 URL:https://www.bostoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fxb1gy-tz2drr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T133000Z
+DTEND:20270124T163000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1e1wga9-sebzqv@greek-community-events
@@ -2396,8 +2396,8 @@ SUMMARY:Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theo
 DESCRIPTION:Saints\, Feasts\, and Readings for 01/30/2027 Saints and Feast
  s: Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theologi
  an\, & John Chrysostom\; Hippolytos\, Pope of Rome\; Athanasia the Martyr
-  & her 3 daughters Matins Gospel Reading: John 10:9-16 The\nSaint John th
- e Baptist Hellenic Orthodox Church
+  & her 3 daughters Matins Gospel Reading: John 10:9-16 The \nSaint John t
+ he Baptist Hellenic Orthodox Church
 URL:https://www.saintjohnthebaptist.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -2519,15 +2519,6 @@ DESCRIPTION:Transfiguration Greek Othodox Church
 URL:https://www.transfigurationlowell.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1nmq7ts-buhivd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270131T133000Z
-DTEND:20270131T163000Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1nmq7ts-79oari@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T133000Z
@@ -2536,6 +2527,15 @@ SUMMARY:Orthros & Divine Liturgy
 LOCATION:The Cathedral-Boston
 DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
 URL:https://www.bostoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nmq7ts-buhivd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T133000Z
+DTEND:20270131T163000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1lgqxwr-a9r4uh@greek-community-events
