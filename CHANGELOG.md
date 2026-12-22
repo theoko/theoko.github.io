@@ -14,6 +14,11 @@ Newest first.
 - New tab Luck check in the backtest. It tosses a coin for the side of the same trades 5,000 times and shows how often the coin does as well as the rules.
 - It also picks the best setting on the first half of the days and shows how that setting did on the second half.
 
+### Argus
+- A form for the subject: what to look for, what makes it better, what to leave out, how far back and where. It writes the manifest, and a manifest still fills the form.
+- Each subject you search for is saved in your browser. One button searches all of them and lists what is new in each.
+- "Copy for Claude" copies the best results as a reading list with a question on top.
+
 ### Greek Events
 - Correct a title, a day, an hour or a place, hide an event, or hide everything from one organizer. It stays in your browser, and you can undo it.
 - Share a link that opens one event.
