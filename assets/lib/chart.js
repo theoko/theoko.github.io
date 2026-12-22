@@ -52,16 +52,17 @@ export function lineChart(host, { values, labels, label, fmt = String, height = 
 }
 
 /** Several lines on one scale. Names stand at the line ends where there is room; `onAt(i)` tells the page which point the pointer is on, null when it leaves. */
+/** A line may end early: null stands for a point that is not there. */
 export function linesChart(host, { series, labels, label, fmt = String, height = 300, onAt = () => {} }) {
   mount(host, w => {
-    const wide = w > 560, m = { l: 56, r: wide ? 118 : 12, t: 14, b: 26 }, H = height, n = labels.length, all = series.flatMap(s => s.values);
+    const wide = w > 560, m = { l: 56, r: wide ? 118 : 12, t: 14, b: 26 }, H = height, n = labels.length, all = series.flatMap(s => s.values).filter(v => v != null), end = s => s.values.findLastIndex(v => v != null);
     let lo = Math.min(...all, 0), hi = Math.max(...all, 0); const pad = (hi - lo || 1) * .06; lo -= pad; hi += pad;
     const { svg, y } = frame(w, H, { lo, hi, fmt, m }), x = i => m.l + (n < 2 ? .5 : i / (n - 1)) * (w - m.l - m.r), line = h('line', { y1: m.t, y2: H - m.b, stroke: INK, visibility: 'hidden' }); svg.setAttribute('aria-label', label);
     svg.append(h('line', { x1: m.l, x2: w - m.r, y1: y(0), y2: y(0), stroke: INK }), line);
-    const dots = series.map(s => { svg.append(h('path', { d: s.values.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(''), fill: 'none', stroke: s.color, 'stroke-width': 2, 'stroke-linejoin': 'round' })); const c = h('circle', { cx: x(n - 1), cy: y(s.values[n - 1]), r: 4, fill: s.color, stroke: 'var(--sheet)', 'stroke-width': 2 }); return c; }); svg.append(...dots);
-    if (wide) { let last = -Infinity; for (const s of [...series].sort((a, b) => b.values[n - 1] - a.values[n - 1])) { last = Math.max(last + 15, y(s.values[n - 1]) + 4); svg.append(h('text', { x: w - m.r + 10, y: last, fill: TEXT }, s.short || s.name)); } }
+    const dots = series.map(s => { svg.append(h('path', { d: s.values.map((v, i) => (v == null ? '' : `${i && s.values[i - 1] != null ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`)).join(''), fill: 'none', stroke: s.color, 'stroke-width': 2, 'stroke-linejoin': 'round' })); const c = h('circle', { cx: x(end(s)), cy: y(s.values[end(s)]), r: 4, fill: s.color, stroke: 'var(--sheet)', 'stroke-width': 2 }); return c; }); svg.append(...dots);
+    if (wide) { let last = -Infinity; for (const s of series.filter(s => end(s) < n - 1)) svg.append(h('text', { x: x(end(s)) + 10, y: y(s.values[end(s)]) - 8, fill: TEXT }, s.short || s.name)); for (const s of series.filter(s => end(s) === n - 1).sort((a, b) => b.values[n - 1] - a.values[n - 1])) { last = Math.max(last + 15, y(s.values[n - 1]) + 4); svg.append(h('text', { x: w - m.r + 10, y: last, fill: TEXT }, s.short || s.name)); } }
     svg.append(h('text', { x: m.l, y: H - 8, fill: INK }, labels[0]), h('text', { x: w - m.r, y: H - 8, fill: INK, 'text-anchor': 'end' }, labels[n - 1]));
-    const put = i => { line.setAttribute('visibility', i == null ? 'hidden' : 'visible'); const k = i ?? n - 1; line.setAttribute('x1', x(k)); line.setAttribute('x2', x(k)); dots.forEach((c, j) => { c.setAttribute('cx', x(k)); c.setAttribute('cy', y(series[j].values[k])); }); onAt(i); };
+    const put = i => { line.setAttribute('visibility', i == null ? 'hidden' : 'visible'); const k = i ?? n - 1; line.setAttribute('x1', x(k)); line.setAttribute('x2', x(k)); dots.forEach((c, j) => { const s = series[j], q = i == null ? end(s) : k, v = s.values[q]; c.setAttribute('visibility', v == null ? 'hidden' : 'visible'); if (v == null) return; c.setAttribute('cx', x(q)); c.setAttribute('cy', y(v)); }); onAt(i); };
     const at = e => { const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) / b.width * w; put(Math.max(0, Math.min(n - 1, Math.round((px - m.l) / (w - m.l - m.r) * (n - 1))))); };
     svg.addEventListener('pointermove', at); svg.addEventListener('pointerdown', at); svg.addEventListener('pointerleave', () => put(null)); return svg;
   });
