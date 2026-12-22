@@ -1,5 +1,5 @@
 // Other names of a page: "ww2" is World War II, "flu" is Influenza, "ΗΠΑ" is United States. No DOM here, so the crawler, the page and the tests share it.
-// Most names come from Wikipedia, where other spellings lead to the same page. The list below holds short forms that Wikipedia answers with a page of meanings, everyday words, and Greek short forms.
+// Most names come from Wikipedia, where other spellings lead to the same page. The list below holds short forms that Wikipedia answers with a page of meanings, everyday words, and Greek short forms. A name with an accent holds only for that accent: "δουλειά" is work, "δουλεία" is slavery.
 import { words, tokens } from './text.js';
 import { Cases } from './greek.js';
 
@@ -14,7 +14,15 @@ export const SHORT = {
   'Association football': 'soccer|football|ποδοσφαιρο', Film: 'movie|movies|ταινια|ταινιες', Television: 'tv|τηλεοραση', 'Mobile phone': 'cell phone|κινητο', Car: 'cars|automobile|αμαξι', Nutrition: 'διατροφη',
   Kidney: 'νεφρο|νεφρα', Electricity: 'ηλεκτρικο ρευμα', 'Kidney failure': 'νεφρικη ανεπαρκεια', Tooth: 'δοντι|δοντια', Pharmacy: 'φαρμακειο', Puberty: 'εφηβεια', Ageing: 'γηρανση|γηρας', Anxiety: 'αγχος', Fox: 'αλεπου|αλεπουδες', Mouse: 'ποντικι', Rat: 'αρουραιος', Salmon: 'σολομος', Grass: 'γρασιδι|χορταρι', 'Solar panel': 'ηλιακο πανελ|φωτοβολταικο πανελ',
   'Search engine': 'μηχανη αναζητησης', 'Knowledge graph': 'γραφημα γνωσης', Electromagnetism: 'ηλεκτρομαγνητισμος', 'Cognitive bias': 'γνωστικη προκαταληψη', Typography: 'τυπογραφια', 'Detective fiction': 'αστυνομικο μυθιστορημα|αστυνομικη λογοτεχνια', 'Job interview': 'συνεντευξη εργασιας|συνεντευξη για δουλεια', Résumé: 'βιογραφικο|βιογραφικο σημειωμα', 'Interior design': 'διακοσμηση', Pronunciation: 'προφορα', Punctuation: 'σημεια στιξης', Business: 'επιχειρηση',
+  // The everyday word, where Wikipedia's Greek title is the formal one.
+  Liver: 'συκωτι', Moon: 'φεγγαρι', Headache: 'πονοκεφαλος', Stroke: 'εγκεφαλικο', 'Breast cancer': 'καρκινος του στηθους', Diabetes: 'ζαχαρο', 'Common cold': 'κρυωμα|κρυολογημα', 'Cannabis (drug)': 'χασις|μαριχουανα', Childbirth: 'γεννα', Dentistry: 'οδοντιατρος',
+  Tennis: 'τενις', Volleyball: 'βολει|βολλευ', Basketball: 'μπασκετ', Badminton: 'μπαντμιντον', Handball: 'χαντμπολ', 'Water polo': 'πολο', 'FIFA World Cup': 'μουντιαλ', 'UEFA Champions League': 'τσαμπιονς λιγκ', Swimming: 'κολυμπι', Running: 'τρεξιμο',
+  Flower: 'λουλουδι', Rose: 'τριανταφυλλο', Fig: 'συκο', 'Black pepper': 'πιπερι', Cattle: 'αγελαδα', Pig: 'γουρουνι', Wolf: 'λυκος', Turtle: 'χελωνα', Chimpanzee: 'χιμπατζης', Chicken: 'κοτα|κοτες', Cloud: 'συννεφο', Lightning: 'κεραυνος',
+  Coal: 'καρβουνο', Silver: 'ασημι', Steel: 'ατσαλι', Aluminium: 'αλουμινιο', Boat: 'βαρκα', Tunnel: 'τουνελ', 'Traffic light': 'φαναρι', 'Unmanned aerial vehicle': 'drone|drones|ντρον', 'Air conditioning': 'κλιματιστικο|αιρ κοντισιον', 'Washing machine': 'πλυντηριο', Drum: 'ντραμς',
+  Bible: 'βιβλος', Jesus: 'ιησους|χριστος', Carnival: 'καρναβαλι', Teacher: 'δασκαλος|δασκαλα|καθηγητης', Employment: 'δουλειά|δουλειες|εργασια', Pension: 'συνταξη', Clothing: 'ρουχα', Hairstyle: 'κουρεμα', Percentage: 'ποσοστο', Pollution: 'μολυνση', 'Fast food': 'φαστ φουντ',
+  Brussels: 'βρυξελλες', Mumbai: 'βομβαη', Netherlands: 'κατω χωρες', 'Catherine the Great': 'μεγαλη αικατερινη', 'Peter the Great': 'μεγας πετρος', 'Ivan the Terrible': 'ιβαν ο τρομερος', '14th Dalai Lama': 'δαλαι λαμα',
 };
+const plain = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 const shout = s => /\p{Lu}.*\p{Lu}|\p{Lu}\d/u.test(s) && !/\p{Ll}/u.test(s) && s.replace(/[^\p{L}\p{N}]/gu, '').length <= 6;
 
 /** The names worth keeping out of all the spellings that lead to a page: short ones that say something the title does not. */
@@ -27,21 +35,21 @@ export function otherNames(title, list, max = 8) {
   return out.sort((a, b) => a[1] - b[1] || (a[0] < b[0] ? -1 : 1)).slice(0, max).map(x => x[0]);
 }
 
-/** Finds the other names inside a query. `titles` maps the words of a title to its page, `lists` holds "WW2|WWII" for each page. */
+/** Finds the other names inside a query. `titles` maps the words of a title to its page, `lists` holds "WW2|WWII" for each page, `inflected` the Greek titles by their roots. */
 export class Names {
-  constructor(docs, titles, lists = []) {
-    this.titles = titles; this.at = new Map(); this.cases = new Cases(); const put = (s, i, short, mine) => { const w = words(s), k = w.join(' '); if (k && !this.at.has(k)) { this.at.set(k, { i, short, mine }); if (mine) this.cases.add(w, { i, short, mine }); } };
+  constructor(docs, titles, lists = [], inflected = null) {
+    this.titles = titles; this.at = new Map(); this.cases = new Cases(); this.inflected = inflected; this.accents = new Map(); const put = (s, i, short, mine) => { const w = words(s), k = w.join(' '); if (mine && plain(s) !== s.toLowerCase()) this.accents.set(s, { i, short, mine }); else if (k && !this.at.has(k)) { this.at.set(k, { i, short, mine }); if (mine) this.cases.add(w, { i, short, mine }); } };
     for (const [t, s] of Object.entries(SHORT)) { const i = titles.get(words(t).join(' ')); if (i != null) for (const x of s.split('|')) put(x, i, true, true); }
     lists.forEach((s, i) => { if (s && docs[i]) for (const x of s.split('|')) put(x, i, shout(x)); });
   }
-  /** A Greek name from the list above may stand in another case. */
-  look(key) { return this.at.get(key) || (this.titles.has(key) ? undefined : this.cases.get(key.split(' '))); }
+  /** A Greek name from the list above may stand in another case, unless a title is spelled closer: "ζάχαρης" is Sugar and not "ζάχαρο", Diabetes. */
+  look(key) { if (this.at.has(key) || this.titles.has(key)) return this.at.get(key); const w = key.split(' '), x = this.cases.best(w); return x?.near >= 4 && !(this.inflected?.best(w)?.near >= x.near) ? x.value : undefined; }
   get(key) { return this.look(key)?.i; }
   /** [{ i: page, from, to: place in the words of the query, name: as typed }]. A query that is itself a title has none. */
   find(query) {
     const raw = query.match(/[\p{L}\p{N}\p{M}]+(?:[+#]+)?/gu) || [], w = raw.map(x => words(x).join('')), n = w.length, busy = Array(n).fill(false), out = []; if (w.join(' ') !== words(query).join(' ')) return out;
     for (let len = Math.min(5, n); len; len--) for (let a = 0; a + len <= n; a++) {
-      const b = a + len, k = w.slice(a, b).join(' '); if (busy.slice(a, b).some(Boolean)) continue; const x = this.look(k), all = len === n;
+      const b = a + len, k = w.slice(a, b).join(' '); if (busy.slice(a, b).some(Boolean)) continue; const x = this.accents.get(raw.slice(a, b).join(' ').toLowerCase()) || this.look(k), all = len === n;
       if (this.titles.has(k) && !x?.mine) { if (len > 1 || all) busy.fill(true, a, b); continue; }
       if (!x) continue; const typed = raw.slice(a, b).join(' ');
       // "it", "who" and "us" inside a sentence are words, unless they are typed in capitals ("us gdp" starts with the country). A single everyday word is only read as another name when it stands alone.

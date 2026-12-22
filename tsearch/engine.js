@@ -18,7 +18,7 @@ export class Engine {
     if (!box) for (let i = 0; i < this.docs.length; i++) { this.index(this.docs[i]); if (i % 20 === 19) yield; } this.avg = this.dl.reduce((a, b) => a + b, 0) / (this.dl.length || 1);
     // Titles by their stems, so "black holes" and "kubernets" reach Black hole and Kubernetes.
     this.stems = new Map(); this.cases = new Cases(i => ix.pr[i]); this.kin = null; for (const d of this.docs) if (!d.note) { if (d.e) this.cases.add(tokens(d.e), d.i); for (const t of [d.t, d.e]) { const k = t && tokens(t).join(' '); if (k && !(this.stems.has(k) && words(t).length > tokens(t).length)) this.stems.set(k, d.i); if (d.i % 200 === 199) yield; } }
-    this.names = new Names(this.docs, this.titles, ix.also);
+    this.names = new Names(this.docs, this.titles, ix.also, this.cases);
   }
   index(d) {
     const { ids, weight } = this, hit = []; let n = 0;
@@ -67,11 +67,11 @@ export class Engine {
     for (const d of this.docs) { if (d.gone) continue; const b = (bm.get(d.i) || 0) / top, l = v && d.i < this.base ? Math.max(0, this.cosTo(v, d.i)) : 0; if (!b && l < 0.62) continue; if (b && d.i !== exact && l < 0.8 && share(hit.get(d.i)) < 0.5 * full) continue; const cover = cnt(hit.get(d.i) || 0) / Math.min(q.length, 30), pr = d.own ? 0 : Math.log1p(99 * this.ix.pr[d.i]) / Math.log(100); let s = b * (0.55 + 0.45 * cover) + 0.5 * l + 0.14 * pr * (b ? 1 : 0.5); if (d.i === exact) s += 1; else if (phrase.length > 3 && (' ' + words(d.t).join(' ') + ' ').includes(' ' + phrase + ' ')) s += 0.18; out.push({ d, score: s, parts: { words: b, meaning: l, rank: pr } }); }
     out.sort((a, b) => b.score - a.score || a.d.i - b.d.i); return { q, total: out.length, hits: out.slice(0, limit), exact: exact != null, found };
   }
-  /** Closest known word for each unknown one, by edit distance, common words first. */
+  /** Closest known word for each unknown one, by edit distance, common words first. The other words stay as typed. The texts are in English, so most Greek words are unknown without being wrong: only a long one that stands alone and is a single letter off is corrected. */
   suggest(query) {
     // A word that a single page uses is more often a typo than an answer, unless it is in a title.
     const titled = this.titled ||= new Set(this.docs.flatMap(d => (d.gone ? [] : tokens(`${d.t} ${d.e}`))));
-    let changed = false; const out = words(query).map(w => { const s = stem(w); if (w.length < 4 || !tokens(w).length || this.pages(s).length || this.names.get(w) != null) return w; let best = null, bs = Infinity; const max = w.length > 7 ? 2 : 1; for (const [t, k] of this.stemIds) { const n = this.spread(k); if (Math.abs(t.length - s.length) > max || (n < 2 && !titled.has(t))) continue; const e = dist(s, t, max); if (e > max) continue; const x = e * 10 + (t[0] === s[0] ? 0 : 4) - Math.log(n); if (x < bs) { bs = x; best = t; } } if (!best) return w; changed = true; return this.spelled(best); }); return changed ? out.join(' ') : null;
+    let changed = false; const many = tokens(query).length > 1, all = words(query), raw = query.toLowerCase().match(/[\p{L}\p{N}\p{M}]+(?:[+#]+)?/gu) || [], out = all.map((w, i) => { const s = stem(w), as = raw.length === all.length ? raw[i] : w, el = isGreek(w); if (w.length < (el ? 6 : 4) || (el && many) || !tokens(w).length || this.pages(s).length || this.names.get(w) != null) return as; let best = null, bs = Infinity; const max = w.length > 7 && !el ? 2 : 1; for (const [t, k] of this.stemIds) { const n = this.spread(k); if (Math.abs(t.length - s.length) > max || (n < 2 && !titled.has(t))) continue; const e = dist(s, t, max); if (e > max) continue; const x = e * 10 + (t[0] === s[0] ? 0 : 4) - Math.log(n); if (x < bs) { bs = x; best = t; } } if (!best) return as; changed = true; return this.spelled(best); }); return changed ? out.join(' ') : null;
   }
   /** The word that most pages use for a stem, a Greek one with its accent. */
   spelled(s) { const p = this.pages(s), used = new Map(); let best = s, n = 0; for (let j = 0; j < p.length; j += 2) { const d = this.docs[p[j]]; const text = `${d.t} ${d.e} ${d.b}`; for (const w of new Set(isGreek(s) ? text.toLowerCase().match(/[\p{L}\p{M}]+/gu) : words(text))) if (stem(fold(w)) === s) used.set(w, (used.get(w) || 0) + 1); } for (const [w, k] of used) if (k > n) { best = w; n = k; } return best; }
