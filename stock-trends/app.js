@@ -5,6 +5,7 @@ import { lineChart } from '../assets/lib/chart.js';
 import { chain } from '../assets/lib/deribit.js';
 import { price, greeks, payoff, analyse } from './options.js';
 import { market } from './live.js';
+import { backtest } from './backtest-page.js';
 import { agents, verdict, buysByCompany, leaning, holding, together, indexReturn } from './market.js';
 
 const once = f => { let p; return () => (p ||= f().catch(e => { p = null; throw e; })); };
@@ -184,7 +185,7 @@ const head = (x, n = 0) => h('li', {}, h('a', { href: x.url, target: '_blank', r
 const missing = m => { const n = { mood: 'CNN Fear & Greed', curve: 'Treasury yields', rates: 'the New York Fed', jobs: 'unemployment', prices: 'inflation', futures: 'futures positions', crypto: 'crypto' }, no = Object.keys(n).filter(k => !m[k]), old = Object.keys(n).filter(k => m[k]?.stale); return [no.length && `No answer now from: ${no.map(k => n[k]).join(', ')}.`, old.length && `From an earlier visit: ${old.map(k => n[k]).join(', ')}.`].filter(Boolean).join(' '); };
 
 // ---------- start ----------
-const startCards = [['brief', 'Brief', 'One page: the pulse, what eight readings say, the insiders, Congress and the headlines.'], ['insiders', 'Insiders', 'Purchases and sales from SEC Form 4, with puts priced under what the insiders paid.'], ['cycle', 'Cycle', 'Fear & Greed, VIX, yield curve, jobs, credit, futures positions and crypto.'], ['news', 'News', 'The Fed, the SEC and the statistics offices from their own feeds, next to the press.'], ['politics', 'Politics', 'What members of the House bought and sold, and how late they said so.'], ['build', 'Build', 'Pick from the insiders’ purchases, split an amount and follow it against the S&P 500.']];
+const startCards = [['brief', 'Brief', 'One page: the pulse, what eight readings say, the insiders, Congress and the headlines.'], ['insiders', 'Insiders', 'Purchases and sales from SEC Form 4, with puts priced under what the insiders paid.'], ['cycle', 'Cycle', 'Fear & Greed, VIX, yield curve, jobs, credit, futures positions and crypto.'], ['news', 'News', 'The Fed, the SEC and the statistics offices from their own feeds, next to the press.'], ['politics', 'Politics', 'What members of the House bought and sold, and how late they said so.'], ['build', 'Build', 'Pick from the insiders’ purchases, split an amount and follow it against the S&P 500.'], ['backtest', 'Backtest', 'Does it pay to buy after the insiders? Years of filings against public closing prices.'], ['options', 'Options', 'The odds, the cost and the worst case of a trade, with live crypto option chains.'], ['company', 'Company', 'Every SEC filing of one company, next to what insiders and House members did.']];
 async function start() {
   const host = $('#startOut'); if (host.firstChild) return; const now = h('div', { class: 'hub-now' }, h('div', {}, h('span', { class: 'spin', style: 'display:inline-block;vertical-align:-3px' }), 'Asking the sources')), gist = h('p', { class: 'hub-gist' }), fact = Object.fromEntries(startCards.map(([k]) => [k, h('span', { class: 'fact' })]));
   fill(host, h('header', { class: 'hub-hero' }, h('h1', {}, 'Market Super Intelligence Engine'), h('p', { class: 'hub-intro' }, 'One place for insiders, Congress, the market cycle and the news. Press ', h('kbd', {}, 'B'), ' for the brief, ', h('kbd', {}, 'I'), ' insiders, ', h('kbd', {}, 'Y'), ' cycle, ', h('kbd', {}, 'N'), ' news, ', h('kbd', {}, 'H'), ' to come back here.'), gist, now), h('ul', { class: 'hub-cards' }, startCards.map(([k, t, p]) => h('li', {}, h('a', { class: 'hub-card', href: '#' + k }, h('h2', {}, t), h('p', {}, p, fact[k]), h('span', { class: 'arrow' }, 'Open →'))))));
@@ -254,7 +255,7 @@ async function portfolio() {
 }
 
 // ---------- pages, keys, theme ----------
-const PAGES = { start, brief, cycle, news: newsPage, insiders, sentiment, politics: congress, build, portfolio, options: () => {}, company: () => {}, holders, contracts: () => kLoaded || contracts(), lobbying }, OLD = { congress: 'politics' };
+const PAGES = { start, brief, cycle, news: newsPage, insiders, sentiment, politics: congress, build, portfolio, backtest: () => backtest($('#xout'), { title }), options: () => {}, company: () => {}, holders, contracts: () => kLoaded || contracts(), lobbying }, OLD = { congress: 'politics' };
 function route(e) {
   let [id, arg] = decodeURIComponent(location.hash.slice(1)).split(/=(.*)/s); id = OLD[id] || id; if (!PAGES[id]) id = 'start'; for (const p of $$('[data-panel]')) p.hidden = p.dataset.panel !== id; for (const a of $$('#links a')) a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   $('#nav').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false'); const on = $('#links [aria-current]'), bar = $('#links'); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = on.offsetLeft - bar.offsetLeft - 40; document.title = `${id === 'start' ? 'Market Super Intelligence Engine' : on?.firstChild.textContent.trim() || 'Stock Trends'} · Stock Trends`; if (e) scrollTo(0, 0);
