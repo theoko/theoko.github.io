@@ -67,15 +67,6 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 12/24/2025 Saints and Feast
 URL:https://www.nativitygochurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:fcm7s6-1y1ejba@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:Christmas Eve
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:http://annunciationcathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:fcm7s6-1opi7ec@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261224
@@ -83,6 +74,15 @@ DTEND;VALUE=DATE:20261225
 SUMMARY:Christmas Eve
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fcm7s6-1y1ejba@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Christmas Eve
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:http://annunciationcathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:16l5v0x-80yvhw@greek-community-events
@@ -184,15 +184,6 @@ DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:l6sdm0-au7e8v@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T000000Z
-SUMMARY:Vesperal Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:http://annunciationcathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:l6sdm0-tg9i21@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T230000Z
@@ -200,6 +191,15 @@ DTEND:20261225T020000Z
 SUMMARY:Vesperal Divine Liturgy
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:l6sdm0-au7e8v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T230000Z
+DTEND:20261225T000000Z
+SUMMARY:Vesperal Divine Liturgy
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:http://annunciationcathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:12snmjr-1ybe509@greek-community-events
@@ -279,15 +279,6 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgesouthgate.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:lv09ut-1n9ocus@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T150000Z
-DTEND:20261225T163000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:http://annunciationcathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:lv09ut-1xv3wgj@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T150000Z
@@ -304,6 +295,15 @@ DTEND:20261225T160000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lv09ut-1n9ocus@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T150000Z
+DTEND:20261225T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:http://annunciationcathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:dr2eb5-11h5xjq@greek-community-events
@@ -436,15 +436,6 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:http://annunciationcathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1vi4izb-1jfy7wq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T150000Z
-DTEND:20261227T163000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:http://annunciationcathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1vi4izb-1p2akmp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T150000Z
@@ -480,6 +471,15 @@ DTEND:20261227T163000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vi4izb-1jfy7wq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T150000Z
+DTEND:20261227T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:http://annunciationcathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:lvet62-1s0gjhi@greek-community-events
@@ -845,15 +845,6 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:http://annunciationcathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:148es2e-1dn3f4r@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T150000Z
-DTEND:20270103T163000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:http://annunciationcathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:148es2e-lr0q7k@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T150000Z
@@ -889,6 +880,15 @@ DTEND:20270103T163000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:148es2e-1dn3f4r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:http://annunciationcathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:d9idry-1197pgf@greek-community-events
@@ -1399,15 +1399,6 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:http://annunciationcathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1yrbu7e-tzevbr@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T150000Z
-DTEND:20270110T163000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:http://annunciationcathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1yrbu7e-18jmoao@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T150000Z
@@ -1443,6 +1434,15 @@ DTEND:20270110T163000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yrbu7e-tzevbr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T150000Z
+DTEND:20270110T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:http://annunciationcathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:izwx9i-1t7u3ys@greek-community-events
@@ -1667,15 +1667,6 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:http://annunciationcathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1jfeqxn-w5bldq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T150000Z
-DTEND:20270117T163000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:http://annunciationcathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1jfeqxn-daean1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T150000Z
@@ -1711,6 +1702,15 @@ DTEND:20270117T163000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jfeqxn-w5bldq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T150000Z
+DTEND:20270117T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:http://annunciationcathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1bbkx2w-3pie7a@greek-community-events
@@ -2004,15 +2004,6 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:http://annunciationcathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1sdy22p-xvb024@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270124T150000Z
-DTEND:20270124T163000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:http://annunciationcathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1sdy22p-l6802j@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T150000Z
@@ -2048,6 +2039,15 @@ DTEND:20270124T163000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sdy22p-xvb024@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T150000Z
+DTEND:20270124T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:http://annunciationcathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1gibmdc-1tlk0c6@greek-community-events
@@ -2409,15 +2409,6 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:http://annunciationcathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1oovy9r-boeieu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270131T150000Z
-DTEND:20270131T163000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:http://annunciationcathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1oovy9r-ijjch5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T150000Z
@@ -2453,6 +2444,15 @@ DTEND:20270131T163000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oovy9r-boeieu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T150000Z
+DTEND:20270131T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:http://annunciationcathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:14muxy-ygv6q9@greek-community-events

@@ -21,7 +21,7 @@ python3 -m http.server 8000      # then open http://localhost:8000
 node --test tests/*.test.mjs     # Node 22.7 or newer
 ```
 
-Shared styles and helpers are in `assets/`. `index.html` is the home page; its lines about each app come from `data/home/index.json`, which `scripts/home.mjs` writes after the other collectors.
+Shared styles and helpers are in `assets/`. `index.html` is the home page; its lines about each app come from `data/home/index.json`, which `scripts/home.mjs` writes after the other collectors. Each page names all of its modules in its head, so that a browser fetches them together. After an import changes, run `node scripts/heads.mjs`; a test fails until then.
 
 ## Data
 
@@ -31,4 +31,4 @@ Optional: set the repository variable `SEC_CONTACT` to an address where the SEC 
 
 ## Third-party code
 
-[Leaflet](https://leafletjs.com) (BSD-2), [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0), [Tesseract.js](https://github.com/naptha/tesseract.js) with its English and Greek data (Apache-2.0) and [QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) are in `assets/vendor/` with their licenses. `src/`, `dist/`, `package.json` and `webpack.config.js` belong to the 2019 version of the site and are not used.
+[Leaflet](https://leafletjs.com) (BSD-2), [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0), [Tesseract.js](https://github.com/naptha/tesseract.js) with its English and Greek data (Apache-2.0) and [QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) are in `assets/vendor/` with their licenses. So are the fonts Inter, JetBrains Mono, Space Grotesk, Source Sans 3, Source Code Pro, Instrument Serif, IBM Plex Mono and Roboto (SIL Open Font License 1.1). `src/`, `dist/`, `package.json` and `webpack.config.js` belong to the 2019 version of the site and are not used.
