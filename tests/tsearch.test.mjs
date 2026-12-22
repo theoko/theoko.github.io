@@ -50,6 +50,8 @@ test('links: a note opens in teddy, an article on Wikipedia, and an article keep
 test('connections: the shortest chain is found, it avoids the page everyone links to, and an unlinked page has none', () => {
   const nb = [[1, 2], [0, 3], [0, 3], [1, 2, 4], [3], []]; assert.deepEqual(chain(nb, [0, 1, 0.1, 0, 0, 0], 0, 4), [0, 2, 3, 4]); assert.equal(chain(nb, [0, 0, 0, 0, 0, 0], 0, 5), null); assert.deepEqual(chain(nb, [], 2, 2), [2]);
   const e = E(); assert.deepEqual(named(e, 'how are cooking basics and astronomy history connected').map(i => e.docs[i].t), ['Cooking basics', 'Astronomy history']); assert.equal(relation(e, 'cooking basics', sentences), null); assert.ok(relation(e, 'cooking basics vs astronomy history', sentences));
+  const say = (...b) => relation({ nb: [[1, 2, 3], [0, 2, 3], [0, 1], [0, 1]], ix: { pr: [1, 1, 3, 2] }, docs: ['Ada', 'Bob', 'Cy', 'Dee'].map((t, i) => ({ t, b: b[i], i })), titles: new Map([['ada', 0], ['bob', 1], ['cy', 2], ['dee', 3]]) }, 'how are Ada and Bob connected', x => [x]).quote?.d.t;
+  assert.equal(say('A page.', 'A page.', 'His work is known from Ada and Bob.', 'Ada and Bob built the bridge.'), 'Dee'); assert.equal(say('She met Bob and Ada stayed.', '', '', 'Ada and Bob built the bridge.'), 'Ada'); assert.equal(say('', '', 'His work is known from Ada and Bob.', ''), undefined);
 });
 test('answers: projects by name only, follow-ups keep their subject', () => {
   assert.deepEqual(findProjects('Stock Trends').map(p => p.id), ['stock-trends']); assert.deepEqual(findProjects('get my coat').map(p => p.id), ['getmycoat']); assert.deepEqual(findProjects('stock'), []); assert.equal(findProjects('coat check', true)[0].id, 'getmycoat');
