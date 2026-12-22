@@ -31,3 +31,5 @@ dialog.paste{width:min(94vw,760px);padding:12px}dialog.paste::backdrop{backgroun
 .cmd.long pre{max-height:7.4em;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.paste .cmd.long{margin:10px 0}.paste .cmd.long+textarea{min-height:min(30vh,220px)}
 .made{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:4px}.made .mono{overflow-wrap:anywhere}.etabs small{color:#7f7f7f;font-size:11px}
 .pick summary{cursor:pointer;font-weight:600}.pick label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}.pick label>input{flex:none;margin-top:3px}.pick label>span{min-width:0;overflow-wrap:anywhere}.pick label .small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.pick>p{margin-top:10px}
+/* Known security holes: one line for each package, the rest opens. */
+.hole{border-top:1px solid var(--line)}.hole>summary{flex-wrap:wrap;gap:4px 10px;padding:7px 0;color:var(--fg);overflow-wrap:anywhere}.hole>div{padding:2px 0 14px}.hole ul{margin:0;padding-left:18px}.hole li+li{margin-top:10px}.hole li p{overflow-wrap:anywhere}.holes h3:focus{outline:none}
