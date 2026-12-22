@@ -1,5 +1,5 @@
 // The files that give everyone on a project the same tools: a dev container, the databases and the checks on GitHub. Pure functions that return text, nothing in here runs.
-import { TOOLS } from './registry.js'; import { fits, lowest } from './doctor.js';
+import { TOOLS } from './registry.js'; import { fits, lowest } from './doctor.js'; import { forSystem } from './start.js';
 const byId = new Map(TOOLS.map(t => [t.id, t])), F = 'ghcr.io/devcontainers/features/', today = () => new Date().toISOString().slice(0, 10);
 
 /**
@@ -50,7 +50,7 @@ export const safe = c => !/^cd "/.test(c) || /^cd "[\w ./@+-]+" && /.test(c), on
 export function projectFiles({ tools, asks = new Map(), project = [], tests = [], real = false }, { lines = {}, images = {}, day } = {}) {
   const has = id => tools.includes(id), versions = [], at = id => { const a = asks.get(id), p = pickLine(id, a?.range, lines[id], images[id], day); if (p) versions.push({ id, name: byId.get(id).name.replace(/ (LTS|3)$/, ''), ...p, ...(a && { want: a.range, from: a.from }) }); return p?.version || ''; };
   const npm = NPM.filter(has), langs = Object.keys(LANGUAGES).filter(id => has(id) || (id === 'node' && npm.length) || (id === 'java' && ['maven', 'gradle', 'kotlin', 'scala', 'sbt', 'tomcat'].some(has)) || (id === 'python' && [...PIPX, 'jupyter'].some(has)) || (id === 'php' && has('composer'))), v = Object.fromEntries(langs.map(id => [id, id === 'rust' ? '' : at(id)])), dbs = Object.keys(DATABASES).filter(has).map(id => ({ id, ...DATABASES[id], v: at(id) }));
-  const commands = [...new Set(project)].filter(c => c !== 'VENV'), run = commands.filter(safe), skipped = [...commands, ...tests].filter(c => !safe(c)), checks = tests.filter(safe), tagOf = id => (id === 'rust' ? '1' : (LANGUAGES[id].tag || (x => x))(v[id])), inside = id => images[id]?.includes(v[id]) ?? true;
+  const commands = [...new Set(project.map(c => forSystem(c, 'linux')))].filter(c => c && c !== 'VENV'), run = commands.filter(safe), skipped = [...commands, ...tests].filter(c => !safe(c)), checks = tests.filter(safe), tagOf = id => (id === 'rust' ? '1' : (LANGUAGES[id].tag || (x => x))(v[id])), inside = id => images[id]?.includes(v[id]) ?? true;
   // A language gives the image only when that image exists. Otherwise a plain one gets the version as a feature.
   const main = langs.find(id => (id === 'rust' || v[id]) && inside(id)), image = main ? `mcr.microsoft.com/devcontainers/${LANGUAGES[main].image || main}:${tagOf(main)}` : 'mcr.microsoft.com/devcontainers/base:ubuntu', features = {};
   for (const id of langs) if (id !== main) features[F + LANGUAGES[id].feature] = v[id] ? { version: id === 'dotnet' ? tagOf(id) : v[id] } : {}; const build = { ...(has('maven') && { installMaven: true }), ...(has('gradle') && { installGradle: true }) }; if (Object.keys(build).length) features[F + 'java:1'] = { version: main === 'java' ? 'none' : v.java || 'latest', ...build };

@@ -7,7 +7,7 @@ test('start: every framework has a way to start, and nothing else has', () => {
   for (const [name, l] of Object.entries(START)) for (const s of l) { assert.ok(s.run, name); assert.ok(s.at || s.says, `${name} says neither where it answers nor what happens`); if (s.at) assert.match(s.at, /^http:\/\/localhost:\d{4}(\/|$)/); }
 });
 test('start: the folder a project starts in is one that its commands make', () => {
-  for (const s of STACKS) { const { project, starts } = begin([s]); for (const x of starts) if (x.in) assert.ok(project.some(c => typeof c === 'string' && new RegExp(`(^|[ =])${x.in}( |"|$|\\.zip)`).test(c)), `${s.name}: nobody makes ${x.in}`); }
+  for (const s of STACKS) { const { project, starts } = begin([s]); for (const x of starts) if (x.in) for (const os of Object.keys(OS)) assert.ok(project.map(c => forSystem(c, os)).some(c => new RegExp(`(^|[ =])${x.in}( |"|$|\\.zip)`).test(c)), `${s.name}: nobody makes ${x.in} on ${os}`); }
 });
 test('start: two frameworks do not make the same folder', () => {
   const { project, starts } = wish('React with Laravel'), text = project.join('\n'); assert.ok(!/\bmy-app\b/.test(text), text); assert.match(text, /laravel-app/); assert.match(text, /react-app/); assert.deepEqual(starts.map(s => s.in).sort(), ['laravel-app', 'react-app']);
@@ -16,7 +16,9 @@ test('start: two frameworks do not make the same folder', () => {
 test('start: a framework that begins with SQLite says where the named server is set, and Phoenix and Rails get it at once', () => {
   assert.match(wish('Django with PostgreSQL').starts[0].says, /begins with SQLite.*PostgreSQL is set in DATABASES/); assert.equal(wish('Django').starts[0].says, '');
   assert.match(wish('Phoenix').project.join(), /--database sqlite3/); const p = wish('Phoenix with Postgres'); assert.doesNotMatch(p.project.join(), /--database/); assert.match(p.starts[0].says, /looks for PostgreSQL/);
-  assert.match(wish('Rails with Postgres').project.join(), /--database=postgresql/); assert.doesNotMatch(wish('Rails').project.join(), /--database/);
+  const rails = (text, os) => plan(wish(text), os).project.join('\n'); for (const os of Object.keys(OS)) { assert.match(rails('Rails with Postgres', os), /rails new my-app --database=postgresql$/m); assert.doesNotMatch(rails('Rails', os), /--database/); }
+  // The gems of Ubuntu and Arch belong to the system, so a person's own go to the home folder and the project remembers it.
+  for (const os of ['linux', 'arch']) assert.match(rails('Rails', os), /^GEM_HOME=.* BUNDLE_PATH="(.+)" gem exec rails new my-app\n\(cd my-app && bundle config set --local path "\1"\)$/m); assert.match(rails('Rails', 'fedora'), /\ngem exec rails new my-app$/); assert.equal(rails('Rails', 'mac'), 'gem exec rails new my-app');
 });
 test('start: two that want one port are named', () => { assert.deepEqual(clashes(wish('Flask and Laravel').starts).map(x => x.sort()), [['8000', 'Flask', 'Laravel']]); assert.deepEqual(clashes(wish('React with Django').starts), []); });
 test('start: what only one system needs shows up there and nowhere else', () => {

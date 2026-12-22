@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Makes a new project with every framework of Dev Env AI the way the page says, starts it, and asks its address for an answer.
 // Usage: node scripts/try-start.mjs linux|fedora|arch [node|python|other|a framework ...]   It installs things, so run it in a container only, as a person who may use sudo.
-import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawn, spawnSync } from 'node:child_process';
+import fs from 'node:fs'; import os from 'node:os'; import net from 'node:net'; import path from 'node:path'; import { spawn, spawnSync } from 'node:child_process';
 import { STACKS } from '../dev-env-ai/registry.js'; import { plan, script } from '../dev-env-ai/planner.js'; import { begin, typing } from '../dev-env-ai/start.js'; import { isLinux } from '../dev-env-ai/linux.js';
 const [system, ...want] = process.argv.slice(2), groupOf = s => (['node', 'python'].includes(s.tools[0]) ? s.tools[0] : 'other'), stacks = STACKS.filter(s => !want.length || want.includes(s.name) || want.includes(groupOf(s)));
 if (!isLinux(system) || !stacks.length) { console.error('Usage: node scripts/try-start.mjs linux|fedora|arch [node|python|other|a framework ...]'); process.exit(2); }
@@ -15,13 +15,17 @@ const dir = fs.mkdtempSync(path.join(home, 'start-')), tail = (s, n = 25) => s.r
 const file = (name, text) => { const f = path.join(dir, name.replace(/\W/g, '-') + '.sh'); fs.writeFileSync(f, text); return f; };
 /** Runs a file in a terminal of its own, as a person would, so that a question shows itself by never getting an answer. The two that a person does get are answered above: npm may fetch a tool, and Angular may not collect anything. The terminal needs a width, or the waiting signs of some programs never end. */
 const typed = (f, cwd, minutes) => { const r = spawnSync('timeout', ['-k', '10', String(minutes * 60), 'script', '-qefc', `stty cols 120 rows 40; bash ${f}`, '/dev/null'], { cwd, env, encoding: 'utf8', input: '', maxBuffer: 1e9 }); return { good: r.status === 0, late: r.status === 124 || r.status === 137, out: (r.stdout || '') + (r.stderr || '') + (r.error?.message || '') }; };
+const taken = async at => { const { hostname, port } = new URL(at); for (const host of [hostname, '127.0.0.1', '::1']) if (await new Promise(ok => { const s = net.connect({ host, port: +port }); s.on('connect', () => { s.destroy(); ok(true); }); s.on('error', () => ok(false)); })) return true; return false; };
+/** Ends whatever a start left behind. Some servers put their helpers into a group of their own, so they are known by a mark in their surroundings. */
+const sweep = mark => { for (const id of fs.readdirSync('/proc').filter(x => /^\d+$/.test(x))) try { if (fs.readFileSync(`/proc/${id}/environ`, 'utf8').includes(`TRY_START=${mark}`)) process.kill(+id, 'SIGKILL'); } catch { /* it is gone, or somebody else's */ } };
 /** Starts a file, waits for its address, and stops it with everything it started. */
 async function answers(f, cwd, at, minutes) {
-  let out = '', over = null; const p = spawn('bash', [f], { cwd, env, detached: true }); p.stdout.on('data', d => { out += d; }); p.stderr.on('data', d => { out += d; }); p.on('exit', c => { over = c ?? 1; });
+  if (await taken(at)) return { status: 0, out: 'Something else is at this address already.', over: null };
+  let out = '', over = null; const mark = path.basename(f) + process.pid, p = spawn('bash', [f], { cwd, env: { ...env, TRY_START: mark }, detached: true }); p.stdout.on('data', d => { out += d; }); p.stderr.on('data', d => { out += d; }); p.on('exit', c => { over = c ?? 1; });
   // Some answer 503 until they have warmed up.
   const until = Date.now() + minutes * 60000; let status = 0; while ((!status || status > 499) && over === null && Date.now() < until) {
     await sleep(1500); try { const r = await fetch(at, { signal: AbortSignal.timeout(60000) }); status = r.status; await r.text(); } catch { /* not yet */ } }
-  try { process.kill(-p.pid, 'SIGTERM'); await sleep(1500); process.kill(-p.pid, 'SIGKILL'); } catch { /* it is gone already */ } return { status, out, over };
+  const ended = over; try { process.kill(-p.pid, 'SIGTERM'); await sleep(1500); process.kill(-p.pid, 'SIGKILL'); } catch { /* it is gone already */ } sweep(mark); await sleep(500); return { status, out, over: ended };
 }
 for (const s of stacks) {
   const began = Date.now(), tools = s.tools.filter(t => !LEAVE.includes(t)), { project, starts, asks } = begin([s], tools), p = plan({ tools, project, begin: starts, asks }, system), cwd = path.join(dir, s.name.replace(/\W/g, '-')); fs.mkdirSync(cwd);
