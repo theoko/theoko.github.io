@@ -6,6 +6,32 @@ X-WR-CALNAME:Greek events: San Francisco Bay Area
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
+UID:knclu8-1yldqp8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:☦️ Forefeast of the Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/22/2026 Saints and Feast
+ s: Forefeast of the Nativity\; Great Martyr Anastasia of Rome\; Martyrs C
+ hrysogonus and Theodota\; Church of the Holy Sepulchre Strict Fast Epistl
+ e Reading: Hebrews 9:8-23 Brethren\, by this the Holy Spir\nAnnunciation 
+ Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:knclu8-16m1n5z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:☦️ Forefeast of the Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/22/2026 Saints and Feast
+ s: Forefeast of the Nativity\; Great Martyr Anastasia of Rome\; Martyrs C
+ hrysogonus and Theodota\; Church of the Holy Sepulchre Strict Fast Epistl
+ e Reading: Hebrews 9:8-23 Brethren\, by this the Holy Spir\nSaints Consta
+ ntine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:eawuhw-7xoqi0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261222T163000Z
@@ -33,6 +59,15 @@ DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1btxlee-z4yjul@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T010000Z
+DTEND:20261223T020000Z
+SUMMARY:Vespers
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:yesdip-qpv80o@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261223T020000Z
@@ -40,6 +75,32 @@ DTEND:20261223T030000Z
 SUMMARY:Small Paraklesis
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:kxc7j7-1yvdce7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:☦️ Forefeast of the Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/23/2026 Saints and Feast
+ s: Forefeast of the Nativity\; 10 Martyrs of Crete\; Paul of Neo-Caesarea
+ \; Founding of Agia Sophia\; Naoum the Illuminator\; Nicholas & John the 
+ New Martyrs Strict Fast Epistle Reading: Hebrews 10:1-18 Br\nAnnunciation
+  Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kxc7j7-16c21h0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:☦️ Forefeast of the Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/23/2026 Saints and Feast
+ s: Forefeast of the Nativity\; 10 Martyrs of Crete\; Paul of Neo-Caesarea
+ \; Founding of Agia Sophia\; Naoum the Illuminator\; Nicholas & John the 
+ New Martyrs Strict Fast Epistle Reading: Hebrews 10:1-18 Br\nSaints Const
+ antine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:192xqce-ewlh9n@greek-community-events
@@ -60,6 +121,15 @@ DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:18ob84x-1gsvoua@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T010000Z
+DTEND:20261224T020000Z
+SUMMARY:Vespers
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:11pagf-y8m10y@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T020000Z
@@ -68,6 +138,32 @@ SUMMARY:Vesperal Liturgy to Commemorate the Saints of the Week.
 DESCRIPTION:Saint Basil Greek Orthodox Church
 URL:https://www.stbasil.com/new-events/2026/11/21/entrance-of-the-theotoko
  s-into-the-temple-34zmn-awsff-zg5mz-m5ech-fzn23-89jmz-mw5s9
+END:VEVENT
+BEGIN:VEVENT
+UID:etof5f-1y1ejba@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:☦️ Eve of the Nativity of Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/24/2026 Saints and Feast
+ s: Eve of the Nativity of Christ\; Martyr Eugenia and those with her Stri
+ ct Fast Epistle Reading: Hebrews 1:1-12 IN MANY AND VARIOUS WAYS God spok
+ e of old to our fathers by the prophets\; but in these l\nAnnunciation Gr
+ eek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:etof5f-1622fs1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:☦️ Eve of the Nativity of Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/24/2026 Saints and Feast
+ s: Eve of the Nativity of Christ\; Martyr Eugenia and those with her Stri
+ ct Fast Epistle Reading: Hebrews 1:1-12 IN MANY AND VARIOUS WAYS God spok
+ e of old to our fathers by the prophets\; but in these l\nSaints Constant
+ ine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:gkg5n8-1sjsu4t@greek-community-events
@@ -89,6 +185,15 @@ DESCRIPTION:If you are unable to attend service you can watch online here
 URL:https://www.goholycross.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:r8xf1i-12rpcy5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T163000Z
+DTEND:20261224T190000Z
+SUMMARY:Vesperal Liturgy of Eve of the Nativity
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ygzg69-17z7ywj@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T170000Z
@@ -99,6 +204,15 @@ DESCRIPTION:If you are unable to attend service you can watch online here
 URL:https://www.goholycross.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:199mfsn-t9ibnf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T170000Z
+DTEND:20261224T190000Z
+SUMMARY:Royal Hours
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:pyr66d-1db5i02@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T180000Z
@@ -106,6 +220,15 @@ DTEND:20261224T193000Z
 SUMMARY:Royal Hours for the Nativity of Christ
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xjwmn7-1dhnxv3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T010000Z
+DTEND:20261225T020000Z
+SUMMARY:9th Hour - Pre-Communion Prayers
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:17e2grc-mxadms@greek-community-events
@@ -124,6 +247,15 @@ DTEND:20261225T030000Z
 SUMMARY:Vesperal Liturgy for the Nativity of Christ
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1j02rg0-hunsac@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T013000Z
+DTEND:20261225T023000Z
+SUMMARY:Vesperal Divine Liturgy
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1dg1z85-1rumxa9@greek-community-events
@@ -155,6 +287,41 @@ DESCRIPTION:If you are unable to attend service you can watch online here
 URL:https://www.goholycross.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:14a49hj-8ayh6v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Nativity of Christ
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tvnapm-1ybe509@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:The Nativity of Our Lord and Savior\, Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/25/2026 Saints and Feast
+ s: The Nativity of Our Lord and Savior\, Jesus Christ\; The Adoration of 
+ the Magi\; The Commemoration of the Shepherds Fast Free Matins Gospel Rea
+ ding: Matthew 1:18-25 The birth of Jesus Christ took plac\nAnnunciation G
+ reek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tvnapm-15s2u32@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:The Nativity of Our Lord and Savior\, Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/25/2026 Saints and Feast
+ s: The Nativity of Our Lord and Savior\, Jesus Christ\; The Adoration of 
+ the Magi\; The Commemoration of the Shepherds Fast Free Matins Gospel Rea
+ ding: Matthew 1:18-25 The birth of Jesus Christ took plac\nSaints Constan
+ tine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:13263o1-zzpmf5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T163000Z
@@ -180,6 +347,24 @@ DTEND:20261225T173000Z
 SUMMARY:Orthros - Nativity of Christ
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1opnagi-bligtm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T163000Z
+DTEND:20261225T183000Z
+SUMMARY:Orthros + Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12ujd68-138z51d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T170000Z
+DTEND:20261225T180000Z
+SUMMARY:Matins
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1jl047-l3rzik@greek-community-events
@@ -211,6 +396,15 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:lv09ut-1ozzz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T180000Z
+DTEND:20261225T190000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:s39kwe-1qxpslq@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T180000Z
@@ -228,6 +422,41 @@ DTEND:20261225T220000Z
 SUMMARY:Christmas Brunch
 DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ytyvr-1xhfbxc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Afterfeast of the Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/26/2026 Saints and Feast
+ s: Afterfeast of the Nativity\; Synaxis of the Theotokos\; Euthemios the 
+ Confessor\; Hieromartyr Constantine of Russia\; Constantius the Holy Mart
+ yr\; Barlaam of Valaam Fast Free Epistle Reading: I Timothy\nAnnunciation
+  Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ytyvr-15i38e3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Afterfeast of the Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/26/2026 Saints and Feast
+ s: Afterfeast of the Nativity\; Synaxis of the Theotokos\; Euthemios the 
+ Confessor\; Hieromartyr Constantine of Russia\; Constantius the Holy Mart
+ yr\; Barlaam of Valaam Fast Free Epistle Reading: I Timothy\nSaints Const
+ antine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:bw1nf-8ky2vu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Synaxis of the Theotokos
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1eple55-jgw0s4@greek-community-events
@@ -257,6 +486,15 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1nj85mz-rsvmwh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T010000Z
+DTEND:20261227T020000Z
+SUMMARY:Great Vespers
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:j0kpv4-9jihd7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T013000Z
@@ -265,6 +503,41 @@ SUMMARY:Great Vespers
 DESCRIPTION:If you are unable to attend service you can watch online here 
  .\nGreek Orthodox Church
 URL:https://www.goholycross.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vspfh3-8uxokt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:St. Steven the First Martyr
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:55t03n-1xrexmb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Sunday after Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/27/2026 Saints and Feast
+ s: Sunday after Nativity\; Afterfeast of the Nativity\; Protomartyr Steve
+ n\; Theodore the Branded\; Theodore\, Patriarch of Constantinople Fast Fr
+ ee Plagal of the First Tone Eothinon 8 Matins Gospel Readin\nAnnunciation
+  Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:55t03n-1583mp4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Sunday after Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/27/2026 Saints and Feast
+ s: Sunday after Nativity\; Afterfeast of the Nativity\; Protomartyr Steve
+ n\; Theodore the Branded\; Theodore\, Patriarch of Constantinople Fast Fr
+ ee Plagal of the First Tone Eothinon 8 Matins Gospel Readin\nSaints Const
+ antine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:j6twn8-jzn5ck@greek-community-events
@@ -284,6 +557,24 @@ DTEND:20261227T180000Z
 SUMMARY:Matins
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ikfx1x-14kle55@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T161500Z
+DTEND:20261227T193000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mqba8c-52cb7d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T163000Z
+DTEND:20261227T173000Z
+SUMMARY:Matins
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1etu27z-5boy6@greek-community-events
@@ -325,6 +616,15 @@ DESCRIPTION:https://www.annunciation.org/live-stream\nAnnunciation Greek O
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1vi4izb-99obv1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T180000Z
+DTEND:20261227T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:180mmrq-18aofko@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T180000Z
@@ -344,6 +644,67 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:8594i6-2c5pnu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:20\,000 Martyrs burned in Nicomedia
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/28/2026 Saints and Feast
+ s: 20\,000 Martyrs burned in Nicomedia\; Martyr Glycerus\; Simon of Simon
+ opetra\; Afterfeast of the Nativity Fast Free Epistle Reading: Hebrews 11
+ :17-31 Brethren\, by faith Abraham\, when he was tested\, off\nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8594i6-14y4105@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:20\,000 Martyrs burned in Nicomedia
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/28/2026 Saints and Feast
+ s: 20\,000 Martyrs burned in Nicomedia\; Martyr Glycerus\; Simon of Simon
+ opetra\; Afterfeast of the Nativity Fast Free Epistle Reading: Hebrews 11
+ :17-31 Brethren\, by faith Abraham\, when he was tested\, off\nSaints Con
+ stantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1frylo5-4p3n68@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:St. Demosthenes the New-Martyr
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:105nnpe-2m5bct@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:14\,000 infants (Holy Innocents) slain by Herod in Bethlehem
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/29/2026 Saints and Feast
+ s: 14\,000 infants (Holy Innocents) slain by Herod in Bethlehem\; Abbot M
+ arcellus\; Thaddeus the Confessor\; Afterfeast of the Nativity\; George\,
+  Bishop of Nicomedia Fast Free Epistle Reading: Hebrews 2:11\nAnnunciatio
+ n Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:105nnpe-14o4fb6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:14\,000 infants (Holy Innocents) slain by Herod in Bethlehem
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/29/2026 Saints and Feast
+ s: 14\,000 infants (Holy Innocents) slain by Herod in Bethlehem\; Abbot M
+ arcellus\; Thaddeus the Confessor\; Afterfeast of the Nativity\; George\,
+  Bishop of Nicomedia Fast Free Epistle Reading: Hebrews 2:11\nSaints Cons
+ tantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:x8u1dk-69zosx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261230T020000Z
@@ -351,6 +712,32 @@ DTEND:20261230T030000Z
 SUMMARY:Small Paraklesis
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v29lso-1s9nrv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Great Martyr Anysia
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/30/2026 Saints and Feast
+ s: Great Martyr Anysia\; Gideon the New\; Martyr Philetaerus\; Archimandr
+ ite Leondus\; Afterfeast of the Nativity Fast Free Epistle Reading: James
+  1:1-18 James\, a servant of God and of the Lord Jesus Chri\nAnnunciation
+  Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v29lso-5zey3o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Great Martyr Anysia
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/30/2026 Saints and Feast
+ s: Great Martyr Anysia\; Gideon the New\; Martyr Philetaerus\; Archimandr
+ ite Leondus\; Afterfeast of the Nativity Fast Free Epistle Reading: James
+  1:1-18 James\, a servant of God and of the Lord Jesus Chri\nSaints Const
+ antine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ai187j-1upfenb@greek-community-events
@@ -362,6 +749,32 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:v7awcn-1ia22w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Apodosis of Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/31/2026 Saints and Feast
+ s: Apodosis of Nativity\; Righteous Melania\; Zoticus\, Patron of Orphans
+  Fast Free Epistle Reading: James 1:19-27 My beloved brethren\, let every
+  man be quick to hear\, slow to speak\, slow to anger\, for t\nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:v7awcn-69ejsn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Apodosis of Nativity
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/31/2026 Saints and Feast
+ s: Apodosis of Nativity\; Righteous Melania\; Zoticus\, Patron of Orphans
+  Fast Free Epistle Reading: James 1:19-27 My beloved brethren\, let every
+  man be quick to hear\, slow to speak\, slow to anger\, for t\nSaints Con
+ stantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:y3wtmi-1igoxb3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T010000Z
@@ -371,6 +784,71 @@ SUMMARY:Great Vespers - St. Basil the Great & Circumcision of our Lord and
 LOCATION:Ascension Cathedral\, 4700 Lincoln Ave\, Oakland\, CA 94602\, USA
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:13wsfyp-13gjauv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T020000Z
+DTEND:20270101T033000Z
+SUMMARY:Vesperal Liturgy of St. Basil AT ST. BASIL CHURCH -Potluck to foll
+ ow
+LOCATION:St. Basil Church
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qyhkj6-13gjauv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T020000Z
+DTEND:20270101T033000Z
+SUMMARY:Vespers AT ST. BASIL CHURCH -Potluck to follow
+LOCATION:St. Basil Church
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:i127x4-1b9c5zg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Circumcision of Our Lord and Savior Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/01/2027 Saints and Feast
+ s: Circumcision of Our Lord and Savior Jesus Christ\; Basil the Great\; E
+ mmelia\; Gregory\, Bishop of Nanzianzos\; Peter the New Martyr of the Pel
+ oponnesos\; Theodotos the Martyr\; Righteous Theodosios\; Mart\nAnnunciat
+ ion Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:i127x4-smhnwz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Circumcision of Our Lord and Savior Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/01/2027 Saints and Feast
+ s: Circumcision of Our Lord and Savior Jesus Christ\; Basil the Great\; E
+ mmelia\; Gregory\, Bishop of Nanzianzos\; Peter the New Martyr of the Pel
+ oponnesos\; Theodotos the Martyr\; Righteous Theodosios\; Mart\nSaints Co
+ nstantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:j142k0-1purgyi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:St. Basil the Great
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1o5mtot-u3l2y2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T161500Z
+DTEND:20270101T181500Z
+SUMMARY:Orthros & Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1javpyw-10q6u63@greek-community-events
@@ -436,6 +914,15 @@ DESCRIPTION:If you are unable to attend service you can watch online here
 URL:https://www.goholycross.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:15jmypl-8v0fib@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T173000Z
+DTEND:20270101T183000Z
+SUMMARY:Hours
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:neet93-bx74oo@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T174500Z
@@ -443,6 +930,50 @@ DTEND:20270101T194500Z
 SUMMARY:Liturgy of St Basil
 DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7rpd6o-n46fsa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T180000Z
+DTEND:20270101T190000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vjz7km-cdqtmh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T010000Z
+DTEND:20270102T020000Z
+SUMMARY:Vespers
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:srw62r-1c3az2d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Forefeast of Epiphany Begins
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/02/2027 Saints and Feast
+ s: Forefeast of Epiphany Begins\; Pope Sylvester\; Cosmas\, Abp. of Const
+ antinople\; Seraphim of Sarov\; Juliana of Lazarevskoe\; Hieromartyr Thea
+ genes of Parios\; Theopemptos\; Theodota\, Mother of the Holy A\nAnnuncia
+ tion Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:srw62r-swh9ly@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Forefeast of Epiphany Begins
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/02/2027 Saints and Feast
+ s: Forefeast of Epiphany Begins\; Pope Sylvester\; Cosmas\, Abp. of Const
+ antinople\; Seraphim of Sarov\; Juliana of Lazarevskoe\; Hieromartyr Thea
+ genes of Parios\; Theopemptos\; Theodota\, Mother of the Holy A\nSaints C
+ onstantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:15h1kku-myvsk8@greek-community-events
@@ -463,6 +994,15 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:dyu4im-1hih6n8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T010000Z
+DTEND:20270103T020000Z
+SUMMARY:Great Vespers
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:catcut-9ss2xa@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T013000Z
@@ -471,6 +1011,32 @@ SUMMARY:Great Vespers
 DESCRIPTION:If you are unable to attend service you can watch online here 
  .\nGreek Orthodox Church
 URL:https://www.goholycross.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7ki2dt-1btbdde@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Sunday before Epiphany
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/03/2027 Saints and Feast
+ s: Sunday before Epiphany\; Forefeast of the Theophany\; Prophet Malachi\
+ ; Martyr Gordios\; Genevieve of Paris\; Peter of Atroas\; Akakios the Won
+ derworker\; Thomais of Lesbos Fast Free Plagal of the Second \nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7ki2dt-t6gvax@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Sunday before Epiphany
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/03/2027 Saints and Feast
+ s: Sunday before Epiphany\; Forefeast of the Theophany\; Prophet Malachi\
+ ; Martyr Gordios\; Genevieve of Paris\; Peter of Atroas\; Akakios the Won
+ derworker\; Thomais of Lesbos Fast Free Plagal of the Second \nSaints Con
+ stantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1vpnmex-1ulndop@greek-community-events
@@ -490,6 +1056,24 @@ DTEND:20270103T180000Z
 SUMMARY:Matins
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:q3cot0-1s80zvk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T161500Z
+DTEND:20270103T193000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ntbfht-1022n8k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T163000Z
+DTEND:20270103T173000Z
+SUMMARY:Matins
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:xv5gw2-11u395n@greek-community-events
@@ -531,6 +1115,15 @@ DESCRIPTION:https://www.annunciation.org/live-stream\nAnnunciation Greek O
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:148es2e-12ivwtw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T180000Z
+DTEND:20270103T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:vew10m-1rusny1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T180000Z
@@ -550,6 +1143,41 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1ek42cd-1afdcwj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Forefeast of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/04/2027 Saints and Feast
+ s: Forefeast of the Theophany of Our Lord and Saviour Jesus Christ\; Syna
+ xis of the 70 Apostles\; Theoctistus the Righteous\; Nikephoros the Leper
+ \; Monk Zosimos and Athanasios the Notary\; Righteous Apoll\nAnnunciation
+  Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ek42cd-tgggzw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Forefeast of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/04/2027 Saints and Feast
+ s: Forefeast of the Theophany of Our Lord and Saviour Jesus Christ\; Syna
+ xis of the 70 Apostles\; Theoctistus the Righteous\; Nikephoros the Leper
+ \; Monk Zosimos and Athanasios the Notary\; Righteous Apoll\nSaints Const
+ antine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:17mtl9h-1p0snvl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:St. Nikephoros the Leper
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1xuqq94-1qki5sn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270104T163000Z
@@ -558,6 +1186,50 @@ SUMMARY:Orthros - St. Nikephoros the Leper
 LOCATION:Ascension Cathedral\, 4700 Lincoln Ave\, Oakland\, CA 94602\, USA
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1by57gw-10blkuk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270104T163000Z
+DTEND:20270104T183000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kz36wc-1a5dr7k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:☦️ Eve of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/05/2027 Saints and Feast
+ s: Eve of the Theophany of Our Lord and Saviour Jesus Christ\; Martyrs Th
+ eopemptus and Theonas\; Syncletiki of Alexandria\; Gregory of Akrita\; Ap
+ ollinaria of Egypt Strict Fast Epistle Reading: I Corinthi\nAnnunciation 
+ Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kz36wc-tqg2ov@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:☦️ Eve of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/05/2027 Saints and Feast
+ s: Eve of the Theophany of Our Lord and Saviour Jesus Christ\; Martyrs Th
+ eopemptus and Theonas\; Syncletiki of Alexandria\; Gregory of Akrita\; Ap
+ ollinaria of Egypt Strict Fast Epistle Reading: I Corinthi\nSaints Consta
+ ntine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f7nxfq-1oqt26m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Theophany Eve - Strict Fasting
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ypbyy3-unlnyf@greek-community-events
@@ -589,6 +1261,15 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1xotkwx-cjhl9h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T010000Z
+DTEND:20270106T020000Z
+SUMMARY:Vesperal Divine Liturgy
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:100ckfx-1of74t8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T020000Z
@@ -607,6 +1288,24 @@ DESCRIPTION:Eve of Theophany\nAnnunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:6wkyje-j0xo4n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T020000Z
+DTEND:20270106T050000Z
+SUMMARY:Vesperal Liturgy of St. Basil\, Blessing of the water
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17yg645-z6xxod@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T023000Z
+DTEND:20270106T033000Z
+SUMMARY:Blessing of the Waters
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:kdmsf4-1tf9fsn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T023000Z
@@ -616,6 +1315,41 @@ SUMMARY:Vesperal Liturgy & Blessing of the Waters - Eve of the Theophany o
 LOCATION:Ascension Cathedral\, 4700 Lincoln Ave\, Oakland\, CA 94602\, USA
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:gmninv-1azckah@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:The Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/06/2027 Saints and Feast
+ s: The Theophany of Our Lord and Saviour Jesus Christ\; Theophan the Recl
+ use Fast Free Matins Gospel Reading: Mark 1:9-11 At that time\, Jesus cam
+ e from Nazareth of Galilee and was baptized by John in t\nAnnunciation Gr
+ eek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gmninv-u0fodu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:The Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/06/2027 Saints and Feast
+ s: The Theophany of Our Lord and Saviour Jesus Christ\; Theophan the Recl
+ use Fast Free Matins Gospel Reading: Mark 1:9-11 At that time\, Jesus cam
+ e from Nazareth of Galilee and was baptized by John in t\nSaints Constant
+ ine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:7pcwnd-1ogtghn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Theophany
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1lu2b0x-vta0r2@greek-community-events
@@ -636,6 +1370,24 @@ SUMMARY:Orthros - Theophany of Our Lord and Savior Jesus Christ
 LOCATION:Ascension Cathedral\, 4700 Lincoln Ave\, Oakland\, CA 94602\, USA
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ezcszy-1s9ffme@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T163000Z
+DTEND:20270106T190000Z
+SUMMARY:Orthros & Divine Liturgy & Blessing of the water
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dcdzm4-19iy33x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T170000Z
+DTEND:20270106T180000Z
+SUMMARY:Matins
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:9ayfzz-e6hp8a@greek-community-events
@@ -679,6 +1431,15 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1bjl1i5-vmz5i3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T180000Z
+DTEND:20270106T190000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1gw4cjg-9moony@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T181500Z
@@ -689,6 +1450,15 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:6lcbv9-18nk3cd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T193000Z
+DTEND:20270106T203000Z
+SUMMARY:Blessing of the Waters
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:195hf6p-15l31qe@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T194500Z
@@ -696,6 +1466,59 @@ DTEND:20270106T201500Z
 SUMMARY:Blessing of the Waters
 DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1l704bf-urnkhm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T020000Z
+DTEND:20270107T030000Z
+SUMMARY:Vespers at St John the Baptist\, Carmel
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:w8j6oa-1o6tuso@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:St. John the Baptist
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dvo2rf-1apcyli@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Synaxis of John the Holy Glorious Prophet\, Baptist\, & Forerunner
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/07/2027 Saints and Feast
+ s: Synaxis of John the Holy Glorious Prophet\, Baptist\, & Forerunner\; A
+ fterfeast of the Theophany\; Cedd\, Bishop of Scotland\; Abbot Fursey of 
+ Lagny Epistle Reading: Acts 19:1-8 In those days\, while Apol\nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dvo2rf-uafa2t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Synaxis of John the Holy Glorious Prophet\, Baptist\, & Forerunner
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/07/2027 Saints and Feast
+ s: Synaxis of John the Holy Glorious Prophet\, Baptist\, & Forerunner\; A
+ fterfeast of the Theophany\; Cedd\, Bishop of Scotland\; Abbot Fursey of 
+ Lagny Epistle Reading: Acts 19:1-8 In those days\, while Apol\nSaints Con
+ stantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1en1iw1-18fizi1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T163000Z
+DTEND:20270107T183000Z
+SUMMARY:Orthros + Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1kmepdm-14dqbmv@greek-community-events
@@ -729,6 +1552,15 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:pr5d9w-r017b7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270108T010000Z
+DTEND:20270108T020000Z
+SUMMARY:Small Paraklesis
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:frhcjq-3zjf7m@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270108T020000Z
@@ -742,6 +1574,43 @@ DESCRIPTION:The St. Anastasia Fellowship (SAF) is the Addictions Ministry
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1s9j6u0-1dr8l87@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
+ hrist
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/08/2027 Saints and Feast
+ s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; Geo
+ rge of Hozeva\; Dominica the Righteous\; Attikos and Cyrus of Constantino
+ ple\; Emilianos the Confessor\, Bishop of Cyzikos\; Gregory \nAnnunciatio
+ n Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1s9j6u0-ukevrs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
+ hrist
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/08/2027 Saints and Feast
+ s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; Geo
+ rge of Hozeva\; Dominica the Righteous\; Attikos and Cyrus of Constantino
+ ple\; Emilianos the Confessor\, Bishop of Cyzikos\; Gregory \nSaints Cons
+ tantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ic5snd-1m38jly@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T010000Z
+DTEND:20270109T020000Z
+SUMMARY:Vespers
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:101bpz4-10uvnmz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270109
@@ -750,6 +1619,32 @@ SUMMARY:Married Couples Retreat
 DESCRIPTION:Resurrection Greek Orthodox Church
 URL:https://www.resurrectiongoc.com/post/married-couples-retreat-january-9
  -2027
+END:VEVENT
+BEGIN:VEVENT
+UID:1bdjreo-1dh8zj8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Martyr Polyeuctus
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/09/2027 Saints and Feast
+ s: Martyr Polyeuctus\; Eustratios the Wonderworker\; Peter\, Bishop of Se
+ baste\; Theophany Afterfeast\; Philip\, Metropolitan of Moscow Epistle Re
+ ading: Ephesians 6:10-17 Brethren\, be strong in the Lord and\nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bdjreo-uuehgr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Martyr Polyeuctus
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/09/2027 Saints and Feast
+ s: Martyr Polyeuctus\; Eustratios the Wonderworker\; Peter\, Bishop of Se
+ baste\; Theophany Afterfeast\; Philip\, Metropolitan of Moscow Epistle Re
+ ading: Ephesians 6:10-17 Brethren\, be strong in the Lord and\nSaints Con
+ stantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:14cim4l-12mr01t@greek-community-events
@@ -788,6 +1683,15 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1q6njbz-1owamld@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T010000Z
+DTEND:20270110T020000Z
+SUMMARY:Great Vespers
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:ujndr8-xxqz0z@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T013000Z
@@ -798,6 +1702,15 @@ DESCRIPTION:If you are unable to attend service you can watch online here
 URL:https://www.goholycross.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1p2uqph-ohvvvu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T020000Z
+DTEND:20270110T030000Z
+SUMMARY:Holy Unction
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1o5vjx3-19vb00m@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270110
@@ -805,6 +1718,32 @@ DTEND;VALUE=DATE:20270111
 SUMMARY:Cross Dive 2027
 DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10nu9io-19vb00m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Sunday after Epiphany
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/10/2027 Saints and Feast
+ s: Sunday after Epiphany\; Gregory of Nyssa\; Dometian\, Bishop of Melite
+ ne\; Theosebia the Deaconess\; Theophany Afterfeast\; Markianos\, Priest 
+ of the Great Church Grave Tone Eothinon 10 Matins Gospel Read\nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10nu9io-1tj3yo9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Sunday after Epiphany
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/10/2027 Saints and Feast
+ s: Sunday after Epiphany\; Gregory of Nyssa\; Dometian\, Bishop of Melite
+ ne\; Theosebia the Deaconess\; Theophany Afterfeast\; Markianos\, Priest 
+ of the Great Church Grave Tone Eothinon 10 Matins Gospel Read\nSaints Con
+ stantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:19mtbrh-18wilul@greek-community-events
@@ -824,6 +1763,24 @@ DTEND:20270110T180000Z
 SUMMARY:Matins
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1km4cp0-1ml5akw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T161500Z
+DTEND:20270110T193000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ch3zj5-nq37p0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T163000Z
+DTEND:20270110T173000Z
+SUMMARY:Matins
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:2wnw1i-i6epcn@greek-community-events
@@ -863,6 +1820,15 @@ SUMMARY:Divine Liturgy - Sunday after Theophany
 DESCRIPTION:https://www.annunciation.org/live-stream\nAnnunciation Greek O
  rthodox Cathedral
 URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yrbu7e-1q1syv8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T180000Z
+DTEND:20270110T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1uuwei0-14l8bhl@greek-community-events
@@ -914,6 +1880,32 @@ DESCRIPTION:Hosted by our Philoptochos. Proceeds go to support Saint Basil
 URL:https://www.goholycross.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:pjspa1-1a5alpl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/11/2027 Saints and Feast
+ s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; The
+ odosius the Cenobiarch\; Martyr Nikephoros of Crete\; Vitalis of Gaza Mat
+ ins Gospel Reading: Luke 6:17-23 At that time\, Jesus stoo\nAnnunciation 
+ Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pjspa1-1t94cza@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/11/2027 Saints and Feast
+ s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; The
+ odosius the Cenobiarch\; Martyr Nikephoros of Crete\; Vitalis of Gaza Mat
+ ins Gospel Reading: Luke 6:17-23 At that time\, Jesus stoo\nSaints Consta
+ ntine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:cbadtu-zdz2nw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270111T173000Z
@@ -922,6 +1914,41 @@ SUMMARY:Divine Liturgy Orthros - St. Nikephoros the Leper
 LOCATION:Ascension Cathedral\, 4700 Lincoln Ave\, Oakland\, CA 94602\, USA
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:optw74-19bbsmo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/12/2027 Saints and Feast
+ s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; Mar
+ tyr Tatiana\; Hieromartyrs Basil and John\; Martyr Mertios\; Euthasia the
+  Virgin-Martyr\; Peter of Absalom\; Benedict Epistle Reading\nAnnunciatio
+ n Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:optw74-1sz4rab@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/12/2027 Saints and Feast
+ s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; Mar
+ tyr Tatiana\; Hieromartyrs Basil and John\; Martyr Mertios\; Euthasia the
+  Virgin-Martyr\; Peter of Absalom\; Benedict Epistle Reading\nSaints Cons
+ tantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h0f9je-17zbitl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T010000Z
+DTEND:20270113T020000Z
+SUMMARY:Vespers
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1dekod-1wepszo@greek-community-events
@@ -933,6 +1960,43 @@ DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:rd5eog-19lbebn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
+ hrist
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/13/2027 Saints and Feast
+ s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; The
+  Holy Martyrs Hermylus and Stratonicus\; Theotokos - Mediatress\; Maximos
+  the Righteous\; Hilary of Poitiers\; Kentigern\, Bishop of \nAnnunciatio
+ n Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rd5eog-1sp55lc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
+ hrist
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/13/2027 Saints and Feast
+ s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; The
+  Holy Martyrs Hermylus and Stratonicus\; Theotokos - Mediatress\; Maximos
+  the Righteous\; Hilary of Poitiers\; Kentigern\, Bishop of \nSaints Cons
+ tantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:6l71k5-479hgu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T010000Z
+DTEND:20270114T040000Z
+SUMMARY:Akathist & Bible Study
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ay14yk-umk0qq@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270114T020000Z
@@ -940,6 +2004,89 @@ DTEND:20270114T033000Z
 SUMMARY:Divine Liturgy - Leave Taking of Theophany
 DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11uxkxe-1az9esi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Leavetaking of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/14/2027 Saints and Feast
+ s: Leavetaking of the Theophany of Our Lord and Saviour Jesus Christ\; Ho
+ ly Fathers Slain at Sinai and Raitho\; Hieromartyrs Plato\, Michael and N
+ icholas\; Agnes the Virgin-martyr\; Sabbas (Sava)\, Archbish\nAnnunciatio
+ n Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11uxkxe-1un2dg5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Leavetaking of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/14/2027 Saints and Feast
+ s: Leavetaking of the Theophany of Our Lord and Saviour Jesus Christ\; Ho
+ ly Fathers Slain at Sinai and Raitho\; Hieromartyrs Plato\, Michael and N
+ icholas\; Agnes the Virgin-martyr\; Sabbas (Sava)\, Archbish\nSaints Cons
+ tantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1e68hao-1qa8i6r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270115T010000Z
+DTEND:20270115T020000Z
+SUMMARY:Small Paraklesis
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c30s5g-1b990hh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:☦️ Paul of Thebes
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/15/2027 Saints and Feast
+ s: Paul of Thebes\; John the Hut-Dweller\; Pansophios the Martyr Strict F
+ ast Epistle Reading: Galatians 5:22-26\;6:1-2 Brethren\, the fruit of the
+  Spirit is love\, joy\, peace\, patience\, kindness\, goodness\,\nAnnunci
+ ation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4lskhj-88lzkw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T010000Z
+DTEND:20270116T020000Z
+SUMMARY:Vespers
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hzkn7c-1afa7ek@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Veneration of Apostle Peter's Precious Chains
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/16/2027 Saints and Feast
+ s: Veneration of Apostle Peter's Precious Chains\; Righteous Makarios of 
+ Kalogeras\; Romilo the Monk\; New-Martyr Nicholas of Mytilene\; Peusippos
+ \, Elasippos\, Mesippos\, and Neonilla Epistle Reading: Acts \nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hzkn7c-1u33627@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Veneration of Apostle Peter's Precious Chains
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/16/2027 Saints and Feast
+ s: Veneration of Apostle Peter's Precious Chains\; Righteous Makarios of 
+ Kalogeras\; Romilo the Monk\; New-Martyr Nicholas of Mytilene\; Peusippos
+ \, Elasippos\, Mesippos\, and Neonilla Epistle Reading: Acts \nSaints Con
+ stantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:18nsr9z-100sjq9@greek-community-events
@@ -978,6 +2125,15 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:nako7b-1jsvenp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T010000Z
+DTEND:20270117T020000Z
+SUMMARY:Great Vespers
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:jog1ak-1q41bi2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T010000Z
@@ -997,6 +2153,41 @@ DESCRIPTION:If you are unable to attend service you can watch online here
 URL:https://www.goholycross.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:t7qcb4-1ap9t3j@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:12th Sunday of Luke
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/17/2027 Saints and Feast
+ s: 12th Sunday of Luke\; Anthony the Great\; Anthony the New of Veria\; N
+ ew Martyr George of Ioannina\; Theodosius the Emperor Plagal of the Fourt
+ h Tone Eothinon 11 Matins Gospel Reading: John 21:14-25 At\nAnnunciation 
+ Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:t7qcb4-1tt3kd8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:12th Sunday of Luke
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/17/2027 Saints and Feast
+ s: 12th Sunday of Luke\; Anthony the Great\; Anthony the New of Veria\; N
+ ew Martyr George of Ioannina\; Theodosius the Emperor Plagal of the Fourt
+ h Tone Eothinon 11 Matins Gospel Reading: John 21:14-25 At\nSaints Consta
+ ntine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dsv1i9-oo5ki9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:St. Anthony the Great
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:vio6fc-apj4rc@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T160000Z
@@ -1014,6 +2205,24 @@ DTEND:20270117T180000Z
 SUMMARY:Matins
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9xvjmh-1mtmqwd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T161500Z
+DTEND:20270117T193000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dsmnt4-3s0jh1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T163000Z
+DTEND:20270117T173000Z
+SUMMARY:Matins
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1r5oc03-nvkowi@greek-community-events
@@ -1065,6 +2274,15 @@ DESCRIPTION:https://www.annunciation.org/live-stream\nAnnunciation Greek O
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1jfeqxn-55kox5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T180000Z
+DTEND:20270117T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:fgho7i-bz1x6j@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T180000Z
@@ -1094,6 +2312,41 @@ DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:a1v5k4-1c37tke@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Athanasios and Cyril\, Patriarchs of Alexandria
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/18/2027 Saints and Feast
+ s: Athanasios and Cyril\, Patriarchs of Alexandria\; Zenia the Martyr Mat
+ ins Gospel Reading: John 10:1-9 The Lord said to the Jews who had come to
+  him\, "Truly\, truly\, I say to you\, he who does not enter\nAnnunciatio
+ n Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:a1v5k4-1vr0s81@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Athanasios and Cyril\, Patriarchs of Alexandria
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/18/2027 Saints and Feast
+ s: Athanasios and Cyril\, Patriarchs of Alexandria\; Zenia the Martyr Mat
+ ins Gospel Reading: John 10:1-9 The Lord said to the Jews who had come to
+  him\, "Truly\, truly\, I say to you\, he who does not enter\nSaints Cons
+ tantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ze1xe4-mq8cng@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:St. Athanasios and Cyril
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1uxjoda-1r5inhr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270118T163000Z
@@ -1111,6 +2364,15 @@ SUMMARY:Orthros - Sts. Athanasios & Cyril
 LOCATION:Ascension Cathedral\, 4700 Lincoln Ave\, Oakland CA 94602
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:16u9x3x-1dt4bt1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T163000Z
+DTEND:20270118T183000Z
+SUMMARY:Orthros + Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:uf4w05-o2twlf@greek-community-events
@@ -1132,6 +2394,28 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1tnx6xu-1cd7f9d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Macarius the Great of Egypt
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/19/2027 Saints and Feast
+ s: Macarius the Great of Egypt\; Makarios of Alexandria\; Mark\, Bp. Of E
+ phesus\; Hierodeacon Makarios of Kalogera\; Arsenius of Corfu\; Relics of
+  Gregory the Theologian\; Branwallader\, Bishop of Jersey Epis\nAnnunciat
+ ion Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:za0kdn-qzaxp8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T010000Z
+DTEND:20270120T020000Z
+SUMMARY:Vespers
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:fxkp0-1xc6sz1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270120T020000Z
@@ -1139,6 +2423,90 @@ DTEND:20270120T030000Z
 SUMMARY:Small Paraklesis
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:zdivfd-1h2xijx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:🍇 Righteous Euthymius the Great
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/20/2027 Saints and Feast
+ s: Righteous Euthymius the Great\; Hieromartyr John\; Zacharias the New M
+ artyr of Patra Fast Day (Wine and Oil Allowed) Epistle Reading: II Corint
+ hians 4:6-15 Brethren\, it is the God who said\, "Let ligh\nAnnunciation 
+ Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zdivfd-1v74qc2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:🍇 Righteous Euthymius the Great
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/20/2027 Saints and Feast
+ s: Righteous Euthymius the Great\; Hieromartyr John\; Zacharias the New M
+ artyr of Patra Fast Day (Wine and Oil Allowed) Epistle Reading: II Corint
+ hians 4:6-15 Brethren\, it is the God who said\, "Let ligh\nSaints Consta
+ ntine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:5burjd-1kl5brz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Saint Euthimios the Great
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6zruqv-xozb1s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T010000Z
+DTEND:20270121T040000Z
+SUMMARY:Akathist & Bible Study
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:s6x8pp-1gsxwuy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Maximus the Confessor
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/21/2027 Saints and Feast
+ s: Maximus the Confessor\; Neophytos\, Agnes\, Patroclus\, Maximus and Eu
+ gene\; Martyr Neophytos\; Patroclus of Troyes Epistle Reading: Philippian
+ s 1:12-20 Brethren\, I want you to know that what has happene\nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yfiqf-5kjerp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T173000Z
+DTEND:20270121T183000Z
+SUMMARY:Hours
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:t2bt02-1jnnc54@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T180000Z
+DTEND:20270121T190000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:6xr5w8-q6k4gz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270122T010000Z
+DTEND:20270122T020000Z
+SUMMARY:Small Paraklesis
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:3f9yq6-1v98pk2@greek-community-events
@@ -1152,6 +2520,54 @@ DESCRIPTION:The St. Anastasia Fellowship (SAF) is the Addictions Ministry
  the Deliverer from Potions as an intercessor in addi\nGreek Orthodox Chur
  ch of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lyo5h6-1giyb5z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:🍇 Timothy the Apostle of the 70
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/22/2027 Saints and Feast
+ s: Timothy the Apostle of the 70\; Martyr Anastasius the Persian\; Joseph
+  the Sanctified Fast Day (Wine and Oil Allowed) Epistle Reading: II Timot
+ hy 1:3-8 Timothy\, my son\, I thank God whom I serve with \nAnnunciation 
+ Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1542kbt-135knje@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T010000Z
+DTEND:20270123T020000Z
+SUMMARY:Vespers
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1das82u-1g8yph0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Hieromartyr Clement\, Bishop of Ancyra
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/23/2027 Saints and Feast
+ s: Hieromartyr Clement\, Bishop of Ancyra\; Martyr Agathangelus\; Dionysi
+ us of Olympus Epistle Reading: Philippians 3:20-21\;4:1-3 Brethren\, our 
+ commonwealth is in heaven\, and from it we await a Savior\, t\nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1das82u-1ux54n3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Hieromartyr Clement\, Bishop of Ancyra
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/23/2027 Saints and Feast
+ s: Hieromartyr Clement\, Bishop of Ancyra\; Martyr Agathangelus\; Dionysi
+ us of Olympus Epistle Reading: Philippians 3:20-21\;4:1-3 Brethren\, our 
+ commonwealth is in heaven\, and from it we await a Savior\, t\nSaints Con
+ stantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:18lbrvr-oqp471@greek-community-events
@@ -1190,6 +2606,15 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1k0ukzf-87mlvp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T010000Z
+DTEND:20270124T020000Z
+SUMMARY:Great Vespers
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:fi757k-1t7hz8z@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T013000Z
@@ -1210,6 +2635,32 @@ DESCRIPTION:Contact: Dora Lambros\nGreek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:ow1lio-1fyz3s1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:14th Sunday of Luke
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/24/2027 Saints and Feast
+ s: 14th Sunday of Luke\; Xenia\, Deaconess of Rome\; Hieromartyr Babylas\
+ ; Xenia of Petersburg\; Bishop Philo the Wonderworker Tone One Eothinon 1
+  Matins Gospel Reading: Matthew 28:16-20 At that time\, the \nAnnunciatio
+ n Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ow1lio-1u36bk6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:14th Sunday of Luke
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/24/2027 Saints and Feast
+ s: 14th Sunday of Luke\; Xenia\, Deaconess of Rome\; Hieromartyr Babylas\
+ ; Xenia of Petersburg\; Bishop Philo the Wonderworker Tone One Eothinon 1
+  Matins Gospel Reading: Matthew 28:16-20 At that time\, the \nSaints Cons
+ tantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:2tkufi-8bbace@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T160000Z
@@ -1227,6 +2678,24 @@ DTEND:20270124T180000Z
 SUMMARY:Matins
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dz7im7-1mf52sj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T161500Z
+DTEND:20270124T193000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10usbqy-1u923d3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T163000Z
+DTEND:20270124T173000Z
+SUMMARY:Matins
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:10o2zyd-1ftaj0s@greek-community-events
@@ -1258,6 +2727,15 @@ DESCRIPTION:https://www.annunciation.org/live-stream\nAnnunciation Greek O
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1sdy22p-70y7d3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T180000Z
+DTEND:20270124T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:859f4s-z820kh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T180000Z
@@ -1286,6 +2764,41 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:c1nthd-1fozi32@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Gregory the Theologian\, Archbishop of Constantinople
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/25/2027 Saints and Feast
+ s: Gregory the Theologian\, Archbishop of Constantinople\; Kastinos\, Arc
+ hbishop of Constantinople Matins Gospel Reading: John 10:1-9 The Lord sai
+ d to the Jews who had come to him\, "Truly\, truly\, I say t\nAnnunciatio
+ n Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:c1nthd-1ud5x95@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Gregory the Theologian\, Archbishop of Constantinople
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/25/2027 Saints and Feast
+ s: Gregory the Theologian\, Archbishop of Constantinople\; Kastinos\, Arc
+ hbishop of Constantinople Matins Gospel Reading: John 10:1-9 The Lord sai
+ d to the Jews who had come to him\, "Truly\, truly\, I say t\nSaints Cons
+ tantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:dre50j-1j77bb4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Saint Gregory the Theologian
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1x4y9f4-jxg08i@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270125T163000Z
@@ -1294,6 +2807,15 @@ SUMMARY:Orthros - St. Gregory the Theologian
 LOCATION:Ascension Cathedral\, 4700 Lincoln Ave\, Oakland\, CA 94602\, USA
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:mng649-1243b01@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T163000Z
+DTEND:20270125T190000Z
+SUMMARY:Orthros + Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1qkxcs5-n17a2f@greek-community-events
@@ -1306,6 +2828,28 @@ DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1ljjuk7-1fezwe3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Xenophon & his Companions
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/26/2027 Saints and Feast
+ s: Xenophon & his Companions\; Symeon the Elder Epistle Reading: Romans 1
+ 0:1-10 Brethren\, my heart's desire and prayer to God for Israel is that 
+ they may be saved. I bear them witness that they have a \nAnnunciation Gr
+ eek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sh9tud-3m40xq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T010000Z
+DTEND:20270127T020000Z
+SUMMARY:Vespers
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1l8bone-owvn1v@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270127T020000Z
@@ -1313,6 +2857,52 @@ DTEND:20270127T030000Z
 SUMMARY:Small Paraklesis
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:19w1z3p-1f50ap4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:🍇 Removal of the Relics of John Chrysostom\, Archbishop of Cons
+ tantinople
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/27/2027 Saints and Feast
+ s: Removal of the Relics of John Chrysostom\, Archbishop of Constantinopl
+ e\; Peter the Righteous of Egypt\; Demetrios the New Martyr of Constantin
+ ople Fast Day (Wine and Oil Allowed) Matins Gospel Readin\nAnnunciation G
+ reek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19w1z3p-1tt6pv7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:🍇 Removal of the Relics of John Chrysostom\, Archbishop of Cons
+ tantinople
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/27/2027 Saints and Feast
+ s: Removal of the Relics of John Chrysostom\, Archbishop of Constantinopl
+ e\; Peter the Righteous of Egypt\; Demetrios the New Martyr of Constantin
+ ople Fast Day (Wine and Oil Allowed) Matins Gospel Readin\nSaints Constan
+ tine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gsb025-1jr6ip2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:Translation of the Relics of St. John Chrysostom
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:125mi62-11fhm1l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T010000Z
+DTEND:20270128T040000Z
+SUMMARY:Akathist & Bible Study
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ibd29t-vcmz11@greek-community-events
@@ -1324,6 +2914,81 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:dzuhuu-1ev0p05@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Ephraim the Syrian
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/28/2027 Saints and Feast
+ s: Ephraim the Syrian\; Isaac the Syrian\; James the Righteous\; Palladio
+ s the Hermit\; Theodosius of Totma\; Grace Epistle Reading: Galatians 5:2
+ 2-26\;6:1-2 Brethren\, the fruit of the Spirit is love\, joy\, \nAnnuncia
+ tion Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ophiib-1mt25br@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Sts. Ephraim The Syrian & Isaac of Ninevah
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qxt4xs-1275u72@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T173000Z
+DTEND:20270128T183000Z
+SUMMARY:Hours
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1u983hf-11w78uw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270129T010000Z
+DTEND:20270129T020000Z
+SUMMARY:Small Paraklesis
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wred4p-1el13b6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:☦️ Removal of the Relics of Ignatius the God-bearer
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/29/2027 Saints and Feast
+ s: Removal of the Relics of Ignatius the God-bearer\; Ignatius and Nicand
+ rus of Sinai\; Laurence the Recluse\; Gildas the Wise Strict Fast Epistle
+  Reading: Hebrews 10:32-38 Brethren\, recall the former da\nAnnunciation 
+ Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wred4p-1xp15kt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:☦️ Removal of the Relics of Ignatius the God-bearer
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/29/2027 Saints and Feast
+ s: Removal of the Relics of Ignatius the God-bearer\; Ignatius and Nicand
+ rus of Sinai\; Laurence the Recluse\; Gildas the Wise Strict Fast Epistle
+  Reading: Hebrews 10:32-38 Brethren\, recall the former da\nSaints Consta
+ ntine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1grig70-1nstgzv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T010000Z
+DTEND:20270130T020000Z
+SUMMARY:Vespers
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1c9hhzy-enucqb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T020000Z
@@ -1331,6 +2996,43 @@ DTEND:20270130T070000Z
 SUMMARY:Annual Crab Feed
 DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12xwjfn-fwbm3o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theo
+ logian\, & John Chrysostom
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/30/2027 Saints and Feast
+ s: Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theologi
+ an\, & John Chrysostom\; Hippolytos\, Pope of Rome\; Athanasia the Martyr
+  & her 3 daughters Matins Gospel Reading: John 10:9-16 The \nAnnunciation
+  Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12xwjfn-1wv5hzv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theo
+ logian\, & John Chrysostom
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/30/2027 Saints and Feast
+ s: Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theologi
+ an\, & John Chrysostom\; Hippolytos\, Pope of Rome\; Athanasia the Martyr
+  & her 3 daughters Matins Gospel Reading: John 10:9-16 The \nSaints Const
+ antine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:w9ty0j-1ix4k46@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Three Hierarchs
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:ywiqf2-bcp6ro@greek-community-events
@@ -1341,6 +3043,15 @@ SUMMARY:Orthros - Three Hierarchs
 LOCATION:Ascension Cathedral\, 4700 Lincoln Ave\, Oakland CA 94602
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:12bisuv-2opr6f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T163000Z
+DTEND:20270130T183000Z
+SUMMARY:Orthros and Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:15macjf-khp5e9@greek-community-events
@@ -1389,6 +3100,15 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:vn2a2z-egon81@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T010000Z
+DTEND:20270131T020000Z
+SUMMARY:Great Vespers
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1q5iwa8-sktnb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T013000Z
@@ -1397,6 +3117,32 @@ SUMMARY:Great Vespers
 DESCRIPTION:If you are unable to attend service you can watch online here 
  .\nGreek Orthodox Church
 URL:https://www.goholycross.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zvf4n7-g6b7sn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:15th Sunday of Luke
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/31/2027 Saints and Feast
+ s: 15th Sunday of Luke\; Unmercenaries Cyrus & John\; Martyrs Theodote\, 
+ Theoctiste & Eudoxia\; Arsenios of Parus\; New-Martyr Elias Ardounis\; Ae
+ d from Ferns Tone Two Eothinon 2 Matins Gospel Reading: Mark\nAnnunciatio
+ n Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zvf4n7-1wl5waw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:15th Sunday of Luke
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/31/2027 Saints and Feast
+ s: 15th Sunday of Luke\; Unmercenaries Cyrus & John\; Martyrs Theodote\, 
+ Theoctiste & Eudoxia\; Arsenios of Parus\; New-Martyr Elias Ardounis\; Ae
+ d from Ferns Tone Two Eothinon 2 Matins Gospel Reading: Mark\nSaints Cons
+ tantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1detogs-slomss@greek-community-events
@@ -1416,6 +3162,24 @@ DTEND:20270131T180000Z
 SUMMARY:Matins
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q4sy2h-5g57vp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T161500Z
+DTEND:20270131T193000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c3yzc8-1nsacnt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T163000Z
+DTEND:20270131T173000Z
+SUMMARY:Matins
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ievzg7-ry6u2@greek-community-events
@@ -1447,6 +3211,15 @@ DESCRIPTION:https://www.annunciation.org/live-stream\nAnnunciation Greek O
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1oovy9r-oypjl9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T180000Z
+DTEND:20270131T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1udg9ty-1fug10f@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T180000Z
@@ -1454,6 +3227,32 @@ DTEND:20270131T193000Z
 SUMMARY:Liturgy
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16fyxx-1d6fgyn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Trypho the Martyr
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/01/2027 Saints and Feast
+ s: Trypho the Martyr\; Forefeast of the Meeting of the Lord\; Martyr Perp
+ etua & Companions\; Basil\, Abp. Of Thessolonica\; New Martyr Anastasios 
+ of Nauplios\; Martyrs Andrianus\, Polyeuktos\, Plato and Georg\nAnnunciat
+ ion Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16fyxx-qsiaxs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Trypho the Martyr
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/01/2027 Saints and Feast
+ s: Trypho the Martyr\; Forefeast of the Meeting of the Lord\; Martyr Perp
+ etua & Companions\; Basil\, Abp. Of Thessolonica\; New Martyr Anastasios 
+ of Nauplios\; Martyrs Andrianus\, Polyeuktos\, Plato and Georg\nSaints Co
+ nstantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:c7du5r-1e1wec2@greek-community-events
@@ -1465,6 +3264,41 @@ DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:576vf-1dgf2nm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:The Presentation of Our Lord and Savior in the Temple
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/02/2027 Saints and Feast
+ s: The Presentation of Our Lord and Savior in the Temple\; Gabriel the Ne
+ w Martyr\; Jordan the New Martyr\; Agathadoros the Martyr Matins Gospel R
+ eading: Luke 2:25-32 At that time\, there was a man in Jer\nAnnunciation 
+ Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:576vf-rmh40p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:The Presentation of Our Lord and Savior in the Temple
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/02/2027 Saints and Feast
+ s: The Presentation of Our Lord and Savior in the Temple\; Gabriel the Ne
+ w Martyr\; Jordan the New Martyr\; Agathadoros the Martyr Matins Gospel R
+ eading: Luke 2:25-32 At that time\, there was a man in Jer\nSaints Consta
+ ntine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lpo55b-1tw602g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Ypapanti of the Lord
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:15r4727-19fiq3q@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270202T163000Z
@@ -1473,6 +3307,15 @@ SUMMARY:Orthros - Presentation of the Lord in the Temple
 LOCATION:Ascension Cathedral\, 4700 Lincoln Ave\, Oakland\, CA 94602\, USA
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:us46sp-1u6f73d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T163000Z
+DTEND:20270202T190000Z
+SUMMARY:Orthros and Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:8quax5-jhkngh@greek-community-events
@@ -1494,6 +3337,15 @@ DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:xsr7ss-11w5qhj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270203T010000Z
+DTEND:20270203T020000Z
+SUMMARY:Vespers
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1kssjzn-5srhze@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270203T020000Z
@@ -1501,6 +3353,34 @@ DTEND:20270203T030000Z
 SUMMARY:Small Paraklesis
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1w4myr7-1dqeocl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:☦️ Afterfeast of the Presentation of Our Lord and Savior in th
+ e Temple
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/03/2027 Saints and Feast
+ s: Afterfeast of the Presentation of Our Lord and Savior in the Temple\; 
+ Symeon & Anna\; New Martyrs John\, Nicholas and Stamatios\; Theotokos\; N
+ icholas\, Archbishop of Japan\; Ansgar of Hamburg-Bremen Stri\nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1w4myr7-rchibq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:☦️ Afterfeast of the Presentation of Our Lord and Savior in th
+ e Temple
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/03/2027 Saints and Feast
+ s: Afterfeast of the Presentation of Our Lord and Savior in the Temple\; 
+ Symeon & Anna\; New Martyrs John\, Nicholas and Stamatios\; Theotokos\; N
+ icholas\, Archbishop of Japan\; Ansgar of Hamburg-Bremen Stri\nSaints Con
+ stantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1lexasu-1oxwi15@greek-community-events
@@ -1524,6 +3404,46 @@ DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1y4twxt-11j4fr8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270204T010000Z
+DTEND:20270204T040000Z
+SUMMARY:Blessing of the Waters & Bible Study
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ik1vog-1bshghs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:Isidore of Pelusium
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/04/2027 Saints and Feast
+ s: Isidore of Pelusium\; Nicholas the Confessor\; Hieromartyr Abramius\; 
+ John the Righteous\; Theodosios the Righteous\; Joseph the New Martyr\; A
+ fterfeast of the Presentation Epistle Reading: James 1:19-27\nAnnunciatio
+ n Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yjhr4o-xnaooe@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270204T180000Z
+DTEND:20270204T190000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:12ygdm6-2qg5s5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270205T010000Z
+DTEND:20270205T020000Z
+SUMMARY:Small Paraklesis
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:tel07w-1wztap4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270205T020000Z
@@ -1537,6 +3457,41 @@ DESCRIPTION:The St. Anastasia Fellowship (SAF) is the Addictions Ministry
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1crstvb-1c2h26r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:☦️ Martyr Agatha
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/05/2027 Saints and Feast
+ s: Martyr Agatha\; Polyectus\, Pat. Of Constantinople\; Antonios the New 
+ Martyr\; Theodosios\, Archbishop of Chernigov\; Afterfeast of the Present
+ ation\; Theodosios of Antioch Strict Fast Epistle Reading: Ja\nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1crstvb-rwgppo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:☦️ Martyr Agatha
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/05/2027 Saints and Feast
+ s: Martyr Agatha\; Polyectus\, Pat. Of Constantinople\; Antonios the New 
+ Martyr\; Theodosios\, Archbishop of Chernigov\; Afterfeast of the Present
+ ation\; Theodosios of Antioch Strict Fast Epistle Reading: Ja\nSaints Con
+ stantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:15nsp7h-xoe7fu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T010000Z
+DTEND:20270206T020000Z
+SUMMARY:Vespers
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:jqxacv-1ga9q4b@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270211
@@ -1546,12 +3501,77 @@ DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:dddp1e-ehyicv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:☦️ Meletius\, Abp. Of Antioch
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/12/2027 Saints and Feast
+ s: Meletius\, Abp. Of Antioch\; Antonius\, Abp. Of Constantinople\; Melet
+ ios of Ypseni\; Christos the New Martyr Strict Fast Epistle Reading: I Pe
+ ter 1:1-25\;2:1-10 Peter\, an apostle of Jesus Christ\, to the\nAnnunciat
+ ion Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17qmwm5-e7ywnw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:Martinian of Palestine
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/13/2027 Saints and Feast
+ s: Martinian of Palestine\; Apostles Aquila and Priscilla\; Eulogios\, Pa
+ triarch of Alexandria\; Symeon the Myrrhbearer of Serbia Epistle Reading:
+  I Thessalonians 5:14-23 Brethren\, we exhort you\, admonish\nAnnunciatio
+ n Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ahm5no-dnzp9y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Onesimus of the 70
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/15/2027 Saints and Feast
+ s: Onesimus of the 70\; Righteous Anthimus\; Onesimos\, Patriarch of Cons
+ tantinople\; Eusebius the Righteous of Syria\; Major the Martyr Epistle R
+ eading: Philemon 1:1-25 PAUL\, a prisoner for Christ Jesus\, \nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1pp1giy-1ns6rx4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270216T170000Z
 DTEND:20270216T180000Z
 SUMMARY:Ambus
 DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:h0u8kd-h9ujal@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:Leo the Great
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/18/2027 Saints and Feast
+ s: Leo the Great\; Agapetus the Confessor\; Flavian the Confessor Epistle
+  Reading: I Peter 4:12-19\;5:1-5 BELOVED\, do not be surprised at the fie
+ ry ordeal which comes upon you to prove you\, as though som\nAnnunciation
+  Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hh8b5l-gzuxlm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:☦️ Philemon & Archippus\, of the 70
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/19/2027 Saints and Feast
+ s: Philemon & Archippus\, of the 70\; Philothei of Athens\; Niketas the Y
+ ounger Strict Fast Epistle Reading: II Peter 1:1-10 SIMON PETER\, a serva
+ nt and apostle of Jesus Christ\, To those who have obtained\nAnnunciation
+  Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1566,6 +3586,67 @@ DESCRIPTION:Cheering on our dancers\, with dinner\nHoly Trinity Greek Orth
 URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:134uvvs-gpyhem@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Leo\, Bp. Of Catania
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/20/2027 Saints and Feast
+ s: Leo\, Bp. Of Catania\; Agathus of Rome\; Bessarion the Great\; Hieroma
+ rtyr Sadok and Companions\; Plotinus Epistle Reading: II Timothy 2:11-19 
+ TIMOTHY\, my son\, the saying is sure: If we have died with h\nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xj1hw5-g5za0o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:Uncovering of Relics at Eugenius
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/22/2027 Saints and Feast
+ s: Uncovering of Relics at Eugenius\; Righteous Thalassius and Baradatus\
+ ; Anthousa the Martyr & her 12 Servants Fast Free Epistle Reading: II Pet
+ er 1:20-21\;2:1-9 Beloved\, first of all you must understa\nAnnunciation 
+ Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qda9b3-1q059cw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:Finding of Head of St. John
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zos1hn-htww6i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:First & Second Finding of the Venerable Head of John the Baptist
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/24/2027 Saints and Feast
+ s: First & Second Finding of the Venerable Head of John the Baptist\; Rom
+ anos\, Prince of Uglich\; Abbot Boswell of Melrose Abbey\; Abbot Cumine o
+ f Iona Fast Free Matins Gospel Reading: Luke 7:17-30 At th\nAnnunciation 
+ Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:senk6v-h9xosk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Porphyrius\, Bp. of Gaza
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/26/2027 Saints and Feast
+ s: Porphyrius\, Bp. of Gaza\; Photine\, the Samaritan Woman\; Martyr Theo
+ kletus\; John Claphas the new Martyr Fast Free Epistle Reading: I John 2:
+ 7-17 Brethren\, I am writing you no new commandment\, but an \nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:zjnljb-1666399@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270227T030000Z
@@ -1576,12 +3657,38 @@ DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1b1snra-hjxahj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Procopius the Confessor
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/27/2027 Saints and Feast
+ s: Procopius the Confessor\; Ephraim of Katounakia\; Raphael\, Bishop of 
+ Brooklyn\; Stephen the Monk\; Martyr Gelasios the Actor\; Nesios the Mart
+ yr Fast Free Epistle Reading: I Timothy 6:11-16 Timothy\, my \nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:w4e940-nuxo91@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270228T194500Z
 DTEND:20270228T200000Z
 SUMMARY:Post FDF recognition
 DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bmi087-vo3y6t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Gerasimus of the Jordan
+DESCRIPTION:Saints\, Feasts\, and Readings for 03/04/2027 Saints and Feast
+ s: Gerasimus of the Jordan\; Martyrs Paul and Julianna\; Daniel\, Prince 
+ of Moscow\; Gregory\, Bishop of Constance Epistle Reading: I John 4:20-21
+ \;5:1-21 Beloved\, if any one says\, "I love God\," and hates h\nAnnuncia
+ tion Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1596,6 +3703,89 @@ DESCRIPTION:Meat barbecue before the Great Fast\nHoly Trinity Greek Orthod
 URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:40u1v9-ve4chu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:☦️ Conon the Gardener
+DESCRIPTION:Saints\, Feasts\, and Readings for 03/05/2027 Saints and Feast
+ s: Conon the Gardener\; Martyr Parthenios of Didymoteichos\; Mark the Asc
+ etic\; Righteous Father Mark of Athens\; John the Bulgarian\; Mark the Fa
+ ster\; New-Martyr George of Rapsani\; Eulogios the Martyr\; Eu\nAnnunciat
+ ion Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1g8ypjn-103p402@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:Meatfare
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kw5nko-ws2cyp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:🧀 Cheesefare Monday
+DESCRIPTION:Saints\, Feasts\, and Readings for 03/08/2027 Saints and Feast
+ s: Cheesefare Monday\; Theophylact \, Bp. of Nicomedea\; Hermas the Apost
+ le of the 70\; Dometios the Righteous\; Paul the Confessor\; Felix\, Enli
+ ghtener of East Anglia Fast Day (Dairy\, Eggs\, and Fish Allowe\nAnnuncia
+ tion Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:159m9jp-1sonamr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:🧀 Sophronius\, Pat. Of Jerusalem
+DESCRIPTION:Saints\, Feasts\, and Readings for 03/11/2027 Saints and Feast
+ s: Sophronius\, Pat. Of Jerusalem\; Theodora the Righteous\; Pionios the 
+ Presbyter\; George the New Wonderworker of Constantinople\; Martyrs Troph
+ imos and Thallos Fast Day (Dairy\, Eggs\, and Fish Allowed) E\nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11zhiug-1symwbq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:🧀 Theophanes the Confessor
+DESCRIPTION:Saints\, Feasts\, and Readings for 03/12/2027 Saints and Feast
+ s: Theophanes the Confessor\; Symeon the New Theologian\; Gregory Dialogo
+ s\, Bishop of Rome\; Phineas\, grandson of Prophet Aaron\; Paul Aurelian\
+ , Bishop of Brittany Fast Day (Dairy\, Eggs\, and Fish Allowed)\nAnnuncia
+ tion Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jp7pzb-1t8mi0p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:🧀 Cheesefare Saturday
+DESCRIPTION:Saints\, Feasts\, and Readings for 03/13/2027 Saints and Feast
+ s: Cheesefare Saturday\; Nicephorus\, Pat. Of Constantinople\; Pouplios t
+ he Martyr\, Bishop of Athens\; Martyr Christina of Persia\; Gerald\, Bish
+ op of Mayo Fast Day (Dairy\, Eggs\, and Fish Allowed) Epistle R\nAnnuncia
+ tion Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:s3xbhx-5au2i6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Cheesefare
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:hb8hfq-150jvz2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270315
@@ -1605,6 +3795,41 @@ DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:mhkqvo-1uckwsl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:☦️ Alexis the Man of God
+DESCRIPTION:Saints\, Feasts\, and Readings for 03/17/2027 Saints and Feast
+ s: Alexis the Man of God\; Martyr Paul\; Patrick\, Enlightener of Ireland
+ \; Marinos the Martyr\; Theocteristos the Confessor Strict Fast Old Testa
+ ment Reading: Isaiah 2:3-11 Thus say the people: "Come\, let\nAnnunciatio
+ n Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16bmot2-1umkihk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:☦️ Cyril\, Abp. Of Jerusalem
+DESCRIPTION:Saints\, Feasts\, and Readings for 03/18/2027 Saints and Feast
+ s: Cyril\, Abp. Of Jerusalem\; Trophimos & Eukarpion\, Monk-martyrs\; Kin
+ g Edward the Martyr Strict Fast Old Testament Reading: Isaiah 2:11-21 The
+  haughty looks of man shall be brought low\, and the pride \nAnnunciation
+  Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gck62l-18f3ijh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270320T020000Z
+DTEND:20270320T033000Z
+SUMMARY:1st Salutation
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:aeqawm-hrieux@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270326T220000Z
@@ -1612,6 +3837,15 @@ DTEND:20270327T030000Z
 SUMMARY:Fanari Greek School show for Greek Independence Day
 DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13m3bcn-1l6xcir@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270327T020000Z
+DTEND:20270327T033000Z
+SUMMARY:2nd Salutation
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:gxgn5n-1f39tau@greek-community-events
@@ -1630,6 +3864,168 @@ DTSTART:20270328T183000Z
 DTEND:20270328T193000Z
 SUMMARY:Doxology - Greek Independence Day
 DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7tsjtb-w86b2q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+SUMMARY:☦️ John Climacus
+DESCRIPTION:Saints\, Feasts\, and Readings for 03/30/2027 Saints and Feast
+ s: John Climacus\; Sosthenes\, Apollos\, Cephas\, Caesar\, & Epaphroditos
+ \, the Apostles of the 70\; Zacharias the New Martyr Strict Fast Old Test
+ ament Reading: Isaiah 9:9-10:4 Thus says the LORD: "And all t\nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1frh1bh-w798p5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:☦️ Mary of Egypt
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/01/2027 Saints and Feast
+ s: Mary of Egypt\; Euthemios of Suzdal\; Martyrs Gerontius and Basilides 
+ Strict Fast Old Testament Reading: Isaiah 11:10-12:2 Thus says the LORD: 
+ In that day the root of Jesse shall stand as an ensign t\nAnnunciation Gr
+ eek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:142bybk-vdafm8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:☦️ Titus the Wonderworker
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/02/2027 Saints and Feast
+ s: Titus the Wonderworker\; Theodora the Virgin-martyr of Palestine\; Amp
+ hianos & Aedesios the Martyrs of Lycia Strict Fast Old Testament Reading:
+  Isaiah 13:2-13 On a bare hill raise a signal\, cry aloud\nAnnunciation G
+ reek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:trxcqf-1wqocdi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270403T020000Z
+DTEND:20270403T033000Z
+SUMMARY:3rd Salutation
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:a13tk3-wh8ue4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:☦️ Eutychius\, Pat. Of Constantinople
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/06/2027 Saints and Feast
+ s: Eutychius\, Pat. Of Constantinople\; 120 Martyrs of Persia\; Gregory o
+ f Sinai\; Nun Platonis of Nisibis Strict Fast Old Testament Reading: Isai
+ ah 25:1-9 O LORD\, thou art my God\; I will exalt thee\, I wi\nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wzh9nh-y56gjy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270409
+SUMMARY:☦️ Herodion\, Agabus\, Rufus\, Asyncritus of the 70
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/08/2027 Saints and Feast
+ s: Herodion\, Agabus\, Rufus\, Asyncritus of the 70\; Martyr John the Shi
+ p-Builder\; Rufus the Obedient\; Celestine\, Pope of Rome Strict Fast Old
+  Testament Reading: Isaiah 28:14-22 Thus says the LORD\, you s\nAnnunciat
+ ion Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:cm98yf-1tsxnuj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270410T020000Z
+DTEND:20270410T033000Z
+SUMMARY:4th Salutation
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4wvcy0-y59m1x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+SUMMARY:☦️ Basil the Confessor
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/12/2027 Saints and Feast
+ s: Basil the Confessor\; Sergius II\, Patriarch of Constantinople\; Mothe
+ r Anthousa\; Akakios of Kavsokalyvia Strict Fast Old Testament Reading: I
+ saiah 37:33-38:6 "Therefore thus says the LORD concerning \nAnnunciation 
+ Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xbizv-xva0cy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
+SUMMARY:☦️ Martin the Confessor
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/13/2027 Saints and Feast
+ s: Martin the Confessor\; Theodosios the Martyr\; Zoilos the Martyr Stric
+ t Fast Old Testament Reading: Isaiah 40:18-31 Thus says the LORD: To whom
+  then will you liken God\, or what likeness compare with \nAnnunciation G
+ reek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t20t0s-whbzw3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:☦️ Aristarchus\, Pudens\, & Trophimus of the 70
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/14/2027 Saints and Feast
+ s: Aristarchus\, Pudens\, & Trophimus of the 70\; Thomais the Martyr of A
+ lexandria\; Martyr Ardalion the Actor\; New-Martyr Demetrios of Arcadia S
+ trict Fast Old Testament Reading: Isaiah 41:4-14 Who has pe\nAnnunciation
+  Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:q0l1ma-w7ce74@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:🍇 5th Thursday of Lent: The Great Canon of Saint Andrew of Cret
+ e
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/15/2027 Saints and Feast
+ s: 5th Thursday of Lent: The Great Canon of Saint Andrew of Crete\; Marty
+ r Crescens\; Hieromartyr Leonidas\; Michael the New Martyr of Smyrna\; Th
+ e 9 Monk-martyrs of Corinth\; Padarn of Wales Fast Day (Win\nAnnunciation
+  Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1743m9m-1ya938@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:☦️ Theodore Trichinas
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/20/2027 Saints and Feast
+ s: Theodore Trichinas\; Apostle Zachaias\; Gregory & Anastasios\, Patriar
+ chs of Antioch\; Athanasios\, Founder of Meteora Strict Fast Old Testamen
+ t Reading: Isaiah 49:6-10 Thus says the LORD: "I will give \nAnnunciation
+  Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uliy1b-2i9gh6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270423
+SUMMARY:☦️ Theodore of Sykeon
+DESCRIPTION:Saints\, Feasts\, and Readings for 04/22/2027 Saints and Feast
+ s: Theodore of Sykeon\; Holy Apostle Nathaniel\; Gregory Gravanos of Nisy
+ ros\; Nearchos the Martyr Strict Fast Old Testament Reading: Isaiah 65:8-
+ 16 Thus says the LORD: "As the wine is found in the clust\nAnnunciation G
+ reek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1662,5 +4058,187 @@ LOCATION:Davies Grove
 DESCRIPTION:Agape Vespers and parish-wide celebration\nHoly Trinity Greek 
  Orthodox Church
 URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:143b5sa-1sdhr0u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:Renewal Monday
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/03/2027 Saints and Feast
+ s: Renewal Monday\; George the Great Martyr and Triumphant\; Martyrs Timo
+ thy and Maura\; Peter the Wonderworker\; Theophan\, Bishop of Peritheorio
+ n\; Xenia of Kalamata the Great Martyr\; Father Theodosius\, A\nAnnunciat
+ ion Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ztvyaq-1sxgyes@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270505
+DTEND;VALUE=DATE:20270506
+SUMMARY:Renewal Wednesday
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/05/2027 Saints and Feast
+ s: Renewal Wednesday\; Removal of the Relics of St. Athanasius the Great\
+ ; Great Martyr Irene\; Martyrs Neophytus\, Gaius and Gianus\; Martyr Ephr
+ aim the Younger\; Euthymios the Wonderworker\; Ephraim the Ne\nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:oq01mn-1trfrhp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:Renewal Thursday
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/06/2027 Saints and Feast
+ s: Renewal Thursday\; Prophet Job\; Seraphim the Struggler\; Sophia of Kl
+ eisoura Fast Free Epistle Reading: Acts 2:38-43 In those days\, Peter sai
+ d to the people\, "Repent and be baptized every one of you \nAnnunciation
+  Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:z008hi-qww8vm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:Simon the Zealot & Apostle
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/10/2027 Saints and Feast
+ s: Simon the Zealot & Apostle\; Laurence of Egypt\; Isodora of Egypt Epis
+ tle Reading: I Corinthians 4:9-16 Brethren\, God has exhibited us apostle
+ s as last of all\, like men sentenced to death\; because we\nAnnunciation
+  Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:329ly0-r6vukl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270511
+DTEND;VALUE=DATE:20270512
+SUMMARY:2nd Tuesday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/11/2027 Saints and Feast
+ s: 2nd Tuesday after Pascha\; Renewal of Constantinople\; Hieromartyr Moc
+ ius\; Cyril and Methodius\; Theopemptos the Martyr & his Companions\; Dio
+ scoros the New Martyr\; New-Martyr Argyrios of Epanomi Epist\nAnnunciatio
+ n Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1b3k0lb-qcx1ho@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270513
+SUMMARY:🍇 2nd Wednesday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/12/2027 Saints and Feast
+ s: 2nd Wednesday after Pascha\; Epiphanius\, Bp. Of Cyprus\; Germanos\, A
+ bp. Of Constantinople\; Relics of Joachim of Vatopaidi\; Theodoros of Cyt
+ hera Fast Day (Wine and Oil Allowed) Epistle Reading: Acts 4\nAnnunciatio
+ n Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yovi3j-qmwn6n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270514
+SUMMARY:2nd Thursday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/13/2027 Saints and Feast
+ s: 2nd Thursday after Pascha\; Martyr Glyceria\; Sergios the Confessor\; 
+ Alexandros the Martyr\; Pausikakos\, Bishop of Synnada Epistle Reading: A
+ cts 4:23-31 In those days\, when the apostles were released \nAnnunciatio
+ n Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qyp8b8-psxu3q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270515
+SUMMARY:🍇 2nd Friday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/14/2027 Saints and Feast
+ s: 2nd Friday after Pascha\; Martyr Isidore\; Hieromartyr Therapontus\; N
+ ew Martyrs Mark and John\; Leontius\, Patriarch of Jerusalem\; Serapion t
+ he Holy Martyr Fast Day (Wine and Oil Allowed) Epistle Readi\nAnnunciatio
+ n Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fjkkay-q2xfsp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:2nd Saturday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/15/2027 Saints and Feast
+ s: 2nd Saturday after Pascha\; Pachomius the Great\; Achillius\, Abp. Of 
+ Larissa\; Honorable Head of the Apostle Titus\; Barbaros the Myrrhbearer 
+ of Kerkyra\; Andrew the Hermit & Wonderworker Epistle Readin\nAnnunciatio
+ n Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uw08e6-piy8er@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:3rd Monday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/17/2027 Saints and Feast
+ s: 3rd Monday after Pascha\; Andronicus and Junia\; Theophanes and Nektar
+ ios\, Builders of the Holy Monastery of Varlaam of Meteora\; Martyr Nicho
+ las the Younger\; Theodotos the Martyr of Ancyra & the 7 Vi\nAnnunciation
+  Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:u39uam-t4t2fe@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:3rd Tuesday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/18/2027 Saints and Feast
+ s: 3rd Tuesday after Pascha\; Martyrs Peter\, Dionysius & Paul\; Stephen 
+ I\, Patriarch of Constantinople\; Julian the Martyr\; Euphrasia the Marty
+ r of Nicea Epistle Reading: Acts 8:5-17 In those days\, Phili\nAnnunciati
+ on Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2igph3-teso4d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:🍇 3rd Wednesday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/19/2027 Saints and Feast
+ s: 3rd Wednesday after Pascha\; Hieromartyr Patrick of Prusa\; Memnonus t
+ he Wonderworker\; Theotima & Kyriake the Martyrs Fast Day (Wine and Oil A
+ llowed) Epistle Reading: Acts 8:18-25 In those days\, when\nAnnunciation 
+ Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13hl6qy-p8vh7t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:3rd Thursday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/20/2027 Saints and Feast
+ s: 3rd Thursday after Pascha\; Martyr Thalleleus\; Lydia\, Equal to the A
+ postles\; Mark the Hermit\; Father Alexis\, Met. of Moscow\; Monks John\,
+  Joseph\, and Nikitas Epistle Reading: Acts 8:26-39 In those da\nAnnuncia
+ tion Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i71gtx-oyvviu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270522
+SUMMARY:🍇 Constantine and Helen\, Equal-to-the Apostles
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/21/2027 Saints and Feast
+ s: Constantine and Helen\, Equal-to-the Apostles\; Pachomios the Righteou
+ s New Martyr Fast Day (Wine and Oil Allowed) Matins Gospel Reading: John 
+ 10:9-16 The Lord said\, "I am the door\; if any one enters\nAnnunciation 
+ Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
 END:VEVENT
 END:VCALENDAR

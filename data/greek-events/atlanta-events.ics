@@ -44,15 +44,6 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:xwleqd-15utv1i@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T161500Z
-DTEND:20270107T163000Z
-SUMMARY:Artoklasia for St. John the Forerunner
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:1cmb3mj-3anqkj@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T164500Z
@@ -195,6 +186,16 @@ DTSTART:20270425T163000Z
 DTEND:20270425T173000Z
 SUMMARY:Palm Sunday Luncheon
 LOCATION:PLC Banquet Hall
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:ucze6o-dsq2i9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T030000Z
+DTEND:20270502T040000Z
+SUMMARY:The Canon of Pascha
+LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
