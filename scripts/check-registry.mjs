@@ -4,12 +4,15 @@
 import { execFileSync } from 'node:child_process'; import { TOOLS } from '../dev-env-ai/registry.js'; import { Net, pool } from './lib/net.mjs';
 const net = new Net({ defaultPerSec: 5, retries: 2 }), jobs = [], has = async (url, headers) => { const r = await net.get(url, { headers }); return r.ok ? true : r.status === 404 ? false : `could not check (${r.error})`; };
 const gh = process.env.GH_TOKEN && { authorization: 'Bearer ' + process.env.GH_TOKEN, accept: 'application/vnd.github+json' };
+/** Extensions that VS Code itself calls deprecated. They still answer, so they have to be looked up in its list. */
+let list; const retired = () => (list ||= net.get('https://main.vscode-cdn.net/extensions/marketplace.json').then(r => { try { return new Set(Object.keys(JSON.parse(r.body).deprecated).map(x => x.toLowerCase())); } catch { console.log(`The list of deprecated extensions did not load (${r.error || 'not JSON'})`); return new Set(); } }));
 for (const t of TOOLS) {
   if (t.brew?.startsWith('cask:')) jobs.push(['brew cask', t.brew.slice(5), () => has(`https://formulae.brew.sh/api/cask/${t.brew.slice(5)}.json`)]);
   else if (t.brew && !t.brew.includes('/')) jobs.push(['brew', t.brew, () => has(`https://formulae.brew.sh/api/formula/${encodeURIComponent(t.brew)}.json`)]);
   else if (t.brew) { const [o, r, f] = t.brew.split('/'); jobs.push(['brew tap', t.brew, async () => { for (const d of ['Formula/', '']) { const x = await has(`https://raw.githubusercontent.com/${o}/homebrew-${r}/HEAD/${d}${f}.rb`); if (x === true) return true; } return false; }]); }
   if (t.winget && gh) jobs.push(['winget', t.winget, () => has(`https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/${t.winget[0].toLowerCase()}/${t.winget.replace(/\./g, '/')}`, gh)]);
   for (const n of [t.npm, t.pipx].filter(Boolean)) jobs.push([t.npm === n ? 'npm' : 'pypi', n, () => has(t.npm === n ? `https://registry.npmjs.org/${n}` : `https://pypi.org/pypi/${n}/json`)]);
+  for (const x of t.code || []) { const [p, n] = x.split('.'); jobs.push(['vscode', x, async () => ((await retired()).has(x.toLowerCase()) ? false : has(`https://${p}.gallery.vsassets.io/_apis/public/gallery/publisher/${p}/extension/${n}/latest/assetbyname/Microsoft.VisualStudio.Code.Manifest`))]); }
   if (t.snap) jobs.push(['snap', t.snap.split(' ')[0], () => has(`https://api.snapcraft.io/v2/snaps/info/${t.snap.split(' ')[0]}`, { 'snap-device-series': '16' })]);
   for (const p of (t.apt || '').split(' ').filter(Boolean)) jobs.push(['apt', p, async () => { try { return /^Package: /m.test(execFileSync('apt-cache', ['show', p], { stdio: ['ignore', 'pipe', 'ignore'] }).toString()); } catch (e) { return e.code === 'ENOENT' ? 'could not check (no apt here)' : false; } }]);
 }
