@@ -59,7 +59,7 @@ export function asker(get, clock = Date.now) {
     async search({ query, limit }) {
       const E = await engine(), fix = E.suggest(query), r = E.search(fix || query, { limit }); if (!r.hits.length) return `Nothing in tSearch fits "${query}". It holds ${many(E.base, 'page')}, so this says nothing about the rest of the web.`;
       const said = [fix && `"${query}" was read as "${fix}".`, ...r.found.map(f => `"${f.name}" was read as ${E.docs[f.i].t}.`)].filter(Boolean), sum = E.overview(r);
-      return [`${many(r.total, 'page')} for "${fix || query}", the best ${r.hits.length}. ${said.join(' ')}`.trim(), ...(sum ? ['', 'The sentences that fit best, word for word from the pages:', ...sum.map(x => `- ${x.s} [${x.d.t}]`)] : []), '', ...r.hits.map((x, n) => `${n + 1}. ${x.d.t} (${kind(x.d)}, ${link(x.d)})\n   ${E.snippet(x.d, r.q, 260)}`)].join('\n');
+      return [`${many(r.total, 'page')} for "${fix || query}", the best ${r.hits.length}. ${said.join(' ')}`.trim(), ...(sum ? ['', 'The sentences that fit best, word for word from the pages:', ...sum.map(x => `- ${x.s} [${x.d.t}]`)] : []), '', ...r.hits.map((x, n) => `${n + 1}. ${x.d.t} (${kind(x.d)}, ${link(x.d)})\n   ${E.snippet(x.d, r.marks, 260)}`)].join('\n');
     },
     async get_node({ name }) {
       const E = await engine(), d = find(E, name), nb = links(E, d.i), g = topic(E, d.i);
