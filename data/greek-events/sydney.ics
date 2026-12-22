@@ -6,18 +6,6 @@ X-WR-CALNAME:Greek events: Sydney
 X-WR-TIMEZONE:Australia/Sydney
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:4atfam-gbp6wb@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T060000Z
-DTEND:20261222T081500Z
-SUMMARY:St Anastasia the Great Martyr Matins and Divine Liturgy in English
-LOCATION:St Spyridon Parish\, 72 Gardeners Road Kingsford\, NSW\, 2032 Aus
- tralia
-DESCRIPTION:Parish of Saint Spyridon
-URL:https://stspyridon.org.au/events/st-eleftherios-the-hieromartyr-matins
- -and-divine-liturgy-es6gr-z9faf
-END:VEVENT
-BEGIN:VEVENT
 UID:cuwbom-v2sxir@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261223T190000Z
