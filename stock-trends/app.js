@@ -13,7 +13,7 @@ import { edgar, title } from './daily.js';
 import { dayList, dayPage } from './day-page.js';
 import { agree, voicesOf } from './agree-page.js'; import { gaugePage, fearOf } from './gauge-page.js';
 import { worth, worthBlock, worthCards, worthSentence } from './value-page.js';
-import { curveBlock, rates } from './curve-page.js'; import { yearBox } from './year-page.js';
+import { curveBlock, rates } from './curve-page.js'; import { yearBox } from './year-page.js'; import { listOf } from './compare.js';
 import { ACCURACY, followingPage, setup, star, whatIsNew } from './following-page.js';
 import { heldTickers, holdings } from './holdings-page.js';
 import { findCompany, itemWords, lastClose, nextResults } from './following.js';
@@ -115,15 +115,16 @@ listen(['#hq', '#hform'], crossed);
 
 // ---------- company ----------
 const tick = once(() => loadData('stock-trends/tickers.json'));
-$('#tq').addEventListener('input', debounce(async () => { const q = $('#tq').value.trim().toUpperCase(); if (!q) return; try { const l = await tick(); fill($('#tlist'), l.filter(x => x[0].startsWith(q) || x[2].toUpperCase().includes(q)).slice(0, 12).map(x => h('option', { value: x[0] }, x[2]))); } catch { /* the lookup itself reports it */ } }));
+const suggest = box => box.addEventListener('input', debounce(async () => { const q = box.value.trim().toUpperCase(); if (!q) return; try { const l = await tick(); fill($('#tlist'), l.filter(x => x[0].startsWith(q) || x[2].toUpperCase().includes(q)).slice(0, 12).map(x => h('option', { value: x[0] }, x[2]))); } catch { /* the lookup itself reports it */ } }));
+suggest($('#tq')); let beside = []; // the shares that stand next to the company of the page
 /** What the site has collected about the company comes first. The list of filings comes from the SEC, which may take its time or not answer. */
 async function company(e) {
-  e?.preventDefault(); const host = $('#tout'), q = $('#tq').value.trim().toUpperCase(); if (!q) return; const turn = host.dataset.turn = String(Math.random()), here = () => host.dataset.turn === turn; spin(host, 'Looking it up');
+  e?.preventDefault(); if (e) beside = []; const host = $('#tout'), q = $('#tq').value.trim().toUpperCase(); if (!q) return; const turn = host.dataset.turn = String(Math.random()), here = () => host.dataset.turn === turn; spin(host, 'Looking it up');
   let l; try { l = await tick(); } catch { return here() && fail(host, 'The list of companies did not load. Reload the page to try again.'); }
   const dash = t => t.replace(/[./]/, '-'), m = findCompany(l, q); if (!here()) return; if (!m) return fail(host, `No listed company matches “${$('#tq').value.trim()}”.`);
   const asked = getJson(`https://data.sec.gov/submissions/CIK${String(m[1]).padStart(10, '0')}.json`).catch(() => null), none = p => p.catch(() => null);
   const [far, mood, said, own, ins, con] = await Promise.all([none(leapsFile()), none(fearOf(m[0])), none(voicesOf(m[0], { load: agreement, title })), none(ownersOf(m[0])), dayFiles('insiders', 60).then(d => d.rows.filter(r => r.k === m[1]), () => []), house().then(d => Object.values(d.filings).flatMap(x => x.trades.filter(t => dash(t.ticker) === m[0]).map(t => x.name)), () => [])]);
-  const year = h('div', { class: 'late' }); dayFiles('insiders', 60).then(d => ({ since: d.days.at(-1), rows: d.rows.filter(r => r.k === m[1]) }), () => null).then(recent => yearBox(m[0], recent)).then(b => b && fill(year, b), () => {});
+  const year = h('div', { class: 'late' }); dayFiles('insiders', 60).then(d => ({ since: d.days.at(-1), rows: d.rows.filter(r => r.k === m[1]) }), () => null).then(recent => yearBox(m[0], { recent, suggest, also: beside, find: async q => findCompany(l, q)?.[0] || (/^[A-Z.\-]{1,6}$/i.test(q) ? q.toUpperCase().replace('.', '-') : null), changed: l => { if (here() && String(l) !== String(beside)) { beside = l; history.replaceState(null, '', '#company=' + [m[0], ...l].join(',')); } } })).then(b => b && fill(year, b), () => {});
   /** `s` is the answer of the SEC, null when there was none, and undefined while it is on its way. */
   const draw = s => {
     const next = s && nextResults(s, new Date().toISOString().slice(0, 10)), past = s ? record(far, m[0], answerOf(s).days) : [], f = $('#tform2').value, re = f && new RegExp(f), R = s?.filings.recent, rows = s ? R.form.map((x, i) => ({ form: x, date: R.filingDate[i], what: R.primaryDocDescription[i], items: R.items[i], acc: R.accessionNumber[i], doc: R.primaryDocument[i] })).filter(r => !re || re.test(r.form)) : [];
@@ -304,7 +305,7 @@ const PAGES = { start, brief, following: arg => followingPage($('#fout'), arg, [
 function route(e) {
   let [id, arg] = decodeURIComponent(location.hash.slice(1)).split(/=(.*)/s); id = OLD[id] || id; if (!PAGES[id]) id = 'start'; for (const p of $$('[data-panel]')) p.hidden = p.dataset.panel !== id; for (const a of $$('#links a')) a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   $('#nav').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false'); const on = $('#links [aria-current]'), bar = $('#links'); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = on.offsetLeft - bar.offsetLeft - 40; document.title = `${id === 'start' ? 'Market Super Intelligence Engine' : on?.firstChild.textContent.trim() || 'Stock Trends'} · Stock Trends`; if (e) scrollTo(0, 0);
-  PAGES[id](arg); if (id === 'company' && arg) { $('#tq').value = arg; company(); } if (id === 'options' && arg) { const [S, K, V, D] = arg.split(',').map(Number); if (S > 0 && K > 0) putAt(S, K, V, D); }
+  PAGES[id](arg); if (id === 'company' && arg) { const l = listOf(arg); beside = l ? l.slice(1) : []; $('#tq').value = l ? l[0] : arg; company(); } if (id === 'options' && arg) { const [S, K, V, D] = arg.split(',').map(Number); if (S > 0 && K > 0) putAt(S, K, V, D); }
 }
 addEventListener('hashchange', route); $('#burger').onclick = () => $('#burger').setAttribute('aria-expanded', $('#nav').classList.toggle('open'));
 addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return; const to = { h: 'start', b: 'brief', y: 'cycle', n: 'news', i: 'insiders', p: 'portfolio', f: 'following' }[e.key.toLowerCase()]; if (to) location.hash = to; else if (e.key.toLowerCase() === 'c' && location.hash === '#brief') $('#copyBrief')?.click(); });

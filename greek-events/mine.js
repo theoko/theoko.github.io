@@ -32,13 +32,17 @@ export function fromForm(f) {
   return { title, place, start, end: `${last === first && to <= from ? shift(first, 1) : last}T${to}`, allDay: false };
 }
 
-/** First and last day of a choice, both included. The weekend is Saturday and Sunday, and on a Sunday only that day is left. */
+/** First and last day of a choice, both included. A choice can be one day, such as 2026-12-25. The weekend is Saturday and Sunday, and on a Sunday only that day is left. */
 export function span(when, today) {
+  if (isDay(when || '')) return [when, when];
   if (when === 'week') return [today, shift(today, 6)]; if (when === 'month') return [today, shift(today, 29)];
   if (when === 'weekend') { const w = new Date(today + 'T00:00Z').getUTCDay(); return w === 0 ? [today, today] : [shift(today, 6 - w), shift(today, 7 - w)]; }
   return null;
 }
-export const within = (e, s) => !s || (e.start.slice(0, 10) <= s[1] && lastDay(e) >= s[0]);
+const night = e => !e.allDay && e.end && e.end.slice(0, 10) === shift(e.start.slice(0, 10), 1) && e.end.slice(11) <= '06:00'; // a dance until the small hours belongs to the day on which it starts
+export const within = (e, s) => !s || (e.start.slice(0, 10) <= s[1] && (night(e) ? e.start.slice(0, 10) : lastDay(e)) >= s[0]);
+/** The next days, each with how many events it has and the feasts that fall on it: [{ day, n, feasts }]. An event of several days counts on each of them. */
+export function nextDays(list, today, feasts = [], many = 14) { return Array.from({ length: many }, (_, i) => { const day = shift(today, i); return { day, n: list.filter(e => within(e, [day, day])).length, feasts: feasts.filter(f => f.date === day) }; }); }
 
 /** An event the visitor found, inside a link: the friend who opens it gets the filled-in form. It is behind the # sign, so no server receives it. */
 export function toLink(e, city) { const v = [city, e.title, e.place || '', e.start, e.end || '', e.allDay ? 1 : 0, e.url || '']; return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(v)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }

@@ -4,7 +4,7 @@ import { stem, tokens, words } from './text.js';
 /** Words that ask for the same thing. A search for one also finds the other. */
 const SAME = [['highest', 'tallest'], ['largest', 'biggest'], ['oldest', 'earliest']], KIN = new Map(SAME.flatMap(l => l.map(w => [w, l.filter(x => x !== w)])));
 /** Close enough inside such a clause, though not in a search for the word alone. */
-export const NEAR = new Map([['mountain', 'peak'], ['building', 'structure'], ['man', 'person'], ['country', 'state']].flatMap(([a, b]) => [[stem(a), stem(b)]]));
+export const NEAR = new Map([['mountain', 'peak'], ['building', 'structure'], ['man', 'person'], ['human', 'person'], ['country', 'state']].flatMap(([a, b]) => [[stem(a), stem(b)]]));
 export const alike = w => KIN.get(w) || [];
 const VERB = /\b(?:is|was|are|were|became|become|been|as)\b/, ORDER = /^(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|\d+(?:st|nd|rd|th))$/, MOST = /^[a-z]{3,}est$/, WORLD = new Set(['world', 'earth', 'history', 'time', 'universe', 'all', 'its', 'the']);
 /** Greek superlatives, which no English title has: "το ψηλότερο βουνό" asks for the highest mountain. */

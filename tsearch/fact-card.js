@@ -20,17 +20,27 @@ export async function solve(a, own, lang, today) {
 }
 const kept = new Map(), once = (key, ask) => { if (!kept.has(key)) kept.set(key, ask().catch(e => { kept.delete(key); throw e; })); return kept.get(key); };
 
-/** The card for a search that asks for one fact, or null. open(doc) gives the attributes of a link to a page of the index, follow(doc) hears which page of the index the answer is, or is about. The card goes away when nobody knows the answer. */
-export function factCard(engine, query, { open, follow }) {
+/** Who the pages of the index name themselves, for "goddess of wisdom" and for when Wikidata is silent: { names, first }, or null when no page says it clearly. `by` is what engine.search found. */
+export const clear = by => { const l = (by || []).filter(x => x.v >= 0.9).slice(0, 3); return l.length ? { names: l.map(x => x.d), first: l[0] } : null; };
+/** The inside of the card for them: the names, the sentence that says so, word for word, and the page where it stands. */
+function named({ names, first }, query, open, el, silent) {
+  return [h('div', { class: 'ov-label' }, el ? '✦ ΑΠΑΝΤΗΣΗ' : '✦ ANSWER'), h('p', { class: 'fact-of' }, query), h('p', { class: `fact-is${names.length > 2 ? ' many' : ''}` }, names.map((d, i) => [i > 0 && ', ', h('a', open(d), (el && d.e) || bare(d.t))])), h('p', { class: 'fact-said', lang: 'en' }, first.s),
+    h('div', { class: 'ov-note' }, silent && (el ? 'Τα Wikidata δεν απάντησαν. ' : 'Wikidata did not answer. '), el ? 'Η πρόταση είναι από τη σελίδα ' : 'The sentence is from the page ', h('a', open(first.from), bare(first.from.t)), el ? ' της Wikipedia.' : ' of Wikipedia.', names.length > 1 && (el ? ' Ίσως υπάρχουν κι άλλοι.' : ' There may be others.'))];
+}
+/** The card for a search that Wikidata is not asked about, from the pages of the index alone, or null. */
+export function whoCard(by, query, open) { const c = clear(by), el = isGreek(query); return c && h('div', { class: 'overview fact', lang: el ? 'el' : 'en' }, named(c, query, open, el)); }
+
+/** The card for a search that asks for one fact, or null. open(doc) gives the attributes of a link to a page of the index, follow(doc) hears which page of the index the answer is, or is about. found() gives what the pages of the index say about it, for when Wikidata has nothing. The card goes away when nobody knows the answer. */
+export function factCard(engine, query, { open, follow, found = () => null }) {
   const a = asked(query), own = a && (a.earth ? [] : subjects(engine, a, query)); if (!a || !own) return null; const lang = isGreek(query) ? 'el' : 'en', el = lang === 'el', today = new Date().toLocaleDateString('en-CA');
   const box = h('div', { class: 'overview fact', lang }, h('div', { class: 'ov-label' }, el ? '✦ ΑΠΑΝΤΗΣΗ' : '✦ ANSWER'), h('div', { class: 'ov-note', role: 'status' }, el ? 'Ρωτάω τα Wikidata…' : 'Asking Wikidata…')), find = t => t && engine.docs.find(d => d.t === t && !d.note && !d.own);
   const link = n => { const d = find(n.title), url = n.title && safeUrl(`https://en.wikipedia.org/wiki/${encodeURIComponent(n.title.replace(/ /g, '_'))}`); return d ? h('a', open(d), n.name) : url ? h('a', { href: url, ...ext }, n.name) : n.name; };
   once(`${lang}|${query}`, () => solve(a, own, lang, today)).then(r => {
-    if (!r) return box.remove(); const { page, fact, names, more } = r, sub = own.find(d => d.t === page.title), about = (el && sub?.e) || bare(page.title), one = names.length === 1 && find(names[0].title), said = one && sentences(one.b)[0], pic = h('div', { class: 'fact-pic' });
+    if (!r) { const c = clear(found()); return c ? fill(box, named(c, query, open, el)) : box.remove(); } const { page, fact, names, more } = r, sub = own.find(d => d.t === page.title), about = (el && sub?.e) || bare(page.title), one = names.length === 1 && find(names[0].title), said = one && sentences(one.b)[0], pic = h('div', { class: 'fact-pic' });
     fill(box, h('div', { class: 'ov-label' }, el ? '✦ ΑΠΑΝΤΗΣΗ' : '✦ ANSWER'), h('div', { class: 'fact-in' }, h('div', {}, h('p', { class: 'fact-of' }, `${about} · ${fact.label}`), h('p', { class: `fact-is${names.length > 2 ? ' many' : ''}` }, names.length ? [names.map((n, i) => [i > 0 && ', ', link(n)]), more > 0 && (el ? ` και άλλα ${more}` : ` and ${more} more`)] : fact.text, fact.note && fact.p !== 'age' && h('small', {}, ` ${fact.note}`)), fact.p === 'age' && h('p', { class: 'fact-said' }, fact.note), said && h('p', { class: 'fact-said', lang: 'en' }, said)), pic),
       h('div', { class: 'ov-note' }, el ? 'Από τα ' : 'From ', h('a', { href: `https://www.wikidata.org/wiki/${page.id}${fact.p === 'age' ? '' : '#' + fact.p}`, ...ext }, `Wikidata: ${bare(page.title)}`), el ? ' (CC0), μόλις τώρα.' : ' (CC0), asked just now.'));
     const lead = one || (names.length !== 1 && (sub || (page.wiki === 'en' && find(page.title)))); if (lead) follow(lead);
     const t = names.length === 1 ? names[0].title : !names.length && page.wiki === 'en' ? page.title : ''; if (t === page.title) show(page.src); else if (t) look('en', [t]).then(([p]) => show(p?.src), () => {}); function show(src) { const u = src && safeUrl(src); if (u) fill(pic, h('img', { src: u, alt: '', referrerpolicy: 'no-referrer', onerror: () => fill(pic) })); }
-  }, () => fill(box, h('div', { class: 'ov-label' }, el ? '✦ ΑΠΑΝΤΗΣΗ' : '✦ ANSWER'), h('div', { class: 'ov-note' }, el ? 'Τα Wikidata δεν απάντησαν. Δοκίμασε ξανά σε λίγο.' : 'Wikidata did not answer. Search again in a moment.')));
+  }, () => { const c = clear(found()); if (c) return fill(box, named(c, query, open, el, true)); fill(box, h('div', { class: 'ov-label' }, el ? '✦ ΑΠΑΝΤΗΣΗ' : '✦ ANSWER'), h('div', { class: 'ov-note' }, el ? 'Τα Wikidata δεν απάντησαν. Δοκίμασε ξανά σε λίγο.' : 'Wikidata did not answer. Search again in a moment.')); });
   return box;
 }

@@ -2,6 +2,22 @@
 
 Newest first.
 
+## 3.34.0 (2026-12-22)
+
+### Stock Trends
+- The year of a company can stand beside up to three others, or beside funds that follow the S&P 500 and the Nasdaq 100, in one chart that starts them all at zero. A table says how far each one went, its largest fall and how much it moves in a usual week. The address keeps the comparison, so it can be sent.
+
+### Greek Events
+- On a phone the events come first. A row with the next 14 days shows how many each day has and which one is a feast, and a tap shows that day alone. The filters fold behind one button.
+- A dance that goes on after midnight counts for the evening on which it starts.
+
+### Dev Env AI
+- A second script takes away what the setup script installed, in the opposite order. It asks before each tool and says so when a tool was on the computer before. Projects, settings and databases stay. It runs for real on Ubuntu, Fedora and Arch in the tests of this repository; the ones for macOS and Windows have not run on such a computer yet.
+- On Arch, PostgreSQL no longer counts as installed when only its client programs are there.
+
+### tSearch
+- A question about somebody finds them first: "founder of Apple", "who painted the Mona Lisa", "goddess of wisdom", "θεά της σοφίας". When a page says it clearly, the name stands above the results with that sentence and its page, also when Wikidata does not answer. Of 60 new questions that nothing was tuned with, 33 had the right page first, where 16 had before.
+
 ## 3.33.0 (2026-12-22)
 
 ### Argus
