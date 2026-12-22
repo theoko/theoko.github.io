@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/app.css">
 <link rel="stylesheet" href="super.css">
+<link rel="alternate" type="application/rss+xml" title="Stock Trends, day by day" href="../data/stock-trends/feed.xml">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -30,7 +31,7 @@
 </nav>
 <main class="wrap" id="main" tabindex="-1">
   <section data-panel="start"><div id="startOut"></div></section>
-  <section data-panel="brief" hidden><div id="briefOut"></div></section>
+  <section data-panel="brief" hidden><div id="briefOut"></div><div id="dayOut"></div></section>
   <section data-panel="cycle" hidden><div id="cycleOut"></div></section>
   <section data-panel="news" hidden><header class="hero"><h1>News</h1><p>Announcements from the offices that move markets, and what the press wrote in the last days.</p></header><div class="panel filters"><label class="f">Words in the title<input id="nq" type="search"></label><label class="f">From<select id="nkind"><option value="">Everywhere</option><option value="official">Official announcements</option><option value="press">The press</option></select></label></div><div id="nout" class="stack"></div></section>
   <section data-panel="insiders" hidden><header class="hero"><h1>Insiders</h1><p>What officers, directors and large owners bought and sold on the open market, from SEC Form 4.</p></header><div class="panel filters"><label class="f">Company, ticker or person<input id="iq" type="search"></label><label class="f">Show<select id="iside"><option value="1">Purchases</option><option value="0">Sales over $100K</option><option value="">Both</option></select></label><label class="f">Smallest trade<select id="imin"><option value="0">Any size</option><option value="25000">$25K</option><option value="100000">$100K</option><option value="1000000">$1M</option></select></label><label class="f">Filed in the last<select id="idays"><option value="5">5 trading days</option><option value="10">10 trading days</option><option value="60">Everything here</option></select></label></div><div id="iout" class="stack"></div></section>

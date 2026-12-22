@@ -8,20 +8,20 @@ import { market } from './live.js';
 import { backtest } from './backtest-page.js';
 import { puts } from './puts-page.js';
 import { funds, ownersOf } from './funds-page.js';
-import { agents, verdict, buysByCompany, leaning, holding, together, indexReturn } from './market.js';
+import { edgar, title } from './daily.js';
+import { dayList, dayPage } from './day-page.js';
+import { agents, verdict, transfers, buysByCompany, leaning, holding, together, indexReturn } from './market.js';
 
 const once = f => { let p; return () => (p ||= f().catch(e => { p = null; throw e; })); };
 const index = once(() => loadData('stock-trends/index.json'));
 const spin = (host, t) => fill(host, h('div', { class: 'panel row' }, h('span', { class: 'spin' }), t));
 const fail = (host, t) => fill(host, h('div', { class: 'note bad' }, t));
 const link = (href, t) => h('a', { href, target: '_blank', rel: 'noopener' }, t);
-const edgar = u => 'https://www.sec.gov/Archives/edgar/data/' + u.replace(/\/(\d{10})-(\d\d)-(\d{6})\.txt$/, '/$1$2$3/$1-$2-$3-index.htm');
-const title = t => ((s => (s && s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s\-/&(.'])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(Llc|Llp|Lp|Dc|Inc|Plc|Usa|Ltd|Ii|Iii|Iv|Etf|Nv|Sa|Ag)\b/g, m => (/^(Inc|Ltd)$/.test(m) ? m : m.toUpperCase())) : s || ''))(t?.replace(/\s+-\s+(class [a-z] )?(common|ordinary|capital).*$/i, '')));
 const metric = (k, v, c) => h('div', {}, h('div', { class: 'k' }, k), h('div', { class: 'v ' + (c || '') }, v));
 const has = (q, ...f) => !q || q.toLowerCase().split(/\s+/).every(w => f.some(x => String(x || '').toLowerCase().includes(w)));
 const debounce = (f, ms = 180) => { let t; return () => { clearTimeout(t); t = setTimeout(f, ms); }; };
 const listen = (ids, f) => { const d = debounce(f); for (const i of ids) $(i).addEventListener('input', d); };
-const dayFiles = async (kind, n) => { const days = (await index())[kind].slice(0, n), out = await Promise.all(days.map(d => loadData(`stock-trends/${kind}/${d}.json`).then(l => l.map(x => ({ ...x, f: d })), () => null))); const good = out.filter(Boolean); if (!good.length) throw new Error('none'); return { days, rows: good.flat() }; };
+const dayFiles = async (kind, n) => { const days = (await index())[kind].slice(0, n), out = await Promise.all(days.map(d => loadData(`stock-trends/${kind}/${d}.json`).then(l => l.map(x => ({ ...x, f: d })), () => null))); const good = out.filter(Boolean); if (!good.length) throw new Error('none'); if (kind !== 'insiders') return { days, rows: good.flat() }; const split = good.map(transfers); return { days, rows: split.flatMap(x => x.rows), moved: split.flatMap(x => x.moved) }; };
 
 /** Cards that grow on request. */
 function more(list, step, card) { let n = step; const grid = h('div', { class: 'cards' }), btn = h('button', { class: 'btn', type: 'button', onclick: () => { n += step * 2; draw(); } }), box = h('div', { class: 'stack' }, grid, h('div', { class: 'row' }, btn)); const draw = () => { fill(grid, list.slice(0, n).map(card)); btn.hidden = list.length <= n; btn.textContent = `Show more (${(list.length - n).toLocaleString('en-US')} left)`; }; draw(); return box; }
@@ -44,7 +44,7 @@ async function insiders() {
   fill(host, h('div', { class: 'metrics' }, metric('Filed', `${day0(d.days.at(-1))} to ${day0(d.days[0])}`), metric('Purchases', `${buys.length} for ${compact(buys.reduce((s, r) => s + r.v, 0))}`), metric('Sales', `${all.length - buys.length} for ${compact(all.filter(r => !r.b).reduce((s, r) => s + r.v, 0))}`), metric('Companies with several buyers', groups.filter(g => g.who.length > 1).length)),
     side !== '0' && groups.length > 0 && more(groups, 9, g => buyCard(g)), side !== '0' && groups.length > 0 && h('h2', {}, 'Every trade'),
     dataTable([{ h: 'Filed', v: r => r.f }, { h: 'Company', v: r => r.t || r.c, c: r => h('span', { class: 'wide', style: 'display:inline-block' }, h('strong', {}, r.t || '—'), ' ', title(r.c)) }, { h: 'Insider', v: r => r.o, c: r => h('span', { class: 'wide', style: 'display:inline-block' }, title(r.o), h('br'), h('span', { class: 'muted small' }, r.r)) }, { h: 'Side', v: r => r.b, c: r => h('span', { class: 'tag ' + (r.b ? 'good' : 'bad') }, r.b ? 'Buy' : 'Sell') }, { h: 'Shares', v: r => r.s, c: r => r.s.toLocaleString('en-US'), r: true }, { h: 'Price', v: r => r.p, c: r => money(r.p, 2), r: true }, { h: 'Value', v: r => r.v, c: r => money(r.v), r: true }, { h: 'Plan', v: r => r.x, c: r => (r.x ? '10b5-1' : '') }, { h: 'Filing', v: r => r.u, c: r => link(edgar(r.u), 'Form 4') }], rows, { sort: 6, empty: 'No trade matches these filters.' }),
-    h('p', { class: 'muted small' }, 'Open-market trades only: grants, gifts and option exercises are left out, and sales are kept from $100,000 up. A 10b5-1 plan means the trade was scheduled in advance. Very large amounts are often transfers between related holders, which the filing explains.'));
+    h('p', { class: 'muted small' }, 'Open-market trades only: grants, gifts and option exercises are left out, and sales are kept from $100,000 up. A 10b5-1 plan means the trade was scheduled in advance. Very large amounts are often transfers between related holders, which the filing explains.', d.moved.length > 0 && [` Left out: ${d.moved.length === 1 ? 'one purchase' : `${d.moved.length} purchases`} that the same filing also reports as a sale, at the same price. Such shares usually move inside a family or a fund: `, d.moved.map((r, i) => [i > 0 && ', ', link(edgar(r.u), `${r.t || title(r.c)} ${compact(r.v)}`)]), '.']));
 }
 listen(['#iq', '#iside', '#imin', '#idays'], insiders);
 
@@ -198,14 +198,14 @@ async function start() {
 }
 
 // ---------- brief ----------
-async function brief() {
-  const host = $('#briefOut'); if (host.firstChild) return; spin(host, 'Writing the brief from the sources'); const p = await picture(), r = readings(p), lines = sentencesOf(p), text = [`Super Intelligence Brief, ${new Date().toLocaleString('en-US', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })}`, '', ...lines, '', ...(p.n ? [...p.n.official.slice(0, 4), ...p.n.press.slice(0, 4)].map(x => `- ${x.title} (${x.from})`) : [])].join('\n').trim();
+async function brief(day) {
+  const host = $('#briefOut'); host.hidden = Boolean(day); $('#dayOut').hidden = !day; if (day) return dayPage($('#dayOut'), day); if (host.firstChild) return; spin(host, 'Writing the brief from the sources'); const p = await picture(), r = readings(p), lines = sentencesOf(p), text = [`Super Intelligence Brief, ${new Date().toLocaleString('en-US', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })}`, '', ...lines, '', ...(p.n ? [...p.n.official.slice(0, 4), ...p.n.press.slice(0, 4)].map(x => `- ${x.title} (${x.from})`) : [])].join('\n').trim();
   const copy = h('button', { class: 'btn', type: 'button', id: 'copyBrief', onclick: () => navigator.clipboard.writeText(text).then(() => toast('The brief is on the clipboard.'), () => download('brief.txt', text)) }, 'Copy the brief'), gone = missing(p.m);
   fill(host, h('div', { class: 'narrow' }, h('header', { class: 'hero' }, h('h1', {}, 'Super Intelligence Brief'), h('p', {}, 'One snapshot: the market, the insiders, Congress and the news.'), h('p', { class: 'small' }, h('span', { class: 'dot' + (gone ? ' old' : '') }), `Read ${new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}. ${gone}`), h('div', { class: 'row', style: 'margin-top:14px' }, copy, h('span', { class: 'muted small' }, 'or press ', h('kbd', {}, 'C')))),
     h('div', { class: 'block' }, h('h2', { class: 'sect' }, 'Market pulse'), cards(r.pulse), r.economy.some(Boolean) && h('div', { class: 'sub-sect' }, h('h2', { class: 'sect' }, 'Economy'), cards(r.economy))), superBlock(p),
     h('div', { class: 'block' }, h('h2', { class: 'sect' }, 'In words'), h('ul', { class: 'lines' }, lines.map(x => h('li', {}, x)))),
     p.many.length > 0 && h('div', { class: 'block' }, h('h2', { class: 'sect' }, 'Several insiders bought the same company'), h('ul', { class: 'lines' }, p.many.slice(0, 6).map(g => h('li', {}, h('a', { class: 't', href: '#company=' + encodeURIComponent(g.t || g.c) }, g.t || title(g.c)), ` ${title(g.c)}`, h('small', {}, `${g.who.length} insiders, ${compact(g.v)} at ${cents(g.p)} on average, filed by ${g.last}`))))),
-    p.n && [p.n.official.length > 0 && h('div', { class: 'block' }, h('h2', { class: 'sect' }, 'Announcements'), h('ul', { class: 'lines' }, p.n.official.slice(0, 6).map(x => head(x)))), p.n.press.length > 0 && h('div', { class: 'block' }, h('h2', { class: 'sect' }, 'Headlines'), h('ul', { class: 'lines' }, p.n.press.slice(0, 6).map(x => head(x))))], h('div', { class: 'row' }, h('a', { class: 'btn', href: '#cycle' }, 'Cycle'), h('a', { class: 'btn', href: '#insiders' }, 'Insiders'), h('a', { class: 'btn', href: '#news' }, 'All news'), h('a', { class: 'btn', href: '#build' }, 'Build a position'))));
+    p.n && [p.n.official.length > 0 && h('div', { class: 'block' }, h('h2', { class: 'sect' }, 'Announcements'), h('ul', { class: 'lines' }, p.n.official.slice(0, 6).map(x => head(x)))), p.n.press.length > 0 && h('div', { class: 'block' }, h('h2', { class: 'sect' }, 'Headlines'), h('ul', { class: 'lines' }, p.n.press.slice(0, 6).map(x => head(x))))], dayList(), h('div', { class: 'row' }, h('a', { class: 'btn', href: '#cycle' }, 'Cycle'), h('a', { class: 'btn', href: '#insiders' }, 'Insiders'), h('a', { class: 'btn', href: '#news' }, 'All news'), h('a', { class: 'btn', href: '#build' }, 'Build a position'))));
 }
 
 // ---------- cycle ----------

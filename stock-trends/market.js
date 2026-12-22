@@ -35,6 +35,14 @@ export function verdict(list) {
   return { way, conviction: Math.round(Math.abs(avg) * 100), of: v.length, up: v.filter(a => a.vote > 0).length, down: v.filter(a => a.vote < 0).length };
 }
 
+/** The same shares at the same price on both sides of one filing. */
+export const mirrored = (n, p, m, q) => Math.abs(n - m) <= n * 1e-3 && Math.abs(p - q) <= p * 0.01;
+/** Takes out purchases that mirror a sale in the same filing, and those sales. Such shares usually move between holdings of one family or fund, so they say nothing about what an insider would pay on the market. */
+export function transfers(rows) {
+  const out = new Set(), moved = []; for (const r of rows) if (r.b) { const s = rows.find(x => !x.b && x.u === r.u && !out.has(x) && mirrored(r.s, r.p, x.s, x.p)); if (s) { out.add(r).add(s); moved.push(r); } }
+  return { rows: out.size ? rows.filter(r => !out.has(r)) : rows, moved };
+}
+
 /** Purchases of one company put together: who bought, for how much, at what average price. */
 export function buysByCompany(rows, min = 0) {
   const by = new Map(); for (const r of rows) { if (!r.b) continue; const k = r.k || r.c, g = by.get(k) || { k, t: r.t, c: r.c, v: 0, s: 0, last: '', who: new Map(), rows: [] }; g.v += r.v; g.s += r.s; g.last = r.f > g.last ? r.f : g.last; const w = g.who.get(r.o) || { o: r.o, r: r.r, v: 0 }; w.v += r.v; g.who.set(r.o, w); g.rows.push(r); by.set(k, g); }

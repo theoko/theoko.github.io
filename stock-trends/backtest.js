@@ -1,6 +1,8 @@
 // Backtest of insider purchases. Everything here is pure, so the collector and the page share it and the tests can check it.
 // Prices are the closing prices the SEC prints in its fails-to-deliver files, purchases come from its insider data sets. Both are public.
 
+import { mirrored } from './market.js';
+
 /** The table of a tab separated file as objects that hold only the wanted columns. */
 export function* tsv(text, want) {
   let at = text.indexOf('\n'); const head = text.slice(0, at).replace(/\r$/, '').split('\t'), cols = want.map(w => head.indexOf(w));
@@ -13,13 +15,18 @@ export const isoDate = s => { const m = /^(\d{1,2})-([A-Z]{3})-(\d{4})$/i.exec(s
 /** Filers type their ticker by hand: "NYSE: ABC", "abc", "BRK.B", "ABC, ABCW". */
 export const cleanTicker = s => { if (/^\W*N\s*\/\s*A\W*$/i.test(s)) return ''; const t = s.toUpperCase().replace(/^[^A-Z]*(?:NYSE(?: AMERICAN| ARCA)?|NASDAQ|AMEX|OTC\w*)\s*[:\-]\s*/, '').trim().split(/[\s,;/()]+/)[0].replace(/[^A-Z]/g, ''); return /^(NONE|NA|NULL|PRIVATE)?$/.test(t) || t.length > 6 ? '' : t; };
 
-/** Open-market purchases by officers and directors, added up per company and filing day. */
+/** Open-market purchases by officers and directors, added up per company and filing day. Shares that the same filing also reports as sold at that price do not count. */
 export function purchases({ submissions, owners, trades }, { min = 100000 } = {}) {
-  const sub = new Map(), who = new Map(), days = new Map();
+  const sub = new Map(), who = new Map(), days = new Map(), sold = new Map(), bought = [];
   for (const s of submissions) if (s.DOCUMENT_TYPE === '4') { const t = cleanTicker(s.ISSUERTRADINGSYMBOL), d = isoDate(s.FILING_DATE); if (t && d) sub.set(s.ACCESSION_NUMBER, { t, d, c: s.ISSUERNAME }); }
   for (const o of owners) { if (!sub.has(o.ACCESSION_NUMBER)) continue; const r = o.RPTOWNER_RELATIONSHIP, x = who.get(o.ACCESSION_NUMBER) || { id: o.RPTOWNERCIK, in: false, top: false }; if (/director|officer/i.test(r)) x.in = true; if (/\b(chief executive|ceo|chief financial|cfo|president|chair)/i.test(o.RPTOWNER_TITLE)) x.top = true; who.set(o.ACCESSION_NUMBER, x); }
   for (const t of trades) {
-    if (t.TRANS_CODE !== 'P' || t.TRANS_ACQUIRED_DISP_CD !== 'A') continue; const s = sub.get(t.ACCESSION_NUMBER), w = who.get(t.ACCESSION_NUMBER), n = +t.TRANS_SHARES, p = +t.TRANS_PRICEPERSHARE; if (!s || !w?.in || !(n > 0) || !(p > 0) || /preferred|warrant|note|bond|debenture/i.test(t.SECURITY_TITLE)) continue;
+    if (t.TRANS_CODE === 'S') { const l = sold.get(t.ACCESSION_NUMBER); if (l) l.push(t); else if (sub.has(t.ACCESSION_NUMBER)) sold.set(t.ACCESSION_NUMBER, [t]); }
+    if (t.TRANS_CODE === 'P' && t.TRANS_ACQUIRED_DISP_CD === 'A') bought.push(t);
+  }
+  for (const t of bought) {
+    const s = sub.get(t.ACCESSION_NUMBER), w = who.get(t.ACCESSION_NUMBER), n = +t.TRANS_SHARES, p = +t.TRANS_PRICEPERSHARE; if (!s || !w?.in || !(n > 0) || !(p > 0) || /preferred|warrant|note|bond|debenture/i.test(t.SECURITY_TITLE)) continue;
+    const other = sold.get(t.ACCESSION_NUMBER), at = other ? other.findIndex(x => mirrored(n, p, +x.TRANS_SHARES, +x.TRANS_PRICEPERSHARE)) : -1; if (at >= 0) { other.splice(at, 1); continue; }
     const k = s.t + ' ' + s.d; let g = days.get(k); if (!g) days.set(k, g = { t: s.t, d: s.d, c: s.c, value: 0, shares: 0, who: new Set(), top: false }); g.value += n * p; g.shares += n; g.who.add(w.id); g.top ||= w.top;
   }
   const by = new Map(); for (const g of days.values()) { if (!by.has(g.t)) by.set(g.t, []); by.get(g.t).push(g); }

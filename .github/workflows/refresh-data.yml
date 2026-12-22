@@ -9,6 +9,8 @@ on:
       - ".github/workflows/refresh-data.yml"
       - "scripts/**"
       - "stock-trends/parse.js"
+      - "stock-trends/daily.js"
+      - "stock-trends/market.js"
       - "stock-trends/backtest.js"
       - "stock-trends/puts.js"
       - "stock-trends/funds.js"
