@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 3.10.0 (2026-12-22)
+
+### Greek Events
+- The collector reads the calendars of many parishes that it could not read before: the calendar widget of the Archdiocese's parish sites, calendars on Outlook, Teamup and Tockify, dates in a page's own calendar script, very large calendars, and days written out as a list, in English or Greek. In a trial run over the 17 cities the events went from 794 to 1,292.
+- "Add what you found": paste a post, an email or an invitation, or choose a photo of a poster, and the form is filled in. Text and photo are read on the device. The event goes into your own list, and a link sends it to a friend, who sees that it does not come from an organizer.
+- Events that were not there on your last visit to a city are marked as new, and one button shows only those.
+- "Food and shops" covers all 17 cities, and leaves out places that the map lists for gyros next to falafel or kebab.
+- Names of people in memorials and offerings are taken out, and calendars that a site has switched off in its page are not read.
+
+### Stock Trends
+- "Following" shows when the companies you follow are likely to publish their next results, from the same quarter a year ago, with a file for your calendar. The page of a company shows it too. In a check against the last four quarters, 98% of the estimates for 50 large companies and 89% of those for 332 companies picked at random were within a week.
+
 ## 3.9.0 (2026-12-22)
 
 ### 0DTE

@@ -10,8 +10,8 @@ import { puts } from './puts-page.js';
 import { funds, ownersOf } from './funds-page.js';
 import { edgar, title } from './daily.js';
 import { dayList, dayPage } from './day-page.js';
-import { followingPage, setup, star, whatIsNew } from './following-page.js';
-import { findCompany, itemWords, lastClose } from './following.js';
+import { ACCURACY, followingPage, setup, star, whatIsNew } from './following-page.js';
+import { findCompany, itemWords, lastClose, nextResults } from './following.js';
 import { agents, verdict, counted, buysByCompany, leaning, holding, together, indexReturn } from './market.js';
 
 const once = f => { let p; return () => (p ||= f().catch(e => { p = null; throw e; })); };
@@ -111,9 +111,9 @@ async function company(e) {
   e?.preventDefault(); const host = $('#tout'), q = $('#tq').value.trim().toUpperCase(); if (!q) return; spin(host, 'Asking SEC EDGAR');
   try {
     const l = await tick(), dash = t => t.replace(/[./]/, '-'), m = findCompany(l, q); if (!m) return fail(host, `No listed company matches “${$('#tq').value.trim()}”.`);
-    const s = await getJson(`https://data.sec.gov/submissions/CIK${String(m[1]).padStart(10, '0')}.json`), R = s.filings.recent, f = $('#tform2').value, re = f && new RegExp(f), rows = R.form.map((x, i) => ({ form: x, date: R.filingDate[i], what: R.primaryDocDescription[i], items: R.items[i], acc: R.accessionNumber[i], doc: R.primaryDocument[i] })).filter(r => !re || re.test(r.form));
+    const s = await getJson(`https://data.sec.gov/submissions/CIK${String(m[1]).padStart(10, '0')}.json`), R = s.filings.recent, next = nextResults(s, new Date().toISOString().slice(0, 10)), f = $('#tform2').value, re = f && new RegExp(f), rows = R.form.map((x, i) => ({ form: x, date: R.filingDate[i], what: R.primaryDocDescription[i], items: R.items[i], acc: R.accessionNumber[i], doc: R.primaryDocument[i] })).filter(r => !re || re.test(r.form));
     const [own, ins, con] = await Promise.all([ownersOf(m[0]), dayFiles('insiders', 60).then(d => d.rows.filter(r => r.k === m[1]), () => []), house().then(d => Object.values(d.filings).flatMap(x => x.trades.filter(t => dash(t.ticker) === m[0]).map(t => x.name)), () => [])]);
-    fill(host, h('div', { class: 'row between' }, h('div', {}, h('h2', {}, s.name), h('p', { class: 'muted' }, [s.tickers?.join(', '), s.exchanges?.filter(Boolean)[0], s.sicDescription].filter(Boolean).join(' · '))), star({ k: m[1], t: m[0], c: m[2] }, true)), h('div', { class: 'metrics' }, metric('Insider purchases here', ins.filter(r => r.b).length), metric('Insider sales here', ins.filter(r => !r.b).length), metric('House members who traded it', new Set(con).size), metric('Filings shown', rows.length)), own,
+    fill(host, h('div', { class: 'row between' }, h('div', {}, h('h2', {}, s.name), h('p', { class: 'muted' }, [s.tickers?.join(', '), s.exchanges?.filter(Boolean)[0], s.sicDescription].filter(Boolean).join(' · '))), star({ k: m[1], t: m[0], c: m[2] }, true)), h('div', { class: 'metrics' }, metric('Insider purchases here', ins.filter(r => r.b).length), metric('Insider sales here', ins.filter(r => !r.b).length), metric('House members who traded it', new Set(con).size), metric('Filings shown', rows.length), next && metric('Next results, an estimate', `around ${new Date(next.day + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}`)), next && h('p', { class: 'muted small' }, `A year ago the results of the same quarter came on ${next.was}. The estimate: ${ACCURACY[0].toLowerCase() + ACCURACY.slice(1)}`), own,
       dataTable([{ h: 'Filed', v: r => r.date }, { h: 'Form', v: r => r.form, c: r => link(`https://www.sec.gov/Archives/edgar/data/${m[1]}/${r.acc.replace(/-/g, '')}/${r.doc || ''}`, r.form) }, { h: 'About', v: r => r.what, c: r => (r.what && r.what !== r.form ? r.what : '') }, { h: 'News about', v: r => r.items, c: r => h('span', { class: 'wide small', style: 'display:inline-block' }, itemWords(r.items).join(', ')) }], rows, { sort: 0, empty: 'No filing of that kind.' }));
   } catch { fail(host, 'SEC EDGAR did not answer. Wait a moment and try again.'); }
 }
