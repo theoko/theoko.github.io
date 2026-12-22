@@ -35,6 +35,8 @@ export function microEvents(html, opt) {
 
 /** "5:00 PM", "17:00" or "7 pm" as minutes, otherwise null. */
 export function clock(text) { const m = String(text).match(/(?:^|[^\d:])(\d{1,2})(?::(\d\d))?\s*([ap])\.?\s?m\b/i) || String(text).match(/(?:^|[^\d:])([01]?\d|2[0-3]):(\d\d)(?!\d)/); if (!m) return null; const h = +m[1], half = m[3]?.toLowerCase(); if (half ? h < 1 || h > 12 : h > 23) return null; return (half ? (h % 12) + (half === 'p' ? 12 : 0) : h) * 60 + +(m[2] || 0); }
+/** Headings that name a part of the page and not an event. */
+const MENU = /^\W*(((our|upcoming|latest|recent|all|parish|church|community|past|more|next) )*(events?|calendar|news|posts?|announcements?|bulletins?|newsletters?|updates|archives?)|follow( us)?|connect( with us)?|contact( us)?|about( us)?|subscribe|share( this)?|search|menu|home|donate|what.?s on|read more|office hours|opening hours|quick links|categories|tags|comments|gallery)\W*$/i;
 const at = (d, min) => `${d}T${pad(Math.floor(min / 60))}:${pad(min % 60)}`;
 const HEAD = /<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>|<a\b[^>]*class\s*=\s*["'][^"']*title[^"']*["'][^>]*>([\s\S]*?)<\/a>/gi;
 const heads = html => [...html.matchAll(HEAD)].map(m => ({ i: m.index, end: m.index + m[0].length, text: clean(m[1] ?? m[2], 200), href: m[0].match(/href\s*=\s*["']([^"'#][^"']*)["']/i)?.[1] })).filter(x => x.text.length > 2);
@@ -45,7 +47,7 @@ export function timeEvents(html, opt) {
   // Times with no heading and no new article between them belong to one event. Its title is the nearer heading, above or below.
   for (const x of times) { const g = groups.at(-1); if (g && !hs.some(h => h.i > g.at(-1).i && h.i < x.i) && !/<\/?article\b/i.test(src.slice(g.at(-1).end, x.i))) g.push(x); else groups.push([x]); }
   groups.forEach((g, n) => {
-    const from = n ? groups[n - 1].at(-1).end : 0, to = groups[n + 1]?.[0].i ?? src.length, before = hs.filter(h => h.i >= from && h.end <= g[0].i).at(-1), after = hs.find(h => h.i > g.at(-1).i && h.i < to), up = before ? g[0].i - before.end : Infinity, down = after ? after.i - g.at(-1).end : Infinity, title = up <= down ? before : after; if (!title || Math.min(up, down) > 4000) return;
+    const from = n ? groups[n - 1].at(-1).end : 0, to = groups[n + 1]?.[0].i ?? src.length, before = hs.filter(h => h.i >= from && h.end <= g[0].i).at(-1), after = hs.find(h => h.i > g.at(-1).i && h.i < to), up = before ? g[0].i - before.end : Infinity, down = after ? after.i - g.at(-1).end : Infinity, title = up <= down ? before : after; if (!title || Math.min(up, down) > 4000 || MENU.test(title.text)) return;
     const day = g[0].v.slice(0, 10); if (day <= opt.from) return; const last = g.map(x => x.v.slice(0, 10)).sort().at(-1), exact = g.map(x => wall(x.v, opt.tz)).filter(x => x?.length > 10), said = g.map(x => clock(x.text)).filter(x => x != null);
     const start = exact[0] || (said.length ? at(day, said[0]) : day); let end = exact[1] > start ? exact[1] : said.length > 1 && !exact.length ? at(last, said[1]) : null; if (end && end <= start) end = null; if (start.length === 10 && last > day) end = next(last);
     const block = src.slice(g[0].i, Math.min(to, g[0].i + 6000)), where = block.match(/class\s*=\s*["'][^"']*(?:address|venue|location)[^"']*["'][^>]*>([\s\S]{0,400}?)<\/(?:li|div|p|span|address)>/i)?.[1] || '';
@@ -62,8 +64,14 @@ export function textEvents(html, opt) {
   hs.forEach((x, n) => {
     const text = clean(src.slice(x.i, Math.min(hs[n + 1]?.i ?? src.length, x.end + 5000)), 1500), m = [...text.matchAll(WRITTEN)][0]; if (!m || m.index > 500) return;
     const d = `${m[3] || m[6]}-${pad(month(m[1] || m[5]))}-${pad(m[2] || m[4])}`; if (Number.isNaN(Date.parse(d + 'T00:00Z')) || new Date(d + 'T00:00Z').toISOString().slice(0, 10) !== d || d <= opt.from) return;
-    const title = x.text.replace(WRITTEN, ' ').replace(/^[\s,|:–-]*(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day)?[\s,|:–-]*|[\s,|:–-]+$/gi, '').trim(); if (title.length < 4 || /^(upcoming|events?|calendar|news|what.?s on|read more|latest)( events?| news)?$/i.test(title)) return;
+    const title = x.text.replace(WRITTEN, ' ').replace(/^[\s,|:–-]*(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day)?[\s,|:–-]*|[\s,|:–-]+$/gi, '').trim(); if (title.length < 4 || MENU.test(title)) return;
     const min = clock(text.slice(m.index + m[0].length, m.index + m[0].length + 60)); out.push(...make({ title, start: min == null ? d : at(d, min), place: '', about: '', url: x.href ? link(x.href, opt.page) : opt.page }, opt));
   });
   return out;
+}
+/** A page about one event: its main heading, and the first full date written after it. */
+export function oneEvent(html, opt) {
+  const src = bare(html), h1 = src.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i); if (!h1) return []; const text = clean(src.slice(h1.index + h1[0].length, h1.index + 12000), 3000), m = [...text.matchAll(WRITTEN)][0]; if (!m) return [];
+  const d = `${m[3] || m[6]}-${pad(month(m[1] || m[5]))}-${pad(m[2] || m[4])}`; if (Number.isNaN(Date.parse(d + 'T00:00Z')) || new Date(d + 'T00:00Z').toISOString().slice(0, 10) !== d) return [];
+  const min = clock(text.slice(m.index + m[0].length, m.index + m[0].length + 60)); return make({ title: clean(h1[1], 200), start: min == null ? d : at(d, min), place: '', about: '', url: opt.page }, opt);
 }

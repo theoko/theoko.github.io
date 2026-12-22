@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { clock, microEvents, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { SITES, firstPages, hostOf, withSites } from '../greek-events/sites.js'; import { CITIES } from '../greek-events/cities.js'; import { checkUrl } from '../argus/guard.js';
+import { clock, microEvents, oneEvent, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { PUPILS, SITES, siteOf, hostOf, withSites } from '../greek-events/sites.js'; import { CITIES } from '../greek-events/cities.js'; import { checkUrl } from '../argus/guard.js';
 const opt = { tz: 'Australia/Sydney', from: '2026-12-22', to: '2027-05-21', source: 'Sample Parish', page: 'https://example.org/events' }, short = l => l.map(e => [e.title, e.start, e.end, e.place, e.url]);
 
 test('Wix: the list in the page, in the time of the city, without cancelled or undated ones', () => {
@@ -26,5 +26,13 @@ test('organizers added by hand: public addresses, known cities, no site twice', 
   const p = (name, web) => ({ id: 'node/1', name, web, address: '', lat: 1, lon: 2, social: [] });
   for (const [city, l] of Object.entries(SITES)) { assert.ok(CITIES.some(c => c.id === city), city); assert.equal(new Set(l.map(s => hostOf(s.web))).size, l.length, city); assert.equal(new Set(l.map(s => s.name)).size, l.length, city); for (const s of l) for (const u of [s.web, ...s.pages]) assert.ok(checkUrl(u).ok, u); }
   const list = withSites([p('Greek Community of Toronto', ''), p('A church', 'https://www.all-saints.ca/home')], 'toronto'), one = list.find(x => x.name === 'Greek Community of Toronto'); assert.equal(one.web, 'https://greekcommunity.org/'); assert.equal(one.id, 'node/1'); assert.equal(list.filter(x => hostOf(x.web) === 'all-saints.ca').length, 1);
-  assert.equal(list.length, SITES.toronto.length); assert.deepEqual(withSites(list, 'toronto'), list); assert.deepEqual(withSites([], 'chicago'), []); assert.equal(firstPages('london', 'http://cypriotfederation.org.uk/').length, 1); assert.deepEqual(firstPages('chicago', 'https://example.org/'), []);
+  assert.equal(list.length, SITES.toronto.length); assert.deepEqual(withSites(list, 'toronto'), list); assert.deepEqual(withSites([], 'chicago'), []); assert.equal(siteOf('london', 'http://www.theatrotechnis.com/').pages.length, 1); assert.deepEqual(siteOf('chicago', 'https://example.org/'), {}); assert.ok(Object.values(SITES).flat().every(s => !PUPILS.has(hostOf(s.web))));
+});
+test('a page about one event: its heading and the first full date after it', () => {
+  const page = '<h2>Header 1 January 2027</h2><h1>Songs of the Aegean</h1><h2>Saturday 06 Mar 2027</h2><p>Doors 19:00, talk on 9 March 2027</p>'; assert.deepEqual(short(oneEvent(page, opt)), [['Songs of the Aegean', '2027-03-06T19:00', null, '', 'https://example.org/events']]);
+  assert.deepEqual(oneEvent('<h1>Report</h1><p>6 March 2025</p>', opt), []); assert.deepEqual(oneEvent('<h1>Talk</h1><p>6 March at 19:00</p>', opt), []); assert.deepEqual(oneEvent('<h2>Talk</h2><p>6 March 2027</p>', opt), []);
+});
+test('headings that name a part of the page are not events', () => {
+  for (const x of ['Follow Us', 'Upcoming Events', 'Our Parish Calendar', 'Contact', 'News']) { assert.deepEqual(textEvents(`<h3>${x}</h3><p>2 January 2027</p>`, opt), [], x); assert.deepEqual(timeEvents(`<h3>${x}</h3><time datetime="2027-01-02">2</time>`, opt), [], x); }
+  assert.equal(textEvents('<h3>News from Epirus, a lecture</h3><p>2 January 2027</p>', opt).length, 1);
 });

@@ -1,6 +1,7 @@
 // Organizers that OpenStreetMap does not list, or lists without a website. Each address is the organizer's own site. `pages` are read first, before the ones the home page links to.
+// `each` finds the pages that hold one event each, for a list that leaves the year out. `home` says that the home page itself writes its events with full dates.
 import { norm } from './extract.js';
-const S = (name, kind, web, address = '', pages = []) => ({ name, kind, web, address, pages });
+const S = (name, kind, web, address = '', pages = [], more = {}) => ({ name, kind, web, address, pages, ...more });
 export const SITES = {
   'new-york': [
     S('Archdiocesan Cathedral of the Holy Trinity', 'church', 'https://www.thecathedralnyc.org/', 'Manhattan'),
@@ -17,11 +18,10 @@ export const SITES = {
     S('Saint John the Theologian Cathedral', 'church', 'https://stjohntenafly.org/', 'Tenafly'),
     S('Saint Nicholas Greek Orthodox Church, Wyckoff', 'church', 'https://www.stnicholasnj.org/', 'Wyckoff'),
     S('Hellenic Film Society USA', 'association', 'https://hellenicfilmsociety.org/', 'Astoria'),
-    S('Federation of Hellenic Societies of Greater New York', 'association', 'https://www.hellenicsocieties.org/', 'Astoria'),
     S('Federation of Cypriot American Organizations', 'association', 'https://www.fcaousa.org/', 'Astoria', ['https://www.fcaousa.org/events']),
   ],
   toronto: [
-    S('Greek Community Of Toronto', 'association', 'https://greekcommunity.org/', 'Toronto', ['https://members.greekcommunity.org/events/calendar-widget/']),
+    S('Greek Community Of Toronto', 'association', 'https://greekcommunity.org/', 'Toronto', ['https://members.greekcommunity.org/events/calendar-widget/'], { home: true }),
     S('All Saints Greek Orthodox Church', 'church', 'http://www.all-saints.ca/', 'Toronto'),
     S('Greek Orthodox Cathedral Annunciation Of The Virgin Mary Church', 'church', 'http://www.panagia.ca/', 'Toronto'),
     S('Sts. Constantine & Helen Greek Orthodox Church', 'church', 'http://www.stsconstantineandhelen.com/', 'Toronto'),
@@ -31,8 +31,7 @@ export const SITES = {
   ],
   montreal: [S('Hellenic Community of Greater Montreal', 'association', 'https://hcgm.org/', 'Montreal', ['https://hcgm.org/category/event/', 'https://hcgm.org/latest-news/'])],
   london: [
-    S('The Hellenic Centre', 'venue', 'https://helleniccentre.org/', 'Paddington Street, Marylebone', ['https://helleniccentre.org/events-culture/', 'https://helleniccentre.org/events/our-programme/', 'https://helleniccentre.org/events/member-society-events/']),
-    S('National Federation of Cypriots in the UK', 'association', 'https://cypriotfederation.org.uk/', 'Britannia Road, North Finchley', ['https://cypriotfederation.org.uk/events-calendar/list/']),
+    S('The Hellenic Centre', 'venue', 'https://helleniccentre.org/', 'Paddington Street, Marylebone', ['https://helleniccentre.org/events-culture/', 'https://helleniccentre.org/events/our-programme/', 'https://helleniccentre.org/events/member-society-events/'], { each: /\/event\/[^/]+\/?$/ }),
     S('Greek Orthodox Church of St Panteleimon', 'church', 'https://st-panteleimon.org/', 'Harrow'),
     S('Theatro Technis', 'venue', 'https://www.theatrotechnis.com/', 'Crowndale Road, Camden', ['https://www.theatrotechnis.com/whatson']),
   ],
@@ -55,4 +54,6 @@ export function withSites(list, city) {
   }
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
-export const firstPages = (city, web) => (SITES[city] || []).find(s => hostOf(s.web) === hostOf(web))?.pages || [];
+export const siteOf = (city, web) => (SITES[city] || []).find(s => hostOf(s.web) === hostOf(web)) || {};
+/** Day schools publish the calendar of their own pupils: exam weeks, dress-down days, half terms. Their dates are not for the community. */
+export const PUPILS = new Set(['hccs-nys.org', 'stcypriansprimaryacademy.co.uk']);
