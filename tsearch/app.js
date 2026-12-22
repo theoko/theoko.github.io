@@ -5,8 +5,9 @@ import { words } from './text.js';
 import { findProjects, relation, followUp } from './answers.js';
 import { theme, icon, nf, pictures, filings } from './chrome.js';
 import { MiniMap } from './mini.js';
+import { SOURCES as FILM, rank, clock } from './videos.js';
 
-const CATS = [['web', 'WEB'], ['ai', '✦ AI'], ['images', 'IMAGES'], ['notes', 'NOTES'], ['news', 'NEWS'], ['forums', 'FORUMS'], ['finance', 'FINANCE'], ['projects', 'PROJECTS'], ['maps', 'MAPS']];
+const CATS = [['web', 'WEB'], ['ai', '✦ AI'], ['images', 'IMAGES'], ['videos', 'VIDEOS'], ['notes', 'NOTES'], ['news', 'NEWS'], ['forums', 'FORUMS'], ['finance', 'FINANCE'], ['projects', 'PROJECTS'], ['maps', 'MAPS']];
 const TRY = [['NVDA', 'web'], ['rebetiko', 'web'], ['machine learning', 'web'], ['how are Plato and Aristotle connected', 'web'], ['ρεμπέτικο', 'web'], ['Stock Trends', 'web'], ['GetMyCoat', 'web']];
 let E = null, cat = 'web', query = '', turn = 0, waiting = null, talk = [];
 const out = $('#results'), qHome = $('#q-home'), qRes = $('#q-res');
@@ -24,8 +25,8 @@ function go({ q = '', cat: c = cat, note = '' }, push = true) {
   cat = CATS.some(x => x[0] === c) ? c : 'web'; query = q.trim(); const home = !query && !note; $('#home').hidden = !home; $('#results-view').hidden = home; if (document.activeElement !== qRes) qRes.value = query; closeLists();
   for (const b of $$('.res-tab')) { const on = b.dataset.cat === cat && !note; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'center' }); }
   if (home) { document.title = 'teddy'; qHome.value = ''; if (push) qHome.focus({ preventScroll: true }); mini?.start(); scrollTo(0, 0); return; } mini?.stop(); document.title = (note ? 'note' : query) + ' · teddy';
-  if (!E && cat !== 'maps' && cat !== 'forums' && cat !== 'news' && cat !== 'projects') { waiting = { q, cat, note }; fill(out, h('div', { class: 'wait' }, 'Loading the index. Your search runs in a moment…')); return; }
-  const mine = ++turn, live = () => mine === turn; if (push) scrollTo(0, 0); if (note) return showNote(note); ({ web: () => web(live), ai: () => ai(), images: () => images(live), notes: () => web(live, d => d.note), news: () => news(live), forums: () => forums(live), finance: () => finance(live), projects: () => projects(), maps: () => maps(live) })[cat]();
+  if (!E && cat !== 'maps' && cat !== 'forums' && cat !== 'news' && cat !== 'videos' && cat !== 'projects') { waiting = { q, cat, note }; fill(out, h('div', { class: 'wait' }, 'Loading the index. Your search runs in a moment…')); return; }
+  const mine = ++turn, live = () => mine === turn; if (push) scrollTo(0, 0); if (note) return showNote(note); ({ web: () => web(live), ai: () => ai(), images: () => images(live), videos: () => videos(live), notes: () => web(live, d => d.note), news: () => news(live), forums: () => forums(live), finance: () => finance(live), projects: () => projects(), maps: () => maps(live) })[cat]();
 }
 const fromUrl = () => { const p = new URLSearchParams(location.search); go({ q: p.get('q') || '', cat: p.get('cat') || 'web', note: p.get('note') || '' }, false); };
 addEventListener('popstate', fromUrl);
@@ -78,6 +79,22 @@ function ai() {
 async function images(live) {
   const hits = E.search(query, { limit: 90 }).hits.filter(x => !x.d.own && !x.d.note).slice(0, 50); if (!hits.length) return fill(out, nothing(`No pictures for “${query}”.`)); fill(out, meta('looking for pictures…'));
   try { const m = await pictures(hits.map(x => x.d.t)); if (!live()) return; const l = hits.filter(x => m.get(x.d.t).src); fill(out, meta(`${l.length} pictures from Wikipedia. Each one opens the page it belongs to, where its author and license are.`), h('div', { class: 'img-grid' }, l.map(({ d }) => { const p = m.get(d.t); return h('div', { class: 'img-card' }, h('a', { href: d.url, ...ext }, h('img', { src: p.src, alt: d.t, loading: 'lazy', referrerpolicy: 'no-referrer', onerror: e => e.target.closest('.img-card').remove() })), h('a', { class: 'cap', href: d.url, ...ext }, d.t), h('div', { class: 'src' }, p.about)); }))); } catch { if (live()) fill(out, fails('Wikipedia')); }
+}
+/** Shows each source as it answers. One that fails is named, and the others stay. */
+async function videos(live) {
+  const lists = [], failed = [], ids = Object.keys(FILM), draw = () => {
+    if (!live()) return; const l = rank(ids.flatMap(id => lists.filter(x => x.id === id)), query).slice(0, 60), wait = ids.length - lists.length - failed.length, names = x => ids.filter(id => x.includes(id)).map(id => FILM[id].name).join(', ').replace(/, ([^,]*)$/, ' and $1');
+    if (!l.length && !wait) return fill(out, failed.length === ids.length ? fails('The video sites') : nothing(`No videos about “${query}”.`, 'These sources hold free videos only. One or two plain words find the most.', failed.length > 0 && `${names(failed)} did not answer.`));
+    fill(out, meta(l.length ? `${l.length} free videos from ${names([...new Set(l.map(v => v.id))])}` : 'looking for free videos…', wait > 0 && l.length > 0 && ', and still looking', failed.length > 0 && `. ${names(failed)} did not answer`), h('div', { class: 'img-grid vids' }, l.map(v => h('div', { class: 'img-card' }, h('button', { class: 'shot', type: 'button', 'aria-label': `Play ${v.title}`, onclick: () => play(v) }, v.thumb && h('img', { src: v.thumb, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer', onerror: e => e.target.remove() }), v.length && h('span', {}, clock(v.length))), h('a', { class: 'cap', href: v.url, ...ext }, short(v.title, 90)), h('div', { class: 'src' }, [v.site || FILM[v.id].name, v.year].filter(Boolean).join(' · '))))));
+  };
+  draw(); await Promise.all(ids.map(id => getJson(FILM[id].url(query), { timeout: 15000 }).then(j => lists.push({ id, list: FILM[id].read(j) }), () => failed.push(id)).then(draw)));
+}
+/** Plays inside the page. Nothing loads from the video's own site before this. */
+function play(v) {
+  const d = h('dialog', { class: 'player' }, h('div', { class: 'p-head' }, h('b', {}, v.title), h('button', { class: 'kg-chip', type: 'button', onclick: () => d.close() }, 'close')),
+    v.play.files ? h('video', { controls: true, autoplay: true, playsinline: true, poster: v.thumb || null }, v.play.files.map(f => h('source', { src: f.src, type: f.type }))) : h('iframe', { src: v.play.frame, title: v.title, sandbox: 'allow-scripts allow-same-origin allow-popups', allow: 'fullscreen; autoplay', allowfullscreen: true, referrerpolicy: 'no-referrer' }),
+    h('p', {}, [v.by && `By ${short(v.by, 90)}`, v.licence, v.year].filter(Boolean).join(' · '), ' ', h('a', { href: v.url, ...ext }, `Open on ${v.site || FILM[v.id].name}`)));
+  d.addEventListener('close', () => d.remove()); d.addEventListener('click', e => { if (e.target === d) d.close(); }); document.body.append(d); d.showModal();
 }
 /** Two sources: Hacker News answers at once with links of the last month, GDELT covers the world's press but may take half a minute. */
 async function news(live) {
@@ -148,11 +165,11 @@ $('#res-form').onsubmit = e => { e.preventDefault(); const q = qRes.value; qRes.
 // Results follow the typing on the tabs that are answered inside the page. The live services are asked only on Enter.
 let typing = 0; qRes.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => { const q = qRes.value.trim(); if (q.length > 1 && (cat === 'web' || cat === 'notes') && document.activeElement === qRes) { const url = '?' + new URLSearchParams(cat === 'web' ? { q } : { q, cat }); history.replaceState(null, '', url); const l = $('#ac-res').classList.contains('open'); go({ q }, false); if (l) $('#ac-res').classList.add('open'); } }, 260); });
 const small = matchMedia('(max-width:560px)'), ask = () => { qHome.placeholder = small.matches ? 'Ask anything…' : 'Ask anything: a topic, a question, a name'; }; ask(); small.addEventListener('change', ask);
-fill($('#cats'), CATS.map(([c, t]) => h('button', { class: 'cat-btn' + (c === 'ai' ? ' ai' : ''), type: 'button', onclick: () => { if (qHome.value.trim()) return go({ q: qHome.value, cat: c }); cat = c; if (c === 'projects') return go({ q: 'projects', cat: c }); qHome.placeholder = { ai: 'Ask a question, then a follow-up', images: 'Pictures of…', notes: 'Search the library of notes', news: 'What happened with…', forums: 'What people say about…', finance: 'A ticker, a company or a person', maps: 'A place, a street, a city' }[c] || 'Ask anything…'; qHome.dataset.cat = c; $$('.cat-btn').forEach(b => b.classList.toggle('on', b.textContent === t && c !== 'web')); qHome.focus(); } }, t)));
+fill($('#cats'), CATS.map(([c, t]) => h('button', { class: 'cat-btn' + (c === 'ai' ? ' ai' : ''), type: 'button', onclick: () => { if (qHome.value.trim()) return go({ q: qHome.value, cat: c }); cat = c; if (c === 'projects') return go({ q: 'projects', cat: c }); qHome.placeholder = { ai: 'Ask a question, then a follow-up', images: 'Pictures of…', videos: 'Videos about…', notes: 'Search the library of notes', news: 'What happened with…', forums: 'What people say about…', finance: 'A ticker, a company or a person', maps: 'A place, a street, a city' }[c] || 'Ask anything…'; qHome.dataset.cat = c; $$('.cat-btn').forEach(b => b.classList.toggle('on', b.textContent === t && c !== 'web')); qHome.focus(); } }, t)));
 $('#home-form').onsubmit = e => { e.preventDefault(); go({ q: qHome.value, cat: qHome.dataset.cat || 'web' }); };
 fill($('#res-tabs'), CATS.map(([c, t]) => h('button', { class: 'res-tab', type: 'button', role: 'tab', 'data-cat': c, onclick: () => go({ q: qRes.value || query, cat: c }) }, t))); fill($('#try'), TRY.map(([t, c]) => h('a', { href: '?q=' + encodeURIComponent(t), onclick: e => { if (plain(e)) { e.preventDefault(); go({ q: t, cat: c }); } } }, t)));
 $('.mini-logo').onclick = e => { if (plain(e)) { e.preventDefault(); go({}); } };
-addEventListener('keydown', e => { const typingNow = /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName); if (e.key === '/' && !typingNow && !e.metaKey && !e.ctrlKey) { e.preventDefault(); ($('#home').hidden ? qRes : qHome).focus(); } else if (e.key === 'Escape' && $('#home').hidden) go({}); });
+addEventListener('keydown', e => { const typingNow = /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName); if (e.key === '/' && !typingNow && !e.metaKey && !e.ctrlKey) { e.preventDefault(); ($('#home').hidden ? qRes : qHome).focus(); } else if (e.key === 'Escape' && $('#home').hidden && !$('dialog[open]')) go({}); });
 
 // ---------- start ----------
 theme(); let mini = null; fromUrl();

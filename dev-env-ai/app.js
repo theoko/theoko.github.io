@@ -1,14 +1,15 @@
 import { $, $$, h, fill, toast, download } from '../assets/lib/dom.js';
-import { OS, detect, readProject, plan, script, ask } from './planner.js';
+import { OS, detect, readProject, plan, script, ask, promptFix } from './planner.js';
 import { TOOLS } from './registry.js';
 import { isGuide, readGuide, forOs, envFile, SAMPLE } from './guide.js';
+import { explain, isError, SAMPLE as BROKEN } from './errors.js';
 import { OLLAMA, MODELS, ollamaModels, ollamaChat, browserChat, forget } from './ai.js';
 
-const ua = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent; let os = /win/i.test(ua) ? 'win' : /mac|iphone|ipad/i.test(ua) ? 'mac' : 'linux', cur = null;
+const ua = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent; let os = /win/i.test(ua) ? 'win' : /mac|iphone|ipad/i.test(ua) ? 'mac' : 'linux', cur = null, trouble = '';
 const copy = async s => { try { await navigator.clipboard.writeText(s); toast('Copied.'); } catch { toast('Copying is blocked here. Select the text instead.'); } };
 const cmd = c => h('div', { class: 'cmd' }, h('pre', {}, c), h('button', { class: 'btn sm', type: 'button', onclick: () => copy(c) }, 'Copy'));
 for (const [k, n] of Object.entries(OS)) $('#os').append(h('button', { class: 'btn sm', type: 'button', 'data-os': k, 'aria-pressed': k === os, onclick: () => setOs(k) }, n));
-function setOs(k) { os = k; for (const b of $$('#os button')) b.setAttribute('aria-pressed', b.dataset.os === k); $('#sOs').textContent = OS[os]; if (cur) show(); }
+function setOs(k) { os = k; for (const b of $$('#os button')) b.setAttribute('aria-pressed', b.dataset.os === k); $('#sOs').textContent = OS[os]; if (cur) show(); else if (trouble) fix(trouble); }
 
 // ---------- the editor around it ----------
 const mac = /mac|iphone|ipad/i.test(ua), lines = [], file = () => (os === 'win' ? 'setup.ps1' : 'setup.sh'); let text = '', tab = 'plan', pane = 'output', shownPlan = null;
@@ -26,13 +27,13 @@ function editor() {
   $('#out').hidden = tab !== 'plan'; $('#code').hidden = tab !== 'code'; $('#edit').classList.toggle('code', tab === 'code'); if (tab === 'code') fill($('#code'), text.replace(/\n$/, '').split('\n').map(l => h('div', {}, paint(l))));
 }
 /** Shows something in the plan tab that is not a plan: the welcome page, a note or a model's answer. */
-function page(...kids) { cur = shownPlan = null; text = ''; tab = 'plan'; fill($('#out'), kids); editor(); panel(); }
+function page(...kids) { cur = shownPlan = null; text = trouble = ''; tab = 'plan'; fill($('#out'), kids); editor(); panel(); }
 const EXAMPLES = ['Set up Python development environment with Django and PostgreSQL', 'Install Node.js and npm', 'I want to install Docker', 'React front end with a Go API and Redis'];
 const link = (t, onclick) => h('button', { class: 'lnk', type: 'button', onclick }, t), request = q => { $('#what').value = q; make(); };
-const welcome = () => page(h('div', { class: 'welcome' }, h('h1', {}, 'Dev Env AI', h('small', {}, 'Say what you want to build, or open a project you already have.')), h('div', { class: 'cols2' }, h('div', {}, h('h2', {}, 'Start'), link('Ask to Install Software…', () => palette('ask')), link('Open a project folder…', () => $('#folder').click()), link('Paste a setup guide…', paste), link('Select AI Model…', model), link('Show all commands', () => palette())), h('div', {}, h('h2', {}, 'Examples'), EXAMPLES.map(q => link(q, () => request(q))))), h('p', { class: 'muted' }, 'You get the install commands for your system, in the right order, as a script you can read before you run it.')));
+const welcome = () => page(h('div', { class: 'welcome' }, h('h1', {}, 'Dev Env AI', h('small', {}, 'Say what you want to build, or open a project you already have.')), h('div', { class: 'cols2' }, h('div', {}, h('h2', {}, 'Start'), link('Ask to Install Software…', () => palette('ask')), link('Open a project folder…', () => $('#folder').click()), link('Paste a setup guide…', paste), link('Something failed? Paste the error…', pasteError), link('Select AI Model…', model), link('Show all commands', () => palette())), h('div', {}, h('h2', {}, 'Examples'), EXAMPLES.map(q => link(q, () => request(q))))), h('p', { class: 'muted' }, 'You get the install commands for your system, in the right order, as a script you can read before you run it.')));
 function model() { $('#secModel').scrollIntoView({ block: 'nearest' }); $('#engine').focus(); }
 
-const COMMANDS = () => [['Dev Env AI: Ask to Install Software', () => palette('ask')], ['Dev Env AI: Select AI Model', model], ['Dev Env AI: Read a Project Folder', () => $('#folder').click()], ['Dev Env AI: Read a Setup Guide', paste], ...Object.entries(OS).filter(([k]) => k !== os).map(([k, n]) => [`Dev Env AI: Switch to ${n}`, () => setOs(k)]), ...(text ? [['Dev Env AI: Download the Script', save], ['Dev Env AI: Copy the Script', () => copy(text)]] : []), ['Dev Env AI: Start Over', welcome]];
+const COMMANDS = () => [['Dev Env AI: Ask to Install Software', () => palette('ask')], ['Dev Env AI: Select AI Model', model], ['Dev Env AI: Read a Project Folder', () => $('#folder').click()], ['Dev Env AI: Read a Setup Guide', paste], ['Dev Env AI: Explain an Error', pasteError], ...Object.entries(OS).filter(([k]) => k !== os).map(([k, n]) => [`Dev Env AI: Switch to ${n}`, () => setOs(k)]), ...(text ? [['Dev Env AI: Download the Script', save], ['Dev Env AI: Copy the Script', () => copy(text)]] : []), ['Dev Env AI: Start Over', welcome]];
 const save = () => { download(file(), text, 'text/plain'); log(`💾 Downloaded ${file()}`); };
 /** The command palette. In "ask" mode it is the original's input box. */
 function palette(mode) {
@@ -43,14 +44,26 @@ function palette(mode) {
   d.addEventListener('close', () => d.remove()); d.addEventListener('click', e => { if (e.target === d) d.close(); }); document.body.append(d); d.showModal(); draw(); inp.focus();
 }
 $('#find').onclick = () => palette(); addEventListener('keydown', e => { if (e.key === 'F1' || ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'p')) { e.preventDefault(); palette(); } });
-const ICONS = [['Ask to install software', 'M4 5h16v11H9l-5 4Z', () => $('#what').focus()], ['Read a project', 'M3 6h6l2 2h10v11H3Z', () => $('#secProject').scrollIntoView({ block: 'nearest' })], ['Read a setup guide', 'M6 3h9l4 4v14H6ZM14 3v5h5M9 13h7M9 17h5', paste], ['AI model', 'M8 8h8v8H8ZM10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3', model]];
+const ICONS = [['Ask to install software', 'M4 5h16v11H9l-5 4Z', () => $('#what').focus()], ['Read a project', 'M3 6h6l2 2h10v11H3Z', () => $('#secProject').scrollIntoView({ block: 'nearest' })], ['Read a setup guide', 'M6 3h9l4 4v14H6ZM14 3v5h5M9 13h7M9 17h5', paste], ['Explain an error', 'M12 3 2.5 20h19ZM12 10v5M12 17.4v.2', pasteError], ['AI model', 'M8 8h8v8H8ZM10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3', model]];
 fill($('#act'), ICONS.map(([n, d, f], i) => h('button', { type: 'button', title: n, 'aria-label': n, 'aria-pressed': i === 0, onclick: e => { for (const b of $$('#act button')) b.setAttribute('aria-pressed', b === e.currentTarget); f(); } }, h('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, h('path', { d })))));
 $('#sOs').onclick = () => palette(); $('#sModel').onclick = model;
 
-/** Asks for the text of a guide in a box large enough for a whole page. */
-function paste() {
-  $('dialog.pal')?.close(); const t = h('textarea', { rows: 14, spellcheck: 'false', 'aria-label': 'Setup guide', placeholder: 'Paste a README, a wiki page or a colleague’s e-mail' }), d = h('dialog', { class: 'pal paste' }, h('p', {}, 'Paste the whole guide. It is read inside this page and sent nowhere.'), t, h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { const v = t.value; if (!v.trim()) return t.focus(); d.close(); guide(v); } }, 'Read it'), h('button', { class: 'btn', type: 'button', onclick: () => { t.value = SAMPLE; t.scrollTop = 0; } }, 'Fill in an example'), h('button', { class: 'btn', type: 'button', onclick: () => d.close() }, 'Cancel')));
+/** Asks for a long text in a box large enough for a whole page. */
+function askText({ name, intro, hint, go, sample, onText }) {
+  $('dialog.pal')?.close(); const t = h('textarea', { rows: 14, spellcheck: 'false', 'aria-label': name, placeholder: hint }), d = h('dialog', { class: 'pal paste' }, h('p', {}, intro), t, h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { const v = t.value; if (!v.trim()) return t.focus(); d.close(); onText(v); } }, go), h('button', { class: 'btn', type: 'button', onclick: () => { t.value = sample; t.scrollTop = 0; } }, 'Fill in an example'), h('button', { class: 'btn', type: 'button', onclick: () => d.close() }, 'Cancel')));
   d.addEventListener('close', () => d.remove()); document.body.append(d); d.showModal(); t.focus();
+}
+function paste() { askText({ name: 'Setup guide', intro: 'Paste the whole guide. It is read inside this page and sent nowhere.', hint: 'Paste a README, a wiki page or a colleague’s e-mail', go: 'Read it', sample: SAMPLE, onText: v => guide(v) }); }
+function pasteError() { askText({ name: 'Error', intro: 'Paste what the terminal says, with the lines around the error. It is read inside this page and sent nowhere.', hint: 'npm error code EACCES …', go: 'Explain it', sample: BROKEN, onText: fix }); }
+/** What went wrong and what to run. A model gets the errors that this page does not know. */
+function fix(source) {
+  const l = explain(source, os), first = source !== trouble; page(); trouble = source;
+  if (first) log(l.length ? `🩺 ${l.length === 1 ? 'One cause' : `${l.length} causes`}: ${l.map(x => x.title).join(', ')}` : '🩺 This page does not know that error');
+  const model = h('button', { class: 'btn', type: 'button', onclick: () => askModel(source, promptFix) }, 'Ask the AI model');
+  if (!l.length) { fill($('#out'), h('div', { class: 'panel stack' }, h('h3', {}, 'This error is not on the list'), h('p', { class: 'muted' }, 'Paste more of the lines before it, because the first error usually says the most. An AI model on your own computer can also read it.'), h('div', { class: 'row' }, model, h('button', { class: 'btn', type: 'button', onclick: pasteError }, 'Paste another')))); return toPlan(); }
+  fill($('#out'), l.length > 1 && h('p', { class: 'muted' }, 'Start with the first one. The others are often gone after that.'),
+    l.map(x => h('div', { class: 'panel stack' }, h('h3', {}, x.title), h('pre', { class: 'errline' }, x.line), h('p', {}, x.why), h('ol', { class: 'steps' }, x.steps.map(s => h('li', {}, h('p', {}, s.say), s.cmd ? cmd(s.cmd) : s.elsewhere && h('p', { class: 'small muted' }, `There is no command for ${OS[os]}. Pick the system where it happened.`)))), x.tool && h('div', {}, h('button', { class: 'btn primary', type: 'button', onclick: () => { cur = { tools: [x.tool.id], project: [], why: new Map([[x.tool.id, 'The terminal did not find it']]), notes: [] }; tab = 'plan'; show(); toPlan(); } }, `Make a plan for ${x.tool.name}`)))),
+    h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: pasteError }, 'Paste another'), model)); toPlan();
 }
 function guide(source, from = 'the pasted text') {
   const g = readGuide(source), n = g.sections.reduce((k, s) => k + s.commands.length, 0); log(`📖 Read ${from}: ${source.split('\n').length} lines, ${n} commands, ${g.env.length} settings, ${g.tools.length} tools`); for (const c of g.sections.flatMap(s => s.commands)) if (c.risk) log(`⚠️ Held back: ${c.cmd}`);
@@ -81,7 +94,7 @@ function show() {
   editor(); panel();
 }
 function make() {
-  const q = $('#what').value.trim(); if (!q) return toast('Describe your project first.'); if (isGuide(q)) return guide(q); log(`🔍 Request: ${q}`); const d = detect(q);
+  const q = $('#what').value.trim(); if (!q) return toast('Describe your project first.'); if (isError(q)) return fix(q); if (isGuide(q)) return guide(q); log(`🔍 Request: ${q}`); const d = detect(q);
   if (!d.tools.length) { log('⚠️ No known tool in that text'); return page(h('div', { class: 'panel stack' }, h('h3', {}, 'No known tool in that text'), h('p', { class: 'muted' }, 'Name the languages, frameworks or databases you want, for example “Flask with SQLite”. For anything unusual, ask the AI model.'))); }
   cur = { tools: d.tools, project: d.stacks.flatMap(s => s.project), why: d.why, notes: [] }; tab = 'plan'; show(); toPlan();
 }
@@ -94,7 +107,7 @@ async function read(list) {
   const files = [...list].map(f => ({ f, path: (f.webkitRelativePath || f.name).split('/').slice(f.webkitRelativePath ? 1 : 0).join('/') })).filter(x => WANT.test(x.path) && !/(^|\/)(node_modules|vendor|\.git)\//.test(x.path)).slice(0, 300); const doc = !files.length && [...list].find(f => /\.(md|markdown|txt|rst|adoc)$/i.test(f.name) && f.size < 2e6); if (doc) return guide(await doc.text(), doc.name); if (!files.length) return page(h('div', { class: 'note' }, 'There is no file here that says what the project needs, such as package.json or requirements.txt.'));
   const r = readProject(await Promise.all(files.map(async x => ({ path: x.path, text: NAME_ONLY.test(x.path) || x.f.size > 2e6 ? '' : await x.f.text() })))); if (!r.tools.length) return page(h('div', { class: 'note' }, 'The files were read, but none names a tool this page knows.')); log(`📂 Read ${files.length} ${files.length === 1 ? 'file' : 'files'}: ${files.slice(0, 6).map(x => x.path).join(', ')}${files.length > 6 ? ', …' : ''}`); tab = 'plan'; cur = { ...r, why: new Map(r.why) }; for (const [k, v] of cur.why) cur.why.set(k, 'From ' + v); show();
 }
-$('#guide').onclick = paste; $('#folder').onchange = $('#files').onchange = e => { const l = e.target.files; if (l.length) read(l).then(() => { e.target.value = ''; }); };
+$('#guide').onclick = paste; $('#error').onclick = pasteError; $('#folder').onchange = $('#files').onchange = e => { const l = e.target.files; if (l.length) read(l).then(() => { e.target.value = ''; }); };
 
 // ---------- AI ----------
 let ready = false;
@@ -105,15 +118,16 @@ async function engineUi() {
   fill(note, h('button', { class: 'btn sm', type: 'button', onclick: async () => { fill(note, h('p', { class: 'row' }, h('span', { class: 'spin' }), 'Looking for Ollama')); const r = await ollamaModels(); if (!r.ok) return fill(note, setup(r.why)); if (!r.models.length) return fill(note, h('p', {}, 'Ollama is running but has no model.'), cmd('ollama pull qwen2.5-coder:3b')); fill(sel, r.models.sort((a, b) => /coder/.test(b) - /coder/.test(a)).map(m => h('option', {}, m))); sel.disabled = false; ready = true; fill(note, h('p', { class: 'good' }, `Connected. ${r.models.length} ${r.models.length === 1 ? 'model' : 'models'} found.`)); } }, 'Connect to Ollama'));
 }
 const label = () => { $('#sModel').textContent = ready ? `Model: ${$('#model').value}` : 'No AI model connected'; }; new MutationObserver(label).observe($('#aiNote'), { childList: true }); $('#model').onchange = label; $('#engine').onchange = engineUi; engineUi(); label();
-$('#askAi').onclick = async e => {
-  const q = $('#what').value.trim(), out = $('#out'), b = e.currentTarget; if (!q) return toast('Describe your project first.'); if (!ready) { $('#aiNote').scrollIntoView({ block: 'center', behavior: 'smooth' }); return toast($('#engine').value === 'ollama' ? 'Connect to Ollama first, or run the model in this browser.' : 'This browser cannot run a model.'); }
+$('#askAi').onclick = () => { const q = $('#what').value.trim(); if (!q) return toast('Describe your project first.'); askModel(q, isError(q) ? promptFix : undefined); };
+async function askModel(q, write) {
+  const out = $('#out'), b = $('#askAi'); if (!ready) { $('#aiNote').scrollIntoView({ block: 'center', behavior: 'smooth' }); return toast($('#engine').value === 'ollama' ? 'Connect to Ollama first, or run the model in this browser.' : 'This browser cannot run a model.'); }
   const line = h('span', {}, 'Starting the model'), fillBar = h('i', { style: 'width:0' }), barBox = h('div', { class: 'bar-p', hidden: true }, fillBar); page(h('div', { class: 'panel stack' }, h('div', { class: 'row' }, h('span', { class: 'spin' }), line), barBox)); b.disabled = true; const sys = os;
   try {
     const chat = $('#engine').value === 'ollama' ? ollamaChat($('#model').value) : await browserChat($('#model').value, p => { barBox.hidden = false; fillBar.style.width = p * 100 + '%'; line.textContent = `Getting the model ready, ${Math.round(p * 100)}%`; }); barBox.hidden = true;
-    log(`🤖 Asked ${$('#model').value}: ${q}`); const r = await ask(q, sys, chat, n => { line.textContent = n === 1 ? 'The model is writing the commands' : `The answer was not usable. Try ${n} of 3`; });
+    log(`🤖 Asked ${$('#model').value}: ${q.split('\n')[0].slice(0, 120)}`); const r = await ask(q, sys, chat, n => { line.textContent = n === 1 ? 'The model is writing the commands' : `The answer was not usable. Try ${n} of 3`; }, write);
     if (!r.ok) return fill(out, h('div', { class: 'note bad' }, `The model did not give a usable answer in three tries. ${r.why} Try a larger model or a shorter description.`));
     const good = r.commands.filter(c => c.ok), odd = r.commands.filter(c => !c.ok); log(`✅ The model wrote ${good.length + odd.length} commands, ${odd.length} held back, none was run.`);
     fill(out, h('div', { class: 'note warn' }, 'A model wrote these commands. It can name packages that do not exist, so read each one first.'), r.description && h('p', {}, r.description), good.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, `For ${OS[sys]}`), good.map(c => cmd(c.cmd)), h('div', {}, h('button', { class: 'btn sm', onclick: () => copy(good.map(c => c.cmd).join('\n')) }, 'Copy all'))), odd.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, 'Held back'), h('p', { class: 'muted small' }, 'These did not pass the safety check, so there is no copy button.'), odd.map(c => h('div', {}, h('pre', {}, c.cmd), h('p', { class: 'small warn' }, c.why)))));
   } catch (err) { fill(out, h('div', { class: 'note bad' }, `The model stopped: ${err.message || 'unknown reason'}. Check that it is running and try again.`)); } finally { b.disabled = false; }
-};
+}
 log('Dev Env AI is ready.'); setOs(os); welcome();

@@ -2,6 +2,20 @@
 
 Newest first.
 
+## 3.4.0 (2026-12-22)
+
+### Stock Trends
+- Large holders now shows what 8,700 large managers own, from the SEC's Form 13F data for the last two quarters: which shares the stock pickers bought and sold, what 36 well-known funds hold, and which funds hold each company. Investment firms file these up to 45 days after a quarter ends, and the page says so.
+- The page of a company lists the known funds that own it.
+- Share classes work under every spelling: BRK.B, as House members write it, now opens the company page and counts their trades, and Puts finds its prices.
+- The collector goes back 30 trading days instead of five, a part on each run until it has them all.
+
+### Dev Env AI
+- Paste an error and get the reason and the commands that fix it, for 41 common errors of npm, Python, Docker, git, databases and others. For an error that is not on the list you can ask an AI model on your own computer.
+
+### tSearch
+- New tab Videos. It searches Wikimedia Commons, the PeerTube sites and collections of the Internet Archive that institutions keep, and plays the video inside the page. Nothing loads from the site of a video before you press play, except its picture.
+
 ## 3.3.0 (2026-12-22)
 
 ### Stock Trends

@@ -34,6 +34,6 @@ export function put({ S, K, vol, days, bid = null, rate = 0.04 }) {
 export function implied({ S, K, T, bid, rate = 0.04 }) { const f = iv => price({ type: 'put', S, K, T, iv, r: rate }); let lo = 0.01, hi = 5; if (bid <= f(lo) || bid >= f(hi)) return null; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; f(m) < bid ? lo = m : hi = m; } return (lo + hi) / 2; }
 /** One row for each company that insiders bought and whose movement is known. A price far from the last one the SEC printed means another share or a split, so that company is left out. */
 export function finder(groups, moves, { days = 30, risk = 'mid' } = {}) {
-  const out = []; for (const g of groups) { const m = g.t && moves.v[g.t]; if (!m || !(g.p > 0)) continue; const far = Math.abs(Math.log(g.p / m[1])); if (far > Math.max(0.7, 2.5 * m[0] / 100)) continue; const vol = m[0] / 100, K = strike({ S: g.p, vol, days, risk }); if (!(K > 0)) continue; const x = put({ S: g.p, K, vol, days }); if (x.model < 0.05) continue; out.push({ g, m, ...x }); }
+  const out = []; for (const g of groups) { const m = g.t && moves.v[g.t.replace(/[.-]/g, '')]; if (!m || !(g.p > 0)) continue; const far = Math.abs(Math.log(g.p / m[1])); if (far > Math.max(0.7, 2.5 * m[0] / 100)) continue; const vol = m[0] / 100, K = strike({ S: g.p, vol, days, risk }); if (!(K > 0)) continue; const x = put({ S: g.p, K, vol, days }); if (x.model < 0.05) continue; out.push({ g, m, ...x }); }
   return out.sort((a, b) => b.g.who.length - a.g.who.length || b.g.v - a.g.v);
 }
