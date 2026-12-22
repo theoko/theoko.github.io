@@ -49,6 +49,9 @@ test('files: names, lists, long entries, and what is refused', async () => {
   assert.equal((await read('n.jsonl', '{"title":"A","text":"one"}\n{"title":"B","text":"two"}\n')).docs.length, 2); assert.equal((await read('x/plain.txt', 'Some words.\n\nMore.')).title, 'plain'); assert.equal((await read('code.py', '# not a heading\nprint(1)')).docs[0].t, ''); assert.equal((await read('n.ipynb', JSON.stringify({ cells: [{ cell_type: 'markdown', source: ['# T\n', 'text'] }, { cell_type: 'code', source: '# c\nx = 1' }] }))).docs[0].t, 'T');
   await assert.rejects(read('a.txt', ''), /empty/); await assert.rejects(read('a.png', new Uint8Array([137, 80, 0, 0])), /not a kind/); await assert.rejects(read('a.html', '<p></p>'), /No text/);
 });
+test('a PDF whose title is the address or the file it was printed from takes the name of the file', async () => {
+  for (const [title, want] of [['about:blank', 'harbour'], ['https://example.org/x', 'harbour'], ['Microsoft PowerPoint - talk.pptx', 'harbour'], ['Rules of the harbour', 'Rules of the harbour']]) { const r = await read('a/harbour.pdf', pdf([...tree(), page(10, 20), HELV, [20, '', 'BT /F1 10 Tf 50 700 Td (Some words) Tj ET'], [9, `<< /Title (${title}) >>`]], '/Root 1 0 R /Info 9 0 R')); assert.equal(r.title, want); }
+});
 test('notes find each other by path, name or title', () => { const f = linked([{ id: 1, title: 'Boat trip', path: 'Projects/trip.md' }, { id: 2, title: 'Aegina', path: 'Aegina.md' }]); assert.deepEqual(['trip', 'boat trip', 'Projects/trip', 'AEGINA', 'other/Aegina', 'none'].map(f), [1, 1, 1, 2, 2, null]); });
 test('own files join the search in steps and leave it again', async () => {
   const docs = [['Sea', 'The sea is water with salt.', 0], ['Salt', 'Salt is a mineral from the sea.', 0], ['Boat', 'A boat floats on the sea.', 0]], e = new Engine(docs, build(docs.map(d => ({ title: d[0], text: d[1], links: [] })), { k: 2 }));
