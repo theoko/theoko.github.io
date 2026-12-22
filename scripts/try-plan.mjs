@@ -7,10 +7,12 @@ const [system, ...ids] = process.argv.slice(2); if (!isLinux(system) || ids.some
 if (!process.env.GITHUB_ACTIONS && !fs.existsSync('/.dockerenv')) { console.error('This installs programs. Run it in a container.'); process.exit(2); }
 // A container has no service manager, so what starts a service is only printed.
 const p = plan({ tools: ids.length ? ids : TOOLS.map(t => t.id) }, system), steps = p.steps.filter(s => s.commands && !s.commands.some(c => /\bsnap\b/.test(c))).map(s => ({ ...s, commands: s.commands.map(c => (/systemctl|postgresql-setup|initdb|install-db/.test(c) ? `echo 'left out here: ${c}'` : c)) }));
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'plan-')); let failed = 0; const have = () => readProbe(execFileSync('sh', ['-c', probe(system)], { env: { ...process.env, PATH: `${process.env.PATH}:${os.homedir()}/.local/bin:${os.homedir()}/.cargo/bin` } }).toString());
+// The Node.js that runs this file is not one that the plan put there, so nothing else gets to see it.
+const PATH = [...process.env.PATH.split(':').filter(d => d !== path.dirname(process.execPath)), `${os.homedir()}/.local/bin`, `${os.homedir()}/.cargo/bin`].join(':');
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'plan-')); let failed = 0; const have = () => readProbe(execFileSync('sh', ['-c', probe(system)], { env: { ...process.env, PATH } }).toString());
 // One tool at a time, so that one that fails does not hide the others. The needs of a tool come before it in the plan.
 for (const s of steps) {
-  const file = path.join(dir, `${s.id}.sh`), at = Date.now(); fs.writeFileSync(file, script({ ...p, steps: [s], project: [] })); const r = spawnSync('bash', [file], { input: 'y\n'.repeat(20), env: { ...process.env, DEBIAN_FRONTEND: 'noninteractive', PIPX_BIN_DIR: `${os.homedir()}/.local/bin` }, encoding: 'utf8', maxBuffer: 1e9 });
+  const file = path.join(dir, `${s.id}.sh`), at = Date.now(); fs.writeFileSync(file, script({ ...p, steps: [s], project: [] })); const r = spawnSync('bash', [file], { input: 'y\n'.repeat(20), env: { ...process.env, PATH, DEBIAN_FRONTEND: 'noninteractive', PIPX_BIN_DIR: `${os.homedir()}/.local/bin` }, encoding: 'utf8', maxBuffer: 1e9 });
   const found = have().have.get(s.id), good = r.status === 0 && (!s.check || found); if (!good) failed++;
   console.log(`${good ? 'ok  ' : 'FAIL'} ${s.id} ${found?.version || (s.check ? 'does not answer' : 'has no command to ask')} (${Math.round((Date.now() - at) / 1000)} s)`); if (!good) { console.log((r.stdout + r.stderr).split('\n').slice(-14).join('\n')); if (process.env.GITHUB_ACTIONS) console.log(`::error title=plan on ${system}::${s.id} ${r.status ? 'did not install' : 'does not answer after it was installed'}`); }
 }

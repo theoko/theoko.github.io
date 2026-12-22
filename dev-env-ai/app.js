@@ -11,10 +11,10 @@ import { projectFiles, zip } from './files.js'; import { editorFiles, putInto } 
 import { FIRST, isLinux } from './linux.js';
 import { OLLAMA, MODELS, ollamaModels, ollamaChat, browserChat, forget } from './ai.js';
 
-const ua = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent; let os = /win/i.test(ua) ? 'win' : /mac|iphone|ipad/i.test(ua) ? 'mac' : /fedora/i.test(navigator.userAgent) ? 'fedora' : 'linux', cur = null, trouble = '', found = null, ends = null; // found: what the visitor's own terminal said is installed
+const ua = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent; const KEEP = 'dev-env-ai:system', kept = (() => { try { return localStorage.getItem(KEEP); } catch { return null; } })(); let os = Object.hasOwn(OS, kept ?? '') ? kept : /win/i.test(ua) ? 'win' : /mac|iphone|ipad/i.test(ua) ? 'mac' : /fedora/i.test(navigator.userAgent) ? 'fedora' : 'linux', cur = null, trouble = '', found = null, ends = null; // found: what the visitor's own terminal said is installed
 const copy = async s => { try { await navigator.clipboard.writeText(s); toast('Copied.'); } catch { toast('Copying is blocked here. Select the text instead.'); } };
 const cmd = c => h('div', { class: 'cmd' }, h('pre', {}, c), h('button', { class: 'btn sm', type: 'button', onclick: () => copy(c) }, 'Copy'));
-for (const [k, n] of Object.entries(OS)) $('#os').append(h('button', { class: 'btn sm', type: 'button', 'data-os': k, 'aria-pressed': k === os, onclick: () => setOs(k) }, n));
+for (const [k, n] of Object.entries(OS)) $('#os').append(h('button', { class: 'btn sm', type: 'button', 'data-os': k, 'aria-pressed': k === os, onclick: () => { setOs(k); try { localStorage.setItem(KEEP, k); } catch { /* without storage the page guesses again next time */ } } }, n));
 function setOs(k) { if (found && found.os !== k) found = null; os = k; for (const b of $$('#os button')) b.setAttribute('aria-pressed', b.dataset.os === k); $('#sOs').textContent = OS[os]; if (cur) show(); else if (trouble) fix(trouble); else if (onPc) welcome(); }
 
 // ---------- the editor around it ----------
