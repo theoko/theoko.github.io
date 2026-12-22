@@ -1,0 +1,46 @@
+// Coat-check rules and state. No DOM in here, so the rules can be tested on their own.
+const b64 = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+export const newId = () => b64(crypto.getRandomValues(new Uint8Array(12)));
+export const DEFAULTS = { venue: '', hangers: 300, price: 3, currency: 'EUR', country: '30', keepPhones: false };
+export const fresh = () => ({ v: 1, settings: { ...DEFAULTS }, night: { started: Date.now() }, items: [], past: [] });
+
+/** National or international number -> "+30…", or null. Ten digits is the shortest number the original accepted. */
+export function phone(raw, country) {
+  let s = String(raw || '').replace(/[^\d+]/g, ''); if (!s) return null; const plus = s.startsWith('+') || s.startsWith('00'); s = s.replace(/^\+|^00/, '').replace(/\+/g, ''); if (!/^\d{8,15}$/.test(s)) return null;
+  if (plus) return '+' + s; if (s.length < 10) return null; const cc = String(country || ''); if (cc && s.startsWith(cc) && s.length >= 10 + cc.length) return '+' + s; return '+' + cc + (cc === '30' ? s : s.replace(/^0/, ''));
+}
+export const active = st => st.items.filter(i => i.status === 'active');
+export function nextHanger(st) { const used = new Set(active(st).map(i => i.hanger)); for (let n = 1; n <= st.settings.hangers; n++) if (!used.has(n)) return n; return null; }
+/** Every change returns { ok, state, item } or { ok: false, error } and leaves the old state untouched. */
+export function checkIn(st, { hanger, phone: p, name = '', note = '', pieces = 1, paid = false }, now = Date.now()) {
+  const n = Number(hanger), tel = p ? phone(p, st.settings.country) : ''; if (!Number.isInteger(n) || n < 1 || n > 99999) return { ok: false, error: 'badHanger' }; if (p && !tel) return { ok: false, error: 'badPhone' };
+  if (active(st).some(i => i.hanger === n)) return { ok: false, error: 'hangerBusy' };
+  const item = { id: newId(), hanger: n, phone: tel, name: name.trim().slice(0, 60), note: note.trim().slice(0, 120), pieces: Math.max(1, Math.min(20, Math.round(+pieces) || 1)), paid: !!paid, price: st.settings.price, in: now, out: null, status: 'active' };
+  return { ok: true, item, state: { ...st, items: [...st.items, item] } };
+}
+const change = (st, id, need, patch) => { const it = st.items.find(i => i.id === id); if (!it) return { ok: false, error: 'unknown' }; if (need && it.status !== need) return { ok: false, error: it.status === 'collected' ? 'alreadyOut' : 'notActive', item: it }; const item = { ...it, ...patch(it) }; return { ok: true, item, state: { ...st, items: st.items.map(i => (i.id === id ? item : i)) } }; };
+export const giveBack = (st, id, now = Date.now()) => change(st, id, 'active', () => ({ status: 'collected', out: now }));
+export const cancel = (st, id, now = Date.now()) => change(st, id, 'active', () => ({ status: 'cancelled', out: now }));
+export const togglePaid = (st, id) => change(st, id, null, i => ({ paid: !i.paid }));
+export function undo(st, id) { const it = st.items.find(i => i.id === id); if (it && it.status !== 'active' && active(st).some(i => i.hanger === it.hanger)) return { ok: false, error: 'hangerBusy' }; return change(st, id, null, () => ({ status: 'active', out: null })); }
+/** Finds by hanger number, end of the phone number, or name. */
+export function search(st, q) { q = q.trim(); if (!q) return []; const d = q.replace(/\D/g, ''), low = q.toLowerCase(); return st.items.filter(i => (/^\d+$/.test(q) && String(i.hanger) === String(+q)) || (d.length >= 4 && i.phone.endsWith(d)) || (d.length >= 10 && i.phone.includes(d.slice(-10))) || (!/^[\d\s+]+$/.test(q) && (i.name + ' ' + i.note).toLowerCase().includes(low))).sort((a, b) => (a.status === 'active' ? 0 : 1) - (b.status === 'active' ? 0 : 1) || b.in - a.in); }
+export function stats(st, now = Date.now()) {
+  const l = st.items.filter(i => i.status !== 'cancelled'), hours = new Map(), k = t => { const d = new Date(t); d.setMinutes(0, 0, 0); return +d; }; for (const i of l) { hours.set(k(i.in), (hours.get(k(i.in)) || 0) + 1); } const ks = [...hours.keys()].sort((a, b) => a - b), series = []; if (ks.length) for (let t = ks[0]; t <= Math.min(k(now), ks[0] + 48 * 36e5); t += 36e5) series.push([t, hours.get(t) || 0]);
+  return { inside: l.filter(i => i.status === 'active').length, total: l.length, returned: l.filter(i => i.status === 'collected').length, paid: l.filter(i => i.paid).reduce((s, i) => s + i.price, 0), unpaid: l.filter(i => !i.paid).length, free: Math.max(0, st.settings.hangers - active(st).length), series };
+}
+/** Closes the night. Phone numbers and names go unless the venue chose to keep them; coats still inside carry over. */
+export function closeNight(st, now = Date.now()) { const s = stats(st, now), left = active(st), scrub = i => (st.settings.keepPhones ? i : { ...i, phone: '', name: '' }); return { ...st, night: { started: now }, items: left, past: [{ from: st.night.started, to: now, total: s.total, returned: s.returned, left: left.length, paid: s.paid, items: st.items.filter(i => i.status !== 'active').map(scrub) }, ...st.past].slice(0, 60) }; }
+
+const enc = o => b64(new TextEncoder().encode(JSON.stringify(o))), dec = s => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
+/** What travels in a customer's link, after the # so it never reaches a server: ticket id, hanger, venue and time. No phone number. */
+export const ticketLink = (base, it, st) => `${base}#t=${enc([it.id, it.hanger, st.settings.venue.slice(0, 40), Math.round(it.in / 1000), it.pieces])}`;
+export const dropLink = (base, st) => `${base}#d=${enc([st.settings.venue.slice(0, 40), st.settings.country])}`;
+export const requestLink = (base, { phone: p, name }) => `${base}#r=${enc([p, name.slice(0, 60)])}`;
+/** Reads a scanned code or an opened link. Returns { kind: 'ticket' | 'drop' | 'request', … } or null. */
+export function readLink(s) {
+  const m = String(s).match(/#([tdr])=([\w-]+)$/); if (!m) return null; try { const a = dec(m[2]); if (!Array.isArray(a)) return null;
+    if (m[1] === 't' && typeof a[0] === 'string' && Number.isInteger(a[1])) return { kind: 'ticket', id: a[0], hanger: a[1], venue: String(a[2] || ''), at: a[3] * 1000, pieces: a[4] || 1 }; if (m[1] === 'd') return { kind: 'drop', venue: String(a[0] || ''), country: String(a[1] || '').replace(/\D/g, '') }; if (m[1] === 'r' && typeof a[0] === 'string') return { kind: 'request', phone: a[0], name: String(a[1] || '') }; } catch { /* not ours */ } return null;
+}
+/** Accepts a backup only if it has the right shape. */
+export function readBackup(text) { const s = JSON.parse(text); if (s?.v !== 1 || !Array.isArray(s.items) || !Array.isArray(s.past) || !s.items.every(i => typeof i.id === 'string' && Number.isInteger(i.hanger) && ['active', 'collected', 'cancelled'].includes(i.status) && Number.isFinite(i.in))) throw new Error('shape'); return { ...fresh(), ...s, settings: { ...DEFAULTS, ...s.settings }, items: s.items.map(i => ({ note: '', pieces: 1, price: 0, out: null, ...i, name: String(i.name || ''), phone: String(i.phone || '') })) }; }

@@ -1,0 +1,366 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Boston
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:755ole-ufww7p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261221T210000Z
+DTEND:20261222T000000Z
+SUMMARY:Greek School Christmas Program
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:c3gflp-147b2ol@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:HAA XMAS Program
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:16ayfaa-8b1mou@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270102
+SUMMARY:MBC NYE
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1u65dvl-1wn7ogb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270104T204500Z
+DTEND:20270104T230000Z
+SUMMARY:Greek School-Vasilopita
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16kxrhv-19p4xdc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T153000Z
+DTEND:20270106T163000Z
+SUMMARY:Kali Parea Vasilopita Cutting
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3y7nn5-rftga3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:John the Holy Glorious Prophet\, Baptist\, & Forerunner
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:y1s536-1787f09@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Vasilopita
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4d42z0-r25fzt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Vasilopita Sunday
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:124rklg-173xs3l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T150000Z
+DTEND:20270110T160000Z
+SUMMARY:Vasilopita and Stewardship Sunday
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q495pw-1oe5b2v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T230000Z
+DTEND:20270117T000000Z
+SUMMARY:Trivia Night
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:89zqdd-18fqg31@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270119T170000Z
+DTEND:20270119T190000Z
+SUMMARY:Kali Parea (St. Paisios) Watch Party & Potluck
+LOCATION:small hall
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13zyv4r-ohpf41@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T233000Z
+DTEND:20270131T020000Z
+SUMMARY:Trivia Night
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cbxrjo-1c9ip2y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T180000Z
+DTEND:20270131T190000Z
+SUMMARY:Metropolis Greek Letters Program
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ggbfl0-1io42up@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T160000Z
+DTEND:20270202T170000Z
+SUMMARY:Kali Parea Luncheon
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1j9ddky-1l4kgo2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T233000Z
+DTEND:20270207T003000Z
+SUMMARY:Apokreatiko Glendi?
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tqucah-190iy2q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Godparent's Sunday
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1w9epne-fwpnfw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:HAA: Greek Letters Day Program
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:yumez9-ftl3mu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T160000Z
+DTEND:20270207T180000Z
+SUMMARY:GOYA Bake Sale
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mraw3f-1gaim27@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270216T170000Z
+DTEND:20270216T190000Z
+SUMMARY:Kali Parea (St. Paisios) Watch Party & Potluck
+LOCATION:small hall
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vc965p-urquqp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270304T170000Z
+DTEND:20270304T190000Z
+SUMMARY:Kali Parea (St. Paisios) Watch Party & Potluck
+LOCATION:small hall
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:t6gdz-l1w5yc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:MARDI GRAS - AHEPA
+DESCRIPTION:Bartender George G\nAnnunciation Of The Virgin Mary Greek Orth
+ odox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7dr4z3-1dp5hu1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:Meat Fare Sunday
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:8xjej4-4867q8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T163000Z
+DTEND:20270307T180000Z
+SUMMARY:Matthew 25 Prison Outreach Letter Wrtiting
+LOCATION:small hall
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:i6hbz5-1ej7gex@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Cheese Fare Sunday
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vvjz0c-cbx6hp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270314T151500Z
+DTEND:20270314T161500Z
+SUMMARY:Oratorical Festival
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:k2wig3-1ip4nbh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Greek Independence Day Celebrations
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t74oun-1hz3w5d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270325T143000Z
+DTEND:20270325T153000Z
+SUMMARY:Senior Guild Luncheon
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:k2fa5z-1k2608h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270326T233000Z
+DTEND:20270328T003000Z
+SUMMARY:Philoptochos Lenten Retreat
+LOCATION:St Methodios Faith & Heritage Center\, 329 Camp Merrimac Rd\, Con
+ toocook\, NH 03229\, USA
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:foc94k-gvvtjt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Greek School Independence Day Program
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tcfl29-1ea12fr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:31st Boston Greek Independence Day Parade
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:3tff0r-g891gt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270417T133000Z
+DTEND:20270417T190000Z
+SUMMARY:Baking Workshop
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17612jm-17rgtph@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:Spring General Assembly
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15kdjvz-16dw6pb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:Family Retreat
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:877lrx-eida6z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T140000Z
+DTEND:20270424T150000Z
+SUMMARY:Pancake Breakfast
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:aun461-163wl0c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:PALM SUNDAY BAKE SALE
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bg7dae-cyz5oa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Holy Friday Youth Retreat
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gwxmcl-1mmfgyx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270508T140000Z
+DTEND:20270508T180000Z
+SUMMARY:Car Show
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:124kyha-1ira7nq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:Godparent Sunday
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wiztw-qpxjzg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270515T210000Z
+DTEND:20270516T000000Z
+SUMMARY:GOYA end of year event
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+END:VCALENDAR

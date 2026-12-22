@@ -1,3 +1,34 @@
 # theoko.github.io
 
-A website created using React JS and webpack.
+My home page and seven projects that run in the browser. There is no server: GitHub Pages serves the files, and each app does its work on the visitor's device.
+
+| Address | What it does | Where its data comes from |
+|---|---|---|
+| [/tsearch/](https://theoko.github.io/tsearch/) | Search engine and knowledge graph over Wikipedia pages and your own files | Crawled weekly by GitHub Actions |
+| [/argus/](https://theoko.github.io/argus/) | Searches eight public sources from one TOML manifest and scores the results | Public APIs, live |
+| [/greek-events/](https://theoko.github.io/greek-events/) | Greek community events and places, with calendars to subscribe to | Collected daily; places anywhere from OpenStreetMap, live |
+| [/stock-trends/](https://theoko.github.io/stock-trends/) | Insider trades, Congress, contracts, lobbying, large holders, option strategies | Collected daily from SEC, House and Senate filings; contracts, company lookup and option chains live |
+| [/0dte/](https://theoko.github.io/0dte/) | Opening-range backtester, parameter sweep, live BTC session, gamma map | Binance, Coinbase and Deribit, live; or your own CSV |
+| [/getmycoat/](https://theoko.github.io/getmycoat/) | Coat check with QR tickets, works offline, in Greek and English | Stays on the device |
+| [/dev-env-ai/](https://theoko.github.io/dev-env-ai/) | Turns a stack or a project folder into an install script | Built-in package list; optional Ollama or in-browser model |
+
+## Work on it
+
+There is no build step and nothing to install.
+
+```sh
+python3 -m http.server 8000      # then open http://localhost:8000
+node --test tests/*.test.mjs     # Node 22 or newer
+```
+
+Shared styles and helpers are in `assets/`. `index.html` is the home page.
+
+## Data
+
+`.github/workflows/refresh-data.yml` runs every day at 10:23 UTC and commits what it collects to `data/`. Run it by hand from the Actions tab. One source failing does not stop the others, and the last good files stay in place.
+
+Optional: set the repository variable `SEC_CONTACT` to an address where the SEC can reach you. It is sent with requests to sec.gov, as the SEC asks of automated readers.
+
+## Third-party code
+
+[Leaflet](https://leafletjs.com) (BSD-2), [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0) and [QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) are in `assets/vendor/` with their licenses. `src/`, `dist/`, `package.json` and `webpack.config.js` belong to the 2019 version of the site and are not used.

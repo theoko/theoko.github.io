@@ -1,0 +1,409 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Worcester
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:4xmw87-1qt8u9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261221T220000Z
+DTEND:20261222T000000Z
+SUMMARY:Greek School Christmas Program
+DESCRIPTION:Stage from column to column and 13 tables with 8-10 chairs. 3 
+ rectangular tables by the kitchen\nSaint Spyridon Greek Orthodox Cathedra
+ l
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18g34o6-3fni22@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261222T160000Z
+DTEND:20261222T210000Z
+SUMMARY:Feeding Ministry in Kitchen
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:as84h-1c13a59@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T133000Z
+DTEND:20261224T160000Z
+SUMMARY:Great Hours Christmas Eve
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1a2tf62-re2lw2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T220000Z
+DTEND:20261224T233000Z
+SUMMARY:Vespers Liturgy St. Basil
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lbvzg2-1vuzq9m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T133000Z
+DTEND:20261225T163000Z
+SUMMARY:Orthros & Divine Liturgy~Christmas Day
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1etu27z-1aicd8w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dkg9g2-pi2scd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T143000Z
+DTEND:20261227T163000Z
+SUMMARY:Divine Liturgy
+LOCATION:CATHEDRAL
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:a71wea-q2tus5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T140000Z
+DTEND:20270101T153000Z
+SUMMARY:Orthros & Divine Liturgy of St. Basil
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xv5gw2-1tjbgwt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T133000Z
+DTEND:20270103T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h6xubj-figzu8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T143000Z
+DTEND:20270103T163000Z
+SUMMARY:Divine Liturgy
+LOCATION:CATHEDRAL
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pyyv3s-5rqcmi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T153000Z
+DTEND:20270103T163000Z
+SUMMARY:Senior Altar Boy Sunday
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ppkky5-4risr5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T140000Z
+DTEND:20270105T154500Z
+SUMMARY:Royal Hours
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lnrr2m-1ac3q06@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T133000Z
+DTEND:20270106T154500Z
+SUMMARY:Orthros & Liturgy-Holy Theophany
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2wnw1i-1c24nyl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T133000Z
+DTEND:20270110T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ki5txf-1x2e8v4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T143000Z
+DTEND:20270110T163000Z
+SUMMARY:Divine Liturgy
+LOCATION:CATHEDRAL
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i12jrd-rlfs0v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T163000Z
+DTEND:20270110T203000Z
+SUMMARY:Vasilopita Luncheon
+LOCATION:Cotsidas Cultural Center\, 102 Russell St\, Worcester\, MA 01609\
+ , USA
+DESCRIPTION:rounds\, 4 long tables and bar\nSaint Spyridon Greek Orthodox 
+ Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19ruihe-1cc8jq9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Anthony the Great
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r5oc03-1cqqmdo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T133000Z
+DTEND:20270117T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q3r606-1iaay2h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T143000Z
+DTEND:20270117T163000Z
+SUMMARY:Divine Liturgy
+LOCATION:CATHEDRAL
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:q8sja8-u8vlpr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T220000Z
+DTEND:20270118T000000Z
+SUMMARY:MOVIE NIGHT! ~ Joseph and the Amazing Technicolor Dreamcoat
+LOCATION:Cotsidas Auditorium
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ixvz7c-1mq5408@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T143000Z
+DTEND:20270118T180000Z
+SUMMARY:OBOA Retreat
+LOCATION:Cotsidas Cultural Center\, 102 Russell St\, Worcester\, MA 01609\
+ , USA
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18251r7-1mq5408@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T143000Z
+DTEND:20270118T163000Z
+SUMMARY:Orthros & Liturgy~St. Anthanasios
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1w6iwiz-1tqdj55@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T150000Z
+DTEND:20270118T163000Z
+SUMMARY:Little Angels
+LOCATION:Founder's Court
+DESCRIPTION:2 long tables in center with 20 chairs\nSaint Spyridon Greek O
+ rthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10o2zyd-1b8k85a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T133000Z
+DTEND:20270124T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:199q1c-1mwh6mr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T143000Z
+DTEND:20270124T163000Z
+SUMMARY:Divine Liturgy
+LOCATION:CATHEDRAL
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2e1nqk-7u68k0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Gregory the Theologian
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:w9ty0j-172mejq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Three Hierarchs
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1328x4b-1x89brg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T130000Z
+DTEND:20270131T011500Z
+SUMMARY:St. Patrick Grand Marshall Banquet
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:154hc5c-1tlubx5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T140000Z
+DTEND:20270130T153000Z
+SUMMARY:Liturgy~Three Hierarchs
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ievzg7-3t8r8k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T133000Z
+DTEND:20270131T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uj2szu-9fx0xd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T143000Z
+DTEND:20270131T163000Z
+SUMMARY:Divine Liturgy
+LOCATION:CATHEDRAL
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lxrgq7-6lg8bl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T160000Z
+DTEND:20270131T163000Z
+SUMMARY:Greek School ~ Artoclasia- 3 Hierarchs
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1b3k4b2-v4cj9x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T230000Z
+DTEND:20270203T010000Z
+SUMMARY:GOYA - APEX Night
+LOCATION:Apex Entertainment Marlborough\, 21 Apex Dr\, Marlborough\, MA 01
+ 752\, USA
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xkbjld-z2bipn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270223T233000Z
+DTEND:20270224T010000Z
+SUMMARY:GOYA - Jeopardy Night!
+LOCATION:GOYA Room
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:d7nbrb-1dwl2h9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T163000Z
+DTEND:20270307T190000Z
+SUMMARY:Philoptochos "Paint & Sip" Event
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:53piyx-dbs8j2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270309T233000Z
+DTEND:20270310T010000Z
+SUMMARY:GOYA Debate Night
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jvz8im-omh6lq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:D.O.P. Walk-a-thon
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9wmqv7-q0f72l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270324
+DTEND;VALUE=DATE:20270325
+SUMMARY:Greek School ~ Independence Day Program
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12g1ytt-fnf3hn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270404T200000Z
+DTEND:20270404T220000Z
+SUMMARY:Hellenic Arts Event
+LOCATION:Founder's Court
+DESCRIPTION:Lecture by Dr. Alexandros Kyrou at 4:00\nSaint Spyridon Greek 
+ Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mj8oi6-18dpo8y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:Saturday of Lazurus
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zf1jk6-1g8ae6m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T153000Z
+DTEND:20270425T190000Z
+SUMMARY:Palm Sunday Luncheon
+LOCATION:Cotsidas Cultural Center\, 102 Russell St\, Worcester\, MA 01609\
+ , USA
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gyj0es-1ox4ylx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T030000Z
+DTEND:20270502T060000Z
+SUMMARY:Pascha-Midnight Service & Resurrection Dinner
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+END:VCALENDAR

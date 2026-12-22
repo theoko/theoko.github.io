@@ -1,0 +1,50 @@
+// The search engine that runs in the page: BM25 for words, LSA for meaning, PageRank for standing.
+import { tokens, words, fold, stem } from './text.js';
+const K1 = 1.3, B = 0.6;
+export class Engine {
+  /** docs: [[title, text, greekTitle | 0]], ix: output of build.js */
+  constructor(docs, ix) {
+    this.docs = docs.map(([t, b, e], i) => ({ i, t, b, e: e || '', url: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.replace(/ /g, '_')) })); this.ix = ix; const raw = atob(ix.vec); this.vec = new Int8Array(raw.length); for (let i = 0; i < raw.length; i++) this.vec[i] = raw.charCodeAt(i);
+    this.post = new Map(); this.dl = []; this.surface = new Map(); this.docs.forEach(d => this.index(d)); this.avg = this.dl.reduce((a, b) => a + b, 0) / (this.dl.length || 1); this.base = this.docs.length;
+    this.titles = new Map(); for (const d of this.docs) for (const t of [d.t, d.e]) if (t) this.titles.set(words(t).join(' '), d.i);
+    this.nb = Array.from({ length: this.base }, () => []); for (let i = 0; i < ix.edges.length; i += 2) { this.nb[ix.edges[i]].push(ix.edges[i + 1]); this.nb[ix.edges[i + 1]].push(ix.edges[i]); }
+  }
+  index(d) { const m = new Map(), put = (s, w) => { for (const x of tokens(s)) m.set(x, (m.get(x) || 0) + w); }; put(d.t, 3); put(d.e, 3); put(d.b, 1); for (const w of new Set([...words(d.t), ...words(d.e), ...words(d.b)])) { const s = stem(w); let o = this.surface.get(s); if (!o) this.surface.set(s, o = new Map()); o.set(w, (o.get(w) || 0) + 1); } let n = 0; for (const [w, f] of m) { n += f; let p = this.post.get(w); if (!p) this.post.set(w, p = []); p.push([d.i, f]); } this.dl[d.i] = n; }
+  /** Adds the visitor's own files. They live in this page only and are ranked by words, since they have no place in the LSA space. */
+  addFiles(files) { for (const f of files) { const d = { i: this.docs.length, t: f.name, b: f.text, e: '', url: '', own: true }; this.docs.push(d); this.index(d); } this.avg = this.dl.reduce((a, b) => a + b, 0) / this.dl.length; }
+  idf(w) { const n = this.post.get(w)?.length || 0; return n ? Math.log(1 + (this.docs.length - n + 0.5) / (n + 0.5)) : 0; }
+  /** The query's place in LSA space, folded in through the pages that contain its words: u_q = Σ a(d,w) u_d / σ. */
+  fold(q) {
+    const { k, sigma, len } = this.ix, v = new Float64Array(k); let any = false; for (const w of new Set(q)) { const p = this.post.get(w); if (!p) continue; const idf = Math.log(1 + this.base / p.length); let s = 0; const t = new Float64Array(k); for (const [i, f] of p) { if (i >= this.base) continue; const a = (1 + Math.log(f)) * idf / Math.sqrt(this.dl[i]); s += a * a; for (let c = 0; c < k; c++) t[c] += a * this.vec[i * k + c] / 127 * len[i] / (sigma[c] || 1); } if (!s) continue; any = true; for (let c = 0; c < k; c++) v[c] += idf * t[c] / Math.sqrt(s); }
+    if (!any) return null; let n = 0; for (const x of v) n += x * x; n = Math.sqrt(n) || 1; return v.map(x => x / n);
+  }
+  cosTo(v, i) { const k = this.ix.k; let s = 0; for (let c = 0; c < k; c++) s += v[c] * this.vec[i * k + c]; return s / 127; }
+  search(query, { limit = 60 } = {}) {
+    const q = [...new Set(tokens(query))]; if (!q.length) return { q, hits: [], total: 0 }; const bm = new Map(), hit = new Map();
+    q.forEach((w, n) => { const idf = this.idf(w); for (const [i, f] of this.post.get(w) || []) { bm.set(i, (bm.get(i) || 0) + idf * f * (K1 + 1) / (f + K1 * (1 - B + B * this.dl[i] / this.avg))); hit.set(i, (hit.get(i) || 0) | (1 << Math.min(n, 30))); } });
+    const top = Math.max(1e-9, ...bm.values()), v = this.fold(q), out = [], phrase = words(query).join(' '), exact = this.titles.get(phrase), cnt = x => { let c = 0; for (; x; x &= x - 1) c++; return c; };
+    for (const d of this.docs) { const b = (bm.get(d.i) || 0) / top, l = v && d.i < this.base ? Math.max(0, this.cosTo(v, d.i)) : 0; if (!b && l < 0.62) continue; const cover = cnt(hit.get(d.i) || 0) / Math.min(q.length, 30), pr = d.own ? 0 : Math.log1p(99 * this.ix.pr[d.i]) / Math.log(100); let s = b * (0.55 + 0.45 * cover) + 0.5 * l + 0.14 * pr * (b ? 1 : 0.5); if (d.i === exact) s += 1; else if (phrase.length > 3 && (' ' + words(d.t).join(' ') + ' ').includes(' ' + phrase + ' ')) s += 0.18; out.push({ d, score: s, parts: { words: b, meaning: l, rank: pr } }); }
+    out.sort((a, b) => b.score - a.score || a.d.i - b.d.i); return { q, total: out.length, hits: out.slice(0, limit), exact: exact != null };
+  }
+  /** Closest known word for each unknown one, by edit distance, common words first. */
+  suggest(query) {
+    // A word that a single page uses is more often a typo than an answer, unless it is in a title.
+    const titled = this.titled ||= new Set(this.docs.flatMap(d => tokens(d.t)));
+    let changed = false; const out = words(query).map(w => { const s = stem(w); if (w.length < 4 || !tokens(w).length || this.post.has(s)) return w; let best = null, bs = Infinity; const max = w.length > 7 ? 2 : 1; for (const [t, p] of this.post) { if (Math.abs(t.length - s.length) > max || (p.length < 2 && !titled.has(t))) continue; const e = dist(s, t, max); if (e > max) continue; const x = e * 10 + (t[0] === s[0] ? 0 : 4) - Math.log(p.length); if (x < bs) { bs = x; best = t; } } if (!best) return w; changed = true; return [...this.surface.get(best)].sort((x, y) => y[1] - x[1])[0][0]; }); return changed ? out.join(' ') : null;
+  }
+  complete(q, n = 7) { const f = words(q).join(' '); if (f.length < 2) return []; const r = []; for (const d of this.docs) { if (d.own) continue; for (const t of [d.t, d.e]) { if (!t) continue; const x = words(t).join(' '); if (x.startsWith(f) || (' ' + x).includes(' ' + f)) { r.push([t, (x.startsWith(f) ? 1 : 0) + this.ix.pr[d.i], d.i]); break; } } } return r.sort((a, b) => b[1] - a[1]).slice(0, n).map(x => x[0]); }
+  related(i, n = 6) { if (i >= this.base) return []; const k = this.ix.k, v = Float64Array.from({ length: k }, (_, c) => this.vec[i * k + c] / 127); return this.docs.slice(0, this.base).filter(d => d.i !== i).map(d => [d, this.cosTo(v, d.i) + (this.nb[i].includes(d.i) ? 0.1 : 0)]).sort((a, b) => b[1] - a[1]).slice(0, n).map(x => x[0]); }
+  /** An answer made only of sentences that are in the pages, each with its source. Nothing is generated. */
+  overview(res) {
+    const q = res.q, W = new Map(q.map(w => [w, this.idf(w)])), sum = [...W.values()].reduce((a, b) => a + b, 0); if (!sum || !res.hits.length) return null; const cand = [];
+    res.hits.slice(0, 8).forEach((h, r) => sentences(h.d.b).slice(0, 14).forEach((s, n) => { const t = new Set(tokens(s)), title = new Set(tokens(h.d.t + ' ' + h.d.e)); let c = 0; for (const w of q) if (t.has(w) || (n === 0 && title.has(w))) c += W.get(w); if (c / sum < 0.5 || s.length < 40) return; cand.push({ s, d: h.d, n, x: c / sum + 0.5 * h.score / res.hits[0].score - 0.07 * r - 0.05 * n - (s.length > 320 ? 0.2 : 0), t }); }));
+    cand.sort((a, b) => b.x - a.x); const pick = []; for (const c of cand) { if (pick.length === 3) break; if (pick.filter(p => p.d === c.d).length > 1 || pick.some(p => overlap(p.t, c.t) > 0.6)) continue; pick.push(c); } return pick.length ? pick.sort((a, b) => res.hits.findIndex(h => h.d === a.d) - res.hits.findIndex(h => h.d === b.d) || a.n - b.n) : null;
+  }
+  snippet(d, q, max = 230) { const S = sentences(d.b); let best = 0, bs = -1; S.forEach((s, n) => { const t = new Set(tokens(s)); let c = 0; for (const w of q) if (t.has(w)) c += this.idf(w) + 0.5; c -= n * 0.02; if (c > bs) { bs = c; best = n; } }); let s = S[best] || d.b; if (s.length < 110 && S[best + 1]) s += ' ' + S[best + 1]; if (s.length <= max) return s; const at = words(s).length ? firstHit(s, q) : 0, from = Math.max(0, Math.min(at - 70, s.length - max)); return (from ? '…' + s.slice(from).replace(/^\S*\s/, '') : s).slice(0, max).replace(/\s+\S*$/, '') + '…'; }
+}
+const overlap = (a, b) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n / Math.min(a.size, b.size || 1); };
+const firstHit = (s, q) => { for (const m of s.matchAll(/[\p{L}\p{N}]+/gu)) if (q.includes(stem(fold(m[0])))) return m.index; return 0; };
+export const sentences = s => s.replace(/\s+/g, ' ').split(/(?<=[.!?;·]["”’)]?)\s+(?=["“(]?[\p{Lu}\p{N}])/u).reduce((a, x) => { const p = a.at(-1); if (p && (/(?:\b(?:c|ca|e\.g|i\.e|St|Dr|Mr|Mrs|vs|approx|no|fl|d|b|r|U\.S|Jr|Sr)|\b\p{Lu})\.$/u.test(p) || p.length < 25 || (p.match(/\(/g) || []).length > (p.match(/\)/g) || []).length)) a[a.length - 1] = p + ' ' + x; else a.push(x); return a; }, []);
+/** Splits text into [piece, isMatch] so the page can mark query words without building HTML from strings. */
+export function mark(s, q) { const out = []; let at = 0; for (const m of s.matchAll(/[\p{L}\p{N}]+/gu)) if (q.includes(stem(fold(m[0])))) { if (m.index > at) out.push([s.slice(at, m.index), false]); out.push([m[0], true]); at = m.index + m[0].length; } if (at < s.length) out.push([s.slice(at), false]); return out; }
+export function dist(a, b, max) { let p = Array.from({ length: b.length + 1 }, (_, i) => i), pp = null; for (let i = 1; i <= a.length; i++) { const c = [i]; let lo = i; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], pp[j - 2] + 1); lo = Math.min(lo, c[j]); } if (lo > max) return max + 1; pp = p; p = c; } return p[b.length]; }

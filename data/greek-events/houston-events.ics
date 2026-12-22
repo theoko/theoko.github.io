@@ -1,0 +1,116 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Houston
+X-WR-TIMEZONE:America/Chicago
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:12iw8o8-694d9d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T170000Z
+DTEND:20261227T180000Z
+SUMMARY:Coffee Hour Fellowship
+DESCRIPTION:no sams\nSaint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:17ybeu3-unxne8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T170000Z
+DTEND:20270110T180000Z
+SUMMARY:Vasilopita Auction
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:842qvn-1xf3ore@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T154500Z
+DTEND:20270116T164500Z
+SUMMARY:HEP Vasilopita Cutting (regular class schedule)
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:xhq2o4-ggr497@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T163000Z
+DTEND:20270131T173000Z
+SUMMARY:YEP 7th-12th Grade Oratorical Workshop (GOYA Room)
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kr3bc8-165q7u5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T170000Z
+DTEND:20270131T180000Z
+SUMMARY:Coffee Hour Fellowship
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1u6fff2-yxiimg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T183000Z
+DTEND:20270131T193000Z
+SUMMARY:Festival Appreciation Party
+DESCRIPTION:Saint John the Theologian Greek Orthodox Church
+URL:https://www.stjohnclearlake.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gd2wns-76ag51@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Philoptochos Apokriatiko Glendi
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:b56w6e-90a046@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270228T163000Z
+DTEND:20270228T173000Z
+SUMMARY:YEP 7th-12th Grade: Oratorical Festival (Chapel)
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cfs82l-149s0jl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Philoptochcos Apokriatiko Glendi
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:aweh0d-1791ula@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270314T160000Z
+DTEND:20270314T170000Z
+SUMMARY:HEP Clean Monday Celebration after Divine Liturgy
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1spdwas-1k3hu5p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270328T160000Z
+DTEND:20270328T170000Z
+SUMMARY:HEP 25th of March Celebration after Divine Liturgy
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:nd8gg6-u0kat1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:HEP Cooking Club Mother's Day Breakfast
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+END:VCALENDAR

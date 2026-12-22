@@ -1,0 +1,1469 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Tampa and Tarpon Springs
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:1p8nc0e-1kje9ye@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261221T143000Z
+DTEND:20261221T160000Z
+SUMMARY:Diving Liturgy
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1as71fn-urkan9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261222T220000Z
+DTEND:20261222T224500Z
+SUMMARY:Paraklesis
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uihr2c-1xbm8gq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261222T224500Z
+DTEND:20261223T000000Z
+SUMMARY:Orthodoxy 101 Course - A Series by Fr Athanasios Pantazelos
+LOCATION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church\, 1010 Ri
+ viere Rd\, Palm Harbor\, FL 34683\, USA
+DESCRIPTION:Orthodoxy 101 Course Curious About Orthodox Christianity? Look
+ ing to Convert? Already Orthodox but want to learn more? Join Fr Athanasi
+ os Pantazelos in our Church for one of the most beautiful offerings this 
+ season. Learn about religion\, traditions\, and everyt\nSaints Raphael\, 
+ Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r189hy-gho2iw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T230000Z
+DTEND:20261224T000000Z
+SUMMARY:Parakleisis Prayer Service
+LOCATION:3600 76th St North St Petersburg FL 33710 United States
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1a531mj-1q8ydtt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T230000Z
+DTEND:20261224T010000Z
+SUMMARY:Ss Raphael\, Nichols & Irene Presents The Redemption of Scrooge\, 
+ as Told Through the Birth of Christ
+DESCRIPTION:Annual Eve before Christmas Eve Concert and Living Nativity Fe
+ aturing 80 Musicians\, Actors\, Instrumentalists\, Narrators and Readers 
+ Doors Open at 5:45 PM. Reception to Follow.\nSaints Raphael\, Nicholas & 
+ Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wwsedl-1fi0x20@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:The Nativity of our Lord
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:su996w-1pkudyy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T140000Z
+DTEND:20261224T150000Z
+SUMMARY:Forefeast of the Nativity of Jesus (9:00 am Vesperal Liturgy of St
+ . Basil)
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pyvy8l-41jztj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T140000Z
+DTEND:20261224T150000Z
+SUMMARY:Royal Hours & Vesperal Liturgy
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:go6kdx-1864xst@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T223000Z
+DTEND:20261225T003000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rub4x4-12kp0t3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T223000Z
+DTEND:20261224T233000Z
+SUMMARY:Vesperal Liturgy of St Basil the Great Eve of the Nativity
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xnj6le-9p87cc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T230000Z
+DTEND:20261225T000000Z
+SUMMARY:Feast of Nativity (6:00 pm Evening Nativity Service\; Orthros and 
+ Divine Liturgy)
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1s39nxv-13z9i0c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T233000Z
+DTEND:20261225T003000Z
+SUMMARY:Philoptochos Christmas Reception
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ohrhqi-eu3w18@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T133000Z
+DTEND:20261225T143000Z
+SUMMARY:Orthros & Divine Liturgy for the Nativity of Our Lord
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gd0j2g-1g204fy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Philoptochos - Hosting Potluck Dinner & Artoklasia
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vckc1u-1g204fy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:St Stefanos
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k8ee08-tvz985@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T230000Z
+DTEND:20261227T000000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hxsh7f-qmcitz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T230000Z
+DTEND:20261227T000000Z
+SUMMARY:Vespers St. Stefanos
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v94i4l-ewox0b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261231
+SUMMARY:DISTRICT EVENT: Winter Youth Rally
+LOCATION:Atlanta\, GA\, USA
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jd3frb-1gbzq4x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:St. Stefanos
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jgwnu6-1lh9ax7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T131500Z
+DTEND:20261227T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tu5hd8-tz0vxt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T143000Z
+SUMMARY:Orthros at 8:30 and Divine Liturgy at 9:45
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1df7rnj-1j0bdgs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T134500Z
+DTEND:20261227T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7wm28h-1rebzsi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T140000Z
+DTEND:20261227T150000Z
+SUMMARY:Orthros St. Stefanos
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dkg9g2-xxw7or@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T143000Z
+DTEND:20261227T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vi4izb-181d62k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T150000Z
+DTEND:20261227T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1adt9vf-181d62k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T150000Z
+DTEND:20261227T160000Z
+SUMMARY:Divine Liturgy St Stefanos
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jsx5fu-1e8cjbg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T163000Z
+DTEND:20261227T173000Z
+SUMMARY:Philoptochos Sell Vasilopita
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:syegz9-nfhly5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261228T143000Z
+DTEND:20261228T160000Z
+SUMMARY:Diving Liturgy
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1s0w0vm-40dem0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261229T220000Z
+DTEND:20261229T224500Z
+SUMMARY:Paraklesis
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oshcup-10hfirn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261229T224500Z
+DTEND:20261230T000000Z
+SUMMARY:Orthodoxy 101 Course - A Series by Fr Athanasios Pantazelos
+LOCATION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church\, 1010 Ri
+ viere Rd\, Palm Harbor\, FL 34683\, USA
+DESCRIPTION:Orthodoxy 101 Course Curious About Orthodox Christianity? Look
+ ing to Convert? Already Orthodox but want to learn more? Join Fr Athanasi
+ os Pantazelos in our Church for one of the most beautiful offerings this 
+ season. Learn about religion\, traditions\, and everyt\nSaints Raphael\, 
+ Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11trsq2-1flkgns@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261230T230000Z
+DTEND:20261231T000000Z
+SUMMARY:Parakleisis Prayer Service
+LOCATION:3600 76th St North St Petersburg FL 33710 United States
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:143is5q-1gv7pu0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T220000Z
+DTEND:20261231T230000Z
+SUMMARY:Vespers and Divine Liturgy
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ejluxq-1ptj9fh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T003000Z
+DTEND:20270101T013000Z
+SUMMARY:New Year's Party
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:j142k0-dsbuc6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:St. Basil the Great
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yf2ycx-1a1edgg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T143000Z
+DTEND:20270101T160000Z
+SUMMARY:Divine Liturgy: St. Basil the Great
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1e8c7z8-1snw0o9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T230000Z
+DTEND:20270102T000000Z
+SUMMARY:Paraklisis
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fchppp-1ewsm1k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T230000Z
+DTEND:20270103T000000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:155l53j-d8cmy8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Hierarchal Divine Liturgy with His Eminence Archbishop Elpidophoro
+ s
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vfkv7z-1uo4i22@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T131500Z
+DTEND:20270103T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oqx5d-1g12o70@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T133000Z
+DTEND:20270103T143000Z
+SUMMARY:Orthros at 8:30 and Divine Liturgy at 9:45
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11h9rem-16qyn4d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T134500Z
+DTEND:20270103T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h6xubj-1g50w5q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T143000Z
+DTEND:20270103T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:148es2e-jhsspx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1n802oi-1dexfif@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T170000Z
+DTEND:20270103T180000Z
+SUMMARY:Luncheon with His Eminence Archbishop Elpidophoros
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6ip1rs-dfa1xs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270104T143000Z
+DTEND:20270104T160000Z
+SUMMARY:Diving Liturgy
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sit8py-ydifzu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270104T223000Z
+DTEND:20270104T230000Z
+SUMMARY:Vespers
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12e3xfd-ewa942@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Eve of Epiphany
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8ekdts-s2b12l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T140000Z
+DTEND:20270105T150000Z
+SUMMARY:Royal Hours of Epiphany
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1quez05-avglnu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T180000Z
+DTEND:20270105T200000Z
+SUMMARY:Blessing of the Fleet
+LOCATION:Historic Sponge Docks\, Dodecanese Blvd\, Tarpon Springs\, FL 346
+ 89\, USA
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dqj7tb-7lixf1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T220000Z
+DTEND:20270105T224500Z
+SUMMARY:Paraklesis
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:157omlk-1df7lgb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T223000Z
+DTEND:20270105T233000Z
+SUMMARY:Vesperal Liturgy with Blessing of the Waters
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1e1949k-119xl1e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T224500Z
+DTEND:20270106T000000Z
+SUMMARY:Orthodoxy 101 Course - A Series by Fr Athanasios Pantazelos
+LOCATION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church\, 1010 Ri
+ viere Rd\, Palm Harbor\, FL 34683\, USA
+DESCRIPTION:Orthodoxy 101 CourseCurious About Orthodox Christianity?Lookin
+ g to Convert?Already Orthodox but want to learn more?Join Fr Athanasios P
+ antazelos in our Church for one of the most beautiful offerings this seas
+ on. Learn about religion\, traditions\, and everything\nSaints Raphael\, 
+ Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/event/orthodoxy-101-course-a-series-by
+ -fr-athanasios-pantazelos-7/
+END:VEVENT
+BEGIN:VEVENT
+UID:q8nit7-emanf3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Epiphany
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3lbgmj-1u8e6qv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T130000Z
+DTEND:20270106T180000Z
+SUMMARY:Feast of Epiphany
+LOCATION:Saint Nicholas Greek Orthodox Cathedral\, 36 N Pinellas Ave\, Tar
+ pon Springs\, FL 34689\, USA\, Cathedral
+DESCRIPTION:Orthros/Matins 8am Divine Liturgy 9am Great Blessing of the Wa
+ ters following Divine Liturgy Procession to Spring Bayou immediately foll
+ owing Blessing of the Waters\nSaint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:c6ye1f-1ld23rd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T130000Z
+DTEND:20270106T140000Z
+SUMMARY:OFFSITE Orthros for Epiphany (St. Nicholas In Tarpon Springs)
+LOCATION:Saint Nicholas Greek Orthodox Cathedral\, 36 N Pinellas Ave\, Tar
+ pon Springs\, FL 34689\, USA
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10dkrnc-1vatrwe@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T150000Z
+DTEND:20270106T170000Z
+SUMMARY:OFFSITE Divine Liturgy for Epiphany (St. Nicholas In Tarpon Spring
+ s)
+LOCATION:Saint Nicholas Greek Orthodox Cathedral\, 36 N Pinellas Ave\, Tar
+ pon Springs\, FL 34689\, USA
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1s8oye6-1urxn3o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T170000Z
+DTEND:20270106T180000Z
+SUMMARY:OFFSITE Blessing of Spring Bayou (Tarpon Springs)
+LOCATION:Spring Bayou\, Tarpon Springs\, FL 34689\, USA
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4sz188-2en73v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T180000Z
+DTEND:20270106T190000Z
+SUMMARY:Blessing of Spring Bayou
+LOCATION:Spring Bayou\, Tarpon Springs\, FL 34689\, USA\, Cathedral
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lc5kak-1jokjti@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T230000Z
+DTEND:20270107T000000Z
+SUMMARY:Parakleisis Prayer Service
+LOCATION:3600 76th St North St Petersburg FL 33710 United States
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dlw39s-ecb1q4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Hope and Joy - New Beginnings & Blessings Get Together
+LOCATION:Educational Building
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:w8j6oa-ecb1q4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:St. John the Baptist
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rl4r26-ar804j@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T140000Z
+DTEND:20270107T150000Z
+SUMMARY:Orthros for St. John the Baptist (In Tampa)
+LOCATION:St. John the Baptist Greek Orthodox Church\, 2418 W Swann Ave\, T
+ ampa\, FL 33609\, USA
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ulypnk-bzo4y1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T150000Z
+DTEND:20270107T160000Z
+SUMMARY:Divine Liturgy for St. John the Baptist (In Tampa)
+LOCATION:St. John the Baptist Greek Orthodox Church\, 2418 W Swann Ave\, T
+ ampa\, FL 33609\, USA
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ni8bzx-5c8hnm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270108T140000Z
+DTEND:20270108T170000Z
+SUMMARY:Philoptochos - Baking Koulourakia for Festival
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14g076n-15m5mba@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270108T230000Z
+DTEND:20270109T000000Z
+SUMMARY:Paraklisis
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rjn5ah-18defea@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T153000Z
+DTEND:20270109T163000Z
+SUMMARY:Visiting Angels
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3hhqfb-1ke9h4t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T190000Z
+DTEND:20270109T210000Z
+SUMMARY:YAH Vasilopita
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:38mgqs-1ibmvtd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T230000Z
+DTEND:20270110T000000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:p54q8n-ceaodc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Philoptochos - Vasilopita Cutting & Luncheon
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:174tr0r-194tlwu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T131500Z
+DTEND:20270110T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16yxpa9-ml7xqk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T133000Z
+DTEND:20270110T143000Z
+SUMMARY:Orthros at 8:30 and Divine Liturgy at 9:45
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4a3xeq-1sgzkn1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T134500Z
+DTEND:20270110T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ki5txf-1ahs9h6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T143000Z
+DTEND:20270110T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yrbu7e-26wwid@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T150000Z
+DTEND:20270110T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:d6khu3-2ddd51@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T151500Z
+DTEND:20270110T161500Z
+SUMMARY:Vasilopita in church
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uaqq2a-1ujsxvu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270111T143000Z
+DTEND:20270111T160000Z
+SUMMARY:Diving Liturgy
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1slp6iw-1b0m5r8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270111T223000Z
+DTEND:20270111T230000Z
+SUMMARY:Vespers
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:t1e4qv-tkyv3l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270112T220000Z
+DTEND:20270112T224500Z
+SUMMARY:Paraklesis
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zyiwwi-pxn5ho@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T230000Z
+DTEND:20270114T000000Z
+SUMMARY:Parakleisis Prayer Service
+LOCATION:3600 76th St North St Petersburg FL 33710 United States
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16e3ed2-1csopze@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270119
+SUMMARY:HDF in Orlando
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3147kj-q3fld8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270115T140000Z
+DTEND:20270115T170000Z
+SUMMARY:Philoptochos - Baking Koulourakia for Festival
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1p2tl6d-13nm0w8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270115T230000Z
+DTEND:20270116T000000Z
+SUMMARY:Paraklisis
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bvtdfg-t1b5eh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T230000Z
+DTEND:20270117T000000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:l0zq8-t1b5eh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T230000Z
+DTEND:20270117T000000Z
+SUMMARY:Great Vespers: St. Anthony
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vf6pk3-ec7w85@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:AHEPA Selling Loukoumades for St. Jude
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dsv1i9-ec7w85@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:St. Anthony the Great
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:y0nr62-1jf823r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T131500Z
+DTEND:20270117T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kaqyop-lusnru@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T133000Z
+DTEND:20270117T153000Z
+SUMMARY:Orthros and Divine Liturgy: St. Anthony
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ewwtd4-lwlzbh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T133000Z
+DTEND:20270117T143000Z
+SUMMARY:Orthros at 8:30 and Divine Liturgy at 9:45
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rzqakz-1qhyhyw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T134500Z
+DTEND:20270117T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:menndm-10du0i6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T140000Z
+DTEND:20270117T150000Z
+SUMMARY:Orthros for St. Anthony the Great
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q3r606-1j0pj4v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T143000Z
+DTEND:20270117T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jfeqxn-1dac1fc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T150000Z
+DTEND:20270117T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wg82u4-1dac1fc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T150000Z
+DTEND:20270117T160000Z
+SUMMARY:Divine Liturgy for St. Anthony the Great
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7pql4p-s9gi69@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T143000Z
+DTEND:20270118T160000Z
+SUMMARY:Diving Liturgy
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fmuxmb-1fo6927@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T223000Z
+DTEND:20270118T230000Z
+SUMMARY:Vespers
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:p4yq52-15wa838@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270119T220000Z
+DTEND:20270119T224500Z
+SUMMARY:Paraklesis
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dxuwbs-zrm7y2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T230000Z
+DTEND:20270121T000000Z
+SUMMARY:Parakleisis Prayer Service
+LOCATION:3600 76th St North St Petersburg FL 33710 United States
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fvotht-10vc7gi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270122T140000Z
+DTEND:20270122T170000Z
+SUMMARY:Philoptochos - Baking Koulourakia for Festival
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1beran7-g819hy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270122T230000Z
+DTEND:20270123T000000Z
+SUMMARY:Paraklisis
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k8ciag-n6awfl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T230000Z
+DTEND:20270124T000000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:33nlmg-gmt291@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T131500Z
+DTEND:20270124T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yeo4re-p3t2xr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T133000Z
+DTEND:20270124T143000Z
+SUMMARY:Orthros at 8:30 and Divine Liturgy at 9:45
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4741ap-17ptiva@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T134500Z
+DTEND:20270124T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:199q1c-1pxnzj5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T143000Z
+DTEND:20270124T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sdy22p-ui72bq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T150000Z
+DTEND:20270124T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:m63pd1-dvdljr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T133000Z
+DTEND:20270125T153000Z
+SUMMARY:Orthros and Divine Liturgy: St. Gregory the Theologian
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vmnngx-1l3jhft@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T143000Z
+DTEND:20270125T160000Z
+SUMMARY:Diving Liturgy
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15njh3v-m9mjm7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T223000Z
+DTEND:20270125T230000Z
+SUMMARY:Vespers
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r8t808-y80spy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270126T220000Z
+DTEND:20270126T224500Z
+SUMMARY:Paraklesis
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ctw279-1jkij1n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T230000Z
+DTEND:20270128T000000Z
+SUMMARY:Parakleisis Prayer Service
+LOCATION:3600 76th St North St Petersburg FL 33710 United States
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1477cbi-fapzpn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270129T230000Z
+DTEND:20270130T000000Z
+SUMMARY:Paraklisis
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:w9ty0j-fqc7oy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Three Hierarchs
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vj4iog-rngha5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T140000Z
+DTEND:20270130T150000Z
+SUMMARY:Orthros for Three Hierarchs
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hfsn8a-drhjob@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T150000Z
+DTEND:20270130T160000Z
+SUMMARY:Divine Liturgy for Three Hierarchs
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sc8ig8-tq4t7l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T230000Z
+DTEND:20270131T000000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dowfnq-1lm7vbj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T131500Z
+DTEND:20270131T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rz81oo-izuwh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T133000Z
+DTEND:20270131T143000Z
+SUMMARY:Orthros at 8:30 and Divine Liturgy at 9:45
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h09ovr-1dsr7fc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T134500Z
+DTEND:20270131T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uj2szu-r5jqtj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T143000Z
+DTEND:20270131T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oovy9r-ug5dw8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T150000Z
+DTEND:20270131T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xdw5qc-p9fx0c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270201T143000Z
+DTEND:20270201T160000Z
+SUMMARY:Diving Liturgy
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ijjw7u-1edrc6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270201T223000Z
+DTEND:20270201T230000Z
+SUMMARY:Vespers
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6y8nug-16pidkk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Presentation of our Lord
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ttb3qn-wfuxq3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T140000Z
+DTEND:20270202T150000Z
+SUMMARY:Orthros for Presentation of our Lord
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17020t1-kpgkr2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T143000Z
+DTEND:20270202T153000Z
+SUMMARY:Divine Liturgy for the Presentation of the Lord to the Temple
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:upt2nh-m5yd8x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T150000Z
+DTEND:20270202T160000Z
+SUMMARY:Divine Liturgy for Presentation of our Lord
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:k9a3bd-7tg5bz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T220000Z
+DTEND:20270202T224500Z
+SUMMARY:Paraklesis
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:w9glvk-jku6jy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270203T230000Z
+DTEND:20270204T000000Z
+SUMMARY:Parakleisis Prayer Service
+LOCATION:3600 76th St North St Petersburg FL 33710 United States
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oy8vn7-16firvl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270208
+SUMMARY:GREEK FESTIVAL
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1l9bhyc-16firvl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270207
+SUMMARY:Super Greek Fest
+LOCATION:St. Stefanos 3600 76th St N\, St Pete\, FL
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/events/super-greek-fest/2027-02-05
+END:VEVENT
+BEGIN:VEVENT
+UID:5j39go-3n6ie6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270213T193000Z
+DTEND:20270213T203000Z
+SUMMARY:Philoptochos Tea event at Diana's community center
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wm7tls-19cfr02@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T163000Z
+DTEND:20270214T173000Z
+SUMMARY:Philoptochos Agape Continental Breakfast
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3ajkuv-1m8u4ov@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270219T000000Z
+DTEND:20270219T020000Z
+SUMMARY:GREEK COMEDY SHOW
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k05ayx-14vcegd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270222
+SUMMARY:Palm Harbor Greek Festival - Saints Raphael\, Nicholas & Irene Ann
+ ual Festival
+LOCATION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church\, 1010 Ri
+ viere Rd\, Palm Harbor\, FL 34683\, USA
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:a7sfjr-18sh3mm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270220T000000Z
+DTEND:20270220T043000Z
+SUMMARY:Angelo Tsarouchas
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8fhfii-4euwug@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Hope and Joy - TBD Get Together
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vviub3-4yu48e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270225
+SUMMARY:Clergy Retreat
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ays9g3-5itbmc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:1st and 2nd finding of the Head of St. John the Baptist
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:x1eh1r-62sj0a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270301
+SUMMARY:GOYA Volleyball Tournament
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:cj4bhb-1hh1djg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270301
+SUMMARY:St. Stefanos Volleyball Tournament
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16sy266-1hc14t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Tsiknopempti
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:x6tc3e-bzdhd5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270304T233000Z
+DTEND:20270305T000000Z
+SUMMARY:Hope and Joy - Spring into Faith Get Together
+LOCATION:Educational Building
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xiezs9-un4mfu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270305T130000Z
+DTEND:20270305T180000Z
+SUMMARY:Philoptochos Rummage Sale
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k4pwls-ym81xb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270306T130000Z
+DTEND:20270306T180000Z
+SUMMARY:Philoptochos Rummage Sale
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1exb987-6pzluv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270309T100000Z
+DTEND:20270310T000000Z
+SUMMARY:Municipal Elections
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:500kr9-102mo3y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270411T151500Z
+DTEND:20270411T161500Z
+SUMMARY:YAH Parish Wide Soup n' Salad Lenten Potluck
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rhjlt0-1j60hpq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:Philoptochos - Palm Folding & Pancake Breakfast
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:usk86l-4a3tre@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T133000Z
+DTEND:20270424T143000Z
+SUMMARY:Lazarus Saturday Palm Folding and Pancake Breakfast after Liturgy
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:199723w-radooo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T150000Z
+DTEND:20270424T160000Z
+SUMMARY:Lazarus Saturday Philoptochos Breakfast
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yexht0-1jg03ep@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Philoptochos - Palm Sunday Luncheon & Pascha Bake Sale
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zf1jk6-e8f7n8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T153000Z
+DTEND:20270425T163000Z
+SUMMARY:Palm Sunday Luncheon
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:r92ndw-djtgrn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Hope and Joy - Good Friday Retreat at Church
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kjxj91-1eszctk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:AHEPA Sunday
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xj13zx-5awck7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270516T140000Z
+DTEND:20270516T150000Z
+SUMMARY:End of Ministry Year Celebration
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:113onkp-1xh8ipc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270516T150000Z
+DTEND:20270516T160000Z
+SUMMARY:Spring General Assembly
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+END:VCALENDAR

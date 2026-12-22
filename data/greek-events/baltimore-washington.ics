@@ -1,0 +1,957 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Baltimore and Washington
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:17qqzcv-17h0hps@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261222T201500Z
+DTEND:20261222T203000Z
+SUMMARY:Busy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:192bpzg-1emndrk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T140000Z
+DTEND:20261224T160000Z
+SUMMARY:Service of The Great Hours
+LOCATION:Cathedral
+DESCRIPTION:Parish Council Support\nCathedral of the Annunciation Greek Or
+ thodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tmelz9-53rhh6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T230000Z
+DTEND:20261225T013000Z
+SUMMARY:Vesperal Divine Liturgy of St. Basil the Great (Holy Communion)
+DESCRIPTION:Parish Council Support\nCathedral of the Annunciation Greek Or
+ thodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:s2ssiz-q25sgk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T230000Z
+DTEND:20261225T000000Z
+SUMMARY:Vespers
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pi46s4-1jy8sxu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T130000Z
+DTEND:20261225T150000Z
+SUMMARY:Orthros & Divine Liturgy For The Nativity of Our Lord Jesus Christ
+DESCRIPTION:Parish Council Support\nCathedral of the Annunciation Greek Or
+ thodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ffps4k-1ozzz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T150000Z
+DTEND:20261225T160000Z
+SUMMARY:Liturgy
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zw40ee-5suu8k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T130000Z
+DTEND:20261227T163000Z
+SUMMARY:Orthros 8am / Divine Liturgy 9:30am
+LOCATION:Cathedral-2-Church (900)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1etu27z-2jxj40@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T144500Z
+SUMMARY:Orthros
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
+ timore\, Md. 21224
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:92xvzt-3yjtog@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T134500Z
+DTEND:20261227T170000Z
+SUMMARY:Orthros/'Oρθρος Divine Liturgy/ Θεία Λειτουργία
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
+ timore\, Md. 21224
+DESCRIPTION:Orthros/'Oρθρος\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fs5fky-3yjtog@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T134500Z
+DTEND:20261227T143000Z
+SUMMARY:Orthros/Liturgy
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
+ timore\, Md. 21224
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:j5ujqp-141ffaf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T140000Z
+DTEND:20261227T150000Z
+SUMMARY:Orthros
+DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
+ xChurch\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vi4izb-99obv1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T150000Z
+DTEND:20261227T170000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
+ xChurch\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ef6ovi-1f9ry3g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261229T160000Z
+DTEND:20261229T170000Z
+SUMMARY:Golden Age Activity Center: Recorder Demonstration and Christmas M
+ usic by Ms. Dionysia Gumas
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pzlcsj-1c94bwo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T140000Z
+DTEND:20270101T150000Z
+SUMMARY:Liturgy
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dn6x6i-1l8dv6m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T140000Z
+DTEND:20270101T163000Z
+SUMMARY:Orthros and Divine Liturgy for the Circumcision of our Lord and fo
+ r St. Basil the Great
+LOCATION:Cathedral-2-Church (900)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16fkwsr-sk59l5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T130000Z
+DTEND:20270103T163000Z
+SUMMARY:Orthros 8am / Divine Liturgy 9:30am
+LOCATION:Cathedral-2-Church (900)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xv5gw2-zmzmfh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T133000Z
+DTEND:20270103T144500Z
+SUMMARY:Orthros
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
+ timore\, Md. 21224
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pa3py8-1tbhfjt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T134500Z
+DTEND:20270103T170000Z
+SUMMARY:Orthros/'Oρθρος Divine Liturgy/ Θεία Λειτουργία
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
+ timore\, Md. 21224
+DESCRIPTION:Orthros/'Oρθρος\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:blaos3-1tbhfjt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T134500Z
+DTEND:20270103T143000Z
+SUMMARY:Orthros/Liturgy
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
+ timore\, Md. 21224
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vhdcx8-17crol6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T140000Z
+DTEND:20270103T150000Z
+SUMMARY:Orthros
+DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
+ xChurch\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:148es2e-12ivwtw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T170000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
+ xChurch\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tn1up8-rbp4rn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T160000Z
+DTEND:20270103T161500Z
+SUMMARY:Vasilopita Cutting Ceremony
+LOCATION:Greek Orthodox Cathedral of the Annunciation\, 24 W Preston St\, 
+ Baltimore\, MD 21201\, USA
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sz5wx6-s6ednx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270104T214500Z
+DTEND:20270105T004500Z
+SUMMARY:GREEK SCHOOL- School Reopens & Theophany Celebration: video/ craft
+  in class & Saint Basil's Bread (Vasilopita) cutting for the school
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+  School Reopens &Theophany Celebration: video/ craft in class & Saint Bas
+ il's Bread (Vasilopita) cutting for the school\nSaint Nicholas Greek Orth
+ odox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qtkjmm-r2wycq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T140000Z
+DTEND:20270105T170000Z
+SUMMARY:Great Hours & Divine Liturgy of Saint Basil the Great & the Great 
+ Blessing of the Waters
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fow8g8-1a8etp8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T230000Z
+DTEND:20270106T000000Z
+SUMMARY:Great Vespers For The Theophany Of Our Lord
+LOCATION:Cathedral-2-Church (900)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1y93upc-19iy33x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T140000Z
+DTEND:20270106T150000Z
+SUMMARY:Holy Theophany Liturgy
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:el388u-3ldzgv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T140000Z
+DTEND:20270106T170000Z
+SUMMARY:Orthros & Divine Liturgy of St. Basil the Great for the Theophany 
+ & Great Agiasmos
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1n8mi3-8ffjeg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T140000Z
+DTEND:20270107T163000Z
+SUMMARY:Orthros and Divine Liturgy for St. John the Baptist
+LOCATION:Cathedral
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gfdxb3-qlk6mu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T210000Z
+DTEND:20270109T230000Z
+SUMMARY:HOPE/JOY-Bowling at Stoneleigh Lanes
+LOCATION:Stoneleigh Lanes\, 6703 York Rd\, Baltimore\, MD 21212\, USA
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nmsude-oy5678@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Philoptochos Vasilopita Cutting and Special Tray
+LOCATION:Church
+DESCRIPTION:Special tray benefits St. Basil&#x27\;s Academy.\nSaint Nichol
+ as Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12ikh7f-6v0hr1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T130000Z
+DTEND:20270110T163000Z
+SUMMARY:Orthros 8am / Divine Liturgy 9:30am
+LOCATION:Cathedral-2-Church (900)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2wnw1i-u03x4t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T133000Z
+DTEND:20270110T144500Z
+SUMMARY:Orthros
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
+ timore\, Md. 21224
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ov965s-1nolq95@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T134500Z
+DTEND:20270110T170000Z
+SUMMARY:Orthros/'Oρθρος Divine Liturgy/ Θεία Λειτουργία
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
+ timore\, Md. 21224
+DESCRIPTION:Orthros/'Oρθρος\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:117mm0v-1nolq95@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T134500Z
+DTEND:20270110T143000Z
+SUMMARY:Orthros/Liturgy
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
+ timore\, Md. 21224
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:elecsw-1ujb68a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T140000Z
+DTEND:20270110T150000Z
+SUMMARY:Orthros
+DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
+ xChurch\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yrbu7e-1q1syv8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T150000Z
+DTEND:20270110T170000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
+ xChurch\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13gvh1j-11v4ec7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270111T140000Z
+DTEND:20270111T163000Z
+SUMMARY:Orthros and Divine Liturgy for St. Theodosios the Cenobiarch
+LOCATION:Cathedral-2-Church (900)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:coe0et-1mkhmaj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270111T163000Z
+DTEND:20270111T173000Z
+SUMMARY:Golden Age Activity Center: Coffee Hour/Agiasmos & Vasilopita Cutt
+ ing Ceremony
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fkm09g-57sutu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270112T163000Z
+DTEND:20270112T193000Z
+SUMMARY:Hrisi Parea Gathering
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2j3oha-1jhdxyp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T140000Z
+DTEND:20270113T163000Z
+SUMMARY:Orthros and Divine Liturgy for the Holy Martyrs of the Monastery o
+ f St. Theodosios
+LOCATION:Cathedral\, Cathedral-2-Church (900)
+DESCRIPTION:We have relics\nCathedral of the Annunciation Greek Orthodox C
+ hurch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:95q2te-17p52mw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T130000Z
+DTEND:20270117T163000Z
+SUMMARY:Orthros 8am / Divine Liturgy 9:30am
+LOCATION:Cathedral-2-Church (900)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r5oc03-il22bg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T133000Z
+DTEND:20270117T144500Z
+SUMMARY:Orthros
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
+ timore\, Md. 21224
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:o5inyt-hr03qk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T134500Z
+DTEND:20270117T170000Z
+SUMMARY:Orthros/'Oρθρος Divine Liturgy/ Θεία Λειτουργία
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
+ timore\, Md. 21224
+DESCRIPTION:Orthros/'Oρθρος\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1232i5y-hr03qk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T134500Z
+DTEND:20270117T143000Z
+SUMMARY:Orthros/Liturgy
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
+ timore\, Md. 21224
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:htjdlx-tscfcz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T140000Z
+DTEND:20270117T150000Z
+SUMMARY:Orthros
+DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
+ xChurch\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jfeqxn-55kox5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T150000Z
+DTEND:20270117T170000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
+ xChurch\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qxi2i4-e0txth@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T163000Z
+DTEND:20270117T170000Z
+SUMMARY:Little Angels
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:u91ids-pffow8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T140000Z
+DTEND:20270118T163000Z
+SUMMARY:Orthros and Divine Liturgy for Sts. Athanasios and Cyril
+LOCATION:Cathedral-2-Church (900)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:o6571a-1jfwdlb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270122T230000Z
+DTEND:20270123T000000Z
+SUMMARY:Paraklesis to the Most Holy Theotokos
+DESCRIPTION:As part of the Capital Campaign effort\, we will gather in pra
+ yer for a monthly Paraklesis to the Most Holy Theotokos asking for her in
+ tercession and prayer.\nCathedral of the Annunciation Greek Orthodox Chur
+ ch
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fueptc-1t5n17i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T130000Z
+DTEND:20270124T163000Z
+SUMMARY:Orthros 8am / Divine Liturgy 9:30am
+LOCATION:Cathedral-2-Church (900)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10o2zyd-1ql5f72@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T133000Z
+DTEND:20270124T144500Z
+SUMMARY:Orthros
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
+ timore\, Md. 21224
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:109lg5n-sg2jdm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T134500Z
+DTEND:20270124T170000Z
+SUMMARY:Orthros/'Oρθρος Divine Liturgy/ Θεία Λειτουργία
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
+ timore\, Md. 21224
+DESCRIPTION:Orthros/'Oρθρος\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15g5gjo-sg2jdm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T134500Z
+DTEND:20270124T143000Z
+SUMMARY:Orthros/Liturgy
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
+ timore\, Md. 21224
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1n636wj-pyox2x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T140000Z
+DTEND:20270124T150000Z
+SUMMARY:Orthros
+DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
+ xChurch\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sdy22p-70y7d3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T150000Z
+DTEND:20270124T170000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
+ xChurch\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2hswzf-1j77bb4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Philoptochos Event — To Be Announced
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zewyic-3ucnz0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T140000Z
+DTEND:20270125T163000Z
+SUMMARY:Orthros and Divine Liturgy for St. Gregory the Theologian
+LOCATION:Cathedral-2-Church (900)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1989h6w-11knofq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T214500Z
+DTEND:20270128T004500Z
+SUMMARY:GREEK SCHOOL- Report Cards Distributed & Parent-Teacher Conference
+ s before/ after class. Please email your teacher to schedule a time to me
+ et
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+  Report Cards Distributed& Parent-Teacher Conferences before/ after class
+ . Please email your teacherto schedule a time to meet\nSaint Nicholas Gre
+ ek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15mo598-jmsxqy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T140000Z
+DTEND:20270130T163000Z
+SUMMARY:Orthros and Divine Liturgy for the Three Hierarchs: Basil the Grea
+ t\, Gregory the Theologian\, & John Chrysostom
+LOCATION:Liturgical Calendar\, Cathedral-2-Church (900)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13x6zv2-1plakoc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T130000Z
+DTEND:20270131T163000Z
+SUMMARY:Orthros 8am / Divine Liturgy 9:30am
+LOCATION:Cathedral-2-Church (900)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ievzg7-194bvh0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T133000Z
+DTEND:20270131T144500Z
+SUMMARY:Orthros
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
+ timore\, Md. 21224
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sarngh-18a9ww4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T134500Z
+DTEND:20270131T170000Z
+SUMMARY:Orthros/'Oρθρος Divine Liturgy/ Θεία Λειτουργία
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
+ timore\, Md. 21224
+DESCRIPTION:Orthros/'Oρθρος\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1otipry-18a9ww4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T134500Z
+DTEND:20270131T143000Z
+SUMMARY:Orthros/Liturgy
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
+ timore\, Md. 21224
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dn3xyh-1jqgn0n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T140000Z
+DTEND:20270131T150000Z
+SUMMARY:Orthros
+DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
+ xChurch\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oovy9r-oypjl9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T150000Z
+DTEND:20270131T170000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
+ xChurch\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qvlboz-xnlauv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270201T230000Z
+DTEND:20270202T000000Z
+SUMMARY:Vespers for the Presentation of the Lord into the Temple
+LOCATION:Cathedral-2-Church (900)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1m3vlok-v8qezq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T133000Z
+DTEND:20270202T160000Z
+SUMMARY:Orthros and Divine Liturgy for the Presentation of the Lord in the
+  Temple
+LOCATION:Cathedral-2-Church (900)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rmhuks-rwfgou@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T230000Z
+DTEND:20270207T020000Z
+SUMMARY:AHEPA/Golden Age Activity Center Fundraiser
+LOCATION:AOC/Preston Hall-3-Balcony (100)\, AOC/Preston Hall-1-AOC Lobby -
+  1st Floor (50)\, AOC/Preston Hall-2-Kitchen (20)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:womlqp-1o8y98e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T180000Z
+DTEND:20270207T200000Z
+SUMMARY:Cathedral Concert Series: "Landscapes of Longing"
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)
+DESCRIPTION:An intimate concert with Natanya Sheva Washer and Sean Brennan
+ \nCathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ujh9e5-x07qz2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270216
+SUMMARY:MDF Weekend
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pznogy-1rmwch8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270220T003000Z
+DTEND:20270220T043000Z
+SUMMARY:Women's Guild/YAL Taverna Night
+LOCATION:AOC/Preston Hall-1-AOC Lobby - 1st Floor (50)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vwfdnk-1r43o4s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Philoptochos Concert — Georgios Giannas
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tpyant-181vthq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270226T163000Z
+DTEND:20270226T173000Z
+SUMMARY:Golden Age Activity Center: Coffee Hour and Book Club - "Wounded b
+ y Love: The Life and the Wisdom of Elder Porphyrios" Led By Mrs. Maria Go
+ urgouliatou
+LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:192n4lb-64svl3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Philoptochos Apokreatiko Event
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kwjbib-5au2i6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:GODPARENTS SUNDAY
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:GODPARENTS SUNDAY\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ai1iic-ec0f46@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270314T163000Z
+DTEND:20270314T183000Z
+SUMMARY:GREEK SCHOOL- Godparents Sunday/ Spaghetti Luncheon
+DESCRIPTION:GREEK SCHOOL- Godparents Sunday/ Spaghetti Luncheon\nSaint Nic
+ holas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ot5rt8-5kto75@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Philoptochos Kathara Deftera (Clean Monday) Potluck Lenten Dinner
+DESCRIPTION:After church.\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dib9j1-1pf5xot@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270315T204500Z
+DTEND:20270315T234500Z
+SUMMARY:GREEK SCHOOL- Clean Monday- Picnic in class with Lenten foods Bake
+  sale – LAGANES – Potential kite flying
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+  Clean Monday- Picnic inclass with Lenten foods Bake sale – LAGANES –
+  Potential kite flying\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jmwyuz-7cwia1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270324T204500Z
+DTEND:20270324T234500Z
+SUMMARY:GREEK SCHOOL- School Program\, 25th of March\, Greek Independence 
+ Day Celebration.
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+  School Program\, 25th of March\, Greek Independence Day Celebration.\nSa
+ int Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lpq0rw-ggsm5b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Cathedral Oratorical Festival
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lahi6l-i7npnc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270328T180000Z
+DTEND:20270328T190000Z
+SUMMARY:GREEK SCHOOL- MARYLAND Greek Independence Day Parade at 2 p.m.\; a
+ ll students and parents to attend
+DESCRIPTION:MARYLAN Greek IndependenceDay Parade at 2 p.m.\; all students 
+ and parents to attend\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1evq7t1-i7npnc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270328T180000Z
+DTEND:20270328T190000Z
+SUMMARY:MARYLAND GREEK INDEPENDENCE DAY PARADE
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:acaqwq-yhnm5d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270403T200000Z
+DTEND:20270403T220000Z
+SUMMARY:Hope/Joy - Game Night
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ich08-cos6nj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:Greek Indpendence Day Parade
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:l5rsgv-19cbeyp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270404T170000Z
+DTEND:20270404T190000Z
+SUMMARY:Cathedral Concert Series
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ix9a88-15kxtat@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270409T220000Z
+DTEND:20270410T010000Z
+SUMMARY:31st Nicholas Tsakalos Annual Lenten Retreat (Youth)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1d048tp-1iaz7lm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:31st Nicholas Tsakalos Annual Lenten Retreat
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6k15yc-1iaz7lm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:Maryland District St. John Chysostom Oratorical Festival
+LOCATION:Saints Mary Magdalene & Markella Greek Orthodox Church\, 3716 Dub
+ lin Rd\, Darlington\, MD 21034\, USA
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5ztnhm-1e0u5f9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270421T204500Z
+DTEND:20270421T234500Z
+SUMMARY:GREEK SCHOOL- Easter Program in Class for all students & crafts
+LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
+DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
+  Easter Program in Classfor all students & crafts\nSaint Nicholas Greek O
+ rthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:910ci5-145p56t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Palm Sunday / Philoptochos Tsourekia Bake Sale
+LOCATION:Church
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ump598-153b292@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:Metropolis St. John Chrysostom Oratorical Festival
+LOCATION:St. George Greek Orthodox Cathedral\, 256 S 8th St\, Philadelphia
+ \, PA 19107\, USA
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+END:VCALENDAR

@@ -52,8 +52,12 @@ main{position:relative;z-index:3;margin-top:-40px;background:var(--sheet);border
 .row{display:grid;grid-template-columns:72px minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);padding:clamp(32px,4.5vw,56px) 0;border-bottom:1px solid var(--line);transition:opacity .45s var(--ease);scroll-margin-top:24px}
 @media (hover:hover){.list:hover .row:not(:hover){opacity:.4}}
 .num{font:500 12px/2.6 var(--mono);letter-spacing:.14em;color:var(--accent)}
-.name h2{margin:0;font:400 clamp(40px,5.2vw,80px)/.95 var(--serif);letter-spacing:-.03em;transition:transform .6s var(--ease)}
-@media (hover:hover){.row:hover .name h2{transform:translateX(10px)}}
+.name h2{margin:0;font:400 clamp(40px,5.2vw,80px)/.95 var(--serif);letter-spacing:-.03em}
+.name h2 span{display:inline-block;transition:transform .6s var(--ease)}
+@media (hover:hover){.row:hover .name h2 span{transform:translateX(10px)}}
+.name h2 a{text-decoration:none}
+/* the whole row opens the project; the slide on hover sits on the span so it cannot shrink this area */
+.row{position:relative}.row .open::after{content:"";position:absolute;inset:0}.links,.body a{position:relative;z-index:1}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font:500 13px/1 var(--sans);text-decoration:none;transition:border-color .2s,transform .2s var(--ease)}
 .links a:hover{border-color:rgba(236,235,230,.4)}.links a:active{transform:scale(.97)}
@@ -74,7 +78,7 @@ footer p.label{margin-top:40px;font:500 11px/1.2 var(--mono)}
 .js .reveal.in{opacity:1;transform:none}
 .js .rise{opacity:0;transform:translateY(24px);filter:blur(8px);animation:rise .9s var(--ease) forwards}
 @keyframes rise{to{opacity:1;transform:none;filter:none}}
-@media (prefers-reduced-motion:reduce){.js .reveal,.js .rise{opacity:1;transform:none;filter:none;animation:none;transition:none}.row,.name h2,.js #map{transition:none}}
+@media (prefers-reduced-motion:reduce){.js .reveal,.js .rise{opacity:1;transform:none;filter:none;animation:none;transition:none}.row,.name h2 span,.js #map{transition:none}}
 @media (max-width:900px){.row{grid-template-columns:44px minmax(0,1fr)}.body{grid-column:2}.legend{display:none}.nav .lnk{display:none}}
 @media (max-width:560px){body{font-size:16px}.eyebrow{letter-spacing:.12em;font-size:10px}.row{grid-template-columns:1fr;gap:14px}.body{grid-column:auto}.num{line-height:1}}
 </style>
@@ -99,37 +103,37 @@ footer p.label{margin-top:40px;font:500 11px/1.2 var(--mono)}
   <ol class="list">
 <li class="row reveal" id="tsearch">
   <span class="num">01</span>
-  <div class="name"><h2>tSearch</h2><p class="links"><a class="live" href="https://teddysearch.com/tsearch/" rel="noopener">Live</a><a class="src" href="https://gitlab.com/theoko/tsearch_jcrawler_public" rel="noopener">2018 crawler ↗</a></p></div>
+  <div class="name"><h2><a class="open" href="tsearch/"><span>tSearch</span></a></h2><p class="links"><a class="live" href="tsearch/" aria-label="Open app: tSearch">Open app</a><a class="src" href="https://gitlab.com/theoko/tsearch_jcrawler_public" rel="noopener">2018 crawler ↗</a></p></div>
   <div class="body"><p>My WPI capstone search engine, revived. The original was a multi-threaded Java crawler (crawler4j) feeding Elasticsearch behind a Laravel front end; the live revival is a static-first rebuild — a polite, robots-respecting crawler, hybrid tf-idf + LSA ranking with PageRank, an extractive RAG overview with citations, and an interactive knowledge graph with Louvain communities, zoom / pan, and fly-to-a-node search. You can query the in-browser index right now.</p><p class="stack"><span class="hub">Java / Laravel</span><span class="hub">Python</span><span>tf-idf + LSA + PageRank</span><span>knowledge graph</span><span>RAG</span></p></div>
 </li>
 <li class="row reveal" id="argus">
   <span class="num">02</span>
-  <div class="name"><h2>Argus</h2></div>
+  <div class="name"><h2><a class="open" href="argus/"><span>Argus</span></a></h2><p class="links"><a class="live" href="argus/" aria-label="Open app: Argus">Open app</a></p></div>
   <div class="body"><p>A manifest-driven reconnaissance engine — swap a TOML manifest, change the domain. Dependency-free Python built around a strict contract: every fetch is total (a 404 or timeout becomes a structured result, never a crash) and firewall-safe (a closed error vocabulary, nothing internal leaks). The open-web lane is SSRF-hardened — it refuses non-HTTP schemes and internal / loopback hosts on the initial URL and on every redirect, including alternate-encoded IPs — and a hard data firewall keeps every result host-local.</p><p class="stack"><span class="hub">Python (stdlib-only)</span><span>manifest-driven</span><span>SSRF-hardened</span><span>data firewall</span><span>TDD</span></p></div>
 </li>
 <li class="row reveal" id="greek-community-events">
   <span class="num">03</span>
-  <div class="name"><h2>Greek Community Events</h2></div>
+  <div class="name"><h2><a class="open" href="greek-events/"><span>Greek Community Events</span></a></h2><p class="links"><a class="live" href="greek-events/" aria-label="Open app: Greek Community Events">Open app</a></p></div>
   <div class="body"><p>A dedicated search engine for community events, per city. A directory layer discovers and keeps up to date every community source — churches, associations, cultural orgs, venues, social accounts — for a given city; an aggregator then crawls them, extracting events from schema.org JSON-LD and iCalendar feeds into a re-runnable, bilingual calendar with a subscribable .ics. Social platforms sit behind a pluggable connector interface for the official APIs.</p><p class="stack"><span class="hub">Python</span><span>BeautifulSoup</span><span>schema.org JSON-LD / iCalendar</span><span>ICS export</span><span>bilingual</span></p></div>
 </li>
 <li class="row reveal" id="stock-trends">
   <span class="num">04</span>
-  <div class="name"><h2>Stock Trends</h2></div>
+  <div class="name"><h2><a class="open" href="stock-trends/"><span>Stock Trends</span></a></h2><p class="links"><a class="live" href="stock-trends/" aria-label="Open app: Stock Trends">Open app</a></p></div>
   <div class="body"><p>A market-intelligence platform: a fleet of Dockerized collectors — insider trades, U.S. congressional trades, lobbying, government contracts, whale activity, and options data — feeding MongoDB behind a Next.js dashboard that computes probability-of-profit for options strategies.</p><p class="stack"><span>Docker Compose</span><span>MongoDB</span><span>Next.js</span><span>options analytics</span></p></div>
 </li>
 <li class="row reveal" id="0dte-research-lab">
   <span class="num">05</span>
-  <div class="name"><h2>0DTE Research Lab</h2></div>
+  <div class="name"><h2><a class="open" href="0dte/"><span>0DTE Research Lab</span></a></h2><p class="links"><a class="live" href="0dte/" aria-label="Open app: 0DTE Research Lab">Open app</a></p></div>
   <div class="body"><p>A quantitative toolkit for same-day-expiration S&amp;P 500 options: intraday data pipelines (ThetaData, Interactive Brokers), event-driven backtesters sweeping parameters across 5+ years of 1-minute data, expectancy modeling, and a live signal engine with Telegram alerts.</p><p class="stack"><span class="hub">Python</span><span>ThetaData</span><span>Interactive Brokers</span><span>backtesting</span></p></div>
 </li>
 <li class="row reveal" id="getmycoat">
   <span class="num">06</span>
-  <div class="name"><h2>GetMyCoat</h2></div>
+  <div class="name"><h2><a class="open" href="getmycoat/"><span>GetMyCoat</span></a></h2><p class="links"><a class="live" href="getmycoat/" aria-label="Open app: GetMyCoat">Open app</a></p></div>
   <div class="body"><p>Digital coat-check for nightlife and events — a Laravel platform plus React Native apps (US and Greece editions) for QR-based cloakroom management: drop off, track, and retrieve items without paper tickets.</p><p class="stack"><span class="hub">Laravel</span><span>React Native</span><span>QR</span></p></div>
 </li>
 <li class="row reveal" id="dev-env-ai">
   <span class="num">07</span>
-  <div class="name"><h2>Dev Env AI</h2></div>
+  <div class="name"><h2><a class="open" href="dev-env-ai/"><span>Dev Env AI</span></a></h2><p class="links"><a class="live" href="dev-env-ai/" aria-label="Open app: Dev Env AI">Open app</a></p></div>
   <div class="body"><p>A VS Code extension that sets up development environments by generating the right install commands for your stack — powered by a local LLM (Ollama + DeepSeek Coder), so it runs fully offline with nothing leaving your machine.</p><p class="stack"><span>VS Code</span><span>Ollama</span><span>DeepSeek Coder</span><span>offline</span></p></div>
 </li>
   </ol>
@@ -220,7 +224,7 @@ footer p.label{margin-top:40px;font:500 11px/1.2 var(--mono)}
   hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();mx=(e.clientX-b.left)/b.width-.5;my=(e.clientY-b.top)/b.height-.5;
     const h=e.target.closest('a')?-1:pick(e);if(h!==hot){hot=h;hero.style.cursor=h>=0?'pointer':''}kick()});
   hero.addEventListener('pointerleave',()=>{hot=-1;mx=my=0;hero.style.cursor='';kick()});
-  hero.addEventListener('click',e=>{if(e.target.closest('a'))return;const h=pick(e);if(h>=0){const el=document.getElementById(nodes[h].id);if(el)el.scrollIntoView({behavior:RM?'auto':'smooth'})}});
+  hero.addEventListener('click',e=>{if(e.target.closest('a'))return;const h=pick(e);if(h>=0){const a=document.getElementById(nodes[h].id)?.querySelector('a.open');if(a)a.click()}});
   if('IntersectionObserver' in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting;kick()}).observe(hero);
   document.addEventListener('visibilitychange',kick);
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();kick()},150)});

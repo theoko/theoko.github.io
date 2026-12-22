@@ -1,0 +1,630 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Philadelphia
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:1t98zfr-8l4kqq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261224
+SUMMARY:ZITI -1 lb.
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qvxh86-jlnx2p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:40 Day Litourgies-Sarantalitourgo
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2h3xdv-kpmbul@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:YK Christmas Sales
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:sza900-jd4whw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:VASILOPITA EVENT hosted by Philo
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:lzo79v-j35asx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:NJ Metropolis Vasilopita
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wgu35s-1hv3a78@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270104T230000Z
+DTEND:20270105T010000Z
+SUMMARY:NJ Met Vasilopita in Pway
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rxpnu8-ij2xx0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:GOYA-GREEK DANCE BAKE SALE
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:o9810j-az4wr7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T233000Z
+DTEND:20270114T013000Z
+SUMMARY:PTO mtg-take down Christmas decorations
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:17h507i-1msnp5x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270118
+SUMMARY:GOYA Basketball Tournament
+DESCRIPTION:2700 Riva Road Annapolis MD Springhill Suites 189 Admiral Coch
+ rane Drive Annapolis MD\nHoly Trinity Greek Orthodox Church
+URL:https://holytrinitywilmington.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1a4hg36-2x7knh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T010000Z
+SUMMARY:GOYA TOURNAMENT DANCE
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywilmington.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lbgfb1-uu18za@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T050000Z
+DTEND:20270119T050000Z
+SUMMARY:PTO-SKYZONE EVENT
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1siyset-1d24opv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Fellowship Hour:PTO
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:58nhg9-1d24opv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Greek School 3 Hierarchs Program
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1m4a3hv-czh71i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:DOP-Fundraiser
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wjnug4-tmgren@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T230000Z
+DTEND:20270131T000000Z
+SUMMARY:DOP-Pasta night for American Heart Association
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bhjmxz-xbfwgy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T230000Z
+DTEND:20270131T030000Z
+SUMMARY:Family Game Night
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xh1kgr-15clddz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Godparent's Luncheon
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pxr1l6-gfqbga@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:GodParents Sunday
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12ax7ep-d7git@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T163000Z
+DTEND:20270207T173000Z
+SUMMARY:Men's Fellowship: Chili Cook Off
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1w9sr0g-16qmjct@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:MDF
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wjscpf-16gmxnu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:MDF
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xxqd6a-152ox6z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:MDF
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v4pelp-152ox6z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:SOUPER BOWL SUNDAY
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ze0cam-noojv5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T230000Z
+DTEND:20270215T040000Z
+SUMMARY:AHEPA SUPERBOWL PARTY
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywilmington.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ucu9pn-10rmd8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270220T230000Z
+DTEND:20270221T000000Z
+SUMMARY:GOYA Bowling
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:if5iil-1xzhvz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:PHILOPTOCHOS MEMBERSHIP EVENT
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:us3kl4-xa1csp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270221T163000Z
+DTEND:20270221T173000Z
+SUMMARY:Oratorical Festival
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1s1ct38-19pl436@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270224T000000Z
+DTEND:20270224T010000Z
+SUMMARY:DVYC ZOOM
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywilmington.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t35269-1e0ai1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:SIGHTS&SOUNDS
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:15adwgz-34wjrl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270227T230000Z
+DTEND:20270228T030000Z
+SUMMARY:YAL Apokreatiko Glendi
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pj75am-3vwpqs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Fellowship Hour-Philo
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:jdjgzp-15uxy2m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270228T050000Z
+DTEND:20270301T050000Z
+SUMMARY:PTO mtg
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ms7hb0-15uxy2m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270228T050000Z
+DTEND:20270301T050000Z
+SUMMARY:PTO SPANAKOPITA-TIROPITA SALE
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:121pfz2-pw9dhb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:TSIKNOPEMPTI
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:18v7qvw-qg8kv9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:APOKRIATIKO???
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gn5waq-q68z6a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:BAKE SALE
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1l4im6c-q68z6a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:GENERAL ASSEMBLY
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:sh7ql0-1uyh71g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270314
+SUMMARY:GOYA lock in-Kolyva workshop
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1p035ds-1v8gsqf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:FAMILY LENTEN RETREAT DAY
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i4eyki-eq0syr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270313T230000Z
+DTEND:20270314T030000Z
+SUMMARY:Name that Tune
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:if8lin-gi90gk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270314T153000Z
+DTEND:20270314T163000Z
+SUMMARY:Philoptochos Cheese Fare Fundraiser
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nd9kto-1tkg12m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Fellowship Hour: PTO
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:dbrinu-1tkg12m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:GREEK SCHOOL MARCH 25th PROGRAM
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:s0prbv-1tkg12m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:LOUKOUMADES SALE-Philo
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:fjimos-1uoefui@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Greek Independence Day
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:hilgwx-1az665m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270325T220000Z
+DTEND:20270325T230000Z
+SUMMARY:YAL Sushi Night
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1x46cni-51zzhx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270328T160000Z
+DTEND:20270328T170000Z
+SUMMARY:Greek Independence Day Greek School Program
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywilmington.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yjjgc6-rj1o7x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270403T220000Z
+DTEND:20270403T230000Z
+SUMMARY:Philoptochos Movie Night
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8p9vwv-1h4sb94@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:PHILLY PARADE
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:fjqcvu-w4kh9e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270404T160000Z
+DTEND:20270404T170000Z
+SUMMARY:Greek Independence Day Parade
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11egkez-4a13fo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270411T154500Z
+DTEND:20270411T161500Z
+SUMMARY:Greek Independence Day Program
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qgo3x9-1pz19mv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270417T130000Z
+DTEND:20270417T200000Z
+SUMMARY:EWG-long day
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ut4bch-1tzqrhi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270422T223000Z
+DTEND:20270423T010000Z
+SUMMARY:EWG-End of year event
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ekgmvt-cwmg9v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+SUMMARY:Feastday of St. George
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f752de-cwmg9v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+SUMMARY:SPIRIT OF LENT CONCERT-Union\, NJ
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:13sxta2-a81jnc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T040000Z
+DTEND:20270425T040000Z
+SUMMARY:PTO-Communion Breakfast and Palm making
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jk1fzx-ekk2fp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Lambades\, Tsoureki sale
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hgc0n0-m0y6xn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T040000Z
+DTEND:20270426T040000Z
+SUMMARY:PTO-Fish Luncheon and Egg Hunt
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:4cn719-14f7ntt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T040000Z
+DTEND:20270501T040000Z
+SUMMARY:PTO-Myrophores in church
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qzmbll-1lpehw6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T150000Z
+DTEND:20270430T190000Z
+SUMMARY:Holy Friday Retreat
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2ewn1r-awm28b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270503T153000Z
+DTEND:20270503T163000Z
+SUMMARY:Luncheon
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i61qai-pmva5r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270503T160000Z
+DTEND:20270503T170000Z
+SUMMARY:Celeberation Luncheon
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:vhv2hk-1scahp2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:MOTHER OF THE YEAR CELEBRATION
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:lrz9je-16ng33y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270509T220000Z
+DTEND:20270510T000000Z
+SUMMARY:Parish Concert
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nf6gcj-1tg5qyz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270511
+DTEND;VALUE=DATE:20270515
+SUMMARY:ELLINOMATHEIA
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ejb9tz-piimjm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270515T100000Z
+DTEND:20270515T190000Z
+SUMMARY:Flea Market
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:l1p7sm-zdeb7n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:Graduation Sunday
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:148wosa-1uu3rfu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:ORATORICAL FESTIVAL
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1urb2u5-ps28vn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270524
+SUMMARY:FESTIVAL
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+END:VCALENDAR
