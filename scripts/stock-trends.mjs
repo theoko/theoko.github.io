@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Collects public filings into data/stock-trends. Finished days are never rewritten, so a run only fetches what is missing.
-// Usage: node scripts/stock-trends.mjs [--days 5] [--minutes 12] [--only insiders,congress,lobbying,tickers,news] [--out data/stock-trends]
+// Usage: node scripts/stock-trends.mjs [--days 30] [--minutes 45] [--only insiders,congress,lobbying,tickers,news] [--out data/stock-trends]
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { parseArgs } from 'node:util';
 import { Net, pool } from './lib/net.mjs';
 import { parseFormIndex, parseForm4, parseHolder, parseHouseIndex, parsePtr, PTR_VERSION, parseLobby, parseFeed, isAd, headline } from '../stock-trends/parse.js';
-const { values: a } = parseArgs({ options: { days: { type: 'string', default: '5' }, minutes: { type: 'string', default: '12' }, only: { type: 'string', default: 'insiders,congress,lobbying,tickers,news' }, out: { type: 'string', default: 'data/stock-trends' }, keep: { type: 'string', default: '45' } } });
+const { values: a } = parseArgs({ options: { days: { type: 'string', default: '30' }, minutes: { type: 'string', default: '45' }, only: { type: 'string', default: 'insiders,congress,lobbying,tickers,news' }, out: { type: 'string', default: 'data/stock-trends' }, keep: { type: 'string', default: '45' } } });
 const OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, only = new Set(a.only.split(','));
 // SEC asks automated clients to name a contact. Set the repository variable SEC_CONTACT to do that; nothing personal is sent otherwise.
 const net = new Net({ ua: ['static-site-data-refresh/1.0', process.env.SEC_CONTACT].filter(Boolean).join(' '), perSec: { 'www.sec.gov': 7, 'disclosures-clerk.house.gov': 3, 'api.gdeltproject.org': 0.12, 'lda.gov': 0.24, 'lda.senate.gov': 0.24 } });
@@ -15,7 +15,7 @@ const day = (off = 0) => new Date(Date.now() - off * 864e5).toISOString().slice(
 
 /** Insider trades and 5% holders, both read from EDGAR's daily form index. */
 async function edgar() {
-  const days = []; for (let i = 1; days.length < +a.days && i < 20; i++) { const d = day(i), w = new Date(d + 'T12:00Z').getUTCDay(); if (w && w < 6) days.push(d); }
+  const days = []; for (let i = 1; days.length < +a.days && i < 70; i++) { const d = day(i), w = new Date(d + 'T12:00Z').getUTCDay(); if (w && w < 6) days.push(d); }
   for (const d of days) {
     if (read(`insiders/${d}.json`) && read(`holders/${d}.json`)) continue;
     if (Date.now() > until) { report.push(`edgar ${d}: out of time, next run continues`); break; }
