@@ -10,7 +10,7 @@ const system = remove => (m, os) => { const l = own(m[1], os); return l.length ?
 /** One line for every way in which this page installs something: what undoes it, and how to tell that it is still here. The first line that fits a command counts. */
 const BACK = [
   [/^sudo apt-get install -y (.+)$/, system(p => `sudo apt-get remove --auto-remove $yes ${p}`)],
-  [/^sudo dnf install -y (.+)$/, system(p => `sudo dnf remove $yes ${p}`)],
+  [/^sudo dnf install -y (.+)$/, system(p => `sudo dnf remove $yes $(names ${p})`)],
   [/^sudo pacman -S --needed --noconfirm (.+)$/, system(p => `sudo pacman -Rs \${yes:+--noconfirm} ${p}`)],
   [/^sudo snap install (\S+)/, m => ({ off: [`sudo snap remove ${m[1]}`], here: `snap list ${m[1]}${quiet}` })],
   [/^sudo npm install -g n$/, () => ({ off: ['sudo npm uninstall -g n'] })],
@@ -44,6 +44,8 @@ export function undo(p) {
 }
 
 const HAVE = { mac: 'brew list "$1"' + quiet, linux: `dpkg-query -W -f='\${db:Status-Abbrev}' "$1" 2>/dev/null | grep -q '^ii'`, fedora: 'rpm -q --whatprovides "$1"' + quiet, arch: 'pacman -Q "$1"' + quiet };
+/** Fedora installs kubernetes-client under a name with its version, such as kubernetes1.35-client, and removes it only by that name. */
+const NAMES = `names() { for p; do if rpm -q "$p"${quiet}; then echo "$p"; else rpm -q --qf '%{NAME}\\n' --whatprovides "$p" 2>/dev/null | grep -v ' '; fi; done; }`;
 const TELL = ['It asks before each tool. With --yes it asks nothing, and takes away only what the setup script noted when it installed it.', 'Your projects, settings and data stay.'];
 /** The way back as a script for bash or PowerShell. */
 export function undoScript(p) {
@@ -56,7 +58,7 @@ export function undoScript(p) {
     for (const s of steps) { if (s.stays) { L.push(`Write-Host ${q(`${s.name} ${s.stays}`)}`, ''); continue; } const here = s.here ? `(${s.here})` : s.bin ? `(Has '${s.bin}')` : ''; L.push(...(here ? [`if (-not ${here}) { Write-Host ${q(`${s.name} is not here`)} } elseif (Wanted '${s.id}' ${q(s.name)}) {`] : [`if (Wanted '${s.id}' ${q(s.name)}) {`]), ...s.commands.map(c => '  ' + c), `  Gone '${s.id}' ${q(s.name)} ${here || '$false'}`, ...(s.leaves ? [`  Write-Host ${q(`What stays on the disk: ${s.leaves}.`)}`] : []), '}', ''); }
     L.push("Write-Host 'Done.'"); return L.join('\r\n') + '\r\n';
   }
-  L.push('#!/usr/bin/env bash', '# Takes away what the setup script installed, the last tool first.', ...TELL.map(x => '# ' + x), 'set -uo pipefail', `notes="$HOME/${NOTES}"; sure=\${1:-}; yes=; [ "$sure" = --yes ] && yes=-y`, `there() { ${HAVE[p.os]}; }`, 'noted() { grep -qx "$1" "$notes" 2>/dev/null; }',
+  L.push('#!/usr/bin/env bash', '# Takes away what the setup script installed, the last tool first.', ...TELL.map(x => '# ' + x), 'set -uo pipefail', `notes="$HOME/${NOTES}"; sure=\${1:-}; yes=; [ "$sure" = --yes ] && yes=-y`, `there() { ${HAVE[p.os]}; }`, ...(p.os === 'fedora' ? [NAMES] : []), 'noted() { grep -qx "$1" "$notes" 2>/dev/null; }',
     'wanted() {', '  if [ "$sure" = --yes ]; then noted "$1" && return 0; echo "$2 stays, because the setup script has no note that it installed it."; return 1; fi', '  if noted "$1"; then printf \'Remove %s? [y/N] \' "$2"; else printf \'The setup script has no note that it installed %s, so it may have been here before. Remove it all the same? [y/N] \' "$2"; fi', '  read -r answer || return 1; case "$answer" in [yY]*) return 0;; *) return 1;; esac', '}',
     'gone() { # id, name, program', '  hash -r; echo "$2 is gone."; if [ -n "$3" ] && command -v "$3" >/dev/null 2>&1; then echo "Another copy still answers: $(command -v "$3")"; fi', '  if [ -f "$notes" ]; then grep -vx "$1" "$notes" > "$notes.new"; mv "$notes.new" "$notes"; fi', '}', 'left() { echo "$1 is still here. The lines above say why."; }', '');
   for (const s of steps) {
@@ -66,10 +68,11 @@ export function undoScript(p) {
   L.push("echo 'Done.'"); return L.join('\n') + '\n';
 }
 
-/** The lines that the setup script needs for its notes: { head, before, after }, where before and after stand around the install commands of a step. A step whose program cannot be asked for gets no note. */
-export function noting(os, s) {
-  const pkg = os === 'mac' && s.commands?.map(c => /^brew install (?:--cask )?(\S+)$/.exec(c)?.[1]).find(Boolean); if (os === 'win') return { before: [], after: [`if (-not $LASTEXITCODE) { Note '${s.id}' }`] };
-  // Homebrew keeps some tools out of the path, so a package that was here before shows only in its own list.
-  return pkg ? { before: [`brew list ${pkg}${quiet} || note ${s.id}`], after: [] } : { before: [], after: [`note ${s.id}`] };
+/** The lines that the setup script needs for its notes, before and after the install commands of a step. `asked` says that the script has looked for the program first. */
+export function noting(os, s, asked) {
+  // Homebrew keeps some tools out of the path, and a few tools have no program to ask for. For those the list of the package manager says what was here before.
+  const pkg = (s.commands || []).map(c => /^(?:brew install (?:--cask )?|sudo apt-get install -y |sudo dnf install -y |sudo pacman -S --needed --noconfirm |sudo snap install |winget install --source winget --exact --id )(\S+)/.exec(c)?.[1]).find(Boolean); if (asked && !(os === 'mac' && pkg)) return { before: [], after: [os === 'win' ? `if (-not $LASTEXITCODE) { Note '${s.id}' }` : `note ${s.id}`] };
+  if (!pkg) return { before: [], after: [] }; if (os === 'win') return { before: [`winget list --source winget --exact --id ${pkg} | Out-Null; if ($LASTEXITCODE) { Note '${s.id}' }`], after: [] };
+  return { before: [`${s.commands.some(c => c.startsWith('sudo snap')) ? `snap list ${pkg}${quiet}` : { mac: `brew list ${pkg}${quiet}`, linux: `dpkg -s ${pkg}${quiet}`, fedora: `rpm -q ${pkg}${quiet}`, arch: `pacman -Q ${pkg}${quiet}` }[os]} || note ${s.id}`], after: [] };
 }
 export const NOTE = os => (os === 'win' ? ['# Writes down what this script installs, for the script that takes it away again.', `function Note($id) { New-Item -ItemType Directory -Force (Join-Path $HOME '${NOTES.split('/')[0]}') | Out-Null; Add-Content (Join-Path $HOME '${NOTES.replace('/', '\\')}') $id }`] : ['# Writes down what this script installs, for the script that takes it away again.', `note() { mkdir -p "$HOME/${NOTES.split('/')[0]}" && echo "$1" >> "$HOME/${NOTES}"; }`]);

@@ -37,3 +37,8 @@ test('undo: without --yes it asks, says what was here before, and a no changes n
   c.run(undoScript(P), [], 'y\ny\n'); assert.deepEqual(c.there(), []); assert.doesNotMatch(c.log(), /remove --auto-remove -y/, 'apt-get shows its own list and asks');
 });
 test('undo: the setup script for Homebrew does not note what was in its list before', () => { const t = script(on('mac', ['postgres'])); assert.match(t, /^ {2}brew list postgresql@17 >\/dev\/null 2>&1 \|\| note postgres\n {2}brew install postgresql@17$/m); assert.match(script(on('win', ['git'])), /if \(-not \$LASTEXITCODE\) \{ Note 'git' \}/); });
+test('undo: Fedora takes a package away by the name it was installed under', () => {
+  const text = undoScript(on('fedora', ['kubectl'])), line = text.split('\n').find(l => l.startsWith('names()')); assert.match(text, /sudo dnf remove \$yes \$\(names kubernetes-client\)/); assert.doesNotMatch(undoScript(on('arch', ['kubectl'])), /names/);
+  const rpm = 'rpm() { case "$*" in "-q git") return 0;; *kubernetes-client*) [ "$2" = --qf ] && { printf "kubernetes1.35-client\\n"; return 0; }; return 1;; *) echo "no package provides it"; return 1;; esac; }';
+  const r = spawnSync('bash', ['-c', `${rpm}\n${line}\necho $(names git kubernetes-client nothing)`]); assert.equal(r.stdout.toString().trim(), 'git kubernetes1.35-client', r.stderr.toString());
+});
