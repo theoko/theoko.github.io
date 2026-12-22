@@ -56,7 +56,7 @@ const ready = loadData('tsearch/words.json').catch(() => null); Promise.all([loa
 }).catch(e => { console.error(e); fill($('#stats'), 'The index did not load. Check your connection and reload the page.'); });
 /** Draws the map as soon as the links are known. The search in the text is ready a moment later. */
 function begin(ix) {
-  M = new StarMap($('#sky'), E, { pick: i => pick(i), hover: tip, empty: () => { if (M.club >= 0) { M.club = -1; legend(); M.paint(); } if (!linking && M.sel >= 0) pick(-1, false); } }); window.teddyMap = M; const hub = M.byRank[0];
+  M = new StarMap($('#sky'), E, { pick: i => pick(i), hover: tip, covers: () => $$('.glass').map(x => x.getBoundingClientRect()), empty: () => { if (M.club >= 0) { M.club = -1; legend(); M.paint(); } if (!linking && M.sel >= 0) pick(-1, false); } }); window.teddyMap = M; const hub = M.byRank[0];
   fill($('#stats'), `${nf(E.base)} pages · ${nf(ix.edges.length / 2)} connections · ${new Set(ix.com).size} clusters · most connected: `, h('a', { href: '#', onclick: e => { e.preventDefault(); pick(hub); } }, M.name[hub])); $('#giso').disabled = true; legend();
   $('#zin').onclick = () => M.zoom(1.6, undefined, undefined, 260); $('#zout').onclick = () => M.zoom(1 / 1.6, undefined, undefined, 260); $('#zfit').onclick = () => { M.club = -1; legend(); M.fit(); };
   const p = new URLSearchParams(location.search), f = p.get('focus'), two = p.get('path')?.split('|'); const at = f ? find(f) : null, a = two && find(two[0]), b = two?.[1] && find(two[1]); if (a != null && b != null) { linking = true; $('#to').hidden = false; $('#gq').value = M.name[a]; $('#gq2').value = M.name[b]; from = a; tools(); route(a, b); } else if (at != null) pick(at); else M.open();

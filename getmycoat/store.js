@@ -29,7 +29,7 @@ export function checkIn(st, { hanger, phone: p, name = '', note = '', pieces = 1
   const item = { id: newId(), hanger: n, phone: tel, name: name.trim().slice(0, 60), note: note.trim().slice(0, 120), pieces: Math.max(1, Math.min(20, Math.round(+pieces) || 1)), paid: !!paid, price: st.settings.price, in: now, out: null, status: 'active', ...(known(lang) && { lang }), ...(party && { party }) };
   return { ok: true, item, state: { ...st, items: [...st.items, item] } };
 }
-const change = (st, id, need, patch) => { const it = st.items.find(i => i.id === id); if (!it) return { ok: false, error: 'unknown' }; if (need && it.status !== need) return { ok: false, error: it.status === 'collected' ? 'alreadyOut' : 'notActive', item: it }; const item = { ...it, ...patch(it) }; return { ok: true, item, state: { ...st, items: st.items.map(i => (i.id === id ? item : i)) } }; };
+const change = (st, id, need, patch, whole) => { const it = st.items.find(i => i.id === id); if (!it) return { ok: false, error: 'unknown' }; if (need && it.status !== need) return { ok: false, error: it.status === 'collected' ? 'alreadyOut' : 'notActive', item: it }; const item = whole ? patch(it) : { ...it, ...patch(it) }; return { ok: true, item, state: { ...st, items: st.items.map(i => (i.id === id ? item : i)) } }; };
 /** A coat that is no longer waiting for anybody. The mark goes away completely, so a list that never used it stays as it was. */
 const calm = ({ want, ...i }) => i, over = (st, id, status, now) => { const r = change(st, id, 'active', () => ({ status, out: now })); if (!r.ok || !r.item.want) return r; const item = calm(r.item); return { ...r, item, state: { ...r.state, items: r.state.items.map(i => (i.id === id ? item : i)) } }; };
 export const giveBack = (st, id, now = Date.now()) => over(st, id, 'collected', now);
@@ -47,6 +47,15 @@ export const want = (st, ids, now = Date.now()) => each(st, ids, i => (i.status 
 export const unwant = (st, ids) => each(st, ids, i => (i.want ? calm(i) : i));
 /** The list in the order the coats hang, so that one walk along the rail is enough. `first` marks the ticket that has waited longest, when there is a difference. */
 export function wanted(st) { const l = active(st).filter(i => i.want).sort((a, b) => a.hanger - b.hanger), times = l.map(i => i.want), longest = Math.min(...times), told = longest !== Math.max(...times); return l.map(i => ({ ...i, first: told && i.want === longest })); }
+/** The rail as a picture: what hangs on every number from `from` to `to`. `age` is 0 for a free one, then 1 under an hour, 2 up to three hours and 3 for longer. */
+export function slots(st, from, to, now = Date.now()) { const on = new Map(); for (const i of active(st)) on.set(i.hanger, [...(on.get(i.hanger) || []), i]); return Array.from({ length: Math.max(0, to - from + 1) }, (_, k) => { const n = from + k, coats = on.get(n) || [], hours = coats.length ? (now - Math.min(...coats.map(i => i.in))) / 36e5 : -1; return { n, coats, age: hours < 0 ? 0 : hours < 1 ? 1 : hours < 3 ? 2 : 3, want: coats.some(i => i.want) }; }); }
+/** Numbers in use that are higher than the hangers of the venue, for example a coat with a number of its own. */
+export const beyond = st => [...new Set(active(st).map(i => i.hanger))].filter(n => n > st.settings.hangers).sort((a, b) => a - b);
+/** Puts a coat on another hanger. The guest's ticket opens it by its id, so it stays good, but it still says the first number: `was` keeps that one. */
+export function move(st, id, hanger) {
+  const n = Number(hanger), it = st.items.find(i => i.id === id); if (!Number.isInteger(n) || n < 1 || n > 99999) return { ok: false, error: 'badHanger' }; if (active(st).some(i => i.id !== id && i.hanger === n)) return { ok: false, error: 'hangerBusy' };
+  return change(st, id, 'active', ({ was, ...i }) => { const first = was || i.hanger; return { ...i, hanger: n, ...(first !== n && { was: first }) }; }, true);
+}
 export const togglePaid = (st, id) => change(st, id, null, i => ({ paid: !i.paid }));
 /** Whether there is a photo of the coat. The photo itself is kept apart, in photos.js. */
 export const mark = (st, id, shot) => change(st, id, null, () => ({ shot }));
@@ -54,7 +63,7 @@ export const mark = (st, id, shot) => change(st, id, null, () => ({ shot }));
 export const speak = (st, id, lang) => change(st, id, null, () => ({ lang: known(lang) ? lang : 'en' }));
 export function undo(st, id) { const it = st.items.find(i => i.id === id); if (it && it.status !== 'active' && active(st).some(i => i.hanger === it.hanger)) return { ok: false, error: 'hangerBusy' }; return change(st, id, null, () => ({ status: 'active', out: null })); }
 /** Finds by hanger number, end of the phone number, or name. */
-export function search(st, q) { q = q.trim(); if (!q) return []; const d = q.replace(/\D/g, ''), low = q.toLowerCase(); return st.items.filter(i => (/^\d+$/.test(q) && String(i.hanger) === String(+q)) || (d.length >= 4 && i.phone.endsWith(d)) || (d.length >= 10 && i.phone.includes(d.slice(-10))) || (!/^[\d\s+]+$/.test(q) && (i.name + ' ' + i.note).toLowerCase().includes(low))).sort((a, b) => (a.status === 'active' ? 0 : 1) - (b.status === 'active' ? 0 : 1) || b.in - a.in); }
+export function search(st, q) { q = q.trim(); if (!q) return []; const d = q.replace(/\D/g, ''), low = q.toLowerCase(); return st.items.filter(i => (/^\d+$/.test(q) && (i.hanger === +q || i.was === +q)) || (d.length >= 4 && i.phone.endsWith(d)) || (d.length >= 10 && i.phone.includes(d.slice(-10))) || (!/^[\d\s+]+$/.test(q) && (i.name + ' ' + i.note).toLowerCase().includes(low))).sort((a, b) => (a.status === 'active' ? 0 : 1) - (b.status === 'active' ? 0 : 1) || b.in - a.in); }
 export function stats(st, now = Date.now()) {
   const l = st.items.filter(i => i.status !== 'cancelled'), hours = new Map(), k = t => { const d = new Date(t); d.setMinutes(0, 0, 0); return +d; }; for (const i of l) { hours.set(k(i.in), (hours.get(k(i.in)) || 0) + 1); } const ks = [...hours.keys()].sort((a, b) => a - b), series = []; if (ks.length) for (let t = ks[0]; t <= Math.min(k(now), ks[0] + 48 * 36e5); t += 36e5) series.push([t, hours.get(t) || 0]);
   return { inside: l.filter(i => i.status === 'active').length, total: l.length, returned: l.filter(i => i.status === 'collected').length, paid: l.filter(i => i.paid).reduce((s, i) => s + i.price, 0), unpaid: l.filter(i => !i.paid).length, free: Math.max(0, st.settings.hangers - active(st).length), series };

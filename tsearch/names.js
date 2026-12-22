@@ -1,7 +1,7 @@
 // Other names of a page: "ww2" is World War II, "flu" is Influenza, "ΗΠΑ" is United States. No DOM here, so the crawler, the page and the tests share it.
 // Most names come from Wikipedia, where other spellings lead to the same page. The list below holds short forms that Wikipedia answers with a page of meanings, everyday words, and Greek short forms. A name with an accent holds only for that accent: "δουλειά" is work, "δουλεία" is slavery.
 import { words, tokens } from './text.js';
-import { Cases } from './greek.js';
+import { Cases, isGreek } from './greek.js';
 
 export const SHORT = {
   'Machine learning': 'ml', 'Artificial intelligence': 'ai|τν', 'Reinforcement learning': 'rl', 'Computer vision': 'cv', 'Large language model': 'llm|llms', 'Retrieval-augmented generation': 'rag', 'Natural language processing': 'nlp',
@@ -21,6 +21,7 @@ export const SHORT = {
   Coal: 'καρβουνο', Silver: 'ασημι', Steel: 'ατσαλι', Aluminium: 'αλουμινιο', Boat: 'βαρκα', Tunnel: 'τουνελ', 'Traffic light': 'φαναρι', 'Unmanned aerial vehicle': 'drone|drones|ντρον', 'Air conditioning': 'κλιματιστικο|αιρ κοντισιον', 'Washing machine': 'πλυντηριο', Drum: 'ντραμς',
   Bible: 'βιβλος', Jesus: 'ιησους|χριστος', Carnival: 'καρναβαλι', Teacher: 'δασκαλος|δασκαλα|καθηγητης', Employment: 'δουλειά|δουλειες|εργασια', Pension: 'συνταξη', Clothing: 'ρουχα', Hairstyle: 'κουρεμα', Percentage: 'ποσοστο', Pollution: 'μολυνση', 'Fast food': 'φαστ φουντ',
   Brussels: 'βρυξελλες', Mumbai: 'βομβαη', Netherlands: 'κατω χωρες', 'Catherine the Great': 'μεγαλη αικατερινη', 'Peter the Great': 'μεγας πετρος', 'Ivan the Terrible': 'ιβαν ο τρομερος', '14th Dalai Lama': 'δαλαι λαμα',
+  Currency: 'νομισμα', River: 'ποταμι', God: 'θεά|θεές', Love: 'ερωτας',
   House: 'σπιτι', Apartment: 'διαμερισμα', Street: 'οδος', Desk: 'γραφειο', Mattress: 'στρωμα', Mirror: 'καθρεφτης', Shower: 'ντους', Razor: 'ξυραφι', Bottle: 'μπουκαλι', Concrete: 'μπετον', Screw: 'βιδα', Ink: 'μελανι', Blanket: 'κουβερτα',
   Coat: 'παλτο', 'T-shirt': 'μπλουζακι', Swimsuit: 'μαγιο', Backpack: 'σακιδιο', Sunglasses: 'γυαλια ηλιου', Scarf: 'κασκολ', Elevator: 'ασανσερ',
   Infant: 'μωρο', Hair: 'μαλλια', Leg: 'ποδι', Throat: 'φαρυγγας', 'Sore throat': 'πονολαιμος', Nausea: 'ναυτια', Fatigue: 'κουραση|κοπωση', 'Weight loss': 'αδυνατισμα|απωλεια βαρους', Smoking: 'καπνισμα', Cholesterol: 'χοληστερινη', 'Old age': 'γηρατεια', Name: 'ονομα', Surname: 'επωνυμο',
@@ -43,20 +44,27 @@ export function otherNames(title, list, max = 8) {
 }
 
 /** Finds the other names inside a query. `titles` maps the words of a title to its page, `lists` holds "WW2|WWII" for each page, `inflected` the Greek titles by their roots. */
+/** Everyday Greek words that are spelled like a page about something else: "ποτέ" is not a drink, nor are "10 άτομα" atoms. */
+const COMMON = new Set('ποτε πλευρα ατομα ατομο αρχαια αρχαιο αρχαιοσ λογο λογοσ λογοι λογουσ ομαδα ομαδεσ ομαδων θεμα θεματα βαση βασεισ ειδοσ ειδη'.split(' '));
 export class Names {
   constructor(docs, titles, lists = [], inflected = null) {
-    this.titles = titles; this.at = new Map(); this.cases = new Cases(); this.inflected = inflected; this.accents = new Map(); const put = (s, i, short, mine) => { const w = words(s), k = w.join(' '); if (mine && plain(s) !== s.toLowerCase()) this.accents.set(s, { i, short, mine }); else if (k && !this.at.has(k)) { this.at.set(k, { i, short, mine }); if (mine) this.cases.add(w, { i, short, mine }); } };
+    this.docs = docs; this.titles = titles; this.at = new Map(); this.cases = new Cases(); this.inflected = inflected; this.accents = new Map(); const put = (s, i, short, mine) => { const w = words(s), k = w.join(' '); if (mine && plain(s) !== s.toLowerCase()) this.accents.set(s, { i, short, mine }); else if (k && !this.at.has(k)) { this.at.set(k, { i, short, mine }); if (mine) this.cases.add(w, { i, short, mine }); } };
     for (const [t, s] of Object.entries(SHORT)) { const i = titles.get(words(t).join(' ')); if (i != null) for (const x of s.split('|')) put(x, i, true, true); }
     lists.forEach((s, i) => { if (s && docs[i]) for (const x of s.split('|')) put(x, i, shout(x)); });
   }
   /** A Greek name from the list above may stand in another case, unless a title is spelled closer: "ζάχαρης" is Sugar and not "ζάχαρο", Diabetes. */
-  look(key) { if (this.at.has(key) || this.titles.has(key)) return this.at.get(key); const w = key.split(' '), x = this.cases.best(w); return x?.near >= 4 && !(this.inflected?.best(w)?.near >= x.near) ? x.value : undefined; }
+  look(key) { if (this.at.has(key) || this.titles.has(key)) return this.at.get(key); const w = key.split(' '), x = this.cases.best(w); return (x?.near >= 4 || x?.sure) && !(this.inflected?.best(w)?.near >= x.near) ? x.value : undefined; }
   get(key) { return this.look(key)?.i; }
+  /** A Greek title inside a Greek query, in any case: the texts are in English, so the English title finds more than the Greek one. */
+  greek(w, all) {
+    if (!all && w.length === 1 && COMMON.has(w[0])) return undefined; if (!w.every(x => isGreek(x) || /^\d+$/.test(x)) || !tokens(w[0]).length || !tokens(w.at(-1)).length) return undefined; const i = this.titles.get(w.join(' ')), d = this.docs[i]; if (d && !d.note && words(d.e).join(' ') === w.join(' ')) return { i, short: true, mine: true };
+    const t = w.flatMap(x => tokens(x)), x = this.inflected?.best(t); return x && (all || x.sure) ? { i: x.value, short: true, mine: true } : undefined;
+  }
   /** [{ i: page, from, to: place in the words of the query, name: as typed }]. A query that is itself a title has none. */
   find(query) {
     const raw = query.match(/[\p{L}\p{N}\p{M}]+(?:[+#]+)?/gu) || [], w = raw.map(x => words(x).join('')), n = w.length, busy = Array(n).fill(false), out = []; if (w.join(' ') !== words(query).join(' ')) return out;
     for (let len = Math.min(5, n); len; len--) for (let a = 0; a + len <= n; a++) {
-      const b = a + len, k = w.slice(a, b).join(' '); if (busy.slice(a, b).some(Boolean)) continue; const x = this.accents.get(raw.slice(a, b).join(' ').toLowerCase()) || this.look(k), all = len === n;
+      const b = a + len, k = w.slice(a, b).join(' '); if (busy.slice(a, b).some(Boolean)) continue; const x = this.accents.get(raw.slice(a, b).join(' ').toLowerCase()) || this.look(k) || this.greek(w.slice(a, b), len === n), all = len === n;
       if (this.titles.has(k) && !x?.mine) { if (len > 1 || all) busy.fill(true, a, b); continue; }
       if (!x) continue; const typed = raw.slice(a, b).join(' ');
       // "it", "who" and "us" inside a sentence are words, unless they are typed in capitals ("us gdp" starts with the country). A single everyday word is only read as another name when it stands alone.

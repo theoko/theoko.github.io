@@ -59,7 +59,7 @@ export function asker(get, clock = Date.now) {
     async search({ query, limit }) {
       const E = await engine(), fix = E.suggest(query), r = E.search(fix || query, { limit }); if (!r.hits.length) return `Nothing in tSearch fits "${query}". It holds ${many(E.base, 'page')}, so this says nothing about the rest of the web.`;
       const said = [fix && `"${query}" was read as "${fix}".`, ...r.found.map(f => `"${f.name}" was read as ${E.docs[f.i].t}.`)].filter(Boolean), sum = E.overview(r);
-      return [`${many(r.total, 'page')} for "${fix || query}", the best ${r.hits.length}. ${said.join(' ')}`.trim(), ...(sum ? ['', 'The sentences that fit best, word for word from the pages:', ...sum.map(x => `- ${x.s} [${x.d.t}]`)] : []), '', ...r.hits.map((x, n) => `${n + 1}. ${x.d.t} (${kind(x.d)}, ${link(x.d)})\n   ${E.snippet(x.d, r.q, 260)}`)].join('\n');
+      return [`${many(r.total, 'page')} for "${fix || query}", the best ${r.hits.length}. ${said.join(' ')}`.trim(), ...(sum ? ['', 'The sentences that fit best, word for word from the pages:', ...sum.map(x => `- ${x.s} [${x.d.t}]`)] : []), '', ...r.hits.map((x, n) => `${n + 1}. ${x.d.t} (${kind(x.d)}, ${link(x.d)})\n   ${E.snippet(x.d, r.marks, 260)}`)].join('\n');
     },
     async get_node({ name }) {
       const E = await engine(), d = find(E, name), nb = links(E, d.i), g = topic(E, d.i);
@@ -76,7 +76,7 @@ export function asker(get, clock = Date.now) {
     },
     async community_summary({ name, limit }) {
       const E = await engine(), d = find(E, name), g = topic(E, d.i), all = E.docs.slice(0, E.base).filter(x => E.ix.com[x.i] === g.c).sort((x, y) => E.ix.pr[y.i] - E.ix.pr[x.i]), notes = all.filter(x => x.note).length;
-      return [`${d.t} belongs to a group of ${many(all.length, 'page')}${g.name ? ` around ${g.name}` : ''}, ${many(notes, 'note')} and ${many(all.length - notes, 'article')}.${g.terms.length ? ` Its main words, by their stems: ${g.terms.join(', ')}.` : ''}`, 'The groups were found from the links alone, with the Louvain method.', '', ...all.slice(0, limit).map(x => `- ${x.t}: ${first(x)}`), ...(all.length > limit ? [`and ${nf(all.length - limit)} more.`] : [])].join('\n');
+      return [`${d.t} belongs to a group of ${many(all.length, 'page')}${g.name ? ` around ${g.name}` : ''}, ${many(notes, 'note')} and ${many(all.length - notes, 'article')}.${g.terms.length ? ` Its main words: ${g.terms.join(', ')}.` : ''}`, 'The groups were found from the links alone, with the Louvain method.', '', ...all.slice(0, limit).map(x => `- ${x.t}: ${first(x)}`), ...(all.length > limit ? [`and ${nf(all.length - limit)} more.`] : [])].join('\n');
     },
     async company_filings({ company }) {
       const [all, ix, house, highs] = await Promise.all([get('stock-trends/tickers.json'), get('stock-trends/index.json'), get('stock-trends/congress.json'), get('stock-trends/highs.json')]), c = findCompany(all, company); if (!c) throw new AskError(`No company at the SEC fits "${company}". Try its ticker.`);

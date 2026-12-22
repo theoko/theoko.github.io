@@ -2,6 +2,23 @@
 
 Newest first.
 
+## 3.31.0 (2026-12-22)
+
+### tSearch
+- Questions that join two subjects find the page about both: "capital of France", "how to make bread", "causes of World War I". Of the 102 questions this was tuned with, the right page came first for 52 before and comes first for 77 now, and among the first three for 88 instead of 75. "Capital of Italy" still brings Milan before Rome.
+- A Greek name inside a Greek question stands for its page in any case: "πρωτεύουσα της Γαλλίας" is read as the capital of France, and finds Paris.
+- The overview stays with its subject. It starts with the first sentence of the page that answers, and only takes more from pages that are linked to it.
+- Your own files are also searched for the words exactly as you typed them, and not only for the English names that a Greek question is read as.
+- On the map each group has the name that its own words describe, such as Mathematics, Music or Church, where it had the page with the most links, such as Genus or Techno. The names stand in the middle of their group, and the map keeps clear of the panels beside it.
+
+### Argus
+- "Something missing?": paste a link that a search should have brought. Argus looks it up and says what in your subject kept it out: the source is off, it is too old, it has a word that you leave out, or it never says your phrase, and then it offers words of its title to search for as well. One button makes each change. A link that no open source knows can be kept under a title of your own.
+- A result is scored by its whole text. Before, only the first 400 characters counted, so a paper that names your subject late in its abstract was dropped without a word. The part that is shown is the one that says your phrase.
+
+### GetMyCoat
+- "Rail" beside the list of coats: every hanger as a picture, which ones are free, how long each coat has been there, and which ones somebody has to bring. Press a number to see its coat, or a free one to take a coat there.
+- A coat can move to another hanger. The guest's ticket still opens it, and the desk also finds it by the number on the ticket.
+
 ## 3.30.0 (2026-12-22)
 
 ### Dev Env AI
