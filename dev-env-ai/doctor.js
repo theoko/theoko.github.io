@@ -51,8 +51,8 @@ export const bounded = range => !fits('9999.0.0', range);
 /** One exact line of Node or Python next to the one that is there. For other tools there is no one way that fits every system. */
 export function beside(id, want, os) {
   const v = nums(lowest(want)); if (!v.length) return null;
-  if (id === 'node') return os === 'win' ? ['winget install --exact --id Schniz.fnm', `fnm install ${v[0]}`, `fnm exec --using=${v[0]} node --version`] : [`${os === 'linux' ? 'sudo ' : ''}npm install -g n`, `sudo n ${v[0]}`];
-  if (id === 'python') return [...(os === 'mac' ? ['brew install uv'] : os === 'win' ? ['winget install --exact --id astral-sh.uv'] : ['sudo apt-get install -y pipx', 'pipx install uv']), `uv python install ${v.slice(0, 2).join('.')}`]; return null;
+  if (id === 'node') return os === 'win' ? ['winget install --source winget --exact --id Schniz.fnm', `fnm install ${v[0]}`, `fnm exec --using=${v[0]} node --version`] : [`${os === 'linux' ? 'sudo ' : ''}npm install -g n`, `sudo n ${v[0]}`];
+  if (id === 'python') return [...(os === 'mac' ? ['brew install uv'] : os === 'win' ? ['winget install --source winget --exact --id astral-sh.uv'] : ['sudo apt-get install -y pipx', 'pipx install uv']), `uv python install ${v.slice(0, 2).join('.')}`]; return null;
 }
 
 /** The names of our tools at endoflife.date. Rust is missing because the page asks rustup for its version, not the compiler. */

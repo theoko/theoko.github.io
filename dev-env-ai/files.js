@@ -34,13 +34,15 @@ export function pickLine(id, want, lines = [], images = null, day = today()) {
 
 // ---------- YAML, only as much as these files need ----------
 const scalar = v => (typeof v !== 'string' ? String(v) : /^[A-Za-z/][\w@./ -]*[\w@./-]$|^[A-Za-z]$/.test(v) && !/^(true|false|yes|no|on|off|null|y|n)$/i.test(v) ? v : JSON.stringify(v));
+/** The extensions of VS Code that belong to these tools. */
+export const extensions = tools => [...new Set(tools.flatMap(id => byId.get(id)?.code || []))];
 /** Objects, lists and plain values as YAML. Texts that YAML could read as something else are quoted. */
 export function yaml(v, pad = '') {
   const child = x => (x && typeof x === 'object' && (Array.isArray(x) ? x.length : Object.keys(x).length) ? '\n' + yaml(x, pad + '  ') : ' ' + (x === null ? '' : typeof x === 'object' ? (Array.isArray(x) ? '[]' : '{}') : scalar(x))).trimEnd();
   if (Array.isArray(v)) return v.map(x => (x && typeof x === 'object' ? `${pad}- ${yaml(x, pad + '  ').trimStart()}` : `${pad}- ${scalar(x)}`)).join('\n'); return Object.entries(v).map(([k, x]) => `${pad}${/^[\w-]+$/.test(k) ? k : JSON.stringify(k)}:${child(x)}`).join('\n');
 }
 
-const safe = c => !/^cd "/.test(c) || /^cd "[\w ./@+-]+" && /.test(c), one = c => (/^cd "/.test(c) ? `(${c})` : c);
+export const safe = c => !/^cd "/.test(c) || /^cd "[\w ./@+-]+" && /.test(c), one = c => (/^cd "/.test(c) ? `(${c})` : c);
 /**
  * tools, asks, project and tests as readProject returns them. lines: the versions data. images: the tags that exist.
  * Returns { files: [{ path, text, about }], versions: [{ id, name, version, want, from, over }], left: names of tools that stay outside, skipped: commands left out }.
@@ -54,7 +56,7 @@ export function projectFiles({ tools, asks = new Map(), project = [], tests = []
   for (const id of langs) if (id !== main) features[F + LANGUAGES[id].feature] = v[id] ? { version: id === 'dotnet' ? tagOf(id) : v[id] } : {}; const build = { ...(has('maven') && { installMaven: true }), ...(has('gradle') && { installGradle: true }) }; if (Object.keys(build).length) features[F + 'java:1'] = { version: main === 'java' ? 'none' : v.java || 'latest', ...build };
   for (const id of Object.keys(FEATURES)) if (has(id)) features[F + FEATURES[id][0]] = { ...FEATURES[id][1] };
   const apt = APT.filter(has).map(id => byId.get(id).apt), own = langs[0] && [npm.length && `npm install -g ${npm.map(id => byId.get(id).npm).join(' ')}`, has('uv') && 'pipx install uv', has('jupyter') && 'pip install jupyterlab'], extra = [apt.length && `sudo apt-get update && sudo apt-get install -y ${apt.join(' ')}`, ...(own || [])].filter(Boolean), after = [...extra, ...(real ? run.map(one) : [])];
-  const files = [], dev = { name: 'Development', ...(dbs.length ? { dockerComposeFile: ['../compose.yaml', 'compose.yaml'], service: 'dev', workspaceFolder: '/workspace' } : { image }), ...(Object.keys(features).length && { features }), ...(after.length && { postCreateCommand: after.join(' && ') }) };
+  const files = [], dev = { name: 'Development', ...(dbs.length ? { dockerComposeFile: ['../compose.yaml', 'compose.yaml'], service: 'dev', workspaceFolder: '/workspace' } : { image }), ...(Object.keys(features).length && { features }), ...(after.length && { postCreateCommand: after.join(' && ') }), ...(extensions(tools).length && { customizations: { vscode: { extensions: extensions(tools) } } }) };
   files.push({ path: '.devcontainer/devcontainer.json', text: JSON.stringify(dev, null, 2) + '\n', about: 'VS Code, GitHub Codespaces and JetBrains open the project in a container that has these tools. It needs Docker, and nothing else is installed on the computer.' });
   if (dbs.length) {
     files.push({ path: '.devcontainer/compose.yaml', about: `The container you work in, next to the databases. Your program gets their addresses in ${dbs.map(d => d.url(d.id)[0]).join(', ')}.`, text: yaml({ services: { dev: { image, command: 'sleep infinity', volumes: ['.:/workspace'], environment: Object.fromEntries(dbs.map(d => d.url(d.id))), depends_on: Object.fromEntries(dbs.map(d => [d.id, { condition: 'service_healthy' }])) } } }) + '\n' });
