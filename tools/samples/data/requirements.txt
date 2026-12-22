@@ -1,3 +1,0 @@
-pytest
-pymongo
-mysql-connector-python

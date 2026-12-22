@@ -1,1 +1,0 @@
-{ "name": "example/sample", "require": { "php": ">=8.3" }, "scripts": { "test": "php -v" } }

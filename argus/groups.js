@@ -1,0 +1,28 @@
+// Puts results about the same thing under one of them: a repository and the discussion of it, a paper and its preprint, the same news from two sites. Scores stay as they are. No DOM.
+import { COMMON } from './learn.js';
+const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, ''), LEAD = /^\s*(show|launch|ask|tell)\s+hn\s*:\s*/i, GENERIC = new Set('awesome demo docs example examples server client backend frontend website tutorial course starter template tools toolkit library framework engine index search database data code core main open source'.split(' '));
+/** Results whose titles share three rare words, and more than half of the shorter title, are taken as one story. */
+export const SHARED = 3, PART = 0.6, RARE = 4;
+
+/** What a result is about: its words without the common ones and without the words that were searched for, the name of its repository, and the addresses it mentions. */
+function read(r, asked) {
+  const post = r.sources[0] === 'bluesky', title = fold(r.title).replace(LEAD, ''), all = title.match(/[\p{L}\p{N}]+/gu) || [], repo = r.sources.includes('github') ? /^https?:\/\/(?:www\.)?github\.com\/[^/]+\/([^/?#]+)/i.exec(r.url)?.[1] : null, name = repo && fold(repo).replace(/\.git$/, '');
+  return { r, post, plain: all.join(' '), words: new Set(all.filter(w => w.length > 2 && !COMMON.has(w) && !asked.has(w) && !asked.has(w.replace(/s$/, '')))), name: name && name.length > 3 && !GENERIC.has(name) && !COMMON.has(name) && !asked.has(name) ? name : null, first: title.split(/\s+/).slice(0, 3).map(w => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')) };
+}
+/** Why two results belong together, or null. seen: in how many results each word stands. */
+function same(a, b, seen, names) {
+  if (a.plain === b.plain && a.plain.split(' ').length > 2) return 'the same title';
+  for (const [x, y] of [[a, b], [b, a]]) if (x.name && !y.name && !y.post && names.get(x.name) === 1 && y.first.includes(x.name)) return `both about ${x.r.title.split('/').pop()}`;
+  if (a.name && b.name) return null; // two repositories are two things, however alike their names
+  const both = [...a.words].filter(w => b.words.has(w)), rare = both.filter(w => seen.get(w) <= RARE); return rare.length >= SHARED && both.length >= PART * Math.min(a.words.size, b.words.size) ? `both mention ${rare.slice(0, 3).join(', ')}` : null;
+}
+/**
+ * The results in their order, each group in the place of its best one: [{ head, more: [{ r, why }] }].
+ * Every result is compared with the best one of a group only, so that A and C do not meet just because both resemble B.
+ */
+export function groups(results, m) {
+  const asked = new Set([...m.phrases, ...m.prefer, ...m.require].flatMap(p => fold(p).match(/[\p{L}\p{N}]+/gu) || []).flatMap(w => [w, w.replace(/s$/, '')])), l = results.map(r => read(r, asked)), seen = new Map(), names = new Map(), out = [];
+  for (const x of l) { for (const w of x.words) seen.set(w, (seen.get(w) || 0) + 1); if (x.name) names.set(x.name, (names.get(x.name) || 0) + 1); }
+  for (const x of l) { let why = null; const g = out.find(o => (why = same(o.x, x, seen, names))); if (g) g.more.push({ r: x.r, why }); else out.push({ x, head: x.r, more: [] }); }
+  return out.map(({ head, more }) => ({ head, more }));
+}
