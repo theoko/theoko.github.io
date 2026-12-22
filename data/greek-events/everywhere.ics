@@ -1,0 +1,837 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek festivals\, parades and dances
+X-WR-TIMEZONE:UTC
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:1cobp3u-wp68my@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T190000Z
+DTEND:20261223T200000Z
+SUMMARY:Chicago: Ifest Dancing
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saint-spyridon.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:13jwkl1-18ye0kp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T190000Z
+DTEND:20261227T200000Z
+SUMMARY:London: The Hellenic Engineers Society of Great Britain: 32nd Anni
+ versary Dinner Dance
+DESCRIPTION:The Hellenic Centre
+URL:https://helleniccentre.org/event/the-hellenic-engineers-society-of-gre
+ at-britain-32nd-anniversary-dinner-dance/
+END:VEVENT
+BEGIN:VEVENT
+UID:20ad41-1l863nw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T010000Z
+DTEND:20270101T050000Z
+SUMMARY:New York: New Years Eve Party
+DESCRIPTION:Church of the Holy Resurrection
+URL:https://www.resurrectiongoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:op9dlt-xyni01@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Chicago: Dive for the Cross
+DESCRIPTION:Guardian Angel\, Pythagoras and Youth Ministries to gather for
+  the Dive for the Cross\,\nSaint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnthebaptistgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tagyux-1fufsff@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T040000Z
+SUMMARY:Los Angeles: Greek Night At The Farm 3rd Annual Tavli Tournament
+LOCATION:Farmakis Farms (29932 Camino Capistrano\, San Juan Capistrano\, C
+ A 92675)
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/greek-night-at-the-farm-3rd-annual-tavli-t
+ ournament/
+END:VEVENT
+BEGIN:VEVENT
+UID:ot4vf6-1p913zx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Los Angeles: Epiphany Celebration at Mother's Beach
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:cby8ty-19vb00m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:San Francisco Bay Area: Cross Dive 2027
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lmvol9-gryht6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T180000Z
+DTEND:20270110T193000Z
+SUMMARY:New York: Epiphany Celebration at North Hempstead Beach Park
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1eioyko-12u2ard@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T223000Z
+DTEND:20270111T000000Z
+SUMMARY:Chicago: Dive for the Cross
+LOCATION:Highland Park Rec Center
+DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
+URL:https://www.ascensiongoc.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mcs0f2-5q4p7i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T230000Z
+DTEND:20270117T010000Z
+SUMMARY:Chicago: Dive for the Cross - Family Ministry Event
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.stconstantinehelen.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ltlvdn-vs2zgt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T193000Z
+DTEND:20270116T203000Z
+SUMMARY:London: A New Year Celebration: Back to the Greek 60s & 70s
+DESCRIPTION:The Hellenic Centre
+URL:https://helleniccentre.org/event/a-new-year-back-to-the-greek-60s-70s/
+END:VEVENT
+BEGIN:VEVENT
+UID:3cow40-1b35191@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270131
+SUMMARY:Baltimore and Washington: Dance Troupe Recital - GH
+DESCRIPTION:Greek Orthodox Church of Saint George
+URL:https://stgeorge.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hyvfe3-1wlccx4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T010000Z
+DTEND:20270131T050000Z
+SUMMARY:Los Angeles: Greek Glendi (Dining\, Dancing\, Fellowship)
+LOCATION:The Huffington at Saint Sophia\, 1324 Normandie Ave\, Los Angeles
+ \, CA 90006\, USA
+DESCRIPTION:&lt\;p&gt\;RSVP Here&lt\;/p&gt\;\\n\nSaint Sophia Greek Orthod
+ ox Cathedral
+URL:https://saintsophia.org/event/greek-glendi-dining-dancing-fellowship/
+END:VEVENT
+BEGIN:VEVENT
+UID:1938wnv-adbits@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T234500Z
+DTEND:20270131T014500Z
+SUMMARY:Chicago: Dive for the Cross
+LOCATION:Oak Brook Park District 1450 Forest Gate Rd\, Oak Brook\, IL 6052
+ 3\, United States
+DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
+URL:https://www.saintdemetrioselmhurst.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rwg0zj-16firvl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270208
+SUMMARY:Tampa and Tarpon Springs: Greek Festival
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tlve2o-16firvl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270207
+SUMMARY:Tampa and Tarpon Springs: Super Greek Fest
+LOCATION:St. Stefanos 3600 76th St N\, St Pete\, FL
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/events/super-greek-fest/2027-02-05
+END:VEVENT
+BEGIN:VEVENT
+UID:1xowa6j-1l4kgo2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T233000Z
+DTEND:20270207T003000Z
+SUMMARY:Boston: Apokreatiko Glendi?
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i026zp-1o8y98e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T180000Z
+DTEND:20270207T200000Z
+SUMMARY:Baltimore and Washington: Cathedral Concert Series: "Landscapes of
+  Longing"
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)
+DESCRIPTION:An intimate concert with Natanya Sheva Washer and Sean Brennan
+ \nCathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fn1mxo-1hgap5c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270216
+SUMMARY:Los Angeles: Folk Dance Festival in Anaheim
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11pchdo-111askq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270215
+SUMMARY:Philadelphia: Metropolis of NJ Music and Dance Festival
+LOCATION:Philadelphia\, PA
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qwv0jq-yjzk9r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270216
+SUMMARY:Baltimore and Washington: MDF Dance Festival
+DESCRIPTION:Greek Orthodox Church of Saint George
+URL:https://stgeorge.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tdsuyk-yunevb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270218T190000Z
+DTEND:20270218T200000Z
+SUMMARY:London: The Three Graces: Talk\, Film Screening and Q&A
+DESCRIPTION:The Hellenic Centre
+URL:https://helleniccentre.org/event/the-three-graces-talk-film-screening-
+ and-qa/
+END:VEVENT
+BEGIN:VEVENT
+UID:i6t49f-1m8u4ov@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270219T000000Z
+DTEND:20270219T020000Z
+SUMMARY:Tampa and Tarpon Springs: Greek Comedy Show
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sx0de5-14vcegd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270222
+SUMMARY:Tampa and Tarpon Springs: Palm Harbor Greek Festival - Saints Raph
+ ael\, Nicholas & Irene Annual Festival
+LOCATION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church\, 1010 Ri
+ viere Rd\, Palm Harbor\, FL 34683\, USA
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16kwth2-1rmwch8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270220T003000Z
+DTEND:20270220T043000Z
+SUMMARY:Baltimore and Washington: Women's Guild/YAL Taverna Night
+LOCATION:AOC/Preston Hall-1-AOC Lobby - 1st Floor (50)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:m7kzj8-1r43o4s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Baltimore and Washington: Philoptochos Concert — Georgios Gianna
+ s
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qc85be-m3a59k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Los Angeles: Cretans Omonia of Orange County Glendi
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ojh1qr-1yggzcq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270220T230000Z
+DTEND:20270221T040000Z
+SUMMARY:Chicago: Glendi
+LOCATION:Concorde Banquets\, 20922 N Rand Rd\, Kildeer\, IL 60047\, USA
+DESCRIPTION:Saints Peter & Paul Greek Orthodox Church
+URL:https://ssppglenview.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19sxlrh-1k5xu78@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270221T000000Z
+DTEND:20270221T010000Z
+SUMMARY:New York: Parish Gala
+DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
+URL:https://www.stparaskevi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hc5ti7-4pts9w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270227T010000Z
+DTEND:20270227T050000Z
+SUMMARY:Chicago: STA Greek Night @ Blackhawks v. Kings
+LOCATION:United Center 1901 W Madison St\, Chicago\, IL 60612\, United Sta
+ tes
+DESCRIPTION:Saint Andrew's Greek Orthodox Church
+URL:https://www.standreworthodox.church/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ahoogq-76ag51@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Houston: Philoptochos Apokriatiko Glendi
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:nkdrgt-17t5uc2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270301
+SUMMARY:Melbourne: Antipodes Festival
+LOCATION:Lonsdale Street\, Melbourne
+DESCRIPTION:The date is set! Antipodes returns to Lonsdale Street on 27 + 
+ 28 February 2027. Mark your calendars.\nAntipodes Festival
+URL:https://www.antipodesfestival.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lmjpci-34wjrl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270227T230000Z
+DTEND:20270228T030000Z
+SUMMARY:Philadelphia: YAL Apokreatiko Glendi
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7cdiwo-1qrljew@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270228T000000Z
+DTEND:20270228T030000Z
+SUMMARY:Baltimore and Washington: Apokriatiko Glendi
+DESCRIPTION:Waiting on correct time\nSaints Peter and Paul Greek Orthodox 
+ Church
+URL:https://www.stspeterpaul.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q4jed8-1qrijyl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270227T190000Z
+DTEND:20270227T200000Z
+SUMMARY:London: The Athena Scholarship Annual Concert: Shades in the Sun
+DESCRIPTION:The Hellenic Centre
+URL:https://helleniccentre.org/event/the-athena-scholarship-annual-concert
+ -shades-in-the-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:t0by1w-iqm42s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270227T230000Z
+DTEND:20270228T000000Z
+SUMMARY:Sydney: Greek Fest at Darling Harbour
+LOCATION:Tumbalong Park\, Darling Harbour
+DESCRIPTION:Greek Festival of Sydney
+URL:https://greekfestivalofsydney.com.au/program/event/greek-fest-atdarlin
+ g-harbour-2
+END:VEVENT
+BEGIN:VEVENT
+UID:1sjt921-172qc6d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270228T180000Z
+DTEND:20270228T190000Z
+SUMMARY:London: Greekscapes: The Rebetiko of the Diaspora
+DESCRIPTION:The Hellenic Centre
+URL:https://helleniccentre.org/event/greekscapes-the-rebetiko-of-the-diasp
+ ora/
+END:VEVENT
+BEGIN:VEVENT
+UID:4dwfjq-622ojf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Baltimore and Washington: Tsiknopempti Cookout
+DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
+URL:https://www.saintsophiadc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kt3p5y-pw9dhb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Chicago: Tsiknopempti
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kwplcx-1cv6or4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:San Francisco Bay Area: Tsiknopempti
+LOCATION:Davies Grove
+DESCRIPTION:Meat barbecue before the Great Fast\nHoly Trinity Greek Orthod
+ ox Church
+URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1794xoa-1hc14t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Tampa and Tarpon Springs: Tsiknopempti
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:h4hdib-up903p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270305T000000Z
+DTEND:20270305T030000Z
+SUMMARY:Chicago: Tsiknopempti Dinner
+DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
+URL:https://saintharalambosgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:37tywq-1qgukrz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270304T190000Z
+DTEND:20270304T200000Z
+SUMMARY:London: Tsiknopempti
+DESCRIPTION:The Hellenic Centre
+URL:https://helleniccentre.org/event/tsiknopempti-3/
+END:VEVENT
+BEGIN:VEVENT
+UID:17yriqp-44ljj9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270305T000000Z
+DTEND:20270305T010000Z
+SUMMARY:New York: Tsiknopempti
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8i5v4n-1ihv0ls@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270308
+SUMMARY:Chicago: Pita Fest
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:pf79qz-149s0jl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Houston: Philoptochcos Apokriatiko Glendi
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1abnftp-qg8kv9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Philadelphia: Apokriatiko???
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:y8isgl-1159ne8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Toronto: 13th Annual APOKRIES Dinner Dance Fundraiser
+DESCRIPTION:Greek Community Of Toronto
+URL:https://www.greekcommunity.org/blog/13th-annual-apokries-dinner-dance-
+ fundraiser
+END:VEVENT
+BEGIN:VEVENT
+UID:1bmz1hp-14twthq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T000000Z
+DTEND:20270307T050000Z
+SUMMARY:Chicago: St. Andrew's Glendi
+LOCATION:St. Andrew's Greek Orthodox Church-L-Kitchen (10)\, St. Andrew's 
+ Greek Orthodox Church-L-Auditorium (350)\, St. Andrew's Greek Orthodox Ch
+ urch-L-President's Room (75)
+DESCRIPTION:Saint Andrew's Greek Orthodox Church
+URL:https://www.standreworthodox.church/
+END:VEVENT
+BEGIN:VEVENT
+UID:ci5f82-n6akje@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T180000Z
+DTEND:20270307T220000Z
+SUMMARY:Chicago: Apokriatiko Community Luncheon
+DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
+URL:https://www.saintdemetrioselmhurst.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lqoph8-16gzv34@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T220000Z
+DTEND:20270308T020000Z
+SUMMARY:Chicago: Apokreatiko Glendi
+DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
+URL:https://www.ascensiongoc.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:9f8ijz-162cj51@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:Baltimore and Washington: Apokriatiko Glendi - GH
+DESCRIPTION:Greek Orthodox Church of Saint George
+URL:https://stgeorge.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ejaoz3-1rfpk4f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270313T190000Z
+DTEND:20270313T200000Z
+SUMMARY:London: Greek Carnival
+DESCRIPTION:The Hellenic Centre
+URL:https://helleniccentre.org/event/greek-carnival/
+END:VEVENT
+BEGIN:VEVENT
+UID:byryuy-100ih36@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270316T000000Z
+DTEND:20270316T013000Z
+SUMMARY:Chicago: Koulouma Dinner
+DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
+URL:https://saintharalambosgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cfbj4n-1m3azs8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270316T003000Z
+DTEND:20270316T020000Z
+SUMMARY:Chicago: Clean Monday (Koulouma) Dinner
+LOCATION:St. Andrew's Greek Orthodox Church-L-President's Room (75)
+DESCRIPTION:Saint Andrew's Greek Orthodox Church
+URL:https://www.standreworthodox.church/
+END:VEVENT
+BEGIN:VEVENT
+UID:qt3sz5-137wzxu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270319T213000Z
+DTEND:20270319T223000Z
+SUMMARY:New York: Greek Independence Day celebration
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
+URL:http://www.stnicholasbabylon.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:10hx309-15izggc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270320T140000Z
+DTEND:20270320T180000Z
+SUMMARY:New York: Greek Independence Day Celebration
+DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
+URL:https://www.stparaskevi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:n9xcvi-1ip4nbh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Boston: Greek Independence Day Celebrations
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:6ghgzm-11el9bk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Baltimore and Washington: Greek Independence Day Celebration\, Mar
+ ch 27 Γιορτή της 25ης Μαρτίου
+DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
+URL:https://www.saintsophiadc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pdwzdl-i7npnc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270328T180000Z
+DTEND:20270328T190000Z
+SUMMARY:Baltimore and Washington: Greek School- Maryland Greek Independenc
+ e Day Parade at 2 p.m.\; all students and parents to attend
+DESCRIPTION:MARYLAN Greek IndependenceDay Parade at 2 p.m.\; all students 
+ and parents to attend\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yjskqk-bqla4m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270403T230000Z
+DTEND:20270404T000000Z
+SUMMARY:Philadelphia: Federation Greek Independence Day Gala
+LOCATION:Adelphia Restaurant
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k1bn8s-1ea12fr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:Boston: 31st Boston Greek Independence Day Parade
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:l1uir-19cbeyp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270404T170000Z
+DTEND:20270404T190000Z
+SUMMARY:Baltimore and Washington: Cathedral Concert Series
+LOCATION:AOC/Preston Hall-2-Grand Ballroom (350)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1p9j0uo-nhk9rc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270404T180000Z
+DTEND:20270404T200000Z
+SUMMARY:Baltimore and Washington: Greek Independence Day Parade (Baltimore
+ )
+DESCRIPTION:https://www.greekparade.com/home.htm\nSaints Peter and Paul Gr
+ eek Orthodox Church
+URL:https://www.stspeterpaul.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fl7w71-y0qt4e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270404T180000Z
+DTEND:20270404T200000Z
+SUMMARY:Philadelphia: Greek Independence Day Parade in Philadelphia
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16d9qfn-1jmrvzu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:Chicago: Greek Independence Day Parade
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hwt7am-1br90lk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270411T160000Z
+DTEND:20270411T190000Z
+SUMMARY:New York: Greek Independence Day Parade-NYC
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:200xb4-6zcrus@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270417T130000Z
+DTEND:20270417T140000Z
+SUMMARY:Philadelphia: DVYC S&S Festival
+LOCATION:tbd
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:h7wt0o-1houo51@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:Detroit: Detroit Greektown Parade
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:in0v9v-cwmg9v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+SUMMARY:Philadelphia: SPIRIT OF LENT CONCERT-Union\, NJ
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lio6p4-129tja8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:Chicago: Pythagoras Bright Friday Glendi
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnthebaptistgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:d6efkj-10a2y1q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270510
+SUMMARY:Boston: Gyro Fest
+LOCATION:29 Central Street\, Somerville
+DESCRIPTION:Dormition of the Virgin Mary Greek Orthodox Church
+URL:https://www.dormitionchurch.org/festival
+END:VEVENT
+BEGIN:VEVENT
+UID:1n25oan-16ng33y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270509T220000Z
+DTEND:20270510T000000Z
+SUMMARY:Philadelphia: Parish Concert
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mc4b37-1wu3l48@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270517
+SUMMARY:Baltimore and Washington: Greek Festival
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterpaul.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:wn3hai-xi0ju8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270517
+SUMMARY:Atlanta: Marietta Greek Festival
+LOCATION:3431 Trickum Road Northeast\, Marietta
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://www.mariettagreekfestival.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:oj04nx-vbaqhk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270517
+SUMMARY:Baltimore and Washington: Annual Festival
+DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
+URL:https://www.saintsophiadc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xzqdlp-1r5we2r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270515T230000Z
+DTEND:20270516T000000Z
+SUMMARY:New York: Family Glendi
+DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
+URL:https://www.stparaskevi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3e6cbr-b58gs0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270524
+SUMMARY:Philadelphia: OPA! Festival
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c9gnrf-1i0wqvz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270531
+SUMMARY:San Francisco Bay Area: Marin Greek Festival
+DESCRIPTION:Nativity of Christ Greek Orthodox Church
+URL:https://www.nativityofchrist.org/marin-greek-festival
+END:VEVENT
+BEGIN:VEVENT
+UID:1pq25rg-168ef9l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270603
+DTEND;VALUE=DATE:20270607
+SUMMARY:New York: Greek Cultural Festival
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
+URL:https://www.stnicholasbabylon.com/ministries/greek-cultural-festival
+END:VEVENT
+BEGIN:VEVENT
+UID:9lu4si-nnuikb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270604
+DTEND;VALUE=DATE:20270607
+SUMMARY:Boston: Woburn Greek Festival
+LOCATION:70 Montvale Avenue\, Woburn
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.woburngreekfestival.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:sdzmbz-vbsn5d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270906
+SUMMARY:San Francisco Bay Area: Belmont Greek Festival
+DESCRIPTION:Greek Orthodox Church
+URL:https://www.belmontgreekfestival.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:syssbt-14lrbwr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270913
+SUMMARY:Boston: Greek Festival
+LOCATION:29 Central Street\, Somerville
+DESCRIPTION:Dormition of the Virgin Mary Greek Orthodox Church
+URL:https://www.dormitionchurch.org/festival
+END:VEVENT
+BEGIN:VEVENT
+UID:1nrkfo-us68es@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270920
+SUMMARY:Baltimore and Washington: Saint Demetrios Greek Festival
+LOCATION:2504 Cub Hill Road\, Parkville
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosmd.org/festival/
+END:VEVENT
+BEGIN:VEVENT
+UID:184o0mb-1u9qh37@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20270927
+SUMMARY:Atlanta: Atlanta Greek Festival
+LOCATION:2500 Clairmont Road Northeast\, Atlanta
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://www.atlgoc.org/atlanta-greek-festival
+END:VEVENT
+BEGIN:VEVENT
+UID:83d87p-19nwba4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271010
+SUMMARY:Houston: Original Greek Festival
+LOCATION:3511 Yoakum Blvd\, Houston
+DESCRIPTION:The Original Greek Festival
+URL:https://www.greekfestival.org/pages/attending
+END:VEVENT
+END:VCALENDAR

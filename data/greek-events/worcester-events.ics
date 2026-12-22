@@ -77,15 +77,6 @@ DESCRIPTION:2 long tables in center with 20 chairs\nSaint Spyridon Greek O
 URL:https://spyridoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:2e1nqk-7u68k0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270125
-DTEND;VALUE=DATE:20270126
-SUMMARY:Gregory the Theologian
-DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
-URL:https://spyridoncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1b3k4b2-v4cj9x@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270202T230000Z

@@ -2957,19 +2957,6 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 02/26/2027 Saints and Feast
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1b1snra-u3n4ec@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270227
-DTEND;VALUE=DATE:20270228
-SUMMARY:Procopius the Confessor
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/27/2027 Saints and Feast
- s: Procopius the Confessor\; Ephraim of Katounakia\; Raphael\, Bishop of 
- Brooklyn\; Stephen the Monk\; Martyr Gelasios the Actor\; Nesios the Mart
- yr Fast Free Epistle Reading: I Timothy 6:11-16 Timothy\, my \nAnnunciati
- on Of The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1bmi087-llvdca@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270304
@@ -3058,19 +3045,6 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 03/11/2027 Saints and Feast
  Presbyter\; George the New Wonderworker of Constantinople\; Martyrs Troph
  imos and Thallos Fast Day (Dairy\, Eggs\, and Fish Allowed) E\nAnnunciati
  on Of The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:11zhiug-1m8i2el@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270312
-DTEND;VALUE=DATE:20270313
-SUMMARY:🧀 Theophanes the Confessor
-DESCRIPTION:Saints\, Feasts\, and Readings for 03/12/2027 Saints and Feast
- s: Theophanes the Confessor\; Symeon the New Theologian\; Gregory Dialogo
- s\, Bishop of Rome\; Phineas\, grandson of Prophet Aaron\; Paul Aurelian\
- , Bishop of Brittany Fast Day (Dairy\, Eggs\, and Fish Allowed)\nAnnuncia
- tion Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -3195,19 +3169,6 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 04/01/2027 Saints and Feast
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:142bybk-aqz6mj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270402
-DTEND;VALUE=DATE:20270403
-SUMMARY:☦️ Titus the Wonderworker
-DESCRIPTION:Saints\, Feasts\, and Readings for 04/02/2027 Saints and Feast
- s: Titus the Wonderworker\; Theodora the Virgin-martyr of Palestine\; Amp
- hianos & Aedesios the Martyrs of Lycia Strict Fast Old Testament Reading:
-  Isaiah 13:2-13 On a bare hill raise a signal\, cry aloud\nAnnunciation O
- f The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:tcfl29-1ea12fr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270404
@@ -3240,32 +3201,6 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 04/08/2027 Saints and Feast
  p-Builder\; Rufus the Obedient\; Celestine\, Pope of Rome Strict Fast Old
   Testament Reading: Isaiah 28:14-22 Thus says the LORD\, you s\nAnnunciat
  ion Of The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:4wvcy0-a6wtqm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270412
-DTEND;VALUE=DATE:20270413
-SUMMARY:☦️ Basil the Confessor
-DESCRIPTION:Saints\, Feasts\, and Readings for 04/12/2027 Saints and Feast
- s: Basil the Confessor\; Sergius II\, Patriarch of Constantinople\; Mothe
- r Anthousa\; Akakios of Kavsokalyvia Strict Fast Old Testament Reading: I
- saiah 37:33-38:6 "Therefore thus says the LORD concerning \nAnnunciation 
- Of The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:xbizv-agwffl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270413
-DTEND;VALUE=DATE:20270414
-SUMMARY:☦️ Martin the Confessor
-DESCRIPTION:Saints\, Feasts\, and Readings for 04/13/2027 Saints and Feast
- s: Martin the Confessor\; Theodosios the Martyr\; Zoilos the Martyr Stric
- t Fast Old Testament Reading: Isaiah 40:18-31 Thus says the LORD: To whom
-  then will you liken God\, or what likeness compare with \nAnnunciation O
- f The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -3415,6 +3350,16 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 05/06/2027 Saints and Feast
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1koy0my-10a2y1q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270510
+SUMMARY:Gyro Fest
+LOCATION:29 Central Street\, Somerville
+DESCRIPTION:Dormition of the Virgin Mary Greek Orthodox Church
+URL:https://www.dormitionchurch.org/festival
+END:VEVENT
+BEGIN:VEVENT
 UID:gwxmcl-1mmfgyx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270508T140000Z
@@ -3431,19 +3376,6 @@ DTEND;VALUE=DATE:20270510
 SUMMARY:Godparent Sunday
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholaslex.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:z008hi-15ed9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270510
-DTEND;VALUE=DATE:20270511
-SUMMARY:Simon the Zealot & Apostle
-DESCRIPTION:Saints\, Feasts\, and Readings for 05/10/2027 Saints and Feast
- s: Simon the Zealot & Apostle\; Laurence of Egypt\; Isodora of Egypt Epis
- tle Reading: I Corinthians 4:9-16 Brethren\, God has exhibited us apostle
- s as last of all\, like men sentenced to death\; because we\nAnnunciation
-  Of The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:329ly0-1ys9une@greek-community-events
@@ -3583,5 +3515,25 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 05/21/2027 Saints and Feast
  10:9-16 The Lord said\, "I am the door\; if any one enters\nAnnunciation 
  Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:y5lf9n-nnuikb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270604
+DTEND;VALUE=DATE:20270607
+SUMMARY:Woburn Greek Festival
+LOCATION:70 Montvale Avenue\, Woburn
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.woburngreekfestival.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nojmfi-14lrbwr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270913
+SUMMARY:Greek Festival
+LOCATION:29 Central Street\, Somerville
+DESCRIPTION:Dormition of the Virgin Mary Greek Orthodox Church
+URL:https://www.dormitionchurch.org/festival
 END:VEVENT
 END:VCALENDAR

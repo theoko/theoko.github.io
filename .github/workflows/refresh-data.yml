@@ -12,6 +12,7 @@ on:
       - "stock-trends/daily.js"
       - "stock-trends/market.js"
       - "stock-trends/backtest.js"
+      - "stock-trends/house.js"
       - "stock-trends/puts.js"
       - "stock-trends/funds.js"
       - "stock-trends/funds-past.js"
@@ -19,6 +20,7 @@ on:
       - "stock-trends/value.js"
       - "greek-events/extract.js"
       - "greek-events/readers.js"
+      - "greek-events/big.js"
       - "greek-events/sites.js"
       - "assets/lib/deribit.js"
       - "0dte/history.js"
@@ -52,6 +54,7 @@ jobs:
           - { name: Community events, folder: greek-events, run: "node scripts/greek-events.mjs --minutes 18" }
           - { name: Search index, folder: tsearch, run: "node scripts/tsearch.mjs --max-age 6 --minutes 60" }
           - { name: Backtest, folder: backtest, run: "node scripts/backtest.mjs --quarters 20" }
+          - { name: House trades, folder: house, run: "node --max-old-space-size=8192 scripts/house.mjs" }
           - { name: Gamma readings, folder: gamma, run: "node scripts/gamma.mjs" }
           - { name: Greek food, folder: greek-food, run: "node scripts/greek-food.mjs --minutes 40" }
           - { name: Tool versions, folder: versions, run: "node scripts/versions.mjs" }
@@ -66,7 +69,7 @@ jobs:
         with:
           node-version: 22
       - name: Install PDF tools
-        if: matrix.folder == 'stock-trends'
+        if: matrix.folder == 'stock-trends' || matrix.folder == 'house'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils unzip
       - name: Collect
         id: collect

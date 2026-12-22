@@ -1134,19 +1134,6 @@ DESCRIPTION:Saint Basil the Great Greek Orthodox Church
 URL:https://www.stbasilstx.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1b1snra-qon08o@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270227
-DTEND;VALUE=DATE:20270228
-SUMMARY:Procopius the Confessor
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/27/2027 Saints and Feast
- s: Procopius the Confessor\; Ephraim of Katounakia\; Raphael\, Bishop of 
- Brooklyn\; Stephen the Monk\; Martyr Gelasios the Actor\; Nesios the Mart
- yr Fast Free Epistle Reading: I Timothy 6:11-16 Timothy\, my \nSaint John
-  the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:b56w6e-90a046@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270228T163000Z
@@ -1214,19 +1201,6 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 03/11/2027 Saints and Feast
  Presbyter\; George the New Wonderworker of Constantinople\; Martyrs Troph
  imos and Thallos Fast Day (Dairy\, Eggs\, and Fish Allowed) E\nSaint John
   the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:11zhiug-1c5rhll@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270312
-DTEND;VALUE=DATE:20270313
-SUMMARY:🧀 Theophanes the Confessor
-DESCRIPTION:Saints\, Feasts\, and Readings for 03/12/2027 Saints and Feast
- s: Theophanes the Confessor\; Symeon the New Theologian\; Gregory Dialogo
- s\, Bishop of Rome\; Phineas\, grandson of Prophet Aaron\; Paul Aurelian\
- , Bishop of Brittany Fast Day (Dairy\, Eggs\, and Fish Allowed)\nSaint Jo
- hn the Theologian Greek Orthodox Church
 URL:https://www.stjohnclearlake.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1313,19 +1287,6 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 04/01/2027 Saints and Feast
 URL:https://www.stjohnclearlake.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:142bybk-1tjgrdb@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270402
-DTEND;VALUE=DATE:20270403
-SUMMARY:☦️ Titus the Wonderworker
-DESCRIPTION:Saints\, Feasts\, and Readings for 04/02/2027 Saints and Feast
- s: Titus the Wonderworker\; Theodora the Virgin-martyr of Palestine\; Amp
- hianos & Aedesios the Martyrs of Lycia Strict Fast Old Testament Reading:
-  Isaiah 13:2-13 On a bare hill raise a signal\, cry aloud\nSaint John the
-  Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:a13tk3-1sficlf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270406
@@ -1349,32 +1310,6 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 04/08/2027 Saints and Feast
  p-Builder\; Rufus the Obedient\; Celestine\, Pope of Rome Strict Fast Old
   Testament Reading: Isaiah 28:14-22 Thus says the LORD\, you s\nSaint Joh
  n the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:4wvcy0-1szeehe@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270412
-DTEND;VALUE=DATE:20270413
-SUMMARY:☦️ Basil the Confessor
-DESCRIPTION:Saints\, Feasts\, and Readings for 04/12/2027 Saints and Feast
- s: Basil the Confessor\; Sergius II\, Patriarch of Constantinople\; Mothe
- r Anthousa\; Akakios of Kavsokalyvia Strict Fast Old Testament Reading: I
- saiah 37:33-38:6 "Therefore thus says the LORD concerning \nSaint John th
- e Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:xbizv-1t9e06d@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270413
-DTEND;VALUE=DATE:20270414
-SUMMARY:☦️ Martin the Confessor
-DESCRIPTION:Saints\, Feasts\, and Readings for 04/13/2027 Saints and Feast
- s: Martin the Confessor\; Theodosios the Martyr\; Zoilos the Martyr Stric
- t Fast Old Testament Reading: Isaiah 40:18-31 Thus says the LORD: To whom
-  then will you liken God\, or what likeness compare with \nSaint John the
-  Theologian Greek Orthodox Church
 URL:https://www.stjohnclearlake.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1477,19 +1412,6 @@ DTEND;VALUE=DATE:20270509
 SUMMARY:HEP Cooking Club Mother's Day Breakfast
 DESCRIPTION:Saint Basil the Great Greek Orthodox Church
 URL:https://www.stbasilstx.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:z008hi-ezl9wh@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270510
-DTEND;VALUE=DATE:20270511
-SUMMARY:Simon the Zealot & Apostle
-DESCRIPTION:Saints\, Feasts\, and Readings for 05/10/2027 Saints and Feast
- s: Simon the Zealot & Apostle\; Laurence of Egypt\; Isodora of Egypt Epis
- tle Reading: I Corinthians 4:9-16 Brethren\, God has exhibited us apostle
- s as last of all\, like men sentenced to death\; because we\nSaint John t
- he Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:329ly0-eplo7i@greek-community-events
@@ -1620,5 +1542,15 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 05/21/2027 Saints and Feast
  10:9-16 The Lord said\, "I am the door\; if any one enters\nSaint John th
  e Theologian Greek Orthodox Church
 URL:https://www.stjohnclearlake.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ros1kr-19nwba4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271010
+SUMMARY:Original Greek Festival
+LOCATION:3511 Yoakum Blvd\, Houston
+DESCRIPTION:The Original Greek Festival
+URL:https://www.greekfestival.org/pages/attending
 END:VEVENT
 END:VCALENDAR
