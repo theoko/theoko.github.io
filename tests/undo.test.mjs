@@ -20,11 +20,13 @@ test('undo: the only folder it deletes is the one of n, and it asks before each 
   for (const system of ['mac', 'linux', 'fedora', 'arch']) { const r = spawnSync('bash', ['-n'], { input: undoScript(on(system)) }); assert.equal(r.status, 0, r.stderr.toString()); }
 });
 
-// The two scripts against a make-believe Ubuntu: programs that only write down that they were called.
+// The two scripts against a make-believe Ubuntu: programs that only write down that they were called. The path holds nothing else but these small helpers, so that a Go of the real computer does not count.
+const HELP = ['bash', 'cat', 'chmod', 'dirname', 'grep', 'mkdir', 'mv', 'rm', 'sed', 'tee', 'touch', 'uname'];
 const fake = (here = []) => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'undo-')), bin = path.join(home, 'bin'), put = (n, text) => fs.writeFileSync(path.join(bin, n), '#!/bin/bash\n' + text, { mode: 0o755 }); fs.mkdirSync(bin); fs.mkdirSync(path.join(home, 'pkg')); for (const [p, b] of here) { fs.writeFileSync(path.join(home, 'pkg', p), ''); put(b, 'true'); }
+  for (const n of HELP) fs.symlinkSync(['/usr/bin', '/bin'].map(d => path.join(d, n)).find(f => fs.existsSync(f)), path.join(bin, n));
   put('sudo', '"$@"'); put('apt-get', `echo "apt-get $*" >> "$HOME/log"; mode=$1; shift; for p in "$@"; do case $p in -*) ;; *) case $mode in install) touch "$HOME/pkg/$p"; [ $p = golang-go ] && p=go; printf '#!/bin/bash\\n' > "$HOME/bin/$p"; chmod +x "$HOME/bin/$p";; remove) rm -f "$HOME/pkg/$p"; [ $p = golang-go ] && p=go; rm -f "$HOME/bin/$p";; esac;; esac; done; true`); put('dpkg-query', 'for p; do :; done; [ -e "$HOME/pkg/$p" ] && echo "ii "');
-  const run = (text, args = [], input = '') => { const f = path.join(home, 'x.sh'); fs.writeFileSync(f, text); const r = spawnSync('/bin/bash', [f, ...args], { input, encoding: 'utf8', env: { HOME: home, PATH: `${bin}:/usr/bin:/bin` } }); return r.stdout + r.stderr; };
+  const run = (text, args = [], input = '') => { const f = path.join(home, 'x.sh'); fs.writeFileSync(f, text); const r = spawnSync('/bin/bash', [f, ...args], { input, encoding: 'utf8', env: { HOME: home, PATH: bin } }); return r.stdout + r.stderr; };
   return { run, there: () => fs.readdirSync(path.join(home, 'pkg')).sort(), notes: () => fs.readFileSync(path.join(home, NOTES), 'utf8').split('\n').filter(Boolean), log: () => fs.readFileSync(path.join(home, 'log'), 'utf8') };
 };
 const P = on('linux', ['go', 'ffmpeg']), Q = on('linux', ['go', 'ffmpeg', 'nginx']);
