@@ -40,6 +40,7 @@ function card({ g, m, K }, { title }) {
 const about = moves => h('div', { class: 'panel stack' }, h('h3', {}, 'Where the numbers come from'),
   h('p', {}, `These are not market quotes, because quotes for stock options cannot be shown here for free. Each put is priced with the Black-Scholes formula from two things: how much the share moved between ${day(moves.days[0])} and ${day(moves.days[1])}, in closing prices that the SEC publishes, and what the insiders paid, taken as today’s price.`),
   h('p', {}, 'So use it as a yardstick. Look up the same put at your broker and type its bid. The card then says whether the market pays more or less than last year’s movement justifies.'),
+  h('p', {}, h('a', { href: '#backtest=puts' }, 'Did these odds hold?'), ' Five years of insider purchases with a put sold on each one.'),
   h('p', {}, 'You choose the risk and the page finds the strike. The chance of being at a loss at some point before the end is larger than the chance of ending there. Earnings and news can move a share far more than a normal month. Not investment advice.'));
 
 /** tools: { title, more, groups(n) }, where groups gives the purchases of the last n filing days by company. */

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">
+<title>teddy, who owns what</title>
+<meta name="description" content="A map of who owns what: well-known funds and members of the House of Representatives, and the companies they have in common. From public filings.">
+<meta property="og:title" content="teddy, who owns what">
+<meta property="og:description" content="Well-known funds and members of Congress, and the companies that more than one of them bought. From public filings.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c1016">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="../assets/fresh.js"></script>
+<link rel="stylesheet" href="map.css">
+</head>
+<body>
+<canvas id="sky" tabindex="0" aria-label="Map of owners and companies. Arrow keys move, plus and minus zoom."></canvas>
+<div id="hud" class="glass">
+  <div class="top"><a class="logo" href="./"><span class="t">t</span>eddy</a><a class="back" href="../">all projects</a></div>
+  <nav class="maps" aria-label="Maps"><a href="graph.html">pages</a><a href="money.html" aria-current="page">who owns what</a></nav>
+  <div class="sub" id="stats">reading the filings…</div>
+  <div class="field"><input id="gq" type="text" placeholder="A company, a fund or a member" aria-label="Find on the map" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="clr" id="gclr" type="button" aria-label="Clear" hidden>×</button><div class="gs-list" id="gslist" hidden></div></div>
+  <div class="tools" id="who" role="group" aria-label="Whose shares"></div>
+  <div class="note" id="note" aria-live="polite"></div>
+</div>
+<aside id="sheet" class="glass" hidden></aside>
+<div id="legend" class="glass">
+  <div class="leg-modes">colour by: <button class="lmode sel" type="button" data-m="kind">who it is</button> · <button class="lmode" type="button" data-m="com">what clusters together</button></div>
+  <div id="leg-items"></div>
+  <div class="leg-help" id="help"></div>
+</div>
+<div id="zoom" class="glass"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zfit" aria-label="Show the whole map">⤢</button></div>
+<div id="tip" hidden></div>
+<script type="module" src="money-page.js"></script>
+</body>
+</html>
