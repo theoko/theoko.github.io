@@ -34,6 +34,7 @@ on:
       - "dev-env-ai/files.js"
       - "tsearch/build.js"
       - "tsearch/text.js"
+      - "tsearch/pack.js"
       - "tsearch/seeds.js"
       - "tsearch/notes.json"
 

@@ -98,7 +98,7 @@ const slug = s => s.toLowerCase().replace(/\bon rails\b|\W/g, '');
  */
 export function begin(stacks, tools = []) {
   const each = (c, f) => (typeof c === 'string' ? f(c) : Object.fromEntries(Object.entries(c).map(([os, x]) => [os, f(x)]))), own = stacks.filter(s => s.project.some(c => JSON.stringify(c).includes('my-app'))).length > 1, db = Object.keys(SERVERS).find(id => tools.includes(id));
-  const of = s => { const to = c => (own ? c.replace(/\bmy-app\b/g, `${slug(s.name)}-app`) : c), d = DATABASE[s.name], flag = d ? d[db] ?? d.none ?? '' : ''; return { to, make: c => each(c, x => to(x) + (/^mix phx\.new |\bgem exec rails new /.test(x) ? flag : '')), served: d ? flag !== (d.none ?? '') : false }; };
+  const of = s => { const to = c => (own ? c.replace(/\bmy-app\b/g, `${slug(s.name)}-app`) : c), d = DATABASE[s.name], flag = d ? d[db] ?? d.none ?? '' : ''; return { to, make: c => each(c, x => to(x) + (/^mix phx\.new |\brails"? new /.test(x) ? flag : '')), served: d ? flag !== (d.none ?? '') : false }; };
   const old = stacks.find(s => PYTHON[s.name]);
   return {
     asks: new Map(old ? [['python', { range: PYTHON[old.name], from: old.name }]] : []),

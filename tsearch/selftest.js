@@ -16,7 +16,7 @@ function inside(q) {
 }
 
 async function run() {
-  const t0 = performance.now(), [d, ix] = await Promise.all([loadData('tsearch/docs.json'), loadData('tsearch/index.json')]), t1 = performance.now(); E = await Engine.build(d.docs, ix); const t2 = performance.now();
+  const t0 = performance.now(), [d, ix, ready] = await Promise.all([loadData('tsearch/docs.json'), loadData('tsearch/index.json'), loadData('tsearch/words.json').catch(() => null)]), t1 = performance.now(); E = await Engine.build(d.docs, ix, { ready }); const t2 = performance.now();
   const rows = []; for (const c of CASES) { const t = performance.now(), r = check(E, c); rows.push({ ...c, ...r, ms: performance.now() - t }); if (rows.length % 8 === 0) await new Promise(k => setTimeout(k)); }
   const good = rows.filter(r => r.ok).length, near = rows.filter(r => !r.ok && r.place > 0 && r.place <= 5).length, notes = d.docs.filter(x => x[3]).length, names = (ix.also || []).reduce((s, x) => s + (x ? x.split('|').length : 0), 0), mid = rows.map(r => r.ms).sort((a, b) => a - b)[rows.length >> 1];
   fill($('#sub'), h('b', {}, `${good} of ${rows.length}`), ` searches put the right page first${near ? `, and ${near} more have it in the first five` : ''}. They ran just now, in your browser, on the same index and code as the search page. The list was written by hand and shows the misses too.`);
