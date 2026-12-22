@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek festivals\, parades and dances
 X-WR-TIMEZONE:UTC
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1cobp3u-wp68my@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T190000Z
-DTEND:20261223T200000Z
-SUMMARY:Chicago: Ifest Dancing
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:13jwkl1-18ye0kp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T190000Z
@@ -144,19 +135,10 @@ DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
 URL:https://www.saintdemetrioselmhurst.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1rwg0zj-16firvl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270205
-DTEND;VALUE=DATE:20270208
-SUMMARY:Tampa and Tarpon Springs: Greek Festival
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:tlve2o-16firvl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270205
-DTEND;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
 SUMMARY:Tampa and Tarpon Springs: Super Greek Fest
 LOCATION:St. Stefanos 3600 76th St N\, St Pete\, FL
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
