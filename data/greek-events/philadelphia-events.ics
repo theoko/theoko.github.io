@@ -6,17 +6,8 @@ X-WR-CALNAME:Greek events: Philadelphia
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:c4xiyy-j1opor@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20261221
-DTEND;VALUE=DATE:20261223
-SUMMARY:NO SERVICES
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1t98zfr-8l4kqq@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261224
 SUMMARY:ZITI -1 lb.
@@ -24,80 +15,8 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:19gq0na-12y8dxk@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261221T203000Z
-DTEND:20261221T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:okgie3-17rzt9v@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261221T230000Z
-DTEND:20261222T003000Z
-SUMMARY:NO Greek School (Children 4\,5\,6) -- Christmas recess
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:4r8j26-1dp8mje@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261221T233000Z
-DTEND:20261222T003000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:23vvpt-c4znp4@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261221T233000Z
-DTEND:20261222T010000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1pejf9x-bu1fxb@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261222T003000Z
-DTEND:20261222T013000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:13ejy7r-c2ds8d@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261222T203000Z
-DTEND:20261222T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1arwz99-1g15hvk@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261222T230000Z
-DTEND:20261223T000000Z
-SUMMARY:Daughters of Penelope
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jkwsqh-1duiot8@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261222T233000Z
-DTEND:20261223T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1qvxh86-jlnx2p@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:40 Day Litourgies-Sarantalitourgo
@@ -105,185 +24,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:16crey1-jlnx2p@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261226
-SUMMARY:Greek School closed
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1i8f935-jlnx2p@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:REDUCED DAY-PRESCHOOL CLOSES EARLY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:xnzpgq-kncfgb@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261223T223000Z
-DTEND:20261224T003000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:fhkn6c-13gpdsh@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261223T223000Z
-DTEND:20261224T000000Z
-SUMMARY:NO Greek School (Children 1\,3) -- Christmas Recess
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1401zuh-10cv3fo@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261223T230000Z
-DTEND:20261224T003000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:167c225-66mmp0@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261224T000000Z
-DTEND:20261224T010000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:fcm7s6-jvniro@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:Christmas Eve
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:18s9i7j-jvniro@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20270104
-SUMMARY:PRESCHOOL WINTER BREAK
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:11yq28i-swsf46@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261224T130000Z
-DTEND:20261224T140000Z
-SUMMARY:ROYAL HOURS
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:15sg6qg-1q4qtjf@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261224T140000Z
-DTEND:20261224T163000Z
-SUMMARY:Christmas Eve -Great Hours
-LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
- 63\, USA
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://oramadesign.wixstudio.com/st-george/event-details/christmas-ev
- e-great-hours
-END:VEVENT
-BEGIN:VEVENT
-UID:3l2eef-cr32bo@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261224T150000Z
-DTEND:20261224T160000Z
-SUMMARY:Great Hours
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:9glwbw-uk7953@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261225T000000Z
-DTEND:20261225T010000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1txzlup-k5n4gn@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:Christmas Day
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:s0n6f7-k5n4gn@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:OFFICE CLOSED
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:103npxx-isou84@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261225T140000Z
-DTEND:20261225T163000Z
-SUMMARY:Christmas - Holy Nativity
-LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
- 63\, USA
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://oramadesign.wixstudio.com/st-george/event-details/christmas-ho
- ly-nativity
-END:VEVENT
-BEGIN:VEVENT
-UID:1exs1ta-kfmq5m@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20261226
-DTEND;VALUE=DATE:20261227
-SUMMARY:BAPTISM
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:wiey3w-kpmbul@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1v5x7of-kpmbul@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:No choir
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:oo8sox-kpmbul@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:Saint Stephen
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:2h3xdv-kpmbul@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:YK Christmas Sales
@@ -291,237 +33,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:9da46w-15wauhy@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261227T140000Z
-DTEND:20261227T163000Z
-SUMMARY:Sunday after Nativity
-LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
- 63\, USA
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://oramadesign.wixstudio.com/st-george/event-details/sunday-after
- -nativity-2
-END:VEVENT
-BEGIN:VEVENT
-UID:1m0f19u-nskp58@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261227T173000Z
-DTEND:20261227T183000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:yanypc-nskp58@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261227T173000Z
-DTEND:20261227T191500Z
-SUMMARY:NO Adult Greek School -- Intermediate I\, II\, & Advanced - Christ
- mas Recess
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1xu83mb-k6jypv@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261227T192000Z
-DTEND:20261227T210000Z
-SUMMARY:NO Adult Greek School -- Beginners I/II -- Christmas Recess
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ozk4tp-2xkxxh@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261228T000000Z
-DTEND:20261228T040000Z
-SUMMARY:GOYA Christmas Dance \, Clifton
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:17qpfew-gjsag0@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20270102
-SUMMARY:Greek School closed
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1p4na1x-udj7vz@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261228T203000Z
-DTEND:20261228T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:wmzdau-1my3lnc@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261228T230000Z
-DTEND:20261229T003000Z
-SUMMARY:NO Greek School (Children 4\,5\,6) —Christmas recess
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:acnvg9-u804o5@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261228T233000Z
-DTEND:20261229T003000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ylssee-jjzp8z@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261228T233000Z
-DTEND:20261229T010000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:190hlxq-olbuzc@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261229T003000Z
-DTEND:20261229T013000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1lxjese-1pukdcw@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261229T203000Z
-DTEND:20261229T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1meqxgs-d4vyqx@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261229T233000Z
-DTEND:20261230T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:8xqqec-roubi9@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261230T223000Z
-DTEND:20261231T000000Z
-SUMMARY:NO Greek School (Children 1\,3) -- Christmas Recess
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:snujvt-1ve7cc4@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261230T230000Z
-DTEND:20261231T003000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1hmtjy5-1ts96s4@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261231T000000Z
-DTEND:20261231T010000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:19evaof-k5q9ym@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:New Year's Eve
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tmt9k3-1uow1tp@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261231T203000Z
-DTEND:20261231T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:123pzs9-xfwwfg@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20261231T233000Z
-DTEND:20270101T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1j9pbc2-1mhcmih@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270101T000000Z
-DTEND:20270101T010000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:bh03u5-1o5mtz8@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270102T140000Z
-DTEND:20270102T180000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1lbq6sg-jd4whw@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
-SUMMARY:BAPTISM
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:15klbj9-jd4whw@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:18m7lqe-jd4whw@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
-SUMMARY:no choir
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:v6ylcb-jd4whw@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
-SUMMARY:Second Tray-Philotpochos
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:sza900-jd4whw@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:VASILOPITA EVENT hosted by Philo
@@ -529,44 +42,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1gy374s-1nyuyx9@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270103T173000Z
-DTEND:20270103T191500Z
-SUMMARY:Adult Greek School -- Intermediate I\, II\, & Advanced
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:yftvmb-1nyuyx9@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270103T173000Z
-DTEND:20270103T183000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1x51l74-12vmh8i@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270103T192000Z
-DTEND:20270103T210000Z
-SUMMARY:Adult Greek School -- Beginners I/II
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1eled2f-j35asx@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
-SUMMARY:Greek School resumes
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:lzo79v-j35asx@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:NJ Metropolis Vasilopita
@@ -574,26 +51,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1kpj244-a0kqqu@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270104T203000Z
-DTEND:20270104T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:c6pl2d-15osp7t@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270104T230000Z
-DTEND:20270105T003000Z
-SUMMARY:Greek School (Children 4\,5\,6)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1wgu35s-1hv3a78@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270104T230000Z
 DTEND:20270105T010000Z
 SUMMARY:NJ Met Vasilopita in Pway
@@ -601,251 +60,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:ryxe7s-4qescc@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270104T233000Z
-DTEND:20270105T003000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:vxy3xr-17ctgvm@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270104T233000Z
-DTEND:20270105T010000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:qr6d8n-amcofd@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270105T003000Z
-DTEND:20270105T013000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1da8vxn-it5p3y@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
-SUMMARY:GOYA: Monthly mtg
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:5o3fyr-tklyzx@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270105T203000Z
-DTEND:20270105T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:yky3yp-1bp4l3@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270105T230000Z
-DTEND:20270106T003000Z
-SUMMARY:GOYA: Monthly Meeting
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:zuv6k9-1vcqvks@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270105T233000Z
-DTEND:20270106T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:g4zpeu-f5dmr5@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270106T000000Z
-DTEND:20270106T010000Z
-SUMMARY:AHEPA Executive Meeting
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:251ei1-3j7wya@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270106T000000Z
-DTEND:20270106T020000Z
-SUMMARY:P.C. mtg
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:qdwelf-ij63ez@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:Greek School closed
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vf9dq9-ij63ez@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:HOLY THEOPHANY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:cb9dd-1wdmky2@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270106T223000Z
-DTEND:20270106T233000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:m5mj4g-1qsun31@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270106T223000Z
-DTEND:20270107T003000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1u2d1ya-dnygcj@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270106T223000Z
-DTEND:20270107T000000Z
-SUMMARY:Greek School (Children 1\,3)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ielv-ub72kq@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270106T230000Z
-DTEND:20270107T003000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:al22ld-sn6awx@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270106T233000Z
-DTEND:20270107T003000Z
-SUMMARY:Greek Dance Interm.Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:r16qt6-j4z9m7@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270107T000000Z
-DTEND:20270107T010000Z
-SUMMARY:Festival committee mtg
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:84airn-1isrdt2@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270107T000000Z
-DTEND:20270107T010000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:5h4l3t-1mj360k@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270107T003000Z
-DTEND:20270107T013000Z
-SUMMARY:GOYA Dance Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1mqybsg-i96hq0@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270107
-DTEND;VALUE=DATE:20270108
-SUMMARY:St John the Baptist
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1pie2rt-9d2p07@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270107T203000Z
-DTEND:20270107T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1rg31mf-n16qum@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270107T233000Z
-DTEND:20270108T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ltzitk-atnnv3@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270108T000000Z
-DTEND:20270108T010000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:lwpl8y-z2as08@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270108T000000Z
-DTEND:20270108T010000Z
-SUMMARY:Philoptochos Board mtg
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ansafo-1ohdkkd@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270109T140000Z
-DTEND:20270109T210000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1kho87k-ij2xx0@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:BAPTISM
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:16ena45-ij2xx0@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1rxpnu8-ij2xx0@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:GOYA-GREEK DANCE BAKE SALE
@@ -853,189 +69,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:g19dsa-ij2xx0@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:no choir
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:i0nivg-cdm659@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270110T173000Z
-DTEND:20270110T191500Z
-SUMMARY:Adult Greek School -- Intermediate I\, II\, & Advanced
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:n9636f-cdm659@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270110T173000Z
-DTEND:20270110T183000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:146hbng-1qbhqfm@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270110T192000Z
-DTEND:20270110T210000Z
-SUMMARY:Adult Greek School -- Beginners I/II
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:rufdoa-t8vjt0@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270111T203000Z
-DTEND:20270111T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1t3njkb-2qvf07@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270111T230000Z
-DTEND:20270112T003000Z
-SUMMARY:Greek School (Children 4\,5\,6)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:17r7zvu-1wimcdy@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270111T233000Z
-DTEND:20270112T003000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1fd91yt-1wrx5zw@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270111T233000Z
-DTEND:20270112T010000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:62faim-968r68@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270112T000000Z
-DTEND:20270112T010000Z
-SUMMARY:DVYC Meeting Broomall
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:udlkt5-e6b25n@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270112T003000Z
-DTEND:20270112T013000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:92e36g-vbmbk5@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270112T163000Z
-DTEND:20270112T180000Z
-SUMMARY:Seniors Lunch
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:hgf9a3-vljyx@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270112T203000Z
-DTEND:20270112T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:okv7lp-akd4uo@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270112T233000Z
-DTEND:20270113T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:gu7n1c-3pc6zd@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270113T000000Z
-DTEND:20270113T010000Z
-SUMMARY:AHEPA MEETING
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:uxocrf-kk5k1b@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270113T000000Z
-DTEND:20270113T013000Z
-SUMMARY:Philoptochos meeting
-DESCRIPTION:office@saintsophiachurch.org&lt\; mailto:office@ saintsophiach
- urch.org &gt\; p/w: STSophia0917\nSaint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ina9nv-9n3g2o@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270113T223000Z
-DTEND:20270113T233000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1m0yv8e-1do3s1r@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270113T223000Z
-DTEND:20270114T003000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:xrd7vc-ll2t19@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270113T223000Z
-DTEND:20270114T000000Z
-SUMMARY:Greek School (Children 1\,3)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:jb1xal-1ed8t5k@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270113T230000Z
-DTEND:20270114T003000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:rpgier-az4wr7@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270113T233000Z
-DTEND:20270114T003000Z
-SUMMARY:Greek Dance Interm.Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:o9810j-az4wr7@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270113T233000Z
 DTEND:20270114T013000Z
 SUMMARY:PTO mtg-take down Christmas decorations
@@ -1043,71 +78,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:ctb8pt-cmr9fs@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270114T000000Z
-DTEND:20270114T010000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1649vhj-1ycc08u@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270114T003000Z
-DTEND:20270114T013000Z
-SUMMARY:GOYA Dance Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:3j9cyd-13vucw7@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270114T203000Z
-DTEND:20270114T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:ldq7nr-1hjyeqm@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270114T233000Z
-DTEND:20270115T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:14tzdbs-zqz1qj@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270115T000000Z
-DTEND:20270115T010000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:vfknzx-1lgw8sw@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270115T200000Z
-DTEND:20270116T000000Z
-SUMMARY:Tournament Prep
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1m5lude-hz3qj2@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
-SUMMARY:BAPTISM
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:17h507i-1msnp5x@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270118
 SUMMARY:GOYA Basketball Tournament
@@ -1116,17 +88,8 @@ DESCRIPTION:2700 Riva Road Annapolis MD Springhill Suites 189 Admiral Coch
 URL:https://holytrinitywilmington.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:11n1lu0-1vgr6kh@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270116T140000Z
-DTEND:20270116T180000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1a4hg36-2x7knh@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270117T000000Z
 DTEND:20270117T010000Z
 SUMMARY:GOYA TOURNAMENT DANCE
@@ -1134,53 +97,8 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitywilmington.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:14gq29c-i93c81@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1lavr21-1lk4gtk@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270117T173000Z
-DTEND:20270117T191500Z
-SUMMARY:Adult Greek School -- Intermediate I\, II\, & Advanced
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:oothc6-1lk4gtk@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270117T173000Z
-DTEND:20270117T183000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:145caet-11me2zr@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270117T192000Z
-DTEND:20270117T210000Z
-SUMMARY:Adult Greek School -- Beginners I/II
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:10fgx78-gb64d8@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270118
-DTEND;VALUE=DATE:20270119
-SUMMARY:NO PRESCHOOL
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1lbgfb1-uu18za@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270118T050000Z
 DTEND:20270119T050000Z
 SUMMARY:PTO-SKYZONE EVENT
@@ -1188,197 +106,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:enli0p-u5qknv@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270118T203000Z
-DTEND:20270118T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tnqjhc-1avo3kc@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270118T230000Z
-DTEND:20270119T003000Z
-SUMMARY:Greek School (Children 4\,5\,6)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ibb1rp-1pjjqkh@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270118T233000Z
-DTEND:20270119T003000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:5s1y3u-gd7hd3@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270118T233000Z
-DTEND:20270119T010000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:7gqvw2-kecjp0@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270119T003000Z
-DTEND:20270119T013000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:b3u2ki-1e7ejcs@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270119T203000Z
-DTEND:20270119T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:14zpl8g-crn765@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270119T233000Z
-DTEND:20270120T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:dggd74-xrws2o@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270120T003000Z
-DTEND:20270120T013000Z
-SUMMARY:GOYA Dist II & NONJYC Districts-PVP meetings\, Westfield
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1a4cvhl-1ctwv0e@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270120T223000Z
-DTEND:20270120T233000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1fmhngc-roedj1@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270120T223000Z
-DTEND:20270121T003000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:5a0ffa-x0ck2r@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270120T223000Z
-DTEND:20270121T000000Z
-SUMMARY:Greek School (Children 1\,3)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1af29jn-1ughe5y@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270120T230000Z
-DTEND:20270121T003000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:mvn5bh-125irwt@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270120T233000Z
-DTEND:20270121T003000Z
-SUMMARY:Greek Dance Interm.Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1nxgyef-16hbtom@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270121T000000Z
-DTEND:20270121T010000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ofxcq9-1n5sctc@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270121T003000Z
-DTEND:20270121T013000Z
-SUMMARY:GOYA Dance Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:d91e9x-1jjm5ej@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270121T203000Z
-DTEND:20270121T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:12am3kf-19bgi56@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270121T233000Z
-DTEND:20270122T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:mfnpr8-qnh4j3@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270122T000000Z
-DTEND:20270122T010000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1prq4vy-1eg2p6q@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
-SUMMARY:BAPTISM
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:hisy0g-1oevtu5@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270123T140000Z
-DTEND:20270123T180000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:196mgju-1d24opv@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270124
-DTEND;VALUE=DATE:20270125
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1siyset-1d24opv@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Fellowship Hour:PTO
@@ -1387,7 +116,7 @@ URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:58nhg9-1d24opv@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Greek School 3 Hierarchs Program
@@ -1395,206 +124,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:vl2ap3-dzowg6@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270124T173000Z
-DTEND:20270124T191500Z
-SUMMARY:Adult Greek School -- Intermediate I\, II\, & Advanced
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:13j3gsc-dzowg6@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270124T173000Z
-DTEND:20270124T183000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1172hdr-119gtll@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270124T192000Z
-DTEND:20270124T210000Z
-SUMMARY:Adult Greek School -- Beginners I/II
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1y6bpq9-u6pvvj@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270125T203000Z
-DTEND:20270125T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:173ir13-3315by@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270125T230000Z
-DTEND:20270126T000000Z
-SUMMARY:GOYA WRAP UP MEETING
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1qbmscg-fahrjo@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270125T230000Z
-DTEND:20270126T003000Z
-SUMMARY:Greek School (Children 4\,5\,6)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:3tdg75-1f0do5@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270125T233000Z
-DTEND:20270126T003000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1bfqypi-1axhx4f@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270125T233000Z
-DTEND:20270126T010000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:f6zxoa-vax8rs@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270126T003000Z
-DTEND:20270126T013000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:8pmwp8-1o7h5wu@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270126T203000Z
-DTEND:20270126T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ubxsse-1mcqjej@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270126T230000Z
-DTEND:20270127T000000Z
-SUMMARY:Daughters of Penelope
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:i613g2-1ajd42f@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270126T233000Z
-DTEND:20270127T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:d0gnc4-1ibqprj@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270127T223000Z
-DTEND:20270127T233000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:f88qjl-13y792o@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270127T223000Z
-DTEND:20270128T003000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1l5fkx3-1u80716@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270127T223000Z
-DTEND:20270128T000000Z
-SUMMARY:Greek School (Children 1\,3)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1e4a8qq-ay1573@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270127T230000Z
-DTEND:20270128T003000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gw7t4k-1ec51lg@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270127T233000Z
-DTEND:20270128T003000Z
-SUMMARY:Greek Dance Interm.Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:y3gnce-1ghvsvz@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270128T000000Z
-DTEND:20270128T010000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:13qk7hs-1jytba9@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270128T003000Z
-DTEND:20270128T013000Z
-SUMMARY:GOYA Dance Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:13me5gm-7gcvk4@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270128T203000Z
-DTEND:20270128T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1cd1mtw-1doxt9h@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270128T233000Z
-DTEND:20270129T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:rfudzn-uyrff4@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270129T000000Z
-DTEND:20270129T010000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1m4a3hv-czh71i@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:DOP-Fundraiser
@@ -1602,35 +133,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:w9ty0j-czh71i@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
-SUMMARY:Three Hierarchs
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:cjaxz8-i6kumx@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270130T140000Z
-DTEND:20270130T180000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:5ahtpo-1ysgf34@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270130T170000Z
-DTEND:20270130T180000Z
-SUMMARY:Epistle Reader Lesson
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1wjnug4-tmgren@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270130T230000Z
 DTEND:20270131T000000Z
 SUMMARY:DOP-Pasta night for American Heart Association
@@ -1639,7 +143,7 @@ URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1bhjmxz-xbfwgy@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270130T230000Z
 DTEND:20270131T030000Z
 SUMMARY:Family Game Night
@@ -1647,287 +151,8 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:9y6ak4-d9gsqh@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270131
-DTEND;VALUE=DATE:20270201
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:12i39jt-160rrt8@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270131T173000Z
-DTEND:20270131T191500Z
-SUMMARY:Adult Greek School -- Intermediate I\, II\, & Advanced
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:oh7ic2-160rrt8@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270131T173000Z
-DTEND:20270131T183000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1rn5vip-12er1dv@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270131T192000Z
-DTEND:20270131T210000Z
-SUMMARY:Adult Greek School -- Beginners I/II
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:178sy14-d9orfa@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270201T203000Z
-DTEND:20270201T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1cosfqx-e2e48l@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270201T230000Z
-DTEND:20270202T003000Z
-SUMMARY:Greek School (Children 4\,5\,6)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:us2lag-1hdgmqs@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270201T233000Z
-DTEND:20270202T003000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:12h6p27-fqevwe@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270201T233000Z
-DTEND:20270202T010000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ry2per-1n04wfl@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270202T003000Z
-DTEND:20270202T013000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:61r525-13yncx4@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270202
-DTEND;VALUE=DATE:20270203
-SUMMARY:GOYA: Monthly mtg
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:gcycbx-1uktmrr@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270202T203000Z
-DTEND:20270202T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:yixktr-7jsuz9@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270202T230000Z
-DTEND:20270203T003000Z
-SUMMARY:GOYA: Monthly Meeting
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1qilepn-97tmn2@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270202T233000Z
-DTEND:20270203T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:undzg4-1n14z4n@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270203T000000Z
-DTEND:20270203T010000Z
-SUMMARY:AHEPA Executive Meeting
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:757r73-kwk3eg@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270203T000000Z
-DTEND:20270203T020000Z
-SUMMARY:P.C. mtg
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tnruyp-1oixwze@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270203T223000Z
-DTEND:20270203T233000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:nmkc04-8uxw51@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270203T223000Z
-DTEND:20270204T003000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1rllf9u-mr3vtj@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270203T223000Z
-DTEND:20270204T000000Z
-SUMMARY:Greek School (Children 1\,3)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:193rvlb-mgiem2@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270203T230000Z
-DTEND:20270204T003000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:hisoy9-kshmy9@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270203T233000Z
-DTEND:20270204T003000Z
-SUMMARY:Greek Dance Interm.Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jdj9um-1astiu7@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270204T000000Z
-DTEND:20270204T010000Z
-SUMMARY:Festival committee mtg
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:4m1lq3-1ye6a3m@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270204T000000Z
-DTEND:20270204T010000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:p6dmvx-f5td9g@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270204T003000Z
-DTEND:20270204T013000Z
-SUMMARY:GOYA Dance Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:hgvrlf-rkktuh@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270204T203000Z
-DTEND:20270204T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:j4rss9-119ceq8@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270204T233000Z
-DTEND:20270205T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:vt523q-ayjnwt@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270205T000000Z
-DTEND:20270205T010000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:5ziq8v-ayjnwt@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270205T000000Z
-DTEND:20270205T010000Z
-SUMMARY:GOYA Meeting & Sights and Sounds Prep
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1w2m6ul-15wkkrx@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270205
-DTEND;VALUE=DATE:20270206
-SUMMARY:GOYA-Valentine's Dance-Saint Anna
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:mkfhii-htnf97@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270206T140000Z
-DTEND:20270206T180000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1s8n190-14uijo5@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270207T000000Z
-DTEND:20270207T010000Z
-SUMMARY:YAL planning Meeting
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:12vx66e-15clddz@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270207
-DTEND;VALUE=DATE:20270208
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:xh1kgr-15clddz@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:Godparent's Luncheon
@@ -1936,7 +161,7 @@ URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1pxr1l6-gfqbga@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:GodParents Sunday
@@ -1945,7 +170,7 @@ URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:12ax7ep-d7git@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270207T163000Z
 DTEND:20270207T173000Z
 SUMMARY:Men's Fellowship: Chili Cook Off
@@ -1953,225 +178,8 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:b1n29f-3hr2je@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270207T173000Z
-DTEND:20270207T191500Z
-SUMMARY:Adult Greek School -- Intermediate I\, II\, & Advanced
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:153cyk4-3hr2je@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270207T173000Z
-DTEND:20270207T183000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:p86np3-112r6vp@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270207T192000Z
-DTEND:20270207T210000Z
-SUMMARY:Adult Greek School -- Beginners I/II
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1mitkz3-1y13vg5@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270208T203000Z
-DTEND:20270208T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:11qpume-1mig4qq@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270208T230000Z
-DTEND:20270209T003000Z
-SUMMARY:Greek School (Children 4\,5\,6)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1rot8df-1jeowpr@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270208T233000Z
-DTEND:20270209T003000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:10fyf38-lbu8ah@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270208T233000Z
-DTEND:20270209T010000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1eao9o-m8s1cq@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270209T003000Z
-DTEND:20270209T013000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1xufg4f-wi8ygq@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270209T163000Z
-DTEND:20270209T180000Z
-SUMMARY:Seniors Lunch
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:iyqogw-11nv226@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270209T203000Z
-DTEND:20270209T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:11fmcwi-nzr07r@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270209T233000Z
-DTEND:20270210T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1puxnsz-18gxfv6@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270210T000000Z
-DTEND:20270210T010000Z
-SUMMARY:AHEPA MEETING
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1kc69ws-1phgjxc@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270210T000000Z
-DTEND:20270210T013000Z
-SUMMARY:Philoptochos meeting
-DESCRIPTION:office@saintsophiachurch.org&lt\; mailto:office@ saintsophiach
- urch.org &gt\; p/w: STSophia0917\nSaint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:13l1yvf-166nbyv@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270210
-DTEND;VALUE=DATE:20270211
-SUMMARY:Haralambos the Holy Martyr
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:v43x4h-h9ea5y@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270210T223000Z
-DTEND:20270210T233000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1m689uc-1kmhlnp@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270210T223000Z
-DTEND:20270211T003000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1rchn4e-1okpdl7@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270210T223000Z
-DTEND:20270211T000000Z
-SUMMARY:Greek School (Children 1\,3)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1wy594b-m9ikam@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270210T230000Z
-DTEND:20270211T003000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:jlup79-klhsmt@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270210T233000Z
-DTEND:20270211T003000Z
-SUMMARY:Greek Dance Interm.Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:khkpgv-1cw0vz2@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270211T000000Z
-DTEND:20270211T010000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:eadv61-1ehenqg@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270211T003000Z
-DTEND:20270211T013000Z
-SUMMARY:GOYA Dance Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:nt2cxp-xisv5f@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270211T203000Z
-DTEND:20270211T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:x4wa93-18gaz42@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270211T233000Z
-DTEND:20270212T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1hntcz0-15q92x3@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270212T000000Z
-DTEND:20270212T010000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1w9sr0g-16qmjct@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 SUMMARY:MDF
@@ -2180,7 +188,7 @@ URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1wjscpf-16gmxnu@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:MDF
@@ -2188,26 +196,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1rluoko-5cjndh@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270213T140000Z
-DTEND:20270213T180000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:135tmde-152ox6z@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270214
-DTEND;VALUE=DATE:20270215
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1xxqd6a-152ox6z@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:MDF
@@ -2215,17 +205,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1gpo2yw-152ox6z@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270214
-DTEND;VALUE=DATE:20270215
-SUMMARY:Saint Anthimos FeastDay
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1v4pelp-152ox6z@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:SOUPER BOWL SUNDAY
@@ -2233,35 +214,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:amxof3-cbb7zi@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270214T173000Z
-DTEND:20270214T191500Z
-SUMMARY:Adult Greek School -- Intermediate I\, II\, & Advanced
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1t9ofs4-cbb7zi@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270214T173000Z
-DTEND:20270214T183000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jqybl3-1vladdt@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270214T192000Z
-DTEND:20270214T210000Z
-SUMMARY:Adult Greek School -- Beginners I/II
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:ze0cam-noojv5@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270214T230000Z
 DTEND:20270215T040000Z
 SUMMARY:AHEPA SUPERBOWL PARTY
@@ -2269,197 +223,8 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitywilmington.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:kvn8gg-14spbi0@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270215
-DTEND;VALUE=DATE:20270216
-SUMMARY:Greek School closed
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1qx11u9-14spbi0@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270215
-DTEND;VALUE=DATE:20270216
-SUMMARY:PRESCHOOL CLOSED
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:16v8im1-c7c5w7@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270215T203000Z
-DTEND:20270215T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1bg7e54-1tufbyk@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270215T230000Z
-DTEND:20270216T003000Z
-SUMMARY:Greek School (Children 4\,5\,6)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ef1j4p-1hpcq31@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270215T233000Z
-DTEND:20270216T003000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1uj2xby-zbyprb@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270215T233000Z
-DTEND:20270216T010000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:qfi4aa-3oi90g@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270216T003000Z
-DTEND:20270216T013000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jyeup0-10pk0me@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270216T203000Z
-DTEND:20270216T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:11jak6i-155ynof@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270216T233000Z
-DTEND:20270217T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:542hn-15coivy@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270217
-DTEND;VALUE=DATE:20270218
-SUMMARY:Saint Theodore
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:w4qnkc-1hm8uiv@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270217T223000Z
-DTEND:20270217T233000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gyv93t-dpd6hk@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270217T223000Z
-DTEND:20270218T003000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:lkg48v-pgl0gy@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270217T223000Z
-DTEND:20270218T000000Z
-SUMMARY:Greek School (Children 1\,3)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1d58y0q-s0oegn@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270217T230000Z
-DTEND:20270218T003000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1l74cu4-n0m3h8@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270217T233000Z
-DTEND:20270218T003000Z
-SUMMARY:Greek Dance Interm.Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:16tliwm-12hcz13@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270218T000000Z
-DTEND:20270218T010000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1o2bwq0-sk6f61@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270218T003000Z
-DTEND:20270218T013000Z
-SUMMARY:GOYA Dance Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1s5sk3y-5ssrv0@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270218T203000Z
-DTEND:20270218T223000Z
-SUMMARY:FC Basketball
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:eihwws-131rx99@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270218T233000Z
-DTEND:20270219T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gb9mrv-z5acfs@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270219T000000Z
-DTEND:20270219T010000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ftfw7a-1wh88rn@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270220T140000Z
-DTEND:20270220T180000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:ucu9pn-10rmd8@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270220T230000Z
 DTEND:20270221T000000Z
 SUMMARY:GOYA Bowling
@@ -2467,17 +232,8 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:9gwzne-1xzhvz@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270221
-DTEND;VALUE=DATE:20270222
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:if5iil-1xzhvz@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 SUMMARY:PHILOPTOCHOS MEMBERSHIP EVENT
@@ -2485,26 +241,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:icc7f3-1xzhvz@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270221
-DTEND;VALUE=DATE:20270222
-SUMMARY:Second Tray: OCMC
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:u9x9b5-1xzhvz@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270221
-DTEND;VALUE=DATE:20270222
-SUMMARY:TRIODION BEGINS
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:us3kl4-xa1csp@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270221T163000Z
 DTEND:20270221T173000Z
 SUMMARY:Oratorical Festival
@@ -2512,98 +250,8 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:bzaqv7-1yc72c5@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270221T170000Z
-DTEND:20270221T180000Z
-SUMMARY:YAL Meeting
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1qqd0ib-z3s0u@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270221T173000Z
-DTEND:20270221T191500Z
-SUMMARY:Adult Greek School -- Intermediate I\, II\, & Advanced
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:uwr7cw-z3s0u@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270221T173000Z
-DTEND:20270221T183000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:8rrkgj-o8vp69@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270221T192000Z
-DTEND:20270221T210000Z
-SUMMARY:Adult Greek School -- Beginners I/II
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:127td2e-qwbk4i@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270222T230000Z
-DTEND:20270223T003000Z
-SUMMARY:Greek School (Children 4\,5\,6)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1wtkbyb-x26k8v@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270222T233000Z
-DTEND:20270223T003000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:17epijs-p8asgp@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270222T233000Z
-DTEND:20270223T010000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1dm0vzw-327tfe@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270223T003000Z
-DTEND:20270223T013000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:bifsty-7n5u53@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270223T230000Z
-DTEND:20270224T000000Z
-SUMMARY:Daughters of Penelope
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:bglbmq-1mo63ej@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270223T233000Z
-DTEND:20270224T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1s1ct38-19pl436@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270224T000000Z
 DTEND:20270224T010000Z
 SUMMARY:DVYC ZOOM
@@ -2611,98 +259,8 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitywilmington.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:17waux6-1aqyaf9@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270224T223000Z
-DTEND:20270224T233000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:ct8bxj-1k94g0m@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270224T223000Z
-DTEND:20270225T003000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ylurp9-1s6p8d4@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270224T223000Z
-DTEND:20270225T000000Z
-SUMMARY:Greek School (Children 1\,3)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:lgnzbc-1b43dy5@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270224T230000Z
-DTEND:20270225T003000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:10gxahy-4dxy86@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270224T233000Z
-DTEND:20270225T003000Z
-SUMMARY:Greek Dance Interm.Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:o0bwas-11txsxp@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270225T000000Z
-DTEND:20270225T010000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1qh47ma-oxi6wr@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270225T003000Z
-DTEND:20270225T013000Z
-SUMMARY:GOYA Dance Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1p20hz0-fachh5@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270225T233000Z
-DTEND:20270226T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:200aef-edbb64@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270226T000000Z
-DTEND:20270226T010000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1xym3el-1e0ai1@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270227
-DTEND;VALUE=DATE:20270228
-SUMMARY:BAPTISM
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1t35269-1e0ai1@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
 SUMMARY:SIGHTS&SOUNDS
@@ -2710,17 +268,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:7yrcrb-iq067e@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270227T140000Z
-DTEND:20270227T180000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:15adwgz-34wjrl@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270227T230000Z
 DTEND:20270228T030000Z
 SUMMARY:YAL Apokreatiko Glendi
@@ -2728,17 +277,8 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:7izrsl-3vwpqs@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270228
-DTEND;VALUE=DATE:20270301
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:pj75am-3vwpqs@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:Fellowship Hour-Philo
@@ -2746,17 +286,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1m37pkk-3vwpqs@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270228
-DTEND;VALUE=DATE:20270301
-SUMMARY:Second Tray-PTO
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:jdjgzp-15uxy2m@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270228T050000Z
 DTEND:20270301T050000Z
 SUMMARY:PTO mtg
@@ -2765,7 +296,7 @@ URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ms7hb0-15uxy2m@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270228T050000Z
 DTEND:20270301T050000Z
 SUMMARY:PTO SPANAKOPITA-TIROPITA SALE
@@ -2773,188 +304,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:jivj4s-vr7ybx@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270228T173000Z
-DTEND:20270228T191500Z
-SUMMARY:Adult Greek School -- Intermediate I\, II\, & Advanced
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1nh9uiv-vr7ybx@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270228T173000Z
-DTEND:20270228T183000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1xu51os-anzgn6@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270228T192000Z
-DTEND:20270228T210000Z
-SUMMARY:Adult Greek School -- Beginners I/II
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1xobhio-19w59r0@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270301T230000Z
-DTEND:20270302T003000Z
-SUMMARY:Greek School (Children 4\,5\,6)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1948rkh-1dab6od@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270301T233000Z
-DTEND:20270302T003000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:e8aiti-1ew7kqf@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270301T233000Z
-DTEND:20270302T010000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:18xbxtu-1yakrkw@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270302T003000Z
-DTEND:20270302T013000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:rphtm4-pca63d@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270302
-DTEND;VALUE=DATE:20270303
-SUMMARY:GOYA: Monthly mtg
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1pt3c4u-c6jmj0@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270302T230000Z
-DTEND:20270303T003000Z
-SUMMARY:GOYA: Monthly Meeting
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1nmbk76-1gp72av@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270302T233000Z
-DTEND:20270303T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:egn5et-fdanta@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270303T000000Z
-DTEND:20270303T010000Z
-SUMMARY:AHEPA Executive Meeting
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:atd92e-8k4mop@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270303T000000Z
-DTEND:20270303T020000Z
-SUMMARY:P.C. mtg
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:4p9hdg-1iiw7r3@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270303T223000Z
-DTEND:20270303T233000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:vjd26p-9abn2w@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270303T223000Z
-DTEND:20270304T003000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:2cjyt3-199av76@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270303T223000Z
-DTEND:20270304T000000Z
-SUMMARY:Greek School (Children 1\,3)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1dd9oei-ast2sf@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270303T230000Z
-DTEND:20270304T003000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ljzvk4-1e6wz6s@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270303T233000Z
-DTEND:20270304T003000Z
-SUMMARY:Greek Dance Interm.Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:169xmmr-1lhm0je@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270304T000000Z
-DTEND:20270304T010000Z
-SUMMARY:Festival committee mtg
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tz27k6-1ma2trb@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270304T000000Z
-DTEND:20270304T010000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:mms9i8-1jtl8vl@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270304T003000Z
-DTEND:20270304T013000Z
-SUMMARY:GOYA Dance Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:121pfz2-pw9dhb@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270305
 SUMMARY:TSIKNOPEMPTI
@@ -2962,44 +313,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:ebwvks-1e3yiql@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270304T233000Z
-DTEND:20270305T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:g71z9n-p1hvr4@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270305T000000Z
-DTEND:20270305T010000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:dw7jko-p1hvr4@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270305T000000Z
-DTEND:20270305T020000Z
-SUMMARY:GOYA Meeting & Tsiknopempti Meal
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:idiqxi-jif2m3@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270305T233000Z
-DTEND:20270306T003000Z
-SUMMARY:Kollyva Class
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:18v7qvw-qg8kv9@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 SUMMARY:APOKRIATIKO???
@@ -3007,26 +322,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:qcnbbp-qg8kv9@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270306
-DTEND;VALUE=DATE:20270307
-SUMMARY:SATURDAY OF SOULS
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:2hwm1o-9aue2t@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270306T143000Z
-DTEND:20270306T153000Z
-SUMMARY:Divine Litrugy
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1gn5waq-q68z6a@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
 SUMMARY:BAKE SALE
@@ -3034,26 +331,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:12sdhva-q68z6a@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270307
-DTEND;VALUE=DATE:20270308
-SUMMARY:BAPTISM
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1i29ke3-q68z6a@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270307
-DTEND;VALUE=DATE:20270308
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1l4im6c-q68z6a@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
 SUMMARY:GENERAL ASSEMBLY
@@ -3061,207 +340,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:8y8ei3-q68z6a@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270307
-DTEND;VALUE=DATE:20270308
-SUMMARY:MEATFARE SUNDAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:9oezmm-m3d5kf@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270307T173000Z
-DTEND:20270307T191500Z
-SUMMARY:Adult Greek School -- Intermediate I\, II\, & Advanced
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1njy14p-m3d5kf@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270307T173000Z
-DTEND:20270307T183000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:40mxg2-1rqtt1c@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270307T192000Z
-DTEND:20270307T210000Z
-SUMMARY:Adult Greek School -- Beginners I/II
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1afvd2u-r07s97@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270308
-DTEND;VALUE=DATE:20270313
-SUMMARY:Greek School report cards
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:19wrzq3-1unha6f@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270308T230000Z
-DTEND:20270309T003000Z
-SUMMARY:Greek School (Children 4\,5\,6)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1hrfv9i-v9wwz6@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270308T233000Z
-DTEND:20270309T003000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1grho41-q4tuek@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270308T233000Z
-DTEND:20270309T010000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1so6all-ydo6t3@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270309T003000Z
-DTEND:20270309T013000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:50zqv2-uoqt2z@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270309T163000Z
-DTEND:20270309T180000Z
-SUMMARY:Seniors Lunch
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:x0vkyz-1oscm7i@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270309T233000Z
-DTEND:20270310T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:j2d2bm-1qzcaxf@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270310T000000Z
-DTEND:20270310T010000Z
-SUMMARY:AHEPA MEETING
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1mium9p-1oeihsx@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270310T000000Z
-DTEND:20270310T013000Z
-SUMMARY:Philoptochos meeting
-DESCRIPTION:office@saintsophiachurch.org&lt\; mailto:office@ saintsophiach
- urch.org &gt\; p/w: STSophia0917\nSaint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:10mzq84-1jao08j@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270310T223000Z
-DTEND:20270310T233000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1uxw8w1-1w2h4bs@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270310T223000Z
-DTEND:20270311T003000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:79c7mz-1q2o7xq@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270310T223000Z
-DTEND:20270311T000000Z
-SUMMARY:Greek School (Children 1\,3)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:pl3te6-1myoujf@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270310T230000Z
-DTEND:20270311T003000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:mpq9gg-ig1erk@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270310T233000Z
-DTEND:20270311T003000Z
-SUMMARY:Greek Dance Interm.Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:sg4l8y-121bmln@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270311T000000Z
-DTEND:20270311T010000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1bdyng4-y5qel@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270311T003000Z
-DTEND:20270311T013000Z
-SUMMARY:GOYA Dance Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ka1k0m-l2b43@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270311T233000Z
-DTEND:20270312T020000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1d1q5id-1t0rcny@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270312T000000Z
-DTEND:20270312T010000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:sh7ql0-1uyh71g@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270314
 SUMMARY:GOYA lock in-Kolyva workshop
@@ -3270,7 +350,7 @@ URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1p035ds-1v8gsqf@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:FAMILY LENTEN RETREAT DAY
@@ -3278,26 +358,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1v4vj6v-1v8gsqf@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
-SUMMARY:SATURDAY OF SOULS
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:dgujdu-1jc9pr3@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270313T143000Z
-DTEND:20270313T153000Z
-SUMMARY:Divine Litrugy
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1i4eyki-eq0syr@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270313T230000Z
 DTEND:20270314T030000Z
 SUMMARY:Name that Tune
@@ -3305,35 +367,8 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1uew9ha-1uehzni@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270314
-DTEND;VALUE=DATE:20270315
-SUMMARY:BAPTISM (?)
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1dcjh3j-1uehzni@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270314
-DTEND;VALUE=DATE:20270315
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:120xgtt-1uehzni@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270314
-DTEND;VALUE=DATE:20270315
-SUMMARY:CHEESEFARE SUNDAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:if8lin-gi90gk@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270314T153000Z
 DTEND:20270314T163000Z
 SUMMARY:Philoptochos Cheese Fare Fundraiser
@@ -3341,243 +376,8 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:a44gjm-12f5gr@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270314T163000Z
-DTEND:20270314T181500Z
-SUMMARY:Adult Greek School -- Intermediate I\, II\, & Advanced
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ng9nex-12f5gr@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270314T163000Z
-DTEND:20270314T173000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:12kavaa-itm3tw@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270314T182000Z
-DTEND:20270314T200000Z
-SUMMARY:Adult Greek School -- Beginners I/II
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:127lbfs-1uohlch@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270315
-DTEND;VALUE=DATE:20270316
-SUMMARY:LENT BEGINS-ΚΑΘΑΡΑ ΔΕΥΤΕΡΑ
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1fxjch5-1it4xwt@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270315T220000Z
-DTEND:20270315T233000Z
-SUMMARY:Greek School (Children 4\,5\,6)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1xsot6o-1cyf3c4@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270315T223000Z
-DTEND:20270315T233000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1dcynbj-1blifdi@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270315T223000Z
-DTEND:20270316T000000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:82ig0r-1il3d0x@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270315T233000Z
-DTEND:20270316T003000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:nppbd7-16ti8pa@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270316T223000Z
-DTEND:20270317T010000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:dfwsof-1im3fpz@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270316T230000Z
-DTEND:20270317T000000Z
-SUMMARY:DVYC Meeting\, Wilmington
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:syhbzr-fgidgj@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270316T233000Z
-DTEND:20270317T003000Z
-SUMMARY:GOYA Dist II &NONjYC Districts -PVP meetings\, Westfield- Trenton 
- hosts!!!!
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1dbo289-tekhpm@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270317T213000Z
-DTEND:20270317T223000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:f780ik-4fwcqd@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270317T213000Z
-DTEND:20270317T233000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:jxjg76-et4w9r@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270317T213000Z
-DTEND:20270317T230000Z
-SUMMARY:Greek School (Children 1\,3)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1rcgvt3-1qd91be@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270317T220000Z
-DTEND:20270317T233000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:h6lio1-1op89nl@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270317T223000Z
-DTEND:20270317T233000Z
-SUMMARY:Greek Dance Interm.Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:x5xyqr-1hmte8q@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270317T230000Z
-DTEND:20270318T000000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:20wy8d-1j2jzys@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270317T233000Z
-DTEND:20270318T003000Z
-SUMMARY:GOYA Dance Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:9utuib-1tajkvm@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270318
-DTEND;VALUE=DATE:20270319
-SUMMARY:Greek School Rehearsal
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:w75uw1-k9m6so@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270318T223000Z
-DTEND:20270319T010000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:12o4n5q-9s2v7p@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270318T230000Z
-DTEND:20270319T000000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1pk704f-1svem8y@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270319T223000Z
-DTEND:20270319T233000Z
-SUMMARY:Salutations Service
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tqud81-1tufmrl@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270320
-DTEND;VALUE=DATE:20270321
-SUMMARY:SATURDAY OF SOULS
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:18o879z-118dfxe@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270320T130000Z
-DTEND:20270320T170000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1esnol8-zkco9l@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270320T133000Z
-DTEND:20270320T143000Z
-SUMMARY:Divine Litrugy
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:gvkifv-1tkg12m@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270321
-DTEND;VALUE=DATE:20270322
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1nd9kto-1tkg12m@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270321
 DTEND;VALUE=DATE:20270322
 SUMMARY:Fellowship Hour: PTO
@@ -3586,7 +386,7 @@ URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:dbrinu-1tkg12m@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270321
 DTEND;VALUE=DATE:20270322
 SUMMARY:GREEK SCHOOL MARCH 25th PROGRAM
@@ -3595,7 +395,7 @@ URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:s0prbv-1tkg12m@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270321
 DTEND;VALUE=DATE:20270322
 SUMMARY:LOUKOUMADES SALE-Philo
@@ -3603,161 +403,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:ownnhk-1tkg12m@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270321
-DTEND;VALUE=DATE:20270322
-SUMMARY:Second Tray: Philo
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:wzxykv-1tkg12m@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270321
-DTEND;VALUE=DATE:20270322
-SUMMARY:SUNDAY OF ORTHODOXY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:11kdmq2-1dm1wx3@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270321T163000Z
-DTEND:20270321T181500Z
-SUMMARY:Adult Greek School -- Intermediate I\, II\, & Advanced
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:14r5jmh-1dm1wx3@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270321T163000Z
-DTEND:20270321T173000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1i7jcm2-gdp92w@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270321T182000Z
-DTEND:20270321T200000Z
-SUMMARY:Adult Greek School -- Beginners I/II
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:17e4p7j-17klzdn@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270322T220000Z
-DTEND:20270322T233000Z
-SUMMARY:Greek School (Children 4\,5\,6)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1az0bea-vv5cla@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270322T223000Z
-DTEND:20270322T233000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:na4xwh-31yjls@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270322T223000Z
-DTEND:20270323T000000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:e8d56l-17j2b2r@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270322T233000Z
-DTEND:20270323T003000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:12d6yoz-1j3kyhm@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270323T220000Z
-DTEND:20270323T230000Z
-SUMMARY:Daughters of Penelope
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1wtbnen-1iw5wou@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270323T223000Z
-DTEND:20270324T010000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:w142jb-h4ab0g@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270324T213000Z
-DTEND:20270324T223000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tgcdi2-1w3u95v@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270324T213000Z
-DTEND:20270324T233000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vablk-1g9k7ml@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270324T213000Z
-DTEND:20270324T230000Z
-SUMMARY:Greek School (Children 1\,3)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:135l1nx-mbwqwo@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270324T220000Z
-DTEND:20270324T233000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:29pceh-13gjep4@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270324T230000Z
-DTEND:20270325T000000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tscbf0-1uoefui@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270325
-DTEND;VALUE=DATE:20270326
-SUMMARY:Annunciation of Theotokos
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:fjimos-1uoefui@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:Greek Independence Day
@@ -3765,26 +412,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ydqvar-1uoefui@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270325
-DTEND;VALUE=DATE:20270326
-SUMMARY:PRESCHOOL REDUCED DAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vuqmcu-1uoefui@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270325
-DTEND;VALUE=DATE:20270326
-SUMMARY:School closed
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:hilgwx-1az665m@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270325T220000Z
 DTEND:20270325T230000Z
 SUMMARY:YAL Sushi Night
@@ -3792,71 +421,8 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1o67out-1a4qsj4@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270325T223000Z
-DTEND:20270326T010000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:560ipy-1kz90d1@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270325T230000Z
-DTEND:20270326T000000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:4ap320-1ueeu5j@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270326
-DTEND;VALUE=DATE:20270405
-SUMMARY:PRESCHOOL SPRING BREAK
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:cfz4au-1ueeu5j@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270326
-DTEND;VALUE=DATE:20270327
-SUMMARY:Schools closed -Catholic Good Friday
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1a6k7mp-1t88ev0@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270326T223000Z
-DTEND:20270326T233000Z
-SUMMARY:Salutations Service
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:hhsoqu-mgktaz@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270327T130000Z
-DTEND:20270327T170000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:edo374-1rmit7t@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270328
-DTEND;VALUE=DATE:20270329
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1x46cni-51zzhx@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270328T160000Z
 DTEND:20270328T170000Z
 SUMMARY:Greek Independence Day Greek School Program
@@ -3864,161 +430,8 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitywilmington.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:m3mwsp-18mri1s@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270328T163000Z
-DTEND:20270328T181500Z
-SUMMARY:Adult Greek School -- Intermediate I\, II\, & Advanced
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1n6xhzu-18mri1s@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270328T163000Z
-DTEND:20270328T173000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1qtg7p5-ocnjtr@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270328T182000Z
-DTEND:20270328T200000Z
-SUMMARY:Adult Greek School -- Beginners I/II
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:tmkidm-1eglpeu@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270329T220000Z
-DTEND:20270329T233000Z
-SUMMARY:Greek School (Children 4\,5\,6)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vtidgb-1t1sk1j@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270329T223000Z
-DTEND:20270329T233000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:72pqtg-1lo87y5@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270329T223000Z
-DTEND:20270330T000000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ylgkbk-1py1a7m@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270329T233000Z
-DTEND:20270330T003000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ww3zkf-bjr8ha@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270330T223000Z
-DTEND:20270331T010000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:nk7411-9pstl6@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270331T213000Z
-DTEND:20270331T223000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1isyqkk-1lf20fd@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270331T213000Z
-DTEND:20270331T233000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1w59nxe-lkj39f@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270331T213000Z
-DTEND:20270331T230000Z
-SUMMARY:Greek School (Children 1\,3)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1i97mlv-16ohd6y@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270331T220000Z
-DTEND:20270331T233000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:s8lstn-1qpc0py@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270331T230000Z
-DTEND:20270401T000000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1mq2lq0-1m0nuet@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270401T223000Z
-DTEND:20270402T010000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:o3raxv-y0dxhk@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270401T230000Z
-DTEND:20270402T000000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:pcsvks-1uqetq1@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270402T223000Z
-DTEND:20270402T233000Z
-SUMMARY:Salutations Service
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1exf9tv-1ghkaxy@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270403T130000Z
-DTEND:20270403T170000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1yjjgc6-rj1o7x@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270403T220000Z
 DTEND:20270403T230000Z
 SUMMARY:Philoptochos Movie Night
@@ -4026,17 +439,8 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1t9wrp5-1h4sb94@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270404
-DTEND;VALUE=DATE:20270405
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:8p9vwv-1h4sb94@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
 SUMMARY:PHILLY PARADE
@@ -4044,17 +448,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:pex76p-1h4sb94@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270404
-DTEND;VALUE=DATE:20270405
-SUMMARY:VENERATION OF THE CROSS-STAVROPROSKINISIS
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:fjqcvu-w4kh9e@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270404T160000Z
 DTEND:20270404T170000Z
 SUMMARY:Greek Independence Day Parade
@@ -4062,242 +457,8 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:slbqhv-ugjpll@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270404T163000Z
-DTEND:20270404T173000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1sxbwd3-ugjpll@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270404T163000Z
-DTEND:20270404T181500Z
-SUMMARY:NO Adult Greek School -- Intermediate I\, II\, & Advanced
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:scj6uz-lby0dy@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270404T182000Z
-DTEND:20270404T200000Z
-SUMMARY:NO Adult Greek School -- Beginners I/II
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:mwx9rr-5byw0j@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270405T220000Z
-DTEND:20270405T233000Z
-SUMMARY:Greek School (Children 4\,5\,6)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:y4tqae-14k4npe@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270405T223000Z
-DTEND:20270405T233000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ueenyp-18q2sew@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270405T223000Z
-DTEND:20270406T000000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1c9u92t-17nvxjb@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270405T233000Z
-DTEND:20270406T003000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ar7v1n-1horin2@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270406
-DTEND;VALUE=DATE:20270407
-SUMMARY:GOYA: Monthly mtg
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1akv0wt-1tfug8n@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270406T220000Z
-DTEND:20270406T233000Z
-SUMMARY:GOYA: Monthly Meeting
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1o0b061-1ofs598@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270406T223000Z
-DTEND:20270407T010000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1wrf6m-178m35x@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270406T230000Z
-DTEND:20270407T000000Z
-SUMMARY:AHEPA Executive Meeting
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1lp6mm5-1vnd8lu@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270406T230000Z
-DTEND:20270407T010000Z
-SUMMARY:P.C. mtg
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1shpm9r-23adg@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270407T213000Z
-DTEND:20270407T223000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:80rkay-ygfnv7@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270407T213000Z
-DTEND:20270407T233000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:19mqfoc-1qpd7ap@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270407T213000Z
-DTEND:20270407T230000Z
-SUMMARY:Greek School (Children 1\,3)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:7u0mmx-1ay4jvo@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270407T220000Z
-DTEND:20270407T233000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:162goxr-7k0nhb@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270407T223000Z
-DTEND:20270407T233000Z
-SUMMARY:Greek Dance Interm.Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1mmzoxp-88lxn5@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270407T230000Z
-DTEND:20270408T000000Z
-SUMMARY:choir rehearsal
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1p2nosd-tro0lg@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270407T230000Z
-DTEND:20270408T000000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:17yi40b-19f7u3e@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270407T233000Z
-DTEND:20270408T003000Z
-SUMMARY:Festival committee mtg
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1itg5sj-19f7u3e@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270407T233000Z
-DTEND:20270408T003000Z
-SUMMARY:GOYA Dance Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1u52n9v-cfgqju@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270408T223000Z
-DTEND:20270409T010000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:x7qi7o-h1ilp3@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270408T230000Z
-DTEND:20270409T000000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:chvyi1-1xk8ygc@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270409T223000Z
-DTEND:20270409T233000Z
-SUMMARY:Salutations Service
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:lftrjn-snme46@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270410T130000Z
-DTEND:20270410T170000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1szu0i7-1jmrvzu@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270411
-DTEND;VALUE=DATE:20270412
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:11egkez-4a13fo@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270411T154500Z
 DTEND:20270411T161500Z
 SUMMARY:Greek Independence Day Program
@@ -4305,234 +466,8 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1wbt3ml-1ljf4gb@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270411T163000Z
-DTEND:20270411T173000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:15mdmx-1ljf4gb@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270411T163000Z
-DTEND:20270411T181500Z
-SUMMARY:NO Adult Greek School -- Intermediate I\, II\, & Advanced
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1i0kygl-49i0uc@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270411T182000Z
-DTEND:20270411T200000Z
-SUMMARY:NO Adult Greek School -- Beginners I/II
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:115nl0r-12u5bof@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270412T220000Z
-DTEND:20270412T233000Z
-SUMMARY:Greek School (Children 4\,5\,6)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:msmabq-ivo2vu@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270412T223000Z
-DTEND:20270412T233000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1whgo7p-77563o@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270412T223000Z
-DTEND:20270413T000000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:aqwmrl-1g1ky8v@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270412T233000Z
-DTEND:20270413T003000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:3xtae6-lxt9xb@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270413T153000Z
-DTEND:20270413T170000Z
-SUMMARY:Seniors Lunch
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1s7gnqx-tee7h5@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270413T213000Z
-DTEND:20270413T223000Z
-SUMMARY:Beginners Dance class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:zhhf63-cbsj9u@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270413T223000Z
-DTEND:20270414T010000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:cnp95m-cbsj9u@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270413T223000Z
-DTEND:20270413T233000Z
-SUMMARY:Intermediate Dance class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1uxkfz2-27jbcr@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270413T230000Z
-DTEND:20270414T000000Z
-SUMMARY:AHEPA MEETING
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:artial-10lgvkp@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270413T230000Z
-DTEND:20270414T003000Z
-SUMMARY:Philoptochos meeting
-DESCRIPTION:office@saintsophiachurch.org&lt\; mailto:office@ saintsophiach
- urch.org &gt\; p/w: STSophia0917\nSaint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:99moby-1iggmtz@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270413T233000Z
-DTEND:20270414T010000Z
-SUMMARY:GOYA Dance class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:12lo06z-ylr87o@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270414T213000Z
-DTEND:20270414T223000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:g8s2y6-418hin@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270414T213000Z
-DTEND:20270414T233000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:tsd3l8-19ehb35@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270414T213000Z
-DTEND:20270414T230000Z
-SUMMARY:Greek School (Children 1\,3)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:8f6361-6ycqt0@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270414T220000Z
-DTEND:20270414T233000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:65913j-12lcwdr@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270414T223000Z
-DTEND:20270414T233000Z
-SUMMARY:Greek Dance Interm.Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1me7sst-79qyap@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270414T230000Z
-DTEND:20270415T000000Z
-SUMMARY:choir rehearsal
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:dnhjnx-c4ejzo@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270414T230000Z
-DTEND:20270415T000000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:17h8ptv-8xrpyi@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270414T233000Z
-DTEND:20270415T003000Z
-SUMMARY:GOYA Dance Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1cr4f0p-1816cvg@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270415T223000Z
-DTEND:20270416T010000Z
-SUMMARY:EWG
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tuyrs2-1bbzvk9@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270415T230000Z
-DTEND:20270416T000000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1xepf2d-fyse2w@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270416T223000Z
-DTEND:20270416T233000Z
-SUMMARY:Salutations Service
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1qgo3x9-1pz19mv@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270417T130000Z
 DTEND:20270417T200000Z
 SUMMARY:EWG-long day
@@ -4540,197 +475,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1uxr8d0-1houo51@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270418
-DTEND;VALUE=DATE:20270419
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1cm6w0t-1xxydcv@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270418T160000Z
-DTEND:20270418T170000Z
-SUMMARY:YAL Meeting
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:fke4xx-12ay7s4@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270418T163000Z
-DTEND:20270418T181500Z
-SUMMARY:Adult Greek School -- Intermediate I\, II\, & Advanced
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1daqx2m-12ay7s4@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270418T163000Z
-DTEND:20270418T173000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1trdacd-yoxhcr@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270418T182000Z
-DTEND:20270418T200000Z
-SUMMARY:Adult Greek School -- Beginners I/II
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:12t45me-p2l4ui@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270419T220000Z
-DTEND:20270419T233000Z
-SUMMARY:Greek School (Children 4\,5\,6)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:78botr-9x828j@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270419T223000Z
-DTEND:20270419T233000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:19q18mg-nekd6p@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270419T223000Z
-DTEND:20270420T000000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:io0ix0-1xaf5q6@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270419T233000Z
-DTEND:20270420T003000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:kaywb3-nk26gf@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270420T213000Z
-DTEND:20270420T223000Z
-SUMMARY:Beginners Dance class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:qmmcbo-rfhtd8@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270420T220000Z
-DTEND:20270420T230000Z
-SUMMARY:Daughters of Penelope Meeting
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1t0bgg8-jkgiac@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270420T223000Z
-DTEND:20270420T233000Z
-SUMMARY:Intermediate Greek Dance class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ll2khs-p74rz5@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270420T233000Z
-DTEND:20270421T010000Z
-SUMMARY:GOYA Greek Dance class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:u2k5sz-150yuy4@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270421T213000Z
-DTEND:20270421T223000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:137pjje-1e2plnj@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270421T213000Z
-DTEND:20270421T233000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1222wqs-1dn4be5@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270421T213000Z
-DTEND:20270421T230000Z
-SUMMARY:Greek School (Children 1\,3)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1czyrx9-1y4uzy4@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270421T220000Z
-DTEND:20270421T233000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1koljw7-13medqv@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270421T223000Z
-DTEND:20270421T233000Z
-SUMMARY:Greek Dance Interm.Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:10o6va5-1uutki1@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270421T230000Z
-DTEND:20270422T000000Z
-SUMMARY:choir rehearsal
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:133uv4t-1bido8@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270421T230000Z
-DTEND:20270422T000000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:3zfran-1wiuc5u@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270421T233000Z
-DTEND:20270422T003000Z
-SUMMARY:GOYA Dance Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:ut4bch-1tzqrhi@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270422T223000Z
 DTEND:20270423T010000Z
 SUMMARY:EWG-End of year event
@@ -4738,17 +484,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1hm5agw-1r0vv93@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270422T230000Z
-DTEND:20270423T000000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1ekgmvt-cwmg9v@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270424
 SUMMARY:Feastday of St. George
@@ -4756,17 +493,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:malb2e-cwmg9v@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270423
-DTEND;VALUE=DATE:20270424
-SUMMARY:PRESCHOOL CLOSED
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1f752de-cwmg9v@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270424
 SUMMARY:SPIRIT OF LENT CONCERT-Union\, NJ
@@ -4774,26 +502,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1etcbo1-1nitcz1@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270423T040000Z
-DTEND:20270424T040000Z
-SUMMARY:PTO set up for Communion Breakfast and Palm Sunday
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:m3voze-eakgqq@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270424
-DTEND;VALUE=DATE:20270425
-SUMMARY:SATURDAY OF LAZARUS
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:13sxta2-a81jnc@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270424T040000Z
 DTEND:20270425T040000Z
 SUMMARY:PTO-Communion Breakfast and Palm making
@@ -4801,26 +511,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:wtfs54-ekk2fp@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270425
-DTEND;VALUE=DATE:20270426
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:16ovgiv-1okbkdw@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270425
-DTEND;VALUE=DATE:20270502
-SUMMARY:HOLY WEEK
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1jk1fzx-ekk2fp@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270425
 DTEND;VALUE=DATE:20270426
 SUMMARY:Lambades\, Tsoureki sale
@@ -4828,26 +520,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:uijrz6-ekk2fp@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270425
-DTEND;VALUE=DATE:20270426
-SUMMARY:Second Tray:PTO
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:w04d61-ekk2fp@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270425
-DTEND;VALUE=DATE:20270426
-SUMMARY:ΒΑΪΩΝ- PALM SUNDAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1hgc0n0-m0y6xn@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270425T040000Z
 DTEND:20270426T040000Z
 SUMMARY:PTO-Fish Luncheon and Egg Hunt
@@ -4855,179 +529,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1z0i731-ge35so@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270425T163000Z
-DTEND:20270425T181500Z
-SUMMARY:Adult Greek School -- Intermediate I\, II\, & Advanced
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:11yjh3y-ge35so@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270425T163000Z
-DTEND:20270425T173000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1e4i8et-vmkcd3@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270425T182000Z
-DTEND:20270425T200000Z
-SUMMARY:Adult Greek School -- Beginners I/II
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:5y8j1w-dql9cs@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270426
-DTEND;VALUE=DATE:20270501
-SUMMARY:Greek School closed
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:dcx2ym-dql9cs@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270426
-DTEND;VALUE=DATE:20270427
-SUMMARY:HOLY MONDAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:bb05a2-1lh6daw@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270426T220000Z
-DTEND:20270426T233000Z
-SUMMARY:No Greek School (Children 4\,5\,6) —Pascha Recess
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:biwc2y-i32gwj@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270426T223000Z
-DTEND:20270427T000000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:fzc5h8-e0kv1r@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270427
-DTEND;VALUE=DATE:20270428
-SUMMARY:HOLY TUESDAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:t9v2uq-feivim@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270428
-DTEND;VALUE=DATE:20270429
-SUMMARY:HOLY WEDNESDAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jhkcfs-gff71z@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270428T213000Z
-DTEND:20270428T223000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1qr76ad-19f5ick@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270428T213000Z
-DTEND:20270428T233000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1yhxsjj-1twt7ki@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270428T213000Z
-DTEND:20270428T230000Z
-SUMMARY:NO Greek School (Children 1\,3) — Pascha Recess
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:yt84yi-qcfvs7@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270428T220000Z
-DTEND:20270428T233000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:vx7tkc-1kuwhzg@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270428T223000Z
-DTEND:20270428T233000Z
-SUMMARY:Greek Dance Interm.Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:dnovye-7wh45j@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270428T230000Z
-DTEND:20270429T000000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:2mkaug-1qegto9@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270428T233000Z
-DTEND:20270429T003000Z
-SUMMARY:GOYA Dance Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1hsct85-foih7l@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270429
-DTEND;VALUE=DATE:20270430
-SUMMARY:HOLY THURSDAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:ogg0ch-f851rm@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270429T230000Z
-DTEND:20270430T000000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1o1jhwi-eumtmn@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270430
-DTEND;VALUE=DATE:20270501
-SUMMARY:HOLY FRIDAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:4cn719-14f7ntt@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270430T040000Z
 DTEND:20270501T040000Z
 SUMMARY:PTO-Myrophores in church
@@ -5036,7 +539,7 @@ URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1qzmbll-1lpehw6@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270430T150000Z
 DTEND:20270430T190000Z
 SUMMARY:Holy Friday Retreat
@@ -5044,99 +547,8 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1aukd3n-1uk7b8u@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270501
-DTEND;VALUE=DATE:20270502
-SUMMARY:HOLY SATURDAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tomkge-1ua7pjv@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270502
-DTEND;VALUE=DATE:20270503
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:s57lrh-1ua7pjv@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270502
-DTEND;VALUE=DATE:20270503
-SUMMARY:ΑΓΙΟΝ ΠΑΣΧΑ-HOLY PASCHA
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1u6z4sd-z4kqa2@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270502T041500Z
-DTEND:20270502T061500Z
-SUMMARY:Resurrection Service
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:9ig034-5pl9ya@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270502T163000Z
-DTEND:20270502T173000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:mrhe4i-5pl9ya@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270502T163000Z
-DTEND:20270502T181500Z
-SUMMARY:NO Adult Greek School -- Intermediate I\, II\, & Advanced —PASCH
- A
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:14v2ru-5pl9ya@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270502T163000Z
-DTEND:20270502T173000Z
-SUMMARY:NO GREEK SCHOOL
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:2oqujy-1c68ohp@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270502T182000Z
-DTEND:20270502T200000Z
-SUMMARY:NO Adult Greek School -- Beginners I/II —PASCHA
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:13l60yw-1u083uw@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270503
-DTEND;VALUE=DATE:20270504
-SUMMARY:BRIGHT MONDAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:2qqf28-1u083uw@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270503
-DTEND;VALUE=DATE:20270504
-SUMMARY:Greek School closed
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:2ewn1r-awm28b@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270503T153000Z
 DTEND:20270503T163000Z
 SUMMARY:Luncheon
@@ -5145,7 +557,7 @@ URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1i61qai-pmva5r@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270503T160000Z
 DTEND:20270503T170000Z
 SUMMARY:Celeberation Luncheon
@@ -5153,197 +565,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1xg9bjg-x8q7ps@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270503T220000Z
-DTEND:20270503T233000Z
-SUMMARY:Greek School (Children 4\,5\,6)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:csjy11-j49wix@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270503T223000Z
-DTEND:20270503T233000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:2e2fri-128sip7@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270503T223000Z
-DTEND:20270504T000000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:14lom12-d8c0fw@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270503T233000Z
-DTEND:20270504T003000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1mwp78s-1vy5bpp@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270504
-DTEND;VALUE=DATE:20270505
-SUMMARY:GOYA: Monthly mtg
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1c06zgj-1vy5bpp@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270504
-DTEND;VALUE=DATE:20270505
-SUMMARY:SAINTS OF PENDELI COMMEMORATION DAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:k2e5bu-8fypko@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270504T220000Z
-DTEND:20270504T233000Z
-SUMMARY:GOYA: Monthly Meeting
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:79u8oh-1s5nd5q@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270504T230000Z
-DTEND:20270505T000000Z
-SUMMARY:AHEPA Executive Meeting
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:93aqja-1u4bj4l@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270504T230000Z
-DTEND:20270505T010000Z
-SUMMARY:P.C. mtg
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1mvip84-67spyb@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270505T213000Z
-DTEND:20270505T223000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:179cl39-1v7d4tk@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270505T213000Z
-DTEND:20270505T233000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:119cpx7-sauhcy@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270505T213000Z
-DTEND:20270505T230000Z
-SUMMARY:Greek School (Children 1\,3)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1fghlzu-1cwqdzf@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270505T220000Z
-DTEND:20270505T233000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:utr8k0-8e2y7k@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270505T223000Z
-DTEND:20270505T233000Z
-SUMMARY:Greek Dance Interm.Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1n4sgr7-forzk6@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270505T230000Z
-DTEND:20270506T000000Z
-SUMMARY:Festival committee mtg
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:139whya-15bmfx3@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270505T230000Z
-DTEND:20270506T000000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1swu8bk-1mexfa5@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270505T233000Z
-DTEND:20270506T003000Z
-SUMMARY:GOYA Dance Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:d3gi5v-1h0khpw@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270506T230000Z
-DTEND:20270507T000000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:njmf6u-1sma3e1@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270508
-DTEND;VALUE=DATE:20270509
-SUMMARY:GOYA Indoor Olympics
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1r6q57n-1scahp2@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270509
-DTEND;VALUE=DATE:20270510
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1rfd0bd-1scahp2@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270509
-DTEND;VALUE=DATE:20270510
-SUMMARY:Fellowship Hour offered by Philoptochos
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:vhv2hk-1scahp2@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
 SUMMARY:MOTHER OF THE YEAR CELEBRATION
@@ -5351,44 +574,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1uednij-1scahp2@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270509
-DTEND;VALUE=DATE:20270510
-SUMMARY:SUNDAY OF THOMAS
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:beeasa-zlgz7r@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270509T163000Z
-DTEND:20270509T181500Z
-SUMMARY:Adult Greek School -- Intermediate I\, II\, & Advanced
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:r94dtt-zlgz7r@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270509T163000Z
-DTEND:20270509T173000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1qfls2i-1280syg@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270509T182000Z
-DTEND:20270509T200000Z
-SUMMARY:Adult Greek School -- Beginners I/II
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:lrz9je-16ng33y@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270509T220000Z
 DTEND:20270510T000000Z
 SUMMARY:Parish Concert
@@ -5396,44 +583,8 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:llor7g-1evzobk@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270510T220000Z
-DTEND:20270510T233000Z
-SUMMARY:Greek School (Children 4\,5\,6)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:qhz8bd-1b1ho19@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270510T223000Z
-DTEND:20270510T233000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:12bfwqm-kdj24b@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270510T223000Z
-DTEND:20270511T000000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:448hw6-1sjdce8@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270510T233000Z
-DTEND:20270511T003000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:nf6gcj-1tg5qyz@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270511
 DTEND;VALUE=DATE:20270515
 SUMMARY:ELLINOMATHEIA
@@ -5441,126 +592,8 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:vippxt-zwbk70@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270511T153000Z
-DTEND:20270511T170000Z
-SUMMARY:Seniors Lunch
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:181bpd9-1yntybo@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270511T230000Z
-DTEND:20270512T000000Z
-SUMMARY:AHEPA MEETING
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1pgx382-xb6i7i@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270511T230000Z
-DTEND:20270512T003000Z
-SUMMARY:Philoptochos meeting
-DESCRIPTION:office@saintsophiachurch.org&lt\; mailto:office@ saintsophiach
- urch.org &gt\; p/w: STSophia0917\nSaint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1flbqsn-1tq5cny@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270512
-DTEND;VALUE=DATE:20270515
-SUMMARY:PRESCHOOL CLOSED
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1bmmkr0-1jw0xz@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270512T213000Z
-DTEND:20270512T223000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1dt6hv9-lmmebc@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270512T213000Z
-DTEND:20270512T233000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:qh6dsv-1xhm47y@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270512T213000Z
-DTEND:20270512T230000Z
-SUMMARY:Greek School (Children 1\,3)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:i0yhge-1azfmuv@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270512T220000Z
-DTEND:20270512T233000Z
-SUMMARY:Volleyball Practice
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:54rj98-15zdbvg@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270512T223000Z
-DTEND:20270512T233000Z
-SUMMARY:Greek Dance Interm.Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:uqntpy-19g9ivv@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270512T230000Z
-DTEND:20270513T000000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:8ppgos-1bixnk9@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270512T233000Z
-DTEND:20270513T003000Z
-SUMMARY:GOYA Dance Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:10elo29-lvtpim@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270513T230000Z
-DTEND:20270514T000000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:11wqf6-1uk45qv@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270515
-DTEND;VALUE=DATE:20270516
-SUMMARY:Saint Anna consecration
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1ejb9tz-piimjm@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270515T100000Z
 DTEND:20270515T190000Z
 SUMMARY:Flea Market
@@ -5568,26 +601,8 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:18w8ona-1uu3rfu@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270516
-DTEND;VALUE=DATE:20270517
-SUMMARY:BAPTISM
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vcnc47-1uu3rfu@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270516
-DTEND;VALUE=DATE:20270517
-SUMMARY:BEAUTIFICATION TRAY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:l1p7sm-zdeb7n@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270517
 SUMMARY:Graduation Sunday
@@ -5596,7 +611,7 @@ URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:148wosa-1uu3rfu@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270517
 SUMMARY:ORATORICAL FESTIVAL
@@ -5604,165 +619,12 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:k7yg8e-wgasuz@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270516T163000Z
-DTEND:20270516T181500Z
-SUMMARY:Adult Greek School -- Intermediate I\, II\, & Advanced
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ee3wb5-wgasuz@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270516T163000Z
-DTEND:20270516T173000Z
-SUMMARY:JOY/HOPE Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:11mkxn6-1e7hr84@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270516T182000Z
-DTEND:20270516T200000Z
-SUMMARY:Adult Greek School -- Beginners I/II
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:nptolt-8tgcnx@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270517T220000Z
-DTEND:20270517T233000Z
-SUMMARY:Greek School (Children 4\,5\,6)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:p7qtvc-tvo2us@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270517T223000Z
-DTEND:20270517T233000Z
-SUMMARY:Girls Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:11e6wj7-114eyx2@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270517T223000Z
-DTEND:20270518T000000Z
-SUMMARY:GOYA Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1yqzmff-1z0v9q9@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270517T233000Z
-DTEND:20270518T003000Z
-SUMMARY:Boys Basketball Practice
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:igdez9-rhzi2b@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270518T230000Z
-DTEND:20270519T000000Z
-SUMMARY:DVYC Meeting\, MEdia
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:yd818t-1eqdzxe@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270519T213000Z
-DTEND:20270519T223000Z
-SUMMARY:Beginners Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:htw3d0-xsvtl@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270519T213000Z
-DTEND:20270519T233000Z
-SUMMARY:Greek School
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:3w0fu2-7mz0df@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270519T213000Z
-DTEND:20270519T230000Z
-SUMMARY:Greek School (Children 1\,3)
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1p0z16x-t4gesp@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270519T223000Z
-DTEND:20270519T233000Z
-SUMMARY:Greek Dance Interm.Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:fyz5qj-h3y9za@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270519T230000Z
-DTEND:20270520T000000Z
-SUMMARY:ZOE Adult Greek Dance Practice
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:x04ljd-n8iipo@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270519T233000Z
-DTEND:20270520T003000Z
-SUMMARY:GOYA Dance Class
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1urb2u5-ps28vn@greek-community-events
-DTSTAMP:20261222T021400Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270520
 DTEND;VALUE=DATE:20270524
 SUMMARY:FESTIVAL
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1cxe8if-ps28vn@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270520
-DTEND;VALUE=DATE:20270524
-SUMMARY:NO SACRAMENTS
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:9f5igm-ps28vn@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART;VALUE=DATE:20270520
-DTEND;VALUE=DATE:20270522
-SUMMARY:PRESCHOOL CLOSED
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1sqc11z-v4gcn0@greek-community-events
-DTSTAMP:20261222T021400Z
-DTSTART:20270520T230000Z
-DTEND:20270521T000000Z
-SUMMARY:GOYA DANCE PRACTICE
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitywilmington.org/
 END:VEVENT
 END:VCALENDAR

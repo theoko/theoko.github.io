@@ -7,7 +7,7 @@ X-WR-TIMEZONE:Australia/Melbourne
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
 UID:15ajg0k-5embv7@greek-community-events
-DTSTAMP:20261222T021600Z
+DTSTAMP:20261201T000000Z
 DTSTART:20270102T000000Z
 DTEND:20270102T010000Z
 SUMMARY:SOLD OUT | Icons in Focus: 'Divine Thresholds' Guided Tours
@@ -15,31 +15,5 @@ LOCATION:Hellenic Museum\, 280 William St\, Melbourne VIC 3000\, Australia
 DESCRIPTION:This session is now sold out\, but other sessions are still av
  ailable.\nHellenic Museum
 URL:https://www.hellenic.org.au/event-details/icons-in-focus-jan27
-END:VEVENT
-BEGIN:VEVENT
-UID:1aes198-laixxw@greek-community-events
-DTSTAMP:20261222T021600Z
-DTSTART:20270103T230000Z
-DTEND:20270108T053000Z
-SUMMARY:Summer School 2027: Four-Subject Pass
-LOCATION:Hellenic Museum or Online\, 280 William St\, Melbourne VIC 3000\,
-  Australia
-DESCRIPTION:Bundle and save on Summer School 2027\, with short courses exp
- loring history\, philosophy\, literature\, theatre and more in the ancien
- t Greek and Roman worlds!\nHellenic Museum
-URL:https://www.hellenic.org.au/event-details/hmss-2027-pass
-END:VEVENT
-BEGIN:VEVENT
-UID:1pzelkj-laixxw@greek-community-events
-DTSTAMP:20261222T021600Z
-DTSTART:20270103T230000Z
-DTEND:20270108T000000Z
-SUMMARY:Summer School Short Course: Homer's Odyssey
-LOCATION:Hellenic Museum or Online\, 280 William St\, Melbourne VIC 3000\,
-  Australia
-DESCRIPTION:Delve deep into one of the world's greatest adventure stories\
- , in a short course for the Hellenic Museum's 2027 Annual Summer School.\
- nHellenic Museum
-URL:https://www.hellenic.org.au/event-details/hmss-2027-odyssey
 END:VEVENT
 END:VCALENDAR
