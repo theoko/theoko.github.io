@@ -4,14 +4,12 @@ import { dataTable } from '../assets/lib/table.js';
 import { barChart } from '../assets/lib/chart.js';
 import { loadData } from '../assets/lib/data.js';
 import { symbolOf } from './market.js';
-import { BANDS, PARTS, bandOf, verdict } from './gauge.js';
+import { BANDS, PARTS, bandOf, rowOf, verdict } from './gauge.js';
 
 const sign = (x, d = 1) => { if (x == null) return '—'; const t = Math.abs(x * 100).toFixed(d); return `${+t ? (x < 0 ? '−' : '+') : ''}${t}%`; }, tone = x => (x == null ? '' : x < 0 ? 'bad' : 'good'), num = n => n.toLocaleString('en-US'), usd = v => v.toLocaleString('en-US', { style: 'currency', currency: 'USD' }), day = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' }), date = d => `${day(d)}, ${d.slice(0, 4)}`;
 const LATER = { 21: '1 month', 63: '3 months', 126: '6 months' }, note = (...t) => h('p', { class: 'muted small', style: 'margin:4px 0 12px;max-width:46rem' }, ...t), set = { whose: 'good', order: 'fear', q: '', later: 63 }, WORDS = Object.values(PARTS).map(p => p[1]);
 let got; const file = () => (got ??= loadData('backtest/gauge.json').catch(e => { got = null; throw e; }));
 
-/** One company of the file as an object, or null when it has no number. */
-export function rowOf(d, ticker) { const t = symbolOf(ticker), v = Object.hasOwn(d.v, t) && d.v[t]; if (!v) return null; const own = Object.hasOwn(d.good, t) ? d.good[t] : null; return { key: t, t: own?.[0] || ticker, c: own?.[1] || '', score: v[0], parts: v.slice(1, 5), price: v[5], off: v[6] / 100, below: v[7] / 100, funds: own?.[2] || 0, pickers: own?.[3] || null, good: Boolean(own) }; }
 const dial = s => h('div', { class: 'dial', role: 'img', 'aria-label': `${s} of 100, ${BANDS[bandOf(s)][0].toLowerCase()}` }, h('i', { style: `left:${s}%` }));
 /** For the page of a company. Null when its price is not known well enough. */
 export const fearOf = ticker => file().then(d => { const r = rowOf(d, ticker); return r && { ...r, band: BANDS[bandOf(r.score)][0], day: date(d.day) }; }, () => null);
