@@ -2,7 +2,7 @@
 
 Newest first.
 
-## 3.0.0 (unreleased)
+## 3.0.0 (2026-12-22)
 
 - tSearch has its original look again: the teddy home page, results with a cited overview and a knowledge panel, AI, images, news, forums, finance, projects and maps, in light and dark.
 - The map is a page of its own again. It draws every page, names its clusters, shows a page alone with its neighbours and finds the path between any two.
