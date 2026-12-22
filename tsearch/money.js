@@ -1,6 +1,7 @@
 // The map of owners: well-known funds and members of the House on one side, the companies they bought on the other. It has the shape that the map of pages draws. No DOM.
 import { layout, louvain } from './build.js';
 import { title } from '../stock-trends/daily.js';
+import { company as plain } from '../stock-trends/house.js';
 
 export const KINDS = [['company', '#4fc3f7', 'companies'], ['fund', '#ffd54f', 'funds'], ['member', '#f06292', 'members of the House']];
 const MOST = 15, day = (d, n) => new Date(Date.parse(d + 'T00:00Z') - n * 864e5).toISOString().slice(0, 10);
@@ -10,11 +11,12 @@ export function lately(buys, until, days = 365) {
   const from = day(until, days), by = new Map(); for (const e of buys) if (e.d > from) for (const w of e.who) { const m = by.get(w) || by.set(w, new Map()).get(w), o = m.get(e.t) || { k: e.t, value: 0, d: e.d }; o.value += e.value / e.who.length; if (e.d > o.d) o.d = e.d; m.set(e.t, o); }
   return [...by].map(([who, m]) => ({ who, hold: [...m.values()].sort((a, b) => b.value - a.value || (a.d < b.d ? 1 : -1)).slice(0, MOST) }));
 }
-const END = /[\s,.]+(inc|incorporated|corp|corporation|co|company|ltd|limited|plc|com|new|del|the|sa|nv|ag|se|spa|ads|adr|s a|n v|hldgs?|holdings?|grp|group|class [a-c]|cl [a-c]|common stock.*|ordinary shares?.*|american depositary.*|sponsored.*|shs.*)$/i;
+const END = /[\s,.]+(inc|incorpor\w*|corp|corporat\w*|co|compa|compan|company|ltd|limit|limite|limited|p\.?l\.?c|com|new|del|the|and|n\.?v|s\.?a|l\.?p|ag|se|spa|ads|adr|s a|n v|(?<=inc|ltd|plc|hldgs) [su]|hldgs?|holdings?|grp|group|class [a-c]|cl [a-c]|common stock.*|ordinary shares?.*|american depositary.*|sponsored.*|shs.*)$/i;
 /** The name people use: “AMAZON COM INC” is Amazon. */
 export function brief(name, k = '') {
-  let s = String(name || '').replace(/\s+-\s+.*$/, '').replace(/\/[A-Z]{2,3}\/?$/i, '').trim(); for (let i = 0; i < 6; i++) { const t = s.replace(/[\s,.&]+$/, '').replace(END, ''); if (t === s || t.length < 2) break; s = t; }
-  return title(s).replace(/^The /, '').split(' ').map(w => (w.length > 1 && w.toUpperCase() === k ? k : w)).join(' ');
+  const loud = !/[a-z]/.test(plain(name)); let s = plain(name).replace(/\s+-\s+.*$/, '').replace(/\/[A-Z]{2,3}\/?$/i, '').trim(); for (let i = 0; i < 6; i++) { const t = s.replace(/[\s,.&]+$/, '').replace(END, ''); if (t === s || t.length < 2) break; s = t; }
+  // A name in capitals does not say which words are initials. A ticker of three letters or without a syllable is: CVS, ASML, but not Meta.
+  const initials = k.length < 4 || /[^AEIOUY]{3}/.test(k); if (loud) s = title(s).split(' ').map(w => (w.length > 1 && initials && w.toUpperCase() === k ? k : w)).join(' '); return s.replace(/^The /i, '');
 }
 /**
  * funds: [{ label, value, hold: [{ k, name, part, change, fund }] }], where fund marks shares of an index fund, which are no company. members: from lately(). names: ticker -> company.
