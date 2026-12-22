@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// For each city: ask OpenStreetMap for Greek community places, visit the ones with a website, and collect the events they publish as schema.org data or calendar feeds.
+// For each city: ask OpenStreetMap for Greek community places (once a week), visit the ones with a website, and collect the events they publish as schema.org data or calendar feeds.
 // Reads robots.txt first, asks each site for at most a few pages at one request a second, and refuses addresses that are not on the public web.
 // Usage: node scripts/greek-events.mjs [--city boston,chicago] [--minutes 20] [--out data/greek-events]
 import fs from 'node:fs'; import path from 'node:path'; import dns from 'node:dns/promises'; import { parseArgs } from 'node:util';
 import { Net, pool } from './lib/net.mjs'; import { checkUrl, isPrivateAddress } from '../argus/guard.js';
-import { CITIES, MIRRORS, overpassQuery, places } from '../greek-events/cities.js'; import { discover, dedupe, icsEvents, jsonLdEvents, robotsAllows, toIcs, toLocal } from '../greek-events/extract.js';
+import { CITIES, MIRRORS, overpassQuery, nominatimUrls, fromNominatim, places } from '../greek-events/cities.js'; import { discover, dedupe, icsEvents, jsonLdEvents, robotsAllows, toIcs, toLocal } from '../greek-events/extract.js';
 const { values: a } = parseArgs({ options: { city: { type: 'string' }, minutes: { type: 'string', default: '20' }, out: { type: 'string', default: 'data/greek-events' }, ahead: { type: 'string', default: '150' } } });
-const AGENT = 'GreekCommunityEvents', net = new Net({ ua: `${AGENT}/1.0`, perSec: { 'overpass.kumi.systems': 0.3, 'overpass-api.de': 0.2, 'calendar.google.com': 3 }, retries: 1, timeout: 25000 }), over = new Net({ ua: `${AGENT}/1.0`, defaultPerSec: 0.25, retries: 2, timeout: 120000 });
+const AGENT = 'GreekCommunityEvents', net = new Net({ ua: `${AGENT}/1.0`, perSec: { 'calendar.google.com': 3, 'nominatim.openstreetmap.org': 0.8 }, retries: 1, timeout: 25000 }), over = new Net({ ua: `${AGENT}/1.0`, defaultPerSec: 0.25, retries: 0, timeout: 45000 });
 const OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, wanted = a.city ? CITIES.filter(c => a.city.split(',').includes(c.id)) : CITIES;
 const read = f => { try { return JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')); } catch { return null; } }, write = (f, s) => { fs.mkdirSync(OUT, { recursive: true }); const p = path.join(OUT, f); fs.writeFileSync(p + '.tmp', s); fs.renameSync(p + '.tmp', p); };
 
@@ -34,11 +34,23 @@ async function site(p, win) {
   return { status: 'ok', events, feeds: used };
 }
 
-const index = [], report = [];
+const index = [], report = [], down = new Map(), DAY = 864e5;
+/** Places from the map: Nominatim first because it answers, then whatever Overpass adds. A mirror that fails twice is left alone for the rest of the run. */
+async function directory(c) {
+  const found = { elements: [] };
+  for (const u of nominatimUrls(c)) { const r = await net.get(u); if (r.ok) try { found.elements.push(...fromNominatim(JSON.parse(r.body)).elements); } catch { /* not JSON */ } else console.log(c.id, 'nominatim', r.error); }
+  for (const m of MIRRORS) {
+    if ((down.get(m) || 0) > 1) continue; const r = await over.get(m, { method: 'POST', body: 'data=' + encodeURIComponent(overpassQuery(c)), headers: { 'content-type': 'application/x-www-form-urlencoded' } });
+    try { if (!r.ok) throw new Error(r.error); const j = JSON.parse(r.body); if (j.remark) throw new Error(j.remark); found.elements.push(...j.elements); down.set(m, 0); break; } catch (e) { down.set(m, (down.get(m) || 0) + 1); console.log(c.id, new URL(m).host, e.message.slice(0, 80)); }
+  }
+  return places(found);
+}
+// The city that has waited longest goes first, so a run that is cut short does not always skip the same ones.
+const age = c => read(c.id + '.json')?.updated || ''; wanted.sort((x, y) => (age(x) < age(y) ? -1 : age(x) > age(y) ? 1 : 0));
 for (const c of wanted) {
-  const old = read(c.id + '.json'); let src = null;
-  if (Date.now() < until) for (const m of MIRRORS) { const r = await over.get(m, { method: 'POST', body: 'data=' + encodeURIComponent(overpassQuery(c)), headers: { 'content-type': 'application/x-www-form-urlencoded' } }); if (r.ok) { try { const l = places(JSON.parse(r.body)); if (l.length) { src = l; break; } } catch { /* the mirror answered with a page */ } } else console.log(c.id, new URL(m).host, r.error); }
-  const list = src || old?.sources; if (!list) { report.push(`${c.id}: no directory`); continue; }
+  if (Date.now() > until) break; const old = read(c.id + '.json'), recent = old?.directory && Date.now() - Date.parse(old.directory) < 6.5 * DAY; let list = old?.sources || [], directoryAt = old?.directory;
+  if (!recent) { const l = await directory(c); if (l.length) { list = l; directoryAt = new Date().toISOString().slice(0, 16) + 'Z'; } }
+  if (!list.length) { report.push(`${c.id}: no directory`); console.log(report.at(-1)); continue; }
   const today = toLocal(Date.now(), c.tz).slice(0, 10), win = { tz: c.tz, from: today, to: toLocal(Date.now() + a.ahead * 864e5, c.tz).slice(0, 10) };
   const withWeb = list.filter(p => p.web), byHost = new Map(); for (const p of withWeb) { const h = new URL(p.web).hostname; if (!/facebook|instagram|google\./.test(h) && !byHost.has(h)) byHost.set(h, p); }
   const got = await pool([...byHost.values()], 8, async p => ({ p, r: await site(p, win).catch(e => ({ status: 'error', why: e.message, events: [] })) }), until);
@@ -46,8 +58,8 @@ for (const c of wanted) {
   // A site that did not answer today keeps the events it had, so one bad night does not empty the calendar.
   for (const e of old?.events || []) if (!ok.has(e.source) && e.start.slice(0, 10) >= today) events.push(e);
   const final = dedupe(events).slice(0, 1500), stamp = new Date().toISOString().slice(0, 16) + 'Z';
-  write(c.id + '.json', JSON.stringify({ city: c.id, updated: stamp, tz: c.tz, sources: list, events: final }) + '\n'); write(c.id + '.ics', toIcs(final, { name: `Greek events: ${c.en}`, tz: c.tz, stamp })); write(c.id + '-events.ics', toIcs(final.filter(e => e.kind === 'event'), { name: `Greek events: ${c.en}`, tz: c.tz, stamp }));
+  write(c.id + '.json', JSON.stringify({ city: c.id, updated: stamp, directory: directoryAt, tz: c.tz, sources: list, events: final }) + '\n'); write(c.id + '.ics', toIcs(final, { name: `Greek events: ${c.en}`, tz: c.tz, stamp })); write(c.id + '-events.ics', toIcs(final.filter(e => e.kind === 'event'), { name: `Greek events: ${c.en}`, tz: c.tz, stamp }));
   report.push(`${c.id}: ${list.length} places, ${byHost.size} sites, ${ok.size} answered, ${final.length} dates (${final.filter(e => e.kind === 'event').length} events)`); console.log(report.at(-1)); if (process.env.GITHUB_ACTIONS) console.log('::notice title=greek-events::' + report.at(-1));
 }
 for (const c of CITIES) { const d = read(c.id + '.json'); if (d) index.push({ id: c.id, updated: d.updated, sources: d.sources.length, events: d.events.length }); }
-write('index.json', JSON.stringify(index) + '\n'); if (!index.length) process.exit(1);
+if (!index.length) process.exit(1); write('index.json', JSON.stringify(index) + '\n');

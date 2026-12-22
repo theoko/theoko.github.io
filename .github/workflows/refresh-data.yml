@@ -17,10 +17,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: refresh-data-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   collect:
     name: ${{ matrix.name }}
@@ -28,6 +24,9 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+    concurrency:
+      group: refresh-${{ matrix.folder }}-${{ github.ref }}
+      cancel-in-progress: false
     strategy:
       fail-fast: false
       matrix:

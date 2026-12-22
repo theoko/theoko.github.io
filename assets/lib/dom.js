@@ -51,7 +51,7 @@ export function tabs(bar, onShow) {
   const btns = $$('button[data-tab]', bar);
   const show = (id, push) => {
     if (!btns.some(b => b.dataset.tab === id)) id = btns[0].dataset.tab;
-    for (const b of btns) { const on = b.dataset.tab === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }
+    for (const b of btns) { const on = b.dataset.tab === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = b.offsetLeft - bar.offsetLeft - 24; }
     for (const p of $$('[data-panel]')) p.hidden = p.dataset.panel !== id;
     if (push) history.replaceState(null, '', '#' + id);
     onShow?.(id);
@@ -70,7 +70,7 @@ export function tabs(bar, onShow) {
   return show;
 }
 
-export const money = (n, d = 0) => (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+export const money = (n, d = 0) => (n < 0 && Math.abs(n) >= 0.5 / 10 ** d ? '−$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 export const compact = n => (n < 0 ? '−$' : '$') + Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(Math.abs(n));
 export const pct = (x, d = 1) => (x * 100).toFixed(d) + '%';
 
