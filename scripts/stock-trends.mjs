@@ -100,13 +100,13 @@ const jobs = []; if (only.has('news')) jobs.push(news()); if (only.has('insiders
 for (const r of await Promise.allSettled(jobs)) if (r.status === 'rejected') report.push('failed: ' + r.reason?.stack?.split('\n').slice(0, 2).join(' '));
 const daysOf = d => { try { return fs.readdirSync(path.join(OUT, d)).filter(f => /^\d{4}.*\.json$/.test(f)).map(f => f.slice(0, 10)).sort().reverse(); } catch { return []; } };
 const have = { insiders: daysOf('insiders'), holders: daysOf('holders') }; write('index.json', { updated: new Date().toISOString().slice(0, 16) + 'Z', ...have });
-/** The feed: every trading day on file in words, for feed readers. */
+/** Every trading day on file in words: one file for the page, two for feed readers. */
 if (have.insiders.length) {
   const files = k => Object.fromEntries(have[k].map(d => [d, read(`${k}/${d}.json`) || []])), insiders = files('insiders'), highs = {}; let known = null; try { known = JSON.parse(fs.readFileSync(path.join(OUT, '../backtest/moves.json'), 'utf8')); } catch { report.push('highs: no prices to compare with'); }
   // The highest price of the last year, only for the shares whose filings name a price far above it.
   if (known) { for (const r of Object.values(insiders).flat()) { const t = symbolOf(r.t), high = known.v[t]?.[4] ?? known.top?.[t]; if (high && impossible(r, { [t]: high })) highs[t] = high; } write('highs.json', highs); report.push(`highs: ${Object.keys(highs).length} shares filed at a price they did not have`); }
   const days = briefs({ highs, insiders, holders: files('holders'), congress: read('congress.json')?.filings, news: read('news.json')?.official }), site = 'https://theoko.github.io';
-  for (const [f, text] of [['feed.xml', feedXml(days, site)], ['feed.json', feedJson(days, site)]]) fs.writeFileSync(path.join(OUT, f), text); report.push(`feed: ${days.length} days, the last one ${days[0].day}`);
+  write('days.json', days); for (const [f, text] of [['feed.xml', feedXml(days, site)], ['feed.json', feedJson(days, site)]]) fs.writeFileSync(path.join(OUT, f), text); report.push(`feed: ${days.length} days, the last one ${days[0].day}`);
 }
 log(JSON.stringify({ report, net: net.stats }, null, 1));
 if (process.env.GITHUB_ACTIONS) for (const r of report) console.log(`::notice title=stock-trends::${r}`);
