@@ -1,10 +1,10 @@
 // The plan as tasks that VS Code runs one after the other in its own terminal. Pure functions that return text, nothing in here runs.
 // One file serves everyone on a project: each task holds the command for macOS, Windows and Linux, and VS Code picks the right one.
-import { ALREADY, plan } from './planner.js'; import { extensions, safe } from './files.js'; import { FIRST, anyLinux } from './linux.js'; import { follow, line, PATH, STOP } from './follow.js'; import { forSystem } from './start.js';
+import { ALREADY, plan, sign } from './planner.js'; import { extensions, safe } from './files.js'; import { FIRST, anyLinux } from './linux.js'; import { follow, line, PATH, STOP } from './follow.js'; import { forSystem } from './start.js';
 const SYSTEMS = [['osx', 'mac'], ['windows', 'win'], ['linux', 'linux']], FAMILIES = ['fedora', 'arch'], IN = /^cd "([^"]+)" && (.+)$/;
 // VS Code puts the whole command between double quotes for PowerShell, and reads ${…} as a name of its own. So neither may be in a command.
 const q = (s, os) => `'${String(s).replace(/'/g, os === 'win' ? "''" : "'\\''")}'`;
-const found = (s, os) => { const bin = s.check?.split(' ')[0]; return !bin ? '' : os === 'win' ? `$c = Get-Command ${bin} -ErrorAction SilentlyContinue; if ($c -and $c.Source -notlike '*\\WindowsApps\\*')` : os === 'mac' && s.id === 'cpp' ? 'if xcode-select -p >/dev/null 2>&1' : `if command -v ${bin} >/dev/null 2>&1`; };
+const found = (s, os) => { const bin = sign(s); return !bin ? '' : os === 'win' ? `$c = Get-Command ${bin} -ErrorAction SilentlyContinue; if ($c -and $c.Source -notlike '*\\WindowsApps\\*')` : os === 'mac' && s.id === 'cpp' ? 'if xcode-select -p >/dev/null 2>&1' : `if command -v ${bin} >/dev/null 2>&1`; };
 
 /** Installs one tool, or says which version is already there. */
 function install(s, os) {
