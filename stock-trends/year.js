@@ -42,14 +42,21 @@ export function insiderWeeks(ends, sets, v = {}) {
   }));
 }
 
-/** The files by letter: { A: { weeks, v: { TICKER: [price, …] }, i: { TICKER: [[week, …], …] } } }. Trades are kept only where there is a price to put them on. */
-export function files(ends, v, i) { const out = {}; for (const t of Object.keys(v).sort()) { const f = out[letterOf(t)] ||= { weeks: ends, v: {}, i: {} }; f.v[t] = v[t]; if (Object.hasOwn(i, t)) f.i[t] = i[t]; } return out; }
+/** The last day of a quarter such as 2026q3. The SEC's sets hold what was filed until then. */
+export const quarterEnd = q => shift(`${+q.slice(0, 4) + (q[5] === '4' ? 1 : 0)}-${String(q[5] % 4 * 3 + 1).padStart(2, '0')}-01`, -1);
+/** The files by letter: { A: { till, weeks, v: { TICKER: [price, …] }, i: { TICKER: [[week, …], …] } } }. Trades are kept only where there is a price to put them on. `till` is the last day that the trades cover. */
+export function files(ends, v, i, till) { const out = {}; for (const t of Object.keys(v).sort()) { const f = out[letterOf(t)] ||= { till, weeks: ends, v: {}, i: {} }; f.v[t] = v[t]; if (Object.hasOwn(i, t)) f.i[t] = i[t]; } return out; }
 
-/** What the page draws for one share, or null when it has fewer than ten weeks with a price. House trades are [ticker, bought, day, least amount]. */
-export function yearOf(file, ticker, house = []) {
+/**
+ * What the page draws for one share, or null when it has fewer than ten weeks with a price. House trades are { t, b, d, who }.
+ * `recent` holds what this site has collected day by day since the SEC's last set: { since, rows } with rows of { b, d, f, o, v }. `dark` marks the weeks between the two, whose insider trades are not all known yet.
+ */
+export function yearOf(file, ticker, house = [], recent = null) {
   const t = symbolOf(ticker), p = file && Object.hasOwn(file.v, t) ? file.v[t] : null; if (!p || p.filter(x => x > 0).length < 10) return null;
-  const at = file.weeks.map((d, w) => ({ day: d, price: p[w] || null, insiders: null, house: null })), first = at.findIndex(x => x.price);
+  const at = file.weeks.map((d, w) => ({ day: d, price: p[w] || null, insiders: null, house: null, dark: Boolean(file.till) && d > shift(file.till, -3) && !(recent?.since && shift(file.weeks[w - 1] || d, 1) >= recent.since) })), first = at.findIndex(x => x.price);
   for (const [w, nb, b, ns, s] of (Object.hasOwn(file.i, t) && file.i[t]) || []) if (at[w]) at[w].insiders = { buyers: nb, bought: b, sellers: ns, sold: s };
+  const late = new Map(); for (const r of recent?.rows || []) { const w = !file.till || r.f <= file.till ? -1 : weekOf(file.weeks, r.d); if (w < 0) continue; let c = late.get(w); if (!c) late.set(w, c = { B: new Set(), S: new Set(), b: 0, s: 0 }); c[r.b ? 'B' : 'S'].add(r.o); c[r.b ? 'b' : 's'] += r.v; }
+  for (const [w, c] of late) { const x = at[w].insiders ||= { buyers: 0, bought: 0, sellers: 0, sold: 0 }; x.buyers += c.B.size; x.bought += Math.round(c.b); x.sellers += c.S.size; x.sold += Math.round(c.s); }
   for (const r of house) { const w = symbolOf(r.t) === t ? weekOf(file.weeks, r.d) : -1; if (w >= 0) { const c = at[w].house ||= { bought: new Set(), sold: new Set() }; c[r.b ? 'bought' : 'sold'].add(r.who); } }
   for (const x of at) if (x.house) x.house = { bought: [...x.house.bought], sold: [...x.house.sold] };
   const list = at.slice(first), known = list.filter(x => x.price), a = known[0].price, z = known.at(-1).price, low = known.reduce((m, x) => (x.price < m.price ? x : m)), high = known.reduce((m, x) => (x.price > m.price ? x : m));

@@ -123,7 +123,7 @@ async function company(e) {
   const dash = t => t.replace(/[./]/, '-'), m = findCompany(l, q); if (!here()) return; if (!m) return fail(host, `No listed company matches “${$('#tq').value.trim()}”.`);
   const asked = getJson(`https://data.sec.gov/submissions/CIK${String(m[1]).padStart(10, '0')}.json`).catch(() => null), none = p => p.catch(() => null);
   const [far, mood, said, own, ins, con] = await Promise.all([none(leapsFile()), none(fearOf(m[0])), none(voicesOf(m[0], { load: agreement, title })), none(ownersOf(m[0])), dayFiles('insiders', 60).then(d => d.rows.filter(r => r.k === m[1]), () => []), house().then(d => Object.values(d.filings).flatMap(x => x.trades.filter(t => dash(t.ticker) === m[0]).map(t => x.name)), () => [])]);
-  const year = h('div', { class: 'late' }); yearBox(m[0]).then(b => b && fill(year, b), () => {});
+  const year = h('div', { class: 'late' }); dayFiles('insiders', 60).then(d => ({ since: d.days.at(-1), rows: d.rows.filter(r => r.k === m[1]) }), () => null).then(recent => yearBox(m[0], recent)).then(b => b && fill(year, b), () => {});
   /** `s` is the answer of the SEC, null when there was none, and undefined while it is on its way. */
   const draw = s => {
     const next = s && nextResults(s, new Date().toISOString().slice(0, 10)), past = s ? record(far, m[0], answerOf(s).days) : [], f = $('#tform2').value, re = f && new RegExp(f), R = s?.filings.recent, rows = s ? R.form.map((x, i) => ({ form: x, date: R.filingDate[i], what: R.primaryDocDescription[i], items: R.items[i], acc: R.accessionNumber[i], doc: R.primaryDocument[i] })).filter(r => !re || re.test(r.form)) : [];
