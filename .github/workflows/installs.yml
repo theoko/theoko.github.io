@@ -30,7 +30,8 @@ jobs:
           - { system: linux, image: "ubuntu:24.04", ready: "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq sudo git tzdata && echo 'Defaults env_keep += DEBIAN_FRONTEND' > /etc/sudoers.d/quiet" }
           - { system: fedora, image: "fedora:latest", ready: "dnf install -y -q sudo git tar gzip" }
           - { system: arch, image: "archlinux:latest", ready: "pacman -Syu --noconfirm --needed sudo git" }
-    container: ${{ matrix.image }}
+    # --init ends processes that were left behind. MySQL waits for that when it is installed.
+    container: { image: "${{ matrix.image }}", options: --init }
     steps:
       - run: ${{ matrix.ready }}
       - uses: actions/checkout@v5
