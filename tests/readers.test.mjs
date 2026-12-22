@@ -32,6 +32,7 @@ test('a page about one event: its heading and the first full date after it', () 
   const page = '<h2>Header 1 January 2027</h2><h1>Songs of the Aegean</h1><h2>Saturday 06 Mar 2027</h2><p>Doors 19:00, talk on 9 March 2027</p>'; assert.deepEqual(short(oneEvent(page, opt)), [['Songs of the Aegean', '2027-03-06T19:00', null, '', 'https://example.org/events']]);
   assert.deepEqual(oneEvent('<h1>Report</h1><p>6 March 2025</p>', opt), []); assert.deepEqual(oneEvent('<h1>Talk</h1><p>6 March at 19:00</p>', opt), []); assert.deepEqual(oneEvent('<h2>Talk</h2><p>6 March 2027</p>', opt), []);
 });
+test('a day without an hour is not called an all-day event', () => { const one = x => oneEvent(`<h1>Talk</h1><p>${x}</p>`, opt)[0]; assert.equal(one('6 March 2027').noHour, true); assert.ok(!('noHour' in one('6 March 2027, 19:00'))); });
 test('headings that name a part of the page are not events', () => {
   for (const x of ['Follow Us', 'Upcoming Events', 'Our Parish Calendar', 'Contact', 'News']) { assert.deepEqual(textEvents(`<h3>${x}</h3><p>2 January 2027</p>`, opt), [], x); assert.deepEqual(timeEvents(`<h3>${x}</h3><time datetime="2027-01-02">2</time>`, opt), [], x); }
   assert.equal(textEvents('<h3>News from Epirus, a lecture</h3><p>2 January 2027</p>', opt).length, 1);

@@ -3,7 +3,8 @@ import { clean, kindOf, toLocal } from './extract.js';
 const DAY = 864e5, pad = n => String(n).padStart(2, '0'), next = d => new Date(Date.parse(d + 'T00:00Z') + DAY).toISOString().slice(0, 10);
 const attr = (tag, name) => (tag.match(new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i')) || []).slice(1).find(x => x != null) || '';
 const link = (href, page) => { try { const u = new URL(href.replace(/&amp;/g, '&'), page); return /^https?:$/.test(u.protocol) ? u.href : page; } catch { return page; } };
-const make = (o, { from, to, source }) => (o.title && o.start && o.start.slice(0, 10) >= from && o.start.slice(0, 10) <= to ? [{ title: clean(o.title, 200), start: o.start, end: o.end || null, allDay: o.start.length === 10, place: clean(o.place, 200), url: o.url, about: clean(o.about), kind: kindOf(clean(o.title, 200)), source }] : []);
+// A page that names a day and no hour does not say that the event lasts all day, so that is marked with noHour.
+const make = (o, { from, to, source }) => (o.title && o.start && o.start.slice(0, 10) >= from && o.start.slice(0, 10) <= to ? [{ title: clean(o.title, 200), start: o.start, end: o.end || null, allDay: o.start.length === 10, place: clean(o.place, 200), url: o.url, about: clean(o.about), kind: kindOf(clean(o.title, 200)), source, ...(o.start.length === 10 && !o.end ? { noHour: true } : {}) }] : []);
 /** "2027-01-09", "2027-01-09T19:00" or a moment with an offset, as wall time in the city. */
 function wall(v, tz) { const m = String(v || '').trim().match(/^(\d{4}-\d\d-\d\d)(?:[T ](\d\d:\d\d)(?::\d\d(?:\.\d+)?)?\s*(Z|[+-]\d\d:?\d\d)?)?/); if (!m) return null; if (!m[2]) return m[1]; if (!m[3]) return `${m[1]}T${m[2]}`; const t = Date.parse(`${m[1]}T${m[2]}:00${m[3].replace(/^([+-]\d\d)(\d\d)$/, '$1:$2')}`); return Number.isNaN(t) ? null : toLocal(t, tz); }
 
@@ -79,7 +80,7 @@ export function oneEvent(html, opt) {
   const min = clock(text.slice(m.index + m[0].length, m.index + m[0].length + 60)); return make({ title: clean(h1[1], 200), start: min == null ? d : at(d, min), place: '', about: '', url: opt.page }, opt);
 }
 /** A list often has the hour that the event's own page leaves out: "16 Jan at 19:30". It counts only when it stands behind the same day. */
-export function hourFor(text, day) {
+export function hourFor(text = '', day) {
   for (const m of clean(text, 3000).matchAll(new RegExp(`\\b(?:(\\d{1,2})(?:st|nd|rd|th)?\\s+(${MONTH})|(${MONTH})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?)\\b`, 'gi'))) if (+(m[1] || m[4]) === +day.slice(8, 10) && month(m[2] || m[3]) === +day.slice(5, 7)) { const c = clock(m.input.slice(m.index + m[0].length, m.index + m[0].length + 30)); return c == null ? day : at(day, c); }
   return day;
 }
