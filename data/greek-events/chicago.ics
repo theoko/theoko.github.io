@@ -934,6 +934,16 @@ DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
 URL:https://www.ssconstantineandhelen.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:feh6t-1ow8b99@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T140000Z
+DTEND:20261225T170000Z
+SUMMARY:Orthros & Divine Liturgy for the Nativity or Our Lord
+LOCATION:Main Church
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnthebaptistgoc.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:q426xa-1wr2ins@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T140000Z
