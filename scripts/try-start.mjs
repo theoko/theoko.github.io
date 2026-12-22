@@ -23,8 +23,10 @@ async function answers(f, cwd, at, minutes) {
   if (await taken(at)) return { status: 0, out: 'Something else is at this address already.', over: null };
   let out = '', over = null; const mark = path.basename(f) + process.pid, p = spawn('bash', [f], { cwd, env: { ...env, TRY_START: mark }, detached: true }); p.stdout.on('data', d => { out += d; }); p.stderr.on('data', d => { out += d; }); p.on('exit', c => { over = c ?? 1; });
   // Some answer 503 until they have warmed up.
-  const until = Date.now() + minutes * 60000; let status = 0; while ((!status || status > 499) && over === null && Date.now() < until) {
-    await sleep(1500); try { const r = await fetch(at, { signal: AbortSignal.timeout(60000) }); status = r.status; await r.text(); } catch { /* not yet */ } }
+  // A browser tries both addresses that “localhost” can mean, so this does too.
+  const until = Date.now() + minutes * 60000, u = new URL(at); let status = 0, why = ''; while ((!status || status > 499) && over === null && Date.now() < until) {
+    await sleep(1500); for (const host of [u.hostname, '127.0.0.1', '[::1]']) try { const r = await fetch(Object.assign(new URL(at), { hostname: host }), { signal: AbortSignal.timeout(60000) }); status = r.status; await r.text(); if (status < 500) break; } catch (e) { why += why.length < 600 ? ` ${host}: ${e.cause?.code || e.cause?.message || e.name}` : ''; } }
+  if (!status) out += `\nThe first tries:${why}`;
   const ended = over; try { process.kill(-p.pid, 'SIGTERM'); await sleep(1500); process.kill(-p.pid, 'SIGKILL'); } catch { /* it is gone already */ } sweep(mark); await sleep(500); return { status, out, over: ended };
 }
 for (const s of stacks) {
@@ -36,7 +38,7 @@ for (const s of stacks) {
   for (const x of p.begin) {
     const name = s.name + (x.part ? `, ${x.part}` : ''), l = typing(x, system); if (x.file) fs.writeFileSync(path.join(cwd, x.file.path), x.file.text);
     if (PROOF[name]) { const r = typed(file(name + ' proof', ['set -e', ...venv, ...l.slice(0, -1), PROOF[name]].join('\n') + '\n'), cwd, 15); say(r.good, `${name}: ${PROOF[name]}`, r.out); continue; }
-    const r = await answers(file(name + ' start', ['set -e', ...venv, ...l].join('\n') + '\n'), cwd, x.at, 6), good = (r.status >= 200 && r.status < 400) || (r.status === 404 && s.name === 'Symfony'); say(good, `${name}: ${r.status ? `${x.at} answers ${r.status}` : r.over === null ? `${x.at} does not answer` : `it stopped by itself with ${r.over}`}`, r.out);
+    const r = await answers(file(name + ' start', ['set -e', ...venv, ...l].join('\n') + '\n'), cwd, x.at, 4), good = (r.status >= 200 && r.status < 400) || (r.status === 404 && s.name === 'Symfony'); say(good, `${name}: ${r.status ? `${x.at} answers ${r.status}` : r.over === null ? `${x.at} does not answer` : `it stopped by itself with ${r.over}`}`, r.out);
   }
   fs.rmSync(cwd, { recursive: true, force: true });
 }
