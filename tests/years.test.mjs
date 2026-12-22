@@ -1,6 +1,6 @@
 // 0DTE over years: which sessions are asked for, what is kept, and that the past alone chooses the settings.
 import test from 'node:test'; import assert from 'node:assert/strict';
-import * as E from '../0dte/engine.js'; import { weekdays, candles, volatility, several, simulate } from '../0dte/data.js'; import { fair, parts, stepFor, walk } from '../0dte/years.js';
+import * as E from '../0dte/engine.js'; import { weekdays, candles, saved, volatility, several, simulate } from '../0dte/data.js'; import { fair, parts, stepFor, walk } from '../0dte/years.js';
 const near = (a, b, d = 1e-9) => assert.ok(Math.abs(a - b) <= d, `${a} is not near ${b}`), NOW = Date.parse('2026-12-22T17:02Z');   // a Tuesday, 12:02 in New York
 const rows = (_, day) => { const a = Date.parse(day + 'T13:30Z'); return Array.from({ length: 90 }, (_, i) => [a + i * 3e5, 100, 101, 99, 100 + i / 100]); };
 
@@ -25,6 +25,10 @@ test('candles: a source that fails is an error, and what was saved stays', async
 test('candles: an exchange that stops for a moment is asked again, and one that never answered is not', async () => {
   let n = 0, pauses = 0; const seen = new Map(), get = async (m, d) => { seen.set(d, (seen.get(d) || 0) + 1); if (++n > 8 && n < 13) throw new Error('HTTP 429'); return rows(m, d); }, r = await candles({ days: 20, now: NOW, rest: 1, onProgress: (p, pause) => { if (pause) pauses++; }, get }); assert.equal(new Set(r.bars.map(b => b.date)).size, weekdays(NOW - 20 * 864e5, NOW).length); assert.equal(pauses, 4); assert.ok(Math.max(...seen.values()) <= 3);
   let asked = 0; await assert.rejects(candles({ days: 20, now: NOW, rest: 1, get: async () => { asked++; throw new Error('HTTP 451'); } }), /451/); assert.ok(asked <= 4);
+});
+test('candles: what the device kept stands in when no exchange answers, from five sessions on and only inside the chosen time', async () => {
+  const keep = new Map(); await candles({ days: 12, now: NOW, keep, get: rows }); const s = saved({ days: 12, now: NOW, keep }); assert.equal(s.source, 'Test BTC'); assert.equal(s.last, '2026-12-21'); assert.equal(s.sessions, keep.size); assert.equal(s.bars.length, 78 * keep.size); assert.ok(s.bars.every((b, i, l) => !i || b.ms > l[i - 1].ms));
+  assert.equal(saved({ days: 4, now: NOW, keep }), null); assert.equal(saved({ days: 12, now: NOW, keep: new Map() }), null); assert.equal(saved({ days: 12, now: NOW }), null);
 });
 test('candles: a download that is cut short goes on where it stopped', async () => {
   const keep = new Map(); let n = 0; await assert.rejects(candles({ days: 20, now: NOW, keep, rest: 1, get: async (m, d) => { if (++n > 9) throw new Error('offline'); return rows(m, d); } }), /offline/); const had = keep.size; assert.ok(had > 4 && had < 15);
