@@ -169,7 +169,7 @@ fill($('#cats'), CATS.map(([c, t]) => h('button', { class: 'cat-btn' + (c === 'a
 $('#home-form').onsubmit = e => { e.preventDefault(); go({ q: qHome.value, cat: qHome.dataset.cat || 'web' }); };
 fill($('#res-tabs'), CATS.map(([c, t]) => h('button', { class: 'res-tab', type: 'button', role: 'tab', 'data-cat': c, onclick: () => go({ q: qRes.value || query, cat: c }) }, t))); fill($('#try'), TRY.map(([t, c]) => h('a', { href: '?q=' + encodeURIComponent(t), onclick: e => { if (plain(e)) { e.preventDefault(); go({ q: t, cat: c }); } } }, t)));
 $('.mini-logo').onclick = e => { if (plain(e)) { e.preventDefault(); go({}); } };
-addEventListener('keydown', e => { const typingNow = /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName); if (e.key === '/' && !typingNow && !e.metaKey && !e.ctrlKey) { e.preventDefault(); ($('#home').hidden ? qRes : qHome).focus(); } else if (e.key === 'Escape' && $('#home').hidden) go({}); });
+addEventListener('keydown', e => { const typingNow = /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName); if (e.key === '/' && !typingNow && !e.metaKey && !e.ctrlKey) { e.preventDefault(); ($('#home').hidden ? qRes : qHome).focus(); } else if (e.key === 'Escape' && $('#home').hidden && !$('dialog[open]')) go({}); });
 
 // ---------- start ----------
 theme(); let mini = null; fromUrl();

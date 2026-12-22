@@ -24,7 +24,7 @@ test('Commons: a file that browsers play, and only videos', () => {
 test('PeerTube: nothing marked as adult, nothing live, no frame without https', () => {
   const v = o => ({ name: 'Octopus', url: 'https://tube.example/w/1', embedUrl: 'https://tube.example/e/1', thumbnailUrl: 'https://tube.example/1.jpg', duration: 60, nsfw: false, isLive: false, publishedAt: '2021-04-28T00:00:00Z', channel: { displayName: 'Sea', host: 'tube.example' }, licence: { id: null, label: 'Unknown' }, tags: ['sea'], ...o });
   const l = SOURCES.peertube.read({ data: [v(), v({ nsfw: true }), v({ isLive: true }), v({ embedUrl: 'http://tube.example/e/2' })] });
-  assert.equal(l.length, 2); assert.deepEqual(l[0].play, { frame: 'https://tube.example/e/1' }); assert.equal(l[1].play, null); assert.deepEqual([l[0].site, l[0].year, l[0].licence], ['tube.example', '2021', '']);
+  assert.equal(l.length, 2); assert.deepEqual(l[0].play, { frame: 'https://tube.example/e/1?autoplay=1&p2p=0' }); assert.equal(l[1].play, null); assert.deepEqual([l[0].site, l[0].year, l[0].licence], ['tube.example', '2021', '']);
   assert.match(SOURCES.peertube.url('octopus'), /nsfw=false/);
 });
 
@@ -32,7 +32,7 @@ test('Internet Archive: only collections that an institution keeps, and the word
   const q = new URL(SOURCES.archive.url('octopus) OR mediatype:(audio')).searchParams.get('q');
   assert.match(q, /^\(octopus AND or AND mediatype AND audio\) AND mediatype:movies AND collection:\(prelinger OR /);
   const l = SOURCES.archive.read({ response: { docs: [{ identifier: 'film_1', title: 'Old film', year: 1952, runtime: '14:51', description: ['<p>One</p>', 'two'] }, { identifier: '../bad', title: 'x' }] } });
-  assert.deepEqual(l.map(x => [x.url, x.year, x.length, x.about, x.play.frame]), [['https://archive.org/details/film_1', '1952', 891, 'One two', 'https://archive.org/embed/film_1']]);
+  assert.deepEqual(l.map(x => [x.url, x.year, x.length, x.about, x.play.frame]), [['https://archive.org/details/film_1', '1952', 891, 'One two', 'https://archive.org/embed/film_1?autoplay=1']]);
 });
 
 test('one list: words in the title first, unrelated and repeated videos left out', () => {

@@ -21,15 +21,16 @@ export const SOURCES = {
       if (!files.length && !/webm|mp4/.test(v.mime)) return []; return [{ title: p.title.replace(/^File:/, '').replace(/\.\w{3,4}$/, '').replace(/_/g, ' '), url: v.descriptionurl, about: m('ImageDescription'), by: m('Artist'), length: seconds(v.duration), thumb: https(v.thumburl), year: year(m('DateTimeOriginal')), licence: m('LicenseShortName'), play: { files: files.length ? files : [{ src: v.url, type: v.mime }] } }];
     }),
   },
+  // PeerTube viewers can pass the video on to each other, which shows them your address. p2p=0 turns that off.
   peertube: {
     name: 'PeerTube',
     url: q => 'https://sepiasearch.org/api/v1/search/videos?' + new URLSearchParams({ search: q, count: '24', nsfw: 'false' }),
-    read: j => (j.data || []).filter(v => !v.nsfw && !v.isLive && v.duration).map(v => ({ title: plainText(v.name), url: v.url, about: [plainText(v.description), ...(v.tags || [])].join(' '), by: plainText(v.channel?.displayName || v.account?.displayName), site: v.channel?.host || '', length: seconds(v.duration), thumb: https(v.thumbnailUrl), year: year(v.originallyPublishedAt || v.publishedAt), licence: v.licence?.id ? plainText(v.licence.label) : '', play: https(v.embedUrl) ? { frame: v.embedUrl } : null })),
+    read: j => (j.data || []).filter(v => !v.nsfw && !v.isLive && v.duration).map(v => ({ title: plainText(v.name), url: v.url, about: [plainText(v.description), ...(v.tags || [])].join(' '), by: plainText(v.channel?.displayName || v.account?.displayName), site: v.channel?.host || '', length: seconds(v.duration), thumb: https(v.thumbnailUrl), year: year(v.originallyPublishedAt || v.publishedAt), licence: v.licence?.id ? plainText(v.licence.label) : '', play: https(v.embedUrl) ? { frame: v.embedUrl + '?autoplay=1&p2p=0' } : null })),
   },
   archive: {
     name: 'Internet Archive',
     url: q => 'https://archive.org/advancedsearch.php?' + new URLSearchParams([['q', `(${words(q).join(' AND ') || '""'}) AND mediatype:movies AND collection:(${KEPT.join(' OR ')})`], ['rows', '24'], ['output', 'json'], ...['identifier', 'title', 'year', 'runtime', 'description', 'creator'].map(f => ['fl[]', f])]),
-    read: j => (j.response?.docs || []).filter(d => /^[\w.-]+$/.test(d.identifier || '')).map(d => ({ title: plainText(d.title), url: 'https://archive.org/details/' + d.identifier, about: plainText(d.description), by: plainText(d.creator), length: seconds(d.runtime), thumb: 'https://archive.org/services/img/' + d.identifier, year: year(d.year), licence: '', play: { frame: 'https://archive.org/embed/' + d.identifier } })),
+    read: j => (j.response?.docs || []).filter(d => /^[\w.-]+$/.test(d.identifier || '')).map(d => ({ title: plainText(d.title), url: 'https://archive.org/details/' + d.identifier, about: plainText(d.description), by: plainText(d.creator), length: seconds(d.runtime), thumb: 'https://archive.org/services/img/' + d.identifier, year: year(d.year), licence: '', play: { frame: 'https://archive.org/embed/' + d.identifier + '?autoplay=1' } })),
   },
 };
 
