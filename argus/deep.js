@@ -66,19 +66,26 @@ export function others(phrases, titles, article = '', most = 8) {
   }
   return out.sort((a, b) => b.n - a.n || a.name.length - b.name.length || (a.name < b.name ? -1 : 1)).slice(0, most);
 }
+const SAID = /\b(?:also|sometimes|otherwise|variously|alternatively|more commonly|formerly)\s+(?:known as|called|termed|named|referred to as)\s+(?:an?\s+|the\s+)?["“'‘]?([\p{L}\p{N}][\p{L}\p{N} +#-]{2,40}?)["”'’]?(?=\s*[,.;()]|\s+(?:or|and|is|are|was)\b)(?:,?\s+or\s+(?:an?\s+|the\s+)?["“'‘]?([\p{L}\p{N}][\p{L}\p{N} +#-]{2,40}?)["”'’]?(?=\s*[,.;()]|\s+(?:is|are|was)\b))?/giu;
+/** The names that the first lines of an article give its subject: short ones in brackets after the title, and what it is "also known as". */
+export function called(title, text) {
+  const top = text.slice(0, 700), own = new RegExp(`${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}s?["”]?\\s*\\(([\\p{Lu}][\\p{Lu}\\p{N}-]{1,6})s?\\b`, 'iu').exec(top)?.[1]; return [...new Set([own && own === own.toUpperCase() ? own : '', ...[...top.matchAll(SAID)].flatMap(m => [m[1], m[2]])].filter(Boolean).map(x => x.trim()))];
+}
 /** What Wikipedia calls the subject: the titles that lead to the same article. Returns { title, titles, article } or { error }, with title null when it has no article of its own. */
 export async function article(phrase, lang = 'en', { fetcher } = {}) {
   const r = await get(`https://${lang}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(phrase)}&redirects=1&prop=redirects%7Cextracts%7Cpageprops&ppprop=disambiguation&rdprop=title%7Cfragment&rdlimit=500&rdnamespace=0&explaintext=1&exlimit=1&format=json&formatversion=2&origin=*`, { ...(fetcher && { fetcher }) }); if (!r.ok) return { error: r.error };
   const q = r.data?.query, p = q?.pages?.[0]; if (!p || p.missing || p.invalid || p.pageprops?.disambiguation !== undefined) return { title: null, titles: [], article: '' };
   // The phrase can lead to one part of a longer article. Then only the names that lead to the same part mean the same.
-  const part = q.redirects?.at(-1)?.tofragment || null, same = (p.redirects || []).filter(x => (x.fragment || null) === part).map(x => x.title); return { title: p.title, part, titles: part ? same : [p.title, ...same], article: p.extract || '' };
+  const part = q.redirects?.at(-1)?.tofragment || null, same = (p.redirects || []).filter(x => (x.fragment || null) === part).map(x => x.title); const text = p.extract || '', itself = !part && plain(p.title) === plain(phrase), say = itself ? called(p.title, text) : [];
+  // Only when the article is about the phrase itself does a name in its first lines mean the same. "Covered call" leads to an article about covered calls and covered puts.
+  return { title: p.title, part, titles: part ? same : [p.title, ...say, ...same], article: text, sure: itself ? [...say, ...same.filter(t => ` ${plain(text.slice(0, 400))} `.includes(` ${plain(t)} `))] : [] };
 }
 /** The other names of all phrases of a subject: { names, from: [titles of articles], error }. */
 export async function namesOf(m, o = {}) {
-  const l = await Promise.all(m.phrases.slice(0, 4).map(p => article(p, m.language, o))), good = l.filter(x => x.title); return { names: others(m.phrases, good.flatMap(x => x.titles), good.map(x => x.article).join(' ')), from: [...new Set(good.map(x => x.title))], error: good.length ? null : l.find(x => x.error)?.error || null };
+  const l = await Promise.all(m.phrases.slice(0, 4).map(p => article(p, m.language, o))), good = l.filter(x => x.title), sure = new Set(good.flatMap(x => x.sure).map(plain)); return { names: others(m.phrases, good.flatMap(x => x.titles), good.map(x => x.article).join(' ')).map(x => ({ ...x, sure: sure.has(plain(x.name)) })), from: [...new Set(good.map(x => x.title))], error: good.length ? null : l.find(x => x.error)?.error || null };
 }
-/** The ones to look under without being asked: up to three that the article uses, and no short ones. */
-export const first = names => names.filter(x => x.n > 1 && !x.short).slice(0, 3).map(x => x.name);
+/** The ones to look under without being asked: up to three that the first lines of the article give, and no short ones. */
+export const first = names => names.filter(x => x.sure && !x.short).slice(0, 3).map(x => x.name);
 
 // ---------- what it means ----------
 /** One line for each source over all passes: { id, of, read, end, error }. of is null when a source does not say how many it has. */
