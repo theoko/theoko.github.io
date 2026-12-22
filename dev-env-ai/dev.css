@@ -29,3 +29,4 @@ dialog.paste{width:min(94vw,760px);padding:12px}dialog.paste::backdrop{backgroun
 .steps{margin:0;padding-left:22px}.steps li+li{margin-top:14px}.steps li>*+*{margin-top:8px}.errline{border-left:3px solid var(--bad);white-space:pre-wrap;overflow-wrap:anywhere}
 /* The long command that asks for versions: only its start needs to show. */
 .cmd.long pre{max-height:7.4em;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.paste .cmd.long{margin:10px 0}.paste .cmd.long+textarea{min-height:min(30vh,220px)}
+.made{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:4px}.made .mono{overflow-wrap:anywhere}.etabs small{color:#7f7f7f;font-size:11px}

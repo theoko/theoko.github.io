@@ -1,4 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
+import { run } from '../argus/engine.js';
 import { toToml, words, read, fromForm, save, saved, readingList, AGES } from '../argus/manifest.js'; import { PRESETS } from '../argus/presets.js'; import { SOURCES, score } from '../argus/engine.js';
 
 test('a manifest written by the form reads back the same', () => {
@@ -19,4 +20,8 @@ test('reading list: every link, no markup, and a word about where the text comes
 test('a post that mentions the subject does not beat a paper about it', () => {
   const m = read(PRESETS[0][1]).manifest, x = { title: 'A vector database for everyone', about: '', date: '2026-12-01', weight: 5 }, now = Date.parse('2026-12-22'), paper = score({ ...x, source: 'openalex' }, m, now), post = score({ ...x, source: 'bluesky' }, m, now);
   assert.ok(paper.score > post.score + 10); assert.ok(post.score > 0); assert.match(post.why[0], /in the text/); const long = SOURCES.bluesky.read({ posts: [{ record: { text: 'word '.repeat(60) }, author: { handle: 'sample.example' }, uri: 'at://x/y/z' }] })[0].title; assert.ok(long.length <= 161 && long.endsWith('word…'));
+});
+test('character codes in a snippet become the characters, and markup never survives', async () => {
+  const { manifest } = read('name = "S"\n[search]\nphrases = ["reef"]\n[sources]\nuse = ["hackernews"]'), hits = [{ title: 'Reef &amp; sea &#x2F; &#8364;5 &nbsp;now', url: 'https://example.org/a', story_text: '<p>See https:&#x2F;&#x2F;example.org &#0;&#xD800;&#x1F600; &unknown;</p>', points: 1, num_comments: 0, created_at: '2026-12-01T00:00:00Z' }];
+  const r = await run(manifest, { fetcher: async () => ({ ok: true, status: 200, url: '', json: async () => ({ hits }) }) }); assert.equal(r.results[0].title, 'Reef & sea / €5 now'); assert.equal(r.results[0].about, 'See https://example.org 😀 &unknown;');
 });

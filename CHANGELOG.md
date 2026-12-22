@@ -2,6 +2,24 @@
 
 Newest first.
 
+## 3.11.0 (2026-12-22)
+
+### Stock Trends
+- Holders has a new part, "If you had followed them": what came of buying the 20 shares that most stock pickers owned, had just bought, held as their largest or had just sold, each time on the first close after the reports were due, for almost five years. Next to it stand the S&P 500, small companies and simply the 20 largest companies, with the range that so few quarters leave open.
+- The ten largest shares of each well-known fund, copied the same way. A fund whose report came late keeps its older list, and funds that stopped reporting are named.
+- Companies that got a new number after a merger or a move count as one company, so nobody seems to have sold them.
+- The parts of the Holders page no longer draw over each other when one of them loads slowly.
+
+### Dev Env AI
+- A plan now comes with files for everyone on the project: a dev container, a Compose file for the databases and, for a real project, a GitHub Actions workflow that runs the project's own checks. Versions are the ones the project asks for, that have an image and that get security fixes the longest. Seven sample projects were built and tested in real containers and workflows.
+- The plan says when the folder already has one of these files.
+- The daily job also reads which versions have an image.
+
+### Argus
+- Results about the same thing are folded under the best one, each with the reason, and can be left out together. What you kept stays. The reading list and the CSV say which results belong together.
+- Texts from Hacker News no longer show codes such as `&#x2F;` in place of a character.
+- Long lists open in steps of a hundred. Before, the results after the first 150 were not shown.
+
 ## 3.10.1 (2026-12-22)
 
 - Greek Events: hall rentals, private parties and blessings of newborns in a parish calendar are left out, and so are the names of families that host a coffee hour.
