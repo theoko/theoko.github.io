@@ -4,8 +4,8 @@
 // Usage: node scripts/greek-events.mjs [--city boston,chicago] [--minutes 20] [--out data/greek-events]
 import fs from 'node:fs'; import path from 'node:path'; import dns from 'node:dns/promises'; import { parseArgs } from 'node:util';
 import { Net, pool } from './lib/net.mjs'; import { checkUrl, isPrivateAddress } from '../argus/guard.js';
-import { CITIES, MIRRORS, overpassQuery, nominatimUrls, fromNominatim, places } from '../greek-events/cities.js'; import { classify, discover, isShell, dedupe, icsEvents, jsonLdEvents, robotsAllows, toIcs, toLocal } from '../greek-events/extract.js';
-import { hourFor, microEvents, oneEvent, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { PUPILS, hostOf, siteOf, withSites } from '../greek-events/sites.js';
+import { CITIES, MIRRORS, overpassQuery, nominatimUrls, fromNominatim, places } from '../greek-events/cities.js'; import { calendarHints, classify, discover, isShell, dedupe, icsEvents, jsonLdEvents, robotsAllows, toIcs, toLocal } from '../greek-events/extract.js';
+import { dayEvents, hourFor, jsonEvents, microEvents, oneEvent, scriptEvents, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { PUPILS, hostOf, siteOf, withSites } from '../greek-events/sites.js';
 const { values: a } = parseArgs({ options: { city: { type: 'string' }, minutes: { type: 'string', default: '20' }, out: { type: 'string', default: 'data/greek-events' }, ahead: { type: 'string', default: '150' } } });
 const AGENT = 'GreekCommunityEvents', net = new Net({ ua: `${AGENT}/1.0`, perSec: { 'calendar.google.com': 3, 'nominatim.openstreetmap.org': 0.8 }, retries: 1, timeout: 25000 }), over = new Net({ ua: `${AGENT}/1.0`, defaultPerSec: 0.25, retries: 0, timeout: 45000 });
 const OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, wanted = a.city ? CITIES.filter(c => a.city.split(',').includes(c.id)) : CITIES;
@@ -31,26 +31,27 @@ async function site(p, win, { pages: first = [], each, home: atHome } = {}) {
   if (PUPILS.has(hostOf(p.web))) return { status: 'pupils', events: [] };
   if ((await robots(new URL(p.web).origin)) == null) return { status: 'unreachable', events: [] }; if (!(await may(p.web))) return { status: 'robots', events: [] };
   const home = await safeGet(p.web, { maxBytes: 4e6 }); if (!home.ok) return { status: home.error || 'error', events: [] };
-  const base = home.url || p.web, events = [], timed = [], written = [], feeds = new Set(), no = new Map(), seen = new Set([base, ...first]), queue = [...first], single = [], near = new Map(), opt = { ...win, source: p.name }; let used = 0;
+  const base = home.url || p.web, hints = new Set(), json = new Set(), events = [], timed = [], written = [], feeds = new Set(), no = new Map(), seen = new Set([base, ...first]), queue = [...first], single = [], near = new Map(), opt = { ...win, source: p.name }; let used = 0;
   const ask = async (u, maxBytes = 4e6) => { const r = Date.now() >= until ? { error: 'time' } : !(await may(u)) ? { error: 'robots' } : await safeGet(u, { maxBytes, retries: 0 }); const why = !r.ok ? r.error : /html/i.test(r.type || 'html') && !/BEGIN:VCALENDAR/.test(r.body.slice(0, 2000)) && isShell(r.body) ? 'shell' : null; if (!why) return r; no.set(why, (no.get(why) || 0) + 1); return null; };
   const feed = body => { used++; try { events.push(...icsEvents(body, { ...opt, page: p.web })); } catch (e) { console.log('feed', p.name, e.message); } };
   // Calendars and marked-up events first. Dates in <time> count only where the site has neither, and dates in plain text only where it has nothing better.
   const look = (html, page) => {
-    const o = { ...opt, page }, sure = [...jsonLdEvents(html, o), ...wixEvents(html, o), ...microEvents(html, o)]; events.push(...sure, ...(each?.test(page) ? oneEvent(html, o).map(e => { const start = e.noHour ? hourFor(near.get(page), e.start) : e.start; return start === e.start ? e : { ...e, start, allDay: false, noHour: undefined }; }) : [])); if (!sure.length) timed.push(...timeEvents(html, o)); if (page !== base || atHome) written.push(...textEvents(html, o));
+    const o = { ...opt, page }, sure = [...jsonLdEvents(html, o), ...wixEvents(html, o), ...microEvents(html, o), ...scriptEvents(html, o)]; events.push(...sure, ...(each?.test(page) ? oneEvent(html, o).map(e => { const start = e.noHour ? hourFor(near.get(page), e.start) : e.start; return start === e.start ? e : { ...e, start, allDay: false, noHour: undefined }; }) : [])); if (!sure.length) timed.push(...timeEvents(html, o)); written.push(...dayEvents(html, o), ...textEvents(html, o, { weekday: page === base && !atHome }));
     if (each && !each.test(page)) {
       const l = [...html.matchAll(/href\s*=\s*["']([^"'#?]+)["']/gi)].map(m => { try { return [new URL(m[1], page).href, m.index]; } catch { return ['', 0]; } }).filter(([u]) => each.test(u) && hostOf(u) === hostOf(base));
       l.forEach(([u, i], n) => { const next = l.slice(n + 1).find(x => x[0] !== u)?.[1] ?? i + 4000; near.set(u, (near.get(u) || '') + ' ' + html.slice(html.indexOf('>', i) + 1, Math.min(next, i + 4000))); if (!seen.has(u) && single.length < 30) { seen.add(u); single.push(u); } });
     }
-    const d = discover(html, page); d.feeds.forEach(f => feeds.add(f)); for (const u of d.pages) if (!seen.has(u)) { seen.add(u); queue.push(u); }
+    calendarHints(html).split(' ').forEach(x => x && hints.add(x)); const d = discover(html, page); d.feeds.forEach(f => feeds.add(f)); d.json.forEach(u => json.add(u)); for (const u of d.pages) if (!seen.has(u)) { seen.add(u); queue.push(u); }
   };
   if (isShell(home.body)) no.set('shell', 1); else look(home.body, base);
   const calendar = r => /BEGIN:VCALENDAR/.test(r.body.slice(0, 2000));
   for (let n = 0; n < 5 + first.length && queue.length; n++) { const u = queue.shift(), r = await ask(u); if (!r) continue; if (calendar(r)) feed(r.body); else if (/html/i.test(r.type || 'html')) look(r.body, r.url || u); }
   for (const u of single) { const r = await ask(u); if (r) look(r.body, u); }
-  for (const f of [...feeds].slice(0, 6)) { const r = await ask(f, 12e6); if (r && calendar(r)) feed(r.body); }
+  for (const f of [...feeds].slice(0, 6)) { const r = await ask(f, 40e6); if (r && calendar(r)) feed(r.body); else if (r) no.set('not_a_calendar', (no.get('not_a_calendar') || 0) + 1); }
+  if (!events.length) for (const u of [...json].slice(0, 2)) { const x = new URL(u); x.searchParams.set('start', win.from + 'T00:00:00'); x.searchParams.set('end', win.to + 'T00:00:00'); const r = await ask(x.href); if (r) events.push(...jsonEvents(r.body, { ...opt, page: base })); }
   if (!events.length) events.push(...(timed.length ? timed : written));
   // A page that refused may hold more than what was found, so what was known before stays next to it.
-  const why = [...no].map(([k, n]) => `${n} ${k}`).join(', '), refused = [...no.keys()].some(k => k !== 'robots' && k !== 'http_404'); return { status: 'ok', kept: refused, why, events, feeds: used };
+  const why = [...no].map(([k, n]) => `${n} ${k}`).join(', '), refused = [...no.keys()].some(k => !['robots', 'http_404', 'not_a_calendar'].includes(k)); return { status: 'ok', kept: refused, why, events, feeds: used, hints: [...hints].join(' ') };
 }
 
 const index = [], report = [], down = new Map(), DAY = 864e5;
@@ -74,7 +75,7 @@ for (const c of wanted) {
   const today = toLocal(Date.now(), c.tz).slice(0, 10), win = { tz: c.tz, from: today, to: toLocal(Date.now() + a.ahead * 864e5, c.tz).slice(0, 10) };
   const withWeb = list.filter(p => p.web), byHost = new Map(); for (const p of withWeb) { const h = hostOf(p.web); if (!/facebook|instagram|google\./.test(h) && !byHost.has(h)) byHost.set(h, p); }
   const got = await pool([...byHost.values()], 8, async p => ({ p, r: await site(p, win, siteOf(c.id, p.web)).catch(e => ({ status: 'error', why: e.message, events: [] })) }), until);
-  const events = [], ok = new Set(); for (const x of got.results) if (x) { console.log(`  ${c.id} ${hostOf(x.p.web)} ${x.r.status} ${x.r.feeds || 0} feeds, ${x.r.events.length} dates${x.r.why ? ` (${x.r.why})` : ''}`); x.p.status = x.r.status; x.p.events = x.r.events.length; events.push(...x.r.events); if ((x.r.status === 'ok' && !x.r.kept) || x.r.status === 'pupils') ok.add(x.p.name); }
+  const events = [], ok = new Set(); for (const x of got.results) if (x) { console.log(`  ${c.id} ${hostOf(x.p.web)} ${x.r.status} ${x.r.feeds || 0} feeds, ${x.r.events.length} dates${x.r.why ? ` (${x.r.why})` : ''}${!x.r.events.length && x.r.hints ? ` [${x.r.hints}]` : ''}`); x.p.status = x.r.status; x.p.events = x.r.events.length; events.push(...x.r.events); if ((x.r.status === 'ok' && !x.r.kept) || x.r.status === 'pupils') ok.add(x.p.name); }
   // A site that did not answer today keeps the events it had, so one bad night does not empty the calendar.
   for (const e of old?.events || []) if (!ok.has(e.source) && e.start.slice(0, 10) >= today) events.push(e);
   const soon = toLocal(Date.now() + 45 * DAY, c.tz).slice(0, 10), stamp = new Date().toISOString().slice(0, 16) + 'Z', month = stamp.slice(0, 8) + '01T00:00Z';

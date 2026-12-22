@@ -46,9 +46,11 @@ export const SITES = {
   ],
 };
 export const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+/** The map gives these places the website of somebody else: a museum in San Jose has the one of the museum in Chicago. */
+const WRONG = new Map([['node/368174453', 'nationalhellenicmuseum.org']]);
 /** The places of the map with these sites added: a listed place without a website gets it, the others join the list. */
 export function withSites(list, city) {
-  const out = list.map(p => ({ ...p })); for (const s of SITES[city] || []) {
+  const out = list.map(p => (WRONG.get(p.id) === hostOf(p.web) ? { ...p, web: '', status: undefined, events: undefined } : { ...p })); for (const s of SITES[city] || []) {
     if (out.some(p => p.web && hostOf(p.web) === hostOf(s.web))) continue; const known = out.find(p => !p.web && norm(p.name) === norm(s.name));
     if (known) { known.web = s.web; if (!known.address) known.address = s.address; } else out.push({ id: 'site/' + hostOf(s.web), name: s.name, el: '', kind: s.kind, lat: null, lon: null, web: s.web, phone: '', address: s.address, social: [] });
   }

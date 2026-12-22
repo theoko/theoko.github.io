@@ -39,3 +39,23 @@ export function span(when, today) {
   return null;
 }
 export const within = (e, s) => !s || (e.start.slice(0, 10) <= s[1] && lastDay(e) >= s[0]);
+
+/** An event the visitor found, inside a link: the friend who opens it gets the filled-in form. It is behind the # sign, so no server receives it. */
+export function toLink(e, city) { const v = [city, e.title, e.place || '', e.start, e.end || '', e.allDay ? 1 : 0, e.url || '']; return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(v)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+/** Back from the link: { city, title, place, start, end, allDay, url }, or null for anything that does not fit. */
+export function readLink(text) {
+  let v; try { v = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))); } catch { return null; }
+  if (!Array.isArray(v) || v.length !== 7 || [0, 1, 2, 3, 4, 6].some(i => typeof v[i] !== 'string')) return null; const [city, title, place, start, end, whole, url] = v, ok = s => isDay(s.slice(0, 10)) && (s.length === 10 || (s[10] === 'T' && isTime(s.slice(11)))); if (!title.trim() || !ok(start) || (end && (!ok(end) || end < start))) return null;
+  return { city, title: title.slice(0, 200), place: place.slice(0, 300), start, end: end || null, allDay: whole === 1 && start.length === 10, url: /^https?:\/\/[^\s]+$/i.test(url) ? url.slice(0, 600) : '' };
+}
+
+const HOUR = 36e5;
+/**
+ * What is new since the last visit to a city. `saved` is what the previous call returned as `save`, `ids` are the events of today.
+ * The first visit has nothing new. Visits within four hours count as one, so a reload keeps the marks.
+ */
+export function visit(saved, ids, now = Date.now()) {
+  const good = saved && typeof saved.at === 'number' && Array.isArray(saved.ids) && Array.isArray(saved.fresh), known = new Set(good ? saved.ids : ids), added = ids.filter(id => !known.has(id)), again = good && now - saved.at < 4 * HOUR, fresh = again ? [...new Set([...saved.fresh.filter(id => ids.includes(id)), ...added])] : added;
+  // An organizer's site that is down for a day takes its events with it. They stay known, so that they are not new when they return.
+  return { fresh, since: good ? (again ? saved.since ?? null : saved.at) : null, save: { at: again ? saved.at : now, since: good ? (again ? saved.since ?? null : saved.at) : null, ids: [...ids, ...[...known].filter(id => !ids.includes(id))].slice(0, 4000), fresh } };
+}
