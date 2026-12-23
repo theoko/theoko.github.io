@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 3.54.0 (2026-12-24)
+
+### Dev Env AI
+- "Check this computer" on Windows finds Conda, R, PostgreSQL, MySQL and MongoDB also when their installer left them outside the Path. The page then shows the one command that puts them there, and the plan does not install them again.
+
 ## 3.53.0 (2026-12-24)
 
 ### Argus

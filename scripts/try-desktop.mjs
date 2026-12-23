@@ -33,6 +33,11 @@ let failed = 0; const installed = new Set(), terms = []; const bad = (title, tex
 for (const s of steps) {
   const file = path.join(dir, `${s.id}.${win ? 'ps1' : 'sh'}`), at = Date.now(); fs.writeFileSync(file, script({ ...p, steps: [s], project: [] })); const r = start(file, [], { input: '' }), found = have()?.have.get(s.id), good = r.code === 0 && (!s.check || Boolean(found));
   console.log(`${good ? 'ok  ' : 'FAIL'} ${s.id} ${found?.version || (s.check ? 'does not answer' : 'has no command to ask')} (${Math.round((Date.now() - at) / 1000)} s)${before.have.has(s.id) ? ', was here before' : ''}`); if (good) installed.add(s.id); else if (win && /accept the agreements before installing/i.test(r.text)) { terms.push(s.id); console.log(`     ${s.id} asks a person to accept its terms, so it is left out`); } else { console.log(end(r.text)); bad(`plan on ${system}`, `${s.id} ${r.code === 'late' ? 'was stopped after 15 minutes' : r.code ? 'did not install' : 'does not answer after it was installed'}`); }
+  // The state that some installers leave behind: the program is there and its folder is not in the Path. The page has to see it, and its command has to repair it without installing again.
+  if (win && good && TOOLS.find(t => t.id === s.id).folder) {
+    ps(undo({ ...p, steps: [s] })[0].commands.find(c => c.startsWith('$u = ')), { env: env() }); const lost = have(), seen = lost?.have.get(s.id); fs.writeFileSync(file, script(plan({ tools: [s.id] }, system, lost))); const again = start(file, [], { input: '' }), back = have()?.have.get(s.id);
+    if (seen?.out && again.code === 0 && back && !back.out && !/winget/i.test(again.text)) console.log(`ok   ${s.id} ${seen.version} was seen outside the Path and put back`); else { console.log(end(again.text)); bad('outside the Path', `${s.id} ${!seen ? 'was not seen' : !seen.out ? 'was still in the Path' : 'was not put back'}`); }
+  }
 }
 const cl = win && installed.has('cpp') ? ps("& (${env:ProgramFiles(x86)} + '\\Microsoft Visual Studio\\Installer\\vswhere.exe') -products Microsoft.VisualStudio.Product.BuildTools -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationVersion").text : '';
 // Then the way back: it may take away only what the scripts above noted, and all of that has to be gone afterwards.
