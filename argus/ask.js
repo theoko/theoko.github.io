@@ -6,6 +6,7 @@ import { read } from './manifest.js';
 import { find, why } from './missed.js';
 import { namesOf } from './deep.js';
 import { trend, PLACES, says, headline, show } from './trend.js';
+import { pairHeadline, pairSays, pairs } from './pair.js';
 import { KINDS, since, who } from './who.js';
 import { roots } from './roots.js';
 import { taken } from './taken.js';
@@ -19,7 +20,7 @@ const subject = {
 export const TOOLS = [
   tool('search', 'Search all sources', 'Asks up to eight open sources at the same time for a subject: discussions, code, papers, questions, posts, encyclopedia pages and archives. Puts the same thing from two places together, ranks the results by how well they fit, and says what each source gave. Use it to find out what exists or what is new about a subject.', { ...subject, ...page }, ['phrases'], true),
   tool('run_manifest', 'Run a saved subject', 'The same search for a subject that was saved on the page of Argus as a manifest, a small TOML text.', { manifest: text('The whole text of the manifest', { maxLength: 8000 }), ...page }, ['manifest'], true),
-  tool('is_it_growing', 'Is it growing?', 'How much was written about a phrase in each of the last ten years: its share of all papers, stories on Hacker News, and views of its Wikipedia page.', { phrase, language }, ['phrase'], true),
+  tool('is_it_growing', 'Is it growing?', 'How much was written about a phrase in each of the last ten years: its share of all papers, stories on Hacker News, and views of its Wikipedia page. With a second phrase it also says which of the two more is written about, and since when.', { phrase, against: text('A second phrase to compare with. Leave it out for one phrase alone', { maxLength: 120 }), language }, ['phrase'], true),
   tool('who_is_behind_it', 'Who is behind it?', 'The people, institutions and journals with the most papers about a phrase in the last five years, and the sites with the most stories.', { phrase }, ['phrase'], true),
   tool('what_is_it_built_on', 'What is it built on?', 'The works that papers about a phrase cite in common, and newer papers that build on the same works without ever saying the phrase.', { phrase }, ['phrase'], true),
   tool('retracted_papers', 'Was anything retracted?', 'Papers about a phrase that were retracted, and newer papers that still cite one of them.', { phrase }, ['phrase'], true),
@@ -47,12 +48,18 @@ export function asker({ fetcher, clock = Date.now, keep = 6e5 } = {}) {
     return [`${said} ${many(r.results.length, 'result')}, ${g.length < r.results.length ? `${nf(g.length)} when the same thing is counted once` : 'each about something else'}. Here are ${from} to ${end}, the best first.`, lanes, NOTE, '', ...part.flatMap((x, i) => row(x.head, from + i, x.more)), ...(end < g.length ? ['', `${nf(g.length - end)} more. Ask again with from ${end + 1}.`] : [])].join('\n');
   }
   const works = l => l.map(w => `- ${line(w.title)} (${[w.where, w.year, times(w.cited)].filter(Boolean).join(', ')}) ${w.url}`), one = x => { if (x?.error) throw new Error(`OpenAlex did not answer: ${wrong(x.error)}`); return x; };
+  /** What was counted about one phrase, as text. */
+  const grown = (phrase, t) => {
+    const l = Object.keys(PLACES).filter(id => t[id]).map(id => [id, t[id]]); if (!l.length) throw new AskError('"phrase" needs a word.'); if (l.every(([, x]) => x.error)) throw new Error(`No source answered: ${[...new Set(l.map(([, x]) => wrong(x.error)))].join(', ')}`); const got = Object.fromEntries(l.filter(([, x]) => x.change).map(([k, x]) => [k, x.change]));
+    return [`“${phrase}”. ${headline(got)}`, ...l.flatMap(([id, x]) => { const P = PLACES[id]; return ['', x.rows ? `${P.name}, ${P.unit} (${[P.source !== P.name && P.source, x.page && `page “${x.page}”`].filter(Boolean).join(', ')}). ${says(x.change)}`.replace(' ()', '') : `${P.name}: ${x.error ? `did not answer, ${wrong(x.error)}.` : x.none}`, ...(x.rows ? [x.rows.map(r => `${r.y}: ${show(r.v)}${P.counted && r.n !== r.v ? ` (${nf(r.n)})` : ''}`).join('; ')] : [])]; }), '', `The year ${new Date(clock()).getUTCFullYear()} is not over, so its number is not complete.`].join('\n');
+  };
   const does = {
     search: ({ limit, from, ...s }) => list(subjectOf(s), { limit, from }),
     async run_manifest({ manifest, ...p }) { const r = read(manifest); if (!r.ok) throw new AskError(`The manifest has a mistake. ${r.problems.join('. ')}.`); const { pages, ...m } = r.manifest, s = await list({ ...m, pages: [] }, p); return pages.length ? `${s}\n\nThe manifest also names ${many(pages.length, 'web page')}, which this program does not open: ${pages.map(x => x.url).join(', ')}` : s; },
-    async is_it_growing({ phrase, language }) {
-      const t = await trend(phrase, { now: new Date(clock()), lang: language, ...o }), l = Object.keys(PLACES).filter(id => t[id]).map(id => [id, t[id]]); if (!l.length) throw new AskError('"phrase" needs a word.'); if (l.every(([, x]) => x.error)) throw new Error(`No source answered: ${[...new Set(l.map(([, x]) => wrong(x.error)))].join(', ')}`); const got = Object.fromEntries(l.filter(([, x]) => x.change).map(([k, x]) => [k, x.change]));
-      return [`“${phrase}”. ${headline(got)}`, ...l.flatMap(([id, x]) => { const P = PLACES[id]; return ['', x.rows ? `${P.name}, ${P.unit} (${[P.source !== P.name && P.source, x.page && `page “${x.page}”`].filter(Boolean).join(', ')}). ${says(x.change)}`.replace(' ()', '') : `${P.name}: ${x.error ? `did not answer, ${wrong(x.error)}.` : x.none}`, ...(x.rows ? [x.rows.map(r => `${r.y}: ${show(r.v)}${P.counted && r.n !== r.v ? ` (${nf(r.n)})` : ''}`).join('; ')] : [])]; }), '', `The year ${new Date(clock()).getUTCFullYear()} is not over, so its number is not complete.`].join('\n');
+    async is_it_growing({ phrase, against, language }) {
+      const names = against ? [phrase, against] : [phrase]; if (against?.trim().toLowerCase() === phrase.trim().toLowerCase()) throw new AskError('"against" needs another phrase than "phrase".');
+      const now = new Date(clock()), t = await Promise.all(names.map(p => trend(p, { now, lang: language, ...o }))), texts = names.map((p, i) => grown(p, t[i])); if (!against) return texts[0]; const found = pairs(...t, now);
+      return [Object.keys(found).length ? pairHeadline(found, names) : 'No place has numbers for both.', ...Object.entries(found).map(([id, c]) => `- ${PLACES[id].name}: ${pairSays(id, c, names)}`), '', texts.join('\n\n')].join('\n');
     },
     async who_is_behind_it({ phrase }) {
       const w = await who(phrase, { now: new Date(clock()), ...o }), l = Object.entries(KINDS).filter(([id]) => w[id]); if (!l.length) throw new AskError('"phrase" needs a word.'); if (l.every(([id]) => w[id].error)) throw new Error(`No source answered: ${wrong(w[l[0][0]].error)}`);

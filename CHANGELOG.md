@@ -2,11 +2,20 @@
 
 Newest first.
 
+## 3.53.0 (2026-12-24)
+
+### Argus
+- "Is it growing?" compares two phrases. It draws both in papers, Hacker News and the views of their Wikipedia pages, and says which one more is written about, how many times, and since which year. A lead that could be chance is called level.
+- The tool `is_it_growing` for Claude takes a second phrase, `against`.
+
+### tSearch
+- The weather of a whole country says that it is measured at a point near its middle.
+
 ## 3.52.0 (2026-12-24)
 
 ### tSearch
 - Two clocks at once: "time difference between Athens and New York" says how many hours lie between two places, what time it is in both, and when in the next year the difference is another one because their clocks do not change together. "5pm Athens in New York" and "3pm GMT" turn an hour of one place into that of another, or of yours. Also in Greek, and with letters such as EST or CET.
-- The time in a country with several clocks lists them all. "Time in Australia" had answered with a village of that name in Cuba, and the weather of Germany with one in America. The weather now asks which part, or takes the capital.
+- The time in a country with several clocks lists them all. "Time in Australia" had answered with a village of that name in Cuba, and so had its weather, which now asks which part.
 - "Time in Atlantis" no longer leaves a card that looks for the place for ever.
 - The first days of the seasons and the solstices, Ramadan and the feasts after it, the Jewish feasts and the Lunar New Year: "days until summer", "when is Ramadan", "πότε μπαίνει το καλοκαίρι".
 
