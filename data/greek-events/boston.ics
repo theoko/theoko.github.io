@@ -1194,15 +1194,6 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:7jmjtp-utmeh7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T133000Z
-DTEND:20270106T160000Z
-SUMMARY:Orthros\, Liturgy\, Blessing of Waters
-DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:9ayfzz-mo9p3r@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T140000Z
