@@ -11,7 +11,10 @@ for (const [name, o] of Object.entries(configs)) test(`matches the original Pyth
     const [date, res, dir, entry, exit, , reason, points, dollars] = w.rows[i]; assert.deepEqual([r.date, result[r.result], r.direction ?? null, r.entryMin ?? null, r.exitMin ?? null], [date, res, dir, entry, exit]);
     if (r.result === 'TRADED') { assert.equal(why[r.reason], reason); assert.ok(Math.abs(r.points - points) < 0.0101 && Math.abs(r.dollars - dollars) < 0.0101, `${date}: ${r.dollars} is not ${dollars}`); }
   });
-  const s = E.summarize(got); assert.equal(s.trades, w.summary.n); assert.ok(Math.abs(s.total - w.summary.total) < 0.01 * Math.max(1, s.trades)); assert.ok(Math.abs(s.maxDrawdown - w.summary.dd) < 0.5); if (w.summary.sharpe) assert.ok(Math.abs(s.sharpe - w.summary.sharpe) < 0.01);
+  const s = E.summarize(got); assert.equal(s.trades, w.summary.n); assert.ok(Math.abs(s.total - w.summary.total) < 0.01 * Math.max(1, s.trades));
+  // The original measures these two in its own way: the fall from the best trade and not from zero, the Sharpe over the days with a trade. The trades have to give its numbers too. tests/yardsticks.test.mjs has ours.
+  let top = -Infinity; const fall = Math.min(0, ...s.equity.map(v => v - (top = Math.max(top, v)))), pnl = got.filter(r => r.result === 'TRADED').map(r => r.dollars), sd = Math.sqrt(pnl.reduce((a, p) => a + (p - s.avg) ** 2, 0) / (pnl.length - 1));
+  assert.ok(Math.abs(fall - w.summary.dd) < 0.5); if (w.summary.sharpe) assert.ok(Math.abs(s.avg / sd * Math.sqrt(252) - w.summary.sharpe) < 0.01);
 });
 test('New York clock in winter and summer', () => { assert.deepEqual(E.nyParts(Date.UTC(2026, 0, 5, 14, 30)), { date: '2026-01-05', min: 570, dow: 1 }); assert.deepEqual(E.nyParts(Date.UTC(2026, 6, 6, 13, 30)), { date: '2026-07-06', min: 570, dow: 1 }); });
 test('the same seed gives the same market', () => { const a = rng(3), b = rng(3); assert.equal(a(), b()); assert.deepEqual(simulate({ sessions: 2, seed: 5, end: 1.7e12 }), simulate({ sessions: 2, seed: 5, end: 1.7e12 })); });

@@ -1,5 +1,6 @@
 // "Your Turn": past sessions one candle at a time, with the date and the price hidden. This file has the rules and no page, so tests can import it.
 import { buildOrb, leave } from './engine.js';
+import { range } from './range.js';
 
 /** Sessions that can be played: whole ones, from 9:30 to the close, with an opening range. */
 export const playable = (days, cfg) => [...days].filter(([, b]) => { const o = b.length >= 20 && buildOrb(b, cfg); return o && o.high > o.low && b[0].min <= cfg.orbStart + 5 && b[b.length - 1].min >= cfg.eodClose - 15; }).map(([d]) => d);
@@ -26,8 +27,6 @@ export const clean = l => (Array.isArray(l) ? l.filter(r => r && DAY.test(r.d) &
 /** You against the rules over the same days. gap is the difference a day with its 95% range, from five days on. */
 export function score(rounds) {
   const n = rounds.length, sum = f => rounds.reduce((a, r) => a + f(r), 0), you = sum(r => r.y), rules = sum(r => r.r), traded = rounds.filter(r => r.s), out = { n, you, rules, traded: traded.length, won: traded.filter(r => r.y > 0).length, gap: null }; if (n < 5) return out;
-  const mean = (you - rules) / n, sd = Math.sqrt(sum(r => (r.y - r.r - mean) ** 2) / (n - 1)), t = T95[n - 1] ?? 1.96 + 2.4 / (n - 1), half = t * sd / Math.sqrt(n); return { ...out, gap: { mean, lo: mean - half, hi: mean + half } };
+  const mean = (you - rules) / n, sd = Math.sqrt(sum(r => (r.y - r.r - mean) ** 2) / (n - 1)), [lo, hi] = range(mean, sd, n); return { ...out, gap: { mean, lo, hi } };
 }
-/** Few days need a wider range than 1.96 standard errors: Student's t. */
-const T95 = { 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228, 11: 2.201, 12: 2.179, 13: 2.16, 14: 2.145, 15: 2.131, 16: 2.12, 17: 2.11, 18: 2.101, 19: 2.093 };
 export const verdict = ({ n, gap }) => (!gap ? 'few' : gap.lo > 0 ? 'better' : gap.hi < 0 ? 'worse' : 'luck');

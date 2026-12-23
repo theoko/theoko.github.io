@@ -3,6 +3,7 @@
 // same filters, same bar-by-bar exits. tests/0dte.test.mjs checks it against output from the
 // Python original on the same bars.
 import { csvObjects } from '../assets/lib/csv.js';
+import { range } from './range.js';
 
 export const DEFAULTS = Object.freeze({
   orbStart: 570, orbEnd: 584,            // 9:30–9:44, minutes after midnight New York
@@ -193,7 +194,7 @@ export function leave(bars, min, { e, long, tp, sl, tpWhy = 'Target' }, cfg = DE
   const last = bars[bars.length - 1], out = { exit: last.c, exitMin: last.min, reason: 'Last bar' }, end = (exit, reason, b) => Object.assign(out, { exit, reason, exitMin: b.min });
   for (const b of bars) {
     if (b.min <= min || b.min < cfg.breakoutStart) continue;
-    if (long ? b.l <= sl : b.h >= sl) { end(sl, 'Stop', b); break; }        // stop first: the conservative order
+    if (long ? b.l <= sl : b.h >= sl) { end(long ? Math.min(sl, b.o) : Math.max(sl, b.o), 'Stop', b); break; }   // stop first: the conservative order. A bar that opens past the stop fills there, since the stop's own price is gone
     if (long ? b.h >= tp : b.l <= tp) { end(tp, tpWhy, b); break; }
     if (b.min >= cfg.eodClose) { end(b.c, 'End of day', b); break; }
   }
@@ -214,6 +215,7 @@ export function runBacktest(days, gex, cfg = DEFAULTS) {
   return out;
 }
 
+/** Sharpe is a year's worth over all sessions, and a day without a trade counts as zero. The original takes the days with a trade alone and calls 252 of them a year, which flatters rules that trade seldom. */
 export function summarize(results) {
   const t = results.filter(r => r.result === 'TRADED'), pnl = t.map(r => r.dollars), n = pnl.length;
   const count = k => results.filter(r => r.result === k).length;
@@ -221,10 +223,11 @@ export function summarize(results) {
   if (!n) return { ...s, total: 0, avg: 0, winRate: 0, avgWin: 0, avgLoss: 0, profitFactor: null, sharpe: null, maxDrawdown: 0, ci: null, equity: [] };
   const sum = a => a.reduce((x, y) => x + y, 0), wins = pnl.filter(p => p > 0), losses = pnl.filter(p => p <= 0), total = sum(pnl), avg = total / n;
   const sd = n > 1 ? Math.sqrt(sum(pnl.map(p => (p - avg) ** 2)) / (n - 1)) : 0;
-  let c = 0, peak = -Infinity, dd = 0; const equity = pnl.map(p => { c += p; peak = Math.max(peak, c); dd = Math.min(dd, c - peak); return c; });
+  const each = total / results.length, swing = Math.sqrt((sum(pnl.map(p => (p - each) ** 2)) + (results.length - n) * each ** 2) / (results.length - 1));
+  let c = 0, peak = 0, dd = 0; const equity = pnl.map(p => { c += p; peak = Math.max(peak, c); dd = Math.min(dd, c - peak); return c; });
   return { ...s, total, avg, winRate: wins.length / n, avgWin: wins.length ? sum(wins) / wins.length : 0, avgLoss: losses.length ? sum(losses) / losses.length : 0,
-    profitFactor: sum(losses) !== 0 ? Math.abs(sum(wins) / sum(losses)) : null, sharpe: sd > 0 ? avg / sd * Math.sqrt(252) : null, maxDrawdown: dd,
-    ci: sd > 0 ? [avg - 1.96 * sd / Math.sqrt(n), avg + 1.96 * sd / Math.sqrt(n)] : null, equity };
+    profitFactor: sum(losses) !== 0 ? Math.abs(sum(wins) / sum(losses)) : null, sharpe: swing > 0 ? each / swing * Math.sqrt(252) : null, maxDrawdown: dd,   // the fall counts from zero on, so a loss on the first day is one
+    ci: sd > 0 ? range(avg, sd, n) : null, equity };
 }
 
 export function sweepGrid(base) {
@@ -255,7 +258,7 @@ export function halfHourPut(cushion, vol) { const k = 1 - cushion, sd = vol * Ma
 /** The spread sold at a price made from each day's volatility reading, and what it paid back. `late` holds { date, ret }, `vols` a Map of day to percent a year. Amounts are shares of the width. */
 export function pricedSpread(late, vols, cushion, width, times = 1) {
   const rows = late.filter(x => vols.has(x.date)).map(x => { const v = vols.get(x.date) / 100 * times, credit = (halfHourPut(cushion, v) - halfHourPut(cushion + width, v)) / width, loss = Math.min(Math.max(-(x.ret + cushion), 0), width) / width; return { date: x.date, credit, loss, net: credit - loss }; }), n = rows.length; if (!n) return null;
-  const mean = k => rows.reduce((s, r) => s + r[k], 0) / n, net = mean('net'), sd = n > 1 ? Math.sqrt(rows.reduce((s, r) => s + (r.net - net) ** 2, 0) / (n - 1)) : 0; return { n, rows, credit: mean('credit'), loss: mean('loss'), net, ci: [net - 1.96 * sd / Math.sqrt(n), net + 1.96 * sd / Math.sqrt(n)] };
+  const mean = k => rows.reduce((s, r) => s + r[k], 0) / n, net = mean('net'), sd = n > 1 ? Math.sqrt(rows.reduce((s, r) => s + (r.net - net) ** 2, 0) / (n - 1)) : 0; return { n, rows, credit: mean('credit'), loss: mean('loss'), net, ci: range(net, sd, n) };
 }
 /** Loss given breach for a spread `width` wide with the short strike `cushion` out of the money (both as fractions of spot). */
 export function spreadExpectancy(rets, cushion, width) {

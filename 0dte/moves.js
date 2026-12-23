@@ -1,4 +1,5 @@
 // How far the price goes in one session, next to how far options expected it to go. Pure functions, so tests can import them.
+import { range } from './range.js';
 /** From 9:30 to 4:00, as a share of a year in which the market never closes. */
 export const SESSION = 6.5 / 8760;
 /** The average distance of a bell curve is this part of its standard deviation. It is also what a straddle at the money costs. */
@@ -32,7 +33,7 @@ export function wilson(p, n) { const z = 1.96, d = 1 + z * z / n, m = (p + z * z
 /** What the rows say together. in1, in2: closed within one and two expected moves. out: went further than one at some moment. kept: what the seller of a fair straddle kept on average, as a share of the price. size: real distance against the expected one. */
 export function sum(rows) {
   const n = rows.length; if (!n) return null; const part = f => rows.filter(f).length / n, kept = rows.map(r => HALF * r.sigma - Math.abs(r.move)), k = mean(kept), sd = n > 1 ? Math.sqrt(kept.reduce((s, x) => s + (x - k) ** 2, 0) / (n - 1)) : 0, in1 = part(r => Math.abs(r.z) <= 1);
-  return { n, in1, in1ci: wilson(in1, n), in2: part(r => Math.abs(r.z) <= 2), out: part(r => r.reach > 1), sigma: mean(rows.map(r => r.sigma)), wait: mean(rows.map(r => HALF * r.sigma)), real: mean(rows.map(r => Math.abs(r.move))), size: Math.sqrt(mean(rows.map(r => r.move ** 2)) / mean(rows.map(r => r.sigma ** 2))), kept: k, keptCi: [k - 1.96 * sd / Math.sqrt(n), k + 1.96 * sd / Math.sqrt(n)] };
+  return { n, in1, in1ci: wilson(in1, n), in2: part(r => Math.abs(r.z) <= 2), out: part(r => r.reach > 1), sigma: mean(rows.map(r => r.sigma)), wait: mean(rows.map(r => HALF * r.sigma)), real: mean(rows.map(r => Math.abs(r.move))), size: Math.sqrt(mean(rows.map(r => r.move ** 2)) / mean(rows.map(r => r.sigma ** 2))), kept: k, keptCi: range(k, sd, n) };
 }
 /** Share of the sessions in each step of half an expected move, next to the share a bell curve puts there. The outer steps hold everything beyond them. */
 export function shape(rows, edge = 3) {
