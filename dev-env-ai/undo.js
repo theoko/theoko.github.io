@@ -19,7 +19,9 @@ const BACK = [
   [/^pipx install (\S+)$/, m => ({ off: [`pipx uninstall ${m[1]}`], here: `pipx list --short 2>/dev/null | grep -q '^${m[1]} '` })],
   [/^pip install (\S+)$/, m => ({ off: [`pip uninstall -y ${m[1]}`] })],
   [/^brew install (--cask )?(\S+)((?: \S+)*)$/, m => ({ off: [`brew uninstall ${m[1] || ''}${m[2]}${m[3]}`], here: `there ${m[2]}` })],
-  [/^winget install --source winget --exact --id (\S+)$/, m => ({ off: [`winget uninstall --source winget --exact --id ${m[1]}`], here: `There '${m[1]}'` })],
+  [/^winget install --source winget --exact --id (\S+)(?: --custom '[^']+')?$/, m => ({ off: [`winget uninstall --source winget --exact --id ${m[1]}`], here: `There '${m[1]}'` })],
+  [/^\$env:Path = /, () => ({ off: [] })],
+  [/^\$d = \(Get-Item (\S+(?:, \S+)*) -ErrorAction /, m => ({ off: [`$u = [Environment]::GetEnvironmentVariable('Path', 'User') -split ';' | Where-Object { $_${m[1].split(', ').map(f => { const [root, ...rest] = f.split('\\'); return ` -and $_ -notlike (${root} + '\\${rest.join('\\')}')`; }).join('')} }; [Environment]::SetEnvironmentVariable('Path', ($u -join ';'), 'User')`] })],
   [/^brew services start (\S+)$/, m => ({ off: [`brew services stop ${m[1]}`] })],
   [/^sudo systemctl enable --now (\S+)$/, m => ({ off: [`sudo systemctl disable --now ${m[1]}`] })],
   [/^rustup default stable$/, (m, os) => ({ off: os === 'win' ? [] : ['rustup toolchain uninstall stable'] })],
@@ -52,10 +54,11 @@ export function undoScript(p) {
   const steps = undo(p), win = p.os === 'win', q = s => `'${s.replace(/'/g, win ? "''" : "'\\''")}'`, L = [];
   if (win) {
     L.push('# Takes away what the setup script installed, the last tool first. Run it in PowerShell.', ...TELL.map(x => '# ' + x), `$Notes = Join-Path $HOME '${NOTES.replace('/', '\\')}'`, "$Sure = $args -contains '--yes'",
-      'function Has($name) { $c = Get-Command $name -ErrorAction SilentlyContinue; [bool]($c -and $c.Source -notlike "*\\WindowsApps\\*") }', 'function There($id) { winget list --source winget --exact --id $id | Out-Null; -not $LASTEXITCODE }', 'function Noted($id) { (Test-Path $Notes) -and (@(Get-Content $Notes) -contains $id) }',
+      '# With --yes nobody is there to click through the window of an uninstaller.', "$Quiet = @(if ($Sure) { '--silent' })",
+      'function Has($name) { $c = Get-Command $name -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1; [bool]($c -and $c.Source -notlike "*\\WindowsApps\\*") }', 'function There($id) { winget list --source winget --exact --id $id | Out-Null; -not $LASTEXITCODE }', 'function Noted($id) { (Test-Path $Notes) -and (@(Get-Content $Notes) -contains $id) }',
       'function Wanted($id, $name) { if ($Sure) { if (Noted $id) { return $true }; Write-Host "$name stays, because the setup script has no note that it installed it."; return $false }; $q = if (Noted $id) { "Remove $($name)?" } else { "The setup script has no note that it installed $name, so it may have been here before. Remove it all the same?" }; (Read-Host "$q [y/N]") -like "y*" }',
       'function Gone($id, $name, $here) { if ($here) { Write-Host "$name is still here. The lines above say why." } else { Write-Host "$name is gone."; if (Test-Path $Notes) { Set-Content $Notes (@(Get-Content $Notes) -ne $id) } } }', '');
-    for (const s of steps) { if (s.stays) { L.push(`Write-Host ${q(`${s.name} ${s.stays}`)}`, ''); continue; } const here = s.here ? `(${s.here})` : s.bin ? `(Has '${s.bin}')` : ''; L.push(...(here ? [`if (-not ${here}) { Write-Host ${q(`${s.name} is not here`)} } elseif (Wanted '${s.id}' ${q(s.name)}) {`] : [`if (Wanted '${s.id}' ${q(s.name)}) {`]), ...s.commands.map(c => '  ' + c), `  Gone '${s.id}' ${q(s.name)} ${here || '$false'}`, ...(s.leaves ? [`  Write-Host ${q(`What stays on the disk: ${s.leaves}.`)}`] : []), '}', ''); }
+    for (const s of steps) { if (s.stays) { L.push(`Write-Host ${q(`${s.name} ${s.stays}`)}`, ''); continue; } const here = s.here ? `(${s.here})` : s.bin ? `(Has '${s.bin}')` : ''; L.push(...(here ? [`if (-not ${here}) { Write-Host ${q(`${s.name} is not here`)} } elseif (Wanted '${s.id}' ${q(s.name)}) {`] : [`if (Wanted '${s.id}' ${q(s.name)}) {`]), ...s.commands.map(c => '  ' + (c.startsWith('winget uninstall') ? c + ' @Quiet' : c)), `  Gone '${s.id}' ${q(s.name)} ${here || '$false'}`, ...(s.leaves ? [`  Write-Host ${q(`What stays on the disk: ${s.leaves}.`)}`] : []), '}', ''); }
     L.push("Write-Host 'Done.'"); return L.join('\r\n') + '\r\n';
   }
   L.push('#!/usr/bin/env bash', '# Takes away what the setup script installed, the last tool first.', ...TELL.map(x => '# ' + x), 'set -uo pipefail', `notes="$HOME/${NOTES}"; sure=\${1:-}; yes=; [ "$sure" = --yes ] && yes=-y`, `there() { ${HAVE[p.os]}; }`, ...(p.os === 'fedora' ? [NAMES] : []), 'noted() { grep -qx "$1" "$notes" 2>/dev/null; }',

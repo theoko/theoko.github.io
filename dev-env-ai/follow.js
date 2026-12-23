@@ -1,5 +1,5 @@
 // A pasted guide as steps that a terminal can follow: which folder each command belongs in, what runs by itself, what a person has to do, and what stays out. No DOM, and nothing in here runs a command.
-import { forOs } from './guide.js'; import { isLinux } from './linux.js';
+import { forOs } from './guide.js'; import { isLinux } from './linux.js'; import { PATH } from './registry.js';
 
 /** Commands that keep running. They get a task of their own, or everything after them would wait forever. */
 const LONG = [
@@ -60,8 +60,7 @@ export function follow(guide, os) {
   return { root, env: guide.env.filter(e => e.typed && e.value && !/[$`%]/.test(e.value) && e.name !== 'PATH'), steps, starts, asks, left };
 }
 
-/** A program that winget has just installed is not in the Path that VS Code started with. */
-export const PATH = "$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')", STOP = 'if ($LASTEXITCODE) { exit $LASTEXITCODE }';
+export const STOP = 'if ($LASTEXITCODE) { exit $LASTEXITCODE }';
 const PAUSE = 'Press Enter when it is done, or Ctrl+C to stop. ', EARLIER = 'Run the earlier steps first.', calm = s => String(s).replace(/\$\{/g, '$ {');
 
 /** For bash on macOS and Linux. The project may be the open folder itself, or a folder in it that the guide has fetched: $r. "cd web" means a folder in here, or one at the top of the project when the guide speaks of a new terminal. */
