@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 // Opens every page of the site in Chrome, with the data that is in the folder, and follows the links inside each app. A page fails when a script throws, when a file of the site is missing,
-// when it stays empty, or when it shows a word that only a mistake writes, such as NaN. Chrome is kept away from every other server, so what a page loads live is not judged.
-// The refresh of the data runs it before it publishes: with a broken page the site stays as it was, and a wrong word only turns the run red.
+// when it stays empty, when it shows a word that only a mistake writes, such as NaN, or when it is wider than the screen of a phone. Chrome is kept away from every other server, so what a page loads live is not judged.
+// The refresh of the data runs it before it saves: with a broken page the old data stays, and a page that is only odd turns the run red.
 // Usage: node scripts/open-pages.mjs [path ...]   CHROME=/path/to/chrome when it is not found by itself. It needs Node 22, and nothing to install.
 import fs from 'node:fs'; import http from 'node:http'; import os from 'node:os'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const PAGES = ['/', '/stock-trends/', '/0dte/', '/greek-events/', '/dev-env-ai/', '/tsearch/', '/getmycoat/', '/argus/'];
-const TABS = 4, EACH = 60, LONGEST = 15000, STILL = 700;
+const TABS = 4, EACH = 60, LONGEST = 15000, STILL = 700, PHONE = 390;
 /** Words that only a mistake writes, each with what stands around it. */
 export function slips(text) { return [...text.matchAll(/\bNaN\b|\bundefined\b|\[object \w+\]|\bInvalid Date\b|\bInfinity\b/g)].map(m => text.slice(Math.max(0, m.index - 40), m.index + 50).replace(/\s+/g, ' ').trim()); }
-/** What is wrong with a page that was opened: `broken` for what should not be published, `odd` for a wrong word. */
-export function faults({ text, errors = [], missing = [], least = 80 }) { const n = text.trim().length; return { broken: [...errors.map(e => `a script threw: ${e}`), ...[...new Set(missing)].map(m => `missing: ${m}`), ...(n < least ? [`only ${n} characters of text`] : [])], odd: slips(text).map(s => `it says “${s}”`) }; }
+/** What is wrong with a page that was opened: `broken` for what should not be published, `odd` for the rest. `wide` is by how many pixels it is wider than a phone. */
+export function faults({ text, errors = [], missing = [], wide = 0, least = 80 }) { const n = text.trim().length; return { broken: [...errors.map(e => `a script threw: ${e}`), ...[...new Set(missing)].map(m => `missing: ${m}`), ...(n < least ? [`only ${n} characters of text`] : [])], odd: [...slips(text).map(s => `it says “${s}”`), ...(wide > 1 ? [`${wide} px wider than a phone of ${PHONE} px`] : [])] }; }
 /** The pages inside the same app that a page links to. */
 export const inside = (links, at) => { const a = new URL(at); return [...new Set(links)].filter(l => { try { const u = new URL(l); return u.origin === a.origin && u.pathname === a.pathname && u.hash.length > 1; } catch { return false; } }); };
 
@@ -44,7 +44,8 @@ async function look(b, url, origin) {
     await Promise.all([cdp('Runtime.enable'), cdp('Network.enable'), cdp('Page.enable')]); await cdp('Page.navigate', { url });
     const read = async code => (await cdp('Runtime.evaluate', { expression: code, returnByValue: true })).result.value, from = Date.now(); let text = '', same = Date.now();
     while (Date.now() - from < LONGEST) { await new Promise(r => setTimeout(r, 150)); const t = await read('document.body?.innerText || ""') || ''; if (t !== text) { text = t; same = Date.now(); } if (text && !going.size && Date.now() - last > STILL && Date.now() - same > STILL) break; }
-    return { url, text, errors, missing, links: await read('[...document.querySelectorAll("a[href]")].map(a => a.href)') || [] };
+    const links = await read('[...document.querySelectorAll("a[href]")].map(a => a.href)') || []; await cdp('Emulation.setDeviceMetricsOverride', { width: PHONE, height: 844, deviceScaleFactor: 1, mobile: false }); await new Promise(r => setTimeout(r, 350));
+    return { url, text, errors, missing, links, wide: await read(`document.documentElement.scrollWidth - ${PHONE}`) };
   } finally { b.hear.delete(sessionId); await b.send('Target.disposeBrowserContext', { browserContextId }); }
 }
 
@@ -61,8 +62,8 @@ async function main(asked) {
       }
     }));
   } finally { await b.close(); s.close(); s.closeAllConnections(); }
-  console.log(`${done} pages opened. Broken: ${broken.length}. Wrong words: ${odd.length}.`);
-  if (process.env.GITHUB_ACTIONS) { for (const x of broken) console.log(`::error title=A page is broken::${x}`); for (const x of odd) console.log(`::error title=A wrong word::${x}`); }
+  console.log(`${done} pages opened. Broken: ${broken.length}. Odd: ${odd.length}.`);
+  if (process.env.GITHUB_ACTIONS) { for (const x of broken) console.log(`::error title=A page is broken::${x}`); for (const x of odd) console.log(`::error title=A page is odd::${x}`); }
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `broken=${broken.length > 0}\n`);
   return broken.length + odd.length;
 }

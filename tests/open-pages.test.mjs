@@ -10,6 +10,7 @@ test('words that only a mistake writes, and not the ones that merely look like t
 test('a script that throws, a missing file and an empty page are broken, a wrong word is only odd', () => {
   assert.deepEqual(faults({ text: good }), { broken: [], odd: [] }); assert.deepEqual(faults({ text: ' \n ' }).broken, ['only 0 characters of text']);
   const f = faults({ text: good + 'NaN', errors: ['Error: no'], missing: ['/data/x.json', '/data/x.json'] }); assert.deepEqual(f.broken, ['a script threw: Error: no', 'missing: /data/x.json']); assert.equal(f.odd.length, 1);
+  assert.deepEqual(faults({ text: good, wide: 1 }).odd, []); assert.deepEqual(faults({ text: good, wide: 40 }), { broken: [], odd: ['40 px wider than a phone of 390 px'] });
 });
 test('only the pages of the same app are followed', () => {
   const at = 'http://127.0.0.1:1/0dte/'; assert.deepEqual(inside([at + '#live', at + '#live', at + '#', at, 'http://127.0.0.1:1/tsearch/#x', 'https://example.org/0dte/#live', 'mailto:a@example.org'], at), [at + '#live']);
