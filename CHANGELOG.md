@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 3.46.0 (2026-12-23)
+
+### tSearch
+Every title was asked as a question, every Greek noun in its other cases, and thousands of titles with a slip in them.
+- "Αθήνα" gave the goddess Αθηνά, "μετρό" the metre, "acid" a term about databases and "time" the magazine Time. The accent, the capitals and the English title now tell them apart. Of 9,470 titles 9,464 come first. The other six are five notes with the name of a page, and Java, which is read as the programming language.
+- Greek nouns in another case follow the accent too: "του καιρού" is the weather and not Cairo, "του ουρανού" the sky and not Uranus, and "τομάτες" and "Καλαμάτας", which found nothing, find their pages. Of 6,996 forms 48 do not put the page of the noun first, before it was 126. Most of them are forms that two nouns share.
+- A longer title is read as that title. "World War II and D-Day" led to the Normandy landings.
+- Typing mistakes are compared with the names of all pages, by the price of each slip and by sound. Of 184 common English misspellings 176 lead to the right page, before it was 166, and of 109 Greek ones 105, before it was 89. A word that a page has is not corrected when it stands alone.
+- New: Greek in Latin letters ("filosofia", "texniti noimosini", "8alassa") and words typed on the wrong keyboard ("αππλε", "auhna", "uessalon;ikh").
+
 ## 3.45.0 (2026-12-23)
 
 ### Argus

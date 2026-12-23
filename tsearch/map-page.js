@@ -1,14 +1,13 @@
 import { $, $$, h, fill } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
 import { Engine, sentences } from './engine.js';
-import { words } from './text.js';
 import { chain } from './answers.js';
 import { nf, pictures } from './chrome.js';
 import { hue } from './palette.js';
 import { StarMap, KINDS, warm } from './map.js';
 warm();
 
-let E, M, searching = false, step = 0, linking = false, from = -1; const note = (...t) => fill($('#note'), ...t), bare = t => t.split(' — ')[0], dot = c => h('span', { class: 'dot', style: `background:${c}` }), find = t => E.titles.get(words(t).join(' ')) ?? E.docs.find(d => bare(d.t) === t)?.i;
+let E, M, searching = false, step = 0, linking = false, from = -1; const note = (...t) => fill($('#note'), ...t), bare = t => t.split(' — ')[0], dot = c => h('span', { class: 'dot', style: `background:${c}` }), find = t => E.titles.as(t) ?? E.docs.find(d => bare(d.t) === t)?.i;
 const address = p => history.replaceState(null, '', location.pathname + (p ? '?' + new URLSearchParams(p) : ''));
 
 function card(i) {
@@ -37,8 +36,8 @@ $('#gpath').onclick = () => mode(!linking);
 
 // ---------- finding a page ----------
 function finder(input, list, done) {
-  let items = [], sel = 0; const close = () => { list.hidden = true; items = []; }; const pickOne = t => { const i = E.titles.get(words(t).join(' ')); input.value = bare(t); close(); input.blur(); if (i != null) done(i); };
-  input.addEventListener('input', () => { if (!E) return; if (input.id === 'gq') $('#gclr').hidden = !input.value; items = E.complete(input.value, 9); if (searching && !items.length && input.value.trim().length > 2) items = E.search(input.value, { limit: 7 }).hits.map(x => x.d.t); sel = 0; list.hidden = !items.length; fill(list, items.map((t, n) => { const i = E.titles.get(words(t).join(' ')); return h('div', { class: 'gs-item' + (n ? '' : ' sel'), onpointerdown: e => { e.preventDefault(); pickOne(t); } }, h('i', { style: `background:${i == null ? '#5f7482' : M.color(i)}` }), t); })); });
+  let items = [], sel = 0; const close = () => { list.hidden = true; items = []; }; const pickOne = t => { const i = E.titles.as(t); input.value = bare(t); close(); input.blur(); if (i != null) done(i); };
+  input.addEventListener('input', () => { if (!E) return; if (input.id === 'gq') $('#gclr').hidden = !input.value; items = E.complete(input.value, 9); if (searching && !items.length && input.value.trim().length > 2) items = E.search(input.value, { limit: 7 }).hits.map(x => x.d.t); sel = 0; list.hidden = !items.length; fill(list, items.map((t, n) => { const i = E.titles.as(t); return h('div', { class: 'gs-item' + (n ? '' : ' sel'), onpointerdown: e => { e.preventDefault(); pickOne(t); } }, h('i', { style: `background:${i == null ? '#5f7482' : M.color(i)}` }), t); })); });
   input.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); input.blur(); return; } if (!items.length) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; [...list.children].forEach((x, n) => { x.classList.toggle('sel', n === sel); if (n === sel) x.scrollIntoView({ block: 'nearest' }); }); } else if (e.key === 'Enter') { e.preventDefault(); pickOne(items[sel]); } }); input.addEventListener('blur', () => setTimeout(close, 150));
 }
 finder($('#gq'), $('#gslist'), i => pick(i)); finder($('#gq2'), $('#gslist2'), i => pick(i)); $('#gclr').onclick = () => { $('#gq').value = ''; $('#gclr').hidden = true; if (!linking) pick(-1); $('#gq').focus(); };
