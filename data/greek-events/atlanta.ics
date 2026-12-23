@@ -151,15 +151,6 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:1m058tm-lxfv4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T183000Z
-DTEND:20261227T190000Z
-SUMMARY:WYR Departure
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:8594i6-wgx1zg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261228
@@ -953,16 +944,6 @@ DTSTART:20270425T163000Z
 DTEND:20270425T173000Z
 SUMMARY:Palm Sunday Luncheon
 LOCATION:PLC Banquet Hall
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:ucze6o-dsq2i9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270502T030000Z
-DTEND:20270502T040000Z
-SUMMARY:The Canon of Pascha
-LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT

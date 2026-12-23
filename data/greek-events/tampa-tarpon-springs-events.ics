@@ -6,6 +6,19 @@ X-WR-CALNAME:Greek events: Tampa and Tarpon Springs
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
+UID:1a531mj-1q8ydtt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T230000Z
+DTEND:20261224T010000Z
+SUMMARY:Ss Raphael\, Nichols & Irene Presents The Redemption of Scrooge\, 
+ as Told Through the Birth of Christ
+DESCRIPTION:Annual Eve before Christmas Eve Concert and Living Nativity Fe
+ aturing 80 Musicians\, Actors\, Instrumentalists\, Narrators and Readers 
+ Doors Open at 5:45 PM. Reception to Follow.\nSaints Raphael\, Nicholas & 
+ Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1s39nxv-13z9i0c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T233000Z
@@ -57,21 +70,6 @@ DESCRIPTION:A fundraising Event Benefitting Saints Raphael\, Nicholas & Ir
 URL:https://straphael.fl.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1oshcup-10hfirn@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261229T224500Z
-DTEND:20261230T000000Z
-SUMMARY:Orthodoxy 101 Course - A Series by Fr Athanasios Pantazelos
-LOCATION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church\, 1010 Ri
- viere Rd\, Palm Harbor\, FL 34683\, USA
-DESCRIPTION:Orthodoxy 101 Course Curious About Orthodox Christianity? Look
- ing to Convert? Already Orthodox but want to learn more? Join Fr Athanasi
- os Pantazelos in our Church for one of the most beautiful offerings this 
- season. Learn about religion\, traditions\, and everyt\nSaints Raphael\, 
- Nicholas & Irene Greek Orthodox Church
-URL:https://straphael.fl.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1ejluxq-1ptj9fh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T003000Z
@@ -101,22 +99,6 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1e1949k-119xl1e@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270105T224500Z
-DTEND:20270106T000000Z
-SUMMARY:Orthodoxy 101 Course - A Series by Fr Athanasios Pantazelos
-LOCATION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church\, 1010 Ri
- viere Rd\, Palm Harbor\, FL 34683\, USA
-DESCRIPTION:Orthodoxy 101 CourseCurious About Orthodox Christianity?Lookin
- g to Convert?Already Orthodox but want to learn more?Join Fr Athanasios P
- antazelos in our Church for one of the most beautiful offerings this seas
- on. Learn about religion\, traditions\, and everything\nSaints Raphael\, 
- Nicholas & Irene Greek Orthodox Church
-URL:https://straphael.fl.goarch.org/event/orthodoxy-101-course-a-series-by
- -fr-athanasios-pantazelos-7/
-END:VEVENT
-BEGIN:VEVENT
 UID:1s8oye6-1urxn3o@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T170000Z
@@ -143,15 +125,6 @@ DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Hope and Joy - New Beginnings & Blessings Get Together
 LOCATION:Educational Building
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ni8bzx-5c8hnm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270108T140000Z
-DTEND:20270108T170000Z
-SUMMARY:Philoptochos - Baking Koulourakia for Festival
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT
@@ -192,22 +165,6 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:dxkqjs-1pi1rva@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270112T224500Z
-DTEND:20270113T000000Z
-SUMMARY:Orthodoxy 101 Course - A Series by Fr Athanasios Pantazelos
-LOCATION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church\, 1010 Ri
- viere Rd\, Palm Harbor\, FL 34683\, USA
-DESCRIPTION:Orthodoxy 101 CourseCurious About Orthodox Christianity?Lookin
- g to Convert?Already Orthodox but want to learn more?Join Fr Athanasios P
- antazelos in our Church for one of the most beautiful offerings this seas
- on. Learn about religion\, traditions\, and everything\nSaints Raphael\, 
- Nicholas & Irene Greek Orthodox Church
-URL:https://straphael.fl.goarch.org/event/orthodoxy-101-course-a-series-by
- -fr-athanasios-pantazelos-8/
-END:VEVENT
-BEGIN:VEVENT
 UID:16e3ed2-1csopze@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270114
@@ -217,29 +174,11 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:3147kj-q3fld8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270115T140000Z
-DTEND:20270115T170000Z
-SUMMARY:Philoptochos - Baking Koulourakia for Festival
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1vf6pk3-ec7w85@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:AHEPA Selling Loukoumades for St. Jude
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1fvotht-10vc7gi@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270122T140000Z
-DTEND:20270122T170000Z
-SUMMARY:Philoptochos - Baking Koulourakia for Festival
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT
@@ -302,38 +241,11 @@ DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
 URL:https://straphael.fl.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:a7sfjr-18sh3mm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270220T000000Z
-DTEND:20270220T043000Z
-SUMMARY:Angelo Tsarouchas
-DESCRIPTION:Saint George Greek Orthodox Chruch
-URL:https://www.stgeorgenpr.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:8fhfii-4euwug@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
 SUMMARY:Hope and Joy - TBD Get Together
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:vviub3-4yu48e@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270222
-DTEND;VALUE=DATE:20270225
-SUMMARY:Clergy Retreat
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ays9g3-5itbmc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270224
-DTEND;VALUE=DATE:20270225
-SUMMARY:1st and 2nd finding of the Head of St. John the Baptist
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT
@@ -389,15 +301,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270306T130000Z
 DTEND:20270306T180000Z
 SUMMARY:Philoptochos Rummage Sale
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1exb987-6pzluv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270309T100000Z
-DTEND:20270310T000000Z
-SUMMARY:Municipal Elections
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT

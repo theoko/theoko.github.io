@@ -17,6 +17,62 @@ DESCRIPTION:This session is now sold out\, but other sessions are still av
 URL:https://www.hellenic.org.au/event-details/icons-in-focus-jan27
 END:VEVENT
 BEGIN:VEVENT
+UID:1pzelkj-laixxw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T230000Z
+DTEND:20270108T000000Z
+SUMMARY:Summer School Short Course: Homer's Odyssey
+LOCATION:Hellenic Museum or Online\, 280 William St\, Melbourne VIC 3000\,
+  Australia
+DESCRIPTION:Delve deep into one of the world's greatest adventure stories\
+ , in a short course for the Hellenic Museum's 2027 Annual Summer School.\
+ nHellenic Museum
+URL:https://www.hellenic.org.au/event-details/hmss-2027-odyssey
+END:VEVENT
+BEGIN:VEVENT
+UID:17qh8xx-mxkcp6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270104T003000Z
+DTEND:20270108T013000Z
+SUMMARY:Summer School Short Course: Understanding Greek Theatre Like An An
+ cient Greek
+LOCATION:Hellenic Museum or Online\, 280 William St\, Melbourne VIC 3000\,
+  Australia
+DESCRIPTION:Ancient Greek plays still resonate with audiences today\, but 
+ do we experience and interpret them the same way the ancient Greeks did? 
+ Find out in this short course for the Hellenic Museum's 2027 Annual Summe
+ r School.\nHellenic Museum
+URL:https://www.hellenic.org.au/event-details/hmss-2027-theatre
+END:VEVENT
+BEGIN:VEVENT
+UID:p4plyj-b0ecg8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270104T023000Z
+DTEND:20270108T033000Z
+SUMMARY:Summer School Short Course: The Birth of Church Architecture
+LOCATION:Hellenic Museum or Online\, 280 William St\, Melbourne VIC 3000\,
+  Australia
+DESCRIPTION:Trace the evolution of monumental church architecture – from
+  the first large-scale churches under Emperor Constantine\, to the diverg
+ ing traditions in Western Europe and the Byzantine world – in a short c
+ ourse for the Hellenic Museum's 2027 Annual Summer School\nHellenic Museu
+ m
+URL:https://www.hellenic.org.au/event-details/hmss-2027-architecture
+END:VEVENT
+BEGIN:VEVENT
+UID:12u6x7k-1mfcwvp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270104T040000Z
+DTEND:20270108T053000Z
+SUMMARY:Summer School Short Course: An Introduction to Greek Philosophy
+LOCATION:Hellenic Museum or Online\, 280 William St\, Melbourne VIC 3000\,
+  Australia
+DESCRIPTION:Meet some of history's greatest thinkers and discover the core
+  tenets of ancient Greek philosophy in this short course for the Hellenic
+  Museum's 2027 Annual Summer School.\nHellenic Museum
+URL:https://www.hellenic.org.au/event-details/hmss-2027-philosophy
+END:VEVENT
+BEGIN:VEVENT
 UID:1y9ki7d-edjdjm@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270116T000000Z

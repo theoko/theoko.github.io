@@ -38,6 +38,15 @@ DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
+UID:njj5or-4uuf5l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Yorkos the Comically Cypriot
+DESCRIPTION:Theatro Technis
+URL:https://www.theatrotechnis.com/whatson/yorkos-the-comically-cypriot
+END:VEVENT
+BEGIN:VEVENT
 UID:1ecfx74-12omudr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270112T190000Z
@@ -179,6 +188,15 @@ DTEND:20270304T200000Z
 SUMMARY:Tsiknopempti
 DESCRIPTION:The Hellenic Centre
 URL:https://helleniccentre.org/event/tsiknopempti-3/
+END:VEVENT
+BEGIN:VEVENT
+UID:i92dtq-tiyxya@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:4\, Friday 5 & Saturday
+DESCRIPTION:Theatro Technis
+URL:https://www.theatrotechnis.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:o41xkx-1mhfz4h@greek-community-events

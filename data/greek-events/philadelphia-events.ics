@@ -6,20 +6,20 @@ X-WR-CALNAME:Greek events: Philadelphia
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1qvxh86-jlnx2p@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:40 Day Litourgies-Sarantalitourgo
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:2h3xdv-kpmbul@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:YK Christmas Sales
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ozk4tp-2xkxxh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261228T000000Z
+DTEND:20261228T040000Z
+SUMMARY:GOYA Christmas Dance \, Clifton
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
@@ -40,16 +40,6 @@ DTEND;VALUE=DATE:20270104
 SUMMARY:VASILOPITA EVENT hosted by Philo
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:l5z0o0-3d04yf@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T160000Z
-DTEND:20270103T170000Z
-SUMMARY:Churching: Baby Nikolaos\, son of Mattasyn & Stefanos Stamoulacato
- s.
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:lzo79v-j35asx@greek-community-events
@@ -99,15 +89,6 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:gs39zf-1q8uxu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T154000Z
-DTEND:20270110T164000Z
-SUMMARY:Youth Epiphany Agiasmo
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:obx486-1tr8lux@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T161500Z
@@ -126,35 +107,6 @@ SUMMARY:Breakfast: Philoptochos Vasilopita Sunday breakfast to benefit Sai
  nt Basil’s Academy
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:12c0xja-1r95vm8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T163000Z
-DTEND:20270110T173000Z
-SUMMARY:Special General Assembly of Our Parishioners
-DESCRIPTION:January 10\, 2027 Special General Assembly Invitation and Agen
- da &gt\;\nAnnunciation Greek Orthodox Church
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:14vrcuq-1e5wwsu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T230000Z
-DTEND:20270111T000000Z
-SUMMARY:Special Metropolis Clergy-Laity Assembly
-LOCATION:Zoom
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:o9810j-az4wr7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270113T233000Z
-DTEND:20270114T013000Z
-SUMMARY:PTO mtg-take down Christmas decorations
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1b2049t-142gczl@greek-community-events
@@ -216,15 +168,6 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1siyset-1d24opv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270124
-DTEND;VALUE=DATE:20270125
-SUMMARY:Fellowship Hour:PTO
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:58nhg9-1d24opv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270124
@@ -261,16 +204,6 @@ DTSTART:20270124T190000Z
 DTEND:20270124T230000Z
 SUMMARY:DVBB All Star Games & Banquet
 LOCATION:808 N Broom Street Wilmington\, DE 19806 United States
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:11a9okl-1bvgvwf@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270126T230000Z
-DTEND:20270127T000000Z
-SUMMARY:YFM (PTO) Winter General Assembly
-LOCATION:Church hall
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
@@ -348,6 +281,15 @@ SUMMARY:Greek Dance Workshop - Hellenic Circle
 LOCATION:Church Hall
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1w2m6ul-15wkkrx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:GOYA-Valentine's Dance-Saint Anna
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:xh1kgr-15clddz@greek-community-events
@@ -478,24 +420,6 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:pj75am-3vwpqs@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270228
-DTEND;VALUE=DATE:20270301
-SUMMARY:Fellowship Hour-Philo
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1nodm17-3vwpqs@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270228
-DTEND;VALUE=DATE:20270301
-SUMMARY:PTO mtg
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:lqe466-3vwpqs@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270228
@@ -503,15 +427,6 @@ DTEND;VALUE=DATE:20270301
 SUMMARY:PTO Spanakopita-Tiropita Sale
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1aeedxs-1ryoi68@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270228T163000Z
-DTEND:20270228T173000Z
-SUMMARY:Coffee hour: YFM (PTO) hosts the coffee fellowship hour
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:8uyeoj-3aszos@greek-community-events
@@ -550,16 +465,6 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:16dpvb8-nxs5l5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270306T170000Z
-DTEND:20270306T180000Z
-SUMMARY:Graveside prayers
-LOCATION:Lawnview Cemetery
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:r0g70e-nxs5l5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270306T170000Z
@@ -579,24 +484,6 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:2a09w-q68z6a@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270307
-DTEND;VALUE=DATE:20270308
-SUMMARY:General Assembly
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1s1e244-a1mgjm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270307T170000Z
-DTEND:20270307T180000Z
-SUMMARY:Spring General Assembly of our parishioners
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:sh7ql0-1uyh71g@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270312
@@ -604,19 +491,6 @@ DTEND;VALUE=DATE:20270314
 SUMMARY:GOYA lock in-Kolyva workshop
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jp7pzb-si5nfk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
-SUMMARY:🧀 Cheesefare Saturday
-DESCRIPTION:Saints\, Feasts\, and Readings for 03/13/2027 Saints and Feast
- s: Cheesefare Saturday\; Nicephorus\, Pat. Of Constantinople\; Pouplios t
- he Martyr\, Bishop of Athens\; Martyr Christina of Persia\; Gerald\, Bish
- op of Mayo Fast Day (Dairy\, Eggs\, and Fish Allowed) Epistle R\nAnnuncia
- tion Greek Orthodox Church
-URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1hk4g0-1v8gsqf@greek-community-events
@@ -666,19 +540,6 @@ DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:mhkqvo-tm427g@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270317
-DTEND;VALUE=DATE:20270318
-SUMMARY:☦️ Alexis the Man of God
-DESCRIPTION:Saints\, Feasts\, and Readings for 03/17/2027 Saints and Feast
- s: Alexis the Man of God\; Martyr Paul\; Patrick\, Enlightener of Ireland
- \; Marinos the Martyr\; Theocteristos the Confessor Strict Fast Old Testa
- ment Reading: Isaiah 2:3-11 Thus say the people: "Come\, let\nAnnunciatio
- n Greek Orthodox Church
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:130dvjf-1pqznsn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270319T220000Z
@@ -695,15 +556,6 @@ DTEND:20270320T163000Z
 SUMMARY:Philoptochos host a community breakfast
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1nd9kto-1tkg12m@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270321
-DTEND;VALUE=DATE:20270322
-SUMMARY:Fellowship Hour: PTO
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:s0prbv-1tkg12m@greek-community-events
@@ -781,15 +633,6 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:cdn1uo-14ekgx1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270328T153000Z
-DTEND:20270328T163000Z
-SUMMARY:Coffee hour: PTO hosts the coffee fellowship hour
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1x46cni-51zzhx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270328T160000Z
@@ -828,31 +671,14 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:j6ppu7-1h4sb94@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270404
-DTEND;VALUE=DATE:20270405
-SUMMARY:Philly Parade
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:fjqcvu-w4kh9e@greek-community-events
+UID:p740ik-w4kh9e@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270404T160000Z
 DTEND:20270404T170000Z
-SUMMARY:Greek Independence Day Parade
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:45mnx6-y0qt4e@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270404T180000Z
-DTEND:20270404T200000Z
 SUMMARY:Greek Independence Day Parade in Philadelphia
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.anngoc.org/
+DESCRIPTION:Other calendars say 14:00 (Annunciation Greek Orthodox Church)
+ .\nSaint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:11egkez-4a13fo@greek-community-events
@@ -862,19 +688,6 @@ DTEND:20270411T161500Z
 SUMMARY:Greek Independence Day Program
 DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1t20t0s-1a6k3je@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270414
-DTEND;VALUE=DATE:20270415
-SUMMARY:☦️ Aristarchus\, Pudens\, & Trophimus of the 70
-DESCRIPTION:Saints\, Feasts\, and Readings for 04/14/2027 Saints and Feast
- s: Aristarchus\, Pudens\, & Trophimus of the 70\; Thomais the Martyr of A
- lexandria\; Martyr Ardalion the Actor\; New-Martyr Demetrios of Arcadia S
- trict Fast Old Testament Reading: Isaiah 41:4-14 Who has pe\nAnnunciation
-  Greek Orthodox Church
-URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:3314jf-6zcrus@greek-community-events
@@ -901,15 +714,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270422T223000Z
 DTEND:20270423T010000Z
 SUMMARY:EWG-End of year event
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ekgmvt-cwmg9v@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270423
-DTEND;VALUE=DATE:20270424
-SUMMARY:Feastday of St. George
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
@@ -977,11 +781,11 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:197wk0h-1mnca9i@greek-community-events
+UID:y1uzsd-136nyvi@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270428T200000Z
-DTEND:20270428T210000Z
-SUMMARY:SACRAMENT OF HOLY ANOINTING (Youth)
+DTSTART:20270429T150000Z
+DTEND:20270429T160000Z
+SUMMARY:Philoptochos: Pascha egg dying
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
@@ -1085,35 +889,12 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:tbp0sc-1egdhki@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270518T220000Z
-DTEND:20270518T230000Z
-SUMMARY:YFM (PTO) Spring General Assembly
-LOCATION:Church hall
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:wkbav0-b58gs0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270520
 DTEND;VALUE=DATE:20270524
 SUMMARY:OPA! Festival
 DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1i71gtx-bf82gz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270521
-DTEND;VALUE=DATE:20270522
-SUMMARY:🍇 Constantine and Helen\, Equal-to-the Apostles
-DESCRIPTION:Saints\, Feasts\, and Readings for 05/21/2027 Saints and Feast
- s: Constantine and Helen\, Equal-to-the Apostles\; Pachomios the Righteou
- s New Martyr Fast Day (Wine and Oil Allowed) Matins Gospel Reading: John 
- 10:9-16 The Lord said\, "I am the door\; if any one enters\nAnnunciation 
- Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT

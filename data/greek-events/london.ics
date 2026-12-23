@@ -247,6 +247,15 @@ DESCRIPTION:Greek Orthodox Cathedral of St Sophia
 URL:https://www.stsophia.org.uk/
 END:VEVENT
 BEGIN:VEVENT
+UID:4g6jp7-oer0zh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T164500Z
+DTEND:20261226T170000Z
+SUMMARY:9th Hour
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
 UID:1cukfxp-1a2afr3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T170000Z
@@ -444,6 +453,15 @@ DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the
 URL:https://stanthony.uk/
 END:VEVENT
 BEGIN:VEVENT
+UID:1slpn4a-12l9zok@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T164500Z
+DTEND:20270102T170000Z
+SUMMARY:9th Hour
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
 UID:13fhkt4-1aq0zm2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270102T170000Z
@@ -518,6 +536,15 @@ DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the
 URL:https://stanthony.uk/
 END:VEVENT
 BEGIN:VEVENT
+UID:njj5or-4uuf5l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Yorkos the Comically Cypriot
+DESCRIPTION:Theatro Technis
+URL:https://www.theatrotechnis.com/whatson/yorkos-the-comically-cypriot
+END:VEVENT
+BEGIN:VEVENT
 UID:w4lxlb-1ktipy@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270109T090000Z
@@ -536,6 +563,15 @@ LOCATION:1 Sussex Way\, Holloway
 DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the 
  Baptist
 URL:https://stanthony.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:5s5rkj-8t2ep5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T164500Z
+DTEND:20270109T170000Z
+SUMMARY:9th Hour
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
 UID:9qwxtx-54whgr@greek-community-events
@@ -642,6 +678,15 @@ LOCATION:1 Sussex Way\, Holloway
 DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the 
  Baptist
 URL:https://stanthony.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vdd1q7-189cd89@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T164500Z
+DTEND:20270116T170000Z
+SUMMARY:9th Hour
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
 UID:fzyz69-52nit7@greek-community-events
@@ -860,6 +905,15 @@ DTEND:20270304T200000Z
 SUMMARY:Tsiknopempti
 DESCRIPTION:The Hellenic Centre
 URL:https://helleniccentre.org/event/tsiknopempti-3/
+END:VEVENT
+BEGIN:VEVENT
+UID:i92dtq-tiyxya@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:4\, Friday 5 & Saturday
+DESCRIPTION:Theatro Technis
+URL:https://www.theatrotechnis.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:o41xkx-1mhfz4h@greek-community-events

@@ -17,6 +17,16 @@ URL:https://helleniccentre.org/event/the-hellenic-engineers-society-of-gre
  at-britain-32nd-anniversary-dinner-dance/
 END:VEVENT
 BEGIN:VEVENT
+UID:srg36o-2qpkjd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Boston: HAA PTA New Year's Eve Dance
+LOCATION:Lenzi's Catering\, 810 Merrimack Ave\, Dracut\, MA 01826\, USA
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:2hlsdv-8b1mou@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261231
@@ -146,8 +156,7 @@ DTEND:20270131T050000Z
 SUMMARY:Los Angeles: Greek Glendi (Dining\, Dancing\, Fellowship)
 LOCATION:The Huffington at Saint Sophia\, 1324 Normandie Ave\, Los Angeles
  \, CA 90006\, USA
-DESCRIPTION:&lt\;p&gt\;RSVP Here&lt\;/p&gt\;\\n\nSaint Sophia Greek Orthod
- ox Cathedral
+DESCRIPTION:RSVP Here\nSaint Sophia Greek Orthodox Cathedral
 URL:https://saintsophia.org/event/greek-glendi-dining-dancing-fellowship/
 END:VEVENT
 BEGIN:VEVENT
@@ -587,12 +596,11 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:pdwzdl-i7npnc@greek-community-events
+UID:mxwra1-i7npnc@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270328T180000Z
 DTEND:20270328T190000Z
-SUMMARY:Baltimore and Washington: Greek School- Maryland Greek Independenc
- e Day Parade at 2 p.m.\; all students and parents to attend
+SUMMARY:Baltimore and Washington: Maryland Greek Independence Day Parade
 DESCRIPTION:MARYLAN Greek IndependenceDay Parade at 2 p.m.\; all students 
  and parents to attend\nSaint Nicholas Greek Orthodox Church
 URL:https://stnicholasmd.org/
@@ -617,6 +625,16 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:zt9hcb-w4kh9e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270404T160000Z
+DTEND:20270404T170000Z
+SUMMARY:Philadelphia: Greek Independence Day Parade in Philadelphia
+DESCRIPTION:Other calendars say 14:00 (Annunciation Greek Orthodox Church)
+ .\nSaint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:l1uir-19cbeyp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270404T170000Z
@@ -638,21 +656,14 @@ DESCRIPTION:https://www.greekparade.com/home.htm\nSaints Peter and Paul Gr
 URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:1fl7w71-y0qt4e@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270404T180000Z
-DTEND:20270404T200000Z
-SUMMARY:Philadelphia: Greek Independence Day Parade in Philadelphia
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1hwt7am-1br90lk@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270411T160000Z
 DTEND:20270411T190000Z
 SUMMARY:New York: Greek Independence Day Parade-NYC
-DESCRIPTION:Saint John the Theologian Cathedral
+DESCRIPTION:Other calendars say 13:00 (Saint Paraskevi Greek Orthodox Shri
+ ne Church)\, 14:00 (Church of the Holy Resurrection).\nSaint John the The
+ ologian Cathedral
 URL:https://stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT

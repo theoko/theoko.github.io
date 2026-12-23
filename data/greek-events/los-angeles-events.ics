@@ -15,21 +15,22 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:14ocmyi-1j2e8i1@greek-community-events
+UID:19a0lp3-1pd3vvf@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261226T210000Z
-DTEND:20261227T010000Z
-SUMMARY:TGIS: HALL
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.assumptionlb.org/
+DTSTART:20270102T180000Z
+DTEND:20270102T200000Z
+SUMMARY:Hiking with Father Justin - Quail Hill Nature Trails
+LOCATION:Quail Hill Nature Trails
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ta9lg9-bn2gm2@greek-community-events
+UID:ph0gzp-2m9b7s@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270107T030000Z
-DTEND:20270107T050000Z
-SUMMARY:Orthodox Theology Course - in person
-LOCATION:Education Center Classroom
+DTSTART:20270108T140000Z
+DTEND:20270108T210000Z
+SUMMARY:Philoptochos Vasilopita Baking - Event Center Kitchen & Hallway
+LOCATION:Event Center Kitchen and Hallway
 DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
 END:VEVENT
@@ -113,15 +114,6 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:g2l8fn-1hn4qa4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270119T210000Z
-DTEND:20270120T060000Z
-SUMMARY:HALL: TGIS
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.assumptionlb.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:obaefp-qsxlru@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270122T160000Z
@@ -168,15 +160,6 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1qg7vw3-86t2h6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
-SUMMARY:Save for Lisa
-DESCRIPTION:Saint Anthony Greek Orthodox Church
-URL:https://saint-anthonys.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:11mxd21-ss3wx5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T160000Z
@@ -194,8 +177,7 @@ DTEND:20270131T050000Z
 SUMMARY:Greek Glendi (Dining\, Dancing\, Fellowship)
 LOCATION:The Huffington at Saint Sophia\, 1324 Normandie Ave\, Los Angeles
  \, CA 90006\, USA
-DESCRIPTION:&lt\;p&gt\;RSVP Here&lt\;/p&gt\;\\n\nSaint Sophia Greek Orthod
- ox Cathedral
+DESCRIPTION:RSVP Here\nSaint Sophia Greek Orthodox Cathedral
 URL:https://saintsophia.org/event/greek-glendi-dining-dancing-fellowship/
 END:VEVENT
 BEGIN:VEVENT
@@ -244,15 +226,6 @@ DESCRIPTION:Saint Anthony Greek Orthodox Church
 URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1f4jld8-6701lx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270227
-DTEND;VALUE=DATE:20270228
-SUMMARY:Lisa
-DESCRIPTION:Saint Anthony Greek Orthodox Church
-URL:https://saint-anthonys.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1c2908z-mao9di@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270307T010000Z
@@ -271,29 +244,11 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1xx2rpr-1arwjcz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
-SUMMARY:Cheesefare Saturday
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnanaheim.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:x64jlk-no5br2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:Philoptochos Fundraising Event — Karnavali
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.assumptionlb.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1y9c3o4-oi44tz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270314
-DTEND;VALUE=DATE:20270315
-SUMMARY:General Assembly
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
@@ -304,16 +259,6 @@ DTSTART:20270314T190000Z
 DTEND:20270314T210000Z
 SUMMARY:GS - March 25th Program
 DESCRIPTION:Saint Anthony Greek Orthodox Church
-URL:https://saint-anthonys.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:81kpv4-1g64805@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270320
-DTEND;VALUE=DATE:20270321
-SUMMARY:Lisa - CB
-DESCRIPTION:Seminar\, it will finish by 1pm\nSaint Anthony Greek Orthodox 
- Church
 URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -391,6 +336,15 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:11nwje9-55f869@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:GOBL - Basketball Banquet
+DESCRIPTION:In the evening\nSaint Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:s7wtbv-4bjklb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270423
@@ -419,10 +373,10 @@ DESCRIPTION:Saint Anthony Greek Orthodox Church
 URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:peetk1-3hkrie@greek-community-events
+UID:e52dky-1od91yx@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270424
-DTEND;VALUE=DATE:20270425
+DTSTART:20270424T160000Z
+DTEND:20270424T170000Z
 SUMMARY:Saturday Of Lazarus - 9 am Orthros\, 10 am Divine Liturgy - Breakf
  ast Palm Crosses
 DESCRIPTION:SATURDAY OFLAZARUS – April 4 Orthros 9:00 a.m. DivineLiturgy
@@ -460,97 +414,36 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:esxkas-1vl8ege@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270429
-DTEND;VALUE=DATE:20270430
-SUMMARY:BeBe & CeCe Winans: The Encore
-DESCRIPTION:Greek Theatre Pit: Seated All Ages. All require a ticket for e
- ntry. BeBe & CeCe are BACK for “The Encore.” The music legends reunit
- e for a tour...\nGreek Theatre
-URL:https://www.lagreektheatre.com/event/bebe-%26-cece-winans%3a-the-encor
- e/222/
-END:VEVENT
-BEGIN:VEVENT
-UID:1hfgjiq-2b6xig@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270429T153000Z
-DTEND:20270429T160000Z
-SUMMARY:Pre-Communion Canon & Prayers
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnanaheim.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1uzdnme-v66j84@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270430T040000Z
-DTEND:20270430T160000Z
-SUMMARY:Vigil before the Cross & Crucified Lord
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnanaheim.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:yg7i1m-9587wr@greek-community-events
+UID:ch60np-1pr8pg3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270430T220000Z
 DTEND:20270430T230000Z
-SUMMARY:The Descent from the Cross/Apokatheilosis 3pm
-LOCATION:St. John the Baptist Greek Orthodox Church\, 405 Dale St\, Anahei
- m\, CA 92801\, USA
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnanaheim.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:z052x5-1pr8pg3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270430T220000Z
-DTEND:20270430T230000Z
-SUMMARY:The Descent from the Cross3:00 p.m.
+SUMMARY:The Descent from the Cross\, 3:00 p.m.
 DESCRIPTION:Saint Anthony Greek Orthodox Church
 URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1svgc4m-s4mbya@greek-community-events
+UID:t5pd05-13txqxm@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270501T010000Z
 DTEND:20270501T030000Z
-SUMMARY:The Graveside Lamentations-6pm
-LOCATION:St. John the Baptist Greek Orthodox Church\, 405 Dale St\, Anahei
- m\, CA 92801\, USA
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnanaheim.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ksrurl-13txqxm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270501T010000Z
-DTEND:20270501T030000Z
-SUMMARY:The Graveside Lamentations6:00 p.m.
+SUMMARY:The Graveside Lamentations\, 6:00 p.m.
 DESCRIPTION:Saint Anthony Greek Orthodox Church
 URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:w9xej9-1h0ot3t@greek-community-events
+UID:1yziaft-1h0ot3t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270502T060000Z
 DTEND:20270502T080000Z
-SUMMARY:Vigil for the Holy Resurrection11:00 p.m. “Come Receive the Ligh
- t” – The Resurrection Service & Divine Liturgy 11:45 p.m. Mageiritsa 
- Dinner follows. All faithful are cordially invited to partake.
+SUMMARY:Vigil for the Holy Resurrection\, 11:00 p.m. “Come Receive the L
+ ight” – The Resurrection Service & Divine Liturgy 11:45 p.m. Mageirit
+ sa Dinner follows. All faithful are cordially invited to partake.
 DESCRIPTION:Vigil for the Holy Resurrection 11:00 p.m. “Come Receive the
   Light” – The Resurrection Service & Divine Liturgy 11:45 p.m. Magiri
  tsa Dinner follows. All faithful are cordially invited to partake.\nSaint
   Anthony Greek Orthodox Church
 URL:https://saint-anthonys.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1iat6f9-1lle2zu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270502T061500Z
-DTEND:20270502T071500Z
-SUMMARY:+ The Vigil of the Holy Resurrection
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1k98cjf-10ritk4@greek-community-events
@@ -571,38 +464,6 @@ DTEND:20270502T210000Z
 SUMMARY:DOP: Palm Sunday luncheon
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1wvavb0-10lopv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270503
-DTEND;VALUE=DATE:20270504
-SUMMARY:Sam Fender: North America Tour '27
-DESCRIPTION:Greek Theatre Pit: Standing All Ages. All require a ticket for
-  entry.\nGreek Theatre
-URL:https://www.lagreektheatre.com/event/sam-fender%3a-north-america-tour-
- 27/221/
-END:VEVENT
-BEGIN:VEVENT
-UID:32hj77-2ejp6q@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270504
-DTEND;VALUE=DATE:20270505
-SUMMARY:LOLA YOUNG - Everything Begins
-DESCRIPTION:Greek Theatre Pit: Standing All Ages. All require a ticket for
-  entry.\nGreek Theatre
-URL:https://www.lagreektheatre.com/event/lola-young-everything-begins/216/
-END:VEVENT
-BEGIN:VEVENT
-UID:lpd8ra-3ii3ym@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270508
-DTEND;VALUE=DATE:20270509
-SUMMARY:An Evening with Wilco - Wilcoworld Tour 2027
-DESCRIPTION:Greek Theatre Pit: Standing All Ages. All require a ticket for
-  entry.\nGreek Theatre
-URL:https://www.lagreektheatre.com/event/an-evening-with-wilco-wilcoworld-
- tour-2027/224/
 END:VEVENT
 BEGIN:VEVENT
 UID:1xkaiez-sowbvp@greek-community-events
