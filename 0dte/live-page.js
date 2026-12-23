@@ -6,6 +6,7 @@ import { CLOSE, at, cash, nextOpen, price, session, signed, span } from './live.
 import { MARKETS, candles, stream } from './data.js';
 import { groupDays, hhmm, makeBar, nyParts } from './engine.js';
 import { unpack } from './history.js';
+import { about, isSession } from './calendar.js';
 import * as movesPage from './moves-page.js';
 
 let tools, P = null, alerts = false, readings = null; export const setup = t => { tools = t; };
@@ -51,9 +52,9 @@ function bar(p, [ms, o, hi, lo, c, closed]) {
 }
 /** Which session is on the page: today's while it is open and after it, or the last one. */
 function now(p = P) {
-  const t = Date.now(), { date, min } = nyParts(t), wd = new Date(date + 'T12:00Z').getUTCDay(), work = wd > 0 && wd < 6, on = work && min >= 570 && min < CLOSE;
+  const t = Date.now(), { date, min } = nyParts(t), work = isSession(date), on = work && min >= 570 && min < CLOSE;
   const show = on || (work && min >= CLOSE && p?.days.has(date)) ? date : [...(p?.days.keys() || [])].filter(d => d < date).at(-1) || date;
-  return { t, date: show, min: on ? min : CLOSE, on, today: show === date, bars: p?.days.get(show) || [] };
+  return { t, day: date, date: show, min: on ? min : CLOSE, on, today: show === date, bars: p?.days.get(show) || [] };
 }
 /** Fills a part of the page only when what it shows has changed, so nothing flickers or loses its place. */
 function put(p, name, key, build) { if (p.drawn[name] === key) return; p.drawn[name] = key; fill(p.box[name], build()); }
@@ -68,10 +69,10 @@ function paint(p, d, cfg, forming, all) {
   // Only an end that was seen while its bar was open has to be remembered. Closed bars tell the rest again every time.
   p.last = { date: d.date, trade: s.trade && !s.trade.open && (forming || p.last?.trade) ? s.trade : null };
   const wait = d.on ? s.next && at(d.date, s.next.min) - d.t : nextOpen(d.t) - d.t, shown = d.on ? s.price : p.price ?? s.price, line = !d.on ? '' : `${p.source}, ${p.line !== 'live' ? 'a new price every 30 seconds' : p.source === 'Binance' ? 'a new price every 2 seconds' : 'every trade'}`;
-  put(p, 'head', JSON.stringify([s.title, s.why, shown, tag, wait == null ? 0 : span(wait), line, d.date]), () => h('div', { class: 'panel stack' }, h('div', { class: 'row between' }, h('h2', {}, d.on ? s.title : `${dayName(d.date)}: ${s.title[0].toLowerCase() + s.title.slice(1)}`), h('span', { class: `tag ${tag[0]}` }, tag[1])), s.why && h('p', {}, s.why),
+  put(p, 'head', JSON.stringify([s.title, s.why, shown, tag, wait == null ? 0 : span(wait), line, d.date, d.day]), () => h('div', { class: 'panel stack' }, h('div', { class: 'row between' }, h('h2', {}, d.on ? s.title : `${dayName(d.date)}: ${s.title[0].toLowerCase() + s.title.slice(1)}`), h('span', { class: `tag ${tag[0]}` }, tag[1])), s.why && h('p', {}, s.why),
     h('div', { class: 'stats lv-stats' }, tools.stat(MARKETS[p.market].name, price(shown), d.on || p.price == null ? `${signed(s.price / first - 1)} from the open` : 'now', d.on ? (s.price >= first ? 'good' : 'bad') : ''),
       d.on ? s.next && tools.stat(s.next.text, span(wait), `${mine(at(d.date, s.next.min))} your time`) : tools.stat('Next session', span(wait), `opens ${mine(nextOpen(d.t), true)} your time`),
-      p.gamma && tools.stat('Gamma this morning', compact(p.gamma.net), p.gamma.net > 0 ? 'hedging calms the price' : 'hedging adds to moves', p.gamma.net > 0 ? 'good' : 'bad')), h('p', { class: 'muted small' }, line && `${line}. `, `${tools.rules(cfg)} ${cfg.cash ? `$${cfg.cash.toLocaleString('en-US')} in a trade` : `$${cfg.multiplier} a point`}, $${cfg.costPerTrade} for costs. `, h('a', { href: '#backtest' }, 'Change the rules'))));
+      p.gamma && tools.stat(d.today ? 'Gamma this morning' : 'Gamma that morning', compact(p.gamma.net), p.gamma.net > 0 ? 'hedging calms the price' : 'hedging adds to moves', p.gamma.net > 0 ? 'good' : 'bad')), h('p', { class: 'muted small' }, line && `${line}. `, about(d.day), `${tools.rules(cfg)} ${cfg.cash ? `$${cfg.cash.toLocaleString('en-US')} in a trade` : `$${cfg.multiplier} a point`}, $${cfg.costPerTrade} for costs. `, h('a', { href: '#backtest' }, 'Change the rules'))));
   put(p, 'trade', JSON.stringify(s.trade), () => s.trade && position(s.trade));
   const c = p.box.chart, bars = forming ? [...d.bars, forming] : d.bars; if (all || (forming && Date.now() - (p.inked || 0) > 2000 && !c.matches(':hover'))) {
     p.inked = Date.now(); const t = s.trade, levels = [s.orb && { v: s.orb.high, name: 'Range high' }, s.orb && { v: s.orb.low, name: 'Range low' }, t && { v: t.tp, name: 'Target' }, t && { v: t.sl, name: 'Stop' }, ...(p.far?.levels || [])].filter(Boolean);

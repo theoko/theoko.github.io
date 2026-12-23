@@ -1,5 +1,6 @@
 // Where bars come from: a seeded simulator, or live BTC candles from public exchange APIs.
 import { makeBar, nyParts } from './engine.js';
+import { isSession } from './calendar.js';
 import { getJson } from '../assets/lib/dom.js';
 
 export function rng(seed) {
@@ -28,8 +29,8 @@ export function simulate({ sessions = 250, seed = 7, start = 6000, end = Date.no
   return bars;
 }
 
-/** The New York weekdays from the one that holds `from` to the one that holds `now`, newest first. */
-export function weekdays(from, now) { const out = []; for (let ms = Date.parse(nyParts(now).date + 'T00:00Z'), first = Date.parse(nyParts(from).date + 'T00:00Z'); ms >= first; ms -= 864e5) { const d = new Date(ms).getUTCDay(); if (d && d !== 6) out.push(new Date(ms).toISOString().slice(0, 10)); } return out; }
+/** The full sessions of the New York exchange from the day that holds `from` to the day that holds `now`, newest first. Its holidays and the days it closes at 1 PM are left out. */
+export function sessionDays(from, now) { const out = []; for (let ms = Date.parse(nyParts(now).date + 'T00:00Z'), first = Date.parse(nyParts(from).date + 'T00:00Z'); ms >= first; ms -= 864e5) { const d = new Date(ms).toISOString().slice(0, 10); if (isSession(d)) out.push(d); } return out; }
 const STEP = 3e5, inSession = b => b.min >= 570 && b.min < 960, wait = ms => new Promise(r => setTimeout(r, ms));
 // 13:30 to 21:00 UTC holds 9:30 to 16:00 in New York in summer and in winter: 90 candles, one request a session.
 const span = day => [Date.parse(day + 'T13:30Z'), Date.parse(day + 'T21:00Z') - STEP];
@@ -43,15 +44,15 @@ export async function several(items, n, fn, gap = 0) { let i = 0, bad = null; aw
 const together = (days, at) => { const bars = []; for (const d of days) for (const r of at(d) || []) { const b = makeBar(...r); if (inSession(b)) bars.push(b); } return bars; };
 /** The sessions of the last `days` days that this device kept, for when no exchange answers. Null with fewer than five of them. */
 export function saved({ market = 'BTC', days = 60, now = Date.now(), keep }) {
-  const l = weekdays(now - days * 864e5, now).reverse().filter(d => keep?.get(d)?.length); return l.length < 5 ? null : { bars: together(l, d => keep.get(d)), source: `${keep.source || 'Exchange'} ${market}`, last: l.at(-1), sessions: l.length };
+  const l = sessionDays(now - days * 864e5, now).reverse().filter(d => keep?.get(d)?.length); return l.length < 5 ? null : { bars: together(l, d => keep.get(d)), source: `${keep.source || 'Exchange'} ${market}`, last: l.at(-1), sessions: l.length };
 }
 /**
- * Real five-minute candles of the New York stock-market session on weekdays, closed ones only. Sessions in `keep` (a Map of day to rows of [ms, o, h, l, c]) are not asked for again,
+ * Real five-minute candles of the full sessions of the New York stock market, closed ones only. Sessions in `keep` (a Map of day to rows of [ms, o, h, l, c]) are not asked for again,
  * and finished sessions are added to it. Falls back from Binance to Coinbase.
  * An exchange that has answered and then stops is asked again after a pause, because both allow only so many questions a minute.
  */
 export async function candles({ market = 'BTC', days = 60, now = Date.now(), onProgress, keep = new Map(), get, rest = 20000 } = {}) {
-  const m = MARKETS[market], all = weekdays(now - days * 864e5, now), errors = [], today = nyParts(now).date;
+  const m = MARKETS[market], all = sessionDays(now - days * 864e5, now), errors = [], today = nyParts(now).date;
   for (const [name, n, gap, ask] of get ? [['Test', 4, 0, get]] : FEEDS) {
     const got = new Map(), old = keep.source && keep.source !== name ? new Map() : keep, need = all.filter(d => !old.has(d)); let done = 0;
     try {

@@ -1,9 +1,10 @@
 // One session told the way the live engine tells it: what it knows, what it waits for, and why it did or did not trade. No DOM.
 // Every decision comes from simulateDay and leave in engine.js, so this page and the backtest cannot disagree.
+import { isSession, nextSession } from './calendar.js';
 import { DEFAULTS, buildOrb, hhmm, leave, nyParts, simulateDay } from './engine.js';
 
 export const BAR = 5, CLOSE = 960;
-const D = 864e5, share = (a, b) => a / b - 1;
+const share = (a, b) => a / b - 1;
 export const price = v => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export const signed = (x, d = 2) => { const t = (Math.abs(x) * 100).toFixed(d); return `${+t === 0 ? '' : x < 0 ? '−' : '+'}${t}%`; };
 export const cash = v => `${v < 0 ? '−' : '+'}$${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -12,9 +13,9 @@ export const big = v => `${v < 0 ? '−' : '+'}$${(Math.abs(v) / 1e6).toLocaleSt
 const near = x => (x < 5e-5 ? 'less than 0.01%' : `${(100 * x).toFixed(2)}%`);
 /** The moment of a minute of the New York day. */
 export function at(date, min) { const ms = Date.parse(date + 'T00:00Z') + (min + 240) * 6e4; return nyParts(ms).min === min ? ms : ms + 36e5; }
-/** The next 9:30 in New York on a weekday, in milliseconds. */
+/** The next 9:30 in New York that opens a full session, in milliseconds. */
 export function nextOpen(now) {
-  for (let ms = Date.parse(nyParts(now).date + 'T00:00Z'); ; ms += D) { const day = new Date(ms).getUTCDay(), t = at(new Date(ms).toISOString().slice(0, 10), 570); if (day && day !== 6 && t > now) return t; }
+  const { date, min } = nyParts(now); return at(isSession(date) && min < 570 ? date : nextSession(date), 570);
 }
 /** 8,130 seconds are "2 h 15 min", 192 are "3:12". */
 export function span(ms) { const s = Math.max(0, Math.round(ms / 1000)), m = Math.floor(s / 60); return m >= 2880 ? `${Math.floor(m / 1440)} days ${Math.floor(m % 1440 / 60)} h` : m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m}:${String(s % 60).padStart(2, '0')}`; }

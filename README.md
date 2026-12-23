@@ -25,7 +25,7 @@ Shared styles and helpers are in `assets/`. `index.html` is the home page; its l
 
 ## Data
 
-`.github/workflows/refresh-data.yml` runs every day at 10:23 UTC and commits what it collects to `data/`. Run it by hand from the Actions tab. One source failing does not stop the others, and the last good files stay in place.
+`.github/workflows/refresh-data.yml` collects once a day and commits what it finds to `data/`. GitHub starts scheduled runs late at times, or not at all, so it tries at 10:23, 13:41, 16:52 and 20:37 UTC, and a try that finds data younger than 14 hours does nothing. Run it by hand from the Actions tab. One source failing does not stop the others, and the last good files stay in place.
 
 Optional: set the repository variable `SEC_CONTACT` to an address where the SEC can reach you. It is sent with requests to sec.gov, as the SEC asks of automated readers.
 

@@ -3,6 +3,7 @@ import { h, fill, money, pct, getJson } from '../assets/lib/dom.js';
 import { barChart } from '../assets/lib/chart.js';
 import { MARKETS, volatility, wholeDays } from './data.js';
 import { nyParts } from './engine.js';
+import { about, isSession } from './calendar.js';
 import { recall, remember } from './keep.js';
 import { SESSION, byLevel, byYear, expected, held, inside, left, moves, shape, shared, sum, touched, whole } from './moves.js';
 
@@ -27,8 +28,8 @@ async function round(box, mkt, rows, s, vols) {
 /** Today: how far options expect the price to go until 4 PM, from the index of this moment. */
 async function today(box, mkt, part) {
   const now = Date.now(), get = q => getJson('https://www.deribit.com/api/v2/public/' + q, { timeout: 12000 }), [p, v] = await Promise.all([get(`get_index_price?index_name=${mkt.toLowerCase()}_usd`), get(`get_volatility_index_data?currency=${mkt}&start_timestamp=${now - 6 * 36e5}&end_timestamp=${now}&resolution=3600`)]);
-  const price = p.result.index_price, vol = v.result.data.at(-1)?.[4]; if (!(price > 0) || !(vol > 0)) throw new Error('no reading'); const at = nyParts(now), day = new Date(at.date + 'T12:00Z').getUTCDay(), open = day > 0 && day < 6 && at.min >= 570 && at.min < 960, s = expected(vol, SESSION * (open ? left(at.min) : 1)), d = price > 10000 ? 0 : 2;
-  fill(box, h('h3', {}, open ? 'Until 4 PM today' : 'Over one session from here'), h('div', { class: 'stats' }, tools.stat(MARKETS[mkt].name, money(price, d)), tools.stat('Expected move', p2(s), `${money(price * s, d)} either way`), tools.stat('Two times in three', `${money(price * (1 - s), d)} to ${money(price * (1 + s), d)}`), tools.stat('19 times in 20', `${money(price * (1 - 2 * s), d)} to ${money(price * (1 + 2 * s), d)}`)), h('p', { class: 'muted small' }, `From Deribit’s volatility index at ${vol.toFixed(1)}. ${open ? `${Math.floor((960 - at.min) / 60)} h ${(960 - at.min) % 60} min of the session are left.` : 'A session lasts six and a half hours, 9:30 AM to 4:00 PM in New York.'}`));
+  const price = p.result.index_price, vol = v.result.data.at(-1)?.[4]; if (!(price > 0) || !(vol > 0)) throw new Error('no reading'); const at = nyParts(now), open = isSession(at.date) && at.min >= 570 && at.min < 960, s = expected(vol, SESSION * (open ? left(at.min) : 1)), d = price > 10000 ? 0 : 2;
+  fill(box, h('h3', {}, open ? 'Until 4 PM today' : 'Over one session from here'), h('div', { class: 'stats' }, tools.stat(MARKETS[mkt].name, money(price, d)), tools.stat('Expected move', p2(s), `${money(price * s, d)} either way`), tools.stat('Two times in three', `${money(price * (1 - s), d)} to ${money(price * (1 + s), d)}`), tools.stat('19 times in 20', `${money(price * (1 - 2 * s), d)} to ${money(price * (1 + 2 * s), d)}`)), h('p', { class: 'muted small' }, `From Deribit’s volatility index at ${vol.toFixed(1)}. ${open ? `${Math.floor((960 - at.min) / 60)} h ${(960 - at.min) % 60} min of the session are left.` : `${about(at.date)}A session lasts six and a half hours, 9:30 AM to 4:00 PM in New York.`}`));
   const more = await part; if (more && Math.abs(more.part - SESSION * 365) > 0.03) { const real = s * Math.sqrt(more.part / (SESSION * 365)); box.append(h('p', {}, `The index gives every hour the same weight. In the ${more.n.toLocaleString('en-US')} sessions below, these hours held ${pct(more.part, 0)} of a day’s movement and not ${pct(SESSION * 365, 0)}. Counted that way the expected move is `, h('b', {}, `${p2(real)}, ${money(price * real, d)} either way`), '.')); }
 }
 /** For Live Session: two levels one expected move above and below the open, and a sentence on where the last bar stands. Null without a reading, so the session shows without them. */
