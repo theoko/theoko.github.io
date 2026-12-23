@@ -1,5 +1,5 @@
 // Organizers that OpenStreetMap does not list, or lists without a website. Each address is the organizer's own site. `pages` are read first, before the ones the home page links to.
-// `each` finds the pages that hold one event each, for a list that leaves the year out. `home` says that the home page itself writes its events with full dates. `festival` says that the whole site is about one festival. `fair` says that the site only announces the days of one festival. `skip` leaves out titles that another organizer decides about.
+// `each` finds the pages that hold one event each, for a list that leaves the year out. `home` says that the home page itself writes its events with full dates. `festival` says that the whole site is about one festival. `fair` says that the site only announces the days of one festival. `skip` leaves out titles that another organizer decides about. `programs` are the churches that publish the services of each month as a PDF, with the page that links to it.
 import { norm } from './extract.js';
 const S = (name, kind, web, address = '', pages = [], more = {}) => ({ name, kind, web, address, pages, ...more });
 export const SITES = {
@@ -21,7 +21,12 @@ export const SITES = {
     S('Federation of Cypriot American Organizations', 'association', 'https://www.fcaousa.org/', 'Astoria', ['https://www.fcaousa.org/events']),
   ],
   toronto: [
-    S('Greek Community Of Toronto', 'association', 'https://greekcommunity.org/', 'Toronto', ['https://members.greekcommunity.org/events/calendar-widget/'], { home: true }),
+    S('Greek Community Of Toronto', 'association', 'https://greekcommunity.org/', 'Toronto', ['https://members.greekcommunity.org/events/calendar-widget/'], { home: true, programs: [
+      { name: 'St. Demetrios Greek Orthodox Church', address: '30 Thorncliffe Park Drive, Toronto', page: 'https://www.greekcommunity.org/st-demetrios-church' },
+      { name: 'St. John the Baptist Greek Orthodox Church', address: '1385 Warden Avenue, Toronto', page: 'https://www.greekcommunity.org/st-john' },
+      { name: 'St. Irene Chrisovalantou Greek Orthodox Church', address: '66 Gough Avenue, Toronto', page: 'https://www.greekcommunity.org/st-irene-chrisovalantou' },
+      { name: 'Greek Orthodox Cathedral Annunciation Of The Virgin Mary Church', address: '136 Sorauren Avenue, Toronto', page: 'https://www.greekcommunity.org/the-virgin-mary-cathedral' },
+    ] }),
     S('All Saints Greek Orthodox Church', 'church', 'http://www.all-saints.ca/', 'Toronto'),
     S('Greek Orthodox Cathedral Annunciation Of The Virgin Mary Church', 'church', 'http://www.panagia.ca/', 'Toronto'),
     S('Sts. Constantine & Helen Greek Orthodox Church', 'church', 'http://www.stsconstantineandhelen.com/', 'Toronto'),
@@ -49,6 +54,7 @@ export const SITES = {
   sydney: [
     S('Parish of Saint Spyridon', 'church', 'https://stspyridon.org.au/', 'Gardeners Road, Kingsford', ['https://stspyridon.org.au/events']),
     S('Parish of All Saints', 'church', 'https://www.allsaints.com.au/', 'Belmore'),
+    S('Greek Orthodox Parish and Community of Kogarah', 'church', 'https://www.kogarahgreekorthodox.org.au/', 'Wicks Lane, Kogarah', [], { programs: [{ name: 'Greek Orthodox Parish and Community of Kogarah', address: 'Wicks Lane, Kogarah', page: 'https://kogarahgreekorthodox.org.au/' }] }),
     S('Greek Festival of Sydney', 'association', 'https://greekfestivalofsydney.com.au/', 'Sydney', ['https://greekfestivalofsydney.com.au/program'], { each: /\/program\/event\/[^/]+\/?$/ }),
   ],
   houston: [

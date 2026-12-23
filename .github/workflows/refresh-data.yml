@@ -35,6 +35,7 @@ on:
       - "stock-trends/year.js"
       - "greek-events/extract.js"
       - "greek-events/readers.js"
+      - "greek-events/programs.js"
       - "greek-events/big.js"
       - "greek-events/sites.js"
       - "assets/lib/deribit.js"
