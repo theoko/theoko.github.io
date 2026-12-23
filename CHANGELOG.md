@@ -7,6 +7,10 @@ Newest first.
 ### Greek Events
 - Services that a church prints as a PDF for each month are read as well: four churches in Toronto, Kogarah and Belmore in Sydney, and Saint Sophia in London. A program counts only when its days of the week are right for its month.
 
+### Dev Env AI
+- All 49 plans for a Mac were run on a real one. MongoDB did not come in, because Homebrew 6 no longer trusts a package that a command does not name in full; the plan names both of its packages now, and the script says why.
+- The way back forgets the note of a tool that is no longer there.
+
 ### Data
 - New data is saved only after every page of the site has opened with it in Chrome. A script that throws, a missing file or an empty page keeps the last good data in place. The same check runs on every change, and also reports words such as NaN and pages wider than a phone.
 

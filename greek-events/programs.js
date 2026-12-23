@@ -30,9 +30,9 @@ const bare = (m, title) => { const h = +m[1]; return h > 23 || h < 1 || +m[2] > 
 const SERVICE = '(?:(?:first|second|hierarchical|vesperal|(?<!\\bthe\\s)great|festal|archieratical)\\s+)*(?:matins|orth?ros|orthos|divine\\s+liturgy|vespers|royal\\s+hours|great\\s+hours|paraklesis|supplication)';
 /** A title as a person would write it: in normal letters, with a comma between the feast and the service. */
 function titled(raw, sunday) {
-  let t = clean(raw, 300).replace(/^[\s,;:.–—"“”″-]+|[\s,;:–—-]+$/g, '').replace(/^evening\s*[–—:-]+\s*/i, '').replace(/\bO\.?\s?&\s?D\.?\s?L\.?(?=\W|$)/g, 'Orthros & Divine Liturgy').replace(/\borthos\b/gi, 'Orthros').replace(/\s*[–—]\s*/g, ', ');
+  let t = clean(raw, 300).replace(/^[\s,;:.–—"“”″-]+|[\s,;:–—-]+$|(?<=\p{Ll}{4})\.\s*$/gu, '').replace(/^evening\s*[–—:-]+\s*/i, '').replace(/\bO\.?\s?&\s?D\.?\s?L\.?(?=\W|$)/g, 'Orthros & Divine Liturgy').replace(/\borthos\b/gi, 'Orthros').replace(/\s*[–—]\s*/g, ', ');
   // "20 SUNDAY BEFORE THE NATIVITY OF CHRIST Matins": the day belongs to the name of the feast, and the feast is in capitals while the service is not.
-  if (sunday && /^(?:before|after|of)\b/i.test(t)) t = 'Sunday ' + t; const m = t.match(new RegExp(`(?<=[\\p{L})’'])\\s+(?=${SERVICE}\\b)`, 'iu')), feast = m && t.slice(0, m.index), join = m && !/(?:\b(?:and|the|of|with|to|for)|&)$/i.test(feast), low = s => s.replace(/^Sunday (?=\p{Lu}{2})/u, 'SUNDAY ');
+  if (sunday && /^(?:before|after|of)\b/i.test(t)) t = 'Sunday ' + t; const m = t.match(new RegExp(`(?<=[\\p{L})’'])\\s+(?=${SERVICE}\\b)`, 'iu')), feast = m && t.slice(0, m.index), join = m && !/(?:\b(?:and|the|of|with|to|for)|&)$|^(?:first|second|hierarchical|vesperal|great|festal|archieratical)$/i.test(feast), low = s => s.replace(/^Sunday (?=\p{Lu}{2})/u, 'SUNDAY ');
   return join ? `${calm(low(feast))}, ${calm(t.slice(m.index).trim())}` : calm(low(t));
 }
 /**

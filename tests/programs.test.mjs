@@ -26,8 +26,8 @@ test('the full date in every line, the half of the day left out, and a second se
     [['12-12T10:00', null, 'Divine Liturgy (English)'], ['12-12T16:30', null, 'Vespers'], ['12-13T09:15', null, 'Matins, Divine Liturgy'], ['12-24T09:00', null, 'Royal Hours'], ['12-24T19:30', null, 'Vespers'], ['12-25T08:30', null, 'Matins, Divine Liturgy']]);
 });
 test('the month of the link counts, not a wrong year in the heading', () => {
-  assert.deepEqual(rows('JANUARY 2026 Friday 1 Circumcision of Our Lord, St Basil the Great Matins and Divine Liturgy 7:30 am – 10:30 am Tuesday 5 Eve of Theophany Royal Hours 8:00 am Vespers 6:00 pm Wednesday 6 Theophany Great Vespers 7:00pm', { month: '2027-01' }),
-    [['01-01T07:30', '10:30', 'Circumcision of Our Lord, St Basil the Great, Matins and Divine Liturgy'], ['01-05T08:00', null, 'Eve of Theophany, Royal Hours'], ['01-05T18:00', null, 'Vespers'], ['01-06T19:00', null, 'Theophany, Great Vespers']]);
+  assert.deepEqual(rows('JANUARY 2026 Friday 1 Circumcision of Our Lord, St Basil the Great Matins and Divine Liturgy 7:30 am – 10:30 am Tuesday 5 Great Royal Hours and Vespers of St Basil the Great. 8:00 am Vespers 6:00 pm Wednesday 6 Theophany Great Vespers 7:00pm', { month: '2027-01' }),
+    [['01-01T07:30', '10:30', 'Circumcision of Our Lord, St Basil the Great, Matins and Divine Liturgy'], ['01-05T08:00', null, 'Great Royal Hours and Vespers of St Basil the Great'], ['01-05T18:00', null, 'Vespers'], ['01-06T19:00', null, 'Theophany, Great Vespers']]);
 });
 test('rounds of house blessings are no service, and neither is a text in the wrong order', () => {
   assert.deepEqual(rows('MONDAY 14- 8:30am - 5:00pm Fr Example: Some Street (1 – 20) SUNDAY 20 Matins, Divine Liturgy 7:30am – 10:30am FRIDAY 25 Matins & Divine Liturgy 6:00am – 9:00am').map(x => x[0]), ['12-20T07:30', '12-25T06:00']);
