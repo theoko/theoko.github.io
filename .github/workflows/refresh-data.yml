@@ -34,6 +34,8 @@ on:
       - "stock-trends/curve.js"
       - "stock-trends/year.js"
       - "greek-events/extract.js"
+      - "greek-events/kinds.js"
+      - "greek-events/parades.js"
       - "greek-events/readers.js"
       - "greek-events/programs.js"
       - "greek-events/big.js"

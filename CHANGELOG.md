@@ -2,6 +2,20 @@
 
 Newest first.
 
+## 3.48.0 (2026-12-23)
+
+### Greek Events
+All titles that counted as events or as weekly activities were read, 949 and 760 of them, and the services that lack the usual words. The new rules were compared with the old ones over all 6,798 dates.
+- 346 dates leave the events and are services: saints of the day ("Conon the Gardener", with or without the signs of the fasting calendar), days counted from Easter ("Renewal Monday", "2nd Friday after Pascha"), and services under names such as "3rd Salutation", "12 Passion Gospels", "Canon", "Hours" and "Μεγάλη Δευτέρα".
+- 96 more are the parish's own week: "Mtg", general assemblies, coffee hours, "Happy New Year". 47 games, groups and classes with the name of a saint are no longer services.
+- 15 outings that one word had hidden are events: a Christmas dance of a youth group, a glendi "(no classes)", a play that a parish presents, short courses.
+- Halls and days kept for somebody, a blessing of a newborn, a graveside prayer, and entries that are only a person's name are left out. "Contact" and a volunteer's name goes from titles and texts, and so does a meeting's password after "p/w". A performer's name with nothing else goes too: the calendar does not say that it is a show.
+- The Greek parade that several parishes write into their calendars is one entry with the hour that most of them give. The text says who gives another.
+- A whole day with an hour in its title ("Orthros 9am Divine Liturgy 10am") begins at that hour.
+- A festival whose site writes 00:00 behind plain dates keeps its last day. One was a day short.
+- Texts that were escaped twice no longer show `&lt;p&gt;`.
+- The Greek Theatre in Los Angeles is Greek by name only, so its concerts are gone.
+
 ## 3.47.0 (2026-12-23)
 
 ### tSearch
