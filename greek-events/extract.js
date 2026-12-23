@@ -1,6 +1,6 @@
 // Finds events in web pages (schema.org JSON-LD) and calendar feeds (iCalendar), and writes them back out as one calendar.
 // An event: { title, start, end, allDay, place, url, about, kind, source }. start and end are local wall time in the city, "2026-12-25T09:00" or "2026-12-25".
-import { BUSINESS, CHURCH, GROUPS, OUTING, WEEKLY, atItsHour, bookings, isSaintsDay, unglued, withoutHelpers } from './kinds.js';
+import { BUSINESS, CHURCH, GROUPS, OUTING, WEEKLY, atItsHour, bookings, isSaintsDay, unglued, withoutHelpers, VIGIL } from './kinds.js';
 const pad = n => String(n).padStart(2, '0');
 const fmts = new Map();
 const fmt = tz => { if (!fmts.has(tz)) fmts.set(tz, new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })); return fmts.get(tz); };
@@ -54,7 +54,7 @@ const isOuting = t => SPECIAL.test(t) || OUTING.test(t), known = w => { const t 
 export function kindOf(title) {
   // "Fundraiser Glendi (no classes)" is the glendi. What a bracket calls off is something else.
   const t = plain(title), own = t.replace(/\((?:no|regular) [^)]*\)/g, ' '), busy = x => (ROUTINE.test(x) || BUSINESS.test(x)) && !HELD.test(x);
-  if (WORSHIP.test(t) && !MEAL.test(t)) return 'service'; if (busy(own !== t && isOuting(own) ? own : t)) return 'regular'; if (isOuting(t)) return 'event';
+  if (VIGIL.test(t) || (WORSHIP.test(t) && !MEAL.test(t))) return 'service'; if (busy(own !== t && isOuting(own) ? own : t)) return 'regular'; if (isOuting(t)) return 'event';
   return /\b(labor|memorial) day\b/.test(t) || GROUPS.test(t) ? 'regular' : SERVICE.test(t) || CHURCH.test(t) ? 'service' : REGULAR.test(t) || WEEKLY.test(t) ? 'regular' : FEAST.test(t) ? 'service' : 'event';
 }
 /** Phone numbers, meeting codes and e-mail addresses in a description belong to volunteers. The link leads to the organizer's own page. */
@@ -71,7 +71,7 @@ export function withoutSite(title, source) { const m = title.match(/^(.{4,}) —
 const NAMES = /^\p{Lu}[\p{L}’'-]+(, ?\p{Lu}[\p{L}’'-]+)*$/u;
 /** Drops cancelled dates, family occasions and rented halls, and lists of name days, takes out contact details, and moves whatever one organizer repeats four times or more out of the events. */
 /** Church calendars put the saint of the day on the whole day: “Basil the Confessor”, “Prophet Isaiah”. That is a service, not an outing. */
-const isDayOf = e => isSaintsDay(e) || e.allDay && !e.place && /\b(?:the|and|&) (?:\w+ ){0,3}(?:confessor|wonderworker|righteous|theologian|evangelist|zealot|apostle|prophet)\b|^\W*prophet \p{L}+$/iu.test(e.title) && !/fest|dinner|lunch|brunch|breakfast|meeting|school|party|picnic|dance|gala|trip|visit|sale|class|retreat|camp|parish|church/i.test(e.title);
+const isDayOf = e => isSaintsDay(e) || e.allDay && !e.place && /\b(?:the|and|&) (?:\w+ ){0,3}(?:confessor|wonderworker|righteous|theologian|evangelist|zealot|apostle|prophet)\b|^\W*prophet \p{L}+$/iu.test(e.title) && !/fest|dinner|lunch|brunch|breakfast|meeting|school|party|picnic|dance|gala|trip|visit|\bsales?\b|class|retreat|camp|parish|church/i.test(e.title);
 /** What a calendar's own shorthand means: “--NO-- Greek Dance” is no dance, “Luncheon--gym” is in the gym, and the letters of a room, “Party--HR”, say nothing to a guest. */
 export const plainly = title => title.replace(/^\s*-+\s*NO\s*-+\s*/, 'No ').replace(/\s*--+\s*(gym|hall)\s*$/i, (m, room) => `, ${room.toLowerCase()}`).replace(/\s*--+\s*[A-Z]{2,3}\s*$/, '').replace(/\s*--+\s*$/, '').replace(/\s*--+\s*/g, ' – ');
 /** A title in capitals, or one that begins with a line of them, in normal letters. Short names of groups stay as they are, and so do Greek capitals, which carry no accents to give back. */
@@ -84,7 +84,9 @@ export function calm(title) {
 export function classify(list) {
   const key = e => e.source + '|' + norm(e.title).replace(/\d+/g, ''), n = new Map(); for (const e of list) n.set(key(e), (n.get(key(e)) || 0) + 1);
   const names = new Map(), isName = e => e.allDay && !e.place && NAMES.test(e.title); for (const e of list) if (isName(e)) names.set(e.source, (names.get(e.source) || 0) + 1); const taken = bookings(list, known);
-  return list.filter(e => !taken.has(e)).map(e => ({ ...e, title: withoutHelpers(withoutNames(e.title)) })).filter(e => { const t = plain(e.title); return t && !NOTHING.test(t) && !RENTED.test(t) && !CANCELLED.test(t) && !FAMILY.test(t) && !(isName(e) && names.get(e.source) > 9); }).map(e => ({ ...e, title: calm(plainly(unglued(withoutContacts(e.title) || e.title))), about: FORM.test(e.about) ? '' : withoutHelpers(withoutNames(withoutContacts(e.about.replace(DIAL_IN, '')), true)), place: isMeeting(e.place) ? 'Online' : e.place, kind: e.kind === 'event' && isDayOf(e) ? 'service' : e.kind === 'event' && n.get(key(e)) > 3 ? 'regular' : e.kind })).map(atItsHour);
+  return list.filter(e => !taken.has(e)).map(e => ({ ...e, title: withoutHelpers(withoutNames(e.title)) })).filter(e => { const t = plain(e.title); return t && !NOTHING.test(t) && !RENTED.test(t) && !CANCELLED.test(t) && !FAMILY.test(t) && !(isName(e) && names.get(e.source) > 9); }).map(e => ({ ...e, title: calm(plainly(unglued(withoutContacts(e.title) || e.title))), about: FORM.test(e.about) ? '' : withoutHelpers(withoutNames(withoutContacts(e.about.replace(DIAL_IN, '')), true)), place: isMeeting(e.place) ? 'Online' : e.place, kind: e.kind === 'event' && isDayOf(e) ? 'service' : e.kind === 'event' && n.get(key(e)) > 3 ? 'regular' : e.kind, was: e.title }))
+    // "The Descent from the Cross3:00 p.m." is known as a service only when its title is clean.
+    .map(({ was, ...e }) => atItsHour(e.kind === 'event' && was !== e.title && kindOf(e.title) === 'service' ? { ...e, kind: 'service' } : e));
 }
 
 // ---------- iCalendar ----------
@@ -181,7 +183,9 @@ export function discover(html, page) {
   for (const m of html.matchAll(/(?:calendar|www)\.google\.com\/calendar\/(?:u\/\d+\/)?(?:b\/\d+\/)?(?:embed|r|render)?\?([^"'\s<>]+)/gi)) for (const s of dec(m[1]).matchAll(/(?:^|&)(?:src|cid)=([^&]+)/g)) gcal(s[1]);
   // Calendars that their owners published on Outlook, Teamup and Tockify, with the feed that each service offers next to the page.
   for (const m of html.matchAll(/(https:\/\/outlook\.(?:office365|office|live)\.com\/owa\/calendar\/[\w@.%-]+\/[\w-]+\/(?:[\w-]+\/)*)calendar\.(?:html|ics)/gi)) feeds.add(m[1] + 'calendar.ics');
-  for (const m of html.matchAll(/https:\/\/teamup\.com\/(ks\w{12,24})\b/g)) feeds.add(`https://ics.teamup.com/feed/${m[1]}/0.ics`);
+  // The newer address of the page, "outlook.cloud.microsoft/calendar/published/…". The feed stays where it was.
+  for (const m of html.matchAll(/https:\/\/outlook\.(?:(office365|office|live)\.com|cloud\.microsoft)\/calendar\/published\/([\w@.%-]+\/[\w-]+\/(?:[\w-]+\/)*)(?:calendar|index)\.(?:html|ics)/gi)) feeds.add(`https://outlook.${m[1] === 'live' ? 'live' : 'office365'}.com/owa/calendar/${m[2]}calendar.ics`);
+  for (const m of html.matchAll(/\/\/teamup\.com\/(ks\w{12,24})\b/g)) feeds.add(`https://ics.teamup.com/feed/${m[1]}/0.ics`);
   for (const m of html.matchAll(/data-tockify-calendar\s*=\s*["']([\w.-]+)["']|https:\/\/tockify\.com\/([\w.-]+)\/(?:agenda|monthly|pinboard|detail)/gi)) feeds.add(`https://tockify.com/api/feeds/ics/${m[1] || m[2]}`);
   // The calendar widget of the Archdiocese's parish sites, and others built on FullCalendar, name a public Google calendar in the page.
   for (const m of html.matchAll(/["']?googleCalendarId["']?\s*:\s*["']([^"'\s]+@[\w.-]+)["']/g)) gcal(m[1]);

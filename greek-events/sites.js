@@ -1,5 +1,5 @@
 // Organizers that OpenStreetMap does not list, or lists without a website. Each address is the organizer's own site. `pages` are read first, before the ones the home page links to.
-// `each` finds the pages that hold one event each, for a list that leaves the year out. `home` says that the home page itself writes its events with full dates. `festival` says that the whole site is about one festival. `fair` says that the site only announces the days of one festival. `skip` leaves out titles that another organizer decides about. `programs` are the churches that publish the services of each month as a PDF, with the page that links to it. `moved` says that the map still has an old address of the same site.
+// `each` finds the pages that hold one event each, for a list that leaves the year out. `home` says that the home page itself writes its events with full dates. `festival` says that the whole site is about one festival. `fair` says that the site only announces the days of one festival. `skip` leaves out titles that another organizer decides about. `programs` are the churches that publish the services of each month as a PDF, with the page that links to it. `moved` says that the map still has an old address of the same site, and `was` names the host that the place had before it moved to another one.
 import { norm } from './extract.js';
 const S = (name, kind, web, address = '', pages = [], more = {}) => ({ name, kind, web, address, pages, ...more });
 export const SITES = {
@@ -38,6 +38,12 @@ export const SITES = {
     S('Hellenic Community of Greater Montreal', 'association', 'https://hcgm.org/', 'Montreal', ['https://hcgm.org/category/event/', 'https://hcgm.org/latest-news/']),
     S('Greek Orthodox Community of West Island of Montreal', 'church', 'https://greekwestisland.org/', 'Brunswick, Dollard-des-Ormeaux', ['https://greekwestisland.org/our-church/http-www-greekwestisland-org-wp-content-uploads-2020-11-devineliturgies_nov_2020-pdf/', 'https://greekwestisland.org/greek-school/events/'], { skip: /parade/i }), // Its school puts the city's parade on a Monday.
   ],
+  chicago: [
+    S('Assumption Greek Orthodox Church', 'church', 'https://www.assumptionorthodoxchurch.org/', '15625 South Bell Road, Homer Glen', [], { was: 'assumptiongreekorthodox.org' }), // Its old site links to this one.
+  ],
+  atlanta: [
+    S('Saint Christopher Hellenic Orthodox Church', 'church', 'https://saintchristopherhoc.org/', '313 Dividend Drive, Peachtree City', ['https://saintchristopherhoc.org/calendar', 'https://saintchristopherhoc.org/events']),
+  ],
   london: [
     S('The Hellenic Centre', 'venue', 'https://helleniccentre.org/', 'Paddington Street, Marylebone', ['https://helleniccentre.org/events-culture/', 'https://helleniccentre.org/events/our-programme/', 'https://helleniccentre.org/events/member-society-events/'], { each: /\/event\/[^/]+\/?$/ }),
     S('Greek Orthodox Church of St Panteleimon', 'church', 'https://st-panteleimon.org/', 'Harrow'),
@@ -47,6 +53,7 @@ export const SITES = {
     S('Greek Orthodox Church of Saints Constantine and Helen', 'church', 'https://stsconstantineandhelenchurch.org/', '69a Westow Street, Upper Norwood', [], { programs: [{ name: 'Greek Orthodox Church of Saints Constantine and Helen', address: '69a Westow Street, Upper Norwood', page: 'https://stsconstantineandhelenchurch.org/', text: true }] }),
     S('Greek Orthodox Church of St Anthony the Great and St John the Baptist', 'church', 'https://stanthony.uk/', '1 Sussex Way, Holloway', [], { programs: [{ name: 'Greek Orthodox Church of St Anthony the Great and St John the Baptist', address: '1 Sussex Way, Holloway', page: 'https://stanthony.uk/' }] }),
     S('The Greek Orthodox Church of St Barnabas', 'church', 'https://stbarnabasgreekorthodox.org.uk/', '22 Trinity Road, Wood Green', [], { programs: [{ name: 'The Greek Orthodox Church of St Barnabas', address: '22 Trinity Road, Wood Green', page: 'https://stbarnabasgreekorthodox.org.uk/monthly-programme-of-services/' }] }),
+    S('The Hellenic Society', 'association', 'https://www.hellenicsociety.org.uk/', 'Senate House, Bloomsbury', ['https://www.hellenicsociety.org.uk/news/events/']),
     S('Theatro Technis', 'venue', 'https://www.theatrotechnis.com/', 'Crowndale Road, Camden', ['https://www.theatrotechnis.com/whatson']),
     S('Anglo-Hellenic League', 'association', 'https://www.anglohellenicleague.org/', 'London', ['https://www.anglohellenicleague.org/events']),
     S('Hellenic Observatory, LSE', 'association', 'https://www.lse.ac.uk/Hellenic-Observatory', 'Houghton Street, Aldwych', ['https://www.lse.ac.uk/Hellenic-Observatory/Events/events', 'https://www.lse.ac.uk/Hellenic-Observatory/Events/programme']),
@@ -63,6 +70,8 @@ export const SITES = {
     S('Parish of All Saints', 'church', 'https://www.allsaints.com.au/', 'Belmore', [], { programs: [{ name: 'Parish of All Saints', address: 'Belmore', page: 'https://www.allsaints.com.au/' }] }),
     S('Greek Orthodox Parish and Community of Kogarah', 'church', 'https://www.kogarahgreekorthodox.org.au/', 'Wicks Lane, Kogarah', [], { programs: [{ name: 'Greek Orthodox Parish and Community of Kogarah', address: 'Wicks Lane, Kogarah', page: 'https://kogarahgreekorthodox.org.au/' }] }),
     S('Greek Orthodox Parish of St Ioannis', 'church', 'https://stioannis.org/', 'Parramatta', [], { programs: [{ name: 'Greek Orthodox Parish of St Ioannis', address: 'Parramatta', page: 'https://stioannis.org/church-services-english/', text: true }] }),
+    S('St. Gerasimos Greek Orthodox Church', 'church', 'https://stgerasimos.org/', '21 Henry Street, Leichhardt', [], { programs: [{ name: 'St. Gerasimos Greek Orthodox Church', address: '21 Henry Street, Leichhardt', page: 'https://stgerasimos.org/church-program/' }] }),
+    S('Greek Orthodox Christian Church of Saint George', 'church', 'https://www.stgeorgerosebay.org.au/', '90-92 Newcastle Street, Rose Bay', ['https://www.stgeorgerosebay.org.au/our-ministries/church-services/calendar/']),
     S('Greek Festival of Sydney', 'association', 'https://greekfestivalofsydney.com.au/', 'Sydney', ['https://greekfestivalofsydney.com.au/program'], { each: /\/program\/event\/[^/]+\/?$/ }),
   ],
   houston: [
@@ -75,7 +84,7 @@ const WRONG = new Map([['node/368174453', 'nationalhellenicmuseum.org'], ['way/6
 /** The places of the map with these sites added: a listed place without a website gets it, the others join the list. */
 export function withSites(list, city) {
   const out = list.map(p => (WRONG.get(p.id) === hostOf(p.web) ? { ...p, web: '', status: undefined, events: undefined } : { ...p })); for (const s of SITES[city] || []) {
-    const same = out.filter(p => p.web && hostOf(p.web) === hostOf(s.web)); if (same.length) { if (s.moved) for (const p of same) p.web = s.web; continue; } const known = out.find(p => !p.web && norm(p.name) === norm(s.name));
+    const same = out.filter(p => p.web && [hostOf(s.web), s.was].includes(hostOf(p.web))); if (same.length) { if (s.moved || s.was) for (const p of same) p.web = s.web; continue; } const known = out.find(p => !p.web && norm(p.name) === norm(s.name));
     if (known) { known.web = s.web; if (!known.address) known.address = s.address; } else out.push({ id: 'site/' + hostOf(s.web), name: s.name, el: '', kind: s.kind, lat: null, lon: null, web: s.web, phone: '', address: s.address, social: [] });
   }
   return out.sort((a, b) => a.name.localeCompare(b.name));

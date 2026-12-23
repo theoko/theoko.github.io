@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 3.49.0 (2026-12-23)
+
+### Greek Events
+25 of the sites that answered without a single date were looked at one by one. Most show their calendar as a picture or had nothing ahead. Four had dates that the collector could not see:
+- The cathedral in Tarpon Springs lists every event as one link that begins with "Jan 2" and leaves the year out. `greek-events/links.js` reads such lists. A list whose days are all far from today is taken for an old one.
+- The cathedral in Atlanta shows its Teamup calendar without "https:" in front of the address, and Saint George in Downey uses the newer address of Outlook's published calendars. Both feeds are found now.
+- The Assumption parish in Homer Glen moved to another site, which its old page links to.
+- New: Saint Christopher in Peachtree City (Atlanta), St. Gerasimos in Leichhardt and Saint George in Rose Bay (Sydney), and the Hellenic Society (London).
+- The monthly program of a church can stand behind a PDF viewer, whose link holds the address in base64.
+- "6-8pm" was read as eight o'clock and "6.15pm" not at all. `greek-events/clock.js` reads hours in one place now: spans, dots, noon and midnight, "μ.μ.", and the hour when an event ends.
+- "4, Friday 5 & Saturday" is no title. Two saints of Jerusalem were events because the name of the city holds the word "sale". A ball is an evening out, and the great services of Easter stay services where a dinner follows.
+
 ## 3.48.0 (2026-12-23)
 
 ### Greek Events

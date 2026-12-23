@@ -36,6 +36,8 @@ on:
       - "greek-events/extract.js"
       - "greek-events/kinds.js"
       - "greek-events/parades.js"
+      - "greek-events/clock.js"
+      - "greek-events/links.js"
       - "greek-events/readers.js"
       - "greek-events/programs.js"
       - "greek-events/big.js"

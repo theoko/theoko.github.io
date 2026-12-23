@@ -10,12 +10,14 @@ export function monthOf(text) {
   const one = [...new Set([...t.matchAll(new RegExp(`(?<!\\p{L})(?:${ANY})(?!\\p{L})`, 'giu'))].map(x => x[0].slice(0, 3).toLowerCase()))], year = [...new Set([...t.matchAll(/(?<!\d)20\d\d(?!\d)/g)].map(x => x[0]))]; if (one.length === 1 && year.length === 1) return as(one[0], year[0]);
   const short = t.match(new RegExp(`(?<!\\p{L})(${ANY})(2[5-9]|3\\d)(?!\\d)`, 'iu')); return short ? as(short[1], `20${short[2]}`) : null;
 }
+/** Some sites open a PDF in a viewer of their own, and the link holds the address in base64: "?pdfemb-data=eyJ1cmwiOi…". */
+function behindViewer(u) { const d = u.searchParams.get('pdfemb-data'); if (!d) return null; try { const x = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(d.replace(/ /g, '+').replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))); return { u: new URL(x.url, u), title: String(x.title || '') }; } catch { return null; } }
 /** The links of a page that are about one month from `from` to `to`: { pdfs, pages }, each [address, month], newest month last. */
 export function programLinks(html, page, { from, to }) {
   const pdfs = new Map(), pages = new Map(), host = new URL(page).hostname.replace(/^www\./, '');
   for (const m of html.matchAll(/<a\s[^>]*?href\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
-    let u; try { u = new URL(m[1].replace(/&amp;/g, '&'), page); } catch { continue; } if (!/^https?:$/.test(u.protocol)) continue; let name = u.pathname.split('/').pop(); try { name = decodeURIComponent(name); } catch { /* as it stands */ }
-    const month = monthOf(clean(m[2], 200)) || monthOf(name); if (!month || month < from.slice(0, 7) || month > to.slice(0, 7)) continue; u.hash = '';
+    let u; try { u = new URL(m[1].replace(/&amp;/g, '&'), page); } catch { continue; } const v = behindViewer(u); if (v) u = v.u; if (!/^https?:$/.test(u.protocol)) continue; let name = u.pathname.split('/').pop(); try { name = decodeURIComponent(name); } catch { /* as it stands */ }
+    const month = monthOf(v ? v.title : clean(m[2], 200)) || monthOf(name); if (!month || month < from.slice(0, 7) || month > to.slice(0, 7)) continue; u.hash = '';
     if (/\.pdf$/i.test(u.pathname)) pdfs.set(u.href, month); else if (u.hostname.replace(/^www\./, '') === host) pages.set(u.href, month);
   }
   const list = m => [...m].sort((a, b) => (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0)); return { pdfs: list(pdfs), pages: list(pages) };
