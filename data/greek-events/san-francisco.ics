@@ -714,17 +714,6 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 12/31/2026 Saints and Feast
 URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:y3wtmi-1igoxb3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T010000Z
-DTEND:20270101T020000Z
-SUMMARY:Great Vespers - St. Basil the Great & Circumcision of our Lord and
-  Savior Jesus Christ
-LOCATION:Ascension Cathedral\, 4700 Lincoln Ave\, Oakland\, CA 94602\, USA
-DESCRIPTION:Greek Orthodox Church of the Ascension
-URL:https://www.ascensioncathedral.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:13wsfyp-13gjauv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T020000Z
@@ -1209,15 +1198,6 @@ DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:100ckfx-1of74t8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T020000Z
-DTEND:20270106T030000Z
-SUMMARY:Small Paraklesis
-DESCRIPTION:Greek Orthodox Church of the Ascension
-URL:https://www.ascensioncathedral.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1wzw8i5-oy3cj1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T020000Z
@@ -1291,16 +1271,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1lu2b0x-6vsnvo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T163000Z
-DTEND:20270106T174500Z
-SUMMARY:Orthros
-LOCATION:Annunciation Cathedral
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:https://www.annunciation.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1lu2b0x-vta0r2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T163000Z
@@ -1337,6 +1307,16 @@ DTEND:20270106T180000Z
 SUMMARY:Matins
 DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:9ayfzz-e6hp8a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T170000Z
+DTEND:20270106T181500Z
+SUMMARY:Orthros
+LOCATION:Annunciation Cathedral
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1w7o7ld-4ga5ib@greek-community-events
@@ -1877,15 +1857,6 @@ DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1dekod-1wepszo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270113T020000Z
-DTEND:20270113T030000Z
-SUMMARY:Small Paraklesis
-DESCRIPTION:Greek Orthodox Church of the Ascension
-URL:https://www.ascensioncathedral.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:rd5eog-19lbebn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270113
@@ -2342,15 +2313,6 @@ DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:fxkp0-1xc6sz1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270120T020000Z
-DTEND:20270120T030000Z
-SUMMARY:Small Paraklesis
-DESCRIPTION:Greek Orthodox Church of the Ascension
-URL:https://www.ascensioncathedral.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:zdivfd-1h2xijx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270120
@@ -2761,15 +2723,6 @@ DTEND:20270127T020000Z
 SUMMARY:Vespers
 DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1l8bone-owvn1v@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270127T020000Z
-DTEND:20270127T030000Z
-SUMMARY:Small Paraklesis
-DESCRIPTION:Greek Orthodox Church of the Ascension
-URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:19w1z3p-1f50ap4@greek-community-events
@@ -3257,15 +3210,6 @@ DTEND:20270203T020000Z
 SUMMARY:Vespers
 DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1kssjzn-5srhze@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270203T020000Z
-DTEND:20270203T030000Z
-SUMMARY:Small Paraklesis
-DESCRIPTION:Greek Orthodox Church of the Ascension
-URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1w4myr7-1dqeocl@greek-community-events

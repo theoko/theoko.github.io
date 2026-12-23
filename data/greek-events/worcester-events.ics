@@ -15,16 +15,6 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
 URL:https://spyridoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1qwmc1j-197c4e0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270108T150000Z
-DTEND:20270108T170000Z
-SUMMARY:Prayer Shawl Ministry
-LOCATION:TONNA ROOM
-DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
-URL:https://spyridoncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1i12jrd-rlfs0v@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T163000Z
@@ -88,16 +78,6 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
 URL:https://spyridoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:ui9ier-pltem8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270212T150000Z
-DTEND:20270212T170000Z
-SUMMARY:Prayer Shawl Ministry
-LOCATION:TONNA ROOM
-DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
-URL:https://spyridoncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:xkbjld-z2bipn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270223T233000Z
@@ -122,16 +102,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270309T233000Z
 DTEND:20270310T010000Z
 SUMMARY:GOYA Debate Night
-DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
-URL:https://spyridoncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:k9hg8q-1ke6t4x@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270312T150000Z
-DTEND:20270312T170000Z
-SUMMARY:Prayer Shawl Ministry
-LOCATION:TONNA ROOM
 DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
 URL:https://spyridoncathedral.org/
 END:VEVENT
@@ -165,16 +135,6 @@ DESCRIPTION:Lecture by Dr. Alexandros Kyrou at 4:00\nSaint Spyridon Greek
 URL:https://spyridoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ss5vzt-1wxlfou@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270409T140000Z
-DTEND:20270409T160000Z
-SUMMARY:Prayer Shawl Ministry
-LOCATION:TONNA ROOM
-DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
-URL:https://spyridoncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1mj8oi6-18dpo8y@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270424
@@ -200,16 +160,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270502T030000Z
 DTEND:20270502T060000Z
 SUMMARY:Pascha-Midnight Service & Resurrection Dinner
-DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
-URL:https://spyridoncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:4fu0hy-1drg38h@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270514T140000Z
-DTEND:20270514T160000Z
-SUMMARY:Prayer Shawl Ministry
-LOCATION:TONNA ROOM
 DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
 URL:https://spyridoncathedral.org/
 END:VEVENT

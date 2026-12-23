@@ -749,18 +749,6 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:nc52fc-1rh80t7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270502T090000Z
-DTEND:20270502T103000Z
-SUMMARY:Sydney: Festive Vespers: St George | Πανηγυρικός Εσπ
- ερινός Αγ. Γεωργίου
-DESCRIPTION:If this service falls in the pre-Easter Lenten period\, it is 
- shifted to the night of Easter Sunday and is celebrated with the Vespers 
- of Love.\nGreek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:1lio6p4-129tja8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270507

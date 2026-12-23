@@ -2048,38 +2048,6 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:ch60np-1pr8pg3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270430T220000Z
-DTEND:20270430T230000Z
-SUMMARY:The Descent from the Cross\, 3:00 p.m.
-DESCRIPTION:Saint Anthony Greek Orthodox Church
-URL:https://saint-anthonys.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:t5pd05-13txqxm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270501T010000Z
-DTEND:20270501T030000Z
-SUMMARY:The Graveside Lamentations\, 6:00 p.m.
-DESCRIPTION:Saint Anthony Greek Orthodox Church
-URL:https://saint-anthonys.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1yziaft-1h0ot3t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270502T060000Z
-DTEND:20270502T080000Z
-SUMMARY:Vigil for the Holy Resurrection\, 11:00 p.m. “Come Receive the L
- ight” – The Resurrection Service & Divine Liturgy 11:45 p.m. Mageirit
- sa Dinner follows. All faithful are cordially invited to partake.
-DESCRIPTION:Vigil for the Holy Resurrection 11:00 p.m. “Come Receive the
-  Light” – The Resurrection Service & Divine Liturgy 11:45 p.m. Magiri
- tsa Dinner follows. All faithful are cordially invited to partake.\nSaint
-  Anthony Greek Orthodox Church
-URL:https://saint-anthonys.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1f7mba7-am72ur@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270502T083000Z

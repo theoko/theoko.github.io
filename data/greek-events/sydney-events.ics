@@ -6,16 +6,6 @@ X-WR-CALNAME:Greek events: Sydney
 X-WR-TIMEZONE:Australia/Sydney
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:sv1856-bizw3n@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270113T220000Z
-DTEND:20270114T020000Z
-SUMMARY:BELLEVUE HILL (East of Victoria Rd) & Rose Bay (West of the Golf C
- ourse)
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:1fv6i7u-iqm42s@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270227T230000Z
@@ -55,25 +45,6 @@ DESCRIPTION:Greek Orthodox Christian Church of Saint George
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:popvwq-yf67zp@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270322T073000Z
-DTEND:20270322T083000Z
-SUMMARY:Εvening Prayers - Απόδειπνον
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1c6qgk2-vtik7l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270324T080000Z
-DTEND:20270324T090000Z
-SUMMARY:Festive Vespers | Annunciation at the Archdiocese Cathedral
-LOCATION:242 Cleveland St\, Surry Hills NSW 2010\, Australia
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:x1q9rj-oxz3x1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270328T000000Z
@@ -92,32 +63,6 @@ LOCATION:St George Church Rose Bay\, 90-92 Newcastle St\, Rose Bay NSW 202
  9\, Australia
 DESCRIPTION:Family Seafood Luncheon!\nGreek Orthodox Christian Church of S
  aint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:sy6tp2-1rh80t7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270502T090000Z
-DTEND:20270502T103000Z
-SUMMARY:Festive Vespers: St George | Πανηγυρικός Εσπεριν
- ός Αγ. Γεωργίου
-DESCRIPTION:If this service falls in the pre-Easter Lenten period\, it is 
- shifted to the night of Easter Sunday and is celebrated with the Vespers 
- of Love.\nGreek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:am8bhd-1ndrida@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270502T220000Z
-DTEND:20270503T010000Z
-SUMMARY:Festive Liturgy of St George | Πανήγυρις Αγ. Γεωργ
- ίου
-DESCRIPTION:If this service falls in the pre-Easter Lenten period\, it is 
- shifted to the morning of Easter Monday. Bilingual Booklets here: https:/
- /dcs.goarch.org/goa/dcs/servicesindex.html 1. Go to the index and pick th
- e date. 2. Pick the service... e.g. Vespers\, Matins\, \nGreek Orthodox C
- hristian Church of Saint George
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 END:VCALENDAR
