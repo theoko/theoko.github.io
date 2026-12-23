@@ -12,6 +12,11 @@ on:
     paths:
       - ".github/workflows/refresh-data.yml"
       - "scripts/**"
+      # These collect nothing.
+      - "!scripts/try-*.mjs"
+      - "!scripts/open-pages.mjs"
+      - "!scripts/check-registry.mjs"
+      - "!scripts/heads.mjs"
       - "stock-trends/parse.js"
       - "stock-trends/daily.js"
       - "stock-trends/market.js"
@@ -150,10 +155,33 @@ jobs:
           git commit -q -m "chore(data): refresh home page"
           git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"
 
-  publish:
-    # GitHub Pages does not rebuild by itself after a push made with the workflow token.
+  open:
+    # Every page is opened with the new data before visitors see it.
+    name: Open every page
     needs: [due, collect, home]
-    if: always() && needs.due.outputs.go == 'true' && github.ref_name == github.event.repository.default_branch
+    if: always() && needs.due.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      broken: ${{ steps.open.outputs.broken }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - id: open
+        continue-on-error: true
+        run: node scripts/open-pages.mjs
+      - name: Report what is wrong
+        if: steps.open.outcome == 'failure'
+        run: exit 1
+
+  publish:
+    # GitHub Pages does not rebuild by itself after a push made with the workflow token. With a broken page the site stays as it was.
+    needs: [due, collect, home, open]
+    if: always() && needs.due.outputs.go == 'true' && needs.open.outputs.broken != 'true' && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     permissions:
       pages: write

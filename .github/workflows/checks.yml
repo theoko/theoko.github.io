@@ -19,6 +19,16 @@ jobs:
         with:
           node-version: 22
       - run: node --test tests/*.test.mjs
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Every page opens with the data of today
+        run: node scripts/open-pages.mjs
   packages:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
