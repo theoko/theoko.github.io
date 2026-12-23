@@ -1,7 +1,7 @@
 // One trading day of public filings in words, and the feed made of those days. No DOM here: the page and the collector both use it.
 import { compact, money } from '../assets/lib/dom.js';
 import { buysByCompany, counted, symbolOf } from './market.js';
-import { howBought } from './deals.js';
+import { howBought } from './deals.js'; import { chosen, howSold, shares } from './sales.js';
 
 /** Names in filings come in capitals, with the class of the share behind them. */
 export const title = t => ((s => (s && s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s\-/&(.'])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(Llc|Llp|Lp|Dc|Inc|Plc|Usa|Ltd|Ii|Iii|Iv|Etf|Nv|Sa|Ag)\b/g, m => (/^(Inc|Ltd)$/.test(m) ? m : m.toUpperCase())) : s || ''))(t?.replace(/\s+-\s+(class [a-z] )?(common|ordinary|capital).*$/i, '')));
@@ -11,16 +11,23 @@ const many = (n, one, more = one + 's') => `${n.toLocaleString('en-US')} ${n ===
 const role = r => { const x = (r || '').split(',')[0].trim(); return !x || /remark|see |^other/i.test(x) ? 'an insider' : /^10% owner$/i.test(x) ? 'a holder of over 10%' : /^(director|officer|member|trustee)$/i.test(x) ? `${/^o/i.test(x) ? 'an' : 'a'} ${x.toLowerCase()}` : /^(the|an?) /i.test(x) ? x : 'the ' + x; };
 const by = who => (who.length > 1 ? `${who.length} insiders` : role(who[0].r)), top = (list, n) => [...list].sort((a, b) => b.v - a.v).slice(0, n);
 
+/** Which part of the sales nobody chose on that day, in one sentence. */
+const REASONS = { d: 'followed a plan set earlier', t: 'paid taxes on shares received', o: 'went in offerings', c: 'went to the company itself', n: 'went privately to another holder' };
+function why(sales) {
+  const x = shares(sales), l = Object.keys(REASONS).filter(k => x[k] > 0).sort((a, b) => x[b] - x[a]).map(k => `${compact(x[k])} ${REASONS[k]}`); if (!l.length) return '';
+  return ` By their filings, ${l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0]}.${x.rest ? ` The other ${compact(x.rest)} was sold on the market or the filing does not say how.` : ''}`;
+}
+
 /** What was filed on one day. `earlier` holds the purchases of the filing days before it, for companies that several insiders bought within a week. */
 export function dayOf(day, { insiders = [], earlier = [], holders = [], reports = [], news = [], highs = {} }) {
-  const { rows, moved, away, odd } = counted(insiders, highs), buys = rows.filter(r => r.b), sales = rows.filter(r => !r.b), companies = buysByCompany(buys), sold = buysByCompany(sales.map(r => ({ ...r, b: 1 }))), parts = [], add = (id, name, about, lines) => lines.length && parts.push({ id, name, about, lines });
+  const { rows, moved, away, odd } = counted(insiders, highs), buys = rows.filter(r => r.b), sales = rows.filter(r => !r.b), companies = buysByCompany(buys), sold = new Set(sales.map(r => r.k || r.c)).size, own = buysByCompany((l => (l.length ? l : sales))(sales.filter(chosen)).map(r => ({ ...r, b: 1 }))), parts = [], add = (id, name, about, lines) => lines.length && parts.push({ id, name, about, lines });
   // Several people who pay one price on one day usually bought through the company. The filings do not always say so, and the line shows it.
   const even = g => g.rows.every(r => r.p === g.rows[0].p), alone = g => g.who.length > 2 && even(g) && g.rows.every(r => r.d === g.rows[0].d);
-  const line = (g, word) => ({ to: g.t || g.c, name: g.t || title(g.c), of: g.t ? title(g.c) : '', text: `${compact(g.v)} ${word} at ${cents(g.p)}${even(g) ? '' : ' on average'} by ${by(g.who)}${alone(g) ? ', all at this price on one day' : ''}${g.rows.every(r => r.x) ? ', on a plan set earlier' : ''}`, url: edgar(g.rows[0].u) });
+  const line = (g, word) => ({ to: g.t || g.c, name: g.t || title(g.c), of: g.t ? title(g.c) : '', text: `${compact(g.v)} ${word} at ${cents(g.p)}${even(g) ? '' : ' on average'} by ${by(g.who)}${alone(g) ? ', all at this price on one day' : ''}${word === 'bought' && g.rows.every(r => r.x) ? ', on a plan set earlier' : ''}`, url: edgar(g.rows[0].u) });
   const known = buys.filter(r => r.w === 'm').length; add('buys', 'Insiders bought', `${many(buys.length, 'purchase')} in ${many(companies.length, 'company', 'companies')} for ${compact(sum(buys))}.${known === 0 ? '' : known === buys.length ? ' The filings place all of it on the market.' : ` The filings place ${compact(sum(buys.filter(r => r.w === 'm')))} of it on the market and do not say how the rest was bought.`}`, top(companies, 6).map(g => line(g, 'bought')));
   const today = new Set(companies.map(g => g.k)); add('many', 'Several insiders of one company', 'Bought by two or more insiders within five filing days, at least one of them on this day.', buysByCompany([...buys, ...earlier]).filter(g => g.who.length > 1 && today.has(g.k)).slice(0, 5).map(g => line(g, 'bought')));
   add('away', 'Bought outside the market', `${many(away.length, 'purchase')} for ${compact(sum(away))}, not counted above. The shares came from the company itself, in an offering, a private sale or a plan, or straight from another holder, or they have no ticker. Such a price is agreed, not paid on an exchange.`, top(buysByCompany(away), 5).map(g => { const l = line(g, 'bought'); return { ...l, text: `${l.text}, ${howBought(g.rows)}` }; }));
-  add('sales', 'Insiders sold', `${many(sales.length, 'sale')} of $100,000 or more in ${many(sold.length, 'company', 'companies')} for ${compact(sum(sales))}.`, top(sold, 4).map(g => line(g, 'sold')));
+  add('sales', 'Insiders sold', `${many(sales.length, 'sale')} of $100,000 or more in ${many(sold, 'company', 'companies')} for ${compact(sum(sales))}.${why(sales)}`, top(own, 4).map(g => { const l = line(g, 'sold'), how = howSold(g.rows.map(r => ({ ...r, b: 0 }))); return how ? { ...l, text: `${l.text}, ${how}` } : l; }));
   add('moved', 'Moved, not bought', 'The same filing reports the same shares as sold and as bought, at one price. Such shares usually move inside a family or a fund, so they are not counted above.', buysByCompany(moved).map(g => line(g, 'moved')));
   add('odd', 'Left out, the price does not fit', 'The filing names a price that the listed share did not have. It is another class of share or a mistake of the filer, so it is not counted above.', top(odd, 5).map(r => ({ to: r.t || r.c, name: r.t || title(r.c), of: r.t ? title(r.c) : '', text: `${r.b ? 'bought' : 'sold'} at ${cents(r.p)} a share in the filing${highs[symbolOf(r.t)] ? `, while the highest price of the last year was ${cents(highs[symbolOf(r.t)])}` : ''}`, url: edgar(r.u) })));
   const members = new Map(); for (const r of reports) if (r.trades.length) members.set(r.name, [...(members.get(r.name) || []), r]);

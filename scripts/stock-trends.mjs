@@ -5,7 +5,7 @@ import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'
 import { Net, pool } from './lib/net.mjs'; import { lobbyYears, mayLack } from './lib/years.mjs';
 import { daysOf as briefs, feedXml, feedJson } from '../stock-trends/daily.js';
 import { limits } from '../stock-trends/market.js';
-import { offered, samePrice } from '../stock-trends/deals.js';
+import { offered, samePrice } from '../stock-trends/deals.js'; import { proceeds } from '../stock-trends/sales.js';
 import { parseFormIndex, parseForm4, parseHolder, parseHouseIndex, parsePtr, PTR_VERSION, parseLobby, parseFeed, isAd, headline } from '../stock-trends/parse.js';
 const { values: a } = parseArgs({ options: { days: { type: 'string', default: '30' }, minutes: { type: 'string', default: '45' }, only: { type: 'string', default: 'insiders,congress,lobbying,tickers,news' }, out: { type: 'string', default: 'data/stock-trends' }, keep: { type: 'string', default: '45' } } });
 const OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, only = new Set(a.only.split(','));
@@ -19,34 +19,34 @@ const day = (off = 0) => new Date(Date.now() - off * 864e5).toISOString().slice(
 const ARCHIVE = 'https://www.sec.gov/Archives/', indexes = new Map(), back = (d, n) => new Date(Date.parse(d + 'T12:00Z') - n * 864e5).toISOString().slice(0, 10);
 /** One day of EDGAR's form index, read once. A holiday has none. */
 const formIndex = d => { if (!indexes.has(d)) indexes.set(d, net.get(`${ARCHIVE}edgar/daily-index/${d.slice(0, 4)}/QTR${Math.ceil(+d.slice(5, 7) / 3)}/form.${d.replace(/-/g, '')}.idx`).then(r => ({ ok: r.ok, status: r.status, error: r.error, list: r.ok ? parseFormIndex(r.body).filter(f => /^(4|424B\d|(SC|SCHEDULE) 13[DG](\/A)?)$/.test(f.form)) : [] }))); return indexes.get(d); };
-const rowsOf = (p, u) => p.trades.filter(t => (t.code === 'P' ? t.value >= 1000 : t.value >= 100000)).map(t => ({ t: p.ticker, c: p.company, k: p.cik, o: p.owner, r: p.role, b: t.code === 'P' ? 1 : 0, d: t.date, s: t.shares, p: t.price, v: t.value, a: t.after, x: p.plan ? 1 : 0, ...(t.code === 'P' && { w: t.way }), u }));
+const rowsOf = (p, u) => p.trades.filter(t => (t.code === 'P' ? t.value >= 1000 : t.value >= 100000)).map(t => ({ t: p.ticker, c: p.company, k: p.cik, o: p.owner, r: p.role, b: t.code === 'P' ? 1 : 0, d: t.date, s: t.shares, p: t.price, v: t.value, a: t.after, x: p.plan ? 1 : 0, w: t.way, u }));
 /**
- * Purchases whose filing says nothing about how they came about, against the prospectuses that the company filed in the days around them. Somebody who paid
- * the price of the offering to the cent bought in the offering; `q` keeps the prospectus.
+ * Trades whose filing says nothing about how they came about, against the prospectuses that the company filed in the days around them. Somebody who paid
+ * the price of the offering to the cent bought in the offering; `q` keeps the prospectus. A seller gets that price or what the banks leave of it.
  */
 async function offerings(filed, rows) {
-  const open = rows.filter(r => r.b && r.w === '' && r.k), by = new Map(), days = new Set(); let found = 0; if (!open.length) return 0;
+  const open = rows.filter(r => r.w === '' && r.k), by = new Map(), days = new Set(); let found = 0; if (!open.length) return 0;
   for (const r of open) for (let i = -1; i <= 6; i++) { const t = back(r.d || filed, i); if (new Date(t + 'T12:00Z').getUTCDay() % 6 && t <= filed && t > back(filed, 20)) days.add(t); }
   for (const d of days) for (const f of (await formIndex(d)).list) if (/^424B/.test(f.form)) by.set(f.cik, [...(by.get(f.cik) || []), f]);
   // A bank files prospectuses for notes by the hundred. They say nothing about its share.
   const some = [...new Set(open.map(r => r.k))].filter(k => by.has(k) && by.get(k).length <= 12);
   await pool(some, 4, async k => {
     const papers = [...new Map(by.get(k).map(f => [f.acc, f])).values()].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 4);
-    for (const f of papers) { const x = await net.get(ARCHIVE + f.path, { maxBytes: 60e6 }), prices = x.ok ? offered(x.body) : []; for (const r of open) if (r.k === k && r.w === '' && samePrice(r.p, prices)) { r.w = 'o'; r.q = f.path.replace(/^edgar\/data\//, ''); found++; } }
+    for (const f of papers) { const x = await net.get(ARCHIVE + f.path, { maxBytes: 60e6 }), prices = x.ok ? offered(x.body) : [], left = x.ok && open.some(r => r.k === k && !r.b) ? proceeds(x.body) : []; for (const r of open) if (r.k === k && r.w === '' && samePrice(r.p, r.b ? prices : [...prices, ...left])) { r.w = 'o'; r.q = f.path.replace(/^edgar\/data\//, ''); found++; } }
   }, until);
   return found;
 }
-/** Purchases that were saved before the footnotes were read. Their filings are read once more, only for that. */
+/** Trades that were saved before their footnotes were read. Those filings are read once more, only for that: the side that lacks `w` is replaced, and the other one stays. */
 async function reread() {
   const files = fs.existsSync(path.join(OUT, 'insiders')) ? fs.readdirSync(path.join(OUT, 'insiders')).filter(f => /^\d{4}-\d\d-\d\d\.json$/.test(f)).sort().reverse() : []; let read1 = 0, failed = 0, offers = 0;
   for (const f of files) {
     if (Date.now() > until) { report.push('edgar: out of time, next run reads the older footnotes'); break; }
-    const rows = read(`insiders/${f}`) || [], old = [...new Set(rows.filter(r => r.b && r.w == null).map(r => r.u))]; if (!old.length) continue;
-    const got = await pool(old, 6, async u => { const x = await net.get(`${ARCHIVE}edgar/data/${u}`), p = x.ok ? parseForm4(x.body) : null; return p && [u, rowsOf(p, u).filter(r => r.b)]; }, until), now = new Map(got.results.filter(Boolean)), fresh = [...now.values()].flat();
+    const rows = read(`insiders/${f}`) || [], lack = new Set(rows.filter(r => r.w == null).map(r => r.u + r.b)), old = [...new Set(rows.filter(r => r.w == null).map(r => r.u))]; if (!old.length) continue;
+    const got = await pool(old, 6, async u => { const x = await net.get(`${ARCHIVE}edgar/data/${u}`), p = x.ok ? parseForm4(x.body) : null; return p && [u, rowsOf(p, u).filter(r => lack.has(u + r.b))]; }, until), now = new Map(got.results.filter(Boolean)), fresh = [...now.values()].flat();
     failed += old.length - now.size; read1 += now.size; if (!now.size) continue; offers += await offerings(f.slice(0, 10), fresh);
-    write(`insiders/${f}`, [...rows.filter(r => !r.b || !now.has(r.u)), ...fresh].sort((x, y) => y.v - x.v));
+    write(`insiders/${f}`, [...rows.filter(r => r.w != null || !now.has(r.u)), ...fresh].sort((x, y) => y.v - x.v));
   }
-  if (read1 + failed) { report.push(`edgar: footnotes of ${read1} older purchases read, ${failed} filings did not answer, ${offers} purchases at the price of an offering`); log(report.at(-1)); }
+  if (read1 + failed) { report.push(`edgar: footnotes of ${read1} older filings read, ${failed} did not answer, ${offers} trades at the price of an offering`); log(report.at(-1)); }
 }
 
 /** Insider trades and 5% holders, both read from EDGAR's daily form index. */
@@ -66,7 +66,7 @@ async function edgar() {
     const offers = await offerings(d, rows); rows.sort((x, y) => y.v - x.v); write(`insiders/${d}.json`, rows);
     const hg = await pool(h, 6, async f => { const x = await net.get(ARCHIVE + f.path, { maxBytes: 20e6 }); const p = x.ok ? parseHolder(x.body) : null; return p && { ...p, form: f.form.replace(/^(SC|SCHEDULE) /, ''), u: f.path.replace(/^edgar\/data\//, '') }; }, until + 60000);
     write(`holders/${d}.json`, hg.results.filter(Boolean));
-    report.push(`edgar ${d}: ${f4.length} Form 4, ${rows.length} trades kept, ${offers} purchases at the price of an offering, ${hg.results.filter(Boolean).length}/${h.length} holder filings`); log(report.at(-1));
+    report.push(`edgar ${d}: ${f4.length} Form 4, ${rows.length} trades kept, ${offers} trades at the price of an offering, ${hg.results.filter(Boolean).length}/${h.length} holder filings`); log(report.at(-1));
   }
   await reread();
   for (const dir of ['insiders', 'holders']) { const p = path.join(OUT, dir); if (fs.existsSync(p)) for (const f of fs.readdirSync(p)) if (/^\d{4}-\d\d-\d\d\.json$/.test(f) && f.slice(0, 10) < day(+a.keep)) fs.unlinkSync(path.join(p, f)); }

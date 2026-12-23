@@ -4,6 +4,13 @@ Newest first.
 
 ## 3.54.0 (2026-12-24)
 
+### Stock Trends
+A Form 4 has one code for "sold" as well. On 18 December the brief said that insiders sold $5.4B, and $5.05B of that was one holder that passed the shares it got in a merger on to an affiliate.
+- The collector keeps how each sale came about, as `w`: on a plan set earlier, to pay taxes on shares just received, in an offering, to the company itself, privately to another holder, or on the market (`stock-trends/sales.js`). Where a filing is silent, the price is compared with the prospectuses of those days, also with what the banks leave of it.
+- The brief says how much of the day's sales had which reason and lists the companies whose insiders chose to sell. Insiders has "Sales without plans and taxes", and "How" says it for each sale. So do Following, the page of a company and tSearch.
+- Sentiment and Agreement leave out sales that nobody chose on that day. A sale for taxes had counted there like any other.
+- Sales from before this change are read once more, only for the footnotes.
+
 ### Dev Env AI
 - "Check this computer" on Windows finds Conda, R, PostgreSQL, MySQL and MongoDB also when their installer left them outside the Path. The page then shows the one command that puts them there, and the plan does not install them again.
 - "Another computer with the same tools": after "Check this computer" the page makes a plan for a second computer from what the first one has, also when that one runs another system. What came with the system itself is left out.

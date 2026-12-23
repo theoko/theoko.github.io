@@ -1,5 +1,5 @@
 // Parsers for the public filings behind Stock Trends. Pure functions, shared by the collector and the tests.
-import { wayOf } from './deals.js';
+import { wayOf } from './deals.js'; import { soldBy, withPlan } from './sales.js';
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 export const unescapeXml = s => String(s).replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => { try { return e[0] === '#' ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)) : ENT[e.toLowerCase()] ?? m; } catch { return m; } });
 const blocks = (x, tag) => [...x.matchAll(new RegExp(`<(?:\\w+:)?${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</(?:\\w+:)?${tag}>`, 'g'))].map(m => m[1]);
@@ -22,21 +22,22 @@ export function parseFormIndex(text) {
 /** What the footnotes at one trade say, without those that explain who holds the shares. */
 const notesAt = (t, notes) => [...new Set([...t.replace(/<(postTransactionAmounts|ownershipNature)>[\s\S]*?<\/\1>/g, '').matchAll(/<footnoteId\s+id="([^"]+)"/g)].map(m => m[1]))].map(id => notes.get(id)).filter(Boolean);
 /**
- * One Form 4 -> purchases (P) and sales (S), summed per code. Purchases that came about in different ways stay apart, and `way` says how, see deals.js.
+ * One Form 4 -> purchases (P) and sales (S), summed per code. Trades that came about in different ways stay apart, and `way` says how, see deals.js and sales.js.
  * Grants, gifts, option exercises and tax withholding are left out.
  */
 export function parseForm4(doc) {
   const x = blocks(doc, 'ownershipDocument')[0]; if (!x) return null;
   const owners = blocks(x, 'reportingOwner').map(o => { const rel = blocks(o, 'reportingOwnerRelationship')[0] || ''; return { name: tag(o, 'rptOwnerName'), role: [truthy(tag(rel, 'isOfficer')) && (tag(rel, 'officerTitle') || 'Officer'), truthy(tag(rel, 'isDirector')) && 'Director', truthy(tag(rel, 'isTenPercentOwner')) && '10% owner'].filter(Boolean).join(', ') }; });
   const sum = {}, notes = new Map([...x.matchAll(/<footnote\s+id="([^"]+)"\s*>([\s\S]*?)<\/footnote>/g)].map(m => [m[1], unescapeXml(m[2].replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim()]));
-  for (const t of blocks(x, 'nonDerivativeTransaction')) {
+  const plan = truthy(tag(x, 'aff10b5One')), all = blocks(x, 'nonDerivativeTransaction'), sales = all.filter(t => tag(t, 'transactionCode') === 'S'), reason = new Map(withPlan(sales.map(t => soldBy(notesAt(t, notes))), plan).map((w, i) => [sales[i], w]));
+  for (const t of all) {
     const code = tag(t, 'transactionCode'); if (code !== 'P' && code !== 'S') continue;
     const sh = num(tag(t, 'transactionShares')), px = num(tag(t, 'transactionPricePerShare')); if (!(sh > 0) || !(px > 0)) continue;
-    const way = code === 'P' ? wayOf({ notes: notesAt(t, notes), security: tag(t, 'securityTitle'), held: tag(t, 'natureOfOwnership') }) : null, s = sum[code + (way ?? '')] ||= { code, ...(way != null && { way }), shares: 0, value: 0, date: null, after: null };
+    const way = code === 'P' ? wayOf({ notes: notesAt(t, notes), security: tag(t, 'securityTitle'), held: tag(t, 'natureOfOwnership') }) : reason.get(t), s = sum[code + way] ||= { code, way, shares: 0, value: 0, date: null, after: null };
     s.shares += sh; s.value += sh * px; const d = iso(tag(t, 'transactionDate')); if (d && (!s.date || d > s.date)) s.date = d; s.after = num(tag(t, 'sharesOwnedFollowingTransaction')) ?? s.after;
   }
   const ticker = (tag(x, 'issuerTradingSymbol') || '').toUpperCase().replace(/^(NONE|N\/A|NA)$/, '');
-  return { ticker, company: tag(x, 'issuerName'), cik: +tag(x, 'issuerCik') || null, owner: owners[0]?.name || null, owners: owners.length, role: owners[0]?.role || '', plan: truthy(tag(x, 'aff10b5One')), trades: Object.values(sum).map(s => ({ ...s, value: Math.round(s.value), shares: Math.round(s.shares), price: +(s.value / s.shares).toFixed(2) })) };
+  return { ticker, company: tag(x, 'issuerName'), cik: +tag(x, 'issuerCik') || null, owner: owners[0]?.name || null, owners: owners.length, role: owners[0]?.role || '', plan, trades: Object.values(sum).map(s => ({ ...s, value: Math.round(s.value), shares: Math.round(s.shares), price: +(s.value / s.shares).toFixed(2) })) };
 }
 
 /** Schedule 13D or 13G, structured XML since December 2024. */
