@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 3.36.0 (2026-12-23)
+
+### Greek Events
+- Services that a church prints as a PDF for each month are read as well: four churches in Toronto, Kogarah and Belmore in Sydney, and Saint Sophia in London. A program counts only when its days of the week are right for its month.
+
+### Data
+- New data is saved only after every page of the site has opened with it in Chrome. A script that throws, a missing file or an empty page keeps the last good data in place. The same check runs on every change, and also reports words such as NaN and pages wider than a phone.
+
 ## 3.35.0 (2026-12-23)
 
 ### 0DTE
