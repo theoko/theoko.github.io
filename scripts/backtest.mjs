@@ -4,7 +4,7 @@
 // It does nothing while neither has a new file. Usage: node scripts/backtest.mjs [--quarters 20] [--out data/backtest] [--force]
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { parseArgs } from 'node:util';
 import { Net } from './lib/net.mjs';
-import { tsv, purchases, Prices, outcomes, pick, curve, filled, pack, COMPANY, PRESETS, HOLDS, COST } from '../stock-trends/backtest.js'; import { NOTED, tellWays } from '../stock-trends/deals.js';
+import { tsv, purchases, Prices, outcomes, pick, curve, filled, pack, COMPANY, PRESETS, HOLDS, COST } from '../stock-trends/backtest.js'; import { NOTED, tellWays } from '../stock-trends/deals.js'; import { tellSold } from '../stock-trends/sales.js';
 import { Moves } from '../stock-trends/puts.js';
 import { past } from '../stock-trends/puts-past.js'; import { files as byLetter, insiderWeeks, quarterEnd } from '../stock-trends/year.js'; import * as fear from '../stock-trends/gauge.js';
 const { values: a } = parseArgs({ options: { quarters: { type: 'string', default: '20' }, out: { type: 'string', default: 'data/backtest' }, force: { type: 'boolean', default: false } } });
@@ -14,7 +14,7 @@ const links = async (page, re) => { const r = await net.get(page); if (!r.ok) th
 const quarter = await links(PAGES.insiders, /(\d{4}q[1-4])_form345/i), half = await links(PAGES.fails, /cnsfails(\d{6}[ab])/i);
 const qs = [...quarter.keys()].sort().slice(-a.quarters), start = qs[0] && `${qs[0].slice(0, 4)}${String((qs[0].slice(5) - 1) * 3 + 1).padStart(2, '0')}a`, hs = [...half.keys()].sort().filter(k => k >= start);
 console.log(`insider quarters ${qs.join(' ')}\nprice files ${hs[0]} to ${hs.at(-1)}, ${hs.length}`); if (qs.length < 4 || hs.length < 12) throw Error('too few files listed');
-const inputs = [...qs, hs.at(-1), 'v15'].join(' '), old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null; if (old?.inputs === inputs && !a.force) { console.log('Nothing new.'); process.exit(0); }
+const inputs = [...qs, hs.at(-1), 'v16'].join(' '), old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null; if (old?.inputs === inputs && !a.force) { console.log('Nothing new.'); process.exit(0); }
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'backtest-'));
 const zip = async (url, name) => { const r = await net.get(url, { binary: true, maxBytes: 80e6 }); if (!r.ok || !r.body.length) throw Error(`${name}: ${r.error || 'too large'}`); const p = path.join(tmp, name + '.zip'); fs.writeFileSync(p, r.body); return p; };
@@ -22,9 +22,9 @@ const member = (p, name, as = 'latin1') => execFileSync('unzip', name ? ['-p', '
 try {
   let all = [], apart = []; const how = Object.fromEntries(['m', '', ...'o', 'c', 'e', 'n'].map(w => [w, 0])), recent = new Set(qs.slice(-5)), sets = [];
   for (const q of qs) {
-    const p = await zip(quarter.get(q), q), tables = { submissions: [...tsv(member(p, 'SUBMISSION.tsv'), ['ACCESSION_NUMBER', 'FILING_DATE', 'DOCUMENT_TYPE', 'ISSUERNAME', 'ISSUERTRADINGSYMBOL'])], owners: [...tsv(member(p, 'REPORTINGOWNER.tsv'), ['ACCESSION_NUMBER', 'RPTOWNERCIK', 'RPTOWNER_RELATIONSHIP', 'RPTOWNER_TITLE'])], trades: [...tsv(member(p, 'NONDERIV_TRANS.tsv'), ['ACCESSION_NUMBER', 'SECURITY_TITLE', 'TRANS_CODE', 'TRANS_SHARES', 'TRANS_PRICEPERSHARE', 'TRANS_ACQUIRED_DISP_CD', 'TRANS_DATE', 'SHRS_OWND_FOLWNG_TRANS', 'NATURE_OF_OWNERSHIP', ...NOTED])].filter(t => t.TRANS_CODE === 'P' || t.TRANS_CODE === 'S') };
-    tellWays(tables.trades, tsv(member(p, 'FOOTNOTES.tsv', 'utf8'), ['ACCESSION_NUMBER', 'FOOTNOTE_ID', 'FOOTNOTE_TXT'])); const l = purchases(tables), off = purchases(tables, { ways: COMPANY }), n = Object.keys(how).map(w => { const x = purchases(tables, { ways: [w] }).length; how[w] += x; return `${w || 'silent'} ${x}`; });
-    if (recent.has(q)) sets.push(tables);
+    const p = await zip(quarter.get(q), q), subs = member(p, 'SUBMISSION.tsv'), box = /\bAFF10B5ONE\b/.test(subs.slice(0, subs.indexOf('\n'))) ? ['AFF10B5ONE'] : [], tables = { submissions: [...tsv(subs, ['ACCESSION_NUMBER', 'FILING_DATE', 'DOCUMENT_TYPE', 'ISSUERNAME', 'ISSUERTRADINGSYMBOL', ...box])], owners: [...tsv(member(p, 'REPORTINGOWNER.tsv'), ['ACCESSION_NUMBER', 'RPTOWNERCIK', 'RPTOWNER_RELATIONSHIP', 'RPTOWNER_TITLE'])], trades: [...tsv(member(p, 'NONDERIV_TRANS.tsv'), ['ACCESSION_NUMBER', 'SECURITY_TITLE', 'TRANS_CODE', 'TRANS_SHARES', 'TRANS_PRICEPERSHARE', 'TRANS_ACQUIRED_DISP_CD', 'TRANS_DATE', 'SHRS_OWND_FOLWNG_TRANS', 'NATURE_OF_OWNERSHIP', ...NOTED])].filter(t => t.TRANS_CODE === 'P' || t.TRANS_CODE === 'S') };
+    const notes = member(p, 'FOOTNOTES.tsv', 'utf8'), told = () => tsv(notes, ['ACCESSION_NUMBER', 'FOOTNOTE_ID', 'FOOTNOTE_TXT']); tellWays(tables.trades, told()); const l = purchases(tables), off = purchases(tables, { ways: COMPANY }), n = Object.keys(how).map(w => { const x = purchases(tables, { ways: [w] }).length; how[w] += x; return `${w || 'silent'} ${x}`; });
+    if (recent.has(q)) { const boxed = new Set(tables.submissions.filter(s => /^(1|true)$/i.test(s.AFF10B5ONE || '')).map(s => s.ACCESSION_NUMBER)); tellSold(tables.trades, told(), boxed); const ways = {}; for (const t of tables.trades) if (t.TRANS_CODE === 'S') ways[t.way || 'silent'] = (ways[t.way || 'silent'] || 0) + 1; console.log(`${q}: ${boxed.size} filings with the box for a plan, sales by reason ${JSON.stringify(ways)}`); sets.push(tables); }
     fs.unlinkSync(p); all = all.concat(l); apart = apart.concat(off); console.log(`${q}: ${l.length} company days with purchases of $100,000 or more, ${off.length} from the company itself. ${n.join(', ')}`);
   }
   // The companies that known funds and many stock pickers owned, quarter by quarter, as the job for the funds kept them.

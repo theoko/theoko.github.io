@@ -11,6 +11,9 @@ Newest first.
 - A coat that costs nothing is no longer called unpaid.
 - A second device sees the things, their prices, and cash or card. What was counted stays on the device that counted it.
 
+### Stock Trends
+- "One year, and who traded it" says for each week how much of what insiders sold was on a plan set earlier, for taxes, to the company itself or privately to another holder. Until now every sale of the quarterly files looked like a choice of that week.
+
 ## 3.54.0 (2026-12-24)
 
 ### Stock Trends

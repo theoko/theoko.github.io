@@ -1,6 +1,6 @@
 // How a sale in a Form 4 came about, as far as the filing or a prospectus says. The form has one code for "sold": it covers a choice of that day, a plan fixed
 // months before, shares that had to go for taxes, and a fund that hands its shares to an affiliate. No DOM and no network here.
-import { howBought } from './deals.js';
+import { howBought, NOTED } from './deals.js';
 
 /** What `w` of a sale means: [a word for a table, how a sentence goes on]. "m" is a trade on the market, "" says that the filing is silent. */
 export const SOLD = {
@@ -30,6 +30,15 @@ export function soldBy(notes = []) {
 }
 /** The box on the form says that a plan was behind the filing, and not behind which sale. When no footnote names the sale, it holds for all of them. */
 export function withPlan(ways, plan) { return plan && !ways.includes('d') ? ways.map(w => (w === '' || w === 'm' ? 'd' : w)) : ways; }
+
+/**
+ * The same for the sales of a quarter from the SEC's tables: adds `way` to each. `planned` holds the filings with the box for a plan, `footnotes` the rows of the table of the same name.
+ */
+export function tellSold(trades, footnotes, planned = new Set()) {
+  const by = new Map(), text = new Map(), idsOf = t => [...new Set(NOTED.flatMap(k => (t[k] || '').toUpperCase().match(/F\d+/g) || []))]; for (const t of trades) if (t.TRANS_CODE === 'S') { const l = by.get(t.ACCESSION_NUMBER); if (l) l.push(t); else by.set(t.ACCESSION_NUMBER, [t]); for (const id of idsOf(t)) text.set(t.ACCESSION_NUMBER + id, ''); }
+  for (const n of footnotes) { const k = n.ACCESSION_NUMBER + n.FOOTNOTE_ID.toUpperCase().trim(); if (text.has(k)) text.set(k, n.FOOTNOTE_TXT); }
+  for (const [id, l] of by) withPlan(l.map(t => soldBy(idsOf(t).map(n => text.get(id + n)))), planned.has(id)).forEach((w, i) => { l[i].way = w; }); return trades;
+}
 
 /** What the seller got for a share in an offering: the price to the public less what the banks keep, as the first pages of the prospectus print it. */
 export function proceeds(doc) {
