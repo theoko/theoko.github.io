@@ -7,6 +7,8 @@ Newest first.
 - Greek Events reads the hours of services from a parish's own pages for the days on which its calendar has none. Many write "Thursday, December 24: Christmas Eve Service, 7:30 pm" on the front page and leave the calendar empty. Where the calendar gives an hour, or says that there is no service, it stays as it is. The collector now also follows links such as "Service Schedule" and "Christmas services".
 - A line that writes another year ("Thursday, December 24, 2020") is no longer read as one of this year, because the days of the week fall the same way every few years.
 - The collectors start again when any file changes that they use. Ten files were missing from the list, among them the rules for sales in Stock Trends. A test compares the list with what each collector brings in.
+- Stock Trends: the backtest of insiders is worked out a second time in the tests, one trade and one day after the other, on made-up markets whose every price is known. It found one mistake. A purchase that was filed in the days before a share was split was taken for a ticker that belongs to another company, and left out. The backtest is worked out again on the first refresh.
+- "1 trades", "1 days" and "Last 1 minutes" are written as one.
 
 ## 3.56.0 (2026-12-24)
 

@@ -64,6 +64,8 @@ export class Prices {
   }
   /** The share that traded under a symbol on day i or in the next `wait` days, and that day. */
   find(t, i, wait = 10) { for (let k = i; k < Math.min(i + wait, this.days.length); k++) for (const o of this.symbols.get(t) || []) if (k >= o.from && k <= o.to && o.x.raw[k]) return { x: o.x, i: k }; return null; }
+  /** What the same share cost under this symbol in the ten days before day i, as it was printed then: before a split, also before one that gave it a new number. 0 when nothing was printed. */
+  before(t, i, x) { for (let k = i - 1; k >= Math.max(0, i - 10); k--) for (const o of this.symbols.get(t) || []) if (k >= o.from && k <= o.to && o.x.raw[k]) { let y = o.x; while (y && y !== x) y = y.next?.b; if (y) return o.x.raw[k]; } return 0; }
   /** All prices of a share on one scale, also under the numbers it got later. */
   path(x) { if (!x.path) { x.path = Float64Array.from(x.a); if (x.next) { const p = this.path(x.next.b); for (let k = x.next.b.first; k < p.length; k++) x.path[k] = p[k] / x.next.by; } } return x.path; }
   index(t) { const l = this.symbols.get(t); if (!l?.length) throw Error('no prices for ' + t); return this.path(l[0].x); }
@@ -91,9 +93,9 @@ export function outcomes(list, prices, note = () => {}) {
   const out = [], lost = { price: 0, mismatch: 0, penny: 0 }, end = prices.days.length - 1;
   for (const e of list) {
     const i0 = prices.after(e.d); if (i0 > end) continue; const f = prices.find(e.t, i0); if (!f) { lost.price++; continue; } const i = f.i, a = prices.path(f.x), seen = f.x.raw[i];
-    // The insider's own price shows whether the ticker belongs to this company. Below one dollar a small investor could not trade at the printed price.
+    // The insider's own price shows whether the ticker belongs to this company. When the share was split between the purchase and the next day, the price from before the split is the one to compare. Below one dollar a small investor could not trade at the printed price.
     // A report without a price names the company, and then the names have to agree.
-    if (e.price ? seen / e.price > 3 || seen / e.price < 1 / 3 : e.c && !alike(e.c, f.x.name)) { lost.mismatch++; note(e, f.x); continue; } if (seen < 1) { lost.penny++; continue; }
+    const far = p => !p || p / e.price > 3 || p / e.price < 1 / 3; if (e.price ? far(seen) && far(prices.before(e.t, i0, f.x)) : e.c && !alike(e.c, f.x.name)) { lost.mismatch++; note(e, f.x); continue; } if (seen < 1) { lost.penny++; continue; }
     const r = HOLDS.map(h => { const j = i + h; if (j > end) return null; let k = j; while (k > i && !a[k]) k--; return k === i ? null : a[k] / a[i] - 1; }); out.push({ ...e, i, r, a, p: seen });
   }
   return { list: out, lost };
