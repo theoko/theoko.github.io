@@ -146,3 +146,7 @@ test('map: colors for the graphics card, and no card at all is no error', async 
   } finally { if (had === undefined) delete globalThis.document; else globalThis.document = had; }
   assert.ok(['llvmpipe (LLVM 15)', 'Microsoft Basic Render Driver', 'Apple Software Renderer'].every(byProcessor)); assert.ok(!['Apple GPU', 'Adreno (TM) 740', 'Mali-G715', 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11)', 'Intel Iris OpenGL Engine'].some(byProcessor));
 });
+test('search: an everyday word that no page has is no slip of another word, and a real slip is still corrected', () => {
+  const e = small([['Coffee', 'A drink from roasted beans.', 0], ['Lumber', 'Wood that is cut into boards.', 0], ['Culture', 'What people share.', 0], ['Coffee house', 'A place that serves coffee.', 0]]);
+  for (const q of ['toffee', 'plumber', 'plumbers', 'vulture', 'best toffee']) assert.equal(e.suggest(q), null, q); assert.equal(e.suggest('cofee'), 'coffee'); assert.equal(e.suggest('lumbar'), 'lumber'); assert.equal(e.search('toffee').hits.length, 0);
+});
