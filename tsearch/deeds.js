@@ -98,6 +98,6 @@ export function who(engine, q, sentences) {
 /** The pages about somebody whose names stand in a piece of text, in their order. */
 export function people(engine, text) {
   const l = [...text.matchAll(/[\p{L}\p{N}][\p{L}\p{N}\p{M}'’.-]*/gu)], out = [];
-  for (let i = 0; i < l.length; i++) { if (!/^\p{Lu}/u.test(l[i][0])) continue; for (let n = Math.min(6, l.length - i); n > 0; n--) { const name = l.slice(i, i + n).map(m => m[0]).join(' '), at = engine.titles.get(words(fold(name.replace(/['’]s$/, ''))).join(' ')); if (at == null || engine.docs[at].note || !somebody(engine.docs[at].b)) continue; if (!out.includes(engine.docs[at])) out.push(engine.docs[at]); i += n - 1; break; } }
+  for (let i = 0; i < l.length; i++) { if (!/^\p{Lu}/u.test(l[i][0])) continue; for (let n = Math.min(6, l.length - i); n > 0; n--) { const name = l.slice(i, i + n).map(m => m[0]).join(' '), at = engine.titles.as(name.replace(/['’]s$/, '')); if (at == null || engine.docs[at].note || !somebody(engine.docs[at].b)) continue; if (!out.includes(engine.docs[at])) out.push(engine.docs[at]); i += n - 1; break; } }
   return out;
 }

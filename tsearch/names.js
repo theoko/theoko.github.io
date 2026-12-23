@@ -1,5 +1,6 @@
 // Other names of a page: "ww2" is World War II, "flu" is Influenza, "ΗΠΑ" is United States. No DOM here, so the crawler, the page and the tests share it.
 // Most names come from Wikipedia, where other spellings lead to the same page. The list below holds short forms that Wikipedia answers with a page of meanings, everyday words, and Greek short forms. A name with an accent holds only for that accent: "δουλειά" is work, "δουλεία" is slavery.
+import { spoken, written } from './titles.js';
 import { words, tokens } from './text.js';
 import { Cases, isGreek } from './greek.js';
 
@@ -56,15 +57,16 @@ export class Names {
   look(key) { if (this.at.has(key) || this.titles.has(key)) return this.at.get(key); const w = key.split(' '), x = this.cases.best(w); return (x?.near >= 4 || x?.sure) && !(this.inflected?.best(w)?.near >= x.near) ? x.value : undefined; }
   get(key) { return this.look(key)?.i; }
   /** A Greek title inside a Greek query, in any case: the texts are in English, so the English title finds more than the Greek one. */
-  greek(w, all) {
-    if (!all && w.length === 1 && COMMON.has(w[0])) return undefined; if (!w.every(x => isGreek(x) || /^\d+$/.test(x)) || !tokens(w[0]).length || !tokens(w.at(-1)).length) return undefined; const i = this.titles.get(w.join(' ')), d = this.docs[i]; if (d && !d.note && words(d.e).join(' ') === w.join(' ')) return { i, short: true, mine: true };
-    const t = w.flatMap(x => tokens(x)), x = this.inflected?.best(t); return x && (all || x.sure) ? { i: x.value, short: true, mine: true } : undefined;
+  greek(w, all, typed = w.join(' ')) {
+    if (!all && w.length === 1 && COMMON.has(w[0])) return undefined; if (!w.every(x => isGreek(x) || /^\d+$/.test(x)) || !tokens(w[0]).length || !tokens(w.at(-1)).length) return undefined; const i = this.titles.as(typed), d = this.docs[i], t = w.flatMap(x => tokens(x)), x = this.inflected?.best(t, spoken(typed));
+    // A title with the same letters, unless its accent makes it another word and a noun that fits is there: "καιρό" is the weather and not Κάιρο.
+    if (d && !d.note && words(d.e).join(' ') === w.join(' ') && !(x?.sure && x.fits && x.value !== i && written(d.e).toLowerCase() !== written(typed).toLowerCase())) return { i, short: true, mine: true }; return x && (all || x.sure) ? { i: x.value, short: true, mine: true } : undefined;
   }
   /** [{ i: page, from, to: place in the words of the query, name: as typed }]. A query that is itself a title has none. */
   find(query) {
-    const raw = query.match(/[\p{L}\p{N}\p{M}]+(?:[+#]+)?/gu) || [], w = raw.map(x => words(x).join('')), n = w.length, busy = Array(n).fill(false), out = []; if (w.join(' ') !== words(query).join(' ')) return out;
+    const raw = query.match(/[\p{L}\p{N}\p{M}]+(?:[+#]+)?/gu) || [], w = raw.map(x => words(x).join('')), n = w.length, busy = Array(n).fill(false), out = []; if (w.join(' ') !== words(query).join(' ') || (n > 5 && this.titles.has(w.join(' ')))) return out;
     for (let len = Math.min(5, n); len; len--) for (let a = 0; a + len <= n; a++) {
-      const b = a + len, k = w.slice(a, b).join(' '); if (busy.slice(a, b).some(Boolean)) continue; const x = this.accents.get(raw.slice(a, b).join(' ').toLowerCase()) || this.look(k) || this.greek(w.slice(a, b), len === n), all = len === n;
+      const b = a + len, k = w.slice(a, b).join(' '); if (busy.slice(a, b).some(Boolean)) continue; const said = raw.slice(a, b).join(' '), all = len === n; let x = this.accents.get(said.toLowerCase()) || this.look(k); if (!x || (!x.mine && this.titles.has(k))) x = this.greek(w.slice(a, b), all, said) || x;
       if (this.titles.has(k) && !x?.mine) { if (len > 1 || all) busy.fill(true, a, b); continue; }
       if (!x) continue; const typed = raw.slice(a, b).join(' ');
       // "it", "who" and "us" inside a sentence are words, unless they are typed in capitals ("us gdp" starts with the country). A single everyday word is only read as another name when it stands alone.

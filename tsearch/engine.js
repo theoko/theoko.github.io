@@ -1,6 +1,8 @@
 // The search engine that runs in the page: BM25 for words, LSA for meaning, PageRank for standing.
 import { tokens, words, fold, stem } from './text.js';
 import { Names } from './names.js';
+import { Titles, spoken } from './titles.js';
+import { Speller, close, otherKeys, price, room } from './spell.js';
 import { unpack } from './pack.js';
 import { Cases, isGreek, root, sameNoun } from './greek.js';
 import { NEAR, alike, clause, says, superlative } from './told.js'; import { deed, who } from './deeds.js'; import { EVERYDAY } from './everyday.js';
@@ -13,12 +15,13 @@ export class Engine {
   *steps(docs, ix) {
     this.docs = docs.map(([t, b, e, note, src], i) => ({ i, t, b, e: e || '', note: note || '', src: src || [], url: note ? '?note=' + encodeURIComponent(note) : 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.replace(/ /g, '_')) })); this.ix = ix; const raw = atob(ix.vec); this.vec = new Int8Array(raw.length); for (let i = 0; i < raw.length; i++) this.vec[i] = raw.charCodeAt(i); this.base = this.docs.length; yield;
     this.nb = Array.from({ length: this.base }, () => []); for (let i = 0; i < ix.edges.length; i += 2) { this.nb[ix.edges[i]].push(ix.edges[i + 1]); this.nb[ix.edges[i + 1]].push(ix.edges[i]); }
-    this.titles = new Map(); for (const d of this.docs) { for (const t of [d.t, d.e]) if (t) { const k = words(t).join(' '); if (!d.note || !this.titles.has(k)) this.titles.set(k, d.i); } if (d.i % 200 === 199) yield; } yield 'linked';
+    // A note gives way to a page, a Greek title to an English one, and then the page that more pages lead to goes first.
+    this.titles = new Titles(); for (const d of this.docs) { for (const t of [d.t, d.e]) if (t) this.titles.put(t, d.i, [d.note ? 1 : 0, t === d.t ? 0 : 1, -ix.pr[d.i] || 0]); if (d.i % 200 === 199) yield; } this.titles.done(); yield 'linked';
     // word → the number of the stem it is searched by, -1 for the small words. The pages of each stem come ready from the crawler, or every page is read here.
     this.ids = new Map(); this.weight = []; const box = this.box = unpack(this.ready, this.docs); this.ready = null; this.stemIds = box?.ids || new Map(); this.posts = Array(this.stemIds.size); this.dl = box?.dl || []; yield;
     if (!box) for (let i = 0; i < this.docs.length; i++) { this.index(this.docs[i]); if (i % 20 === 19) yield; } this.avg = this.dl.reduce((a, b) => a + b, 0) / (this.dl.length || 1);
     // Titles by their stems, so "black holes" and "kubernets" reach Black hole and Kubernetes.
-    this.stems = new Map(); this.bare = new Map(); this.cases = new Cases(i => ix.pr[i]); this.kin = null; for (const d of this.docs) if (!d.note) { if (d.e) this.cases.add(tokens(d.e), d.i); for (const t of [d.t, d.e]) if (t && t.endsWith(')')) { const k = tokens(t.replace(/\s*\([^)]*\)$/, '')).join(' '), at = this.bare.get(k); if (k && (at == null || ix.pr[d.i] > ix.pr[at])) this.bare.set(k, d.i); if (t === d.e) this.cases.add(k.split(' '), d.i); } for (const t of [d.t, d.e]) { const k = t && tokens(t).join(' '); if (k && !(this.stems.has(k) && words(t).length > tokens(t).length)) this.stems.set(k, d.i); if (d.i % 200 === 199) yield; } }
+    this.stems = new Map(); this.bare = new Map(); this.cases = new Cases(i => ix.pr[i]); this.kin = null; for (const d of this.docs) if (!d.note) { if (d.e) this.cases.add(tokens(d.e), d.i, d.e, words(d.e).length === tokens(d.e).length); for (const t of [d.t, d.e]) if (t && t.endsWith(')')) { const k = tokens(t.replace(/\s*\([^)]*\)$/, '')).join(' '), at = this.bare.get(k); if (k && (at == null || ix.pr[d.i] > ix.pr[at])) this.bare.set(k, d.i); if (t === d.e) this.cases.add(k.split(' '), d.i, t.replace(/\s*\([^)]*\)$/, ''), false); } for (const t of [d.t, d.e]) { const k = t && tokens(t).join(' '); if (k && !(this.stems.has(k) && words(t).length > tokens(t).length)) this.stems.set(k, d.i); if (d.i % 200 === 199) yield; } }
     this.leads = new WeakMap(); this.tops = new WeakMap(); this.names = new Names(this.docs, this.titles, ix.also, this.cases);
   }
   index(d) {
@@ -65,7 +68,7 @@ export class Engine {
   /** Is the Greek word in a title, in any case? */
   noun(x) { if (!this.nouns) { this.nouns = new Map(); for (const d of this.docs) if (!d.own) for (const t of new Set(tokens(`${d.t} ${d.e}`))) if (isGreek(t)) { const r = root(t, 'short'); if (!this.nouns.has(r)) this.nouns.set(r, new Set()); this.nouns.get(r).add(t); } } return [...(this.nouns.get(root(x, 'short')) || [])].some(t => sameNoun(x, t)); }
   /** The page whose title is the query, with or without the small words around it: "what is a black hole" is Black hole. A Greek title may stand in another case. "Mercury" is the best known of the pages called Mercury (…). */
-  title(query) { const w = words(query), at = this.titles.get(w.join(' ')); if (at != null) return at; while (w.length && !tokens(w[0]).length) w.shift(); while (w.length && !tokens(w.at(-1)).length) w.pop(); return this.titles.get(w.join(' ')) ?? this.stems.get(tokens(query).join(' ')) ?? this.cases.get(tokens(query)) ?? this.bare.get(tokens(query).join(' ')); }
+  title(query) { const w = words(query), at = this.titles.as(query); if (at != null) return at; while (w.length && !tokens(w[0]).length) w.shift(); while (w.length && !tokens(w.at(-1)).length) w.pop(); return this.titles.get(w.join(' ')) ?? this.stems.get(tokens(query).join(' ')) ?? this.cases.get(tokens(query), spoken(query)) ?? this.bare.get(tokens(query).join(' ')); }
   search(query, { limit = 60, plain = false } = {}) {
     const { found, text, whole } = plain ? { found: [], text: query, whole: null } : this.read(query), typed = query; query = text;
     const q = [...new Set(tokens(query))]; if (!q.length) return { q, marks: q, hits: [], total: 0, found }; const bm = new Map(), hit = new Map();
@@ -90,11 +93,32 @@ export class Engine {
   told(d, ask) { let v = 0; let l = this.tops.get(d); if (!l) this.tops.set(d, l = sentences(d.b.slice(0, 1600)).slice(0, 7)); l.forEach((s, n) => { v = Math.max(v, says(s, ask) * (1 - 0.07 * n)); }); return v; }
   /** The words of the title and the first sentence, which says what the page is about. */
   lead(d) { return this.leads.get(d) || this.leads.set(d, new Set([...tokens(d.t), ...tokens(sentences(d.b.slice(0, 700))[0] || '').slice(0, 8)])).get(d); }
-  /** Closest known word for each unknown one, by edit distance, common words first. The other words stay as typed. The texts are in English, so most Greek words are unknown without being wrong: only a long one that stands alone and is a single letter off is corrected. An everyday word that no page has is not a slip either. */
+  /** How much may be wrong in a word: 0 when it is known, and a word is known when a page has it. Only one slip, and only in a name, when no page has it as it is typed ("polise" is not a form of "polis"), or when it stands on one or two pages and is part of a longer query ("calender year"): alone it is what somebody looks for. An everyday word that no page has is not a slip. A Greek word that shares only the root of a known one ("οδύσεια" and "Οδυσσέας") may be another word that sounds the same. */
+  strange(w, among = false) {
+    const s = stem(w), n = this.pages(s).length / 2; if (w.length < 4 || /^\d+\D{0,2}$/.test(w) || !s || !tokens(w).length || EVERYDAY.has(s) || EVERYDAY.has(w) || this.names.get(w) != null || (isGreek(w) && this.noun(w))) return 0;
+    const titled = this.titled ||= new Set(this.docs.flatMap(d => (d.gone ? [] : tokens(`${d.t} ${d.e}`)))); if (!n) return 3; if (isGreek(w)) return this.kin.get(root(w)).some(i => sameNoun(w, this.stemAt(i))) ? 0 : 0.5; if (among && n < 3 && !titled.has(s)) return 0.99;
+    if (s === w || n > 40) return 0; const p = this.pages(s), as = new RegExp(`(?<![\\p{L}\\p{N}])${w}(?![\\p{L}\\p{N}])`, 'iu'); for (let j = 0; j < p.length; j += 2) { const d = this.docs[p[j]]; if (as.test(fold(d.t + ' ' + d.e)) || as.test(d.b)) return 0; } return 0.99;
+  }
+  /** The stem of a number. */
+  stemAt(i) { if (this.byNumber?.length !== this.stemIds.size) this.byNumber = [...this.stemIds.keys()]; return this.byNumber[i]; }
+  /** The names of all pages, to compare a slip with. */
+  spelling() { if (this.speller) return this.speller; const x = this.speller = new Speller(), pr = this.ix.pr, plain = s => s.replace(/\s*\([^)]*\)$/, '').toLowerCase();
+    for (const [k, i] of this.titles) { const d = this.docs[i], s = isGreek(k[0]) && d.e ? d.e : d.t, cut = s.endsWith(')') ? words(plain(s)).join(' ') : k; if (cut) x.add(cut, isGreek(k[0]) ? plain(s) : cut, d.note ? 0 : pr[i]); } for (const [k, v] of this.names.at) if (k.length > 4) x.add(k, k, pr[v.i], false); return x; }
+  /** What was meant, when nobody knows a word of the query: a name typed on the other keyboard, a Greek one in Latin letters, a name with a slip, words on the other keyboard, and at last the closest word for each unknown one. The texts are in English, so a Greek word can be unknown without being wrong, and one inside a longer query stays as typed. */
   suggest(query) {
-    // A word that a single page uses is more often a typo than an answer, unless it is in a title.
-    const titled = this.titled ||= new Set(this.docs.flatMap(d => (d.gone ? [] : tokens(`${d.t} ${d.e}`))));
-    let changed = false; const many = tokens(query).length > 1, all = words(query), raw = query.toLowerCase().match(/[\p{L}\p{N}\p{M}]+(?:[+#]+)?/gu) || [], out = all.map((w, i) => { const s = stem(w), as = raw.length === all.length ? raw[i] : w, el = isGreek(w); if (w.length < (el ? 6 : 4) || (el && many) || !tokens(w).length || this.pages(s).length || EVERYDAY.has(s) || this.names.get(w) != null) return as; let best = null, bs = Infinity; const max = w.length > 7 && !el ? 2 : 1; for (const [t, k] of this.stemIds) { const n = this.spread(k); if (Math.abs(t.length - s.length) > max || (n < 2 && !titled.has(t))) continue; const e = dist(s, t, max); if (e > max) continue; const x = e * 10 + (t[0] === s[0] ? 0 : 4) - Math.log(n); if (x < bs) { bs = x; best = t; } } if (!best) return as; changed = true; return this.spelled(best); }); return changed ? out.join(' ') : null;
+    const w = words(query), small = x => !tokens(x).length, accented = l => { const d = this.docs[this.titles.get(l.join(' '))]; return d?.e && words(d.e).join(' ') === l.join(' ') ? d.e.toLowerCase() : l.map(x => (isGreek(x) && !small(x) && this.pages(stem(x)).length ? this.spelled(stem(x)) : x)).join(' '); }, sure = l => this.titles.has(l.join(' ')) || this.names.get(l.join(' ')) != null, odd = w.map(x => this.strange(x, w.length > 1)), named = l => l.join('').length > 3 && (sure(l) || (isGreek(l[0]) && !!this.cases.best(l.flatMap(x => tokens(x)))?.sure));
+    // The accent key of the Greek keyboard writes ";" on the English one: "au;hna".
+    const keys = odd.some(Boolean) || /[a-z];[a-z]/i.test(query) ? otherKeys(query) : null, other = keys ? words(keys) : []; if (other.length && (odd.every((x, i) => x || small(w[i])) || /;/.test(query)) && named(other)) return accented(other);
+    // A Greek name in Latin letters may stand on a page or two ("dimokratia"), and still the name is meant.
+    if (!sure(w) && w.every((x, i) => odd[i] || small(x) || (x.length > 5 && this.strange(x, true)))) { const el = this.spelling().greek(w); if (el) return accented(words(el)); }
+    if (!odd.some(Boolean)) return null; const names = this.spelling(), whole = names.whole(w, odd); if (whole) return whole;
+    if (other.length && !isGreek(other[0]) && odd.every((x, i) => x || small(w[i])) && other.some(x => x.length > 3) && other.every(x => small(x) || (this.pages(stem(x)).length && !this.strange(x)))) return keys.trim();
+    const many = tokens(query).length > 1, raw = query.toLowerCase().match(/[\p{L}\p{N}\p{M}]+(?:[+#]+)?/gu) || [], most = Math.log(this.docs.length); let changed = false;
+    const out = w.map((x, i) => {
+      const as = raw.length === w.length ? raw[i] : x, el = isGreek(x), s = stem(x); if (odd[i] < 1 || (el && (many || x.length < 6))) return as; const max = Math.min(room(x.length), el ? 1.2 : 1.6), near = names.word(x, max); let best = near && { t: near.w, name: true }, least = near ? near.score : Infinity;
+      for (const [t, k] of this.stemIds) { if (!close(s, t) || isGreek(t) !== el) continue; const n = this.spread(k), title = this.titled.has(t); if (n < 3 && !title) continue; const c = price(s, t, Math.min(max, room(t.length))); if (c === Infinity) continue; const score = 3 * c - 0.9 * Math.log(n) / most - (title ? 0.2 : 0); if (score < least) { least = score; best = { t }; } }
+      if (!best) return as; changed = true; return best.name && !el ? best.t : this.spelled(best.t);
+    }); return changed ? out.join(' ') : null;
   }
   /** The word that most pages use for a stem, a Greek one with its accent. */
   spelled(s) { const p = this.pages(s), used = new Map(); let best = s, n = 0; for (let j = 0; j < p.length; j += 2) { const d = this.docs[p[j]]; const text = `${d.t} ${d.e} ${d.b}`; for (const w of new Set(isGreek(s) ? text.toLowerCase().match(/[\p{L}\p{M}]+/gu) : words(text))) if (stem(fold(w)) === s) used.set(w, (used.get(w) || 0) + 1); } for (const [w, k] of used) if (k > n) { best = w; n = k; } return best; }
@@ -120,4 +144,3 @@ const firstHit = (s, q) => { for (const m of s.matchAll(/[\p{L}\p{N}]+/gu)) if (
 export const sentences = s => s.replace(/\s+/g, ' ').split(/(?<=[.!?·]["”’)]?|[\u0370-\u03ff\u1f00-\u1fff];)\s+(?=["“(]?[\p{Lu}\p{N}])/u).reduce((a, x) => { const p = a.at(-1); if (p && (/(?:\b(?:c|ca|e\.g|i\.e|St|Dr|Mr|Mrs|vs|approx|no|fl|d|b|r|U\.S|Jr|Sr)|\b\p{Lu})\.$/u.test(p) || p.length < 25 || (p.match(/\(/g) || []).length > (p.match(/\)/g) || []).length)) a[a.length - 1] = p + ' ' + x; else a.push(x); return a; }, []);
 /** Splits text into [piece, isMatch] so the page can mark query words without building HTML from strings. */
 export function mark(s, q) { const out = []; let at = 0; for (const m of s.matchAll(/[\p{L}\p{N}]+/gu)) if (q.includes(stem(fold(m[0])))) { if (m.index > at) out.push([s.slice(at, m.index), false]); out.push([m[0], true]); at = m.index + m[0].length; } if (at < s.length) out.push([s.slice(at), false]); return out; }
-export function dist(a, b, max) { let p = Array.from({ length: b.length + 1 }, (_, i) => i), pp = null; for (let i = 1; i <= a.length; i++) { const c = [i]; let lo = i; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], pp[j - 2] + 1); lo = Math.min(lo, c[j]); } if (lo > max) return max + 1; pp = p; p = c; } return p[b.length]; }
