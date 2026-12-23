@@ -11,6 +11,7 @@ test('windows: a program that winget has just installed is found by the next com
 test('windows: a program that its installer leaves out of the Path is put there, and taken out again', () => {
   for (const id of ['conda', 'r', 'postgres', 'mysql', 'mongodb']) {
     const t = TOOLS.find(t => t.id === id), c = of(id); assert.equal(c.length, 2, id); assert.match(c[1], /SetEnvironmentVariable\('Path', \(\(\$u \+ \$d\) -join ';'\), 'User'\)/); for (const f of t.folder) assert.ok(c[1].includes(f), f); assert.doesNotMatch(c.join('\n'), /"|\$\{/, 'VS Code could not run it'); assert.ok(t.folder.every(f => /^\$env:[A-Za-z]+\\\S+$/.test(f)), 'a space would end the name of the folder');
+    assert.match(on(id).steps.at(-1).why, /the second command puts it there$/); assert.doesNotMatch(plan({ tools: [id] }, 'mac').steps.at(-1).why, /Path/);
     const away = undo(on(id)).find(s => s.id === id).commands; assert.equal(away.length, 2); assert.match(away[1], /^winget uninstall /); for (const f of t.folder) { const [root, ...rest] = f.split('\\'); assert.ok(away[0].includes(`-notlike (${root} + '\\${rest.join('\\')}')`), f); }
   }
 });
