@@ -675,13 +675,13 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:h7wt0o-1houo51@greek-community-events
+UID:13pprw1-1v1z1m8@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270418
-DTEND;VALUE=DATE:20270419
-SUMMARY:Detroit: Detroit Greektown Parade
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgesouthgate.org/
+DTSTART:20270418T190000Z
+DTEND:20270418T210000Z
+SUMMARY:Detroit: Greek Independence Day Parade
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.goassumption.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:in0v9v-cwmg9v@greek-community-events

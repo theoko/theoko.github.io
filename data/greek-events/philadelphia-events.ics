@@ -280,7 +280,8 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270129T230000Z
 DTEND:20270130T020000Z
 SUMMARY:DV Regional Three Hierarchs Program
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:https://www.anngoc.org/ministry-life/greek_school\nAnnunciatio
+ n Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1114,5 +1115,14 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 05/21/2027 Saints and Feast
  10:9-16 The Lord said\, "I am the door\; if any one enters\nAnnunciation 
  Greek Orthodox Church
 URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h1bp2b-14ciubp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270522T220000Z
+DTEND:20270522T230000Z
+SUMMARY:GOYA Mini Golf
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
 END:VEVENT
 END:VCALENDAR

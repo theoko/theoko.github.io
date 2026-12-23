@@ -6,16 +6,6 @@ X-WR-CALNAME:Greek events: Montreal
 X-WR-TIMEZONE:America/Toronto
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1t9wjw5-13dq5ej@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T133000Z
-DTEND:20261222T143000Z
-SUMMARY:Anastasia the Great Martyr – Divine Liturgy
-DESCRIPTION:Greek Orthodox Community of West Island of Montreal
-URL:https://greekwestisland.org/our-church/http-www-greekwestisland-org-wp
- -content-uploads-2020-11-devineliturgies_nov_2020-pdf/
-END:VEVENT
-BEGIN:VEVENT
 UID:15mjd6n-10agwke@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T220000Z

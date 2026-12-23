@@ -1281,6 +1281,24 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:yc8zc2-1jgnb0h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T133000Z
+DTEND:20270125T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:13q6dzz-ebg450@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T143000Z
+DTEND:20270125T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:11a9okl-1bvgvwf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270126T230000Z
@@ -1296,7 +1314,8 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270129T230000Z
 DTEND:20270130T020000Z
 SUMMARY:DV Regional Three Hierarchs Program
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:https://www.anngoc.org/ministry-life/greek_school\nAnnunciatio
+ n Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1592,6 +1611,33 @@ SUMMARY:Greek Dance Workshop - Hellenic Circle
 LOCATION:Church Hall
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:p5hcoc-2w1nhc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T134500Z
+DTEND:20270206T164500Z
+SUMMARY:Orthros and Divine Liturgy
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c5rlnb-vhrnu5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T213000Z
+DTEND:20270206T223000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4d2qfd-123i7gk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T220000Z
+DTEND:20270206T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
+URL:https://evangelismosbustleton.pa.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:xh1kgr-15clddz@greek-community-events
@@ -2359,5 +2405,14 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 05/21/2027 Saints and Feast
  10:9-16 The Lord said\, "I am the door\; if any one enters\nAnnunciation 
  Greek Orthodox Church
 URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h1bp2b-14ciubp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270522T220000Z
+DTEND:20270522T230000Z
+SUMMARY:GOYA Mini Golf
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
 END:VEVENT
 END:VCALENDAR
