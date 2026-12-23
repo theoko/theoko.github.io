@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 3.50.0 (2026-12-23)
+
+### Stock Trends
+A Form 4 has one code for "bought". It covers a trade on the exchange and also shares that the company itself sold. On 22 December the brief said that insiders bought $191.4M, and $163.8M of that was one fund buying in an offering of the company and from two of its officers.
+- The collector keeps how each purchase came about, as `w`: on the market, in an offering, directly from the company, through a plan of the company, privately from another holder, or in another class of share. It reads the footnotes at the trade itself (`stock-trends/deals.js`). Notes about who holds the shares do not count.
+- Many filings say nothing. For those the prospectuses that the company filed in the days around the purchase are read too. Somebody who paid the price of the offering to the cent bought in the offering, and `q` keeps the prospectus.
+- Such purchases have a part of their own in the brief and under Insiders ("Bought outside the market"). They are left out of the title, the largest purchases, the companies with several buyers, Sentiment, Agreement, Build and Puts. Following, the page of a company and tSearch still show them, with a note.
+- Shares without a ticker are mostly private funds and are treated the same way.
+- Purchases from before this change are read once more, only for the footnotes. The year chart of a company still counts every purchase.
+
+### Greek Events
+- Saints' days in the Greek calendar of the archdiocese, rounds of house blessings and the heading "Events Programme" are no events.
+
 ## 3.49.0 (2026-12-23)
 
 ### Greek Events
