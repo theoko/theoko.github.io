@@ -10,6 +10,7 @@ on:
       - dev-env-ai/registry.js
       - dev-env-ai/planner.js
       - dev-env-ai/doctor.js
+      - dev-env-ai/move.js
       - dev-env-ai/undo.js
       - scripts/try-desktop.mjs
       - .github/workflows/installs-desktop.yml

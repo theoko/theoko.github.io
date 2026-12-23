@@ -6,6 +6,8 @@ Newest first.
 
 ### Dev Env AI
 - "Check this computer" on Windows finds Conda, R, PostgreSQL, MySQL and MongoDB also when their installer left them outside the Path. The page then shows the one command that puts them there, and the plan does not install them again.
+- "Another computer with the same tools": after "Check this computer" the page makes a plan for a second computer from what the first one has, also when that one runs another system. What came with the system itself is left out.
+- For two computers with the same system there are the two commands with which Homebrew, winget, apt, dnf or pacman copies everything it has installed. Nothing in them accepts a package's terms for you.
 
 ## 3.53.0 (2026-12-24)
 
