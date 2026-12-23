@@ -21,6 +21,6 @@ test('windows: the compiler comes with the part that compiles', () => {
   assert.match(of('cpp')[0], /BuildTools --custom '--add Microsoft\.VisualStudio\.Workload\.VCTools --includeRecommended'$/); assert.deepEqual(undo(on('cpp'))[0].commands, ['winget uninstall --source winget --exact --id Microsoft.VisualStudio.2022.BuildTools']);
 });
 test('windows: with --yes no uninstaller waits for a click or a yes', () => {
-  const t = undoScript(on('cpp', 'git', 'rust')); assert.match(t, /\$Quiet = @\(if \(\$Sure\) \{ '--silent' \}\)/); assert.equal((t.match(/^ {2}winget uninstall .* @Quiet\r?$/gm) || []).length, 1); assert.match(t, /^ {2}& \$HOME\\\.cargo\\bin\\rustup\.exe self uninstall @Yes\r?$/m);
-  assert.match(t, /^ {2}if \(\$Sure\) \{ .*-ArgumentList \('uninstall --installPath "' \+ \$at \+ '" --passive --norestart'\) \} \} else \{ winget uninstall --source winget --exact --id Microsoft\.VisualStudio\.2022\.BuildTools \}\r?$/m);
+  const t = undoScript(on('cpp', 'git', 'rust')); assert.match(t, /\$Quiet = @\(if \(\$Sure\) \{ '--silent' \}\)/); assert.match(t, /^ {2}Away 'Git\.Git'\r?\n {2}Settle 'Git\.Git' 'Git'\r?\n {2}Gone 'git' 'Git' \(There 'Git\.Git'\)\r?$/m); assert.match(t, /winget uninstall --source winget --exact --id \$id @Quiet/); assert.match(t, /^ {2}& \$HOME\\\.cargo\\bin\\rustup\.exe self uninstall @Yes\r?$/m);
+  assert.match(t, /^ {2}if \(\$Sure\) \{ .*-ArgumentList \('uninstall --installPath "' \+ \$at \+ '" --passive --norestart'\) \} \} else \{ Away 'Microsoft\.VisualStudio\.2022\.BuildTools' \}\r?$/m); assert.match(undoScript(on('postgres')), /if \(\$Sure\) \{ .*uninstall-postgresql\.exe.*'--mode', 'unattended' \} \} else \{ Away 'PostgreSQL\.PostgreSQL\.17' \}/);
 });
