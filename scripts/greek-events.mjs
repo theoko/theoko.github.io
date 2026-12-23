@@ -4,7 +4,7 @@
 // Usage: node scripts/greek-events.mjs [--city boston,chicago] [--minutes 20] [--out data/greek-events]
 import fs from 'node:fs'; import path from 'node:path'; import dns from 'node:dns/promises'; import { parseArgs } from 'node:util';
 import { Net, pool } from './lib/net.mjs'; import { checkUrl, isPrivateAddress } from '../argus/guard.js';
-import { CITIES, MIRRORS, overpassQuery, nominatimUrls, fromNominatim, places } from '../greek-events/cities.js'; import { count, everywhere, tally, withoutTwins } from '../greek-events/big.js'; import { calendarHints, classify, discover, isShell, dedupe, icsEvents, jsonLdEvents, plausible, robotsAllows, toIcs, toLocal } from '../greek-events/extract.js';
+import { CITIES, MIRRORS, overpassQuery, nominatimUrls, fromNominatim, places } from '../greek-events/cities.js'; import { count, everywhere, tally, withoutTwins } from '../greek-events/big.js'; import { calendarHints, classify, discover, isShell, dedupe, icsEvents, jsonLdEvents, oncePerHour, plausible, robotsAllows, toIcs, toLocal } from '../greek-events/extract.js';
 import { dayEvents, festivalDays, festivalOf, festivalPages, hourFor, jsonEvents, microEvents, oneEvent, scriptEvents, tableEvents, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { PUPILS, hostOf, siteOf, withSites } from '../greek-events/sites.js';
 import { pageEvents, programEvents, programLinks } from '../greek-events/programs.js'; import { readPdf } from '../tsearch/pdf.js';
 const { values: a } = parseArgs({ options: { city: { type: 'string' }, minutes: { type: 'string', default: '20' }, out: { type: 'string', default: 'data/greek-events' }, ahead: { type: 'string', default: '150' } } });
@@ -97,7 +97,7 @@ for (const c of wanted) {
   for (const e of old?.events || []) if (!ok.has(e.source) && e.start.slice(0, 10) >= today) events.push(e);
   const soon = toLocal(Date.now() + 45 * DAY, c.tz).slice(0, 10), stamp = new Date().toISOString().slice(0, 16) + 'Z', month = stamp.slice(0, 8) + '01T00:00Z';
   // Services and weekly activities repeat, so six weeks ahead is enough for them. Events are kept as far as they are known.
-  const final = withoutTwins(dedupe(classify(dedupe(plausible(events))))).filter(e => e.kind === 'event' || e.start.slice(0, 10) <= soon).map(e => ({ ...e, about: e.about.slice(0, 260) })).slice(0, 3000);
+  const final = withoutTwins(oncePerHour(dedupe(classify(dedupe(plausible(events)))))).filter(e => e.kind === 'event' || e.start.slice(0, 10) <= soon).map(e => ({ ...e, about: e.about.slice(0, 260) })).slice(0, 3000);
   write(c.id + '.json', JSON.stringify({ city: c.id, updated: stamp, directory: directoryAt, tz: c.tz, sources: list, events: final }) + '\n'); // The time stamp inside the calendars moves once a month, so that a day without news leaves the files as they are.
   const ics = (f, l) => write(f, toIcs(l, { name: `Greek events: ${c.en}`, tz: c.tz, stamp: month })); ics(c.id + '.ics', final.filter(e => e.kind !== 'regular')); ics(c.id + '-events.ics', final.filter(e => e.kind === 'event'));
   report.push(`${c.id}: ${list.length} places, ${byHost.size} sites, ${ok.size} answered, ${final.length} dates (${final.filter(e => e.kind === 'event').length} events)`); console.log(report.at(-1)); if (process.env.GITHUB_ACTIONS) console.log('::notice title=greek-events::' + report.at(-1));

@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.40.0 (2026-12-23)
+
+### Greek Events
+- A Liturgy whose title also says that the hall is closed afterwards counts as a service again. The Christmas Liturgy of one cathedral was hidden among the weekly activities. The Meeting of our Lord on February 2 is a feast and no longer a meeting.
+- A feast that a calendar keeps from 00:00 to 23:59 stands as a whole day, and not as a service at midnight. A service without an end no longer shows its hour twice.
+- When two calendars of a church name the same service at the same hour, it stands once, with the fuller title.
+
 ## 3.39.0 (2026-12-23)
 
 ### tSearch
