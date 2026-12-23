@@ -10,16 +10,19 @@ import { PRESETS } from './presets.js';
 import { trendBox } from './trend-box.js';
 import { rootsBox } from './roots-box.js';
 import { deepBox } from './deep-box.js';
+import { turn } from './deep.js';
 import { whoBox } from './who-box.js';
 import { takenBox } from './taken-box.js';
 import { missedBox } from './missed-box.js';
 import { mend } from './missed.js';
+import { joined as rejoined, moved } from './address.js';
 import { ago, dated, deaf, forget, recall, remember, stale } from './past.js';
 
 const KEY = 'argus:v1', store = { get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch { return false; } } };
 let data = store.get(), last = null, lastOf = null, busy = false, doing = null; data.known ||= {}; data.saved = saved(data.saved);
 // By subject: what the visitor kept or left out, what each source brought, and when it last ran.
 for (const k of ['marks', 'ledger', 'ran']) if (!data[k] || typeof data[k] !== 'object' || Array.isArray(data[k])) data[k] = {};
+if (data.keys !== 2) Object.assign(data, moved(data), { keys: 2 });
 const marksOf = n => data.marks[n] || {}, keptIn = n => Object.values(marksOf(n)).filter(x => x.v === 'keep').length, results = n => `${n} ${n === 1 ? 'result' : 'results'}`;
 const box = $('#manifest'), seen = new Map(), mine = () => Object.entries(data.saved);
 box.value = data.manifest || PRESETS[0][1];
@@ -96,14 +99,16 @@ async function search(m, own = false) {
 /** Every saved subject, one after the other, so that no source gets many requests at once. */
 async function all() {
   if (busy) return; busy = true; $('#go').disabled = true; pills(); below(); const rows = [];
-  try { for (const [n, text] of mine()) { const r = read(text); fill($('#results'), h('div', { class: 'panel row' }, h('span', { class: 'spin' }), `Searching for ${n}`)); if (r.ok) rows.push([n, text, await look(r.manifest, text)]); } kept(); } finally { busy = false; $('#go').disabled = false; pills(); }
+  try { for (const [n, text] of mine()) { const r = read(text); const say = text => fill($('#results'), h('div', { class: 'panel row' }, h('span', { class: 'spin' }), text)); for (let ms; r.ok && (ms = turn(r.manifest)) > 0;) { say(`Next is ${n}. GitHub takes ten searches a minute, so it waits ${Math.ceil(ms / 1000)} seconds.`); await new Promise(ok => setTimeout(ok, Math.min(ms, 1000))); }
+    say(`Searching for ${n}`); if (r.ok) rows.push([n, text, await look(r.manifest, text)]); } kept(); } finally { busy = false; $('#go').disabled = false; pills(); }
   const total = rows.reduce((s, [, , r]) => s + r.results.filter(x => x.fresh).length, 0); last = null; rest();
   fill($('#results'), h('div', { class: 'stack' }, h('p', { class: 'muted' }, total ? `${total} new ${total === 1 ? 'result' : 'results'} since your last run.` : 'Nothing new since your last run.'), rows.map(([n, text, r]) => { const fresh = r.results.filter(x => x.fresh); return h('div', { class: 'panel stack' }, h('div', { class: 'row between' }, h('h3', {}, n), h('button', { class: 'btn sm', type: 'button', onclick: () => { box.value = text; keep(true); } }, `Open all ${r.results.length}`)), fresh.length ? h('ul', { class: 'news' }, fresh.slice(0, 5).map(x => h('li', {}, h('a', { href: x.url, target: '_blank', rel: 'noopener noreferrer' }, x.title), h('span', { class: 'small muted' }, ` ${SOURCES[x.sources[0]]?.name || 'Web page'}`)))) : h('p', { class: 'small muted' }, 'Nothing new.')); })));
 }
 /** On a phone the results are under the form. */
 const below = () => { if (matchMedia('(max-width:900px)').matches) $('#lanes').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
 const rest = () => fill($('#lanes'), h('div', { class: 'eyes' }, Object.values(SOURCES).map(x => eye(x.name, h('span', {}, 'at rest')))));
-const saw = l => (l.found || !l.errors.length ? `${l.found} found${l.errors.length ? `, ${l.errors.join(', ')}` : ''}` : l.errors.join(', ')), saws = l => (l.errors.length && !l.found ? 'err' : 'found');
+const words = errors => errors.map(e => (ERRORS[e] || e).toLowerCase()).join(', ');
+const saw = l => (l.found || !l.errors.length ? `${l.found} found${l.errors.length ? `, ${words(l.errors)}` : ''}` : words(l.errors)), saws = l => (l.errors.length && !l.found ? 'err' : 'found');
 /** The eyes as they were at the end of a run. */
 const looked = run => fill($('#lanes'), h('div', { class: 'eyes' }, run.lanes.map(l => { const c = eye(l.name, h('span', {}, saw(l)), saws(l)); c.title = l.errors.map(e => ERRORS[e]).join('. '); return c; })));
 async function forClaude() { const only = lined(), text = readingList(last, lastOf, { only }); try { await navigator.clipboard.writeText(text); toast('The reading list is copied. Paste it into Claude.'); } catch { download('argus-reading-list.md', text, 'text/markdown'); } }
@@ -148,7 +153,7 @@ function render() {
   };
   /** A work from the panel joins the kept results, as one that the search itself found would. */
   const found = x => { const item = { key: keyOf(x.url), url: x.url, title: x.title, about: `${x.year ? x.year + ', ' : ''}cited ${x.cited.toLocaleString('en-US')} ${x.cited === 1 ? 'time' : 'times'}`, date: null, weight: x.cited, source: 'openalex', sources: ['openalex'] }; data.marks = { ...data.marks, [last.name]: mark(marksOf(last.name), last.results.find(r => r.key === item.key) || { ...item, ...score(item, lastOf), why: ['shares its references with your subject'] }, 'keep') }; if (!store.set(data)) toast('This browser is not saving, so this choice is lost when you leave.'); draw(); learned(); pills(); };
-  const head = h('p', { class: 'muted' }), told = () => { const fresh = last.results.filter(r => r.fresh).length; fill(head, ran ? `${last.results.length.toLocaleString('en-US')} results from ${last.seen.toLocaleString('en-US')} found${fresh ? `, ${fresh.toLocaleString('en-US')} new since the run before` : ''}. Searched ${ago(last.at)}.` : `The results you kept${last.at ? `. You last searched this on ${last.at.slice(0, 10)}` : ''}. Open the eyes to see what is new.`); };
+  const head = h('p', { class: 'muted' }), told = () => { const fresh = last.results.filter(r => r.fresh).length; fill(head, ran ? `${last.results.length.toLocaleString('en-US')} ${last.results.length === 1 ? 'result' : 'results'} from ${last.seen.toLocaleString('en-US')} found${fresh ? `, ${fresh.toLocaleString('en-US')} new since the run before` : ''}. Searched ${ago(last.at)}.` : `The results you kept${last.at ? `. You last searched this on ${last.at.slice(0, 10)}` : ''}. Open the eyes to see what is new.`); };
   /** The panel that reads on: it changes the results in place, so that nothing jumps while someone reads. */
   const deep = ran && deepBox(lastOf, { at: last.at, results: () => last.results, set: (results, also, more) => { lastOf = { ...lastOf, also }; last = { ...last, results, seen: last.seen + more }; if (seen.has(last.name)) { Object.assign(seen.get(last.name), { last, also }); stay(last.name); } told(); draw(); learned(); },
     known: keys => { data.known = { ...data.known, [last.name]: [...new Set([...(data.known[last.name] || []), ...keys])].slice(0, 1500) }; store.set(data); },
@@ -171,5 +176,5 @@ $('#fold').onclick = () => fold(!left.classList.contains('folded'));
 const wakes = $('#fWake'); wakes.checked = !data.asleep; wakes.onchange = () => { data.asleep = !wakes.checked; store.set(data); if (wakes.checked) wake(parse()); };
 rest(); pills(); form(parse());
 let connected = false; tabs($('.tabs'), id => { if (id !== 'claude' || connected) return; connected = true; const at = $('[data-panel=claude]'); import('./claude-page.js').then(x => x.claudePage(at, () => box.value), () => { connected = false; fill(at, h('div', { class: 'note bad' }, 'This part did not load. Check your connection and open it again.')); }); });
-for (const [n, x] of await recall()) seen.set(n, x);
+for (const [n, x] of await recall()) seen.set(n, { ...x, last: { ...x.last, results: rejoined(x.last.results) } });
 keep(true);

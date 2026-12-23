@@ -1,8 +1,15 @@
 // A manifest names the subject; the engine asks every source for it and scores what comes back.
 // Contract: a fetch never throws. It returns { ok, items } or { ok: false, error } with error taken from ERRORS and nothing else.
-import { checkUrl } from './guard.js'; import { merge, notesOf, taken } from './notes.js';
-export const ERRORS = Object.freeze({ bad_url: 'The address is not valid', bad_scheme: 'Only http and https are allowed', blocked_host: 'The address is not on the public web', timeout: 'No answer in time', rate_limited: 'Too many requests, try later', not_found: 'Nothing at that address', refused: 'The source refused the request', server_error: 'The source had a problem', unreachable: 'The browser could not read it', bad_response: 'The answer could not be read' });
+import { checkUrl } from './guard.js'; import { merge, notesOf, taken } from './notes.js'; import { keyOf } from './address.js';
+export { keyOf };
+export const ERRORS = Object.freeze({ bad_url: 'The address is not valid', bad_scheme: 'Only http and https are allowed', blocked_host: 'The address is not on the public web', timeout: 'No answer in time', rate_limited: 'Too many requests, try later', used_up: 'Today’s free requests are used up, try tomorrow', not_found: 'Nothing at that address', refused: 'The source refused the request', server_error: 'The source had a problem', unreachable: 'The browser could not read it', bad_response: 'The answer could not be read' });
 const CODE = s => (s === 404 || s === 410 ? 'not_found' : s === 429 ? 'rate_limited' : s >= 500 ? 'server_error' : 'refused');
+/** Why a source said no. GitHub answers 403 and Stack Overflow 400 when there were too many requests, and OpenAlex 429 both for too many a second and for the end of what it gives away in a day. */
+async function reason(r, host) {
+  if (![400, 402, 403, 429].includes(r.status)) return CODE(r.status); let t = ''; try { t = (await r.text()).slice(0, 2000); } catch { /* the number alone has to do */ }
+  const none = r.headers?.get?.('x-ratelimit-remaining') === '0', wait = +(/more requests available in (\d+) seconds/i.exec(t)?.[1] || 0);
+  if (/not_enough_credits|daily_budget/i.test(t) || wait > 3600 || (none && host === 'api.openalex.org')) return 'used_up'; return none || wait || /rate limit|throttle|too many requests/i.test(t) ? 'rate_limited' : CODE(r.status);
+}
 
 /** When each host was asked lately, for the sources that allow only so many requests a minute. */
 export const calls = new Map();
@@ -12,7 +19,7 @@ export async function get(url, { timeout = 15000, as = 'json', fetcher = fetch }
   try {
     // no-referrer and no credentials: sources learn the search and nothing about where it came from. Browsers follow redirects themselves, so the final address is checked again.
     const r = await fetcher(c.url, { signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
-    if (r.url && !checkUrl(r.url).ok) return { ok: false, error: 'blocked_host' }; if (!r.ok) return { ok: false, error: CODE(r.status) };
+    if (r.url && !checkUrl(r.url).ok) return { ok: false, error: 'blocked_host' }; if (!r.ok) return { ok: false, error: await reason(r, host) };
     try { return { ok: true, data: as === 'json' ? await r.json() : await r.text() }; } catch (e) { return { ok: false, error: e.name === 'AbortError' ? 'timeout' : 'bad_response' }; }
   } catch (e) { return { ok: false, error: e.name === 'AbortError' ? 'timeout' : 'unreachable' }; } finally { clearTimeout(t); }
 }
@@ -76,15 +83,14 @@ export function score(item, m, now = Date.now()) {
   if (taken(item)) { s *= 0.4; why.push('retracted, so it counts less'); }
   return { score: Math.round(Math.min(100, s)), why };
 }
-/** One key per page: scheme, www, tracking parameters, fragments and a trailing slash do not make a new result. */
-export function keyOf(url) { try { const u = new URL(url); u.hash = ''; for (const k of [...u.searchParams.keys()]) if (/^(utm_|fbclid|gclid|mc_|ref$|ref_src|igshid)/i.test(k)) u.searchParams.delete(k); u.searchParams.sort(); return u.hostname.replace(/^www\./, '') + u.pathname.replace(/\/+$/, '') + (u.search || ''); } catch { return String(url); } }
-
 function readPage(html, url) { const T = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1], D = (html.match(/<meta[^>]+(?:name|property)=["'](?:og:)?description["'][^>]*content=["']([^"']*)/i) || [])[1]; return [{ title: text(T) || url, url, about: text(D) + ' ' + text(html.replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, ' ')).slice(0, 4000), date: null, weight: 0 }]; }
 /** One item from the answer of a source, or null when it cannot be shown. A long text stays in `full`: it is scored whole, and only a part of it is shown. */
 export const itemOf = (x, id) => (x?.title && x.url && checkUrl(x.url).ok ? { title: text(x.title), url: x.url, ...(t => ({ about: t.slice(0, 400), ...(t.length > 400 && { full: t.slice(0, 6000) }) }))(text(x.about)), date: day(x.date), weight: +x.weight || 0, source: id, notes: notesOf(id, x.raw) } : null);
+/** Where people talk about a page. A source that has the page itself knows its title, its text and its date better: a headline and the day of a discussion say less than the summary of a paper and the day it came out. */
+const talk = id => id === 'hackernews' || id === 'bluesky';
 /** Items scored and put together, one result for each page. `into` holds results that are there already. */
 export function merged(items, m, into = []) {
-  const best = new Map(into.map(r => [r.key, { ...r, sources: [...r.sources] }])); for (const x of items) { const { score: s, why } = score(x, m); if (s < Math.max(1, m.minScore)) continue; const it = x.full ? { ...x, about: excerpt(x.full, [...m.phrases, ...(m.also || [])]) } : x; const k = keyOf(it.url), o = best.get(k); if (!o) best.set(k, { ...it, key: k, score: s, why, sources: [it.source] }); else { o.notes = merge(o.notes, it.notes); if ((it.date || '').length > (o.date || '').length) o.date = it.date; if (!o.sources.includes(it.source)) { o.sources.push(it.source); o.score = Math.min(100, Math.max(o.score, s) + 5); } else if (s > o.score) Object.assign(o, { score: s, why, title: it.title, about: it.about, full: it.full }); } }
+  const best = new Map(into.map(r => [r.key, { ...r, sources: [...r.sources] }])); for (const x of items) { const { score: s, why } = score(x, m); if (s < Math.max(1, m.minScore)) continue; const it = x.full ? { ...x, about: excerpt(x.full, [...m.phrases, ...(m.also || [])]) } : x; const k = keyOf(it.url), o = best.get(k); if (!o) best.set(k, { ...it, key: k, score: s, why, sources: [it.source] }); else { o.notes = merge(o.notes, it.notes); if ((it.date || '').length > (o.date || '').length && !(o.date && talk(it.source) && !talk(o.source || o.sources[0]))) o.date = it.date; if (!o.sources.includes(it.source)) { o.sources.push(it.source); if (s > o.score) o.why = why; o.score = Math.min(100, Math.max(o.score, s) + 5); if (talk(o.source || o.sources[0]) && !talk(it.source)) Object.assign(o, { title: it.title, url: it.url, date: it.date || o.date, about: it.about, full: it.full, source: it.source, weight: Math.max(o.weight || 0, it.weight || 0) }); } else if (s > o.score) Object.assign(o, { score: s, why, title: it.title, about: it.about, full: it.full }); } }
   return [...best.values()].sort((a, b) => b.score - a.score || (b.date || '').localeCompare(a.date || ''));
 }
 /** Runs every source at once, never rejects. onLane reports each lane as it finishes. */
