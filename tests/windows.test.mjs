@@ -20,4 +20,7 @@ test('windows: a name that PowerShell uses for something else is no program', ()
 test('windows: the compiler comes with the part that compiles', () => {
   assert.match(of('cpp')[0], /BuildTools --custom '--add Microsoft\.VisualStudio\.Workload\.VCTools --includeRecommended'$/); assert.deepEqual(undo(on('cpp'))[0].commands, ['winget uninstall --source winget --exact --id Microsoft.VisualStudio.2022.BuildTools']);
 });
-test('windows: with --yes the uninstallers open no window that waits for a click', () => { const t = undoScript(on('cpp', 'git')); assert.match(t, /\$Quiet = @\(if \(\$Sure\) \{ '--silent' \}\)/); assert.equal((t.match(/^ {2}winget uninstall .* @Quiet\r?$/gm) || []).length, 2); });
+test('windows: with --yes no uninstaller waits for a click or a yes', () => {
+  const t = undoScript(on('cpp', 'git', 'rust')); assert.match(t, /\$Quiet = @\(if \(\$Sure\) \{ '--silent' \}\)/); assert.equal((t.match(/^ {2}winget uninstall .* @Quiet\r?$/gm) || []).length, 1); assert.match(t, /^ {2}& \$HOME\\\.cargo\\bin\\rustup\.exe self uninstall @Yes\r?$/m);
+  assert.match(t, /^ {2}if \(\$Sure\) \{ .*-ArgumentList \('uninstall --installPath "' \+ \$at \+ '" --passive --norestart'\) \} \} else \{ winget uninstall --source winget --exact --id Microsoft\.VisualStudio\.2022\.BuildTools \}\r?$/m);
+});

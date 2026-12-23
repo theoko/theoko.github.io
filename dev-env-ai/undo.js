@@ -19,6 +19,8 @@ const BACK = [
   [/^pipx install (\S+)$/, m => ({ off: [`pipx uninstall ${m[1]}`], here: `pipx list --short 2>/dev/null | grep -q '^${m[1]} '` })],
   [/^pip install (\S+)$/, m => ({ off: [`pip uninstall -y ${m[1]}`] })],
   [/^brew install (--cask )?(\S+)((?: \S+)*)$/, m => ({ off: [`brew uninstall ${m[1] || ''}${m[2]}${m[3]}`], here: `there ${m[2]}` })],
+  // winget starts the uninstaller of rustup, which waits for a yes that nobody sees. Asked directly it asks in the same window.
+  [/^winget install --source winget --exact --id Rustlang\.Rustup$/, () => ({ off: ['& $HOME\\.cargo\\bin\\rustup.exe self uninstall'], here: "There 'Rustlang.Rustup'" })],
   [/^winget install --source winget --exact --id (\S+)(?: --custom '[^']+')?$/, m => ({ off: [`winget uninstall --source winget --exact --id ${m[1]}`], here: `There '${m[1]}'` })],
   [/^\$env:Path = /, () => ({ off: [] })],
   [/^\$d = \(Get-Item (\S+(?:, \S+)*) -ErrorAction /, m => ({ off: [`$u = [Environment]::GetEnvironmentVariable('Path', 'User') -split ';' | Where-Object { $_${m[1].split(', ').map(f => { const [root, ...rest] = f.split('\\'); return ` -and $_ -notlike (${root} + '\\${rest.join('\\')}')`; }).join('')} }; [Environment]::SetEnvironmentVariable('Path', ($u -join ';'), 'User')`] })],
@@ -49,16 +51,19 @@ const HAVE = { mac: 'brew list "$1"' + quiet, linux: `dpkg-query -W -f='\${db:St
 /** Fedora installs kubernetes-client under a name with its version, such as kubernetes1.35-client, and removes it only by that name. */
 const NAMES = `names() { for p; do if rpm -q "$p"${quiet}; then echo "$p"; else rpm -q --qf '%{NAME}\\n' --whatprovides "$p" 2>/dev/null | grep -v ' '; fi; done; }`;
 const TELL = ['It asks before each tool. With --yes it asks nothing, and takes away only what the setup script noted when it installed it.', 'Your projects, settings and data stay.'];
+/** The installer of Visual Studio opens its window even when winget is told to be silent, so with --yes it is asked itself. It shows how far it is, and Windows asks for the administrator. */
+const BUILD_TOOLS = "$vs = ${env:ProgramFiles(x86)} + '\\Microsoft Visual Studio\\Installer'; $at = & ($vs + '\\vswhere.exe') -latest -products Microsoft.VisualStudio.Product.BuildTools -version '[17,18)' -property installationPath; if ($at) { Start-Process -Wait -Verb RunAs -FilePath ($vs + '\\setup.exe') -ArgumentList ('uninstall --installPath \"' + $at + '\" --passive --norestart') }";
+const surely = c => (/^winget uninstall .*VisualStudio\.2022\.BuildTools$/.test(c) ? `if ($Sure) { ${BUILD_TOOLS} } else { ${c} }` : c.startsWith('winget uninstall') ? c + ' @Quiet' : c.endsWith('rustup.exe self uninstall') ? c + ' @Yes' : c);
 /** The way back as a script for bash or PowerShell. */
 export function undoScript(p) {
   const steps = undo(p), win = p.os === 'win', q = s => `'${s.replace(/'/g, win ? "''" : "'\\''")}'`, L = [];
   if (win) {
     L.push('# Takes away what the setup script installed, the last tool first. Run it in PowerShell.', ...TELL.map(x => '# ' + x), `$Notes = Join-Path $HOME '${NOTES.replace('/', '\\')}'`, "$Sure = $args -contains '--yes'",
-      '# With --yes nobody is there to click through the window of an uninstaller.', "$Quiet = @(if ($Sure) { '--silent' })",
+      '# With --yes nobody is there to click through the window of an uninstaller.', "$Quiet = @(if ($Sure) { '--silent' }); $Yes = @(if ($Sure) { '-y' })",
       'function Has($name) { $c = Get-Command $name -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1; [bool]($c -and $c.Source -notlike "*\\WindowsApps\\*") }', 'function There($id) { winget list --source winget --exact --id $id | Out-Null; -not $LASTEXITCODE }', 'function Noted($id) { (Test-Path $Notes) -and (@(Get-Content $Notes) -contains $id) }',
       'function Wanted($id, $name) { if ($Sure) { if (Noted $id) { return $true }; Write-Host "$name stays, because the setup script has no note that it installed it."; return $false }; $q = if (Noted $id) { "Remove $($name)?" } else { "The setup script has no note that it installed $name, so it may have been here before. Remove it all the same?" }; (Read-Host "$q [y/N]") -like "y*" }',
       'function Gone($id, $name, $here) { if ($here) { Write-Host "$name is still here. The lines above say why." } else { Write-Host "$name is gone."; if (Test-Path $Notes) { Set-Content $Notes (@(Get-Content $Notes) -ne $id) } } }', '');
-    for (const s of steps) { if (s.stays) { L.push(`Write-Host ${q(`${s.name} ${s.stays}`)}`, ''); continue; } const here = s.here ? `(${s.here})` : s.bin ? `(Has '${s.bin}')` : ''; L.push(...(here ? [`if (-not ${here}) { Write-Host ${q(`${s.name} is not here`)} } elseif (Wanted '${s.id}' ${q(s.name)}) {`] : [`if (Wanted '${s.id}' ${q(s.name)}) {`]), ...s.commands.map(c => '  ' + (c.startsWith('winget uninstall') ? c + ' @Quiet' : c)), `  Gone '${s.id}' ${q(s.name)} ${here || '$false'}`, ...(s.leaves ? [`  Write-Host ${q(`What stays on the disk: ${s.leaves}.`)}`] : []), '}', ''); }
+    for (const s of steps) { if (s.stays) { L.push(`Write-Host ${q(`${s.name} ${s.stays}`)}`, ''); continue; } const here = s.here ? `(${s.here})` : s.bin ? `(Has '${s.bin}')` : ''; L.push(...(here ? [`if (-not ${here}) { Write-Host ${q(`${s.name} is not here`)} } elseif (Wanted '${s.id}' ${q(s.name)}) {`] : [`if (Wanted '${s.id}' ${q(s.name)}) {`]), ...s.commands.map(c => '  ' + surely(c)), `  Gone '${s.id}' ${q(s.name)} ${here || '$false'}`, ...(s.leaves ? [`  Write-Host ${q(`What stays on the disk: ${s.leaves}.`)}`] : []), '}', ''); }
     L.push("Write-Host 'Done.'"); return L.join('\r\n') + '\r\n';
   }
   L.push('#!/usr/bin/env bash', '# Takes away what the setup script installed, the last tool first.', ...TELL.map(x => '# ' + x), 'set -uo pipefail', `notes="$HOME/${NOTES}"; sure=\${1:-}; yes=; [ "$sure" = --yes ] && yes=-y`, `there() { ${HAVE[p.os]}; }`, ...(p.os === 'fedora' ? [NAMES] : []), 'noted() { grep -qx "$1" "$notes" 2>/dev/null; }',
