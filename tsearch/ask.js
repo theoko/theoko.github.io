@@ -67,7 +67,7 @@ export function asker(get, clock = Date.now) {
     async company_filings({ company }) {
       const [all, ix, house, highs] = await Promise.all([get('stock-trends/tickers.json'), get('stock-trends/index.json'), get('stock-trends/congress.json'), get('stock-trends/highs.json')]), c = findCompany(all, company); if (!c) throw new AskError(`No company at the SEC fits "${company}". Try its ticker.`);
       const days = (name, l) => Promise.all(l.map(async d => (await get(`stock-trends/${name}/${d}.json`)).map(r => ({ ...r, f: d })))).then(x => x.flat()), [insiders, holders] = await Promise.all([days('insiders', ix.insiders), days('holders', ix.holders)]);
-      const l = events([{ k: c[1], t: c[0], c: c[2] }], { all, insiders: counted(insiders, highs).rows, holders, house: house.filings }), since = ix.insiders.at(-1), head = `${proper(c[2])} (${c[0]}), filings since ${since}, last read ${when(ix.updated)}.`;
+      const l = events([{ k: c[1], t: c[0], c: c[2] }], { all, insiders: (x => [...x.rows, ...x.away])(counted(insiders, highs)), holders, house: house.filings }), since = ix.insiders.at(-1), head = `${proper(c[2])} (${c[0]}), filings since ${since}, last read ${when(ix.updated)}.`;
       if (!l.length) return `${head}\nNothing was filed about it by insiders, holders of over 5% or House members.`;
       return [head, ...l.slice(0, 60).map(e => `- ${e.f}: ${e.text}${e.note ? `, ${e.note[0].toLowerCase() + e.note.slice(1)}` : ''}. ${e.url}`), ...(l.length > 60 ? [`and ${l.length - 60} more on ${SITE}/stock-trends/#company=${encodeURIComponent(c[0])}`] : []), 'From SEC EDGAR and the Clerk of the House. Research only, not advice.'].join('\n');
     },

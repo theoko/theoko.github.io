@@ -21,6 +21,7 @@ on:
       - "stock-trends/parse.js"
       - "stock-trends/daily.js"
       - "stock-trends/market.js"
+      - "stock-trends/deals.js"
       - "stock-trends/backtest.js"
       - "stock-trends/house.js"
       - "stock-trends/puts.js"

@@ -1,4 +1,5 @@
 // The numbers behind Brief and Cycle, and the rules that read them. No DOM and no network here, so tests can import it.
+import { outside } from './deals.js';
 export const mean = l => l.reduce((s, x) => s + x, 0) / l.length;
 /** Wilder's relative strength index over the last n closes. */
 export function rsi(v, n = 14) {
@@ -52,12 +53,12 @@ export function limits(rows, high) {
 }
 /**
  * The trades of some days as they should count. Left out: prices that cannot be right, a trade that several holders of the same shares report each in a
- * filing of its own, and transfers. Such reports agree in the holding that is left as well. Two people who bought their first shares, or sold their last, agree in
+ * filing of its own, transfers, and purchases that were not made on the market (`away`, see deals.js). Such reports agree in the holding that is left as well. Two people who bought their first shares, or sold their last, agree in
  * that by chance, so there it takes two large owners. `highs` holds the highest price of the last year by ticker.
  */
 export function counted(rows, highs) {
   const odd = rows.filter(r => impossible(r, highs)), first = new Map(), twice = [], left = rows.filter(r => { if (impossible(r, highs)) return false; if ((!r.a || r.a === r.s) && !/10% owner/i.test(r.r)) return true; const k = [r.k || r.c, r.d, r.b, r.s, r.p, r.a].join('|'), u = first.get(k); if (u && u !== r.u) { twice.push(r); return false; } first.set(k, r.u); return true; });
-  return { ...transfers(left), twice, odd };
+  const { rows: all, moved } = transfers(left), away = all.filter(r => outside(r)); return { rows: away.length ? all.filter(r => !outside(r)) : all, moved, away, twice, odd };
 }
 
 /** Purchases of one company put together: who bought, for how much, at what average price. */
