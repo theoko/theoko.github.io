@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 3.51.0 (2026-12-24)
+
+### Stock Trends
+- The backtest of insiders reads the footnotes too, in the SEC's quarterly tables. Purchases that they place outside the market no longer count in it, in the test of selling puts, in the year chart of a company, or among the companies that insiders and members of the House both bought.
+- Purchases in an offering or a private sale of the company have a choice of their own, "From the company itself". The page says how many purchases came about in which way, and for how many the filing is silent.
+- The job for the House runs again when the purchases of insiders have changed, so that both agree.
+- When three or more insiders of a company bought on one day at one price, the brief says so. That is how a plan or an offering of the company looks, also when the filings are silent.
+
+### Greek Events
+- What an earlier night wrote down is sorted by the rules of today when a site does not answer, so a mistake in the kind of an event does not stay until the site is back.
+- Festive vespers and liturgies, evening prayers and the streets where a priest blesses houses are no longer shown as events. A group that meets with another helper's name in each title counts as one group.
+
 ## 3.50.0 (2026-12-23)
 
 ### Stock Trends

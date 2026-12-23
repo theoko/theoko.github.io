@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { classify, clean, jsonLdEvents, kindOf, withoutContacts } from '../greek-events/extract.js';
+import { classify, clean, jsonLdEvents, kindOf, sortAgain, withoutContacts } from '../greek-events/extract.js';
 import { atItsHour, isSaintsDay, unglued, withoutHelpers } from '../greek-events/kinds.js';
 import { oneParade } from '../greek-events/parades.js';
 import { byNameOnly, places } from '../greek-events/cities.js';
@@ -8,18 +8,18 @@ import { byNameOnly, places } from '../greek-events/cities.js';
 const e = (title, o = {}) => ({ title, start: '2027-03-13T12:00', end: null, allDay: false, place: '', url: '', about: '', kind: kindOf(title), source: 'S', ...o }), day = (title, o) => e(title, { start: '2027-03-13', allDay: true, ...o }), titles = l => classify(l).map(x => x.title);
 
 test('services in the words that parishes use are services', () => {
-  for (const t of ['3rd Salutation', '12 Passion Gospels', 'Pre-Sanctified', 'Canon of St. Andrew', 'The Canon of Pascha', '9th Hour', 'Hours', 'Lamentations', 'Descent from the Cross', 'Grand Sanctification of the Waters', 'Doxology for Greek Independence', 'Cannon of the Resurrection', 'Come Receive the Light', 'Feastday of the Annunciation', 'Cheese Fare Sunday', 'Renewal Monday', '2nd Friday after Pascha', 'Sunday 14th of Luke', 'Wednesday of the 2nd week of Lent.', 'Great Lent 2027', 'Triodian Begins', 'Orthodox Easter', 'Great Vesper - Annunciation', 'Solemn Vespers (Book Week Celebration)', 'The Meeting (i.e. the Presentation) of our Lord',
+  for (const t of ['3rd Salutation', '12 Passion Gospels', 'Pre-Sanctified', 'Εvening Prayers - Απόδειπνον', 'Festive Vespers: St Sample | Πανηγυρικός Εσπερινός', 'Festive Liturgy of St Sample | Πανήγυρις', 'Canon of St. Andrew', 'The Canon of Pascha', '9th Hour', 'Hours', 'Lamentations', 'Descent from the Cross', 'Grand Sanctification of the Waters', 'Doxology for Greek Independence', 'Cannon of the Resurrection', 'Come Receive the Light', 'Feastday of the Annunciation', 'Cheese Fare Sunday', 'Renewal Monday', '2nd Friday after Pascha', 'Sunday 14th of Luke', 'Wednesday of the 2nd week of Lent.', 'Great Lent 2027', 'Triodian Begins', 'Orthodox Easter', 'Great Vesper - Annunciation', 'Solemn Vespers (Book Week Celebration)', 'The Meeting (i.e. the Presentation) of our Lord',
     'Μεγάλη Δευτέρα', 'Δευτέρα Α΄ τῶν Νηστειῶν', 'ΙΣΤ΄ Λουκᾶ (Τελώνου καί Φαρισαίου)', "Ἡ 'Υπαπαντή τοῦ Κυρίου", 'Σάββατον τοῦ Λαζάρου', 'Ψυχοσάββατον', 'Κυριακή Γ΄ τῶν Νηστειών']) assert.equal(kindOf(t), 'service', t);
 });
 test('a dinner, a retreat or a sale on such a day is still an event', () => {
-  for (const t of ['Clean Monday (Koulouma) Dinner', 'Lazarus Saturday Youth Retreat', 'Palm Sunday Bake Sale', 'Pascha Picnic', 'Cheesefare Dinner Dance', 'Presanctified Dinner', 'Feastday Luncheon', 'Taste of Greece', 'Blessing of the Fleet', 'Daughters of Penelope Bake Sale', 'Greek Independence Day presentation', '24 Hours of Giving']) assert.equal(kindOf(t), 'event', t);
+  for (const t of ['Clean Monday (Koulouma) Dinner', 'Lazarus Saturday Youth Retreat', 'Palm Sunday Bake Sale', 'Pascha Picnic', 'Cheesefare Dinner Dance', 'Presanctified Dinner', 'Feastday Luncheon', 'Taste of Greece', 'Blessing of the Fleet', 'Daughters of Penelope Bake Sale', 'Greek Independence Day presentation', '24 Hours of Giving', 'Clean Monday | Excursion & Evening Prayers - Απόδειπνον', 'Δείπνο αγάπης', 'Πανηγύρι του Αγίου Δείγματος']) assert.equal(kindOf(t), 'event', t);
 });
 test('what one word hid from the events comes back', () => {
   for (const t of ['GOYA Christmas Dance, Sampleton', 'PTA Valentines Dance', "PTA New Year's Eve Dance", 'Three Hierarchs Fundraiser Glendi (no classes)', 'Fundraiser for the House of Blessings', 'Philoptochos Speaker', 'Saint Sample Players Presents A Winter Play', 'St. Patrick Banquet', 'Summer School Short Course: The Odyssey', 'GOYA Scavenger Hunt']) assert.equal(kindOf(t), 'event', t);
   for (const t of ['Christmas Dance Practice', 'Dance Class', 'No classes', 'Glendi Committee (no classes)', 'Glendi Set Up']) assert.equal(kindOf(t), 'regular', t);
 });
 test('games, groups and business with the name of a saint are the weekly program', () => {
-  for (const t of ['St. Sample B1 vs St. Other B1', 'St. Sample G1vs Holy Example G1', 'St. Sample Support Group', "St. Sample Men's Group", 'St. Sample Fellowship', 'St. Sample Kitchen', 'Orthodoxy Study Group | Martyrs', 'YAL Bible Study (after service)', 'SS: Youth Sunday', 'AHEPA Mtg', 'Spring General Assembly', 'Municipal Elections', 'Garage Sale Drop Off', 'Baking Koulourakia for Festival', 'Coffee Hour', 'Sampleville (North of Example Rd) | House Blessings', 'Feed the Hungry', 'JOY - hall', 'TGIS: HALL', 'Happy New Year!', 'Western Easter', 'Orthodoxy 101 Course']) assert.equal(kindOf(t), 'regular', t);
+  for (const t of ['St. Sample B1 vs St. Other B1', 'St. Sample G1vs Holy Example G1', 'St. Sample Support Group', "St. Sample Men's Group", 'St. Sample Fellowship', 'St. Sample Kitchen', 'Orthodoxy Study Group | Martyrs', 'YAL Bible Study (after service)', 'SS: Youth Sunday', 'AHEPA Mtg', 'Spring General Assembly', 'Municipal Elections', 'Garage Sale Drop Off', 'Baking Koulourakia for Festival', 'Coffee Hour', 'Sampleville (North of Example Rd) | House Blessings', 'SAMPLEVILLE (East of Example Rd) & Other Bay (West of the Golf Course)', 'Feed the Hungry', 'JOY - hall', 'TGIS: HALL', 'Happy New Year!', 'Western Easter', 'Orthodoxy 101 Course']) assert.equal(kindOf(t), 'regular', t);
   for (const t of ['Divine Liturgy & Fellowship', 'Akathist & Bible Study', 'Blessing of the Waters & Bible Study']) assert.equal(kindOf(t), 'service', t);
 });
 test('a whole day with the name of a saint is no outing', () => {
@@ -29,6 +29,10 @@ test('a whole day with the name of a saint is no outing', () => {
   for (const [t, about] of [['Μακάριος ὁ Αἰγύπτιος', 'Ἅγιοι, ἑορταί, καὶ Ἀναγνώσεις - Τρίτη, 19 Ιανουαρίου 2027'], ['Τῃ Τρίτῃ της Β΄ Εβδομάδος', 'Ἅγιοι, ἑορταί, καὶ Ἀναγνώσεις - Τρίτη'], ['Afterfeast of Whatever', 'Saints, Feasts, and Readings for 1/19/2027']]) { assert.ok(isSaintsDay(day(t, { about })), t); assert.equal(classify([day(t, { about })])[0].kind, 'service'); }
   assert.ok(!isSaintsDay(day('Μακάριος ὁ Αἰγύπτιος', { about: 'Θεατρική παράσταση' })));
   assert.ok(!isSaintsDay(e('Conon the Gardener'))); assert.ok(!isSaintsDay(day('Gregory Palamas', { place: 'Town Hall' })));
+});
+test('a group that meets with another name each time is one group, and what an earlier night wrote down follows the rules of today', () => {
+  const l = ['Ann', 'Ben', 'Cleo', 'Dan'].map((n, i) => e(`Sample Circle - contact ${n} Sample`, { start: `2027-0${i + 1}-08T10:00` })); assert.ok(l.every(x => x.kind === 'event')); assert.deepEqual([...new Set(classify(l).map(x => x.kind + ' ' + x.title))], ['regular Sample Circle']); assert.equal(classify(l.slice(1))[0].kind, 'event');
+  assert.deepEqual(sortAgain([e('The Descent from the Cross', { kind: 'event' }), e('Sample Gala', { kind: 'event' }), e('Sample Gala', { kind: 'regular' })]).map(x => x.kind), ['service', 'event', 'regular']);
 });
 test('the heading of a program is no event', () => { assert.deepEqual(titles([e('2026-2027 Events Programme'), e('Events Program'), e('March 25th Program')]), ['March 25th Program']); });
 test('days kept for somebody, and family occasions, are left out with the name in them', () => {
