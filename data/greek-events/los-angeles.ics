@@ -1200,6 +1200,16 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:4qr1s4-hwai0n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T020000Z
+DTEND:20270121T030000Z
+SUMMARY:Small Paraklesis - Church
+LOCATION:Church
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ysgjmn-fkxort@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270122T030000Z

@@ -114,6 +114,15 @@ DESCRIPTION:If you are unable to attend service you can watch online here
 URL:https://www.goholycross.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:r8xf1i-12rpcy5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T163000Z
+DTEND:20261224T190000Z
+SUMMARY:Vesperal Liturgy of Eve of the Nativity
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ygzg69-17z7ywj@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T170000Z
@@ -140,15 +149,6 @@ DTEND:20261224T193000Z
 SUMMARY:Royal Hours for the Nativity of Christ
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jokg3z-1gklvik@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T003000Z
-DTEND:20261225T023000Z
-SUMMARY:Vesperal Liturgy of Eve of the Nativity
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1xjwmn7-1dhnxv3@greek-community-events
