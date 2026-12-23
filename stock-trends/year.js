@@ -18,8 +18,8 @@ const near = (a, w) => { for (let k = 0; a && k < 9; k++) { const p = a[w - k] |
 /** Trades whose price cannot be right: over four times the price of that week or under a quarter of it. Some filings give the whole amount as the price of one share. When two filings agree on the distance, it is the scale of the share that has changed, as after a split. */
 function wrong(l, a) { const far = l.map(r => ({ r, q: r.p / near(a, r.w) })).filter(x => Number.isFinite(x.q) && (x.q > 4 || x.q < 0.25)); return new Set(far.filter(x => !far.some(y => y.r.id !== x.r.id && Math.abs(Math.log(x.q / y.q)) < 0.25)).map(x => x.r)); }
 /**
- * Open-market trades of officers, directors and large owners by symbol and week: { TICKER: [[week, buyers, $ bought, sellers, $ sold], …] }. `v` holds the weekly prices.
- * Trades that several filings report count once, and shares that go from one pocket to the other do not count. A trade at a price that cannot be right keeps its place without an amount.
+ * Trades of officers, directors and large owners by symbol and week: { TICKER: [[week, buyers, $ bought, sellers, $ sold], …] }. `v` holds the weekly prices.
+ * Purchases that the footnotes place outside the market do not count (`way`, see deals.js). Trades that several filings report count once, and shares that go from one pocket to the other do not count. A trade at a price that cannot be right keeps its place without an amount.
  */
 export function insiderWeeks(ends, sets, v = {}) {
   const by = new Map(), told = new Set();
@@ -31,7 +31,7 @@ export function insiderWeeks(ends, sets, v = {}) {
       const t = sub.get(id), ok = l.map(x => ({ b: x.TRANS_CODE === 'P', d: isoDate(x.TRANS_DATE), n: +x.TRANS_SHARES, p: +x.TRANS_PRICEPERSHARE, left: x.SHRS_OWND_FOLWNG_TRANS, x })).filter(r => r.d && r.n > 0 && r.p > 0 && !/preferred|warrant|note|bond|debenture/i.test(r.x.SECURITY_TITLE)), gone = new Set();
       for (const r of ok) if (r.b) { const s = ok.find(o => !o.b && !gone.has(o) && mirrored(r.n, r.p, o.n, o.p)); if (s) { gone.add(r); gone.add(s); } }
       const mine = new Set(); for (const r of ok) {
-        if (gone.has(r)) continue; const same = [t, r.b, r.d, r.n, r.p, r.left].join('|'), w = weekOf(ends, r.d); if (w < 0 || (told.has(same) && !mine.has(same))) continue; told.add(same); mine.add(same);
+        if (gone.has(r) || (r.x.way && r.x.way !== 'm')) continue; const same = [t, r.b, r.d, r.n, r.p, r.left].join('|'), w = weekOf(ends, r.d); if (w < 0 || (told.has(same) && !mine.has(same))) continue; told.add(same); mine.add(same);
         const g = by.get(t), one = { w, id, b: r.b, n: r.n, p: r.p, who: who.get(id) || id }; if (g) g.push(one); else by.set(t, [one]);
       }
     }

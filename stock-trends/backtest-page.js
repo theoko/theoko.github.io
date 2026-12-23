@@ -4,11 +4,11 @@ import { dataTable } from '../assets/lib/table.js';
 import { linesChart, barChart } from '../assets/lib/chart.js';
 import { PRESETS, HOLDS, pick, stats, unpack, answer, drawdown } from './backtest.js'; import * as house from './house.js'; import { howBoth, howHouse, members, sold, waited } from './house-page.js'; import { putsPast } from './puts-past-page.js';
 
-const NAMES = { all: ['Every purchase', 'purchases of $100,000 or more'], cluster: ['Three or more buyers', 'purchases where at least three insiders bought within 30 days'], top: ['Top officers', 'purchases by a chief executive, finance chief, president or chair'], big: ['$1M or more', 'purchases of $1 million or more'] };
+const NAMES = { all: ['Every purchase', 'purchases of $100,000 or more'], cluster: ['Three or more buyers', 'purchases where at least three insiders bought within 30 days'], top: ['Top officers', 'purchases by a chief executive, finance chief, president or chair'], big: ['$1M or more', 'purchases of $1 million or more'], apart: ['From the company itself', 'purchases of $100,000 or more in an offering or a private sale of the company'] };
 const HOUSE = { all: ['Every purchase', 'purchases by members of the House'], big: ['$50K or more', 'purchases reported at more than $50,000'], several: ['Several members', 'purchases where at least two members bought within 30 days'] };
 /** Whose purchases. The page is the same for all of them. */
 const WHOSE = {
-  insiders: { tab: 'Company insiders', file: 'backtest/insiders.json', names: NAMES, presets: PRESETS, read: d => ({ list: d.trades.map(x => unpack(x)), curves: d.curves }), how: d => how(d) },
+  insiders: { tab: 'Company insiders', file: 'backtest/insiders.json', names: NAMES, presets: { ...PRESETS, apart: {} }, read: d => ({ list: d.trades.map(x => unpack(x)), apart: d.apart?.trades.map(x => unpack(x)), curves: d.curves }), how: d => how(d) },
   house: { tab: 'House members', file: 'house/past.json', names: HOUSE, presets: house.PRESETS, read: d => ({ list: d.buys.map(x => house.unpack(x, d.people)), sells: d.sells.map(x => house.unpack(x, d.people)), curves: d.curves }), how: howHouse },
   both: { tab: 'Both at once', file: 'house/past.json', names: { both: ['Both at once', 'companies that insiders and members of the House bought within 90 days of each other'] }, presets: { both: { min: 0 } }, read: d => ({ list: d.both.map(x => house.unpack(x)), curves: d.curves }), how: howBoth },
   puts: { tab: 'Selling puts', file: 'backtest/puts.json', page: putsPast },
@@ -23,18 +23,19 @@ export function backtest(host, use, arg) {
   who = Object.hasOwn(WHOSE, arg || '') ? arg : 'insiders'; const w = WHOSE[who], mine = who, tabs = h('div', { class: 'tabs', role: 'group', 'aria-label': 'Whose purchases' }, Object.entries(WHOSE).map(([k, x]) => h('a', { href: '#backtest' + (k === 'insiders' ? '' : '=' + k), 'aria-current': k === who && 'true', class: k === who && 'on' }, x.tab)));
   if (got[who]) { data = got[who]; if (shown !== who) { shown = who; draw(host, use); } return; } shown = null; fill(host, tabs, h('div', { class: 'panel row' }, h('span', { class: 'spin' }), 'Loading filings and prices')); bring(tabs);
   if (w.page) return void loadData(w.file).then(d => { if (who === mine) { fill(host, tabs, w.page(d)); bring(tabs); } }, () => who === mine && fill(host, tabs, h('div', { class: 'note bad' }, 'The backtest did not load. Reload the page to try again.')));
-  loadData(w.file).then(d => { got[mine] = { ...d, ...w.read(d), tabs, years: Math.round(d.days.length / 252) }; for (const e of [...got[mine].list, ...(got[mine].sells || [])]) e.c = mine === 'insiders' ? d.names[e.t] : house.company(d.names[e.t]); if (who === mine) { data = got[mine]; shown = mine; draw(host, use); } }, () => who === mine && fill(host, tabs, h('div', { class: 'note bad' }, 'The backtest did not load. Reload the page to try again.')));
+  loadData(w.file).then(d => { got[mine] = { ...d, ...w.read(d), tabs, years: Math.round(d.days.length / 252) }; for (const e of [...got[mine].list, ...(got[mine].apart || []), ...(got[mine].sells || [])]) e.c = mine === 'insiders' ? d.names[e.t] : house.company(d.names[e.t]); if (who === mine) { data = got[mine]; shown = mine; draw(host, use); } }, () => who === mine && fill(host, tabs, h('div', { class: 'note bad' }, 'The backtest did not load. Reload the page to try again.')));
 }
 
 function draw(host, use) {
-  const again = f => v => { f(v); draw(host, use); }, w = WHOSE[who], set = sets[who], names = w.names, list = pick(data.list, w.presets[set]), ix = data.index[index], all = HOLDS.map((_, i) => stats(list, i, ix)), s = all[hold], [mood, says] = answer(s), c = data.curves[set];
+  const again = f => v => { f(v); draw(host, use); }, w = WHOSE[who], set = sets[who], names = w.names, off = set === 'apart', list = pick(off ? data.apart : data.list, w.presets[set]), ix = data.index[index], all = HOLDS.map((_, i) => stats(list, i, ix)), s = all[hold], [mood, says] = answer(s), c = data.curves[set];
   const choose = (label, value, options, f) => h('label', { class: 'f' }, label, h('select', { onchange: e => again(f)(e.target.value) }, options.map(([v, t]) => h('option', { value: v, selected: String(v) === String(value) }, t))));
   fill(host, data.tabs,
-    Object.keys(names).length > 1 && h('div', { class: 'picks', role: 'group', 'aria-label': 'Which purchases' }, Object.keys(names).map(k => h('button', { class: 'btn' + (k === set ? ' on' : ''), type: 'button', 'aria-pressed': k === set, onclick: () => again(() => { sets[who] = k; })() }, names[k][0]))),
+    Object.keys(names).length > 1 && h('div', { class: 'picks', role: 'group', 'aria-label': 'Which purchases' }, Object.keys(names).filter(k => k !== 'apart' || data.apart?.length).map(k => h('button', { class: 'btn' + (k === set ? ' on' : ''), type: 'button', 'aria-pressed': k === set, onclick: () => again(() => { sets[who] = k; })() }, names[k][0]))),
     h('div', { class: 'panel filters' }, choose('Sell after', hold, TIME.map((t, i) => [i, t]), v => { hold = +v; }), choose('Compare with', index, Object.entries(INDEX).map(([k, [t]]) => [k, `${t} (${k})`]), v => { index = v; })),
     h('div', { class: 'block' }, h('p', { class: 'answer' }, says), s && h('p', { class: 'muted' }, `${num(s.n)} ${names[set][1]}, sold after ${TIME[hold]}, earned ${sign(s.mean)} on average. Money put in ${INDEX[index][1]} on the same days earned ${sign(s.market)}. `, s.range ? `Chance alone could move the difference of ${sign(s.over)} anywhere between ${sign(s.range[0])} and ${sign(s.range[1])}.` : `The difference of ${sign(s.over)} rests on too few separate periods to call.`, mood === 'yes' && s.trimmed < 0 && ' Without the best one in a hundred the advantage is gone.')),
     s && h('div', { class: 'metrics' }, [['Average', sign(s.mean), tone(s.mean)], ['Middle one', sign(s.median), tone(s.median)], [INDEX[index][0], sign(s.market), tone(s.market)], ['Beat the index', `${Math.round(s.won * 100)}%`], ['Difference without the best 1%', sign(s.trimmed), tone(s.trimmed)]].map(([k, v, t]) => h('div', {}, h('div', { class: 'k' }, k), h('div', { class: 'v ' + (t || '') }, v)))),
     who === 'house' && waited(data),
+    off && h('p', { class: 'muted small', style: 'max-width:46rem' }, 'Here the buyer paid a price that the company had set, often below the market. The backtest buys at the first closing price after the filing, as anybody else could.'),
     c && account(c),
     s?.months.length > 1 && months(s),
     who === 'house' && [sold(data, set, hold, ix, INDEX[index][1], TIME[hold]), members(data, hold, ix, INDEX[index][1], TIME[hold])],
@@ -55,10 +56,16 @@ function months(s) {
   barChart(chart, { values: l.map(m => m.over), labels: l.map(m => name(m.month)), label: 'Average difference from the index by month of purchase', fmt: v => (v ? sign(v, Math.abs(v) < 0.1 ? 1 : 0) : '0%') });
   return h('div', { class: 'block' }, h('h2', { class: 'h3' }, 'Month by month'), h('p', { class: 'muted small', style: 'margin:4px 0 10px;max-width:46rem' }, `Average difference from ${INDEX[index][1]}, by the month the purchase was reported. Ahead in ${won} of ${l.length} months.`), chart);
 }
+/** How many of the purchases were made on the market, as far as the footnotes say. */
+function ways({ how: w, apart }) {
+  const all = Object.values(w).reduce((a, b) => a + b, 0), part = n => `${num(n)} (${Math.round(100 * n / all)}%)`;
+  return `The form has one code for every purchase, so the footnotes decide. ${part(w.m)} speak of trades on the market and ${part(w[''])} say nothing about it. Both count. Left out are ${part(w.o)} in an offering, ${part(w.c)} directly from the company, ${part(w.e)} through a plan of the company and ${part(w.n)} from another holder. The first two have a choice of their own above, ${num(apart.length)} of them with a price.`;
+}
 function how(d) {
   const L = d.lost, li = (...t) => h('li', {}, ...t), a = (href, t) => h('a', { href, target: '_blank', rel: 'noopener' }, t);
   return h('div', { class: 'block' }, h('h2', { class: 'h3' }, 'How this is counted'), h('ul', { class: 'lines', style: 'margin-top:8px' },
-    li('Purchases: open-market buys by officers and directors in SEC Form 4, ', `filed ${date(d.filed[0])} to ${date(d.filed[1])}, added up per company and day. `, a('https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets', 'Insider data sets')),
+    li('Purchases by officers and directors in SEC Form 4, ', `filed ${date(d.filed[0])} to ${date(d.filed[1])}, added up per company and day. `, a('https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets', 'Insider data sets')),
+    d.how && li(ways(d)),
     li('Prices: closing prices that the SEC prints next to shares that were not delivered on time. ', a('https://www.sec.gov/data/foiadocsfailsdatahtm', 'Fails-to-deliver data'), '. A quiet company is missing on some days, and then the last printed price counts.'),
     li('Bought at the first closing price after the filing day, so nothing uses information that was not public yet. A company bought in the last 30 days is not bought again.'),
     li(`${num(d.found)} purchases were found and ${num(d.list.length)} are counted. Left out: ${num(L.price)} without a public price, ${num(L.penny)} under $1 a share and ${num(L.mismatch)} whose ticker leads to another price.`),

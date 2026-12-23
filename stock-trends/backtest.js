@@ -15,8 +15,10 @@ export const isoDate = s => { const m = /^(\d{1,2})-([A-Z]{3})-(\d{4})$/i.exec(s
 /** Filers type their ticker by hand: "NYSE: ABC", "abc", "BRK.B", "ABC, ABCW". */
 export const cleanTicker = s => { if (/^\W*N\s*\/\s*A\W*$/i.test(s)) return ''; const t = s.toUpperCase().replace(/^[^A-Z]*(?:NYSE(?: AMERICAN| ARCA)?|NASDAQ|AMEX|OTC\w*)\s*[:\-]\s*/, '').trim().split(/[\s,;/()]+/)[0].replace(/[^A-Z]/g, ''); return /^(NONE|NA|NULL|PRIVATE)?$/.test(t) || t.length > 6 ? '' : t; };
 
-/** Open-market purchases by officers and directors, added up per company and filing day. Shares that the same filing also reports as sold at that price do not count, and a trade that several holders of the same shares report counts once. */
-export function purchases({ submissions, owners, trades }, { min = 100000 } = {}) {
+/** What a purchase on the market may be: the filing says so, or it says nothing. See deals.js for the letters. */
+export const MARKET = ['m', ''], COMPANY = ['o', 'c'];
+/** Purchases by officers and directors, added up per company and filing day: those on the market, or those whose `way` is in `ways`. Shares that the same filing also reports as sold at that price do not count, and a trade that several holders of the same shares report counts once. */
+export function purchases({ submissions, owners, trades }, { min = 100000, ways = MARKET } = {}) {
   const sub = new Map(), who = new Map(), days = new Map(), sold = new Map(), bought = [], told = new Map();
   for (const s of submissions) if (s.DOCUMENT_TYPE === '4') { const t = cleanTicker(s.ISSUERTRADINGSYMBOL), d = isoDate(s.FILING_DATE); if (t && d) sub.set(s.ACCESSION_NUMBER, { t, d, c: s.ISSUERNAME }); }
   for (const o of owners) { if (!sub.has(o.ACCESSION_NUMBER)) continue; const r = o.RPTOWNER_RELATIONSHIP, x = who.get(o.ACCESSION_NUMBER) || { id: o.RPTOWNERCIK, in: false, top: false }; if (/director|officer/i.test(r)) x.in = true; if (/\b(chief executive|ceo|chief financial|cfo|president|chair)/i.test(o.RPTOWNER_TITLE)) x.top = true; who.set(o.ACCESSION_NUMBER, x); }
@@ -27,7 +29,7 @@ export function purchases({ submissions, owners, trades }, { min = 100000 } = {}
   for (const t of bought) {
     const s = sub.get(t.ACCESSION_NUMBER), w = who.get(t.ACCESSION_NUMBER), n = +t.TRANS_SHARES, p = +t.TRANS_PRICEPERSHARE; if (!s || !w?.in || !(n > 0) || !(p > 0) || /preferred|warrant|note|bond|debenture/i.test(t.SECURITY_TITLE)) continue;
     const other = sold.get(t.ACCESSION_NUMBER), at = other ? other.findIndex(x => mirrored(n, p, +x.TRANS_SHARES, +x.TRANS_PRICEPERSHARE)) : -1; if (at >= 0) { other.splice(at, 1); continue; }
-    const left = +t.SHRS_OWND_FOLWNG_TRANS, same = [s.t, t.TRANS_DATE, n, p, t.SHRS_OWND_FOLWNG_TRANS].join('|'); if (left && left !== n && told.has(same) && told.get(same) !== t.ACCESSION_NUMBER) continue; told.set(same, t.ACCESSION_NUMBER);
+    const left = +t.SHRS_OWND_FOLWNG_TRANS, same = [s.t, t.TRANS_DATE, n, p, t.SHRS_OWND_FOLWNG_TRANS].join('|'); if (left && left !== n && told.has(same) && told.get(same) !== t.ACCESSION_NUMBER) continue; told.set(same, t.ACCESSION_NUMBER); if (!ways.includes(t.way || '')) continue;
     const k = s.t + ' ' + s.d; let g = days.get(k); if (!g) days.set(k, g = { t: s.t, d: s.d, c: s.c, value: 0, shares: 0, who: new Set(), top: false }); g.value += n * p; g.shares += n; g.who.add(w.id); g.top ||= w.top;
   }
   const by = new Map(); for (const g of days.values()) { if (!by.has(g.t)) by.set(g.t, []); by.get(g.t).push(g); }

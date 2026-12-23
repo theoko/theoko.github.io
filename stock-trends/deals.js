@@ -31,6 +31,15 @@ export function wayOf({ notes = [], security = '', held = '' }) {
   return other && (!way || way === 'm') ? 'p' : way;
 }
 
+/** The columns of the SEC's table of trades that name footnotes. Those about what is left and who holds it say nothing about the trade. */
+export const NOTED = ['SECURITY_TITLE_FN', 'TRANS_DATE_FN', 'EQUITY_SWAP_TRANS_CD_FN', 'TRANS_SHARES_FN', 'TRANS_PRICEPERSHARE_FN'];
+/** Adds `way` to the purchases of a quarter. `footnotes` are the rows of the table of the same name, and only those that a purchase points at are kept. */
+export function tellWays(trades, footnotes) {
+  const bought = trades.filter(t => t.TRANS_CODE === 'P'), idsOf = t => [...new Set(NOTED.flatMap(k => (t[k] || '').toUpperCase().match(/F\d+/g) || []))], text = new Map();
+  for (const t of bought) for (const id of idsOf(t)) text.set(t.ACCESSION_NUMBER + id, ''); for (const n of footnotes) { const k = n.ACCESSION_NUMBER + n.FOOTNOTE_ID.toUpperCase().trim(); if (text.has(k)) text.set(k, n.FOOTNOTE_TXT); }
+  for (const t of bought) t.way = wayOf({ notes: idsOf(t).map(id => text.get(t.ACCESSION_NUMBER + id)), security: t.SECURITY_TITLE, held: t.NATURE_OF_OWNERSHIP }); return trades;
+}
+
 /** Why a purchase says nothing about what somebody would pay on the market: a key of WAYS, or "". Rows that nobody has looked at yet have no `w`. */
 export const outside = r => (!r.b || r.w == null || r.w === 'm' ? '' : r.w || (r.t ? '' : 'u'));
 /** How the purchases of one company came about, the largest amount first. */
