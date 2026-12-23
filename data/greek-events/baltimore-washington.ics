@@ -1896,9 +1896,9 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:e7vfzj-ymqcza@greek-community-events
+UID:nq2ha9-rc1bmo@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270125T140000Z
+DTSTART:20270125T133000Z
 DTEND:20270125T160000Z
 SUMMARY:Orthros & Divine Liturgy for St. Gregory the Theologian
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
@@ -2024,15 +2024,6 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:q0jtbm-8v7sbe@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270130T133000Z
-DTEND:20270130T160000Z
-SUMMARY:Orthros & Divine Liturgy for the Three Hierarchs
-DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
-URL:https://www.stspeterpaul.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:12dodf0-1ifcue6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T133000Z
@@ -2040,6 +2031,15 @@ DTEND:20270130T143000Z
 SUMMARY:Orthros: Feast of the Three Hierarchs
 DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:o48s64-ae4i3o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T140000Z
+DTEND:20270130T160000Z
+SUMMARY:Orthros & Divine Liturgy for the Three Hierarchs
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:15mo598-jmsxqy@greek-community-events

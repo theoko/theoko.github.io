@@ -30,15 +30,26 @@ URL:https://stspyridon.org.au/events/day-before-christmas-matins-royal-hou
  rs-and-vesperal-divine-liturgy-of-st-basil
 END:VEVENT
 BEGIN:VEVENT
-UID:1fs6zab-1kc5ruj@greek-community-events
+UID:1w0p3fb-1kc5ruj@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261223T193000Z
 DTEND:20261223T203000Z
-SUMMARY:Great\, Royal Hours\, Vespers and Divine Liturgy of St Basil the G
- reat.
+SUMMARY:Great Royal Hours\, Vespers and Divine Liturgy of St Basil the Gre
+ at
 LOCATION:Wicks Lane\, Kogarah
 DESCRIPTION:Greek Orthodox Parish and Community of Kogarah
 URL:https://kogarahgreekorthodox.org.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:11f0f4w-l8hr86@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T100000Z
+DTEND:20261224T133000Z
+SUMMARY:Evening THE NATIVITY OF OUR LORD AND SAVIOUR JESUS CHRIST Holy Vig
+ il\, Matins and Divine Liturgy
+LOCATION:Belmore
+DESCRIPTION:Parish of All Saints
+URL:https://www.allsaints.com.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:1v7057o-1lfxco@greek-community-events

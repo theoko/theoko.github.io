@@ -33,11 +33,12 @@ DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
-UID:175bqji-1nf8occ@greek-community-events
+UID:3mjhit-1nf8occ@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T090000Z
 DTEND:20261224T100000Z
-SUMMARY:Friday The Nativity of Christ 25.12.26 Matins\, Divine Liturgy
+SUMMARY:Royal Hours\, Great\, Vespers of the Nativity with the Divine Litu
+ rgy of St Basil the Great
 LOCATION:Moscow Road\, Bayswater
 DESCRIPTION:Greek Orthodox Cathedral of St Sophia
 URL:https://www.stsophia.org.uk/
@@ -67,17 +68,6 @@ DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
-UID:9hfxln-1247qdi@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T210000Z
-DTEND:20261224T220000Z
-SUMMARY:Royal Hours\, Great\, Vespers of the Nativity with the Divine Litu
- rgy of St Basil the Great
-LOCATION:Moscow Road\, Bayswater
-DESCRIPTION:Greek Orthodox Cathedral of St Sophia
-URL:https://www.stsophia.org.uk/
-END:VEVENT
-BEGIN:VEVENT
 UID:11xzieh-lvga4p@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T083000Z
@@ -85,6 +75,16 @@ DTEND:20261225T100000Z
 SUMMARY:Orthros
 DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qo5vju-xe2y8z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T090000Z
+DTEND:20261225T100000Z
+SUMMARY:The Nativity of Christ\, Matins\, Divine Liturgy
+LOCATION:Moscow Road\, Bayswater
+DESCRIPTION:Greek Orthodox Cathedral of St Sophia
+URL:https://www.stsophia.org.uk/
 END:VEVENT
 BEGIN:VEVENT
 UID:1nmi40l-kgsu4f@greek-community-events
@@ -128,16 +128,6 @@ DESCRIPTION:Greek Orthodox Cathedral of St Sophia
 URL:https://www.stsophia.org.uk/
 END:VEVENT
 BEGIN:VEVENT
-UID:14rzzrn-e2ejpk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T091500Z
-DTEND:20261226T101500Z
-SUMMARY:Sunday Sunday after the Nativity 27.12.26 Matins\, Divine Liturgy
-LOCATION:Moscow Road\, Bayswater
-DESCRIPTION:Greek Orthodox Cathedral of St Sophia
-URL:https://www.stsophia.org.uk/
-END:VEVENT
-BEGIN:VEVENT
 UID:1esuux8-19egwed@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T163000Z
@@ -164,6 +154,16 @@ DTEND:20261227T100000Z
 SUMMARY:Orthros (Morning Prayer)
 DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:17ntw6w-1nuzinf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T091500Z
+DTEND:20261227T101500Z
+SUMMARY:Sunday after the Nativity\, Matins\, Divine Liturgy
+LOCATION:Moscow Road\, Bayswater
+DESCRIPTION:Greek Orthodox Cathedral of St Sophia
+URL:https://www.stsophia.org.uk/
 END:VEVENT
 BEGIN:VEVENT
 UID:1pudqr5-j517ct@greek-community-events
