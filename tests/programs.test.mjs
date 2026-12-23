@@ -23,7 +23,21 @@ test('dots in the hours, noon, and an hour that takes its half of the day from t
 });
 test('the full date in every line, the half of the day left out, and a second service under quotation marks', () => {
   assert.deepEqual(rows('Day Date Service Time Saturday 12.12.26 Divine Liturgy (English) 10.00 " " Vespers 4.30 SUNDAY OF THE FOREFATHERS Sunday 13.12.26 Matins – Divine Liturgy 9.15 Thursday 24.12.26 Royal Hours 9.00 " " Vespers 7.30 Friday 25.12.26 Matins – Divine Liturgy 8.30'),
-    [['12-12T10:00', null, 'Divine Liturgy (English)'], ['12-12T16:30', null, 'Vespers'], ['12-13T09:15', null, 'Matins, Divine Liturgy'], ['12-24T09:00', null, 'Royal Hours'], ['12-24T19:30', null, 'Vespers'], ['12-25T08:30', null, 'Matins, Divine Liturgy']]);
+    [['12-12T10:00', null, 'Divine Liturgy (English)'], ['12-12T16:30', null, 'Vespers'], ['12-13T09:15', null, 'Sunday of the Forefathers, Matins, Divine Liturgy'], ['12-24T09:00', null, 'Royal Hours'], ['12-24T19:30', null, 'Vespers'], ['12-25T08:30', null, 'Matins, Divine Liturgy']]);
+});
+test('the feast between the day and its date belongs to that date', () => {
+  assert.deepEqual(rows('Saturday 19.12.26 Divine Liturgy (English) 10.00 Coffee and fellowship Vespers 4.30 Sunday Sunday before the Nativity 20.12.26 Matins – Divine Liturgy 9.15 Thursday 24.12.26 Royal Hours Great Vespers of the Nativity with the Divine Liturgy 9.00 Friday The Nativity of Christ 25.12.26 Matins – Divine Liturgy 9.00 Saturday 26.12.26 Matins – Divine Liturgy 9.15 Vespers 4.30 Sunday Sunday after the Nativity 27.12.26 Matins – Divine Liturgy 9.15'),
+    [['12-19T10:00', null, 'Divine Liturgy (English)'], ['12-19T16:30', null, 'Coffee and fellowship, Vespers'], ['12-20T09:15', null, 'Sunday before the Nativity, Matins, Divine Liturgy'], ['12-24T09:00', null, 'Royal Hours, Great Vespers of the Nativity with the Divine Liturgy'], ['12-25T09:00', null, 'The Nativity of Christ, Matins, Divine Liturgy'], ['12-26T09:15', null, 'Matins, Divine Liturgy'], ['12-26T16:30', null, 'Vespers'], ['12-27T09:15', null, 'Sunday after the Nativity, Matins, Divine Liturgy']]);
+});
+test('an hour that could be of the morning or of the evening is left out, and the day stays', () => {
+  const l = programEvents('Saturday 12.12.26 Vespers 7.30 Sunday 13.12.26 Matins 6.30 Friday 18.12.26 Vespers with the Divine Liturgy 7.00 Saturday 19.12.26 Vespers 9.00 Sunday 20.12.26 Matins 8.30', o); assert.deepEqual(l.map(e => [e.start.slice(5), e.allDay, e.noHour]), [['12-12T19:30', false, undefined], ['12-13', true, true], ['12-18', true, true], ['12-19', true, true], ['12-20T08:30', false, undefined]]);
+});
+test('a line with a wrong day of the week gives nothing, and its service does not go to the day before', () => {
+  assert.deepEqual(rows('Friday 18 Divine Liturgy 8:00 am Saturday 19 Vespers 6:00 pm Sunday 20 Matins 8:00 am Wednesday 24 Royal Hours 9:00 am Vespers 6:00 pm Friday 25 Nativity of Christ Matins 7:00 am Saturday 26 Divine Liturgy 9:00 am'), [['12-18T08:00', null, 'Divine Liturgy'], ['12-19T18:00', null, 'Vespers'], ['12-20T08:00', null, 'Matins'], ['12-25T07:00', null, 'Nativity of Christ, Matins'], ['12-26T09:00', null, 'Divine Liturgy']]);
+  assert.deepEqual(rows('Friday 18 Divine Liturgy 8:00 am Saturday 19 Vespers 6:00 pm Sunday 20 Matins 8:00 am 25 FRIDAY Christmas Matins 7:00 am').map(x => x[0]), ['12-18T08:00', '12-19T18:00', '12-20T08:00'], 'a line in another shape is not guessed');
+});
+test('a vigil that ends after midnight ends on the next day', () => {
+  const l = programEvents('Tuesday 22 St Anastasia Divine Liturgy 8:00 am - 10:00 am Thursday 24 Royal Hours 6:00 am - 9:30 am Nativity of Christ, Holy Vigil Matins and Divine Liturgy 9:00 pm - 12:30 am Saturday 26 Divine Liturgy 8:00 am - 10:00 am', o); assert.deepEqual(l.filter(e => /Vigil/.test(e.title)).map(e => [e.start, e.end, e.title]), [['2026-12-24T21:00', '2026-12-25T00:30', 'Nativity of Christ, Holy Vigil, Matins and Divine Liturgy']]);
 });
 test('the month of the link counts, not a wrong year in the heading', () => {
   assert.deepEqual(rows('JANUARY 2026 Friday 1 Circumcision of Our Lord, St Basil the Great Matins and Divine Liturgy 7:30 am – 10:30 am Tuesday 5 Great Royal Hours and Vespers of St Basil the Great. 8:00 am Vespers 6:00 pm Wednesday 6 Theophany Great Vespers 7:00pm', { month: '2027-01' }),
