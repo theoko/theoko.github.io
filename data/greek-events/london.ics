@@ -15,6 +15,16 @@ DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
+UID:ufii7h-1fykxpv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T090000Z
+DTEND:20261223T103000Z
+SUMMARY:Divine Liturgy
+LOCATION:The Riding\, Golders Green
+DESCRIPTION:The Greek Orthodox Cathedral of the Holy Cross and St Michael
+URL:https://holycrossgreekchurch.org.uk/programme/
+END:VEVENT
+BEGIN:VEVENT
 UID:owexmc-15mjb6o@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261223T183000Z
@@ -31,6 +41,16 @@ DTEND:20261224T090000Z
 SUMMARY:Royal Hours of the Nativity
 DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:17v3y4t-nzhn96@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T090000Z
+DTEND:20261224T120000Z
+SUMMARY:Christmas Eve: Royal Hours and Vesperal Liturgy of St Basil
+LOCATION:The Riding\, Golders Green
+DESCRIPTION:The Greek Orthodox Cathedral of the Holy Cross and St Michael
+URL:https://holycrossgreekchurch.org.uk/programme/
 END:VEVENT
 BEGIN:VEVENT
 UID:df4nax-1nf8occ@greek-community-events
@@ -68,6 +88,17 @@ DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
+UID:f09v1a-17d9s3d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T190000Z
+DTEND:20261224T220000Z
+SUMMARY:Christmas Vigil: Nighttime Liturgy for the Nativity of Our Lord an
+ d Savior Jesus Christ
+LOCATION:The Riding\, Golders Green
+DESCRIPTION:The Greek Orthodox Cathedral of the Holy Cross and St Michael
+URL:https://holycrossgreekchurch.org.uk/programme/
+END:VEVENT
+BEGIN:VEVENT
 UID:11xzieh-lvga4p@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T083000Z
@@ -85,6 +116,17 @@ SUMMARY:The Nativity of Christ\, Matins\, Divine Liturgy
 LOCATION:Moscow Road\, Bayswater
 DESCRIPTION:Greek Orthodox Cathedral of St Sophia
 URL:https://www.stsophia.org.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:17c1hj2-51lxyr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T093000Z
+DTEND:20261225T123000Z
+SUMMARY:Divine Liturgy\, The Holy Nativity of our Lord & Saviour\, Jesus C
+ hrist Synaxis of the Holy Theotokos Matthew
+LOCATION:69a Westow Street\, Upper Norwood
+DESCRIPTION:Greek Orthodox Church of Saints Constantine and Helen
+URL:https://stsconstantineandhelenchurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1nmi40l-kgsu4f@greek-community-events
@@ -116,6 +158,16 @@ DTEND:20261226T113000Z
 SUMMARY:Orthros and Divine Liturgy in English
 DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gvdo86-svuako@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T090000Z
+DTEND:20261226T110000Z
+SUMMARY:Synaxis of the Holy Theotokos
+LOCATION:The Riding\, Golders Green
+DESCRIPTION:The Greek Orthodox Cathedral of the Holy Cross and St Michael
+URL:https://holycrossgreekchurch.org.uk/programme/
 END:VEVENT
 BEGIN:VEVENT
 UID:l22obi-e2ejpk@greek-community-events
@@ -156,6 +208,16 @@ DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
+UID:19h4mip-ie013z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T090000Z
+DTEND:20261227T120000Z
+SUMMARY:Sunday After the Nativity St Stephen the Protomartyr
+LOCATION:The Riding\, Golders Green
+DESCRIPTION:The Greek Orthodox Cathedral of the Holy Cross and St Michael
+URL:https://holycrossgreekchurch.org.uk/programme/
+END:VEVENT
+BEGIN:VEVENT
 UID:17ntw6w-1nuzinf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T091500Z
@@ -177,6 +239,16 @@ DESCRIPTION:After the Nativity of Christ\, Stephen the Protomartyr – Mat
  ειτουργία.\nGreek Orthodox Church of St Panteleimon
 URL:https://st-panteleimon.org/event/after-the-nativity-of-christ-stephen-
  the-protomartyr/
+END:VEVENT
+BEGIN:VEVENT
+UID:x6axif-1pf6hnl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T093000Z
+DTEND:20261227T123000Z
+SUMMARY:Matins & Divine Liturgy\, Sunday after Nativity John
+LOCATION:69a Westow Street\, Upper Norwood
+DESCRIPTION:Greek Orthodox Church of Saints Constantine and Helen
+URL:https://stsconstantineandhelenchurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:kylh7y-t5ve8f@greek-community-events
