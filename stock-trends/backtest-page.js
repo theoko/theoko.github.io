@@ -58,7 +58,7 @@ function months(s) {
 }
 /** How many of the purchases were made on the market, as far as the footnotes say. */
 function ways({ how: w, apart }) {
-  const all = Object.values(w).reduce((a, b) => a + b, 0), part = n => `${num(n)} (${Math.round(100 * n / all)}%)`;
+  const all = Object.values(w).reduce((a, b) => a + b, 0), part = n => `${num(n)} (${n && n < all / 200 ? 'under 1' : Math.round(100 * n / all)}%)`;
   return `The form has one code for every purchase, so the footnotes decide. ${part(w.m)} speak of trades on the market and ${part(w[''])} say nothing about it. Both count. Left out are ${part(w.o)} in an offering, ${part(w.c)} directly from the company, ${part(w.e)} through a plan of the company and ${part(w.n)} from another holder. The first two have a choice of their own above, ${num(apart.length)} of them with a price.`;
 }
 function how(d) {
