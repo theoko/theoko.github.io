@@ -687,15 +687,6 @@ DESCRIPTION:Greek Orthodox Christian Church of Saint George
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:10jg3fb-7av7w@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270105T020000Z
-DTEND:20270105T070000Z
-SUMMARY:Darling Point | House Blessings
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:h1q1z1-1rqy8jl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T073000Z
@@ -754,15 +745,6 @@ SUMMARY:The Theophany of Our Lord and Saviour Jesus Christ\, Matins\, Divi
 LOCATION:Parramatta
 DESCRIPTION:Greek Orthodox Parish of St Ioannis
 URL:https://stioannis.org/church-services-english-alt/
-END:VEVENT
-BEGIN:VEVENT
-UID:nykko4-1k65le9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T020000Z
-DTEND:20270106T070000Z
-SUMMARY:DOUBLE BAY | House Blessings
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:17ozpw5-1rw3che@greek-community-events
@@ -835,15 +817,6 @@ DESCRIPTION:Parish of All Saints
 URL:https://www.allsaints.com.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:1t1zmil-142x4wr@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T010000Z
-DTEND:20270107T060000Z
-SUMMARY:Woollahra & Edgecliff | House Blessings
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:1s9j6u0-up1x9t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270108
@@ -871,24 +844,6 @@ DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις -
  ντινουπόλεως\; Γρηγόριος ὁ ἐν Κίεβ\; Αἱ
  μιλιανὸς ὁ Ὁμολογητής\; Αυστηρή Νηστεί
  α\nGreek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:5dw10v-txnd8y@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T220000Z
-DTEND:20270108T020000Z
-SUMMARY:Queens Park & Bondi Junction | House Blessings
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1di06vw-1pnwxog@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270108T030000Z
-DTEND:20270108T080000Z
-SUMMARY:CLOVELLY & RANDWICK (North of Clovelly Rd) | House Blessings
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
@@ -1015,22 +970,19 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 01/11/2027 Saints and Feast
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:1es5uxr-1t3o6s8@greek-community-events
+UID:dvk8av-r33xr7@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270110T220000Z
-DTEND:20270111T020000Z
-SUMMARY:WAVERLEY & BRONTE (including Tamarama south of the gully) | House 
- Blessings
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:jlyb6g-pxgwva@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270111T030000Z
-DTEND:20270111T070000Z
-SUMMARY:BONDI (including Tamarama north of the gully) | House Blessings
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Μεθεόρτια τῶν Φώτων
+DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
+ Δευτέρα\, 11 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορ
+ ταί: Μεθεόρτια τῶν Φώτων\; Ὅσιος Θεοδόσ
+ ιος ὁ Κοινοβιάρχης\; Νικηφόρος ὁ Νεομάρ
+ τυρας\; Ὅσιος Βιτάλιος Ἀνάγνωσις Εὐαγγ
+ ελίου Ὄρθρου: Κατὰ Λουκᾶν 6:17-23 Τῷ καιρ
+ ῷ ἐκείνῳ\, ἔστη ὁ Ἰησοῦς ἐπὶ τόπου\nG
+ reek Orthodox Christian Church of Saint George
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
@@ -1047,21 +999,19 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 01/12/2027 Saints and Feast
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:1hha1ck-1ve8zu1@greek-community-events
+UID:e5jtzu-rd3jg6@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270111T220000Z
-DTEND:20270112T020000Z
-SUMMARY:Bondi Beach | House Blessings
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gdbupy-2f1o2r@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270112T030000Z
-DTEND:20270112T080000Z
-SUMMARY:North Bondi | House Blessings
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Μεθεόρτια τῶν Φώτων
+DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
+ Τρίτη\, 12 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορτα
+ ί: Μεθεόρτια τῶν Φώτων\; Τατιανής Μάρτυρ
+ ος\; Ἱερομάρτυρες Βασίλειος καί Ἰωάννη
+ ς\; Μάρτυς Μέρτιος\; Εὐθασία\; Πέτρος ὁ Ἀ
+ βεσαλαμίτης\; Βενέδικτος Ἀνάγνωσις Ἐπι
+ στολῆς: Πράξ. 18:22-28 Ἐν ταῖς ἡμερα\nGreek Orth
+ odox Christian Church of Saint George
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
@@ -1104,25 +1054,6 @@ DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις -
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:et4ngg-1c9ymyy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270112T220000Z
-DTEND:20270113T010000Z
-SUMMARY:Point Piper | House Blessings
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1180524-1ssyfar@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270113T020000Z
-DTEND:20270113T070000Z
-SUMMARY:BELLEVUE HILL (West of and including Victoria Rd) | House Blessing
- s
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:11uxkxe-rx2qu4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270114
@@ -1162,15 +1093,6 @@ DESCRIPTION:Greek Orthodox Christian Church of Saint George
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:19ndi7n-l3z25@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270114T030000Z
-DTEND:20270114T080000Z
-SUMMARY:ROSE BAY (South of Dover Rd) | House Blessings
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:1c30s5g-s72cj3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270115
@@ -1197,24 +1119,6 @@ DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις -
  λφοί\, ὁ καρπὸς τοῦ πνεύματός ἐστιν ἀγ
  άπη\, χαρά\, εἰρήνη\, μακροθυμία\nGreek Orthodox 
  Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:gqt0b8-1vxmil8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270114T220000Z
-DTEND:20270115T030000Z
-SUMMARY:ROSE BAY (North of Dover Rd) | House Blessings
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:5g00cv-zgg9xz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270115T040000Z
-DTEND:20270115T090000Z
-SUMMARY:Dover Heights | House Blessings
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
@@ -1245,25 +1149,6 @@ DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις -
  ύσιππος\, Ἐλάσιππος\, Μέσιππος\, καὶ Νεο
  νίλλη Ἀνάγνωσις Ἐπιστολῆς: Πράξ. 12:1\nGree
  k Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1yrrp8a-1esilvx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270115T220000Z
-DTEND:20270116T030000Z
-SUMMARY:VAUCLUSE (South-East of Old South Head Rd) | House Blessings
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:108971c-hdh396@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270116T040000Z
-DTEND:20270116T063000Z
-SUMMARY:VAUCLUSE WEST (between Kincoppal and Nielsen Park) | House Blessin
- gs
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
@@ -1330,16 +1215,6 @@ DESCRIPTION:Greek Orthodox Parish of St Ioannis
 URL:https://stioannis.org/church-services-english-alt/
 END:VEVENT
 BEGIN:VEVENT
-UID:1c5bv0b-mo0euc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T030000Z
-DTEND:20270117T070000Z
-SUMMARY:VAUCLUSE CENTRAL (between Vaucluse House and Parsley Bay) | House 
- Blessings
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:a1v5k4-t115m0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270118
@@ -1398,15 +1273,6 @@ SUMMARY:Saints Athanasios & Kyrillos\, of Alexandria\, Matins and Divine L
 LOCATION:Belmore
 DESCRIPTION:Parish of All Saints
 URL:https://www.allsaints.com.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1wbytrp-m7jr80@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270118T000000Z
-DTEND:20270118T050000Z
-SUMMARY:VAUCLUSE (North of the Lighthouse) & Watsons Bay | House Blessings
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:1tnx6xu-tb0raz@greek-community-events
@@ -1865,15 +1731,6 @@ DESCRIPTION:Parish of All Saints
 URL:https://www.allsaints.com.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:1oks4lv-1r85ghp@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270130T050000Z
-DTEND:20270130T090000Z
-SUMMARY:Parishioners in City & Pyrmont | House Blessings
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:zvf4n7-uf5h2t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270131
@@ -2174,103 +2031,6 @@ DESCRIPTION:Bilingual Booklets here: https://dcs.goarch.org/goa/dcs/servic
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:1xapcf5-1y94qo6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270213
-DTEND;VALUE=DATE:20270214
-SUMMARY:Μαρτινιανὸς Παλαιστίνης
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Σάββατο\, 13 Φεβρουαρίου 2027 Ἅγιοι καὶ ἑο
- ρταί: Μαρτινιανὸς Παλαιστίνης\; Ἀποστό
- λων Ἀκύλα καί Πρισκίλλης\; Εὐλόγιος\, Πα
- τριάρχης Ἀλεξανδρείας\; Συμεὼν ὁ κτήτω
- ρ τῆς μονῆς Χιλανταρίου Ἀνάγνωσις Ἐπι
- στολῆς: Α' Θεσσαλ. 5:14-23 Ἀδελφοί\, πα\nGreek Or
- thodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:46y1tb-15xwjv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270218
-DTEND;VALUE=DATE:20270219
-SUMMARY:Λέοντος Επισκόπου Ρώμης
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Πέμπτη\, 18 Φεβρουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: Λέοντος Επισκόπου Ρώμης\; Ἀγαπητός 
- Ὁμολογητής\; Φλαβιανός ὁ ὁμολογητής Ἀ
- νάγνωσις Ἐπιστολῆς: Α' Πέτρ. 4:12-19\, 5:1-5 Ἀ
- γαπητοί\, μὴ ξενίζεσθε τῇ ἐν ὑμῖν πυρώ
- σει πρὸς πειρασμὸν ὑμῖν γινομέ\nGreek Ortho
- dox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:110b2vl-12c4zeg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270220
-DTEND;VALUE=DATE:20270221
-SUMMARY:Λέοντος Επισκόπου Κατάνης
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Σάββατο\, 20 Φεβρουαρίου 2027 Ἅγιοι καὶ ἑο
- ρταί: Λέοντος Επισκόπου Κατάνης\; Ἀγάθω
- ν Πάπας Ρώμης\; Βησσαρίων ὁ Μέγας\; Σαδὼ
- κ ὁ Ἱερομάρτυρας καὶ οἱ σὺν αὐτῷ\; Πλ
- ωτίνος Ἀνάγνωσις Ἐπιστολῆς: Β' Τιμ. 2:11-1
- 9 Τέκνον Τιμόθεε\, πιστὸς ὁ λόγος·\nGreek Ort
- hodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:iepo17-13q2zvb@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270225
-DTEND;VALUE=DATE:20270226
-SUMMARY:Ταρασίου Πατριάρχου Κωνσταντινουπό
- λεως
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Πέμπτη\, 25 Φεβρουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: Ταρασίου Πατριάρχου Κωνσταντινουπ
- όλεως\; Ρηγῖνος\, Ἐπίσκοπος Σκοπέλου\; Ἀ
- λέξανδρος τῆς Θράκης\, Μάρτυς\; Οσίου Μα
- ρκέλλου επισκόπου Αιπείας Κύπρου. Κατάλ
- υσις Πάντων Ἀνάγνωσις Ἐπιστολῆς: Α'\nGree
- k Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:pcov2w-1402lka@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270226
-DTEND;VALUE=DATE:20270227
-SUMMARY:Πορφυρίου Επισκόπου Γάζης
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Παρασκευή\, 26 Φεβρουαρίου 2027 Ἅγιοι καὶ 
- ἑορταί: Πορφυρίου Επισκόπου Γάζης\; Φωτ
- εινής Μάρτυρος\; Θεοκλήτου Μάρτυρος\; Ιω
- άννου του Κάλφα Κατάλυσις Πάντων Ἀνάγν
- ωσις Ἐπιστολῆς: Α' Ιωάν. 2:7-17 Ἀδελφοί\, ο
- ὐκ ἐντολὴν καινὴν γράφω ὑμῖν\, ἀ\nGreek O
- rthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:rxomqc-14a2799@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270227
-DTEND;VALUE=DATE:20270228
-SUMMARY:Ὁσίου Προκοπίου τοῦ Δεκαπολίτου
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Σάββατο\, 27 Φεβρουαρίου 2027 Ἅγιοι καὶ ἑο
- ρταί: Ὁσίου Προκοπίου τοῦ Δεκαπολίτου\;
-  Ἐφραίμ τοῦ Κατουνακιώτου\; Ραφαήλ\, ἐπ
- ίσκοπος τοῦ Μπρούκλην\; Ὅσιος Στέφανος 
- τῶν Ἀρματίου\; Γελάσιος ὁ Μάρτυρας\; Νή
- σιος ὁ Μάρτυρας Κατάλυσις Πάντων Ἀνάγ\n
- Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:1fv6i7u-iqm42s@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270227T230000Z
@@ -2280,22 +2040,6 @@ LOCATION:Tumbalong Park\, Darling Harbour
 DESCRIPTION:Greek Festival of Sydney
 URL:https://greekfestivalofsydney.com.au/program/event/greek-fest-atdarlin
  g-harbour-2
-END:VEVENT
-BEGIN:VEVENT
-UID:1iy659m-ahrm6t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270302
-DTEND;VALUE=DATE:20270303
-SUMMARY:Ησυχίου Θεοδότου
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Τρίτη\, 2 Μαρτίου 2027 Ἅγιοι καὶ ἑορταί: Η
- συχίου Θεοδότου\; Νικόλαος Πλανᾶς\; Ἰωα
- κείμ Βατοπαιδινοῦ\; Ἀνδρόνικος καί Ἀθα
- νασία\, Μάρτυρες\; Θεοδότου επισκόπου Κυ
- ρήνειας της Κύπρου\; Εὐθαλία ἡ Παρθενομ
- άρτυς\; Τσὰντ ἐκ Σκωτίας Ἀνάγνωσις Ἐπι
- \nGreek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:8pt6ri-mjaej4@greek-community-events
@@ -2314,22 +2058,6 @@ DTEND:20270303T083000Z
 SUMMARY:Law Term Ceremony at the Archdiocese Cathedral. All in the legal f
  ield invited.
 DESCRIPTION:Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1dnrlos-8tu00z@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270304
-DTEND;VALUE=DATE:20270305
-SUMMARY:Γερασίμου του εν Ιορδάνη
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Πέμπτη\, 4 Μαρτίου 2027 Ἅγιοι καὶ ἑορταί: 
- Γερασίμου του εν Ιορδάνη\; Παῦλος καί Ἰ
- ουλιανή\; Δανιήλ\, πρίγκηπας τῆς Μόσχας\;
-  Γρηγόριος Ἐπίσκοπος Κωνσταντίας τῆς Κ
- ύπρου Ἀνάγνωσις Ἐπιστολῆς: Α' Ιωάν. 4:20-2
- 1\, 5:1-21 Ἀδελφοί\, ἐάν τις εἴπῃ\nGreek Orthodox Ch
- ristian Church of Saint George
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
@@ -2394,22 +2122,6 @@ DESCRIPTION:If this service falls in the pre-Easter Lenten period\, it is
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:10r40hw-glpygs@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270503
-DTEND;VALUE=DATE:20270504
-SUMMARY:Δευτέρα Διακαινήσιμου
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Δευτέρα\, 3 Μαίου 2027 Ἅγιοι καὶ ἑορταί: Δ
- ευτέρα Διακαινήσιμου\; Γεωργίου Μεγαλομ
- άρτυρος\; Τιμοθέου και Μαύρας Μαρτύρων\; 
- Πέτρου Επισκόπου Αργολίδος\; Θεοφάνης\, 
- Ἐπίσκοπος Περιθεώριος\; Ξενίας της θαυμ
- ατουργού\; Πατήρ Θεοδόσιος τῶν Σπηλ\nGreek 
- Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:am8bhd-1ndrida@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270502T220000Z
@@ -2421,166 +2133,6 @@ DESCRIPTION:If this service falls in the pre-Easter Lenten period\, it is
  /dcs.goarch.org/goa/dcs/servicesindex.html 1. Go to the index and pick th
  e date. 2. Pick the service... e.g. Vespers\, Matins\, \nGreek Orthodox C
  hristian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1snde1w-gbqcrt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270504
-DTEND;VALUE=DATE:20270505
-SUMMARY:Τρίτη Διακαιήσιμου
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Τρίτη\, 4 Μαίου 2027 Ἅγιοι καὶ ἑορταί: Τρί
- τη Διακαιήσιμου\; Ἀποστόλος Μάρκος\; Πελ
- αγίας Μάρτυρος\; Ἱλάριος ὁ Θαυματουργό
- ς\; Εὐθήμιος\, ἐπίσκοπος τοῦ Μαδύτου\; Ο
- σίων Αθανασίου επισκόπου Κορίνθου Κατά
- λυσις Πάντων Ἀνάγνωσις Ἐπιστολῆς: Πρά\
- nGreek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1cbevfa-g1qr2u@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270505
-DTEND;VALUE=DATE:20270506
-SUMMARY:Τετάρτη Διακαινήσιμου
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Τετάρτη\, 5 Μαίου 2027 Ἅγιοι καὶ ἑορταί: Τ
- ετάρτη Διακαινήσιμου\; Ανακομιδή Λειψάν
- ων Αγίου Αθανασίου\; Ειρήνης Μεγαλομάρτ
- υρος\; Μάρτυρες Νεόφυτος\, Γάϊος καὶ Γαϊ
- ανός\; Ὁσιομάρτυρος Ἐφραίμ ὁ νέος\; Εὐθ
- ύμιος Ἐπίσκοπος Μαδύτου\; Εφραίμ ο νε\nGre
- ek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:12jd928-frr5dv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270506
-DTEND;VALUE=DATE:20270507
-SUMMARY:Πέμπτη Διακαινήσιμου
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Πέμπτη\, 6 Μαίου 2027 Ἅγιοι καὶ ἑορταί: Πέ
- μπτη Διακαινήσιμου\; Ιώβ του Δικαίου\; Ὁ
- σίου Σεραφείμ\; Σοφία ἡ ἐν Κλεισούρᾳ Κα
- τάλυσις Πάντων Ἀνάγνωσις Ἐπιστολῆς: Π
- ράξ. 2:38-43 Ἐν ταῖς ἡμεραῖς ἐκείναις\, ε
- ἴπε Πέτρος πρὸς τὸν λαὸν\, Μετανοήσ\nGree
- k Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:a8lph5-g1nlkv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270511
-DTEND;VALUE=DATE:20270512
-SUMMARY:Τῃ Τρίτῃ της Β΄ Εβδομάδος
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Τρίτη\, 11 Μαίου 2027 Ἅγιοι καὶ ἑορταί: Τῃ 
- Τρίτῃ της Β΄ Εβδομάδος\; Ἐγκαίνια τής Κ
- ωνσταντινουπόλεως\; Μωκίου Ιερομάρτυρο
- ς\; Κυρίλου\, Μεθοδίου Ισαποστόλων\; Θεοπ
- έμπτος ὁ Μάρτυς καί σύντροφοι\; Διόσκορ
- ος ὁ νέος μάρτυς\; Ἀργύριος ὁ Νεομάρ\nGree
- k Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:h8m272-glmsyt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270513
-DTEND;VALUE=DATE:20270514
-SUMMARY:Τῃ Πέμπτῃ της Β΄ Εβδομάδος
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Πέμπτη\, 13 Μαίου 2027 Ἅγιοι καὶ ἑορταί: Τ
- ῃ Πέμπτῃ της Β΄ Εβδομάδος\; Γλυκερίας Μ
- άρτυρος\; Σέργιος ὁ Ὁμολογητής\; Ἀλέξαν
- δρος Μάρτυς\; Παυσίκακος Ἐπίσκοπος Συνά
- δων Ἀνάγνωσις Ἐπιστολῆς: Πράξ. 4:23-31 Ἐν 
- ταῖς ἡμεραῖς ἐκείναις\, ᾿Απολυθέν\nGreek
-  Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:jv4qjb-exp6sz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270515
-DTEND;VALUE=DATE:20270516
-SUMMARY:Τῳ Σάββατῳ της Β΄ Εβδομάδος
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Σάββατο\, 15 Μαίου 2027 Ἅγιοι καὶ ἑορταί: Τ
- ῳ Σάββατῳ της Β΄ Εβδομάδος\; Παχωμίου τ
- ου Μεγάλου\; Αχιλλείου Αρχιεπισκόπου Λα
- ρίσης\; Ἐπανακομιδή τῆς Καρας τοῦ Ἀποσ
- τόλου Τίτου\; \; Ἀνάγνωσις Ἐπιστολῆς: Πρ
- άξ. 5:21-32 Ἐν ταῖς ἡμεραῖς ἐκείναι\nGreek Ort
- hodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1mbd6mi-fhoe6x@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270517
-DTEND;VALUE=DATE:20270518
-SUMMARY:Τῃ Δευτέρᾳ της Γ΄ Εβδομάδος
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Δευτέρα\, 17 Μαίου 2027 Ἅγιοι καὶ ἑορταί: Τ
- ῃ Δευτέρᾳ της Γ΄ Εβδομάδος\; Ανδρονίκου
-  και Ιουνίας\; Θεοφάνους καί Νεκταρίου\,\;
-  Νικόλαος ὁ νέος\; Θεοδότου\, Τεκούσης κα
- ι των 7 Παρθένων\; Ἀθανάσιος ὁ νέος\, Ἐπί
- σκοπος Χριστιανουπόλεως\; Νεομάρ\nGreek Ortho
- dox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:dylwuj-hzktfo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270518
-DTEND;VALUE=DATE:20270519
-SUMMARY:Τῃ Τρίτῃ της Γ΄ Εβδομάδος
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Τρίτη\, 18 Μαίου 2027 Ἅγιοι καὶ ἑορταί: Τῃ 
- Τρίτῃ της Γ΄ Εβδομάδος\; Μα­­ρ­τύρων Πέ
- τρου καί τῶν συν αυτών\; Στέφανος Α\, Πατ
- ριάρχης Κωνσταντινουπόλεως\; Ἰουλιανὸ
- ς\, Μάρτυς\; Ἐυφρασία ὁ Μάρτυς τῆς Νικαί
- ας Ἀνάγνωσις Ἐπιστολῆς: Πράξ. 8:5-1\nGreek Ort
- hodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:zt57zp-1kabfnr@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270520
-DTEND;VALUE=DATE:20270521
-SUMMARY:Τῃ Πέμπτῃ της Γ΄ Εβδομάδος
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Πέμπτη\, 20 Μαίου 2027 Ἅγιοι καὶ ἑορταί: Τ
- ῃ Πέμπτῃ της Γ΄ Εβδομάδος\; Θαλλελαίου 
- Μάρτυρος\; Λυδία ἡ Φιλιππησία καί Ἰσαπό
- στολος\; Μᾶρκος ὁ Ἐρημίτης\; Ἀλέξιος τ
- ῆς Μόσχας\; Ἰωάννης\, Ἰωσὴφ καὶ Νικήτα
- ς Ἀνάγνωσις Ἐπιστολῆς: Πράξ. 8:26-39 Ἐν\nGre
- ek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1re0w5c-1kuan1p@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270522
-DTEND;VALUE=DATE:20270523
-SUMMARY:Τῳ Σάββατῳ της Γ΄ Εβδομάδος
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Σάββατο\, 22 Μαίου 2027 Ἅγιοι καὶ ἑορταί: Τ
- ῳ Σάββατῳ της Γ΄ Εβδομάδος\; Μάρτυρος Β
- ασιλίσκου\; Δημήτριος καὶ Παῦλος Νεομά
- ρτυρες\; Ἰωάννης ὁ Βλαδίμηρος Ἀνάγνωσι
- ς Ἐπιστολῆς: Πράξ. 9:19-31 Ἐν ταῖς ἡμεραῖ
- ς ἐκείναις\, ἐγένετο ὁ Σαῦλος μετὰ\nGreek
-  Orthodox Christian Church of Saint George
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 END:VCALENDAR

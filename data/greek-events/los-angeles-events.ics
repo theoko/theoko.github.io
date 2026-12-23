@@ -83,6 +83,16 @@ DESCRIPTION:Saint Anthony Greek Orthodox Church
 URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1mijeo4-2wpfwu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T193000Z
+DTEND:20270110T213000Z
+SUMMARY:Vasilopita Sunday - Parish Hall
+LOCATION:Parish Hall
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1lkl9d1-1m0f4ax@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270114T003000Z
@@ -464,17 +474,6 @@ DESCRIPTION:Saint Anthony Greek Orthodox Church
 URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1pssbuj-11clab9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270502T060000Z
-DTEND:20270502T064500Z
-SUMMARY:Cannon of the Resurrection
-LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
- 0241)
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgedowney.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1yziaft-1h0ot3t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270502T060000Z
@@ -487,17 +486,6 @@ DESCRIPTION:Vigil for the Holy Resurrection 11:00 p.m. “Come Receive the
  tsa Dinner follows. All faithful are cordially invited to partake.\nSaint
   Anthony Greek Orthodox Church
 URL:https://saint-anthonys.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:fnk0dm-4vj65m@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270502T064500Z
-DTEND:20270502T083000Z
-SUMMARY:Come Receive the Light
-LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
- 0241)
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgedowney.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1f7mba7-am72ur@greek-community-events

@@ -945,15 +945,6 @@ DESCRIPTION:The Hellenic Centre
 URL:https://helleniccentre.org/event/greek-carnival/
 END:VEVENT
 BEGIN:VEVENT
-UID:17h34f0-tqmr7k@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270316T180000Z
-DTEND:20270316T200000Z
-SUMMARY:2026-2027 Events Programme
-DESCRIPTION:The Hellenic Society
-URL:https://www.hellenicsociety.org.uk/news/events/
-END:VEVENT
-BEGIN:VEVENT
 UID:zyffo4-tqmr7k@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270316T180000Z
