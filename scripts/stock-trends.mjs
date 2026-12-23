@@ -2,7 +2,7 @@
 // Collects public filings into data/stock-trends. Finished days are never rewritten, so a run only fetches what is missing.
 // Usage: node scripts/stock-trends.mjs [--days 30] [--minutes 45] [--only insiders,congress,lobbying,tickers,news] [--out data/stock-trends]
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { parseArgs } from 'node:util';
-import { Net, pool } from './lib/net.mjs';
+import { Net, pool } from './lib/net.mjs'; import { lobbyYears, mayLack } from './lib/years.mjs';
 import { daysOf as briefs, feedXml, feedJson } from '../stock-trends/daily.js';
 import { limits } from '../stock-trends/market.js';
 import { parseFormIndex, parseForm4, parseHolder, parseHouseIndex, parsePtr, PTR_VERSION, parseLobby, parseFeed, isAd, headline } from '../stock-trends/parse.js';
@@ -42,7 +42,7 @@ async function congress() {
   const old = read('congress.json') || { filings: {} }, filings = { ...old.filings }, stale = id => !filings[id] || (filings[id].v || 1) < PTR_VERSION, tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ptr-')), years = new Set([day(0).slice(0, 4), day(120).slice(0, 4)]);
   let list = [];
   for (const y of years) {
-    const z = await net.get(`https://disclosures-clerk.house.gov/public_disc/financial-pdfs/${y}FD.zip`, { binary: true }); if (!z.ok) { report.push(`congress ${y}: index ${z.error}`); continue; }
+    const z = await net.get(`https://disclosures-clerk.house.gov/public_disc/financial-pdfs/${y}FD.zip`, { binary: true }); if (mayLack(+y, day(0), z.status)) { report.push(`congress ${y}: no report yet`); continue; } if (!z.ok) { report.push(`congress ${y}: index ${z.error}`); continue; }
     const zip = path.join(tmp, y + '.zip'); fs.writeFileSync(zip, z.body); list.push(...parseHouseIndex(execFileSync('unzip', ['-p', zip, `${y}FD.xml`], { maxBuffer: 64e6 }).toString('utf8')));
   }
   if (!list.length) return;
@@ -61,14 +61,15 @@ async function congress() {
 }
 
 async function lobbying() {
-  const rows = new Map(); let base = 'https://lda.gov/api/v1/filings/', url = `${base}?filing_year=${day(0).slice(0, 4)}&ordering=-dt_posted&page_size=25`, pages = 0;
+  const rows = new Map(), years = lobbyYears(day(0)), first = y => `${base}?filing_year=${y}&ordering=-dt_posted&page_size=25`; let base = 'https://lda.gov/api/v1/filings/', url = first(years[0]), pages = 0;
   const stop = Math.min(until + 4 * 60000, Date.now() + 5 * 60000);
   while (url && pages < 30 && Date.now() < stop) {
     const r = await net.get(url, { headers: { accept: 'application/json' } });
-    if (!r.ok && !pages && base.includes('lda.gov')) { base = 'https://lda.senate.gov/api/v1/filings/'; url = url.replace('https://lda.gov', 'https://lda.senate.gov'); pages = 0.5; continue; }
+    if (!r.ok && !pages && base.includes('lda.gov')) { base = 'https://lda.senate.gov/api/v1/filings/'; url = first(years[0]); pages = 0.5; continue; }
     if (!r.ok) { report.push(`lobbying: ${r.error} after ${Math.floor(pages)} pages`); break; }
     let j; try { j = JSON.parse(r.body); } catch { report.push('lobbying: not JSON'); break; }
     for (const f of parseLobby(j)) rows.set(f.id, f); url = j.next; pages++;
+    if (years.length > 1 && (!url || pages >= 20)) { years.shift(); url = first(years[0]); }   // two thirds of the pages for the year before, the rest for the new one
   }
   const old = read('lobbying.json'); for (const f of old?.filings || []) if (!rows.has(f.id) && f.posted >= day(60)) rows.set(f.id, f);
   if (!rows.size) return;
