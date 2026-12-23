@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { SOURCES, excerpt, itemOf, merged, run } from '../argus/engine.js'; import { read } from '../argus/manifest.js';
-import { doiOf, find, mend, names, own, placeOf, why } from '../argus/missed.js';
+import { doiOf } from '../argus/address.js'; import { find, mend, names, own, placeOf, why } from '../argus/missed.js';
 const m = read('name = "S"\n[search]\nphrases = ["vector database"]\nexclude = ["hiring"]\n[sources]\nuse = ["openalex", "github"]\n[limits]\nmax_age_days = 365').manifest, now = Date.parse('2026-12-22'), inv = s => Object.fromEntries([...new Set(s.split(' '))].map(w => [w, s.split(' ').flatMap((x, i) => (x === w ? [i] : []))]));
 const filler = 'This opening of a made up abstract talks about storage and about time. '.repeat(8), late = `${filler}Then it names a vector database at last. And it ends.`;
 const work = (o = {}) => ({ id: 'https://openalex.org/W1', doi: 'https://doi.org/10.1234/made.up', title: 'Nearest neighbour search on disk', publication_date: '2026-10-01', cited_by_count: 3, abstract_inverted_index: inv(late), type: 'article', is_retracted: false, ...o });

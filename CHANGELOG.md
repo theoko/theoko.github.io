@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 3.45.0 (2026-12-23)
+
+### Argus
+The counts, the order and the reasons were checked against what the sources really answer. "Is it growing?", the lists of people and places, the works behind a subject and the retracted papers were right. These were not:
+- One paper was two results when Hacker News linked to arXiv and OpenAlex to its DOI, and so was a repository written with capitals, a Wikipedia article on its mobile address and a video on its short one. Each is now one result with both sources, and it counts for more. The title, the text and the date come from the source that has the page, not from the one where people talk about it.
+- What you kept, left out or had already seen is moved to the new addresses when you open the page. Nothing is lost, and nothing old comes back as new.
+- GitHub and Stack Overflow say with an unusual number that they had too many requests, and Argus called that a refusal. It now says what it is. When a source has given all that it gives away in a day, it says to try tomorrow.
+- "Search all saved subjects" waits when GitHub's ten searches a minute would not be enough, and says for how long. Before, the later subjects went without GitHub.
+- The eyes say in words why a source did not answer, not with a code.
+
 ## 3.44.0 (2026-12-23)
 
 ### 0DTE

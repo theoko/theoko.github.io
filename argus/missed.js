@@ -1,17 +1,11 @@
 // "Something missing?": a link that the search did not bring is looked up where it lives, and Argus says why it was not there. No DOM.
 import { SOURCES, excerpt, get, itemOf, keyOf, says, score } from './engine.js';
 import { checkUrl } from './guard.js';
+import { doiOf } from './address.js';
 import { COMMON } from './learn.js';
 import { AGES } from './manifest.js';
 
 const E = encodeURIComponent, HN = 'https://hn.algolia.com/api/v1/search?tags=', PARTS = { openalex: 'title and abstract', crossref: 'title and abstract', github: 'name, description and topics', stackoverflow: 'title and tags', hackernews: 'title and text', archive: 'title and description' };
-/** The DOI in a link, or null: of doi.org, of arXiv, of Nature, or one that stands in the address of a journal. */
-export function doiOf(link) {
-  const u = new URL(link), host = u.hostname.replace(/^(?:www|dx)\./, ''); let path; try { path = decodeURIComponent(u.pathname); } catch { return null; }
-  const paper = host === 'arxiv.org' && /^\/(?:abs|pdf|html)\/((?:[a-z-]+(?:\.[A-Z]{2})?\/)?\d{4}[\d.]*\d)(?:v\d+)?(?:\.pdf)?\/?$/.exec(path); if (paper) return `10.48550/arxiv.${paper[1]}`;
-  const own = host === 'nature.com' && /^\/articles\/([\w-]+)(?:\.pdf)?\/?$/.exec(path); if (own) return `10.1038/${own[1]}`;
-  const any = /\/(10\.\d{4,9}\/[^\s?#]+)$/.exec(path); return any ? any[1].replace(/(?:\/(?:full|pdf|epdf|abstract|meta|html|summary|references))+\/?$/i, '').replace(/\.pdf$|\/$/i, '').toLowerCase() : null;
-}
 /** Where a link can be looked up: one or two sources with the address to ask. Any other link goes to Hacker News without what stands after a “?”, because that can be private. */
 export function placeOf(link) {
   const u = new URL(link), host = u.hostname.replace(/^www\./, ''), p = u.pathname.split('/').filter(Boolean), doi = doiOf(link); let m;

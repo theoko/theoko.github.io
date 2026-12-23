@@ -16,7 +16,10 @@ export const DEPTH = {
 /** Waits, and looks twice a second whether someone pressed Stop. */
 const sleep = async (ms, stop) => { for (const end = Date.now() + ms; Date.now() < end && !stop();) await new Promise(r => setTimeout(r, Math.min(500, end - Date.now()))); };
 /** How long to wait before a host may be asked again. */
-export const pause = (times, most, now) => { const l = (times || []).filter(t => now - t < 60e3); return l.length < most ? 0 : l[l.length - most] + 60500 - now; };
+export const pause = (times, most, now = Date.now()) => { const l = (times || []).filter(t => now - t < 60e3); return l.length < most ? 0 : l[l.length - most] + 60500 - now; };
+
+/** How long a subject has to wait before GitHub takes all its phrases, when several subjects are searched in a row. Without it GitHub says no, and looks like a source that never answers. */
+export const turn = (m, now = Date.now()) => (m.sources.includes('github') ? pause(calls.get('api.github.com'), Math.max(1, DEPTH.github.minute + 1 - m.phrases.length), now) : 0);
 
 /**
  * One source, one phrase, page after page. Returns { id, phrase, of, read, end, error, items }.
