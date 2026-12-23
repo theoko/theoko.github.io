@@ -2,6 +2,21 @@
 
 Newest first.
 
+## 3.47.0 (2026-12-23)
+
+### tSearch
+The answers above the results (sums, units, money and dates) were asked 481 questions one by one, and then compared with other programs: 60,000 random sums with Python's exact fractions, 4,496 conversions with pint (which has another BTU, different in the seventh digit), and 31,688 questions about days with dateutil and holidays. No answer was wrong. Before, 12 of the 263 questions that got an answer got a wrong one.
+- In Greek words a point parts the thousands: "1.000 ευρώ σε δολάρια" was read as one euro, and "1.000 στρέμματα σε εκτάρια" as one stremma. "1.234,5 μέτρα σε πόδια" gave "NaN feet".
+- Sums with whole numbers and fractions are exact. 2^40 lost its last digits, and 2^64 is now written out in full. 1/3 + 1/3 also says "Exactly 2/3".
+- "log2(8)" gave 2.41 and is 3. "50% + 50%" is 100%. An angle without a sign for degrees is still read in radians, and the card now says so.
+- "days since christmas" counted to the next Christmas, not from the last one. A question that ends with the Greek question mark got no answer.
+- There is no answer below absolute zero.
+- "100 hp in kw" takes the horsepower of 745.7 watts, as the word means in English. The metric one (PS, ίπποι) has its own name, and the card names the other one. The same holds for tons, gallons, pints, cups and fluid ounces.
+- New for sums: √, ², ½, mod, "what percent of 80 is 20", "20% έκπτωση στα 80", "3 επί 4", "$50 + 20%", millions.
+- New for units: fractions, "half a mile", two units at once ("11 stone 5", "2 hours 30 minutes"), wind in Beaufort, fuel use, cubic meters, angles, data rates, months and years.
+- New for money: "πόσα ευρώ είναι 100 δολάρια", "ισοτιμία ευρώ δολαρίου", "2k usd in eur", and drachmas with 19 more currencies that the euro has replaced, at the rates fixed for good.
+- New for days: "90 days from today", "days between", weekdays, "what day was 6 june 1944", the feasts that move, American holidays, name days ("πότε γιορτάζει ο Γιώργος") and when the clocks change, up to 2031.
+
 ## 3.46.0 (2026-12-23)
 
 ### tSearch
