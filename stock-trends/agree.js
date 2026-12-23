@@ -1,9 +1,10 @@
 // Five kinds of public filings, written by people who do not work together. For each share: which of them say yes, which say no, and how much agreement luck alone would bring. No DOM.
+import { chosen as ownChoice } from './sales.js';
 import { net } from './funds.js'; import { HOLDS, pick, stats } from './backtest.js';
 
 /** In what order they are shown, and what counts as a yes or a no. */
 export const VOICES = {
-  insiders: ['Insiders', 'Yes: officers and directors bought $100,000 or more on the open market, and more than they sold without a fixed plan. No: they only sold, $1 million or more.'],
+  insiders: ['Insiders', 'Yes: officers and directors bought $100,000 or more on the open market, and more than they sold where neither a fixed plan nor taxes made them. No: they only sold, $1 million or more.'],
   house: ['House members', 'Yes: more members bought than sold. No: more sold than bought.'],
   pickers: ['Stock pickers', 'Yes: among managers with few shares, those who started or added outnumber those who left or cut by a tenth of the owners. No: the other way round.'],
   known: ['Well-known funds', 'Yes: more of them bought it or added to it than sold or cut it, among their largest holdings. No: the other way round.'],
@@ -31,7 +32,7 @@ const add = (m, k, f) => { const x = m.get(k) || {}; f(x); m.set(k, x); };
  */
 export function voices({ insiders = [], house = [], funds, five = [], tickerOf = () => null }) {
   const by = new Map(), out = [];
-  for (const r of insiders) if (r.t && !/^\s*10% owner\s*$/i.test(r.r || '')) add(by, r.t, x => { const i = x.insiders ||= { bought: 0, sold: 0, who: new Set(), last: '' }; if (r.b) { i.bought += r.v; i.who.add(r.o); } else if (!r.x) i.sold += r.v; if (r.f > i.last) i.last = r.f; });
+  for (const r of insiders) if (r.t && !/^\s*10% owner\s*$/i.test(r.r || '')) add(by, r.t, x => { const i = x.insiders ||= { bought: 0, sold: 0, who: new Set(), last: '' }; if (r.b) { i.bought += r.v; i.who.add(r.o); } else if (ownChoice(r)) i.sold += r.v; if (r.f > i.last) i.last = r.f; });
   for (const r of house) if (r.ticker) add(by, r.ticker, x => { const i = x.house ||= { buy: new Set(), sell: new Set() }; if (r.side === 'Buy') i.buy.add(r.name); else if (/sale/i.test(r.side)) i.sell.add(r.name); });
   for (const r of chosen(five)) { const t = tickerOf(r.cik); if (t) add(by, t, x => { (x.five ||= []).push(r); }); }
   for (const f of funds.known) { for (const h of f.hold) if (h.change === 'new' || Math.abs(h.change) >= 0.02) add(by, h.k, x => { const i = x.known ||= { buy: [], sell: [] }; (h.change === 'new' || h.change > 0 ? i.buy : i.sell).push(f.label); }); for (const h of f.out) add(by, h.k, x => { (x.known ||= { buy: [], sell: [] }).sell.push(f.label); }); }

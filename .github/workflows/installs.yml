@@ -11,6 +11,7 @@ on:
       - dev-env-ai/linux.js
       - dev-env-ai/planner.js
       - dev-env-ai/doctor.js
+      - dev-env-ai/move.js
       - dev-env-ai/start.js
       - dev-env-ai/undo.js
       - scripts/try-plan.mjs

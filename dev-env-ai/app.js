@@ -4,7 +4,7 @@ import { address, readRepo, ASIDE, WANT, NAME_ONLY } from './github.js';
 import { holesBox } from './holes-box.js';
 import { OS, detect, readProject, guideAsks, plan, script, ask, promptFix } from './planner.js'; import { undo, undoScript } from './undo.js';
 import { SLUGS, probe, readProbe, support } from './doctor.js';
-import { TOOLS } from './registry.js'; import { catalog, gather } from './catalog.js';
+import { TOOLS, intoPath } from './registry.js'; import { same, WHOLE } from './move.js'; import { catalog, gather } from './catalog.js';
 import { hasHeadings, isGuide, readGuide, forOs, envFile, SAMPLE } from './guide.js';
 import { explain, isError, SAMPLE as BROKEN } from './errors.js';
 import { projectFiles, zip } from './files.js'; import { editorFiles, putInto } from './tasks.js';
@@ -81,13 +81,20 @@ function checkPc() {
 /** The dates come with the site's daily data. Without them the page says so and compares the versions only. */
 let asking = false; async function dates() { if (asking || (ends && !ends.failed)) return; asking = true; try { ends = await loadData('versions/index.json'); } catch { ends = { failed: true, tools: {} }; } asking = false; if (onPc) pc(); else if (cur) show(); }
 const life = (id, v) => { const s = SLUGS[id] && ends && support(v, ends.tools[id]); return s && { ...s, text: s.over ? `Version ${s.line} gets no more fixes${s.ends ? `. They ended on ${human(s.ends)}` : ''}.` : s.ends ? `Version ${s.line} gets fixes until ${human(s.ends)}.` : '' }; };
-const badge = s => (s.state === 'missing' ? h('span', { class: 'tag' }, 'Not here yet') : s.state === 'old' ? h('span', { class: 'tag warn' }, `${s.version} is too old`) : s.state === 'other' ? h('span', { class: 'tag warn' }, `${s.version}, another version`) : h('span', { class: 'tag good' }, `✓ ${s.version}`));
+const badge = s => (s.state === 'missing' ? h('span', { class: 'tag' }, 'Not here yet') : s.state === 'old' ? h('span', { class: 'tag warn' }, `${s.version} is too old`) : s.state === 'other' ? h('span', { class: 'tag warn' }, `${s.version}, another version`) : s.state === 'out' ? h('span', { class: 'tag warn' }, `${s.version}, outside the Path`) : h('span', { class: 'tag good' }, `✓ ${s.version}`));
 function pc() {
-  page(); onPc = true; const all = TOOLS.filter(t => found.have.has(t.id)).map(t => ({ t, v: found.have.get(t.id).version, l: life(t.id, found.have.get(t.id).version) })).sort((a, b) => Boolean(b.l?.over) - Boolean(a.l?.over)), over = all.filter(x => x.l?.over).length;
+  page(); onPc = true; const whole = WHOLE[found.os]; const all = TOOLS.filter(t => found.have.has(t.id)).map(t => ({ t, v: found.have.get(t.id).version, out: found.have.get(t.id).out, l: life(t.id, found.have.get(t.id).version) })).sort((a, b) => Boolean(b.l?.over) - Boolean(a.l?.over)), over = all.filter(x => x.l?.over).length, out = all.filter(x => x.out).map(x => x.t);
   fill($('#out'), h('div', { class: 'row between' }, h('h3', {}, `This computer has ${all.length} of ${TOOLS.length} tools`), h('button', { class: 'btn sm', type: 'button', onclick: checkPc }, 'Check again')),
     !ends ? h('p', { class: 'row muted small' }, h('span', { class: 'spin' }), 'Looking up how long each version gets fixes') : ends.failed ? h('div', { class: 'note' }, 'The dates when versions stop getting fixes did not load. The versions below are still right.') : over > 0 && h('div', { class: 'note warn' }, `${over} of them ${over === 1 ? 'gets' : 'get'} no more security fixes.`),
     all.length > 0 && h('div', { class: 'tw' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Tool'), h('th', {}, 'Version'), h('th', {}, 'Fixes'))), h('tbody', {}, all.map(x => h('tr', {}, h('td', {}, x.t.name), h('td', { class: 'mono' }, x.v), h('td', { class: 'small' + (x.l?.over ? ' warn' : ' muted') }, x.l ? `${x.l.text || `Version ${x.l.line} still gets fixes.`}${x.l.behind && !x.l.over ? ` ${x.l.latest} is out.` : ''}` : 'No date known')))))),
+    out.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, `Here, but the terminal does not find ${out.length === 1 ? 'it' : 'them'}`), h('p', {}, `The installer of ${out.map(t => t.name).join(' and of ')} left the program outside the Path. ${out.length === 1 ? 'This command puts it' : 'These commands put them'} there, and a new terminal finds ${out.length === 1 ? 'it' : 'them'}.`), out.map(t => cmd(intoPath(t.folder)))),
+    all.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, 'Another computer with the same tools'), h('p', {}, 'Pick its system, and the plan installs there what this one has.'), h('div', { class: 'chips' }, Object.entries(OS).map(([k, n]) => h('button', { class: 'btn sm', type: 'button', onclick: () => move(k) }, n))),
+      h('details', {}, h('summary', { class: 'small' }, `Everything that ${whole.by} has installed`), h('div', { class: 'stack', style: 'margin-top:14px' }, h('p', { class: 'small' }, `When the other computer runs ${OS[found.os]} too, ${whole.by} can copy the rest as well. This writes the list into ${whole.file}:`), cmd(whole.save), h('p', { class: 'small' }, 'Read the list, take out what you do not need, bring the file to the other computer and run this next to it:'), cmd(whole.load), found.os === 'win' && h('p', { class: 'small muted' }, 'winget may ask there whether you accept the terms of a package. Programs that it does not know are named and left out.')))),
     h('p', { class: 'small muted' }, 'Now say what you want to build, or open a project. The plan leaves out what is here and fits. ', ends?.updated && ['Dates from ', h('a', { href: 'https://endoflife.date', target: '_blank', rel: 'noopener' }, 'endoflife.date'), `, ${human(ends.updated.slice(0, 10))}.`]));
+}
+/** A plan for a computer that has nothing yet, with the tools that this one has. */
+function move(to) {
+  const d = same(found); if (!d) return toast(`The tools here came with ${OS[found.os]}.`); log(`🚚 The tools of this computer for another one with ${OS[to]}`); found = null; if (to !== os) setOs(to); cur = { ...d, project: [], begin: [], asks: new Map() }; tab = 'plan'; show(); toPlan();
 }
 /** What went wrong and what to run. A model gets the errors that this page does not know. */
 function fix(source) {

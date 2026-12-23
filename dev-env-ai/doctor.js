@@ -2,15 +2,16 @@
 import { TOOLS, checkOf } from './registry.js'; import { familyOf, install, isLinux } from './linux.js';
 const byId = new Map(TOOLS.map(t => [t.id, t]));
 
-// "t" asks one tool. Only the number is kept of what a tool says, because some also print settings and addresses. A tool that fails can name the version of another one, so lines with an error do not count.
-const ASK_WIN = String.raw`function t($n, $c, $a) { $x = Get-Command $c -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1; if ($x -and ($n -eq 'winget' -or $x.Source -notlike '*\WindowsApps\*')) { $o = (& $x.Source $a 2>&1 | ForEach-Object { "$_" } | Where-Object { $_ -notmatch '^Picked up|could not|error' }) -join ' '; "$($n): " + [regex]::Match($o, '\d+\.\d+(\.\d+)*').Value } }`;
+// "t" asks one tool. On Windows it also looks into the folders where some installers leave a program without putting it into the Path, and says so. Only the number is kept of what a tool says, because some also print settings and addresses. A tool that fails can name the version of another one, so lines with an error do not count.
+const OUT = ' outside the Path';
+const ASK_WIN = String.raw`function t($n, $c, $a, $f) { $x = Get-Command $c -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1; $p = if ($x -and ($n -eq 'winget' -or $x.Source -notlike '*\WindowsApps\*')) { $x.Source }; $w = ''; if (-not $p -and $f) { $p = (Get-Item ($f | ForEach-Object { "$_\$c.exe"; "$_\$c.bat" }) -ErrorAction SilentlyContinue | Sort-Object { $_.FullName.Length }, FullName | Select-Object -Last 1).FullName; $w = '${OUT}' }; if ($p) { $o = (& $p $a 2>&1 | ForEach-Object { "$_" } | Where-Object { $_ -notmatch '^Picked up|could not|error' }) -join ' '; "$($n): " + [regex]::Match($o, '\d+\.\d+(\.\d+)*').Value + $w } }`;
 // On a Mac without the developer tools, git, cc and python3 are stand-ins in /usr/bin that open an installer window, and java is one without Java. Those are asked only when the real thing is there.
 const STAND_IN = 'case "$(command -v "$1")" in /usr/bin/git|/usr/bin/cc|/usr/bin/python3) xcode-select -p >/dev/null 2>&1 || return 0;; /usr/bin/java) /usr/libexec/java_home >/dev/null 2>&1 || return 0;; esac; ';
 const askSh = mac => `t() { n=$1; shift; command -v "$1" >/dev/null 2>&1 || return 0; ${mac ? STAND_IN : ''}echo "$n: $("$@" 2>&1 </dev/null | grep -viE '^picked up|could not|error' | grep -oE '[0-9]+[.][0-9]+([.][0-9]+)*' | head -n 1)"; }`;
 /** One command for the terminal. It prints "tool: version" for each tool it finds and changes nothing. */
 export function probe(os, ids = TOOLS.map(t => t.id)) {
   const list = ids.map(id => byId.get(id)).map(t => [t.id, checkOf(t, os)]).filter(x => x[1]);
-  if (os === 'win') return `& { 'devenv: Windows'; ${[ASK_WIN, "t winget winget @('--version')", ...list.map(([id, c]) => { const [bin, ...a] = c.split(' '); return `t ${id} ${bin} @(${a.map(x => `'${x}'`).join(', ')})`; })].join('; ')} }`;
+  if (os === 'win') return `& { 'devenv: Windows'; ${[ASK_WIN, "t winget winget @('--version')", ...list.map(([id, c]) => { const [bin, ...a] = c.split(' '); const f = byId.get(id).folder; return `t ${id} ${bin} @(${a.map(x => `'${x}'`).join(', ')})${f ? ` @(${f.map(x => `"${x}"`).join(', ')})` : ''}`; })].join('; ')} }`;
   return `( echo "devenv: $(uname -sm)${isLinux(os) ? ` $(grep -E '^ID(_LIKE)?=' /etc/os-release 2>/dev/null | tr '\\n' ' ')` : ''}"; ${[askSh(os === 'mac'), ...(os === 'mac' ? ['t brew brew --version'] : []), ...list.map(([id, c]) => `t ${id} ${c}`)].join('; ')} )`;
 }
 
@@ -19,7 +20,7 @@ export function versionOf(line) { const v = String(line).match(/\d+(?:\.\d+)+/)?
 /** The answer of the command, or null when it is something else. Tools that are not in it are not on the computer. */
 export function readProbe(text) {
   const have = new Map(); let system = null;
-  for (const raw of String(text).split(/\r?\n/)) { const m = raw.trim().match(/^([a-z]+): ?(.*)$/); if (!m) continue; if (m[1] === 'devenv') { system = /windows/i.test(m[2]) ? 'win' : /darwin/i.test(m[2]) ? 'mac' : familyOf(m[2]); continue; } if (!byId.has(m[1]) && m[1] !== 'brew' && m[1] !== 'winget') continue; const v = versionOf(m[2]); if (v) have.set(m[1], { version: v, line: m[2].slice(0, 160) }); }
+  for (const raw of String(text).split(/\r?\n/)) { const m = raw.trim().match(/^([a-z]+): ?(.*)$/); if (!m) continue; if (m[1] === 'devenv') { system = /windows/i.test(m[2]) ? 'win' : /darwin/i.test(m[2]) ? 'mac' : familyOf(m[2]); continue; } if (!byId.has(m[1]) && m[1] !== 'brew' && m[1] !== 'winget') continue; const v = versionOf(m[2]); if (v) have.set(m[1], { version: v, line: m[2].slice(0, 160), ...(system === 'win' && m[2].endsWith(OUT) && { out: true }) }); }
   return system ? { os: system, have } : null;
 }
 
@@ -41,8 +42,8 @@ export function fits(version, range) { const parts = String(range || '').split('
 /** The lowest version that a range allows, as far as it says one. */
 export const lowest = range => String(range || '').split('||').flatMap(p => rules(p).map(r => r[1]).filter(Boolean).sort(cmp).slice(-1)).sort(cmp)[0] || '';
 
-/** "ok", "old" when it is below what the project asks, "other" when it is another line than the one asked for, "missing" when it is not there. */
-export function state(id, have, want) { const h = have.get(id); if (!h) return 'missing'; if (!want || fits(h.version, want)) return 'ok'; const low = lowest(want); return low && cmp(h.version, low) < 0 ? 'old' : 'other'; }
+/** "ok", "out" when it fits and the terminal does not find it because its folder is not in the Path of Windows, "old" when it is below what the project asks, "other" when it is another line than the one asked for, "missing" when it is not there. */
+export function state(id, have, want) { const h = have.get(id); if (!h) return 'missing'; if (!want || fits(h.version, want)) return h.out ? 'out' : 'ok'; const low = lowest(want); return low && cmp(h.version, low) < 0 ? 'old' : 'other'; }
 
 /** The install command of a tool as the command that brings it up to date. brew, winget, apt-get and npm do that when asked to install again, also when the old copy came from elsewhere. */
 export const upgrade = c => c.replace(/^(sudo )?npm install -g (.+)$/, '$1npm install -g $2@latest').replace(/^sudo snap install (\S+).*$/, 'sudo snap refresh $1').replace(/^sudo dnf install -y /, 'sudo dnf upgrade -y ').replace(/^sudo pacman -S --needed /, 'sudo pacman -Syu ').replace(/^pipx install /, 'pipx upgrade ').replace(/^pip install (?!--upgrade)/, 'pip install --upgrade ');

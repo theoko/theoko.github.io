@@ -1,6 +1,6 @@
 // Dev Env AI on Windows: what winget installs has to answer afterwards, and the way back has to leave the Path as it was. scripts/try-desktop.mjs runs the same scripts for real.
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { PATH, TOOLS } from '../dev-env-ai/registry.js'; import { plan, script } from '../dev-env-ai/planner.js'; import { undo, undoScript } from '../dev-env-ai/undo.js'; import { probe } from '../dev-env-ai/doctor.js';
+import { PATH, TOOLS } from '../dev-env-ai/registry.js'; import { plan, script } from '../dev-env-ai/planner.js'; import { undo, undoScript } from '../dev-env-ai/undo.js'; import { probe, readProbe } from '../dev-env-ai/doctor.js';
 const on = (...tools) => plan({ tools }, 'win'), of = (...tools) => on(...tools).steps.at(-1).commands;
 
 test('windows: a program that winget has just installed is found by the next command', () => {
@@ -14,6 +14,14 @@ test('windows: a program that its installer leaves out of the Path is put there,
     assert.match(on(id).steps.at(-1).why, /the second command puts it there$/); assert.doesNotMatch(plan({ tools: [id] }, 'mac').steps.at(-1).why, /Path/);
     const away = undo(on(id)).find(s => s.id === id).commands; assert.equal(away.length, 2); assert.match(away[1], /^winget uninstall /); for (const f of t.folder) { const [root, ...rest] = f.split('\\'); assert.ok(away[0].includes(`-notlike (${root} + '\\${rest.join('\\')}')`), f); }
   }
+});
+test('windows: a program outside the Path is seen, and put there without installing it again', () => {
+  const ask = probe('win'); for (const t of TOOLS.filter(t => t.folder)) for (const f of t.folder) assert.ok(ask.includes(`"${f}"`), f); assert.match(ask, /; t git git @\('--version'\);/);
+  const said = ['devenv: Windows', 'git: 2.51.0', 'postgres: 17.2 outside the Path', 'r: 4.1.0 outside the Path'], { have } = readProbe(said.join('\r\n')); assert.deepEqual([have.get('git').out, have.get('postgres').out, have.get('postgres').version], [undefined, true, '17.2']);
+  assert.equal(readProbe('devenv: Linux ID=debian\ngit: 2.51.0 outside the Path').have.get('git').out, undefined);
+  const p = plan({ tools: ['postgres', 'r'], asks: new Map([['r', { range: '>=4.4', from: 'DESCRIPTION' }]]) }, 'win', have), [pg, r] = p.steps; assert.equal(pg.state, 'out'); assert.equal(pg.commands.length, 1); assert.match(pg.commands[0], /^\$d = .*PostgreSQL\\17\\bin/); assert.match(pg.why, /outside the Path/);
+  assert.equal(r.state, 'old'); assert.match(r.commands[0], /^winget install /); assert.match(r.commands.at(-1), /^\$d = /);
+  const alone = script({ ...p, steps: [pg] }); assert.doesNotMatch(alone, /winget install|Note |Has 'psql'/); assert.match(alone, /SetEnvironmentVariable\('Path'/);
 });
 test('windows: a name that PowerShell uses for something else is no program', () => {
   for (const t of [script(on('r')), undoScript(on('r'))]) { assert.match(t, /Get-Command \$name -CommandType Application/); assert.match(t, /Has 'Rscript'|There 'RProject.R'/); } assert.match(probe('win'), /t r Rscript @\('--version'\)/); assert.doesNotMatch(script(on('r')), /Has 'R'/);

@@ -18,7 +18,7 @@ import { ACCURACY, followingPage, setup, star, whatIsNew } from './following-pag
 import { heldTickers, holdings } from './holdings-page.js';
 import { findCompany, itemWords, lastClose, nextResults } from './following.js';
 import { agents, verdict, counted, buysByCompany, leaning, holding, together, indexReturn } from './market.js';
-import { WAYS, outside } from './deals.js';
+import { WAYS, outside } from './deals.js'; import { SOLD, chosen } from './sales.js';
 
 const once = f => { let p; return () => (p ||= f().catch(e => { p = null; throw e; })); };
 const index = once(() => loadData('stock-trends/index.json'));
@@ -50,7 +50,7 @@ function buyCard(g, extra) {
 // ---------- insiders ----------
 let iNo = 0;
 /** How a trade came about, in a word or two. */
-const howOf = r => [WAYS[outside(r)]?.[0] || (r.w === 'm' && 'Market'), r.x && '10b5-1'].filter(Boolean).join(', ');
+const howOf = r => (r.b ? [WAYS[outside(r)]?.[0] || (r.w === 'm' && 'Market'), r.x && '10b5-1'].filter(Boolean).join(', ') : SOLD[r.w == null && r.x ? 'd' : r.w]?.[0] || (r.w === 'm' ? 'Market' : ''));
 /** What does not count, and why, with the filings behind it. */
 function leftOut({ moved, away, twice, odd }) {
   const list = l => l.slice(0, 12).map((r, i) => [i > 0 && ', ', link(edgar(r.u), `${r.t || title(r.c)} ${compact(r.v)}`)]), row = (l, text) => l.length > 0 && h('li', {}, h('b', {}, `${l.length} ${l.length === 1 ? 'trade' : 'trades'}`), ` ${text} `, list([...l].sort((a, b) => b.v - a.v)), l.length > 12 && `, and ${l.length - 12} more`, '.');
@@ -62,13 +62,13 @@ async function insiders(arg) {
   if (ahead) return resultsPage($('#iahead'), { title, star, accuracy: ACCURACY, groups: async n => buysByCompany((await dayFiles('insiders', n)).rows) });
   const host = $('#iout'), no = ++iNo; if (!host.firstChild) spin(host, 'Loading filings');
   let d; try { d = await dayFiles('insiders', +$('#idays').value); } catch { return fail(host, 'The insider filings did not load. Reload the page to try again.'); } if (no !== iNo) return;
-  const q = $('#iq').value.trim(), side = $('#iside').value, min = +$('#imin').value, off = side === 'away', all = (off ? d.away : d.rows).filter(r => r.v >= min && has(q, r.t, r.c, r.o)), rows = off || side === '' ? all : all.filter(r => r.b === +side);
-  const buys = all.filter(r => r.b), groups = buysByCompany(all);
+  const q = $('#iq').value.trim(), side = $('#iside').value, min = +$('#imin').value, off = side === 'away', all = (off ? d.away : d.rows).filter(r => r.v >= min && has(q, r.t, r.c, r.o)), rows = off || side === '' ? all : side === 'own' ? all.filter(chosen) : all.filter(r => r.b === +side);
+  const buys = all.filter(r => r.b), groups = buysByCompany(all), buying = side !== '0' && side !== 'own';
   fill(host, h('div', { class: 'metrics' }, metric('Filed', `${day0(d.days.at(-1))} to ${day0(d.days[0])}`), metric(off ? 'Bought outside the market' : 'Purchases', `${buys.length} for ${compact(buys.reduce((s, r) => s + r.v, 0))}`), !off && metric('Sales', `${all.length - buys.length} for ${compact(all.filter(r => !r.b).reduce((s, r) => s + r.v, 0))}`), metric('Companies with several buyers', groups.filter(g => g.who.length > 1).length)),
     off && h('p', { class: 'muted' }, 'The footnotes say so, or a prospectus of the company names the same price, or the share has no ticker. These purchases are left out of the other lists here, the brief, Sentiment and Agreement.'),
-    !off && side !== '0' && groups.length > 0 && more(groups, 9, g => buyCard(g)), !off && side !== '0' && groups.length > 0 && h('h2', {}, 'Every trade'),
+    !off && buying && groups.length > 0 && more(groups, 9, g => buyCard(g)), !off && buying && groups.length > 0 && h('h2', {}, 'Every trade'),
     dataTable([{ h: 'Filed', v: r => r.f }, { h: 'Company', v: r => r.t || r.c, c: r => h('span', { class: 'wide', style: 'display:inline-block' }, h('strong', {}, r.t || '—'), ' ', title(r.c)) }, { h: 'Insider', v: r => r.o, c: r => h('span', { class: 'wide', style: 'display:inline-block' }, title(r.o), h('br'), h('span', { class: 'muted small' }, r.r)) }, { h: 'Side', v: r => r.b, c: r => h('span', { class: 'tag ' + (r.b ? 'good' : 'bad') }, r.b ? 'Buy' : 'Sell') }, { h: 'Shares', v: r => r.s, c: r => r.s.toLocaleString('en-US'), r: true }, { h: 'Price', v: r => r.p, c: r => money(r.p, 2), r: true }, { h: 'Value', v: r => r.v, c: r => money(r.v), r: true }, { h: 'How', v: howOf, c: r => (r.q ? link(edgar(r.q), 'Offering, at the price of this prospectus') : howOf(r)) }, { h: 'Filing', v: r => r.u, c: r => link(edgar(r.u), 'Form 4') }], rows, { sort: 6, empty: 'No trade matches these filters.' }),
-    h('p', { class: 'muted small' }, 'Grants, gifts and option exercises are left out, and sales are kept from $100,000 up. “Market” stands where the footnotes speak of trades on the market. Where nothing stands, the filing does not say how the shares were bought. A 10b5-1 plan means the trade was scheduled in advance.'), !off && leftOut(d));
+    h('p', { class: 'muted small' }, 'Grants, gifts and option exercises are left out, and sales are kept from $100,000 up. “Market” stands where the footnotes speak of trades on the market. Where nothing stands, the filing does not say how the trade came about. A 10b5-1 plan was fixed at least a month before. “For taxes” means that the shares had to go to pay the tax on shares just received. Sentiment leaves out such sales, and those to the company or privately to another holder.'), !off && leftOut(d));
 }
 listen(['#iq', '#iside', '#imin', '#idays'], () => insiders());
 
@@ -274,7 +274,7 @@ async function sentiment() {
   const host = $('#sout'); if (!host.firstChild) spin(host, 'Counting who bought and who sold'); let i, c; try { [i, c] = await Promise.all([dayFiles('insiders', 60), house()]); } catch { return fail(host, 'The filings did not load. Reload the page to try again.'); }
   const q = $('#sq').value.trim(), z = $('#srange').value, all = leaning(i.rows, trades(c), +$('#smin').value), zone = x => (x.score > 60 ? 'up' : x.score < 40 ? 'down' : 'mid'), list = all.filter(x => (!z || zone(x) === z) && has(q, x.t, x.c)), T = { up: ['Mostly buying', 'good'], mid: ['Mixed', 'warn'], down: ['Mostly selling', 'bad'] };
   fill(host, h('div', { class: 'metrics' }, metric('Companies', all.length), metric('Mostly buying', all.filter(x => zone(x) === 'up').length, 'good'), metric('Mixed', all.filter(x => zone(x) === 'mid').length, 'warn'), metric('Mostly selling', all.filter(x => zone(x) === 'down').length, 'bad')), list.length ? more(list, 12, x => h('article', { class: 'card' }, h('div', { class: 'card-header' }, h('div', {}, sym(x.t, x.c), star(x), h('p', {}, title(x.c))), h('div', { class: 'price-info' }, h('b', { class: T[zone(x)][1] }, Math.round(x.score)), h('small', {}, T[zone(x)][0]))), h('div', { class: 'card-body' }, h('div', { class: 'lean' }, h('i', { style: `flex:${x.score}` }), h('i', { style: `flex:${100 - x.score}` })), h('div', { class: 'legend' }, h('span', {}, `Bought: ${x.insidersUp + x.houseUp}`), h('span', {}, `Sold: ${x.insidersDown + x.houseDown}`)), h('p', { class: 'muted small' }, [(x.insidersUp || x.insidersDown) && `Insiders ${x.insidersUp} to ${x.insidersDown}`, (x.houseUp || x.houseDown) && `House members ${x.houseUp} to ${x.houseDown}`].filter(Boolean).join(', '))))) : h('div', { class: 'panel empty' }, 'No company matches.'),
-    h('p', { class: 'muted small' }, `The score is the share of people who bought, out of everyone who reported a trade: insiders since ${i.days.at(-1)} and House members in the last 120 days. Someone who did both counts on both sides. Insiders sell for many reasons, such as taxes, so a low score is common and a high one is rare. The original page scored news articles through a paid service; this one counts filings.`));
+    h('p', { class: 'muted small' }, `The score is the share of people who bought, out of everyone who reported a trade: insiders since ${i.days.at(-1)} and House members in the last 120 days. Someone who did both counts on both sides. Sales on a plan set earlier, for taxes, to the company or privately to another holder do not count where the filing says so. Insiders sell for many more reasons, so a low score is common and a high one is rare. The original page scored news articles through a paid service; this one counts filings.`));
 }
 listen(['#sq', '#srange', '#smin'], () => sentiment());
 function moods(arg) {
