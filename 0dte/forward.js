@@ -1,11 +1,12 @@
 // A forward test: the rules are frozen on one day and only the sessions after it count, so nothing can be fitted to them. No DOM.
 import { DEFAULTS, Gex, nyParts, runBacktest, summarize } from './engine.js';
 import { rng } from './data.js';
+import { isSession, nextSession } from './calendar.js';
 
 export const LEAST = [40, 100, 200];
 const plain = cfg => ({ ...cfg, chopThreshold: Number.isFinite(cfg.chopThreshold) ? cfg.chopThreshold : null }), real = cfg => ({ ...DEFAULTS, ...cfg, chopThreshold: cfg.chopThreshold ?? Infinity });
-/** The first session that has not begun at `now`: a weekday in New York, today only before 9:30. */
-export function firstSession(now) { const p = nyParts(now); let ms = Date.parse(p.date + 'T00:00Z') + (p.min < 570 ? 0 : 864e5); while ([0, 6].includes(new Date(ms).getUTCDay())) ms += 864e5; return new Date(ms).toISOString().slice(0, 10); }
+/** The first session that has not begun at `now`: a full one in New York, today only before 9:30. */
+export function firstSession(now) { const p = nyParts(now); return isSession(p.date) && p.min < 570 ? p.date : nextSession(p.date); }
 
 /** What the backtest found, kept with the test: the money of every trade and how often a session brings one. */
 export function promise(results) { const s = summarize(results), pnl = results.filter(r => r.result === 'TRADED').map(r => r.dollars); return { days: s.days, trades: s.trades, avg: s.avg, winRate: s.winRate, since: results[0]?.date || '', until: results.at(-1)?.date || '', pnl: pnl.slice(-1500) }; }

@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 3.35.0 (2026-12-23)
+
+### 0DTE
+- The backtest, the live session and the forward test know the holidays of the New York exchange and the days it closes at 1 PM. Such days no longer count as sessions, the page says why there is none today, and the clock counts down to the next full one.
+
+### Data
+- The daily refresh has four chances a day and not one, because GitHub starts scheduled runs hours late at times or not at all. The first one that finds data older than 14 hours collects, the others stop at once.
+
 ## 3.34.0 (2026-12-22)
 
 ### Stock Trends

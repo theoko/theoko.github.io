@@ -38,7 +38,7 @@ test('gamma: a limit, a sign, a wall as the target, and no rule without a readin
   const sign = go(g(-2e6), { directionalGex: true }); assert.deepEqual([sign.state, sign.checks.at(-1).state], ['done', 'no']); assert.match(sign.why, /Gamma is negative, and long trades need it positive/); const limit = go(g(3e9), { chopThreshold: 1e9 }); assert.match(limit.why, /\+\$3,000 million is over the limit of \+\$1,000 million/);
 });
 test('time and numbers', () => {
-  assert.equal(iso(nextOpen(Date.parse('2026-12-25T20:00Z'))), '2026-12-28T14:30:00.000Z'); assert.equal(iso(nextOpen(Date.parse('2026-07-01T12:00Z'))), '2026-07-01T13:30:00.000Z'); assert.equal(iso(nextOpen(Date.parse('2026-07-01T13:30Z'))), '2026-07-02T13:30:00.000Z'); assert.equal(iso(at('2026-12-22', 615)), '2026-12-22T15:15:00.000Z');
+  assert.equal(iso(nextOpen(Date.parse('2026-12-25T20:00Z'))), '2026-12-28T14:30:00.000Z'); assert.equal(iso(nextOpen(Date.parse('2026-07-01T12:00Z'))), '2026-07-01T13:30:00.000Z'); assert.equal(iso(nextOpen(Date.parse('2026-07-01T13:30Z'))), '2026-07-02T13:30:00.000Z'); assert.equal(iso(nextOpen(Date.parse('2026-12-23T21:00Z'))), '2026-12-28T14:30:00.000Z'); assert.equal(iso(nextOpen(Date.parse('2026-12-24T12:00Z'))), '2026-12-28T14:30:00.000Z'); assert.equal(iso(at('2026-12-22', 615)), '2026-12-22T15:15:00.000Z');
   assert.deepEqual([8130e3, 192e3, 59e3, -5, 3 * 864e5 + 5e6].map(span), ['2 h 15 min', '3:12', '0:59', '0:00', '3 days 1 h']); assert.deepEqual([0.0051, -0.0051, -0.00001].map(x => signed(x)), ['+0.51%', '−0.51%', '0.00%']); assert.equal(cash(-1234.5), '−$1,234.50');
 });
 test('the line to the exchange: prices, a break, a quiet line, and an end', async t => {

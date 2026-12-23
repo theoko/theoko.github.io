@@ -1,0 +1,40 @@
+name: Real installs on Mac and Windows
+
+# Installs every tool of Dev Env AI on a Mac and on Windows with the script of the page, asks each one for its version, and takes them away again with the second script.
+# These machines belong to GitHub and are thrown away afterwards. No terms are accepted here: a package that asks for that is reported and left out.
+# It takes up to an hour, so it runs only when something about those commands changes, or when you start it by hand.
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - dev-env-ai/registry.js
+      - dev-env-ai/planner.js
+      - dev-env-ai/doctor.js
+      - dev-env-ai/undo.js
+      - scripts/try-desktop.mjs
+      - .github/workflows/installs-desktop.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: ${{ matrix.system }}
+    runs-on: ${{ matrix.image }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: mac, image: macos-latest }
+          - { system: win, image: windows-latest }
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: The plan installs what it says, and the way back takes it away
+        run: node scripts/try-desktop.mjs ${{ matrix.system }}

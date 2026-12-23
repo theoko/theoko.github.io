@@ -12,7 +12,7 @@ function sessions(from, n, wins, { win = 0.02, loss = 0.02 } = {}) {
 const run = days => runBacktest(days, new Gex(CFG), CFG);
 
 test('forward: the first session that counts has not begun yet', () => {
-  assert.equal(firstSession(Date.parse('2026-01-06T14:00Z')), '2026-01-06'); assert.equal(firstSession(Date.parse('2026-01-06T14:30Z')), '2026-01-07'); assert.equal(firstSession(Date.parse('2026-01-09T20:00Z')), '2026-01-12'); assert.equal(firstSession(Date.parse('2026-01-10T03:00Z')), '2026-01-12'); assert.equal(firstSession(Date.parse('2026-07-06T13:29Z')), '2026-07-06');
+  assert.equal(firstSession(Date.parse('2026-01-06T14:00Z')), '2026-01-06'); assert.equal(firstSession(Date.parse('2026-01-06T14:30Z')), '2026-01-07'); assert.equal(firstSession(Date.parse('2026-12-23T21:00Z')), '2026-12-28'); assert.equal(firstSession(Date.parse('2026-01-09T20:00Z')), '2026-01-12'); assert.equal(firstSession(Date.parse('2026-01-10T03:00Z')), '2026-01-12'); assert.equal(firstSession(Date.parse('2026-07-06T13:29Z')), '2026-07-06');
 });
 test('forward: rules without an edge pass at most once in ten times, whatever the number of trades, and more trades help rules that have one', () => {
   const r = rng(4), pnl = Array.from({ length: 300 }, () => (r() < 0.5 ? 60 + 60 * r() : -40 - 30 * r())), mean = pnl.reduce((a, b) => a + b) / pnl.length, flat = pnl.map(x => x - mean); assert.ok(mean > 0);
