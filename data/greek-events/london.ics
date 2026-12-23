@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: London
 X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:oznm2o-jod1ra@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T090000Z
-DTEND:20261222T110000Z
-SUMMARY:Orthros and Divine Liturgy
-DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
-URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
-END:VEVENT
-BEGIN:VEVENT
 UID:2n3sxs-1tvrxxe@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261223T053000Z

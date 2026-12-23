@@ -1254,6 +1254,15 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:cy7j49-y7tonm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270522T120000Z
+DTEND:20270522T200000Z
+SUMMARY:Festival Baking
+DESCRIPTION:Greek Orthodox Church of Saint George
+URL:https://stgeorge.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1d3l6nk-us68es@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270917

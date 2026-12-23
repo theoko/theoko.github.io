@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Worcester
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:18g34o6-3fni22@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T160000Z
-DTEND:20261222T210000Z
-SUMMARY:Feeding Ministry in Kitchen
-DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
-URL:https://spyridoncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1pyyv3s-5rqcmi@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T153000Z
@@ -170,6 +161,15 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270502T030000Z
 DTEND:20270502T060000Z
 SUMMARY:Pascha-Midnight Service & Resurrection Dinner
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8z6zcz-1kf6nrt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:D.O.P. in NYC
 DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
 URL:https://spyridoncathedral.org/
 END:VEVENT

@@ -6,21 +6,6 @@ X-WR-CALNAME:Greek events: Tampa and Tarpon Springs
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:uihr2c-1xbm8gq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T224500Z
-DTEND:20261223T000000Z
-SUMMARY:Orthodoxy 101 Course - A Series by Fr Athanasios Pantazelos
-LOCATION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church\, 1010 Ri
- viere Rd\, Palm Harbor\, FL 34683\, USA
-DESCRIPTION:Orthodoxy 101 Course Curious About Orthodox Christianity? Look
- ing to Convert? Already Orthodox but want to learn more? Join Fr Athanasi
- os Pantazelos in our Church for one of the most beautiful offerings this 
- season. Learn about religion\, traditions\, and everyt\nSaints Raphael\, 
- Nicholas & Irene Greek Orthodox Church
-URL:https://straphael.fl.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1s39nxv-13z9i0c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T233000Z
@@ -205,6 +190,22 @@ DTEND:20270110T161500Z
 SUMMARY:Vasilopita in church
 DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dxkqjs-1pi1rva@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270112T224500Z
+DTEND:20270113T000000Z
+SUMMARY:Orthodoxy 101 Course - A Series by Fr Athanasios Pantazelos
+LOCATION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church\, 1010 Ri
+ viere Rd\, Palm Harbor\, FL 34683\, USA
+DESCRIPTION:Orthodoxy 101 CourseCurious About Orthodox Christianity?Lookin
+ g to Convert?Already Orthodox but want to learn more?Join Fr Athanasios P
+ antazelos in our Church for one of the most beautiful offerings this seas
+ on. Learn about religion\, traditions\, and everything\nSaints Raphael\, 
+ Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/event/orthodoxy-101-course-a-series-by
+ -fr-athanasios-pantazelos-8/
 END:VEVENT
 BEGIN:VEVENT
 UID:16e3ed2-1csopze@greek-community-events

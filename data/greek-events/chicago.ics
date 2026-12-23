@@ -6,200 +6,6 @@ X-WR-CALNAME:Greek events: Chicago
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:94bbj0-g33ix7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-SUMMARY:Anastasia the Great Martyr
-DESCRIPTION:This Saint\, who was from Rome\, was a most comely\, wealthy\,
-  and virtuous maiden\, the daughter of Praepextatus and Fausta. It was he
- r mother who instructed her in the Faith of Christ. The Saint was joined 
- to a man named Publius Patricius\, who was prodigal in lif\nSaint Spyrido
- n Greek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:itodaj-2d57od@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-SUMMARY:Great Martyr Anastasía the Deliverer from Poisons\, her teacher\,
-  Martyr Chrysógonos\, and many with them
-DESCRIPTION:https://www.oca.org/saints/lives/2022/12/22/103609-great-marty
- r-anastasa-the-deliverer-from-poisons-her-teacher-mar\nHoly Taxiarhai and
-  Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1wjykt5-19ybgdj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-SUMMARY:St. Anastasia the Great Martyr
-DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
-URL:https://www.ascensiongoc.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:svnswh-bu3m0t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T140000Z
-DTEND:20261222T153000Z
-SUMMARY:1st Hour & Divine Liturgy
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:7l3w0b-129or5t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T140000Z
-DTEND:20261222T150000Z
-SUMMARY:Orthros
-DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
-URL:https://www.ascensiongoc.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:zvxq6z-1enrvlc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T143000Z
-DTEND:20261222T160000Z
-SUMMARY:Divine Liturgy (Sarantaleitourgo)
-DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1va8tfi-gnl4n4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T150000Z
-DTEND:20261222T180000Z
-SUMMARY:Archangels Academy Preschool Christmas Program at 10:30 a.m.( Earl
- y Dismissal)
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:hde4im-12ao42c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T150000Z
-DTEND:20261222T163000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
-URL:https://www.ascensiongoc.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1man65w-1la1qhh@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T150000Z
-DTEND:20261222T163000Z
-SUMMARY:DL: St. Anastasia the Great Martyr
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:fpdcut-2vfjq7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T153000Z
-DTEND:20261222T163000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://www.stdemetrioschicago.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:18m8erq-2vfjq7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T153000Z
-DTEND:20261222T163000Z
-SUMMARY:Θεία Λειτουργία
-DESCRIPTION:Θεία Λειτουργία 9:30 π.μ.\nSaint Demetrios Gre
- ek Orthodox Church
-URL:https://www.stdemetrioschicago.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ejn33u-47exzj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T160000Z
-DTEND:20261222T170000Z
-SUMMARY:3rd Annual Winter Camp - Day 2
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/events/3rd-annual-winter-camp-day-1-tj
- 6rj
-END:VEVENT
-BEGIN:VEVENT
-UID:18d7ovz-exn84g@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T160000Z
-DTEND:20261222T180000Z
-SUMMARY:Youth Ministries hosting Christmas Party for OMONOIA Kafenion (Eas
- t Lobby)
-DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tub7bq-18h59zd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T170000Z
-DTEND:20261222T210000Z
-SUMMARY:Blood Drive
-DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
-URL:https://www.saintdemetrioselmhurst.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:afa4lk-z15tpg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T193000Z
-DTEND:20261222T213000Z
-SUMMARY:Youth Ministries hosting Christmas Party at Greek American Rehab C
- are Ctr
-DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:urjcfx-zi7zst@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T223000Z
-DTEND:20261223T003000Z
-SUMMARY:Aristotle Afternoon School - Holy Unction Service
-DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ydgigj-zi7zst@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T223000Z
-DTEND:20261223T003000Z
-SUMMARY:Holy Unction Service
-DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1d7kh04-1jgyw0x@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T000000Z
-DTEND:20261223T004500Z
-SUMMARY:Discover Orthodox Christianity: a Journey to Fullness
-DESCRIPTION:Discover Orthodox Christianity Flyer Register for Discover Ort
- hodoxy:\nAnnunciation Greek Orthodox Cathedral
-URL:https://www.annunciationcathedralchicago.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:kv0065-1j65vh1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T000000Z
-DTEND:20261223T013000Z
-SUMMARY:Holy Unction
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
-URL:https://www.stconstantinehelen.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vkugd0-p7nl2u@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T010000Z
-DTEND:20261223T023000Z
-SUMMARY:YAL: Bowling
-DESCRIPTION:Pinstripes\, Northbrook\nSaint John the Baptist Greek Orthodox
-  Church
-URL:https://www.stjohnthebaptistgoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:bzgacm-235lze@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261223
@@ -287,10 +93,10 @@ DESCRIPTION:Θεία Λειτουργία 9:30 π.μ.\nSaint Demetrios Gre
 URL:https://www.stdemetrioschicago.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:lcn13m-wp68my@greek-community-events
+UID:1fsnsou-inwuue@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261223T190000Z
-DTEND:20261223T200000Z
+DTSTART:20261223T230000Z
+DTEND:20261224T000000Z
 SUMMARY:Ifest Dancing
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saint-spyridon.net/
@@ -5655,6 +5461,15 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
+UID:96jptl-tzfjo4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270126T223000Z
+DTEND:20270126T233000Z
+SUMMARY:Feed the hungry
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ha56uo-16a14tx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270127T000000Z
@@ -6861,6 +6676,86 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
+UID:1oxj9si-12zi53l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Photius the Great\, Patriarch of Constantinople
+DESCRIPTION:As for the thrice-blessed Photius\, the great and most resplen
+ dent Father and teacher of the Church\, the Confessor of the Faith and Eq
+ ual to the Apostles\, he lived during the years of the emperors Michael (
+ the son of Theophilus)\, Basil the Macedonian\, and Leo h\nSaint Spyridon
+  Greek Orthodox Church
+URL:https://saint-spyridon.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:5o36dz-v4a0uf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Saint Photius\, Patriarch of Constantinople
+DESCRIPTION:https://www.oca.org/saints/lives/2024/02/06\nHoly Taxiarhai an
+ d Saint Haralambos Greek Orthodox Church
+URL:https://saintharalambosgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16sfyk4-152lrp0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Service at St. Lazaros Chapel
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ugus6r-d0kc05@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:St. Photios
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
+URL:https://www.ssconstantineandhelen.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h61nhd-1gckqwx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:St. Photios the Great
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:6qgazg-iy9kf6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T140000Z
+DTEND:20270206T170000Z
+SUMMARY:O & DL: St. Photios
+LOCATION:Main Church
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnthebaptistgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14wrv4a-1gja6hf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T140000Z
+DTEND:20270206T160000Z
+SUMMARY:Orthros & Divine Liturgy (Chapel)
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
+URL:https://www.ssconstantineandhelen.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13du5yl-rbugjx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T143000Z
+DTEND:20270206T170000Z
+SUMMARY:Orthros & Divine Liturgy St. Lazarus Chapel
+LOCATION:Ridgewood Memorial Park 9900 Milwaukee Ave\, Des Plaines\, IL 600
+ 16\, United States
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:zwozg8-8s4e9i@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270206T150000Z
@@ -6868,6 +6763,42 @@ DTEND:20270206T210000Z
 SUMMARY:Journey to Marriage
 DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.st-sophia.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:mooh1h-1rzkshm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T220000Z
+DTEND:20270206T230000Z
+SUMMARY:Vespers
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saint-spyridon.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:7x6x2e-1xv9o19@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T221500Z
+DTEND:20270206T231500Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholasil.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4d2qfd-necdz1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T230000Z
+DTEND:20270207T000000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
+URL:https://saintharalambosgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4d2qfd-4hv8dy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T230000Z
+DTEND:20270207T000000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:zmn3io-1mw9njm@greek-community-events
@@ -7172,6 +7103,15 @@ DTEND:20270223T170000Z
 SUMMARY:The Hellenic Foundation St. Paisios Movie
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kg190l-10m9qv8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270223T223000Z
+DTEND:20270223T233000Z
+SUMMARY:Feed the hungry
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:16szvw-439wfx@greek-community-events
@@ -7663,6 +7603,15 @@ DTEND:20270321T171500Z
 SUMMARY:Loukoumades by Ladies Ed
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1umzjpc-tm0s1l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270323T213000Z
+DTEND:20270323T223000Z
+SUMMARY:Feed the hungry
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1yw75w6-1uoefui@greek-community-events
@@ -8659,6 +8608,15 @@ DTEND:20270516T163000Z
 SUMMARY:Sunday Church School End-of-Year & Teacher Recognition Program
 DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:13wkvsa-1tn6d27@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270516T163000Z
+DTEND:20270516T180000Z
+SUMMARY:Godparent/Godchild Luncheon
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://www.stbasilchicago.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:9nvxkj-hxxj0y@greek-community-events

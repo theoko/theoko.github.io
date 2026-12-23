@@ -6,46 +6,6 @@ X-WR-CALNAME:Greek events: Los Angeles
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1xr94am-kfur6b@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-SUMMARY:St. Anastasia
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:19htlsz-1c9a83s@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T080000Z
-DTEND:20261223T075900Z
-SUMMARY:Forefeast of the Nativity
-DESCRIPTION:&lt\;p&gt\;Saints\, Feasts\, and Readings for 12/22/2026Saints
-  and Feasts: Forefeast of the Nativity\; Great Martyr Anastasia of Rome\;
-  Martyrs Chrysogonus and Theodota\; Church of the Holy SepulchreStrict Fa
- stEpistle Reading: Hebrews 9:8-23Brethren\, by this the Holy\nSaint Sophi
- a Greek Orthodox Cathedral
-URL:https://saintsophia.org/event/forefeast-of-the-nativity/
-END:VEVENT
-BEGIN:VEVENT
-UID:19e9jk6-1gl7lvs@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T170000Z
-DTEND:20261222T180000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ixrll3-rg9pre@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T180000Z
-DTEND:20261222T193000Z
-SUMMARY:Divine Liturgy - St. Anastasia
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1estqbk-1tohr8r@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261223T080000Z
@@ -79,24 +39,6 @@ DESCRIPTION:&lt\;p&gt\;Saints\, Feasts\, and Readings for 12/24/2026Saints
  God spoke of old to our fathers by the prophets\; but in t\nSaint Sophia 
  Greek Orthodox Cathedral
 URL:https://saintsophia.org/event/eve-of-the-nativity-of-christ-3/
-END:VEVENT
-BEGIN:VEVENT
-UID:1bh585u-1v2nz7a@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T160000Z
-DTEND:20261224T170000Z
-SUMMARY:Royal Hours
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:nq57zv-t9ibnf@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T170000Z
-DTEND:20261224T180000Z
-SUMMARY:Vesperal Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1eg7fzq-1vrppcm@greek-community-events
@@ -146,15 +88,6 @@ DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1txqw13-7529lo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T030000Z
-DTEND:20261225T040000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:2159i5-q5fzgl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T030000Z
@@ -195,24 +128,6 @@ DTEND:20261225T183000Z
 SUMMARY:Christmas Orthros & Liturgy (EARLIER TIME)
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:13m0a2a-9xhp5t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T160000Z
-DTEND:20261225T170000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:yriarz-9m3ho4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T170000Z
-DTEND:20261225T180000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:fsh45y-1jeba8l@greek-community-events
@@ -299,15 +214,6 @@ DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:mkzzyh-8uxokt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:St. Stephanos
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:rtre4z-l9tk98@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261227
@@ -347,16 +253,6 @@ DESCRIPTION:Our live streaming services are now available on THREE differe
  na youtube.com/channel/UCXSG4uJFWmElsOEIjx96pCA\nSaint Anthony Greek Orth
  odox Church
 URL:https://saint-anthonys.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1df7rnj-3yjtog@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T164500Z
-DTEND:20261227T180000Z
-SUMMARY:Orthros
-LOCATION:R - Sanctuary
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:mdgk38-1iykr0@greek-community-events
@@ -409,16 +305,6 @@ DTEND:20261227T190000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vi4izb-11uwxm8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T180000Z
-DTEND:20261227T193000Z
-SUMMARY:Divine Liturgy
-LOCATION:R - Sanctuary
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1vi4izb-xf70f5@greek-community-events
@@ -477,33 +363,6 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church Program - November and De
   not list end times\; assigned durations are for calendar display.\nSaint
   Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:j142k0-1purgyi@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:St. Basil the Great
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:fwrtkj-rlli7c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T160000Z
-DTEND:20270101T170000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:18njp0m-1dezmkl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T170000Z
-DTEND:20270101T180000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1pwtymc-1tp631l@greek-community-events
@@ -578,16 +437,6 @@ DESCRIPTION:Our live streaming services are now available on THREE differe
 URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:11h9rem-1tbhfjt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T164500Z
-DTEND:20270103T180000Z
-SUMMARY:Orthros
-LOCATION:R - Sanctuary
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:1mac1rp-18znygd@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T164500Z
@@ -624,16 +473,6 @@ DTEND:20270103T190000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:148es2e-fuw0nl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T180000Z
-DTEND:20270103T193000Z
-SUMMARY:Divine Liturgy
-LOCATION:R - Sanctuary
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:148es2e-1hggbs0@greek-community-events
@@ -677,24 +516,6 @@ DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1s7wos3-1oqt26m@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
-SUMMARY:Fore-Feast of Holy Epiphany
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:3l2v7h-7m149g@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270105T160000Z
-DTEND:20270105T170000Z
-SUMMARY:Royal Hours of Epiphany
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:9on67q-jmv8h1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T170000Z
@@ -702,15 +523,6 @@ DTEND:20270105T180000Z
 SUMMARY:Agiasmos (Vesperal Liturgy of St. Basil 9:00am)
 DESCRIPTION:Saint Anthony Greek Orthodox Church
 URL:https://saint-anthonys.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1cmlg3m-7l1rcx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270105T170000Z
-DTEND:20270105T180000Z
-SUMMARY:Vesperal Liturgy of St. Basil
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:rlk271-15vlai4@greek-community-events
@@ -733,15 +545,6 @@ DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1mjmfw3-1ogtghn@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:Holy Epiphany
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:1aqs8gx-wapvu7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270106
@@ -751,15 +554,6 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:nzk5i2-fxw6l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T160000Z
-DTEND:20270106T170000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:6pxpc-1tmzcg1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T170000Z
@@ -767,15 +561,6 @@ DTEND:20270106T193000Z
 SUMMARY:+ Holy Epiphany (Blessing of Waters)
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ab4won-59fesw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T170000Z
-DTEND:20270106T180000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:9u47l9-1u8jlss@greek-community-events
@@ -876,15 +661,6 @@ DTEND;VALUE=DATE:20270108
 SUMMARY:Saint John the Forerunner and Baptist
 DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:17s4xag-1o6tuso@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270107
-DTEND;VALUE=DATE:20270108
-SUMMARY:Synaxis of St. John the Baptist
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1mqveyr-1u2lc3m@greek-community-events
@@ -996,15 +772,6 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:y1s536-oy5678@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:Vasilopita
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:4d42z0-4urj5k@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270110
@@ -1037,16 +804,6 @@ DESCRIPTION:Our live streaming services are now available on THREE differe
 URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:4a3xeq-1nolq95@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T164500Z
-DTEND:20270110T180000Z
-SUMMARY:Orthros
-LOCATION:R - Sanctuary
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:hrznol-s5ifvh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T164500Z
@@ -1074,16 +831,6 @@ DTEND:20270110T180000Z
 SUMMARY:Orthros
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1yrbu7e-173xs3l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T180000Z
-DTEND:20270110T193000Z
-SUMMARY:Divine Liturgy
-LOCATION:R - Sanctuary
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1yrbu7e-1djfw6o@greek-community-events
@@ -1216,15 +963,6 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1dsv1i9-oo5ki9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
-SUMMARY:St. Anthony the Great
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:1iujwd5-msnapt@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T163000Z
@@ -1246,16 +984,6 @@ DESCRIPTION:Our live streaming services are now available on THREE differe
  na youtube.com/channel/UCXSG4uJFWmElsOEIjx96pCA\nSaint Anthony Greek Orth
  odox Church
 URL:https://saint-anthonys.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1rzqakz-hr03qk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T164500Z
-DTEND:20270117T180000Z
-SUMMARY:Orthros
-LOCATION:R - Sanctuary
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:18cy14w-nv3k7s@greek-community-events
@@ -1285,16 +1013,6 @@ DTEND:20270117T180000Z
 SUMMARY:Orthros
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jfeqxn-6s1wcc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T180000Z
-DTEND:20270117T193000Z
-SUMMARY:Divine Liturgy
-LOCATION:R - Sanctuary
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1jfeqxn-1rg3p8t@greek-community-events
@@ -1345,33 +1063,6 @@ DTEND;VALUE=DATE:20270119
 SUMMARY:Saint Athanasius
 DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:15lqarw-mq8cng@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270118
-DTEND;VALUE=DATE:20270119
-SUMMARY:Sts. Athanasios the Great & Cyril
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:1t9iwph-fym6a6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270118T160000Z
-DTEND:20270118T170000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:emlwdc-1a0gs3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270118T170000Z
-DTEND:20270118T180000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:q7v5do-14qdlav@greek-community-events
@@ -1499,16 +1190,6 @@ DESCRIPTION:Our live streaming services are now available on THREE differe
 URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:4741ap-sg2jdm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270124T164500Z
-DTEND:20270124T180000Z
-SUMMARY:Orthros
-LOCATION:R - Sanctuary
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:1j20gry-aiyk86@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T164500Z
@@ -1536,16 +1217,6 @@ DTEND:20270124T180000Z
 SUMMARY:Orthros
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1sdy22p-1dhbk8a@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270124T180000Z
-DTEND:20270124T193000Z
-SUMMARY:Divine Liturgy
-LOCATION:R - Sanctuary
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1sdy22p-ni9ukr@greek-community-events
@@ -1607,33 +1278,6 @@ DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:homyfh-1j77bb4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270125
-DTEND;VALUE=DATE:20270126
-SUMMARY:St. Gregory the Theologian
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:wo87o9-13s42nu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270125T160000Z
-DTEND:20270125T170000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:8368f8-1s4f6vz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270125T170000Z
-DTEND:20270125T180000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:zs3htk-1c0frob@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270125T170000Z
@@ -1692,15 +1336,6 @@ DESCRIPTION:Saint Anthony Greek Orthodox Church
 URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:p5dyw0-1ix4k46@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
-SUMMARY:The Three Hierarchs
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:6iko6b-1fycaw7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270130
@@ -1720,15 +1355,6 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:177bl4f-x76ddo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270130T160000Z
-DTEND:20270130T170000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:1wimp7h-sjtnfg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T170000Z
@@ -1736,15 +1362,6 @@ DTEND:20270130T190000Z
 SUMMARY:+ Three Hierarchs
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:tao0zm-tx4xxl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270130T170000Z
-DTEND:20270130T180000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:b9mo1h-1qz9wol@greek-community-events
@@ -1849,16 +1466,6 @@ DESCRIPTION:Our live streaming services are now available on THREE differe
 URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1h09ovr-18a9ww4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270131T164500Z
-DTEND:20270131T180000Z
-SUMMARY:Orthros
-LOCATION:R - Sanctuary
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:1p1cie8-1cwucmw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T164500Z
@@ -1886,16 +1493,6 @@ DTEND:20270131T180000Z
 SUMMARY:Orthros
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1oovy9r-1f3gu04@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270131T180000Z
-DTEND:20270131T193000Z
-SUMMARY:Divine Liturgy
-LOCATION:R - Sanctuary
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1oovy9r-apdn6h@greek-community-events
@@ -1948,24 +1545,6 @@ DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:k0itcb-1tw602g@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270202
-DTEND;VALUE=DATE:20270203
-SUMMARY:Presentation of Our Lord to the Temple
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:7t1qlp-1vufyr6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270202T160000Z
-DTEND:20270202T170000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:1m2ocg8-1s77i6u@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270202T170000Z
@@ -1973,15 +1552,6 @@ DTEND:20270202T190000Z
 SUMMARY:+ Presentation of Our Lord
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1mbowaw-ts0ot3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270202T170000Z
-DTEND:20270202T180000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:xjfqu5-5edbzn@greek-community-events
@@ -2045,6 +1615,26 @@ DTEND:20270207T001500Z
 SUMMARY:Philoptochos Membership Luncheon
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wiai8z-piuvto@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T013000Z
+DTEND:20270207T023000Z
+SUMMARY:Vespers
+LOCATION:Church Sanctuary
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vahfsh-1k4hmvb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T023000Z
+DTEND:20270207T043000Z
+SUMMARY:Potluck following Vespers
+LOCATION:Parish Hall
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:d2fujw-1d32c7l@greek-community-events
@@ -2190,16 +1780,6 @@ DTEND;VALUE=DATE:20270329
 SUMMARY:Greek School "Independence Day" Celebration
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1pzvclw-18vc2ze@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270402
-DTEND;VALUE=DATE:20270405
-SUMMARY:Sr. GOYA Retreat (9th - 12th)
-LOCATION:R - Gymnasium\, R - Ballroom\, R - Savalas Room
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1heznpc-11vyyx8@greek-community-events
@@ -2476,6 +2056,15 @@ UID:kg3ntn-1olsxng@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270521
 DTEND;VALUE=DATE:20270522
+SUMMARY:Philoptochos Tea/Rummage
+DESCRIPTION:Saint Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kq39im-1pfrqqd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
 SUMMARY:Philoptochos Tea/Rummage
 DESCRIPTION:Saint Anthony Greek Orthodox Church
 URL:https://saint-anthonys.org/

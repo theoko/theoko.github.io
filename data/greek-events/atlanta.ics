@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Atlanta
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1jkffxu-1kkk7qo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T050000Z
-DTEND:20261223T045900Z
-SUMMARY:☦️ Forefeast of the Nativity
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:1e7skh9-134qd1v@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261223T050000Z
@@ -166,7 +157,7 @@ DTSTART:20261227T183000Z
 DTEND:20261227T190000Z
 SUMMARY:WYR Departure
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/
+URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:8vz0b0-14jm1uu@greek-community-events
@@ -609,6 +600,24 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:1hun8pz-yhk0z9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T050000Z
+DTEND:20270121T045900Z
+SUMMARY:🍇 Righteous Euthymius the Great
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
+UID:s6x8pp-ypt25k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Maximus the Confessor
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:1lqyt1s-31ecs0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270121T132000Z
@@ -625,7 +634,7 @@ DTSTART:20270121T133000Z
 DTEND:20270121T143000Z
 SUMMARY:Orthros-Maximus the Confessor
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/
+URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:6np71j-1y6yuq4@greek-community-events
@@ -634,7 +643,7 @@ DTSTART:20270121T143000Z
 DTEND:20270121T161500Z
 SUMMARY:Divine Liturgy-Maximus the Confessor
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/
+URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:1k0ukzf-zeuvbw@greek-community-events
@@ -826,6 +835,16 @@ DTSTART:20270204T132000Z
 DTEND:20270204T142500Z
 SUMMARY:TOA Divine Liturgy & Fellowship
 LOCATION:Lighthouse
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:4d2qfd-81ypjq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T220000Z
+DTEND:20270206T230000Z
+SUMMARY:Great Vespers
+LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT

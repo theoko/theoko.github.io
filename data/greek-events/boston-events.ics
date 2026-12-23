@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Boston
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:c3gflp-147b2ol@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-SUMMARY:HAA XMAS Program
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitylowell.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:16ayfaa-8b1mou@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261231
@@ -22,6 +13,16 @@ DTEND;VALUE=DATE:20270102
 SUMMARY:MBC NYE
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tnhx61-1k279wa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T163000Z
+DTEND:20270103T173000Z
+SUMMARY:Little Angels/HOPE /JOY
+LOCATION:small hall
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1u65dvl-1wn7ogb@greek-community-events
@@ -918,6 +919,19 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 05/21/2027 Saints and Feast
  s New Martyr Fast Day (Wine and Oil Allowed) Matins Gospel Reading: John 
  10:9-16 The Lord said\, "I am the door\; if any one enters\nAnnunciation 
  Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:o0fm5r-1ranqf4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:3rd Saturday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/22/2027 Saints and Feast
+ s: 3rd Saturday after Pascha\; Hieromartyr Basiliscus\; New Martyrs Demet
+ rius and Paul\; John-Vladimir\, Ruler of Serbia Epistle Reading: Acts 9:1
+ 9-31 In those days\, Saul was with the disciples at Damascu\nAnnunciation
+  Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT

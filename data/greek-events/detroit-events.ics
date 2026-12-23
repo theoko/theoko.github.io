@@ -33,15 +33,6 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:http://annunciationcathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1lqrif1-tvq2a2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261230T000000Z
-DTEND:20261230T010000Z
-SUMMARY:Assumption Book Club - Hellenic Room
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.goassumption.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1k7liac-tvq2a2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261230T000000Z
@@ -246,6 +237,15 @@ DTEND:20270124T180000Z
 SUMMARY:Nativity Dancer Pancake Breakfast Fundraiser
 DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jmkese-9eqz5z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270126T233000Z
+DTEND:20270127T020000Z
+SUMMARY:AHEPA Mtg
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:vn26wx-foe45b@greek-community-events
@@ -507,6 +507,15 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 02/22/2027 Saints and Feast
  er 1:20-21\;2:1-9 Beloved\, first of all you must understa\nAssumption Gr
  eek Orthodox Church
 URL:https://www.goassumption.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lm5rra-1fprckr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270223T233000Z
+DTEND:20270224T020000Z
+SUMMARY:AHEPA Mtg
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:zos1hn-1a13k2x@greek-community-events
@@ -871,6 +880,15 @@ DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1pcp19f-n0vpwu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270323T223000Z
+DTEND:20270324T010000Z
+SUMMARY:AHEPA Mtg
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:fjimos-yq5vtg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270325
@@ -1049,6 +1067,15 @@ DTEND;VALUE=DATE:20270419
 SUMMARY:GOYA Frappe Fundraiser
 DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:61wqtg-1v1z1m8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270418T190000Z
+DTEND:20270418T210000Z
+SUMMARY:Greek Independence Day Parade
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.goassumption.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1743m9m-toqjj@greek-community-events
@@ -1522,6 +1549,19 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 05/21/2027 Saints and Feast
  s New Martyr Fast Day (Wine and Oil Allowed) Matins Gospel Reading: John 
  10:9-16 The Lord said\, "I am the door\; if any one enters\nAssumption Gr
  eek Orthodox Church
+URL:https://www.goassumption.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:o0fm5r-1y1lrq4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:3rd Saturday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/22/2027 Saints and Feast
+ s: 3rd Saturday after Pascha\; Hieromartyr Basiliscus\; New Martyrs Demet
+ rius and Paul\; John-Vladimir\, Ruler of Serbia Epistle Reading: Acts 9:1
+ 9-31 In those days\, Saul was with the disciples at Damascu\nAssumption G
+ reek Orthodox Church
 URL:https://www.goassumption.org/
 END:VEVENT
 END:VCALENDAR
