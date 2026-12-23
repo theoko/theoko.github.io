@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Runs a plan of Dev Env AI for real on a Mac or on Windows, asks every tool for its version the way the page does, and then runs the way back. try-plan.mjs does the same on Linux.
-// Usage: node scripts/try-desktop.mjs mac|win [tool ...]   It first removes programs to have an empty computer, so it starts only on a machine of GitHub Actions, which is thrown away afterwards.
+// Usage: node scripts/try-desktop.mjs mac|win [tool ...]   The tools can also stand in TOOLS, with spaces between them. It first removes programs to have an empty computer, so it starts only on a machine of GitHub Actions, which is thrown away afterwards.
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawnSync } from 'node:child_process';
 import { TOOLS } from '../dev-env-ai/registry.js'; import { plan, script } from '../dev-env-ai/planner.js'; import { NOTES, undo, undoScript } from '../dev-env-ai/undo.js'; import { probe, readProbe } from '../dev-env-ai/doctor.js';
-const [system, ...ids] = process.argv.slice(2), win = system === 'win'; if (!['mac', 'win'].includes(system) || ids.some(id => !TOOLS.some(t => t.id === id))) { console.error('Usage: node scripts/try-desktop.mjs mac|win [tool ...]'); process.exit(2); }
+const [system, ...args] = process.argv.slice(2), ids = [...args, ...(process.env.TOOLS || '').split(/\s+/).filter(Boolean)], win = system === 'win'; if (!['mac', 'win'].includes(system) || ids.some(id => !TOOLS.some(t => t.id === id))) { console.error('Usage: node scripts/try-desktop.mjs mac|win [tool ...]'); process.exit(2); }
 if (!process.env.GITHUB_ACTIONS || process.platform !== (win ? 'win32' : 'darwin')) { console.error('This removes and installs programs. It runs only on a Mac or a Windows of GitHub Actions.'); process.exit(2); }
 
 const LIMIT = 15 * 60e3, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'plan-')), home = os.homedir(), run = (bin, args, o = {}) => { const r = spawnSync(bin, args, { encoding: 'utf8', maxBuffer: 1e9, timeout: LIMIT, killSignal: 'SIGKILL', ...o }); return { code: r.error?.code === 'ETIMEDOUT' ? 'late' : r.status, text: (r.stdout || '') + (r.stderr || '') }; };
@@ -23,15 +23,15 @@ if (win) {
 const before = have(); console.log(`Here before: ${[...before.have].map(([id, x]) => `${id} ${x.version}`).join(', ') || 'nothing'}`);
 
 // One tool at a time, so that one that fails does not hide the others. The needs of a tool come before it in the plan.
-let failed = 0; const bad = (title, text) => { failed++; console.log(`::error title=${title}::${text}`); };
+let failed = 0; const installed = new Set(); const bad = (title, text) => { failed++; console.log(`::error title=${title}::${text}`); };
 for (const s of steps) {
   const file = path.join(dir, `${s.id}.${win ? 'ps1' : 'sh'}`), at = Date.now(); fs.writeFileSync(file, script({ ...p, steps: [s], project: [] })); const r = start(file, [], { input: '' }), found = have()?.have.get(s.id), good = r.code === 0 && (!s.check || Boolean(found));
-  console.log(`${good ? 'ok  ' : 'FAIL'} ${s.id} ${found?.version || (s.check ? 'does not answer' : 'has no command to ask')} (${Math.round((Date.now() - at) / 1000)} s)${before.have.has(s.id) ? ', was here before' : ''}`); if (!good) { console.log(end(r.text)); bad(`plan on ${system}`, `${s.id} ${r.code === 'late' ? 'was stopped after 15 minutes' : r.code ? 'did not install' : 'does not answer after it was installed'}`); }
+  console.log(`${good ? 'ok  ' : 'FAIL'} ${s.id} ${found?.version || (s.check ? 'does not answer' : 'has no command to ask')} (${Math.round((Date.now() - at) / 1000)} s)${before.have.has(s.id) ? ', was here before' : ''}`); if (good) installed.add(s.id); else { console.log(end(r.text)); bad(`plan on ${system}`, `${s.id} ${r.code === 'late' ? 'was stopped after 15 minutes' : r.code ? 'did not install' : 'does not answer after it was installed'}`); }
 }
 // Then the way back: it may take away only what the scripts above noted, and all of that has to be gone afterwards.
 const notes = path.join(home, ...NOTES.split('/')), noted = new Set(fs.existsSync(notes) ? fs.readFileSync(notes, 'utf8').split(/\r?\n/).filter(Boolean) : []), away = path.join(dir, `undo.${win ? 'ps1' : 'sh'}`), from = Date.now(); fs.writeFileSync(away, undoScript({ ...p, steps }));
 const r = start(away, ['--yes'], { input: '', timeout: 40 * 60e3 }), lines = r.text.split(/\r?\n/).map(l => l.trim()), after = have(); let kept = 0;
-for (const s of undo({ ...p, steps })) { if (s.stays || !noted.has(s.id)) continue; const good = lines.includes(`${s.name} is gone.`); if (!good) { kept++; bad(`way back on ${system}`, `${s.id} is still there`); } console.log(`${good ? 'gone' : 'FAIL'} ${s.id}${after?.have.has(s.id) ? `, and ${after.have.get(s.id).version} still answers` : ''}`); }
+for (const s of undo({ ...p, steps })) { if (s.stays || !noted.has(s.id)) continue; const good = lines.includes(`${s.name} is gone.`) || (!installed.has(s.id) && lines.includes(`${s.name} is not here`)); if (!good) { kept++; bad(`way back on ${system}`, `${s.id} is still there`); } console.log(`${good ? 'gone' : 'FAIL'} ${s.id}${after?.have.has(s.id) ? `, and ${after.have.get(s.id).version} still answers` : ''}`); }
 console.log(`The way back took ${Math.round((Date.now() - from) / 1000)} s, ${kept} of ${noted.size} noted tools did not go.`); if (kept || r.code) console.log(lines.filter(l => /still here|not here|error|fail|refus|exception|cannot/i.test(l)).slice(-60).join('\n'));
 for (const [id] of before.have) if (!after?.have.has(id)) bad(`way back on ${system}`, `${id} was here before and has to stay`);
 console.log(`${steps.length} tools tried on ${system}, ${failed} failed.`); if (failed) process.exit(1);

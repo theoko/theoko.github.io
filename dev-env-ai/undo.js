@@ -18,7 +18,7 @@ const BACK = [
   [/^(sudo )?npm install -g (\S+)$/, (m, os) => ({ off: [`${m[1] || ''}npm uninstall -g ${m[2]}`], here: os === 'win' ? null : `npm ls -g ${m[2]}${quiet}` })],
   [/^pipx install (\S+)$/, m => ({ off: [`pipx uninstall ${m[1]}`], here: `pipx list --short 2>/dev/null | grep -q '^${m[1]} '` })],
   [/^pip install (\S+)$/, m => ({ off: [`pip uninstall -y ${m[1]}`] })],
-  [/^brew install (--cask )?(\S+)$/, m => ({ off: [`brew uninstall ${m[1] || ''}${m[2]}`], here: `there ${m[2]}` })],
+  [/^brew install (--cask )?(\S+)((?: \S+)*)$/, m => ({ off: [`brew uninstall ${m[1] || ''}${m[2]}${m[3]}`], here: `there ${m[2]}` })],
   [/^winget install --source winget --exact --id (\S+)$/, m => ({ off: [`winget uninstall --source winget --exact --id ${m[1]}`], here: `There '${m[1]}'` })],
   [/^brew services start (\S+)$/, m => ({ off: [`brew services stop ${m[1]}`] })],
   [/^sudo systemctl enable --now (\S+)$/, m => ({ off: [`sudo systemctl disable --now ${m[1]}`] })],
@@ -60,10 +60,10 @@ export function undoScript(p) {
   }
   L.push('#!/usr/bin/env bash', '# Takes away what the setup script installed, the last tool first.', ...TELL.map(x => '# ' + x), 'set -uo pipefail', `notes="$HOME/${NOTES}"; sure=\${1:-}; yes=; [ "$sure" = --yes ] && yes=-y`, `there() { ${HAVE[p.os]}; }`, ...(p.os === 'fedora' ? [NAMES] : []), 'noted() { grep -qx "$1" "$notes" 2>/dev/null; }',
     'wanted() {', '  if [ "$sure" = --yes ]; then noted "$1" && return 0; echo "$2 stays, because the setup script has no note that it installed it."; return 1; fi', '  if noted "$1"; then printf \'Remove %s? [y/N] \' "$2"; else printf \'The setup script has no note that it installed %s, so it may have been here before. Remove it all the same? [y/N] \' "$2"; fi', '  read -r answer || return 1; case "$answer" in [yY]*) return 0;; *) return 1;; esac', '}',
-    'gone() { # id, name, program', '  hash -r; echo "$2 is gone."; if [ -n "$3" ] && command -v "$3" >/dev/null 2>&1; then echo "Another copy still answers: $(command -v "$3")"; fi', '  if [ -f "$notes" ]; then grep -vx "$1" "$notes" > "$notes.new"; mv "$notes.new" "$notes"; fi', '}', 'left() { echo "$1 is still here. The lines above say why."; }', '');
+    'gone() { # id, name, program', '  hash -r; echo "$2 is gone."; if [ -n "$3" ] && command -v "$3" >/dev/null 2>&1; then echo "Another copy still answers: $(command -v "$3")"; fi', '  forget "$1"', '}', 'forget() { if [ -f "$notes" ]; then grep -vx "$1" "$notes" > "$notes.new"; mv "$notes.new" "$notes"; fi; }', 'left() { echo "$1 is still here. The lines above say why."; }', '');
   for (const s of steps) {
     if (s.stays) { L.push(`echo ${q(`${s.name} ${s.stays}`)}`, ''); continue; } const here = s.here || (s.bin ? `command -v ${s.bin}${quiet}` : ''), end = [`gone ${s.id} ${q(s.name)} ${q(s.bin)}`, ...(s.leaves ? [`echo ${q(`What stays on the disk: ${s.leaves}.`)}`] : [])].join('; ');
-    L.push(...(here ? [`if ! { ${here}; }; then echo ${q(`${s.name} is not here`)}`, `elif wanted ${s.id} ${q(s.name)}; then`] : [`if wanted ${s.id} ${q(s.name)}; then`]), ...s.commands.map(c => '  ' + c), here ? `  if { ${here}; }; then left ${q(s.name)}; else ${end}; fi` : `  ${end}`, 'fi', '');
+    L.push(...(here ? [`if ! { ${here}; }; then echo ${q(`${s.name} is not here`)}; forget ${s.id}`, `elif wanted ${s.id} ${q(s.name)}; then`] : [`if wanted ${s.id} ${q(s.name)}; then`]), ...s.commands.map(c => '  ' + c), here ? `  if { ${here}; }; then left ${q(s.name)}; else ${end}; fi` : `  ${end}`, 'fi', '');
   }
   L.push("echo 'Done.'"); return L.join('\n') + '\n';
 }

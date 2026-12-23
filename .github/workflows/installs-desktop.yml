@@ -14,6 +14,15 @@ on:
       - scripts/try-desktop.mjs
       - .github/workflows/installs-desktop.yml
   workflow_dispatch:
+    inputs:
+      system:
+        description: Where
+        type: choice
+        options: [both, mac, win]
+        default: both
+      tools:
+        description: Only these tools, with spaces between them, such as "mongodb redis". Empty for all.
+        type: string
 
 permissions:
   contents: read
@@ -21,14 +30,12 @@ permissions:
 jobs:
   desktop:
     name: ${{ matrix.system }}
-    runs-on: ${{ matrix.image }}
+    runs-on: ${{ matrix.system == 'mac' && 'macos-latest' || 'windows-latest' }}
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { system: mac, image: macos-latest }
-          - { system: win, image: windows-latest }
+        system: ${{ fromJSON((inputs.system == 'mac' && '["mac"]') || (inputs.system == 'win' && '["win"]') || '["mac","win"]') }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -37,4 +44,6 @@ jobs:
         with:
           node-version: 22
       - name: The plan installs what it says, and the way back takes it away
+        env:
+          TOOLS: ${{ inputs.tools }}
         run: node scripts/try-desktop.mjs ${{ matrix.system }}
