@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 3.42.0 (2026-12-23)
+
+### Argus
+- Claude can search with Argus by itself. The program `argus/mcp.mjs` gives it eight tools: search, run a saved manifest, whether a subject is growing, who is behind it, what it is built on, which papers were retracted, its other names, and why a link did not come up. It needs Node.js and no key, opens no port, writes nothing and asks only the sources that the page asks. The new section "Ask from Claude" has the steps, and shows the exact text that Claude gets.
+- Bluesky is asked only for posts of the chosen time. Before, a search of the last month could bring posts of any age.
+- When Crossref knows only the year or the month of a paper, the result shows only that. Before, "2026" became "2026-01-01". When two sources have the same paper, the more exact date stays.
+
+### tSearch
+- The part of the program for Claude that speaks the protocol and checks the arguments stands in `assets/lib` now, so that Argus uses the same one.
+
 ## 3.41.0 (2026-12-23)
 
 ### tSearch

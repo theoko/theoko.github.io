@@ -7,9 +7,8 @@ import { events, findCompany } from '../stock-trends/following.js';
 import { title as proper } from '../stock-trends/daily.js';
 import { BANDS, PARTS, bandOf, rowOf, verdict } from '../stock-trends/gauge.js';
 import { CITIES } from '../greek-events/cities.js';
+import { AskError, check, day, text, tool, whole, yes } from '../assets/lib/tools.js';
 
-const text = (description, more = {}) => ({ type: 'string', minLength: 1, maxLength: 300, description, ...more }), whole = (description, minimum, maximum, def) => ({ type: 'integer', minimum, maximum, default: def, description }), day = d => text(d, { pattern: '^\\d{4}-\\d{2}-\\d{2}$' });
-const tool = (name, title, description, properties, required = []) => ({ name, title, description, inputSchema: { type: 'object', properties, required, additionalProperties: false }, annotations: { title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } });
 export const TOOLS = [
   tool('search', 'Search tSearch', 'Search thousands of Wikipedia articles and short notes on markets, finance, technology, science, history and Greece. Returns ranked pages with a passage from each, and the sentences that fit the question best. Works in English and with Greek titles.', { query: text('What to look for, in words'), limit: whole('How many pages', 1, 20, 8) }, ['query']),
   tool('get_node', 'Read a page', 'The full text that tSearch keeps of one page, its place among the most linked pages, the topic it belongs to and its strongest links.', { name: text('Title of the page. Other names work too, such as WW2 or Ελλάδα') }, ['name']),
@@ -18,26 +17,13 @@ export const TOOLS = [
   tool('community_summary', 'The topic around a page', 'The group of closely linked pages that a page belongs to: how large it is, its main words and its most linked members.', { name: text('Title of any page of the group'), limit: whole('How many members', 1, 60, 20) }, ['name']),
   tool('company_filings', 'Public filings about a company', 'What was filed about a US listed company in the last four weeks or so: trades of its insiders (SEC Form 4), holders of over 5% (Schedules 13D and 13G) and trades of House members. Each line has the link to the filing. Research only, not advice.', { company: text('Ticker or name, such as NVDA or Apple') }, ['company']),
   tool('filings_day', 'The filings of one day', 'What insiders, House members and large holders filed on one trading day in the US, with links. Research only, not advice.', { day: day('The day as YYYY-MM-DD. Leave it out for the latest one') }),
-  tool('fear_and_greed', 'Fear and greed for one company', 'How a US listed company stands between 0, panic, and 100, euphoria, by its closing prices, and what came of buying at that level since 2022. Without a company: those that known funds own, the most fearful first. The prices are weeks old. Research only, not advice.', { company: text('Ticker or name. Leave it out for the list'), greedy: { type: 'boolean', default: false, description: 'The greediest first instead' }, limit: whole('How many companies of the list', 1, 50, 15) }),
-  tool('greek_events', 'Greek community events', `Events of Greek parishes, associations, museums and festivals, read every day from their own calendars. Cities: ${CITIES.map(c => c.en).join(', ')}.`, { city: text('Name of the city, in English or Greek'), from: day('First day as YYYY-MM-DD. Leave it out for today in that city'), days: whole('How many days', 1, 60, 7), regular: { type: 'boolean', default: false, description: 'Also the regular programme, such as classes and office hours' } }, ['city']),
+  tool('fear_and_greed', 'Fear and greed for one company', 'How a US listed company stands between 0, panic, and 100, euphoria, by its closing prices, and what came of buying at that level since 2022. Without a company: those that known funds own, the most fearful first. The prices are weeks old. Research only, not advice.', { company: text('Ticker or name. Leave it out for the list'), greedy: yes('The greediest first instead'), limit: whole('How many companies of the list', 1, 50, 15) }),
+  tool('greek_events', 'Greek community events', `Events of Greek parishes, associations, museums and festivals, read every day from their own calendars. Cities: ${CITIES.map(c => c.en).join(', ')}.`, { city: text('Name of the city, in English or Greek'), from: day('First day as YYYY-MM-DD. Leave it out for today in that city'), days: whole('How many days', 1, 60, 7), regular: yes('Also the regular programme, such as classes and office hours') }, ['city']),
   tool('status', 'How fresh the data is', 'When each collection behind the other tools was last read, and how much it holds.', {}),
 ];
 
-/** A request that the assistant can correct. Everything else that goes wrong is a fault of the server. */
-export class AskError extends Error {}
-/** The arguments with defaults filled in, or an AskError that says what to change. */
-export function checked(name, args = {}) {
-  const t = TOOLS.find(x => x.name === name), S = t.inputSchema, out = {}; if (!args || typeof args !== 'object' || Array.isArray(args)) throw new AskError('The arguments must be an object.');
-  for (const k of Object.keys(args)) if (!Object.hasOwn(S.properties, k)) throw new AskError(`${name} has no argument "${k.slice(0, 40)}". It takes ${Object.keys(S.properties).join(', ') || 'none'}.`);
-  for (const [k, p] of Object.entries(S.properties)) {
-    let v = args[k]; if (v == null || v === '') { if (S.required.includes(k)) throw new AskError(`${name} needs "${k}": ${p.description}.`); if (p.default !== undefined) out[k] = p.default; continue; }
-    if (p.type === 'string') { if (typeof v !== 'string') throw new AskError(`"${k}" must be text.`); v = v.trim(); if (!v || v.length > p.maxLength) throw new AskError(`"${k}" must have 1 to ${p.maxLength} characters.`); if (p.pattern && (!new RegExp(p.pattern).test(v) || Number.isNaN(Date.parse(v)) || new Date(v + 'T00:00Z').toISOString().slice(0, 10) !== v)) throw new AskError(`"${k}" must be a real day written as YYYY-MM-DD.`); }
-    else if (p.type === 'integer') { if (!Number.isInteger(v)) throw new AskError(`"${k}" must be a whole number.`); if (v < p.minimum || v > p.maximum) throw new AskError(`"${k}" must be from ${p.minimum} to ${p.maximum}.`); }
-    else if (typeof v !== 'boolean') throw new AskError(`"${k}" must be true or false.`);
-    out[k] = v;
-  }
-  return out;
-}
+export { AskError };
+export const checked = (name, args) => check(TOOLS, name, args);
 
 const nf = n => n.toLocaleString('en-US'), many = (n, one, more = one + 's') => `${nf(n)} ${n === 1 ? one : more}`, SITE = 'https://theoko.github.io', link = d => (d.note ? `${SITE}/tsearch/?note=${encodeURIComponent(d.note)}` : d.url), kind = d => (d.note ? 'note' : 'Wikipedia'), when = iso => `${iso.slice(0, 10)}${iso.length > 10 ? ` ${iso.slice(11, 16)} UTC` : ''}`;
 const first = d => { const s = sentences(d.b)[0] || ''; return s.length > 170 ? s.slice(0, 160).replace(/\s+\S*$/, '') + '…' : s; };

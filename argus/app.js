@@ -169,6 +169,7 @@ fill($('#gtable'), ['https://example.org/', 'http://2130706433/', 'http://0177.0
 fill($('#etable'), Object.entries(ERRORS).map(([k, v]) => h('tr', {}, h('td', { class: 'mono small' }, k), h('td', {}, v))));
 $('#fold').onclick = () => fold(!left.classList.contains('folded'));
 const wakes = $('#fWake'); wakes.checked = !data.asleep; wakes.onchange = () => { data.asleep = !wakes.checked; store.set(data); if (wakes.checked) wake(parse()); };
-rest(); pills(); form(parse()); tabs($('.tabs'));
+rest(); pills(); form(parse());
+let connected = false; tabs($('.tabs'), id => { if (id !== 'claude' || connected) return; connected = true; const at = $('[data-panel=claude]'); import('./claude-page.js').then(x => x.claudePage(at, () => box.value), () => { connected = false; fill(at, h('div', { class: 'note bad' }, 'This part did not load. Check your connection and open it again.')); }); });
 for (const [n, x] of await recall()) seen.set(n, x);
 keep(true);
