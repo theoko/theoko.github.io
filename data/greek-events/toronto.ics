@@ -6,6 +6,36 @@ X-WR-CALNAME:Greek events: Toronto
 X-WR-TIMEZONE:America/Toronto
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
+UID:1xlmok3-xt571o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T140000Z
+DTEND:20261223T150000Z
+SUMMARY:The 10 Maryrs of Crete\, Divine Liturgy
+LOCATION:66 Gough Avenue\, Toronto
+DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-irene-chrisovalantou
+END:VEVENT
+BEGIN:VEVENT
+UID:yxqhdt-n6jws@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T124500Z
+DTEND:20261224T134500Z
+SUMMARY:Holy Communion (by dispensation of those working)
+LOCATION:66 Gough Avenue\, Toronto
+DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-irene-chrisovalantou
+END:VEVENT
+BEGIN:VEVENT
+UID:sjwyyx-rb381l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T140000Z
+DTEND:20261224T160000Z
+SUMMARY:Service of the Great Hours of Christmas
+LOCATION:66 Gough Avenue\, Toronto
+DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-irene-chrisovalantou
+END:VEVENT
+BEGIN:VEVENT
 UID:nbvpyz-1s2oftw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T150000Z
@@ -13,6 +43,26 @@ DTEND:20261224T163000Z
 SUMMARY:Vesperal Liturgy of St. Basil for Nativity
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:xdrvib-1bknxbw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T233000Z
+DTEND:20261225T013000Z
+SUMMARY:Christmas Eve\, Vesperal Divine Liturgy
+LOCATION:1385 Warden Avenue\, Toronto
+DESCRIPTION:St. John the Baptist Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-john
+END:VEVENT
+BEGIN:VEVENT
+UID:ui14dq-7xb37e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T000000Z
+DTEND:20261225T033000Z
+SUMMARY:Divine Liturgy of Christmas
+LOCATION:66 Gough Avenue\, Toronto
+DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-irene-chrisovalantou
 END:VEVENT
 BEGIN:VEVENT
 UID:1jtcymz-dqwlih@greek-community-events
@@ -24,6 +74,27 @@ DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
+UID:1xx5z5k-mfibcs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T133000Z
+DTEND:20261225T163000Z
+SUMMARY:The Nativity According to the Flesh of Our Lord Jesus Christ
+LOCATION:1385 Warden Avenue\, Toronto
+DESCRIPTION:St. John the Baptist Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-john
+END:VEVENT
+BEGIN:VEVENT
+UID:nl4vxf-8zrjxw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T134500Z
+DTEND:20261225T163000Z
+SUMMARY:The Nativ. of Our Lord\, God & Saviour Jesus Christ\, Orthros & Di
+ vine Liturgy
+LOCATION:66 Gough Avenue\, Toronto
+DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-irene-chrisovalantou
+END:VEVENT
+BEGIN:VEVENT
 UID:19ecn0x-fwdnvl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T133000Z
@@ -31,6 +102,28 @@ DTEND:20261227T164500Z
 SUMMARY:Orthros & D. Liturgy
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:l43nzf-1wr4r4e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T164500Z
+SUMMARY:Sun After the Nativity\, St. Stephen the First Martyr\, Orthros & 
+ Divine Liturgy
+LOCATION:66 Gough Avenue\, Toronto
+DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-irene-chrisovalantou
+END:VEVENT
+BEGIN:VEVENT
+UID:18yy34n-1s6tl4i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T134500Z
+DTEND:20261227T163000Z
+SUMMARY:Sunday After the Nativity of Christ\; Saint Stephen the First Mart
+ yr\, Matins (Orthros) & Divine Liturgy
+LOCATION:1385 Warden Avenue\, Toronto
+DESCRIPTION:St. John the Baptist Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-john
 END:VEVENT
 BEGIN:VEVENT
 UID:1sovzsh-17g0xxn@greek-community-events
