@@ -15,7 +15,7 @@ if (own) for (const t of TOOLS) for (const p of (t[own[1]] || '').split(' ').fil
 for (const t of own ? [] : TOOLS) {
   if (t.brew?.startsWith('cask:')) jobs.push(['brew cask', t.brew.slice(5), () => has(`https://formulae.brew.sh/api/cask/${t.brew.slice(5)}.json`)]);
   else if (t.brew && !t.brew.includes('/')) jobs.push(['brew', t.brew, () => has(`https://formulae.brew.sh/api/formula/${encodeURIComponent(t.brew)}.json`)]);
-  else if (t.brew) { const [o, r, f] = t.brew.split('/'); jobs.push(['brew tap', t.brew, async () => { for (const d of ['Formula/', '']) { const x = await has(`https://raw.githubusercontent.com/${o}/homebrew-${r}/HEAD/${d}${f}.rb`); if (x === true) return true; } return false; }]); }
+  else for (const name of t.brew?.split(' ') || []) { const [o, r, f] = name.split('/'); jobs.push(['brew tap', name, async () => { for (const d of ['Formula/', '']) { const x = await has(`https://raw.githubusercontent.com/${o}/homebrew-${r}/HEAD/${d}${f}.rb`); if (x === true) return true; } return false; }]); }
   if (t.winget && gh) jobs.push(['winget', t.winget, () => has(`https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/${t.winget[0].toLowerCase()}/${t.winget.replace(/\./g, '/')}`, gh)]);
   for (const n of [t.npm, t.pipx].filter(Boolean)) jobs.push([t.npm === n ? 'npm' : 'pypi', n, () => has(t.npm === n ? `https://registry.npmjs.org/${n}` : `https://pypi.org/pypi/${n}/json`)]);
   for (const x of t.code || []) { const [p, n] = x.split('.'); jobs.push(['vscode', x, async () => ((await retired()).has(x.toLowerCase()) ? false : has(`https://${p}.gallery.vsassets.io/_apis/public/gallery/publisher/${p}/extension/${n}/latest/assetbyname/Microsoft.VisualStudio.Code.Manifest`))]); }
