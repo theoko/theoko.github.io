@@ -17,6 +17,18 @@ URL:https://helleniccentre.org/event/the-hellenic-engineers-society-of-gre
  at-britain-32nd-anniversary-dinner-dance/
 END:VEVENT
 BEGIN:VEVENT
+UID:1rtrmkp-17ywfsw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Great Vespers for the Feast of the Circumcision of our Lord and St
+  Basil the Great will be followed by the traditional cutting of the Archd
+ iocesan Vasilopita.
+DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the 
+ Baptist
+URL:https://stanthony.uk/
+END:VEVENT
+BEGIN:VEVENT
 UID:onk1i8-cigdq6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T113000Z
