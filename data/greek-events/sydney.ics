@@ -145,12 +145,12 @@ DESCRIPTION:Greek Orthodox Parish and Community of Kogarah
 URL:https://kogarahgreekorthodox.org.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ampuum-kmy4ni@greek-community-events
+UID:1xnzpis-kmy4ni@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T203000Z
 DTEND:20261227T000000Z
-SUMMARY:Sunday After Nativity \, First Martyr Stephanos\, Matins\, Divine 
- Liturgy
+SUMMARY:Sunday After Nativity\, First Martyr Stephanos\, Matins\, Divine L
+ iturgy
 LOCATION:Parramatta
 DESCRIPTION:Greek Orthodox Parish of St Ioannis
 URL:https://stioannis.org/church-services-english/
@@ -219,12 +219,12 @@ DESCRIPTION:Parish of All Saints
 URL:https://www.allsaints.com.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:1jmaqe7-xrqmrc@greek-community-events
+UID:1kz982z-xrqmrc@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270104T193000Z
 DTEND:20270104T233000Z
-SUMMARY:Eve of Theophany Service of the Hours\, Vespers\, Divine Liturgy o
- f St Basil\, Great Blessing Service
+SUMMARY:Eve of Theophany\, Service of the Hours\, Vespers\, Divine Liturgy
+  of St Basil\, Great Blessing Service
 LOCATION:Parramatta
 DESCRIPTION:Greek Orthodox Parish of St Ioannis
 URL:https://stioannis.org/church-services-english-alt/
@@ -303,6 +303,16 @@ DESCRIPTION:Greek Orthodox Parish of St Ioannis
 URL:https://stioannis.org/church-services-english-alt/
 END:VEVENT
 BEGIN:VEVENT
+UID:cyg7bg-1jemm9b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T020000Z
+DTEND:20270110T100000Z
+SUMMARY:then at Carss Park the Blessing of the Waters
+LOCATION:Parramatta
+DESCRIPTION:Followed by Festival\nGreek Orthodox Parish of St Ioannis
+URL:https://stioannis.org/church-services-english-alt/
+END:VEVENT
+BEGIN:VEVENT
 UID:11fkueh-1d02kf3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270116T200000Z
@@ -366,11 +376,11 @@ DESCRIPTION:Parish of All Saints
 URL:https://www.allsaints.com.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:1jj99ob-148i58o@greek-community-events
+UID:ltjdp8-148i58o@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270123T203000Z
 DTEND:20270124T000000Z
-SUMMARY:14 LUKE\, Matins\, D. Liturgy
+SUMMARY:14th Sunday of Luke\, Matins\, D. Liturgy
 LOCATION:Parramatta
 DESCRIPTION:Greek Orthodox Parish of St Ioannis
 URL:https://stioannis.org/church-services-english-alt/
@@ -425,15 +435,6 @@ SUMMARY:ZACCHAEUS\, Matins\, D. Liturgy
 LOCATION:Parramatta
 DESCRIPTION:Greek Orthodox Parish of St Ioannis
 URL:https://stioannis.org/church-services-english-alt/
-END:VEVENT
-BEGIN:VEVENT
-UID:y1gmye-1nzwsnx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270202
-DTEND;VALUE=DATE:20270203
-SUMMARY:News & Events
-DESCRIPTION:Greek Orthodox Parish of St Ioannis
-URL:https://stioannis.org/news-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:1fv6i7u-iqm42s@greek-community-events

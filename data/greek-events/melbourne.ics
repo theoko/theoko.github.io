@@ -28,6 +28,17 @@ DESCRIPTION:Greek Orthodox Parish of St Paraskevi
 URL:https://www.stparaskevi.org.au/holy-services-events-programme/
 END:VEVENT
 BEGIN:VEVENT
+UID:q00lqy-1gcaqzi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T201500Z
+DTEND:20261227T000000Z
+SUMMARY:Sunday after the Nativity\, The holy and righteous Ancestors of Go
+ d\, Resurrectional Matins and Divine Liturgy
+LOCATION:22 Marsden Crescent\, St Albans
+DESCRIPTION:Greek Orthodox Parish of St Paraskevi
+URL:https://www.stparaskevi.org.au/holy-services-events-programme/
+END:VEVENT
+BEGIN:VEVENT
 UID:15ajg0k-5embv7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270102T000000Z
