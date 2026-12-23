@@ -29,7 +29,7 @@ test('coats: the two messages carry the number, the venue and the pick-up hours,
   st.settings.venue = 'Bar'; st.settings.pickup = '11:00 - 15:00'; assert.equal(forgotText(it, st, 'el'), 'Bar: Περάσατε τόσο ωραία που ξεχάσατε το παλτό σας!\nΔεν χρειάζεται να καλέσετε, απλά περάστε μεταξύ 11:00 - 15:00 αυτή την εβδομάδα για να το παραλάβετε! 😊\nΑριθμός Επιβεβαίωσης: 25'); assert.match(ticketText(it, st, 'https://x.example/#t=a', 'en'), /^Welcome to Bar!\nConfirmation number: 25\nYour ticket: https:/);
 });
 test('coats: closing the night drops personal details and keeps coats that are still inside', () => {
-  let st = C.fresh(); const a = into(st, { hanger: 1, phone: '+12025550143', name: 'Sam', paid: true }), b = into(a.state, { hanger: 2, phone: '+12025550144' }); st = C.closeNight(C.giveBack(b.state, a.item.id).state);
+  let st = { ...C.fresh(), night: { started: 1.79e12 } }; const a = into(st, { hanger: 1, phone: '+12025550143', name: 'Sam', paid: true }), b = into(a.state, { hanger: 2, phone: '+12025550144' }); st = C.closeNight(C.giveBack(b.state, a.item.id).state);
   assert.deepEqual(st.items.map(i => i.hanger), [2]); assert.equal(st.items[0].phone, '+12025550144'); assert.ok(!JSON.stringify(st.past).includes('0143')); assert.deepEqual([st.past[0].total, st.past[0].returned, st.past[0].left, st.past[0].paid], [2, 1, 1, 3]);
   assert.deepEqual(C.readBackup(JSON.stringify(st)).items.map(i => i.hanger), [2]); assert.throws(() => C.readBackup('{"v":1,"items":[{}],"past":[]}')); assert.throws(() => C.readBackup('[]'));
 });

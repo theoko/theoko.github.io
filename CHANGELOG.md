@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 3.43.0 (2026-12-23)
+
+### GetMyCoat
+- "Taken tonight", "Paid" and the hours of the evening count only this night. A coat that stayed from an earlier night was counted again every night until somebody came for it, with its money, so the till did not agree with the page. Such a coat is still inside and on the list.
+- Money belongs to the night it was paid on. A coat of yesterday that is paid today counts today, on this page, in "All nights" and on a second device.
+- When nobody closed the last night, the desk and the page of the night say so. One button closes it at the moment it ended, and what happened tonight stays in tonight.
+
+### All pages
+- The numbers beside a chart always say what their line stands for. In a chart of whole numbers a line at 2.5 said "3", and a small chart could have "1" twice.
+
 ## 3.42.0 (2026-12-23)
 
 ### Argus
