@@ -500,6 +500,15 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 12/28/2026 Saints and Feast
 URL:https://www.goassumption.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:ehwjvr-gvw6yj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261228T230000Z
+DTEND:20261229T020000Z
+SUMMARY:GOYA Christmas Party
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:16g2aid-6st1yu@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261229T010000Z

@@ -24,6 +24,15 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnickaa.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:ehwjvr-gvw6yj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261228T230000Z
+DTEND:20261229T020000Z
+SUMMARY:GOYA Christmas Party
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:16g2aid-6st1yu@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261229T010000Z
