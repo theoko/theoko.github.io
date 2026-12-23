@@ -27,7 +27,6 @@ export const SITES = {
       { name: 'St. Irene Chrisovalantou Greek Orthodox Church', address: '66 Gough Avenue, Toronto', page: 'https://www.greekcommunity.org/st-irene-chrisovalantou' },
       { name: 'Greek Orthodox Cathedral Annunciation Of The Virgin Mary Church', address: '136 Sorauren Avenue, Toronto', page: 'https://www.greekcommunity.org/the-virgin-mary-cathedral' },
     ] }),
-    S('Metamorphosis Pou Sotiros Greek Orthodox Church', 'church', 'https://metamorphosischurch.ca/', '40 Donlands Avenue, Toronto'),
     S('All Saints Greek Orthodox Church', 'church', 'https://www.allsaintstoronto.ca/', '3125 Bayview Avenue, Toronto', ['https://www.allsaintstoronto.ca/services-events']),
     S('Greek Orthodox Cathedral Annunciation Of The Virgin Mary Church', 'church', 'http://www.panagia.ca/', 'Toronto'),
     S('Sts. Constantine & Helen Greek Orthodox Church', 'church', 'http://www.stsconstantineandhelen.com/', 'Toronto'),

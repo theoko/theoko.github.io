@@ -37,7 +37,7 @@ export function microEvents(html, opt) {
 /** "5:00 PM", "17:00" or "7 pm" as minutes, otherwise null. */
 export function clock(text) { const m = String(text).match(/(?:^|[^\d:])(\d{1,2})(?::(\d\d))?\s*([ap])\.?\s?m\b/i) || String(text).match(/(?:^|[^\d:])([01]?\d|2[0-3]):(\d\d)(?!\d)/); if (!m) return null; const h = +m[1], half = m[3]?.toLowerCase(); if (half ? h < 1 || h > 12 : h > 23) return null; return (half ? (h % 12) + (half === 'p' ? 12 : 0) : h) * 60 + +(m[2] || 0); }
 /** Headings that name a part of the page and not an event. */
-const MENU = /^\W*(((our|upcoming|latest|recent|all|parish|church|community|past|more|next) )*(events?|calendar|news|posts?|announcements?|bulletins?|newsletters?|updates|archives?)|follow( us)?|connect( with us)?|contact( us)?|about( us)?|subscribe|share( this)?|search|menu|home|donate|what.?s on|read more|office hours|opening hours|quick links|categories|tags|comments|gallery)\W*$/i;
+const MENU = /^\W*(((our|upcoming|latest|recent|all|parish|church|community|past|more|next) )*(events?|calendar|news|posts?|announcements?|bulletins?|newsletters?|updates|archives?)( (and|&) (events?|calendar|news|announcements?|updates))?|follow( us)?|connect( with us)?|contact( us)?|about( us)?|subscribe|share( this)?|search|menu|home|donate|what.?s on|read more|office hours|opening hours|quick links|categories|tags|comments|gallery)\W*$/i;
 /** The link that a heading stands in: a card is often one big link. */
 const around = (src, i) => { const a = src.lastIndexOf('<a ', i); return a < 0 || i - a > 3000 || src.slice(a, i).includes('</a>') ? '' : src.slice(a, src.indexOf('>', a) + 1).match(/\shref\s*=\s*["']([^"'#][^"']*)["']/i)?.[1] || ''; };
 const at = (d, min) => `${d}T${pad(Math.floor(min / 60))}:${pad(min % 60)}`;
