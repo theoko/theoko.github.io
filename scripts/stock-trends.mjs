@@ -5,7 +5,7 @@ import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'
 import { Net, pool } from './lib/net.mjs'; import { lobbyYears, mayLack } from './lib/years.mjs';
 import { daysOf as briefs, feedXml, feedJson } from '../stock-trends/daily.js';
 import { limits } from '../stock-trends/market.js';
-import { offered, samePrice } from '../stock-trends/deals.js'; import { proceeds } from '../stock-trends/sales.js';
+import { offered, samePrice } from '../stock-trends/deals.js'; import { SALES_VERSION, proceeds } from '../stock-trends/sales.js';
 import { parseFormIndex, parseForm4, parseHolder, parseHouseIndex, parsePtr, PTR_VERSION, parseLobby, parseFeed, isAd, headline } from '../stock-trends/parse.js';
 const { values: a } = parseArgs({ options: { days: { type: 'string', default: '30' }, minutes: { type: 'string', default: '45' }, only: { type: 'string', default: 'insiders,congress,lobbying,tickers,news' }, out: { type: 'string', default: 'data/stock-trends' }, keep: { type: 'string', default: '45' } } });
 const OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, only = new Set(a.only.split(','));
@@ -36,17 +36,23 @@ async function offerings(filed, rows) {
   }, until);
   return found;
 }
-/** Trades that were saved before their footnotes were read. Those filings are read once more, only for that: the side that lacks `w` is replaced, and the other one stays. */
+/**
+ * Trades that were saved before their footnotes were read. Those filings are read once more, only for that: the side that lacks `w` is replaced, and the other one stays.
+ * When the rules for sales have changed, the sales that they may judge in another way are read again too. A plan, taxes and an offering stay as they are.
+ */
+let salesRead = read('index.json')?.sales || 1;
 async function reread() {
+  const stale = r => r.w == null || (!r.b && salesRead < SALES_VERSION && !/^[dto]$/.test(r.w)); let late = false;
   const files = fs.existsSync(path.join(OUT, 'insiders')) ? fs.readdirSync(path.join(OUT, 'insiders')).filter(f => /^\d{4}-\d\d-\d\d\.json$/.test(f)).sort().reverse() : []; let read1 = 0, failed = 0, offers = 0;
   for (const f of files) {
-    if (Date.now() > until) { report.push('edgar: out of time, next run reads the older footnotes'); break; }
-    const rows = read(`insiders/${f}`) || [], lack = new Set(rows.filter(r => r.w == null).map(r => r.u + r.b)), old = [...new Set(rows.filter(r => r.w == null).map(r => r.u))]; if (!old.length) continue;
+    if (Date.now() > until) { report.push('edgar: out of time, next run reads the older footnotes'); late = true; break; }
+    const rows = read(`insiders/${f}`) || [], lack = new Set(rows.filter(stale).map(r => r.u + r.b)), old = [...new Set(rows.filter(stale).map(r => r.u))]; if (!old.length) continue;
     const got = await pool(old, 6, async u => { const x = await net.get(`${ARCHIVE}edgar/data/${u}`), p = x.ok ? parseForm4(x.body) : null; return p && [u, rowsOf(p, u).filter(r => lack.has(u + r.b))]; }, until), now = new Map(got.results.filter(Boolean)), fresh = [...now.values()].flat();
     failed += old.length - now.size; read1 += now.size; if (!now.size) continue; offers += await offerings(f.slice(0, 10), fresh);
-    write(`insiders/${f}`, [...rows.filter(r => r.w != null || !now.has(r.u)), ...fresh].sort((x, y) => y.v - x.v));
+    write(`insiders/${f}`, [...rows.filter(r => !lack.has(r.u + r.b) || !now.has(r.u)), ...fresh].sort((x, y) => y.v - x.v));
   }
   if (read1 + failed) { report.push(`edgar: footnotes of ${read1} older filings read, ${failed} did not answer, ${offers} trades at the price of an offering`); log(report.at(-1)); }
+  if (!late && failed <= read1 * 0.02) salesRead = SALES_VERSION;
 }
 
 /** Insider trades and 5% holders, both read from EDGAR's daily form index. */
@@ -135,7 +141,7 @@ async function news() {
 const jobs = []; if (only.has('news')) jobs.push(news()); if (only.has('insiders')) jobs.push(edgar()); if (only.has('congress')) jobs.push(congress()); if (only.has('lobbying')) jobs.push(lobbying()); if (only.has('tickers')) jobs.push(tickers());
 for (const r of await Promise.allSettled(jobs)) if (r.status === 'rejected') report.push('failed: ' + r.reason?.stack?.split('\n').slice(0, 2).join(' '));
 const daysOf = d => { try { return fs.readdirSync(path.join(OUT, d)).filter(f => /^\d{4}.*\.json$/.test(f)).map(f => f.slice(0, 10)).sort().reverse(); } catch { return []; } };
-const have = { insiders: daysOf('insiders'), holders: daysOf('holders') }; write('index.json', { updated: new Date().toISOString().slice(0, 16) + 'Z', ...have });
+const have = { insiders: daysOf('insiders'), holders: daysOf('holders') }; write('index.json', { updated: new Date().toISOString().slice(0, 16) + 'Z', ...have, sales: salesRead });
 /** Every trading day on file in words: one file for the page, two for feed readers. */
 if (have.insiders.length) {
   const files = k => Object.fromEntries(have[k].map(d => [d, read(`${k}/${d}.json`) || []])), insiders = files('insiders'); let known = null, highs = {}; try { known = JSON.parse(fs.readFileSync(path.join(OUT, '../backtest/moves.json'), 'utf8')); } catch { report.push('highs: no prices to compare with'); }

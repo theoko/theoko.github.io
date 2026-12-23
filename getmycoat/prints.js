@@ -17,11 +17,13 @@ export function setup(tools) { ({ t, btn, qr, state, save, tab, app, head, copy 
 const paper = () => h('style', {}, '@page{size:A4;margin:0}'), dir = l => (G[l].rtl ? 'rtl' : 'ltr');
 const money = (n, currency, l) => { try { return new Intl.NumberFormat(G[l].locale, { style: 'currency', currency, numberingSystem: 'latn' }).format(n); } catch { return n.toFixed(2); } };
 
+/** What guests pay, with the things that cost something else in the words of the venue. What is free is for the staff to know. */
+const cost = (g, S, l) => h('p', { class: 'cost' }, `${g.each}: `, h('b', {}, money(S.price, S.currency, l)), (S.kinds || []).filter(k => k.p > 0).map(k => [' · ', h('span', { dir: 'auto' }, k.n), ' ', h('b', {}, money(k.p, S.currency, l))]));
 function sheet({ langs, price }, S, link) {
-  const [a, ...rest] = langs, g = G[a]; return h('section', { class: `a4 post${rest.length > 2 ? ' many' : rest.length ? '' : ' solo'}`, lang: a, dir: dir(a) }, S.venue && h('p', { class: 'venue', dir: 'auto' }, S.venue), h('h2', {}, g.h), qr(link), h('ol', {}, g.steps.map(s => h('li', {}, h('span', {}, s)))), price && h('p', { class: 'cost' }, `${g.each}: `, h('b', {}, money(S.price, S.currency, a))),
+  const [a, ...rest] = langs, g = G[a]; return h('section', { class: `a4 post${rest.length > 2 ? ' many' : rest.length ? '' : ' solo'}`, lang: a, dir: dir(a) }, S.venue && h('p', { class: 'venue', dir: 'auto' }, S.venue), h('h2', {}, g.h), qr(link), h('ol', {}, g.steps.map(s => h('li', {}, h('span', {}, s)))), price && cost(g, S, a),
     rest.length > 0 && h('div', { class: 'also' }, rest.map(l => h('div', { lang: l, dir: dir(l) }, h('b', {}, G[l].h), rest.length < 3 && h('span', {}, G[l].dropS)))));
 }
-const card = ({ langs, price }, S, link) => h('div', { class: `a6${langs.length > 3 ? ' many' : ''}` }, S.venue && h('p', { class: 'venue', dir: 'auto' }, S.venue), h('h2', { lang: langs[0], dir: dir(langs[0]) }, G[langs[0]].h), qr(link), h('p', { lang: langs[0], dir: dir(langs[0]) }, G[langs[0]].dropS), price && h('p', { class: 'cost' }, `${G[langs[0]].each}: `, h('b', {}, money(S.price, S.currency, langs[0]))), langs.length > 1 && h('div', { class: 'also' }, langs.slice(1).map(l => h('b', { lang: l, dir: dir(l) }, G[l].h))));
+const card = ({ langs, price }, S, link) => h('div', { class: `a6${langs.length > 3 ? ' many' : ''}` }, S.venue && h('p', { class: 'venue', dir: 'auto' }, S.venue), h('h2', { lang: langs[0], dir: dir(langs[0]) }, G[langs[0]].h), qr(link), h('p', { lang: langs[0], dir: dir(langs[0]) }, G[langs[0]].dropS), price && cost(G[langs[0]], S, langs[0]), langs.length > 1 && h('div', { class: 'also' }, langs.slice(1).map(l => h('b', { lang: l, dir: dir(l) }, G[l].h))));
 
 export function poster(lang, base) {
   const S = state().settings, c = choice(S.print, lang), link = dropLink(base, state()), show = h('div', { class: 'sheets' }), set = patch => { Object.assign(c, patch); save({ ...c }); paint(); };

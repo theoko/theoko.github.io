@@ -12,7 +12,7 @@ const role = r => { const x = (r || '').split(',')[0].trim(); return !x || /rema
 const by = who => (who.length > 1 ? `${who.length} insiders` : role(who[0].r)), top = (list, n) => [...list].sort((a, b) => b.v - a.v).slice(0, n);
 
 /** Which part of the sales nobody chose on that day, in one sentence. */
-const REASONS = { d: 'followed a plan set earlier', t: 'paid taxes on shares received', o: 'went in offerings', c: 'went to the company itself', n: 'went privately to another holder' };
+const REASONS = { d: 'followed a plan set earlier', t: 'paid taxes on shares received', o: 'went in offerings', c: 'went to the company itself', n: 'went privately to another holder', g: 'was paid out in takeovers' };
 function why(sales) {
   const x = shares(sales), l = Object.keys(REASONS).filter(k => x[k] > 0).sort((a, b) => x[b] - x[a]).map(k => `${compact(x[k])} ${REASONS[k]}`); if (!l.length) return '';
   return ` By their filings, ${l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0]}.${x.rest ? ` The other ${compact(x.rest)} was sold on the market or the filing does not say how.` : ''}`;

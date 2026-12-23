@@ -1,6 +1,7 @@
 // Two devices, one list of coats. They talk to each other over the venue's Wi-Fi, and two scanned codes replace a server.
 // The first half is plain rules without a browser. The class at the end is the connection itself.
 import { active, closeNight, newId } from './store.js';
+import { kinds } from './drawer.js';
 
 // ---------- what the codes hold ----------
 const b64 = s => btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), unb64 = s => atob(s.replace(/-/g, '+').replace(/_/g, '/'));
@@ -28,23 +29,25 @@ export function readPair(s) {
 /** Marks what a change touched with its time, so the later of two changes wins on both devices. */
 export function stamp(old, next, now = Date.now()) { const was = new Map(old.items.map(i => [i.id, i])); if (next.items.every(i => was.get(i.id) === i)) return next; return { ...next, items: next.items.map(i => (was.get(i.id) === i ? i : { ...i, u: Math.max(now, (was.get(i.id)?.u || 0) + 1) })) }; }
 /** A coat as the other device gets it. The guest's name and number stay where the coat was taken; `far` says that there is one. `shot` says that there is a photo, which only goes over when somebody there asks to see it. */
-export const outward = i => ({ id: i.id, hanger: i.hanger, note: i.note, pieces: i.pieces, paid: i.paid, price: i.price, in: i.in, out: i.out, status: i.status, u: i.u || i.in, far: !!(i.phone || i.name), shot: !!i.shot, ...(i.party && { party: i.party }), ...(i.paidAt && { paidAt: i.paidAt }), ...(i.want && { want: i.want }), ...(i.was && { was: i.was }) });
+export const outward = i => ({ id: i.id, hanger: i.hanger, note: i.note, pieces: i.pieces, paid: i.paid, price: i.price, in: i.in, out: i.out, status: i.status, u: i.u || i.in, far: !!(i.phone || i.name), shot: !!i.shot, ...(i.party && { party: i.party }), ...(i.paidAt && { paidAt: i.paidAt }), ...(i.paid && { how: i.how || 'cash' }), ...(i.kind && { kind: i.kind }), ...(i.shown && { shown: true }), ...(i.bare && { bare: true }), ...(i.want && { want: i.want }), ...(i.was && { was: i.was }) });
 const num = (v, lo, hi) => Number.isFinite(v) && v >= lo && v <= hi;
 const sane = i => i && typeof i.id === 'string' && i.id.length < 40 && Number.isInteger(i.hanger) && num(i.hanger, 1, 99999) && ['active', 'collected', 'cancelled'].includes(i.status) && num(i.in, 1, 9e15) && num(i.u, 1, 9e15) && (i.out == null || num(i.out, 1, 9e15));
 const ID = /^[\w-]{1,40}$/, RANK = { active: 0, cancelled: 1, collected: 2 };
+/** What the coat is, when it is not a coat. A device with an older version says nothing about it. */
+const kindOf = (x, mine) => (typeof x.kind === 'string' ? x.kind.trim().slice(0, 24) : mine?.kind || '');
 export function merge(st, list) {
   const by = new Map(st.items.map(i => [i.id, i])); let n = 0;
   for (const x of Array.isArray(list) ? list : []) { if (!sane(x)) continue; const mine = by.get(x.id), at = mine && (mine.u || mine.in); if (mine && (at > x.u || (at === x.u && RANK[mine.status] >= RANK[x.status]))) continue; n++;
-    by.set(x.id, { id: x.id, hanger: x.hanger, phone: mine?.phone || '', name: mine?.name || '', note: String(x.note || '').slice(0, 120), pieces: num(x.pieces, 1, 20) ? Math.round(x.pieces) : 1, paid: !!x.paid, price: num(x.price, 0, 1e4) ? x.price : 0, in: x.in, out: x.out ?? null, status: x.status, u: x.u, far: mine ? !!mine.far : !!x.far, shot: typeof x.shot === 'boolean' ? x.shot : !!mine?.shot, ...(Number.isInteger(x.was) && num(x.was, 1, 99999) && { was: x.was }), ...(x.paid && num(x.paidAt, 1, 9e15) && { paidAt: x.paidAt }), ...(mine?.lang && { lang: mine.lang }), ...(ID.test(x.party || mine?.party || '') && { party: x.party || mine.party }), ...(x.status === 'active' && num(x.want, 1, 9e15) && { want: x.want }) }); }
+    by.set(x.id, { id: x.id, hanger: x.hanger, phone: mine?.phone || '', name: mine?.name || '', note: String(x.note || '').slice(0, 120), pieces: num(x.pieces, 1, 20) ? Math.round(x.pieces) : 1, paid: !!x.paid, price: num(x.price, 0, 1e4) ? x.price : 0, in: x.in, out: x.out ?? null, status: x.status, u: x.u, far: mine ? !!mine.far : !!x.far, shot: typeof x.shot === 'boolean' ? x.shot : !!mine?.shot, ...(Number.isInteger(x.was) && num(x.was, 1, 99999) && { was: x.was }), ...(x.paid && num(x.paidAt, 1, 9e15) && { paidAt: x.paidAt }), ...(x.paid && (typeof x.how === 'string' ? x.how : mine?.how) === 'card' && { how: 'card' }), ...(kindOf(x, mine) && { kind: kindOf(x, mine) }), ...((x.shown === true || mine?.shown) && { shown: true }), ...(x.status === 'collected' && x.bare === true && { bare: true }), ...(mine?.lang && { lang: mine.lang }), ...(ID.test(x.party || mine?.party || '') && { party: x.party || mine.party }), ...(x.status === 'active' && num(x.want, 1, 9e15) && { want: x.want }) }); }
   return n ? { ...st, items: [...by.values()] } : st;
 }
 /** From a night that is closed here, only the coats that carried over still matter. */
 const still = (st, list) => { const have = new Set(st.items.map(i => i.id)); return Array.isArray(list) ? list.filter(x => have.has(x?.id)) : []; };
 /** Hangers that hold two coats, which can happen when both devices worked alone for a while. */
 export function clashes(st) { const n = new Map(); for (const i of active(st)) n.set(i.hanger, (n.get(i.hanger) || 0) + 1); return [...n].filter(x => x[1] > 1).map(x => x[0]).sort((a, b) => a - b); }
-const SHARED = ['venue', 'hangers', 'price', 'currency', 'country', 'pickup'];
+const SHARED = ['venue', 'hangers', 'price', 'currency', 'country', 'pickup', 'kinds', 'cards'];
 export const settingsOf = st => Object.fromEntries(SHARED.map(k => [k, st.settings[k]]));
-function dress(st, s) { if (!s || typeof s !== 'object') return st; const ok = { venue: v => typeof v === 'string' && v.length <= 40, pickup: v => typeof v === 'string' && v.length <= 30, hangers: v => Number.isInteger(v) && num(v, 1, 99999), price: v => num(v, 0, 9999.99), currency: v => /^[A-Z]{3}$/.test(v), country: v => /^\d{1,3}$/.test(v) }; return { ...st, settings: { ...st.settings, ...Object.fromEntries(SHARED.filter(k => ok[k](s[k])).map(k => [k, s[k]])) } }; }
+function dress(st, s) { if (!s || typeof s !== 'object') return st; const ok = { venue: v => typeof v === 'string' && v.length <= 40, pickup: v => typeof v === 'string' && v.length <= 30, hangers: v => Number.isInteger(v) && num(v, 1, 99999), price: v => num(v, 0, 9999.99), currency: v => /^[A-Z]{3}$/.test(v), country: v => /^\d{1,3}$/.test(v), kinds: Array.isArray, cards: v => typeof v === 'boolean' }; return { ...st, settings: { ...st.settings, ...Object.fromEntries(SHARED.filter(k => ok[k](s[k])).map(k => [k, k === 'kinds' ? kinds(s[k]) : s[k]])) } }; }
 /**
  * What the first words of the other device mean for this one. `id` names the pair, and `me` is 0 on the device that showed the first code and 1 on the other.
  * Returns the new state and what to send back: the coats, or a new hello when the other one is a night behind. On a first meeting the second device takes the night and the
