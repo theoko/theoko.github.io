@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 3.39.0 (2026-12-23)
+
+### tSearch
+- The ranking of companies and the answers about a company count insider trades as Stock Trends does. A block of shares that several related holders each reported was counted once for every one of them, which showed some sales at twice their size, and a price that was mistyped in a filing could put a company near the top. An assistant that asks through the server had the right numbers already.
+
+### Stock Trends
+- The brief said that most of the trades of House members were in the three shares it named. They were a small part of them. It names the shares that the most members reported now, and says that the number behind each counts members.
+- Around New Year the lobbying reports of the year before are asked for too. A report belongs to the quarter it covers, so the ones for the last quarter, which are due on January 20, would have been missing.
+- The backtest of the House does not stop in January when the index of the new year is not there yet.
+
 ## 3.38.0 (2026-12-23)
 
 ### Greek Events

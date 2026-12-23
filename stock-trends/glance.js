@@ -14,6 +14,11 @@ export function members(trades, n = 5) {
   const by = new Map(); for (const t of trades) { if (!t.ticker) continue; const g = by.get(t.ticker) || { t: t.ticker, c: t.asset || '', up: new Set(), down: new Set() }; g[t.side === 'Buy' ? 'up' : 'down'].add(t.name); by.set(t.ticker, g); }
   return [...by.values()].map(g => ({ t: g.t, c: g.c, up: [...g.up], down: [...g.down], n: new Set([...g.up, ...g.down]).size })).sort((a, b) => b.n - a.n || b.up.length - a.up.length || (a.t < b.t ? -1 : 1)).slice(0, n);
 }
+/** What House members reported lately, in words. A number behind a share counts the members who reported it, not the trades, and a share that only one of them reported is not named. */
+export function congressSays(trades) {
+  const who = new Set(trades.map(t => t.name)).size, top = members(trades, 3).filter(x => x.n > 1); if (!who) return '';
+  return `${who === 1 ? 'One House member' : `${who} House members`} reported ${trades.length === 1 ? 'one trade' : `${trades.length} trades`} in two weeks.${top.length ? ` Reported by the most members: ${top.map(x => `${x.t} (${x.n})`).join(', ')}.` : ''}`;
+}
 /** The first part of what a filing says somebody is, in words that do not shout: "EXECUTIVE CHAIR & CEO, Director" is "Executive Chair & CEO". */
 export function role(r) {
   let s = String(r || '').split(/,\s*/)[0].trim(); if (s === s.toUpperCase()) s = s.replace(/\p{L}{4,}/gu, w => w[0] + w.slice(1).toLowerCase()); return s.length > 34 ? s.slice(0, 33).replace(/\s+\S*$/, '') + '…' : s;

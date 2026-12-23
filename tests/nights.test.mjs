@@ -6,7 +6,7 @@ const coat = (inn, out, more = {}) => ({ id: 'c' + ++id, hanger: id, phone: '', 
 const closed = (from, to, items, left = 0) => ({ from, to, total: items.length + left, returned: items.length, left, paid: 3 * items.length, items });
 
 test('a night runs from 7 to 7', () => {
-  assert.equal(N.nightOf(at(18, 23)), '2026-12-18'); assert.equal(N.nightOf(at(19, 2)), '2026-12-18'); assert.equal(N.nightOf(at(19, 6, 59)), '2026-12-18'); assert.equal(N.nightOf(at(19, 7)), '2026-12-19'); assert.equal(N.weekday('2026-12-18'), 5); assert.deepEqual([22, 0, 6, 7].map(N.place), [15, 17, 23, 0]); assert.equal(N.nightOf(+new Date(2027, 0, 1, 3)), '2026-12-31');
+  assert.equal(N.nightOf(at(18, 23)), '2026-12-18'); assert.equal(N.nightOf(+new Date(2027, 0, 1, 4)), '2026-12-31'); assert.equal(N.nightOf(at(19, 2)), '2026-12-18'); assert.equal(N.nightOf(at(19, 6, 59)), '2026-12-18'); assert.equal(N.nightOf(at(19, 7)), '2026-12-19'); assert.equal(N.weekday('2026-12-18'), 5); assert.deepEqual([22, 0, 6, 7].map(N.place), [15, 17, 23, 0]); assert.equal(N.nightOf(+new Date(2027, 0, 1, 3)), '2026-12-31');
 });
 test('one night: hours, stay, what was left, and the most that hung at the same time', () => {
   const [n, ...rest] = N.sums([coat(at(18, 22, 0), at(19, 1, 0)), coat(at(18, 22, 10), at(18, 23, 10), { pieces: 2, paid: false }), coat(at(18, 23, 10), at(19, 2, 10)), coat(at(19, 0, 30), at(20, 12)), coat(at(18, 21), at(18, 21, 5), { status: 'cancelled' })], at(21, 12));

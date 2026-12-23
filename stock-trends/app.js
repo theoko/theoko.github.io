@@ -4,7 +4,7 @@ import { dataTable } from '../assets/lib/table.js';
 import { lineChart } from '../assets/lib/chart.js';
 import { chain } from '../assets/lib/deribit.js';
 import { price, greeks, payoff, analyse } from './options.js';
-import { market, mood } from './live.js'; import { glance } from './glance-page.js';
+import { market, mood } from './live.js'; import { glance } from './glance-page.js'; import { congressSays } from './glance.js';
 import { backtest } from './backtest-page.js';
 import { puts } from './puts-page.js'; import { resultsPage } from './results-page.js'; import { answerOf, leapsFile } from './results-live.js'; import { moved, record } from './results.js';
 import { past } from './past-page.js';
@@ -215,7 +215,7 @@ function sentencesOf(p) {
   if (m.curve) out.push(`The 10-year Treasury pays ${m.curve.v.ten.toFixed(2)}% and the 2-year ${m.curve.v.two.toFixed(2)}%${m.jobs ? `, and unemployment is ${m.jobs.v.now.toFixed(1)}%` : ''}.`);
   if (p.cost) out.push(worthSentence(p.cost));
   if (i) out.push(`In the last ${i.days.length} trading days insiders reported ${buys.length} purchases for ${compact(buys.reduce((s, r) => s + r.v, 0))}.${many.length ? ` Several bought the same company: ${many.slice(0, 3).map(names).join('; ')}.` : ''}`);
-  if (week.length) { const by = new Map(); for (const t of week) if (t.ticker) by.set(t.ticker, (by.get(t.ticker) || new Set()).add(t.name)); const top = [...by].sort((a, b) => b[1].size - a[1].size).slice(0, 3); out.push(`${new Set(week.map(t => t.name)).size} House members reported ${week.length} trades in two weeks${top.length ? `, most of them in ${top.map(([t, w]) => `${t} (${w.size})`).join(', ')}` : ''}.`); }
+  if (week.length) out.push(congressSays(week));
   if (v.way) out.push(`Read together, ${v.up} of ${v.of} readings speak for stocks and ${v.down} against.`); return out;
 }
 const head = (x, n = 0) => h('li', {}, h('a', { href: x.url, target: '_blank', rel: 'noopener' }, x.title), h('small', {}, `${x.from}, ${day0(x.at.slice(0, 10))}`), n > 0 && x.text && h('span', { class: 'muted small' }, x.text));

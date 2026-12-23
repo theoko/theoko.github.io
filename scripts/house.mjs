@@ -3,7 +3,7 @@
 // filings-YYYY.json keeps the trades of every report, so a later run reads only new ones. past.json holds the backtest for the page.
 // Prices come from the SEC's fails-to-deliver files, which appear twice a month. In between there is nothing to do. Usage: node scripts/house.mjs [--years 5] [--minutes 55] [--out data/house] [--force]
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { parseArgs } from 'node:util';
-import { Net, pool } from './lib/net.mjs'; import { secFiles } from './lib/sec.mjs';
+import { Net, pool } from './lib/net.mjs'; import { secFiles } from './lib/sec.mjs'; import { mayLack } from './lib/years.mjs';
 import { parseHouseIndex, parsePtr, PTR_VERSION } from '../stock-trends/parse.js';
 import { COST, HOLDS, Prices, curve, filled, outcomes, pick, shift, unpack as insider } from '../stock-trends/backtest.js'; import { PRESETS, consensus, pack, personOf, reported, symbolOf, shown } from '../stock-trends/house.js';
 const { values: a } = parseArgs({ options: { years: { type: 'string', default: '5' }, minutes: { type: 'string', default: '55' }, out: { type: 'string', default: 'data/house' }, force: { type: 'boolean', default: false } } });
@@ -13,7 +13,7 @@ try {
   const fails = await sec.links('https://www.sec.gov/data/foiadocsfailsdatahtm', /cnsfails(\d{6}[ab])/i), hs = [...fails.keys()].sort().slice(-24 * a.years), inputs = [hs[0], hs.at(-1), VERSION, PTR_VERSION].join(' '), old = read('past.json'); if (hs.length < 40) throw Error(`only ${hs.length} price files listed`); if (old?.inputs === inputs && !a.force) { console.log('Nothing new.'); process.exit(0); }
   const start = `${hs[0].slice(0, 4)}-${hs[0].slice(4, 6)}-01`, now = new Date().toISOString().slice(0, 10), filings = [], count = { reports: 0, scanned: 0, missing: 0 }, names = new Map();
   for (let y = +start.slice(0, 4); y <= +now.slice(0, 4); y++) {
-    const z = await net.get(`https://disclosures-clerk.house.gov/public_disc/financial-pdfs/${y}FD.zip`, { binary: true }); if (!z.ok) throw Error(`${y}: index ${z.error}`); const p = path.join(tmp, y + '.zip'); fs.writeFileSync(p, z.body);
+    const z = await net.get(`https://disclosures-clerk.house.gov/public_disc/financial-pdfs/${y}FD.zip`, { binary: true }); if (mayLack(y, now, z.status)) { console.log(`${y}: no report yet`); continue; } if (!z.ok) throw Error(`${y}: index ${z.error}`); const p = path.join(tmp, y + '.zip'); fs.writeFileSync(p, z.body);
     const list = parseHouseIndex(execFileSync('unzip', ['-p', p, `${y}FD.xml`], { maxBuffer: 64e6 }).toString('utf8')).filter(f => f.filed >= start), kept = read(`filings-${y}.json`), store = kept?.version === PTR_VERSION ? kept : { version: PTR_VERSION, names: {}, filings: {} }; let fresh = 0;
     const got = await pool(list.filter(f => !store.filings[f.id]), 3, async f => {
       const r = await net.get(`https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/${f.year || y}/${f.id}.pdf`, { binary: true }); if (!r.ok) { if (r.status === 404) store.filings[f.id] = { filed: f.filed, gone: 1 }; return; } const file = path.join(tmp, f.id + '.pdf'); fs.writeFileSync(file, r.body); let text = ''; try { text = execFileSync('pdftotext', ['-layout', file, '-'], { maxBuffer: 32e6, stdio: ['ignore', 'pipe', 'ignore'] }).toString('utf8'); } catch { return; } finally { fs.unlinkSync(file); }
