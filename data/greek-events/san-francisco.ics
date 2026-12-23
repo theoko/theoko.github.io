@@ -206,16 +206,6 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:yoxea8-1yb9onc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T023000Z
-DTEND:20261225T033000Z
-SUMMARY:Great Vespers starting at 6:00pm - No Book Club
-DESCRIPTION:Saint Basil Greek Orthodox Church
-URL:https://www.stbasil.com/new-events/2026/12/24/great-vespers-starting-a
- t-600pm-no-book-club
-END:VEVENT
-BEGIN:VEVENT
 UID:1el12ro-1rvma6s@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T030000Z

@@ -655,15 +655,6 @@ DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ldc4bt-49or9f@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270228T143000Z
-DTEND:20270228T163000Z
-SUMMARY:Godparents Sunday
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:http://holytrinityhicksville.ny.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:ywkohu-1jjodcx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270302T220000Z

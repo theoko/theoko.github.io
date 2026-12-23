@@ -710,6 +710,15 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.annunciationbrockton.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1vkeni3-uitlhi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T223000Z
+DTEND:20270101T003000Z
+SUMMARY:Orthros & Liturgy for St. Basil
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:i127x4-15u691f@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270101
@@ -3018,7 +3027,7 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270307T163000Z
 DTEND:20270307T180000Z
 SUMMARY:Matthew 25 Prison Outreach Letter Wrtiting
-LOCATION:old board room
+LOCATION:small hall
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT

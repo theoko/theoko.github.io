@@ -5,9 +5,8 @@ Newest first.
 ## 3.38.0 (2026-12-23)
 
 ### Greek Events
-- CHURCHES
+- Seven churches more are read for their services: Saint Nicholas, Holy Cross and Saint Michael, Saints Constantine and Helen, and Saint Anthony and Saint John the Baptist in London, Saint Ioannis in Sydney, Saint Paraskevi in Melbourne, and All Saints in Toronto, which has moved to a new address.
 - The reader of monthly programs understands more of the ways that churches write them: a program that stands in the page itself, hours that count to 24, Greek and English next to each other, and days that are set apart letter by letter. As before, a line counts only when its day of the week is right for its date.
-- All Saints in Toronto has moved to a new address, and its services are read there.
 
 ## 3.37.0 (2026-12-23)
 

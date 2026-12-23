@@ -55,15 +55,6 @@ DESCRIPTION:St. John the Baptist Greek Orthodox Church
 URL:https://www.greekcommunity.org/st-john
 END:VEVENT
 BEGIN:VEVENT
-UID:1leuce2-bffsad@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T000000Z
-DTEND:20261225T030000Z
-SUMMARY:Christmas Eve - Evening Orthros and Divine Liturgy
-DESCRIPTION:All Saints Greek Orthodox Church
-URL:https://www.allsaintstoronto.ca/services-events/christmaseve-2026
-END:VEVENT
-BEGIN:VEVENT
 UID:ui14dq-7xb37e@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T000000Z
@@ -133,15 +124,6 @@ SUMMARY:Sunday After the Nativity of Christ\; Saint Stephen the First Mart
 LOCATION:1385 Warden Avenue\, Toronto
 DESCRIPTION:St. John the Baptist Greek Orthodox Church
 URL:https://www.greekcommunity.org/st-john
-END:VEVENT
-BEGIN:VEVENT
-UID:17ri9yp-4wwr23@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T140000Z
-DTEND:20261227T170000Z
-SUMMARY:Sunday after the Nativity
-DESCRIPTION:All Saints Greek Orthodox Church
-URL:https://www.allsaintstoronto.ca/services-events/afternativity-2026
 END:VEVENT
 BEGIN:VEVENT
 UID:1sovzsh-17g0xxn@greek-community-events
