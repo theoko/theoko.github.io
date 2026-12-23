@@ -34,13 +34,13 @@ DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
-UID:z4jaqo-1l3rx2c@greek-community-events
+UID:ylzqzs-1l3rx2c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T080000Z
 DTEND:20261224T123000Z
 SUMMARY:Forefeast of the Nativity of Christ. Eugenia Virgin Martyr\, Matin
- s\, Royal Hours of Christmas\, Great\, Vespers & Divine Liturgy of Basil 
- the Great
+ s\, Royal Hours of Christmas\, Great Vespers & Divine Liturgy of Basil th
+ e Great
 LOCATION:1 Sussex Way\, Holloway
 DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the 
  Baptist
@@ -256,23 +256,23 @@ DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
-UID:fen3sy-1o4kz7t@greek-community-events
+UID:1k8ee08-1o4kz7t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T180000Z
 DTEND:20261226T183000Z
-SUMMARY:Great Vespers Vespers
+SUMMARY:Great Vespers
 LOCATION:60 Godolphin Road\, Shepherd’s Bush
 DESCRIPTION:Greek Orthodox Cathedral of St Nicholas
 URL:https://stnicholaslondon.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:12d6fmh-1v6gqm5@greek-community-events
+UID:m43fhy-1v6gqm5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T080000Z
 DTEND:20261227T113000Z
 SUMMARY:Sunday After the Nativity of Christ. Stephen the Protomartyr & Arc
- hdeacon\, Assembly of the All-Holy Mother of God)\, Matins & Divine Litur
- gy
+ hdeacon\, Assembly of the All-Holy Mother of God\, Matins & Divine Liturg
+ y
 LOCATION:1 Sussex Way\, Holloway
 DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the 
  Baptist
@@ -331,11 +331,11 @@ URL:https://st-panteleimon.org/event/after-the-nativity-of-christ-stephen-
  the-protomartyr/
 END:VEVENT
 BEGIN:VEVENT
-UID:6c3ow3-1pf6hnl@greek-community-events
+UID:1lgfqju-1pf6hnl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T093000Z
 DTEND:20261227T123000Z
-SUMMARY:Matins & Divine Liturgy\, Sunday after Nativity\, \; 7:1-5\,47-60
+SUMMARY:Matins & Divine Liturgy\, Sunday after Nativity
 LOCATION:69a Westow Street\, Upper Norwood
 DESCRIPTION:Greek Orthodox Church of Saints Constantine and Helen
 URL:https://stsconstantineandhelenchurch.org/
@@ -482,13 +482,13 @@ DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
-UID:1n5yqx3-1hydnaa@greek-community-events
+UID:b6utcv-1hydnaa@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T073000Z
 DTEND:20270105T120000Z
 SUMMARY:Before Theophany. Theopemptus & Theonas the Martyrs\, Matins\, Gre
- at Hours\, Great\, Vespers\, Divine Liturgy of Basil the Great & Blessing
-  of Water
+ at Hours\, Great Vespers\, Divine Liturgy of Basil the Great & Blessing o
+ f Water
 LOCATION:1 Sussex Way\, Holloway
 DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the 
  Baptist
@@ -632,12 +632,12 @@ DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
-UID:5yulxh-1vux5u0@greek-community-events
+UID:tjh2e3-1vux5u0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270116T150000Z
 DTEND:20270116T163000Z
-SUMMARY:Veneration of the Chains of Peter the Apostle\, Great\, Vespers of
-  Saint Anthony the Great
+SUMMARY:Veneration of the Chains of Peter the Apostle\, Great Vespers of S
+ aint Anthony the Great
 LOCATION:1 Sussex Way\, Holloway
 DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the 
  Baptist
@@ -671,12 +671,12 @@ DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
-UID:8dgi2j-1rk7l04@greek-community-events
+UID:1csvokp-1rk7l04@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T090000Z
 DTEND:20270117T120000Z
 SUMMARY:Sunday of Luke. Of the Ten Lepers\, PATRONAL FEAST OF SAINT ANTHON
- Y THE GREAT\, Matins & Hierarchal\, Divine Liturgy
+ Y THE GREAT\, Matins & Hierarchal Divine Liturgy
 LOCATION:1 Sussex Way\, Holloway
 DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the 
  Baptist
@@ -712,11 +712,11 @@ DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the
 URL:https://stanthony.uk/
 END:VEVENT
 BEGIN:VEVENT
-UID:wmrzo-y28fr3@greek-community-events
+UID:a785nb-y28fr3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T080000Z
 DTEND:20270124T113000Z
-SUMMARY:TH OF LUKE\, Matins & Divine Liturgy
+SUMMARY:14th Sunday of Luke\, Matins & Divine Liturgy
 LOCATION:1 Sussex Way\, Holloway
 DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the 
  Baptist
@@ -735,12 +735,12 @@ DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the
 URL:https://stanthony.uk/
 END:VEVENT
 BEGIN:VEVENT
-UID:7clsxu-o5xmbp@greek-community-events
+UID:gtx48f-o5xmbp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270126T080000Z
 DTEND:20270126T113000Z
 SUMMARY:Xenophon and his companions\, Translation of relics of John Chryso
- stom\, Ephraim the Syrian)\, Matins & Divine Liturgy
+ stom\, Ephraim the Syrian\, Matins & Divine Liturgy
 LOCATION:1 Sussex Way\, Holloway
 DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the 
  Baptist
@@ -779,12 +779,12 @@ URL:https://helleniccentre.org/event/save-the-dates-an-audiovisual-archive
  -for-contemporary-art/
 END:VEVENT
 BEGIN:VEVENT
-UID:c7ezuw-9bybzd@greek-community-events
+UID:y4qo2g-9bybzd@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T080000Z
 DTEND:20270131T113000Z
-SUMMARY:TH OF LUKE. Of Zacchaeus. Arsenius Ascetic of Paros\, Matins & Div
- ine Liturgy
+SUMMARY:15th Sunday of Luke. Of Zacchaeus. Arsenius Ascetic of Paros\, Mat
+ ins & Divine Liturgy
 LOCATION:1 Sussex Way\, Holloway
 DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the 
  Baptist
