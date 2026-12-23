@@ -1,10 +1,10 @@
 // Sites that publish neither schema.org data nor a calendar feed still mark their dates up in a few common ways. These readers turn that markup into events. No DOM.
-import { clean, isFamily, isSpecial, kindOf, toLocal } from './extract.js';
+import { clean, isFamily, isSpecial, kindOf, toLocal } from './extract.js'; import { clock, onlyDays, spanOf } from './clock.js';
 const DAY = 864e5, pad = n => String(n).padStart(2, '0'), next = d => new Date(Date.parse(d + 'T00:00Z') + DAY).toISOString().slice(0, 10);
 const attr = (tag, name) => (tag.match(new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i')) || []).slice(1).find(x => x != null) || '';
 const link = (href, page) => { try { const u = new URL(href.replace(/&amp;/g, '&'), page); return /^https?:$/.test(u.protocol) ? u.href : page; } catch { return page; } };
 // A page that names a day and no hour does not say that the event lasts all day, so that is marked with noHour.
-const make = (o, { from, to, source }) => (o.title && o.start && o.start.slice(0, 10) >= from && o.start.slice(0, 10) <= to ? [{ title: clean(o.title, 200), start: o.start, end: o.end || null, allDay: o.start.length === 10, place: clean(o.place, 200), url: o.url, about: clean(o.about), kind: kindOf(clean(o.title, 200)), source, ...(o.start.length === 10 && !o.end ? { noHour: true } : {}) }] : []);
+export const make = (o, { from, to, source }) => (o.title && o.start && o.start.slice(0, 10) >= from && o.start.slice(0, 10) <= to ? [{ title: clean(o.title, 200), start: o.start, end: o.end || null, allDay: o.start.length === 10, place: clean(o.place, 200), url: o.url, about: clean(o.about), kind: kindOf(clean(o.title, 200)), source, ...(o.start.length === 10 && !o.end ? { noHour: true } : {}) }] : []);
 /** "2027-01-09", "2027-01-09T19:00" or a moment with an offset, as wall time in the city. */
 function wall(v, tz) { const m = String(v || '').trim().match(/^(\d{4}-\d\d-\d\d)(?:[T ](\d\d:\d\d)(?::\d\d(?:\.\d+)?)?\s*(Z|[+-]\d\d:?\d\d)?)?/); if (!m) return null; if (!m[2]) return m[1]; if (!m[3]) return `${m[1]}T${m[2]}`; const t = Date.parse(`${m[1]}T${m[2]}:00${m[3].replace(/^([+-]\d\d)(\d\d)$/, '$1:$2')}`); return Number.isNaN(t) ? null : toLocal(t, tz); }
 
@@ -34,13 +34,13 @@ export function microEvents(html, opt) {
   return out;
 }
 
-/** "5:00 PM", "17:00" or "7 pm" as minutes, otherwise null. */
-export function clock(text) { const m = String(text).match(/(?:^|[^\d:])(\d{1,2})(?::(\d\d))?\s*([ap])\.?\s?m\b/i) || String(text).match(/(?:^|[^\d:])([01]?\d|2[0-3]):(\d\d)(?!\d)/); if (!m) return null; const h = +m[1], half = m[3]?.toLowerCase(); if (half ? h < 1 || h > 12 : h > 23) return null; return (half ? (h % 12) + (half === 'p' ? 12 : 0) : h) * 60 + +(m[2] || 0); }
 /** Headings that name a part of the page and not an event. */
 const MENU = /^\W*(((our|upcoming|latest|recent|all|parish|church|community|past|more|next) )*(events?|calendar|news|posts?|announcements?|bulletins?|newsletters?|updates|archives?)( (and|&) (events?|calendar|news|announcements?|updates))?|follow( us)?|connect( with us)?|contact( us)?|about( us)?|subscribe|share( this)?|search|menu|home|donate|what.?s on|read more|office hours|opening hours|quick links|categories|tags|comments|gallery)\W*$/i;
 /** The link that a heading stands in: a card is often one big link. */
 const around = (src, i) => { const a = src.lastIndexOf('<a ', i); return a < 0 || i - a > 3000 || src.slice(a, i).includes('</a>') ? '' : src.slice(a, src.indexOf('>', a) + 1).match(/\shref\s*=\s*["']([^"'#][^"']*)["']/i)?.[1] || ''; };
-const at = (d, min) => `${d}T${pad(Math.floor(min / 60))}:${pad(min % 60)}`;
+const at = (d, min) => `${min < 1440 ? d : next(d)}T${pad(Math.floor(min / 60) % 24)}:${pad(min % 60)}`;
+/** Start and end for a day and the text behind it, where the hours stand. */
+export const when = (d, text) => { const s = spanOf(text); return s ? { start: at(d, s.start), end: s.end == null ? null : at(d, s.end) } : { start: d }; };
 /** Headings that label a detail of the event. What stands under them belongs to the heading above. */
 const LABEL = /^\W*((event |start |end )?(dates?|times?)( (and|&) (time|place|location))?|when|where|who|location|venue|place|address|details|description|cost|price|tickets?|admission|organi[sz]ers?|information|info|rsvp|share( this page)?|map|directions|room)\W*$|^\W*event (coordinator|organi[sz]er|contact|host)\b/i;
 const HEAD = /<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>|<a\b[^>]*class\s*=\s*["'][^"']*title[^"']*["'][^>]*>([\s\S]*?)<\/a>/gi;
@@ -57,13 +57,15 @@ export function timeEvents(html, opt) {
     const from = n ? groups[n - 1].at(-1).end : 0, to = groups[n + 1]?.[0].i ?? src.length, before = hs.filter(h => h.i >= from && h.end <= g[0].i).at(-1), after = hs.find(h => h.i > g.at(-1).i && h.i < to), up = before ? g[0].i - before.end : Infinity, down = after ? after.i - g.at(-1).end : Infinity, title = up <= down ? before : after; if (!title || Math.min(up, down) > 4000 || MENU.test(title.text)) return;
     const day = g[0].v.slice(0, 10); if (day <= opt.from) return; const last = g.map(x => x.v.slice(0, 10)).sort().at(-1), exact = g.filter(x => !(MIDNIGHT.test(x.v) && clock(x.text) == null)).map(x => wall(x.v, opt.tz)).filter(x => x?.length > 10), said = g.map(x => clock(x.text)).filter(x => x != null);
     const start = exact[0] || (said.length ? at(day, said[0]) : day); let end = exact[1] > start ? exact[1] : said.length > 1 && !exact.length ? at(last, said[1]) : null; if (end && end <= start) end = null; if (start.length === 10 && last > day) end = next(last);
+    // One tag can hold both hours: "7:00 – 9:00 PM".
+    if (!end && last === day && start.length > 10) { const s = g.map(x => spanOf(x.text)).find(x => x?.end != null && at(day, x.start) === start); if (s) end = at(day, s.end); }
     const block = src.slice(g[0].i, Math.min(to, g[0].i + 6000)), where = block.match(/class\s*=\s*["'][^"']*(?:address|venue|location)[^"']*["'][^>]*>([\s\S]{0,400}?)<\/(?:li|div|p|span|address)>/i)?.[1] || '';
     out.push(...make({ title: title.text, start, end, place: clean(where.replace(/<a\b[\s\S]*?<\/a>/gi, ' ')), about: '', url: title.href ? link(title.href, opt.page) : opt.page }, opt));
   });
   return out;
 }
 
-const MONTH = 'jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?', M = 'janfebmaraprmayjunjulaugsepoctnovdec', month = s => M.indexOf(s.slice(0, 3).toLowerCase()) / 3 + 1;
+export const MONTH = 'jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?', M = 'janfebmaraprmayjunjulaugsepoctnovdec', month = s => M.indexOf(s.slice(0, 3).toLowerCase()) / 3 + 1;
 const WRITTEN = new RegExp(`\\b(?:(${MONTH})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(20\\d\\d)|(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?(${MONTH})\\.?,?\\s+(20\\d\\d))\\b`, 'gi');
 /** Dates written out in the text under a heading: "Saturday, January 23, 2027 at 7:00 PM". Only with a year, and only the first date of each heading. With weekday, only where the day of the week stands in front of the date. */
 export function textEvents(html, opt, { weekday = false } = {}) {
@@ -72,8 +74,8 @@ export function textEvents(html, opt, { weekday = false } = {}) {
   hs.forEach((x, n) => {
     const text = clean(src.slice(x.i, Math.min(hs[n + 1]?.i ?? src.length, x.end + 5000)), 1500), m = [...text.matchAll(WRITTEN)][0]; if (!m || m.index > 500) return; if (weekday && !new RegExp(`${WEEK},?\\s*$`, 'i').test(text.slice(0, m.index))) return;
     const d = `${m[3] || m[6]}-${pad(month(m[1] || m[5]))}-${pad(m[2] || m[4])}`; if (Number.isNaN(Date.parse(d + 'T00:00Z')) || new Date(d + 'T00:00Z').toISOString().slice(0, 10) !== d || d <= opt.from) return;
-    const title = x.text.replace(WRITTEN, ' ').replace(/^[\s,|:–-]*(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day)?[\s,|:–-]*|[\s,|:–-]+$/gi, '').trim(); if (title.length < 4 || MENU.test(title)) return;
-    const min = clock(text.slice(m.index + m[0].length, m.index + m[0].length + 60)); out.push(...make({ title, start: min == null ? d : at(d, min), place: '', about: '', url: x.href || around(src, x.i) ? link(x.href || around(src, x.i), opt.page) : opt.page }, opt));
+    const title = x.text.replace(WRITTEN, ' ').replace(/^[\s,|:–-]*(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day)?[\s,|:–-]*|[\s,|:–-]+$/gi, '').trim(); if (title.length < 4 || MENU.test(title) || onlyDays(title)) return;
+    out.push(...make({ title, ...when(d, text.slice(m.index + m[0].length, m.index + m[0].length + 60)), place: '', about: '', url: x.href || around(src, x.i) ? link(x.href || around(src, x.i), opt.page) : opt.page }, opt));
   });
   return out;
 }
@@ -81,7 +83,7 @@ export function textEvents(html, opt, { weekday = false } = {}) {
 export function oneEvent(html, opt) {
   const src = bare(html), h1 = src.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i); if (!h1) return []; const text = clean(src.slice(h1.index + h1[0].length, h1.index + 12000), 3000), m = [...text.matchAll(WRITTEN)][0]; if (!m) return [];
   const d = `${m[3] || m[6]}-${pad(month(m[1] || m[5]))}-${pad(m[2] || m[4])}`; if (Number.isNaN(Date.parse(d + 'T00:00Z')) || new Date(d + 'T00:00Z').toISOString().slice(0, 10) !== d) return [];
-  const min = clock(text.slice(m.index + m[0].length, m.index + m[0].length + 60)); return make({ title: clean(h1[1], 200), start: min == null ? d : at(d, min), place: '', about: '', url: opt.page }, opt);
+  return make({ title: clean(h1[1], 200), ...when(d, text.slice(m.index + m[0].length, m.index + m[0].length + 60)), place: '', about: '', url: opt.page }, opt);
 }
 /** The site of one festival repeats its dates next to all kinds of headings. This makes one event of them: its first run of days, without a gap of more than three. */
 export function festivalOf(events, { title, place, url, source }) {
@@ -100,21 +102,22 @@ const WEEK = '(mon|tue|wed|thu|fri|sat|sun)[a-z]*\\.?', DAY_AT = `${WEEK},?\\s+(
 const DAY_FIRST = new RegExp(`(?<![\\p{L}\\d])${WEEK},?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?(${MONTH})\\b\\.?(?:,?\\s+(20\\d\\d))?`, 'giu'), GREEK = /(?<!\p{L})(κυριακ|δευτ[εέ]ρα|τρ[ιί]τη|τετ[αά]ρτη|π[εέ]μπτη|παρασκευ|σ[αά]ββατο)[ηή]?,?\s+(\d{1,2})(?:η|ης)?\s+(ιαν|φεβ|μ[αά]ρ|απρ|μα[ιΐ]|ιουν|ιουλ|α[υύ]γ|σεπ|οκτ|νο[εέ]|δεκ)\p{L}*\.?(?:,?\s+(20\d\d))?/giu;
 const inOrder = s => s.replace(DAY_FIRST, (m, wd, d, mon, y) => `${m.match(/^\p{L}+/u)[0]}, ${mon} ${d}${y ? ', ' + y : ''}`).replace(GREEK, (m, wd, d, mon, y) => { const f = x => x.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().slice(0, 3); return `${WDAY[['κυρ', 'δευ', 'τρι', 'τετ', 'πεμ', 'παρ', 'σαβ'].indexOf(f(wd))]}, ${M.slice(['ιαν', 'φεβ', 'μαρ', 'απρ', 'μαι', 'ιουν', 'ιουλ', 'αυγ', 'σεπ', 'οκτ', 'νοε', 'δεκ'].findIndex(k => mon.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().startsWith(k)) * 3).slice(0, 3)} ${d}${y ? ', ' + y : ''}`; });
 const OPENS = new RegExp(`^\\W*${DAY_AT}\\s*(.*)$`, 'i'), CLOSES = new RegExp(`^(.{4,110}?)\\s*[,:|–—-]\\s*${DAY_AT}(?:\\s*(?:,|@|at|from|[–-])\\s*(.{1,40}))?\\W*$`, 'i');
-const HOUR = '(?:\\d{1,2}(?::\\d\\d)?\\s*[ap]\\.?\\s?m\\b\\.?|\\b(?:[01]?\\d|2[0-3]):\\d\\d\\b|\\b12\\s*noon\\b|\\bnoon\\b)', HOURS = new RegExp(`(?:\\b(?:at|from)\\s+|@\\s*)?(?:\\b\\d{1,2}(?::\\d\\d)?\\s*(?:[–-]|to)\\s*)?${HOUR}(?:\\s*(?:[–-]|to|until)\\s*${HOUR})?`, 'gi');
+const HOUR = '(?:\\d{1,2}(?:[:.][0-5]\\d)?\\s*[ap]\\.?\\s?m\\b\\.?|\\b(?:[01]?\\d|2[0-3]):\\d\\d\\b|\\b12\\s*noon\\b|\\bnoon\\b)', RANGE = `(?:\\b(?:at|from)\\s+|@\\s*)?(?:\\b\\d{1,2}(?:[:.][0-5]\\d)?\\s*(?:[–-]|to)\\s*)?${HOUR}(?:\\s*(?:[–-]|to|until)\\s*${HOUR})?`; export const HOURS = new RegExp(RANGE, 'gi');
 /** The day a list names. The weekday has to fit the date. Without a year it is the nearest one ahead where it does, so an old list gives nothing. */
-function namedDay(wd, mon, day, year, from) {
+export function namedDay(wd, mon, day, year, from) {
   for (const y of year ? [+year] : [+from.slice(0, 4), +from.slice(0, 4) + 1]) { const d = `${y}-${pad(month(mon))}-${pad(day)}`, t = new Date(d + 'T00:00Z'); if (Number.isNaN(+t) || t.toISOString().slice(0, 10) !== d) continue; if ((!wd || WDAY[t.getUTCDay()] === wd.slice(0, 3).toLowerCase()) && (year || (d >= from && +t - Date.parse(from + 'T00:00Z') < 200 * DAY))) return d; }
   return null;
 }
 /** Sentences, prayers with names and offerings are not titles. */
 const NOT_TITLE = /\b(join us|please|will be|deadline|order by|r\.?s\.?v\.?p|register|click|posted|updated|offered by|sponsored|in memory|memory eternal|memorial(?! day)|copyright|read more|learn more)\b/iu, trimmed = s => s.replace(/^[\s,;:|•·»@–—-]+|[\s,;:|•·«»@&–—-]+$/g, '').trim();
+/** True for a text that can name something to go to. */
+export const isTitle = t => (t.match(/\p{L}/gu) || []).length > 3 && !NOT_TITLE.test(t) && !MENU.test(t);
 /** One line of a list: "Barbara the Great Martyr - 9:15 am Orthros, 10:15 am Divine Liturgy" or "6:30 pm Paraklesis". A line without an hour counts only when it names something to go to. */
 function lineEvent(line, day, opt, url) {
-  const said = [...line.matchAll(HOURS)], first = said[0], min = first ? (/^\D*(12\s*)?noon/i.test(first[0]) ? 720 : clock(first[0].replace(/^\D*?(\d{1,2}(?::\d\d)?)\s*(?:[–-]|to)\s*(\d{1,2}(?::\d\d)?\s*)([ap]\.?\s?m\b.*)$/i, (m, a, b, c) => (+a.split(':')[0] % 12 > +b.trim().split(':')[0] % 12 ? a + (/^a/i.test(c) ? ' pm' : ' am') : a + ' ' + c)))) : null;
+  const said = [...line.matchAll(HOURS)], first = said[0], span = first && spanOf(first[0]), min = span?.start ?? null, ends = span?.end ?? null;
   const before = trimmed(first ? line.slice(0, first.index) : line), rest = trimmed(line.replace(HOURS, ' ').replace(/\s+/g, ' ').replace(/ (?=[,;.])/g, '').replace(/([,;&•·] ?)+(?=[,;&•·])/g, '')); let title = (before.match(/\p{L}/gu) || []).length > 3 && !(said.length > 1 && /^((great|royal|holy) )?(orthros|matins|vespers|hours|liturgy|divine liturgy)$/i.test(before) && !isFamily(rest)) ? before : rest; title = title.replace(new RegExp(`^\\d{1,2} (${MONTH})\\b\\W*(?=\\p{Lu})`, 'iu'), '');
-  if (NOT_TITLE.test(title) || MENU.test(title) || (title.match(/\p{L}/gu) || []).length < 4) return []; if (min == null && !isSpecial(title)) return []; if (title.length > 120) title = title.slice(0, 118).replace(/\s+\S*$/, '') + ' …';
-  const hours = said.map(m => clock(m[0].replace(/^.*?(?:[–-]|to|until)\s*(?=\d{1,2}(?::\d\d)?\s*[ap]?)/i, ''))), ends = first && /\d\s*(?:[ap]\.?\s?m\.?)?\s*(?:[–-]|to|until)\s*\d/i.test(first[0]) ? hours[0] : null;
-  return make({ title, start: min == null ? day : at(day, min), end: min != null && ends > min ? at(day, ends) : null, place: '', about: (title !== rest || said.length > 1) && !isFamily(line) && !NOT_TITLE.test(line) && !/\b(home|residence)\b/i.test(line) ? line : '', url }, opt).map(e => (e.kind === 'event' && !isSpecial(title) ? { ...e, kind: kindOf(line) } : e));
+  if (NOT_TITLE.test(title) || MENU.test(title) || onlyDays(title) || (title.match(/\p{L}/gu) || []).length < 4) return []; if (min == null && !isSpecial(title)) return []; if (title.length > 120) title = title.slice(0, 118).replace(/\s+\S*$/, '') + ' …';
+  return make({ title, start: min == null ? day : at(day, min), end: ends == null ? null : at(day, ends), place: '', about: (title !== rest || said.length > 1) && !isFamily(line) && !NOT_TITLE.test(line) && !/\b(home|residence)\b/i.test(line) ? line : '', url }, opt).map(e => (e.kind === 'event' && !isSpecial(title) ? { ...e, kind: kindOf(line) } : e));
 }
 /** Days written out as a list or a schedule: "Friday, December 4, 2026, Barbara - 9:15 am Orthros", a day as a heading with its services under it, and cards with a title and then "Saturday, January 9, 2027". */
 export function dayEvents(html, opt) {
@@ -128,8 +131,8 @@ export function dayEvents(html, opt) {
       day = namedDay(o[1], o[2], o[3], o[4], opt.from); const listed = open && lines > 0; block = r.block; open = false; lines = 0; if (!day) return; const rest = trimmed(o[5]), only = trimmed(rest.replace(HOURS, ' ')).length < 3;
       if (!only) { out.push(...lineEvent(rest, day, opt, url(r))); return; }
       // Only a day, perhaps with an hour. Behind a heading it is a card, and the heading is what happens. Otherwise it opens a list. A post carries the day it was written, which is never ahead.
-      const t = rows[n - 1], card = t && !listed && t.text.length < 140 && (t.head || rest) && !OPENS.test(t.text) && !MENU.test(t.text) && !LABEL.test(t.text) && !NOT_TITLE.test(t.text) && !new RegExp('^\\W*(?:\\d{1,2}\\W*)?' + HOUR, 'i').test(t.text) && !/\b(events|services|schedule|calendar|this week|week of)\b/i.test(t.text) && !r.head;
-      if (card && day > opt.from) { const min = clock(rest); out.push(...make({ title: trimmed(t.text.replace(new RegExp(`^\\d{1,2} (${MONTH})\\b\\W*(?=\\p{Lu})`, 'iu'), '')), start: min == null ? day : at(day, min), place: '', about: '', url: url(t) }, opt)); day = null; } else open = !rest; return;
+      const t = rows[n - 1], card = t && !listed && t.text.length < 140 && (t.head || rest) && !OPENS.test(t.text) && !MENU.test(t.text) && !LABEL.test(t.text) && !onlyDays(t.text) && !NOT_TITLE.test(t.text) && !new RegExp('^\\W*(?:\\d{1,2}\\W*)?' + HOUR, 'i').test(t.text) && !/\b(events|services|schedule|calendar|this week|week of)\b/i.test(t.text) && !r.head;
+      if (card && day > opt.from) { out.push(...make({ title: trimmed(t.text.replace(new RegExp(`^\\d{1,2} (${MONTH})\\b\\W*(?=\\p{Lu})`, 'iu'), '')), ...when(day, rest), place: '', about: '', url: url(t) }, opt)); day = null; } else open = !rest; return;
     }
     const c = r.text.length < 200 && r.text.match(CLOSES); if (c && !NOT_TITLE.test(c[1]) && c[1].split(' ').length < 14) { const d = namedDay(c[2], c[3], c[4], c[5], opt.from); if (d) out.push(...lineEvent(`${trimmed(c[1])} ${c[6] || ''}`, d, opt, url(r)).filter(e => e.start.length > 10 || d > opt.from)); return; }
     if (open && r.h && !new RegExp(HOURS.source, 'i').test(r.text)) { open = false; day = null; }
