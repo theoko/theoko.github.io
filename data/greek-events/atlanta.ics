@@ -15,6 +15,16 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
+UID:15bjvey-w7saad@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T131500Z
+DTEND:20261223T150000Z
+SUMMARY:Ten Martyrs of Crete (Metropolis Chapel)
+DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/1883928783
+END:VEVENT
+BEGIN:VEVENT
 UID:1wk8n0-t3kt5x@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T000000Z
@@ -34,6 +44,18 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
+UID:vo8b8f-r80oxa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T130000Z
+DTEND:20261224T160000Z
+SUMMARY:Great and Royal Hours of the Nativity followed by the Vesperal Div
+ ine Liturgy of St. Basil the Great (Cathedral)
+DESCRIPTION:8:00 am Great and Royal Hours of the Nativity 9:30 am Vesperal
+  Divine Liturgy of St. Basil the Great\nGreek Orthodox Cathedral of the A
+ nnunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/1883928792
+END:VEVENT
+BEGIN:VEVENT
 UID:11vqlls-1ov25h8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T143000Z
@@ -42,6 +64,16 @@ SUMMARY:The Great Hours of Christmas
 LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:om0swz-1jvbg3z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T210000Z
+DTEND:20261225T003000Z
+SUMMARY:Feast of the Nativity Celebrated on Christmas Eve (Cathedral)
+DESCRIPTION:4:00 pm Orthros 5:30 pm Divine Liturgy of St. John Chrysostom\
+ nGreek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/1883929036
 END:VEVENT
 BEGIN:VEVENT
 UID:82id6x-1yh6h99@greek-community-events
@@ -74,6 +106,16 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
+UID:tm4ao9-p2gtx5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T130000Z
+DTEND:20261225T150000Z
+SUMMARY:Feast of the Nativity Celebrated on Christmas Day (Cathedral)
+DESCRIPTION:8:00 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/1883928866
+END:VEVENT
+BEGIN:VEVENT
 UID:1jl047-7od1uo@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T140000Z
@@ -103,6 +145,16 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
+UID:1vde5g2-qof2w2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T131500Z
+DTEND:20261226T150000Z
+SUMMARY:Feast of the Synaxis of the Theotokos (Metropolis Chapel)
+DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2013683368
+END:VEVENT
+BEGIN:VEVENT
 UID:1nj85mz-15v0bws@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T220000Z
@@ -129,6 +181,17 @@ DTEND;VALUE=DATE:20261228
 SUMMARY:Sunday after Nativity
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
+UID:8ns9tz-1bzp05n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T124500Z
+DTEND:20261227T160000Z
+SUMMARY:Sunday after the Nativity & St. Stephen the Archdeacon and Proto-M
+ artyr (Cathedral)
+DESCRIPTION:7:45 am Orthros 9:15 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/1883928810
 END:VEVENT
 BEGIN:VEVENT
 UID:1df7rnj-1lgn3xo@greek-community-events
@@ -160,6 +223,16 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
+UID:zkgf1n-1duc4bk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261228T160000Z
+DTEND:20261228T190000Z
+SUMMARY:Seniors @ Play
+LOCATION:Gym
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://www.atlgoc.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:105nnpe-wqwnof@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261229
@@ -178,6 +251,16 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
+UID:18rputq-1iu3bmt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261230T131500Z
+DTEND:20261230T150000Z
+SUMMARY:St. Anysia the Virgin-Martyr of Thessaloniki (Metropolis Chapel)
+DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/1883928802
+END:VEVENT
+BEGIN:VEVENT
 UID:v7awcn-kc4be@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261231
@@ -185,6 +268,17 @@ DTEND;VALUE=DATE:20270101
 SUMMARY:Apodosis of Nativity
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
+UID:13xxgxq-ssxaip@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T210000Z
+DTEND:20270101T003000Z
+SUMMARY:Circumcision of our Lord & St. Basil the Great (Cathedral)
+DESCRIPTION:4:00 pm Orthros 5:30 pm Divine Liturgy of St. Basil the Great 
+ and the cutting of the Vasilopita\nGreek Orthodox Cathedral of the Annunc
+ iation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/1883929060
 END:VEVENT
 BEGIN:VEVENT
 UID:ozevvt-j92tt7@greek-community-events
@@ -254,6 +348,16 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
+UID:1pw3mys-12k4yb6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T124500Z
+DTEND:20270103T160000Z
+SUMMARY:Sunday Before Theophany (Eve of Theophany) (Cathedral)
+DESCRIPTION:7:45 am Orthros 9:15 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644741
+END:VEVENT
+BEGIN:VEVENT
 UID:11h9rem-197adl9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T134500Z
@@ -283,6 +387,16 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
+UID:aq3sh6-1xk4lcx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270104T160000Z
+DTEND:20270104T190000Z
+SUMMARY:Seniors @ Play
+LOCATION:Gym
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://www.atlgoc.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:kz36wc-1w08usi@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270105
@@ -290,6 +404,18 @@ DTEND;VALUE=DATE:20270106
 SUMMARY:☦️ Eve of the Theophany of Our Lord and Saviour Jesus Christ
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
+UID:68ubzp-1p5tmto@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T130000Z
+DTEND:20270105T160000Z
+SUMMARY:Great and Royal Hours of the Theophany followed by the Vesperal Di
+ vine Liturgy of St. Basil the Great (Cathedral)
+DESCRIPTION:8:00 am Great and Royal Hours 9:30 am Vesperal Divine Liturgy 
+ of St. Basil the Great with the Great Blessing of Water\nGreek Orthodox C
+ athedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644683
 END:VEVENT
 BEGIN:VEVENT
 UID:5x42ms-nb0906@greek-community-events
@@ -321,6 +447,17 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
+UID:16kgqyy-1t9u04l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T130000Z
+DTEND:20270106T160000Z
+SUMMARY:Feast of Theophany (Cathedral)
+DESCRIPTION:8:00 am Orthros 9:00 am Divine Liturgy of St. John Chrysostom 
+ with the Great Blessing of the Waters\nGreek Orthodox Cathedral of the An
+ nunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644610
+END:VEVENT
+BEGIN:VEVENT
 UID:1lu2b0x-1phelw2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T133000Z
@@ -329,6 +466,15 @@ SUMMARY:Orthros
 LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pom2wl-7xuqyw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T140000Z
+DTEND:20270106T160000Z
+SUMMARY:ADS - Church (Vasilopita cake to follow in Carlos Hall)
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2119904095
 END:VEVENT
 BEGIN:VEVENT
 UID:106c45b-v6ccwn@greek-community-events
@@ -361,6 +507,16 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
+UID:8ufwo0-28msm4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T131500Z
+DTEND:20270107T150000Z
+SUMMARY:St. John the Baptist (Metropolis Chapel)
+DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644791
+END:VEVENT
+BEGIN:VEVENT
 UID:1m3ro6h-1129jkz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T140000Z
@@ -371,6 +527,16 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:137ne8w-iml9kg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270108T000000Z
+DTEND:20270108T013000Z
+SUMMARY:YAL - 12th Night Party
+LOCATION:Kafenion
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2208405892
+END:VEVENT
+BEGIN:VEVENT
 UID:1s9j6u0-1xe6v9d@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270108
@@ -379,6 +545,15 @@ SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
  hrist
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gfltid-y7080t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:ADS - Report Cards
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2039920759
 END:VEVENT
 BEGIN:VEVENT
 UID:1bdjreo-1x479ke@greek-community-events
@@ -407,6 +582,16 @@ DTEND;VALUE=DATE:20270111
 SUMMARY:Sunday after Epiphany
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
+UID:nwvvvb-171du76@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T124500Z
+DTEND:20270110T160000Z
+SUMMARY:Sunday after Theophany (Cathedral)
+DESCRIPTION:7:45 am Orthros 9:15 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644866
 END:VEVENT
 BEGIN:VEVENT
 UID:4a3xeq-jqx24d@greek-community-events
@@ -467,6 +652,15 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:t41a3i-fscfyr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270112T230000Z
+DTEND:20270113T000000Z
+SUMMARY:Part I—”Journey to Oneness” Pre-Marital Seminar
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2123850323
+END:VEVENT
+BEGIN:VEVENT
 UID:rd5eog-1uc834p@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270113
@@ -475,6 +669,35 @@ SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
  hrist
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
+UID:1p2cwgr-1ygrqxt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T131500Z
+DTEND:20270113T150000Z
+SUMMARY:The Holy Martyrs Hermylus and Stratonicus (Metropolis Chapel)
+DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644868
+END:VEVENT
+BEGIN:VEVENT
+UID:1osowo7-oz2ot@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T000000Z
+DTEND:20270114T010000Z
+SUMMARY:Saint Lazarus Bereavement Ministry
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://www.atlgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ozz2pq-t7481c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270119
+SUMMARY:GOYA - Participates in Metropolis of Atlanta Hellenic Dance Festiv
+ al
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2110051150
 END:VEVENT
 BEGIN:VEVENT
 UID:11uxkxe-1um7oto@greek-community-events
@@ -496,6 +719,15 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:3zw4sm-1l4x3in@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T140000Z
+DTEND:20270114T160000Z
+SUMMARY:ADS - Open House
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2039920754
+END:VEVENT
+BEGIN:VEVENT
 UID:1c30s5g-1uw7ain@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270115
@@ -503,6 +735,15 @@ DTEND;VALUE=DATE:20270116
 SUMMARY:☦️ Paul of Thebes
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tyqo0c-1ls0yhf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270115T131500Z
+DTEND:20270115T140000Z
+SUMMARY:ADS - Assembly (2nd grade)
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2119904072
 END:VEVENT
 BEGIN:VEVENT
 UID:xoi7j2-1v66w7m@greek-community-events
@@ -543,6 +784,16 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
+UID:1jymnef-1g20lnz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T124500Z
+DTEND:20270117T160000Z
+SUMMARY:12th Sunday of Luke & St. Anthony the Great (Cathedral)
+DESCRIPTION:7:45 am Orthros 9:15 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644660
+END:VEVENT
+BEGIN:VEVENT
 UID:1rzqakz-hrvzg8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T134500Z
@@ -572,6 +823,16 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
+UID:1wvu20q-le3beo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T131500Z
+DTEND:20270118T150000Z
+SUMMARY:St. Athanasios the Great (Metropolis Chapel)
+DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644775
+END:VEVENT
+BEGIN:VEVENT
 UID:1tnx6xu-1w05paj@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270119
@@ -598,6 +859,34 @@ DTEND;VALUE=DATE:20270121
 SUMMARY:🍇 Righteous Euthymius the Great
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
+UID:1og1hv6-1hk60zr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T131500Z
+DTEND:20270120T150000Z
+SUMMARY:St. Euthymius the Great (Cathedral)
+DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644773
+END:VEVENT
+BEGIN:VEVENT
+UID:1knyfud-1ymlk3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T000000Z
+DTEND:20270121T010000Z
+SUMMARY:Saint Lazarus Bereavement Ministry
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://www.atlgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ao7sfn-1yjqgw4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:ADS - PreK Field Trip to Alliance Theater
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2192797525
 END:VEVENT
 BEGIN:VEVENT
 UID:s6x8pp-ypt25k@greek-community-events
@@ -637,6 +926,15 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
+UID:zg3vef-p0d2bo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270122T183000Z
+DTEND:20270122T200000Z
+SUMMARY:ADS - House Activity (Wear House Shirts)
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2131037245
+END:VEVENT
+BEGIN:VEVENT
 UID:1k0ukzf-zeuvbw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270123T220000Z
@@ -645,6 +943,16 @@ SUMMARY:Great Vespers
 LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wixdgl-1ydmusx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T124500Z
+DTEND:20270124T160000Z
+SUMMARY:14th Sunday of Luke (Cathedral)
+DESCRIPTION:7:45 am Orthros 9:15 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644829
 END:VEVENT
 BEGIN:VEVENT
 UID:4741ap-1y0v2bq@greek-community-events
@@ -667,6 +975,25 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:e9a1hj-1xfs248@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:ADS Championship girls' & boys'
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2223512341
+END:VEVENT
+BEGIN:VEVENT
+UID:53pzsv-cato5w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T131500Z
+DTEND:20270125T150000Z
+SUMMARY:St. Gregory the Theologian (Metropolis Chapel)
+DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644801
+END:VEVENT
+BEGIN:VEVENT
 UID:gf2pux-1vwtvyh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270126T132000Z
@@ -675,6 +1002,25 @@ SUMMARY:TOA Divine Liturgy & Fellowship
 LOCATION:Lighthouse
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:r6zt4e-pk14su@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T131500Z
+DTEND:20270127T150000Z
+SUMMARY:Removal of the Relic of St. John Chrysostom (Metrpolis Chapel)
+DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644598
+END:VEVENT
+BEGIN:VEVENT
+UID:1h8c2rc-1w9xa1e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T000000Z
+DTEND:20270128T010000Z
+SUMMARY:Saint Lazarus Bereavement Ministry
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://www.atlgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:9cxe93-6w1n9j@greek-community-events
@@ -707,6 +1053,33 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:1uj4o8u-f2r9xh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T220000Z
+DTEND:20270129T020000Z
+SUMMARY:ADS - International Night
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2147456479
+END:VEVENT
+BEGIN:VEVENT
+UID:axet5v-1wbtncc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:ADS Championship girls' & boys'
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2223512337
+END:VEVENT
+BEGIN:VEVENT
+UID:1r1gkwz-15zsftk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270129T131500Z
+DTEND:20270129T140000Z
+SUMMARY:ADS - Assembly (1st grade)
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2119904057
+END:VEVENT
+BEGIN:VEVENT
 UID:1k3cwyq-1e0h0al@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270129T230000Z
@@ -715,6 +1088,16 @@ SUMMARY:Great Vespers-Three Hierarchs
 LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:xszxsx-1phelry@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T131500Z
+DTEND:20270130T150000Z
+SUMMARY:Three Hierarchs (Metropolis Chapel)
+DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644627
 END:VEVENT
 BEGIN:VEVENT
 UID:1cg0tm9-t3kvqj@greek-community-events
@@ -747,6 +1130,16 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:1re0x8u-1c2spo7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T124500Z
+DTEND:20270131T160000Z
+SUMMARY:15th Sunday of Luke (Cathedral)
+DESCRIPTION:7:45 am Orthros 9:15 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644740
+END:VEVENT
+BEGIN:VEVENT
 UID:1h09ovr-1g92xw8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T134500Z
@@ -765,6 +1158,15 @@ SUMMARY:Divine Liturgy
 LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:hok8tk-xducvq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T170000Z
+DTEND:20270131T180000Z
+SUMMARY:Philoptochos Vasilopita Luncheon
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2124010876
 END:VEVENT
 BEGIN:VEVENT
 UID:1muh3wj-12o3rjh@greek-community-events
@@ -788,6 +1190,16 @@ DTEND:20270202T000000Z
 SUMMARY:Great Vespers-The Presentation of the Lord to the Temple
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1a57p8s-16tjv2k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T131500Z
+DTEND:20270202T150000Z
+SUMMARY:Presentation of our Lord to the Temple (Cathedral)
+DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644762
 END:VEVENT
 BEGIN:VEVENT
 UID:kvxdb8-16qcxtw@greek-community-events
@@ -820,6 +1232,34 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:15lnf1w-1ie0tel@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T230000Z
+DTEND:20270203T000000Z
+SUMMARY:Godparent Seminar
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2123850325
+END:VEVENT
+BEGIN:VEVENT
+UID:12tg6yv-r08aqb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270203T131500Z
+DTEND:20270203T150000Z
+SUMMARY:Synaxis of St. Symeon the Godbearer (Metropolis Chapel)
+DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644721
+END:VEVENT
+BEGIN:VEVENT
+UID:1cu7egd-1ljd10n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270204T000000Z
+DTEND:20270204T010000Z
+SUMMARY:Saint Lazarus Bereavement Ministry
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://www.atlgoc.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:18ktch2-1acel8m@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270204T132000Z
@@ -828,6 +1268,36 @@ SUMMARY:TOA Divine Liturgy & Fellowship
 LOCATION:Lighthouse
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:bpwyoa-1pzwdna@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270204T143000Z
+DTEND:20270204T153000Z
+SUMMARY:Pace Academy Church Tour
+LOCATION:Cathedral
+DESCRIPTION:Scott Davenport has set the time with them.\nGreek Orthodox Ca
+ thedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2222294314
+END:VEVENT
+BEGIN:VEVENT
+UID:8el3g6-1foxb6w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T131500Z
+DTEND:20270206T150000Z
+SUMMARY:St. Photos the Great (Metropolis Chapel)
+DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644857
+END:VEVENT
+BEGIN:VEVENT
+UID:1fwxvk1-13dy2sr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T170000Z
+DTEND:20270206T190000Z
+SUMMARY:YAL - Social Event (Time TBD)
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2208405894
 END:VEVENT
 BEGIN:VEVENT
 UID:4d2qfd-81ypjq@greek-community-events
@@ -850,6 +1320,24 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:7d7xal-k47oqp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270211T230000Z
+DTEND:20270212T010000Z
+SUMMARY:Philoptochos - Valentines Charcuterie Workshop
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2161303654
+END:VEVENT
+BEGIN:VEVENT
+UID:14czbfm-1ljxk5s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270219T131500Z
+DTEND:20270219T140000Z
+SUMMARY:ADS - Assembly (Kindergarten)
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2119904049
+END:VEVENT
+BEGIN:VEVENT
 UID:1uzmlxl-p3fmd1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270220T230000Z
@@ -860,6 +1348,42 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:1mu3wem-yh42kq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270227
+SUMMARY:ADS - Book Fair
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2039920758
+END:VEVENT
+BEGIN:VEVENT
+UID:v9ey4t-yh42kq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:ADS - Out of uniform (Book Character)
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2119904094
+END:VEVENT
+BEGIN:VEVENT
+UID:19si3mz-x3623v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:ADS - 3rd Grade Field Trip - Tellus Museum
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2177319212
+END:VEVENT
+BEGIN:VEVENT
+UID:11macyt-xd5nsu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:ADS - Grandparents' Day
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2039920766
+END:VEVENT
+BEGIN:VEVENT
 UID:1k43h1n-jc13v2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270226T213000Z
@@ -867,6 +1391,16 @@ DTEND:20270227T223000Z
 SUMMARY:Parish Council Retreat (off-site)
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:a59pjj-tkuysy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270228T124500Z
+DTEND:20270228T160000Z
+SUMMARY:Prodigal Son (Cathedral)
+DESCRIPTION:7:45 am Orthros 9:15 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644811
 END:VEVENT
 BEGIN:VEVENT
 UID:11f8nh2-1nu3obw@greek-community-events
@@ -879,6 +1413,33 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:ykvjkh-xij778@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270302T230000Z
+DTEND:20270303T000000Z
+SUMMARY:Part I—”Journey to Oneness” Pre-Marital Seminar
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2123850327
+END:VEVENT
+BEGIN:VEVENT
+UID:10ffofx-1lveqs4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:ADS - End of 9 Weeks
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2039920773
+END:VEVENT
+BEGIN:VEVENT
+UID:13yqieh-ztjf9c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270305T131500Z
+DTEND:20270305T140000Z
+SUMMARY:ADS - Assembly (Pre-K)
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2119904087
+END:VEVENT
+BEGIN:VEVENT
 UID:1y5k3sv-t92vgs@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270306T230000Z
@@ -887,6 +1448,43 @@ SUMMARY:AHEPA Game Night
 LOCATION:PLC - all upstairs areas
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:qpi7yp-nhybae@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270308T183000Z
+DTEND:20270308T200000Z
+SUMMARY:ADS - House Activity (Wear House Shirts)
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2131037249
+END:VEVENT
+BEGIN:VEVENT
+UID:pez2k7-1ijjigg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:ADS - Public Speaking Competition
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2158408957
+END:VEVENT
+BEGIN:VEVENT
+UID:g7a8ph-1itfyng@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:ADS - Progress Reports
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2039920771
+END:VEVENT
+BEGIN:VEVENT
+UID:e70tjs-vna32a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270313T133000Z
+DTEND:20270313T160000Z
+SUMMARY:Altar Boys/Handmaidens - Group Leaders
+LOCATION:St. Barbara's Chapel at Greenwood Cemetery
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2124489888
 END:VEVENT
 BEGIN:VEVENT
 UID:1gzfijh-k07ic2@greek-community-events
@@ -900,6 +1498,99 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:1gn154d-1ijgcyh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270320
+SUMMARY:ADS - IOWAS
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2039920750
+END:VEVENT
+BEGIN:VEVENT
+UID:hs8r68-1q7zpr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270315T143000Z
+DTEND:20270315T163000Z
+SUMMARY:Golden Group Clean Monday Luncheon
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2124489864
+END:VEVENT
+BEGIN:VEVENT
+UID:17fmd1d-1fu7fgh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270318T160000Z
+DTEND:20270318T170000Z
+SUMMARY:ADS - Conferences\, Early Release 12pm
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://www.atlgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t0agyi-2drhei@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270319T160000Z
+DTEND:20270319T170000Z
+SUMMARY:ADS - Conferences\, Early Release 12pm
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://www.atlgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f3ymoe-1nijp3i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270320T160000Z
+DTEND:20270320T170000Z
+SUMMARY:ADS - Conferences\, Early Release 12pm
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://www.atlgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:192su10-1nijp3i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270320T160000Z
+DTEND:20270320T180000Z
+SUMMARY:YAL - Retreat (Time TBD)
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2208405896
+END:VEVENT
+BEGIN:VEVENT
+UID:29746j-1xlh9lh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270321T160000Z
+DTEND:20270321T170000Z
+SUMMARY:Annunciation Afternoon Greek School - March 25th Celebration
+LOCATION:Ballroom
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2111561261
+END:VEVENT
+BEGIN:VEVENT
+UID:1jxeh3y-1h5f6zn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:ADS - 2nd Grade Field Trip - The Carter Center
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2159754556
+END:VEVENT
+BEGIN:VEVENT
+UID:16rw0ti-1ijd7gi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Annunciation Afternoon Greek School - Feast of the Annunciation an
+ d the Celebration of the Greek Revolution of 1821
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://www.atlgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ru9aad-wphnfh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270325T200000Z
+DTEND:20270325T203000Z
+SUMMARY:Feast of the Annunciation and the Celebration of the Greek Revolut
+ ion of 1821
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2111598095
+END:VEVENT
+BEGIN:VEVENT
 UID:1jvrh7c-1yaodyt@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270327T220000Z
@@ -907,6 +1598,20 @@ DTEND:20270328T000000Z
 SUMMARY:Hope & Joy Lenten Event (TBD)
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cd2dg3-zgqyuu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270328T160000Z
+DTEND:20270328T170000Z
+SUMMARY:Sunday Catechetical School - Parish Level St. John Chrysostom Orat
+ orical Festival
+LOCATION:Cathedral
+DESCRIPTION:Parish Level St. John Chrysostom Oratorical Festival in the Ca
+ thedral\, following Sunday School Sights & Sounds: “A Vision of Our Fai
+ th” Student displays in Carlos Hall\nGreek Orthodox Cathedral of the An
+ nunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2115012018
 END:VEVENT
 BEGIN:VEVENT
 UID:y8w5d1-1t4z6vt@greek-community-events
@@ -919,6 +1624,43 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:14l7yf2-gishxc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+SUMMARY:K-8 Spring Pics
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2221977208
+END:VEVENT
+BEGIN:VEVENT
+UID:1yakzxm-6vtxua@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:ADS - Out of uniform (404 Day\, Braves\, Falcons\, Atl Utd\, Hawks
+  or College)
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2119904074
+END:VEVENT
+BEGIN:VEVENT
+UID:7ophkk-mrlpgi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270402T121500Z
+DTEND:20270402T130000Z
+SUMMARY:ADS - Assembly (5th grade)
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2119904044
+END:VEVENT
+BEGIN:VEVENT
+UID:6a3mvq-1uk8gdb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270406T220000Z
+DTEND:20270406T230000Z
+SUMMARY:Godparent Seminar
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2123850329
+END:VEVENT
+BEGIN:VEVENT
 UID:1ngqufi-1m9kjjp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270407T230000Z
@@ -927,6 +1669,43 @@ SUMMARY:Parish Oratorical Festival
 LOCATION:PLC Banquet Hall/Atrium/Kitchen
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mytwha-75wp18@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
+SUMMARY:ADS- 2nd Grade Field Trip\, Flint Nature Center
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2166310147
+END:VEVENT
+BEGIN:VEVENT
+UID:1u9i08s-xvj45n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270420T173000Z
+DTEND:20270420T190000Z
+SUMMARY:ADS - House Activity (Wear House Shirts)
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2131037244
+END:VEVENT
+BEGIN:VEVENT
+UID:yijlic-455jtn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270423T121500Z
+DTEND:20270423T130000Z
+SUMMARY:ADS - Assembly (4th grade)
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2119904062
+END:VEVENT
+BEGIN:VEVENT
+UID:qtwxaz-17h9pg8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T120000Z
+DTEND:20270424T150000Z
+SUMMARY:Sunday Catechetical School - Saturday of Lazarus - Divine Liturgy\
+ , Breakfast and Making of Palm Crosses
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2115012026
 END:VEVENT
 BEGIN:VEVENT
 UID:724tms-9kwcu2@greek-community-events
@@ -967,6 +1746,51 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:1l9cgv2-3pfhcs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270505T170000Z
+DTEND:20270505T223000Z
+SUMMARY:ADS - Student Art Auction
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2040007232
+END:VEVENT
+BEGIN:VEVENT
+UID:dz3hlu-1rfcxan@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270508
+SUMMARY:ADS - 4th/5th grade sleepaway camp Atop Lookout Mountain\, AL
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2089259066
+END:VEVENT
+BEGIN:VEVENT
+UID:1meqqce-1vtqpcm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270508T160000Z
+DTEND:20270508T180000Z
+SUMMARY:YAL - Beltline Walk and Meet up (Time TBD)
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2208405900
+END:VEVENT
+BEGIN:VEVENT
+UID:jz7fvj-qbt6pe@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270511T220000Z
+DTEND:20270511T230000Z
+SUMMARY:Part I—”Journey to Oneness” Pre-Marital Seminar
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2123850333
+END:VEVENT
+BEGIN:VEVENT
+UID:ul0bnv-13h62oc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270513T220000Z
+DTEND:20270514T000000Z
+SUMMARY:ADS Spring Musical
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2222887282
+END:VEVENT
+BEGIN:VEVENT
 UID:13dxt53-xi0ju8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270514
@@ -977,6 +1801,25 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://www.mariettagreekfestival.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1d6l1vm-16ave8o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270514T121500Z
+DTEND:20270514T130000Z
+SUMMARY:ADS - Assembly (3rd grade)
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2119904069
+END:VEVENT
+BEGIN:VEVENT
+UID:14u8op-mjt9iw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270516T114500Z
+DTEND:20270516T150000Z
+SUMMARY:Myrrhbearers (Cathedral)
+DESCRIPTION:7:45 am Orthros 9:15 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644822
+END:VEVENT
+BEGIN:VEVENT
 UID:db949d-16s0ydg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270520T130000Z
@@ -985,6 +1828,34 @@ SUMMARY:TOA Commencement\, Brunch & Field Day
 LOCATION:Lighthouse\, Pavilion
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pdylf8-uewqco@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270522
+SUMMARY:ADS - 2s & 3s Last Day
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2040007233
+END:VEVENT
+BEGIN:VEVENT
+UID:qz2ksg-uewqco@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270525
+SUMMARY:ADS - Finals(6th-8th)
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2040007245
+END:VEVENT
+BEGIN:VEVENT
+UID:z2elao-vmhzd0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270521T121500Z
+DTEND:20270521T140000Z
+SUMMARY:S.S. Constantine and Helen (Cathedral)
+DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644715
 END:VEVENT
 BEGIN:VEVENT
 UID:1ms6xyk-1u9qh37@greek-community-events

@@ -439,6 +439,24 @@ DESCRIPTION:Santa at St. George\nSaint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:1unlg2q-zhd82c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T193000Z
+DTEND:20261224T210000Z
+SUMMARY:Royal Hours of Christmas
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ln3iu8-w1mn95@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T210000Z
+DTEND:20261224T220000Z
+SUMMARY:Vesperal Divine Liturgy - Christmas Eve
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:v730v6-17yi97x@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T220000Z
@@ -845,6 +863,15 @@ DESCRIPTION:Saint Basil Greek Orthodox Church
 URL:https://www.stbasilchicago.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1jl047-1ntyckl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T150000Z
+DTEND:20261225T154500Z
+SUMMARY:Orthros
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:hwtaez-1fknr02@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T150000Z
@@ -893,6 +920,15 @@ DESCRIPTION:ΓΕΝΝΗΣΙΣ ΤΟΥ ΙΗΣΟΥ ΧΡΙΣΤΟΥ – Όρθρ
  ος 8 π.μ. & Θεία Λειτουργία 9:30 π.μ.\nSaint Demetrio
  s Greek Orthodox Church
 URL:https://www.stdemetrioschicago.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1daznrr-rcw8ey@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T154500Z
+DTEND:20261225T170000Z
+SUMMARY:Divine Liturgy - Christmas
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:eqvkot-h71xp3@greek-community-events
@@ -1188,6 +1224,16 @@ DESCRIPTION:All Saints Greek Orthodox Church
 URL:https://www.allsaintsjoliet.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1etu27z-fy9hf1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T143000Z
+DTEND:20261227T154500Z
+SUMMARY:Orthros
+LOCATION:15625 S Bell Rd\, Homer Glen\, IL 60491
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1etu27z-dxjgua@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T143000Z
@@ -1277,6 +1323,16 @@ LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
  go\, IL 60614\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gp5or2-yurgcg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T154500Z
+DTEND:20261227T170000Z
+SUMMARY:Divine Liturgy
+LOCATION:15625 S Bell Rd\, Homer Glen\, IL 60491
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1gp5or2-fmog3r@greek-community-events
@@ -1756,6 +1812,15 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1javpyw-1uiqbe2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T143000Z
+DTEND:20270101T153000Z
+SUMMARY:Orthros
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:p62p2e-1n8lns3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T143000Z
@@ -1865,6 +1930,15 @@ DTEND:20270101T170000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:18triwu-p57fu7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T153000Z
+DTEND:20270101T163000Z
+SUMMARY:Divine Liturgy - St. Basil
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:3kvyl0-1xr6xnw@greek-community-events
@@ -2118,6 +2192,16 @@ DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
 URL:https://www.stconstantinehelen.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:xv5gw2-1lh5dog@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T143000Z
+DTEND:20270103T154500Z
+SUMMARY:Orthros
+LOCATION:15625 S Bell Rd\, Homer Glen\, IL 60491
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:xv5gw2-e1os93@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T143000Z
@@ -2192,6 +2276,16 @@ SUMMARY:Divine Liturgy in GAC
 DESCRIPTION:After Holy Communion\, Sunday School students are dismissed to
   their classrooms.\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fsbjr3-1xnrift@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T154500Z
+DTEND:20270103T170000Z
+SUMMARY:Divine Liturgy
+LOCATION:15625 S Bell Rd\, Homer Glen\, IL 60491
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1fsbjr3-ek1sxq@greek-community-events
@@ -2752,6 +2846,15 @@ DESCRIPTION:All Saints Greek Orthodox Church
 URL:https://www.allsaintsjoliet.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1lu2b0x-q9usy7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T143000Z
+DTEND:20270106T153000Z
+SUMMARY:Orthros
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1l7fotz-f9a708@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T143000Z
@@ -2826,6 +2929,15 @@ DTEND:20270106T170000Z
 SUMMARY:Agape: Divine Liturgy - Epiphany
 DESCRIPTION:Saints Peter & Paul Greek Orthodox Church
 URL:https://ssppglenview.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dk7j0p-1vb043u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T153000Z
+DTEND:20270106T163000Z
+SUMMARY:Divine Liturgy - Theophany
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:6phee-1brfb1m@greek-community-events
@@ -3021,6 +3133,15 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1j8yo0e-ncf3yk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T143000Z
+DTEND:20270107T153000Z
+SUMMARY:Orthros
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:x8st0m-18fizi1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T143000Z
@@ -3081,6 +3202,15 @@ DESCRIPTION:The Synaxis of the Venerable and Illustrious Prophet\, Forerun
  he Lord: the blessed Forerunner\, "greatest of the Proph\nGreek Orthodox 
  Church of the Assumption
 URL:https://www.assumptionchicago.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jfn512-svzfnd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T153000Z
+DTEND:20270107T163000Z
+SUMMARY:Divine Liturgy - St. John the Baptist
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1016fl4-xoswty@greek-community-events
@@ -3447,6 +3577,16 @@ DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
 URL:https://www.stconstantinehelen.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:2wnw1i-12m91lc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T143000Z
+DTEND:20270110T154500Z
+SUMMARY:Orthros
+LOCATION:15625 S Bell Rd\, Homer Glen\, IL 60491
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:2wnw1i-92eo9f@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T143000Z
@@ -3521,6 +3661,16 @@ SUMMARY:Divine Liturgy in GAC
 DESCRIPTION:After Holy Communion\, Sunday School students are dismissed to
   their classrooms.\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lc7sib-1bah9t5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T154500Z
+DTEND:20270110T170000Z
+SUMMARY:Divine Liturgy
+LOCATION:15625 S Bell Rd\, Homer Glen\, IL 60491
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1lc7sib-yaivxm@greek-community-events
@@ -4146,6 +4296,16 @@ DESCRIPTION:All Saints Greek Orthodox Church
 URL:https://www.allsaintsjoliet.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1r5oc03-clg6ix@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T143000Z
+DTEND:20270117T154500Z
+SUMMARY:Orthros
+LOCATION:15625 S Bell Rd\, Homer Glen\, IL 60491
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1r5oc03-13xcm12@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T143000Z
@@ -4253,6 +4413,16 @@ DESCRIPTION:After Holy Communion\, Sunday School students are dismissed to
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:ryoa6q-15qctfw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T154500Z
+DTEND:20270117T170000Z
+SUMMARY:Divine Liturgy
+LOCATION:15625 S Bell Rd\, Homer Glen\, IL 60491
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:ryoa6q-1paytaj@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T154500Z
@@ -4287,6 +4457,16 @@ DTEND:20270117T190000Z
 SUMMARY:Loukoumades by Ladies Ed
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r7yhx8-2boezj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T180000Z
+DTEND:20270117T200000Z
+SUMMARY:Philoptochos Membership Luncheon
+LOCATION:TBD
+DESCRIPTION:More details forthcoming.\nAssumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:qm68h2-i0kl8e@greek-community-events
@@ -4954,6 +5134,16 @@ DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
 URL:https://www.saintdemetrioselmhurst.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:10o2zyd-9d7u3f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T143000Z
+DTEND:20270124T154500Z
+SUMMARY:Orthros
+LOCATION:15625 S Bell Rd\, Homer Glen\, IL 60491
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:10o2zyd-8k7w9s@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T143000Z
@@ -5028,6 +5218,16 @@ SUMMARY:Divine Liturgy in GAC
 DESCRIPTION:After Holy Communion\, Sunday School students are dismissed to
   their classrooms.\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2nw0ls-1sqllaq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T154500Z
+DTEND:20270124T170000Z
+SUMMARY:Divine Liturgy
+LOCATION:15625 S Bell Rd\, Homer Glen\, IL 60491
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:2nw0ls-h8g4hl@greek-community-events
@@ -5875,6 +6075,16 @@ DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
 URL:https://www.saintdemetrioselmhurst.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1ievzg7-h5z711@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T143000Z
+DTEND:20270131T154500Z
+SUMMARY:Orthros
+LOCATION:15625 S Bell Rd\, Homer Glen\, IL 60491
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ievzg7-qdkaw6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T143000Z
@@ -5949,6 +6159,16 @@ SUMMARY:Divine Liturgy in GAC
 DESCRIPTION:After Holy Communion\, Sunday School students are dismissed to
   their classrooms.\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1os4y3q-cxx7wo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T154500Z
+DTEND:20270131T170000Z
+SUMMARY:Divine Liturgy
+LOCATION:15625 S Bell Rd\, Homer Glen\, IL 60491
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1os4y3q-8q9off@greek-community-events
@@ -7240,6 +7460,16 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:u7r5mb-hyua72@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270418T154500Z
+DTEND:20270418T163000Z
+SUMMARY:Sunday School – Lenten Easter Breakfast after Liturgy
+DESCRIPTION:Sunday School for K-12 students\, after the Divine Liturgy. Qu
+ estions: Irene Bacogiannis\, …\nAssumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:q0pg8b-xdaie2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270418T164500Z
@@ -7355,6 +7585,15 @@ DTEND:20270425T173000Z
 SUMMARY:Philoptochos Pascha Bake Sale
 DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ssy1a4-1y6s0uu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Holy Friday Children's Retreat
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:w8vfwn-1x2wkh1@greek-community-events

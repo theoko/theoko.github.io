@@ -280,7 +280,7 @@ BEGIN:VEVENT
 UID:197f463-ylvmgt@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270207T153000Z
-DTEND:20270207T163000Z
+DTEND:20270207T160000Z
 SUMMARY:Annual Feast Saint Parthenios
 DESCRIPTION:Sts. Constantine and Helen Greek Orthodox Cathedral
 URL:https://stconstantinecathedral.org/event/24554925-2027-02-06-annual-fe
@@ -422,19 +422,6 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:6vbqwd-hv7a0t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270311
-DTEND;VALUE=DATE:20270312
-SUMMARY:Sophronius\, Pat. Of Jerusalem
-DESCRIPTION:Saints\, Feasts\, and Readings for 03/11/2027 Saints and Feast
- s: Sophronius\, Pat. Of Jerusalem\; Theodora the Righteous\; Pionios the 
- Presbyter\; George the New Wonderworker of Constantinople\; Martyrs Troph
- imos and Thallos Fast Day (Dairy\, Eggs\, and Fish Allowed) E\nSaint Para
- skevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:wfxkqf-1d7c458@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270312T220000Z
@@ -496,19 +483,6 @@ DTEND:20270317T233000Z
 SUMMARY:Pot Luck Q & A
 DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:16d9gtl-fdaus2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270318
-DTEND;VALUE=DATE:20270319
-SUMMARY:Cyril\, Abp. Of Jerusalem
-DESCRIPTION:Saints\, Feasts\, and Readings for 03/18/2027 Saints and Feast
- s: Cyril\, Abp. Of Jerusalem\; Trophimos & Eukarpion\, Monk-martyrs\; Kin
- g Edward the Martyr Strict Fast Old Testament Reading: Isaiah 2:11-21 The
-  haughty looks of man shall be brought low\, and the pride \nSaint Parask
- evi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:879pfp-3jbgxv@greek-community-events
@@ -691,15 +665,6 @@ DTEND:20270427T180000Z
 SUMMARY:Daughters of Penelope egg dyeing
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1xm3o5w-156wb32@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270429T220000Z
-DTEND:20270430T010000Z
-SUMMARY:The Holy Passion of Christ (12 Gospels) & All-Night Vigil
-DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
-URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:14lgqhz-edenjk@greek-community-events

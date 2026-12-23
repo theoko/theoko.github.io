@@ -47,6 +47,15 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:wfvh91-a04bja@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Winter Youth Rally
+DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
+URL:https://stnicholastarpon.org/calendar/event/4138939/date/2026-12-27
+END:VEVENT
+BEGIN:VEVENT
 UID:1jsx5fu-1e8cjbg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T163000Z
@@ -79,6 +88,24 @@ DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1ephfwt-8xu1yz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T023000Z
+DTEND:20270101T080000Z
+SUMMARY:New Year's Eve Celebration
+DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
+URL:https://stnicholastarpon.org/calendar/event/6470972
+END:VEVENT
+BEGIN:VEVENT
+UID:blpi9g-dzwmm4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T000000Z
+DTEND:20270103T080000Z
+SUMMARY:Epiphany Ball
+DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
+URL:https://stnicholastarpon.org/calendar/event/6580517
+END:VEVENT
+BEGIN:VEVENT
 UID:1n802oi-1dexfif@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T170000Z
@@ -99,6 +126,24 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1lwx1tk-70g6d0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T230000Z
+DTEND:20270106T043000Z
+SUMMARY:AHEPA Epiphany Banquet
+DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
+URL:https://stnicholastarpon.org/calendar/event/6575672
+END:VEVENT
+BEGIN:VEVENT
+UID:1wd06yl-13tuoy0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Epiphany Glendi-Festival
+DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
+URL:https://stnicholastarpon.org/calendar/event/4143723/date/2027-01-06
+END:VEVENT
+BEGIN:VEVENT
 UID:1s8oye6-1urxn3o@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T170000Z
@@ -117,6 +162,15 @@ SUMMARY:Blessing of Spring Bayou
 LOCATION:Spring Bayou\, Tarpon Springs\, FL 34689\, USA\, Cathedral
 DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:m81s6l-fox47s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T000000Z
+DTEND:20270107T050000Z
+SUMMARY:Epiphany Divers Ball
+DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
+URL:https://stnicholastarpon.org/calendar/event/6658494
 END:VEVENT
 BEGIN:VEVENT
 UID:dlw39s-ecb1q4@greek-community-events
@@ -165,6 +219,15 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:2fqq4v-uvm393@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T150000Z
+DTEND:20270113T180000Z
+SUMMARY:Homeschool Co-Op
+DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
+URL:https://stnicholastarpon.org/calendar/event/6689972/date/2027-01-13
+END:VEVENT
+BEGIN:VEVENT
 UID:16e3ed2-1csopze@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270114
@@ -181,6 +244,15 @@ DTEND;VALUE=DATE:20270118
 SUMMARY:AHEPA Selling Loukoumades for St. Jude
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:v8xcv9-6rv9n1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T150000Z
+DTEND:20270120T180000Z
+SUMMARY:Homeschool Co-Op
+DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
+URL:https://stnicholastarpon.org/calendar/event/6689972/date/2027-01-20
 END:VEVENT
 BEGIN:VEVENT
 UID:56pker-16firvl@greek-community-events
@@ -384,14 +456,5 @@ DTEND:20270516T150000Z
 SUMMARY:End of Ministry Year Celebration
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:113onkp-1xh8ipc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270516T150000Z
-DTEND:20270516T160000Z
-SUMMARY:Spring General Assembly
-DESCRIPTION:Saint George Greek Orthodox Chruch
-URL:https://www.stgeorgenpr.org/
 END:VEVENT
 END:VCALENDAR

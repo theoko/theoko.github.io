@@ -130,6 +130,17 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1uqhni2-isou84@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T170000Z
+DTEND:20261225T180000Z
+SUMMARY:Christmas Day - Orthros
+LOCATION:St George Greek Orthodox Church - 10830 Downey Ave\, Downey\, CA\
+ , United States
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:fsh45y-1jeba8l@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T170000Z
@@ -151,6 +162,17 @@ DTEND:20261225T180000Z
 SUMMARY:Orthros (Morning Prayer)
 DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fnnk9m-11h5xjq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T180000Z
+DTEND:20261225T190000Z
+SUMMARY:Christmas Day - Divine Liturgy
+LOCATION:St George Greek Orthodox Church - 10830 Downey Ave\, Downey\, CA\
+ , United States
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1m6l4bs-1nahh4z@greek-community-events
@@ -266,6 +288,17 @@ DESCRIPTION:Join with Google Hangouts: https://hangouts.google.com/hangout
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:j5ujqp-15wauhy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T170000Z
+DTEND:20261227T180000Z
+SUMMARY:Orthros
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:js6cgv-ebht3f@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T170000Z
@@ -287,6 +320,17 @@ DTEND:20261227T190000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vi4izb-50gio0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T180000Z
+DTEND:20261227T190000Z
+SUMMARY:Divine Liturgy
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:crlanh-xf70f5@greek-community-events
@@ -431,6 +475,17 @@ DESCRIPTION:Join with Google Hangouts: https://hangouts.google.com/hangout
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1vhdcx8-wgkrbf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T170000Z
+DTEND:20270103T180000Z
+SUMMARY:Orthros
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1vhdcx8-pg5yme@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T170000Z
@@ -447,6 +502,17 @@ DTEND:20270103T190000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:148es2e-1fk9yn5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T180000Z
+DTEND:20270103T190000Z
+SUMMARY:Divine Liturgy
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:148es2e-1hggbs0@greek-community-events
@@ -516,6 +582,17 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1r45aro-axy9vk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T170000Z
+DTEND:20270106T180000Z
+SUMMARY:Epiphany - Orthros
+LOCATION:St George Greek Orthodox Church’s Work - 10830 Downey Ave Downe
+ y CA 90241-3720 US
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:9u47l9-1u8jlss@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T170000Z
@@ -557,6 +634,17 @@ SUMMARY:Divine Liturgy and Blessing of Waters
 DESCRIPTION:Matins 9 am Divine Liturgy 10 am Blessing of Waters 11 am\nSai
  nt Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r827w8-1wtnrn6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T180000Z
+DTEND:20270106T190000Z
+SUMMARY:Epiphany - Divine Liturgy
+LOCATION:St George Greek Orthodox Church’s Work - 10830 Downey Ave Downe
+ y CA 90241-3720 US
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:159029t-1j519fa@greek-community-events
@@ -669,26 +757,6 @@ URL:https://stbasiloc.org/event/greek-night-at-the-farm-3rd-annual-tavli-t
  ournament/
 END:VEVENT
 BEGIN:VEVENT
-UID:1bx71lx-jjgsnq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T013000Z
-DTEND:20270110T023000Z
-SUMMARY:Vespers
-LOCATION:Church Sanctuary
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:r4l153-1mqj0b9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T023000Z
-DTEND:20270110T043000Z
-SUMMARY:Potluck following Vespers
-LOCATION:Parish Hall
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:mv65sp-1p913zx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270110
@@ -777,6 +845,17 @@ DESCRIPTION:Join with Google Hangouts: https://hangouts.google.com/hangout
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:elecsw-ezdyd7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T170000Z
+DTEND:20270110T180000Z
+SUMMARY:Orthros
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:elecsw-1ok2cra@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T170000Z
@@ -784,6 +863,17 @@ DTEND:20270110T180000Z
 SUMMARY:Orthros
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yrbu7e-4phdw1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T180000Z
+DTEND:20270110T190000Z
+SUMMARY:Divine Liturgy
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1yrbu7e-1djfw6o@greek-community-events
@@ -959,6 +1049,17 @@ DESCRIPTION:Join with Google Hangouts: https://hangouts.google.com/hangout
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:htjdlx-1vwd682@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T170000Z
+DTEND:20270117T180000Z
+SUMMARY:Orthros
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:htjdlx-n6qqp3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T170000Z
@@ -966,6 +1067,17 @@ DTEND:20270117T180000Z
 SUMMARY:Orthros
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jfeqxn-787f4c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T180000Z
+DTEND:20270117T190000Z
+SUMMARY:Divine Liturgy
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1jfeqxn-1rg3p8t@greek-community-events
@@ -1018,6 +1130,17 @@ DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:m7sy13-1usllab@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T170000Z
+DTEND:20270118T180000Z
+SUMMARY:Orthros - St Athanasios
+LOCATION:St George Greek Orthodox Church - 10830 Downey Ave\, Downey\, CA\
+ , United States
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:q7v5do-14qdlav@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270118T170000Z
@@ -1035,6 +1158,17 @@ SUMMARY:Divine Liturgy
 LOCATION:Church
 DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wkiqmt-165tuuh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T180000Z
+DTEND:20270118T193000Z
+SUMMARY:Divine Liturgy - St Athanasios
+LOCATION:St George Greek Orthodox Church - 10830 Downey Ave\, Downey\, CA\
+ , United States
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:6adeex-wnceze@greek-community-events
@@ -1154,6 +1288,17 @@ DESCRIPTION:Join with Google Hangouts: https://hangouts.google.com/hangout
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1n636wj-3oxcrc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T170000Z
+DTEND:20270124T180000Z
+SUMMARY:Orthros
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1n636wj-1r9gnfx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T170000Z
@@ -1161,6 +1306,17 @@ DTEND:20270124T180000Z
 SUMMARY:Orthros
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sdy22p-1dl3im2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T180000Z
+DTEND:20270124T190000Z
+SUMMARY:Divine Liturgy
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1sdy22p-ni9ukr@greek-community-events
@@ -1420,6 +1576,17 @@ DESCRIPTION:Join with Google Hangouts: https://hangouts.google.com/hangout
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1dn3xyh-ypsda2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T170000Z
+DTEND:20270131T180000Z
+SUMMARY:Orthros
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1dn3xyh-15h4qlv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T170000Z
@@ -1427,6 +1594,17 @@ DTEND:20270131T180000Z
 SUMMARY:Orthros
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oovy9r-tvwlis@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T180000Z
+DTEND:20270131T190000Z
+SUMMARY:Divine Liturgy
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1oovy9r-apdn6h@greek-community-events
@@ -1506,6 +1684,17 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1362mpl-2cvqf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T170000Z
+DTEND:20270202T180000Z
+SUMMARY:Presentation of our Lord Jesus Christ into the Temple: Orthros
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:x6r06i-1cllvvc@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270202T180000Z
@@ -1513,6 +1702,18 @@ DTEND:20270202T193000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ull345-14bpua5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T180000Z
+DTEND:20270202T190000Z
+SUMMARY:Presentation of our Lord Jesus Christ into the Temple: Divine Litu
+ rgy
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1uxju5x-vwy1nf@greek-community-events
@@ -1607,6 +1808,16 @@ DESCRIPTION:Saint Anthony Greek Orthodox Church
 URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1018uqp-1gbthgi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270301T010000Z
+DTEND:20270301T030000Z
+SUMMARY:World Day of Greek Language
+LOCATION:Bristol Theater
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1c2908z-mao9di@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270307T010000Z
@@ -1641,6 +1852,17 @@ DTEND:20270314T210000Z
 SUMMARY:GS - March 25th Program
 DESCRIPTION:Saint Anthony Greek Orthodox Church
 URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:isdvu6-1imvdq2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270315T230000Z
+DTEND:20270316T040000Z
+SUMMARY:Family Night: Clean Monday Kite Flying and Youth Activities
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:uqnkot-1i9inl9@greek-community-events
@@ -1777,6 +1999,17 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1lhhrxl-1ofmym5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T183000Z
+DTEND:20270424T213000Z
+SUMMARY:Youth Activities and the Making of Palm Crosses
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:18cok90-3rkd7d@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270425
@@ -1813,6 +2046,17 @@ DESCRIPTION:Saint Anthony Greek Orthodox Church
 URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1pssbuj-11clab9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T060000Z
+DTEND:20270502T064500Z
+SUMMARY:Cannon of the Resurrection
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1yziaft-1h0ot3t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270502T060000Z
@@ -1825,6 +2069,28 @@ DESCRIPTION:Vigil for the Holy Resurrection 11:00 p.m. “Come Receive the
  tsa Dinner follows. All faithful are cordially invited to partake.\nSaint
   Anthony Greek Orthodox Church
 URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fnk0dm-4vj65m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T064500Z
+DTEND:20270502T083000Z
+SUMMARY:Come Receive the Light
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f7mba7-am72ur@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T083000Z
+DTEND:20270502T093000Z
+SUMMARY:Breaking the Fast with Mayritsa
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1k98cjf-10ritk4@greek-community-events
@@ -1845,6 +2111,17 @@ DTEND:20270502T210000Z
 SUMMARY:DOP: Palm Sunday luncheon
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xg9nio-awm28b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270503T183000Z
+DTEND:20270503T203000Z
+SUMMARY:St George Feast Day Luncheon
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1xkaiez-sowbvp@greek-community-events

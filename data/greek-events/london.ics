@@ -867,6 +867,16 @@ URL:https://helleniccentre.org/event/the-three-graces-talk-film-screening-
  and-qa/
 END:VEVENT
 BEGIN:VEVENT
+UID:t8iei-1cynho4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+SUMMARY:Lectures supported by the Hellenic Society
+DESCRIPTION:The Hellenic Society
+URL:https://www.hellenicsociety.org.uk/news/events/classical-association-h
+ ellenic-lectures/
+END:VEVENT
+BEGIN:VEVENT
 UID:1hgl6q1-1cevs23@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270225T190000Z
@@ -907,15 +917,6 @@ DESCRIPTION:The Hellenic Centre
 URL:https://helleniccentre.org/event/tsiknopempti-3/
 END:VEVENT
 BEGIN:VEVENT
-UID:i92dtq-tiyxya@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270306
-DTEND;VALUE=DATE:20270307
-SUMMARY:4\, Friday 5 & Saturday
-DESCRIPTION:Theatro Technis
-URL:https://www.theatrotechnis.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:o41xkx-1mhfz4h@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270306T190000Z
@@ -942,6 +943,24 @@ DTEND:20270313T200000Z
 SUMMARY:Greek Carnival
 DESCRIPTION:The Hellenic Centre
 URL:https://helleniccentre.org/event/greek-carnival/
+END:VEVENT
+BEGIN:VEVENT
+UID:17h34f0-tqmr7k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270316T180000Z
+DTEND:20270316T200000Z
+SUMMARY:2026-2027 Events Programme
+DESCRIPTION:The Hellenic Society
+URL:https://www.hellenicsociety.org.uk/news/events/
+END:VEVENT
+BEGIN:VEVENT
+UID:zyffo4-tqmr7k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270316T180000Z
+DTEND:20270316T200000Z
+SUMMARY:Ancient and Modern Games
+DESCRIPTION:The Hellenic Society
+URL:https://www.hellenicsociety.org.uk/news/events/
 END:VEVENT
 BEGIN:VEVENT
 UID:14jm0wh-1fq40dm@greek-community-events

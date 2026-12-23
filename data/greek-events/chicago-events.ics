@@ -424,6 +424,16 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:1r7yhx8-2boezj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T180000Z
+DTEND:20270117T200000Z
+SUMMARY:Philoptochos Membership Luncheon
+LOCATION:TBD
+DESCRIPTION:More details forthcoming.\nAssumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:qm68h2-i0kl8e@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T183000Z
@@ -1306,6 +1316,16 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:u7r5mb-hyua72@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270418T154500Z
+DTEND:20270418T163000Z
+SUMMARY:Sunday School – Lenten Easter Breakfast after Liturgy
+DESCRIPTION:Sunday School for K-12 students\, after the Divine Liturgy. Qu
+ estions: Irene Bacogiannis\, …\nAssumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:q0pg8b-xdaie2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270418T164500Z
@@ -1421,6 +1441,15 @@ DTEND:20270425T173000Z
 SUMMARY:Philoptochos Pascha Bake Sale
 DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ssy1a4-1y6s0uu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Holy Friday Children's Retreat
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionorthodoxchurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:w8vfwn-1x2wkh1@greek-community-events

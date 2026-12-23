@@ -42,6 +42,17 @@ DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:4s5rix-46ay5a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T143000Z
+DTEND:20270101T170000Z
+SUMMARY:Orthros & Divine Liturgy - Circumcision of Our Lord and Savior Jes
+ us Christ/ Basil the Great\, Archbishop of Caesarea in Cappadocia and cut
+ ting of the Vasilopita
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:4gd72n-1qfevg2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270103
@@ -58,6 +69,15 @@ DTEND:20270103T183000Z
 SUMMARY:Cross+Way
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:w9m42v-hp7ac2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:YAL - Dinner
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:6l42io-oy5678@greek-community-events
@@ -139,6 +159,15 @@ DTEND:20270121T183000Z
 SUMMARY:SOS Seniors of St. George Bingo Party
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:xffxg2-1eg2p6q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270125
+SUMMARY:GOYO
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:15v2h6l-1uv27jo@greek-community-events
@@ -224,6 +253,15 @@ DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:ys3xrg-uesqbi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T170000Z
+DTEND:20270131T180000Z
+SUMMARY:Vasilopita Luncheon
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:y2qbxq-1qokk9f@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270205
@@ -267,6 +305,15 @@ DTEND:20270212T030000Z
 SUMMARY:Reverse Raffle/ KCC
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gmog4x-16gmxnu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:YAL vs GOYA Bowling
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:192z2yy-2f61la@greek-community-events
@@ -323,6 +370,15 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholastroy.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:i9j4hn-3vwpqs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Parish Oratorical Festival
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1om0dsf-1777s8v@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270228T163000Z
@@ -348,6 +404,15 @@ DTEND:20270306T180000Z
 SUMMARY:Metropolis Philoptochos Luncheon - St. Cons.
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.goassumption.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:u4ojoo-twv3s3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270306T220000Z
+DTEND:20270307T000000Z
+SUMMARY:YAL Trivia
+DESCRIPTION:Apollo Hall\nSaint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:187lk7w-19g8n6k@greek-community-events
@@ -402,6 +467,26 @@ DTEND:20270313T010000Z
 SUMMARY:Marchiori Seafood Buffet Dinner
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.goassumption.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15aqnp6-1v8gsqf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:YAL Lenten Retreat
+LOCATION:St Nicholas Greek Orthodox Church\, 3109 Scio Church Rd\, Ann Arb
+ or\, MI 48103\, USA
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qggccs-1uehzni@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:YAL Coffee Hour Pizza Fundraiser Sale
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:ry1q5a-sp4j33@greek-community-events
@@ -557,6 +642,17 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnickaa.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1oyaz0s-1jwrhot@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:GOYA Lenten Retreat
+LOCATION:St John Greek Orthodox Church\, 11455 Metro Pkwy\, Sterling Heigh
+ ts\, MI 48312\, USA
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1k6fbi3-1xmzxc1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270411T160000Z
@@ -600,6 +696,15 @@ DTEND;VALUE=DATE:20270425
 SUMMARY:Palm Crosses Making
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11w7wji-feusiz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T140000Z
+DTEND:20270424T150000Z
+SUMMARY:Lenten Breakfast
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:16ldgso-1dlv6zx@greek-community-events
@@ -656,6 +761,15 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnickaa.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1f1pqde-134ctqa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T160000Z
+DTEND:20270425T170000Z
+SUMMARY:Fish Luncheon
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:mdlieg-48afwz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270425T163000Z
@@ -683,13 +797,13 @@ DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1khohc6-u6acbp@greek-community-events
+UID:1nxprjs-1hs0b19@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270502T030000Z
-DTEND:20270502T040000Z
-SUMMARY:Resurrection Vigil Service / Reception to follow
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnicholastroy.org/
+DTSTART:20270501T160000Z
+DTEND:20270501T170000Z
+SUMMARY:Hope/Joy Easter Egg Hunt Park
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:2bw6uv-1kp7fij@greek-community-events
@@ -708,6 +822,15 @@ DTEND:20270502T160000Z
 SUMMARY:AGAPE SERVICE followed by Hope and Joy Easter Egg Hunt
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.goassumption.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fgx6bw-pmva5r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270503T160000Z
+DTEND:20270503T170000Z
+SUMMARY:Feastday Luncheon
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ov7qvp-mgeai3@greek-community-events

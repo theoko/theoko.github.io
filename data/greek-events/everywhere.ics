@@ -63,6 +63,42 @@ DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:lrbb61-8xu1yz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T023000Z
+DTEND:20270101T080000Z
+SUMMARY:Tampa and Tarpon Springs: New Year's Eve Celebration
+DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
+URL:https://stnicholastarpon.org/calendar/event/6470972
+END:VEVENT
+BEGIN:VEVENT
+UID:o2bnh4-dzwmm4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T000000Z
+DTEND:20270103T080000Z
+SUMMARY:Tampa and Tarpon Springs: Epiphany Ball
+DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
+URL:https://stnicholastarpon.org/calendar/event/6580517
+END:VEVENT
+BEGIN:VEVENT
+UID:n2tbv5-13tuoy0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Tampa and Tarpon Springs: Epiphany Glendi-Festival
+DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
+URL:https://stnicholastarpon.org/calendar/event/4143723/date/2027-01-06
+END:VEVENT
+BEGIN:VEVENT
+UID:12ly27d-fox47s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T000000Z
+DTEND:20270107T050000Z
+SUMMARY:Tampa and Tarpon Springs: Epiphany Divers Ball
+DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
+URL:https://stnicholastarpon.org/calendar/event/6658494
+END:VEVENT
+BEGIN:VEVENT
 UID:op9dlt-xyni01@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270108
@@ -138,6 +174,15 @@ DTEND:20270116T203000Z
 SUMMARY:London: A New Year Celebration: Back to the Greek 60s & 70s
 DESCRIPTION:The Hellenic Centre
 URL:https://helleniccentre.org/event/a-new-year-back-to-the-greek-60s-70s/
+END:VEVENT
+BEGIN:VEVENT
+UID:16win8m-1yjqgw4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Atlanta: ADS - PreK Field Trip to Alliance Theater
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2192797525
 END:VEVENT
 BEGIN:VEVENT
 UID:3cow40-1b35191@greek-community-events
@@ -372,7 +417,7 @@ BEGIN:VEVENT
 UID:t0by1w-iqm42s@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270227T230000Z
-DTEND:20270228T000000Z
+DTEND:20270228T110000Z
 SUMMARY:Sydney: Greek Fest at Darling Harbour
 LOCATION:Tumbalong Park\, Darling Harbour
 DESCRIPTION:Greek Festival of Sydney
@@ -702,6 +747,18 @@ DTEND;VALUE=DATE:20270424
 SUMMARY:Philadelphia: SPIRIT OF LENT CONCERT-Union\, NJ
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:nc52fc-1rh80t7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T090000Z
+DTEND:20270502T103000Z
+SUMMARY:Sydney: Festive Vespers: St George | Πανηγυρικός Εσπ
+ ερινός Αγ. Γεωργίου
+DESCRIPTION:If this service falls in the pre-Easter Lenten period\, it is 
+ shifted to the night of Easter Sunday and is celebrated with the Vespers 
+ of Love.\nGreek Orthodox Christian Church of Saint George
+URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:1lio6p4-129tja8@greek-community-events

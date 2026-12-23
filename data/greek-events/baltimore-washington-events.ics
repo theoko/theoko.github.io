@@ -60,15 +60,6 @@ DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
 URL:https://stnicholasmd.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1c6mxak-fq46hp@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T133000Z
-DTEND:20270107T163000Z
-SUMMARY:The Honorable Glorious Prophet and Forerunner John the Baptist.
-DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
-URL:https://www.saintsophiadc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1577emk-1bda8as@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T163000Z
