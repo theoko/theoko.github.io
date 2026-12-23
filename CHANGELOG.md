@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 3.44.0 (2026-12-23)
+
+### 0DTE
+Every calculation was done a second time by a program written from the rules and not from the code. The clock and the calendar of 2016 to 2030, the option prices, gamma, the expected move and the trades agree. These did not:
+- The credit that a 25-point spread needs. The page took the share of a spread 0.95% wide, but 25 points on an index at 7,000 are 0.36%, and a narrow spread needs a larger share. It now says how wide each one is.
+- "Drawdown" left out a loss at the very beginning, as the original does. It now counts from zero, also in "Through time".
+- "Sharpe" took the days with a trade alone and called 252 of them a year, which flatters rules that trade seldom. It now covers every session, and the sweep is sorted by that.
+- A candle that opens past the stop closes the trade at its open. The stop's own price was gone by then. This matters for files with holes and jumps.
+- The 95% range of few trades is wider, after Student's t. With ten trades it was 13% too narrow.
+- "Luck check" gives the coin's side the same gamma wall as its target.
+- The page says what the times in the trade log mean, and that a wall without a gamma file is an estimate.
+
 ## 3.43.0 (2026-12-23)
 
 ### GetMyCoat
