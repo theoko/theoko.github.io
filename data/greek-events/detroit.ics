@@ -1048,15 +1048,6 @@ DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:9ayfzz-axy9vk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T140000Z
-DTEND:20270106T150000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://saintgeorge.online/
-END:VEVENT
-BEGIN:VEVENT
 UID:9ayfzz-59fesw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T140000Z

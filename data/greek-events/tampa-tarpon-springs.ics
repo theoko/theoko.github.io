@@ -203,15 +203,6 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1vi4izb-181d62k@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T150000Z
-DTEND:20261227T163000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1adt9vf-181d62k@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T150000Z
@@ -790,15 +781,6 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:bvtdfg-t1b5eh@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270116T230000Z
-DTEND:20270117T000000Z
-SUMMARY:Great Vespers
-DESCRIPTION:Saint George Greek Orthodox Chruch
-URL:https://www.stgeorgenpr.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:l0zq8-t1b5eh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270116T230000Z
@@ -878,15 +860,6 @@ DTEND:20270117T160000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jfeqxn-1dac1fc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T150000Z
-DTEND:20270117T163000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1wg82u4-1dac1fc@greek-community-events

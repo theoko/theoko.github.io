@@ -498,15 +498,6 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:ec0rsw-bgmh2h@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T133000Z
-DTEND:20261227T163000Z
-SUMMARY:Orthros and Liturgy
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://www.stdemetriosweston.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:bwfhs9-1cvje6u@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T140000Z
@@ -935,15 +926,6 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:8om4t-1flz15g@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T133000Z
-DTEND:20270103T163000Z
-SUMMARY:Orthros and Liturgy
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://www.stdemetriosweston.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:ljxoqs-q4sl4r@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T140000Z
@@ -1165,15 +1147,6 @@ DTEND:20270106T143000Z
 SUMMARY:Orthros
 DESCRIPTION:Transfiguration Greek Othodox Church
 URL:https://www.transfigurationlowell.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1scah0v-t8w0gb@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T133000Z
-DTEND:20270106T153000Z
-SUMMARY:Orthros & Divine Liturgy for Epiphany
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:srg9pp-t8w0gb@greek-community-events
@@ -1469,15 +1442,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270110T133000Z
 DTEND:20270110T163000Z
 SUMMARY:Orthros & Liturgy
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://www.stdemetriosweston.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:15s75tp-1wwuxd0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T133000Z
-DTEND:20270110T163000Z
-SUMMARY:Orthros and Liturgy
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
@@ -1808,15 +1772,6 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:ud5b0c-anj091@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T133000Z
-DTEND:20270117T163000Z
-SUMMARY:Orthros and Liturgy
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://www.stdemetriosweston.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1xbdojh-q50q2a@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T140000Z
@@ -2130,15 +2085,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270124T133000Z
 DTEND:20270124T163000Z
 SUMMARY:Orthros & Liturgy
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://www.stdemetriosweston.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:3c4lwu-sebzqv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270124T133000Z
-DTEND:20270124T163000Z
-SUMMARY:Orthros and Liturgy
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
@@ -2518,15 +2464,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270131T133000Z
 DTEND:20270131T163000Z
 SUMMARY:Orthros & Liturgy
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://www.stdemetriosweston.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:9q0v6c-a9r4uh@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270131T133000Z
-DTEND:20270131T163000Z
-SUMMARY:Orthros and Liturgy
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT

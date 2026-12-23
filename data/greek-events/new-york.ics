@@ -470,6 +470,16 @@ DESCRIPTION:Archangel Michael Greek Orthodox Church
 URL:http://www.archangelmichaelchurch.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:18hjttn-1b06mq4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T133000Z
+DTEND:20261226T030000Z
+SUMMARY:Christmas Day - Orthros 8:30am/Divine Liturgy 9:30am - FACILITIES 
+ CLOSED AFTER LITURGY
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1nq44ya-t80dz0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T133000Z
@@ -696,15 +706,6 @@ DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
 URL:https://www.thecathedralnyc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1etu27z-1l3nns9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T133000Z
-DTEND:20261227T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint John the Theologian Cathedral
-URL:https://stjohntenafly.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1etu27z-1bxrnu8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T133000Z
@@ -811,15 +812,6 @@ DTEND:20261227T163000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint John the Theologian Cathedral
 URL:https://stjohntenafly.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkg9g2-bjejyj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T161500Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
-URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:99kj7v-bjejyj@greek-community-events
@@ -1104,6 +1096,16 @@ SUMMARY:New Year’s Day - Saints Basil’s Liturgy
 DESCRIPTION:Sts. Constantine and Helen Greek Orthodox Cathedral
 URL:https://stconstantinecathedral.org/event/24554942-2027-01-01-new-years
  -day-saints-basils-liturgy
+END:VEVENT
+BEGIN:VEVENT
+UID:1xr1h2a-13m106l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T133000Z
+DTEND:20270102T030000Z
+SUMMARY:New Years Day - Orthros 8:30am/Divine Liturgy 9:30am - Facilities 
+ Closed Following Divine Liturgy
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:z6wf1b-r134im@greek-community-events
@@ -2621,15 +2623,6 @@ DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:vio6fc-vpjo8h@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T130000Z
-DTEND:20270117T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
-URL:http://www.stnicholasbabylon.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1rnnqlk-vpjo8h@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T130000Z
@@ -2719,15 +2712,6 @@ DTEND:20270117T163000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint John the Theologian Cathedral
 URL:https://stjohntenafly.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1q3r606-1rdj6pr@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T143000Z
-DTEND:20270117T161500Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
-URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:g4sqah-1rdj6pr@greek-community-events

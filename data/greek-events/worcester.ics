@@ -516,6 +516,16 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
 URL:https://spyridoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1qdqpne-1y1skfc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Meeting of our Lord in the Temple~No Memorials
+LOCATION:the Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
+URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1b3k4b2-v4cj9x@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270202T230000Z

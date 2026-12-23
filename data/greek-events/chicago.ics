@@ -379,15 +379,6 @@ DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
 URL:https://www.stconstantinehelen.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:mwjbtk-losfxe@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T150000Z
-DTEND:20261224T163000Z
-SUMMARY:Royal Hours of Nativity
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
-URL:https://www.ssconstantineandhelen.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:r9r8hn-losfxe@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T150000Z
@@ -523,15 +514,6 @@ DTEND:20261225T020000Z
 SUMMARY:Vesperal Divine Liturgy - Christmas Eve
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholasil.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1r1sx2v-ap0rqs@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T000000Z
-DTEND:20261225T013000Z
-SUMMARY:Vesperal Divine Liturgy of Nativity
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
-URL:https://www.ssconstantineandhelen.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1vglnu8-ap0rqs@greek-community-events
@@ -712,15 +694,6 @@ DESCRIPTION:Saint Basil Greek Orthodox Church
 URL:https://www.stbasilchicago.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:18y7uth-zu6dpw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T140000Z
-DTEND:20261225T160000Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
-URL:https://www.ssconstantineandhelen.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:18y7uth-1rqkxac@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T140000Z
@@ -802,15 +775,6 @@ DTEND:20261225T153000Z
 SUMMARY:Orthros
 DESCRIPTION:All Saints Greek Orthodox Church
 URL:https://www.allsaintsjoliet.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:11xzieh-14xn4dj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T153000Z
-SUMMARY:Orthros
-DESCRIPTION:Greek Orthodox Church of the Assumption
-URL:https://www.assumptionchicago.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:18htxxb-bligtm@greek-community-events
@@ -1742,15 +1706,6 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:3jw9gk-poum4l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T140000Z
-DTEND:20270101T160000Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
-URL:https://www.ssconstantineandhelen.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1r3q150-poum4l@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T140000Z
@@ -2445,15 +2400,6 @@ DESCRIPTION:Saint Basil Greek Orthodox Church
 URL:https://www.stbasilchicago.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:3l2v7h-4b1f09@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270105T140000Z
-DTEND:20270105T150000Z
-SUMMARY:Royal Hours of Epiphany
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
-URL:https://www.ssconstantineandhelen.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1f4dziy-4b1f09@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T140000Z
@@ -2767,15 +2713,6 @@ DESCRIPTION:DL of St. John Chrysostom followed by Great Blessing of the Wa
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:x4ep3p-r9pw80@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T140000Z
-DTEND:20270106T170000Z
-SUMMARY:Orthros & Divine Liturgy with Great Blessing of the Waters
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
-URL:https://www.ssconstantineandhelen.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:cjasb6-r9pw80@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T140000Z
@@ -2831,15 +2768,6 @@ DTEND:20270106T153000Z
 SUMMARY:Matins
 DESCRIPTION:All Saints Greek Orthodox Church
 URL:https://www.allsaintsjoliet.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1lu2b0x-f9a708@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T143000Z
-DTEND:20270106T153000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Basil Greek Orthodox Church
-URL:https://www.stbasilchicago.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1l7fotz-f9a708@greek-community-events
@@ -3081,15 +3009,6 @@ DTEND:20270107T150000Z
 SUMMARY:Orthros
 DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:6qqona-nj9o4z@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T140000Z
-DTEND:20270107T160000Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
-URL:https://www.ssconstantineandhelen.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:uflr52-nj9o4z@greek-community-events
@@ -4590,15 +4509,6 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:fe70p6-1cmtmh3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270118T140000Z
-DTEND:20270118T160000Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
-URL:https://www.ssconstantineandhelen.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1lvjnhm-1cmtmh3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270118T140000Z
@@ -5812,15 +5722,6 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:h5pea0-79xwrx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270130T140000Z
-DTEND:20270130T160000Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
-URL:https://www.ssconstantineandhelen.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:z8puqw-79xwrx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T140000Z
@@ -6318,6 +6219,15 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholasil.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:nn10p4-1m2augp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Meeting of the Lord
+DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
+URL:https://www.ascensiongoc.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1s2b4ma-zxatt2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270202
@@ -6352,6 +6262,16 @@ DTEND;VALUE=DATE:20270203
 SUMMARY:Presentation of our Lord into the Temple
 DESCRIPTION:All Saints Greek Orthodox Church
 URL:https://www.allsaintsjoliet.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:15gdlgn-u0bm2j@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:The Meeting of our Lord and Savior Jesus Christ in the Temple
+DESCRIPTION:https://www.oca.org/saints/lives/2024/02/02\nHoly Taxiarhai an
+ d Saint Haralambos Greek Orthodox Church
+URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:576vf-13yncx4@greek-community-events
@@ -6413,15 +6333,6 @@ DTEND:20270202T150000Z
 SUMMARY:Orthros
 DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1r6kzcu-1a6g40v@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270202T140000Z
-DTEND:20270202T160000Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
-URL:https://www.ssconstantineandhelen.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:zkhax-1a6g40v@greek-community-events
@@ -6522,6 +6433,15 @@ DESCRIPTION:When the most pure Mother and Ever-Virgin Mary's forty days of
  m in the temple according to the Law of Moses\, which te\nGreek Orthodox 
  Church of the Assumption
 URL:https://www.assumptionchicago.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13okgib-h2uslo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T153000Z
+DTEND:20270202T170000Z
+SUMMARY:Agape: Divine Liturgy - Meeting of our Lord
+DESCRIPTION:Saints Peter & Paul Greek Orthodox Church
+URL:https://ssppglenview.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:ixkzwj-m51mdp@greek-community-events
