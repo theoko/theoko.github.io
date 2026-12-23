@@ -201,6 +201,17 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:146u4p0-1qbw1md@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T190000Z
+DTEND:20270109T220000Z
+SUMMARY:Metropolis Vasilopita Celebration
+LOCATION:Saints Constantine & Helen Greek Orthodox Church\, 11025 S Robert
+ s Rd\, Palos Hills\, IL 60465\, USA
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
+URL:https://www.ssconstantineandhelen.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:vg8yzt-1ivlotd@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270110
