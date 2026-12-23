@@ -6,7 +6,7 @@ import fs from 'node:fs'; import path from 'node:path'; import dns from 'node:dn
 import { Net, pool } from './lib/net.mjs'; import { checkUrl, isPrivateAddress } from '../argus/guard.js';
 import { CITIES, MIRRORS, overpassQuery, nominatimUrls, fromNominatim, places } from '../greek-events/cities.js'; import { count, everywhere, tally, withoutTwins } from '../greek-events/big.js'; import { calendarHints, classify, discover, isShell, dedupe, icsEvents, jsonLdEvents, plausible, robotsAllows, toIcs, toLocal } from '../greek-events/extract.js';
 import { dayEvents, festivalDays, festivalOf, festivalPages, hourFor, jsonEvents, microEvents, oneEvent, scriptEvents, tableEvents, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { PUPILS, hostOf, siteOf, withSites } from '../greek-events/sites.js';
-import { programEvents, programLinks } from '../greek-events/programs.js'; import { readPdf } from '../tsearch/pdf.js';
+import { pageEvents, programEvents, programLinks } from '../greek-events/programs.js'; import { readPdf } from '../tsearch/pdf.js';
 const { values: a } = parseArgs({ options: { city: { type: 'string' }, minutes: { type: 'string', default: '20' }, out: { type: 'string', default: 'data/greek-events' }, ahead: { type: 'string', default: '150' } } });
 const AGENT = 'GreekCommunityEvents', net = new Net({ ua: `${AGENT}/1.0`, perSec: { 'calendar.google.com': 3, 'nominatim.openstreetmap.org': 0.8 }, retries: 1, timeout: 25000 }), over = new Net({ ua: `${AGENT}/1.0`, defaultPerSec: 0.25, retries: 0, timeout: 45000 });
 const OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, wanted = a.city ? CITIES.filter(c => a.city.split(',').includes(c.id)) : CITIES;
@@ -55,10 +55,17 @@ async function site(p, win, { pages: first = [], each, home: atHome, festival, f
   if (!events.length) events.push(...(timed.length ? timed : written));
   if (skip) events.splice(0, Infinity, ...events.filter(e => !skip.test(e.title)));
   if (festival) events.splice(0, Infinity, ...festivalOf(events, { title: p.name, place: p.address || '', url: p.web, source: p.name }));
-  // Services of one month as a PDF, on the page of the church or one link away from it.
-  const also = []; for (const x of programs) {
-    const r = await ask(x.page); if (!r) continue; const l = programLinks(r.body, r.url || x.page, win); for (const [u] of l.pages.slice(0, 2)) { const q = await ask(u); if (q) l.pdfs.push(...programLinks(q.body, q.url || u, win).pdfs); }
-    let read = 0; for (const [u, month] of new Map(l.pdfs)) { if (read > 2 || Date.now() >= until || !(await may(u))) break; const f = await safeGet(u, { maxBytes: 15e6, retries: 0, binary: true }); if (!f.ok) { no.set(f.error, (no.get(f.error) || 0) + 1); continue; } read++; try { const text = (await readPdf(new Uint8Array(f.body))).pages.flat().map(p => p.text).join('\n'), got = programEvents(text, { ...win, month, source: x.name, place: x.address, page: x.page }); if (got.length) { events.push(...got); also.push(x.name); } else no.set('no_program', (no.get('no_program') || 0) + 1); } catch { no.set('no_text', (no.get('no_text') || 0) + 1); } }
+  // Services of one month as a PDF, on the page of the church or one link away from it. With `text` the page itself is the program.
+  const also = [], tell = k => no.set(k, (no.get(k) || 0) + 1);
+  for (const x of programs) {
+    const r = await ask(x.page); if (!r) continue; const first = { body: r.body, url: r.url || x.page }, own = [first], l = programLinks(first.body, first.url, win), pdfs = [...l.pdfs]; let got = [], read = 0;
+    for (const [u] of l.pages.filter(([u]) => u !== first.url).slice(0, 2)) { const q = await ask(u); if (q) { own.push({ body: q.body, url: q.url || u }); pdfs.push(...programLinks(q.body, q.url || u, win).pdfs); } }
+    if (x.text) got = own.flatMap(q => pageEvents(q.body, { ...win, source: x.name, place: x.address, page: q.url }));
+    else for (const [u, month] of new Map(pdfs)) {
+      if (read > 2 || Date.now() >= until || !(await may(u))) break; const f = await safeGet(u, { maxBytes: 15e6, retries: 0, binary: true }); if (!f.ok) { tell(f.error); continue; } read++;
+      try { const l = programEvents((await readPdf(new Uint8Array(f.body))).pages.flat().map(p => p.text).join('\n'), { ...win, month, source: x.name, place: x.address, page: x.page }); if (l.length) got.push(...l); else tell('no_program'); } catch { tell('no_text'); }
+    }
+    if (got.length) { events.push(...got); also.push(x.name); } else if (x.text) tell('no_program');
   }
   // A page that refused may hold more than what was found, so what was known before stays next to it.
   const why = [...no].map(([k, n]) => `${n} ${k}`).join(', '), refused = [...no.keys()].some(k => !['robots', 'http_404', 'not_a_calendar', 'no_program', 'no_text'].includes(k)); return { status: 'ok', also, kept: refused, why, events, fairs, feeds: used, hints: [...hints].join(' ') };
