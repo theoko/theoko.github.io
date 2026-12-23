@@ -17,6 +17,8 @@ Newest first.
 
 ### Stock Trends
 - "One year, and who traded it" says for each week how much of what insiders sold was on a plan set earlier, for taxes, to the company itself or privately to another holder. Until now every sale of the quarterly files looked like a choice of that week.
+- The reasons for the largest sales were compared by hand with the filings, and two rules were wrong. "Details on request from the company" was read as a sale to the company, and an offering in which the company took a part of the shares counted as such a sale too. Shares that were paid out in cash in a takeover have a reason of their own now. They had looked like sales on the market, $1.2B in one company.
+- When these rules change, the collector reads the footnotes again of the sales that they may judge in another way.
 
 ## 3.54.0 (2026-12-24)
 

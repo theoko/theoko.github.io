@@ -9,15 +9,22 @@ export const SOLD = {
   o: ['Offering', 'in an offering'],
   c: ['To the company', 'to the company itself'],
   n: ['Another holder', 'privately to another holder'],
+  g: ['Takeover', 'for cash in a takeover of the company'],
 };
+/** Raise it when `soldBy` changes, so that the collector reads the footnotes of older sales again. */
+export const SALES_VERSION = 2;
 /** Sales that say nothing about what somebody thinks of the price on that day. An offering is a choice too, so it is not among them. */
-const FORCED = new Set(['d', 't', 'c', 'n']);
+const FORCED = new Set(['d', 't', 'c', 'n', 'g']);
 export const chosen = r => !r.b && (r.w == null ? !r.x : !FORCED.has(r.w));
 
-const ASIDE = /\b(undertakes?|agrees?|will|shall)\b[^.;]{0,60}\bto (provide|furnish|supply|make available)\b[^.;]*|\b(will|shall) (provide|furnish|supply|make available)\b[^.;]*/gi;
+// Who gets details on request is no word about who got the shares. A point between two digits ends no sentence.
+const ASIDE = /\b(information|breakdown|details?)\b(?:[^.;]|\.(?=\d))*\b(request(ed)?|available|provided|furnished|supplied)\b(?:[^.;]|\.(?=\d))*|\b(undertakes?|agrees?|will|shall)\b[^.;]{0,60}\bto (provide|furnish|supply|make available)\b[^.;]*|\b(will|shall) (provide|furnish|supply|make available)\b[^.;]*/gi;
 const TAX = /\b(to|for|which|that) (cover|satisfy|satisfying|pay|paying|fund|funding|meet|settle|satisfies|covers|(the )?(payment|satisfaction) of)\b[^.;]{0,120}\b(tax|taxes|withholdings?)\b|\bsell[- ]to[- ]cover\b|\bcover(ing)? (the )?(statutory |required |applicable |related |associated )?(tax|taxes|withholding)\b/i;
 const PLAN = /\b10b-?5-?1\b/i, NO_PLAN = /\b(not|nor|no|outside)\b[^.;]{0,60}\b10b-?5-?1\b/i;
-const COMPANY = /\b(sold|sale|transferred|disposed of|tendered|surrendered)\b[^.;]{0,80}\b(back )?to the (issuer|company|registrant)\b|\brepurchased?\b[^.;]{0,60}\b(by|with|from) the (issuer|company|registrant)\b|\bthe (issuer|company|registrant)( has| have)? repurchased\b|\b(issuer|company)['’]s (share |stock )?(repurchase|buy-?back|tender offer)\b/i;
+const COMPANY = /\b(sold|sale|transferred|disposed of|tendered|surrendered)\b[^.;]{0,80}\b(back )?to the (issuer|company|registrant)\b(?!['’]s)|\brepurchased?\b[^.;]{0,60}\b(by|with|from) the (issuer|company|registrant)\b|\bthe (issuer|company|registrant)( has| have)? repurchased\b|\b(issuer|company)['’]s (share |stock )?(repurchase|buy-?back|tender offer)\b|\b(share|stock) repurchase agreement\b/i;
+/** The company took a part of the shares, and the banks of an offering had the others. */
+const PART = /\b(portion|part|some|certain) of (the|these|such)\b|\bincludes?\b|\bfollowing shares\b|\bfrom the underwriters?\b|\band (an?|the) (concurrent )?(issuer|company|share|stock) repurchase\b/i;
+const TAKEOVER = /\bconverted (automatically )?into (and became )?the right to receive\b(?:[^.;]|\.(?=\d)){0,160}(\$|\bcash\b|\bmerger consideration\b)/i, TENDERED = /\b(tendered|accepted for (payment|purchase))\b.{0,200}?\b(tender offer|offer to purchase|the offer)\b/i;
 const AFFILIATE = /\bsold\b.{0,240}?\bto (an? |its |certain |[A-Z][\w&.,'’() -]{2,90}?,? (an? |its ))affiliate/;
 const PRIVATE = /\bprivate(ly)?[- ](negotiated|transactions?|sales?)\b/i;
 const OFFERING = /\b(underwritten|underwriters?|underwriting (discount|agreement)\w*|registered (direct|offering)|public offering|secondary offering|follow-on offering|initial public offering|IPO)\b/i;
@@ -26,7 +33,7 @@ const MARKET = /\bopen[- ]market|\b(multiple|several|separate|various|series of)
 /** What the footnotes at one sale say, the reason that weighs most first: a tax sale can also follow a plan. */
 export function soldBy(notes = []) {
   const said = notes.map(n => String(n || '').replace(/\s+/g, ' ').replace(ASIDE, ' ')), one = (re, not) => said.some(s => re.test(s) && !(not && not.test(s)));
-  return one(TAX) ? 't' : one(PLAN, NO_PLAN) ? 'd' : one(COMPANY) ? 'c' : one(AFFILIATE) || one(PRIVATE) ? 'n' : one(OFFERING) ? 'o' : one(MARKET) ? 'm' : '';
+  return one(TAKEOVER) ? 'g' : one(TAX) ? 't' : one(PLAN, NO_PLAN) ? 'd' : one(COMPANY, PART) ? 'c' : one(COMPANY) ? (one(OFFERING) ? 'o' : '') : one(TENDERED) ? 'g' : one(AFFILIATE) || one(PRIVATE) ? 'n' : one(OFFERING) ? 'o' : one(MARKET) ? 'm' : '';
 }
 /** The box on the form says that a plan was behind the filing, and not behind which sale. When no footnote names the sale, it holds for all of them. */
 export function withPlan(ways, plan) { return plan && !ways.includes('d') ? ways.map(w => (w === '' || w === 'm' ? 'd' : w)) : ways; }
@@ -53,5 +60,5 @@ export function howSold(rows) {
 }
 /** The same for trades on one side, whichever it is. */
 export const howMade = rows => (rows[0]?.b ? howBought(rows) : howSold(rows));
-/** The amounts of a list of sales by how they came about: { d, t, o, c, n, rest }. */
-export function shares(rows) { const out = { d: 0, t: 0, o: 0, c: 0, n: 0, rest: 0 }; for (const r of rows) { const w = r.w == null && r.x ? 'd' : r.w; out[SOLD[w] ? w : 'rest'] += r.v; } return out; }
+/** The amounts of a list of sales by how they came about: { d, t, o, c, n, g, rest }. */
+export function shares(rows) { const out = { d: 0, t: 0, o: 0, c: 0, n: 0, g: 0, rest: 0 }; for (const r of rows) { const w = r.w == null && r.x ? 'd' : r.w; out[SOLD[w] ? w : 'rest'] += r.v; } return out; }
