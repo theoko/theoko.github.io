@@ -6,7 +6,7 @@ import fs from 'node:fs'; import path from 'node:path'; import dns from 'node:dn
 import { Net, pool } from './lib/net.mjs'; import { checkUrl, isPrivateAddress } from '../argus/guard.js';
 import { CITIES, MIRRORS, byNameOnly, overpassQuery, nominatimUrls, fromNominatim, places } from '../greek-events/cities.js'; import { count, everywhere, tally, withoutTwins } from '../greek-events/big.js'; import { oneParade } from '../greek-events/parades.js'; import { calendarHints, classify, discover, isShell, dedupe, icsEvents, jsonLdEvents, oncePerHour, plausible, robotsAllows, sortAgain, toIcs, toLocal } from '../greek-events/extract.js';
 import { dayEvents, festivalDays, festivalOf, festivalPages, hourFor, jsonEvents, microEvents, oneEvent, scriptEvents, tableEvents, textEvents, timeEvents, wixEvents } from '../greek-events/readers.js'; import { linkEvents } from '../greek-events/links.js'; import { PUPILS, hostOf, siteOf, withSites } from '../greek-events/sites.js';
-import { pageEvents, programEvents, programLinks } from '../greek-events/programs.js'; import { readPdf } from '../tsearch/pdf.js';
+import { pageEvents, programEvents, programLinks } from '../greek-events/programs.js'; import { gaps } from '../greek-events/gaps.js'; import { readPdf } from '../tsearch/pdf.js';
 const { values: a } = parseArgs({ options: { city: { type: 'string' }, minutes: { type: 'string', default: '20' }, out: { type: 'string', default: 'data/greek-events' }, ahead: { type: 'string', default: '150' } } });
 const AGENT = 'GreekCommunityEvents', net = new Net({ ua: `${AGENT}/1.0`, perSec: { 'calendar.google.com': 3, 'nominatim.openstreetmap.org': 0.8 }, retries: 1, timeout: 25000 }), over = new Net({ ua: `${AGENT}/1.0`, defaultPerSec: 0.25, retries: 0, timeout: 45000 });
 const OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, wanted = a.city ? CITIES.filter(c => a.city.split(',').includes(c.id)) : CITIES;
@@ -32,11 +32,12 @@ async function site(p, win, { pages: first = [], each, home: atHome, festival, f
   if (PUPILS.has(hostOf(p.web))) return { status: 'pupils', events: [] };
   if ((await robots(new URL(p.web).origin)) == null) return { status: 'unreachable', events: [] }; if (!(await may(p.web))) return { status: 'robots', events: [] };
   const home = await safeGet(p.web, { maxBytes: 4e6 }); if (!home.ok) return { status: home.error || 'error', events: [] };
-  const base = home.url || p.web, hints = new Set(), json = new Set(), events = [], timed = [], written = [], feeds = new Set(), no = new Map(), seen = new Set([base, ...first]), queue = [...first], single = [], near = new Map(), opt = { ...win, source: p.name }; let used = 0;
+  const base = home.url || p.web, hints = new Set(), json = new Set(), events = [], timed = [], written = [], front = [], feeds = new Set(), no = new Map(), seen = new Set([base, ...first]), queue = [...first], single = [], near = new Map(), opt = { ...win, source: p.name }; let used = 0;
   const ask = async (u, maxBytes = 4e6) => { const r = Date.now() >= until ? { error: 'time' } : !(await may(u)) ? { error: 'robots' } : await safeGet(u, { maxBytes, retries: 0 }); const why = !r.ok ? r.error : /html/i.test(r.type || 'html') && !/BEGIN:VCALENDAR/.test(r.body.slice(0, 2000)) && isShell(r.body) ? 'shell' : null; if (!why) return r; no.set(why, (no.get(why) || 0) + 1); return null; };
   const feed = body => { used++; try { events.push(...icsEvents(body, { ...opt, page: p.web })); } catch (e) { console.log('feed', p.name, e.message); } };
   // Calendars and marked-up events first. Dates in <time> count only where the site has neither, and dates in plain text only where it has nothing better.
   const look = (html, page) => {
+    if (p.kind === 'church') front.push(...pageEvents(html, { ...opt, place: p.address || '', page }));
     const o = { ...opt, page }, sure = [...jsonLdEvents(html, o), ...wixEvents(html, o), ...microEvents(html, o), ...scriptEvents(html, o)]; events.push(...sure, ...(each?.test(page) ? oneEvent(html, o).map(e => { const start = e.noHour ? hourFor(near.get(page), e.start) : e.start; return start === e.start ? e : { ...e, start, allDay: false, noHour: undefined }; }) : [])); if (!sure.length) timed.push(...timeEvents(html, o)); const w = [...dayEvents(html, o), ...textEvents(html, o, { weekday: page === base && !atHome })], had = new Set(w.map(e => e.start.slice(0, 10))); written.push(...w, ...[...tableEvents(html, o), ...linkEvents(html, o)].filter(e => !had.has(e.start.slice(0, 10))));
     if (each && !each.test(page)) {
       const l = [...html.matchAll(/href\s*=\s*["']([^"'#?]+)["']/gi)].map(m => { try { return [new URL(m[1], page).href, m.index]; } catch { return ['', 0]; } }).filter(([u]) => each.test(u) && hostOf(u) === hostOf(base));
@@ -53,6 +54,7 @@ async function site(p, win, { pages: first = [], each, home: atHome, festival, f
   for (const f of [...feeds].slice(0, 6)) { const r = await ask(f, 40e6); if (r && calendar(r)) feed(r.body); else if (r) no.set('not_a_calendar', (no.get('not_a_calendar') || 0) + 1); }
   if (!events.length) for (const u of [...json].slice(0, 2)) { const x = new URL(u); x.searchParams.set('start', win.from + 'T00:00:00'); x.searchParams.set('end', win.to + 'T00:00:00'); const r = await ask(x.href); if (r) events.push(...jsonEvents(r.body, { ...opt, page: base })); }
   if (!events.length) events.push(...(timed.length ? timed : written));
+  if (!programs.length) { const l = gaps(events, front); events.push(...l); if (l.length) console.log(`  from the pages of ${hostOf(p.web)}: ${l.map(e => e.start).join(', ').slice(0, 400)}`); }
   if (skip) events.splice(0, Infinity, ...events.filter(e => !skip.test(e.title)));
   if (festival) events.splice(0, Infinity, ...festivalOf(events, { title: p.name, place: p.address || '', url: p.web, source: p.name }));
   // Services of one month as a PDF, on the page of the church or one link away from it. With `text` the page itself is the program.

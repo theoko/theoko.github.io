@@ -173,7 +173,7 @@ export function jsonLdEvents(html, { tz, from, to, source, page }) {
 }
 
 // ---------- where a site keeps its events ----------
-const LOOKS = /event|calendar|festival|whats-?on|agenda|program|εκδηλ|ημερολ|φεστιβ|πρόγραμμα/i;
+const LOOKS = /event|calendar|festival|whats-?on|agenda|program|εκδηλ|ημερολ|φεστιβ|πρόγραμμα/i, HOURS = /(?:service|liturg|worship|mass)\w*[-_\s]*(?:schedule|times|hours)|schedule[-_\s]*(?:of[-_\s]*)?(?:service|worship|liturg)|(?:divine|church|holy|upcoming|special|holiday|christmas|nativity|feast)[-_\s]*(?:day[-_\s]*)?(?:services|schedule)|christmas|holy-?\s?week|ακολουθ|λειτουργ/i;
 /** { feeds, pages }: calendar feeds the page links or embeds, and same-site pages that look like event listings. */
 /** Some hosts answer an automated visitor with an empty shell or a puzzle and call it a success. Such a page has no links, and it says nothing about the calendar behind it. */
 export const isShell = html => /\/\.well-known\/sgcaptcha|_Incapsula_Resource/i.test(html) || !/<a\s[^>]*href/i.test(html);
@@ -197,7 +197,7 @@ export function discover(html, page) {
     let u; try { u = new URL(dec(m[1]).replace(/^webcal:/i, 'https:'), page); } catch { continue; } if (!/^https?:$/.test(u.protocol)) continue; u.hash = '';
     if (/\.ics($|\?)|[?&]ical=1|outlook-ical|\/ical\/|ai1ec_exporter_controller.*export_events/i.test(u.href)) { if (!/\/private-/.test(u.pathname)) feeds.add(u.href); continue; }
     if (u.hostname.replace(/^www\./, '') !== base.hostname.replace(/^www\./, '') || /\.(pdf|jpe?g|png|gif|zip|docx?|mp[34]|webp|svg|css|js)$/i.test(u.pathname)) continue;
-    const hay = decodeURI2(u.pathname) + ' ' + clean(m[2], 80); if (LOOKS.test(hay)) pages.set(u.href, (pages.get(u.href) || 0) + (/calendar|events?\b|εκδηλ|ημερολ/i.test(hay) ? 2 : 1) - u.pathname.split('/').length * 0.2);
+    const hay = decodeURI2(u.pathname) + ' ' + clean(m[2], 80); if (LOOKS.test(hay) || HOURS.test(hay)) pages.set(u.href, (pages.get(u.href) || 0) + (/calendar|events?\b|εκδηλ|ημερολ/i.test(hay) ? 2 : 1) - u.pathname.split('/').length * 0.2);
   }
   // A calendar script that asks its own site for the dates.
   const json = []; if (/fullcalendar/i.test(html)) for (const m of html.matchAll(/\bevents\s*:\s*(?:\{\s*url\s*:\s*)?["']([^"'\s]+)["']/g)) try { const u = new URL(m[1], page); if (u.host === base.host && /^https?:$/.test(u.protocol) && !json.includes(u.href)) json.push(u.href); } catch { /* not an address */ }
