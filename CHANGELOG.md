@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.37.0 (2026-12-23)
+
+### Dev Env AI
+- The plans for Windows were run on a real one, and six tools did not answer afterwards. Rust asked for its program before Windows knew where it is. R was never installed, because PowerShell has a command of its own called R. The installers of R, Conda, PostgreSQL, MySQL and MongoDB leave their programs out of the Path, so the plan puts them there, and the way back takes them out again.
+- The C++ build tools for Windows come with the compiler now. Before, only their installer came.
+- The way back on Windows asks uninstallers to work without a window when it runs with --yes, so that none waits for a click.
+
 ## 3.36.0 (2026-12-23)
 
 ### Greek Events

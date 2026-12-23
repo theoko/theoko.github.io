@@ -6,7 +6,9 @@ import { TOOLS } from '../dev-env-ai/registry.js'; import { plan, script } from 
 const [system, ...args] = process.argv.slice(2), ids = [...args, ...(process.env.TOOLS || '').split(/\s+/).filter(Boolean)], win = system === 'win'; if (!['mac', 'win'].includes(system) || ids.some(id => !TOOLS.some(t => t.id === id))) { console.error('Usage: node scripts/try-desktop.mjs mac|win [tool ...]'); process.exit(2); }
 if (!process.env.GITHUB_ACTIONS || process.platform !== (win ? 'win32' : 'darwin')) { console.error('This removes and installs programs. It runs only on a Mac or a Windows of GitHub Actions.'); process.exit(2); }
 
-const LIMIT = 15 * 60e3, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'plan-')), home = os.homedir(), run = (bin, args, o = {}) => { const r = spawnSync(bin, args, { encoding: 'utf8', maxBuffer: 1e9, timeout: LIMIT, killSignal: 'SIGKILL', ...o }); return { code: r.error?.code === 'ETIMEDOUT' ? 'late' : r.status, text: (r.stdout || '') + (r.stderr || '') }; };
+const LIMIT = 15 * 60e3, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'plan-')), home = os.homedir(); let calls = 0;
+// The output goes to a file. A program that an installer leaves running would keep a pipe open, and the wait would last until the limit.
+const run = (bin, args, { input, ...o } = {}) => { const said = path.join(dir, `said-${++calls}.txt`), fd = fs.openSync(said, 'w'); let r; try { r = spawnSync(bin, args, { timeout: LIMIT, killSignal: 'SIGKILL', ...o, input, stdio: [input == null ? 'ignore' : 'pipe', fd, fd] }); } finally { fs.closeSync(fd); } return { code: r.error?.code === 'ETIMEDOUT' ? 'late' : r.status, text: fs.readFileSync(said, 'utf8') }; };
 const ps = (text, o) => run('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', text], o), sh = (text, o) => run('bash', ['-c', text], o);
 // What a new terminal would have as its path, without the Node.js that runs this file.
 const FRESH = win ? null : '/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin';
@@ -32,10 +34,15 @@ for (const s of steps) {
 }
 const cl = win && installed.has('cpp') ? ps("& (${env:ProgramFiles(x86)} + '\\Microsoft Visual Studio\\Installer\\vswhere.exe') -products Microsoft.VisualStudio.Product.BuildTools -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationVersion").text : '';
 // Then the way back: it may take away only what the scripts above noted, and all of that has to be gone afterwards.
-const notes = path.join(home, ...NOTES.split('/')), noted = new Set(fs.existsSync(notes) ? fs.readFileSync(notes, 'utf8').split(/\r?\n/).filter(Boolean) : []), away = path.join(dir, `undo.${win ? 'ps1' : 'sh'}`), from = Date.now(); fs.writeFileSync(away, undoScript({ ...p, steps }));
-const r = start(away, ['--yes'], { input: '', timeout: 40 * 60e3 }), lines = r.text.split(/\r?\n/).map(l => l.trim()), after = have(); let kept = 0;
+const notes = path.join(home, ...NOTES.split('/')), noted = new Set(fs.existsSync(notes) ? fs.readFileSync(notes, 'utf8').split(/\r?\n/).filter(Boolean) : []), from = Date.now(), lines = []; let kept = 0;
+// One tool at a time here too, so that one that waits for a person does not hide the others.
+for (const s of [...steps].reverse()) {
+  const file = path.join(dir, `undo-${s.id}.${win ? 'ps1' : 'sh'}`), at = Date.now(); fs.writeFileSync(file, undoScript({ ...p, steps: [s] })); const r = start(file, ['--yes'], { input: '', timeout: 6 * 60e3 }); lines.push(...r.text.split(/\r?\n/).map(l => l.trim())); if (r.code !== 'late') continue;
+  console.log(`late ${s.id}, stopped after ${Math.round((Date.now() - at) / 1000)} s`, end(r.text, 6)); if (win) console.log(end(ps("Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'unins|setup|msiexec|winget|^Un_|^Au_' } | ForEach-Object { $_.Name + ' | ' + ([string]$_.CommandLine).Substring(0, [Math]::Min(300, ([string]$_.CommandLine).Length)); if ($_.Name -ne 'msiexec.exe') { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue } }").text, 8));
+}
+const after = have();
 for (const s of undo({ ...p, steps })) { if (s.stays || !noted.has(s.id)) continue; const good = lines.includes(`${s.name} is gone.`) || (!installed.has(s.id) && lines.includes(`${s.name} is not here`)); if (!good) { kept++; bad(`way back on ${system}`, `${s.id} is still there`); const pkg = win && /--id (\S+)/.exec(s.commands.join(' '))?.[1]; if (pkg) console.log(end(ps(`winget list --source winget --exact --id ${pkg}; "gave $LASTEXITCODE"; winget list ${pkg.split('.').pop()}`, { timeout: 12e4 }).text, 10)); } console.log(`${good ? 'gone' : 'FAIL'} ${s.id}${after?.have.has(s.id) ? `, and ${after.have.get(s.id).version} still answers` : ''}`); }
-console.log(`The way back took ${Math.round((Date.now() - from) / 1000)} s, ${kept} of ${noted.size} noted tools did not go.`); if (kept || r.code) console.log(lines.filter(l => /still here|not here|error|fail|refus|exception|cannot/i.test(l)).slice(-60).join('\n'));
+console.log(`The way back took ${Math.round((Date.now() - from) / 1000)} s, ${kept} of ${noted.size} noted tools did not go.`); if (kept) console.log(lines.filter(l => /still here|not here|error|fail|refus|exception|cannot/i.test(l)).slice(-60).join('\n'));
 for (const [id] of before.have) if (!after?.have.has(id)) bad(`way back on ${system}`, `${id} was here before and has to stay`);
 if (win && installed.has('cpp')) console.log(`The compiler: ${end(cl, 2) || 'none found'}`);
 console.log(`${steps.length} tools tried on ${system}, ${failed} failed, ${terms.length} ask for their terms.`); if (failed) process.exit(1);
