@@ -1,8 +1,10 @@
 // The card above the results that answers the question itself. See instant.js for what counts as a question.
 import { h, fill, getJson } from '../assets/lib/dom.js';
-import { instant, show, sky, fahrenheit } from './instant.js';
+import { instant, sky, fahrenheit } from './instant.js';
 
 const ext = { target: '_blank', rel: 'noopener' }, long = s => new Date(s + 'T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }), greek = s => /\p{Script=Greek}/u.test(s), fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const short = s => long(s).replace(/^\w+, /, ''), first = s => (s ? s[0].toUpperCase() + s.slice(1) : ''), count = (n, one) => `${n.toLocaleString('en-US')} ${one}${n === 1 ? '' : 's'}`, away = n => (n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : `${count(Math.abs(n), 'day')} ${n < 0 ? 'ago' : 'from today'}`);
+const weeks = n => { const a = Math.abs(n), d = a % 7; return count(Math.floor(a / 7), 'week') + (d ? ` and ${count(d, 'day')}` : ''); };
 const today = () => new Date().toLocaleDateString('sv'), big = (...t) => h('div', { class: 'in-big' }, ...t), say = (...t) => h('div', { class: 'in-say' }, ...t), note = (...t) => h('div', { class: 'in-note' }, ...t), link = (href, text) => h('a', { href, ...ext }, text);
 /** Free services are busy at times, so a question is asked twice before the card gives up. */
 const ask = async url => { try { return await getJson(url, { timeout: 8000 }); } catch { await new Promise(r => setTimeout(r, 1200)); return getJson(url, { timeout: 8000 }); } };
@@ -15,10 +17,14 @@ async function spot({ place, loose }) {
 const called = p => [p.name, p.admin1 !== p.name && p.admin1, p.country].filter(Boolean).join(', ');
 
 const CARDS = {
-  sum: q => ['CALCULATOR', say(q.text, ' ='), big(show(q.value))],
-  unit: (q, box, go) => ['UNITS', say(q.from, ' ='), big(q.to), h('button', { class: 'linkish', type: 'button', onclick: () => go(q.back) }, 'The other way round')],
-  days: q => ['DATE', say(q.name ? `${q.name[0].toUpperCase()}${q.name.slice(1)}: ` : '', long(q.date)), big(q.days === 0 ? 'Today' : q.days === 1 ? 'Tomorrow' : q.days === -1 ? 'Yesterday' : `${Math.abs(q.days).toLocaleString('en-US')} days ${q.days < 0 ? 'ago' : 'from today'}`)],
-  easter: q => ['EASTER ' + q.year, big(long(q.orthodox).replace(/, \d{4}$/, '')), say(q.orthodox === q.western ? 'Orthodox and Western churches celebrate together.' : ['Orthodox Easter. The Western churches celebrate on ', h('b', {}, long(q.western).replace(/, \d{4}$/, '')), '.'])],
+  sum: q => ['CALCULATOR', say(q.text, ' ='), big(q.shown), q.more && say('Exactly ', q.more.split(/(?<=,)/).flatMap(x => [x, h('wbr')])), q.note && note(q.note)],
+  unit: (q, box, go) => ['UNITS', say(q.from, ' ='), big(q.to), q.note && note(q.note), h('button', { class: 'linkish', type: 'button', onclick: () => go(q.back) }, 'The other way round')],
+  days: q => ['DATE', say(q.name ? `${q.name[0].toUpperCase()}${q.name.slice(1)}: ` : '', long(q.date)), big(q.unit === 'weeks' && Math.abs(q.days) > 6 ? `${weeks(q.days)} ${q.days < 0 ? 'ago' : 'from today'}` : away(q.days)), q.note && note(q.note)],
+  on: q => ['DATE', say(first(q.said) || short(q.date), ':'), big(long(q.date)), q.days && !/ (from today|ago)$/.test(q.said) ? say(away(q.days)) : '', q.note && note(q.note)],
+  span: q => ['DATE', say(`${long(q.from)}, to ${long(q.to)}:`), big(`${count(q.days, 'day')}`), q.days > 6 && say('That is ', weeks(q.days), '.'), note('The last day is not counted.', q.note ? ` ${q.note}` : '')],
+  names: q => ['NAME DAY', q.days.map(d => [say(d.title, ':'), big(long(d.date)), say(away(d.days))]), note('From the feasts in ', h('a', { href: '../greek-events/' }, 'Greek Events'), '. Some names have other days too.')],
+  clocks: q => ['CLOCKS', [[q.eu, 'Greece, with the rest of the European Union', 'In Greece 3:00 becomes 4:00', 'In Greece 4:00 becomes 3:00'], [q.us, 'Most of the United States', '2:00 becomes 3:00', '2:00 becomes 1:00']].map(([l, where, forward, back]) => [say(where, ':'), l.map(x => [big(long(x.date)), say(x.way === 'forward' ? forward : back, '.')])])],
+  easter: q => [`${(q.name || 'Easter').toUpperCase()} ${q.year}`, big(long(q.orthodox).replace(/, \d{4}$/, '')), say(q.orthodox === q.western ? 'Orthodox and Western churches celebrate together.' : [q.name ? `${q.name} in the Orthodox Church.` : 'Orthodox Easter.', ' The Western churches celebrate on ', h('b', {}, long(q.western).replace(/, \d{4}$/, '')), '.'])],
   money: (q, box) => {
     const out = big('…'), n = note('Asking for the rate…'), amount = h('input', { type: 'number', min: 0, step: 'any', value: q.v, 'aria-label': `Amount in ${q.from}` }); let rate = 0; const draw = () => { if (rate) fill(out, `${(+amount.value * rate).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: +amount.value * rate < 1 ? 5 : 2 })} ${q.to}`); }; amount.oninput = draw;
     ask(`https://api.frankfurter.dev/v2/providers/ecb/rate/${q.from}/${q.to}`.toLowerCase()).then(r => { if (!(r.rate > 0)) throw new Error('no rate'); rate = r.rate; draw(); fill(n, `1 ${q.from} = ${r.rate} ${q.to}, the European Central Bank’s reference rate of ${long(r.date)}, from `, link('https://frankfurter.dev/', 'Frankfurter'), '. A bank or a card adds its own margin.'); }, () => { fill(out, 'No rate'); fill(n, 'The rate service did not answer. Search again in a moment.'); });
@@ -47,5 +53,5 @@ const CARDS = {
 };
 /** { settled, el } for a search that has an answer of its own, else null. Settled means that the answer is certain at once, so the page adds no overview of its own. */
 export function card(query, go, live) {
-  const q = instant(query, today()); if (!q) return null; const el = h('div', { class: 'overview instant', role: 'region', 'aria-label': 'Answer' }), [label, ...body] = CARDS[q.kind](q, el, go, live); fill(el, h('div', { class: 'ov-label' }, '✦ ' + label), body); return { settled: /^(sum|unit|money|days|easter)$/.test(q.kind), el };
+  const q = instant(query, today()); if (!q) return null; const el = h('div', { class: 'overview instant', role: 'region', 'aria-label': 'Answer' }), [label, ...body] = CARDS[q.kind](q, el, go, live); fill(el, h('div', { class: 'ov-label' }, '✦ ' + label), body); return { settled: /^(sum|unit|money|days|on|span|names|clocks|easter)$/.test(q.kind), el };
 }
