@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.41.0 (2026-12-23)
+
+### tSearch
+- The spelling correction leaves everyday English words alone. It knew only the words of its own pages, so it took "plumber" for "lumber" and "toffee" for "coffee". Of 2,575 everyday words it changed 360, and now it changes none of them. A list of 2,768 words, written for this site, stands in `tsearch/everyday.js`. The correction of 98 common misspellings is the same as before.
+- When no page here has the words, the page asks Wikipedia's own search at that moment and shows up to six pages with their opening sentences. It says that it did. Greek words go to the Greek Wikipedia.
+
 ## 3.40.0 (2026-12-23)
 
 ### Greek Events

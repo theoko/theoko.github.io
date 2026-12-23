@@ -1,7 +1,7 @@
 import { $, $$, h, fill, toast, getJson, compact } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
 import { Engine, mark, sentences } from './engine.js';
-import { words } from './text.js';
+import { tokens, words } from './text.js';
 import { between, findProjects, relation, followUp } from './answers.js';
 import { compareCard } from './compare-card.js';
 import { factCard, whoCard } from './fact-card.js';
@@ -9,6 +9,7 @@ import { sides } from './compare.js';
 import { theme, icon, nf, pictures, filings } from './chrome.js';
 import { MiniMap } from './mini.js';
 import { card } from './cards.js';
+import { beyond } from './beyond.js';
 import { SOURCES as FILM, rank, clock } from './videos.js';
 
 // The ways to search stand in the page, so that they are there from the first moment.
@@ -54,7 +55,7 @@ function web(live, only, plain = false) {
   const cards = h('div', {}), left = h('div', { class: 'main' }, told,
     asked && h('div', { class: 'corrected' }, 'Showing results for ', h('b', {}, better), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(asked, only) }, `Search instead for “${asked}”`)),
     !vs && !r.by && r.found.length > 0 && h('div', { class: 'corrected' }, r.found.map((f, i) => [i ? ', ' : '', `“${f.name}” read as `, h('b', {}, bare(E.docs[f.i].t))]), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(query, only) }, 'Search for the words as typed')),
-    own.el, cards, fact || who, settled || mood ? null : vs ? vs : said, found.length > 0 && inFiles(found, q), hits.length ? [list, more] : !settled && !vs && !found.length && (none.append(nothing(`Nothing in here matches “${now}”.`, ['Try other words, ask ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'news' }) }, 'the news'), ', ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'forums' }) }, 'the forums'), ' or ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'maps' }) }, 'the map of the world'), '.'])), none));
+    own.el, cards, fact || who, settled || mood ? null : vs ? vs : said, found.length > 0 && inFiles(found, q), hits.length ? [list, more] : !settled && !vs && !found.length && (none.append(nothing(`Nothing in here matches “${now}”.`, ['Try other words, ask ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'news' }) }, 'the news'), ', ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'forums' }) }, 'the forums'), ' or ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'maps' }) }, 'the map of the world'), '.']), !only && further(now, live)), none));
   if (!settled && !mood && !vs) fill(said, rel ? relationCard(rel) : all.length > 1 && overview(alone(E.overview({ ...r, hits: all }, 8)), q));
   fill(out, h('div', { class: 'split' }, left, !only && !settled && !vs && !mood && sure && panel(hits[0].d, live)));
   if (!only) { const p = findProjects(now); if (p.length) cards.append(...p.map(projectCard)); if (/^[A-Za-z.]{1,6}$/.test(query) || /\b(stock|shares?|insiders?|ticker|fear|greed)\b/i.test(query)) filings().then(f => { if (!live()) return; const c = companyCard(f, query) || (mood && moodCard()); if (c) cards.append(c); const firm = !only && company(f, query), d = firm && pageOf(firm.name); if (d) instead(d); }, () => {}); }
@@ -64,6 +65,12 @@ function exact(q, only) { query = q; const now = ++turn; web(() => now === turn,
 function inFiles(hits, q) { const l = mine.group(hits); return h('div', { class: 'own-box' }, h('div', { class: 'ov-label' }, '✦ IN YOUR FILES'), l.slice(0, 3).map(x => fileRow(x, q)), l.length > 3 && h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'files' }) }, `All ${nf(l.length)} in your files`)); }
 const fileRow = (x, q) => h('div', {}, row(x.d, q), x.more.length > 0 && !x.list && h('div', { class: 'own-more' }, 'Also ', x.more.slice(0, 5).map((m, i) => [i > 0 && ', ', h('a', mine.opens(m.d, query), m.d.page ? `page ${m.d.page}` : short(m.d.t.split(' › ').slice(1).join(' › ') || `part ${m.d.at + 1}`, 36))]), x.more.length > 5 && ` and ${x.more.length - 5} more`));
 const row = (d, q) => h('div', { class: 'result' }, h('div', { class: 'url' }, where(d)), h('h2', {}, h('a', open(d), pieces(d.t, q)), ' ', h('span', { class: 'chip-cat' }, '· ' + kind(d)), d.e && [' ', h('a', { class: 'el', lang: 'el', href: 'https://el.wikipedia.org/wiki/' + encodeURIComponent(d.e.replace(/ /g, '_')), ...ext }, d.e)]), h('div', { class: 'snip' }, pieces(E.snippet(d, q, 260), q)));
+/** What Wikipedia has now for words that are on no page here. It is asked only then, and the page says so. */
+function further(q, live) {
+  const box = h('div', {}, meta(`Asking Wikipedia for “${q}”…`)), marks = tokens(q), at = p => p.url.replace(/^https:\/\//, '').replace(/\/wiki\/.*/, '/wiki/') + p.t.replace(/ /g, '_');
+  beyond(q).then(l => { if (!live()) return; if (!l.length) return fill(box, meta('Wikipedia, asked just now, has nothing for it either.')); fill(box, meta(`Wikipedia, asked just now, has these pages for “${q}”. The texts are its opening sentences, CC BY-SA.`), l.map(p => h('div', { class: 'result' }, h('div', { class: 'url' }, at(p)), h('h2', {}, h('a', { href: p.url, ...ext }, pieces(p.t, marks)), ' ', h('span', { class: 'chip-cat' }, '· live')), h('div', { class: 'snip' }, pieces(p.b, marks))))); }, () => { if (live()) fill(box, meta('Wikipedia was asked too and did not answer.')); });
+  return box;
+}
 /** Sentences taken from the pages, each with the number of its source. The second half opens on request, as in the original. */
 function overview(picked, q, label = '✦ TEDDY OVERVIEW') {
   if (!picked?.length) return null; { const one = new Map(), id = d => (d.own ? d.url || d.file + d.t : d.i); picked = picked.map(p => { const k = id(p.d); if (!one.has(k)) one.set(k, p.d); return { ...p, d: one.get(k) }; }); } const vis = picked.slice(0, 4), rest = picked.slice(4), src = [...new Set(picked.map(p => p.d))], first = new Set(vis.map(p => p.d)), say = l => l.map(p => [pieces(p.s, q), h('a', { class: 'ov-cite', title: p.d.t, ...open(p.d) }, src.indexOf(p.d) + 1), ' ']), source = d => h('a', { class: 'ov-src', ...open(d) }, `${src.indexOf(d) + 1} · ${short(bare(d.t), 44)}`);

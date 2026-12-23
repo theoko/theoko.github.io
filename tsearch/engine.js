@@ -3,7 +3,7 @@ import { tokens, words, fold, stem } from './text.js';
 import { Names } from './names.js';
 import { unpack } from './pack.js';
 import { Cases, isGreek, root, sameNoun } from './greek.js';
-import { NEAR, alike, clause, says, superlative } from './told.js'; import { deed, who } from './deeds.js';
+import { NEAR, alike, clause, says, superlative } from './told.js'; import { deed, who } from './deeds.js'; import { EVERYDAY } from './everyday.js';
 const K1 = 1.3, B = 0.6, NONE = [], TOLD = 1.4;
 export class Engine {
   /** docs: [[title, text, greekTitle | 0, noteName?, sourceTitles?]], ix: output of build.js, ready: output of pack.js. Without it every page is read here. */
@@ -90,11 +90,11 @@ export class Engine {
   told(d, ask) { let v = 0; let l = this.tops.get(d); if (!l) this.tops.set(d, l = sentences(d.b.slice(0, 1600)).slice(0, 7)); l.forEach((s, n) => { v = Math.max(v, says(s, ask) * (1 - 0.07 * n)); }); return v; }
   /** The words of the title and the first sentence, which says what the page is about. */
   lead(d) { return this.leads.get(d) || this.leads.set(d, new Set([...tokens(d.t), ...tokens(sentences(d.b.slice(0, 700))[0] || '').slice(0, 8)])).get(d); }
-  /** Closest known word for each unknown one, by edit distance, common words first. The other words stay as typed. The texts are in English, so most Greek words are unknown without being wrong: only a long one that stands alone and is a single letter off is corrected. */
+  /** Closest known word for each unknown one, by edit distance, common words first. The other words stay as typed. The texts are in English, so most Greek words are unknown without being wrong: only a long one that stands alone and is a single letter off is corrected. An everyday word that no page has is not a slip either. */
   suggest(query) {
     // A word that a single page uses is more often a typo than an answer, unless it is in a title.
     const titled = this.titled ||= new Set(this.docs.flatMap(d => (d.gone ? [] : tokens(`${d.t} ${d.e}`))));
-    let changed = false; const many = tokens(query).length > 1, all = words(query), raw = query.toLowerCase().match(/[\p{L}\p{N}\p{M}]+(?:[+#]+)?/gu) || [], out = all.map((w, i) => { const s = stem(w), as = raw.length === all.length ? raw[i] : w, el = isGreek(w); if (w.length < (el ? 6 : 4) || (el && many) || !tokens(w).length || this.pages(s).length || this.names.get(w) != null) return as; let best = null, bs = Infinity; const max = w.length > 7 && !el ? 2 : 1; for (const [t, k] of this.stemIds) { const n = this.spread(k); if (Math.abs(t.length - s.length) > max || (n < 2 && !titled.has(t))) continue; const e = dist(s, t, max); if (e > max) continue; const x = e * 10 + (t[0] === s[0] ? 0 : 4) - Math.log(n); if (x < bs) { bs = x; best = t; } } if (!best) return as; changed = true; return this.spelled(best); }); return changed ? out.join(' ') : null;
+    let changed = false; const many = tokens(query).length > 1, all = words(query), raw = query.toLowerCase().match(/[\p{L}\p{N}\p{M}]+(?:[+#]+)?/gu) || [], out = all.map((w, i) => { const s = stem(w), as = raw.length === all.length ? raw[i] : w, el = isGreek(w); if (w.length < (el ? 6 : 4) || (el && many) || !tokens(w).length || this.pages(s).length || EVERYDAY.has(s) || this.names.get(w) != null) return as; let best = null, bs = Infinity; const max = w.length > 7 && !el ? 2 : 1; for (const [t, k] of this.stemIds) { const n = this.spread(k); if (Math.abs(t.length - s.length) > max || (n < 2 && !titled.has(t))) continue; const e = dist(s, t, max); if (e > max) continue; const x = e * 10 + (t[0] === s[0] ? 0 : 4) - Math.log(n); if (x < bs) { bs = x; best = t; } } if (!best) return as; changed = true; return this.spelled(best); }); return changed ? out.join(' ') : null;
   }
   /** The word that most pages use for a stem, a Greek one with its accent. */
   spelled(s) { const p = this.pages(s), used = new Map(); let best = s, n = 0; for (let j = 0; j < p.length; j += 2) { const d = this.docs[p[j]]; const text = `${d.t} ${d.e} ${d.b}`; for (const w of new Set(isGreek(s) ? text.toLowerCase().match(/[\p{L}\p{M}]+/gu) : words(text))) if (stem(fold(w)) === s) used.set(w, (used.get(w) || 0) + 1); } for (const [w, k] of used) if (k > n) { best = w; n = k; } return best; }
