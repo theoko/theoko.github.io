@@ -33,12 +33,14 @@ const USE = { amenity: /^(place_of_worship|community_centre|social_centre|theatr
 /** Nominatim rows in the shape Overpass uses, without the restaurants, streets and shops its search also returns. */
 export const fromNominatim = rows => ({ elements: (Array.isArray(rows) ? rows : []).filter(r => r.name && USE[r.category]?.test(r.type) && new RegExp(NAME, 'i').test(r.name) && (!/building|office/.test(r.category) || /cent(er|re)|community|church|associat|society|club|league|federation|foundation|consulate/i.test(r.name))).map(r => ({ type: r.osm_type, id: r.osm_id, lat: +r.lat, lon: +r.lon, tags: { ...r.extratags, name: r.name, 'name:el': r.namedetails?.['name:el'], [r.category]: r.type, 'addr:housenumber': r.address?.house_number, 'addr:street': r.address?.road, 'addr:city': r.address?.city || r.address?.town || r.address?.village || r.address?.suburb } })) });
 const KIND = t => (t.amenity === 'place_of_worship' ? 'church' : t.tourism ? 'museum' : t.amenity === 'theatre' || t.amenity === 'arts_centre' || t.amenity === 'events_venue' ? 'venue' : /school|college/.test(t.amenity || '') ? 'school' : 'association');
+/** Open-air theaters built in the Greek manner, such as those of Los Angeles and Berkeley, are Greek by name only. */
+export const byNameOnly = name => /^(?:the |hearst )?greek (?:theat(?:re|er)|amph?i ?theat(?:re|er))\W*(?:$|\(|at\b|los angeles|berkeley)/i.test(name || '');
 /** Overpass answer -> tidy list of places, one per name and spot. */
 export function places(json) {
   const m = new Map(), web = t => { const w = (t.website || t['contact:website'] || t.url || '').split(';')[0].trim(); if (!w) return ''; const u = /^https?:\/\//i.test(w) ? w : 'https://' + w; try { return new URL(u).href; } catch { return ''; } };
   for (const e of json.elements || []) {
     const t = e.tags || {}, lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon, name = t.name || t['name:en']; if (!name || lat == null || t.disused || t['disused:amenity']) continue;
-    if (/school of|university|fraternity|sorority|restaurant|cemetery/i.test(name)) continue;
+    if (/school of|university|fraternity|sorority|restaurant|cemetery/i.test(name) || byNameOnly(name)) continue;
     const p = { id: `${e.type}/${e.id}`, name, el: t['name:el'] || '', kind: KIND(t), lat: +lat.toFixed(5), lon: +lon.toFixed(5), web: web(t), phone: t.phone || t['contact:phone'] || '', address: [[t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), t['addr:city']].filter(Boolean).join(', '), social: ['facebook', 'instagram', 'youtube'].map(k => t['contact:' + k] || t[k]).filter(v => /^https?:/.test(v || '')) };
     const key = p.web ? p.web.replace(/^https?:\/\/(www\.)?|\/$/g, '') : name.toLowerCase() + Math.round(lat * 200) + Math.round(lon * 200), o = m.get(key); if (!o || (!o.address && p.address)) m.set(key, p);
   }
