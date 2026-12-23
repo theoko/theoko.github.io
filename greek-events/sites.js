@@ -27,7 +27,8 @@ export const SITES = {
       { name: 'St. Irene Chrisovalantou Greek Orthodox Church', address: '66 Gough Avenue, Toronto', page: 'https://www.greekcommunity.org/st-irene-chrisovalantou' },
       { name: 'Greek Orthodox Cathedral Annunciation Of The Virgin Mary Church', address: '136 Sorauren Avenue, Toronto', page: 'https://www.greekcommunity.org/the-virgin-mary-cathedral' },
     ] }),
-    S('All Saints Greek Orthodox Church', 'church', 'http://www.all-saints.ca/', 'Toronto'),
+    S('Metamorphosis Pou Sotiros Greek Orthodox Church', 'church', 'https://metamorphosischurch.ca/', '40 Donlands Avenue, Toronto'),
+    S('All Saints Greek Orthodox Church', 'church', 'https://www.allsaintstoronto.ca/', '3125 Bayview Avenue, Toronto', ['https://www.allsaintstoronto.ca/services-events']),
     S('Greek Orthodox Cathedral Annunciation Of The Virgin Mary Church', 'church', 'http://www.panagia.ca/', 'Toronto'),
     S('Sts. Constantine & Helen Greek Orthodox Church', 'church', 'http://www.stsconstantineandhelen.com/', 'Toronto'),
     S("St. George's Greek Orthodox Church", 'church', 'http://www.stgeorgestoronto.org/', 'Toronto'),
@@ -42,6 +43,9 @@ export const SITES = {
     S('The Hellenic Centre', 'venue', 'https://helleniccentre.org/', 'Paddington Street, Marylebone', ['https://helleniccentre.org/events-culture/', 'https://helleniccentre.org/events/our-programme/', 'https://helleniccentre.org/events/member-society-events/'], { each: /\/event\/[^/]+\/?$/ }),
     S('Greek Orthodox Church of St Panteleimon', 'church', 'https://st-panteleimon.org/', 'Harrow'),
     S('Greek Orthodox Cathedral of St Sophia', 'church', 'https://www.stsophia.org.uk/', 'Moscow Road, Bayswater', [], { moved: true, programs: [{ name: 'Greek Orthodox Cathedral of St Sophia', address: 'Moscow Road, Bayswater', page: 'https://www.stsophia.org.uk/' }] }),
+    S('Greek Orthodox Cathedral of St Nicholas', 'church', 'https://stnicholaslondon.org/', '60 Godolphin Road, Shepherd’s Bush', [], { programs: [{ name: 'Greek Orthodox Cathedral of St Nicholas', address: '60 Godolphin Road, Shepherd’s Bush', page: 'https://stnicholaslondon.org/', text: true }] }),
+    S('The Greek Orthodox Cathedral of the Holy Cross and St Michael', 'church', 'https://holycrossgreekchurch.org.uk/', 'The Riding, Golders Green', [], { programs: [{ name: 'The Greek Orthodox Cathedral of the Holy Cross and St Michael', address: 'The Riding, Golders Green', page: 'https://holycrossgreekchurch.org.uk/programme/' }] }),
+    S('Greek Orthodox Church of Saints Constantine and Helen', 'church', 'https://stsconstantineandhelenchurch.org/', '69a Westow Street, Upper Norwood', [], { programs: [{ name: 'Greek Orthodox Church of Saints Constantine and Helen', address: '69a Westow Street, Upper Norwood', page: 'https://stsconstantineandhelenchurch.org/', text: true }] }),
     S('Theatro Technis', 'venue', 'https://www.theatrotechnis.com/', 'Crowndale Road, Camden', ['https://www.theatrotechnis.com/whatson']),
     S('Anglo-Hellenic League', 'association', 'https://www.anglohellenicleague.org/', 'London', ['https://www.anglohellenicleague.org/events']),
     S('Hellenic Observatory, LSE', 'association', 'https://www.lse.ac.uk/Hellenic-Observatory', 'Houghton Street, Aldwych', ['https://www.lse.ac.uk/Hellenic-Observatory/Events/events', 'https://www.lse.ac.uk/Hellenic-Observatory/Events/programme']),
@@ -50,12 +54,14 @@ export const SITES = {
     S('Greek Community of Melbourne', 'association', 'https://www.greekcommunity.com.au/', 'Lonsdale Street, Melbourne', ['https://www.greekcommunity.com.au/events/ics-calendar/', 'https://www.greekcommunity.com.au/events/future-events']),
     S('Greek Film Festival', 'association', 'https://greekfilmfestival.com.au/', 'Melbourne'),
     S('Parish of Saint Haralambos', 'church', 'https://stharalambos.org.au/', 'Templestowe'),
+    S('Greek Orthodox Parish of St Paraskevi', 'church', 'https://www.stparaskevi.org.au/', '22 Marsden Crescent, St Albans', [], { programs: [{ name: 'Greek Orthodox Parish of St Paraskevi', address: '22 Marsden Crescent, St Albans', page: 'https://www.stparaskevi.org.au/holy-services-events-programme/' }] }),
     S('Antipodes Festival', 'association', 'https://www.antipodesfestival.com.au/', 'Lonsdale Street, Melbourne', [], { home: true, festival: true }),
   ],
   sydney: [
     S('Parish of Saint Spyridon', 'church', 'https://stspyridon.org.au/', 'Gardeners Road, Kingsford', ['https://stspyridon.org.au/events']),
     S('Parish of All Saints', 'church', 'https://www.allsaints.com.au/', 'Belmore', [], { programs: [{ name: 'Parish of All Saints', address: 'Belmore', page: 'https://www.allsaints.com.au/' }] }),
     S('Greek Orthodox Parish and Community of Kogarah', 'church', 'https://www.kogarahgreekorthodox.org.au/', 'Wicks Lane, Kogarah', [], { programs: [{ name: 'Greek Orthodox Parish and Community of Kogarah', address: 'Wicks Lane, Kogarah', page: 'https://kogarahgreekorthodox.org.au/' }] }),
+    S('Greek Orthodox Parish of St Ioannis', 'church', 'https://stioannis.org/', 'Parramatta', [], { programs: [{ name: 'Greek Orthodox Parish of St Ioannis', address: 'Parramatta', page: 'https://stioannis.org/church-services-english/', text: true }] }),
     S('Greek Festival of Sydney', 'association', 'https://greekfestivalofsydney.com.au/', 'Sydney', ['https://greekfestivalofsydney.com.au/program'], { each: /\/program\/event\/[^/]+\/?$/ }),
   ],
   houston: [
@@ -64,7 +70,7 @@ export const SITES = {
 };
 export const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 /** The map gives these places the website of somebody else: a museum in San Jose has the one of the museum in Chicago. */
-const WRONG = new Map([['node/368174453', 'nationalhellenicmuseum.org']]);
+const WRONG = new Map([['node/368174453', 'nationalhellenicmuseum.org'], ['way/67091519', 'all-saints.ca']]);
 /** The places of the map with these sites added: a listed place without a website gets it, the others join the list. */
 export function withSites(list, city) {
   const out = list.map(p => (WRONG.get(p.id) === hostOf(p.web) ? { ...p, web: '', status: undefined, events: undefined } : { ...p })); for (const s of SITES[city] || []) {
