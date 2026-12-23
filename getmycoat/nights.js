@@ -14,9 +14,11 @@ const good = i => i && i.status !== 'cancelled' && Number.isFinite(i.in);
 export function sums(items, until) {
   const l = items.filter(good), m = new Map(), at = d => { if (!m.has(d)) m.set(d, { day: d, coats: 0, pieces: 0, paid: 0, unpaid: 0, back: 0, left: 0, hours: {}, stays: [], first: Infinity, last: 0, peak: 0, peakAt: null, rush: 0, rushAt: null }); return m.get(d); };
   for (const i of l) {
-    const n = at(nightOf(i.in)), hr = new Date(i.in).getHours(), over = endOf(n.day); n.coats++; n.pieces += i.pieces || 1; n.hours[hr] = (n.hours[hr] || 0) + 1; n.first = Math.min(n.first, i.in); n.last = Math.max(n.last, i.in); if (i.paid) n.paid += Number(i.price) || 0; else n.unpaid++;
+    const n = at(nightOf(i.in)), hr = new Date(i.in).getHours(), over = endOf(n.day); n.coats++; n.pieces += i.pieces || 1; n.hours[hr] = (n.hours[hr] || 0) + 1; n.first = Math.min(n.first, i.in); n.last = Math.max(n.last, i.in); if (!i.paid) n.unpaid++;
     if (i.out && i.out <= over) { n.back++; n.stays.push(Math.max(0, Math.round((i.out - i.in) / MIN))); } else if (i.out || until >= over) n.left++;   // collected on another day, or never
   }
+  // Money belongs to the night it was paid on. When no coat was taken on that one, it stays with the coat.
+  for (const i of l) if (i.paid) (m.get(nightOf(i.paidAt || i.in)) || m.get(nightOf(i.in))).paid += Number(i.price) || 0;
   // How many hung at the same time, coats of earlier nights included. A coat that leaves makes room before the next one comes.
   let on = 0; for (const [t, d] of l.flatMap(i => [[i.in, 1], ...(i.out ? [[i.out, -1]] : [])]).sort((a, b) => a[0] - b[0] || a[1] - b[1])) { on += d; const n = m.get(nightOf(t)); if (n && on > n.peak) { n.peak = on; n.peakAt = t; } }
   for (const n of m.values()) { const ins = l.filter(i => nightOf(i.in) === n.day).map(i => i.in).sort((a, b) => a - b); for (let a = 0, b = 0; b < ins.length; b++) { while (ins[b] - ins[a] >= QUARTER) a++; if (b - a + 1 > n.rush) { n.rush = b - a + 1; n.rushAt = ins[a]; } } }
@@ -33,6 +35,12 @@ export function nights(st, now = Date.now()) {
     else if (!p.items?.length && p.total > 0 && p.total > p.left) { const day = nightOf(p.to - HOUR); if (!m.has(day)) m.set(day, { day, coats: p.total, back: p.returned, left: p.left, paid: p.paid, bare: true }); }
   }
   return [...m.values()].map(n => ({ ...n, over: !!n.bare || n.last < st.night.started || (!st.practice && endOf(n.day) <= now) })).sort((a, b) => (a.day < b.day ? 1 : -1));
+}
+const BREAK = 4 * HOUR;
+/** A night that nobody closed: { day, at }, or null. It ended with the last coat that came or went before a long break, if the break led into another night. */
+export function forgotten(st, now = Date.now()) {
+  const l = st.practice ? [] : st.items.filter(i => good(i) && i.in >= st.night.started), t = [...l.flatMap(i => [i.in, ...(i.out ? [i.out] : [])]).filter(x => x <= now).sort((a, b) => a - b), now], day = nightOf(t[0]);
+  for (let k = t.length - 1; k > 0; k--) if (t[k] - t[k - 1] >= BREAK && nightOf(t[k]) !== day) return { day, at: t[k - 1] + 1 }; return null;
 }
 /** Old nights keep their summary and drop the list of coats, so the device does not fill up. */
 export const trim = (past, lists = 60, most = 400) => past.slice(0, most).map((p, n) => (n < lists || p.sums || !p.items?.length ? p : { ...p, items: [], sums: sums(p.items, p.to + DAY) }));

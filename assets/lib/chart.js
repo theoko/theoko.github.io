@@ -3,12 +3,13 @@ import { h, fill } from './dom.js';
 
 export const UP = 'var(--chart-up, #1fa893)', DOWN = '#e2725b', LINE = 'var(--chart-line, #9cc9a8)', GRID = 'var(--chart-grid, rgba(236,235,230,.12))', INK = 'var(--chart-ink, rgba(236,235,230,.66))', TEXT = 'var(--fg, #ecebe6)';
 
-export function niceTicks(lo, hi, n = 4) {
-  if (lo === hi) { lo -= 1; hi += 1; }
-  const raw = (hi - lo) / n, p = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(m => m * p).find(s => s >= raw);
-  const out = [];
-  for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + step * 1e-9; v += step) out.push(+v.toPrecision(12));
-  return out;
+const between = (lo, hi, step) => { const out = []; for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + step * 1e-9; v += step) out.push(+v.toPrecision(12)); return out; };
+/** Whether the label of a tick says its value. One that is rounded away does not: 2.5 as "3". Its neighbours tell, because a rounded number sits in the middle of the values that share its label. A neighbour in another unit, such as 900 next to 1K, says nothing. */
+const exact = (t, step, fmt) => { const say = v => String(fmt(v)), s = say(t), unit = x => x.replace(/[\d.,]/g, ''), [a, b] = [t - step / 5.3, t + step / 5.3].map(say); return unit(a) !== unit(s) || unit(b) !== unit(s) || (a === s) === (b === s); };
+/** Round values between two ends, about n of them. With `fmt` every label is true and stands there once, so whole numbers get no line at a half. */
+export function niceTicks(lo, hi, n = 4, fmt = null) {
+  if (lo === hi) { lo -= 1; hi += 1; } const raw = (hi - lo) / n, p = 10 ** Math.floor(Math.log10(raw)), steps = [1, 2, 2.5, 5, 10, 20, 50, 100].map(m => m * p), at = steps.findIndex(s => s >= raw), first = between(lo, hi, steps[at]); if (!fmt) return first;
+  for (const step of [steps[at], ...(at === 2 ? [steps[1]] : []), ...steps.slice(at + 1)]) { const l = between(lo, hi, step), names = l.map(fmt).filter(Boolean); if (l.length > 1 && new Set(names).size === names.length && l.every(t => exact(t, step, fmt))) return l; } return first;
 }
 
 /** Redraws on resize; `draw(width)` returns an <svg>. */
@@ -21,7 +22,7 @@ export function mount(host, draw) {
 function frame(w, H, { lo, hi, fmt, m }) {
   const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
   const svg = h('svg', { class: 'chart', viewBox: `0 0 ${w} ${H}`, role: 'img' });
-  for (const t of niceTicks(lo, hi)) svg.append(h('line', { x1: m.l, x2: w - m.r, y1: y(t), y2: y(t), stroke: GRID }), h('text', { x: m.l - 8, y: y(t) + 4, 'text-anchor': 'end', fill: INK }, fmt(t)));
+  for (const t of niceTicks(lo, hi, 4, fmt)) svg.append(h('line', { x1: m.l, x2: w - m.r, y1: y(t), y2: y(t), stroke: GRID }), h('text', { x: m.l - 8, y: y(t) + 4, 'text-anchor': 'end', fill: INK }, fmt(t)));
   return { svg, y };
 }
 function readout(svg, w, H, m, n, x, text) {
