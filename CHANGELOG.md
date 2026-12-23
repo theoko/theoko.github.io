@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 3.55.0 (2026-12-24)
+
+### GetMyCoat
+- Things with a price of their own, such as a bag, an umbrella or the coats of the staff. The desk asks what it is and takes the right price, and the runner's list says it too. Posters that show the price list them.
+- Cash or card, when the venue takes both. A wrong button can be put right without moving the money to another night.
+- "Till" on the page of the night: what should be in the drawer, from the start, the cash and what somebody took out, and how much is missing or too much once it is counted. Notes and coins can be counted one by one. "All nights" and the CSV keep it.
+- A coat that costs nothing is no longer called unpaid.
+- A second device sees the things, their prices, and cash or card. What was counted stays on the device that counted it.
+
 ## 3.54.0 (2026-12-24)
 
 ### Stock Trends

@@ -1,3 +1,4 @@
+import { cents, owes } from './drawer.js';
 // What all the nights together say: when people come, how full it gets, how long coats stay. Counted from the coats on this device. No DOM here.
 const HOUR = 36e5, MIN = 6e4, DAY = 864e5, SHIFT = 7, QUARTER = 15 * MIN;
 const pad = n => String(n).padStart(2, '0'), ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -12,19 +13,19 @@ const good = i => i && i.status !== 'cancelled' && Number.isFinite(i.in);
 
 /** One summary for each night on which a coat was taken. `until` is the moment up to which coats that are still inside count. */
 export function sums(items, until) {
-  const l = items.filter(good), m = new Map(), at = d => { if (!m.has(d)) m.set(d, { day: d, coats: 0, pieces: 0, paid: 0, unpaid: 0, back: 0, left: 0, hours: {}, stays: [], first: Infinity, last: 0, peak: 0, peakAt: null, rush: 0, rushAt: null }); return m.get(d); };
+  const l = items.filter(good), m = new Map(), at = d => { if (!m.has(d)) m.set(d, { day: d, coats: 0, pieces: 0, paid: 0, card: 0, unpaid: 0, back: 0, left: 0, hours: {}, stays: [], first: Infinity, last: 0, peak: 0, peakAt: null, rush: 0, rushAt: null }); return m.get(d); };
   for (const i of l) {
-    const n = at(nightOf(i.in)), hr = new Date(i.in).getHours(), over = endOf(n.day); n.coats++; n.pieces += i.pieces || 1; n.hours[hr] = (n.hours[hr] || 0) + 1; n.first = Math.min(n.first, i.in); n.last = Math.max(n.last, i.in); if (!i.paid) n.unpaid++;
+    const n = at(nightOf(i.in)), hr = new Date(i.in).getHours(), over = endOf(n.day); n.coats++; n.pieces += i.pieces || 1; n.hours[hr] = (n.hours[hr] || 0) + 1; n.first = Math.min(n.first, i.in); n.last = Math.max(n.last, i.in); if (owes(i)) n.unpaid++;
     if (i.out && i.out <= over) { n.back++; n.stays.push(Math.max(0, Math.round((i.out - i.in) / MIN))); } else if (i.out || until >= over) n.left++;   // collected on another day, or never
   }
   // Money belongs to the night it was paid on. When no coat was taken on that one, it stays with the coat.
-  for (const i of l) if (i.paid) (m.get(nightOf(i.paidAt || i.in)) || m.get(nightOf(i.in))).paid += Number(i.price) || 0;
+  for (const i of l) if (i.paid) { const n = m.get(nightOf(i.paidAt || i.in)) || m.get(nightOf(i.in)), v = Number(i.price) || 0; n.paid = cents(n.paid + v); if (i.how === 'card') n.card = cents(n.card + v); }
   // How many hung at the same time, coats of earlier nights included. A coat that leaves makes room before the next one comes.
   let on = 0; for (const [t, d] of l.flatMap(i => [[i.in, 1], ...(i.out ? [[i.out, -1]] : [])]).sort((a, b) => a[0] - b[0] || a[1] - b[1])) { on += d; const n = m.get(nightOf(t)); if (n && on > n.peak) { n.peak = on; n.peakAt = t; } }
   for (const n of m.values()) { const ins = l.filter(i => nightOf(i.in) === n.day).map(i => i.in).sort((a, b) => a - b); for (let a = 0, b = 0; b < ins.length; b++) { while (ins[b] - ins[a] >= QUARTER) a++; if (b - a + 1 > n.rush) { n.rush = b - a + 1; n.rushAt = ins[a]; } } }
   return [...m.values()].sort((a, b) => (a.day < b.day ? -1 : 1));
 }
-const add = (a, b) => { const hours = { ...a.hours }; for (const k in b.hours) hours[k] = (hours[k] || 0) + b.hours[k]; const top = b.peak > a.peak ? b : a, fast = b.rush > a.rush ? b : a; return { ...a, coats: a.coats + b.coats, pieces: a.pieces + b.pieces, paid: a.paid + b.paid, unpaid: a.unpaid + b.unpaid, back: a.back + b.back, left: a.left + b.left, hours, stays: [...a.stays, ...b.stays], first: Math.min(a.first, b.first), last: Math.max(a.last, b.last), peak: top.peak, peakAt: top.peakAt, rush: fast.rush, rushAt: fast.rushAt }; };
+const add = (a, b) => { const hours = { ...a.hours }; for (const k in b.hours) hours[k] = (hours[k] || 0) + b.hours[k]; const top = b.peak > a.peak ? b : a, fast = b.rush > a.rush ? b : a; return { ...a, coats: a.coats + b.coats, pieces: a.pieces + b.pieces, paid: cents(a.paid + b.paid), card: cents((a.card || 0) + (b.card || 0)), unpaid: a.unpaid + b.unpaid, back: a.back + b.back, left: a.left + b.left, hours, stays: [...a.stays, ...b.stays], first: Math.min(a.first, b.first), last: Math.max(a.last, b.last), peak: top.peak, peakAt: top.peakAt, rush: fast.rush, rushAt: fast.rushAt }; };
 /** Every night on this device, the newest first, with `over` when it was closed or its hours have passed. A practice night starts at any time of the day, so there only closing counts.
  * Read from the coats themselves where they are kept, from the saved summary where they are not, and only the totals where there is neither. */
 export function nights(st, now = Date.now()) {
@@ -34,6 +35,8 @@ export function nights(st, now = Date.now()) {
     if (Array.isArray(p.sums)) { for (const n of p.sums) if (n && typeof n.day === 'string' && n.hours && Array.isArray(n.stays)) m.set(n.day, m.has(n.day) ? add(m.get(n.day), n) : n); }
     else if (!p.items?.length && p.total > 0 && p.total > p.left) { const day = nightOf(p.to - HOUR); if (!m.has(day)) m.set(day, { day, coats: p.total, back: p.returned, left: p.left, paid: p.paid, bare: true }); }
   }
+  // What was counted in the drawer. Two events on one evening are one night, so what was missing or too much adds up.
+  for (const p of st.past) { const n = p.till && m.get(p.till.day); if (n && Number.isFinite(p.till.off)) n.off = cents((n.off || 0) + p.till.off); if (n?.bare && p.till.card > 0) n.card = p.till.card; }
   return [...m.values()].map(n => ({ ...n, over: !!n.bare || n.last < st.night.started || (!st.practice && endOf(n.day) <= now) })).sort((a, b) => (a.day < b.day ? 1 : -1));
 }
 const BREAK = 4 * HOUR;
