@@ -36,7 +36,8 @@ async function site(p, win, { pages: first = [], each, home: atHome, festival, f
   const ask = async (u, maxBytes = 4e6) => { const r = Date.now() >= until ? { error: 'time' } : !(await may(u)) ? { error: 'robots' } : await safeGet(u, { maxBytes, retries: 0 }); const why = !r.ok ? r.error : /html/i.test(r.type || 'html') && !/BEGIN:VCALENDAR/.test(r.body.slice(0, 2000)) && isShell(r.body) ? 'shell' : null; if (!why) return r; no.set(why, (no.get(why) || 0) + 1); return null; };
   const feed = body => { used++; try { events.push(...icsEvents(body, { ...opt, page: p.web })); } catch (e) { console.log('feed', p.name, e.message); } };
   // Calendars and marked-up events first. Dates in <time> count only where the site has neither, and dates in plain text only where it has nothing better.
-  const look = (html, page) => {
+  const bodies = [], look = (html, page) => {
+    if (bodies.length < 8) bodies.push({ body: html, url: page });
     const o = { ...opt, page }, sure = [...jsonLdEvents(html, o), ...wixEvents(html, o), ...microEvents(html, o), ...scriptEvents(html, o)]; events.push(...sure, ...(each?.test(page) ? oneEvent(html, o).map(e => { const start = e.noHour ? hourFor(near.get(page), e.start) : e.start; return start === e.start ? e : { ...e, start, allDay: false, noHour: undefined }; }) : [])); if (!sure.length) timed.push(...timeEvents(html, o)); const w = [...dayEvents(html, o), ...textEvents(html, o, { weekday: page === base && !atHome })], had = new Set(w.map(e => e.start.slice(0, 10))); written.push(...w, ...tableEvents(html, o).filter(e => !had.has(e.start.slice(0, 10))));
     if (each && !each.test(page)) {
       const l = [...html.matchAll(/href\s*=\s*["']([^"'#?]+)["']/gi)].map(m => { try { return [new URL(m[1], page).href, m.index]; } catch { return ['', 0]; } }).filter(([u]) => each.test(u) && hostOf(u) === hostOf(base));
@@ -56,11 +57,20 @@ async function site(p, win, { pages: first = [], each, home: atHome, festival, f
   if (skip) events.splice(0, Infinity, ...events.filter(e => !skip.test(e.title)));
   if (festival) events.splice(0, Infinity, ...festivalOf(events, { title: p.name, place: p.address || '', url: p.web, source: p.name }));
   // Services of one month as a PDF, on the page of the church or one link away from it. With `text` the page itself is the program.
-  const also = []; for (const x of programs) {
-    const r = await ask(x.page); if (!r) continue; const l = programLinks(r.body, r.url || x.page, win); const own = [r]; for (const [u] of l.pages.slice(0, 2)) { const q = await ask(u); if (q) { own.push(q); l.pdfs.push(...programLinks(q.body, q.url || u, win).pdfs); } }
-    if (x.text) { const got = own.flatMap(q => pageEvents(q.body, { ...win, source: x.name, place: x.address, page: q.url || x.page })); if (got.length) { events.push(...got); also.push(x.name); } else no.set('no_program', (no.get('no_program') || 0) + 1); continue; }
-    let read = 0; for (const [u, month] of new Map(l.pdfs)) { if (read > 2 || Date.now() >= until || !(await may(u))) break; const f = await safeGet(u, { maxBytes: 15e6, retries: 0, binary: true }); if (!f.ok) { no.set(f.error, (no.get(f.error) || 0) + 1); continue; } read++; try { const text = (await readPdf(new Uint8Array(f.body))).pages.flat().map(p => p.text).join('\n'), got = programEvents(text, { ...win, month, source: x.name, place: x.address, page: x.page }); if (got.length) { events.push(...got); also.push(x.name); } else no.set('no_program', (no.get('no_program') || 0) + 1); } catch { no.set('no_text', (no.get('no_text') || 0) + 1); } }
-  }
+  const also = [], tell = k => no.set(k, (no.get(k) || 0) + 1);
+  const program = async (x, own) => {
+    const all = own.map(q => programLinks(q.body, q.url, win)), pdfs = all.flatMap(l => l.pdfs); let got = [];
+    for (const u of [...new Set(all.flatMap(l => l.pages).map(l => l[0]))].filter(u => !own.some(q => q.url === u)).slice(0, 2)) { const q = await ask(u); if (q) { own.push({ body: q.body, url: q.url || u }); pdfs.push(...programLinks(q.body, q.url || u, win).pdfs); } }
+    if (x.text || x.any) got = own.flatMap(q => pageEvents(q.body, { ...win, source: x.name, place: x.address, page: q.url })); let read = 0;
+    if (!x.text && !(x.any && got.length > 2)) for (const [u, month] of new Map(pdfs)) {
+      if (read > 2 || Date.now() >= until || !(await may(u))) break; const f = await safeGet(u, { maxBytes: 15e6, retries: 0, binary: true }); if (!f.ok) { tell(f.error); continue; } read++;
+      try { const l = programEvents((await readPdf(new Uint8Array(f.body))).pages.flat().map(p => p.text).join('\n'), { ...win, month, source: x.name, place: x.address, page: x.page || own[0].url }); if (l.length) got.push(...l); else tell('no_program'); } catch { tell('no_text'); }
+    }
+    // Where nobody has looked at the page before, one or two lines may be chance.
+    if (got.length > (x.any ? 2 : 0)) { events.push(...got); also.push(x.name); } else if (x.text) tell('no_program');
+  };
+  for (const x of programs) { const r = await ask(x.page); if (r) await program(x, [{ body: r.body, url: r.url || x.page }]); }
+  if (!programs.length && p.kind === 'church' && !events.length && bodies.length) await program({ name: p.name, address: p.address || '', any: true }, bodies);
   // A page that refused may hold more than what was found, so what was known before stays next to it.
   const why = [...no].map(([k, n]) => `${n} ${k}`).join(', '), refused = [...no.keys()].some(k => !['robots', 'http_404', 'not_a_calendar', 'no_program', 'no_text'].includes(k)); return { status: 'ok', also, kept: refused, why, events, fairs, feeds: used, hints: [...hints].join(' ') };
 }
