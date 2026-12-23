@@ -8,6 +8,7 @@ Newest first.
 - Things with a price of their own, such as a bag, an umbrella or the coats of the staff. The desk asks what it is and takes the right price, and the runner's list says it too. Posters that show the price list them.
 - Cash or card, when the venue takes both. A wrong button can be put right without moving the money to another night.
 - "Till" on the page of the night: what should be in the drawer, from the start, the cash and what somebody took out, and how much is missing or too much once it is counted. Notes and coins can be counted one by one. "All nights" and the CSV keep it.
+- When a ticket is scanned after its coat has left, the desk says when it left and whether anybody scanned the ticket then. The CSV has it for every coat.
 - A coat that costs nothing is no longer called unpaid.
 - A second device sees the things, their prices, and cash or card. What was counted stays on the device that counted it.
 

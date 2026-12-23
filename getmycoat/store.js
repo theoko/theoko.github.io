@@ -30,10 +30,12 @@ export function checkIn(st, { hanger, phone: p, name = '', note = '', pieces = 1
   const item = { id: newId(), hanger: n, phone: tel, name: name.trim().slice(0, 60), note: note.trim().slice(0, 120), pieces: Math.max(1, Math.min(20, Math.round(+pieces) || 1)), paid: !!paid, price: priceOf(st.settings, kind), in: now, out: null, status: 'active', ...(known(lang) && { lang }), ...(party && { party }), ...(st.settings.kinds?.some(k => k.n === kind) && { kind }), ...(paid && how === 'card' && { how }) };
   return { ok: true, item, state: { ...st, items: [...st.items, item] } };
 }
+/** Marks coats whose ticket somebody has held up. A coat that leaves without that keeps `bare`, so that the desk can say so when the ticket turns up later. */
+export const shown = (st, ids) => each(st, ids, i => (i.shown || i.status !== 'active' ? i : { ...i, shown: true }));
 const change = (st, id, need, patch, whole) => { const it = st.items.find(i => i.id === id); if (!it) return { ok: false, error: 'unknown' }; if (need && it.status !== need) return { ok: false, error: it.status === 'collected' ? 'alreadyOut' : 'notActive', item: it }; const item = whole ? patch(it) : { ...it, ...patch(it) }; return { ok: true, item, state: { ...st, items: st.items.map(i => (i.id === id ? item : i)) } }; };
 /** A coat that is no longer waiting for anybody. The mark goes away completely, so a list that never used it stays as it was. */
 const calm = ({ want, ...i }) => i, over = (st, id, status, now) => { const r = change(st, id, 'active', () => ({ status, out: now })); if (!r.ok || !r.item.want) return r; const item = calm(r.item); return { ...r, item, state: { ...r.state, items: r.state.items.map(i => (i.id === id ? item : i)) } }; };
-export const giveBack = (st, id, now = Date.now()) => over(st, id, 'collected', now);
+export const giveBack = (st, id, now = Date.now()) => { const it = st.items.find(i => i.id === id), r = over(st, id, 'collected', now); if (!r.ok || it.shown) return r; const item = { ...r.item, bare: true }; return { ...r, item, state: { ...r.state, items: r.state.items.map(i => (i.id === id ? item : i)) } }; };
 export const cancel = (st, id, now = Date.now()) => over(st, id, 'cancelled', now);
 /** What the coats of one ticket share: the id of the first one. A coat that hangs alone is its own ticket. */
 export const partyOf = i => i.party || i.id;
@@ -41,7 +43,7 @@ export const partyOf = i => i.party || i.id;
 export const together = (st, i) => st.items.filter(x => partyOf(x) === partyOf(i) && x.status !== 'cancelled').sort((a, b) => a.in - b.in || a.hanger - b.hanger);
 const each = (st, ids, patch) => { const on = new Set(ids), hit = []; const items = st.items.map(i => { if (!on.has(i.id)) return i; const x = patch(i); if (x !== i) hit.push(x); return x; }); return hit.length ? { ok: true, items: hit, state: { ...st, items } } : { ok: false, error: 'alreadyOut' }; };
 /** Gives back every coat of the list that is still inside. */
-export const giveAll = (st, ids, now = Date.now()) => each(st, ids, i => (i.status === 'active' ? { ...calm(i), status: 'collected', out: now } : i));
+export const giveAll = (st, ids, now = Date.now()) => each(st, ids, i => (i.status === 'active' ? { ...calm(i), status: 'collected', out: now, ...(!i.shown && { bare: true }) } : i));
 /** Paid or not, and `how` is 'card' when it did not go into the drawer. A coat that is paid later than it came keeps the moment, because the money belongs to the night it was paid on. */
 const pay = ({ paidAt, how: _, ...i }, paid, now, how) => ({ ...i, paid, ...(paid && { paidAt: now }), ...(paid && how === 'card' && { how }) });
 /** Marks a list of coats. What is paid already keeps its moment, and only cash or card can still change. */
@@ -65,7 +67,7 @@ export const togglePaid = (st, id, now = Date.now()) => change(st, id, null, i =
 export const mark = (st, id, shot) => change(st, id, null, () => ({ shot }));
 /** The language of the messages to this guest. */
 export const speak = (st, id, lang) => change(st, id, null, () => ({ lang: known(lang) ? lang : 'en' }));
-export function undo(st, id) { const it = st.items.find(i => i.id === id); if (it && it.status !== 'active' && active(st).some(i => i.hanger === it.hanger)) return { ok: false, error: 'hangerBusy' }; return change(st, id, null, () => ({ status: 'active', out: null })); }
+export function undo(st, id) { const it = st.items.find(i => i.id === id); if (it && it.status !== 'active' && active(st).some(i => i.hanger === it.hanger)) return { ok: false, error: 'hangerBusy' }; return change(st, id, null, ({ bare, ...i }) => ({ ...i, status: 'active', out: null }), true); }
 /** Finds by hanger number, end of the phone number, or name. */
 export function search(st, q) { q = q.trim(); if (!q) return []; const d = q.replace(/\D/g, ''), low = q.toLowerCase(); return st.items.filter(i => (/^\d+$/.test(q) && (i.hanger === +q || i.was === +q)) || (d.length >= 4 && i.phone.endsWith(d)) || (d.length >= 10 && i.phone.includes(d.slice(-10))) || (!/^[\d\s+]+$/.test(q) && (i.name + ' ' + i.note).toLowerCase().includes(low))).sort((a, b) => (a.status === 'active' ? 0 : 1) - (b.status === 'active' ? 0 : 1) || b.in - a.in); }
 /** The numbers of this night. A coat that stayed from an earlier one is inside, but it was neither taken nor paid tonight: that night has counted it. */
