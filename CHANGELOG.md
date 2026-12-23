@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.37.0 (2026-12-23)
+
+### Dev Env AI
+- The plans for Windows were run on a real one, and six tools did not answer afterwards. Rust asked for its program before Windows knew where it is. R was never installed, because PowerShell has a command of its own called R. The installers of R, Conda, PostgreSQL, MySQL and MongoDB leave their programs out of the Path, so the plan puts them there and says so, and the way back takes them out again.
+- The C++ build tools for Windows come with the compiler now. Before, only their installer came.
+- The way back on Windows takes PHP and FFmpeg away, which winget does not find by their own names, and waits for uninstallers that go on after winget has finished. With --yes the uninstallers of Rust, PostgreSQL and the C++ build tools no longer wait for a click that nobody makes.
+
 ## 3.36.0 (2026-12-23)
 
 ### Greek Events
