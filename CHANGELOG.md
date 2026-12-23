@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.56.0 (2026-12-24)
+
+- tSearch answers everyday sums that have words around them, in English and Greek: a loan or a mortgage ("mortgage 200k 3.5% 30 years"), savings with interest, a price with or without VAT ("124 χωρίς ΦΠΑ 24%"), a tip and a shared bill, pay by the hour or the year, the fuel of a trip, a body mass index, an age from a birthday, Roman and Greek numerals, number systems, primes and factors, averages, the area and volume of simple shapes, colours and the number of the week. All of it is worked out in the browser, and every card says what the number is based on.
+- tSearch tosses a coin, rolls dice and draws a number, runs a timer that rings and a stopwatch, and knows the next full moon and the phase of the moon now.
+- "sunset in Athens" gives sunrise, sunset, the hours of daylight and how much they changed since the day before, worked out for the place and on its clock, also where the sun does not rise or set at all.
+
 ## 3.55.0 (2026-12-24)
 
 ### GetMyCoat
