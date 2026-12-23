@@ -19,6 +19,28 @@ URL:https://stspyridon.org.au/events/day-before-christmas-matins-royal-hou
  rs-and-vesperal-divine-liturgy-of-st-basil
 END:VEVENT
 BEGIN:VEVENT
+UID:1fs6zab-1kc5ruj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T193000Z
+DTEND:20261223T203000Z
+SUMMARY:Great\, Royal Hours\, Vespers and Divine Liturgy of St Basil the G
+ reat.
+LOCATION:Wicks Lane\, Kogarah
+DESCRIPTION:Greek Orthodox Parish and Community of Kogarah
+URL:https://kogarahgreekorthodox.org.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v7057o-1lfxco@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T180000Z
+DTEND:20261224T213000Z
+SUMMARY:Nativity of Our Lord and Saviour Jesus Christ Officiated by His Gr
+ ace Bishop CHRISTODOULOS of Magnesia\, Matins & Divine Liturgy
+LOCATION:Wicks Lane\, Kogarah
+DESCRIPTION:Greek Orthodox Parish and Community of Kogarah
+URL:https://kogarahgreekorthodox.org.au/
+END:VEVENT
+BEGIN:VEVENT
 UID:ixr2ci-svo0b0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T190000Z
@@ -56,6 +78,17 @@ LOCATION:St Spyridon Parish\, 72 Gardeners Road Kingsford\, NSW\, 2032 Aus
 DESCRIPTION:Parish of Saint Spyridon
 URL:https://stspyridon.org.au/events/sunday-of-the-forefathers-celebration
  -of-st-spyridon-matins-and-divine-liturgy-j7src-x2daw
+END:VEVENT
+BEGIN:VEVENT
+UID:q2u64f-jox9y3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T203000Z
+DTEND:20261226T233000Z
+SUMMARY:Sunday after Christmas Stephanos Protomartyr\, Matins and Divine L
+ iturgy
+LOCATION:Wicks Lane\, Kogarah
+DESCRIPTION:Greek Orthodox Parish and Community of Kogarah
+URL:https://kogarahgreekorthodox.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:1fv6i7u-iqm42s@greek-community-events

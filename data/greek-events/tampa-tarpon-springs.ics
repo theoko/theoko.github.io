@@ -6,30 +6,6 @@ X-WR-CALNAME:Greek events: Tampa and Tarpon Springs
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1as71fn-urkan9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T220000Z
-DTEND:20261222T224500Z
-SUMMARY:Paraklesis
-DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
-URL:https://straphael.fl.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:uihr2c-1xbm8gq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261222T224500Z
-DTEND:20261223T000000Z
-SUMMARY:Orthodoxy 101 Course - A Series by Fr Athanasios Pantazelos
-LOCATION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church\, 1010 Ri
- viere Rd\, Palm Harbor\, FL 34683\, USA
-DESCRIPTION:Orthodoxy 101 Course Curious About Orthodox Christianity? Look
- ing to Convert? Already Orthodox but want to learn more? Join Fr Athanasi
- os Pantazelos in our Church for one of the most beautiful offerings this 
- season. Learn about religion\, traditions\, and everyt\nSaints Raphael\, 
- Nicholas & Irene Greek Orthodox Church
-URL:https://straphael.fl.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1r189hy-gho2iw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261223T230000Z
@@ -761,6 +737,22 @@ DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
 URL:https://straphael.fl.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:dxkqjs-1pi1rva@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270112T224500Z
+DTEND:20270113T000000Z
+SUMMARY:Orthodoxy 101 Course - A Series by Fr Athanasios Pantazelos
+LOCATION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church\, 1010 Ri
+ viere Rd\, Palm Harbor\, FL 34683\, USA
+DESCRIPTION:Orthodoxy 101 CourseCurious About Orthodox Christianity?Lookin
+ g to Convert?Already Orthodox but want to learn more?Join Fr Athanasios P
+ antazelos in our Church for one of the most beautiful offerings this seas
+ on. Learn about religion\, traditions\, and everything\nSaints Raphael\, 
+ Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/event/orthodoxy-101-course-a-series-by
+ -fr-athanasios-pantazelos-8/
+END:VEVENT
+BEGIN:VEVENT
 UID:zyiwwi-pxn5ho@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270113T230000Z
@@ -1248,6 +1240,24 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270205T230000Z
 DTEND:20270206T000000Z
 SUMMARY:Paraklisis
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h61nhd-15ljyso@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:St. Photios the Great
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:orpxya-o5wrtz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T230000Z
+DTEND:20270207T000000Z
+SUMMARY:Great Vespers
 DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT

@@ -6,41 +6,6 @@ X-WR-CALNAME:Greek events: Boston
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:knclu8-6rd4vr@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-SUMMARY:☦️ Forefeast of the Nativity
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/22/2026 Saints and Feast
- s: Forefeast of the Nativity\; Great Martyr Anastasia of Rome\; Martyrs C
- hrysogonus and Theodota\; Church of the Holy Sepulchre Strict Fast Epistl
- e Reading: Hebrews 9:8-23 Brethren\, by this the Holy Spir\nAnnunciation 
- Of The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:knclu8-1p3qp4w@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-SUMMARY:☦️ Forefeast of the Nativity
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/22/2026 Saints and Feast
- s: Forefeast of the Nativity\; Great Martyr Anastasia of Rome\; Martyrs C
- hrysogonus and Theodota\; Church of the Holy Sepulchre Strict Fast Epistl
- e Reading: Hebrews 9:8-23 Brethren\, by this the Holy Spir\nSaint John th
- e Baptist Hellenic Orthodox Church
-URL:https://www.saintjohnthebaptist.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:c3gflp-147b2ol@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-SUMMARY:HAA XMAS Program
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitylowell.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:kxc7j7-6hdj6s@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261223
@@ -1031,6 +996,16 @@ DTEND:20270103T170000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:tnhx61-1k279wa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T163000Z
+DTEND:20270103T173000Z
+SUMMARY:Little Angels/HOPE /JOY
+LOCATION:small hall
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ek42cd-16o524c@greek-community-events
@@ -2812,6 +2787,32 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1oxj9si-1pgkis5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Photius the Great\, Patriarch of Constantinople
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/06/2027 Saints and Feast
+ s: Photius the Great\, Patriarch of Constantinople\; Bucolus\, Bp. Of Smy
+ rna\; Barsanuphius & John of Gaza\; Afterfeast of the Presentation\; Ilya
+ n of Homs Matins Gospel Reading: John 10:1-9 The Lord said t\nAnnunciatio
+ n Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oxj9si-1vad8nm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Photius the Great\, Patriarch of Constantinople
+DESCRIPTION:Saints\, Feasts\, and Readings for 02/06/2027 Saints and Feast
+ s: Photius the Great\, Patriarch of Constantinople\; Bucolus\, Bp. Of Smy
+ rna\; Barsanuphius & John of Gaza\; Afterfeast of the Presentation\; Ilya
+ n of Homs Matins Gospel Reading: John 10:1-9 The Lord said t\nSaint John 
+ the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1j9ddky-1l4kgo2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270206T233000Z
@@ -3532,6 +3533,19 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 05/21/2027 Saints and Feast
  s New Martyr Fast Day (Wine and Oil Allowed) Matins Gospel Reading: John 
  10:9-16 The Lord said\, "I am the door\; if any one enters\nAnnunciation 
  Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:o0fm5r-1ranqf4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:3rd Saturday after Pascha
+DESCRIPTION:Saints\, Feasts\, and Readings for 05/22/2027 Saints and Feast
+ s: 3rd Saturday after Pascha\; Hieromartyr Basiliscus\; New Martyrs Demet
+ rius and Paul\; John-Vladimir\, Ruler of Serbia Epistle Reading: Acts 9:1
+ 9-31 In those days\, Saul was with the disciples at Damascu\nAnnunciation
+  Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT

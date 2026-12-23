@@ -73,15 +73,6 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:y1s536-oy5678@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:Vasilopita
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:4d42z0-4urj5k@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270110
@@ -362,16 +353,6 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1pzvclw-18vc2ze@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270402
-DTEND;VALUE=DATE:20270405
-SUMMARY:Sr. GOYA Retreat (9th - 12th)
-LOCATION:R - Gymnasium\, R - Ballroom\, R - Savalas Room
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://st-nicholas.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:1heznpc-11vyyx8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270404
@@ -646,6 +627,15 @@ UID:kg3ntn-1olsxng@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270521
 DTEND;VALUE=DATE:20270522
+SUMMARY:Philoptochos Tea/Rummage
+DESCRIPTION:Saint Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kq39im-1pfrqqd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
 SUMMARY:Philoptochos Tea/Rummage
 DESCRIPTION:Saint Anthony Greek Orthodox Church
 URL:https://saint-anthonys.org/
