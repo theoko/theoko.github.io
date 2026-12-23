@@ -6,6 +6,17 @@ X-WR-CALNAME:Greek events: Sydney
 X-WR-TIMEZONE:Australia/Sydney
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
+UID:127jwgr-1hy9zyv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T190000Z
+DTEND:20261223T223000Z
+SUMMARY:Christmas Eve St Evgenia the Martyr\, Royal Hours\, Vespers and Di
+ vine Liturgy of St Basil
+LOCATION:Belmore
+DESCRIPTION:Parish of All Saints
+URL:https://www.allsaints.com.au/
+END:VEVENT
+BEGIN:VEVENT
 UID:cuwbom-v2sxir@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261223T190000Z
@@ -17,6 +28,39 @@ LOCATION:St Spyridon Parish\, 72 Gardeners Road Kingsford\, NSW\, 2032 Aus
 DESCRIPTION:Parish of Saint Spyridon
 URL:https://stspyridon.org.au/events/day-before-christmas-matins-royal-hou
  rs-and-vesperal-divine-liturgy-of-st-basil
+END:VEVENT
+BEGIN:VEVENT
+UID:1w0p3fb-1kc5ruj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T193000Z
+DTEND:20261223T203000Z
+SUMMARY:Great Royal Hours\, Vespers and Divine Liturgy of St Basil the Gre
+ at
+LOCATION:Wicks Lane\, Kogarah
+DESCRIPTION:Greek Orthodox Parish and Community of Kogarah
+URL:https://kogarahgreekorthodox.org.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:14kq0xk-l8hr86@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T100000Z
+DTEND:20261224T133000Z
+SUMMARY:The Nativity of Our Lord and Saviour Jesus Christ Holy Vigil\, Mat
+ ins and Divine Liturgy
+LOCATION:Belmore
+DESCRIPTION:Parish of All Saints
+URL:https://www.allsaints.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v7057o-1lfxco@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T180000Z
+DTEND:20261224T213000Z
+SUMMARY:Nativity of Our Lord and Saviour Jesus Christ Officiated by His Gr
+ ace Bishop CHRISTODOULOS of Magnesia\, Matins & Divine Liturgy
+LOCATION:Wicks Lane\, Kogarah
+DESCRIPTION:Greek Orthodox Parish and Community of Kogarah
+URL:https://kogarahgreekorthodox.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:ixr2ci-svo0b0@greek-community-events
@@ -45,6 +89,27 @@ URL:https://stspyridon.org.au/events/st-eleftherios-the-hieromartyr-matins
  -and-divine-liturgy-es6gr-z9faf-hrf92
 END:VEVENT
 BEGIN:VEVENT
+UID:vv7ck9-18moc7n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T210000Z
+DTEND:20261225T230000Z
+SUMMARY:Synaxis of the Theotokos\, Matins and Divine Liturgy
+LOCATION:Belmore
+DESCRIPTION:Parish of All Saints
+URL:https://www.allsaints.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:z5dohs-32d32r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T200000Z
+DTEND:20261226T230000Z
+SUMMARY:Sunday after Nativity Saint Stephanos the Protomartyr\, Matins and
+  Divine Liturgy
+LOCATION:Belmore
+DESCRIPTION:Parish of All Saints
+URL:https://www.allsaints.com.au/
+END:VEVENT
+BEGIN:VEVENT
 UID:bhirga-dv7i90@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T203000Z
@@ -56,6 +121,154 @@ LOCATION:St Spyridon Parish\, 72 Gardeners Road Kingsford\, NSW\, 2032 Aus
 DESCRIPTION:Parish of Saint Spyridon
 URL:https://stspyridon.org.au/events/sunday-of-the-forefathers-celebration
  -of-st-spyridon-matins-and-divine-liturgy-j7src-x2daw
+END:VEVENT
+BEGIN:VEVENT
+UID:q2u64f-jox9y3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T203000Z
+DTEND:20261226T233000Z
+SUMMARY:Sunday after Christmas Stephanos Protomartyr\, Matins and Divine L
+ iturgy
+LOCATION:Wicks Lane\, Kogarah
+DESCRIPTION:Greek Orthodox Parish and Community of Kogarah
+URL:https://kogarahgreekorthodox.org.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:56189w-5i5k47@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T203000Z
+DTEND:20261231T233000Z
+SUMMARY:Circumcision of Our Lord\, St Basil the Great\, Matins and Divine 
+ Liturgy
+LOCATION:Belmore
+DESCRIPTION:Parish of All Saints
+URL:https://www.allsaints.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:147pidk-1pi84ce@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T200000Z
+DTEND:20270102T230000Z
+SUMMARY:Sunday before Epiphany\, Matins and Divine Liturgy
+LOCATION:Belmore
+DESCRIPTION:Parish of All Saints
+URL:https://www.allsaints.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:11v6vci-18k4mph@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270104T190000Z
+DTEND:20270104T223000Z
+SUMMARY:Forefeast of Epiphany\, Matins Great Hours of Epiphany\, Divine Li
+ turgy of St Basil & the Service of Great Sanctification of the Waters
+LOCATION:Belmore
+DESCRIPTION:Parish of All Saints
+URL:https://www.allsaints.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vrvsk6-1oqr5g5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T200000Z
+DTEND:20270105T233000Z
+SUMMARY:Holy Epiphany Service of Great Sanctification of Waters\, Matins\,
+  Divine Liturgy & Service of Great Sanctification of the Waters
+LOCATION:Belmore
+DESCRIPTION:Parish of All Saints
+URL:https://www.allsaints.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:139zi2y-13zz9j5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T210000Z
+DTEND:20270106T230000Z
+SUMMARY:Synaxis of St John the Baptist\, Matins and Divine Liturgy
+LOCATION:Belmore
+DESCRIPTION:Parish of All Saints
+URL:https://www.allsaints.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:7j3nnb-131oo7u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T200000Z
+DTEND:20270109T230000Z
+SUMMARY:Sunday after Epiphany\, Matins and Divine Liturgy
+LOCATION:Belmore
+DESCRIPTION:Parish of All Saints
+URL:https://www.allsaints.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:11fkueh-1d02kf3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T200000Z
+DTEND:20270116T230000Z
+SUMMARY:12th Sunday of Luke St Anthony the Great\, Matins and Divine Litur
+ gy
+LOCATION:Belmore
+DESCRIPTION:Parish of All Saints
+URL:https://www.allsaints.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:pgnqts-rl3lqx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T210000Z
+DTEND:20270117T230000Z
+SUMMARY:Saints Athanasios & Kyrillos\, of Alexandria\, Matins and Divine L
+ iturgy
+LOCATION:Belmore
+DESCRIPTION:Parish of All Saints
+URL:https://www.allsaints.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jza3db-8f0a8g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T210000Z
+DTEND:20270121T230000Z
+SUMMARY:St Timothy the Apostle\, Matins and Divine Liturgy
+LOCATION:Belmore
+DESCRIPTION:Parish of All Saints
+URL:https://www.allsaints.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:14shrip-1ji6rl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T200000Z
+DTEND:20270123T230000Z
+SUMMARY:14th Sunday of Luke St Neophytos the Recluse\, Matins and Divine L
+ iturgy
+LOCATION:Belmore
+DESCRIPTION:Parish of All Saints
+URL:https://www.allsaints.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:w6hbl3-11j7jp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T210000Z
+DTEND:20270124T230000Z
+SUMMARY:St.Gregory the Theologian\, Matins and Divine Liturgy
+LOCATION:Belmore
+DESCRIPTION:Parish of All Saints
+URL:https://www.allsaints.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:h0qt1d-1xi7rqr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270129T210000Z
+DTEND:20270129T230000Z
+SUMMARY:The Three Hierarchs\, Basil the Great\, Gregory the Theologian & J
+ ohn Chrysostom\, Matins and Divine Liturgy
+LOCATION:Belmore
+DESCRIPTION:Parish of All Saints
+URL:https://www.allsaints.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:8ckxiw-g0jm43@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T200000Z
+DTEND:20270130T230000Z
+SUMMARY:15th Sunday of Luke\, Matins and Divine Liturgy
+LOCATION:Belmore
+DESCRIPTION:Parish of All Saints
+URL:https://www.allsaints.com.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:1fv6i7u-iqm42s@greek-community-events
