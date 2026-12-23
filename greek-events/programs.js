@@ -4,10 +4,11 @@ const pad = n => String(n).padStart(2, '0'), MONTHS = ['january', 'february', 'm
 const WEEK = '(?:mon|tues?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?|sun)(?:day)?', dayOf = w => ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'].indexOf(w.slice(0, 3).toLowerCase());
 const GREEK = /(?:δευτέρα|τρίτη|τετάρτη|πέμπτη|παρασκευή|σάββατο|κυριακή|δευτερα|τριτη|τεταρτη|πεμπτη|παρασκευη|σαββατο|κυριακη)/giu;
 
-/** The month that a link or a file name is about, as "2026-12", or null: "December 2026", "12-DECEMBER_PROGRAMME_2026.pdf", "Dates-Jan2027.pdf", "202701 January.pdf". Where the month and the year stand apart, there has to be one of each. */
+/** The month that a link or a file name is about, as "2026-12", or null: "December 2026", "12-DECEMBER_PROGRAMME_2026.pdf", "Dates-Jan2027.pdf", "A3-January27.pdf", "202701 January.pdf". Where the month and the year stand apart, there has to be one of each. */
 export function monthOf(text) {
   const t = text.replace(/[_\-.+]|%20/g, ' '), n = t.match(/(?<!\d)(20\d\d)(0[1-9]|1[0-2])(?!\d)/), m = t.match(new RegExp(`(?<!\\p{L})(${ANY})\\s*(20\\d\\d)(?!\\d)`, 'iu')), as = (name, y) => `${y}-${pad(MONTHS.findIndex(x => x.startsWith(name.slice(0, 3).toLowerCase())) + 1)}`; if (m) return as(m[1], m[2]); if (n) return `${n[1]}-${n[2]}`;
-  const one = [...new Set([...t.matchAll(new RegExp(`(?<!\\p{L})(?:${ANY})(?!\\p{L})`, 'giu'))].map(x => x[0].slice(0, 3).toLowerCase()))], year = [...new Set([...t.matchAll(/(?<!\d)20\d\d(?!\d)/g)].map(x => x[0]))]; return one.length === 1 && year.length === 1 ? as(one[0], year[0]) : null;
+  const one = [...new Set([...t.matchAll(new RegExp(`(?<!\\p{L})(?:${ANY})(?!\\p{L})`, 'giu'))].map(x => x[0].slice(0, 3).toLowerCase()))], year = [...new Set([...t.matchAll(/(?<!\d)20\d\d(?!\d)/g)].map(x => x[0]))]; if (one.length === 1 && year.length === 1) return as(one[0], year[0]);
+  const short = t.match(new RegExp(`(?<!\\p{L})(${ANY})(2[5-9]|3\\d)(?!\\d)`, 'iu')); return short ? as(short[1], `20${short[2]}`) : null;
 }
 /** The links of a page that are about one month from `from` to `to`: { pdfs, pages }, each [address, month], newest month last. */
 export function programLinks(html, page, { from, to }) {
@@ -38,7 +39,8 @@ const bare = (m, title, exact) => {
 const KIND = 'first|second|hierarchical|vesperal|resurrectional|festive|festal|archieratical', SERVICE = `(?:(?:${KIND}|(?<!\\bthe\\s)great)\\s+)*(?:matins|orth?ros|orthos|divine\\s+liturgy|vespers|royal\\s+hours|great\\s+hours|paraklesis|supplication)`;
 /** A title as a person would write it: in normal letters, with a comma between the feast and the service. */
 function titled(raw, sunday) {
-  // A second language behind the first is left out: "Synaxis of the Theotokos Σύναξις της Θεοτόκου".
+  // A second language behind the first is left out: "Synaxis of the Theotokos Σύναξις της Θεοτόκου". Where Greek comes first and English follows, line by line, the English parts are the title.
+  if (/^\P{L}*\p{Script=Greek}/u.test(raw)) { const parts = raw.split(/\p{Script=Greek}[^\p{Script=Latin}]*/u).map(x => clean(x, 300).replace(/^[^\p{L}\d]+|[^\p{L}\d)]+$/gu, '')).filter(x => /\p{L}{3}/u.test(x)); if (parts.length) raw = parts.join(', ').length > 180 ? parts.findLast(x => new RegExp(SERVICE, 'i').test(x)) || parts[0] : parts.join(', '); }
   let t = clean(raw.replace(/\u0002/g, ' '), 300).replace(/^(\P{Script=Greek}*?\p{Script=Latin}{3}\P{Script=Greek}*)\p{Script=Greek}{4}.*$/u, '$1').replace(/[\s/|]+$/, '').replace(/^[\s,;:.–—"“”″-]+|[\s,;:–—-]+$|(?<=\p{Ll}{4})\.\s*$/gu, '').replace(/^evening\s*[–—:-]+\s*/i, '').replace(/^(?:Evening|EVENING)\s+(?=\p{Lu}{2})/u, '').replace(/\bO\.?\s?&\s?D\.?\s?L\.?(?=\W|$)/g, 'Orthros & Divine Liturgy').replace(/\borthos\b/gi, 'Orthros').replace(/\s*[–—]\s*/g, ', ');
   // "20 SUNDAY BEFORE THE NATIVITY OF CHRIST Matins": the day belongs to the name of the feast, and the feast is in capitals while the service is not.
   if (sunday && /^(?:before|after|of)\b/i.test(t)) t = 'Sunday ' + t; const m = t.match(new RegExp(`(?<=[\\p{L})’'])\\s+(?=${SERVICE}\\b)`, 'iu')), feast = m && t.slice(0, m.index), join = m && !new RegExp(`^${SERVICE}\\b`, 'i').test(t) && !new RegExp(`(?:\\b(?:and|the|of|with|to|for)|&)$|(?:^|[\\s,])(?:${KIND})$|^great$`, 'i').test(feast), low = s => s.replace(/^Sunday (?=\p{Lu}{2})/u, 'SUNDAY ');
@@ -46,7 +48,7 @@ function titled(raw, sunday) {
 }
 const SPREAD = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'].map(w => [...w].join(' ?')).join('|'), GREEK_SHORT = /(?<!\p{L})(?:Δ ?Ε ?Υ|Τ ?Ρ ?Ι|Τ ?Ε ?Τ|Π ?Ε ?Μ|Π ?Α ?Ρ|Σ ?Α ?Β|Κ ?Υ ?Ρ) ?\d/gu;
 /** Some programs set the day apart letter by letter, "◆ S A T 2 6 T H D E C:". It becomes "SAT 26TH DEC:", and the marks in front of a line go. */
-const closed = (t, mo) => t.replace(/[\p{Co}◆◇♦❖●•▪■]/gu, ' ').replace(/\s+/g, ' ').replace(new RegExp(`(?<!\\p{L})(${SPREAD}) ?(\\d ?\\d?) ?(S ?T|N ?D|R ?D|T ?H)? ?(${[...MONTHS[mo - 1].slice(0, 3).toUpperCase()].join(' ?')})(?!\\p{L})`, 'gu'), (m, w, d, th = '', own) => `${w.replace(/ /g, '')} ${d.replace(/ /g, '')}${th.replace(/ /g, '')} ${own.replace(/ /g, '')}`);
+const closed = (t, mo) => t.replace(/[\p{Co}◆◇♦❖●•▪■]/gu, ' ').replace(/(\d)\s*(?:π\.?\s?μ|μ\.?\s?μ)\.?\s*(?=[ap]\.?\s?m\b)/giu, '$1 ').replace(/\s+/g, ' ').replace(new RegExp(`(?<!\\p{L})(${SPREAD}) ?(\\d ?\\d?) ?(S ?T|N ?D|R ?D|T ?H)? ?(${[...MONTHS[mo - 1].slice(0, 3).toUpperCase()].join(' ?')})(?!\\p{L})`, 'gu'), (m, w, d, th = '', own) => `${w.replace(/ /g, '')} ${d.replace(/ /g, '')}${th.replace(/ /g, '')} ${own.replace(/ /g, '')}`);
 /** "Sunday" and what stands before the date. A second name of a day there is the one that belongs to the date: "SUNDAY OF THE FOREFATHERS Sunday 13.12.26". */
 function named(w, feast) { const m = feast && feast.match(new RegExp(`^(.*?)[\\s,]*(?<!\\p{L})(${WEEK})$`, 'iu')); return !m ? { w, feast: feast || '' } : { w: m[2], feast: m[1] && `${w} ${m[1]}` }; }
 /**
@@ -56,7 +58,7 @@ function named(w, feast) { const m = feast && feast.match(new RegExp(`^(.*?)[\\s
 export function programEvents(text, { month, from, to, source, place = '', page, named: strict }) {
   const [y, mo] = month.split('-').map(Number), t = closed(text.replace(/\u00a0/g, ' '), mo), last = new Date(Date.UTC(y, mo, 0)).getUTCDate(), right = (w, d) => d >= 1 && d <= last && new Date(Date.UTC(y, mo - 1, d)).getUTCDay() === dayOf(w);
   const own = `${MONTHS[mo - 1]}|${MONTHS[mo - 1].slice(0, 3)}`, OWN = new RegExp(`(?<!\\p{L})(?:${own})(?!\\p{L})`, 'iu'), OTHER = new RegExp(`^\\s*(?:of\\s+)?(?!(?:${own})(?!\\p{L}))(?:${ANY})(?!\\p{L})`, 'iu'), DATE = `(\\d{1,2})[./](?:0?${mo})[./](?:20)?${String(y).slice(2)}(?!\\d)`, ways = [
-    { re: new RegExp(`(?<![\\p{L}\\d:.])(?:(?:${own})\\.?\\s+)?(\\d{1,2})(?:st|nd|rd|th)?[,.\\s–-]{1,3}(${WEEK})(?!\\p{L})(?:,?\\s+(?:${own})\\.?)?(?:,?\\s+${y}(?!\\d))?[:.,]?`, 'giu'), d: 1, w: 2 },
+    { re: new RegExp(`(?<![\\p{L}\\d:.])(?:(?:${own})\\.?\\s+)?(\\d{1,2})(?:st|nd|rd|th)?[,.\\s–-]{1,3}(?:(?:${GREEK.source})\\s?[/|–-]\\s?)?(${WEEK})(?!\\p{L})(?:,?\\s+(?:${own})\\.?)?(?:,?\\s+${y}(?!\\d))?[:.,]?`, 'giu'), d: 1, w: 2 },
     { re: new RegExp(`(?<!\\p{L})(${WEEK})[.,\\s]{1,3}(?:(?:${own})\\.?\\s+)?(\\d{1,2})(?:st|nd|rd|th)?(?!\\d|[:.]\\d|\\s*[ap]\\.?\\s?m\\b)(?:\\s+(?:of\\s+)?(?:${own})(?!\\p{L}))?(?:,?\\s+${y}(?!\\d))?[:.,]?`, 'giu'), d: 2, w: 1 },
     // "Saturday 19.12.26" and "Friday The Nativity of Christ 25.12.26", as in London.
     { re: new RegExp(`(?<!\\p{L})(${WEEK})(?!\\p{L})[.,\\s]{1,3}((?:[^\\d]|\\d{1,2}(?:st|nd|rd|th)(?!\\p{L})){0,120}?)\\s*${DATE}`, 'giu'), d: 3, w: 1, feast: 2 },

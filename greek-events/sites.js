@@ -46,6 +46,8 @@ export const SITES = {
     S('Greek Orthodox Cathedral of St Nicholas', 'church', 'https://stnicholaslondon.org/', '60 Godolphin Road, Shepherd’s Bush', [], { programs: [{ name: 'Greek Orthodox Cathedral of St Nicholas', address: '60 Godolphin Road, Shepherd’s Bush', page: 'https://stnicholaslondon.org/', text: true }] }),
     S('The Greek Orthodox Cathedral of the Holy Cross and St Michael', 'church', 'https://holycrossgreekchurch.org.uk/', 'The Riding, Golders Green', [], { programs: [{ name: 'The Greek Orthodox Cathedral of the Holy Cross and St Michael', address: 'The Riding, Golders Green', page: 'https://holycrossgreekchurch.org.uk/programme/' }] }),
     S('Greek Orthodox Church of Saints Constantine and Helen', 'church', 'https://stsconstantineandhelenchurch.org/', '69a Westow Street, Upper Norwood', [], { programs: [{ name: 'Greek Orthodox Church of Saints Constantine and Helen', address: '69a Westow Street, Upper Norwood', page: 'https://stsconstantineandhelenchurch.org/', text: true }] }),
+    S('Greek Orthodox Church of St Anthony the Great and St John the Baptist', 'church', 'https://stanthony.uk/', '1 Sussex Way, Holloway', [], { programs: [{ name: 'Greek Orthodox Church of St Anthony the Great and St John the Baptist', address: '1 Sussex Way, Holloway', page: 'https://stanthony.uk/' }] }),
+    S('The Greek Orthodox Church of St Barnabas', 'church', 'https://stbarnabasgreekorthodox.org.uk/', '22 Trinity Road, Wood Green', [], { programs: [{ name: 'The Greek Orthodox Church of St Barnabas', address: '22 Trinity Road, Wood Green', page: 'https://stbarnabasgreekorthodox.org.uk/monthly-programme-of-services/' }] }),
     S('Theatro Technis', 'venue', 'https://www.theatrotechnis.com/', 'Crowndale Road, Camden', ['https://www.theatrotechnis.com/whatson']),
     S('Anglo-Hellenic League', 'association', 'https://www.anglohellenicleague.org/', 'London', ['https://www.anglohellenicleague.org/events']),
     S('Hellenic Observatory, LSE', 'association', 'https://www.lse.ac.uk/Hellenic-Observatory', 'Houghton Street, Aldwych', ['https://www.lse.ac.uk/Hellenic-Observatory/Events/events', 'https://www.lse.ac.uk/Hellenic-Observatory/Events/programme']),
@@ -70,7 +72,7 @@ export const SITES = {
 };
 export const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 /** The map gives these places the website of somebody else: a museum in San Jose has the one of the museum in Chicago. */
-const WRONG = new Map([['node/368174453', 'nationalhellenicmuseum.org'], ['way/67091519', 'all-saints.ca']]);
+const WRONG = new Map([['node/368174453', 'nationalhellenicmuseum.org'], ['way/67091519', 'all-saints.ca'], ['way/78188381', 'stbarnabascommunity.wordpress.com']]);
 /** The places of the map with these sites added: a listed place without a website gets it, the others join the list. */
 export function withSites(list, city) {
   const out = list.map(p => (WRONG.get(p.id) === hostOf(p.web) ? { ...p, web: '', status: undefined, events: undefined } : { ...p })); for (const s of SITES[city] || []) {
