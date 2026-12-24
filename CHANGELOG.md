@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.84.0 (2026-12-24)
+
+- The pages know which day it is. Stock Trends took the day in London for today, so in the evening in New York it said "today" for results that are expected tomorrow. It now goes by the day in New York. Places goes by the visitor's own calendar, and so do the files that GetMyCoat saves: a night that begins on December 31 is saved under that date.
+- Dev Env AI makes a project with the version of Angular or Next.js that a request names, such as "an Angular 17 app", and takes a Node.js that this Angular runs with. It says when a version gets no more security fixes.
+- Dev Env AI reads "Node 20 app", "Django 4.2 project" and "MySQL 8 database" as versions. It took the number for a count, as in "3 projects".
+
 ## 3.83.0 (2026-12-24)
 
 - tSearch says who has a name day: «ποιος γιορτάζει σήμερα», «εορτολόγιο αύριο», «τι γιορτάζουμε στις 28 Οκτωβρίου», "whose name day is it today", for a day or for a week. A new list has the saints with a fixed date that Greek Events does not have, so «πότε γιορτάζει η Ευγενία» has an answer too.

@@ -1,4 +1,4 @@
-import { $, $$, h, fill, toast, download, getJson } from '../../assets/lib/dom.js'; import { fits } from '../../assets/lib/alike.js';
+import { $, $$, h, fill, toast, download, getJson } from '../../assets/lib/dom.js'; import { fits } from '../../assets/lib/alike.js'; import { dayOf } from '../../assets/lib/day.js';
 import { CATS, VIBES, openAt, parseHours, fromMap, recheck, mapLink, ideas, ASK, mixed, cleanSpot, cleanCity, packList, unpackList, meters, addSpots, START } from './logic.js'; import { quiet } from './holidays.js';
 
 const T = {
@@ -78,7 +78,7 @@ async function chart(l) {
 let free = 0; const NOM = 'https://nominatim.openstreetmap.org/';
 async function ask(path, q) { const wait = free - Date.now(); free = Math.max(free, Date.now()) + 1100; if (wait > 0) await new Promise(r => setTimeout(r, wait)); return getJson(NOM + path + '?' + new URLSearchParams({ format: 'jsonv2', addressdetails: 1, extratags: 1, 'accept-language': lang, ...q })); }
 async function again(s, b) {
-  b.disabled = true; b.textContent = t('loading'); try { const r = recheck(await ask('lookup', { osm_ids: s.osm }), s); s.checked = new Date().toISOString().slice(0, 10); s.news = r.state; if (r.changed) { s.hours = r.hours; toast(t('newHours')); } save(); } catch { toast(t('mapFail')); } list();
+  b.disabled = true; b.textContent = t('loading'); try { const r = recheck(await ask('lookup', { osm_ids: s.osm }), s); s.checked = dayOf(); s.news = r.state; if (r.changed) { s.hours = r.hours; toast(t('newHours')); } save(); } catch { toast(t('mapFail')); } list();
 }
 
 // ---------- adding and editing ----------

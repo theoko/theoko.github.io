@@ -1,6 +1,6 @@
 // The put finder: puts under what insiders paid, with odds from how much each share moved over the last year.
 import { h, fill } from '../assets/lib/dom.js';
-import { loadData } from '../assets/lib/data.js';
+import { loadData } from '../assets/lib/data.js'; import { marketDay } from '../assets/lib/day.js';
 import { finder, put, LEVELS } from './puts.js';
 import { ask, leapsFile } from './results-live.js'; import { record, warn } from './results.js';
 
@@ -35,7 +35,7 @@ function card({ g, m, K }, { title }) {
   };
   bid.addEventListener('input', draw); draw();
   const due = h('p', { class: 'due small muted' }, 'Asking the SEC when its next results are due'), S0 = 1 - K / S;
-  (Number.isInteger(g.k) ? results(g.k) : Promise.resolve([])).then(([a, file]) => { const w = a ? warn({ next: a.next, past: record(file, g.t, a.days), today: new Date().toISOString().slice(0, 10), days: set.days, under: S0 }) : { inside: null, text: 'The SEC did not say when its next results are due.' }; due.textContent = w.text; due.classList.toggle('muted', !w.inside); due.classList.toggle('soon', Boolean(w.inside)); });
+  (Number.isInteger(g.k) ? results(g.k) : Promise.resolve([])).then(([a, file]) => { const w = a ? warn({ next: a.next, past: record(file, g.t, a.days), today: marketDay(), days: set.days, under: S0 }) : { inside: null, text: 'The SEC did not say when its next results are due.' }; due.textContent = w.text; due.classList.toggle('muted', !w.inside); due.classList.toggle('soon', Boolean(w.inside)); });
   return h('article', { class: 'card' }, h('div', { class: 'card-header' }, h('div', {}, h('a', { class: 'symbol', href: '#company=' + encodeURIComponent(g.t || g.c) }, g.t), h('p', {}, title(g.c))), h('div', { class: 'price-info' }, h('b', {}, usd(S)), h('small', {}, 'what they paid'))),
     h('div', { class: 'card-body' }, h('div', {}, `${g.who.length} ${g.who.length === 1 ? 'insider' : 'insiders'} bought ${short(g.v)}.`), box, due, h('div', { class: 'grow' }), h('label', { class: 'f bid' }, 'Bid at your broker', bid),
       h('div', { class: 'card-foot' }, h('span', { class: 'muted small' }, `Filed ${g.last}`), h('a', { href: `#options=${S.toFixed(2)},${K},${m[0]},${set.days}` }, 'Open in Options'))));

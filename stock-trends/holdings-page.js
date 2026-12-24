@@ -3,7 +3,7 @@
 import { h, fill, toast, download } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
 import { dataTable } from '../assets/lib/table.js';
-import { toCsv } from '../assets/lib/csv.js';
+import { toCsv } from '../assets/lib/csv.js'; import { marketDay } from '../assets/lib/day.js';
 import { decode, readPositions } from './broker.js';
 import { account, amount, before, brief, cleaned, meaning, stands, usually } from './holdings.js';
 import { follow, gather } from './following-page.js';
@@ -17,7 +17,7 @@ const store = () => { try { if (kept && !example) localStorage.setItem(KEY, JSON
 /** The tickers of the account, for the pages that leave out or offer what you hold. */
 export const heldTickers = () => (kept && !example ? kept.shares.filter(x => x.q > 0 && x.t && (!x.cur || x.cur === 'USD')).map(x => x.t) : []);
 
-const now = () => new Date().toISOString().slice(0, 10), near = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }), sign = (x, d = 1) => `${x < 0 ? '−' : '+'}${Math.abs(x * 100).toFixed(d)}%`, tone = x => (x == null || Math.abs(x) < 5e-4 ? '' : x > 0 ? 'good' : 'bad'), metric = (k, v, c, small) => h('div', {}, h('div', { class: 'k' }, k), h('div', { class: 'v ' + (c || '') }, v), small && h('small', { class: 'muted' }, small)), many = (n, one, more = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : more}`, link = t => h('a', { class: 't', href: '#company=' + encodeURIComponent(t) }, t), two = (up, down) => (up || down ? h('span', { class: 'nowrap' }, up > 0 && h('span', { class: 'good' }, `${up} bought`), up > 0 && down > 0 && ', ', down > 0 && h('span', { class: 'bad' }, `${down} sold`)) : '—');
+const now = () => marketDay(), near = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }), sign = (x, d = 1) => `${x < 0 ? '−' : '+'}${Math.abs(x * 100).toFixed(d)}%`, tone = x => (x == null || Math.abs(x) < 5e-4 ? '' : x > 0 ? 'good' : 'bad'), metric = (k, v, c, small) => h('div', {}, h('div', { class: 'k' }, k), h('div', { class: 'v ' + (c || '') }, v), small && h('small', { class: 'muted' }, small)), many = (n, one, more = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : more}`, link = t => h('a', { class: 't', href: '#company=' + encodeURIComponent(t) }, t), two = (up, down) => (up || down ? h('span', { class: 'nowrap' }, up > 0 && h('span', { class: 'good' }, `${up} bought`), up > 0 && down > 0 && ', ', down > 0 && h('span', { class: 'bad' }, `${down} sold`)) : '—');
 /** The third Friday of a month from now on, when ordinary options end. */
 const friday = (from, more) => { const d = new Date(from + 'T00:00Z'); d.setUTCMonth(d.getUTCMonth() + more, 1); d.setUTCDate(1 + ((5 - d.getUTCDay() + 7) % 7) + 14); const p = n => String(n).padStart(2, '0'); return `${p(d.getUTCMonth() + 1)}/${p(d.getUTCDate())}/${d.getUTCFullYear()}`; };
 const sample = () => `Symbol,Quantity\nAAPL,30\nMSFT,12\nNVDA,40\nKO,60\nJPM,15\nINTC,100\nINTC ${friday(now(), 1)} 60.00 C,-1\nAAPL ${friday(now(), 1)} 330.00 P,-1\n`;
