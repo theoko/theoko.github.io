@@ -8,7 +8,7 @@ import { TOOLS, intoPath } from './registry.js'; import { same, WHOLE } from './
 import { hasHeadings, isGuide, readGuide, forOs, envFile, SAMPLE } from './guide.js';
 import { explain, isError, SAMPLE as BROKEN } from './errors.js';
 import { projectFiles, zip } from './files.js'; import { editorFiles, putInto } from './tasks.js';
-import { FIRST, isLinux } from './linux.js'; import { begin, clashes, typing } from './start.js';
+import { FIRST, isLinux } from './linux.js'; import { begin, clashes, typing } from './start.js'; import { inside } from './tailwind.js';
 import { OLLAMA, MODELS, ollamaModels, ollamaChat, browserChat, forget } from './ai.js';
 
 const ua = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent; const KEEP = 'dev-env-ai:system', kept = (() => { try { return localStorage.getItem(KEEP); } catch { return null; } })(); let os = Object.hasOwn(OS, kept ?? '') ? kept : /win/i.test(ua) ? 'win' : /mac|iphone|ipad/i.test(ua) ? 'mac' : /fedora/i.test(navigator.userAgent) ? 'fedora' : 'linux', cur = null, trouble = '', found = null, ends = null; // found: what the visitor's own terminal said is installed
@@ -167,7 +167,7 @@ function goBack() {
     h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: () => { download(name, way, 'text/plain'); log(`💾 Downloaded ${name}`); } }, `Download ${name}`)), h('p', { class: 'small' }, 'Run it in the folder where you saved it:'), cmd(os === 'win' ? `powershell -ExecutionPolicy Bypass -File .\\${name}` : `bash ${name}`), h('details', {}, h('summary', { class: 'small' }, 'Read it first'), h('pre', { tabindex: 0, 'aria-label': name }, way))));
 }
 /** The last step of a new project: what to save first, what starts it, and where it answers. */
-const starting = (s, many) => h('div', { class: 'panel stack' }, h('h3', {}, many ? `Start ${s.name}${s.part ? `, ${s.part}` : ''}` : 'Then start it'), s.file && [h('p', {}, 'Save this in the project folder as ', h('span', { class: 'mono' }, s.file.path), ':'), cmd(s.file.text.trimEnd())], cmd(typing(s, os).join('\n')),
+const starting = (s, many) => h('div', { class: 'panel stack' }, h('h3', {}, many ? `Start ${s.name}${s.part ? `, ${s.part}` : ''}` : 'Then start it'), (s.files || []).map(f => [h('p', {}, 'Save this in the project folder as ', h('span', { class: 'mono' }, f.path), ':'), cmd(f.text.trimEnd())]), cmd(typing(s, os).join('\n')),
   h('p', {}, s.at ? ['When it runs, open ', h('a', { href: s.at, target: '_blank', rel: 'noopener' }, s.at.replace('http://', '')), '. '] : '', s.says), h('p', { class: 'small muted' }, 'The terminal is busy while it runs. Ctrl+C stops it.'));
 function show() {
   onPc = false; if (!ends) dates();
@@ -175,7 +175,7 @@ function show() {
   if (text !== was) { log(`📋 ${p.steps.length} ${p.steps.length === 1 ? 'tool' : 'tools'} for ${OS[os]}: ${p.steps.map(s => s.name).join(', ')}`); if (auto.length) log(`➕ Added because others need ${auto.length === 1 ? 'it' : 'them'}: ${auto.map(s => s.name).join(', ')}`); for (const m of manual) log(`⚠️ ${m.name} has no package for ${OS[os]}`); log(`✅ ${file()} is ready. ${run.length} ${run.length === 1 ? 'command' : 'commands'}, none was run.`); }
   fill($('#out'), h('div', { class: 'row between' }, h('h1', { class: 'tally' }, `${p.steps.length} ${p.steps.length === 1 ? 'tool' : 'tools'} for ${OS[os]}${auto.length ? `, ${auto.length} added because others need ${auto.length === 1 ? 'it' : 'them'}` : ''}`), h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: () => { tab = 'code'; editor(); } }, `Open ${file()}`), h('button', { class: 'btn sm primary', type: 'button', onclick: save }, 'Download script'))),
     notes.length > 0 && h('div', { class: 'note' }, notes.map(n => h('div', {}, n))), cur.others?.length > 0 && h('div', { class: 'note' }, unknown(cur.others)),
-    cur.said && goalsIn(cur.said, cur.tools, cur.others?.length).map(goal => ways(goal, way => { if (goal.name !== 'a database') { $('#what').value = having($('#what').value, way); return make(); } for (const t of wish(way).tools) { cur.tools.push(t); cur.why.set(t, 'You chose it'); } log(`➕ ${way}, for ${goal.name}`); show(); })),
+    cur.said && goalsIn(cur.said, cur.tools, cur.others?.length, cur.stacks).map(goal => ways(goal, way => { if (goal.name !== 'a database') { $('#what').value = having($('#what').value, way); return make(); } for (const t of wish(way).tools) { cur.tools.push(t); cur.why.set(t, 'You chose it'); } log(`➕ ${way}, for ${goal.name}`); show(); })),
     g?.asks.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, 'Ask a person first'), h('ul', {}, g.asks.map(a => h('li', {}, a)))),
     p.steps.length > 0 && !found && h('div', { class: 'note row between' }, h('span', {}, 'Some of these may already be on this computer.'), h('button', { class: 'btn sm', type: 'button', onclick: checkPc }, 'Check this computer')),
     here.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, todo.length ? 'Already here' : 'Everything is already here'), h('div', { class: 'tw' }, h('table', {}, h('tbody', {}, here.map(x => { const l = life(x.id, x.version); return h('tr', {}, h('td', {}, x.name), h('td', { class: 'mono' }, x.version), h('td', { class: 'small' + (l?.over ? ' warn' : ' muted') }, l?.over ? l.text : x.want ? `Fits ${x.want} from ${x.from}` : l?.text || '')); }))))),
@@ -202,8 +202,8 @@ const unknown = l => l?.length > 0 && h('p', {}, `This page has no checked comma
 /** The plan for { tools, stacks, why }, however they were chosen. */
 async function planFor(d) {
   const mine = ++asked; if (d.named?.some(n => FRAMEWORKS[n.name]?.slug) && !ends?.frameworks) { await dates(); if (mine !== asked) return; }
-  const set = settle(d.stacks, d.named, ends?.frameworks, dayOf()), fresh = begin(set.stacks, d.tools), { asks, notes } = agree(d.asks, new Map([...fresh.asks, ...set.need])), left = set.left.map(n => `${n.name} ${n.version}`); notes.push(...set.notes); if (left.length) notes.push(`Your request names ${left.join(' and ')}. The commands take the newest version, so change them if you need ${left.length > 1 ? 'those' : 'that one'}.`);
-  cur = { tools: d.tools, project: fresh.project, begin: fresh.starts, asks, why: d.why, notes, others: d.others, said: d.said }; tab = 'plan'; show(); toPlan();
+  const set = settle(d.stacks, d.named, ends?.frameworks, dayOf()), all = inside({ ...d, stacks: set.stacks }), fresh = begin(all.stacks, all.tools), { asks, notes } = agree(d.asks, new Map([...fresh.asks, ...set.need])), left = set.left.map(n => `${n.name} ${n.version}`); notes.push(...set.notes, ...all.notes, ...TOOLS.filter(t => t.note && all.tools.includes(t.id)).map(t => t.note)); if (left.length) notes.push(`Your request names ${left.join(' and ')}. The commands take the newest version, so change them if you need ${left.length > 1 ? 'those' : 'that one'}.`);
+  cur = { tools: all.tools, stacks: all.stacks.length, project: fresh.project, begin: fresh.starts, asks, why: all.why, notes, others: d.others, said: d.said }; tab = 'plan'; show(); toPlan();
 }
 /** On a phone the plan sits under the form, so bring it into view. */
 function toPlan() { if (matchMedia('(max-width:900px)').matches) $('#etabs').scrollIntoView({ behavior: 'smooth' }); }

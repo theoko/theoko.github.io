@@ -214,10 +214,131 @@ echo 'It works. This is PHP ' . PHP_VERSION;
 const SECRET = name => `Save it next to the bot in a file with the name .env, as one line: ${name}=, and the token right after it. Whoever has the token has the bot, so show it to nobody, and write .env into the file .gitignore before you use Git.`;
 const DISCORD = `The bot needs an account first. At discord.com/developers/applications press “New Application”, and on its page “Bot” get the token. ${SECRET('DISCORD_TOKEN')} Under “OAuth2” tick “bot” and “applications.commands”, and open the address that comes out to bring the bot to your server.`;
 const TELEGRAM = `The bot needs an account first. Write /newbot to @BotFather in Telegram, and it gives you the token. ${SECRET('TELEGRAM_TOKEN')}`;
+const TAILWIND = [{ path: 'vite.config.mjs', text: `import { defineConfig } from 'vite';
+import tailwindcss from '@tailwindcss/vite';
+
+export default defineConfig({ plugins: [tailwindcss()] });
+` }, { path: 'style.css', text: '@import "tailwindcss";\n' }, { path: 'index.html', text: `<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My page</title>
+<link rel="stylesheet" href="/style.css">
+<h1 class="p-8 text-3xl font-bold underline">It works.</h1>
+</html>
+` }];
+const ELEVENTY = `---
+title: My site
+---
+# {{ title }}
+
+It works. Every Markdown file in this folder becomes a page.
+`;
+const VITEPRESS = `# My docs
+
+It works. Every Markdown file in this folder becomes a page.
+`;
+const HUGO = `<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>{{ .Site.Title }}</title>
+<h1>{{ .Site.Title }}</h1>
+<p>It works.</p>
+<ul>{{ range .Site.RegularPages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+</html>
+`;
+const PYGAME = `import pygame
+
+pygame.init()
+screen = pygame.display.set_mode((640, 400))
+pygame.display.set_caption("My game")
+clock = pygame.time.Clock()
+x, y = 320, 200
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+    keys = pygame.key.get_pressed()
+    x += (keys[pygame.K_RIGHT] - keys[pygame.K_LEFT]) * 5
+    y += (keys[pygame.K_DOWN] - keys[pygame.K_UP]) * 5
+    screen.fill("midnightblue")
+    pygame.draw.circle(screen, "gold", (x, y), 20)
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
+`;
+// The two programs take the key from .env or from “ant auth login”, whichever is there. When a model declines, the API lets another one answer: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback
+const CLAUDE_PY = `import anthropic
+from dotenv import load_dotenv
+
+load_dotenv()
+client = anthropic.Anthropic()
+messages = []
+print("Write to Claude. An empty line ends it.")
+
+while text := input("You: ").strip():
+    messages.append({"role": "user", "content": text})
+    try:
+        with client.beta.messages.stream(
+            model="claude-opus-5-6",
+            max_tokens=64000,
+            messages=messages,
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
+        ) as stream:
+            for part in stream.text_stream:
+                print(part, end="", flush=True)
+            answer = stream.get_final_message()
+    except (anthropic.AnthropicError, TypeError) as problem:
+        print(problem)
+        break
+    print()
+    if answer.stop_reason == "refusal":
+        print("Claude does not answer that one.")
+        messages.pop()
+    else:
+        messages.append({"role": "assistant", "content": answer.content})
+`;
+const CLAUDE_JS = `const { Anthropic } = require('@anthropic-ai/sdk');
+const { createInterface } = require('node:readline/promises');
+
+try { process.loadEnvFile(); } catch { /* there is no .env yet */ }
+
+async function chat() {
+  const client = new Anthropic();
+  const lines = createInterface({ input: process.stdin, output: process.stdout });
+  const messages = [];
+  console.log('Write to Claude. An empty line ends it.');
+  for (let text; (text = (await lines.question('You: ')).trim());) {
+    messages.push({ role: 'user', content: text });
+    const stream = client.beta.messages.stream({
+      model: 'claude-opus-5-6',
+      max_tokens: 64000,
+      messages,
+      betas: ['server-side-fallback-2026-07-01'],
+      fallbacks: 'default',
+    });
+    stream.on('text', part => process.stdout.write(part));
+    const answer = await stream.finalMessage();
+    console.log();
+    if (answer.stop_reason === 'refusal') {
+      console.log('Claude does not answer that one.');
+      messages.pop();
+    } else messages.push({ role: 'assistant', content: answer.content });
+  }
+  lines.close();
+}
+
+chat().catch(problem => { console.log(problem.message); process.exit(1); });
+`;
+const CLAUDE = `It is a conversation in the terminal. The API has an account of its own at platform.claude.com, which you pay by use, apart from any plan of claude.ai. Sign in once with “ant auth login” (platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart has that program), or make a key there and save it next to the program in a file with the name .env, as one line: ANTHROPIC_API_KEY=, and the key right after it. Whoever has the key spends your money, so show it to nobody, and write .env into the file .gitignore before you use Git.`;
 const jupyter = { run: 'jupyter lab', at: web(8888) + '/lab', says: 'Jupyter opens in your browser by itself.' };
 
 /**
- * What each framework needs after its project is made. in: the folder. file: what to save first. first: commands that run once. run: the command that starts it every time.
+ * What each framework needs after its project is made. in: the folder. file, or files: what to save first. first: commands that run once. run: the command that starts it every time.
  * at: where it answers. says: what else a person should know. asks: the one question that no option answers beforehand. data: where a database server is set, for frameworks that begin with SQLite.
  */
 export const START = {
@@ -233,6 +354,12 @@ export const START = {
   Preact: [npm('npm run dev', 5173, { first: ['npm install'] })],
   'Three.js': [{ file: { path: 'index.html', text: THREE }, run: 'npx vite', at: web(5173) }],
   'Browser extension': [{ in: 'my-app', first: ['npm install'], run: 'npm run dev', says: 'WXT opens a browser with the extension in it, and loads it again when you save a file. “npm run build” makes the finished one in the folder .output.' }],
+  'Tailwind CSS': [{ files: TAILWIND, run: 'npx vite', at: web(5173) }],
+  'VS Code extension': [{ run: 'code my-app', says: 'Press F5 there. A second window opens with your extension in it. Open its Command Palette and run “Hello World”. The code is in src/extension.ts.' }],
+  Hugo: [{ in: 'my-app', files: [{ path: 'my-app/layouts/index.html', text: HUGO }], run: 'hugo server', at: web(1313), says: 'A new site of Hugo is empty. This file is its first page, and themes.gohugo.io has finished looks.' }],
+  Jekyll: [{ in: 'my-app', run: 'bundle exec jekyll serve', at: web(4000), says: 'The posts are the files in _posts. GitHub Pages builds such a site by itself.' }],
+  Eleventy: [{ file: { path: 'index.md', text: ELEVENTY }, run: 'npx @11ty/eleventy --serve', at: web(8080) }],
+  VitePress: [{ file: { path: 'docs/index.md', text: VITEPRESS }, run: 'npx vitepress dev docs', at: web(5173) }],
   Docusaurus: [npm('npm start', 3000)],
   MkDocs: [{ run: 'mkdocs serve', at: web(8000), says: 'The pages are the Markdown files in the folder docs.' }],
   Angular: [npm('npm start', 4200, { asks: 'Angular asks once whether it may collect how you use it. Both answers are fine.' })],
@@ -257,6 +384,9 @@ export const START = {
   'discord.py': [{ file: { path: 'discord_bot.py', text: DISCORD_PY }, run: 'python discord_bot.py', says: DISCORD }],
   grammY: [{ file: { path: 'telegram-bot.js', text: GRAMMY }, run: 'node telegram-bot.js', says: TELEGRAM }],
   'python-telegram-bot': [{ file: { path: 'telegram_bot.py', text: TELEGRAM_PY }, run: 'python telegram_bot.py', says: TELEGRAM }],
+  Pygame: [{ file: { path: 'game.py', text: PYGAME }, run: 'python game.py', says: 'A window opens with a ball that the arrow keys move. pygame-ce is the Pygame that its community keeps up to date, and the code is the same for both.' }],
+  'Claude API with Python': [{ file: { path: 'claude_chat.py', text: CLAUDE_PY }, run: 'python claude_chat.py', says: CLAUDE }],
+  'Claude API with Node.js': [{ file: { path: 'claude-chat.js', text: CLAUDE_JS }, run: 'node claude-chat.js', says: CLAUDE }],
   Gin: [{ file: { path: 'main.go', text: GIN }, first: ['go mod tidy'], run: 'go run .', at: web(8080) }],
   Axum: [{ file: { path: 'src/main.rs', text: AXUM }, run: 'cargo run', at: web(3000), says: 'The first start compiles for a minute or two.' }],
   Laravel: [{ in: 'my-app', run: 'php artisan serve', at: web(8000), data: 'the DB_ lines in .env' }],
@@ -279,7 +409,7 @@ const slug = s => s.toLowerCase().replace(/\bon rails\b|\W/g, '');
 
 /**
  * The commands that make the projects of these frameworks, and the way each one starts. tools: the ids of the plan.
- * Two frameworks that would both make “my-app” get a folder with their own name each. Returns { project, starts, asks }, all for every system. asks holds the versions that a framework needs, as plan() reads them.
+ * Two frameworks that would both make “my-app” get a folder with their own name each. Returns { project, starts, asks }, all for every system. Each start has its files, none or more. A stack can bring starts of its own, as tailwind.js does. asks holds the versions that a framework needs, as plan() reads them.
  */
 export function begin(stacks, tools = []) {
   const each = (c, f) => (typeof c === 'string' ? f(c) : Object.fromEntries(Object.entries(c).map(([os, x]) => [os, f(x)]))), own = stacks.filter(s => s.project.some(c => JSON.stringify(c).includes('my-app'))).length > 1, db = Object.keys(SERVERS).find(id => tools.includes(id));
@@ -288,7 +418,7 @@ export function begin(stacks, tools = []) {
   return {
     asks: new Map(old ? [['python', { range: PYTHON[old.name], from: old.name }]] : []),
     project: stacks.flatMap(s => s.project.map(of(s).make)),
-    starts: stacks.flatMap(s => { const { to, served } = of(s); return (START[s.name] || []).map(({ data, ...x }) => ({ name: s.name, ...x, in: x.in && to(x.in), first: (x.first || []).map(to), run: to(x.run), says: [x.says, db && data && (served ? `It looks for ${SERVERS[db]} with the user and password in ${data}, so set yours there first.` : `It begins with SQLite, a database in one file. ${SERVERS[db]} is set in ${data}.`)].filter(Boolean).join(' ') })); }),
+    starts: stacks.flatMap(s => { const { to, served } = of(s); return (s.starts || START[s.name] || []).map(({ data, file, files = file ? [file] : [], ...x }) => ({ name: s.name, ...x, files: files.map(f => ({ ...f, path: to(f.path) })), in: x.in && to(x.in), first: (x.first || []).map(to), run: to(x.run), says: [x.says, db && data && (served ? `It looks for ${SERVERS[db]} with the user and password in ${data}, so set yours there first.` : `It begins with SQLite, a database in one file. ${SERVERS[db]} is set in ${data}.`)].filter(Boolean).join(' ') })); }),
   };
 }
 /** The command of one system, from one that is the same everywhere or from { linux, fedora, arch }. Empty when that system needs none. */
