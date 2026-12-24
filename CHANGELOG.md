@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.72.0 (2026-12-24)
+
+- Stock Trends: the headlines of the press are about the market. The index they come from finds every page that has the words "stock market" somewhere, so 60 of the 80 headlines of today were tips ("3 Key Takeaways for Long-Term Investors"), questions, praise of one share, a list of celebrities who died, or a thing that another paper had told already. They are left out.
+- On each day the whole market and the economy stand before single companies, and no site has more than three headlines of a day.
+- An announcement whose text only says its title again, as those of the Federal Reserve do, stands once. "U. S. stocks" and "S & P 500" are written without the gaps.
+
 ## 3.71.0 (2026-12-24)
 
 - Stock Trends: a trade that a House member reported more than 90 days after it was made no longer counts as something that members do now. On December 22 one report brought 3,013 trades, 2,852 of them old, the first from August 2019. It was behind most of the "3,251 trades in two weeks" and moved Sentiment, Agreement and the shares that most members traded.

@@ -5,7 +5,7 @@ import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'
 import { Net, pool } from './lib/net.mjs'; import { lobbyYears, mayLack } from './lib/years.mjs';
 import { daysOf as briefs, feedXml, feedJson } from '../stock-trends/daily.js';
 import { limits } from '../stock-trends/market.js';
-import { offered, samePrice } from '../stock-trends/deals.js'; import { SALES_VERSION, proceeds } from '../stock-trends/sales.js';
+import { offered, samePrice } from '../stock-trends/deals.js'; import { SALES_VERSION, proceeds } from '../stock-trends/sales.js'; import { press as fitting } from '../stock-trends/press.js';
 import { parseFormIndex, parseForm4, parseHolder, parseHouseIndex, parsePtr, PTR_VERSION, parseLobby, parseFeed, isAd, headline } from '../stock-trends/parse.js';
 const { values: a } = parseArgs({ options: { days: { type: 'string', default: '30' }, minutes: { type: 'string', default: '45' }, only: { type: 'string', default: 'insiders,congress,lobbying,tickers,news' }, out: { type: 'string', default: 'data/stock-trends' }, keep: { type: 'string', default: '45' } } });
 const OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, only = new Set(a.only.split(','));
@@ -134,7 +134,7 @@ async function news() {
     for (const x of j?.articles || []) if (x.title && /^https?:/.test(x.url)) press.set(x.url, { from: x.domain, title: headline(x.title), url: x.url, at: x.seendate.replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d).*/, '$1-$2-$3T$4:$5Z') });
   }
   const pick = (m, days, n) => { const seen = new Set(); return [...m.values()].filter(x => x.at >= day(days) && x.at <= new Date(Date.now() + 864e5).toISOString()).sort((x, y) => (x.at < y.at ? 1 : -1)).filter(x => { const k = x.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').slice(0, 9).join(' '); return !seen.has(k) && seen.add(k); }).slice(0, n); };
-  const out = { updated: new Date().toISOString().slice(0, 16) + 'Z', official: pick(official, 30, 80), press: pick(new Map([...press].filter(([, x]) => !isAd(x.title)).map(([u, x]) => [u, { ...x, title: headline(x.title) }])), 4, 80) }; if (out.official.length || out.press.length) write('news.json', out);
+  const out = { updated: new Date().toISOString().slice(0, 16) + 'Z', official: pick(official, 30, 80), press: fitting(pick(new Map([...press].filter(([, x]) => !isAd(x.title)).map(([u, x]) => [u, { ...x, title: headline(x.title) }])), 4, 400)).slice(0, 80) }; if (out.official.length || out.press.length) write('news.json', out);
   report.push(`news: ${out.official.length} announcements, ${out.press.length} headlines${miss.length ? ', no answer from ' + miss.join(', ') : ''}`); log(report.at(-1));
 }
 
