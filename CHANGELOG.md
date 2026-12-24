@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.91.0 (2026-12-24)
+
+- Stock Trends: a word that several companies share, such as "united", "general" or "bank of", opens the one that most funds hold, and the page names the others with a link to each. Before, the shortest name won, which was often a small company that nobody meant.
+- Stock Trends: the list under the box offers the companies in the same order while you type. When nothing fits, the page names the closest tickers, and BRK alone finds Berkshire Hathaway.
+- Filing Search looks a company up in the same way.
+- Greek Events: report cards, assemblies by grade, days without a uniform and class trips of a parish's day school no longer stand among the events. They count as its regular programme.
+
 ## 3.90.0 (2026-12-24)
 
 - Dev Env AI on Windows: Laravel, Symfony, Spring Boot and Phoenix no longer need a step by hand. The plan installs Composer the way that its makers describe, turns on the parts of PHP that Composer and Laravel need (PHP for Windows comes with all of them off), and takes Erlang and Elixir from winget.
