@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.113.0 (2026-12-24)
+
+- 0DTE: the page knows the days of the Fed's decisions, of the CPI and of the jobs report from February 2021 to the end of 2027, read by hand from the calendars of the Federal Reserve and the Bureau of Labor Statistics. The backtest has a tab "News days" that puts those sessions next to the others, with the 95% range of the difference, the 3:30 spread and Expected Move compare them too, and the trade log can be narrowed to them.
+- 0DTE: a new rule, "Skip days with a Fed decision, the CPI or the jobs report". It is off, since the live engine has none. The parameter sweep and the luck check try it next to the other settings, and a forward test can freeze it. Live Session says in its log and among the rules when there is news today.
+- tSearch: "when is the next Fed meeting", "ECB meetings 2027", "Bank of England interest rate decision dates 2028", "next CPI report", "is there a Fed meeting today", and in Greek "πότε συνεδριάζει η ΕΚΤ", with the hour there and where the visitor is.
+- Ask from Claude has a tool for them, `release_dates`.
+
 ## 3.112.0 (2026-12-24)
 
 - tSearch: some sixty small questions have an answer with its source: "how many bones does a human have", "speed of light", "boiling point of water", "how many continents are there", "seven wonders of the world", "12 gods of Olympus", "Greek alphabet", "how long is a marathon", "how many players on a volleyball team", "how many states does Germany have", and in Greek "πόσα δόντια έχει ένας ενήλικας", "πόσες περιφέρειες έχει η Ελλάδα".

@@ -17,7 +17,7 @@ export const TOUR = {
     ['Words', ['synonyms of happy', 'opposite of hot', 'how do you say hello in Greek', 'define entropy']],
     ['Right now', ['weather Athens', 'earthquake today', 'what time is it']],
     ['Greeks abroad', ['Greek events in Boston this weekend', 'Greek food in Astoria']],
-    ['Markets', ['who owns Nvidia', 'Apple insiders', 'fear and greed']],
+    ['Markets', ['who owns Nvidia', 'Apple insiders', 'fear and greed', 'when is the next Fed meeting', 'ECB meetings 2027', 'next CPI report']],
     ['Tools', ['password generator', 'QR code for https://theoko.github.io', 'SOS in Morse code', 'word counter', '#ff8800', 'flip a coin']],
   ],
   el: [

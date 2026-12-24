@@ -9,7 +9,7 @@ import { BANDS, PARTS, bandOf, rowOf, verdict } from '../stock-trends/gauge.js';
 import { CITIES } from '../greek-events/cities.js'; import { sortDays } from '../greek-events/daynames.js'; import { doubts, keyFor } from '../greek-events/doubt.js';
 import { DAY_TOOLS, dayTools } from './ask-days.js';
 import { PLANET_TOOLS, planetTools } from './ask-planets.js';
-import { CLUB_TOOLS, clubTools } from './ask-clubs.js';
+import { CLUB_TOOLS, clubTools } from './ask-clubs.js'; import { RELEASE_TOOLS, releaseTools } from './ask-releases.js';
 import { PRIZE_TOOLS, prizeTools } from './ask-prizes.js';
 import { AskError, check, day, text, tool, whole, yes } from '../assets/lib/tools.js';
 
@@ -23,7 +23,7 @@ export const TOOLS = [
   tool('filings_day', 'The filings of one day', 'What insiders, House members and large holders filed on one trading day in the US, with links. Research only, not advice.', { day: day('The day as YYYY-MM-DD. Leave it out for the latest one') }),
   tool('fear_and_greed', 'Fear and greed for one company', 'How a US listed company stands between 0, panic, and 100, euphoria, by its closing prices, and what came of buying at that level since 2022. Without a company: those that known funds own, the most fearful first. The prices are weeks old. Research only, not advice.', { company: text('Ticker or name. Leave it out for the list'), greedy: yes('The greediest first instead'), limit: whole('How many companies of the list', 1, 50, 15) }),
   tool('greek_events', 'Greek community events', `Events of Greek parishes, associations, museums and festivals, read every day from their own calendars. Cities: ${CITIES.map(c => c.en).join(', ')}.`, { city: text('Name of the city, in English or Greek'), from: day('First day as YYYY-MM-DD. Leave it out for today in that city'), days: whole('How many days', 1, 60, 7), regular: yes('Also the regular programme, such as classes and office hours') }, ['city']),
-  ...DAY_TOOLS, ...PLANET_TOOLS, ...CLUB_TOOLS, ...PRIZE_TOOLS,
+  ...DAY_TOOLS, ...PLANET_TOOLS, ...CLUB_TOOLS, ...RELEASE_TOOLS, ...PRIZE_TOOLS,
   tool('status', 'How fresh the data is', 'When each collection behind the other tools was last read, and how much it holds.', {}),
 ];
 
@@ -53,7 +53,7 @@ export function asker(get, clock = Date.now) {
   const links = (E, i) => [...new Set(E.nb[i])].sort((a, b) => E.ix.pr[b] - E.ix.pr[a]), topic = (E, i) => { const c = E.ix.com[i], n = E.ix.names[c]; return n ? { c, name: E.docs[n.top[0]].t, size: n.size, terms: n.terms } : { c, name: '', size: E.ix.com.filter(x => x === c).length, terms: [] }; };
 
   const does = {
-    ...dayTools(clock, todayIn), ...planetTools(clock), ...clubTools(), ...prizeTools(get),
+    ...dayTools(clock, todayIn), ...planetTools(clock), ...clubTools(), ...releaseTools(clock, todayIn), ...prizeTools(get),
     async search({ query, limit }) {
       const E = await engine(), fix = E.suggest(query), r = E.search(fix || query, { limit }); if (!r.hits.length) return `Nothing in tSearch fits "${query}". It holds ${many(E.base, 'page')}, so this says nothing about the rest of the web.`;
       const lost = fix || r.exact || r.found.length ? [] : words(mostGreek(query)).filter(w => E.absent(w)), said = [fix && `"${query}" was read as "${fix}".`, lost.length && `No page has ${lost.map(w => `"${w}"`).join(' or ')}, so these pages are about the other words only.`, ...r.found.map(f => `"${f.name}" was read as ${E.docs[f.i].t}.`)].filter(Boolean), sum = lost.length ? null : E.overview(r);
