@@ -1,6 +1,6 @@
 // The card for a question that the data of this site answers. site.js reads the question and finds the answer, this file only shows it.
 import { h, fill } from '../assets/lib/dom.js';
-import { loadData } from '../assets/lib/data.js';
+import { loadData } from '../assets/lib/data.js'; import { dayOf } from '../assets/lib/day.js';
 import { CITIES } from '../greek-events/cities.js';
 import { title as proper } from '../stock-trends/daily.js';
 import { firmOf } from '../stock-trends/names.js';
@@ -46,7 +46,7 @@ const SHOW = {
       note('The par yields that the US Treasury publishes at the end of each trading day. ', here('../stock-trends/#cycle', 'The curve since 1990 and what came after it turned'))];
   },
   async version(ask) {
-    const v = versionFor(ask, await loadData('versions/index.json'), new Date().toISOString().slice(0, 10)); if (!v) return null; const a = v.asked, until = x => (x ? `until ${said(x)}` : 'with no end announced'), known = a && !a.unknown, ended = known && a.over;
+    const v = versionFor(ask, await loadData('versions/index.json'), dayOf()); if (!v) return null; const a = v.asked, until = x => (x ? `until ${said(x)}` : 'with no end announced'), known = a && !a.unknown, ended = known && a.over;
     return [v.name.toUpperCase(), a?.unknown && say(`The list has no ${v.name} ${v.version}.`), known ? [say(`${v.name} ${a.line}:`), big(ended ? (a.ends ? `No fixes since ${said(a.ends)}` : 'No longer gets fixes') : a.ends ? `Gets fixes until ${said(a.ends)}` : 'Gets fixes, no end announced'), say(`Its newest release is ${a.latest}. The newest of all is ${v.name} ${v.latest}.`)] : [say('The newest release:'), big(v.latest), v.live[0]?.line === v.line && say(`${v.name} ${v.line} gets fixes ${until(v.live[0].ends)}.`)],
       v.live.length > 1 && say(`${known ? 'Lines' : 'Other lines'} that get fixes: `, list(v.live.filter(x => (known ? x.line !== a.line : x.line !== v.line)).slice(0, 6).map(x => `${x.line}${x.ends ? ` until ${said(x.ends, { month: 'short', year: 'numeric' })}` : ''}`)), '.'),
       note('Dates from ', out(`https://endoflife.date/${v.slug}`, 'endoflife.date'), ` (MIT), read on ${said(v.updated)}. `, here(`../dev-env-ai/?ask=${encodeURIComponent(v.name)}`, `How to install ${v.name}`))];

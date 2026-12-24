@@ -1,6 +1,6 @@
 // Insiders, "Results ahead": which of the companies that insiders bought publish results soon, and how far their shares went on the last ones.
 import { h, fill, download } from '../assets/lib/dom.js';
-import { dataTable } from '../assets/lib/table.js';
+import { dataTable } from '../assets/lib/table.js'; import { marketDay } from '../assets/lib/day.js';
 import { toIcs } from '../greek-events/extract.js';
 import { ask, leapsFile } from './results-live.js';
 import { calendar, moved, near, usual } from './results.js';
@@ -16,7 +16,7 @@ function bars(past) {
 }
 /** tools: { title, star, accuracy, groups(n) }, where groups gives the purchases of the last n filing days by company. */
 export async function resultsPage(host, tools) {
-  const mine = ++turn, out = h('div', { class: 'stack' }), today = new Date().toISOString().slice(0, 10), again = () => resultsPage(host, tools);
+  const mine = ++turn, out = h('div', { class: 'stack' }), today = marketDay(), again = () => resultsPage(host, tools);
   const pick = ([k, name, l]) => h('label', { class: 'f' }, name, h('select', { onchange: e => { set[k] = +e.target.value; set.from = STEP; again(); } }, l.map(([v, t]) => h('option', { value: v, selected: set[k] === v }, t))));
   fill(host, h('div', { class: 'panel filters' }, PICK.map(pick)), out);
   const says = h('span', {}, 'Loading the purchases'); fill(out, h('div', { class: 'panel row', role: 'status' }, h('span', { class: 'spin' }), says));

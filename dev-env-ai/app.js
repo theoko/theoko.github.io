@@ -1,5 +1,5 @@
 import { $, $$, h, fill, toast, download } from '../assets/lib/dom.js';
-import { loadData } from '../assets/lib/data.js';
+import { loadData } from '../assets/lib/data.js'; import { dayOf } from '../assets/lib/day.js';
 import { address, readRepo, ASIDE, WANT, NAME_ONLY } from './github.js';
 import { holesBox } from './holes-box.js';
 import { OS, readProject, guideAsks, plan, script, ask, promptFix } from './planner.js'; import { undo, undoScript } from './undo.js';
@@ -202,7 +202,7 @@ const unknown = l => l?.length > 0 && h('p', {}, `This page has no checked comma
 /** The plan for { tools, stacks, why }, however they were chosen. */
 async function planFor(d) {
   const mine = ++asked; if (d.named?.some(n => FRAMEWORKS[n.name]?.slug) && !ends?.frameworks) { await dates(); if (mine !== asked) return; }
-  const set = settle(d.stacks, d.named, ends?.frameworks, new Date().toISOString().slice(0, 10)), fresh = begin(set.stacks, d.tools), { asks, notes } = agree(d.asks, new Map([...set.need, ...fresh.asks])), left = set.left.map(n => `${n.name} ${n.version}`); notes.push(...set.notes); if (left.length) notes.push(`Your request names ${left.join(' and ')}. The commands take the newest version, so change them if you need ${left.length > 1 ? 'those' : 'that one'}.`);
+  const set = settle(d.stacks, d.named, ends?.frameworks, dayOf()), fresh = begin(set.stacks, d.tools), { asks, notes } = agree(d.asks, new Map([...set.need, ...fresh.asks])), left = set.left.map(n => `${n.name} ${n.version}`); notes.push(...set.notes); if (left.length) notes.push(`Your request names ${left.join(' and ')}. The commands take the newest version, so change them if you need ${left.length > 1 ? 'those' : 'that one'}.`);
   cur = { tools: d.tools, project: fresh.project, begin: fresh.starts, asks, why: d.why, notes, others: d.others, said: d.said }; tab = 'plan'; show(); toPlan();
 }
 /** On a phone the plan sits under the form, so bring it into view. */

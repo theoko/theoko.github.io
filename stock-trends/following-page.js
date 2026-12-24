@@ -1,7 +1,7 @@
 // The page of the companies you follow, the star next to a company, and the lines about them in the brief. The list stays in this browser.
 import { $, h, fill, toast, download, money, getJson } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
-import { dataTable } from '../assets/lib/table.js';
+import { dataTable } from '../assets/lib/table.js'; import { marketDay } from '../assets/lib/day.js';
 import { longDay, title } from './daily.js';
 import { byDay, clean, events, filingsOf, lastClose, looked, readList, unseen } from './following.js'; import { answerOf } from './results-live.js';
 import { toIcs } from '../greek-events/extract.js';
@@ -24,7 +24,7 @@ export function star(x, words) { if (!Number.isInteger(x.k)) return null; const 
 
 /** The filings of each company straight from SEC EDGAR, a few at a time, asked again after an hour. */
 async function filingsNow(list) {
-  const kept = read(LATEST, {}), out = {}, next = {}, results = {}, failed = new Set(), todo = [], since = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10); for (const { k } of list) kept[k] && 'd' in kept[k] && Date.now() - kept[k].at < HOUR ? (out[k] = kept[k].l) : todo.push(k);
+  const kept = read(LATEST, {}), out = {}, next = {}, results = {}, failed = new Set(), todo = [], since = marketDay(Date.now() - 60 * 864e5); for (const { k } of list) kept[k] && 'd' in kept[k] && Date.now() - kept[k].at < HOUR ? (out[k] = kept[k].l) : todo.push(k);
   await Promise.all(Array.from({ length: 4 }, async () => { while (todo.length) { const k = todo.shift(); try { const a = await getJson(`https://data.sec.gov/submissions/CIK${String(k).padStart(10, '0')}.json`); const { next: r, days: d } = answerOf(a); out[k] = filingsOf(a, k, since); kept[k] = { at: Date.now(), l: out[k], r, d }; } catch { failed.add(k); if (kept[k]) out[k] = kept[k].l; } } }));
   write(LATEST, Object.fromEntries([...new Set([...mine.list, ...list].map(x => x.k))].filter(k => kept[k]).map(k => [k, kept[k]]))); for (const x of list) { if (kept[x.k]?.r) next[x.k] = kept[x.k].r; if (kept[x.k]?.d) results[x.k] = kept[x.k].d; } return { out, next, results, failed };
 }
@@ -44,7 +44,7 @@ export async function whatIsNew() { if (!following()) return null; const d = awa
 const short = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 /** When the companies of the list are likely to publish their next results, for the coming two months. */
 function ahead(d) {
-  const today = new Date().toISOString().slice(0, 10), far = new Date(Date.now() + 60 * 864e5).toISOString().slice(0, 10), l = d.list.filter(x => d.next[x.k]?.day <= far).map(x => ({ x, r: d.next[x.k] })).sort((a, b) => (a.r.day < b.r.day ? -1 : 1)); if (!l.length) return null;
+  const today = marketDay(), far = marketDay(Date.now() + 60 * 864e5), l = d.list.filter(x => d.next[x.k]?.day <= far).map(x => ({ x, r: d.next[x.k] })).sort((a, b) => (a.r.day < b.r.day ? -1 : 1)); if (!l.length) return null;
   const file = () => download('results.ics', toIcs(l.filter(({ r }) => r.day >= today).map(({ x, r }) => ({ title: `${name(x)}: results expected (estimate)`, start: r.day, allDay: true, source: '', about: `An estimate from the day a year earlier, ${r.was}. The company sets the day.` })), { name: 'Expected results', tz: 'America/New_York', by: 'Stock Trends' }), 'text/calendar');
   return h('div', { class: 'block' }, h('div', { class: 'row between' }, h('h2', { class: 'sect' }, 'Results expected'), l.some(({ r }) => r.day >= today) && h('button', { class: 'btn sm', type: 'button', onclick: file }, 'Add to my calendar')), h('ul', { class: 'lines' }, l.map(({ x, r }) => h('li', { class: 'ev-line' }, h('div', {}, h('a', { class: 't', href: '#company=' + encodeURIComponent(name(x)) }, name(x)), ` around ${longDay(r.day)}`, h('small', {}, `The same quarter a year ago came on ${short(r.was)}, ${r.was.slice(0, 4)}${r.said ? '' : ', with the report itself'}`)), h('span', { class: 'tag' + (r.day < today ? ' warn' : '') }, r.day < today ? 'Any day now' : 'Estimate')))), h('p', { class: 'muted small', style: 'margin-top:10px' }, ACCURACY));
 }

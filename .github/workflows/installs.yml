@@ -65,7 +65,7 @@ jobs:
         group: [node, python, other]
         include:
           - { system: linux, image: "ubuntu:24.04", options: "--init", ready: "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq sudo git tzdata curl" }
-          - { system: linux, group: versions, names: "Django@4.2 Flask@2 Laravel@11 Symfony@6.4", image: "ubuntu:24.04", options: "--init", ready: "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq sudo git tzdata curl" }
+          - { system: linux, group: versions, names: "Django@4.2 Flask@2 Laravel@11 Symfony@6.4 Angular@17 Next.js@14", image: "ubuntu:24.04", options: "--init", ready: "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq sudo git tzdata curl" }
           - { system: fedora, image: "fedora:latest", options: "--hostname fedora", ready: "dnf install -y -q sudo git tar gzip util-linux util-linux-script which" }
           - { system: arch, image: "archlinux:latest", options: "--hostname arch", ready: "pacman -Syu --noconfirm --needed sudo git" }
     container: { image: "${{ matrix.image }}", options: "${{ matrix.options }}" }

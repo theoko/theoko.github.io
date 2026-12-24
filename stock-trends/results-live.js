@@ -1,13 +1,14 @@
 // When the companies of a list publish their next results, and when they did over the last year. The visitor's browser asks SEC EDGAR, a few companies at a time, and keeps the answers for a day.
 import { getJson } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
+import { marketDay } from '../assets/lib/day.js';
 import { nextResults, quarters } from './following.js';
 
-const KEY = 'stock-trends:results', FRESH = 20 * 36e5, MOST = 300, now = () => new Date().toISOString().slice(0, 10);
+const KEY = 'stock-trends:results', FRESH = 20 * 36e5, MOST = 300;
 const kept = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
 const running = new Map();
 /** What the filings of a company say: { next, days } with the estimate of nextResults() and the days of its last results, newest first. */
-export const answerOf = a => ({ next: nextResults(a, now()), days: quarters(a).list.slice(0, 6).map(q => q.day) });
+export const answerOf = a => ({ next: nextResults(a, marketDay()), days: quarters(a).list.slice(0, 6).map(q => q.day) });
 function keep(k, a) {
   const x = { at: Date.now(), ...answerOf(a) }, all = Object.entries({ ...kept(), [k]: x }).sort((p, q) => q[1].at - p[1].at).slice(0, MOST);
   try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(all))); } catch { /* asked again next time */ } return x;
