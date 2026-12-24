@@ -49,6 +49,9 @@ test('windows: Elixir comes after the Erlang that it runs on, and both folders a
   const c = of('elixir'); assert.deepEqual(c.filter(x => x.startsWith('winget')).map(x => x.split(' ').at(-1)), ['Erlang.ErlangOTP', 'Elixir.Elixir']); assert.match(c[1], /^\$d = \(Get-Item \$env:ProgramFiles\\erl\*\\bin /); assert.match(c[3], /^\$d = \(Get-Item \$env:ProgramFiles\\Elixir\\bin /); assert.deepEqual(c.slice(4), [PATH, 'mix local.hex --force']);
   assert.match(on('elixir').steps[0].why, /after each one puts them there$/); const away = undo(on('elixir'))[0].commands; assert.deepEqual(away.map(x => x.split(' ')[0]), ['$u', 'winget', '$u', 'winget']); assert.match(away[1], /Elixir\.Elixir$/); assert.match(away[3], /ErlangOTP$/);
 });
+test('Ruby on Windows gets its compiler set up, which only a window does otherwise', () => {
+  const l = plan({ tools: ['ruby'] }, 'win').steps[0].commands, i = l.indexOf('ridk.cmd install 1 3'); assert.match(l[0], /RubyWithDevKit/); assert.ok(i > 0 && l.slice(0, i).some(c => c.startsWith('$env:Path = ')), 'the Path is read again first'); for (const os of ['mac', 'linux', 'fedora', 'arch']) assert.ok(!plan({ tools: ['ruby'] }, os).steps[0].commands.some(c => /ridk/.test(c)), os);
+});
 test('git comes before the projects that ask for it while they are made', () => { for (const [name, first] of [['Ruby on Rails', 'ruby'], ['Phoenix', 'elixir'], ['Angular', 'node'], ['Electron', 'node']]) { const { tools } = STACKS.find(s => s.name === name); assert.ok(tools.includes('git'), name); assert.equal(tools[0], first, 'its language comes first'); } });
 test('start: a new Astro project gets its packages even when its own installation gave up', () => { assert.deepEqual(typing(begin([STACKS.find(s => s.name === 'Astro')], ['node']).starts[0], 'win'), ['cd my-app', 'npm install', 'npm run dev']); });
 test('windows: a task goes on when winget only says that a tool is there already', () => {

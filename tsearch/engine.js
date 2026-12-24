@@ -5,7 +5,7 @@ import { Titles, spoken } from './titles.js';
 import { Speller, close, otherKeys, price, room } from './spell.js';
 import { unpack } from './pack.js';
 import { Cases, isGreek, root, sameNoun } from './greek.js';
-import { NEAR, alike, clause, says, superlative } from './told.js'; import { deed, who } from './deeds.js'; import { EVERYDAY } from './everyday.js';
+import { NEAR, alike, asksMost, clause, rank, says, superlative } from './told.js'; import { deed, who } from './deeds.js'; import { EVERYDAY } from './everyday.js';
 const K1 = 1.3, B = 0.6, NONE = [], TOLD = 1.4;
 export class Engine {
   /** docs: [[title, text, greekTitle | 0, noteName?, sourceTitles?]], ix: output of build.js, ready: output of pack.js. Without it every page is read here. */
@@ -88,7 +88,7 @@ export class Engine {
     const act = plain ? null : deed(typed), by = act ? who(this, act, sentences) : []; if (by.length) { const lead = out.find(h => !h.d.own)?.score || 1, raise = (d, to) => { let at = out.find(h => h.d === d); if (!at) out.push(at = { d, score: 0, parts: { words: 0, meaning: 0, rank: 0 } }); at.score = Math.max(at.score, to); }; by.forEach((x, n) => { raise(x.d, lead + 0.5 - 0.1 * n); raise(x.from, lead + 0.05); }); out.sort(best); }
     // The visitor's own files are in the visitor's words, so a query that was read as something else is also looked up there as it was typed.
     if (found.length && this.docs.length > this.base) { const mine = this.search(typed, { limit: Infinity, plain: true }).hits.filter(h => h.d.own); if (mine.length) { const at = new Map(out.filter(h => h.d.own).map(h => [h.d, h])); for (const h of mine) { const x = at.get(h.d); if (!x) out.push(h); else if (h.score > x.score) Object.assign(x, h); } out.sort(best); } }
-    return { q, marks: found.length || q.some(w => alike(w).length) ? [...new Set([...q, ...q.flatMap(alike), ...tokens(typed)])] : q, total: out.length, hits: out.slice(0, limit), exact: exact != null, about: exact ?? null, found, ...(by.length && { by }) };
+    return { q, marks: found.length || q.some(w => alike(w).length) ? [...new Set([...q, ...q.flatMap(alike), ...tokens(typed)])] : q, total: out.length, hits: out.slice(0, limit), exact: exact != null, about: exact ?? null, found, ...(ask && { ask }), ...(by.length && { by }) };
   }
   /** Does the page say at its beginning that it is what the question asks for? The earlier, the more. */
   told(d, ask) { let v = 0; let l = this.tops.get(d); if (!l) this.tops.set(d, l = sentences(d.b.slice(0, 1600)).slice(0, 7)); l.forEach((s, n) => { v = Math.max(v, says(s, ask) * (1 - 0.07 * n)); }); return v; }
@@ -134,7 +134,10 @@ export class Engine {
     const q = res.q, W = new Map(q.map(w => [w, this.idf(w)])), sum = [...W.values()].reduce((a, b) => a + b, 0); if (!sum || !res.hits.length) return null; const cand = [], also = (res.marks || q).filter(w => !W.has(w)), part = (t, title) => { let c = 0; for (const w of q) if (t.has(w) || title?.has(w) || alike(w).some(x => t.has(x))) c += W.get(w); return c / sum; };
     // A search for one page stays with it and with the pages it is linked to: tech house says nothing about a house.
     const at = res.about ?? null, near = at != null && at < this.base ? new Set([at, ...this.nb[at]]) : null;
-    const hits = res.hits.filter(h => !near || h.d.own || near.has(h.d.i)).slice(0, 8), lead = hits.find(h => !h.d.own)?.d, said = new Set((res.by || []).map(x => x.s)); hits.forEach((h, r) => sentences(h.d.b).slice(0, 14).forEach((s, n) => { const t = new Set(tokens(s)), title = new Set(tokens(h.d.t + ' ' + h.d.e)); const c = Math.max(part(t, n === 0 ? title : null), h.d.own && also.length ? also.filter(w => t.has(w)).length / also.length : 0), opens = n === 0 && (h.d.i === at || (h.d === lead && h.parts.words > 0.3)); const tells = said.has(s); if (!opens && !tells && (c < 0.5 || s.length < 40)) return; cand.push({ s, d: h.d, n, c: opens || tells ? 1 : c, x: (tells ? 3 : opens ? 2 : c) + 0.5 * h.score / res.hits[0].score - 0.07 * r - 0.05 * n - (s.length > 320 ? 0.2 : 0), t }); }));
+    const hits = res.hits.filter(h => !near || h.d.own || near.has(h.d.i)).slice(0, 8), lead = hits.find(h => !h.d.own)?.d, said = new Set((res.by || []).map(x => x.s));
+    // “The eighth-largest country” does not answer which one is the largest. When no page says that, only what speaks of a largest country stays.
+    const ask = said.size || at != null || !asksMost(res.ask) ? null : res.ask, none = !!ask && !hits.some(h => !h.d.own && this.told(h.d, ask) > 0.4), beside = s => ask && (rank(s, ask) < 0 || (none && !rank(s, ask)));
+    hits.forEach((h, r) => sentences(h.d.b).slice(0, 14).forEach((s, n) => { const t = new Set(tokens(s)), title = new Set(tokens(h.d.t + ' ' + h.d.e)); const c = Math.max(part(t, n === 0 ? title : null), h.d.own && also.length ? also.filter(w => t.has(w)).length / also.length : 0), opens = n === 0 && (h.d.i === at || (h.d === lead && h.parts.words > 0.3)); const tells = said.has(s); if (beside(s) || !opens && !tells && (c < 0.5 || s.length < 40)) return; cand.push({ s, d: h.d, n, c: opens || tells ? 1 : c, x: (tells ? 3 : opens ? 2 : c) + 0.5 * h.score / res.hits[0].score - 0.07 * r - 0.05 * n - (s.length > 320 ? 0.2 : 0), t }); }));
     // Next to a sentence with the whole question, one with half of it is about something else.
     const full = Math.max(0, ...cand.map(c => c.c)); cand.sort((a, b) => b.x - a.x); const pick = []; for (const c of cand) { if (pick.length === max) break; if ((c.c < 0.7 * full && c.d !== lead) || pick.filter(p => p.d === c.d).length > (c.d.i === at ? 2 : 1) || pick.some(p => overlap(p.t, c.t) > 0.6)) continue; pick.push(c); } return pick.length ? pick.sort((a, b) => res.hits.findIndex(h => h.d === a.d) - res.hits.findIndex(h => h.d === b.d) || a.n - b.n) : null;
   }

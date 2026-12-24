@@ -20,7 +20,7 @@ test('searches that want a page stay as they are', () => {
 });
 test('a place is a city or a part of one', () => {
   assert.equal(placeIn(' greektown '), null); assert.equal(placeIn(' greektown detroit ').near.name, 'Greektown, Detroit'); assert.equal(placeIn(' danforth ').city, 'toronto'); assert.equal(placeIn(' nea philadelphia '.replace('nea philadelphia', 'νεα φιλαδελφεια')), null);
-  const ids = new Set(CITIES.map(c => c.id)); for (const s of ['new york', 'boston', 'worcester', 'chicago', 'philly', 'baltimore', 'tampa', 'atlanta', 'detroit', 'houston', 'los angeles', 'bay area', 'toronto', 'montreal', 'london', 'melbourne', 'sydney']) { const p = placeIn(` ${s} `); assert.ok(ids.delete(p.city), s); } assert.equal(ids.size, 0);
+  const ids = new Set(CITIES.map(c => c.id)); for (const s of ['new york', 'boston', 'worcester', 'chicago', 'philly', 'baltimore', 'tampa', 'atlanta', 'detroit', 'houston', 'los angeles', 'bay area', 'toronto', 'montreal', 'london', 'melbourne', 'sydney', 'cleveland', 'pittsburgh', 'new haven', 'charlotte', 'fort lauderdale', 'st. louis', 'dallas', 'denver', 'salt lake city', 'phoenix', 'san diego', 'seattle']) { const p = placeIn(` ${s} `); assert.ok(ids.delete(p.city), s); } assert.equal(ids.size, 0);
 });
 test('the days of a question', () => {
   const on = (s, today) => { const d = daysIn(` ${s} `, today); return `${d.from} ${d.to}`; }; // 2026-12-24 is a Thursday

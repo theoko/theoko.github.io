@@ -25,9 +25,15 @@ test('frameworks: Vue 2, Nuxt 3 and NestJS 10 with the commands of their own', (
   assert.deepEqual(of('nuxt 3').project, ['npm create nuxt@latest my-app -- --template v3 --packageManager npm --no-gitInit --no-modules']); assert.deepEqual(of('nuxt 4').project, of('nuxt').project);
   assert.deepEqual(of('nestjs 10').project, ['npx @nestjs/cli@10 new my-app --package-manager npm']); assert.deepEqual(of('nestjs 11').project, ['npx @nestjs/cli@11 new my-app --package-manager npm --no-interactive --no-observe --skip-skills']);
 });
+test('frameworks: Ruby on Rails with the version of the request, on each system', () => {
+  const rails = { 'Ruby on Rails': [['8.1', '2027-10-10', ''], ['8.0', '2027-01-31', ''], ['7.2', '2026-08-09', '']] }, of = (q, os) => { const d = go(q, rails); return plan({ tools: d.tools, asks: d.asks, project: d.project }, os).project.filter(c => /rails/.test(c)); };
+  for (const os of ['mac', 'win', 'fedora']) assert.ok(of('rails 7.2', os).includes('gem exec -v "~> 7.2.0" rails new my-app'), os); assert.ok(of('rails 8', 'mac').includes('gem exec -v "~> 8.0" rails new my-app'), 'the newest 8'); assert.ok(of('rails', 'mac').includes('gem exec rails new my-app'));
+  const l = of('ruby on rails 7.2', 'linux').join('\n'); assert.match(l, /gem install .* rails -v "~> 7\.2\.0"/); assert.match(l, /ruby -e 'load Gem\.activate_bin_path\("railties", "rails", "~> 7\.2\.0"\)' new my-app/); assert.ok(!/bin\/rails"/.test(l), 'the usual command would start the newest one that is there');
+  assert.deepEqual(go('rails 7.2', rails).notes, ['Ruby on Rails 7.2 gets no more security fixes. They ended on August 9, 2026.']); assert.deepEqual(go('rails 6', rails).left, [{ name: 'Ruby on Rails', version: '6' }]); assert.match(go('rails 9', rails).notes[0], /^There is no Ruby on Rails 9\./);
+});
 test('frameworks: a version that nobody has, one with a typed Python that does not fit, and a list that did not load', () => {
   const none = go('django 9'); assert.ok(none.project.includes('pip install django')); assert.deepEqual(none.notes, ['There is no Django 9. The newest one is 5.2, and the commands take that.']); assert.match(go('django 4.2 on python 3.14').notes[0], /Django 4\.2 needs Python >=3\.8,<3\.13, so the plan does not take 3\.14/); assert.equal(go('django 4.2 on python 3.11').asks.get('python').range, '3.11');
-  const away = go('django 4.2', null); assert.ok(away.project.includes('pip install "django==4.2.*"')); assert.deepEqual(away.notes, ['Look up which Python Django 4.2 runs with. The list that this page reads does not say it, because it did not load.']); assert.deepEqual(go('rails 7 and django').left, [{ name: 'Ruby on Rails', version: '7' }]); assert.deepEqual(settle([]), { stacks: [], need: new Map(), notes: [], left: [] });
+  const away = go('django 4.2', null); assert.ok(away.project.includes('pip install "django==4.2.*"')); assert.deepEqual(away.notes, ['Look up which Python Django 4.2 runs with. The list that this page reads does not say it, because it did not load.']); assert.deepEqual(go('phoenix 1.7 and django').left, [{ name: 'Phoenix', version: '1.7' }]); assert.deepEqual(settle([]), { stacks: [], need: new Map(), notes: [], left: [] });
 });
 test('frameworks: TensorFlow and PyTorch take a Python that their packages are made for', () => {
   const python = (q, os) => { const d = go(q); return plan({ tools: d.tools, asks: d.asks, project: d.project }, os).steps.find(s => s.id === 'python').name; };
@@ -44,6 +50,6 @@ test('frameworks: Express, Streamlit and React with the version of the request',
   assert.match(go('laravel 11 and react 18').project.join('\n'), /npm --prefix react-app install react@18/); assert.deepEqual(go('react 20', { React: [['19', null, ''], ['18', null, '']] }).notes, ['There is no React 20. The newest one is 19, and the commands take that.']); assert.deepEqual(go('react native 0.72').left, [{ name: 'React Native', version: '0.72' }]);
 });
 test('frameworks: each usual command has the part that the version goes into, and no system reads the new one in another way', () => {
-  for (const [name, f] of Object.entries(FRAMEWORKS)) assert.equal(STACKS.find(s => s.name === name).project.filter(c => String(c).includes(f.from)).length, 1, name);
+  for (const [name, f] of Object.entries(FRAMEWORKS)) assert.equal(STACKS.find(s => s.name === name).project.filter(c => (f.with ? Object.values(c).some(x => f.with(x, '7.2.*') !== x) : String(c).includes(f.from))).length, f.with ? 2 : 1, name);
   for (const text of ['django 4.2', 'laravel 11', 'symfony 6.4', 'flask 2', 'angular 17', 'nextjs 14']) { const g = go(text), p = { tools: g.tools, asks: g.asks, project: g.project }; for (const os of ['mac', 'win', 'linux']) assert.match(script(plan(p, os)), /==\d|:\d+[\d.]*\.\*|(?:cli|next-app)@\d+ /); for (const t of JSON.parse(editorFiles(p)[0].text).tasks) if (t.windows) assert.ok(!t.windows.command.includes('"'), t.windows.command); }
 });
