@@ -22,7 +22,7 @@ jobs:
   small:
     name: Simple English and Greek
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -34,12 +34,91 @@ jobs:
           curl -sS -o /dev/null -D - -H 'Range: bytes=1000000-1004095' https://theoko.github.io/data/tsearch/docs.json | tr -d '\r' | grep -i -E '^(HTTP|content-(range|length|encoding|type)|accept-ranges|access-control|cache-control)'
           for i in 1 2 3 4 5; do curl -sS -o /dev/null -w '%{time_connect} %{time_starttransfer} %{time_total}\n' -H "Range: bytes=$((i * 70000))-$((i * 70000 + 16383))" https://theoko.github.io/data/tsearch/docs.json; done
       - name: Read the dumps
+        timeout-minutes: 15
         run: |
           mkdir -p "$RUNNER_TEMP/pages" && cd lab/tsearch-scale
           for w in simplewiki elwiki; do
-            for f in $(curl -sSf -A static-index-trial/1.0 "$DUMP/index_name=${w}_content/" | grep -o 'href="[^"]*\.bz2"' | cut -d'"' -f2 | sort -u); do
-              case "$f" in http*) u=$f ;; /*) u=https://dumps.wikimedia.org$f ;; *) u=$DUMP/index_name=${w}_content/$f ;; esac
-              echo "$w ${f##*/}"; curl -sSf -A static-index-trial/1.0 --retry 3 "$u" | lbzip2 -dc | node extract.mjs | gzip -1 >> "$RUNNER_TEMP/pages/$w.gz"
+            for f in $(curl -sSf -A static-index-trial/1.0 "$DUMP/index_name=${w}_content/" | grep -o 'href="[^"]*\.bz2"' | cut -d'"' -f2 | sed 's|.*/||' | sort -u); do
+              date +%T; echo "$w $f"; curl -sSf -A static-index-trial/1.0 --retry 3 "$DUMP/index_name=${w}_content/$f" | lbzip2 -dc | node extract.mjs | gzip -1 >> "$RUNNER_TEMP/pages/$w.gz"
             done
-          done; ls -la "$RUNNER_TEMP/pages"
+          done; date +%T; ls -la "$RUNNER_TEMP/pages"
       - run: node --max-old-space-size=12000 lab/tsearch-scale/trial.mjs "$RUNNER_TEMP/far" "$RUNNER_TEMP/pages/simplewiki.gz" "$RUNNER_TEMP/pages/elwiki.gz"
+      - name: The same in a browser
+        run: |
+          mkdir "$RUNNER_TEMP/pw" && (cd "$RUNNER_TEMP/pw" && npm init -y > /dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --silent playwright)
+          export PLAYWRIGHT_FROM=$RUNNER_TEMP/pw/x.js CHROME=$(command -v google-chrome)
+          node lab/tsearch-scale/browser.mjs "$RUNNER_TEMP/far" 60 10 "$RUNNER_TEMP/map.png"; node lab/tsearch-scale/browser.mjs "$RUNNER_TEMP/far" 150 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: map-small
+          path: ${{ runner.temp }}/map.png
+          retention-days: 7
+
+  # A third of the English Wikipedia: 23 of its 67 files. Three machines read one file at a time each, which is as many connections as Wikimedia allows.
+  read:
+    name: Read English, part ${{ matrix.part }}
+    needs: small
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        part: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: sudo apt-get install -y -qq lbzip2 > /dev/null
+      - name: Read the dumps
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/pages" && cd lab/tsearch-scale
+          curl -sSf -A static-index-trial/1.0 "$DUMP/index_name=enwiki_content/" | grep -o 'href="[^"]*\.bz2"' | cut -d'"' -f2 | sed 's|.*/||' | sort -u > "$RUNNER_TEMP/all"
+          wc -l < "$RUNNER_TEMP/all"
+          for f in $(awk -v p="$PART" 'NR % 9 == 1 + 3 * p' "$RUNNER_TEMP/all"); do
+            date +%T; echo "$f"; curl -sSf -A static-index-trial/1.0 --retry 3 -w '%{size_download} bytes in %{time_total} s\n' -o >(lbzip2 -dc | node extract.mjs | gzip -1 >> "$RUNNER_TEMP/pages/en$PART.gz"; touch "$RUNNER_TEMP/done") "$DUMP/index_name=enwiki_content/$f"
+            until [ -e "$RUNNER_TEMP/done" ]; do sleep 1; done; rm "$RUNNER_TEMP/done"
+          done; ls -la "$RUNNER_TEMP/pages"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: en${{ matrix.part }}
+          path: ${{ runner.temp }}/pages
+          retention-days: 1
+          compression-level: 0
+
+  build:
+    name: Build and measure, ${{ matrix.pages }}
+    needs: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        pages: [all, 800000, 200000]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v5
+        with:
+          path: ${{ runner.temp }}/pages
+          merge-multiple: true
+      - name: Build and measure
+        env:
+          PAGES: ${{ matrix.pages }}
+        run: |
+          df -h / | tail -1; P=$RUNNER_TEMP/pages
+          node --max-old-space-size=13000 lab/tsearch-scale/trial.mjs "$RUNNER_TEMP/far" "$P/en0.gz,$P/en1.gz,$P/en2.gz" "" "${PAGES/all/}"
+          df -h / | tail -1
+      - name: The same in a browser
+        run: |
+          mkdir "$RUNNER_TEMP/pw" && (cd "$RUNNER_TEMP/pw" && npm init -y > /dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --silent playwright)
+          export PLAYWRIGHT_FROM=$RUNNER_TEMP/pw/x.js CHROME=$(command -v google-chrome)
+          node lab/tsearch-scale/browser.mjs "$RUNNER_TEMP/far" 60 10 "$RUNNER_TEMP/map.png"; node lab/tsearch-scale/browser.mjs "$RUNNER_TEMP/far" 150 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: map-${{ matrix.pages }}
+          path: ${{ runner.temp }}/map.png
+          retention-days: 7

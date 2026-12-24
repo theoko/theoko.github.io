@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Builds the index of a set of real pages and measures it. Usage: node trial.mjs <folder for the index> <english.gz,…> [greek.gz,…] [limit]
-import fs from 'node:fs'; import { buildIndex } from './build.mjs'; import { ofDumps } from './source.mjs'; import { judge, cases, made } from './judge.mjs'; import { CASES } from '../../tsearch/cases.js';
+import fs from 'node:fs'; import { buildIndex } from './build.mjs'; import { ofDumps } from './source.mjs'; import { judge, cases, made } from './judge.mjs'; import { map } from './tiles.mjs'; import { CASES } from '../../tsearch/cases.js';
 const [dir, en, el, limit] = process.argv.slice(2), split = s => (s || '').split(',').filter(Boolean), say = m => { console.log(m); if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, m + '\n\n'); };
-const { head, times, seconds } = await buildIndex(ofDumps(split(en), split(el), { limit: +limit || Infinity, links: split(en).length > 10 ? 24 : 48 }), dir, { say: console.log }), size = Object.values(head.sizes).reduce((a, b) => a + b, 0);
+const { head, times, seconds, order } = await buildIndex(ofDumps(split(en), split(el), { limit: +limit || Infinity, links: split(en).length > 10 ? 24 : 48 }), dir, { say: console.log }), size = Object.values(head.sizes).reduce((a, b) => a + b, 0);
 say(`RESULT build ${JSON.stringify({ pages: head.pages, words: head.words, names: head.names, links: head.links, entries: head.entries, longest: head.longest, avg: head.avg, sizes: head.sizes, bytesPerPage: +(size / head.pages).toFixed(1), totalMB: Math.round(size / 1e6), seconds: Math.round(seconds), rssMB: Math.round(process.memoryUsage().rss / 1e6), times })}`);
+const { layout, links, ...picture } = await map(order, dir, console.log); say(`RESULT map ${JSON.stringify(picture)}`); for (const k of Object.keys(order)) order[k] = null;
 const own = await judge(dir, CASES.map(c => c.q)); say(`RESULT site queries ${JSON.stringify(own.sum)}`);
 const q = await made(dir, 400), real = await judge(dir, q.map(x => x.q)); say(`RESULT queries from pages ${JSON.stringify({ ...real.sum, found: real.rows.filter((r, i) => r.top.includes(q[i].t)).length })}`); for (const r of [...real.rows].sort((a, b) => a.same - b.same).slice(0, 12)) console.log('least alike', r.same, r.q, r.bytes, r.top.slice(0, 3).join(' | '));
 const c = await cases(dir); say(`RESULT self-test ${JSON.stringify(c)}`);

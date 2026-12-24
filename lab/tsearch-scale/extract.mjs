@@ -6,10 +6,10 @@ const cut = s => { if (s.length <= 720) return s; const x = s.slice(0, 720), i =
 const stats = { lines: 0, pages: 0, links: 0, short: 0, keys: null }; let out = [];
 for await (const line of readline.createInterface({ input: process.stdin, crlfDelay: Infinity })) {
   if (!line) continue; stats.lines++; let d; try { d = JSON.parse(line); } catch { stats.bad = (stats.bad || 0) + 1; continue; } if (d.index && !d.title) continue; d = d._source || d.source || d; stats.keys ||= Object.keys(d).join(',').slice(0, 900);
-  if (d.namespace !== 0 || !d.title || SKIP.test(d.title)) continue; const b = cut(tidy((d.opening_text || '').replace(/\s*\((?:[^()]*(?:listen|pronounced|\/[^()]*\/|IPA)[^()]*)\)/g, ''))); if (b.length < 60) { stats.short++; continue; }
+  if (d.namespace !== 0 || !d.title || SKIP.test(d.title)) continue; const b = cut(tidy((d.opening_text || '').slice(0, 3000).replace(/\s*\([^()]*\)/g, x => (/listen|pronounced|\/.*\/|IPA/.test(x) ? '' : x)))); if (b.length < 60) { stats.short++; continue; }
   // Links to other spaces of the wiki are left out. Of a very long list every n-th is kept, so that one page does not outweigh a hundred.
   let to = (d.outgoing_link || []).filter(x => !SPACE.test(x)).map(x => x.replace(/_/g, ' ')); if (to.length > 48) { const step = to.length / 48; to = Array.from({ length: 48 }, (_, i) => to[Math.floor(i * step)]); }
   const also = otherNames(d.title, (d.redirect || []).filter(r => !r.namespace).map(r => r.title)).slice(0, 8), item = Number(String(d.wikibase_item || '').slice(1)) || 0, known = Math.sqrt((d.popularity_score || 1e-10) * (1 + (d.incoming_links || 0)));
   stats.pages++; stats.links += to.length; out.push(JSON.stringify([d.title, b, item, known, to, also])); if (out.length === 500) { if (!process.stdout.write(out.join('\n') + '\n')) await new Promise(r => process.stdout.once('drain', r)); out = []; }
 }
-if (out.length) process.stdout.write(out.join('\n') + '\n'); console.error(JSON.stringify(stats));
+if (out.length) process.stdout.write(out.join('\n') + '\n'); stats.seconds = Math.round(process.uptime()); console.error(JSON.stringify(stats));

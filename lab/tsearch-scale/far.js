@@ -15,9 +15,9 @@ export class Files {
     this.kept.set(key, p); if (this.kept.size > 400) this.kept.delete(this.kept.keys().next().value); return p;
   }
 }
-/** `get(file, from, to)` for a page: one HTTP Range request. */
+/** `get(file, from, to)` for a page: one HTTP Range request. Without "no-store" Chromium lets requests for the same address wait for one another, and a search takes several times as long. */
 export const overHttp = base => async (file, from, to) => {
-  const r = await fetch(base + file, { headers: { Range: `bytes=${from}-${to - 1}` } }); if (r.status !== 206) throw new Error(`${file}: the host answered ${r.status} and not with a part`); return new Uint8Array(await r.arrayBuffer());
+  const r = await fetch(base + file, { headers: { Range: `bytes=${from}-${to - 1}` }, cache: 'no-store' }); if (r.status !== 206) throw new Error(`${file}: the host answered ${r.status} and not with a part`); return new Uint8Array(await r.arrayBuffer());
 };
 export class Far {
   /** head: the parsed head.json. */
