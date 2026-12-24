@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.116.0 (2026-12-24)
+
+- teddyOS reads the documents in your folder: PDF, Word, PowerPoint, Excel, OpenDocument and EPUB, up to 40 MB each. Before, it read text and code only and passed them over. They are read after the folder is open, in the same frame without a network, and found by their name until then. A word inside a PDF or a presentation is shown with its page. What could not be read is listed under Files with the reason.
+- teddyOS answers questions about the files themselves: "files I changed today", "what was I working on last week", "biggest files", "word documents from last month", "how many files do I have", and in Greek "τι άλλαξα χθες", "μεγαλύτερα αρχεία", "αρχεία αυτής της εβδομάδας". Files shows when each one changed and its size.
+- tSearch: your own files can also be PowerPoint, Excel and OpenDocument tables and presentations. A row of a table stays one line, and a day in Excel is read as a day and not as the number that Excel keeps for it.
+
 ## 3.115.0 (2026-12-24)
 
 - tSearch: the news sites of Greece, from the list of Greece News Sites. "Most visited news sites in Greece", "local news Crete", "how popular is kathimerini.gr", "greek sports sites", and in Greek "τοπικά νέα Χανιά", "εφημερίδες Ηρακλείου", "αθλητικά site". Some sixty regions, islands and towns are known in both languages, and a place without a site of its own gets those of its region. The card says that the list counts how often a site is opened in Chrome, in groups, and that tSearch does not collect the news of the day.
