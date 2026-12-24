@@ -67,18 +67,38 @@ export const togglePaid = (st, id, now = Date.now()) => change(st, id, null, i =
 export const mark = (st, id, shot) => change(st, id, null, () => ({ shot }));
 /** The language of the messages to this guest. */
 export const speak = (st, id, lang) => change(st, id, null, () => ({ lang: known(lang) ? lang : 'en' }));
-export function undo(st, id) { const it = st.items.find(i => i.id === id); if (it && it.status !== 'active' && active(st).some(i => i.hanger === it.hanger)) return { ok: false, error: 'hangerBusy' }; return change(st, id, null, ({ bare, ...i }) => ({ ...i, status: 'active', out: null }), true); }
+export function undo(st, id) {
+  const it = st.items.find(i => i.id === id); if (it && it.status !== 'active' && active(st).some(i => i.hanger === it.hanger)) return { ok: false, error: 'hangerBusy' }; const r = change(st, id, null, ({ bare, ...i }) => ({ ...i, status: 'active', out: null }), true);
+  return r.ok && it.out <= st.night.started ? { ...r, state: { ...r.state, past: st.past.map(p => recount(p, it, r.item)) } } : r;
+}
 /** Finds by hanger number, end of the phone number, or name. */
 export function search(st, q) { q = q.trim(); if (!q) return []; const d = q.replace(/\D/g, ''), low = q.toLowerCase(); return st.items.filter(i => (/^\d+$/.test(q) && (i.hanger === +q || i.was === +q)) || (d.length >= 4 && i.phone.endsWith(d)) || (d.length >= 10 && i.phone.includes(d.slice(-10))) || (!/^[\d\s+]+$/.test(q) && (i.name + ' ' + i.note).toLowerCase().includes(low))).sort((a, b) => (a.status === 'active' ? 0 : 1) - (b.status === 'active' ? 0 : 1) || b.in - a.in); }
 /** The numbers of this night. A coat that stayed from an earlier one is inside, but it was neither taken nor paid tonight: that night has counted it. */
 export function stats(st, now = Date.now()) {
   const l = st.items.filter(i => i.status !== 'cancelled'), here = t => t >= st.night.started, took = l.filter(i => i.paid && here(i.paidAt ?? i.in)), sum = x => cents(x.reduce((s, i) => s + i.price, 0)), card = sum(took.filter(i => i.how === 'card')), came = l.filter(i => here(i.in)), hours = new Map(), k = t => { const d = new Date(t); d.setMinutes(0, 0, 0); return +d; }; for (const i of came) { hours.set(k(i.in), (hours.get(k(i.in)) || 0) + 1); } const ks = [...hours.keys()].sort((a, b) => a - b), series = []; if (ks.length) for (let t = ks[0]; t <= Math.min(k(now), ks[0] + 48 * 36e5); t += 36e5) series.push([t, hours.get(t) || 0]);
-  return { inside: l.filter(i => i.status === 'active').length, total: came.length, returned: l.filter(i => i.status === 'collected').length, paid: sum(took), card, cash: cents(sum(took) - card), unpaid: l.filter(owes).length, free: Math.max(0, st.settings.hangers - active(st).length), series };
+  return { inside: l.filter(i => i.status === 'active').length, total: came.length, returned: l.filter(i => i.status === 'collected' && !(i.out <= st.night.started)).length, paid: sum(took), card, cash: cents(sum(took) - card), unpaid: l.filter(owes).length, free: Math.max(0, st.settings.hangers - active(st).length), series };
 }
 /** The till of tonight. */
 export const drawer = st => till(st.night, st.settings, stats(st));
-/** Closes the night at a moment, which can be earlier than the present. Phone numbers and names go unless the venue chose to keep them. Coats still inside carry over, and so does every coat that came after that moment. */
-export function closeNight(st, now = Date.now()) { const here = { ...st, items: st.items.filter(i => i.in <= now) }, s = stats(here, now), left = active(here).length, last = Math.max(...here.items.flatMap(i => [i.in, i.out || 0]).filter(t => t >= st.night.started && t <= now), 0), money = shut(st.night, st.settings, s, nightOf(last || now)), scrub = i => (st.settings.keepPhones ? i : { ...i, phone: '', name: '' }); return { ...st, night: { started: now }, items: st.items.filter(i => i.in > now || i.status === 'active').map(i => (i.want && i.in <= now ? calm(i) : i)), past: trim([{ from: st.night.started, to: now, total: s.total, returned: s.returned, left, paid: s.paid, ...(money && { till: money }), items: here.items.filter(i => i.status !== 'active').map(scrub) }, ...st.past]) }; }
+/**
+ * What a coat adds to a closed night: whether it came, was given back or stayed, and its money. One that was cancelled in time adds nothing.
+ * These are the numbers of closeNight(), read from the times of the coat, so they can be put right when something about that night is learned later.
+ */
+function worth(p, i) {
+  const out = i?.out ?? i?.in; if (!i || (i.status === 'cancelled' && out <= p.to)) return [0, 0, 0, 0]; const gone = i.status !== 'active' && out <= p.to;
+  const during = t => t >= p.from && t <= p.to; return [during(i.in), gone && out > p.from, i.in <= p.to && !gone, i.paid && during(i.paidAt || i.in) && (i.price || 0)].map(Number);
+}
+/** The same closed night after one coat turned out to be different. What somebody counted in the drawer stays as it was counted. */
+export function recount(p, was, now) { if (p.sums) return p; const a = worth(p, was), d = worth(p, now).map((v, k) => v - a[k]); return d.some(Boolean) ? { ...p, total: p.total + d[0], returned: p.returned + d[1], left: Math.max(0, p.left + d[2]), paid: cents(p.paid + d[3]) } : p; }
+/** A coat that nothing happened to after a moment, and that was gone by then. Only such a coat belongs to a closed night; one that is paid later stays, because its money is of the later night. */
+export const done = (i, t) => i.status !== 'active' && Math.max(i.in, i.out || 0, (i.paid && i.paidAt) || 0) <= t;
+/** A coat as it was at a moment: what left or was paid later was still there and still open. */
+const asOf = (i, t) => { const x = i.status !== 'active' && i.out > t ? { ...i, status: 'active', out: null } : i; return x.paid && x.paidAt > t ? { ...x, paid: false } : x; };
+/** Closes the night at a moment, which can be earlier than the present. Phone numbers and names go unless the venue chose to keep them. Coats still inside carry over, and so does every coat that came or left after that moment. */
+export function closeNight(st, now = Date.now()) {
+  const gone = i => done(i, now), here = { ...st, items: st.items.filter(i => i.in <= now).map(i => asOf(i, now)) }, s = stats(here, now), left = active(here).length, last = Math.max(...here.items.flatMap(i => [i.in, i.out || 0]).filter(t => t >= st.night.started && t <= now), 0), money = shut(st.night, st.settings, s, nightOf(last || now)), scrub = i => (st.settings.keepPhones ? i : { ...i, phone: '', name: '' });
+  return { ...st, night: { started: now }, items: st.items.filter(i => !gone(i)).map(i => (i.want && i.want <= now ? calm(i) : i)), past: trim([{ from: st.night.started, to: now, total: s.total, returned: s.returned, left, paid: s.paid, ...(money && { till: money }), items: st.items.filter(gone).map(scrub) }, ...st.past]) };
+}
 
 const enc = o => b64(new TextEncoder().encode(JSON.stringify(o))), dec = s => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
 /** What travels in a customer's link, after the # so it never reaches a server: ticket id, hanger, venue and time, and the other hangers of the same ticket. No phone number. */
