@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 3.115.0 (2026-12-24)
+
+- tSearch: the news sites of Greece, from the list of Greece News Sites. "Most visited news sites in Greece", "local news Crete", "how popular is kathimerini.gr", "greek sports sites", and in Greek "τοπικά νέα Χανιά", "εφημερίδες Ηρακλείου", "αθλητικά site". Some sixty regions, islands and towns are known in both languages, and a place without a site of its own gets those of its region. The card says that the list counts how often a site is opened in Chrome, in groups, and that tSearch does not collect the news of the day.
+- Ask from Claude has a tool for them, `greek_news_sites`, and its page shows how fresh this list and the winners of prizes are.
+
 ## 3.114.0 (2026-12-24)
 
 - Filing search: with two quarters of one company open, the page shows what changed in the text: sentences that are new, gone or reworded, with the words marked, and those that kept their words and changed only their numbers or dates. All of it, or only the sentences with the phrase, also as a spreadsheet. Tables are not compared. The example at the start has a second made-up quarter for it.
