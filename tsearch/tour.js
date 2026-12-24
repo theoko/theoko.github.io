@@ -1,0 +1,36 @@
+// "what can I ask", "βοήθεια": the kinds of questions that have an answer of their own, with examples. tests/tour.test.mjs asks every one of them, so none can stand here that the search does not know.
+import { fold } from './text.js';
+
+/** [heading, examples in English], and the same in Greek. */
+export const TOUR = {
+  en: [
+    ['Numbers', ['15% of 80', '5 miles in km', '100 dollars in euros', 'bitcoin price', 'prime factors of 360']],
+    ['Days and times', ['days until Easter', 'time in Tokyo', 'full moon January 2027', 'sunset in Athens', 'name day Maria', 'timer 5 minutes']],
+    ['One fact', ['capital of Australia', 'how old is Barack Obama', 'population of Greece', 'country code Greece', 'who painted Guernica']],
+    ['Yes, no, or how much', ['calories in a banana', 'how fast is a cheetah', 'is Greece in the European Union']],
+    ['Lists', ['islands of Greece', 'countries that use the euro', 'what country is +30']],
+    ['Side by side', ['Greece vs Portugal', 'how are Plato and Aristotle connected']],
+    ['Words', ['synonyms of happy', 'opposite of hot', 'how do you say hello in Greek', 'define entropy']],
+    ['Right now', ['weather Athens', 'earthquake today', 'what time is it']],
+    ['Greeks abroad', ['Greek events in Boston this weekend', 'Greek food in Astoria']],
+    ['Markets', ['who owns Nvidia', 'Apple insiders', 'fear and greed']],
+    ['Tools', ['password generator', 'QR code for https://theoko.github.io', 'SOS in Morse code', 'word counter', '#ff8800', 'flip a coin']],
+  ],
+  el: [
+    ['Αριθμοί', ['5 μίλια σε χιλιόμετρα', '100 δολάρια σε ευρώ', 'τιμή bitcoin', '50000 δραχμές σε ευρώ']],
+    ['Ημέρες και ώρες', ['πότε είναι το Πάσχα', 'ώρα Τόκιο', 'πανσέληνος Αυγούστου', 'πότε γιορτάζει η Μαρία', 'ποιος γιορτάζει σήμερα']],
+    ['Ένα στοιχείο', ['πρωτεύουσα της Αυστραλίας', 'πληθυσμός της Ελλάδας', 'ποιος ζωγράφισε την Γκερνίκα']],
+    ['Φαγητό', ['πόσες θερμίδες έχει μια μπανάνα', 'πόση πρωτεΐνη έχει το αυγό']],
+    ['Κατάλογοι', ['νησιά της Ελλάδας', 'χώρες που έχουν ευρώ', 'ποια χώρα έχει κωδικό +30']],
+    ['Λέξεις', ['συνώνυμα του ωραίος', 'πώς λέγεται η πεταλούδα στα αγγλικά', 'τι σημαίνει εντροπία']],
+    ['Τώρα', ['καιρός Αθήνα', 'σεισμός τώρα', 'τι ώρα είναι']],
+    ['Έλληνες στο εξωτερικό', ['ελληνικές εκδηλώσεις στη Βοστώνη', 'ελληνικό φαγητό στην Αστόρια']],
+    ['Εργαλεία', ['ισχυρός κωδικός', 'καλημέρα σε μορς', 'πόσα γράμματα έχει η λέξη θάλασσα', 'κορώνα γράμματα']],
+  ],
+};
+const ASKS = /^(?:help|teddy help|what can (?:i|you|we|teddy) (?:ask|do|answer|find)(?: (?:you|here|teddy|for me))?|what (?:can be asked|do you know|questions can (?:i ask|you answer))(?: here)?|how do(?:es)? (?:i use )?(?:this|teddy|you)(?: search)?(?: work)?|βοηθεια|τι (?:μπορω|μπορουμε) να (?:ρωτησω|ρωτησουμε|κανω|ψαξω)(?: εδω)?|τι (?:μπορεισ να (?:κανεισ|απαντησεισ|βρεισ)|ξερεισ|απαντασ)|σε τι (?:ερωτησεισ )?απαντασ)$/;
+/** { lang } for a search that asks what can be asked, or null. */
+export function tour(query) { const f = fold(String(query)).trim().replace(/\s+/g, ' ').replace(/[?;.!\s]+$/, ''); return ASKS.test(f) ? { lang: /[α-ω]/.test(f) ? 'el' : 'en' } : null; }
+
+/** The card: every example is a search. */
+export const tourCard = (h, note) => ({ tour: (q, box, go) => { box.lang = q.lang; const el = q.lang === 'el'; return [el ? 'ΤΙ ΜΠΟΡΕΙΣ ΝΑ ΡΩΤΗΣΕΙΣ' : 'WHAT YOU CAN ASK', TOUR[q.lang].map(([name, l]) => h('div', { class: 'in-say' }, h('b', {}, name), ': ', l.map((x, i) => [i > 0 && ', ', h('button', { class: 'linkish', type: 'button', onclick: () => go(x) }, x)]))), note(el ? 'Αυτά έχουν δική τους απάντηση. Για όλα τα άλλα γράψε ένα θέμα ή μια ερώτηση και το teddy ψάχνει στις σελίδες του.' : 'These have an answer of their own. For everything else write a topic or a question, and teddy looks through its pages.')]; } });

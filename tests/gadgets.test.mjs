@@ -1,0 +1,28 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { SIGNS, counted, from64, fromMorse, gadget, leap, password, to64, toMorse, toNato } from '../tsearch/gadgets.js'; import { draw, handy } from '../tsearch/handy.js'; import { instant } from '../tsearch/instant.js';
+const DAY = '2026-12-24', is = (q, tool, o = {}) => { const x = gadget(q, DAY); assert.equal(x?.tool, tool, q); for (const [k, v] of Object.entries(o)) assert.deepEqual(x[k], v, `${q}: ${k}`); };
+test('gadgets: passwords of every kind of sign, by chance', () => {
+  is('password generator', 'password', { n: 20 }); is('Generate a password with 32 characters', 'password', { n: 32 }); is('strong password 4', 'password', { n: 8 }); is('ισχυρός κωδικός', 'password', { el: true }); is('φτιάξε μου έναν ισχυρό κωδικό με 24 χαρακτήρες', 'password', { n: 24 }); is('uuid', 'uuid');
+  for (const q of ['password', 'wifi password', 'κωδικός', 'forgot password', 'κωδικός wifi']) assert.equal(gadget(q, DAY), null, q); const seen = new Set(); for (let i = 0; i < 200; i++) { const s = password(12, draw); assert.equal(s.length, 12); assert.ok(SIGNS.every(k => [...s].some(c => k.includes(c))), s); assert.ok(!/[lIO01]/.test(s), s); seen.add(s); } assert.equal(seen.size, 200);
+});
+test('gadgets: Morse in both alphabets, and back', () => {
+  assert.equal(toMorse('Sos me'), '... --- ... / -- .'); assert.equal(toMorse('Ώρα'), '.-- .-. .-'); assert.equal(toMorse('漢'), ''); assert.equal(fromMorse('... --- ...'), 'SOS'); assert.equal(fromMorse('.-- .-. .-', 'el'), 'ΩΡΑ'); assert.equal(fromMorse('.-.-.-.-.-'), '');
+  for (const s of ['HELLO WORLD 42', 'WHAT?']) assert.equal(fromMorse(toMorse(s)), s); assert.equal(fromMorse(toMorse('ΞΕΣΚΕΠΑΖΩ ΤΗΝ ΨΥΧΟΦΘΟΡΑ ΒΔΕΛΥΓΜΙΑ'), 'el'), 'ΞΕΣΚΕΠΑΖΩ ΤΗΝ ΨΥΧΟΦΘΟΡΑ ΒΔΕΛΥΓΜΙΑ');
+  is('sos in morse code', 'morse', { out: '... --- ...' }); is('... --- ...', 'morse', { out: 'SOS', also: 'ΣΟΣ' }); is('καλημέρα σε μορς', 'morse', { out: '-.- .- .-.. .... -- . .-. .-' }); for (const q of ['morse code', 'who invented morse code', '...', '---', '5 - 3', '2-1']) assert.equal(gadget(q, DAY), null, q);
+});
+test('gadgets: the text of a tool keeps its letters as typed', () => {
+  is('qr code for https://example.org/Ab?x=1', 'qr', { text: 'https://example.org/Ab?x=1' }); is('φτιάξε κωδικό QR για https://example.org', 'qr', { text: 'https://example.org' }); is('qr code', 'qr', { text: '', word: true }); is('qr code generator', 'qr', { word: false }); is(`qr code for https://example.org/${'a'.repeat(150)}`, 'qr'); assert.equal(gadget('who invented the qr code', DAY), null);
+  is('base64 encode Γεια', 'base64', { out: to64('Γεια') }); is('base64 decode SGVsbG8=', 'base64', { out: 'Hello' }); is('decode %%% from base64', 'base64', { out: null }); assert.equal(from64(to64('Γεια σου ✦')), 'Γεια σου ✦'); is('url encode a b&c', 'url', { out: 'a%20b%26c' }); is('url decode a%', 'url', { out: null }); is('sha256 of Hello', 'sha', { size: '256', text: 'Hello' });
+  is('Hello in uppercase', 'case', { out: 'HELLO' }); is('Καλημέρα Ελλάδα με κεφαλαία', 'case', { out: 'ΚΑΛΗΜΕΡΑ ΕΛΛΑΔΑ' }); is('write hello backwards', 'backwards', { out: 'olleh' }); is('blonk in nato alphabet', 'nato', { out: 'Bravo Lima Oscar November Kilo' }); assert.equal(toNato('a1'), 'Alfa One'); for (const q of ['base64', 'image to base64', 'sha 256 algorithm', 'nato alphabet']) assert.equal(gadget(q, DAY), null, q);
+});
+test('gadgets: counting letters and words', () => {
+  is('how many r in strawberry', 'letter', { at: [3, 8, 9] }); is("How many r's are in strawberry?", 'letter', { at: [3, 8, 9] }); is('how many z in strawberry', 'letter', { at: [] }); is('πόσα α έχει η λέξη μπανάνα', 'letter', { at: [3, 5, 7] }); is('πόσα γράμματα έχει η λέξη θάλασσα', 'count', { of: 'letters' }); assert.equal(gadget('πόσα γράμματα έχει η λέξη θάλασσα', DAY).n.letters, 7);
+  assert.deepEqual(counted("The cat's mat. Γεια σου!"), { words: 5, letters: 17, signs: 24, vowels: 8, sentences: 2 }); assert.deepEqual(counted(''), { words: 0, letters: 0, signs: 0, vowels: 0, sentences: 0 }); is('is racecar a palindrome', 'palindrome', { yes: true }); is('is hello a palindrome', 'palindrome', { yes: false }); is('word counter', 'counter');
+  for (const q of ['how many letters in the alphabet', 'how many letters are in the greek alphabet', 'how many words in the english language', 'πόσα γράμματα έχει το αλφάβητο', 'what is a palindrome', 'how many a in a row']) assert.equal(gadget(q, DAY), null, q);
+});
+test('gadgets: leap years, the clock, and other cards stay', () => {
+  assert.deepEqual([1900, 2000, 2024, 2026, 2100].map(leap), [false, true, true, false, false]); is('is 2028 a leap year', 'leap', { leap: true, next: 2032 }); is('is it a leap year', 'leap', { year: 2026, leap: false, next: 2028 }); is('επόμενο δίσεκτο έτος', 'leap', { next: 2028 }); is('is 1896 a leap year', 'leap', { next: 1904 }); is('what time is it', 'clock'); is('Τι ώρα είναι;', 'clock');
+  for (const [q, kind] of [['what time is it in tokyo', 'time'], ['50 euros in dollars', 'money'], ['255 in binary', 'handy'], ['5 miles in km', 'unit'], ['hello in greek', 'lexicon']]) assert.equal(instant(q, DAY)?.kind, kind, q); assert.equal(gadget('time', DAY), null);
+});
+test('the moon of a month or a year', () => {
+  const m = q => { const x = handy(q, DAY); return x && [x.phase, x.year, x.month]; }; assert.deepEqual(m('full moon december 2026'), ['full', 2026, 12]); assert.deepEqual(m('full moon in january'), ['full', 2027, 1]); assert.deepEqual(m('πανσέληνος Αυγούστου 2027'), ['full', 2027, 8]); assert.deepEqual(m('new moons 2027'), ['new', 2027, 0]); assert.deepEqual(m('full moon'), ['full', undefined, undefined]); assert.equal(m('full moon party'), null);
+});
