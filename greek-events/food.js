@@ -8,8 +8,10 @@ export function foodQuery(c) {
 }
 
 const KITCHEN = /^(greek|souvlaki|gyros|cypriot|cretan)$/, tokens = t => String(t.cuisine || '').toLowerCase().split(/[;,]/).map(x => x.trim().replace(/_/g, ' ')).filter(Boolean);
+/** Tavernas of another country, as long as nobody calls their kitchen Greek. */
+const ELSEWHERE = /\b(lebanese|lebtav|syrian|turkish|persian|italian[ao]?|trastevere)\b|^la taverna\b/i;
 /** Gyros are also sold next to falafel and kebab in places that are not Greek, and volunteers sometimes call any grill Greek. The name decides then. */
-export function isGreek({ name = '', el = '', food = '' }) { const c = food.toLowerCase().split(/, ?/), said = new RegExp(NAMED + '|gyro|hellas|athen|yeero|yiro', 'i').test(name + ' ' + el); return said || !(/\b(halal|kabobs?|chaap|shawarma|falafel|d[oö]ner)\b/i.test(name) || (!c.includes('greek') && c.some(x => /falafel|kebab|shawarma|halal|turkish|lebanese|arab|middle eastern|persian|indian/.test(x)))); }
+export function isGreek({ name = '', el = '', food = '' }) { const c = food.toLowerCase().split(/, ?/); if (!c.includes('greek') && ELSEWHERE.test(name) && !/greek|hellen/i.test(name)) return false; const said = new RegExp(NAMED + '|gyro|hellas|athen|yeero|yiro', 'i').test(name + ' ' + el); return said || !(/\b(halal|kabobs?|chaap|shawarma|falafel|d[oö]ner)\b/i.test(name) || (!c.includes('greek') && c.some(x => /falafel|kebab|shawarma|halal|turkish|lebanese|arab|middle eastern|persian|indian/.test(x)))); }
 /** A taverna can be Italian and "Greek" can stand in "Greek Street", so a name alone counts only when the kitchen does not say something else. */
 function greek(t) {
   const c = tokens(t); if (c.some(x => KITCHEN.test(x))) return true; const name = [t.name, t['name:en'], t['name:el']].filter(Boolean).join(' '); if (!new RegExp(NAMED, 'i').test(name) && !/greek|greece/i.test(t.origin || '')) return false;

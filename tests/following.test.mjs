@@ -33,6 +33,9 @@ test('following: trades that were years old when they were reported have a line 
   assert.deepEqual(of([T('2019-08-23', 50000), T('2026-07-31', 10000), T('2026-11-12', 1000)]).sort(), [['Test Member (ZZ01) bought $1K to $2K', 'traded Nov 12'], ['Test Member (ZZ01) bought $60K to $120K', '2 trades, traded Aug 23, 2019 to Jul 31, 2026, more than 90 days before the report']]);
   assert.deepEqual(events(LIST, { all: ALL, house: { 79: { name: 'Test Member', district: 'ZZ01', filed: '2027-01-08', year: 2027, trades: [T('2026-12-20', 1000)] } } }).map(e => e.note), ['traded Dec 20, 2026']);
 });
+test('following: a holder who fell under five percent is not called a new one', () => {
+  const of = (pct, form) => events(LIST, { all: ALL, holders: [{ company: 'Applex Inc.', cik: 12, holder: 'BIG FUND LP', pct, shares: 1, form, u: '2/b.txt', f: '2026-05-07' }] })[0]; assert.match(of(4.4, '13G').note, /^Under 5% now/); assert.match(of(0, '13D/A').note, /^Under 5% now/); assert.equal(of(5, '13G').note, 'Says that it seeks no influence'); assert.equal(of(null, '13D').note, 'May seek influence');
+});
 test('following: new means filed since the last look, and never what was there when the company was added', () => {
   const l = events(LIST, SOURCES), mine = { list: LIST.map(x => ({ ...x, n: 1 })), seen: [] }; assert.deepEqual(unseen(mine.list, mine.seen, l), []);
   const half = looked(mine, l.filter(e => e.k === 12), new Set([12])); assert.deepEqual(half.list.map(x => x.n), [undefined, 1]); assert.equal(half.seen.length, 6); assert.deepEqual(unseen(half.list, half.seen, l), []);

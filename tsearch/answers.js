@@ -65,13 +65,13 @@ export function followUp(query, topic) {
   if (!topic) return query; const w = words(query), vague = /^(and|also|what about|how about|και|κι)\b|\b(it|its|they|them|their|he|she|his|her|this|that|these|those|αυτο|αυτοσ|αυτη|αυτα)\b/i.test(w.join(' ')); return vague && w.length < 9 && !w.join(' ').includes(words(topic).join(' ')) ? `${topic} ${query}` : query;
 }
 
-/** Companies ranked by how many separate people and firms reported something about them. A trade that a House member reported more than 90 days after it was made says nothing about now, so it does not count. Buying counts more than selling, since people sell for many reasons. */
+/** Companies ranked by how many separate people and firms reported something about them. A trade that a House member reported more than 90 days after it was made says nothing about now, so it does not count, and neither does a holder who reports to have fallen under 5%. Buying counts more than selling, since people sell for many reasons. */
 export function rankCompanies({ insiders = [], congress = [], holders = [] }) {
   const by = new Map(), get = (key, t, c) => { let g = by.get(key); if (!g) by.set(key, g = { t: t || '', c: c || '', buyers: new Set(), sellers: new Set(), bought: 0, sold: 0, members: new Set(), holders: new Set(), last: '' }); g.t ||= t || ''; g.c ||= c || ''; return g; };
   const names = new Map(), norm = s => words(s || '').filter(w => !/^(inc|corp|corporation|co|company|ltd|plc|holdings|group|class|common|stock|the|sa|nv|de)$/.test(w)).join(' ');
   for (const r of insiders) { if (!r.t) continue; const g = get(r.t, r.t, r.c); names.set(norm(r.c), r.t); (r.b ? g.buyers : g.sellers).add(r.o); g[r.b ? 'bought' : 'sold'] += r.v || 0; if (r.f > g.last) g.last = r.f; }
   for (const r of congress) { if (!r.ticker || !timely(r)) continue; const g = get(r.ticker, r.ticker, r.asset); g.members.add(r.name); if (r.filed > g.last) g.last = r.filed; }
-  for (const r of holders) { const t = names.get(norm(r.company)); if (!t) continue; const g = by.get(t); g.holders.add(r.holder); if (r.f > g.last) g.last = r.f; }
+  for (const r of holders) { const t = names.get(norm(r.company)); if (!t || (r.pct != null && r.pct < 5)) continue; const g = by.get(t); g.holders.add(r.holder); if (r.f > g.last) g.last = r.f; }
   const rows = [...by.values()].map(g => ({ t: g.t, c: g.c.replace(/\s+-\s+(class [a-z] )?(common|ordinary|capital).*$/i, ''), buyers: g.buyers.size, sellers: g.sellers.size, bought: g.bought, sold: g.sold, members: g.members.size, holders: g.holders.size, last: g.last, score: 3 * g.buyers.size + 2 * g.members.size + 2 * g.holders.size + g.sellers.size })); const top = Math.max(1, ...rows.map(r => r.score));
   return rows.map(r => ({ ...r, share: r.score / top })).sort((x, y) => y.score - x.score || y.bought + y.sold - x.bought - x.sold || (x.t < y.t ? -1 : 1));
 }
