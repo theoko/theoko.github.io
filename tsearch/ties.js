@@ -1,7 +1,7 @@
 // "How does the Gaza war link to World War II?": what Wikipedia's pages say about each other, and which page joins two that say nothing. No DOM, and nothing is asked here: ties-card.js brings the pages.
 import { between, relation } from './answers.js';
 import { sentences } from './engine.js';
-import { fold, tidy, words } from './text.js';
+import { fold, tidy, tokens, words } from './text.js';
 
 /** Questions about how two things are related, with the two names in them. The names stand as they were typed. */
 const NAME = '(.{2,80}?)', ENDS = '\\s*[?;.!]*\\s*$', VERB = '(?:link(?:ed)?|relate[ds]?|connect(?:ed|s)?|tie[ds]?|lead|led|contribute[ds]?)', DO = '(?:affect|influence|impact|shape|change|cause|help|inspire|trigger)(?:e?d|s)?';
@@ -35,12 +35,12 @@ export function tied(engine, query) {
   const [x, y] = [0, 1].map(k => { const d = rel && own(rel[k ? 'b' : 'a']); return { ...(l && { name: l[k] }), ...(d && !d.note && !d.own && { title: d.t }), ...(d && !l && { name: d.t }) }; }); return { x, y, rel };
 }
 
-const SKIP = /^(?:see also|references|notes?|further reading|external links|bibliography|sources|citations|footnotes|works cited|gallery|filmography|discography|explanatory notes|in popular culture|literature)$/i;
-/** The text of a page, as Wikipedia gives it with its headings, cut into sentences: { s, part, n }. `part` is the heading above it, "" in the opening. */
+const SKIP = /^(?:see also|references|notes?|further reading|external links|bibliography|sources|citations|footnotes|works cited|gallery|filmography|discography|explanatory notes|in popular culture|literature|παραπομπεσ|δειτε επισησ|πηγεσ|εξωτερικοι συνδεσμοι|βιβλιογραφια|σημειωσεισ|υποσημειωσεισ|αναφορεσ)$/i;
+/** The text of a page, as Wikipedia gives it with its headings, cut into sentences: { s, part, n, p }. `part` is the heading above it, "" in the opening, and p the number of its paragraph. */
 export function cut(text) {
-  const out = []; let part = '', skip = 9; for (const line of String(text).split(/\n+/)) {
-    const m = /^(=+)\s*(.*?)\s*=+$/.exec(line.trim()); if (m) { const deep = m[1].length; if (deep <= skip) skip = SKIP.test(m[2]) ? deep : 9; part = m[2]; continue; } if (skip < 9) continue;
-    for (const s of sentences(tidy(line))) if (s.length > 24) out.push({ s, part, n: out.length });
+  const out = []; let part = '', skip = 9, p = 0; for (const line of String(text).split(/\n+/)) {
+    const m = /^(=+)\s*(.*?)\s*=+$/.exec(line.trim()); if (m) { const deep = m[1].length; if (deep <= skip) skip = SKIP.test(fold(m[2])) ? deep : 9; part = m[2]; continue; } if (skip < 9) continue; p++;
+    for (const s of sentences(tidy(line))) if (s.length > 24) out.push({ s, part, n: out.length, p });
   } return out;
 }
 
@@ -82,16 +82,22 @@ export const claim = s => /\b(?:wrote|writes|written by|said|says|stated|claim(?
 export function evidence({ a, b, direct, through }) { const l = [], add = x => { if (x.s && !l.some(y => y.s === x.s)) l.push({ ...x, told: claim(x.s) }); }; for (const p of [a, b]) direct.filter(x => x.page.title === p.title).forEach(add); for (const t of through) { add(t.first); add(t.then); } add({ s: a.lead, part: '', page: a }); add({ s: b.lead, part: '', page: b }); return l; }
 
 /** What a model in the browser is asked. It sees the sentences and nothing else. */
-export const RULES = 'You explain how two things are related. Use only the numbered sentences you are given. Do not add facts, dates or names that are not in them. Write two to four plain sentences in English, the direct answer first. Leave out every sentence that does not help to answer. After each statement write the number of its sentence in square brackets, such as [2]. Say clearly when the link is only indirect, or only a comparison. Do not take sides. No headings, no lists.';
-export const promptFor = (question, a, b, list) => `Question: ${question}\nThe two things: ${a} and ${b}.\n\nSentences:\n${list.map((x, i) => !x.told && `[${i + 1}] (from the page “${x.page.title}”) ${x.s}`).filter(Boolean).join('\n')}\n\nAnswer:`;
+export const RULES = 'You explain how two things are related. Use only the numbered sentences you are given. Do not add facts, dates or names that are not in them. Write two to four plain sentences in English, the direct answer first. Leave out every sentence that does not help to answer. After each statement write the number of its sentence in square brackets, such as [2]. Do not take sides. No headings, no lists.';
+export const promptFor = (question, a, b, list, direct = true) => `Question: ${question}\nThe two things: ${a} and ${b}.${direct ? '' : ' No sentence names both, so say that the link is indirect.'}\n\nSentences:\n${list.map((x, i) => !x.told && `[${i + 1}] (from the page “${x.page.title}”) ${x.s}`).filter(Boolean).join('\n')}\n\nAnswer:`;
 /** The words of the model cut into text and the numbers of its sources: ['It began ', 2, '.']. A number that is not on the list is left out, and so is a list of all numbers after the last sentence. */
-export function cited(text, n) { return String(text).trim().replace(/\*\*|__|^#+ /gm, '').replace(/(\[\d+\]\s*[.!?])\s*(?:\[\d+\][,\s]*)+$/, '$1').split(/(\[\d+(?:\s*[,–-]\s*\d+)*\])/).flatMap(x => { const m = /^\[(.*)\]$/.exec(x); return m ? m[1].split(/\s*[,–-]\s*/).map(Number).filter(i => i > 0 && i <= n) : x ? [x] : []; }); }
+export function cited(text, n) { return String(text).trim().replace(/\*\*|__|^#+ /gm, '').replace(/(\[[\d\s,–-]+\]\s*[.!?])\s*(?:\[[\d\s,–-]+\][,.\s]*)+$/, '$1').split(/(\[\d+(?:\s*[,–-]\s*\d+)*\])/).flatMap(x => { const m = /^\[(.*)\]$/.exec(x); return m ? m[1].split(/\s*[,–-]\s*/).map(Number).filter(i => i > 0 && i <= n) : x ? [x] : []; }); }
+/** The share of the words of each statement that stand in the sentences it gives as its source, the lowest of all. The question's own words count as well. What follows the last number is held against all sentences. */
+export function backed(text, list, more = '') {
+  const has = l => new Set(tokens(l.map(x => x.s + ' ' + x.page.title + ' ' + (x.part || '')).join(' ') + ' ' + more)), out = []; let said = '', from = [];
+  const close = l => { const w = tokens(said).filter(x => !/^\d$/.test(x)), s = has(l); if (w.length > 2) out.push(w.filter(x => s.has(x)).length / w.length); said = ''; from = []; };
+  for (const x of cited(text, list.length)) { if (typeof x === 'number') from.push(list[x - 1]); else { if (from.length && /\p{L}/u.test(x)) close(from); said += x; } } if (/\p{L}/u.test(said)) close(from.length ? from : list); return out.length ? Math.min(...out) : 1;
+}
 /**
- * Whether what the model wrote can be shown: long enough, with a source, and without a number or a name that is in none of the sentences. A name may have another ending, as Greek has for Greece.
+ * Whether what the model wrote can be shown: long enough, with a source, without a number or a name that is in none of the sentences, and with its words in the sentences that it cites. A name may have another ending, as Greek has for Greece.
  * This finds what was made up out of nothing. It cannot find a wrong reading of a right sentence, so the card says that the text can be wrong.
  */
 export function sound(text, list, more = '') {
   const all = list.filter(x => !x.told).map(x => x.s + ' ' + x.page.title).join(' ') + ' ' + more, plain = String(text).replace(/\[[^\]]*\]/g, ' '), names = all.match(/\p{Lu}[\p{L}]*/gu) || [], digits = new Set(all.match(/\d+/g));
   const from = cited(text, list.length).filter(x => typeof x === 'number');
-  return plain.trim().length > 60 && from.length > 0 && from.every(n => !list[n - 1].told) && (plain.match(/\d+/g) || []).every(n => digits.has(n)) && [...plain.matchAll(/(?<=[\p{L}\p{N},;)’'"”] )["“(]?(\p{Lu}\p{L}{2,})/gu)].every(([, w]) => names.some(n => n.startsWith(w.slice(0, Math.max(3, w.length - 3)))));
+  return plain.trim().length > 60 && from.length > 0 && backed(text, list, more) >= 0.4 && from.every(n => !list[n - 1].told) && (plain.match(/\d+/g) || []).every(n => digits.has(n)) && [...plain.matchAll(/(?<=[\p{L}\p{N},;)’'"”] )["“(]?(\p{Lu}\p{L}{2,})/gu)].every(([, w]) => names.some(n => n.startsWith(w.slice(0, Math.max(3, w.length - 3)))));
 }

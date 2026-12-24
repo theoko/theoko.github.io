@@ -1,0 +1,22 @@
+// The card that answers "why did X fall" and "how does X work": it reads up to three whole pages of Wikipedia and shows the sentences that say it. deep.js has the rules.
+import { h, fill } from '../assets/lib/dom.js';
+import { api } from './compare-card.js';
+import { RULES, apart, core, fits, pick, promptFor, work } from './deep.js';
+import { quoted, writer } from './writer.js';
+
+/** The sentences that answer, or []. known: titles, in that language, of pages that the index has for the question, the best first. */
+export async function dig(query, { kind, el }, known = [], ask = api) {
+  const host = `${el ? 'el' : 'en'}.wikipedia.org`, find = q => ask(host, { action: 'query', list: 'search', srsearch: q, srlimit: '8', srprop: '' }).then(j => (j.query?.search || []).map(x => x.title)), about = core(query), things = core(query, true), [whole, own, causes] = await Promise.all([find(query), find(about), !el ? (kind === 'why' && about ? find('intitle:causes ' + about) : []) : kind === 'what' && things ? find(`${things} (καταστροφή OR μάχη OR άλωση OR σφαγή OR σεισμός OR πολιορκία OR επανάσταση OR πυρκαγιά)`) : []]);
+  const rank = new Map(), vote = (l, w) => l.forEach((t, i) => rank.set(t, (rank.get(t) || 0) + w / (i + 1))); vote(whole, 1); vote(own, 0.8); vote(causes, 1); vote(known, 1.1); const same = t => t === whole[0] && apart(query, t), best = Math.max(...[...rank.keys()].map(t => fits(query, t))), titles = [...rank].map(([t, v]) => [t, v + 1.2 * fits(query, t), fits(query, t)]).filter(([t, , f]) => f > -1 && (f > best - 0.2 || t === known[0] || same(t))).sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]); if (!titles.length) return [];
+  const pages = await Promise.all(titles.map(t => ask(host, { action: 'query', titles: t, redirects: '1', prop: 'extracts|info|pageprops', explaintext: '1', inprop: 'url', ppprop: 'disambiguation' }).then(j => j.query?.pages?.[0], () => null)));
+  return pick(query, kind, pages.filter((p, i, a) => p?.extract && (same(p.title) || !work(p.extract)) && p.pageprops?.disambiguation === undefined && a.findIndex(x => x?.title === p.title) === i).slice(0, 3).map(p => ({ title: p.title, url: p.fullurl, text: p.extract, sure: p.title === whole[0] })));
+}
+/** wait: how long to hold back, so that a question is not sent while it is still being typed. Shows `first` at once, the overview that the index gives, and puts the answer in its place when the pages have one. */
+export function deepCard(query, how, known, first, { live = () => true, wait: ms = 0 } = {}) {
+  const wait = h('p', { class: 'ov-note', role: 'status', style: 'margin:0 0 14px' }, 'Reading whole pages on Wikipedia for an answer…'), box = h('div', {}, first, wait);
+  new Promise(r => setTimeout(r, ms)).then(() => (live() ? dig(query, how, known) : [])).then(list => {
+    if (!live()) return; if (!list.length) return wait.remove(); const parts = l => { const groups = []; for (const s of l) { const g = groups.at(-1); if (g && g.page.title === s.page.title && g.part === s.part) g.l.push(s); else groups.push({ page: s.page, part: s.part, l: [s] }); } return groups.map(g => h('div', { style: 'margin-top:12px' }, h('div', { class: 'ov-note' }, h('b', {}, g.page.title), g.part && `, ${g.part}`), g.l.map(s => quoted(s, list)))); }, rest = list.filter(s => s.more);
+    fill(box, h('div', { class: 'overview' }, h('div', { class: 'ov-label' }, '✦ TEDDY OVERVIEW'), h('div', { class: 'ov-text', ...(how.el && { lang: 'el' }) }, !how.el && list.some(s => !s.told) && writer({ rules: RULES, prompt: promptFor(query, list), list, more: query, live }), parts(list.filter(s => !s.more)), rest.length > 0 && h('details', { style: 'margin-top:12px' }, h('summary', { class: 'ov-note', style: 'cursor:pointer' }, 'More of what was read'), parts(rest))), h('div', { class: 'ov-note' }, 'Word for word from Wikipedia, read just now. CC BY-SA 4.0. The numbers lead to the place of each sentence.')));
+  }, () => wait.remove());
+  return box;
+}
