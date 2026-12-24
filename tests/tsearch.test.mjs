@@ -66,6 +66,7 @@ test('rankings: people count once, buying weighs more than selling, holders matc
   const r = rankCompanies({ insiders: [{ t: 'AA', c: 'Alpha Inc', o: 'P', b: 1, v: 5, f: '2026-01-02' }, { t: 'AA', c: 'Alpha Inc', o: 'P', b: 1, v: 5, f: '2026-01-03' }, { t: 'BB', c: 'Beta Corp', o: 'Q', b: 0, v: 9, f: '2026-01-02' }], congress: [{ ticker: 'BB', asset: 'Beta', name: 'R', filed: '2026-01-04' }], holders: [{ company: 'ALPHA, INC.', holder: 'H', f: '2026-01-05' }] });
   assert.deepEqual(r.map(x => [x.t, x.score, x.last]), [['AA', 5, '2026-01-05'], ['BB', 3, '2026-01-04']]); assert.equal(r[0].bought, 10); assert.equal(r[0].share, 1);
   const house = [['CC', 'R', '2019-08-23'], ['CC', 'S', '2026-01-01'], ['DD', 'R', '2019-08-23']].map(([ticker, name, date]) => ({ ticker, name, date, asset: ticker, filed: '2026-01-04' })); assert.deepEqual(rankCompanies({ congress: house }).map(x => [x.t, x.members]), [['CC', 1]], 'a trade reported years later does not count');
+  const with5 = pct => rankCompanies({ insiders: [{ t: 'AA', c: 'Alpha Inc', o: 'P', b: 1, v: 5, f: '2026-01-02' }], holders: [{ company: 'ALPHA, INC.', holder: 'H', f: '2026-01-05', pct }] })[0].holders; assert.deepEqual([with5(4.9), with5(0), with5(5), with5(null)], [0, 0, 1, 1], 'who fell under 5% is no large holder');
 });
 
 const small = (pages, also) => { const l = pages.map(([t, b, e]) => ({ t, b: `${t}. ${b}`, e: e || 0, links: [] })), ix = build(l, { k: 4 }); ix.also = also; return new Engine(l.map(d => [d.t, d.b, d.e]), ix); };

@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.75.0 (2026-12-24)
+
+- Stock Trends, Holders: a report of less than 5% says "under 5% now" and has a choice of its own. Such a report means that the holder fell below the line, and 187 of the 2,043 here are of that kind. Following says the same, and the company rankings of tSearch no longer count these holders as large ones.
+- The page explains how a holder can own 100%: the percentage is of one class of share, and a founder often holds all shares of a class with more votes.
+- Greek places to eat: tavernas that name another country, such as "Lebanese Taverna", are left out unless the map calls their kitchen Greek. The number on the home page counts only the places that the page shows, 1,381 and not 1,443.
+
 ## 3.74.0 (2026-12-24)
 
 - Following and the tool `company_filings` for Claude: trades that a House member reported more than 90 days after they were made have a line of their own and carry their years. A line read "bought $53K to $445K, 25 trades, traded Aug 23 to Jul 22", and the first of these days was in 2019.
