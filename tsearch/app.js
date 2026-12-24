@@ -15,7 +15,8 @@ import { howMade } from '../stock-trends/sales.js';
 import { MiniMap } from './mini.js';
 import { card } from './cards.js';
 import { beyond } from './beyond.js';
-import { firmOf, siteAsk } from './site.js';
+import { siteAsk } from './site.js';
+import { firmOf } from '../stock-trends/names.js';
 import { SOURCES as FILM, rank, clock } from './videos.js';
 
 // The ways to search stand in the page, so that they are there from the first moment.
@@ -178,7 +179,7 @@ const money = r => (r.v != null ? compact(r.v) : r.lo ? `${compact(r.lo)}${r.hi 
 function pageOf(name) { for (let w = words(name); w.length; w.pop()) { const at = E.titles.get(w.join(' ')); if (at != null && !E.docs[at].note) return E.docs[at]; if (!/^(inc|corp|corporation|co|company|ltd|plc|holdings?|group|nv|sa|se|ag|com|de|new|the|trust|class|[a-z])$/.test(w.at(-1))) return null; } return null; }
 /** Filings about one ticker or company name. A ticker must match whole. */
 function company(f, q) {
-  const ask = siteAsk(q), w = words(q).filter(x => !/^(stock|stocks|share|shares|insider|insiders|ticker|price|fear|greed|and|index)$/.test(x)), sym = w.join('').toUpperCase(), t = f.tickers.find(x => x[0] === sym) || (ask?.kind === 'insiders' && firmOf(f.tickers, ask.name, q, unknown)) || (w.join('').length > 3 && f.tickers.find(x => (' ' + words(x[2]).join(' ') + ' ').startsWith(' ' + w.join(' ') + ' '))); if (!t || !w.length) return null;
+  const ask = siteAsk(q), w = words(q).filter(x => !/^(stock|stocks|share|shares|insider|insiders|ticker|price|fear|greed|and|index)$/.test(x)), sym = w.join('').toUpperCase(), t = f.tickers.find(x => x[0] === sym) || firmOf(f.tickers, ask?.kind === 'insiders' ? ask.name : w.join(' '), q, unknown) || (w.join('').length > 3 && f.tickers.find(x => (' ' + words(x[2]).join(' ') + ' ').startsWith(' ' + w.join(' ') + ' '))); if (!t || !w.length) return null;
   return { t: t[0], name: t[2], rows: [...[...f.insiders, ...f.away].filter(r => r.t === t[0]).map(r => ({ buy: !!r.b, who: r.o, role: r.r, how: howMade([r]), amt: money(r), day: r.d, url: edgar(r.u), src: 'SEC Form 4' })), ...f.congress.filter(r => r.ticker === t[0]).map(r => ({ buy: r.side === 'Buy', who: r.name, role: `House, ${r.dist}`, amt: money(r), day: r.date, url: `https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/${r.year}/${r.id}.pdf`, src: 'House report' }))].sort((a, b) => (a.day < b.day ? 1 : -1)) };
 }
 const finRow = r => h('div', { class: 'fin' }, h('span', { class: 'badge ' + (r.buy ? 'buy' : 'sell') }, r.buy ? 'bought' : 'sold'), h('a', { href: r.url, ...ext }, r.t ? h('b', {}, r.t + ' ') : null, r.who), h('span', { class: 'amt' }, r.amt), h('span', { class: 'sub' }, [r.role, r.how, r.day, r.src].filter(Boolean).join(' · ')));

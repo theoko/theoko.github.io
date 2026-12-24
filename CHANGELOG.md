@@ -10,6 +10,7 @@ Newest first.
 - 0DTE, Forward Test: when no exchange answers the page says so, instead of asking for a moment of patience.
 - tSearch answers from the data of this site what used to bring only pages about the words: "greek events in Chicago this weekend", "greek restaurant in Astoria", "who owns GameStop", "nvidia insider selling", "treasury yields today", "is Python 3.9 still supported" and "how to install Docker", in English and, for events, food and installing, in Greek too. Each card says where its numbers come from and links to the app that has the rest.
 - tSearch no longer makes an overview when the main word of a search is on no page. "Who owns gamestop" was answered with sentences about real estate trusts and suicide, which only share the word "own". The page now names the missing word and asks Wikipedia. The tool for assistants says the same.
+- Stock Trends finds a company by the name that people use. "Google", "Facebook", "Lowe's", "P&G" and "JP Morgan" found nothing, and others led to the wrong one: "Coca-Cola", the example on the page Following, to a bottler, "Zoom" to Zoomcar, "Chase" to a packaging company and "Shell" to its foreign share. The searches of tSearch and its tool for assistants read names the same way.
 - A link can bring a request to Dev Env AI: `/dev-env-ai/?ask=flask+with+postgres`.
 
 ## 3.76.0 (2026-12-24)

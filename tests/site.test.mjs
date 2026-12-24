@@ -1,6 +1,7 @@
 // The questions that tSearch answers from the data of this site, and what it finds. All companies, events and numbers here are made up.
 import { test } from 'node:test'; import assert from 'node:assert/strict';
-import { daysIn, firmOf, placeIn, siteAsk } from '../tsearch/site.js';
+import { daysIn, placeIn, siteAsk } from '../tsearch/site.js';
+import { firmOf } from '../stock-trends/names.js';
 import { CALLED, eventsFor, foodFor, ownersFor, ratesFor, versionFor } from '../tsearch/site-answers.js';
 import { CITIES } from '../greek-events/cities.js'; import { SLUGS } from '../dev-env-ai/doctor.js';
 

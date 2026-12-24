@@ -95,16 +95,3 @@ export function siteAsk(query) {
   }
   return firmAsk(s);
 }
-
-// ---------- companies ----------
-/** What a company's name may end with without being another company: "nvidia" is NVIDIA CORP, and "target" is not Target Hospitality. */
-const TAIL = /^(?:inc|corp|corporation|co|company|companies|cos|ltd|limited|plc|holdings?|group|nv|sa|se|ag|as|ab|spa|lp|llc|com|de|new|the|trust|class|platforms?|technolog(?:y|ies)|international|industries|enterprises|brands|motors?|systems|incorporated|stores|worldwide|global|entertainment|markets|wholesale|automotive|communications|uk|[a-z]|\d)$/;
-const OTHER = { amd: 'AMD', ibm: 'IBM', hp: 'HPQ', gm: 'GM', ge: 'GE', ups: 'UPS', arm: 'ARM', delta: 'DAL', chase: 'JPM', supermicro: 'SMCI', 'super micro': 'SMCI', hims: 'HIMS', google: 'GOOGL', alphabet: 'GOOGL', facebook: 'META', disney: 'DIS', jpmorgan: 'JPM', 'jp morgan': 'JPM', 'jp morgan chase': 'JPM', tsmc: 'TSM', kfc: 'YUM', 'mcdonald': 'MCD', 'mcdonalds': 'MCD', 'exxon': 'XOM', 'att': 'T', 'p g': 'PG' };
-/** The row [ticker, number, name] of a company named in a question. A ticker counts when it is typed in capitals or when "odd" says that no page has the word. Of a name everything must fit: a word more is another company. */
-export function firmOf(all, name, typed = '', odd = () => false) {
-  const n = fold(name).replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); if (!n) return null; const sym = n.replace(/ /g, '-').toUpperCase(), up = new RegExp(`(?<![\\p{L}\\p{N}])${sym.replace('-', '[-. ]')}(?![\\p{L}\\p{N}])`, 'u').test(typed);
-  if (OTHER[n]) return all.find(x => x[0] === OTHER[n]) || null; if (sym.length < 7 && (up || odd(n))) { const x = all.find(y => y[0] === sym); if (x) return x; }
-  const parts = n.split(' '), fits = all.filter(x => { const w = fold(x[2]).replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' '), at = w[0] === 'the' && parts[0] !== 'the' ? 1 : 0; return parts.every((p, i) => w[at + i] === p) && w.slice(at + parts.length).every(y => TAIL.test(y)); });
-  // The shortest name, and of a company with several tickers the shortest one, which is the one at home: SHEL and not RYDAF.
-  const best = fits.reduce((a, b) => (!a || b[2].length < a[2].length ? b : a), null); return best && all.filter(x => x[1] === best[1]).reduce((a, b) => (b[0].length < a[0].length ? b : a));
-}

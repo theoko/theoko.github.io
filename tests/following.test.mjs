@@ -8,6 +8,9 @@ const LIST = [{ k: 12, t: 'AXL', c: 'Applex Inc.' }, { k: 14, t: 'GOX', c: 'Alph
 
 test('following: finds a company by ticker, by name and by a part of it, the shortest name first', () => {
   assert.equal(findCompany(ALL, 'apx')[1], 11); assert.equal(findCompany(ALL, 'applex')[1], 12); assert.equal(findCompany(ALL, 'brq.b')[1], 13); assert.equal(findCompany(ALL, 'quarry')[1], 13); assert.equal(findCompany(ALL, 'qu'), null); assert.equal(findCompany(ALL, ' '), null);
+  // The one at home of several tickers, a name with its signs, and a name that people use and the company does not.
+  const more = [['RYDXF', 21, 'Shellix plc'], ['SHLX', 21, 'Shellix plc'], ['LOX', 22, 'LOXES COMPANIES INC'], ['META', 23, 'Meta Platforms, Inc.'], ['ZCAR', 24, 'Zoomixcar Holdings, Inc.'], ['ZMX', 25, 'Zoomix Communications, Inc.'], ['CKB', 26, 'Cola-Bottle Consolidated, Inc.'], ['CK', 27, 'COLA BOTTLE CO'], ['BQ-A', 28, 'BERQ INC'], ['BQ-B', 28, 'BERQ INC']];
+  for (const [q, t] of [['shellix', 'SHLX'], ["loxe's", 'LOX'], ['Facebook', 'META'], ['zoomix', 'ZMX'], ['cola-bottle', 'CK'], ['bq b', 'BQ-B'], ['bq.a', 'BQ-A'], ['ZCAR', 'ZCAR'], ['bottle', 'CK']]) assert.equal(findCompany(more, q)?.[0], t, q);
 });
 test('following: reads tickers with spaces or commas, names with spaces, and says what it did not find', () => {
   const a = readList(ALL, 'apx axl, berkley quarry; nothing here\nzed & co, AXL'); assert.deepEqual(a.found.map(x => x.t), ['APX', 'AXL', 'BRQ-B', 'ZED']); assert.deepEqual(a.missing, ['nothing here']); assert.deepEqual(readList(ALL, '').found, []);
