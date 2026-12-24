@@ -1,10 +1,12 @@
 // What the files of /data answer to a question that site.js has read. No DOM and no network.
 import { daysIn } from './site.js';
+import { churchesBy, churchesIn, feastDays, townOf } from './feast-days.js';
 import { CITIES } from '../greek-events/cities.js';
 import { sortDays } from '../greek-events/daynames.js';
 import { doubts, keyFor } from '../greek-events/doubt.js';
 import { typeOf } from '../greek-events/big.js';
 import { opening } from '../greek-events/food.js';
+import { finder, plain } from '../greek-events/find.js';
 import { SLUGS, support } from '../dev-env-ai/doctor.js';
 import { TERMS } from '../stock-trends/curve.js';
 
@@ -14,11 +16,18 @@ export const CALLED = { node: 'Node.js', python: 'Python', java: 'Java', go: 'Go
 export const wallIn = (tz, now) => new Date(now).toLocaleString('sv', { timeZone: tz }).replace(' ', 'T').slice(0, 16);
 /** The events of a calendar in the days of the question that are not over yet, and how many services and regular items there are beside them. An event without an end counts as over after two hours. */
 export function eventsFor(ask, j, now = Date.now()) {
-  const c = CITIES.find(x => x.id === ask.city), wall = wallIn(j.tz || c.tz, now), today = wall.slice(0, 10), ago = wallIn(j.tz || c.tz, now - 2 * 36e5), over = e => !e.allDay && e.start.length > 10 && (e.end?.length > 10 ? e.end <= wall : e.start < ago), days = daysIn(ask.s, today, !!ask.only), { from, to } = days, odd = doubts(j.events, c.country);
+  const c = CITIES.find(x => x.id === ask.city), wall = wallIn(j.tz || c.tz, now), today = wall.slice(0, 10), ago = wallIn(j.tz || c.tz, now - 2 * 36e5), over = e => !e.allDay && e.start.length > 10 && (e.end?.length > 10 ? e.end <= wall : e.start < ago), parade = /^(?:parade|παρελασ)/.test(ask.custom || ''), days = (!parade && feastDays(ask.s, today)) || daysIn(ask.s, today, !!ask.only || !!ask.custom), { from, to } = days, odd = doubts(j.events, c.country);
   const all = sortDays(j.events).filter(e => e.kind !== 'day' && !over(e) && (e.start.slice(0, 10) >= from || (e.end || '').slice(0, 10) > from)).sort((a, b) => a.start.localeCompare(b.start)), l = all.filter(e => e.start.slice(0, 10) < to);
-  const main = x => x.filter(e => (ask.wants === 'service' ? e.kind === 'service' : e.kind !== 'service' && e.kind !== 'regular' && (!ask.only || typeOf(e) === ask.only))), count = k => l.filter(e => e.kind === k).length;
-  const row = e => ({ day: e.start.slice(0, 10) < from ? from : e.start.slice(0, 10), time: e.allDay || e.start.length < 11 ? '' : e.start.slice(11, 16), title: e.title, place: e.place || '', source: e.source, url: e.url || '', doubt: odd.get(keyFor(e))?.[0] || '' }), rows = main(l).map(row);
-  return { city: c.en, id: c.id, days, last: plus(to, -1), rows, later: rows.length ? [] : main(all.filter(e => e.start.slice(0, 10) >= to)).slice(0, 3).map(row), services: count('service'), regular: count('regular'), updated: j.updated, sources: j.sources.filter(x => x.events > 0).length };
+  // The church that the question names comes first, and then the churches of the part of the city that it names. Without either, or when they have nothing in these days, it is the whole city.
+  const by = ask.near ? churchesBy(ask.near, j.sources) : [], called = churchesIn(ask.s, j.sources, c.en), named = by.length ? called.filter(x => by.includes(x)) : called, twice = new Set(j.sources.map(x => x.name).filter((n, i, l) => l.indexOf(n) !== i)), host = u => String(u || '').replace(/^https?:\/\/(?:www\.)?/, '').split('/')[0];
+  const from1 = (e, x) => e.source === x.name && (!twice.has(x.name) || host(e.url) === host(x.web)), held = /liturg|λειτουργ/.test(ask.s), about = parade ? t => /(?<!\b(?:post|pre|after|before)\W)\bparade\b(?!\W+(?:dinner|lunch|brunch|practice|meeting))|παρελασ/.test(plain(t)) : ask.custom && finder(ask.custom);
+  const kind = x => x.filter(e => (ask.wants === 'service' ? e.kind === 'service' : ask.wants === 'both' ? e.kind !== 'regular' : e.kind !== 'service' && e.kind !== 'regular' && (!ask.only || typeOf(e) === ask.only)) && (!about || about(e.title))), at = (x, l) => x.filter(e => l.some(c => from1(e, c)));
+  const here = named.length && (ask.wants === 'service' || kind(at(all, named)).length) ? at(all, named) : named.length ? all : by.length && kind(at(l, by)).length ? at(all, by) : all, rite = x => { const y = held && ask.wants === 'service' ? x.filter(e => /lit(?:o?u)rg|λειτουργ/i.test(plain(e.title))) : []; return y.length ? y : x; }, main = x => rite(kind(x)), count = k => l.filter(e => e.kind === k).length;
+  const local = /[α-ω]/.test(ask.s), other = e => /[α-ω]/i.test(plain(e.title)) !== local, same = (a, b) => a.source === b.source && a.start === b.start && a.kind === 'service' && b.kind === 'service' && a.start.length > 10 && (a.url || '') === (b.url || '');
+  // A service that a parish writes in both languages is one line, in the language of the question.
+  const once = x => x.filter((e, i) => !x.some((o, k) => k !== i && same(e, o) && other(e) && !other(o)));
+  const row = e => ({ day: e.start.slice(0, 10) < from ? from : e.start.slice(0, 10), time: e.allDay || e.start.length < 11 ? '' : e.start.slice(11, 16), title: e.title, place: e.place || '', source: e.source, town: townOf(j.sources.find(x => from1(e, x)) || {}), url: e.url || '', doubt: odd.get(keyFor(e))?.[0] || '' }), rows = once(main(here.filter(e => e.start.slice(0, 10) < to))).map(row), missed = here !== all ? '' : named.length ? (named.length > 1 ? 'at a church of this name' : `at ${named[0].name}`) : ask.near ? `in ${ask.near.name}` : '', sole = here !== all ? named : [];
+  return { city: c.en, id: c.id, days, early: !rows.length && from > plus(today, 30), last: plus(to, -1), rows, later: rows.length ? [] : main(here.filter(e => e.start.slice(0, 10) >= to)).slice(0, 3).map(row), services: count('service'), regular: count('regular'), updated: j.updated, sources: j.sources.filter(x => x.events > 0).length, part: here !== all && !named.length ? ask.near.name : '', missed, named: sole.length, churches: (named.length ? named : missed ? by.filter(x => x.kind === 'church') : []).slice(0, 3).map(x => ({ name: x.name, town: townOf(x), web: x.web || '', phone: x.phone || '', read: x.events > 0 })) };
 }
 const meters = (a, b) => { const k = Math.PI / 180, x = (b.lon - a.lon) * k * Math.cos((a.lat + b.lat) / 2 * k), y = (b.lat - a.lat) * k; return Math.hypot(x, y) * 6371000; };
 /** Places to eat of one kind, the nearest first when the question names a part of the city. What the map says about their hours comes with them. */
