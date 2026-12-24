@@ -39,7 +39,7 @@ $('#folder').addEventListener('change', e => { const l = [...e.target.files], na
 
 // ---------- Search ----------
 const row = (title, sub, act, tag) => { const inside = [h('span', { class: 'grow' }, h('b', {}, title), sub && h('small', {}, sub)), tag && h('span', { class: 'tag' }, tag), h('span', { class: 'go', 'aria-hidden': 'true' }, '›')]; return typeof act === 'string' ? h('a', { class: 'line', href: act, ...(/^\.\.|^#/.test(act) ? {} : away) }, inside) : h('button', { class: 'line', type: 'button', onclick: act }, inside); };
-const SOURCE = { portal: 'Guide', 'your files': 'Your files', 'built-in': 'Help' }, web = (q, first) => row(`Search the web for “${q.length > 48 ? q.slice(0, 48).trimEnd() + '…' : q}”`, first ? 'Best for recipes, delivery, and places near you' : 'Opens tSearch, for what is not on this computer', `../tsearch/?q=${encodeURIComponent(q)}`);
+const SOURCE = { portal: 'Guide', 'your files': 'Your files', 'built-in': 'Help' }, web = (q, first, live) => row(`Search the web for “${q.length > 48 ? q.slice(0, 48).trimEnd() + '…' : q}”`, live ? 'tSearch answers this one itself and asks a service for it' : first ? 'Best for recipes, delivery, and places near you' : 'Opens tSearch, for what is not on this computer', `../tsearch/?q=${encodeURIComponent(q)}`);
 const found = r => row(r.title, r.snippet.replace(/\s+/g, ' ').slice(0, 160), () => reader(r), SOURCE[r.source]);
 async function copy(text, then) { try { await navigator.clipboard.writeText(text); toast(then); } catch { body.append(h('label', { class: 'f pad' }, 'The browser did not allow copying. Take it from here:', h('textarea', { rows: 8, readonly: true, value: text }))); } }
 
@@ -65,7 +65,7 @@ function goal(i) {
 }
 function idle() {
   const on = [grants.files && `“${root}”`, grants.web && 'the guide', grants.help && 'built-in help'].filter(Boolean), off = [!grants.files && 'your files', !grants.web && 'search the web', !grants.help && 'built-in help'].filter(Boolean);
-  fill(body, h('p', { class: 'idle' }, on.length ? 'Try “work on …” for a project, “reply to my WhatsApp messages”, or type any question, in English or in Greek.' : 'Everything is turned off. Open Permissions to turn on what teddyOS may search.', on.length > 0 && ` Looking in: ${on.join(', ')}.`), h('div', { class: 'tries' }, [...(grants.files ? ['files I changed this week', 'biggest files'] : ['what is teddyOS']), 'reply to my messages', 'work on theoko/filing-search', 'pizza near me', 'privacy'].map(q => h('button', { class: 'btn sm', type: 'button', onclick: () => { ask.value = q; run(q); } }, q))), off.length > 0 && h('div', { class: 'off' }, h('span', {}, `Turned off: ${off.join(', ')}`), h('button', { class: 'btn sm', type: 'button', onclick: () => show('permissions') }, 'Change permissions')));
+  fill(body, h('p', { class: 'idle' }, on.length ? 'Try “work on …” for a project, “reply to my WhatsApp messages”, or type any question, in English or in Greek.' : 'Everything is turned off. Open Permissions to turn on what teddyOS may search.', on.length > 0 && ` Looking in: ${on.join(', ')}.`), h('div', { class: 'tries' }, [...(grants.files ? ['files I changed this week', 'biggest files'] : ['what is teddyOS']), 'reply to my messages', 'work on theoko/filing-search', 'days until easter', 'pizza near me', 'privacy'].map(q => h('button', { class: 'btn sm', type: 'button', onclick: () => { ask.value = q; run(q); } }, q))), off.length > 0 && h('div', { class: 'off' }, h('span', {}, `Turned off: ${off.join(', ')}`), h('button', { class: 'btn sm', type: 'button', onclick: () => show('permissions') }, 'Change permissions')));
 }
 /** Files by when they changed, how large they are or what kind they are. */
 const stamp = t => new Date(t).toLocaleString('en-US', { month: 'short', day: 'numeric', ...(new Date(t).getFullYear() !== new Date().getFullYear() ? { year: 'numeric' } : { hour: 'numeric', minute: '2-digit' }) }), about = f => [f.path !== f.name && f.path, f.time > 0 && stamp(f.time), f.size >= 0 && size(f.size)].filter(Boolean).join(' · ');
@@ -75,6 +75,8 @@ function stock(want, most = 30) {
   if (r.list.length > most) fill(more, h('div', { class: 'pad' }, h('button', { class: 'btn sm', type: 'button', onclick: () => fill(more, r.list.slice(most, 1000).map(line), r.list.length > 1000 && note(`and ${nf(r.list.length - 1000)} more.`)) }, `Show ${nf(Math.min(r.list.length, 1000) - most)} more`)));
   return [head(r.title), r.list.length > 0 && note(`${size(r.bytes)} together${want.count || !want.ends ? `: ${r.kinds.slice(0, 8).map(([e, n]) => `${nf(n)} ${e}`).join(', ')}${r.kinds.length > 8 ? ` and ${r.kinds.length - 8} other kinds` : ''}` : ''}. In “${root}”, only the kinds that can be read here.`), !r.list.length && note(`Nothing in “${root}” fits. Only the kinds that can be read here are counted.`), r.list.slice(0, most).map(line), more];
 }
+/** The answer itself, when the question has one that needs no service. The part of tSearch that knows them comes with the first question. */
+let knows = null; const theAnswers = () => (knows ||= import('./answers.js').catch(() => { knows = null; return null; })), day = () => new Date().toLocaleDateString('sv');
 /** A Greek request is understood by its English, and stays as it was typed. */
 const own = (i, query) => ({ ...i, query, options: i.options.map(o => ({ ...o, query })) });
 /** Words that stand further inside a file than the search above looks. */
@@ -89,7 +91,9 @@ async function run(text) {
   if (help === null && grants.help) bad ||= 'The built-in help did not load.';
   const said = [bad && note(bad, true), still(), o.notes.map(t => note(t))], hits = o.results.map(found); const whole = grants.files && !bad && terms(q).length > 0, more = none => { if (whole) deeper(q, o.results.filter(r => r.source === 'your files').map(r => r.url), mine, none); }, none = !hits.length && !bad && note(terms(q).length ? `Nothing found in what is turned on.${o.denied.length ? ` Turned off: ${o.denied.join(', ').toLowerCase()}.` : ''}` : 'Type a word to look for.');
   if (first) { fill(body, first, hits.length > 0 && [head('Also found'), hits], said); return i.kind === 'project' ? undefined : more(); }
-  if (o.webFirst) { fill(body, web(q, true), said, hits.length > 0 && [head('Also on this computer'), hits]); return more(); } fill(body, hits, said, !whole && none, web(q)); more(none);
+  const a = forced ? null : await theAnswers(), kind = a?.known(q, day()) || ''; if (mine !== turn) return; const told = kind === 'here' && a.answer(q, x => { ask.value = x; run(x); }, () => mine === turn);
+  if (told) { const all = o.results.filter(r => r.matched >= r.terms && (r.terms > 1 || r.source === 'your files')).map(found); fill(body, told, all.length > 0 && [head('Also found'), all], bad && note(bad, true), still(), web(q)); return more(); }
+  if (o.webFirst || kind) { fill(body, web(q, true, kind), said, hits.length > 0 && [head('Also on this computer'), hits]); return more(); } fill(body, hits, said, !whole && none, web(q)); more(none);
 }
 /** One result, whole. */
 async function reader(r) {
@@ -122,6 +126,6 @@ const real = () => fill(body, h('h2', { class: 'pad' }, 'The real teddyOS'), h('
 const VIEWS = { search: () => run(ask.value), files: shelf, permissions, real }, mark = () => { for (const b of document.querySelectorAll('.dock [data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === view)); $('#top').hidden = view !== 'search'; };
 function show(v) { view = v; turn++; mark(); VIEWS[v](); if (v === 'search') ask.focus({ preventScroll: true }); }
 for (const b of document.querySelectorAll('.dock [data-view]')) b.addEventListener('click', () => { filter = ''; show(b.dataset.view); });
-let typing = 0; ask.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => run(ask.value), 160); }); $('#top').addEventListener('submit', e => { e.preventDefault(); clearTimeout(typing); run(ask.value); });
+let typing = 0; ask.addEventListener('input', () => { theAnswers(); clearTimeout(typing); typing = setTimeout(() => run(ask.value), 160); }); $('#top').addEventListener('submit', e => { e.preventDefault(); clearTimeout(typing); run(ask.value); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && view === 'search' && ask.value) { ask.value = ''; run(''); ask.focus(); } });
 const clock = () => { $('#clock').textContent = new Date().toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); }; clock(); setInterval(clock, 20000); mark(); idle();

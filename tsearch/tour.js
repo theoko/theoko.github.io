@@ -7,6 +7,7 @@ export const TOUR = {
     ['Numbers', ['15% of 80', '5 miles in km', '100 dollars in euros', 'bitcoin price', 'prime factors of 360']],
     ['Days and times', ['days until Easter', 'when does winter end', 'days in February 2028', 'next public holiday in Greece', 'long weekends 2027 UK', 'time in Tokyo', 'full moon January 2027', 'next solar eclipse', 'sunset in Athens', 'name day Maria', 'world book day', 'what world day is it today', 'timer 5 minutes']],
     ['What is on', ['next F1 race', 'Coachella 2027', 'Cannes Film Festival 2027', 'next marathon', 'when is the Met Gala', 'next Greek election']],
+    ['Recipes', ['how to make tzatziki', 'συνταγή για μουσακά', 'pancake recipe']],
     ['What is in it', ['calories in a banana', 'protein in 200 g of chicken breast', 'foods high in iron', 'vitamin C in an orange', 'nutrition facts lentils']],
     ['Clothes, wishes and VAT', ['how to get red wine out of a shirt', 'laundry symbols', 'how to tie a tie', 'new year wishes', 'what do Greeks say at a wedding', 'VAT in Germany', 'Instagram post size']],
     ['The year', ['how many days are left in the year', 'working days in March 2027 in Greece', 'what percentage of the year has passed', 'how many Fridays are in 2027', 'what time is New Year in Tokyo', 'which country celebrates New Year first', 'New Year around the world']],

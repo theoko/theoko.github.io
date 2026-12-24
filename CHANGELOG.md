@@ -25,6 +25,9 @@ Newest first.
 - "Can you freeze milk", "μπορώ να βάλω το γάλα στην κατάψυξη", "how long does butter last", "fridge temperature" and "oven temperature conversion" have an answer
 - "pH scale", "pH λεμονιού", "offside rule", "roman numerals", "IBAN format Greece", "braille alphabet" and "Άννα σε μπράιγ" have an answer. An IBAN that somebody types is not looked at
 - "Why is the ocean salty", "how does wifi work", "why do onions make you cry", "why did the Challenger explode", "γιατί ο ουρανός είναι μπλε" and "πώς φτιάχνεται το γυαλί" get the sentence that answers. Before, about half of such questions got the wrong page or the wrong sentence: a product or a band of the same name, or what the thing causes instead of what causes it. tSearch now also tells "why is it called", "what is it for" and "how is it made" apart
+- "How to make tzatziki", "pancake recipe" and "συνταγή για μουσακά" show what you need and what to do, from the Wikibooks Cookbook, with grams, millilitres and Celsius behind the American measures
+- teddyOS answers questions itself: "15% of 80", "days until Easter", "who won Euro 2004", "πότε γιορτάζει η Μαρία", first aid, name days, public holidays and the other lists of tSearch. It asks no service for them, and says so when a question needs one, such as the weather
+- "What time is it" in tSearch counts the seconds again. The clock stood still
 
 ## 3.147.0 (2026-12-24)
 
