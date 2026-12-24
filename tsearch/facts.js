@@ -1,6 +1,8 @@
 // "capital of Italy", "πότε γεννήθηκε ο Σωκράτης": reads which fact of which subject a search asks for, and turns what Wikidata says into words. No DOM and no network here, so tests can import it.
-import { fold, words } from './text.js';
+import { fold, tokens, words } from './text.js';
 import { dateText, fact, pagesOf, valid } from './compare.js';
+import { isGreek, sameNoun } from './greek.js';
+import { OVER, TRAITS, TRAIT_ASKS } from './traits.js';
 
 /** What can be asked: the kind of the value (i: names, d: a date, n: a number with its measure, s: a text) and how it is called in English and Greek. */
 export const PROPS = {
@@ -9,7 +11,7 @@ export const PROPS = {
   P569: ['d', 'Born', 'Γέννηση'], P19: ['i', 'Born in', 'Γεννήθηκε'], P570: ['d', 'Died', 'Θάνατος'], P20: ['i', 'Died in', 'Πέθανε'], P509: ['i', 'Cause of death', 'Αιτία θανάτου'], P1196: ['i', 'Manner of death', 'Θάνατος από'], P26: ['i', 'Married to', 'Σύζυγος'], P40: ['i', 'Children', 'Παιδιά'], P22: ['i', 'Father', 'Πατέρας'], P25: ['i', 'Mother', 'Μητέρα'], P800: ['i', 'Known for', 'Γνωστά έργα'],
   P2048: ['n', 'Height', 'Ύψος', 'length'], P2044: ['n', 'Elevation', 'Υψόμετρο', 'length'], P2043: ['n', 'Length', 'Μήκος', 'length'], P2047: ['n', 'Duration', 'Διάρκεια', 'time'], P2067: ['n', 'Mass', 'Μάζα', 'mass'], P2386: ['n', 'Diameter', 'Διάμετρος', 'length'], P2120: ['n', 'Radius', 'Ακτίνα', 'length'], P2054: ['n', 'Density', 'Πυκνότητα', 'dense'], P246: ['s', 'Symbol', 'Σύμβολο'], P1086: ['n', 'Atomic number', 'Ατομικός αριθμός', ''], P2101: ['n', 'Melts at', 'Σημείο τήξης', 'heat'], P2102: ['n', 'Boils at', 'Σημείο βρασμού', 'heat'],
   P2131: ['n', 'Economy (GDP)', 'ΑΕΠ', 'usd'], P2250: ['n', 'Life expectancy', 'Προσδόκιμο ζωής', 'time'], P610: ['i', 'Highest point', 'Ψηλότερο σημείο'], P1589: ['i', 'Lowest point', 'Χαμηλότερο σημείο'], P474: ['s', 'Calling code', 'Κωδικός κλήσης'], P47: ['i', 'Borders', 'Συνορεύει με'], P17: ['i', 'Country', 'Χώρα'], P85: ['i', 'Anthem', 'Ύμνος'], P1128: ['n', 'Employees', 'Εργαζόμενοι', ''], P2139: ['n', 'Revenue', 'Έσοδα', 'usd'], P159: ['i', 'Based in', 'Έδρα'],
-  P582: ['d', 'Ended', 'Τέλος'], P580: ['d', 'Began', 'Αρχή'], P576: ['d', 'Ended', 'Τέλος'], P157: ['i', 'Killed by', 'Σκοτώθηκε από'], P127: ['i', 'Owned by', 'Ανήκει'], P749: ['i', 'Part of the company', 'Ανήκει στην εταιρεία'], P1346: ['i', 'Won by', 'Νίκησε'], P991: ['i', 'Won by', 'Νίκησε'],
+  P582: ['d', 'Ended', 'Τέλος'], P580: ['d', 'Began', 'Αρχή'], P576: ['d', 'Ended', 'Τέλος'], P157: ['i', 'Killed by', 'Σκοτώθηκε από'], P127: ['i', 'Owned by', 'Ανήκει'], P749: ['i', 'Part of the company', 'Ανήκει στην εταιρεία'], P1346: ['i', 'Won by', 'Νίκησε'], P991: ['i', 'Won by', 'Νίκησε'], ...TRAITS,
 };
 /** Ways to ask. p: the facts to look for, the first one that is known counts. en and el: the noun, as in "noun of X"; ask: whole questions, where N is the subject. loose: "X noun" works too, when X is a page. age, when, lasted and where are put together from several facts. */
 const ASK = [
@@ -37,9 +39,10 @@ const ASK = [
   { p: 'P474', en: '(?:country|calling|dialling|dialing|phone) code', el: '(?:τηλεφωνικοσ )?κωδικοσ(?: κλησησ| χωρασ)?' }, { p: 'P47', en: 'neighbou?rs|neighbou?ring countries|borders', el: 'γειτονεσ|συνορα', ask: ['(?:what|which) countries (?:border|are next to) N', 'με ποι(?:εσ χωρεσ|α κρατη|ουσ) συνορευει N'] }, { p: 'P17', ask: ['(?:what|which) country is N in', 'in (?:what|which) country is N', 'σε ποια χωρα (?:ειναι|βρισκεται|ανηκει) N'] }, { p: 'P85', en: '(?:national )?anthem', el: '(?:εθνικοσ )?υμνοσ' },
   { p: 'P1128', en: 'number of employees', ask: ['how many employees does N have', 'how many people work (?:at|for) N', 'ποσουσ εργαζομενουσ εχει N'] }, { p: 'P2139', en: 'revenue', el: 'εσοδα' }, { p: 'P159', en: 'headquarters|head office', el: 'εδρα', loose: 1, ask: ['where is N (?:based|headquartered)', 'που εδρευει N'] },
   // The widest ways to ask come last.
+  ...TRAIT_ASKS,
   { p: 'when', ask: ['when did N (?:happen|take place|occur)', 'when (?:was|were) N', 'ποτε (?:εγινε|συνεβη|ηταν|διεξαχθηκε) N'] }, { p: 'where', ask: ['where (?:is|are|was|were) N (?:located|situated)', 'where (?:is|are) N', 'που (?:ειναι|βρισκεται|βρισκονται) N'] },
 ];
-const EN = '(?:(?:what|which|who)(?:[\'’]?s| is| are| was| were)? )?(?:the )?(?:current |present )?', EL = '(?:(?:ποιοσ|ποια|ποιο|ποιοι|ποιεσ) )?(?:(?:ειναι|ηταν) )?(?:(?:ο|η|το|οι|τα) )?(?:σημεριν(?:οσ|η) )?', THE = '(?:(?:the|a|an|του|τησ|των|τη|την|τον|το|τα|στη|στην|στο|στον|στα|στισ|στουσ|η|ο|οι|τισ|τουσ) )?';
+const EN = '(?:(?:what|which|who)(?:[\'’]?s| is| are| was| were)? )?(?:the )?(?:current |present )?', EL = '(?:(?:ποιοσ|ποια|ποιο|ποιοι|ποιεσ) )?(?:(?:ειναι|ηταν) )?(?:(?:ο|η|το|οι|τα) )?(?:σημεριν(?:οσ|η) )?', THE = '(?:(?:the|a|an|ενασ|μια|ενα|ενοσ|μιασ|του|τησ|των|τη|την|τον|το|τα|στη|στην|στο|στον|στα|στισ|στουσ|η|ο|οι|τισ|τουσ) )?';
 const re = s => new RegExp(`^${s}$`, 'd'), N = THE + '(.{2,70}?)', world = '(?: (?:in|of|on) (?:the )?(?:world|earth|planet)| στον κοσμο| του κοσμου| στη γη| τησ γησ)?';
 const RULES = ASK.flatMap(a => { const p = a.p.split(' '), out = [], put = (s, o) => out.push({ p, re: re(s), ...o }); if (a.earth) put(`(?:${EN}(?:${a.en})|${EL}(?:${a.el}))${world}`, { earth: 1 }); for (const q of a.ask || []) put(q.replace('N', () => N)); if (a.en) { put(`${EN}(?:${a.en}) (?:${a.by ? 'by|of' : a.earth ? 'of|in|on' : 'of|in|for'}) ${N}`); put(`${EN}${N}['’]s (?:${a.en})`); if (a.loose) put(`${EN}${N} (?:${a.en})`, { loose: 1 }); } if (a.el) put(`${EL}(?:${a.el}) ${N}`); return out; });
 /** { p, name, loose, earth } for a search that asks for one fact, or null. The name is as it was typed. */
@@ -48,9 +51,16 @@ export function asked(query) {
   for (const r of RULES) { const m = r.re.exec(f); if (!m) continue; if (r.earth) return { p: r.p, name: 'Earth', earth: true, loose: false }; const [a, b] = m.indices[1]; if (/^(?:when|where)$/.test(r.p[0]) && /^(?:my|your|our|his|her|their|nearest|closest|it|this|that|here|there|everyone|everybody|last time|εδω|εκει|αυτ\p{L}+|κοντινοτερ\p{L}+|πιο κοντιν\p{L}+|τελευταια φορα)(?!\p{L})/u.test(f.slice(a, b))) return null; return { p: r.p, name: q.slice(a, b), loose: !!r.loose, earth: false }; } return null;
 }
 /** Is the answer a number about the subject itself? Then the page of the subject is the one to read. A capital or a founder has a page of its own. */
-export const stays = a => !!a && !a.loose && !a.earth && /^(?:P1082|P2046|age)$/.test(a.p[0]);
+export const stays = a => !!a && !a.loose && !a.earth && (/^(?:P1082|P2046|age)$/.test(a.p[0]) || (a.p[0] in TRAITS && WORKS[a.p[0]] == null));
+/** Facts that only a film, a book or a game has, and the word that finds one of that name: the actors of “Titanic” are those of the film, not of the ship. */
+export const WORKS = { P161: 'film', P57: 'film', P58: 'film', P400: 'video game', P144: '', P50: '', P86: '', P577: '', P175: '' };
 /** The pages of the index that the name can mean, at most three. A loose one has to be a page, and the search must not be a page itself: "venture capital" is no capital. */
 export function subjects(engine, a, query) { const l = pagesOf(engine, a.name); if (a.loose && (!l.length || pagesOf(engine, query).length)) return null; return l.slice(0, 3); }
+/** The page whose title has the name and a word or two more, for when nothing is called just that: “Messi” is Lionel Messi and “pandas” are the giant ones. A word that stands in many titles, such as war, names none of them. */
+export function nearly(engine, a) {
+  const n = tokens(a.name), has = t => { const l = tokens(String(t || '').replace(/\s*\([^)]*\)$/, '')); return l.length > n.length && l.length <= n.length + 2 && n.every(w => l.some(x => x === w || (isGreek(w) && sameNoun(w, x)))); };
+  const l = n.length && !a.earth ? engine.search(a.name).hits.map(h => h.d).filter(d => !d.own && !d.note && (has(d.t) || has(d.e))) : []; return l.length < 4 ? l[0] || null : null;
+}
 
 const L = { el: 'el-GR', en: 'en-US' }, WORDS = { trillion: 'τρισ.', billion: 'δισ.', million: 'εκατ.', years: 'χρόνια', year: 'χρόνος', days: 'ημέρες', day: 'ημέρα', hours: 'ώρες', hour: 'ώρα', minutes: 'λεπτά', minute: 'λεπτό', seconds: 'δευτερόλεπτα', second: 'δευτερόλεπτο' }, MONTHS = 'Ιανουαρίου Φεβρουαρίου Μαρτίου Απριλίου Μαΐου Ιουνίου Ιουλίου Αυγούστου Σεπτεμβρίου Οκτωβρίου Νοεμβρίου Δεκεμβρίου'.split(' ');
 export const greekNumber = s => s.replace(/[\d.,]*\d/g, n => n.replace(/[.,]/g, c => (c === '.' ? ',' : '.'))).replace(/^\$(.*)$/, '$1 δολάρια').replace(/[a-z]+/g, w => WORDS[w] || w);
@@ -72,7 +82,7 @@ export function told(claims, p, lang, today, self = '') {
     const n = from && to && yearsBetween(from, to), x = day(from), y = day(to), days = x?.d && y?.d && x.y > 0 ? Math.round((Date.UTC(y.y, y.m - 1, y.d) - Date.UTC(x.y, x.m - 1, x.d)) / 864e5) + 1 : 0; if (!n || n.n < 0 || (!days && !n.n)) return null; const many = (k, one, more) => `${k.toLocaleString(L[lang])} ${k === 1 ? one : more}`;
     return { p, label: el ? 'Διάρκεια' : 'Lasted', text: days && days < 731 ? (el ? many(days, 'ημέρα', 'ημέρες') : many(days, 'day', 'days')) : `${n.about ? (el ? 'περίπου ' : 'about ') : ''}${el ? many(n.n, 'χρόνος', 'χρόνια') : many(n.n, 'year', 'years')}`, note: `${date(from)}${el ? ' έως ' : ' to '}${date(to)}`, said: true };
   }
-  const [kind, , , measure] = PROPS[p], f = fact(claims, [p, '', kind, measure]); if (!f) return null; if (f.ids) return { p, label: name(p), ids: f.ids };
+  const [kind, , , measure] = PROPS[p], f = fact(claims, [p, '', kind, measure]); if (!f) return null; if (f.ids) return { p, label: OVER[p] && valid(claims[p], kind).every(s => s.qualifiers?.P582) ? OVER[p][el ? 1 : 0] : name(p), ids: f.ids };
   if (kind === 'd') { const t = date(first(claims, p)); return t ? { p, label: name(p), text: t, note: '' } : null; } if (kind === 's') return { p, label: name(p), text: f.text, note: '' };
   const text = measure === '' ? f.n.toLocaleString(L[lang], { maximumFractionDigits: 2 }) : el ? greekNumber(f.text) : f.text; return { p, label: name(p), text, note: f.year ? String(f.year) : '' };
 }
@@ -81,4 +91,4 @@ export const needs = p => ({ age: ['P569', 'P570', 'P571'], when: ['P585', 'P580
 /** Names in the language of the search, with their English page: [{ name, title }]. */
 export function called(entities, ids, lang) { return ids.map(id => { const e = entities?.[id], name = e?.labels?.[lang]?.value || e?.labels?.en?.value || e?.labels?.mul?.value; return name && { id, name, title: e.sitelinks?.enwiki?.title || '' }; }).filter(Boolean); }
 /** Whether a page is called just like the name. */
-export const same = (title, name) => words(title.replace(/\s*\([^)]*\)$/, '')).join(' ') === words(name).join(' ');
+export const same = (title, name) => { const a = words(title.replace(/\s*\([^)]*\)$/, '')), b = words(name); return a.length === b.length && a.every((w, i) => w === b[i] || (isGreek(w) && sameNoun(b[i], w))); };

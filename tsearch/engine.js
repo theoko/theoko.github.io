@@ -5,7 +5,7 @@ import { Titles, spoken } from './titles.js';
 import { Speller, close, otherKeys, price, room } from './spell.js';
 import { unpack } from './pack.js';
 import { Cases, isGreek, root, sameNoun } from './greek.js';
-import { NEAR, alike, asksMost, clause, plainer, rank, says, superlative, worldly } from './told.js'; import { mostGreek } from './most.js'; import { deed, who } from './deeds.js'; import { EVERYDAY } from './everyday.js';
+import { NEAR, alike, asksMost, clause, plainer, rank, says, superlative, worldly } from './told.js'; import { mostGreek } from './most.js'; import { seat } from './seat.js'; import { deed, who } from './deeds.js'; import { EVERYDAY } from './everyday.js';
 const K1 = 1.3, B = 0.6, NONE = [], TOLD = 1.4;
 export class Engine {
   /** docs: [[title, text, greekTitle | 0, noteName?, sourceTitles?]], ix: output of build.js, ready: output of pack.js. Without it every page is read here. */
@@ -63,7 +63,7 @@ export class Engine {
     query = plainer(query); const greek = mostGreek(query), raw = greek === query ? [] : words(query);
     // “Πλίνιος ο Νεότερος” is a name and no question for the youngest one.
     const turned = greek !== query && !this.names.find(query).some(f => { const s = 'ο ' + raw.slice(f.from, f.to).join(' '); return f.to - f.from > 1 && mostGreek(s) !== s; }); if (turned) query = greek;
-    const w = words(query), most = turned || w.some(x => superlative(x) !== x), found = this.names.find(query).filter(f => !most || f.to - f.from > 1 || !worldly(w[f.from])); if (!found.length) return { found, text: most ? w.filter(x => !worldly(x)).map(superlative).join(' ') : query, whole: null };
+    const w = words(query), most = turned || w.some(x => superlative(x) !== x), found = this.names.find(query).filter(f => !(w.length > 1 && f.to - f.from === 1 && VERBS.has(w[f.from]))).filter(f => !most || f.to - f.from > 1 || !worldly(w[f.from])); if (!found.length) return { found, text: most ? w.filter(x => !worldly(x)).map(superlative).join(' ') : query, whole: null };
     // What is left in Greek, such as "discovered", finds nothing in English texts, unless a title has it.
     const idle = x => !tokens(x).length || (isGreek(x) && !this.noun(x)), text = w.flatMap((x, i) => { const f = found.find(f => i >= f.from && i < f.to); return f ? (i === f.from ? [this.docs[f.i].t.replace(/\s*\([^)]*\)$/, '')] : []) : superlative(x) !== x ? [superlative(x)] : most && worldly(x) ? [] : idle(x) && isGreek(x) ? [] : [x]; }).join(' ');
     return { found, text, whole: found.length === 1 && w.every((x, i) => (i >= found[0].from && i < found[0].to) || (idle(x) && superlative(x) === x)) ? found[0].i : null };
@@ -139,13 +139,15 @@ export class Engine {
     const at = res.about ?? null, near = at != null && at < this.base ? new Set([at, ...this.nb[at]]) : null;
     const hits = res.hits.filter(h => !near || h.d.own || near.has(h.d.i)).slice(0, 8), lead = hits.find(h => !h.d.own)?.d, said = new Set((res.by || []).map(x => x.s));
     // “The eighth-largest country” does not answer which one is the largest. When no page says that, only what speaks of a largest country stays.
-    const ask = said.size || at != null || !asksMost(res.ask) ? null : res.ask, none = !!ask && !hits.some(h => !h.d.own && this.told(h.d, ask) > 0.4), rest = none ? ask.seq.slice(2) : [], beside = (s, d) => { if (!ask) return false; const r = rank(s, ask, d.t), t = none && r > 0 ? new Set(tokens(`${d.t} ${s}`)) : null; return r < 0 || (none && (!r || !rest.every(w => t.has(w)))); };
+    const ask = said.size || at != null || !asksMost(res.ask) ? null : res.ask, none = !!ask && !hits.some(h => !h.d.own && this.told(h.d, ask) > 0.4), rest = none ? ask.seq.slice(2) : [], other = seat(q), beside = (s, d) => { if (other && !d.own && other(s, d.t, sentences(d.b).slice(0, 14))) return true; if (!ask) return false; const r = rank(s, ask, d.t), t = none && r > 0 ? new Set(tokens(`${d.t} ${s}`)) : null; return r < 0 || (none && (!r || !rest.every(w => t.has(w)))); };
     hits.forEach((h, r) => sentences(h.d.b).slice(0, 14).forEach((s, n) => { const t = new Set(tokens(s)), title = new Set(tokens(h.d.t + ' ' + h.d.e)); const c = Math.max(part(t, n === 0 ? title : null), h.d.own && also.length ? also.filter(w => t.has(w)).length / also.length : 0), opens = n === 0 && (h.d.i === at || (h.d === lead && h.parts.words > 0.3)); const tells = said.has(s); if (beside(s, h.d) || !opens && !tells && (c < 0.5 || s.length < 40)) return; cand.push({ s, d: h.d, n, c: opens || tells ? 1 : c, x: (tells ? 3 : opens ? 2 : c) + 0.5 * h.score / res.hits[0].score - 0.07 * r - 0.05 * n - (s.length > 320 ? 0.2 : 0), t }); }));
     // Next to a sentence with the whole question, one with half of it is about something else.
     const full = Math.max(0, ...cand.map(c => c.c)); cand.sort((a, b) => b.x - a.x); const pick = []; for (const c of cand) { if (pick.length === max) break; if ((c.c < 0.7 * full && c.d !== lead) || pick.filter(p => p.d === c.d).length > (c.d.i === at ? 2 : 1) || pick.some(p => overlap(p.t, c.t) > 0.6)) continue; pick.push(c); } return pick.length ? pick.sort((a, b) => res.hits.findIndex(h => h.d === a.d) - res.hits.findIndex(h => h.d === b.d) || a.n - b.n) : null;
   }
   snippet(d, q, max = 230) { const S = sentences(d.b); let best = 0, bs = -1; S.forEach((s, n) => { const t = new Set(tokens(s)); let c = 0; for (const w of q) if (t.has(w) || alike(w).some(x => t.has(x))) c += this.idf(w) + 0.5; c -= n * 0.02; if (c > bs) { bs = c; best = n; } }); let s = S[best] || d.b; if (s.length < 110 && S[best + 1]) s += ' ' + S[best + 1]; if (s.length <= max) return s; const at = words(s).length ? firstHit(s, q) : 0, from = Math.max(0, Math.min(at - 70, s.length - max)); return (from ? '…' + s.slice(from).replace(/^\S*\s/, '') : s).slice(0, max).replace(/\s+\S*$/, '') + '…'; }
 }
+/** Greek verbs that look like a name in another case: “μιλάνε” is not Milan and “γράφει” no desk. */
+const VERBS = new Set(['μιλανε', 'γραφει']);
 /** Lets the page draw and take input. A message comes back at once, a timer would wait four milliseconds each time. */
 const breath = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
 const overlap = (a, b) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n / Math.min(a.size, b.size || 1); };
