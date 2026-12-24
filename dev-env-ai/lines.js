@@ -41,8 +41,8 @@ export function pick(t, want, os) {
 }
 const uvHas = (v, os) => (os === 'win' ? `(cmd /c 'uv python find ${v} 2>&1' | Select-Object -First 1) -like '*python*.exe'` : `command -v uv >/dev/null 2>&1 && uv python find ${v} >/dev/null 2>&1`);
 const dots = v => v.replace(/\./g, '\\.');
-/** Does the first line that a program prints name this line of it? Neither a date nor a part of a longer number counts. Without double quotes for PowerShell, because VS Code puts its own around it. */
-const says = (check, v, os) => (os === 'win' ? `(cmd /c '${check} 2>&1' | Select-Object -First 1) -match '(^|[^0-9.-])${dots(v)}([^0-9]|$)'` : `grep -qE '(^|[^0-9.-])${dots(v)}([^0-9]|$)' <<< "$(${check} 2>&1 | head -n 1)"`);
+/** Does the first line that a program prints name this line of it? Neither a date nor a part of a longer number counts, and neither does the message that there is no such program: it can hold the number too, as in “line 22: node: command not found”. Only Java writes its version where others write their errors. Without double quotes for PowerShell, because VS Code puts its own around it. */
+const says = (check, v, os, java = check.startsWith('java ')) => (os === 'win' ? `(cmd /c '${check} ${java ? '2>&1' : '2>nul'}' | Select-Object -First 1) -match '(^|[^0-9.-])${dots(v)}([^0-9]|$)'` : `${java ? 'command -v java >/dev/null 2>&1 && ' : ''}grep -qE '(^|[^0-9.-])${dots(v)}([^0-9]|$)' <<< "$(${check} ${java ? '2>&1' : '2>/dev/null'} | head -n 1)"`);
 const listed = (list, v, os) => (os === 'win' ? `@(cmd /c '${list} 2>&1') -match '^${dots(v)}\\.'` : `grep -q '^${dots(v)}\\.' <<< "$(${list} 2>/dev/null)"`);
 /** Every line that this page can install, as { id, os, line, commands }. */
 export const everyLine = () => Object.entries(LINES).flatMap(([id, l]) => ['mac', 'win', 'linux', 'fedora', 'arch'].flatMap(os => (l[os]?.have || (l[os] ? (id === 'node' ? ['20', '22', '24', '26'] : ['3.11']) : [])).map(line => ({ id, os, line, commands: l[os].make(line) }))));

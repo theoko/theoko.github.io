@@ -11,7 +11,7 @@ import { responder as respond, serve, started } from '../assets/lib/mcp.js';
 import { ABOUT, asker } from './ask.js';
 import { choose } from './repo.js';
 
-const INFO = { name: 'supportbot', title: 'supportbot', version: '3.86.0', websiteUrl: 'https://theoko.github.io/supportbot/' };
+const INFO = { name: 'supportbot', title: 'supportbot', version: '3.87.0', websiteUrl: 'https://theoko.github.io/supportbot/' };
 export const first = async () => JSON.parse(await readFile(new URL('../assets/vendor/fastapi-docs/docs.json', import.meta.url), 'utf8'));
 /** The Markdown files of a folder. Links to other places, hidden folders and installed packages are not followed. */
 export async function pagesOf(folder) {
