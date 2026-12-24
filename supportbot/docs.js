@@ -14,7 +14,8 @@ export function split(md) {
 }
 /** A line of text without the marks of Markdown. The marks of code stay, so that the page can show it as code. */
 export function inline(s) {
-  return s.split(/(`+[^`]+`+)/).map((t, i) => (i % 2 ? t.replace(/^`+|`+$/g, '`') : tags(t.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)(?:\{[^}]*\})?/g, '$1').replace(/\{\.[^}]*\}/g, '').replace(/(\*\*|__)(?=\S)(.*?\S)\1/g, '$2').replace(/(?<![\w*])\*(?=\S)([^*]*?\S)\*(?!\w)/g, '$1')))).join('').replace(/\*\*/g, '').replace(/[ \t]+/g, ' ').trim();
+  // A link around a name of code would be torn apart below, where code is kept as it is.
+  return s.replace(/!?\[([^[\]]*`[^[\]]*)\]\([^()\s]*(?:\([^()\s]*\)[^()\s]*)*(?:\s+"[^"]*")?\)(?:\{[^}]*\})?/g, '$1').split(/(`+[^`]+`+)/).map((t, i) => (i % 2 ? t.replace(/^`+|`+$/g, '`') : tags(t.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)(?:\{[^}]*\})?/g, '$1').replace(/\{\.[^}]*\}/g, '').replace(/(\*\*|__)(?=\S)(.*?\S)\1/g, '$2').replace(/(?<![\w*])\*(?=\S)([^*]*?\S)\*(?!\w)/g, '$1')))).join('').replace(/\*\*/g, '').replace(/[ \t]+/g, ' ').trim();
 }
 /** The lines of a file that an include asks for, such as "1:4,9". Everything without it. */
 export function lines(text, pick) { const l = text.replace(/\s+$/, '').split('\n'); if (!pick) return l.join('\n'); return pick.split(',').flatMap(p => { const [a, b] = p.split(':').map(Number); return l.slice((a || 1) - 1, p.includes(':') ? b || l.length : a); }).join('\n'); }
