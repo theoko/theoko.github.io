@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { between, files, insiderWeeks, letterOf, quarterEnd, weekly, weekOf, weeks, yearOf } from '../stock-trends/year.js'; import { Moves } from '../stock-trends/puts.js'; import { tellSold } from '../stock-trends/sales.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { between, daysBack, files, insiderWeeks, letterOf, quarterEnd, weekly, weekOf, weeks, yearOf } from '../stock-trends/year.js'; import { Moves } from '../stock-trends/puts.js'; import { tellSold } from '../stock-trends/sales.js';
 const E = ['2026-01-09', '2026-01-16', '2026-01-23', '2026-01-30'];
 test('year: weeks end on the last day, and each takes the last price printed in it', () => {
   assert.deepEqual(weeks(12), [1, 6, 11]); assert.deepEqual(weekly([1, 2, 3, 0, 4, 0, 0, 0, 0, 0, 0, 0]), [2, 4, 0]); assert.deepEqual(weekly([]), []); assert.deepEqual(weekly([0, 123.456, 0, 0, 0, 0, 0]), [123.5, 0]);
@@ -38,4 +38,12 @@ test('year: a week says how much of its sales nobody chose on that day', () => {
   tellSold(s.trades, foot, new Set(['c1', 'd1'])); assert.deepEqual(s.trades.map(t => t.way), ['t', 'd', '', 'd', undefined, ''], 'a footnote of another person or of a purchase does not count, and the box does');
   const w = insiderWeeks(E, [s]); assert.deepEqual(w, { ABC: [[1, 1, 70, 3, 1900, 1600], [3, 0, 0, 1, 60]] }); const f = files(W, { ABC: price }, w).A; assert.deepEqual(yearOf(f, 'ABC').list.filter(x => x.insiders).map(x => [x.insiders.sold, x.insiders.set]), [[1900, 1600], [60, 0]]);
   const row = (o, x) => ({ f: '2026-03-11', d: '2026-03-10', b: 0, o, v: 100, ...x }), y = yearOf({ ...f, till: '2026-02-10' }, 'ABC', [], { since: '2026-03-04', rows: [row('A', { w: 't' }), row('B', { w: '' }), row('C', { x: 1 })] }); assert.deepEqual([y.list.at(-3).insiders?.sold ?? y.list.find(x => x.insiders?.sellers === 3).insiders.sold, y.list.find(x => x.day >= '2026-03-10').insiders.set], [300, 200]);
+});
+
+test('the day of each price: how many trading days before the end of its week it was printed', () => {
+  const a = [1, 2, 3, 0, 4, 0, 0, 0, 0, 0, 0, 0]; assert.equal(daysBack(a), '02-'); assert.equal(daysBack([]), ''); assert.equal(daysBack([0, 7, 0, 0, 0, 0, 0]), '0-'); assert.deepEqual([...daysBack(a)].map(x => x !== '-'), weekly(a).map(x => x > 0), 'a day for every price and for nothing else');
+  const f = files(W, { ABC: price, ABD: price }, {}, '2026-02-10', { ABC: '0123' }).A; assert.deepEqual(f.b, { ABC: '0123' }); assert.ok(yearOf(f, 'ABD'), 'a share without its days is drawn as before');
+  // From the files of the SEC, where a price belongs to the trading day before the one of its line. The second share is printed on two days of every five.
+  const m = new Moves(), days = Array.from({ length: 251 }, (_, i) => new Date(Date.UTC(2026, 0, 2 + i)).toISOString().slice(0, 10).replaceAll('-', '')), line = (d, id, t, i) => `${d}|${id}|${t}|1|MADE UP|${i % 2 ? '20.20' : '20.00'}`; m.add([...days.map((d, i) => line(d, '000000001', 'EVERY', i)), ...days.map((d, i) => line(d, '000000002', 'SOME', i >> 1)).filter((_, i) => i % 5 === 1 || i % 5 === 3)].join('\n'));
+  const y = m.done().year; assert.equal(y.weeks.length, 50); assert.equal(y.b.EVERY, '0'.repeat(50)); assert.equal(y.b.SOME, '2'.repeat(50)); assert.equal(y.v.SOME.length, 50);
 });
