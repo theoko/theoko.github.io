@@ -6,8 +6,9 @@ const LANGS = { el: ['Greek', 'ελληνικ', 'modern greek'], grc: ['Ancient 
   sv: ['Swedish', 'σουηδικ'], nb: ['Norwegian', 'νορβηγικ'], da: ['Danish', 'δανικ', 'δανεζικ'], fi: ['Finnish', 'φινλανδικ'], ar: ['Arabic', 'αραβικ'], he: ['Hebrew', 'εβραικ'], hy: ['Armenian', 'αρμενικ'], ka: ['Georgian', 'γεωργιανικ'], fa: ['Persian', 'περσικ', 'farsi'], hi: ['Hindi', 'ινδικ', 'χιντι'], cmn: ['Chinese', 'κινεζικ', 'κινεζ', 'mandarin'], ja: ['Japanese', 'ιαπωνικ', 'γιαπωνεζικ'], ko: ['Korean', 'κορεατικ'], la: ['Latin', 'λατινικ'], eo: ['Esperanto', 'εσπεραντο'] };
 const names = Object.entries(LANGS).flatMap(([code, l]) => l.map(n => [code, n.toLowerCase()])).sort((a, b) => b[1].length - a[1].length), LANG = `(${names.map(([, n]) => (/[α-ω]/.test(n) ? `${n}(?:α|η)?` : n)).join('|')})`;
 const codeOf = s => names.find(([, n]) => (/[α-ω]/.test(n) ? s.startsWith(n) : s === n))?.[0];
-/** The name of a language for the card. */
-export const langName = code => LANGS[code]?.[0] || code;
+/** The name of a language for the card, in Greek as it stands after "στα": every one of them ends in -ά there. */
+export const langName = (code, el) => (el && LANGS[code] ? LANGS_EL[code] || LANGS[code][0] : LANGS[code]?.[0] || code);
+const LANGS_EL = { el: 'ελληνικά', grc: 'αρχαία ελληνικά', en: 'αγγλικά', fr: 'γαλλικά', es: 'ισπανικά', de: 'γερμανικά', it: 'ιταλικά', pt: 'πορτογαλικά', nl: 'ολλανδικά', tr: 'τουρκικά', sq: 'αλβανικά', bg: 'βουλγαρικά', ro: 'ρουμανικά', ru: 'ρωσικά', uk: 'ουκρανικά', pl: 'πολωνικά', cs: 'τσεχικά', hu: 'ουγγρικά', sh: 'σερβοκροατικά', sv: 'σουηδικά', nb: 'νορβηγικά', da: 'δανικά', fi: 'φινλανδικά', ar: 'αραβικά', he: 'εβραϊκά', hy: 'αρμενικά', ka: 'γεωργιανά', fa: 'περσικά', hi: 'χίντι', cmn: 'κινεζικά', ja: 'ιαπωνικά', ko: 'κορεατικά', la: 'λατινικά', eo: 'εσπεράντο' };
 
 const A = '(?:the |an? |some )?', IS = '(?:(?:what|which) (?:is|are) |what[\'’]?s |give me |find |tell me )?', X = '(.{1,40}?)', THE = '(?:ο |η |το |οι |τα |τη |την |τον |του |τησ |μια |ενασ |ενα |τησ λεξησ |τη λεξη |η λεξη )?', IN = '(?:στα |στη |στην |σε )', SAY = '(?:λεγεται|λεγονται|λενε|λεμε|λεω|να πω|θα πω|θα ελεγα|γραφεται|γραφουν|γραφω|ειναι)';
 const RULES = [

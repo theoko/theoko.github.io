@@ -3,7 +3,7 @@ import { pascha } from '../greek-events/feasts.js';
 import { amount, fold, greek } from './figures.js';
 import { nameDays, whoHas } from './namedays.js'; import { bell } from './bell.js';
 import { MOONS } from './moons.js';
-import { DAY, at, iso, nth, plus, utc, western } from './days.js';
+import { DAY, at, iso, nth, plus, utc, western } from './days.js'; import { dayName, tongue } from './tongue.js';
 
 const gap = (a, b) => Math.round((utc(b) - utc(a)) / DAY), real = d => (!Number.isNaN(utc(d)) && iso(utc(d)) === d ? d : null);
 /** The same day some months later, or the last one of a shorter month. */
@@ -33,7 +33,7 @@ export function named(words, { today, el, past = false }) {
   const w = WEEK.findIndex(re => re.test(s.replace(/^(?:next|last|this|επομενη|προηγουμενη) /, ''))), now = new Date(utc(today)).getUTCDay(); if (w >= 0) return fixed(plus(today, past ? -((now - w + 7) % 7 || 7) : (w - now + 7) % 7 || 7));
   const year = /[\s,]+(?:in |of |το |του )?(\d{4})$/.exec(s), y = year && +year[1]; if (year) s = s.slice(0, year.index);
   // Nine years, for 29 February around 2100.
-  const pick = (f, name = '', note) => { const said = (date, set) => ({ date, name, set, ...(note ? { note: typeof note === 'string' ? note : note(date) } : {}) }), days = y => [f(y) || []].flat(); if (y !== null) return days(y).length ? said(days(y)[0], true) : null; for (let k = 0; k < 9; k++) { const l = days(+today.slice(0, 4) + (past ? -k : k)).filter(d => (past ? d <= today : d >= today)); if (l.length) return said(past ? l.at(-1) : l[0], false); } return null; };
+  const pick = (f, name = '', note) => { const said = (date, set) => ({ date, name, set, ...(note ? { note: typeof note === 'function' ? note(date, el) : note[el ? 1 : 0] } : {}) }), days = y => [f(y) || []].flat(); if (y !== null) return days(y).length ? said(days(y)[0], true) : null; for (let k = 0; k < 9; k++) { const l = days(+today.slice(0, 4) + (past ? -k : k)).filter(d => (past ? d <= today : d >= today)); if (l.length) return said(past ? l.at(-1) : l[0], false); } return null; };
   const west = /^(?:western|catholic) |^καθολικο /.test(s) || / των καθολικων$/.test(s), east = !west && (el || /^(?:greek|orthodox) |^ορθοδοξο /.test(s)), bare = s.replace(/^(?:(?:greek|orthodox|western|catholic|ορθοδοξο|καθολικο) )+| των καθολικων$/g, ''), move = MOVES.find(([re]) => re.test(bare));
   if (move) { if (y !== null && !(y >= 1583 && y <= 4099)) return null; const [, n, name] = move, o = east || bare === 'pascha'; return pick(o ? orthodox(n) : catholic(n), n ? `${name} in the ${o ? 'Orthodox Church' : 'Western churches'}` : o ? 'Orthodox Easter' : 'Easter in the Western churches'); }
   for (const [re, f, name, note] of [...FIXED, ...MOONS]) if (re.test(s)) return pick(f, name, note);
@@ -41,9 +41,11 @@ export function named(words, { today, el, past = false }) {
   return null;
 }
 
-const OLD = 'Counted in today’s calendar. Greece kept the Julian one until 1923, so an old Greek date can be 12 or 13 days off.', STEPS = [[/^(?:days?|η?μερ(?:α|εσ))$/, 'day', (d, n) => plus(d, n)], [/^(?:weeks?|εβδομαδ(?:α|εσ))$/, 'week', (d, n) => plus(d, 7 * n)], [/^(?:months?|μην(?:α|εσ))$/, 'month', months], [/^(?:years?|χρονο|χρονια|ετη)$/, 'year', (d, n) => months(d, 12 * n)]];
+/** These words are counted from today, also at the end of a stretch that began on another day. */
+const NEAR = /^(?:today|now|tomorrow|yesterday|σημερα|τωρα|αυριο|μεθαυριο|χθεσ|χτεσ)$/;
+const OLD = ['Counted in today’s calendar. Greece kept the Julian one until 1923, so an old Greek date can be 12 or 13 days off.', 'Μετρημένο με το σημερινό ημερολόγιο. Η Ελλάδα είχε το Ιουλιανό έως το 1923, οπότε μια παλιά ελληνική ημερομηνία μπορεί να διαφέρει κατά 12 ή 13 ημέρες.'], STEPS = [[/^(?:days?|η?μερ(?:α|εσ))$/, 'day', (d, n) => plus(d, n)], [/^(?:weeks?|εβδομαδ(?:α|εσ))$/, 'week', (d, n) => plus(d, 7 * n)], [/^(?:months?|μην(?:α|εσ))$/, 'month', months], [/^(?:years?|χρονο|χρονια|ετη)$/, 'year', (d, n) => months(d, 12 * n)]];
 /** "90 days", "a week" from a day -> { date, said: "90 days" } or null. */
-function step(words, from, sign) { const a = amount(words + ' '), l = a && STEPS.find(([re]) => re.test(a.rest.trim())); return l && a.v % 1 === 0 && a.v >= 0 && a.v <= 100000 ? { date: l[2](from, sign * a.v), said: `${a.v.toLocaleString('en-US')} ${l[1]}${a.v === 1 ? '' : 's'}` } : null; }
+function step(words, from, sign, count) { const a = amount(words + ' '), l = a && STEPS.find(([re]) => re.test(a.rest.trim())); return l && a.v % 1 === 0 && a.v >= 0 && a.v <= 100000 ? { date: l[2](from, sign * a.v), said: count(a.v, l[1], true) } : null; }
 /** When the clocks change: on the last Sundays of March and October in the European Union, on the second Sunday of March and the first of November in the United States. The EU has set its dates up to 2031. */
 function clocks(y, today) {
   const eu = y => [{ date: nth(y, 3, 0, -1), way: 'forward' }, { date: nth(y, 10, 0, -1), way: 'back' }], us = y => [{ date: nth(y, 3, 0, 2), way: 'forward' }, { date: nth(y, 11, 0, 1), way: 'back' }], here = +today.slice(0, 4), next = f => (y ? f(y) : [...f(here), ...f(here + 1)].filter(x => x.date >= today).slice(0, 1));
@@ -54,8 +56,8 @@ function clocks(y, today) {
  * The answer to a question about days, or null. Kinds: `days` (how far a day is), `on` (which day it is), `span` (between two days), `easter` (a feast in both churches), `names` (the name days of a name), `nameday` (the names of a day), `bell` (the hours of the stock market) and `clocks`.
  */
 export function dates(text, today) {
-  const s = fold(text).replace(/’/g, "'").replace(/[\s?;!]+$/, ''), el = greek(s), day = (words, past, from = today) => named(words, { today: from, el, past }), old = d => (d < '1923-03-01' ? { note: OLD } : {}); let m, d;
-  const far = (x, unit) => x && { kind: 'days', date: x.date, name: x.name, days: gap(today, x.date), ...(unit ? { unit } : {}), ...old(x.date), ...(x.note ? { note: x.note } : {}) }, on = (date, said, note) => ({ kind: 'on', date, said, days: gap(today, date), ...old(date), ...(note ? { note } : {}) });
+  const s = fold(text).replace(/’/g, "'").replace(/[\s?;!]+$/, ''), el = greek(s), day = (words, past, from = today) => named(words, { today: NEAR.test(words.trim()) ? today : from, el, past }), old = d => (d < '1923-03-01' ? { note: OLD[el ? 1 : 0] } : {}), { count, from: since } = tongue(el); let m, d;
+  const { short } = tongue(el), far = (x, unit) => x && { kind: 'days', date: x.date, name: x.name, days: gap(today, x.date), ...(unit ? { unit } : {}), ...old(x.date), ...(x.note ? { note: x.note } : {}) }, on = (date, said, note) => ({ kind: 'on', date, said, days: gap(today, date), ...old(date), ...(note ? { note } : {}) });
   // From one day to another
   if ((m = /^(?:how many |number of )?days (?:(?:are )?(?:there )?between|from) (.+?) (?:and|to|until|till) (.+)$/.exec(s)) || (m = /^ποσεσ η?μερεσ (?:ειναι |εχει )?(?:απο|μεταξυ|αναμεσα)(?: σε)? (.+?) (?:μεχρι|εωσ|ωσ|και|σε) (.+)$/.exec(s))) {
     let a = day(m[1]); const b = a && day(m[2], false, a.date); if (!b) return null;
@@ -74,17 +76,17 @@ export function dates(text, today) {
     const n = +(m[2] || m[3] || m[4]), back = !!m[3], ahead = m[2] ? !m[3] && (!!m[1] || /from (?:now|today)$/.test(s)) : !!m[4], y = +today.slice(0, 4) + (back ? -n : n); if ((back || ahead) && y > 0) return { kind: 'handy', label: el ? 'ΗΜΕΡΟΜΗΝΙΑ' : 'DATE', ask: el ? (back ? `Πριν από ${n} χρόνια` : `Σε ${n} χρόνια`) : back ? `${n} years ago` : `In ${n} years`, answer: String(y), lines: [], el };
   }
   // Today, and so many days from a day
-  if (/^(?:what(?:'s| is) (?:the )?)?(?:the )?(?:date(?: is it)?(?: today)?|today'?s date|current date)$/.test(s) && s !== 'date' && s !== 'the date' || /^what (?:day|date) is (?:it|today|it today)$/.test(s) || /^(?:τι (?:η?μερα|ημερομηνια) (?:ειναι|εχουμε)(?: σημερα)?|(?:ποια ειναι )?(?:η )?(?:σημερινη ημερομηνια|ημερομηνια σημερα))$/.test(s)) return on(today, 'Today');
+  if (/^(?:what(?:'s| is) (?:the )?)?(?:the )?(?:date(?: is it)?(?: today)?|today'?s date|current date)$/.test(s) && s !== 'date' && s !== 'the date' || /^what (?:day|date) is (?:it|today|it today)$/.test(s) || /^(?:(?:σημερα )?τι (?:η?μερα|ημερομηνια) (?:ειναι|εχουμε)(?: σημερα)?|(?:ποια ειναι )?(?:η )?(?:σημερινη ημερομηνια|ημερομηνια σημερα))$/.test(s)) return on(today, el ? 'Σήμερα' : 'Today');
   const rest = s.replace(/^(?:what (?:day|date)|what is the date|what will the date be|what was the date|τι (?:μερα|ημερα|ημερομηνια))(?: (?:is it|was it|will it be|is|was|will be|ειναι|θα ειναι|ηταν|εχουμε))?\s+/, ''), asked = rest !== s;
-  if ((m = /^(.+?) (?:from (?:now|today)|(?:μετα )?απο (?:σημερα|τωρα))$/.exec(rest)) || (asked && (m = /^(?:in|σε) (.+)$/.exec(rest)))) if ((d = step(m[1], today, 1))) return on(d.date, `${d.said} from today`);
-  if ((m = /^(.+?) (?:ago|πριν)$/.exec(rest)) || (m = /^πριν (?:απο )?(.+)$/.exec(rest))) if ((d = step(m[1], today, -1))) return on(d.date, `${d.said} ago`);
-  if ((m = /^(.+?) (?:after|from|μετα(?: απο)?|(before|πριν(?: απο)?)) (.+)$/.exec(rest))) { const from = day(m[3]); if (from && (d = step(m[1], from.date, m[2] ? -1 : 1))) return on(d.date, `${d.said} ${m[2] ? 'before' : 'after'} ${from.name || long(from.date)}`); }
+  if ((m = /^(.+?) (?:from (?:now|today)|(?:μετα )?απο (?:σημερα|τωρα))$/.exec(rest)) || (asked && (m = /^(?:in|σε) (.+)$/.exec(rest)))) if ((d = step(m[1], today, 1, count))) return { ...on(d.date, since(1, d.said)), counted: true };
+  if ((m = /^(.+?) (?:ago|πριν)$/.exec(rest)) || (m = /^πριν (?:απο )?(.+)$/.exec(rest))) if ((d = step(m[1], today, -1, count))) return { ...on(d.date, since(-1, d.said)), counted: true };
+  if ((m = /^(.+?) (?:after|from|μετα(?: απο)?|(before|πριν(?: απο)?)) (.+)$/.exec(rest))) { const from = day(m[3]); if (from && (d = step(m[1], from.date, m[2] ? -1 : 1, count))) return on(d.date, el ? `${d.said} ${m[2] ? 'πριν' : 'μετά'}: ${dayName(from.name) || short(from.date)}` : `${d.said} ${m[2] ? 'before' : 'after'} ${from.name || long(from.date)}`); }
   // Which day of the week a date is
   if ((m = /^what (?:day|weekday|day of the week|date) (?:is|(was|did)|will|does)(?: it)?(?: be| on)? (.+?)(?: (?:be|fall|fall on|on))?$/.exec(s)) || (m = /^τι (?:μερα|ημερα) (?:ειναι|πεφτ(?:ει|ουν)|θα ειναι|(ηταν|επεσ(?:ε|αν)|επεφτ(?:ε|αν))) (.+)$/.exec(s))) { d = day(m[2], !!m[1]); return d && on(d.date, d.name, d.note); }
   if ((m = /^(?:when (?:do|will|does) (?:the )?(?:clocks?|time) (?:change|go (?:back|forward))|(?:when (?:does|is) )?(?:daylight savings?(?: time)?|dst|(?:summer|winter) time(?= (?:start|end|begin|\d)))(?: (?:starts?|ends?|begins?|change))?|ποτε (?:αλλαζει|θα αλλαξει|αλλαζουμε) (?:η )?ωρα|αλλαγη ωρασ)(?: (\d{4}))?$/.exec(s))) return clocks(+m[1] || 0, today);
   // Name days
   if ((m = /^ποτε (?:γιορταζ(?:ει|ουν)|εχ(?:ει|ουν) (?:ονομαστικη )?(?:γιορτη|εορτη)) (?:φετοσ )?(?:(ο|η|οι|το|τα) )?([α-ω]+)(?: φετοσ)?$/.exec(s)) || (m = /^(?:ποτε ειναι )?(?:η )?(?:ονομαστικη )?(?:γιορτη|εορτη) (του|τησ) ([α-ω]+)$/.exec(s)) || (m = /^(?:when is )?()([a-z]+?)(?:'?s|s')? name ?day$/.exec(s)) || (m = /^(?:when is )?(?:the )?name ?day (?:of |for )?()([a-z]+)$/.exec(s)) || (m = /^(?:ονομαστικη )?(?:γιορτη|εορτη) ()([α-ω]+)$/.exec(s))) {
-    const l = nameDays(m[2], m[1], today); if (l.length) return { kind: 'names', name: m[2], days: l.map(f => ({ date: f.date, days: gap(today, f.date), title: f.title?.en || 'Name day' })) };
+    const l = nameDays(m[2], m[1], today); if (l.length) return { kind: 'names', name: m[2], days: l.map(f => ({ date: f.date, days: gap(today, f.date), title: f.title?.en || 'Name day', titleEl: f.title?.el || 'Ονομαστική εορτή' })) };
   }
   // Everybody with a name day on a day, and the hours of the stock market
   if ((d = whoHas(s, today, day) || bell(s, today, day))) return d;
