@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 3.60.0 (2026-12-24)
+
+- tSearch answers questions about how two things are related, such as "how does the Gaza war link to World War II" or "πώς συνδέεται η Σμύρνη με την Αθήνα". It reads both pages on Wikipedia in full and shows the sentences where one names the other, word for word and with a link to the place. For two that say nothing about each other it looks for a page that joins them. The chain of links that it showed before stands below.
+- Where Chrome has its own language model, that model turns the numbered sentences into one answer, on the visitor's device. It does not get sentences that pass on what somebody claims, the answer is shown only when every number and every name in it stands in the others, and the card says that it can be wrong. Without the model the sentences are the answer.
+- More ways of asking are understood: relationship between, role of, effect of, influence, have to do with, lead to, and the Greek ones. A name that is not in the index is looked up on Wikipedia.
+- tSearch knows the projects that are public as code: teddyOS, supportbot, the list of Greek news sites, the filter for quarterly reports, and ten older ones. The home page names the first four.
+- All pages: a slow connection no longer looks like a failure. A download was cut after 7 to 20 seconds even while it was arriving, so tSearch said that its index did not answer below about 2 Mbps. Now only silence of that length counts.
+
 ## 3.59.0 (2026-12-24)
 
 - Stock Trends, own holdings: a bull call spread, a butterfly or a put spread is no longer called a loss without a limit. Every own share and every own option covers one sold option and not two, so one put that you hold no longer limits two that you sold. The largest loss on the page is compared in the tests with 400 made-up accounts at every price.

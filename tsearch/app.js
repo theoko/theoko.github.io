@@ -2,7 +2,9 @@ import { $, $$, h, fill, toast, getJson, compact } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
 import { Engine, mark, sentences } from './engine.js';
 import { tokens, words } from './text.js';
-import { between, findProjects, relation, followUp } from './answers.js';
+import { between, findProjects, followUp } from './answers.js';
+import { tied } from './ties.js';
+import { tieCard } from './ties-card.js';
 import { compareCard } from './compare-card.js';
 import { factCard, whoCard } from './fact-card.js';
 import { sides } from './compare.js';
@@ -45,10 +47,10 @@ function web(live, only, plain = false) {
   const own = only ? {} : answer(), settled = !!own.settled, vs = !only && !settled && !plain && compareCard(E, query, beside), fact = !only && !settled && !plain && !vs && factCard(E, query, { open, follow: d => follow(d), found: () => r.by }), mood = !only && !settled && !plain && /\bfear\W+(and\W+)?greed\b/i.test(query); plain ||= settled;
   const t0 = performance.now(), two = vs && sides(query); let r = E.search(two ? two.a + ' ' + two.b : query, { limit: 400, plain }), asked = ''; const better = plain || vs || mood ? null : E.suggest(query);
   if (better && better !== words(query).join(' ')) { const r2 = E.search(better, { limit: 400 }); if (r2.hits.length && r2.hits[0].score > (r.hits[0]?.score || 0) * 0.8) { asked = query; r = r2; } }
-  const now = asked ? better : query, all = r.hits.filter(x => (only ? only(x.d) : mine || !x.d.own)), found = only ? [] : all.filter(x => x.d.own && x.parts.words > 0.25), ms = performance.now() - t0, rel = !only && !vs && relation(E, now, sentences); let hits = all.filter(x => !x.d.own), q = r.marks; const sure = hits[0] && !(all[0].d.own && !r.exact) && (r.exact || r.by || hits[0].parts.words > 0.3);
+  const now = asked ? better : query, all = r.hits.filter(x => (only ? only(x.d) : mine || !x.d.own)), found = only ? [] : all.filter(x => x.d.own && x.parts.words > 0.25), ms = performance.now() - t0, tie = !only && !vs && !settled && !mood && tied(E, now), rel = tie?.rel; let hits = all.filter(x => !x.d.own), q = r.marks; const sure = hits[0] && !(all[0].d.own && !r.exact) && (r.exact || r.by || hits[0].parts.words > 0.3);
   const list = h('div', {}), more = h('button', { class: 'more', type: 'button', onclick: () => rows() }, 'more results'); let n = 0; const rows = () => { list.append(...hits.slice(n, n + 15).map(x => row(x.d, q))); n += 15; more.hidden = n >= hits.length; }; rows(); const said = h('div', { class: 'said' });
   /** The page that a fact leads to comes first, and the overview and the panel beside it are about that page. */
-  const follow = d => { if (!live() || hits[0]?.d === d || n > 15) return; const hit = hits.find(x => x.d === d) || { d, score: hits[0]?.score || 1, parts: { words: 1 } }; hits = [hit, ...hits.filter(x => x !== hit)]; fill(list); n = 0; rows(); if (!rel) fill(said, overview(E.overview({ ...r, about: d.i, hits }, 8), q)); left.parentNode?.querySelector('.kpanel')?.replaceWith(panel(d, live)); };
+  const follow = d => { if (!live() || hits[0]?.d === d || n > 15) return; const hit = hits.find(x => x.d === d) || { d, score: hits[0]?.score || 1, parts: { words: 1 } }; hits = [hit, ...hits.filter(x => x !== hit)]; fill(list); n = 0; rows(); if (!tie) fill(said, overview(E.overview({ ...r, about: d.i, hits }, 8), q)); left.parentNode?.querySelector('.kpanel')?.replaceWith(panel(d, live)); };
   const count = () => (hits.length ? `About ${nf(hits.length)} ${hits.length === 1 ? 'result' : 'results'} (${Math.max(0.001, ms / 1000).toFixed(3)}s)` : 'No results'), none = h('div', {}), told = meta(count());
   /** A ticker is in no text. The pages about its company stand in for it. */
   const instead = d => { if (hits.length || !none.isConnected) return; r = E.search(d.t, { limit: 400 }); q = r.marks; hits = r.hits.filter(x => !x.d.own); told.textContent = count(); fill(list); n = 0; rows(); none.replaceWith(list, more); fill(said, overview(E.overview({ ...r, about: d.i }, 8), q)); left.parentNode.append(panel(d, live)); };
@@ -57,7 +59,7 @@ function web(live, only, plain = false) {
     asked && h('div', { class: 'corrected' }, 'Showing results for ', h('b', {}, better), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(asked, only) }, `Search instead for “${asked}”`)),
     !vs && !r.by && r.found.length > 0 && h('div', { class: 'corrected' }, r.found.map((f, i) => [i ? ', ' : '', `“${f.name}” read as `, h('b', {}, bare(E.docs[f.i].t))]), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(query, only) }, 'Search for the words as typed')),
     own.el, cards, fact || who, settled || mood ? null : vs ? vs : said, found.length > 0 && inFiles(found, q), hits.length ? [list, more] : !settled && !vs && !found.length && (none.append(nothing(`Nothing in here matches “${now}”.`, ['Try other words, ask ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'news' }) }, 'the news'), ', ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'forums' }) }, 'the forums'), ' or ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'maps' }) }, 'the map of the world'), '.']), !only && further(now, live)), none));
-  if (!settled && !mood && !vs) fill(said, rel ? relationCard(rel) : all.length > 1 && overview(alone(E.overview({ ...r, hits: all }, 8)), q));
+  if (!settled && !mood && !vs) fill(said, tie ? relationCard(tie, now, live) : all.length > 1 && overview(alone(E.overview({ ...r, hits: all }, 8)), q));
   fill(out, h('div', { class: 'split' }, left, !only && !settled && !vs && !mood && sure && panel(hits[0].d, live)));
   if (!only) { const p = findProjects(now); if (p.length) cards.append(...p.map(projectCard)); if (/^[A-Za-z.]{1,6}$/.test(query) || /\b(stock|shares?|insiders?|ticker|fear|greed)\b/i.test(query)) filings().then(f => { if (!live()) return; const c = companyCard(f, query) || (mood && moodCard()); if (c) cards.append(c); const firm = !only && company(f, query), d = firm && pageOf(firm.name); if (d) instead(d); }, () => {}); }
 }
@@ -81,11 +83,17 @@ function overview(picked, q, label = '✦ TEDDY OVERVIEW') {
 }
 /** What a comparison borrows from this page: how a name opens, and the line that says how the two connect. */
 const beside = { open: d => ({ href: '?q=' + encodeURIComponent(bare(d.t)), onclick: e => { if (plain(e)) { e.preventDefault(); go({ q: bare(d.t), cat: 'web' }); } } }), below: (a, b) => { const { path, shared } = between(E, a, b, sentences), map = path && h('a', { href: `graph.html?path=${encodeURIComponent(E.docs[a].t)}|${encodeURIComponent(E.docs[b].t)}`, style: 'text-decoration:underline' }, 'See the path on the map'); return h('div', { class: 'vs-link' }, path?.length > 2 ? ['They connect through ', path.slice(1, -1).map(chip), ' '] : path ? ['Their pages link to each other. ', shared.length > 0 && ['Both also link to ', shared.slice(0, 4).map(chip), ' ']] : 'No chain of links joins them in this index.', map); } };
-function relationCard({ a, b, path, shared, quote }) {
+/** How two things are related: what their pages say of each other, read on Wikipedia now, and below it the chain of links between them in this index, when it has both. */
+function relationCard({ x, y, rel }, question, live) {
+  const links = rel && linked(rel), said = tieCard(question, x, y, { live, found: t => { if (t.direct.length && links) links.quote.hidden = true; } });
+  return h('div', { class: 'overview' }, h('div', { class: 'ov-label' }, '✦ HOW THEY CONNECT'), h('div', { class: 'ov-text' }, said, links && h('div', { style: 'margin-top:14px' }, links.text)), links?.note);
+}
+function linked({ a, b, path, shared, quote }) {
   const name = i => bare(E.docs[i].t), step = i => h('button', { class: 'kg-chip' + (i === a || i === b ? ' end' : ''), type: 'button', onclick: () => go({ q: name(i), cat: 'web' }) }, name(i));
-  return h('div', { class: 'overview' }, h('div', { class: 'ov-label' }, '✦ HOW THEY CONNECT'), h('div', { class: 'ov-text' }, path ? (path.length === 2 ? [h('b', {}, name(a)), ' and ', h('b', {}, name(b)), ' are linked directly.'] : [h('b', {}, name(a)), ' reaches ', h('b', {}, name(b)), ` in ${path.length - 1} steps.`]) : [`No chain of links joins `, h('b', {}, name(a)), ' and ', h('b', {}, name(b)), ' in this index.'],
-    path && h('div', { class: 'path' }, path.map((i, n) => [n > 0 && h('i', { 'aria-hidden': 'true' }, '→'), step(i)])), quote && h('p', { style: 'margin:10px 0 0' }, quote.s, h('a', { class: 'ov-cite', title: quote.d.t, ...open(quote.d) }, '1')), shared.length > 0 && path?.length !== 3 && h('p', { style: 'margin:10px 0 0' }, 'Both link to ', shared.map(chip))),
-    h('div', { class: 'ov-note' }, 'From the links between the pages. ', path && h('a', { href: `graph.html?path=${encodeURIComponent(E.docs[a].t)}|${encodeURIComponent(E.docs[b].t)}`, style: 'text-decoration:underline' }, 'See the path on the map')));
+  const own = h('p', { hidden: !quote, style: 'margin:10px 0 0' }, quote && [quote.s, h('a', { class: 'ov-cite', title: quote.d.t, ...open(quote.d) }, '1')]);
+  return { quote: own, text: [path ? (path.length === 2 ? [h('b', {}, name(a)), ' and ', h('b', {}, name(b)), ' are linked directly.'] : [h('b', {}, name(a)), ' reaches ', h('b', {}, name(b)), ` in ${path.length - 1} steps.`]) : [`No chain of links joins `, h('b', {}, name(a)), ' and ', h('b', {}, name(b)), ' in this index.'],
+    path && h('div', { class: 'path' }, path.map((i, n) => [n > 0 && h('i', { 'aria-hidden': 'true' }, '→'), step(i)])), own, shared.length > 0 && path?.length !== 3 && h('p', { style: 'margin:10px 0 0' }, 'Both link to ', shared.map(chip))],
+    note: h('div', { class: 'ov-note' }, 'The chain comes from the links between the pages of this index. ', path && h('a', { href: `graph.html?path=${encodeURIComponent(E.docs[a].t)}|${encodeURIComponent(E.docs[b].t)}`, style: 'text-decoration:underline' }, 'See the path on the map')) };
 }
 function panel(d, live) {
   const nb = E.nb[d.i].slice().sort((x, y) => E.ix.pr[y] - E.ix.pr[x]).slice(0, 8), about = h('span', {}, d.note ? 'from the teddy library' : 'en.wikipedia.org'), box = h('aside', { class: 'kpanel' }, h('h2', { class: 'h5' }, bare(d.t)), h('div', { class: 'src' }, about, ` · rank #${nf(E.rank(d.i))} · ${E.nb[d.i].length} links`), h('div', { class: 'lead' }, short(sentences(d.b)[0] || d.b, 330)), h('div', { class: 'acts' }, h('a', open(d), 'read it'), h('a', { href: 'graph.html?focus=' + encodeURIComponent(d.t) }, 'see it on the map')),
@@ -95,9 +103,9 @@ function panel(d, live) {
 
 // ---------- AI: a conversation made of the pages ----------
 function ai() {
-  const last = talk.at(-1); if (last?.asked !== query) { const full = followUp(query, last?.topic), r = E.search(full, { limit: 60 }), rel = relation(E, full, sentences), fix = E.suggest(full), use = !rel && !r.hits.length && fix ? E.search(fix, { limit: 60 }) : r, top = use.hits[0]?.d;
-    talk.push({ asked: query, vs: !!sides(query), topic: rel ? E.docs[rel.a].t : top && !top.own ? bare(top.t) : last?.topic, r: use, rel, full }); if (talk.length > 12) talk.shift(); }
-  const answer = t => (t.vs && compareCard(E, t.asked, beside)) || (t.rel ? relationCard(t.rel) : overview(E.overview(t.r, 7), t.r.q, '✦ TEDDY') || h('div', { class: 'overview' }, h('div', { class: 'ov-text' }, t.r.hits.length ? ['I have pages near this, but none with a sentence that answers it: ', t.r.hits.slice(0, 5).map(x => chip(x.d.i))] : 'I have read nothing about that yet. Try other words, or the NEWS and FORUMS tabs.')));
+  const last = talk.at(-1); if (last?.asked !== query) { const full = followUp(query, last?.topic), r = E.search(full, { limit: 60 }), tie = tied(E, full), rel = tie?.rel, fix = E.suggest(full), use = !tie && !r.hits.length && fix ? E.search(fix, { limit: 60 }) : r, top = use.hits[0]?.d;
+    talk.push({ asked: query, vs: !!sides(query), topic: rel ? E.docs[rel.a].t : top && !top.own ? bare(top.t) : last?.topic, r: use, tie, full }); if (talk.length > 12) talk.shift(); }
+  const answer = t => (t.vs && compareCard(E, t.asked, beside)) || (t.tie ? (t.card ??= relationCard(t.tie, t.full)) : overview(E.overview(t.r, 7), t.r.q, '✦ TEDDY') || h('div', { class: 'overview' }, h('div', { class: 'ov-text' }, t.r.hits.length ? ['I have pages near this, but none with a sentence that answers it: ', t.r.hits.slice(0, 5).map(x => chip(x.d.i))] : 'I have read nothing about that yet. Try other words, or the NEWS and FORUMS tabs.')));
   const input = h('input', { type: 'text', 'aria-label': 'Ask a follow-up', placeholder: 'Ask a follow-up…', autocomplete: 'off' }), form = h('form', { class: 'chat-follow', onsubmit: e => { e.preventDefault(); if (input.value.trim()) go({ q: input.value, cat: 'ai' }); } }, input, h('button', { class: 'btn', type: 'submit' }, 'ask'));
   const turns = talk.map(t => [h('div', { class: 'chat-q' }, t.asked), h('div', { class: 'chat-a' }, t.full !== t.asked && meta(`read as “${t.full}”`), answer(t), t.r.hits[0] && !t.r.hits[0].d.own && h('div', { style: 'margin:8px 0 14px' }, E.nb[t.r.hits[0].d.i].slice(0, 4).map(chip)))]);
   fill(out, meta('✦ a conversation with the pages. Answers are quoted from them, with their sources.'), turns, form); $$('.chat-q', out).at(-1)?.scrollIntoView({ block: 'start' }); scrollBy(0, -130); if (matchMedia('(hover:hover)').matches) input.focus({ preventScroll: true });
@@ -140,8 +148,11 @@ async function forums(live) {
   fill(out, meta('searching Hacker News…')); try { const j = await getJson('https://hn.algolia.com/api/v1/search?' + new URLSearchParams({ query, tags: 'story', hitsPerPage: '25' }), { timeout: 12000 }); if (!live()) return; const l = j.hits || [], talkUrl = x => 'https://news.ycombinator.com/item?id=' + encodeURIComponent(x.objectID);
     fill(out, l.length ? [meta(`${l.length} threads, live from Hacker News`), l.map(x => h('div', { class: 'hn-row' }, h('a', { class: 'hn-title', href: x.url || talkUrl(x), ...ext }, x.title || '(untitled)'), h('div', { class: 'hn-meta' }, `▲ ${x.points | 0} · by ${x.author} · `, h('a', { href: talkUrl(x), ...ext }, `${x.num_comments | 0} comments`), ` · ${(x.created_at || '').slice(0, 10)}`)))] : nothing(`No Hacker News threads for “${query}”.`)); } catch { if (live()) fill(out, fails('Hacker News')); }
 }
-const projectCard = p => h('a', { class: 'project', href: `../${p.id}/` }, h('b', {}, '✦ ' + p.name), p.about, ' ', h('small', {}, `theoko.github.io/${p.id}`));
-function projects() { const l = findProjects(query, true); fill(out, l.length ? [meta(`${l.length} ${l.length === 1 ? 'project' : 'projects'} on this site`), l.map(projectCard)] : [meta(/^(all )?(your |my )?projects?$/i.test(query) ? 'Everything on this site' : 'No project matches. These are all of them.'), findProjects('', true).map(projectCard)]); }
+const projectCard = p => h('a', { class: 'project', ...(p.repo ? { href: `https://github.com/theoko/${p.repo}`, ...ext } : { href: `../${p.id}/` }) }, h('b', {}, '✦ ' + p.name), p.about, ' ', h('small', {}, p.repo ? `github.com/theoko/${p.repo}` : `theoko.github.io/${p.id}`));
+function projects() {
+  const l = findProjects(query, true), all = /^(all )?(your |my )?projects?$/i.test(query), count = (n, what) => `${n} ${n === 1 ? 'project' : 'projects'} ${what}`, here = x => x.filter(p => !p.repo), code = x => x.filter(p => p.repo), show = x => [here(x).length > 0 && [meta(count(here(x).length, 'on this site')), here(x).map(projectCard)], code(x).length > 0 && [meta(count(code(x).length, 'public on GitHub, as code')), code(x).map(projectCard)]];
+  fill(out, all || !l.length ? [!all && meta('No project matches. These are all of them.'), show(findProjects('', true))] : show(l));
+}
 
 const money = r => (r.v != null ? compact(r.v) : r.lo ? `${compact(r.lo)}${r.hi ? '–' + compact(r.hi) : '+'}` : ''), edgar = u => 'https://www.sec.gov/Archives/edgar/data/' + u.replace(/\/(\d{10})-(\d\d)-(\d{6})\.txt$/, '/$1$2$3/$1-$2-$3-index.htm');
 /** The page of a company by the name it files under: "NVIDIA CORP" is Nvidia. */
