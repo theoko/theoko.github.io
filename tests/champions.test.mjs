@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { champions, answerChampions, score, wins } from '../tsearch/champions.js'; import { COMPS, GAMES, NAMES, READ } from '../tsearch/champion-list.js'; import { nameOf } from '../tsearch/clubs.js'; import { animals } from '../tsearch/animals.js'; import { instant } from '../tsearch/instant.js'; import { asks } from '../tsearch/deep.js';
+import { champions, answerChampions, score, wins } from '../tsearch/champions.js'; import { COMPS, GAMES, NAMES, READ } from '../tsearch/champion-list.js'; import { nameOf } from '../tsearch/clubs.js'; import { animals } from '../tsearch/animals.js'; import { instant } from '../tsearch/instant.js'; import { asks } from '../tsearch/deep.js'; import { flag, flagIn, flagUrl } from '../tsearch/flag.js';
 
 const day = '2026-12-24', read = q => { const v = champions(q, day); return v && [v.comp, v.ask, v.year || v.name || ''].join('|'); }, tell = (q, on = day) => { const v = champions(q, on); return v && answerChampions(v, on); };
 test('champions: the lists are whole', () => {
@@ -30,5 +30,11 @@ test('animals: the young, the group, the voice', () => {
   const say = q => { const v = animals(q); return v && v.answer; };
   for (const [q, a] of [['what is a baby kangaroo called', 'Joey'], ['group of lions', 'Pride'], ['what do you call a male duck', 'Drake'], ['female horse name', 'Mare'], ['collective noun for owls', 'Parliament'], ['Πώς λέγεται το μικρό της αλεπούς;', 'Αλεπουδάκι'], ['τι φωνή κάνει ο γάιδαρος', 'Γκαρίζει'], ['πώς λέγεται το θηλυκό άλογο', 'Φοράδα'], ['αγέλη λύκων', 'Αγέλη']]) assert.equal(say(q), a, q);
   for (const q of ['baby shower', 'group of seven', 'group of people', 'male model', 'πώς κάνει κρύο', 'lion', 'baby names', 'male koala sound', 'group of koalas']) assert.equal(say(q), null, q); assert.equal(animals('baby shark').guess, true, 'it may be the song'); assert.equal(instant('what is a baby kangaroo called', day).kind, 'animal');
+});
+test('flags: which country, and the picture of its page', () => {
+  for (const [q, a] of [['flag of Japan', 'JP'], ['Greek flag', 'GR'], ['what does Canada’s flag look like', 'CA'], ['colors of the flag of France', 'FR'], ['σημαία της Ιαπωνίας', 'JP'], ['ελληνική σημαία', 'GR'], ['τι χρώματα έχει η σημαία της Ιταλίας;', 'IT'], ['US flag', 'US']]) assert.equal(flag(q)?.code, a, q);
+  for (const q of ['red flag', 'flag', 'pirate flag', 'flag football', 'capture the flag', 'κόκκινη σημαία', 'σημαία', 'scottish flag', 'flag of England']) assert.equal(flag(q), null, q); assert.equal(instant('flag of Japan', day).kind, 'flag'); assert.match(flagUrl('US'), /titles=Flag\+of\+United\+States%7CFlag\+of\+the\+United\+States/);
+  const page = { title: 'Flag of Testland', pageimage: 'Flag_of_Testland.svg', thumbnail: { source: 'https://upload.wikimedia.org/x.png', width: 480, height: 320 }, extract: ' It is blue. ', langlinks: [{ lang: 'el', title: 'Σημαία' }] }; assert.deepEqual(flagIn({ query: { pages: [{ title: 'Flag of the Testland', missing: true }, page] } }), { title: 'Flag of Testland', src: 'https://upload.wikimedia.org/x.png', wide: 480, high: 320, file: 'Flag_of_Testland.svg', about: 'It is blue.', greek: 'Σημαία' });
+  assert.equal(flagIn({ query: { pages: [{ ...page, pageimage: 'Map.png' }] } }), null, 'a picture of something else is no flag'); assert.equal(flagIn({}), null);
 });
 test('results of a competition are no effects', () => { assert.equal(asks('αποτελέσματα champions league'), null); assert.equal(asks('αποτελέσματα των εκλογών'), null); assert.equal(asks('αποτελέσματα του πολέμου').kind, 'effect'); });
