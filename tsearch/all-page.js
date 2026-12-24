@@ -8,7 +8,7 @@ import { hue } from './palette.js';
 import { warm } from './map.js';
 import { WorldMap } from './all-map.js';
 warm();
-let I, M, turn = 0; const wide = new Wide(null), note = (...t) => fill($('#note'), ...t), say = t => fill($('#said'), t), dot = c => h('span', { class: 'dot', style: `background:${c}` }), address = t => history.replaceState(null, '', location.pathname + (t ? '?' + new URLSearchParams({ focus: t }) : '')), wiki = d => (d.wiki === 2 ? 'el' : 'en') + '.wikipedia.org';
+let I, M, turn = 0; const wide = new Wide(null, { rest: false }), note = (...t) => fill($('#note'), ...t), say = t => fill($('#said'), t), dot = c => h('span', { class: 'dot', style: `background:${c}` }), address = t => history.replaceState(null, '', location.pathname + (t ? '?' + new URLSearchParams({ focus: t }) : '')), wiki = d => (d.wiki === 2 ? 'el' : 'en') + '.wikipedia.org';
 const lost = e => { console.warn(e); note('The large index did not answer. Check your connection and try again.'); };
 /** Opens the index again when its files have moved on, which happens every hour. With a new large index all pages have other numbers, and the map begins anew at the same page. */
 let again = null; const reopen = () => (again ||= wide.anew().then(i => { if (i.now.large.path !== I.now.large.path) { location.reload(); return new Promise(() => {}); } I = i; if (M) M.index = i; }).finally(() => { again = null; }));

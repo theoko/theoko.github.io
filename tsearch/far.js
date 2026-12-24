@@ -6,16 +6,19 @@ const SURE = { told: 1.5, top: 0.6, list: 1.3, note: 0.8, own: 0.1, whole: 0.7 }
 const TAKE = 24, HOME = new URL('../tsearch-index/', import.meta.url).href;
 export const address = (wiki, t) => `https://${wiki}.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g, '_'))}`;
 export class Wide {
-  /** core: the engine of this page. `load(address)` gives { now, open }, for tests. */
-  constructor(core, { home = HOME, load = current } = {}) { Object.assign(this, { core, home, load, index: null, opening: null, kept: new Map() }); }
+  /** core: the engine of this page. `load(address)` gives { now, open }, for tests. `rest`: also search the index of all other pages, which stands on another host. */
+  constructor(core, { home = HOME, load = current, rest = true } = {}) { Object.assign(this, { core, home, load, rest, index: null, opening: null, kept: new Map() }); }
   /** Reads what is current and the tables that every search needs. It is called early, when somebody begins to type. */
-  start() { return this.opening ||= this.load(this.home).then(async ({ now, open }) => { const index = open(now, this.home); await Promise.all([index.large.start(), index.ready, index.small?.start()]); return (this.index = index); }).catch(e => { this.opening = null; throw e; }); }
+  start() { return this.opening ||= this.load(this.home).then(async ({ now, open }) => { const index = open(now, this.home, undefined, { rest: this.rest }); await index.start(); return (this.index = index); }).catch(e => { this.opening = null; throw e; }); }
   /** Opens the index again: the hour is over and the files have moved on. */
   anew() { this.opening = this.index = null; this.kept.clear(); return this.start(); }
-  /** How many pages there are, and when Wikipedia looked like this. */
+  /** How many pages there are, and when Wikipedia looked like this. The less known pages are read once a week and not every hour. */
   get pages() { return this.index?.pagesNow || 0; } get at() { return this.index ? new Date(this.index.at) : null; }
+  get basis() { return basis(this.index?.now); }
+  /** Pages of the other host have no place on the map. */
+  mapped(page, index = this.index) { return !(page >= index.last); }
   /** { asked, hits: [{ d, score }], engine, marks, called, typed }: the best pages of both, best first. `called` says that a page has the search as its name, `typed` that it is meant as it was typed and not as the core corrected or read it. A page that the core has keeps its number `i` there. */
-  search(query, o) { const k = JSON.stringify([query, o]), had = this.kept.get(k); if (had) return had; const p = this.look(query, o); this.kept.set(k, p); p.catch(() => this.kept.delete(k)); if (this.kept.size > 30) this.kept.delete(this.kept.keys().next().value); return p; }
+  search(query, o) { const k = JSON.stringify([query, o]), had = this.kept.get(k); if (had) return had; const p = this.look(query, o); this.kept.set(k, p); p.then(r => { if (r.index.silent) this.kept.delete(k); }, () => this.kept.delete(k)); if (this.kept.size > 30) this.kept.delete(this.kept.keys().next().value); return p; }
   async look(query, { limit = 60, plain = false } = {}) { try { return this.join(query, await this.bring(query, plain), limit, plain); } catch (e) { if (!/answered 4\d\d/.test(e.message) || !this.index) throw e; await this.anew(); return this.join(query, await this.bring(query, plain), limit, plain); } }
   /** What the large index has for the question as the core reads it. */
   async bring(query, plain) {
@@ -25,7 +28,7 @@ export class Wide {
     if (better && as) { const { found, hits } = await sent; if (hits.some(h => h.name === 1) || (found.length > 1 && found.every(t => t.df > 2) && hits.some(h => h.has === found.length)) || (found.length > 2 && (hits[0]?.score || 0) >= ((await bring(better)).hits[0]?.score || 0))) { better = null; undone = true; } }
     const fixed = better && core.search(better, { limit: 60 }), use = fixed?.hits.length && fixed.hits[0].score > (typed.hits[0]?.score || 0) * 0.8, near = use ? fixed : typed, asked = use ? better : query, read = plain ? { found: [], text: query } : core.read(asked);
     // A question that the core understood goes out twice in one: as it was read, and as it was typed. A name that the core does not have is only in the second.
-    const texts = [...new Set([read.text, asked].map(t => words(t).join(' ')).filter(Boolean))], got = await Promise.all(texts.map(t => (t === as ? sent : bring(t)))), rare = new Map(got.flatMap(g => g.found.map(t => [t.w, scarce(t.df, index.n)]))), kept = texts.length > 1 ? this.share(asked, read, rare) : 1, best = new Map();
+    const texts = [...new Set([read.text, asked].map(t => words(t).join(' ')).filter(Boolean))], got = await Promise.all(texts.map(t => (t === as ? sent : bring(t)))), rare = new Map(got.flatMap(g => g.found.map(t => [t.w, scarce(t.df, index.of)]))), kept = texts.length > 1 ? this.share(asked, read, rare) : 1, best = new Map();
     // What the reading left out of the question counts against it: "λίμνη Πλαστήρα" is read as "Lake", and that is only half of it.
     got.forEach((g, n) => { const own = n === texts.length - 1, by = own ? 1 : kept; for (const h of g.hits) { const x = best.get(h.page), score = by * (h.score - (h.name || 0)), name = by > 0.99 ? h.name || 0 : 0, worth = name ? h.worth ?? index.prior(h.page) : 0; if (!x) best.set(h.page, { page: h.page, score, name, worth, by: n, own: own && name > 0 }); else { x.score = Math.max(x.score, score); x.worth = Math.max(x.worth, worth); if (name >= x.name) { x.name = name; x.by = n; x.own ||= own && name > 0; } } } });
     const list = [...best.values()], pages = await index.pages(list.map(h => h.page)); this.call(asked, list, pages); return { index, near, asked, read, texts, rare, kept, found: got.flatMap(g => g.found), list, pages, undone };
@@ -63,8 +66,10 @@ export class Wide {
   /** The pages that a page is tied to, with their titles. */
   async near(page, index = null) { const i = index || await this.start(); return (await i.near([page]))[0].near; }
   /** Where a page stands among all: 1 is the best known. */
-  rank(page, index = this.index) { return Math.max(1, Math.round((1 + index.n) ** (1 - index.prior(page)))); }
+  rank(page, index = this.index) { return Math.max(1, Math.round((1 + index.of) ** (1 - index.prior(page)))); }
 }
+/** What that file says for people: { pages, at, others: { pages, at } }. `others` are the less known pages, when there is an index of them. */
+export const basis = now => { if (!now?.at) return null; const { rest } = now, d = /^(\d{4})(\d\d)(\d\d)$/.exec(rest?.read || ''), others = rest ? { pages: rest.head.pages, at: d ? new Date(+d[1], d[2] - 1, +d[3]) : null } : null; return { pages: now.pages + (others?.pages || 0), at: new Date(now.at), others }; };
 /** What the small file says that goes with the index: how many pages, as of when, where the files are. */
 export async function standing(home = HOME) { const r = await fetch(home + 'now.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(`the large index answered ${r.status}`); return r.json(); }
 async function current(home) { const now = await standing(home); return { now, open: (await import(home + now.reader)).open }; }

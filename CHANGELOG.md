@@ -2,8 +2,9 @@
 
 Newest first.
 
-## 3.148.0 (2026-12-24)
+## 3.149.0 (2026-12-24)
 
+- tSearch can search a third index with all other pages of the English Wikipedia, about 6.8 million, as soon as that is published. It stands on Cloudflare R2 at index.teddysearch.com and is made from Wikimedia's weekly files. The page says of which day the less known pages are. When that host does not answer, the 500,060 best known pages answer alone and the page says so. The map still shows only those.
 - tSearch understands long questions better, by general rules. The name of a page inside a question asks for that page: "who sang take me to church" is about Take Me to Church. A word is corrected in a longer question only when the corrected words find a page that fits better, so "gonna" stays "gonna". The best of the pages that come with the site counts by how much of the question it has.
 - Measured on 1,656 questions that people typed into Google (MKQA by Apple): the answer stands in the title or the opening of the first page for 25%, up from 18%, among the first three for 39%, up from 36%, and among the first ten for 50%, up from 48%. The 258 searches that the order was made with stay as good as they were, with 218 first.
 
