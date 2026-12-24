@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.144.0 (2026-12-24)
+
+- tSearch knows who held an office and when: "16th president of the United States", "who was president before Obama", "ποιος ήταν πρωθυπουργός το 1981", "πρωθυπουργοί της Ελλάδας", "kings of England", "mayors of Chicago", "how many popes have there been", "longest serving US president", "youngest US president", "when was Merkel chancellor". It works for the head of the state and of the government of any country and for every mayor, governor or bishop that Wikidata has as an office. The answers are worked out in your browser from the days on which each one began and ended, as they stand in Wikidata at that moment.
+- tSearch: such a card says what the source does not know. It names the years for which Wikidata has nobody, does not tell an end that cannot be right, leaves out the figures of films and the jokes that stand there as presidents, and keeps those who were elected and have not begun apart.
+- tSearch: a summary of a Greek page no longer begins with the note "Για άλλες χρήσεις, δείτε…", which points to another page.
+
 ## 3.143.0 (2026-12-24)
 
 - tSearch answers what one asks before a journey. "tolls Athens to Thessaloniki" adds up the toll stations of the road one by one, with the prices of 2026 until 31 December and those of 2027 from 1 January on. "fuel cost 500 km" and "βενζίνη για 300 χλμ" count what the fuel costs, and any consumption or price can be put into the question. "KTEO Greece" says when a car is due, what it costs and what a missed date costs.
