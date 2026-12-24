@@ -1,5 +1,5 @@
 // Parsers for the public filings behind Stock Trends. Pure functions, shared by the collector and the tests.
-import { wayOf } from './deals.js'; import { soldBy, withPlan } from './sales.js';
+import { wayOf } from './deals.js'; import { justReceived, soldBy, withPlan } from './sales.js';
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 export const unescapeXml = s => String(s).replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => { try { return e[0] === '#' ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)) : ENT[e.toLowerCase()] ?? m; } catch { return m; } });
 const blocks = (x, tag) => [...x.matchAll(new RegExp(`<(?:\\w+:)?${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</(?:\\w+:)?${tag}>`, 'g'))].map(m => m[1]);
@@ -23,13 +23,14 @@ export function parseFormIndex(text) {
 const notesAt = (t, notes) => [...new Set([...t.replace(/<(postTransactionAmounts|ownershipNature)>[\s\S]*?<\/\1>/g, '').matchAll(/<footnoteId\s+id="([^"]+)"/g)].map(m => m[1]))].map(id => notes.get(id)).filter(Boolean);
 /**
  * One Form 4 -> purchases (P) and sales (S), summed per code. Trades that came about in different ways stay apart, and `way` says how, see deals.js and sales.js.
- * Grants, gifts, option exercises and tax withholding are left out.
+ * Grants, gifts, option exercises and tax withholding are left out, but a sale of shares that an exercise brought on the same day says so.
  */
 export function parseForm4(doc) {
   const x = blocks(doc, 'ownershipDocument')[0]; if (!x) return null;
   const owners = blocks(x, 'reportingOwner').map(o => { const rel = blocks(o, 'reportingOwnerRelationship')[0] || ''; return { name: tag(o, 'rptOwnerName'), role: [truthy(tag(rel, 'isOfficer')) && (tag(rel, 'officerTitle') || 'Officer'), truthy(tag(rel, 'isDirector')) && 'Director', truthy(tag(rel, 'isTenPercentOwner')) && '10% owner'].filter(Boolean).join(', ') }; });
   const sum = {}, notes = new Map([...x.matchAll(/<footnote\s+id="([^"]+)"\s*>([\s\S]*?)<\/footnote>/g)].map(m => [m[1], unescapeXml(m[2].replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim()]));
-  const plan = truthy(tag(x, 'aff10b5One')), all = blocks(x, 'nonDerivativeTransaction'), sales = all.filter(t => tag(t, 'transactionCode') === 'S'), reason = new Map(withPlan(sales.map(t => soldBy(notesAt(t, notes))), plan).map((w, i) => [sales[i], w]));
+  const plan = truthy(tag(x, 'aff10b5One')), all = blocks(x, 'nonDerivativeTransaction'), sales = all.filter(t => tag(t, 'transactionCode') === 'S'), size = t => ({ d: iso(tag(t, 'transactionDate')), n: num(tag(t, 'transactionShares')) || 0 }), ways = withPlan(sales.map(t => soldBy(notesAt(t, notes))), plan);
+  const got = all.map(t => [tag(t, 'transactionCode') + (tag(t, 'transactionAcquiredDisposedCode') || ''), size(t)]).filter(([c]) => /^(?:[MX]A|FD)$/.test(c)).map(([c, x]) => ({ d: x.d, n: c === 'FD' ? -x.n : x.n })), reason = new Map(justReceived(sales.map((t, i) => ({ ...size(t), way: ways[i] })), got).map((w, i) => [sales[i], w]));
   for (const t of all) {
     const code = tag(t, 'transactionCode'); if (code !== 'P' && code !== 'S') continue;
     const sh = num(tag(t, 'transactionShares')), px = num(tag(t, 'transactionPricePerShare')); if (!(sh > 0) || !(px > 0)) continue;

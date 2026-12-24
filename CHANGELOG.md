@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 3.68.0 (2026-12-24)
+
+- Stock Trends: an insider's sale says "Options or grant" when all of its shares had come in on the same day, from options that were exercised or units that were paid out. The same Form 4 lists both, so no footnote has to say it. Shares that the company kept for taxes are taken off first, and a sale with some shares from before keeps its old label. A plan, taxes or an offering still come first. The person still chose the day, so Sentiment counts these sales as before.
+- The day page, Following and tSearch say the same.
+
 ## 3.67.0 (2026-12-24)
 
 - Claude can ask supportbot by itself. The program `supportbot/mcp.mjs` gives it three tools: ask a documentation, read a whole page, and list the pages. It answers for FastAPI, for any public repository on GitHub, and for folders of your own that you name when you start it. The text comes word for word with its code and a link, and Claude hears when the docs may not have the answer. It opens no port, needs no key, and reads only the folders that you name.
