@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.129.0 (2026-12-24)
+
+- tSearch: one thing about the weather is answered by itself, for now or for a day: "will it rain tomorrow in Athens", "θα χιονίσει το Σάββατο στη Λάρισα", "πόσα μποφόρ έχει η Νάξος", "θερμοκρασία θάλασσας Κρήτη", "αφρικανική σκόνη Αθήνα", "air quality London", "UV index", "humidity in Singapore". The numbers come from Open-Meteo at that moment. For the sea the card also looks around the place, since the middle of an island is land, and says so.
+- tSearch: a mountain, a region or an island that the gazetteer does not know, such as "Κρήτη" and "Πάρνηθα" in Greek, is found through the coordinates of its page in Wikipedia. That holds for every card that needs a place: weather, time, sunset.
+- tSearch: an answer that takes the value of the country of a town asks for both at the same time, so it comes sooner.
+- tSearch: "ώρα ανατολής" is the sunrise, not the time in a place of that name.
+
 ## 3.128.0 (2026-12-24)
 
 - tSearch: what a traveller asks has an answer from Wikidata: "τι πρίζες έχει η Αγγλία", "do they drive on the left in Cyprus", "voltage in Japan", "ΦΠΑ στην Ελλάδα", "postal code of Athens". A town or an island has the plugs, the voltage, the VAT and the currency of its country, and the card names the country.

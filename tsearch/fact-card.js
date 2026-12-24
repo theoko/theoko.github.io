@@ -20,7 +20,7 @@ async function works(a, seen) {
 }
 /** The first subject with an answer: { page, fact, names }, or null when Wikidata has none. */
 export async function solve(a, own, lang, today, near = null) {
-  const l = await pages(a, own); return (await oneOf(l, a, lang, today)) || (await oneOf(await works(a, new Set(l.map(p => p?.id))), a, lang, today)) || (near ? oneOf(await look('en', [near.t]), a, lang, today) : null) || (LAND.has(a.p[0]) ? oneOf(await landOf(l.find(p => p?.id)), a, lang, today) : null);
+  const l = await pages(a, own), land = LAND.has(a.p[0]) ? landOf(l.find(p => p?.id)).catch(() => []) : null; return (await oneOf(l, a, lang, today)) || (await oneOf(await works(a, new Set(l.map(p => p?.id))), a, lang, today)) || (near ? oneOf(await look('en', [near.t]), a, lang, today) : null) || (land ? oneOf(await land, a, lang, today) : null);
 }
 /** The country that a town or an island is in, for what holds for the whole country. */
 async function landOf(page) {
