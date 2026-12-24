@@ -7,5 +7,6 @@ say(`RESULT build ${JSON.stringify({ pages: head.pages, words: head.words, names
 const { layout, links, ...picture } = await map(order, dir, console.log); say(`RESULT map ${JSON.stringify(picture)}`); for (const k of Object.keys(order)) order[k] = null;
 const own = await judge(dir, CASES.map(c => c.q)); say(`RESULT site queries ${JSON.stringify(own.sum)}`);
 const q = await made(dir, 400), real = await judge(dir, q.map(x => x.q), q.map(x => x.page)); say(`RESULT queries from pages ${JSON.stringify(real.sum)}`); for (const r of [...real.rows].sort((a, b) => a.same - b.same).slice(0, 12)) console.log('least alike', r.same, r.q, r.bytes, r.top.slice(0, 3).join(' | '));
+for (const kB of [256, 1024]) { const { sum } = await judge(dir, q.map(x => x.q), q.map(x => x.page), { whole: kB << 10 }); say(`RESULT queries from pages, lists read whole up to ${kB} kB ${JSON.stringify(sum)}`); }
 const c = await cases(dir); say(`RESULT self-test ${JSON.stringify(c)}`);
 for (const x of ['black hole', 'capital of france', 'history of music in greece', 'rebetiko', 'how do vaccines work', 'gaza war', 'the best option trading strategy']) { const r = own.rows.find(r => r.q === x) || (await judge(dir, [x])).rows[0]; console.log('look', x, '→', r.top.slice(0, 5).join(' | '), `${Math.round(r.bytes / 1e3)} kB, whole lists ${Math.round(r.allBytes / 1e3)} kB`); }

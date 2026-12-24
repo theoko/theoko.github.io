@@ -5,7 +5,7 @@ import { tokens as plain, words } from '../../tsearch/text.js'; import { root } 
 /** Words as they are searched: a Greek one by what stays of it in every case and number. */
 export const terms = s => plain(s).map(w => root(w)); const tokens = terms;
 
-export const TOP = 15, LIST = 24 << 10, CHUNKS = 8, DEEP = 384 << 10, WHOLE = 256 << 10;
+export const TOP = 15, LIST = 24 << 10, CHUNKS = 8, DEEP = 384 << 10, WHOLE = 640 << 10;
 /** Reads bytes [from, to) of a file that is stored in parts of the same size, and counts what it cost. */
 export class Files {
   constructor(get, part) { this.get = get; this.part = part; this.bytes = 0; this.requests = 0; this.kept = new Map(); }
@@ -21,7 +21,7 @@ export const overHttp = base => async (file, from, to) => {
 };
 export class Far {
   /** head: the parsed head.json. */
-  constructor(head, get) { this.h = head; this.files = new Files(get, head.part); this.rounds = 0; }
+  constructor(head, get, { whole = WHOLE } = {}) { this.h = head; this.whole = whole; this.files = new Files(get, head.part); this.rounds = 0; }
   /** What stands in the dictionary under each key: { df, from, bytes, … } for a word, a page number for a title. */
   async find(keys) {
     const want = keys.map(k => ({ k: UTF.encode(k), v: null })); let at = want.map(() => ({ from: this.h.top[0], to: this.h.top[1] }));
@@ -47,7 +47,7 @@ export class Far {
   /** The best pages for a query: [{ page, score }], from the beginnings of the lists. `whole` reads every list to its end, to compare with. */
   async rank(query, { limit = 10, whole = false } = {}) {
     const q = [...new Set(tokens(query))], name = words(query).join(' '), bare = words(query).filter(w => tokens(w).length).join(' '), titles = [...new Set([name, bare])].filter(Boolean), found = await this.find([...q.map(w => 'w' + w), ...titles.map(t => '=' + t)]);
-    const exact = found.slice(q.length).find(Boolean)?.page ?? null, l = q.map((w, n) => ({ w, n, ...found[n] })).filter(t => t.df), sum = q.reduce((s, w, n) => s + this.idf(found[n]?.df || 0.5), 0) || 1; if (l.length) this.rounds++; whole ||= l.reduce((s, t) => s + t.bytes, 0) <= WHOLE;
+    const exact = found.slice(q.length).find(Boolean)?.page ?? null, l = q.map((w, n) => ({ w, n, ...found[n] })).filter(t => t.df), sum = q.reduce((s, w, n) => s + this.idf(found[n]?.df || 0.5), 0) || 1; if (l.length) this.rounds++; whole ||= l.reduce((s, t) => s + t.bytes, 0) <= this.whole;
     await Promise.all(l.map(async t => { t.idf = this.idf(t.df) / sum; const end = whole ? t.bytes : Math.min(t.bytes, t.best + t.skip + LIST); t.b = await this.files.read('post', t.from, t.from + end); this.open(t, end); }));
     const at = new Map(), bit = n => 1 << Math.min(n, 30), count = (t, from) => { for (let j = from; j < t.pages.length; j++) { const i = t.pages[j]; let c = at.get(i); if (!c) at.set(i, c = { i, s: 0, has: 0 }); c.s += t.idf * t.weights[j] / TOP; c.has |= bit(t.n); } }; for (const t of l) count(t, 0);
     // Few pages with all the words: there may be more behind the beginnings that were read. All lists are read on, down to the same standing, as far as DEEP allows.

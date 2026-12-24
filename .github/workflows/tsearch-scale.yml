@@ -5,7 +5,7 @@ name: tSearch scale trial
 on:
   push:
     branches: ["claude/project-thread-q4kt2p"]
-    paths: ["lab/tsearch-scale/**", ".github/workflows/tsearch-scale.yml"]
+    paths: ["lab/tsearch-scale/RUN"]
   workflow_dispatch:
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pages: [all, 900000, 300000]
+        pages: [all]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
