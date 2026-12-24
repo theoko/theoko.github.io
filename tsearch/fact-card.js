@@ -6,7 +6,7 @@ import { asked, called, needs, same, subjects, told } from './facts.js';
 
 const bare = t => t.replace(/\s*\([^)]*\)$/, ''), isGreek = s => /\p{Script=Greek}/u.test(s), ext = { target: '_blank', rel: 'noopener' }, MOST = 6;
 /** The Wikipedia pages that the name can mean: those of the index, or the most read one that is called just that. */
-async function pages(a, own) {
+export async function pages(a, own) {
   if (a.earth) return look('en', ['Earth']); if (own.length) return (await look('en', own.map(d => d.t))).filter(Boolean);
   const wiki = isGreek(a.name) ? 'el' : 'en', [p] = await look(wiki, [a.name[0].toUpperCase() + a.name.slice(1)]); if (p) return [p]; return (await among(wiki, a.name, '')).filter(p => same(p.title, a.name) && p.id).sort((x, y) => y.read - x.read).slice(0, 1);
 }
