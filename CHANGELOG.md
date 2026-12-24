@@ -30,6 +30,7 @@ Newest first.
 - "What time is it" in tSearch counts the seconds again. The clock stood still
 - "Γιατί χασμουριόμαστε", "γιατί γαβγίζουν οι σκύλοι" and "γιατί βρέχει": when the Greek Wikipedia does not say, tSearch asks the English one. The words are translated with Wiktionary, and the card says which question it asked. A word that the dictionary does not have means no answer
 - The page of one named thing no longer answers for all of them: the Dead Sea for "why is the sea salty", the Bronze Age for "why do we age", the Chihuahua for "why do dogs bark"
+- "Where do penguins live", "πού ζουν οι πιγκουίνοι", "when did the dinosaurs go extinct", "ποιος έχτισε τον Παρθενώνα" and "which country has the most lakes" are answered with the sentences of whole Wikipedia pages when Wikidata has no answer. "Where" needs a sentence with a place, "when" one with a date, "who" one with a name that the question does not have, and "which" one that has everything the question asks for. When no sentence has it, nothing is shown
 
 ## 3.147.0 (2026-12-24)
 

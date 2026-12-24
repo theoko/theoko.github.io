@@ -16,6 +16,7 @@ test('what a page says that a word means, without its labels and examples', asyn
 });
 test('the question in English as somebody would write it', async () => {
   for (const [q, e] of [['γιατί κοιμόμαστε', 'why do we sleep'], ['γιατί η θάλασσα είναι αλμυρή;', 'why is the sea salty'], ['Γιατί γερνάμε;', 'why do we age'], ['γιατί πεινάμε', 'why are we hungry'], ['γιατί βρέχει', 'why does it rain'], ['γιατί τα φύλλα είναι πράσινα', 'why is the leaf green'], ['γιατί γουργουρίζουν οι γάτες', 'why does the cat purr'], ['γιατί κοιμόμαστε μπουζόκλα', null]]) assert.equal(await said(q), e, q);
+  assert.equal(await said('πού κοιμούνται οι γάτες', 'where'), 'where does the cat sleep');
 });
 test('the English Wikipedia is asked only when the Greek one has no answer', async () => {
   const hosts = new Set(), text = 'People sleep because the body has to rest. '.repeat(3), ask = async (host, p) => { hosts.add(host); if (host.startsWith('el')) return { query: {} }; if (p.list) return { query: { search: [{ title: 'Sleep' }] } }; return { query: { pages: [{ title: 'Sleep', extract: text, fullurl: 'https://en.wikipedia.org/wiki/Sleep' }] } }; };
