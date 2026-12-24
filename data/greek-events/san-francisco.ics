@@ -963,12 +963,11 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 01/02/2027 Saints and Feast
 URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:9u5rll-1q1f35p@greek-community-events
+UID:1k3gr85-1q1f35p@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270102T163000Z
 DTEND:20270102T180000Z
-SUMMARY:St. Seraphim of Sarov & St. Sylvester Pre-Communion Prayers & Litu
- rgy
+SUMMARY:St. Seraphim of Sarov & St. Sylvester Orthros & Liturgy
 DESCRIPTION:Pre-Communion Prayers 8:30 am\, Divine Liturgy 8:45 am\nHoly T
  rinity Greek Orthodox Church
 URL:https://www.holytrinitysf.org/
@@ -1369,16 +1368,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1lu2b0x-6vsnvo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T163000Z
-DTEND:20270106T174500Z
-SUMMARY:Orthros
-LOCATION:Annunciation Cathedral
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:https://www.annunciation.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1lu2b0x-vta0r2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T163000Z
@@ -1425,6 +1414,16 @@ DTEND:20270106T180000Z
 SUMMARY:Matins
 DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:9ayfzz-e6hp8a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T170000Z
+DTEND:20270106T181500Z
+SUMMARY:Orthros
+LOCATION:Annunciation Cathedral
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1w7o7ld-4ga5ib@greek-community-events
@@ -2063,15 +2062,6 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 01/14/2027 Saints and Feast
  icholas\; Agnes the Virgin-martyr\; Sabbas (Sava)\, Archbish\nSaints Cons
  tantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ysqgxi-18wfsn6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270114T163000Z
-DTEND:20270114T183000Z
-SUMMARY:Leavetaking of Theophany Orthros & Liturgy
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1e68hao-1qa8i6r@greek-community-events
@@ -2974,15 +2964,6 @@ DTEND;VALUE=DATE:20270128
 SUMMARY:Translation of the Relics of St. John Chrysostom
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.saintnicholas.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1k7s8ti-o3sxn4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270127T163000Z
-DTEND:20270127T183000Z
-SUMMARY:Relics of St. John Chrysostom Orthros & Liturgy
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:125mi62-11fhm1l@greek-community-events
