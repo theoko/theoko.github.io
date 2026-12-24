@@ -190,6 +190,38 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1wvbsbq-1rplkdt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T140000Z
+DTEND:20261225T163000Z
+SUMMARY:Nativity of Christ: Office Closed Tickets Dec 25 all-day Read more
+ \, Orthros & Liturgy Tickets Dec 25
+LOCATION:229 Powell Lane\, Upper Darby
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://saintdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:122t6da-nf3jc0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T140000Z
+DTEND:20261226T160000Z
+SUMMARY:Large Hall Closed\, Orthros and Divine Litourgy Tickets Dec 26
+LOCATION:229 Powell Lane\, Upper Darby
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://saintdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ixiexx-1st6y0o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T170000Z
+DTEND:20261226T190000Z
+SUMMARY:Read more Categories: Church Service Bball (Boys Team) Tickets Dec
+  26
+LOCATION:229 Powell Lane\, Upper Darby
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://saintdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1nj85mz-v3882m@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T220000Z
@@ -264,6 +296,16 @@ DTEND:20261227T163000Z
 SUMMARY:Orthros and Divine Liturgy
 DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:122mnqf-cb3991@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T134500Z
+DTEND:20261227T150000Z
+SUMMARY:Orthros Tickets Dec 27
+LOCATION:229 Powell Lane\, Upper Darby
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://saintdemetrios.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:9da46w-15wauhy@greek-community-events
