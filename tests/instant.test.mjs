@@ -22,6 +22,7 @@ test('dates count from today and roll over to next year', () => {
 });
 test('time, weather and words keep the place as typed', () => {
   assert.deepEqual(instant('what time is it in New York', T), { kind: 'time', place: 'New York' }); assert.deepEqual(instant('τι καιρό κάνει στη Θεσσαλονίκη;'.replace(';', ''), T), { kind: 'weather', place: 'Θεσσαλονίκη' }); assert.deepEqual(instant('weather in São Paulo today', T), { kind: 'weather', place: 'São Paulo' }); assert.equal(instant('London weather', T).loose, true); assert.equal(instant('weather', T).place, '');
+  for (const q of ['τι ώρα παίζει ο Ολυμπιακός', 'τι ώρα κλείνουν τα μαγαζιά', 'τι ώρα έρχεται το τρένο']) assert.notEqual(instant(q, T)?.kind, 'time', q); assert.equal(instant('τι ώρα Σίδνεϊ', T).place, 'Σίδνεϊ');
   assert.deepEqual(instant('τι σημαίνει μεράκι', T), { kind: 'word', word: 'μεράκι' }); assert.deepEqual(instant('what does serendipity mean?', T), { kind: 'word', word: 'serendipity' });
 });
 test('ordinary searches stay searches', () => {

@@ -5,7 +5,7 @@ import { fold } from './text.js';
 export const TOUR = {
   en: [
     ['Numbers', ['15% of 80', '5 miles in km', '100 dollars in euros', 'bitcoin price', 'prime factors of 360']],
-    ['Days and times', ['days until Easter', 'when does winter end', 'days in February 2028', 'next public holiday in Greece', 'long weekends 2027 UK', 'time in Tokyo', 'full moon January 2027', 'sunset in Athens', 'name day Maria', 'timer 5 minutes']],
+    ['Days and times', ['days until Easter', 'when does winter end', 'days in February 2028', 'next public holiday in Greece', 'long weekends 2027 UK', 'time in Tokyo', 'full moon January 2027', 'next solar eclipse', 'sunset in Athens', 'name day Maria', 'timer 5 minutes']],
     ['The year', ['how many days are left in the year', 'working days in March 2027 in Greece', 'what percentage of the year has passed', 'how many Fridays are in 2027', 'what time is New Year in Tokyo', 'which country celebrates New Year first', 'New Year around the world']],
     ['One fact', ['capital of Australia', 'how old is Barack Obama', 'population of Greece', 'country code Greece', 'who painted Guernica']],
     ['Prizes', ['Nobel Prize in Physics 1921', 'best picture 2020', 'how many Oscars does Meryl Streep have', 'Greek Nobel Prize winners', 'who has won the most Ballon d’Ors']],

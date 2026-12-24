@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.127.0 (2026-12-24)
+
+- tSearch: "when is the next eclipse", "πότε είναι η επόμενη έκλειψη Ηλίου που φαίνεται από την Ελλάδα" and "lunar eclipse 2028" have an answer: the day, the kind, who sees it, whether Greece does, and the ones after it, until the end of 2030. The dates are from the tables of NASA (Eclipse Predictions by Fred Espenak, NASA's GSFC). A search for the word alone, or for "how does an eclipse work", still brings the pages.
+- tSearch: more ways to ask for a day: "σε πόσες μέρες είναι Χριστούγεννα", "how far away is Easter", "when does Ramadan start", "what year was it 30 years ago". "Τι ώρα παίζει ο Ολυμπιακός" no longer brings a clock.
+- tSearch: for a word with many meanings that no page here is called, such as "mole", the card tells up to five of them with one sentence each, from Wikipedia. When Wikipedia has the page of a word, no summary of another page is left under it.
+
 ## 3.126.0 (2026-12-24)
 
 - tSearch: a word that pages use but that no page here is called, such as "husband", "jaguar" or "gift", now brings its own page from Wikipedia first. Before, the first thing was a page that only has the word in it, such as the one about Pasiphaë. Every fourth of the everyday words was tried: of 464 that the pages have, 321 are such words. When Wikipedia leads to a page that is here, that page goes first; when a word can mean several things, the page says so.
