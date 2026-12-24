@@ -3,12 +3,9 @@ import { pascha } from '../greek-events/feasts.js';
 import { amount, fold, greek } from './figures.js';
 import { nameDays, whoHas } from './namedays.js'; import { bell } from './bell.js';
 import { MOONS } from './moons.js';
+import { DAY, at, iso, nth, plus, utc, western } from './days.js';
 
-const DAY = 864e5, utc = s => Date.parse(s + 'T00:00Z'), iso = ms => new Date(ms).toISOString().slice(0, 10), plus = (d, n) => iso(utc(d) + n * DAY), gap = (a, b) => Math.round((utc(b) - utc(a)) / DAY), at = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`, real = d => (!Number.isNaN(utc(d)) && iso(utc(d)) === d ? d : null);
-/** Easter of the Western churches, by the Gregorian computus. */
-export function western(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30, l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7, n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114; return iso(Date.UTC(y, Math.floor(n / 31) - 1, (n % 31) + 1)); }
-/** The nth weekday (0 is Sunday) of a month, from the end when n is -1. */
-const nth = (y, m, day, n) => { if (n < 0) { const last = new Date(Date.UTC(y, m, 0)); return iso(last - ((last.getUTCDay() - day + 7) % 7) * DAY); } const first = Date.UTC(y, m - 1, 1); return iso(first + (((day - new Date(first).getUTCDay() + 7) % 7) + 7 * (n - 1)) * DAY); };
+const gap = (a, b) => Math.round((utc(b) - utc(a)) / DAY), real = d => (!Number.isNaN(utc(d)) && iso(utc(d)) === d ? d : null);
 /** The same day some months later, or the last one of a shorter month. */
 const months = (d, n) => { const [y, m, day] = d.split('-').map(Number), k = y * 12 + m - 1 + n, yy = Math.floor(k / 12), mm = k - yy * 12 + 1; return at(yy, mm, Math.min(day, new Date(Date.UTC(yy, mm, 0)).getUTCDate())); };
 
@@ -16,7 +13,7 @@ const MONTHS = ['jan|january|ιανουαριοσ?|ιανουαριου|γενα
 const WEEK = ['sunday|κυριακη', 'monday|δευτερα', 'tuesday|τριτη', 'wednesday|τεταρτη', 'thursday|πεμπτη', 'friday|παρασκευη', 'saturday|σαββατο'].map(re => new RegExp(`^(?:${re})$`));
 // Feasts that both churches keep, as days from Easter.
 const MOVES = [['easter(?: sunday)?|πασχα|pascha', 0, 'Easter'], ['palm sunday|κυριακη των βαιων', -7, 'Palm Sunday'], ['(?:holy|maundy|great) thursday|μεγαλη πεμπτη', -3, 'Holy Thursday'], ['(?:good|holy|great) friday|μεγαλη παρασκευη', -2, 'Good Friday'], ['(?:holy|great) saturday|μεγαλο σαββατο', -1, 'Holy Saturday'], ['easter monday|δευτερα του πασχα', 1, 'Easter Monday'], ['ascension(?: day)?|(?:τησ )?αναληψ(?:η|εωσ)', 39, 'Ascension'], ['pentecost(?: sunday)?|whitsun|(?:τησ )?πεντηκοστη(?:σ)?', 49, 'Pentecost'], ['whit monday|(?:monday of )?(?:the )?holy spirit(?: monday)?|(?:δευτερα )?(?:του )?αγιου πνευματοσ', 50, 'Monday of the Holy Spirit']].map(([re, n, name]) => [new RegExp(`^(?:${re})$`), n, name]);
-export { at, nth, plus };
+export { at, nth, plus, western };
 const orthodox = n => y => plus(pascha(y), n), catholic = n => y => plus(western(y), n), day = (m, d) => y => at(y, m, d), us = (m, d, n, k = 0) => y => plus(nth(y, m, d, n), k);
 const FIXED = [
   ['christmas(?: day)?|(?:τα )?χριστουγεννα|(?:των )?χριστουγεννων', day(12, 25), 'Christmas'], ['christmas eve|παραμονη (?:των )?χριστουγεννων', day(12, 24), 'Christmas Eve'], ["new year(?:'?s)?(?: day)?|(?:την )?(?:πρωτοχρονια|νεο ετοσ|νεα χρονια)", day(1, 1), 'New Year’s Day'], ["new year(?:'?s)? eve|(?:the )?end of (?:the )?year|παραμονη (?:τησ )?πρωτοχρονιασ|τελοσ του (?:χρονου|ετουσ)", day(12, 31), 'New Year’s Eve'], ["(?:saint |st\\.? )?valentine(?:'?s)?(?: day)?|(?:του )?αγιου βαλεντινου", day(2, 14), 'Valentine’s Day'], ['halloween', day(10, 31), 'Halloween'], ["(?:saint |st\\.? )patrick(?:'?s)?(?: day)?", day(3, 17), 'Saint Patrick’s Day'],

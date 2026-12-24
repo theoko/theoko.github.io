@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.110.0 (2026-12-24)
+
+- Argus, places: what is open knows the public holidays of the city's own country. Until now it knew only Christmas and New Year's Day, also for Athens and New York. Greece, Cyprus, Germany, France, Italy, Austria, Belgium, Portugal and Ireland joined the United States, the United Kingdom, Canada and Australia. A shop or a museum on the continent counts as unknown on every public holiday, a taverna only on the quietest ones, unless its own hours say more ("PH off", "Dec 25 14:00-20:00").
+- Argus, places: a chosen day of the week is the next such day, so on 24 December "Friday" is Christmas Day and says so. "Today" is the day in the city, not the visitor's.
+- Greek Events: a city that is not in the list, found on the map, has its own clock and country for what is open now. It had the visitor's clock. A spot that is kept in Argus takes both along.
+
 ## 3.109.0 (2026-12-24)
 
 - tSearch: who won which prize. "Nobel Prize in Physics 1921", "best picture 2020", "how many Oscars does Meryl Streep have", "did Einstein win the Nobel Prize", "Greek Nobel Prize winners", "who has won the most Ballon d'Ors", "which country has the most Nobel Prizes", "who won best actor last year", and in Greek "ποιος πήρε το Νόμπελ Λογοτεχνίας το 1963", "πόσες χρυσές μπάλες έχει ο Μέσι", "Έλληνες νομπελίστες". The six Nobel Prizes come from the prize's own service with the reason of the committee; eight Oscars, the Palme d'Or, the Golden Lion, the Ballon d'Or, the NBA's most valuable player, the Fields Medal, the Turing Award, the Abel, Pritzker and Booker prizes come from Wikidata, with corrections made by hand and written down with their sources. The card says when a prize was declined, why a year has none, and which Oscars are not on the list.
