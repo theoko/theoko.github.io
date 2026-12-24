@@ -4,7 +4,7 @@ Newest first.
 
 ## 3.63.1 (2026-12-24)
 
-- Greece news sites: 69 sites more, picked by reading the names of the most opened sites of Greece, such as ANT1, Esos, Fos ton Spor, Koini Gnomi of Syros and Sto Nisi of Lesbos. Most of their addresses do not say that they are news sites, so no rule found them.
+- Greece news sites: 68 sites more, picked by reading the names of the most opened sites of Greece, such as ANT1, Esos, Fos ton Spor, Koini Gnomi of Syros and Sto Nisi of Lesbos. Most of their addresses do not say that they are news sites, so no rule found them.
 - Five addresses of the list made by hand were not opened by anybody in two years. The same titles stand there with the address they have now, such as Open TV at tvopen.gr.
 - New subjects: celebrities, education and local government.
 
