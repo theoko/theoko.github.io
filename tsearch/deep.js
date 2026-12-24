@@ -68,7 +68,11 @@ export const aka = query => { const l = own(query); return [...new Set(l.flatMap
 /** The words of the question that are no names: their own page writes them small in the middle of a sentence. intros: [{ title, extract }]. */
 export const common = (query, intros) => new Set(own(query).filter(t => { const p = intros.find(p => term(fold(p.title)) === term(fold(t))); return p && new RegExp(`(?<=[\\p{L},] )${t.toLowerCase()}`, 'u').test(p.extract || ''); }).map(t => term(fold(t))));
 /** Is the page about one thing that has a name, while the question is about all of them? The Dead Sea is one sea, and why it is salty is not why the sea is. */
-export const single = (query, title, small) => { const l = title.replace(/\s*\([^)]*\)$/, '').split(/\s+/), q = terms(query); return l.some((w, i) => i > 0 && /^\p{Lu}/u.test(w) && small.has(term(fold(w))) && /^\p{Lu}/u.test(l[i - 1]) && !q.some(x => kin(x).includes(term(fold(l[i - 1]))))); };
+export const single = (query, title, small) => {
+  const [, plainly, kind = ''] = /^(.*?)\s*(?:\(([^)]*)\))?$/.exec(title), l = plainly.split(/\s+/), q = terms(query), asked = w => q.some(x => kin(x).includes(term(fold(w)))), name = w => /^\p{Lu}/u.test(w || '') && !asked(w);
+  if (kind.split(/\s+/).some(asked) && !l.some(asked)) return true; // "Chihuahua (dog)" says what it is one of
+  return l.some((w, i) => small.has(term(fold(w))) && ((i ? /^\p{Lu}/u.test(w) && name(l[i - 1]) : name(l[1])) || (l[i + 1] === 'of' && name(l[i + 2])))); // the Dead Sea, the Bronze Age, the Age of Enlightenment
+};
 /** From several to one, and from "τον ουρανό" to "ο ουρανός". */
 const ONE = [[/οί$/, 'ός'], [/οι$/, 'ος'], [/ό$/, 'ός'], [/ο$/, 'ος'], [/ές$/, 'ή'], [/ές$/, 'ά'], [/ες$/, 'α'], [/ες$/, 'η'], [/ες$/, 'ης'], [/ες$/, 'ας'], [/ά$/, 'ό'], [/ιά$/, 'ί'], [/ια$/, 'ι'], [/α$/, 'ο'], [/ματα$/, 'μα'], [/είς$/, 'έας'], [/εις$/, 'η']];
 /** The question for Wikipedia's search: its own words without the ones that only ask, each with the words that pages use for it. bare: the things alone, without what happened to them. */

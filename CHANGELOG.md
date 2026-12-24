@@ -21,13 +21,15 @@ Newest first.
 - "Ευχές για το νέο έτος", "τι λέμε σε βάφτιση", "birthday wishes", "what do Greeks say at a wedding": the saying, when it is said and what it means, and a message to send, for thirteen occasions
 - "Λεκές από κόκκινο κρασί", "how to get blood out of a shirt", "σύμβολα πλυσίματος" and "how to tie a tie" have an answer
 - "Instagram post size", "YouTube thumbnail size", "business card size", "how deep is the ocean", "age of the Earth" and "how old is the universe" have one too
-- "Calories in a banana", "πόσες θερμίδες έχει ένα αυγό", "protein in 200 g of chicken breast", "foods high in iron" and "διατροφική αξία μπανάνας": what is in 123 foods, from FoodData Central of the United States Department of Agriculture
+- "Calories in a banana", "πόσες θερμίδες έχει ένα αυγό", "calories in a slice of bread", "θερμίδες σε 2 ποτήρια κρασί", "protein in 200 g of chicken breast", "foods high in iron" and "διατροφική αξία μπανάνας": what is in 123 foods, from FoodData Central of the United States Department of Agriculture
 - "Can you freeze milk", "μπορώ να βάλω το γάλα στην κατάψυξη", "how long does butter last", "fridge temperature" and "oven temperature conversion" have an answer
 - "pH scale", "pH λεμονιού", "offside rule", "roman numerals", "IBAN format Greece", "braille alphabet" and "Άννα σε μπράιγ" have an answer. An IBAN that somebody types is not looked at
 - "Why is the ocean salty", "how does wifi work", "why do onions make you cry", "why did the Challenger explode", "γιατί ο ουρανός είναι μπλε" and "πώς φτιάχνεται το γυαλί" get the sentence that answers. Before, about half of such questions got the wrong page or the wrong sentence: a product or a band of the same name, or what the thing causes instead of what causes it. tSearch now also tells "why is it called", "what is it for" and "how is it made" apart
 - "How to make tzatziki", "pancake recipe" and "συνταγή για μουσακά" show what you need and what to do, from the Wikibooks Cookbook, with grams, millilitres and Celsius behind the American measures
 - teddyOS answers questions itself: "15% of 80", "days until Easter", "who won Euro 2004", "πότε γιορτάζει η Μαρία", first aid, name days, public holidays and the other lists of tSearch. It asks no service for them, and says so when a question needs one, such as the weather
 - "What time is it" in tSearch counts the seconds again. The clock stood still
+- "Γιατί χασμουριόμαστε", "γιατί γαβγίζουν οι σκύλοι" and "γιατί βρέχει": when the Greek Wikipedia does not say, tSearch asks the English one. The words are translated with Wiktionary, and the card says which question it asked. A word that the dictionary does not have means no answer
+- The page of one named thing no longer answers for all of them: the Dead Sea for "why is the sea salty", the Bronze Age for "why do we age", the Chihuahua for "why do dogs bark"
 
 ## 3.147.0 (2026-12-24)
 
