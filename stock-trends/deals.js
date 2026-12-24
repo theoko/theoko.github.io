@@ -40,8 +40,17 @@ export function tellWays(trades, footnotes) {
   for (const t of bought) t.way = wayOf({ notes: idsOf(t).map(id => text.get(t.ACCESSION_NUMBER + id)), security: t.SECURITY_TITLE, held: t.NATURE_OF_OWNERSHIP }); return trades;
 }
 
+/**
+ * A purchase of this many dollars at a single price, in a filing that does not say how it came about, has the code "b". Trades on an exchange come at many
+ * prices, and the form asks for a footnote that says so. One price for all of it usually means one deal with one seller. The filing does not say that, so it stays among the purchases and only names the block.
+ */
+export const BLOCK = 5e6, BUYS_VERSION = 2;
+export const blockOr = (way, prices, value) => (way === '' && prices.size === 1 && value >= BLOCK ? 'b' : way);
+/** Whether the filing leaves open how the trade came about. A prospectus may still tell. */
+export const silent = r => r.w === '' || r.w === 'b';
+
 /** Why a purchase says nothing about what somebody would pay on the market: a key of WAYS, or "". Rows that nobody has looked at yet have no `w`. */
-export const outside = r => (!r.b || r.w == null || r.w === 'm' ? '' : r.w || (r.t ? '' : 'u'));
+export const outside = r => (!r.b || r.w == null || r.w === 'm' ? '' : (r.w === 'b' ? '' : r.w) || (r.t ? '' : 'u'));
 /** How the purchases of one company came about, the largest amount first. */
 export function howBought(rows) {
   const by = new Map(); for (const r of rows) { const w = outside(r); if (w) by.set(w, (by.get(w) || 0) + r.v); }

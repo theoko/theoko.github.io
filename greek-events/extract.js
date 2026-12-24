@@ -49,7 +49,7 @@ const REGULAR = /\b(school|class(es)?|lessons?|study|studies|catechism|basketbal
 export const isSpecial = title => SPECIAL.test(plain(title)); export const isFamily = title => FAMILY.test(plain(title));
 // An hour right behind the name of a service: "Christmas Day - Orthros 8:30am - facilities closed after". Something that comes after a Liturgy does not write the hour of the Liturgy.
 const HELD = /(?<!\b(?:no|after|before|following|post) (?:the )?(?:divine )?)\b(?:orthros|matins|liturgy|vespers|ορθρος|λειτουργια|εσπερινος)\s*(?:at |@ ?|[-–:] ?)?\d{1,2}[:.]\d\d/;
-const WORSHIP = /^\W*(divine lit|orthros|((solemn|great|festal|festive|hierarch\w+) )*(vespers?\b|liturgy)|matins|liturgy|royal )|\b(circumcision|commemoration|incarnation) of\b/, MEAL = /dinner|lunch|brunch|breakfast|vasilopit|reception|party/;
+const WORSHIP = /^\W*(divine lit|orthros|((solemn|great|festal|festive|hierarch\w+) )*(vespers?\b|liturgy)|matins|liturgy|royal )|\b(circumcision|commemoration|incarnation) of\b|^\W*(the )?feast of\b.*\bcelebrated (on|at)\b|^\W*(the )?(removal|translation|recovery|return|finding|deposition) of (the )?(holy |sacred |precious )?(relics?|head)\b/, MEAL = /dinner|lunch|brunch|breakfast|vasilopit|reception|party/;
 const isOuting = t => SPECIAL.test(t) || OUTING.test(t), known = w => { const t = plain(w); return isOuting(t) || [SERVICE, CHURCH, REGULAR, WEEKLY, FEAST, ROUTINE].some(r => r.test(t)) || GROUP.test(w); };
 export function kindOf(title) {
   // "Fundraiser Glendi (no classes)" is the glendi. What a bracket calls off is something else.

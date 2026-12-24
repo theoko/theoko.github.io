@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.73.0 (2026-12-24)
+
+- Stock Trends, Lobbying: a report that the same filer has amended since no longer stands next to its correction. Of the 821 filings here, 22 were such earlier versions. One of them had put a group second on the list with $5,338,780 for a quarter, and its amendment a week later says $538,780. The row of the amendment names the first amount, and one button shows the earlier versions.
+- The same page writes a text once that stands under every issue of a report, ends it at a whole word, puts the year next to the quarter, and knows a filer who reports for itself also when the two names differ by a comma or a "The". It says what an amount covers and why some reports have none.
+- Stock Trends, Insiders: a purchase of $5 million or more at a single price, in a filing that does not say how it came about, is marked "One block", also on the start page and in the brief. On December 21 $50.5 million into KNOT Offshore Partners stood second among the purchases of the week. A filing of the sellers shows that they had agreed to that price directly. The start page also says when a purchase was on a plan set earlier.
+- Greek Events: "Feast of the Nativity Celebrated on Christmas Eve" and the removal of relics are services, not events.
+
 ## 3.72.0 (2026-12-24)
 
 - Stock Trends: the headlines of the press are about the market. The index they come from finds every page that has the words "stock market" somewhere, so 60 of the 80 headlines of today were tips ("3 Key Takeaways for Long-Term Investors"), questions, praise of one share, a list of celebrities who died, or a thing that another paper had told already. They are left out.
