@@ -1,5 +1,9 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { OTHERS, agree, othersIn, versionsIn, wish } from '../dev-env-ai/wish.js'; import { STACKS, TOOLS } from '../dev-env-ai/registry.js'; import { begin } from '../dev-env-ai/start.js'; import { plan } from '../dev-env-ai/planner.js';
 const said = text => Object.fromEntries([...wish(text).asks].map(([id, a]) => [id, a.range]));
+test('wish: a bot, its site and a language are one of the libraries for bots', () => {
+  const of = t => wish(t).stacks.map(s => s.name).sort().join(); for (const [t, n] of [['a Discord bot in Python', 'discord.py'], ['python telegram bot', 'python-telegram-bot'], ['telegram bot with node.js', 'grammY'], ['a bot for my discord server in javascript', 'discord.js'], ['discord and telegram bots in python', 'discord.py,python-telegram-bot'], ['discord bot with python and react', 'React,discord.py'], ['discord.js', 'discord.js'], ['grammy', 'grammY'], ['a discord bot', ''], ['python and discord', ''], ['a scraping bot in python', '']]) assert.equal(of(t), n, t);
+  assert.deepEqual(wish('discord bot in python 3.12').asks.get('python')?.range, '3.12');
+});
 test('wish: a version next to a name is part of the request', () => {
   for (const [text, want] of [['Python 3.12 with node 22 and java 17', { python: '3.12', node: '22', java: '17' }], ['.NET 10 web api', { dotnet: '10' }], ['net8.0 api', { dotnet: '8' }], ['python3.11 and postgres:16', { python: '3.11', postgres: '16' }], ['jdk17 with maven', { java: '17' }], ['node.js v18.17.1', { node: '18.17.1' }], ['node >=20', { node: '>=20' }], ['node 20+ and redis', { node: '>=20' }], ['python 3.12.x or newer', { python: '>=3.12' }], ['java 1.8', { java: '8' }], ['python 2', { python: '2.7' }], ['node@22, php 8.3', { node: '22', php: '8.3' }], ['python version 3.13', { python: '3.13' }], ['asp.net core 8', { dotnet: '8' }]]) assert.deepEqual(said(text), want, text);
 });

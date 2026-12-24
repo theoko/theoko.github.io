@@ -34,6 +34,10 @@ test('start: a framework without packages for the newest Python gets one that it
   assert.match(script(on('fedora')), /^if command -v uv >\/dev\/null 2>&1 && uv python find 3\.14 >\/dev\/null 2>&1; then .*\n(  .*\n)*  sudo dnf install -y uv$/m); assert.match(script(on('linux')), /^if python3 -c 'import ensurepip' >\/dev\/null 2>&1; then/m); const make = JSON.parse(editorFiles({ tools: w.tools, asks: w.asks, project: w.project, begin: w.starts })[0].text).tasks.find(t => /^Install Python 3/.test(t.label)); assert.match(JSON.stringify(make), /command -v uv/);
   assert.equal(wish('PyTorch').asks.size, 0); const guide = new Map([['python', { range: '3.12', from: 'the guide' }]]); assert.ok(!py(plan({ tools: ['python'], asks: guide }, 'fedora')).commands.join().includes('uv'), 'a guide has its own commands');
 });
+test('start: a bot reads its token from .env and never has it in the code, and two bots have files of their own', () => {
+  const l = ['discord.js', 'discord.py', 'grammY', 'python-telegram-bot'], files = l.map(n => START[n][0].file.path); assert.equal(new Set(files).size, 4);
+  for (const n of l) { const { file, run, says } = START[n][0], name = /telegram|gram/i.test(n) ? 'TELEGRAM_TOKEN' : 'DISCORD_TOKEN'; assert.ok(run.endsWith(' ' + file.path), n); assert.match(file.text, new RegExp(`(?:process\\.env\\.|os\\.getenv\\(")${name}`), n); assert.match(file.text, /No token yet/, n); assert.match(says, new RegExp(`\\.env, as one line: ${name}=`), n); assert.match(says, /show it to nobody.*\.gitignore/, n); assert.doesNotMatch(file.text, /\d{6,}|[A-Za-z\d_-]{24,}/, n); }
+});
 test('start: PowerShell gets its two dashes in quotes', () => {
   for (const s of STACKS) { const b = begin([s]), p = plan({ tools: s.tools, project: b.project, begin: b.starts }, 'win'); for (const c of [...p.project, ...b.starts.flatMap(x => typing(x, 'win'))]) assert.doesNotMatch(c, / -- /, c); }
   assert.match(plan({ tools: ['node'], project: named('React').project }, 'mac').project[0], / -- --template/);
