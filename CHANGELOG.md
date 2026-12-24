@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.140.0 (2026-12-24)
+
+- tSearch answers questions of the kitchen: cups, spoons and sticks to grams and back for about thirty ingredients ("how many grams in a cup of flour", "ένα φλιτζάνι ζάχαρη πόσα γραμμάρια"), oven dials, how hot meat must be inside, how long food keeps in the fridge and in the freezer, how long a turkey, a chicken or a leg of lamb takes, how long it thaws, how many kilos for how many people, and how much caffeine is in a cup. Every card names its source: King Arthur Baking, FAO/INFOODS, Which?, FoodSafety.gov, USDA or EFSA.
+- tSearch answers questions of the road: speed limits for cars in 30 European countries, limits of alcohol for drivers, and the fines of the Greek Highway Code ("speed limit in germany", "όριο αλκοόλ", "πρόστιμο κόκκινο φανάρι"). It never says that someone may drive after a drink.
+- GetMyCoat prints a ticket on paper for a guest without a phone. The upper part has the number and the QR code and goes to the guest; the lower part stays with the coat. It fits receipt paper of 58 and 80 mm and any other printer, and it carries no name, no phone number and no price. A setting prints one for every coat.
+
 ## 3.139.0 (2026-12-24)
 
 - tSearch answers everyday questions about health, each with the organization that published the numbers: blood pressure ("πίεση 13 8", "normal blood pressure", by the European and the American limits), pulse, hours of sleep by age, water in a day, the normal weight for a height, which blood group gives to which ("από ποιον παίρνει ο Α+"), the groups a child can have, and the due date and weeks of a pregnancy. It says that this is no diagnosis, and when to call 112.
