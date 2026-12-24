@@ -176,15 +176,6 @@ DESCRIPTION:The Hellenic Centre
 URL:https://helleniccentre.org/event/a-new-year-back-to-the-greek-60s-70s/
 END:VEVENT
 BEGIN:VEVENT
-UID:16win8m-1yjqgw4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270121
-DTEND;VALUE=DATE:20270122
-SUMMARY:Atlanta: ADS - PreK Field Trip to Alliance Theater
-DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
-URL:https://teamup.com/kskenssvvxzgy73wzk/events/2192797525
-END:VEVENT
-BEGIN:VEVENT
 UID:3cow40-1b35191@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270129

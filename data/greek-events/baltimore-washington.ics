@@ -889,6 +889,15 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://www.saint-katherines.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1uwy12v-zxrt6c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T133000Z
+DTEND:20270107T160000Z
+SUMMARY:Orthros & Divine Liturgy for St. John the Forerunner
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterpaul.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:kibuuk-103ml9c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T133000Z
@@ -905,15 +914,6 @@ DTEND:20270107T163000Z
 SUMMARY:The Honorable Glorious Prophet and Forerunner John the Baptist.
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1q55zl5-7pvpqi@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T140000Z
-DTEND:20270107T163000Z
-SUMMARY:Orthros & Divine Liturgy for St. John the Forerunner
-DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
-URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:1n8mi3-8ffjeg@greek-community-events
@@ -1357,10 +1357,10 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://www.saint-katherines.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:zjpdxe-1mgo9t2@greek-community-events
+UID:1run7rg-fngb9s@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270118T140000Z
-DTEND:20270118T161500Z
+DTSTART:20270118T133000Z
+DTEND:20270118T160000Z
 SUMMARY:Orthros & Divine Liturgy for Sts. Athanasios & Cyril
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
@@ -1666,21 +1666,6 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://www.saint-katherines.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1f8931k-11knofq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270127T214500Z
-DTEND:20270128T004500Z
-SUMMARY:Greek School- Report Cards Distributed & Parent-Teacher Conference
- s before/ after class. Please email your teacher to schedule a time to me
- et
-LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
-DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
-  Report Cards Distributed& Parent-Teacher Conferences before/ after class
- . Please email your teacherto schedule a time to meet\nSaint Nicholas Gre
- ek Orthodox Church
-URL:https://stnicholasmd.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:d4pkxs-t25d1t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270127T231500Z
@@ -1728,15 +1713,6 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:q0jtbm-8v7sbe@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270130T133000Z
-DTEND:20270130T160000Z
-SUMMARY:Orthros & Divine Liturgy for the Three Hierarchs
-DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
-URL:https://www.stspeterpaul.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:12dodf0-1ifcue6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T133000Z
@@ -1744,6 +1720,15 @@ DTEND:20270130T143000Z
 SUMMARY:Orthros: Feast of the Three Hierarchs
 DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:o48s64-ae4i3o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T140000Z
+DTEND:20270130T160000Z
+SUMMARY:Orthros & Divine Liturgy for the Three Hierarchs
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:15mo598-jmsxqy@greek-community-events
@@ -1879,10 +1864,10 @@ DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:f445q1-1nov635@greek-community-events
+UID:w0fob6-qsubx6@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270201T230000Z
-DTEND:20270202T000000Z
+DTSTART:20270201T220000Z
+DTEND:20270201T230000Z
 SUMMARY:Vespers for the Meeting of our Lord
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/

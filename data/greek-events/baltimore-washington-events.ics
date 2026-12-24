@@ -215,21 +215,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholasmd.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1f8931k-11knofq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270127T214500Z
-DTEND:20270128T004500Z
-SUMMARY:Greek School- Report Cards Distributed & Parent-Teacher Conference
- s before/ after class. Please email your teacher to schedule a time to me
- et
-LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
-DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
-  Report Cards Distributed& Parent-Teacher Conferences before/ after class
- . Please email your teacherto schedule a time to meet\nSaint Nicholas Gre
- ek Orthodox Church
-URL:https://stnicholasmd.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1t6atrw-1b35191@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270129
