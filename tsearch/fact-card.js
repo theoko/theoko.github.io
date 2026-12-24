@@ -2,7 +2,8 @@
 import { h, fill, safeUrl } from '../assets/lib/dom.js';
 import { sentences } from './engine.js';
 import { api, among, look } from './compare-card.js';
-import { asked, called, needs, same, stays, subjects, told } from './facts.js';
+import { TRAITS } from './traits.js';
+import { WORKS, asked, called, needs, nearly, same, stays, subjects, told } from './facts.js';
 
 const bare = t => t.replace(/\s*\([^)]*\)$/, ''), isGreek = s => /\p{Script=Greek}/u.test(s), ext = { target: '_blank', rel: 'noopener' }, MOST = 6;
 /** The Wikipedia pages that the name can mean: those of the index, or the most read one that is called just that. */
@@ -10,9 +11,17 @@ export async function pages(a, own) {
   if (a.earth) return look('en', ['Earth']); if (own.length) return (await look('en', own.map(d => d.t))).filter(Boolean);
   const wiki = isGreek(a.name) ? 'el' : 'en', [p] = await look(wiki, [a.name[0].toUpperCase() + a.name.slice(1)]); if (p) return [p]; return (await among(wiki, a.name, '')).filter(p => same(p.title, a.name) && p.id).sort((x, y) => y.read - x.read).slice(0, 1);
 }
+/** The works of that name, the most read one first, for a question that only a work answers. full: the title says which one it is. */
+async function works(a, seen) {
+  const kind = WORKS[a.p[0]]; if (kind == null || a.earth) return []; const el = isGreek(a.name), l = await among(el ? 'el' : 'en', a.name, el && kind === 'film' ? 'ταινία' : kind);
+  return [...new Map(l.filter(p => p.id && !seen.has(p.id) && same(p.title, a.name)).map(p => [p.id, { ...p, full: true }])).values()].sort((x, y) => y.read - x.read).slice(0, 3);
+}
 /** The first subject with an answer: { page, fact, names }, or null when Wikidata has none. */
-export async function solve(a, own, lang, today) {
-  for (const page of await pages(a, own)) if (page?.id) for (const p of a.p) {
+export async function solve(a, own, lang, today, near = null) {
+  const l = await pages(a, own); return (await oneOf(l, a, lang, today)) || (await oneOf(await works(a, new Set(l.map(p => p?.id))), a, lang, today)) || (near ? oneOf(await look('en', [near.t]), a, lang, today) : null);
+}
+async function oneOf(l, a, lang, today) {
+  for (const page of l) if (page?.id) for (const p of a.p) {
     const claims = Object.assign({}, ...(await Promise.all(needs(p).map(property => api('www.wikidata.org', { action: 'wbgetclaims', entity: page.id, property })))).map(j => j.claims || {})), fact = told(claims, p, lang, today, page.id); if (!fact) continue; if (!fact.ids) return { page, fact, names: [] };
     const ids = fact.ids.slice(0, MOST), { entities } = await api('www.wikidata.org', { action: 'wbgetentities', ids: ids.join('|'), props: 'labels|sitelinks', languages: lang === 'el' ? 'el|en|mul' : 'en|mul', sitefilter: 'enwiki' }), names = called(entities, ids, lang); if (names.length) return { page, fact, names, more: fact.ids.length - names.length };
   }
@@ -37,11 +46,11 @@ export function factCard(engine, query, { open, follow, found = () => null, othe
   const link = n => { const d = find(n.title), url = n.title && safeUrl(`https://en.wikipedia.org/wiki/${encodeURIComponent(n.title.replace(/ /g, '_'))}`); return d ? h('a', open(d), n.name) : url ? h('a', { href: url, ...ext }, n.name) : n.name; };
   // “The population of Greece” is about Greece from the start, and not about the exchange of populations of 1923.
   if (own[0] && stays(a)) setTimeout(() => follow(own[0]));
-  once(`${lang}|${query}`, () => solve(a, own, lang, today)).then(r => {
-    if (!r) { const c = clear(found()); if (c) return fill(box, named(c, query, open, el)); const x = other(); return x ? box.replaceWith(x) : box.remove(); } const { page, fact, names, more } = r, sub = own.find(d => d.t === page.title), about = (el && sub?.e) || bare(page.title), one = names.length === 1 && fact.p !== 'where' && find(names[0].title), said = one && sentences(one.b)[0], pic = h('div', { class: 'fact-pic' });
+  once(`${lang}|${query}`, () => solve(a, own, lang, today, own.length ? null : nearly(engine, a))).then(r => {
+    if (!r) { const c = clear(found()); if (c) return fill(box, named(c, query, open, el)); const x = other(); return x ? box.replaceWith(x) : box.remove(); } const { page, fact, names, more } = r, sub = own.find(d => d.t === page.title) || (!own.length && !page.full && page.wiki === 'en' && find(page.title)) || undefined, about = (el && sub?.e) || (page.full ? page.title : bare(page.title)), one = names.length === 1 && fact.p !== 'where' && find(names[0].title), said = one && sentences(one.b)[0], pic = h('div', { class: 'fact-pic' });
     fill(box, h('div', { class: 'ov-label' }, el ? '✦ ΑΠΑΝΤΗΣΗ' : '✦ ANSWER'), h('div', { class: 'fact-in' }, h('div', {}, h('p', { class: 'fact-of' }, `${about} · ${fact.label}`), h('p', { class: `fact-is${names.length > 2 ? ' many' : ''}` }, names.length ? [names.map((n, i) => [i > 0 && ', ', link(n)]), more > 0 && (el ? ` και άλλα ${more}` : ` and ${more} more`)] : fact.text, fact.note && !fact.said && h('small', {}, ` ${fact.note}`)), fact.said && h('p', { class: 'fact-said' }, fact.note), said && h('p', { class: 'fact-said', lang: 'en' }, said)), pic),
       h('div', { class: 'ov-note' }, el ? 'Από τα ' : 'From ', h('a', { href: `https://www.wikidata.org/wiki/${page.id}${/^P/.test(fact.p) ? '#' + fact.p : ''}`, ...ext }, `Wikidata: ${bare(page.title)}`), el ? ' (CC0), μόλις τώρα.' : ' (CC0), asked just now.', fact.at && [' ', h('a', { href: `https://www.openstreetmap.org/?mlat=${fact.at[0].toFixed(4)}&mlon=${fact.at[1].toFixed(4)}#map=8/${fact.at[0].toFixed(4)}/${fact.at[1].toFixed(4)}`, ...ext }, el ? 'Στον χάρτη του OpenStreetMap' : 'On the map of OpenStreetMap')]));
-    const lead = one || ((names.length !== 1 || fact.p === 'where') && (sub || (page.wiki === 'en' && find(page.title)))); if (lead) follow(lead);
+    const its = sub || (page.wiki === 'en' && find(page.title)), lead = fact.p in TRAITS ? its || one : one || its; if (lead) follow(lead);
     const t = names.length === 1 ? names[0].title : !names.length && page.wiki === 'en' ? page.title : ''; if (t === page.title) show(page.src); else if (t) look('en', [t]).then(([p]) => show(p?.src), () => {}); function show(src) { const u = src && safeUrl(src); if (u) fill(pic, h('img', { src: u, alt: '', referrerpolicy: 'no-referrer', onerror: () => fill(pic) })); }
   }, () => { const c = clear(found()); if (c) return fill(box, named(c, query, open, el, true)); fill(box, h('div', { class: 'ov-label' }, el ? '✦ ΑΠΑΝΤΗΣΗ' : '✦ ANSWER'), h('div', { class: 'ov-note' }, el ? 'Τα Wikidata δεν απάντησαν. Δοκίμασε ξανά σε λίγο.' : 'Wikidata did not answer. Search again in a moment.')); });
   return box;

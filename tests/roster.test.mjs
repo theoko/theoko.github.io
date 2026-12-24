@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { classify, kindOf } from '../greek-events/extract.js'; import { sortDays } from '../greek-events/daynames.js'; import { festivalDays } from '../greek-events/readers.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { classify, kindOf } from '../greek-events/extract.js'; import { sortDays } from '../greek-events/daynames.js'; import { festivalDays } from '../greek-events/readers.js'; import { byNameOnly } from '../greek-events/cities.js';
 // Every name here is made up.
 const PARISH = 'Saint Example Greek Orthodox Church', e = (title, o = {}) => ({ title, start: '2027-02-06T10:00', end: null, allDay: false, place: '', url: 'https://parish.example/', about: '', kind: kindOf(title), source: PARISH, ...o }), left = (...l) => classify(l.map(x => (typeof x === 'string' ? e(x) : x))).map(x => x.title);
 test('roster: who serves, who hosts and who is away stay out', () => {
@@ -20,4 +20,11 @@ test('roster: the readings and the saints of a whole calendar are days, not even
 test('roster: one day alone on the page of a festival counts only when it is not the next Sunday', () => {
   const win = { from: '2026-12-24', to: '2028-01-20', source: PARISH, page: 'https://parish.example/festival', place: '' }, days = s => festivalDays(s, win).map(x => x.start);
   assert.deepEqual(days('<h1>Greek Festival</h1>Sunday, December 27, 2026'), []); assert.deepEqual(days('<h1>Greek Festival</h1>Saturday, June 5, 2027'), ['2027-06-05']); assert.equal(festivalDays('<h1>About Example Festival</h1>July 15-18, 2027', win)[0].title, 'Example Festival');
+});
+test('roster: a cross before a name is a memorial and stays out, a cross before a feast does not', () => {
+  assert.deepEqual(left('+ Sample', '+ Ann Sample', '+ 40th day Ann Sample', '+ Sample - Example/Other', '+ Sample (Sunday)', '+ Ben Sample by Ann Sample', '† Sample Children'), []);
+  const kept = ['+Christmas Eve Vesperal Liturgy', '+ Orthros & Divine Liturgy', '+ Holy Epiphany (Blessing of Waters)', '+St. John the Baptist Orthros/Divine Liturgy', '+ Three Hierarchs', '+ Presentation of Our Lord', '☦️ Eve of the Nativity of Christ', '+ Greek Festival']; assert.equal(left(...kept).length, kept.length);
+});
+test('roster: a church of another people that follows the Greek rite is no Greek community', () => {
+  for (const n of ['Saint Sample Carpatho-Russian Orthodox Church', 'Saint Sample Melkite Greek Catholic Church', 'Saint Sample Greek Catholic Church', 'Saint Sample Ukrainian Greek Catholic Church', 'Greek Theatre']) assert.ok(byNameOnly(n), n); for (const n of ['Saint Sample Greek Orthodox Church', 'Hellenic Center', 'Byzantine Museum', 'Greek Community of Sampleton']) assert.ok(!byNameOnly(n), n);
 });

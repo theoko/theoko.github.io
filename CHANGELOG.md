@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.97.0 (2026-12-24)
+
+- tSearch: the answer card knows more questions, in English and Greek: how long an animal lives and what it eats, how fast it is, what something is made of or named after, where it comes from, what somebody does for a living, where they studied, which team they play for, who plays in a film, what a program is written in, where a river ends, how many floors a tower has and how many died in a war. When the best known page of a name is no film, the actors are looked up in the film of that name.
+- tSearch: the capital of a state is no answer to a question for the capital of the country, and "μιλάνε" is no longer read as Milan.
+- Greek Events: a memorial that a parish marks with a cross and a name ("+ Name") stays out, and so do the churches of other peoples that follow the Greek rite.
+
 ## 3.96.0 (2026-12-24)
 
 - tSearch reads more questions for the most of something: "which planet is the smallest", "which country has the most people", "ποιος είναι ο μεγαλύτερος πλανήτης", "ποιο βουνό είναι το ψηλότερο". In Greek also with πιο and with the words in -ότερος: "ο πιο ψηλός", "η πλουσιότερη", "το πιο δημοφιλές". It knows that the largest "in the Solar System" is a planet when the sentence or the title says so, and that "among the 50 largest" is not the largest.
