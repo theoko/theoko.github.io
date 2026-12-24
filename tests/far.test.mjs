@@ -36,6 +36,10 @@ test('the large index: a note of this site and a page of Wikipedia with one titl
   const docs = [...own.map(([t, b, e]) => ({ t, b, e, links: [] })), { t: 'Zibble', b: 'A note about the zibble and what it eats.', e: '', links: [] }], E = new Engine([...own, ['Zibble', docs.at(-1).b, '', 'zibble-note']], build(docs, { k: 2 })), { hits } = await new Wide(E, { load: fake().load }).search('zibble');
   const l = hits.filter(h => h.d.t === 'Zibble'); assert.equal(l.length, 2); assert.deepEqual(l.map(h => !!h.d.note).sort(), [false, true]); assert.match(l.find(h => !h.d.note).d.url, /wikipedia/);
 });
+test('the large index: the name of a page asks for that page, not for a lesser known one that tells of it, and a better known one can still be the answer', async () => {
+  const more = [P(54, 1, 'Zumba Town', 'Zumba Town is the capital of Zumbia.'), P(55, 1, 'Capital of Zumbia', 'Which town had the seat changed many times, says the capital of Zumbia.'), P(56, 3, 'Zerb Dimas', 'An actor of the cinema.', { e: 'Ζέρμπος Ντίμας' }), P(57, 3, 'Stone night', 'The star of the film was Zerb Dimas.', { e: 'Πέτρινη νύχτα', g: 'Ταινία του 1960 με πρωταγωνιστή τον ηθοποιό Ζέρμπος Ντίμας.' })]; pages.push(...more);
+  try { const w = wide(), { hits } = await w.search('Ζέρμπος Ντίμας'); assert.equal(hits[0].d.t, 'Zerb Dimas'); assert.ok(hits.some(h => h.d.t === 'Stone night')); assert.equal((await w.search('capital of zumbia')).hits[0].d.t, 'Zumba Town'); } finally { pages.splice(-more.length); }
+});
 test('the large index: after its files have moved on, nothing of the old ones is used', async () => {
   const w = wide(), first = await w.search('zibble'), again = { ...w.f.index, rank: async (...a) => ({ ...(await w.f.index.rank(...a)) }) }; let opened = 0; w.load = async () => ({ now: {}, open: () => { opened++; return again; } }); assert.equal((await w.search('zibble')).index, first.index); assert.equal(opened, 0);
   await w.anew(); const next = await w.search('zibble'); assert.equal(opened, 1); assert.equal(next.index, again); assert.notEqual(next, first);
