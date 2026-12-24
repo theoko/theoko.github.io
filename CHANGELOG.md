@@ -2,6 +2,24 @@
 
 Newest first.
 
+## 3.132.0 (2026-12-24)
+
+- tSearch: "ECB interest rate", "fed rate", "επιτόκια ΕΚΤ", "επιτόκια" show the rates of the European Central Bank and of the Federal Reserve as they are now, since when, what they were before, and the day of the next decision. The page asks the two banks in the browser of the visitor.
+- tSearch: "gold price", "τιμή χρυσού ανά γραμμάριο", "18k gold price", "πόσο κάνει η χρυσή λίρα": counted from the price of PAX Gold, a token that stands for one ounce, and the card says so. For the sovereign it is the worth of its gold, with a link to the prices of the Bank of Greece.
+- tSearch: "κατώτατος μισθός", "minimum wage in Germany" and "κατώτατος μισθός ανά χώρα", from Eurostat. For Greece, Spain and Portugal the number is the one of the fourteen payments, next to the one that Eurostat spreads over twelve months.
+- tSearch: a question in Greek that names no country is about Greece: "πόσο είναι ο ΦΠΑ", "πόσο είναι ο πληθωρισμός", "ανεργία 2015". A word by itself stays the name of its page.
+- tSearch: "εφημερεύοντα φαρμακεία", "εφημερεύοντα νοσοκομεία", "τιμές καυσίμων", "ραντεβού γιατρό", "taxisnet", "έκδοση διαβατηρίου", "ΑΜΚΑ" and "ESTA" give the address of the site that has the answer, checked on 24 December 2026.
+- tSearch: the list of places calls a hamlet in Galicia "Patras" and one in Russia "Kiev". When the best known place of a name is small or missing, the page of that name in Wikipedia decides, so "distance Athens Patras" and "weather in Kiev" are about the cities.
+- tSearch: "usd to eur 100", "φαρενάιτ σε κελσίου 100", "ποια είναι η ρίζα του 144" and "ποιο είναι το 15% του 80" are read. A translation stands alone, without an overview about the language, and "εκατ.." has one dot.
+
+## 3.131.0 (2026-12-24)
+
+- tSearch: a search in Greek shows its results in Greek. The title, the text and the link of a result, the overview and the panel beside it come from the same page in the Greek Wikipedia, with the words of the search in bold. A page without a Greek one stays in English, and all of them do when Wikipedia does not answer.
+- tSearch: "απόσταση Αθήνα Λονδίνο", "distance Athens London", "πόσα χιλιόμετρα Αθήνα Πάτρα" need no "from" and "to" any more, and "διάρκεια πτήσης Αθήνα Νέα Υόρκη", "how long is the flight from Athens to London" have an answer: worked out from the distance, and the card says so.
+- tSearch: "θάλασσα στα γαλλικά", "πώς λέγεται το νερό στα γερμανικά": a Greek word in 32 other languages, over its English words in Wiktionary, each with its meaning. Translations of common words such as "thank you" and "dog" were missing, because Wiktionary writes their tables in a newer way.
+- tSearch: two subjects side by side are in Greek when both names are.
+- tSearch: "φέτος", "του χρόνου", "πέρσι", "this year" and "next year" work in questions about days. "Πότε πέφτει φέτος το Πάσχα" gave the Easter of next year. "2026 στα λατινικά" and "φόβος και απληστία" have an answer.
+
 ## 3.130.0 (2026-12-24)
 
 - tSearch: a question in Greek gets its answer in Greek. Units, old drachmas, sums, dates, feasts, loans, savings, VAT, ages, shapes, weeks, clocks, sunrise and sunset, the moon, timers, coins and dice, the price of bitcoin, colours, synonyms and the hours of the New York exchange answered in English before. Numbers are written the Greek way too: "8,04672 χιλιόμετρα".

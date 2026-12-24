@@ -1,6 +1,6 @@
 // When a search means a company. The companies here are made up, but for the few that people call by another name.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { MONEY, business, called, find, lone, place, titled, written } from '../tsearch/firm.js';
+import { MONEY, MOOD, business, called, find, lone, place, titled, written } from '../tsearch/firm.js';
 
 const ALL = [['BEAN', 1, 'COFFEE EXAMPLE CO INC'], ['BNH', 2, 'COFFEE HOLDING CO INC'], ['CAT', 3, 'EXAMPLE TRACTORS INC'], ['TGX', 4, 'TEAPOT CORP'], ['ZQWX', 5, 'Zqwx Robotics, Inc.'], ['AI', 6, 'Example Models, Inc.'], ['XYB', 7, 'XYB International Corp'], ['LGX', 8, 'Lion Group Holding Ltd'], ['PRX', 9, 'Pear Inc.'], ['GOLX', 10, 'Goldmine Example Group'], ['F', 11, 'FORD MOTOR CO']];
 const HELD = new Map([['CAT', 0.44], ['TGX', 0.22], ['XYB', 0.3], ['AI', 0.03], ['PRX', 0.7], ['GOLX', 0.35], ['F', 0.2]]);
@@ -28,6 +28,9 @@ test('names, pages and words that ask for a share', () => {
   assert.ok(called('teapot', ALL[3])); assert.ok(!called('lion', ALL[7])); assert.ok(called('ford motor', ALL[10])); assert.equal(titled(ALL, 'Ford Motor Company')?.[0], 'F'); assert.equal(titled(ALL, 'Pear (company)')?.[0], 'PRX'); assert.equal(titled(ALL, 'Tea'), null);
   assert.ok(business({ b: 'Pear Inc. is an American technology company.' })); assert.ok(!business({ b: 'The pear is a fruit.' })); assert.ok(MONEY.test('coffee stock')); assert.ok(!MONEY.test('stockings'));
   assert.ok(lone('coffee')); assert.ok(lone('Procter & Gamble')); assert.ok(!lone('how is coffee made from green beans')); assert.ok(!lone('καφές')); assert.ok(!lone('2 + 2'));
+});
+test('the mood of the market is asked for in both languages', () => {
+  for (const q of ['fear and greed', 'fear & greed index', 'φόβος και απληστία', 'Δείκτης φόβου και απληστίας', 'φοβος κι απληστια']) assert.ok(MOOD.test(q) && MONEY.test(q), q); for (const q of ['fear of heights', 'φόβος', 'ο φόβος και ο θυμός', 'greedy algorithm']) assert.ok(!MOOD.test(q), q); assert.ok(!MONEY.test('φόβος για τα ύψη'));
 });
 test('the page asks this rule and does not match tickers by itself', () => {
   const app = fs.readFileSync(new URL('../tsearch/app.js', import.meta.url), 'utf8'); assert.match(app, /if \(!MONEY\.test\(query\)\) firmHere\(/); assert.doesNotMatch(app, /\{1,6\}\$\/\.test\(query\)/);

@@ -45,9 +45,9 @@ const TOP = 'highest|biggest|largest|most|greatest|worst|top', LOW = 'lowest|sma
 const RANK = [new RegExp(`^(?:(?:what|which)(?:['’]s| is| are)? )?(?:the )?(?:countr(?:y|ies)|nations?|place) (?:in (?:the )?(?<w>world|europe|eu|european union|eurozone) )?(?:with|has|have|that has|that have) (?:the )?(?<d>${TOP}|${LOW}) (?<n>.+?)(?: (?:in|of) (?:the )?(?<x>world|europe|eu|european union|eurozone))?$`, 'u'), new RegExp(`^(?:the )?(?<d>${TOP}|${LOW}) (?<n>.+?) (?:in (?:the )?(?<x>world|europe|eu|european union|eurozone)|by country)$`, 'u'), new RegExp(`^(?<n>.+?) (?:by|per) country$|^(?:countries|list of countries|ranking of countries) by (?<m>.+)$`, 'u'),
   new RegExp(`^(?:(?:ποια|ποιεσ|σε ποια) )?(?:ειναι )?(?:η |οι )?(?:χωρ(?:α|εσ)|κρατ(?:οσ|η)) (?:(?:τησ|στην|του|στον) (?<w>κοσμου?|ευρωπη(?:σ)?|εε|ευρωζωνη(?:σ)?) )?(?:με|εχει|εχουν|που εχει|που εχουν) (?:(?:τη|την|το|τον|τα|τισ|τουσ) )?(?:πιο )?(?<d>${UP}|${DOWN}) (?<n>.+?)(?: (?:στην|στον|τησ|του) (?<x>κοσμου?|ευρωπη(?:σ)?|εε|ευρωζωνη(?:σ)?))?$`, 'u'), new RegExp(`^(?:(?:ο|η|το|οι|τα) )?(?<d>${UP}|${DOWN}) (?<n>.+?) (?:στην|στον|τησ|του) (?<x>κοσμου?|ευρωπη(?:σ)?|εε|ευρωζωνη(?:σ)?)$`, 'u'), new RegExp('^(?<n>.+?) (?:ανα|κατα) χωρα$', 'u')];
 const among = s => (/^(?:ευρωπη|europe)/.test(s || '') ? 'europe' : /^(?:eu|εε|european)/.test(s || '') ? 'eu' : /^(?:eurozone|ευρωζωνη)/.test(s || '') ? 'euro' : 'world');
-/** { id, code, year, el } for one country, { id, rank: 'top' | 'low', among, el } for the first or the last ones, or null. year is 0 for the newest. */
+/** { id, code, year, el, home } for one country, { id, rank: 'top' | 'low', among, el } for the first or the last ones, or null. year is 0 for the newest. */
 export function nation(text) {
-  let s = fold(String(text)).replace(/[?;!]+/g, ' ').replace(/[.,](?=\s|$)/g, ' ').replace(/(\p{L})['’]s /gu, '$1 ').replace(/\s+/g, ' ').trim(); const el = /[α-ω]/.test(s); if (s.length < 6 || s.length > 110) return null;
+  let s = fold(String(text)).replace(/[?;!]+/g, ' ').replace(/[.,](?=\s|$)/g, ' ').replace(/(\p{L})['’]s /gu, '$1 ').replace(/\s+/g, ' ').trim(); const el = /[α-ω]/.test(s), all = s.length; if (s.length < 6 || s.length > 110) return null;
   for (const re of RANK) { const m = re.exec(s); if (!m) continue; const g = m.groups, id = measure((g.n || g.m || '').replace(/^(?:of |ποσοστο |δεικτη )/, '')) || measure(accusative(g.n || '')); if (id && !MEASURES[id].alone) return { id, rank: g.d && new RegExp(`^(?:${LOW}|${DOWN})$`, 'u').test(g.d) ? 'low' : 'top', among: among(g.x || g.w), el }; }
   s = s.replace(/ (?:today|now|currently|right now|this year|σημερα|τωρα|φετοσ)$/, ''); let year = 0; const y = / (?:in |το |του |for )?((?:19|20)\d\d)$/.exec(s); if (y) { year = +y[1]; s = s.slice(0, y.index); } s = s.slice((el ? Q_EL : Q_EN).exec(s)[0].length); const w = s.split(' ');
   // The cut between the measure and the country, wherever it is, and either of them can come first.
@@ -55,6 +55,8 @@ export function nation(text) {
     const a = w.slice(0, i).join(' ').replace(/ (?:rate )?(?:in|of|for|at|across|εχει|ειναι|υπαρχει|σε|για)(?: the)?$/, x => (x.startsWith(' rate') ? ' rate' : '')), b = w.slice(i).join(' ').replace(/^(?:in|of|for|at|across|εχει|ειναι|υπαρχει|σε|για) /, ''), id = measure(a), code = id && place(b); if (code) return { id, code, year, el };
     const back = measure(b), first = back && place(a); if (first) return { id: back, code: first, year, el };
   }
+  // Asked in Greek and without a country, "πόσο είναι ο πληθωρισμός", it is about Greece. The word by itself stays the name of a page.
+  const own = el && (s.length < all || /^(?:ποσοστο|δεικτησ|ρυθμοσ) /.test(s)) && measure(s); if (own && !GROUPS.some(g => g[1].test(s))) return { id: own, code: 'GR', year, el, home: true };
   return null;
 }
 /** "με τον υψηλότερο πληθωρισμό", "με τους περισσότερους γιατρούς": the noun as it is called by itself. */

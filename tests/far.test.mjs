@@ -32,3 +32,12 @@ test('the large index: a question in Greek is told in Greek, with a link to the 
   assert.deepEqual(inGreek({ t: 'Mill', e: 'Μύλος', b: 'A mill.' }, true).t, 'Mill');
 });
 test('the pages that lead to the large map exist', () => { for (const f of ['graph.html', 'money.html', 'all.html']) assert.match(fs.readFileSync(new URL(`../tsearch/${f}`, import.meta.url), 'utf8'), /href="all\.html"/); });
+test('the large index: a note of this site and a page of Wikipedia with one title are two results', async () => {
+  const docs = [...own.map(([t, b, e]) => ({ t, b, e, links: [] })), { t: 'Zibble', b: 'A note about the zibble and what it eats.', e: '', links: [] }], E = new Engine([...own, ['Zibble', docs.at(-1).b, '', 'zibble-note']], build(docs, { k: 2 })), { hits } = await new Wide(E, { load: fake().load }).search('zibble');
+  const l = hits.filter(h => h.d.t === 'Zibble'); assert.equal(l.length, 2); assert.deepEqual(l.map(h => !!h.d.note).sort(), [false, true]); assert.match(l.find(h => !h.d.note).d.url, /wikipedia/);
+});
+test('the large index: after its files have moved on, nothing of the old ones is used', async () => {
+  const w = wide(), first = await w.search('zibble'), again = { ...w.f.index, rank: async (...a) => ({ ...(await w.f.index.rank(...a)) }) }; let opened = 0; w.load = async () => ({ now: {}, open: () => { opened++; return again; } }); assert.equal((await w.search('zibble')).index, first.index); assert.equal(opened, 0);
+  await w.anew(); const next = await w.search('zibble'); assert.equal(opened, 1); assert.equal(next.index, again); assert.notEqual(next, first);
+});
+test('the large index: a page that is called just as it was typed undoes a correction, however rare its name is', async () => { const w = wide(), r = await w.search('zibble film'); assert.ok(r.hits[0].d.t.startsWith('Zibble')); w.core.suggest = () => 'river'; const one = await wide().search('Stone 7'); assert.equal(one.hits[0].d.t, 'Stone 7'); const x = wide(); x.core.suggest = () => 'mill'; const y = await x.search('Lantera Castle'); assert.equal(y.hits[0].d.t, 'Lantera Castle'); assert.equal(y.typed, true); });

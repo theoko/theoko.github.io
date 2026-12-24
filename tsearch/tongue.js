@@ -23,8 +23,8 @@ const AFTER = { 'μήνας': 'μήνα', 'χρόνος': 'χρόνο' };
 /** A number as text, "1,234.5" as English writes it, in the way that Greek does: "1.234,5". */
 export const commas = text => text.replace(/\d[\d.,]*/g, x => x.replace(/[.,](?=\d)/g, c => (c === '.' ? ',' : '.')));
 
-/** "Στις 5:40 μ.μ..": the dot of the abbreviation ends the sentence too. */
-export const oneDot = text => text.replace(/([πμ]\.μ)\.\./g, '$1.');
+/** "Στις 5:40 μ.μ..", "1,34 εκατ..": the dot of the abbreviation ends the sentence too. */
+export const oneDot = text => text.replace(/([πμ]\.μ|εκατ|τρισ|δισ|χλμ|π\.Χ)\.\.(?!\.)/g, '$1.');
 
 /** What a card needs to speak one of the two languages. `el`: Greek. */
 export function tongue(el) {

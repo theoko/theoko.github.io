@@ -24,9 +24,9 @@ export class Large {
   /** Does a page among the results have each of these words? */
   has(r, words) { return r.hits.length > 0 && words.every(w => r.engine.pages(r.engine.stem(w)).length > 0); }
   /** The panel about a page that only the large index has. */
-  panel(d, { live, go, open }) {
-    const from = d.el ? 'el.wikipedia.org' : 'en.wikipedia.org', about = h('span', {}, from), rel = h('div', { class: 'rel', hidden: true }), box = h('aside', { class: 'kpanel' }, h('h2', { class: 'h5' }, d.t), h('div', { class: 'src' }, about, ` · rank #${nf(this.wide.rank(d.page))} of ${nf(this.wide.pages)}`), h('div', { class: 'lead' }, short(sentences(d.b)[0] || d.b, 330)), h('div', { class: 'acts' }, h('a', open(d), 'read it'), h('a', { href: 'all.html?focus=' + encodeURIComponent(d.t) }, 'see it on the map')), rel);
-    this.wide.near(d.page).then(l => { if (!l.length) return; rel.hidden = false; fill(rel, h('div', { class: 'rel-h' }, 'RELATED IN GRAPH'), l.slice(0, 8).map(([, t]) => h('button', { class: 'kg-chip', type: 'button', onclick: () => go(t) }, short(t, 34)))); }, () => {});
+  panel(d, { live, go, open, index }) {
+    const from = d.el ? 'el.wikipedia.org' : 'en.wikipedia.org', about = h('span', {}, from), rel = h('div', { class: 'rel', hidden: true }), box = h('aside', { class: 'kpanel' }, h('h2', { class: 'h5' }, d.t), h('div', { class: 'src' }, about, ` · rank #${nf(this.wide.rank(d.page, index))} of ${nf(this.wide.pages)}`), h('div', { class: 'lead' }, short(sentences(d.b)[0] || d.b, 330)), h('div', { class: 'acts' }, h('a', open(d), 'read it'), h('a', { href: 'all.html?focus=' + encodeURIComponent(d.t) }, 'see it on the map')), rel);
+    this.wide.near(d.page, index).then(l => { if (!l.length) return; rel.hidden = false; fill(rel, h('div', { class: 'rel-h' }, 'RELATED IN GRAPH'), l.slice(0, 8).map(([, t]) => h('button', { class: 'kg-chip', type: 'button', onclick: () => go(t) }, short(t, 34)))); }, () => {});
     const en = d.en || (!d.el && d.t); if (en) pictures([en]).then(m => { const p = m.get(en); if (!live()) return; if (p?.src) box.prepend(h('img', { src: p.src, alt: '', referrerpolicy: 'no-referrer', onerror: e => e.target.remove() })); if (p?.about && !d.el) fill(about, p.about); }, () => {}); return box;
   }
 }

@@ -18,14 +18,15 @@ export class WorldMap extends StarMap {
   constructor(canvas, index, on) { super(canvas, NONE, on); Object.assign(this, { index, deepest: index.now.large.head.deepest, areas: index.now.large.head.groups || [], got: new Map(), bad: new Map(), scene: null, node: null, spare: null }); this.paint(); }
   whole() { const p = this.pad(), l = this.w > 1000 ? clamp(this.w - this.h * 1.04 - 20, 170, 420) : p.l, w = this.w - l, h = this.h - p.t - p.b, k = Math.min(w, h) / W; return { k, x: W / 2 - l / 2 / k, y: W / 2 - (p.t - p.b) / 2 / k }; }
   zoom(f, px = this.w / 2, py = this.h / 2, ms = 0) { const v = this.view, k = clamp(v.k * f, 0.15, 1.6 * 2 ** (this.deepest ?? 8)), wx = (px - this.w / 2) / v.k + v.x, wy = (py - this.h / 2) / v.k + v.y, to = { k, x: wx - (px - this.w / 2) / k, y: wy - (py - this.h / 2) / k }; if (ms) this.move(to, ms); else { cancelAnimationFrame(this.fly); this.view = to; this.paint(); } }
-  pull() {}
+  /** The dots do not move here. Whoever pulls at one moves the map. */
+  pull(i, dx, dy) { this.canvas.classList.add('pan'); this.view.x -= dx; this.view.y -= dy; this.paint(); }
   // ---------- the squares ----------
   /** The squares on the screen that are here, from the top down. What is missing is asked for. */
   shown() {
     const v = this.view, x0 = (v.x - this.w / 2 / v.k) / W, x1 = (v.x + this.w / 2 / v.k) / W, y0 = (v.y - this.h / 2 / v.k) / W, y1 = (v.y + this.h / 2 / v.k) / W, deep = depthOf(v.k, this.w, this.h, this.deepest), out = []; this.late = 0;
     const go = (at, z, x, y) => { const s = 2 ** -z; if (x * s > x1 || (x + 1) * s < x0 || y * s > y1 || (y + 1) * s < y0) return; const t = this.got.get(at[0]); if (!t) return this.ask(at); out.push({ t, z, x, y, id: at[0] }); if (z < deep) t.kids.forEach((k, i) => k && go(k, z + 1, x * 2 + i % 2, y * 2 + (i >> 1))); }; go(this.index.root, 0, 0, 0); return out;
   }
-  ask(at) { this.late++; const b = this.bad.get(at[0]); if (b && performance.now() < b) return; this.bad.set(at[0], Infinity); this.index.tiles.open(at).then(t => { this.bad.delete(at[0]); this.got.set(at[0], t); this.paint(); }, e => { this.bad.set(at[0], performance.now() + 4000); this.on.lost?.(e); }); }
+  ask(at) { this.late++; const b = this.bad.get(at[0]); if (b && performance.now() < b) return; this.bad.set(at[0], Infinity); this.index.tiles.open(at).then(t => { this.bad.delete(at[0]); this.got.set(at[0], t); this.paint(); }, e => { this.bad.set(at[0], performance.now() + 4000); setTimeout(() => this.paint(), 4100); this.on.lost?.(e); }); }
   /** Up to which page number a square of this depth shows its pages now: all of them, or only as many as the squares hold that are here. */
   most(x, y, deep) { if (x < 0 || y < 0 || x >= 2 ** deep || y >= 2 ** deep) return undefined; let at = this.index.root, last = Infinity; for (let z = 0; ; z++) { const t = this.got.get(at[0]); if (!t) return z && this.bad.has(at[0]) ? last : undefined; last = t.pages.length ? t.pages[t.pages.length - 1] : Infinity; if (z === deep) return t.kids.some(Boolean) ? last : Infinity; const s = deep - z - 1, kid = t.kids[(x >> s & 1) + 2 * (y >> s & 1)]; if (!kid) return Infinity; at = kid; } }
   /** Lays the pages and the lines of the squares into arrays. Places are kept from a point near the middle, because the graphics card counts with few digits. */
