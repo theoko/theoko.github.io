@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 3.121.0 (2026-12-24)
+
+- The home page and tSearch name five private projects, each with one line: Ergon, Agentic Fleet Sim, Downtime Watcher, Temporal Learning and Deisolate. There is no link and none of their code is here.
+
 ## 3.120.0 (2026-12-24)
 
 - tSearch opens faster. The cards that answer questions had grown to two thirds of its code, and the home waited for all of them. Now it opens without them; a question, the first letter typed or the end of loading fetches them. On an imitated slow network and phone (1.6 Mbit/s) the home is ready in 1.4 seconds instead of 3.6, on a faster one in 0.45 instead of 0.9. A page that opens with a question takes about as long as before, at most 0.3 seconds more on the slow one.

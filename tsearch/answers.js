@@ -27,10 +27,18 @@ export const CODE = [
   { repo: 'cs3516-project1', name: 'HTTP client and server', about: 'Coursework: an HTTP client and an HTTP server in Python 2.7.', keys: 'http server client python coursework network', old: 1 },
   { repo: 'cs3013-project1', name: 'A simple shell', about: 'Coursework on operating systems: a shell in C.', keys: 'shell c coursework operating systems', old: 1 },
 ];
+/** Work that is private: the owner chose on 2026-12-24 to name these five here, each with this one line. There is no link, and nothing else about them belongs in this repository. */
+export const PRIVATE = [
+  { name: 'Ergon', about: 'A work graph of an engineering organization, built from its real work signals.' },
+  { name: 'Agentic Fleet Sim', about: 'A simulated factory floor, run by agents through MCP.' },
+  { name: 'Downtime Watcher', about: 'A camera that notices when a machine stops.' },
+  { name: 'Temporal Learning', about: 'A learning pack for Temporal and Playwright on Kubernetes.' },
+  { name: 'Deisolate', about: 'A catalogue of ways back into a room, and one move a day.' },
+].map(p => ({ ...p, keys: '', shut: 1 }));
 /** Projects that a query names. A generic word alone, such as "search", is not enough for a card on the web tab. */
 export function findProjects(query, loose = false) {
-  const q = words(query), text = q.join(' '), all = [...PROJECTS, ...CODE]; if (!q.length) return loose ? all : [];
-  const hit = p => { const n = words(p.name).join(' '); if (p.repo) return (loose || !p.old) && (text === n || text === words(p.repo).join(' ')); return text === n || text === p.id.replace(/-/g, ' ') || (n.length > 4 && (' ' + text + ' ').includes(' ' + n + ' ')) || (p.id === 'tsearch' && q.includes('teddy')) || (p.id === 'getmycoat' && text.replace(/ /g, '').includes('getmycoat')); };
+  const q = words(query), text = q.join(' '), all = [...PROJECTS, ...CODE, ...PRIVATE]; if (!q.length) return loose ? all : [];
+  const hit = p => { const n = words(p.name).join(' '); if (p.repo) return (loose || !p.old) && (text === n || text === words(p.repo).join(' ')); if (p.shut) return text === n || (n.includes(' ') && (' ' + text + ' ').includes(' ' + n + ' ')); return text === n || text === p.id.replace(/-/g, ' ') || (n.length > 4 && (' ' + text + ' ').includes(' ' + n + ' ')) || (p.id === 'tsearch' && q.includes('teddy')) || (p.id === 'getmycoat' && text.replace(/ /g, '').includes('getmycoat')); };
   const exact = all.filter(hit); if (exact.length || !loose) return exact;
   return all.map(p => { const k = new Set(words(p.name + ' ' + p.keys + ' ' + p.about)); return [p, q.filter(w => k.has(w)).length]; }).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
 }
