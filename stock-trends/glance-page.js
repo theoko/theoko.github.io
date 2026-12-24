@@ -29,7 +29,7 @@ function insiders({ rows, days }) {
 }
 function purchases(groups, days, title) {
   const l = largest(groups), top = l[0]; if (!top) return null;
-  return { node: panel('largest', ['insiders', 'Largest purchases'], compact(top.v), ` into ${title(top.c)}`, h('ol', { class: 'gl-rows' }, l.map(g => h('li', {}, company(g.t, g.c, title), h('span', { class: 'gl-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${Math.max(1.5, 100 * g.v / top.v)}%` })), h('b', {}, compact(g.v)), h('small', {}, `${g.who.length > 1 ? `${g.who.length} insiders` : g.who[0]?.r ? role(g.who[0].r) : 'one insider'} at $${g.p.toFixed(2)}`)))), `Companies on an exchange, ${many(days, 'trading day')}.`) };
+  return { node: panel('largest', ['insiders', 'Largest purchases'], compact(top.v), ` into ${title(top.c)}`, h('ol', { class: 'gl-rows' }, l.map(g => h('li', {}, company(g.t, g.c, title), h('span', { class: 'gl-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${Math.max(1.5, 100 * g.v / top.v)}%` })), h('b', {}, compact(g.v)), h('small', {}, `${g.who.length > 1 ? `${g.who.length} insiders` : g.who[0]?.r ? role(g.who[0].r) : 'one insider'} at $${g.p.toFixed(2)}${g.rows.every(r => r.w === 'b') ? ', in one block' : g.rows.every(r => r.x) ? ', on a plan set earlier' : ''}`)))), `Companies on an exchange, ${many(days, 'trading day')}.`) };
 }
 function house(week, title) {
   const now = week.filter(timely), old = oldOnes(week), l = members(now), who = new Set(now.map(t => t.name)).size; if (!l.length) return null; const dots = (n, cls) => Array.from({ length: Math.min(n, 8) }, () => h('i', { class: cls }));

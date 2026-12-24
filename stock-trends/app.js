@@ -9,7 +9,7 @@ import { backtest } from './backtest-page.js';
 import { puts } from './puts-page.js'; import { resultsPage } from './results-page.js'; import { answerOf, leapsFile } from './results-live.js'; import { moved, record } from './results.js';
 import { past } from './past-page.js';
 import { funds, loadFunds, ownersOf } from './funds-page.js';
-import { edgar, title } from './daily.js'; import { lag, oldWords, timely } from './late.js'; import { shown } from './house.js'; import { adds, press } from './press.js';
+import { edgar, title } from './daily.js'; import { lag, oldWords, timely } from './late.js'; import { shown } from './house.js'; import { adds, press } from './press.js'; import { current, filingName, inHouse, short } from './lobby.js';
 import { dayList, dayPage } from './day-page.js';
 import { agree, voicesOf } from './agree-page.js'; import { gaugePage, fearOf } from './gauge-page.js';
 import { worth, worthBlock, worthCards, worthSentence } from './value-page.js';
@@ -50,7 +50,7 @@ function buyCard(g, extra) {
 // ---------- insiders ----------
 let iNo = 0;
 /** How a trade came about, in a word or two. */
-const howOf = r => (r.b ? [WAYS[outside(r)]?.[0] || (r.w === 'm' && 'Market'), r.x && '10b5-1'].filter(Boolean).join(', ') : SOLD[r.w == null && r.x ? 'd' : r.w]?.[0] || (r.w === 'm' ? 'Market' : ''));
+const howOf = r => (r.b ? [WAYS[outside(r)]?.[0] || (r.w === 'm' ? 'Market' : r.w === 'b' && 'One block'), r.x && '10b5-1'].filter(Boolean).join(', ') : SOLD[r.w == null && r.x ? 'd' : r.w]?.[0] || (r.w === 'm' ? 'Market' : ''));
 /** What does not count, and why, with the filings behind it. */
 function leftOut({ moved, away, twice, odd }) {
   const list = l => l.slice(0, 12).map((r, i) => [i > 0 && ', ', link(edgar(r.u), `${r.t || title(r.c)} ${compact(r.v)}`)]), row = (l, text) => l.length > 0 && h('li', {}, h('b', {}, `${l.length} ${l.length === 1 ? 'trade' : 'trades'}`), ` ${text} `, list([...l].sort((a, b) => b.v - a.v)), l.length > 12 && `, and ${l.length - 12} more`, '.');
@@ -68,7 +68,7 @@ async function insiders(arg) {
     off && h('p', { class: 'muted' }, 'The footnotes say so, or a prospectus of the company names the same price, or the share has no ticker. These purchases are left out of the other lists here, the brief, Sentiment and Agreement.'),
     !off && buying && groups.length > 0 && more(groups, 9, g => buyCard(g)), !off && buying && groups.length > 0 && h('h2', {}, 'Every trade'),
     dataTable([{ h: 'Filed', v: r => r.f }, { h: 'Company', v: r => r.t || r.c, c: r => h('span', { class: 'wide', style: 'display:inline-block' }, h('strong', {}, r.t || '—'), ' ', title(r.c)) }, { h: 'Insider', v: r => r.o, c: r => h('span', { class: 'wide', style: 'display:inline-block' }, title(r.o), h('br'), h('span', { class: 'muted small' }, r.r)) }, { h: 'Side', v: r => r.b, c: r => h('span', { class: 'tag ' + (r.b ? 'good' : 'bad') }, r.b ? 'Buy' : 'Sell') }, { h: 'Shares', v: r => r.s, c: r => r.s.toLocaleString('en-US'), r: true }, { h: 'Price', v: r => r.p, c: r => money(r.p, 2), r: true }, { h: 'Value', v: r => r.v, c: r => money(r.v), r: true }, { h: 'How', v: howOf, c: r => (r.q ? link(edgar(r.q), 'Offering, at the price of this prospectus') : howOf(r)) }, { h: 'Filing', v: r => r.u, c: r => link(edgar(r.u), 'Form 4') }], rows, { sort: 6, empty: 'No trade matches these filters.' }),
-    h('p', { class: 'muted small' }, 'Grants, gifts and option exercises are left out, and sales are kept from $100,000 up. “Market” stands where the footnotes speak of trades on the market. Where nothing stands, the filing does not say how the trade came about. A 10b5-1 plan was fixed at least a month before. “For taxes” means that the shares had to go to pay the tax on shares just received. “Options or grant” means that all shares of the sale had come in on the same day by the same form. Sentiment leaves out such sales, those to the company or privately to another holder, and shares that were paid out in a takeover.'), !off && leftOut(d));
+    h('p', { class: 'muted small' }, 'Grants, gifts and option exercises are left out, and sales are kept from $100,000 up. “Market” stands where the footnotes speak of trades on the market. Where nothing stands, the filing does not say how the trade came about. “One block” is such a purchase of $5 million or more with a single price. On an exchange so many shares come at many prices, so these most likely came in one deal with one seller. A 10b5-1 plan was fixed at least a month before. “For taxes” means that the shares had to go to pay the tax on shares just received. “Options or grant” means that all shares of the sale had come in on the same day by the same form. Sentiment leaves out such sales, those to the company or privately to another holder, and shares that were paid out in a takeover.'), !off && leftOut(d));
 }
 listen(['#iq', '#iside', '#imin', '#idays'], () => insiders());
 
@@ -102,11 +102,13 @@ async function contracts(e) {
 $('#kform').onsubmit = contracts;
 
 // ---------- lobbying ----------
-const lda = once(() => loadData('stock-trends/lobbying.json'));
+const lda = once(async () => { const d = await loadData('stock-trends/lobbying.json'); return { ...d, ...current(d.filings) }; }); let amended = false;
 async function lobbying() {
   const host = $('#lout'); if (!host.firstChild) spin(host, 'Loading filings'); let d; try { d = await lda(); } catch { return fail(host, 'The lobbying filings did not load. Reload the page to try again.'); }
-  const q = $('#lq').value.trim(), min = +$('#lmin').value, rows = d.filings.filter(r => (min < 0 || (r.amount || 0) >= min) && has(q, r.client, r.firm, r.issues.join(' '), r.about));
-  fill(host, h('p', { class: 'muted small' }, `${rows.length} of the latest ${d.filings.length} filings, updated ${d.updated}.`), dataTable([{ h: 'Posted', v: r => r.posted }, { h: 'Client', v: r => r.client, c: r => h('span', { class: 'wide', style: 'display:inline-block' }, title(r.client), h('br'), h('span', { class: 'muted small' }, r.firm === r.client ? 'In-house' : title(r.firm))) }, { h: 'Amount', v: r => r.amount, c: r => (r.amount == null ? '—' : money(r.amount)), r: true }, { h: 'Issues', v: r => r.issues.join(), c: r => h('span', { class: 'wide small', style: 'display:inline-block' }, r.issues.slice(0, 3).join(', '), r.about && h('span', { class: 'muted' }, ' · ' + r.about.slice(0, 150))) }, { h: 'Filing', v: r => r.type, c: r => (r.url ? link(r.url, r.type || 'Open') : r.type) }], rows, { sort: 0, empty: 'No filing matches.' }));
+  const q = $('#lq').value.trim(), min = +$('#lmin').value, fits = r => (min < 0 || (r.amount || 0) >= min) && has(q, r.client, r.firm, r.issues.join(' '), r.about), gone = d.replaced.filter(fits), rows = [...d.list.filter(fits), ...(amended ? gone : [])];
+  fill(host, h('p', { class: 'muted small' }, `${rows.length} of the latest ${d.filings.length} filings, updated ${d.updated}.`),
+    gone.length > 0 && h('div', { class: 'note row' }, h('span', {}, `${gone.length === 1 ? 'One report was' : `${gone.length} reports were`} filed again by the same filer with an amendment for the same quarter. ${amended ? 'The earlier versions stand in the list too.' : 'Only the newest version stands in the list.'}`), h('button', { class: 'btn sm', type: 'button', onclick: () => { amended = !amended; lobbying(); } }, amended ? 'Hide the earlier versions' : 'Show the earlier versions')),
+    dataTable([{ h: 'Posted', v: r => r.posted }, { h: 'Client', v: r => r.client, c: r => h('span', { class: 'wide', style: 'display:inline-block' }, title(r.client), h('br'), h('span', { class: 'muted small' }, inHouse(r) ? 'In-house' : title(r.firm))) }, { h: 'Amount', v: r => r.amount, c: r => (r.amount == null ? '—' : h('span', {}, money(r.amount), r.was != null && h('span', { class: 'muted small' }, h('br'), 'first ' + money(r.was)))), r: true }, { h: 'Issues', v: r => r.issues.join(), c: r => h('span', { class: 'wide small', style: 'display:inline-block' }, r.issues.slice(0, 3).join(', '), r.about && h('span', { class: 'muted' }, ' · ' + short(r.about))) }, { h: 'Filing', v: r => r.type, c: r => (r.url ? link(r.url, filingName(r)) : filingName(r)) }], rows, { sort: 0, empty: 'No filing matches.' }), h('p', { class: 'muted small' }, 'An amount is for one quarter: what the client paid the firm, or for “In-house” all that it spent, outside firms included. A registration names none, and a report below $5,000 or without activity does not state one.'));
 }
 listen(['#lq', '#lmin'], lobbying);
 

@@ -1,5 +1,5 @@
 // Parsers for the public filings behind Stock Trends. Pure functions, shared by the collector and the tests.
-import { wayOf } from './deals.js'; import { justReceived, soldBy, withPlan } from './sales.js';
+import { blockOr, wayOf } from './deals.js'; import { justReceived, soldBy, withPlan } from './sales.js';
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 export const unescapeXml = s => String(s).replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => { try { return e[0] === '#' ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)) : ENT[e.toLowerCase()] ?? m; } catch { return m; } });
 const blocks = (x, tag) => [...x.matchAll(new RegExp(`<(?:\\w+:)?${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</(?:\\w+:)?${tag}>`, 'g'))].map(m => m[1]);
@@ -34,11 +34,11 @@ export function parseForm4(doc) {
   for (const t of all) {
     const code = tag(t, 'transactionCode'); if (code !== 'P' && code !== 'S') continue;
     const sh = num(tag(t, 'transactionShares')), px = num(tag(t, 'transactionPricePerShare')); if (!(sh > 0) || !(px > 0)) continue;
-    const way = code === 'P' ? wayOf({ notes: notesAt(t, notes), security: tag(t, 'securityTitle'), held: tag(t, 'natureOfOwnership') }) : reason.get(t), s = sum[code + way] ||= { code, way, shares: 0, value: 0, date: null, after: null };
-    s.shares += sh; s.value += sh * px; const d = iso(tag(t, 'transactionDate')); if (d && (!s.date || d > s.date)) s.date = d; s.after = num(tag(t, 'sharesOwnedFollowingTransaction')) ?? s.after;
+    const way = code === 'P' ? wayOf({ notes: notesAt(t, notes), security: tag(t, 'securityTitle'), held: tag(t, 'natureOfOwnership') }) : reason.get(t), s = sum[code + way] ||= { code, way, shares: 0, value: 0, date: null, after: null, prices: new Set() };
+    s.shares += sh; s.value += sh * px; s.prices.add(px); const d = iso(tag(t, 'transactionDate')); if (d && (!s.date || d > s.date)) s.date = d; s.after = num(tag(t, 'sharesOwnedFollowingTransaction')) ?? s.after;
   }
   const ticker = (tag(x, 'issuerTradingSymbol') || '').toUpperCase().replace(/^(NONE|N\/A|NA)$/, '');
-  return { ticker, company: tag(x, 'issuerName'), cik: +tag(x, 'issuerCik') || null, owner: owners[0]?.name || null, owners: owners.length, role: owners[0]?.role || '', plan, trades: Object.values(sum).map(s => ({ ...s, value: Math.round(s.value), shares: Math.round(s.shares), price: +(s.value / s.shares).toFixed(2) })) };
+  return { ticker, company: tag(x, 'issuerName'), cik: +tag(x, 'issuerCik') || null, owner: owners[0]?.name || null, owners: owners.length, role: owners[0]?.role || '', plan, trades: Object.values(sum).map(({ prices, ...s }) => ({ ...s, way: s.code === 'P' ? blockOr(s.way, prices, s.value) : s.way, value: Math.round(s.value), shares: Math.round(s.shares), price: +(s.value / s.shares).toFixed(2) })) };
 }
 
 /** Schedule 13D or 13G, structured XML since December 2024. */
@@ -83,9 +83,11 @@ export function parsePtr(text) {
   return out;
 }
 
+/** What the activities of one report say, each text once: many filers write the same words under every issue. */
+const told = list => { const l = [...new Set(list.map(s => unescapeXml(s || '').replace(/\s+/g, ' ').trim()).filter(Boolean))], low = l.map(s => s.toLowerCase()); return l.filter((s, i) => !low.some((o, j) => j !== i && o.startsWith(low[i]) && (o.length > low[i].length || j < i))).join(' · '); };
 /** One page of the Lobbying Disclosure Act API. */
 export function parseLobby(json) {
-  return (json.results || []).map(f => ({ id: f.filing_uuid, posted: iso(f.dt_posted), type: f.filing_type_display, period: f.filing_period_display, year: f.filing_year, client: f.client?.name || null, firm: f.registrant?.name || null, amount: num(f.income) ?? num(f.expenses), issues: [...new Set((f.lobbying_activities || []).map(a => a.general_issue_code_display).filter(Boolean))], about: (f.lobbying_activities || []).map(a => a.description).filter(Boolean).join(' ').replace(/\s+/g, ' ').slice(0, 280), url: f.filing_document_url || null }));
+  return (json.results || []).map(f => ({ id: f.filing_uuid, posted: iso(f.dt_posted), type: f.filing_type_display, period: f.filing_period_display, year: f.filing_year, client: f.client?.name ? unescapeXml(f.client.name) : null, firm: f.registrant?.name ? unescapeXml(f.registrant.name) : null, amount: num(f.income) ?? num(f.expenses), issues: [...new Set((f.lobbying_activities || []).map(a => a.general_issue_code_display).filter(Boolean))], about: told((f.lobbying_activities || []).map(a => a.description)).slice(0, 280), url: f.filing_document_url || null }));
 }
 
 /** RSS 2.0 or Atom into { title, url, at, text }. Items without a title, a web link or a date are left out. */

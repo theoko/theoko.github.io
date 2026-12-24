@@ -68,3 +68,7 @@ test('a theater that is Greek by name only is not an organizer', () => {
   for (const n of ['Greek Theatre', 'The Greek Theater', 'Hearst Greek Theatre', 'Greek Ampitheater']) assert.ok(byNameOnly(n), n); for (const n of ['Greek Theatre Company of Sampleton', 'Theatro Sample', 'Greek Community Theatre']) assert.ok(!byNameOnly(n), n);
   assert.deepEqual(places({ elements: [{ type: 'node', id: 1, lat: 1, lon: 2, tags: { name: 'Greek Theatre', amenity: 'theatre' } }, { type: 'node', id: 2, lat: 1, lon: 3, tags: { name: 'Theatro Sample', amenity: 'theatre' } }] }).map(x => x.name), ['Theatro Sample']);
 });
+test('a feast that is celebrated on a day and the removal of relics are services, and a party for the feast is not', () => {
+  for (const t of ['Feast of the Nativity Celebrated on Christmas Eve (Cathedral)', 'Removal of the Relic of St. John Chrysostom', 'Translation of the Holy Relics of St. Sample']) assert.equal(kindOf(t), 'service', t);
+  for (const t of ['Feast of the Annunciation and the Celebration of the Greek Revolution of 1821', 'Feast of St. Sample celebrated with music and food', 'Feast of the Dormition celebrated on Sunday with a dinner', 'Removal of the old carpet, party after']) assert.equal(kindOf(t), 'event', t);
+});
