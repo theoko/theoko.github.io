@@ -67,6 +67,7 @@ on:
       - "dev-env-ai/linux.js"
       - "dev-env-ai/start.js"
       - "dev-env-ai/frameworks.js"
+      - "dev-env-ai/whole.js"
       - "tsearch/build.js"
       - "tsearch/text.js"
       - "tsearch/pack.js"
