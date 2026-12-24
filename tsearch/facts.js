@@ -46,7 +46,7 @@ export function asked(query) {
 export function subjects(engine, a, query) { const l = pagesOf(engine, a.name); if (a.loose && (!l.length || pagesOf(engine, query).length)) return null; return l.slice(0, 3); }
 
 const L = { el: 'el-GR', en: 'en-US' }, WORDS = { trillion: 'τρισ.', billion: 'δισ.', million: 'εκατ.', years: 'χρόνια', year: 'χρόνος', days: 'ημέρες', day: 'ημέρα', hours: 'ώρες', hour: 'ώρα', minutes: 'λεπτά', minute: 'λεπτό', seconds: 'δευτερόλεπτα', second: 'δευτερόλεπτο' }, MONTHS = 'Ιανουαρίου Φεβρουαρίου Μαρτίου Απριλίου Μαΐου Ιουνίου Ιουλίου Αυγούστου Σεπτεμβρίου Οκτωβρίου Νοεμβρίου Δεκεμβρίου'.split(' ');
-const greekNumber = s => s.replace(/[\d.,]*\d/g, n => n.replace(/[.,]/g, c => (c === '.' ? ',' : '.'))).replace(/^\$(.*)$/, '$1 δολάρια').replace(/[a-z]+/g, w => WORDS[w] || w);
+export const greekNumber = s => s.replace(/[\d.,]*\d/g, n => n.replace(/[.,]/g, c => (c === '.' ? ',' : '.'))).replace(/^\$(.*)$/, '$1 δολάρια').replace(/[a-z]+/g, w => WORDS[w] || w);
 const day = v => { const m = /^([+-])0*(\d+)-(\d\d)-(\d\d)/.exec(v?.time || ''); return m && { y: +m[2] * (m[1] === '-' ? -1 : 1), m: v.precision >= 10 ? +m[3] : 0, d: v.precision >= 11 ? +m[4] : 0, sure: v.precision >= 9 }; };
 const greekDate = v => { const x = day(v); if (!x?.sure) return ''; const y = `${Math.abs(x.y)}${x.y < 0 ? ' π.Χ.' : ''}`; return x.d ? `${x.d} ${MONTHS[x.m - 1]} ${y}` : x.m ? `${MONTHS[x.m - 1].replace(/ου$/, 'ος').replace('Μαΐος', 'Μάιος')} ${y}` : y; };
 const first = (claims, p) => valid(claims?.[p], 'd').map(s => s.mainsnak.datavalue.value).sort((a, b) => (day(a)?.y ?? 0) - (day(b)?.y ?? 0))[0];

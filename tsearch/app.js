@@ -9,7 +9,7 @@ import { asks, meant, unread } from './deep.js';
 import { deepCard } from './deep-card.js';
 import { compareCard } from './compare-card.js';
 import { factCard, whoCard } from './fact-card.js';
-import { sides } from './compare.js';
+import { pairIn } from './which.js';
 import { theme, icon, nf, pictures, filings } from './chrome.js';
 import { howMade } from '../stock-trends/sales.js';
 import { MiniMap } from './mini.js';
@@ -49,7 +49,7 @@ let quick = null;
 function answer() { if (quick?.q !== query || !quick.el?.childNodes.length) { const q = query; quick = { q, ...(card(q, x => go({ q: x, cat: 'web' }), () => query === q && !!quick?.el?.isConnected) || {}) }; } return quick; }
 function web(live, only, plain = false) {
   const own = only ? {} : answer(), site = !only && !own.settled && !plain ? bySite(query) : null, settled = !!own.settled || !!site?.sure, vs = !only && !settled && !plain && compareCard(E, query, beside), fact = !only && !settled && !plain && !vs && factCard(E, query, { open, follow: d => follow(d), found: () => r.by }), mood = !only && !settled && !plain && /\bfear\W+(and\W+)?greed\b/i.test(query); plain ||= settled;
-  const t0 = performance.now(), two = vs && sides(query); let r = E.search(two ? two.a + ' ' + two.b : query, { limit: 400, plain }), asked = ''; const better = plain || vs || mood ? null : E.suggest(query);
+  const t0 = performance.now(), two = vs && pairIn(query); let r = E.search(two ? two.a + ' ' + two.b : query, { limit: 400, plain }), asked = ''; const better = plain || vs || mood ? null : E.suggest(query);
   if (better && better !== words(query).join(' ')) { const r2 = E.search(better, { limit: 400 }); if (r2.hits.length && r2.hits[0].score > (r.hits[0]?.score || 0) * 0.8) { asked = query; r = r2; } }
   const now = asked ? better : query, all = r.hits.filter(x => (only ? only(x.d) : mine || !x.d.own)), found = only ? [] : all.filter(x => x.d.own && x.parts.words > 0.25), ms = performance.now() - t0, tie = !only && !vs && !settled && !mood && tied(E, now), rel = tie?.rel; let hits = all.filter(x => !x.d.own), q = r.marks; const sure = hits[0] && !(all[0].d.own && !r.exact) && (r.exact || r.by || hits[0].parts.words > 0.3);
   const list = h('div', {}), more = h('button', { class: 'more', type: 'button', onclick: () => rows() }, 'more results'); let n = 0; const rows = () => { list.append(...hits.slice(n, n + 15).map(x => row(x.d, q))); n += 15; more.hidden = n >= hits.length; }; rows(); const said = h('div', { class: 'said' });
@@ -123,7 +123,7 @@ function panel(d, live) {
 // ---------- AI: a conversation made of the pages ----------
 function ai() {
   const last = talk.at(-1); if (last?.asked !== query) { const full = followUp(query, last?.topic), r = E.search(full, { limit: 60 }), tie = tied(E, full), rel = tie?.rel, fix = E.suggest(full), use = !tie && !r.hits.length && fix ? E.search(fix, { limit: 60 }) : r, top = use.hits[0]?.d;
-    talk.push({ asked: query, vs: !!sides(query), topic: rel ? E.docs[rel.a].t : top && !top.own ? bare(top.t) : last?.topic, r: use, tie, full, deep: !tie && !sides(query) && asks(meant(query, last?.topic)), ask: meant(query, last?.topic) }); if (talk.length > 12) talk.shift(); }
+    talk.push({ asked: query, vs: !!pairIn(query), topic: rel ? E.docs[rel.a].t : top && !top.own ? bare(top.t) : last?.topic, r: use, tie, full, deep: !tie && !pairIn(query) && asks(meant(query, last?.topic)), ask: meant(query, last?.topic) }); if (talk.length > 12) talk.shift(); }
   const answer = t => (t.vs && compareCard(E, t.asked, beside)) || (t.tie ? (t.card ??= relationCard(t.tie, t.full)) : t.deep ? (t.card ??= deepCard(t.ask, t.deep, gap(t).length ? [] : pagesOf(t.r.hits, t.deep), plainly(t))) : plainly(t));
   const gap = t => (t.deep && !t.r.exact && !t.r.found.length ? unread(t.ask, w => E.absent(w)) : []), named = l => l.map(w => `“${w}”`).join(' or ');
   const plainly = t => (gap(t).length ? h('div', { class: 'overview' }, h('div', { class: 'ov-text' }, `None of my pages has ${named(gap(t))}.`)) : overview(E.overview(t.r, 7), t.r.q, '✦ TEDDY') || h('div', { class: 'overview' }, h('div', { class: 'ov-text' }, t.r.hits.length ? ['I have pages near this, but none with a sentence that answers it: ', t.r.hits.slice(0, 5).map(x => chip(x.d.i))] : 'I have read nothing about that yet. Try other words, or the NEWS and FORUMS tabs.')));
