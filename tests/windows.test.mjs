@@ -32,6 +32,10 @@ test('windows: the compiler comes with the part that compiles', () => {
 test('windows: with --yes no uninstaller waits for a click or a yes', () => {
   const t = undoScript(on('cpp', 'git', 'rust')); assert.match(t, /\$Quiet = @\(if \(\$Sure\) \{ '--silent' \}\)/); assert.match(t, /^ {2}Away 'Git\.Git'\r?\n {2}Settle 'Git\.Git' 'Git'\r?\n {2}Gone 'git' 'Git' \(There 'Git\.Git'\)\r?$/m); assert.match(t, /winget uninstall --source winget --exact --id \$id @Quiet/); assert.match(t, /^ {2}& \$HOME\\\.cargo\\bin\\rustup\.exe self uninstall @Yes\r?$/m);
   assert.match(t, /^ {2}if \(\$Sure\) \{ .*-ArgumentList \('uninstall --installPath "' \+ \$at \+ '" --passive --norestart'\) \} \} else \{ Away 'Microsoft\.VisualStudio\.2022\.BuildTools' \}\r?$/m); assert.match(undoScript(on('postgres')), /if \(\$Sure\) \{ .*uninstall-postgresql\.exe.*'--mode', 'unattended' \} \} else \{ Away 'PostgreSQL\.PostgreSQL\.17' \}/);
+  assert.match(undoScript(on('latex')), /if \(\$Sure\) \{ .*miktexsetup\.exe'; if \(Test-Path \$at\) \{ & \$at --verbose --shared=no uninstall \} else \{ Away 'MiKTeX\.MiKTeX' \} \} else \{ Away 'MiKTeX\.MiKTeX' \}/);
+});
+test('windows: Julia is found in the folder of its installer, which does not put it on the Path', () => {
+  assert.ok(of('julia').some(c => c.includes('Programs\\Julia*\\bin') && c.includes("SetEnvironmentVariable('Path'")));
 });
 test('windows: PHP gets the usual parts turned on, and Composer a folder of its own', () => {
   const ini = of('php').at(-1), l = of('composer'); assert.equal(l[0], ini, 'also for a PHP that was there before'); assert.match(ini, /-not \(Test-Path \(\$p \+ '\\php\.ini'\)\)/, 'settings that are there stay as they are');

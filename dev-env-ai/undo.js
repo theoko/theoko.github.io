@@ -60,7 +60,9 @@ const TELL = ['It asks before each tool. With --yes it asks nothing, and takes a
 const BUILD_TOOLS = "$vs = ${env:ProgramFiles(x86)} + '\\Microsoft Visual Studio\\Installer'; $at = & ($vs + '\\vswhere.exe') -latest -products Microsoft.VisualStudio.Product.BuildTools -version '[17,18)' -property installationPath; if ($at) { Start-Process -Wait -Verb RunAs -FilePath ($vs + '\\setup.exe') -ArgumentList ('uninstall --installPath \"' + $at + '\" --passive --norestart') }";
 /** The uninstaller of PostgreSQL opens a window too, and only this makes it work without one. */
 const POSTGRES = v => "$at = $env:ProgramFiles + '\\PostgreSQL\\" + v + "\\uninstall-postgresql.exe'; if (Test-Path $at) { Start-Process -Wait -Verb RunAs -FilePath $at -ArgumentList '--mode', 'unattended' }";
-const alone = id => (id === 'Microsoft.VisualStudio.2022.BuildTools' ? BUILD_TOOLS : id.startsWith('PostgreSQL.PostgreSQL.') ? POSTGRES(id.split('.')[2]) : '');
+/** The uninstaller of MiKTeX waits in a window as well. Its own setup program removes it without one: https://docs.miktex.org/manual/miktexsetup.html */
+const MIKTEX = "$at = $env:LOCALAPPDATA + '\\Programs\\MiKTeX\\miktex\\bin\\x64\\miktexsetup.exe'; if (Test-Path $at) { & $at --verbose --shared=no uninstall } else { Away 'MiKTeX.MiKTeX' }";
+const alone = id => (id === 'Microsoft.VisualStudio.2022.BuildTools' ? BUILD_TOOLS : id === 'MiKTeX.MiKTeX' ? MIKTEX : id.startsWith('PostgreSQL.PostgreSQL.') ? POSTGRES(id.split('.')[2]) : '');
 const surely = c => { const id = /^winget uninstall .*--id (\S+)$/.exec(c)?.[1]; return id ? (alone(id) ? `if ($Sure) { ${alone(id)} } else { Away '${id}' }` : `Away '${id}'`) : c.endsWith('rustup.exe self uninstall') ? c + ' @Yes' : c; };
 /** The way back as a script for bash or PowerShell. */
 export function undoScript(p) {
