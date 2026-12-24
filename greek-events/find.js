@@ -111,7 +111,7 @@ const latin = w => w.replace(/ου/g, 'ou').replace(/μπ/g, 'b').replace(/ντ/
 const begins = (w, b) => (b[0] === '=' ? w === b.slice(1) : w.startsWith(b));
 /** What a word of the search may look like in a calendar. Fewer than three letters only find themselves, so that typing "ag" does not bring all the saints. */
 function shapes(w) {
-  const out = new Set([w]); if (/[α-ω]/.test(w)) out.add(latin(w)); if (w.length < 3 && !/^(st|ss|αγ)$/.test(w)) return [...out];
+  const out = new Set([w]); if (/[α-ω]/.test(w)) out.add(latin(w)); if ((w.length < 3 && !/^(st|ss|αγ)$/.test(w)) || /^(αγιασμ|agiasm)/.test(w)) return [...out]; // αγιασμός, the blessing of the waters, only begins like a saint
   // A name that is being typed counts from the fourth letter: "demet" is on the way to Demetrios.
   for (const l of SAME) if (l.some(b => begins(w, b) || (w.length > 3 && b[0] !== '=' && b.startsWith(w)))) for (const b of l) out.add(b); return [...out];
 }

@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { HALF, SESSION, byLevel, byYear, expected, held, inside, left, moves, shape, shared, sum, touched, whole, wilson } from '../0dte/moves.js'; import { headline, hours } from '../0dte/moves-page.js'; import { volatility, wholeDays } from '../0dte/data.js';
+import { HALF, SESSION, byLevel, byYear, expected, held, inside, left, moves, shape, shared, sum, touched, whole, wilson } from '../0dte/moves.js'; import { headline, hours, lines } from '../0dte/moves-page.js'; import { volatility, wholeDays } from '../0dte/data.js';
 const near = (a, b, e = 1e-3) => assert.ok(Math.abs(a - b) < e, `${a} is not near ${b}`);
 /** A session with its first bar, its furthest points and its last close. Every number is made up. */
 const day = (open, high, low, close, last = 955) => [{ min: 570, o: open, h: open, l: open, c: open }, { min: 700, o: open, h: high, l: low, c: open }, { min: last, o: open, h: open, l: open, c: close }, { min: 965, o: open, h: open * 2, l: open, c: open * 2 }];
@@ -25,8 +25,14 @@ test('the picture: every session is in one step, and the steps of the bell curve
 test('years and three groups from calm to wild; few days make no groups', () => {
   assert.deepEqual(byYear(rows([0, 0, 0, 2])).map(x => [x.name, x.n, x.in1]), [['2020', 2, 1], ['2021', 2, 0.5]]); assert.deepEqual(byLevel(rows([0, 1])), []); const g = byLevel(rows(Array.from({ length: 61 }, (_, i) => (i < 20 ? 0 : 2)))); assert.deepEqual(g.map(x => x.name), ['Calm', 'Middle', 'Wild']); assert.equal(g.reduce((a, x) => a + x.n, 0), 61); assert.equal(g[0].in1, 1); assert.equal(g[2].in1, 0); assert.ok(g[0].to < g[1].from && g[1].to < g[2].from);
 });
-test('the first sentence claims a difference only when the range leaves out the bell curve', () => {
-  assert.match(headline({ in1: 0.7, in1ci: [0.6, 0.8] }), /70 of 100 days.*68 of 100.*about what options expected/); assert.match(headline({ in1: 0.8, in1ci: [0.75, 0.85] }), /moved less than/); assert.match(headline({ in1: 0.5, in1ci: [0.45, 0.55] }), /moved more than/);
+test('the title follows what the seller kept, and where that may be nothing, the share of closes inside, when its range leaves out the bell curve', () => {
+  const s = (n, in1, in1ci, keptCi = [-0.001, 0.001]) => headline({ n, in1, in1ci, keptCi, kept: (keptCi[0] + keptCi[1]) / 2 }); assert.match(s(40, 0.7, [0.6, 0.8]), /28 of 40 days, 70%.*68%.*moved less than options expected, which chance could explain\.$/); assert.match(s(42, 0.57, [0.42, 0.71], [-0.0089, 0.0005]), /moved more than options expected, which chance could explain\.$/); assert.match(s(1300, 0.8, [0.75, 0.85]), /1,040 of 1,300 days.*moved less than options expected\.$/); assert.match(s(40, 0.5, [0.45, 0.55]), /moved more than options expected\.$/);
+  assert.match(s(261, 0.64, [0.58, 0.696], [-0.0036, -0.0008]), /moved more than options expected\.$/, 'the seller lost by more than chance explains'); assert.match(s(261, 0.66, [0.6, 0.71], [0.0002, 0.002]), /moved less than options expected\.$/);
+});
+test('live: the sentence under the chart follows the last bar, from inside the expected range to outside of it', async t => {
+  const had = [globalThis.fetch, globalThis.document]; t.after(() => { [globalThis.fetch, globalThis.document] = had; }); globalThis.fetch = async () => ({ ok: true, json: async () => ({ result: { data: [[Date.parse('2026-12-21T13:00Z'), 0, 0, 0, 73]] } }) }); globalThis.document = { createElement: () => ({ setAttribute() {}, append(x) { this.text = x; } }), createTextNode: x => x };
+  const { say, levels } = await lines('BTC', '2026-12-21', [{ min: 570, o: 100, c: 100.1 }]), at = c => say({ c }).map(x => x.text ?? x).join(''); near(levels[0].v, 100 * (1 + expected(73)), 1e-9);
+  assert.equal(at(100.4), 'Options expected 1.99% either way from the open. The last bar closed 0.40% above it, inside that range.'); assert.match(at(98.1), /closed 1\.90% below it, inside/); assert.match(at(97.9), /closed 2\.10% below it, outside/); assert.match(at(102.5), /closed 2\.50% above it, outside/);
 });
 test('the reading of the open was known at 9:30 in New York, winter and summer', async () => {
   const H = 36e5, get = async (cur, a, b) => { const out = []; for (let t = a; t <= b; t += H) out.push([t, 0, 0, 0, 1 + new Date(t).getUTCHours()]); return out; };
@@ -38,7 +44,7 @@ test('whole days: the last reading before the day, never its own, and none that 
 });
 test('the part of the movement that fell into the session', () => {
   const l = Array.from({ length: 24 }, (_, i) => ({ date: `2026-01-${String(i + 1).padStart(2, '0')}`, move: 0.01 })), d = l.map(x => ({ ...x, move: 0.02 })); near(held(l, d).part, 0.25, 1e-9); assert.equal(held(l, d).n, 24); assert.equal(held(l.slice(5), d), null);
-  const s = (in1, a, b) => ({ in1, in1ci: [a, b] }); assert.match(hours(s(0.5, 0.45, 0.55), s(0.75, 0.72, 0.78), { part: 0.4 }), /moved less than options expected: it closed inside on 75 of 100.*27% of the day’s hours and held 40%.*not too cheap/); assert.doesNotMatch(hours(s(0.5, 0.45, 0.55), s(0.6, 0.55, 0.62), null), /not too cheap|held/);
+  const s = (in1, a, b) => ({ n: 40, in1, in1ci: [a, b], keptCi: [-0.001, 0.001] }); assert.match(hours(s(0.5, 0.45, 0.55), s(0.75, 0.72, 0.78), { part: 0.4 }), /moved less than options expected: it closed inside on 30 of 40 days, 75%.*27% of the day’s hours and held 40%.*not too cheap/); assert.doesNotMatch(hours(s(0.5, 0.45, 0.55), s(0.6, 0.55, 0.62), null), /not too cheap|held/);
 });
 test('whole days come in parts, end yesterday, and say so when nobody answers', async () => {
   const asked = [], get = async (a, b) => { asked.push([a, b].map(x => new Date(x).toISOString().slice(0, 10)).join(' ')); return [[a, 1, 1, 1, 1]]; }, r = await wholeDays({ from: '2023-01-01', now: Date.parse('2026-12-22T15:00Z'), get }); assert.deepEqual(asked, ['2023-01-01 2025-09-26', '2025-09-27 2026-12-21']); assert.equal(r.length, 2); await assert.rejects(wholeDays({ from: '2026-01-01', get: async () => [] }), /No exchange answered/);

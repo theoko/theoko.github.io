@@ -1,5 +1,5 @@
-import test from 'node:test'; import assert from 'node:assert/strict';
-import { arc, change, congressSays, daily, largest, members, onDial, role } from '../stock-trends/glance.js'; import { buysByCompany } from '../stock-trends/market.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
+import { change, congressSays, daily, largest, members, onDial, role } from '../stock-trends/glance.js'; import { buysByCompany } from '../stock-trends/market.js';
 // The companies, people and amounts in this file are made up.
 const row = (f, c, b, v, o = 'Person One', t = c.slice(0, 3).toUpperCase()) => ({ f, c, t, k: c, b, v, s: v / 10, p: 10, o, r: 'Director' });
 test('start page: each day counts companies, not filings, and stands in order of time', () => {
@@ -16,7 +16,7 @@ test('start page: House members are counted once for each share and side', () =>
   assert.deepEqual(l.map(x => [x.t, x.up, x.down, x.n]), [['BBB', ['One', 'Two'], [], 2], ['AAA', ['One'], ['Two'], 2], ['CCC', ['One'], ['One'], 1]]);
 });
 test('start page: the dial goes from left to right over the top, and a role does not shout', () => {
-  assert.deepEqual([0, 50, 100, 140].map(v => onDial(v, 10).map(n => n + 0)), [[-10, 0], [0, -10], [10, 0], [10, 0]]); assert.match(arc(0, 50, 10), /^M-10 -?0A10 10 0 0 1 0 -10$/);
+  assert.deepEqual([0, 50, 100, 140].map(v => onDial(v, 10).map(n => n + 0)), [[-10, 0], [0, -10], [10, 0], [10, 0]]);
   assert.equal(role('EXECUTIVE CHAIR & CEO, Director'), 'Executive Chair & CEO'); assert.equal(role('Chief Executive Officer, Director'), 'Chief Executive Officer'); assert.equal(role('10% owner'), '10% owner'); assert.ok(role('Executive Vice President and Chief Accounting Officer').length <= 34); assert.equal(role(null), '');
   assert.equal(change([['2027-01-01', 100], ['2027-01-02', 110]]).toFixed(3), '0.100'); assert.equal(change([['2027-01-01', 100]]), null); assert.equal(change(undefined), null);
 });
@@ -24,4 +24,10 @@ test('brief: what House members reported counts members behind a share, and says
   const t = (ticker, name, side = 'Buy') => ({ ticker, side, name, asset: ticker }), week = [t('AAA', 'One'), t('AAA', 'One', 'Sale'), t('AAA', 'Two'), t('BBB', 'One'), t('CCC', 'Two'), t('', 'Three')];
   assert.equal(congressSays(week), '3 House members reported 6 trades in two weeks. Reported by the most members: AAA (2).');
   assert.equal(congressSays(week.filter(x => x.name === 'One')), 'One House member reported 3 trades in two weeks.'); assert.equal(congressSays([t('AAA', 'One')]), 'One House member reported one trade in two weeks.'); assert.equal(congressSays([]), '');
+});
+test('pictures of the first page and fields of the calculator: a rule for the cells of a table does not make them narrow', () => {
+  // Two pictures stand in .gls.two and four fields in .fields.two, and .two is also a cell with a second line.
+  const css = fs.readFileSync(new URL('../stock-trends/super.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''), rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].flatMap(([, of, body]) => of.split(',').map(s => [s.trim(), body])).filter(([s]) => /^(div)?(\.[\w-]+)+$/.test(s));
+  const hits = box => rules.filter(([s]) => s.replace(/^div/, '').slice(1).split('.').every(c => box.includes(c))); assert.ok(hits(['gls', 'two']).length >= 3);
+  for (const [s, body] of ['gls', 'fields'].flatMap(c => hits([c, 'two']))) assert.doesNotMatch(body, /max-width|inline-block/, s);
 });

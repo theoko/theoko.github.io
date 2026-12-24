@@ -3,7 +3,7 @@ import { layout, louvain } from './build.js';
 import { title } from '../stock-trends/daily.js';
 import { company as plain } from '../stock-trends/house.js'; import { OLD } from '../stock-trends/late.js';
 
-export const KINDS = [['company', '#4fc3f7', 'companies'], ['fund', '#ffd54f', 'funds'], ['member', '#f06292', 'members of the House']];
+export const KINDS = [['company', '#4fc3f7', 'Companies'], ['fund', '#ffd54f', 'Funds'], ['member', '#f06292', 'Members of the House']];
 const MOST = 15, day = (d, n) => new Date(Date.parse(d + 'T00:00Z') - n * 864e5).toISOString().slice(0, 10);
 
 /** What each member bought in the last year: the largest amounts first, at most as many as a fund shows. buys: rows of the House backtest. A purchase that was reported more than 90 days late can be years old and is left out. */

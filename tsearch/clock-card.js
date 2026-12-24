@@ -14,18 +14,18 @@ const how = (p, t) => [p.said && t(`${p.said.toUpperCase()} is read as the clock
 export const manyTimes = (cities, now = Date.now(), el = false) => timesOf(cities, now).map(x => h('div', { class: 'in-say' }, h('b', {}, at(x.timezone, now, el)), ` ${x.names.join(', ')}`));
 
 /** The cards by the kind of the question. `find` looks a place up, `parts` are the pieces that the other cards are made of. */
-export function clockCards({ find, gone, called, say, big, note, link, source }) {
+export function clockCards({ find, gone, lost, called, say, big, note, link, source }) {
   const the = s => (/^(?:United |Netherlands|Philippines|Bahamas|Maldives|Dominican R|Czech R)/.test(s) ? 'the ' + s : s), name = p => (p.here ? 'your place' : the(called(p))), short = p => the(p.name);
   /** Looks both places up and draws, or takes the card away when one of them is no place. */
   const both = (q, box, draw) => {
-    const body = h('div'); box.hidden = true; const get = (place, loose) => (place ? find({ place, loose }) : Promise.resolve(mine()));
+    const body = h('div', {}, big('…'), say(tongue(q.el).t('Looking for ', 'Ψάχνω: ') + [q.a, q.b].filter(Boolean).join(tongue(q.el).t(' and ', ' και ')))), sure = q.kind === 'apart'; box.hidden = !sure; box.classList.toggle('sure', sure); const get = (place, loose) => (place ? find({ place, loose }) : Promise.resolve(mine()));
     (async () => {
       let [a, b] = await Promise.all([get(q.a, q.kind === 'shift'), get(q.b, q.kind === 'shift')]); if (!a && !q.b && (q.kind === 'apart' || q.cut)) for (const [x, y] of cuts(q.a)) { [a, b] = await Promise.all([get(x, true), get(y, true)]); if (a && b) break; }
       if (!a || !b) return gone(box); fill(body, draw(a, b)); box.hidden = false; box.classList.add('sure');
-    })().catch(() => { box.hidden = false; fill(body, say(tongue(q.el).t('The place service did not answer. Search again in a moment.', 'Η υπηρεσία των τόπων δεν απάντησε. Δοκίμασε ξανά σε λίγο.'))); }); return body;
+    })().catch(() => { box.hidden = false; lost(box, body, tongue(q.el).t('The place service did not answer. Search again in a moment.', 'Η υπηρεσία των τόπων δεν απάντησε. Δοκίμασε ξανά σε λίγο.')); }); return body;
   };
   return {
-    apart: (q, box) => [q.el ? 'ΔΙΑΦΟΡΑ ΩΡΑΣ' : 'TIME DIFFERENCE', both(q, box, (a, b) => { const T = tongue(q.el), { el, t, utc } = T;
+    apart: (q, box) => [q.el ? 'ΔΙΑΦΟΡΑ ΩΡΑΣ' : 'Time difference', both(q, box, (a, b) => { const T = tongue(q.el), { el, t, utc } = T;
       const now = Date.now(), gap = ahead(a.timezone, now) - ahead(b.timezone, now), other = otherwise(a.timezone, b.timezone, now), first = gap < 0 ? b : a, [x, y] = [dayIn(a.timezone, now), dayIn(b.timezone, now)], on = x === y ? ['', ''] : [x, y].map(d => t(` on ${utc(d, { weekday: 'long' })}`, `, ${utc(d, { weekday: 'long' })},`)), place = (p, x) => (p.here ? t('where you are', 'σε εσένα') : t(`in ${short(p)}`, `στον τόπο ${p.name}`));
       if (el) return [say(a.here ? 'Εσύ' : called(a), ' · ', b.here ? 'εσύ' : called(b)), big(lasts(gap, T)), gap !== 0 && say(first.here ? 'Εσύ είσαι μπροστά.' : `Μπροστά: ${first.name}.`), say(h('b', {}, at(a.timezone, now, el)), ` ${place(a)}${on[0].replace(/,$/, '')}`), say(h('b', {}, at(b.timezone, now, el)), ` ${place(b)}${on[1].replace(/,$/, '')}`),
         other.length > 0 && note('Αλλάζει με τα ρολόγια: ', T.or(other.slice(0, 3).map(o => `${lasts(o.min, T)} από ${span(o, T)}`)), '.'), note([...how(a, t), ...how(b, t)].map(x => x + ' '), source(t))];
@@ -40,7 +40,7 @@ export function clockCards({ find, gone, called, say, big, note, link, source })
       return [say(`${called(a)} → `, called(b)), big(days ? t(`About ${count(days, 'day')}`, `Περίπου ${count(days, 'day')}`) : t('Hardly any', 'Σχεδόν καθόλου')), say(gap ? t(`The clock goes ${east ? 'forward' : 'back'} by ${lasts(gap, T)}.`, `Το ρολόι πάει ${east ? 'μπροστά' : 'πίσω'}: ${lasts(gap, T)}.`) : t('Both places have the same time.', 'Οι δύο τόποι έχουν την ίδια ώρα.')), !days && say(t('Jet lag begins with a difference of two hours.', 'Το jet lag αρχίζει από διαφορά δύο ωρών.')),
         days > 0 && say(east ? t('Towards the east the body moves by about 1 hour a day, towards the west by 1.5.', 'Προς τα ανατολικά το σώμα προσαρμόζεται περίπου 1 ώρα την ημέρα, προς τα δυτικά 1,5.') : t('Towards the west the body moves by about 1.5 hours a day, towards the east only by 1.', 'Προς τα δυτικά το σώμα προσαρμόζεται περίπου 1,5 ώρα την ημέρα, προς τα ανατολικά μόνο 1.')), days > 0 && say(t('Daylight at the destination helps most. For a stay of less than two days it is better to keep the hours of home.', 'Περισσότερο βοηθάει το φως της ημέρας στον προορισμό. Για παραμονή κάτω από δύο ημέρες είναι καλύτερα να κρατήσεις τις ώρες του σπιτιού.')),
         note(t('The hours a day and the advice are those of the ', 'Οι ώρες την ημέρα και οι συμβουλές είναι από το '), link('https://www.cdc.gov/yellow-book/hcp/travel-air-sea/jet-lag-disorder.html', 'CDC Yellow Book'), t('. It is an average: people differ. ', '. Είναι μέσος όρος: διαφέρει από άνθρωπο σε άνθρωπο. '), source(t))]; })],
-    shift: (q, box) => [q.el ? 'ΩΡΑ' : 'TIME', both(q, box, (a, b) => { const { el, t: say2, bare } = tongue(q.el);
+    shift: (q, box) => [q.el ? 'ΩΡΑ' : 'Time', both(q, box, (a, b) => { const { el, t: say2, bare } = tongue(q.el);
       const day = dayIn(a.timezone, Date.now()), t = moment(day, q.min, a.timezone), there = dayIn(b.timezone, t), days = Math.round((Date.parse(there) - Date.parse(day)) / 864e5);
       if (el) return [say(`${hour(q.min, el)}, ${a.here ? 'σε εσένα' : a.name === 'UTC' ? 'UTC' : called(a)}, είναι`), big(at(b.timezone, t, el)), say(`${b.here ? 'σε εσένα' : called(b)}, ${days ? `την ${days > 0 ? 'επόμενη' : 'προηγούμενη'} ημέρα` : 'την ίδια ημέρα'}.`), note(`Μετρημένο για: ${bare(day)}. `, [...how(a, say2), ...how(b, say2)].map(x => x + ' '), source(say2))];
       return [say(`${clock(q.min)} ${a.name === 'UTC' ? 'UTC' : `in ${name(a)}`} is`), big(at(b.timezone, t)), say(`${b.here ? 'where you are' : `in ${name(b)}`}, ${days ? `the ${days > 0 ? 'next' : 'previous'} day` : 'on the same day'}.`), note(`Counted for ${bare(day)}. `, [...how(a, say2), ...how(b, say2)].map(x => x + ' '), source(say2))];

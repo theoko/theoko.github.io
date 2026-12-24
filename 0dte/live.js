@@ -2,18 +2,26 @@
 // Every decision comes from simulateDay and leave in engine.js, so this page and the backtest cannot disagree.
 import { isSession, nextSession } from './calendar.js';
 import { DEFAULTS, buildOrb, hhmm, leave, nyParts, simulateDay } from './engine.js';
+import * as dom from '../assets/lib/dom.js';
 import { KINDS, clock, known, newsName, newsOn } from './news.js';
 
 export const BAR = 5, CLOSE = 960;
 const share = (a, b) => a / b - 1;
 export const price = v => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export const signed = (x, d = 2) => { const t = (Math.abs(x) * 100).toFixed(d); return `${+t === 0 ? '' : x < 0 ? '−' : '+'}${t}%`; };
-export const cash = v => `${v < 0 ? '−' : '+'}$${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-export const big = v => `${v < 0 ? '−' : '+'}$${(Math.abs(v) / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 })} million`;
+// The joiner after a minus keeps it on the line of its dollar sign. Without it a loss could read as a gain.
+const held = f => (...a) => f(...a).replace('−', '−\u2060');
+export const money = held(dom.money), compact = held(dom.compact);
+export const cash = held(v => `${v < 0 ? '−' : '+'}$${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+export const big = held(v => `${v < 0 ? '−' : '+'}$${(Math.abs(v) / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 })} million`);
 
 const near = x => (x < 5e-5 ? 'less than 0.01%' : `${(100 * x).toFixed(2)}%`);
 /** The moment of a minute of the New York day. */
 export function at(date, min) { const ms = Date.parse(date + 'T00:00Z') + (min + 240) * 6e4; return nyParts(ms).min === min ? ms : ms + 36e5; }
+/** Whether the session of a weekday goes on at this minute. `last` is the minute of its newest closed candle. It ends with the last candle and not with the clock, because without that candle nobody knows how it ended. */
+export const runs = (min, last) => min >= 570 && (min < CLOSE || last < CLOSE - BAR);
+/** The bar that is open now, from an exchange that sends single trades. It opens where the last closed bar ended: the first trade that was heard can be minutes into it, and a stop would seem to fill there. */
+export const joined = (b, last) => (last?.min === b.min - BAR ? { ...b, o: last.c, h: Math.max(b.h, last.c), l: Math.min(b.l, last.c) } : b);
 /** The next 9:30 in New York that opens a full session, in milliseconds. */
 export function nextOpen(now) {
   const { date, min } = nyParts(now); return at(isSession(date) && min < 570 ? date : nextSession(date), 570);
@@ -39,7 +47,7 @@ export function session({ date, bars, forming = null, min = CLOSE, cfg = DEFAULT
   const locked = min >= cfg.breakoutStart && (bars.at(-1)?.min ?? 0) + BAR >= cfg.breakoutStart, orb = out.orb = buildOrb(locked ? bars : all, cfg), open = all[0].o;
   say(cfg.orbStart, `Session open at ${price(open)}. Building the opening range.`);
   if (news.length) say(cfg.orbStart, `News today: ${newsText(news)}.`);
-  if (gamma) say(cfg.orbStart, `Gamma this morning: ${big(gamma.net)} for a 1% move, call wall ${price(gamma.callWall)}, put wall ${price(gamma.putWall)}.`);
+  if (gamma) say(cfg.orbStart, `Gamma before the open: ${big(gamma.net)} for a 1% move, call wall ${price(gamma.callWall)}, put wall ${price(gamma.putWall)}.`);
   for (const b of bars.filter(b => b.min >= cfg.orbStart && b.min + BAR < cfg.breakoutStart)) { const so = buildOrb(bars.filter(x => x.min <= b.min), cfg); say(b.min + BAR, `Range so far ${price(so.low)} to ${price(so.high)}.`); }
   if (!locked || !orb) {
     Object.assign(out, orb ? { state: 'building', title: 'Building the opening range', next: { min: cfg.breakoutStart, text: 'The range locks' } } : { state: 'done', title: 'No opening range', why: 'There are no prices for the first 15 minutes of this session.', next: null });
@@ -64,9 +72,9 @@ export function session({ date, bars, forming = null, min = CLOSE, cfg = DEFAULT
     out.why = quiet ? `The rules skip days with news: ${newsName(date)}.` : r.result === 'GEX_FILTERED' ? `Net gamma of ${big(gamma.net)} is over the limit of ${big(cfg.chopThreshold)}.` : cfg.direction && r.direction !== cfg.direction ? `The rules take ${cfg.direction === 'SHORT' ? 'short' : 'long'} breakouts only.` : cfg.directionalGex && gamma && (long ? gamma.net < 0 : gamma.net > 0) ? `Gamma is ${gamma.net < 0 ? 'negative, and long trades need it positive' : 'positive, and short trades need it negative'}.` : `The opening range is wider than ${cap}.`;
     say(hit + BAR, `${side} skipped. ${out.why}`, 'bad'); Object.assign(out, { state: 'done', title: `${side} breakout skipped`, next: null });
   } else if (wide || quiet) Object.assign(out, { state: 'done', title: 'No trade today', why: quiet ? `The rules skip days with news: ${newsName(date)}.` : `The opening range is wider than ${cap}.`, next: null });
-  else if (min < CLOSE && bars.at(-1).min < cfg.noEntryAfter) Object.assign(out, { state: 'waiting', title: 'Waiting for a breakout', next: { min: cutoff, text: 'The last bar that can enter closes' } });
+  else if (bars.at(-1).min < cfg.noEntryAfter) Object.assign(out, { state: 'waiting', title: 'Waiting for a breakout', next: { min: cutoff, text: 'The last bar that can enter closes' } });
   else { say(cutoff, `No bar closed outside the range by ${hhmm(cutoff)}. Done for today.`, 'key'); Object.assign(out, { state: 'done', title: 'No breakout', why: `No bar closed outside the range by ${hhmm(cutoff)}.`, next: null }); }
-  if (min >= CLOSE) say(CLOSE, `Session closed at ${price(last.c)}, ${signed(share(last.c, open))} from the open.`);
+  if (min >= CLOSE && bars.at(-1).min + BAR >= CLOSE) say(CLOSE, `Session closed at ${price(last.c)}, ${signed(share(last.c, open))} from the open.`);
   if (news.includes('fed') && min >= KINDS.fed.min) { say(KINDS.fed.min, 'The Fed’s decision was due at this minute.'); log.sort((a, b) => a.min - b.min); }
   out.checks = checks(out, { cfg, gamma, open, min, cutoff, r, wide, cap, width, date });
   return out;
@@ -82,7 +90,7 @@ function trade(out, { r, bars, forming, cfg, say, before }) {
   if (live && forming) { end = leave([...bars, forming], r.entryMin, { e: r.entry, long, tp: r.tp, sl: r.sl, tpWhy }, cfg); live = end.reason !== 'Stop' && end.reason !== tpWhy; }
   if (before && !before.open && before.since === r.entryMin + BAR && before.entry === r.entry) { end = { exit: before.exit, exitMin: before.until - BAR, reason: before.reason, dollars: before.dollars }; live = false; }
   const risk = Math.abs(r.entry - r.sl), t = out.trade = { long, side, entry: r.entry, sl: r.sl, tp: r.tp, wall, since: r.entryMin + BAR, open: live, exit: end.exit, until: end.exitMin + BAR, reason: end.reason, dollars: end.dollars, move: (long ? 1 : -1) * share(end.exit, r.entry), risks: (long ? 1 : -1) * (end.exit - r.entry) / risk };
-  if (live) return Object.assign(out, { state: 'open', title: `${side} from ${price(t.entry)}`, next: { min: cfg.eodClose + BAR, text: 'It closes at the latest' } });
+  if (live) return Object.assign(out, { state: 'open', title: `${side} from ${price(t.entry)}`, why: `The rule ${t.long ? 'bought, so it gains when the price rises' : 'sold short, so it gains when the price falls'}.`, next: { min: cfg.eodClose + BAR, text: 'It closes at the latest' } });
   const why = t.reason === 'Stop' ? 'Stopped out' : t.reason === 'End of day' || t.reason === 'Last bar' ? 'Closed at the end of the day' : wall ? `Target reached at the ${long ? 'call' : 'put'} wall` : 'Target reached';
   say(t.until, `${why} at ${price(t.exit)}, ${cash(t.dollars)}.`, t.dollars > 0 ? 'good' : 'bad'); return Object.assign(out, { state: 'done', title: `${side}, closed: ${cash(t.dollars)}`, why: `${why} at ${price(t.exit)}.`, next: null });
 }
@@ -98,6 +106,6 @@ function checks(s, { cfg, gamma, min, cutoff, r, wide, cap, width, open, date })
   const news = newsOn(date); if (news.length || cfg.skipNews) add('News', !cfg.skipNews || !known(date) ? 'off' : news.length ? 'no' : 'ok', !known(date) ? 'The days of news are not known this far ahead' : news.length ? `${newsText(news)}${cfg.skipNews ? '. The rules skip such a day' : ', no rule is set'}` : 'None today');
   const limit = Number.isFinite(cfg.chopThreshold), rule = [limit && `at most ${big(cfg.chopThreshold)}`, cfg.directionalGex && 'short below zero, long above'].filter(Boolean).join(', ');
   if (!gamma) add('Gamma', 'off', rule ? 'No reading for this day, so its rule is off' : 'No reading for this day');
-  else add('Gamma', !rule ? 'off' : r?.result === 'GEX_FILTERED' || (side && cfg.directionalGex && (side === 'LONG' ? gamma.net < 0 : gamma.net > 0)) ? 'no' : (limit && gamma.net > cfg.chopThreshold) ? 'no' : side || !cfg.directionalGex ? 'ok' : 'wait', `${big(gamma.net)} this morning${rule ? `, ${rule}` : ', no rule is set'}`);
+  else add('Gamma', !rule ? 'off' : r?.result === 'GEX_FILTERED' || (side && cfg.directionalGex && (side === 'LONG' ? gamma.net < 0 : gamma.net > 0)) ? 'no' : (limit && gamma.net > cfg.chopThreshold) ? 'no' : side || !cfg.directionalGex ? 'ok' : 'wait', `${big(gamma.net)} before the open${rule ? `, ${rule}` : ', no rule is set'}`);
   return out;
 }

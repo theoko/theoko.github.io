@@ -1,5 +1,5 @@
 // "Is this everything?" Reads every source on until it has nothing more, or as far as it lets a visitor read, then again under the other names of the subject, and counts how much was new each time. No DOM.
-import { SOURCES, calls, get, itemOf, keyOf, merged, score } from './engine.js';
+import { SOURCES, calls, get, itemOf, keyOf, merged, score, straight } from './engine.js';
 import { COMMON, again } from './learn.js';
 
 /** For each source: results on a page, pages at most for one phrase, the address of page p, how many it says exist, and how many requests it takes in a minute. */
@@ -97,7 +97,7 @@ export function called(title, text) {
 }
 /** What Wikipedia calls the subject: the titles that lead to the same article. Returns { title, titles, article } or { error }, with title null when it has no article of its own. */
 export async function article(phrase, lang = 'en', { fetcher } = {}) {
-  const r = await get(`https://${lang}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(phrase)}&redirects=1&prop=redirects%7Cextracts%7Cpageprops&ppprop=disambiguation&rdprop=title%7Cfragment&rdlimit=500&rdnamespace=0&explaintext=1&exlimit=1&format=json&formatversion=2&origin=*`, { ...(fetcher && { fetcher }) }); if (!r.ok) return { error: r.error };
+  const r = await get(`https://${lang}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(straight(phrase))}&redirects=1&prop=redirects%7Cextracts%7Cpageprops&ppprop=disambiguation&rdprop=title%7Cfragment&rdlimit=500&rdnamespace=0&explaintext=1&exlimit=1&format=json&formatversion=2&origin=*`, { ...(fetcher && { fetcher }) }); if (!r.ok) return { error: r.error };
   const q = r.data?.query, p = q?.pages?.[0]; if (!p || p.missing || p.invalid || p.pageprops?.disambiguation !== undefined) return { title: null, titles: [], article: '' };
   // The phrase can lead to one part of a longer article. Then only the names that lead to the same part mean the same.
   const part = q.redirects?.at(-1)?.tofragment || null, same = (p.redirects || []).filter(x => (x.fragment || null) === part).map(x => x.title); const text = p.extract || '', itself = !part && plain(p.title) === plain(phrase), say = itself ? called(p.title, text) : [];

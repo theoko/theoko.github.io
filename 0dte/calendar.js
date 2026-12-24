@@ -34,6 +34,6 @@ export const half = date => (weekday(date) && year(+date.slice(0, 4)).short.get(
 /** A session as the rules here need it: a weekday with the full six and a half hours. */
 export const isSession = date => weekday(date) && !holiday(date) && !half(date);
 /** What a visitor should know about a weekday without a full session, or nothing. */
-export const about = date => (holiday(date) ? `Today the New York market is closed for ${holiday(date)}. ` : half(date) ? `Today, ${half(date)}, the New York market closes at 1 PM. The rules need a full session, so today does not count. ` : '');
+export const about = date => (holiday(date) ? `Today the New York market is closed for ${holiday(date)}. ` : half(date) ? `Today, ${half(date)}, the New York market closes at 1\u00a0PM. The rule needs a full session, so today does not count. ` : '');
 /** The first session after a day. */
 export function nextSession(date) { do date = move(date, 1); while (!isSession(date)); return date; }

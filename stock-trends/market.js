@@ -21,19 +21,19 @@ const step = (v, bad, good) => (v == null ? null : good > bad ? (v >= good ? 1 :
 /** Eight readings, each with one fixed rule: 1 supports stocks, -1 warns, 0 neither. A source that failed gives no reading and no vote. */
 export function agents(c) {
   return [
-    ['Mood', c.mood == null ? null : c.mood <= 25 ? 1 : c.mood >= 75 ? -1 : 0, c.mood != null && `Fear & Greed at ${Math.round(c.mood)}`, 'Extreme fear (25 or lower) counts for, extreme greed (75 or higher) counts against.'],
+    ['Mood', c.mood == null ? null : c.mood < 25 ? 1 : c.mood >= 75 ? -1 : 0, c.mood != null && `Fear & Greed at ${Math.floor(c.mood)}`, 'Extreme fear, under 25, counts for. Extreme greed, 75 or higher, counts against.'],
     ['Trend', step(c.trend, -0.01, 0.01), c.trend != null && `S&P 500 ${signed(c.trend)} from its 200-day average`, 'More than 1% above the average counts for, more than 1% below counts against.'],
     ['Volatility', step(c.vix, 25, 18), c.vix != null && `VIX at ${c.vix.toFixed(1)}`, '18 or lower counts for, 25 or higher counts against.'],
-    ['Credit', step(c.credit, 45, 55), c.credit != null && `junk bond demand at ${Math.round(c.credit)} of 100`, '55 or higher counts for, 45 or lower counts against.'],
+    ['Credit', step(c.credit, 45, 55), c.credit != null && `Junk bond demand at ${Math.round(c.credit)} of 100`, '55 or higher counts for, 45 or lower counts against.'],
     ['Yield curve', step(c.curve, 0, 0.25), c.curve != null && `10-year minus 2-year at ${c.curve > 0 ? '+' : ''}${c.curve.toFixed(2)} points`, 'Above a quarter point counts for, zero or below counts against.'],
     ['Jobs', step(c.sahm, 0.5, 0.2), c.sahm != null && `Sahm rule at ${c.sahm.toFixed(2)}`, '0.2 or lower counts for, 0.5 or higher counts against.'],
-    ['Insiders', step(c.insiders, 0.15, 0.35), c.insiders != null && `${Math.round(c.insiders * 100)}% of the insider trades here are purchases`, 'A share of 35% or more counts for, 15% or less counts against.'],
-    ['Futures funds', c.funds == null ? null : c.funds <= 0.2 ? 1 : c.funds >= 0.8 ? -1 : 0, c.funds != null && `net position higher than in ${Math.round(c.funds * 100)}% of the last year`, 'Hedge funds near their shortest of the year count for, near their longest count against.'],
-  ].map(([name, vote, text, rule]) => ({ name, vote: text ? vote : null, text: text || 'no answer from the source', rule }));
+    ['Insiders', step(c.insiders, 0.15, 0.35), c.insiders != null && `${Math.round(c.insiders * 100)}% of the insider trades here are purchases`, '35% or more counts for, 15% or less counts against.'],
+    ['Futures funds', c.funds == null ? null : c.funds <= 0.2 ? 1 : c.funds >= 0.8 ? -1 : 0, c.funds != null && `Hedge funds hold more S&P 500 futures than in ${Math.round(c.funds * 100)}% of the weeks of the year`, 'Among the lowest fifth of the year counts for, among the highest fifth counts against.'],
+  ].map(([name, vote, text, rule]) => ({ name, vote: text ? vote : null, text: text || 'No answer from the source', rule }));
 }
 export function verdict(list) {
   const v = list.filter(a => a.vote != null), sum = v.reduce((s, a) => s + a.vote, 0), avg = v.length ? sum / v.length : 0, way = v.length < 4 ? null : avg >= 0.5 ? 'bullish' : avg >= 0.2 ? 'leanUp' : avg > -0.2 ? 'neutral' : avg > -0.5 ? 'leanDown' : 'bearish';
-  return { way, conviction: Math.round(Math.abs(avg) * 100), of: v.length, up: v.filter(a => a.vote > 0).length, down: v.filter(a => a.vote < 0).length };
+  return { way, of: v.length, up: v.filter(a => a.vote > 0).length, down: v.filter(a => a.vote < 0).length };
 }
 
 /** The same shares at the same price on both sides of one filing. */
@@ -43,7 +43,8 @@ export function transfers(rows) {
   const out = new Set(), moved = []; for (const r of rows) if (r.b) { const s = rows.find(x => !x.b && x.u === r.u && !out.has(x) && mirrored(r.s, r.p, x.s, x.p)); if (s) { out.add(r).add(s); moved.push(r); } }
   return { rows: out.size ? rows.filter(r => !out.has(r)) : rows, moved };
 }
-export const symbolOf = t => (t || '').toUpperCase().replace(/[^A-Z]/g, '');
+/** A ticker as the price files of the SEC write it: letters only, and T-PC as TPRC. Without that the preferred share C of AT&T would get the price of Tutor Perini, TPC. */
+export const symbolOf = t => (t || '').toUpperCase().replace(/-P([A-Z])$/, 'PR$1').replace(/-WT$/, 'WS').replace(/[^A-Z]/g, '');
 /** A price no buyer of the listed share could have paid: over ten times its highest price of the last year, or $10,000 where that is unknown. Only one listed share costs more. */
 export const impossible = (r, highs = {}) => Boolean(r.t) && (highs[symbolOf(r.t)] ? r.p > 10 * highs[symbolOf(r.t)] : r.p >= 10000 && !/^BRK/i.test(r.t));
 /** The highest prices to check filings against, only for the shares that need it. When two filings agree on a price above it, the share has a new scale, as after a reverse split, and the old price says nothing. */

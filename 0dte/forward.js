@@ -1,12 +1,14 @@
 // A forward test: the rules are frozen on one day and only the sessions after it count, so nothing can be fitted to them. No DOM.
-import { DEFAULTS, Gex, nyParts, runBacktest, summarize } from './engine.js';
+import { DEFAULTS, Gex, closed, nyParts, runBacktest, summarize } from './engine.js';
 import { rng } from './data.js';
 import { isSession, nextSession } from './calendar.js';
 
 export const LEAST = [40, 100, 200];
-const plain = cfg => ({ ...cfg, chopThreshold: Number.isFinite(cfg.chopThreshold) ? cfg.chopThreshold : null }), real = cfg => ({ ...DEFAULTS, ...cfg, chopThreshold: cfg.chopThreshold ?? Infinity });
-/** The first session that has not begun at `now`: a full one in New York, today only before 9:30. */
-export function firstSession(now) { const p = nyParts(now); return isSession(p.date) && p.min < 570 ? p.date : nextSession(p.date); }
+const plain = cfg => ({ ...cfg, chopThreshold: Number.isFinite(cfg.chopThreshold) ? cfg.chopThreshold : null }), real = cfg => ({ ...DEFAULTS, pointsFrom: 0, ...cfg, chopThreshold: cfg.chopThreshold ?? Infinity });   // a test without pointsFrom was frozen when the points were the same at every price, and it stays that way
+/** The first full session in New York from a day on. A test that was frozen before this page knew the holidays can begin on one. */
+export const firstFrom = date => (isSession(date) ? date : nextSession(date));
+/** The first one that has not begun at `now`, today only before 9:30. */
+export function firstSession(now) { const p = nyParts(now); return p.min < 570 ? firstFrom(p.date) : nextSession(p.date); }
 
 /** What the backtest found, kept with the test: the money of every trade and how often a session brings one. */
 export function promise(results) { const s = summarize(results), pnl = results.filter(r => r.result === 'TRADED').map(r => r.dollars); return { days: s.days, trades: s.trades, avg: s.avg, winRate: s.winRate, since: results[0]?.date || '', until: results.at(-1)?.date || '', pnl: pnl.slice(-1500) }; }
@@ -29,7 +31,7 @@ export const anyLuck = n => 1 - (1 - LUCK) ** n;
 
 /** How a test stands. The verdict comes from the first `least` trades and never changes after them, however long one goes on looking. */
 export function judge(test, days, now) {
-  const cfg = real(test.cfg), t = nyParts(now), closed = new Map([...days].filter(([d]) => d < t.date || (d === t.date && t.min >= 960))), results = runBacktest(closed, new Gex(cfg), cfg).filter(r => r.date >= test.from), trades = results.filter(r => r.result === 'TRADED'), counted = trades.slice(0, test.least), n = counted.length;
+  const cfg = real(test.cfg), results = runBacktest(closed(days, now), new Gex(cfg), cfg).filter(r => r.date >= test.from), trades = results.filter(r => r.result === 'TRADED'), counted = trades.slice(0, test.least), n = counted.length;
   const line = []; let sum = 0; for (const r of counted) line.push(sum += r.dollars); const o = odds(test.was.pnl, test.least), low = n && o ? o.low[n - 1] : null, high = n && o ? o.high[n - 1] : null, done = n >= test.least;
   const state = !n ? 'waiting' : done ? (sum <= 0 ? 'failed' : o && sum <= o.bar ? 'unclear' : 'held') : low != null && sum < low ? 'low' : high != null && sum > high ? 'high' : 'early';
   return { state, done, n, sessions: results.length, total: sum, avg: n ? sum / n : null, winRate: n ? counted.filter(r => r.dollars > 0).length / n : null, line, odds: o, results, after: trades.length - n };

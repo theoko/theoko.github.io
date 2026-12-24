@@ -123,7 +123,7 @@ export async function freshness(get) {
     ['Greek community events', '../greek-events/', async () => { const l = await get('greek-events/index.json'); return [l.map(x => x.updated).sort()[0], `${many(l.reduce((s, x) => s + x.events, 0), 'event')} in ${many(l.length, 'city', 'cities')}`]; }],
     ['Greek news sites', '../greece-news-sites/', async () => { const x = await get('greek-news/index.json'); return [x.updated, `${many(x.sites.length, 'site')}, ${many(x.months.length, 'month')} to ${x.month}`]; }],
     ['Winners of prizes', './', async () => { const x = await get('prizes/index.json'); return [x.updated, many(Object.keys(x.prizes).length, 'prize')]; }],
-    ['Bitcoin gamma', '../0dte/', async () => { const x = await get('gamma/index.json'), n = Math.max(0, ...Object.values(x.days).map(l => l.length)); return [x.updated, `${many(n, 'day')} of readings`]; }],
+    ['Options gamma', '../0dte/', async () => { const x = await get('gamma/index.json'), n = Math.max(0, ...Object.values(x.days).map(l => l.length)); return [x.updated, `${many(n, 'day')} of readings`]; }],
     ['Tool versions', '../dev-env-ai/', async () => { const x = await get('versions/index.json'); return [x.updated, many(Object.keys(x.tools || {}).length, 'tool')]; }],
   ];
   return Promise.all(list.map(async ([name, href, f]) => { try { const [updated, what] = await f(); if (!updated) throw new Error('no date'); return { name, href, updated, what }; } catch (e) { return { name, href, error: String(e.message || e) }; } }));

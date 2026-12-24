@@ -13,10 +13,10 @@ test('the home file holds a few facts and the next open events, by the clock of 
   assert.deepEqual(g.events.map(x => [x.title, x.at, x.city]), [['Lecture on Rhodes', '2027-01-16T19:00Z', 'London'], ['Winter Glendi', '2027-01-17T00:00Z', 'Boston'], ['Συναυλία', '2027-01-20T20:00Z', 'London']]); assert.deepEqual(gist(() => null, CITIES, NOW), {}, 'nothing is made up');
 });
 test('every line says what it is about and when, and a passed event makes room for the next', () => {
-  const g = gist(f => DATA[f] || null, CITIES, NOW), l = lines(g, NOW), at = id => l.find(x => x[0] === id); assert.equal(l.length, 6);
-  assert.equal(at('tsearch')[1], '1,234 pages and 2,500 links between them, read on January 9'); assert.equal(at('stock-trends')[1], 'Friday, January 8: Insiders bought $5.0M in 9 companies'); assert.equal(at('stock-trends')[2], 'stock-trends/#brief=2027-01-08'); assert.equal(at('0dte-research-lab')[1], 'Bitcoin options on January 9: net gamma −$12.3 million at $40,000');
+  const g = gist(f => DATA[f] || null, CITIES, NOW), l = lines(g, NOW), at = id => l.find(x => x[0] === id); assert.equal(l.length, 5); assert.ok(!l.some(x => /bitcoin/i.test(x[1])), 'the owner wants none on his front page');
+  assert.equal(at('tsearch')[1], 'On the map: 1,234 pages and 2,500 links between them, read on January 9'); assert.equal(at('stock-trends')[1], 'Friday, January 8: Insiders bought $5.0M in 9 companies'); assert.equal(at('stock-trends')[2], 'stock-trends/#brief=2027-01-08');
   assert.equal(at('greek-community-events')[1], 'Next: Lecture on Rhodes, Saturday, January 16, 7:00 PM in London'); assert.equal(lines(g, Date.parse('2027-01-16T20:00Z')).find(x => x[0] === 'greek-community-events')[1], 'Next: Winter Glendi, Saturday, January 16, 7:00 PM in Boston', 'the hour is the one of the city');
-  assert.ok(!lines(g, Date.parse('2027-03-01T00:00Z')).some(x => x[0] === 'greek-community-events')); assert.deepEqual(lines({}), []);
+  assert.ok(!lines(g, Date.parse('2027-03-01T00:00Z')).some(x => /^Next/.test(x[1]))); assert.deepEqual(l.filter(x => x[0] === 'greek-community-events')[1].slice(1), ['3 places to eat and shop in 1 city', 'greek-events/#food']); assert.deepEqual(lines({}), []);
 });
 test('each line belongs to a project of the home page and opens a page that exists', () => {
   const root = new URL('../', import.meta.url), home = fs.readFileSync(new URL('index.html', root), 'utf8'), l = lines(gist(f => DATA[f] || null, CITIES, NOW), NOW);

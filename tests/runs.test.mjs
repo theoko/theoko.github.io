@@ -11,7 +11,7 @@ test('bad runs: rows of losses agree with the exact chance', () => {
 });
 test('bad runs: without an edge the fall is what a walk by chance gives', () => {
   // The deepest fall of a walk without drift is about 1.25 times its spread at the end, a known result for Brownian motion (the square root of pi over two).
-  const a = ahead([-1, 1, -1, 1, -1, 1, -1, 1, -1, 1], { next: 1000, runs: 1500 }), mean = a.falls.reduce((s, x) => s + x, 0) / a.runs; close(mean / Math.sqrt(1000), Math.sqrt(Math.PI / 2), 0.06); close(a.below, 0.5, 0.05); assert.ok(a.fall.bad > a.fall.mid);
+  const a = ahead([-1, 1, -1, 1, -1, 1, -1, 1, -1, 1], { next: 1000, runs: 1500 }), mean = a.falls.reduce((s, x) => s + x, 0) / a.runs; close(mean / Math.sqrt(1000), Math.sqrt(Math.PI / 2), 0.06); close(a.below, 0.5, 0.05); close(a.fall.bad / Math.sqrt(1000), 2.24, 0.1);   // one such walk in twenty falls 2.24 times its spread or more
 });
 test('bad runs: another order of the same trades ends at the same place, and an order that was kind is found', () => {
   const kind = Array.from({ length: 40 }, (_, i) => (i % 2 ? 11 : -10)), rough = [...kind].sort((a, b) => a - b); assert.equal(orders(kind).real, 10); assert.ok(orders(kind).deeper > 0.99); assert.equal(orders(rough).deeper, 0); assert.equal(orders(rough).real, 200); close(orders(kind).mid, orders(rough).mid, 4);

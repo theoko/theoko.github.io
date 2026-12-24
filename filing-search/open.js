@@ -18,10 +18,10 @@ export function wordText(xml, letters) {
   const words = s => letters([...s.matchAll(/<w:t(?: [^>]*)?>([^<]*)<\/w:t>|<w:(tab|br)\b[^>]*>/g)].map(m => (m[2] ? ' ' : m[1])).join('')).replace(/\s+/g, ' ').trim();
   return [...xml.matchAll(/<w:tr[ >][\s\S]*?<\/w:tr>|<w:p[ >][\s\S]*?<\/w:p>/g)].map(([s]) => (s.startsWith('<w:tr') ? [...s.matchAll(/<w:tc[ >][\s\S]*?<\/w:tc>/g)].map(([c]) => words(c)).filter(Boolean).join('\t') : words(s))).filter(Boolean).join('\n\n');
 }
-/** The text of a file. Fails with an Error whose message says why. */
+/** The text of a file. Fails with an Error whose message says why. Many PDFs write "fi" as one letter, and "benefit" would not be found in them. */
 export async function textOf(name, bytes) {
   const kind = ending(name), head = String.fromCharCode(...bytes.subarray(0, 5));
-  if (kind === 'pdf' || head === '%PDF-') { const { readPdf } = await import('../tsearch/pdf.js'); return flow((await readPdf(bytes, { cells: true })).pages); }
+  if (kind === 'pdf' || head === '%PDF-') { const { readPdf } = await import('../tsearch/pdf.js'); return flow((await readPdf(bytes, { cells: true })).pages).replace(/[\ufb00-\ufb06]/g, c => c.normalize('NFKC')); }
   if (kind === 'docx' || head.startsWith('PK\x03\x04')) { const { letters, unzip } = await import('../tsearch/files.js'), x = await unzip(bytes).text('word/document.xml'); if (!x) throw new Error('It is no Word document.'); return wordText(x, letters); }
   if (kind === 'doc' || head.startsWith('\xd0\xcf\x11\xe0')) throw new Error('An old Word file cannot be read here. Save it as .docx or as a PDF.');
   return new TextDecoder().decode(bytes);

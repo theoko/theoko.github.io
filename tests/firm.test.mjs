@@ -33,5 +33,5 @@ test('the mood of the market is asked for in both languages', () => {
   for (const q of ['fear and greed', 'fear & greed index', 'φόβος και απληστία', 'Δείκτης φόβου και απληστίας', 'φοβος κι απληστια']) assert.ok(MOOD.test(q) && MONEY.test(q), q); for (const q of ['fear of heights', 'φόβος', 'ο φόβος και ο θυμός', 'greedy algorithm']) assert.ok(!MOOD.test(q), q); assert.ok(!MONEY.test('φόβος για τα ύψη'));
 });
 test('the page asks this rule and does not match tickers by itself', () => {
-  const app = fs.readFileSync(new URL('../tsearch/app.js', import.meta.url), 'utf8'); assert.match(app, /if \(!MONEY\.test\(query\)\) firmHere\(/); assert.doesNotMatch(app, /\{1,6\}\$\/\.test\(query\)/);
+  const app = fs.readFileSync(new URL('../tsearch/app.js', import.meta.url), 'utf8'); assert.match(app, /shares = MONEY\.test\(query\)/); assert.match(app, /if \(sign && !shares\) firmHere\(/); assert.doesNotMatch(app, /\{1,6\}\$\/\.test\(query\)/);
 });

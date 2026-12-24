@@ -31,12 +31,16 @@ export function simulate({ sessions = 250, seed = 7, start = 6000, end = Date.no
 
 /** The full sessions of the New York exchange from the day that holds `from` to the day that holds `now`, newest first. Its holidays and the days it closes at 1 PM are left out. */
 export function sessionDays(from, now) { const out = []; for (let ms = Date.parse(nyParts(now).date + 'T00:00Z'), first = Date.parse(nyParts(from).date + 'T00:00Z'); ms >= first; ms -= 864e5) { const d = new Date(ms).toISOString().slice(0, 10); if (isSession(d)) out.push(d); } return out; }
+/** The newest bar of a session that has closed by now: [day, minute at which it began]. No two sessions are more than five days apart, over Thanksgiving for example. */
+export function newest(now) { const t = nyParts(now); for (const d of sessionDays(now - 5 * 864e5, now)) { if (d !== t.date || t.min >= 960) return [d, 955]; if (t.min >= 575) return [d, Math.floor(t.min / 5) * 5 - 5]; } }
+/** What an error tells a reader. A request that ran out of time brings only words for programmers. */
+export const cause = e => (e.name === 'AbortError' ? 'no answer in time' : e.message);
 const STEP = 3e5, inSession = b => b.min >= 570 && b.min < 960, wait = ms => new Promise(r => setTimeout(r, ms));
 // 13:30 to 21:00 UTC holds 9:30 to 16:00 in New York in summer and in winter: 90 candles, one request a session.
 const span = day => [Date.parse(day + 'T13:30Z'), Date.parse(day + 'T21:00Z') - STEP];
 export const MARKETS = { BTC: { name: 'Bitcoin', binance: 'BTCUSDT', coinbase: 'BTC-USD' }, ETH: { name: 'Ether', binance: 'ETHUSDT', coinbase: 'ETH-USD' } };
 const FEEDS = [
-  ['Binance', 24, 0, async (m, day) => { const [a, b] = span(day), rows = await getJson(`https://data-api.binance.vision/api/v3/klines?symbol=${m.binance}&interval=5m&startTime=${a}&endTime=${b}&limit=100`); if (!Array.isArray(rows)) throw new Error('no candles'); return rows.map(k => [k[0], +k[1], +k[2], +k[3], +k[4]]); }],
+  ['Binance', 24, 0, async (m, day) => { const [a, b] = span(day), rows = await getJson(`https://data-api.binance.vision/api/v3/klines?symbol=${m.binance}&interval=5m&startTime=${a}&endTime=${b}&limit=100`); if (!Array.isArray(rows)) throw new Error('no prices'); return rows.map(k => [k[0], +k[1], +k[2], +k[3], +k[4]]); }],
   ['Coinbase', 2, 230, async (m, day) => { const [a, b] = span(day), rows = await getJson(`https://api.exchange.coinbase.com/products/${m.coinbase}/candles?granularity=300&start=${new Date(a).toISOString()}&end=${new Date(b).toISOString()}`); return rows.map(([t, l, h, o, c]) => [t * 1000, o, h, l, c]); }],   // its public limit is about 10 requests a second
 ];
 /** Runs `fn` over the items, `n` at a time. The first error stops the rest. */
@@ -50,11 +54,12 @@ export function saved({ market = 'BTC', days = 60, now = Date.now(), keep }) {
  * Real five-minute candles of the full sessions of the New York stock market, closed ones only. Sessions in `keep` (a Map of day to rows of [ms, o, h, l, c]) are not asked for again,
  * and finished sessions are added to it. Falls back from Binance to Coinbase.
  * An exchange that has answered and then stops is asked again after a pause, because both allow only so many questions a minute.
+ * With `only` no other exchange is asked: a session that is being watched keeps the prices it began with.
  */
-export async function candles({ market = 'BTC', days = 60, now = Date.now(), onProgress, keep = new Map(), get, rest = 20000 } = {}) {
+export async function candles({ market = 'BTC', days = 60, now = Date.now(), onProgress, keep = new Map(), get, rest = 20000, only } = {}) {
   const m = MARKETS[market], all = sessionDays(now - days * 864e5, now), errors = [], today = nyParts(now).date;
-  for (const [name, n, gap, ask] of get ? [['Test', 4, 0, get]] : FEEDS) {
-    const got = new Map(), old = keep.source && keep.source !== name ? new Map() : keep, need = all.filter(d => !old.has(d)); let done = 0;
+  for (const [name, n, gap, ask] of get ? [['Test', 4, 0, get]] : FEEDS.filter(f => !only || f[0] === only)) {
+    const got = new Map(), old = keep.source && keep.source !== name ? new Map() : keep, need = all.filter(d => !old.has(d) && span(d)[0] < now); let done = 0;   // Coinbase refuses a session that has not begun, and with it the whole download
     try {
       // What arrives goes into `keep` at once, so a download that is cut short goes on from there the next time.
       const store = (d, rows) => { if (d < today && rows.length) { keep.source = name; keep.set(d, rows); } };
@@ -62,8 +67,8 @@ export async function candles({ market = 'BTC', days = 60, now = Date.now(), onP
       await several(need, n, async d => { const rows = (await patient(d)).filter(r => r[0] + STEP <= now).sort((a, b) => a[0] - b[0]); got.set(d, rows); if (old === keep) store(d, rows); onProgress?.(++done / need.length); }, gap);
       if (old !== keep) { keep.clear(); for (const [d, rows] of got) store(d, rows); }
       const bars = together([...all].reverse(), d => got.get(d) || old.get(d));
-      if (bars.length) return { bars, source: `${name} ${market}`, asked: need.length }; errors.push(`${name}: no candles`);
-    } catch (e) { errors.push(`${name}: ${e.message}`); }
+      if (bars.length) return { bars, source: `${name} ${market}`, asked: need.length }; errors.push(`${name}: no prices`);
+    } catch (e) { errors.push(`${name}: ${cause(e)}`); }
   }
   throw new Error('No exchange answered: ' + errors.join('; '));
 }
@@ -97,8 +102,8 @@ export async function wholeDays({ market = 'BTC', from, now = Date.now(), get } 
   const m = MARKETS[market], D = 864e5, end = Math.floor(now / D) * D - 1, errors = [];
   const ways = get ? [['Test', 1000, get]] : [['Binance', 1000, async (a, b) => (await getJson(`https://data-api.binance.vision/api/v3/klines?symbol=${m.binance}&interval=1d&startTime=${a}&endTime=${b}&limit=1000`)).map(k => [k[0], +k[1], +k[2], +k[3], +k[4]])], ['Coinbase', 300, async (a, b) => (await getJson(`https://api.exchange.coinbase.com/products/${m.coinbase}/candles?granularity=86400&start=${new Date(a).toISOString()}&end=${new Date(b).toISOString()}`)).map(([t, l, h, o, c]) => [t * 1000, o, h, l, c])]];
   for (const [name, n, ask] of ways) try {
-    const rows = []; for (let a = Date.parse(from + 'T00:00Z'); a < end; a += n * D) rows.push(...await ask(a, Math.min(a + n * D - 1, end))); if (rows.length) return rows.sort((a, b) => a[0] - b[0]); errors.push(`${name}: no candles`);
-  } catch (e) { errors.push(`${name}: ${e.message}`); }
+    const rows = []; for (let a = Date.parse(from + 'T00:00Z'); a < end; a += n * D) rows.push(...await ask(a, Math.min(a + n * D - 1, end))); if (rows.length) return rows.sort((a, b) => a[0] - b[0]); errors.push(`${name}: no prices`);
+  } catch (e) { errors.push(`${name}: ${cause(e)}`); }
   throw new Error('No exchange answered: ' + errors.join('; '));
 }
 

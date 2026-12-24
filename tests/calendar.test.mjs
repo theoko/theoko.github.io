@@ -19,5 +19,5 @@ test('every holiday and every half day of eight years, and no other', () => {
 });
 test('the days around a holiday', () => {
   assert.equal(nextSession('2026-12-23'), '2026-12-28'); assert.equal(nextSession('2026-12-31'), '2027-01-04'); assert.equal(nextSession('2027-12-31'), '2028-01-03'); assert.equal(isSession('2027-12-31'), true); assert.equal(isSession('2026-12-26'), false); assert.equal(holiday('2026-12-26'), null);
-  assert.equal(about('2026-12-25'), 'Today the New York market is closed for Christmas. '); assert.match(about('2026-12-24'), /^Today, Christmas Eve, the New York market closes at 1 PM\. .+ does not count\. $/); assert.equal(about('2026-12-23'), ''); assert.equal(about('2026-12-27'), '');
+  assert.equal(about('2026-12-25'), 'Today the New York market is closed for Christmas. '); assert.match(about('2026-12-24'), /^Today, Christmas Eve, the New York market closes at 1\sPM\. .+ does not count\. $/); assert.equal(about('2026-12-23'), ''); assert.equal(about('2026-12-27'), '');
 });

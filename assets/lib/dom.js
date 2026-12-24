@@ -34,6 +34,11 @@ export function safeUrl(u) {
   return /^[a-z][a-z0-9+.-]*:/i.test(s) ? '' : s;
 }
 
+/** Draws a part of the page anew after a press and gives the focus to what now stands where the pressed button was. Without that a keyboard starts at the top of the page again. */
+export function again(box, draw) {
+  const all = () => [...box.querySelectorAll('button, a, select, input, textarea')], i = all().indexOf(document.activeElement); draw(); if (i < 0) return; const l = all(); (l[i] || l.at(-1))?.focus({ preventScroll: true });
+}
+
 export function toast(msg, ms = 3200) {
   $('.toast')?.remove();
   const t = h('div', { class: 'toast', role: 'status' }, msg);

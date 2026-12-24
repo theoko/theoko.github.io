@@ -1,5 +1,8 @@
 // Two phrases side by side, year by year: which one more is written about, since when, and whether that could be chance. No DOM.
+import { straight } from './engine.js';
 import { PLACES, show } from './trend.js';
+/** Whether two phrases are one, whichever capitals and whatever kind of apostrophe they are written with. */
+export const same = (a, b) => straight(a).trim().toLowerCase() === straight(b).trim().toLowerCase();
 
 const LEAST = 20, NOUN = { papers: 'papers', stories: 'stories', views: 'views' };
 /** a, b: the rows { y, v, n } of one place. The last full year decides, and `since` is the first of the years without a break in which the same phrase had more. */

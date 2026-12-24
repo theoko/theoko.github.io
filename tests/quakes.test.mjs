@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { ago, around, listed, quakes } from '../tsearch/quakes.js'; import { instant } from '../tsearch/instant.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { ago, around, listed, quakes, stateOf } from '../tsearch/quakes.js'; import { instant } from '../tsearch/instant.js';
 const ask = q => { const x = quakes(q); return x && [x.place, x.sure]; };
 test('quakes: a search about the earthquakes of these days', () => {
   for (const [q, l] of [['earthquake today', ['', true]], ['latest earthquakes', ['', true]], ['was there an earthquake in Athens?', ['Athens', true]], ['earthquakes in California today', ['California', true]], ['greece earthquake', ['greece', false]], ['σεισμός', ['', true]], ['Σεισμός τώρα', ['', true]], ['έγινε σεισμός;', ['', true]], ['μόλις έγινε σεισμός στη Θεσσαλονίκη', ['Θεσσαλονίκη', true]], ['σεισμός Κρήτη', ['Κρήτη', true]]]) assert.deepEqual(ask(q), l, q);
@@ -11,3 +11,4 @@ test('quakes: the latest first, and those of a place', () => {
   assert.deepEqual(around(LIST, { name: 'Blonk', code: 'GR', kind: 'town', lat: 35.5, lon: 25 }), { list: [LIST[2]], km: 150 }); assert.deepEqual(of({ name: 'Lisbon', code: 'PT', kind: 'town', lat: 38.7, lon: -9.1 }), []); assert.deepEqual(listed(null), []);
 });
 test('quakes: how long ago', () => { const h = 36e5; assert.deepEqual([ago(0, 2e4), ago(0, 6e4), ago(0, 3 * h), ago(0, 48 * h), ago(0, h, true), ago(0, 50 * h, true)], ['just now', '1 minute ago', '3 hours ago', '2 days ago', 'πριν 1 ώρα', 'πριν 2 ημέρες']); });
+test('quakes: an American state is known by its name', () => { assert.deepEqual(['california', 'New York', 'Georgia', 'CA', 'Athens', ''].map(stateOf), ['California', 'New York', '', '', '', '']); });

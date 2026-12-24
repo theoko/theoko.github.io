@@ -3,80 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SPX 0DTE Research Dashboard</title>
-<meta name="description" content="Backtest an opening-range breakout with gamma-exposure filters in your browser, on years of live Bitcoin and Ether candles, simulated sessions or your own intraday CSV.">
-<meta name="theme-color" content="#0e1117">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<style data-fonts="Source Sans 3, Source Code Pro">@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;src:url(../assets/vendor/fonts/source-sans-3-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;src:url(../assets/vendor/fonts/source-sans-3-greek.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"Source Code Pro";font-style:normal;font-weight:200 900;font-display:swap;src:url(../assets/vendor/fonts/source-code-pro-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Source Code Pro";font-style:normal;font-weight:200 900;font-display:swap;src:url(../assets/vendor/fonts/source-code-pro-greek.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}</style>
-<script src="../assets/fresh.js?v=487fe770"></script>
-<link rel="stylesheet" href="../assets/app.css?v=37663864"><link rel="stylesheet" href="lab.css?v=21f6cdaf">
-<script type="importmap">{"imports":{"./app.js":"./app.js?v=db6aca26","../assets/lib/dom.js":"../assets/lib/dom.js?v=2e84a5d5","../assets/lib/chart.js":"../assets/lib/chart.js?v=79fb6c77","../assets/lib/csv.js":"../assets/lib/csv.js?v=7bd01d99","../assets/lib/deribit.js":"../assets/lib/deribit.js?v=ec10c316","../assets/lib/data.js":"../assets/lib/data.js?v=58d0b26c","./engine.js":"./engine.js?v=90976a63","./range.js":"./range.js?v=9400b920","./news.js":"./news.js?v=e76228fb","./luck.js":"./luck.js?v=202f9e19","./data.js":"./data.js?v=322bd387","./calendar.js":"./calendar.js?v=f7494e6f","./keep.js":"./keep.js?v=6046a1d5","./years.js":"./years.js?v=a0750cc5","./history.js":"./history.js?v=bc27dc20","./forward-page.js":"./forward-page.js?v=685d9b15","./forward.js":"./forward.js?v=1f543be7","./replay-page.js":"./replay-page.js?v=47b0882d","./replay.js":"./replay.js?v=c4498926","./rules-page.js":"./rules-page.js?v=95eece2d","./rules.js":"./rules.js?v=2e5b0bf5","./moves-page.js":"./moves-page.js?v=6eedf034","./news-page.js":"./news-page.js?v=1c5ba7db","./moves.js":"./moves.js?v=efe903c9","./live-page.js":"./live-page.js?v=bd8f771d","./live.js":"./live.js?v=eff1edb1","./exits-page.js":"./exits-page.js?v=987ba6f2","./exits.js":"./exits.js?v=1a9d4031","./runs-page.js":"./runs-page.js?v=be86fd7b","./runs.js":"./runs.js?v=a6edc924","./files.js":"./files.js?v=e5f76a3b","../assets/lib/alike.js":"../assets/lib/alike.js?v=7fa7ed7c","./legs-page.js":"./legs-page.js?v=730b7a73","./legs.js":"./legs.js?v=5895b5ce","../stock-trends/options.js":"../stock-trends/options.js?v=249aaada"}}</script>
-<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin><link rel="modulepreload" href="app.js?v=db6aca26"><link rel="modulepreload" href="../assets/lib/dom.js?v=2e84a5d5"><link rel="modulepreload" href="../assets/lib/chart.js?v=79fb6c77"><link rel="modulepreload" href="../assets/lib/csv.js?v=7bd01d99"><link rel="modulepreload" href="../assets/lib/deribit.js?v=ec10c316"><link rel="modulepreload" href="../assets/lib/data.js?v=58d0b26c"><link rel="modulepreload" href="engine.js?v=90976a63"><link rel="modulepreload" href="range.js?v=9400b920"><link rel="modulepreload" href="news.js?v=e76228fb"><link rel="modulepreload" href="luck.js?v=202f9e19"><link rel="modulepreload" href="data.js?v=322bd387"><link rel="modulepreload" href="calendar.js?v=f7494e6f"><link rel="modulepreload" href="keep.js?v=6046a1d5"><link rel="modulepreload" href="years.js?v=a0750cc5"><link rel="modulepreload" href="history.js?v=bc27dc20"><link rel="modulepreload" href="forward-page.js?v=685d9b15"><link rel="modulepreload" href="forward.js?v=1f543be7"><link rel="modulepreload" href="replay-page.js?v=47b0882d"><link rel="modulepreload" href="replay.js?v=c4498926"><link rel="modulepreload" href="rules-page.js?v=95eece2d"><link rel="modulepreload" href="rules.js?v=2e5b0bf5"><link rel="modulepreload" href="moves-page.js?v=6eedf034"><link rel="modulepreload" href="news-page.js?v=1c5ba7db"><link rel="modulepreload" href="moves.js?v=efe903c9"><link rel="modulepreload" href="live-page.js?v=bd8f771d"><link rel="modulepreload" href="live.js?v=eff1edb1"><link rel="modulepreload" href="exits-page.js?v=987ba6f2"><link rel="modulepreload" href="exits.js?v=1a9d4031"><link rel="modulepreload" href="runs-page.js?v=be86fd7b"><link rel="modulepreload" href="runs.js?v=a6edc924">
+<title>0DTE Research Lab: does the first quarter of an hour decide the day?</title>
+<meta name="description" content="One simple rule for options that end the same day (0DTE): mark the high and the low of the first fifteen minutes, then follow the first break. Test it on past sessions, watch it today, or play against it.">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style data-fonts="Instrument Serif, Inter, IBM Plex Mono">@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/vendor/fonts/instrument-serif-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(../assets/vendor/fonts/instrument-serif-latin-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/vendor/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/vendor/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/vendor/fonts/inter-greek.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(../assets/vendor/fonts/ibm-plex-mono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<script src="../assets/fresh.js?v=1fa39a7f"></script>
+<link rel="stylesheet" href="../assets/app.css?v=ea47e521"><link rel="stylesheet" href="lab.css?v=70b7aa64">
+<script type="importmap">{"imports":{"./app.js":"./app.js?v=ef28e8e6","../assets/lib/dom.js":"../assets/lib/dom.js?v=3ec43d15","../assets/lib/chart.js":"../assets/lib/chart.js?v=6c552ad0","../assets/lib/csv.js":"../assets/lib/csv.js?v=7bd01d99","../assets/lib/deribit.js":"../assets/lib/deribit.js?v=ec10c316","../assets/lib/data.js":"../assets/lib/data.js?v=58d0b26c","./engine.js":"./engine.js?v=b899c90b","./range.js":"./range.js?v=9400b920","./news.js":"./news.js?v=e76228fb","./luck.js":"./luck.js?v=67e26d09","./data.js":"./data.js?v=991f11de","./calendar.js":"./calendar.js?v=f49834e5","./keep.js":"./keep.js?v=6046a1d5","./years.js":"./years.js?v=a0750cc5","./history.js":"./history.js?v=bc27dc20","./home-page.js":"./home-page.js?v=c19f92e4","./live.js":"./live.js?v=7cd19f58","./rules.js":"./rules.js?v=24da3879","./forward-page.js":"./forward-page.js?v=41dfa679","./forward.js":"./forward.js?v=76c4909c","./replay-page.js":"./replay-page.js?v=7f3d7ded","./replay.js":"./replay.js?v=a1a7d6a5","./rules-page.js":"./rules-page.js?v=57f8f338","./moves-page.js":"./moves-page.js?v=f31e5480","./news-page.js":"./news-page.js?v=30d33ebd","./moves.js":"./moves.js?v=efe903c9","./live-page.js":"./live-page.js?v=f36f2b6f","./exits-page.js":"./exits-page.js?v=6a7321ad","./exits.js":"./exits.js?v=1a9d4031","./runs-page.js":"./runs-page.js?v=dcc9bf04","./runs.js":"./runs.js?v=a6edc924","./files.js":"./files.js?v=6c05c847","../assets/lib/alike.js":"../assets/lib/alike.js?v=7fa7ed7c","./legs-page.js":"./legs-page.js?v=2d08ccf4","./legs.js":"./legs.js?v=5895b5ce","../stock-trends/options.js":"../stock-trends/options.js?v=249aaada"}}</script>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin><link rel="modulepreload" href="app.js?v=ef28e8e6"><link rel="modulepreload" href="../assets/lib/dom.js?v=3ec43d15"><link rel="modulepreload" href="../assets/lib/chart.js?v=6c552ad0"><link rel="modulepreload" href="../assets/lib/csv.js?v=7bd01d99"><link rel="modulepreload" href="../assets/lib/deribit.js?v=ec10c316"><link rel="modulepreload" href="../assets/lib/data.js?v=58d0b26c"><link rel="modulepreload" href="engine.js?v=b899c90b"><link rel="modulepreload" href="range.js?v=9400b920"><link rel="modulepreload" href="news.js?v=e76228fb"><link rel="modulepreload" href="luck.js?v=67e26d09"><link rel="modulepreload" href="data.js?v=991f11de"><link rel="modulepreload" href="calendar.js?v=f49834e5"><link rel="modulepreload" href="keep.js?v=6046a1d5"><link rel="modulepreload" href="years.js?v=a0750cc5"><link rel="modulepreload" href="history.js?v=bc27dc20"><link rel="modulepreload" href="home-page.js?v=c19f92e4"><link rel="modulepreload" href="live.js?v=7cd19f58"><link rel="modulepreload" href="rules.js?v=24da3879"><link rel="modulepreload" href="forward-page.js?v=41dfa679"><link rel="modulepreload" href="forward.js?v=76c4909c"><link rel="modulepreload" href="replay-page.js?v=7f3d7ded"><link rel="modulepreload" href="replay.js?v=a1a7d6a5"><link rel="modulepreload" href="rules-page.js?v=57f8f338"><link rel="modulepreload" href="moves-page.js?v=f31e5480"><link rel="modulepreload" href="news-page.js?v=30d33ebd"><link rel="modulepreload" href="moves.js?v=efe903c9"><link rel="modulepreload" href="live-page.js?v=f36f2b6f"><link rel="modulepreload" href="exits-page.js?v=6a7321ad"><link rel="modulepreload" href="exits.js?v=1a9d4031"><link rel="modulepreload" href="runs-page.js?v=dcc9bf04"><link rel="modulepreload" href="runs.js?v=a6edc924">
 </head>
 <body>
-<aside class="side" id="side">
-  <div class="bar"><div class="brand"><span aria-hidden="true">📊</span>SPX 0DTE<br>Research</div><button class="btn sm menu" id="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button></div>
-  <div class="pages" id="pages" aria-label="Pages"><button data-tab="home"><i>🏠</i>Home</button><button data-tab="backtest"><i>📈</i>ORB + GEX Backtest</button><button data-tab="sets"><i>⚖️</i>Four Rule Sets</button><button data-tab="spread"><i>🕞</i>3:30 Spread</button><button data-tab="legs"><i>🧮</i>Option Spreads</button><button data-tab="moves"><i>📏</i>Expected Move</button><button data-tab="gamma"><i>🧲</i>GEX Data</button><button data-tab="replay"><i>🎮</i>Your Turn</button><button data-tab="forward"><i>🧪</i>Forward Test</button><button data-tab="live"><i>🔴</i>Live Session</button><button data-tab="rules"><i>📐</i>Rules and Limits</button></div>
-  <div class="source">
-    <label class="f">Price data<select id="source"><option value="BTC">Bitcoin, live</option><option value="ETH">Ether, live</option><option value="sim">Simulated index sessions</option><option value="csv">My own CSV file</option></select></label>
-    <label class="f" id="spanBox">How far back<select id="span"><option value="60">60 days</option><option value="365">1 year</option><option value="1096">3 years</option><option value="1826">5 years</option></select></label>
-    <label class="f" id="csvBox" hidden>Intraday bars: Datetime, Open, High, Low, Close<input type="file" id="csv" accept=".csv,.txt,.tsv,text/csv,text/plain"></label>
-    <label class="f" id="zoneBox" hidden>Times in the file<select id="zone"><option value="">Found from the file</option><option value="America/New_York">New York</option><option value="America/Chicago">Chicago</option><option value="America/Los_Angeles">Los Angeles</option><option value="UTC">UTC</option><option value="Europe/London">London</option><option value="Europe/Berlin">Central Europe</option><option value="Europe/Athens">Greece</option><option value="Asia/Tokyo">Tokyo</option></select></label>
-    <label class="f" id="simBox" hidden>Random seed<input type="number" id="seed" value="7" step="1"></label>
-    <p class="small muted">Files you open and candles you load stay on your device. <button class="link" type="button" id="forget" hidden>Delete saved candles</button></p>
-  </div>
-  <div class="links"><a href="../">All projects</a><a href="../#0dte-research-lab">About this project</a><a href="../stock-trends/#cycle">Market cycle</a></div>
-</aside>
-<main class="main">
-  <section data-panel="home" class="page"><h1>SPX 0DTE Research Dashboard</h1><p class="cap">ORB + GEX morning futures, and the 3:30 PM bull put spread. Everything runs in this page.</p><div id="homeOut" class="page"></div></section>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-bar"><div>
+  <a class="site-up" href="../" aria-label="All projects" title="All projects"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h5v5h-5zM14.5 4.5h5v5h-5zM4.5 14.5h5v5h-5zM14.5 14.5h5v5h-5z"/></svg></a>
+  <a class="site-mark" href="#home">0DTE <i>Research Lab</i></a>
+  <nav class="site-nav" aria-label="Pages"><a href="#home" data-tab="home">Overview</a><a href="#backtest" data-tab="backtest">Backtest</a><a href="#sets" data-tab="sets">Compare rules</a><a href="#spread" data-tab="spread">Option trades</a><a href="#replay" data-tab="replay">Practice and live</a><a href="#rules" data-tab="rules">Data and rules</a></nav>
+</div></header>
+<main class="wrap" id="main">
+  <p class="sr" role="status" id="said"></p>
+  <nav class="parts site-nav" aria-label="Option trades" hidden><a href="#spread" data-tab="spread">3:30 spread</a><a href="#legs" data-tab="legs">Price a trade</a><a href="#moves" data-tab="moves">Expected move</a></nav>
+  <nav class="parts site-nav" aria-label="Practice and live" hidden><a href="#replay" data-tab="replay">Your turn</a><a href="#live" data-tab="live">Live session</a><a href="#forward" data-tab="forward">Forward test</a></nav>
+  <nav class="parts site-nav" aria-label="Data and rules" hidden><a href="#rules" data-tab="rules">How it works</a><a href="#gamma" data-tab="gamma">Gamma</a></nav>
 
-  <section data-panel="backtest" class="page" hidden><h1>ORB + GEX Backtest</h1><p class="cap">15-minute opening range breakout with gamma exposure filters.</p>
-    <details class="exp" id="setup"><summary>Run backtest</summary>
-      <form id="form" class="stack">
-        <div class="grid3">
-          <label class="f">Direction<select id="direction"><option value="">Both</option><option value="SHORT">Short only</option><option value="LONG">Long only</option></select></label>
-          <label class="f">Stop, %<input id="stop" type="number" step="any" min="0.05" value="0.5" required></label>
-          <label class="f">Target, %<input id="target" type="number" step="any" min="0.05" value="1.0" required></label>
-          <label class="f">Widest opening range<span class="pair"><input id="maxOrb" type="number" step="any" min="0" placeholder="No cap"><select id="orbUnit" aria-label="Unit of the opening range"><option value="pct">% of price</option><option value="pts">points</option></select></span></label>
-          <label class="f">Skip above net GEX, $B<input id="chop" type="number" step="any" placeholder="Off"></label>
+  <section data-panel="home" class="first">
+    <div class="stage">
+      <div class="beam" aria-hidden="true"><span class="label">The first fifteen minutes</span></div>
+      <div class="hello"><h1 class="rise">Does the first quarter of an hour <i>decide the day?</i></h1>
+        <p class="sub rise" style="--i:1">An option is a bet on where a price will be on a set day. 0DTE options end the same day they are traded. One simple rule for such days: mark the high and the low from 9:30 to 9:44 in New York, then follow the first break.</p>
+        <a class="btn primary rise" style="--i:2" href="#backtest">Test the rule</a></div>
+      <div class="plot" id="plot"></div>
+    </div>
+    <div class="hours" aria-hidden="true"><span>9:30–9:44</span><span style="--m:90" class="odd">11:00</span><span style="--m:150">12:00</span><span style="--m:210" class="odd">13:00</span><span style="--m:270">14:00</span><span style="--m:330" class="odd">15:00</span><span style="--m:390">16:00</span></div>
+    <div class="caption"><div id="told" aria-live="polite"></div><div class="days" id="days" role="group" aria-label="The last five sessions"></div></div>
+    <div id="homeOut"></div>
+  </section>
+
+  <section data-panel="backtest" class="page" hidden>
+    <div class="hello"><h1>Test the rule <i>on past days</i></h1><p class="sub">A backtest follows the rule through every past session, as if you had traded it, and adds up what it made after costs.</p></div>
+    <details class="rule" id="setup"><summary><span>The rule now: <span id="ruleNow"></span></span><span class="btn sm">Change the rule</span></summary>
+      <form id="form" class="page">
+        <fieldset class="grid2"><legend>The trade</legend>
+          <label class="f">Follow a break<select id="direction"><option value="">Up or down</option><option value="SHORT">Down only, sell short</option><option value="LONG">Up only, buy</option></select></label>
+          <label class="f">Stop: the loss that ends a trade, %<input id="stop" type="number" step="any" min="0.05" value="0.5" required></label>
+          <label class="f">Target: the gain that ends a trade, %<input id="target" type="number" step="any" min="0.05" value="1.0" required></label>
           <label class="f">Size of a trade<span class="pair"><input id="mult" type="number" step="any" min="0.01" value="10000" required><select id="sizeUnit" aria-label="Unit of the size"><option value="cash">$ in each trade</option><option value="point">$ per point</option></select></span></label>
-          <label class="f">Cost per trade, $<input id="cost" type="number" step="any" min="0" value="5" required></label>
-          <label class="f">Entry price<select id="fill"><option value="close">Close of the breakout bar (realistic)</option><option value="level">Opening-range level (optimistic)</option></select></label>
-          <label class="f">GEX CSV, optional: date, net_gex, call_wall, put_wall<input type="file" id="gex" accept=".csv,.txt,.tsv,text/csv,text/plain"></label>
-        </div>
-        <label class="check"><input type="checkbox" id="dirgex">Only trade with the gamma sign</label>
-        <label class="check"><input type="checkbox" id="skipnews">Skip days with a Fed decision, the CPI or the jobs report</label>
-        <div class="row"><button class="btn primary" type="submit">Run backtest</button><button class="btn" type="button" id="preset">Use the live engine's filters</button></div>
+          <label class="f">Cost of a trade, $<input id="cost" type="number" step="any" min="0" value="5" required></label>
+          <label class="f">Entry price<select id="fill"><option value="close">Close of the bar that broke out</option><option value="level">Edge of the range (too good to be true)</option></select></label>
+        </fieldset>
+        <fieldset class="grid2"><legend>Days to skip</legend>
+          <p class="muted small">Gamma exposure, or GEX, estimates how much option dealers have to trade when the price moves. When it is high, they tend to calm the price, and a break is more likely to fade. Without a file of your own it is estimated from the size of the opening range.</p>
+          <label class="f">After an opening range wider than<span class="pair"><input id="maxOrb" type="number" step="any" min="0" placeholder="No cap"><select id="orbUnit" aria-label="Unit of the opening range"><option value="pct">% of price</option><option value="pts">points</option></select></span></label>
+          <label class="f">When net gamma is above, $ billion<input id="chop" type="number" step="any" placeholder="No limit"></label>
+          <label class="f">Your gamma file: date, net_gex, call_wall, put_wall<input type="file" id="gex" accept=".csv,.txt,.tsv,text/csv,text/plain"></label>
+          <label class="check"><input type="checkbox" id="dirgex">Buy only when gamma is above zero, sell short only when it is below</label>
+          <label class="check"><input type="checkbox" id="skipnews">Skip days with big news: a decision of the Fed on interest rates, consumer prices (CPI) or the jobs report</label>
+        </fieldset>
+        <div class="row"><button class="btn primary" type="submit">Run the test</button><button class="btn" type="button" id="preset">Use the strict version</button><span class="muted small">Strict: down breaks only, and only after a narrow range.</span></div>
       </form>
     </details>
-    <hr><div id="out" class="page" aria-live="polite"></div></section>
+    <div id="out" class="page"></div>
+  </section>
 
-  <section data-panel="sets" class="page" hidden><h1>Four Rule Sets</h1><p class="cap">The rules of the live engine next to the three that came before them, on the same days.</p><div id="setsOut" class="page"></div></section>
+  <section data-panel="sets" class="page" hidden>
+    <div class="hello"><h1>Four rules, <i>the same days</i></h1><p class="sub">Your settings next to three other ways to trade a break of the opening range. Same prices, same size, same costs.</p></div>
+    <div id="setsOut" class="page"></div>
+  </section>
 
-  <section data-panel="spread" class="page" hidden><h1>3:30 PM Bull Put Spread</h1><p class="cap">Same-day spread sold at 3:30 PM New York time and held to the 4:00 PM close.</p><div id="spreadOut" class="page"></div></section>
+  <section data-panel="spread" class="page" hidden>
+    <div class="hello"><h1>Sell a put spread <i>at 3:30</i></h1><p class="sub">A put pays out when the price ends below a set level, its strike. At 3:30 PM you sell one just below the price and buy a cheaper one further down. If the price holds until 4:00, you keep what you were paid. If it falls, you can lose up to the gap between the two.</p></div>
+    <div id="spreadOut" class="page"></div>
+  </section>
 
-  <section data-panel="legs" class="page" hidden><h1>Option Spreads</h1><p class="cap">What a spread, a condor or a straddle brings right now, what it can lose, and how likely that is by the options’ own prices.</p><div id="legsOut" class="page"></div></section>
+  <section data-panel="legs" class="page" hidden>
+    <div class="hello"><h1>Price a trade <i>right now</i></h1><p class="sub">Pick what you expect of the price. From what buyers and sellers offer at this moment you see what the trade pays or costs, the most it can make and lose, and how likely a profit is.</p></div>
+    <div id="legsOut" class="page"></div>
+  </section>
 
-  <section data-panel="moves" class="page" hidden><h1>Expected Move</h1><p class="cap">How far options expect the price to go in one session, and how far it really went.</p><div id="movesOut" class="page"></div></section>
+  <section data-panel="moves" class="page" hidden>
+    <div class="hello"><h1>How far <i>will it go?</i></h1><p class="sub">The price of an option contains a guess about how far the market will move. Here is that guess for one session, next to what really happened.</p></div>
+    <div id="movesOut" class="page"></div>
+  </section>
 
-  <section data-panel="gamma" class="page" hidden><h1>Gamma Exposure (GEX)</h1><p class="cap">Where option hedging is likely to slow the price down or speed it up, from every open option on Deribit right now.</p>
-    <form class="row" id="gammaForm"><label class="f">Market<select id="gCur"><option value="BTC">Bitcoin</option><option value="ETH">Ether</option></select></label><label class="f">Expiries<select id="gExp"></select></label><button class="btn" type="submit" style="align-self:end">Refresh</button></form>
-    <div id="gammaOut" class="page"></div></section>
+  <section data-panel="replay" class="page" hidden>
+    <div class="hello"><h1>Your <i>turn</i></h1><p class="sub">Trade a past session bar by bar, without knowing which day it is. Then see what the rule did.</p></div>
+    <div id="replayOut" class="page"></div>
+  </section>
 
-  <section data-panel="replay" class="page" hidden><h1>Your Turn</h1><p class="cap">Trade a past session candle by candle, without knowing which day it is. Then see what the rules did.</p><div id="replayOut" class="page"></div></section>
+  <section data-panel="live" class="page" hidden>
+    <div class="hello"><h1>Today, <i>as it happens</i></h1><p class="sub">The rule on today’s session, with the price as it moves: 9:30 to 16:00 in New York, on days when the stock exchange there is open until then. It only watches. It places no orders.</p></div>
+    <div class="row"><button class="btn primary" id="liveBtn">Start watching</button><button class="btn" id="notifyBtn" aria-pressed="false">Alert me on this device</button></div>
+    <div id="liveOut" class="page"></div>
+  </section>
 
-  <section data-panel="forward" class="page" hidden><h1>Forward Test</h1><p class="cap">Freeze the rules today, and only the sessions that come after count. A backtest can be fitted to the past. This cannot.</p><div id="fwdOut" class="page"></div></section>
+  <section data-panel="forward" class="page" hidden>
+    <div class="hello"><h1>Freeze the rule, <i>then wait</i></h1><p class="sub">A rule can always be fitted to days that are over. A forward test counts only sessions that have not begun yet.</p></div>
+    <div id="fwdOut" class="page"></div>
+  </section>
 
-  <section data-panel="live" class="page" hidden><h1>Live Session</h1><p class="cap">The engine at work on today's session of Bitcoin, or of Ether when it is picked in the sidebar, with the price as it moves. 9:30 AM to 4:00 PM New York time, on the days the stock exchange there has a full session. It places no orders.</p>
-    <div class="row"><button class="btn primary" id="liveBtn">Start watching</button><button class="btn" id="notifyBtn" aria-pressed="false">Alert me on this device</button></div><div id="liveOut" class="page"></div></section>
+  <section data-panel="rules" class="prose" hidden>
+    <div class="hello"><h1>How it works, <i>and what it cannot tell</i></h1></div>
+    <section><h2>The rule</h2><div><p>From 9:30 to 9:44 New York time it writes down the highest and the lowest price. Then it waits for a bar that closes beyond either one, up to the bar that starts at 10:15. If the filters allow it, it enters once. On every later bar it checks the stop first and the target second, and it is out with the bar that starts at 15:55. A bar that opens past the stop ends the trade at that opening price, because the price of the stop is gone by then. One trade a day.</p><p>If a gamma wall stands before the target, the rule gets out just before the wall. A wall is a price where the hedging of option dealers is expected to stop the move.</p></div></section>
+    <section><h2>The entry price</h2><div><p>There is no signal before a bar has closed past the range, and by then the price at the edge is gone. So a trade starts at the close of that bar. An order seldom gets exactly the last price, so every entry is made worse by 0.25 points, or by 0.01% of the price where that is less. Starting at the edge instead makes even random prices look profitable. To see it happen, choose simulated prices under “Change the data” and “Edge of the range” as the entry price.</p></div></section>
+    <section><h2>Gamma</h2><div><p>Gamma exposure, or GEX, estimates how much option dealers have to trade when the price moves. The backtest takes it from your file, if you load one. A row holds the value at the end of a day, so it counts for the next session only. Days without a row get an estimate: low gamma after a wide opening range, high gamma after a narrow one, and walls six tenths of an average day’s range beyond the opening range. With that estimate the gamma limit and the cap on the range exclude each other, so use only one of them until you load a file.</p>
+      <p>The live session uses no estimate. It takes the open options that this site reads every morning before the session, and without a reading it leaves gamma out and says so.</p></div></section>
+    <section><h2>Days with news</h2><div><p>Three pieces of news can move every market in the United States: consumer prices (CPI) and the jobs report, both at 8:30 AM New York time, and the decision of the Fed, the central bank, on interest rates at 2:00 PM. The page knows their days from February 2021 to the end of 2027. They were read by hand on December 24, 2026, from the calendars of the <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" rel="noopener">Federal Reserve</a> and the <a href="https://www.bls.gov/schedule/news_release/cpi.htm" rel="noopener">Bureau of Labor Statistics</a>. A day that is moved later will be wrong here until someone corrects it.</p><p>The rule trades on such days like on any other. In the backtest you can tell it under “Change the rule” to skip them, and under “News days” you see what they did.</p></div></section>
+    <section><h2>What it is not</h2><div><p>It is research, not advice. The test follows the price itself. An option on the same move can pay more, less or nothing at all.</p></div></section>
+    <section><h2>Where the numbers come from</h2><div><p>Prices of the S&amp;P 500 by the minute are licensed, and so are its options, so this page shows neither. Two markets with free prices stand in, at the same hours in New York. Holidays of the exchange there, and days on which it closes at 1&nbsp;PM, are left out. With a file of your own you test the index itself, on every day that is in it. It can use commas, semicolons or tabs. When it names no time zone, the page finds it from the hours of its days and says which one it took.</p>
+      <div id="sources" class="stack"></div>
+      <p class="muted small">Prices of Bitcoin and Ether: Binance, or Coinbase if Binance does not answer. Your browser downloads them once and keeps finished sessions on this device. Options and the volatility index: Deribit.</p></div></section>
+  </section>
 
-  <section data-panel="rules" class="page" hidden><h1>Rules and Limits</h1>
-    <div class="panel stack"><h3>What the engine does</h3><p>It records the high and low from 9:30 to 9:44 New York time, then waits for a bar to close beyond either one, up to the 10:15 bar. Days when the New York exchange is closed or closes at 1 PM are left out of the crypto candles. If the filters allow it, it enters once, checks the stop before the target on every later bar, and closes with the 15:55 bar at the latest. A bar that opens past the stop fills at its open. One trade a day.</p>
-    <p>Gamma exposure comes from your file if you load one. Each row is an end-of-day value, so it is applied to the next session only. Days without a row use an estimate from the size of the opening range: low gamma after a wide range, high gamma after a narrow one. With that estimate the GEX limit and the cap on the range exclude each other, so use only one of them until you load a file. Live Session does not use that estimate. It takes the reading of all open options on Deribit that this site's robot stores every morning, before the session opens, and without one it leaves the gamma rules out and says so.</p></div>
-    <div class="panel stack"><h3>Why the entry price matters</h3><p>The first version of this research booked entries at the opening-range level. By the time a bar has closed past that level, the price is no longer available. On simulated data with no edge at all, that assumption alone makes the strategy look profitable. Pick “Opening-range level” with simulated sessions to see it happen.</p></div>
-    <div class="panel stack"><h3>Days with news</h3><p>The page knows the days of the Fed’s decisions (2:00 PM New York time), of the CPI and of the jobs report (both 8:30 AM) from February 2021 to the end of 2027. They were read by hand on 24 December 2026 from the calendars of the <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" rel="noopener">Federal Reserve</a> and the <a href="https://www.bls.gov/schedule/news_release/cpi.htm" rel="noopener">Bureau of Labor Statistics</a>. A day that is moved later will be wrong here until someone corrects it. The live engine has no such rule. You can turn one on under “Run backtest”.</p></div>
-    <div class="panel stack"><h3>What it is not</h3><p>This is a research tool, not trading advice. Bitcoin and Ether stand in because their intraday prices are public. S&amp;P 500 intraday and options data are licensed, so none is published here. Load your own file to test the index. It can use commas, semicolons or tabs. When it names no time zone, the page finds it from the hours of its days and says which one it took.</p><p class="muted small">Candles of Bitcoin and Ether: Binance, or Coinbase if Binance does not answer. Your browser downloads them once and keeps finished sessions on this device. Options and the volatility index: Deribit.</p></div></section>
+  <section data-panel="gamma" class="page" hidden>
+    <div class="hello"><h1>Where hedging <i>pushes the price</i></h1><p class="sub">Dealers who sell options trade the market itself to stay neutral. Gamma exposure, or GEX, estimates how much, and whether that slows the price down or speeds it up.</p></div>
+    <form class="row" id="gammaForm"><label class="f">Options on<select id="gCur"><option value="BTC">Bitcoin</option><option value="ETH">Ether</option></select></label><label class="f">that end<select id="gExp"><option value="all">on any day</option></select></label><button class="btn" type="submit">Read again</button></form>
+    <div id="gammaOut" class="page"></div>
+    <details><summary>What the words mean</summary><dl><dt>Net gamma</dt><dd>How much dealers have to trade when the price moves by 1%. Above zero they sell rises and buy falls, which calms the price. Below zero they do the opposite, which speeds it up.</dd><dt>Changes sign at</dt><dd>The price at which net gamma would cross zero.</dd><dt>Call wall, put wall</dt><dd>The prices with the most call gamma and the most put gamma. Traders expect moves to slow down there.</dd></dl></details>
+  </section>
 </main>
-<script type="module" src="app.js?v=db6aca26"></script>
+<footer class="foot"><div><span>Research, not advice. Nothing here places an order.</span><span class="row"><a href="../">All projects</a><a href="../#0dte-research-lab">About this project</a><a href="../stock-trends/#cycle">The market today</a></span></div></footer>
+
+<dialog class="panel" id="data" aria-labelledby="dataTitle"><form method="dialog" class="stack">
+  <h2 id="dataTitle">Price data</h2>
+  <p class="muted small">Prices of the S&amp;P 500 by the minute are licensed, so this site cannot show them. Two markets with free prices stand in, at the same hours in New York. Your own file works too.</p>
+  <label class="f">Prices<select id="source"><option value="BTC">Bitcoin, live</option><option value="ETH">Ether, live</option><option value="sim">Simulated sessions, random</option><option value="csv">My own file</option></select></label>
+  <label class="f" id="spanBox">How far back<select id="span"><option value="60">60 days</option><option value="365">1 year</option><option value="1096">3 years</option><option value="1826">5 years</option></select></label>
+  <label class="f" id="csvBox" hidden>Bars of 1 to 15 minutes: time, open, high, low, close<input type="file" id="csv" accept=".csv,.txt,.tsv,text/csv,text/plain"></label>
+  <label class="f" id="zoneBox" hidden>Time zone of the file<select id="zone"><option value="">Found from the file</option><option value="America/New_York">New York</option><option value="America/Chicago">Chicago</option><option value="America/Los_Angeles">Los Angeles</option><option value="UTC">UTC</option><option value="Europe/London">London</option><option value="Europe/Berlin">Central Europe</option><option value="Europe/Athens">Greece</option><option value="Asia/Tokyo">Tokyo</option></select></label>
+  <p class="small" id="fileSaid" role="status"></p>
+  <label class="f" id="simBox" hidden>Random seed: another number, other days<input type="number" id="seed" value="7" step="1"></label>
+  <p class="small muted">Prices and files stay on this device. <button class="link" type="button" id="forget" hidden>Delete the saved prices</button></p>
+  <button class="btn primary">Done</button>
+</form></dialog>
+<script type="module" src="app.js?v=ef28e8e6"></script>
 </body>
 </html>

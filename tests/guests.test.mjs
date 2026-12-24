@@ -3,8 +3,13 @@ import * as C from '../getmycoat/store.js'; import * as D from '../getmycoat/pai
 
 test('guests: every language has every text, and no text is left in English', () => {
   const keys = Object.keys(G.en).sort(); assert.equal(LANGS.length, 13);
-  for (const l of LANGS) { const g = G[l], own = Object.keys(g).filter(k => k !== 'rtl' && k !== 'keep').sort(); assert.deepEqual(own, keys.filter(k => k !== 'keep'), l); assert.equal(g.steps.length, 4); assert.match(g.come, /\{h\}/); assert.match(g.when, /\{h\}/); for (const k of own) for (const s of [g[k]].flat()) assert.ok(typeof s === 'string' && s.trim(), `${l}.${k}`); if (l !== 'en') for (const k of ['h', 'show', 'drop', 'dropS', 'desk', 'bad', 'forgot']) assert.notEqual(g[k], G.en[k], `${l}.${k}`); }
+  for (const l of LANGS) { const g = G[l], own = Object.keys(g).filter(k => k !== 'rtl' && k !== 'keep').sort(); assert.deepEqual(own, keys.filter(k => k !== 'keep'), l); assert.equal(g.steps.length, 4); assert.match(g.come, /\{h\}/); assert.match(g.when, /\{h\}/); for (const k of own) for (const s of [g[k]].flat()) assert.ok(typeof s === 'string' && s.trim(), `${l}.${k}`); if (l !== 'en') for (const k of ['h', 'show', 'drop', 'dropS', 'desk', 'bad', 'forgot']) assert.notEqual(g[k], G.en[k], `${l}.${k}`); assert.equal(g.cut.length, 2, l); if (l !== 'en') assert.ok(g.cut.every(s => !G.en.cut.includes(s)), l); }
   assert.ok(G.el.keep && G.en.keep); assert.deepEqual(LANGS.filter(l => G[l].rtl), ['ar']);
+});
+test('guests: a link of ours that has lost its end, or got something hung on it, says so and is nobody’s ticket', () => {
+  const st = C.fresh(); st.settings.venue = 'Μπαρ'; const links = [C.ticketLink('', C.checkIn(st, { hanger: 4 }).item, st), C.dropLink('', st), C.requestLink('', { phone: '+12025550143', name: 'Sam', lang: 'de' })]; assert.deepEqual(links.map(l => C.openLink(l).kind), ['ticket', 'drop', 'request']);
+  for (const l of links) { for (let n = 3; n < l.length; n++) assert.deepEqual(C.openLink(l.slice(0, n)), { kind: 'cut' }, l.slice(0, n)); for (const more of ['.', ' thanks', '%20']) assert.deepEqual(C.openLink(l + more), { kind: 'cut' }); }
+  for (const other of ['', '#', '#desk', '#home', '#coat=abc', '#t', '#p=abc', '#h=0']) assert.equal(C.openLink(other), null, other); assert.equal(C.openLink('#h=7').kind, 'hanger');
 });
 test('guests: the phone decides the language, and English is what remains', () => {
   assert.equal(pick(['de-AT', 'en']), 'de'); assert.equal(pick(['sv-SE', 'fr-CA']), 'fr'); assert.equal(pick(['zh-Hans-CN']), 'zh'); for (const l of [['pt-BR'], [], undefined, [''], ['constructor']]) assert.equal(pick(l), 'en');

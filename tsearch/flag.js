@@ -20,11 +20,11 @@ export function flagIn(json) { const p = json?.query?.pages?.find(x => !x.missin
 
 export const flagCard = ({ gone, say, big, note, link, h, fill, getJson }) => ({
   flag: (q, box) => {
-    const t = (en, gr) => (q.el ? gr : en), body = h('div', { role: 'status' }), page = (lang, title) => `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`; box.hidden = true;
+    const t = (en, gr) => (q.el ? gr : en), body = h('div', { role: 'status' }, h('div', { class: 'in-say asks' }, t('Asking Wikipedia…', 'Ρωτάω τη Βικιπαίδεια…'))), page = (lang, title) => `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`; box.classList.add('sure');
     getJson(flagUrl(q.code), { timeout: 9000 }).then(async json => {
       const f = flagIn(json); if (!f) return gone(box); let about = f.about, lang = 'en', title = f.title; if (q.el && f.greek) { const p = await getJson(greekUrl(f.greek), { timeout: 9000 }).then(x => x?.query?.pages?.[0], () => null); if (p?.extract) [about, lang, title] = [p.extract.trim(), 'el', p.title]; }
-      box.hidden = false; box.classList.add('sure'); const wide = Math.min(f.wide, 240);
-      fill(body, big(nameOf(q.code, q.el)), h('img', { src: f.src, alt: t(`The flag of ${nameOf(q.code)}`, `Η σημαία: ${nameOf(q.code, true)}`), width: wide, height: Math.round(wide * f.high / f.wide), style: 'outline:1px solid var(--line)', referrerpolicy: 'no-referrer', onerror: () => gone(box) }), about && h('p', { lang }, about),
+      const wide = Math.min(f.wide, 240);
+      fill(body, big(nameOf(q.code, q.el)), h('img', { class: 'in-flag', src: f.src, alt: t(`The flag of ${nameOf(q.code)}`, `Η σημαία: ${nameOf(q.code, true)}`), width: wide, height: Math.round(wide * f.high / f.wide), referrerpolicy: 'no-referrer', onerror: () => gone(box) }), about && h('div', { class: 'in-say', lang }, about),
         note(t('Text from ', 'Κείμενο από τη '), link(page(lang, title), t('Wikipedia', 'Βικιπαίδεια')), ' (CC BY-SA 4.0). ', link('https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.file), t('The picture and its license', 'Η εικόνα και η άδειά της')), '.'));
     }).catch(() => gone(box));
     return [t('FLAG', 'ΣΗΜΑΙΑ'), body];

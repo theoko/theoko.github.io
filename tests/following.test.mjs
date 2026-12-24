@@ -1,5 +1,5 @@
 import { has } from '../stock-trends/names.js'; import test from 'node:test'; import assert from 'node:assert/strict';
-import { byDay, clean, events, filingsOf, findCompany, itemWords, lastClose, looked, readList, unseen, nextResults, quarters } from '../stock-trends/following.js';
+import { byDay, clean, closedOn, events, filingsOf, findCompany, itemWords, lastClose, looked, readList, unseen, nextResults, quarters } from '../stock-trends/following.js'; import { named, newsSays, setup } from '../stock-trends/following-page.js'; import { placeOf } from '../stock-trends/same.js';
 
 // Made-up companies and people.
 const ALL = [['APX', 11, 'APPLEX HOSPITALITY TRUST, INC.'], ['AXL', 12, 'Applex Inc.'], ['BRQ-B', 13, 'BERKLEY QUARRY INC'], ['GOX', 14, 'Alphabrick Inc.'], ['GOXL', 14, 'Alphabrick Inc.'], ['ZED', 15, 'Zed & Co']];
@@ -14,6 +14,10 @@ test('following: finds a company by ticker, by name and by a part of it, the sho
 });
 test('following: reads tickers with spaces or commas, names with spaces, and says what it did not find', () => {
   const a = readList(ALL, 'apx axl, berkley quarry; nothing here\nzed & co, AXL'); assert.deepEqual(a.found.map(x => x.t), ['APX', 'AXL', 'BRQ-B', 'ZED']); assert.deepEqual(a.missing, ['nothing here']); assert.deepEqual(readList(ALL, '').found, []);
+});
+test('following: what somebody types is read like the search field, a mistake is asked about, and a fund that the SEC does not list cannot be followed', async () => {
+  setup({ owners: async () => placeOf([{ k: 'APX' }, { k: 'GOXL' }]) }); const read = async text => { const { found, missing } = await named([...ALL, ['FND', null, 'A FUND']], text); return [found.map(x => x.t), missing.map(x => [x.q, x.fund || x.near?.t])]; };
+  assert.deepEqual(await read('axl zed'), [['AXL', 'ZED'], []]); assert.deepEqual(await read('alphabrick, appl, berkley quarry'), [['GOXL', 'APX', 'BRQ-B'], []], 'of one company and of several the share that more funds hold'); assert.deepEqual(await read('aplex, axl'), [['AXL'], [['aplex', 'APX']]]); assert.deepEqual(await read('nothing here, fnd'), [[], [['nothing here', undefined], ['fnd', 'FND']]]);
 });
 test('following: keeps only what belongs in the list', () => {
   const m = clean({ list: [{ k: 12, t: 'AXL', c: 'A', n: 1, junk: 5 }, { k: 12 }, { k: '14' }, null, { k: -1 }], seen: ['a', 5, 'b'] }); assert.deepEqual(m, { list: [{ k: 12, t: 'AXL', c: 'A', n: 1 }], seen: ['a', 'b'] }); assert.deepEqual(clean(null), { list: [], seen: [] }); assert.deepEqual(clean({ list: 'x', seen: {} }), { list: [], seen: [] });
@@ -61,3 +65,12 @@ test('the search boxes over the tables: all the words, the names that people use
 test('a list of names can use another way to find a company', () => {
   const all = [['AAA', 1, 'Aaa Corp'], ['BBB', 2, 'Bbb Corp']]; assert.deepEqual(readList(all, 'aaa corp, something', (l, q) => (q === 'something' ? l[1] : l[0])).found.map(x => x.t), ['AAA', 'BBB']);
 });
+test('following: the price before a holiday of the SEC is from that holiday, when the exchange was open', () => {
+  assert.equal(closedOn('2026-11-10', '2026-11-12'), '2026-11-11', 'Veterans Day'); assert.equal(closedOn('2026-10-09', '2026-10-13'), '2026-10-12', 'Columbus Day'); assert.equal(closedOn('2026-11-25', '2026-11-27'), '2026-11-25', 'Thanksgiving, both closed'); assert.equal(closedOn('2026-11-06', '2026-11-09'), '2026-11-06', 'a weekend'); assert.equal(closedOn('2026-11-10'), '2026-11-10');
+  const days = ['2026-11-13', '2026-11-12', '2026-11-10', '2026-11-09'], m = { days: ['2025-11-13', '2026-11-13'], v: { AXL: [30, 5, 2, 4, 6], ZED: [30, 9, 1, 8, 10] } }; assert.equal(lastClose(m, 'AXL', days).day, '2026-11-11'); assert.equal(lastClose(m, 'ZED', days).day, '2026-11-12');
+});
+test('results: a quarter that was told on two days gives no day', () => {
+  const R = { form: ['10-Q', '8-K', '8-K', '10-Q', '8-K'], filingDate: ['2026-07-23', '2026-07-22', '2026-07-14', '2026-04-23', '2026-04-22'], reportDate: ['2026-06-30', '', '', '2026-03-31', ''], items: ['', '2.02', '2.02,8.01', '', '2.02'], accessionNumber: ['a', 'b', 'c', 'd', 'e'], primaryDocument: [] }, { list } = quarters({ filings: { recent: R } });
+  assert.deepEqual(list.map(q => [q.end, q.day, q.twice]), [['2026-06-30', '2026-07-22', true], ['2026-03-31', '2026-04-22', false]]);
+});
+test('first page: what is new about the companies somebody follows, also for one and for none', () => { assert.deepEqual([[38, 2], [1, 1], [0, 3]].map(([n, of]) => newsSays({ n, of })), ['38 new filings about your 2 companies.', '1 new filing about your company.', 'Nothing new about your 3 companies.']); });

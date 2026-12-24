@@ -13,6 +13,21 @@ test('one line, in both languages', () => {
   assert.equal(read('Glendi! 12-14 March 2027 from noon until late, Example Hall'), 'Glendi | Example Hall | 2027-03-12 | 2027-03-14 | 12:00 | ');
   assert.equal(read('Χοροεσπερίδα Σάββατο 6 Φλεβάρη ώρα 9 στο κέντρο Παράδειγμα'), 'Χοροεσπερίδα | κέντρο Παράδειγμα | 2027-02-06 |  | 21:00 | ');
 });
+test('an organizer whose name two churches share gets the address that the text or its link points to, and otherwise none', () => {
+  const two = [{ name: 'Saint Sample Greek Orthodox Church', web: 'https://north.example/', address: '1200 Example Road, Northtown' }, { name: 'Saint Sample Greek Orthodox Church', web: 'https://south.example/', address: '30 Made Up Road, Southtown' }], r = more => { const x = readFound(`Christmas Vespers\nSaint Sample Greek Orthodox Church${more}\nDecember 24, 2026 at 6 PM`, { today, sources: two }); assert.ok(x.check.includes('place')); return x.place; };
+  assert.deepEqual([r(', Southtown'), r('\nhttps://www.south.example/christmas'), r('')], ['Saint Sample Greek Orthodox Church, 30 Made Up Road, Southtown', 'Saint Sample Greek Orthodox Church, 30 Made Up Road, Southtown', 'Saint Sample Greek Orthodox Church']);
+  two[1].name = two[1].name.replace(' ', '\u00a0'); assert.deepEqual([r(', Southtown'), r('')], ['Saint Sample Greek Orthodox Church, 30 Made Up Road, Southtown', 'Saint Sample Greek Orthodox Church'], 'a no-break space makes no other name');
+});
+test('days written one by one are one event as far as they are in a row; what comes after a gap stands beside it, and the date is marked', () => {
+  const d = s => { const r = readFound(s, { today }); return [r.first, r.last, r.check.includes('first'), r.days.length]; };
+  for (const s of ['Fest June 4, 5 & 6, 2027', 'Fest June 4th, 5th, and 6th', 'Fest June 4, 5, 6, 2027', 'Fest Friday June 4, Saturday 5 & Sunday 6', 'Πανηγύρι 4, 5 και 6 Ιουνίου 2027', 'Πανηγύρι 4-5-6 Ιουνίου', 'Fest Friday, June 4 - Sunday, June 6, 2027', 'Πανηγύρι Παρασκευή, 4 έως Κυριακή, 6 Ιουνίου']) assert.deepEqual(d(s), ['2027-06-04', '2027-06-06', false, 1], s);
+  for (const s of ['Fest June 4-6 & 11-13, 2027', 'Πανηγύρι 4-6 και 11-13 Ιουνίου']) { assert.deepEqual(d(s), ['2027-06-04', '2027-06-06', true, 2], s); assert.deepEqual(readFound(s, { today }).days[1], ['2027-06-11', '2027-06-13']); }
+  assert.deepEqual([d('Fest May 30, 31 & June 1, 2027'), d('Hall 8, 4 & 5 June 2027')], [['2027-05-30', '2027-06-01', false, 1], ['2027-06-04', '2027-06-05', false, 1]]);
+  for (const [s, n] of [['Shows June 4, 11 & 18, 2027', 3], ['Θέατρο 4, 11 και 18 Ιουνίου', 3], ['Shows June 4 & 11', 2]]) assert.deepEqual(d(s), ['2027-06-04', '', true, n], s);
+  for (const [s, from, to] of [['Party June 4, 5 & 6 pm', '17:00', '18:00'], ['Party June 4, 7-9 pm', '19:00', '21:00'], ['Πανηγύρι στις 4, 5 και 6 Ιουνίου', '', '']]) { const r = readFound(s, { today }); assert.deepEqual([r.first, r.from, r.to], ['2027-06-04', from, to], s); }
+  const shows = readFound('Shows June 4, 5, 6 & 7 pm', { today }); assert.deepEqual([shows.first, shows.last, shows.from, shows.to], ['2027-06-04', '', '18:00', '19:00']);
+  const cpu = process.cpuUsage(); readFound('Party June 4' + ' & 5'.repeat(26) + ' pm', { today }); assert.ok(process.cpuUsage(cpu).user < 1e6, 'a long row of numbers takes no time');
+});
 test('3/4 is March 4 in America and April 3 elsewhere, and the other reading is offered', () => { const r = readFound('Lecture 3/4 7pm', { today, us: true }); assert.equal(r.first, '2027-03-04'); assert.ok(r.check.includes('first')); assert.deepEqual(r.days.map(d => d[0]), ['2027-03-04', '2027-04-03']); assert.equal(readFound('Lecture 3/4 7pm', { today, us: false }).first, '2027-04-03'); assert.deepEqual(dates('Fri 2/12', { today, us: true }).map(d => [d.first, d.off]), [['2027-02-12', null]]); });
 test('what does not fit is said and not hidden', () => { assert.equal(readFound('Party Saturday, January 22 at 7 PM', { today }).off, 5); assert.equal(readFound('Party January 22, 2020', { today }).old, true); assert.equal(readFound('Greek dance lessons every Tuesday', { today }).repeats, true); const none = readFound('hello', { today }); assert.equal(none.first, ''); assert.ok(none.check.includes('first')); assert.equal(hours('room 12, call 555'), null); });
 test('a link carries the event and nothing that could run', () => {
@@ -26,3 +41,8 @@ test('new since the last visit', () => {
   v = visit(v.save, ['a', 'c'], 60 * H); assert.deepEqual(v.fresh, []); v = visit(v.save, ['a', 'b', 'c', 'd'], 90 * H); assert.deepEqual(v.fresh, [], 'an organizer whose site was down is not new'); assert.deepEqual(visit({ at: 'x' }, ['a'], 0).fresh, []);
 });
 test('the text reader comes with its license and is asked for only when a photo is chosen', () => { assert.match(fs.readFileSync(new URL('../assets/vendor/tesseract/LICENSE', import.meta.url), 'utf8'), /Apache License/); assert.ok(!/tesseract/.test(fs.readFileSync(new URL('../greek-events/index.html', import.meta.url), 'utf8'))); assert.match(fs.readFileSync(new URL('../greek-events/add.js', import.meta.url), 'utf8'), /await import\('\.\/photo\.js'\)/); });
+test('an hour without its half of the day: the word morning before it counts, and what may be the evening is marked', () => {
+  const at = t => { const r = readFound(t, { today }); return [r.from, r.check.includes('from')]; };
+  for (const t of ['Dance January 23 at 8:00', 'Χορός 23 Ιανουαρίου, ώρα 8:00']) assert.deepEqual(at(t), ['08:00', true], t); for (const t of ['Dance January 23 at 20:00', 'Dance January 23, 08:00', 'Dance January 23, 8:00 PM', 'Liturgy January 24, morning at 8:30']) assert.equal(at(t)[1], false, t);
+  assert.deepEqual([at('Orthros January 24, in the morning at 9'), at('Αύριο το πρωί στις 9 Λειτουργία'), at('Dinner January 23 at 7'), at('Good morning! Dance January 23 at 7')].map(x => x[0]), ['09:00', '09:00', '19:00', '19:00']);
+});

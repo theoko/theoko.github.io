@@ -1,5 +1,6 @@
 // Two subjects side by side. Reads which two a search names, and turns what Wikidata says about both into rows. No DOM and no network here, so tests can import it.
 import { words } from './text.js';
+import { written } from './titles.js';
 
 const VS = /^(.+?)\s+(?:vs\.?|versus|εναντίον)\s+(.+)$/iu, OR = /^(.+?)\s+(?:or|ή)\s+(.+)$/iu, trimmed = s => s.trim().replace(/^(?:the|a|an|ο|η|το|οι|τα|του|της|των)\s+(?=\S)/iu, '').replace(/[?;.!,]+$/u, '').trim();
 const ASK = /^(?:compare|comparison(?:\s+of|\s+between)?|(?:what(?:['’]s|\s+is|\s+are)?\s+)?(?:the\s+)?differences?(?:\s+between)?|how\s+(?:is|are|does|do)(?=.+\bdifferent\s+from\b)|σύγκριση|σύγκρινε|συγκριση|συγκρινε|(?:ποι(?:α|ες)\s+)?(?:είναι\s+)?(?:η\s+|οι\s+)?διαφορ(?:ά|ές|α|ες)(?:\s+μεταξύ|\s+μεταξυ|\s+ανάμεσα(?:\s+σε)?)?)\s+(.+?)\s+(?:and|with|to|vs\.?|versus|(?:different\s+)?from|και|με|από|απο)\s+(.+)$/iu;
@@ -10,8 +11,12 @@ const bare = t => t.replace(/\s*\([^)]*\)$/, '');
 /** The words of a title without what only says that it is a company or a club: "Tesla, Inc." is called Tesla, "Delta Air Lines" Delta, "Chelsea F.C." Chelsea. */
 const FORM = /^(.*[^\s,])[\s,]+(?:inc|corp|corporation|company|co|ltd|limited|plc|llc|ag|sa|se|nv|spa|group|holdings|air ?lines?|airways|(?:a\.?)?f\.?c)\.?$/i;
 const called = t => { let s = bare(t); while (FORM.test(s)) s = s.replace(FORM, '$1'); return words(s); };
-/** The pages of the index that carry this name, in English or in Greek. */
-export function pagesOf(engine, name) { const k = words(name).join(' '), out = engine.docs.filter(d => !d.note && !d.own && d.i < engine.base && [d.t, bare(d.t), d.e, bare(d.e)].some(t => t && words(t).join(' ') === k)); if (out.length) return out; const s = engine.names.find(name).find(f => f.from === 0 && f.to === words(name).length), i = s?.i ?? engine.stems.get(words(name).map(w => engine.stem(w)).filter(Boolean).join(' ')); return i == null || engine.docs[i].note ? [] : [engine.docs[i]]; }
+/** The pages of the index that carry this name, in English or in Greek. Only the accent tells Αθήνα the city from Αθηνά the goddess, and without one the first in line is meant, the city. */
+export function pagesOf(engine, name) {
+  const k = words(name).join(' '), forms = d => [d.t, bare(d.t), d.e, bare(d.e)].filter(t => t && words(t).join(' ') === k), out = engine.docs.filter(d => !d.note && !d.own && d.i < engine.base && forms(d).length);
+  if (out.length > 1) { const low = t => written(t).toLowerCase(), like = t => out.filter(d => forms(d).some(x => low(x) === low(t))), typed = like(name), first = engine.docs[engine.titles.as(name)]; return typed.length ? typed : out.includes(first) ? like(forms(first)[0]) : out; }
+  if (out.length) return out; const s = engine.names.find(name).find(f => f.from === 0 && f.to === words(name).length), i = s?.i ?? engine.stems.get(words(name).map(w => engine.stem(w)).filter(Boolean).join(' ')); return i == null || engine.docs[i].note ? [] : [engine.docs[i]];
+}
 const near = (engine, a, b) => { const k = engine.ix.k; let s = 0; for (let c = 0; c < k; c++) s += engine.vec[a * k + c] * engine.vec[b * k + c]; return s; };
 /** The page of each side, or null where the index has none. Of several pages with one name, the two that belong together: "Rust vs Go" is about the languages. */
 export function pairOf(engine, { a, b }) { const A = pagesOf(engine, a), B = pagesOf(engine, b); if (!A.length || !B.length) return [A[0] || null, B[0] || null]; let best = null; for (const x of A) for (const y of B) if (x !== y) { const s = near(engine, x.i, y.i); if (!best || s > best[2]) best = [x, y, s]; } return best ? best.slice(0, 2) : [A[0], null]; }

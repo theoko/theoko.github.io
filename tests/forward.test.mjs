@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { DEFAULTS, groupDays, makeBar, runBacktest, Gex } from '../0dte/engine.js'; import { rng } from '../0dte/data.js';
-import { LEAST, anyLuck, clean, firstSession, freeze, judge, odds, promise, replay, weeks } from '../0dte/forward.js';
+import { LEAST, anyLuck, clean, firstFrom, firstSession, freeze, judge, odds, promise, replay, weeks } from '../0dte/forward.js';
 
 const CFG = { ...DEFAULTS, direction: null, chopThreshold: Infinity, directionalGex: false, maxOrbRange: null, maxOrbPct: null, cash: 10000, costPerTrade: 0 };
 /** Weekday sessions that break out at 9:45 and then run up by `win` or down by `loss`, made up. */
@@ -13,6 +13,7 @@ const run = days => runBacktest(days, new Gex(CFG), CFG);
 
 test('forward: the first session that counts has not begun yet', () => {
   assert.equal(firstSession(Date.parse('2026-01-06T14:00Z')), '2026-01-06'); assert.equal(firstSession(Date.parse('2026-01-06T14:30Z')), '2026-01-07'); assert.equal(firstSession(Date.parse('2026-12-23T21:00Z')), '2026-12-28'); assert.equal(firstSession(Date.parse('2026-01-09T20:00Z')), '2026-01-12'); assert.equal(firstSession(Date.parse('2026-01-10T03:00Z')), '2026-01-12'); assert.equal(firstSession(Date.parse('2026-07-06T13:29Z')), '2026-07-06');
+  assert.equal(firstSession(Date.parse('2026-12-24T12:00Z')), '2026-12-28', 'before 9:30 on a short day'); assert.deepEqual(['2026-12-23', '2026-12-24', '2026-12-25'].map(firstFrom), ['2026-12-23', '2026-12-28', '2026-12-28']);
 });
 test('forward: rules without an edge pass at most once in ten times, whatever the number of trades, and more trades help rules that have one', () => {
   const r = rng(4), pnl = Array.from({ length: 300 }, () => (r() < 0.5 ? 60 + 60 * r() : -40 - 30 * r())), mean = pnl.reduce((a, b) => a + b) / pnl.length, flat = pnl.map(x => x - mean); assert.ok(mean > 0);
@@ -23,6 +24,10 @@ test('forward: a test survives being saved, and wrong data does not', () => {
   const { days } = sessions('2025-01-06', 40, i => i % 2), t = freeze({ id: 'x', market: 'BTC', cfg: CFG, results: run(days), least: 40, now: Date.parse('2025-03-03T20:00Z') }), back = clean(JSON.parse(JSON.stringify([t, { id: 5 }, null, { ...t, market: 'XYZ' }, { ...t, least: 9999 }]))); assert.equal(back.length, 1); assert.deepEqual(back[0], t); assert.equal(t.cfg.chopThreshold, null); assert.equal(t.from, '2025-03-04'); assert.equal(t.was.trades, 40); assert.equal(t.was.pnl.length, 40); assert.deepEqual(clean('x'), []);
 });
 const TEST = (wins, least, from) => { const { days } = sessions('2024-10-01', 60, i => i % 5 < 3); return { id: 'x', market: 'BTC', cfg: JSON.parse(JSON.stringify({ ...CFG, chopThreshold: null })), least, from, was: promise(run(days)) }; };
+test('forward: a test that was frozen when every price had the same points is judged as before, and a new one by its price', () => {
+  const { days, dates } = sessions('2025-01-06', 12, () => true), cheap = new Map([...days].map(([d, l]) => [d, l.map(b => ({ ...b, o: b.o / 1500, h: b.h / 1500, l: b.l / 1500, c: b.c / 1500 }))])), t = TEST(null, 40, dates[0]), { pointsFrom, ...before } = t.cfg, close = cheap.get(dates[0])[3].c, entry = cfg => judge({ ...t, cfg }, cheap, Date.parse('2026-01-05T12:00Z')).results[0].entry;
+  assert.equal(pointsFrom, 2500); assert.ok(close > 40 && close < 41); assert.equal(entry(before), close + 0.25); assert.ok(Math.abs(entry(t.cfg) - close * 1.0001) < 1e-9);
+});
 test('forward: only finished sessions from the first day on count', () => {
   const { days, dates } = sessions('2025-01-06', 30, () => true), t = TEST(null, 40, dates[10]), last = dates.at(-1), noon = Date.parse(last + 'T17:00Z'), closed = Date.parse(last + 'T21:00Z'); assert.equal(judge(t, days, noon).n, 19); const j = judge(t, days, closed); assert.equal(j.n, 20); assert.equal(j.sessions, 20); assert.equal(j.state, 'high'); assert.equal(j.done, false); assert.equal(judge({ ...t, from: '2026-01-05' }, days, closed).state, 'waiting'); assert.equal(weeks(t.was, 40), 8);
 });

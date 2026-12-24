@@ -7,6 +7,15 @@ export const isLinux = os => os in MANAGER;
 export const install = { linux: p => `sudo apt-get install -y ${p}`, fedora: p => `sudo dnf install -y ${p}`, arch: p => `sudo pacman -S --needed --noconfirm ${p}` };
 export const FIRST = { linux: 'sudo apt-get update', fedora: 'sudo dnf makecache', arch: 'sudo pacman -Syu' };
 export const PIPX = { linux: 'pipx', fedora: 'pipx', arch: 'python-pipx' };
+/** What an open window has to be told after a command that puts programs into a folder where the window does not look yet. Empty for all other commands. */
+const onPath = dir => `export PATH="${dir}:$PATH"`;
+export const tells = (command, os) => (os === 'linux' && command.startsWith('pipx install ') ? onPath('$HOME/.local/bin') : command === 'rustup-init -y' ? onPath('$HOME/.cargo/bin') : os === 'arch' && command.endsWith(' cpanminus') ? onPath('/usr/bin/vendor_perl') : '');
+/** Commands with those lines among them, for somebody who types them into one window. */
+export const typed = (commands, os) => commands.flatMap(c => [c, tells(c, os)]).filter(Boolean);
+/** Ubuntu and Debian look into the folder of pipx only after the next login, so there the line also belongs in this file. */
+export const RC = { linux: '~/.bashrc' };
+/** Ubuntu comes with snap, Debian does not. */
+export const SNAP = `command -v snap >/dev/null 2>&1 || { echo 'Install snap first: sudo apt-get install -y snapd'; exit 1; }`;
 
 /** Packages that a step names without being a tool of this page. */
 const PACKAGE = { 'build-essential': { fedora: 'gcc gcc-c++ make', arch: 'base-devel' }, 'libpq-dev': { fedora: 'libpq-devel', arch: 'postgresql-libs' }, 'python3-dev': { fedora: 'python3-devel', arch: 'python' }, pipx: PIPX };

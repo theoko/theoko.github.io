@@ -16,6 +16,8 @@ test('the same news in other words needs three rare words and most of the shorte
 });
 test('a story that everybody shares stays together although its words are no longer rare', () => { const l = Array.from({ length: 9 }, (_, i) => r(i ? 'bluesky' : 'hackernews', `Replicas halved p99 latency while shards failed${i ? ' via feed ' + i : ''}`)); assert.equal(groups(l, M).length, 1); });
 test('two papers about one place or method are two papers, a preprint and its journal version are one', () => {
+  // Also when one of them is on Hacker News: since a page is one result with all its sources, people who talk about a paper must not make it something else.
+  apart(r(['hackernews', 'openalex'], 'Pile field and wooden structures from the Neolithic lakeside settlement of Samplia'), r('crossref', 'Chipped stone industries from the Neolithic lakeside settlement of Samplia')); apart(r(['hackernews', 'wikipedia'], 'List of glacier caves in northern Samplia'), r('wikipedia', 'List of glacier caves in southern Samplia'));
   apart(r('openalex', 'Pile field and wooden structures from the Neolithic lakeside settlement of Samplia'), r('crossref', 'Chipped stone industries from the Neolithic lakeside settlement of Samplia')); assert.equal(shape([r('openalex', 'Artificial reef restoration using nanoclays and hydrogel'), r('crossref', 'Decision letter for “Artificial reef restoration using nanoclays and hydrogel”')]).length, 1);
 });
 test('a security number decides alone, and two encyclopedia articles never join', () => {

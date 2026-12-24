@@ -17,10 +17,10 @@ const YEAR = 252, LEAST = 84, clip = x => Math.max(0, Math.min(100, x));
 /**
  * The gauge on day i. a: closing prices with the splits taken out, 0 where none is known, and that is every second day for most shares.
  * With a price for every day it is the number of the original. Over a hole of d days a share moves about as far as the root of d days, so a step over a hole counts for that much, and for nothing more.
- * Null when fewer than a third of the days of the last year have a price, or none of the last six, because then the parts mean nothing.
+ * Null when fewer than a third of the days of the last year have a price, or none of the last six, because then the parts mean nothing. least: a lower bar, for an estimate.
  */
-export function gauge(a, i = a.length - 1) {
-  const from = i - YEAR + 1; if (from < 0) return null; const at = []; for (let k = from; k <= i; k++) if (a[k] > 0) at.push(k); const first = at[0], last = at.at(-1); if (at.length < LEAST || i - last > 5) return null;
+export function gauge(a, i = a.length - 1, least = LEAST) {
+  const from = i - YEAR + 1; if (from < 0) return null; const at = []; for (let k = from; k <= i; k++) if (a[k] > 0) at.push(k); const first = at[0], last = at.at(-1); if (at.length < least || i - last > 5) return null;
   const now = a[last], known = at.map(k => a[k]), hi = Math.max(...known), lo = Math.min(...known), steps = at.slice(1).map((k, j) => ({ k, d: k - at[j], x: a[k] - a[at[j]], r: a[k] / a[at[j]] - 1 }));
   let sum = 0, n = 0, j = at.length - 1; for (let k = i; k > i - 125 && k >= first; k--) { while (at[j] > k) j--; const l = at[j], r = at[j + 1]; sum += r === undefined ? a[l] : a[l] + (a[r] - a[l]) * (k - l) / (r - l); n++; } const mean = sum / n;
   let up = 0, down = 0, begun = false; for (const { d, x } of steps) { const gross = Math.abs(x) / Math.sqrt(d), net = x / d, g = (gross + net) / 2, l = (gross - net) / 2; for (let k = 0; k < d; k++) { if (begun) { up += (g - up) / 14; down += (l - down) / 14; } else { up = g; down = l; begun = true; } } }

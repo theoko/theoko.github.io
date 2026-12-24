@@ -13,16 +13,16 @@ const good = i => i && i.status !== 'cancelled' && Number.isFinite(i.in);
 
 /** One summary for each night on which a coat was taken. `until` is the moment up to which coats that are still inside count. */
 export function sums(items, until) {
-  const l = items.filter(good), m = new Map(), at = d => { if (!m.has(d)) m.set(d, { day: d, coats: 0, pieces: 0, paid: 0, card: 0, unpaid: 0, back: 0, left: 0, hours: {}, stays: [], first: Infinity, last: 0, peak: 0, peakAt: null, rush: 0, rushAt: null }); return m.get(d); };
+  const l = items.filter(good), m = new Map(), times = new Map(), at = d => { if (!m.has(d)) m.set(d, { day: d, coats: 0, pieces: 0, paid: 0, card: 0, unpaid: 0, back: 0, left: 0, hours: {}, stays: [], first: Infinity, last: 0, peak: 0, peakAt: null, rush: 0, rushAt: null }); return m.get(d); };
   for (const i of l) {
-    const n = at(nightOf(i.in)), hr = new Date(i.in).getHours(), over = endOf(n.day); n.coats++; n.pieces += i.pieces || 1; n.hours[hr] = (n.hours[hr] || 0) + 1; n.first = Math.min(n.first, i.in); n.last = Math.max(n.last, i.in); if (owes(i)) n.unpaid++;
+    const n = at(nightOf(i.in)), hr = new Date(i.in).getHours(), over = endOf(n.day); if (!times.has(n)) times.set(n, []); times.get(n).push(i.in); n.coats++; n.pieces += i.pieces || 1; n.hours[hr] = (n.hours[hr] || 0) + 1; n.first = Math.min(n.first, i.in); n.last = Math.max(n.last, i.in); if (owes(i)) n.unpaid++;
     if (i.out && i.out <= over) { n.back++; n.stays.push(Math.max(0, Math.round((i.out - i.in) / MIN))); } else if (i.out || until >= over) n.left++;   // collected on another day, or never
   }
   // Money belongs to the night it was paid on. When no coat was taken on that one, it stays with the coat.
   for (const i of l) if (i.paid) { const n = m.get(nightOf(i.paidAt || i.in)) || m.get(nightOf(i.in)), v = Number(i.price) || 0; n.paid = cents(n.paid + v); if (i.how === 'card') n.card = cents(n.card + v); }
   // How many hung at the same time, coats of earlier nights included. A coat that leaves makes room before the next one comes.
   let on = 0; for (const [t, d] of l.flatMap(i => [[i.in, 1], ...(i.out ? [[i.out, -1]] : [])]).sort((a, b) => a[0] - b[0] || a[1] - b[1])) { on += d; const n = m.get(nightOf(t)); if (n && on > n.peak) { n.peak = on; n.peakAt = t; } }
-  for (const n of m.values()) { const ins = l.filter(i => nightOf(i.in) === n.day).map(i => i.in).sort((a, b) => a - b); for (let a = 0, b = 0; b < ins.length; b++) { while (ins[b] - ins[a] >= QUARTER) a++; if (b - a + 1 > n.rush) { n.rush = b - a + 1; n.rushAt = ins[a]; } } }
+  for (const [n, ins] of times) { ins.sort((a, b) => a - b); for (let a = 0, b = 0; b < ins.length; b++) { while (ins[b] - ins[a] >= QUARTER) a++; if (b - a + 1 > n.rush) { n.rush = b - a + 1; n.rushAt = ins[a]; } } }
   return [...m.values()].sort((a, b) => (a.day < b.day ? -1 : 1));
 }
 const add = (a, b) => { const hours = { ...a.hours }; for (const k in b.hours) hours[k] = (hours[k] || 0) + b.hours[k]; const top = b.peak > a.peak ? b : a, fast = b.rush > a.rush ? b : a; return { ...a, coats: a.coats + b.coats, pieces: a.pieces + b.pieces, paid: cents(a.paid + b.paid), card: cents((a.card || 0) + (b.card || 0)), unpaid: a.unpaid + b.unpaid, back: a.back + b.back, left: a.left + b.left, hours, stays: [...a.stays, ...b.stays], first: Math.min(a.first, b.first), last: Math.max(a.last, b.last), peak: top.peak, peakAt: top.peakAt, rush: fast.rush, rushAt: fast.rushAt }; };

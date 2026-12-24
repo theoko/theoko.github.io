@@ -6,7 +6,7 @@
 import fs from 'node:fs'; import http from 'node:http'; import os from 'node:os'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const PAGES = ['/', '/stock-trends/', '/0dte/', '/greek-events/', '/dev-env-ai/', '/tsearch/', '/getmycoat/', '/argus/', '/filing-search/', '/greece-news-sites/', '/supportbot/', '/teddyos/'];
-const TABS = 4, EACH = 60, LONGEST = 15000, STILL = 700, PHONE = 390;
+const TABS = 4, EACH = 100, LONGEST = 15000, STILL = 700, PHONE = 390;
 /** Words that only a mistake writes, each with what stands around it. */
 export function slips(text) { return [...text.matchAll(/\bNaN\b|\bundefined\b|\[object \w+\]|\bInvalid Date\b|\bInfinity\b/g)].map(m => text.slice(Math.max(0, m.index - 40), m.index + 50).replace(/\s+/g, ' ').trim()); }
 /** What is wrong with a page that was opened: `broken` for what should not be published, `odd` for the rest. `wide` is by how many pixels it is wider than a phone. */

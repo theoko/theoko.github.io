@@ -15,7 +15,8 @@ export function like(st, now = Date.now()) { const all = earlier(st, now), d = w
 
 /** { came, inside, free, pace: { minutes, in, out }, full, usual }. full: the moment when no hanger is left at the pace of the last half hour, only when that is less than three hours away. */
 export function ahead(st, now = Date.now()) {
-  const day = nightOf(now), l = st.items.filter(good), mine = l.filter(i => nightOf(i.in) === day), hang = l.filter(i => i.status === 'active').length, free = room(st)[0].free, first = Math.min(...mine.map(i => i.in)); if (!mine.length) return null;
+  // Two devices share the beginning of the night, and the clock of this one may still be before it. Then the night has no beginning that could leave a coat out.
+  const day = nightOf(now), l = st.items.filter(good), begun = st.night.started <= now ? st.night.started : 0, mine = l.filter(i => nightOf(i.in) === day && i.in >= begun), hang = l.filter(i => i.status === 'active').length, free = room(st)[0].free, first = Math.min(...mine.map(i => i.in)); if (!mine.length) return null;
   const minutes = clip(Math.round((now - first) / MIN), 1, 30), since = now - minutes * MIN, came = mine.filter(i => i.in > since || minutes < 30).length, went = l.filter(i => i.out && i.out > since).length, hook = i => !shelfAt(st.settings, i.hanger), coats = mine.filter(i => hook(i) && (i.in > since || minutes < 30)).length, net = (coats - l.filter(i => hook(i) && i.out && i.out > since).length) / minutes, left = net > 0 ? free / net : Infinity;
   const out = { came: mine.length, inside: hang, free, pace: { minutes, in: came, out: went }, full: minutes >= 10 && coats >= 5 && left <= 180 ? now + left * MIN : null, usual: null }, k = like(st, now); if (!k) return out;
   // The made-up nights of the practice are at night, and somebody may practise at noon, so there the first coats are laid on top of each other.

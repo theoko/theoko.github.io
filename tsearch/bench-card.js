@@ -16,7 +16,7 @@ export const WHY = {
 function sound(c, when, hz, long, loud) { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = hz; g.gain.setValueAtTime(0.0001, when); g.gain.exponentialRampToValueAtTime(loud, when + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, when + long); o.connect(g).connect(c.destination); o.start(when); o.stop(when + long + 0.02); }
 export const benchCard = ({ say, big, note, link }) => ({
   bench: (q, box) => {
-    const row = (...l) => h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0' }, l), t = (en, gr) => (q.el ? gr : en), here = t(...HERE), button = (text, onclick) => h('button', { class: 'linkish', type: 'button', onclick }, text), num = v => v.toLocaleString(q.el ? 'el-GR' : 'en-US'); box.lang = q.el ? 'el' : 'en';
+    const row = (...l) => h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0' }, l), t = (en, gr) => (q.el ? gr : en), here = t(...HERE), button = (text, onclick) => h('button', { class: 'btn sm', type: 'button', onclick }, text), num = v => v.toLocaleString(q.el ? 'el-GR' : 'en-US'); box.lang = q.el ? 'el' : 'en';
     const copy = text => { const b = button(t('Copy', 'Αντιγραφή'), () => navigator.clipboard.writeText(text()).then(() => fill(b, t('Copied', 'Αντιγράφηκε')), () => fill(b, t('The browser did not allow it', 'Δεν το επέτρεψε ο browser')))); return b; };
     const quiet = t('No sound can be made in this browser.', 'Αυτός ο browser δεν βγάζει ήχο.'), gone = c => { let seen = false; return () => { seen ||= box.isConnected; if (!seen || box.isConnected) return false; c.close(); return true; }; };
     if (q.tool === 'json') {

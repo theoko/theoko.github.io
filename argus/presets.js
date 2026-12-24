@@ -28,7 +28,7 @@ use = ["openalex", "crossref", "wikipedia", "archive", "bluesky"]
 per_source = 30
 max_age_days = 1095
 `],
-  ['Web security news', `name = "Server-side request forgery"
+  ['Server-side request forgery', `name = "Server-side request forgery"
 language = "en"
 
 [search]

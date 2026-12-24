@@ -6,8 +6,8 @@ export const WAYS = {
   o: ['Offering', 'in an offering'],
   c: ['From the company', 'directly from the company'],
   e: ['Company plan', 'through a plan of the company'],
-  n: ['Another holder', 'privately from another holder'],
-  p: ['Other class', 'in another class of share'],
+  n: ['From another holder', 'privately from another holder'],
+  p: ['Another class of share', 'in another class of share'],
   u: ['No ticker', 'of a share without a ticker'],
 };
 const PLAN = /\b(employee (stock|share)s? (purchase|ownership)|ESPP|ESOP|dividend[- ]reinvestment|DRIP|directors?['’]?s?['’]? (fee|compensation)|fee program|deferred compensation|payroll)\b/i;

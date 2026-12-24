@@ -8,7 +8,7 @@ export const SOLD = {
   t: ['For taxes', 'to pay taxes on shares received'],
   o: ['Offering', 'in an offering'],
   c: ['To the company', 'to the company itself'],
-  n: ['Another holder', 'privately to another holder'],
+  n: ['To another holder', 'privately to another holder'],
   g: ['Takeover', 'for cash in a takeover of the company'],
   e: ['Options or grant', 'of shares received the same day, from options or a grant'],
 };

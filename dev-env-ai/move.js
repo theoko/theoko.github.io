@@ -6,7 +6,7 @@ const BROUGHT = { mac: { perl: '', sqlite: '', ruby: '2.6.' }, win: {}, linux: {
 /** { tools, why, notes } for a plan, from what readProbe() found. Null when nothing is left to move. */
 export function same({ os, have }) {
   const here = TOOLS.filter(t => have.has(t.id)), own = here.filter(t => { const v = BROUGHT[os][t.id], h = have.get(t.id); return h.own || (v != null && h.version.startsWith(v)); }), tools = here.filter(t => !own.includes(t)); if (!tools.length) return null;
-  const names = own.map(t => t.name).join(', ').replace(/, (?=[^,]*$)/, ' and '), one = own.length === 1; return { tools: tools.map(t => t.id), why: new Map(tools.map(t => [t.id, `The other computer has ${have.get(t.id).version}`])), notes: ['The plan installs the current versions. They can be newer than those of the other computer.', ...(own.length ? [`${names} came with ${OS[os]} there, so ${one ? 'it is' : 'they are'} left out. “Add a tool” below brings ${one ? 'it' : 'them'} back.`] : [])] };
+  const names = own.map(t => t.name).join(', ').replace(/, (?=[^,]*$)/, ' and '), one = own.length === 1; return { tools: tools.map(t => t.id), why: new Map(tools.map(t => [t.id, `This computer has ${have.get(t.id).version}`])), notes: ['The commands install the current versions. They can be newer than those of this computer.', ...(own.length ? [`${names} came with ${OS[os]}, so ${one ? 'it is' : 'they are'} left out. “Add a tool” below brings ${one ? 'it' : 'them'} back.`] : [])] };
 }
 /** The package manager can also copy all that it has installed, to a computer with the same system. save writes a file in the folder where it runs, load reads it there. winget asks about the terms of each package itself. */
 export const WHOLE = {

@@ -161,6 +161,10 @@ test('in a long file one chapter does not answer for another', async () => {
   const q = 'anchor varnish', hits = f.search(q, 3); assert.ok(hits.length > 1); assert.equal(f.covers(q, hits).missing.length, 1); const whole = new Finder(all.map(s => ({ ...s, group: undefined })), EVERYDAY); assert.equal(whole.covers(q, whole.search(q)).missing.length, 0); assert.equal(f.search('how heavy is the anchor')[0].section.heading, 'Chapter 3'); assert.ok(chapters(sections([['a.md', KETTLE]])).every(s => !s.group));
 });
 
+test('a text that writes fi and ffi as one sign, as many PDFs do, is found by the words that people type', async () => {
+  const [s] = await read('kettle.txt', bytes('Clean the \ufb01lter once a month. The o\ufb03ce is closed on Sunday.')); assert.equal(s.blocks[0].text, 'Clean the filter once a month. The office is closed on Sunday.'); const f = new Finder([{ ...s, n: 0 }], EVERYDAY); assert.ok(f.covers('when is the office closed', f.search('when is the office closed')).sure);
+});
+
 test('a file that cannot be read is named with its reason, and the others are still there', async () => {
   const told = [], got = await readAll([file('a.md', '# Hello\nThere is text here.'), file('b.pdf', 'no pdf at all'), file('c.txt', '')], { pause, said: (n, of) => told.push([n, of]) }); assert.equal(got.count, 1); assert.deepEqual(got.all.map(s => [s.path, s.n]), [['a.md', 0]]); assert.deepEqual(got.bad.map(x => x.path), ['b.pdf', 'c.txt']); assert.ok(got.bad.every(x => /\.$/.test(x.why))); assert.deepEqual(told, [[1, 3], [2, 3], [3, 3]]);
 });

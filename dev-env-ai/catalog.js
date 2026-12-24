@@ -15,9 +15,13 @@ const GROUPS = [
 const tool = new Map(TOOLS.map(t => [t.id, t])), byName = new Map([...TOOLS.map(t => [t.name, { tool: t }]), ...STACKS.map(s => [s.name, { stack: s }])]);
 /** [{ name, items: [names] }]. A name that the registry no longer has is left out. */
 export const catalog = () => GROUPS.map(([name, l]) => ({ name, items: l.map(x => tool.get(x)?.name || x).filter(n => byName.has(n)) }));
-/** What detect() would say of a text, for names that were pressed: { tools, stacks, why }. `asked` holds the ids of the tools that were pressed themselves. */
-export function gather(names) {
-  const tools = new Set(), stacks = [], why = new Map(), asked = new Set();
-  for (const n of names) { const { stack, tool: t } = byName.get(n) || {}; if (t) { tools.add(t.id); asked.add(t.id); why.set(t.id, 'You asked for it'); } if (stack) { stacks.push(stack); for (const x of stack.tools) { tools.add(x); if (!why.has(x)) why.set(x, stack.name); } } }
-  return { tools: [...tools], stacks, why, asked };
-}
+/** The names that stand next to the field from the start. */
+export const FEW = ['React', 'Next.js', 'node', 'python', 'Django', 'java', 'go', 'docker', 'postgres', 'redis'].map(x => tool.get(x)?.name || x);
+/** A name as a person says it: "Java" for "Java 21 (Temurin)". detect() knows it under this name too. */
+export const short = n => n.replace(/ \(.*\)$| LTS$| SDK$| compiler$|^Apache |(?<!^GitHub) CLI$| IDE$/, '').replace(/ \d+$/, '').replace(/^C and /, '');
+/** What a name stands for: the id of a tool or the name of a framework, as detect() writes it in `at`. */
+export const owner = n => byName.get(n)?.tool?.id || n;
+/** What detect() says of a tool that somebody has named. */
+export const ASKED = 'You asked for it';
+/** Is the name in what detect() found, because somebody said it? Python that only comes with Django is not. */
+export const asked = (n, d) => { const { tool: t, stack: s } = byName.get(n) || {}; return s ? d.stacks.includes(s) : d.why.get(t?.id) === ASKED; };

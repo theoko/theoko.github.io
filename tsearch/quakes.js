@@ -23,6 +23,8 @@ export function quakes(query) {
 }
 
 const STATES = 'Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Hawaii Idaho Illinois Indiana Iowa Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska Nevada New_Hampshire New_Jersey New_Mexico New_York North_Carolina North_Dakota Ohio Oklahoma Oregon Pennsylvania Rhode_Island South_Carolina South_Dakota Tennessee Texas Utah Vermont Virginia Washington West_Virginia Wisconsin Wyoming CA Puerto_Rico'.split(' ').map(s => s.replace(/_/g, ' '));
+/** The American state with this name, which the service for places does not know. Georgia is a country too. */
+export const stateOf = name => STATES.find(s => s.length > 2 && s !== 'Georgia' && fold(s) === fold(name)) || '';
 /** Countries that the list calls by another name than others do, or by the name of a sea. */
 const ALSO = { GR: ['Greece', 'Aegean Sea', 'Crete', 'Dodecanese Islands'], TR: ['Turkey', 'Türkiye'], MM: ['Burma', 'Myanmar', 'Burma (Myanmar)', 'Myanmar (Burma)'], CZ: ['Czech Republic', 'Czechia'], CD: ['Democratic Republic of the Congo'], BA: ['Bosnia and Herzegovina'], MK: ['North Macedonia', 'Macedonia'], JP: ['Japan', 'Japan region'] };
 const far = (a, b) => { const r = x => x * Math.PI / 180, d = Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lon - a.lon) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(d)); };

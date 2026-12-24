@@ -17,11 +17,11 @@ function why(sales) {
   return ` By their filings, ${l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0]}.${x.rest ? ` The other ${compact(x.rest)} was sold on the market or the filing does not say how.` : ''}`;
 }
 
+// Several people who pay one price on one day usually bought through the company. The filings do not always say so, and the line shows it.
+export const even = g => g.rows.every(r => r.p === g.rows[0].p), alone = g => g.who.length > 2 && even(g) && g.rows.every(r => r.d === g.rows[0].d);
 /** What was filed on one day. `earlier` holds the purchases of the filing days before it, for companies that several insiders bought within a week. */
 export function dayOf(day, { insiders = [], earlier = [], holders = [], reports = [], news = [], highs = {} }) {
   const { rows, moved, away, odd } = counted(insiders, highs), buys = rows.filter(r => r.b), sales = rows.filter(r => !r.b), companies = buysByCompany(buys), sold = new Set(sales.map(r => r.k || r.c)).size, own = buysByCompany((l => (l.length ? l : sales))(sales.filter(chosen)).map(r => ({ ...r, b: 1 }))), parts = [], add = (id, name, about, lines) => lines.length && parts.push({ id, name, about, lines });
-  // Several people who pay one price on one day usually bought through the company. The filings do not always say so, and the line shows it.
-  const even = g => g.rows.every(r => r.p === g.rows[0].p), alone = g => g.who.length > 2 && even(g) && g.rows.every(r => r.d === g.rows[0].d);
   const line = (g, word) => ({ to: g.t || g.c, name: g.t || title(g.c), of: g.t ? title(g.c) : '', text: `${compact(g.v)} ${word} at ${cents(g.p)}${even(g) ? '' : ' on average'} by ${by(g.who)}${alone(g) ? ', all at this price on one day' : ''}${word === 'bought' && g.rows.every(r => r.w === 'b') ? ', in one block' : ''}${word === 'bought' && g.rows.every(r => r.x) ? ', on a plan set earlier' : ''}`, url: edgar(g.rows[0].u) });
   const known = buys.filter(r => r.w === 'm').length; add('buys', 'Insiders bought', `${many(buys.length, 'purchase')} in ${many(companies.length, 'company', 'companies')} for ${compact(sum(buys))}.${known === 0 ? '' : known === buys.length ? ' The filings place all of it on the market.' : ` The filings place ${compact(sum(buys.filter(r => r.w === 'm')))} of it on the market and do not say how the rest was bought.`}`, top(companies, 6).map(g => line(g, 'bought')));
   const today = new Set(companies.map(g => g.k)); add('many', 'Several insiders of one company', 'Bought by two or more insiders within five filing days, at least one of them on this day.', buysByCompany([...buys, ...earlier]).filter(g => g.who.length > 1 && today.has(g.k)).slice(0, 5).map(g => line(g, 'bought')));

@@ -1,10 +1,10 @@
 // How much was written about a phrase, year by year: papers, Hacker News stories and views of its Wikipedia page. No DOM here, so tests can import it.
-import { get } from './engine.js';
+import { get, straight } from './engine.js';
 
 const E = encodeURIComponent, BACK = 9, APART = 5;
 /** The years that are shown, the running one last. */
 export const span = (now = new Date()) => Array.from({ length: BACK + 1 }, (_, i) => now.getUTCFullYear() - BACK + i);
-const clean = q => q.replace(/["\\]/g, ' ').replace(/\s+/g, ' ').trim(), at = y => Date.UTC(y, 0, 1) / 1000, failed = r => { throw new Error(r.error); };
+const clean = q => straight(q).replace(/["\\]/g, ' ').replace(/\s+/g, ' ').trim(), at = y => Date.UTC(y, 0, 1) / 1000, failed = r => { throw new Error(r.error); };
 const perYear = j => new Map((j.group_by || []).map(g => [+g.key, +g.count]));
 
 /** Rows of { y, v, n }: v is what is drawn, n how many things were counted. */
@@ -41,7 +41,7 @@ export function says(c) {
 /** The line on top. found: { id: change }. */
 export function headline(found) {
   const l = way => Object.entries(found).filter(([, c]) => c.way === way).map(([id]) => ({ papers: 'papers', stories: 'Hacker News', views: 'Wikipedia views' })[id]), up = l('up'), down = l('down'), same = l('same'), and = a => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]);
-  if (up.length && !down.length && !same.length) return `More than five years ago: ${and(up)}.`; if (down.length && !up.length && !same.length) return `Less than five years ago: ${and(down)}.`; if (!up.length && !down.length) return same.length ? `About the same as five years ago: ${and(same)}.` : 'Too little is written about it to say.';
+  if (!up.length && !down.length) return same.length ? `About the same as five years ago: ${and(same)}.` : 'Too little is written about it to say.';
   return [up.length && `Up in ${and(up)}`, down.length && `down in ${and(down)}`, same.length && `level in ${and(same)}`].filter(Boolean).join(', ').replace(/^./, c => c.toUpperCase()) + ', compared with five years ago.';
 }
 /** Asks every place about one phrase. A place that does not answer has an error and does not stop the others. */

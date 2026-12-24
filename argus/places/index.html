@@ -3,31 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Argus, the places tracker</title>
-<meta name="description" content="Spots worth going, city by city: a photo, the vibe, your notes, the opening hours and where you heard of it. Kept in your browser.">
-<meta name="theme-color" content="#74702a">
+<title>Argus Places: where to go, city by city</title>
+<meta name="description" content="Keep the places you want to go to, city by city, with a photo, your notes and the opening hours. With ideas from Wikipedia. The list stays in your browser.">
+<meta name="theme-color" content="#f7f3ea">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<style data-fonts="Inter, JetBrains Mono">@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../../assets/vendor/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../../assets/vendor/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../../assets/vendor/fonts/inter-greek.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url(../../assets/vendor/fonts/jetbrains-mono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url(../../assets/vendor/fonts/jetbrains-mono-greek.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}</style>
-<script src="../../assets/fresh.js?v=487fe770"></script>
-<link rel="stylesheet" href="../../assets/app.css?v=37663864"><link rel="stylesheet" href="../../assets/vendor/leaflet/leaflet.css?v=a7837102"><link rel="stylesheet" href="../argus.css?v=9b5bdb0b"><link rel="stylesheet" href="places.css?v=df5ebfca">
-<script type="importmap">{"imports":{"./app.js":"./app.js?v=2c5e1f9b","../../assets/lib/dom.js":"../../assets/lib/dom.js?v=2e84a5d5","../../assets/lib/alike.js":"../../assets/lib/alike.js?v=7fa7ed7c","../../assets/lib/day.js":"../../assets/lib/day.js?v=973a9ab1","../../assets/lib/zone.js":"../../assets/lib/zone.js?v=f81da8cd","./logic.js":"./logic.js?v=b145c1b5","./holidays.js":"./holidays.js?v=189c5c81","../../greek-events/feasts.js":"../../greek-events/feasts.js?v=a29d4fe0","../../tsearch/lands.js":"../../tsearch/lands.js?v=c4ad332c","../../tsearch/days.js":"../../tsearch/days.js?v=26266b37","../../tsearch/figures.js":"../../tsearch/figures.js?v=41d73aaf"}}</script>
-<link rel="modulepreload" href="app.js?v=2c5e1f9b"><link rel="modulepreload" href="../../assets/lib/dom.js?v=2e84a5d5"><link rel="modulepreload" href="../../assets/lib/alike.js?v=7fa7ed7c"><link rel="modulepreload" href="../../assets/lib/day.js?v=973a9ab1"><link rel="modulepreload" href="../../assets/lib/zone.js?v=f81da8cd"><link rel="modulepreload" href="logic.js?v=b145c1b5"><link rel="modulepreload" href="holidays.js?v=189c5c81"><link rel="modulepreload" href="../../greek-events/feasts.js?v=a29d4fe0"><link rel="modulepreload" href="../../tsearch/lands.js?v=c4ad332c"><link rel="modulepreload" href="../../tsearch/days.js?v=26266b37"><link rel="modulepreload" href="../../tsearch/figures.js?v=41d73aaf">
+<style data-fonts="Instrument Serif, Inter, IBM Plex Mono">@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(../../assets/vendor/fonts/instrument-serif-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(../../assets/vendor/fonts/instrument-serif-latin-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../../assets/vendor/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../../assets/vendor/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../../assets/vendor/fonts/inter-greek.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(../../assets/vendor/fonts/ibm-plex-mono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<script src="../../assets/fresh.js?v=1fa39a7f"></script>
+<link rel="stylesheet" href="../../assets/app.css?v=ea47e521"><link rel="stylesheet" href="../../assets/vendor/leaflet/leaflet.css?v=a7837102"><link rel="stylesheet" href="../argus.css?v=9c4b4690"><link rel="stylesheet" href="places.css?v=4ccc4b9b">
+<script type="importmap">{"imports":{"./app.js":"./app.js?v=b70918e0","../../assets/lib/dom.js":"../../assets/lib/dom.js?v=3ec43d15","../../assets/lib/alike.js":"../../assets/lib/alike.js?v=7fa7ed7c","../../assets/lib/day.js":"../../assets/lib/day.js?v=973a9ab1","../../assets/lib/zone.js":"../../assets/lib/zone.js?v=f81da8cd","../eyes.js":"../eyes.js?v=8baaa58f","../hold.js":"../hold.js?v=c23ee21c","./logic.js":"./logic.js?v=88126c91","./holidays.js":"./holidays.js?v=189c5c81","../../greek-events/feasts.js":"../../greek-events/feasts.js?v=a29d4fe0","../../tsearch/lands.js":"../../tsearch/lands.js?v=c4ad332c","../../tsearch/days.js":"../../tsearch/days.js?v=26266b37","../../tsearch/figures.js":"../../tsearch/figures.js?v=41d73aaf","./words.js":"./words.js?v=d7b3d0f4"}}</script>
+<link rel="modulepreload" href="app.js?v=b70918e0"><link rel="modulepreload" href="../../assets/lib/dom.js?v=3ec43d15"><link rel="modulepreload" href="../../assets/lib/alike.js?v=7fa7ed7c"><link rel="modulepreload" href="../../assets/lib/day.js?v=973a9ab1"><link rel="modulepreload" href="../../assets/lib/zone.js?v=f81da8cd"><link rel="modulepreload" href="../eyes.js?v=8baaa58f"><link rel="modulepreload" href="../hold.js?v=c23ee21c"><link rel="modulepreload" href="logic.js?v=88126c91"><link rel="modulepreload" href="holidays.js?v=189c5c81"><link rel="modulepreload" href="../../greek-events/feasts.js?v=a29d4fe0"><link rel="modulepreload" href="../../tsearch/lands.js?v=c4ad332c"><link rel="modulepreload" href="../../tsearch/days.js?v=26266b37"><link rel="modulepreload" href="../../tsearch/figures.js?v=41d73aaf"><link rel="modulepreload" href="words.js?v=d7b3d0f4">
 </head>
 <body>
+<script>/* Before the first paint: the language. The English words below keep the room until the Greek ones are in. */
+try { const kept = JSON.parse(localStorage.getItem('greek-events:lang')); document.documentElement.lang = kept || (/^el\b/i.test(navigator.language) ? 'el' : 'en'); } catch { /* nothing is kept here yet */ }</script>
+<header class="site-bar"><div>
+  <a class="site-up" href="../../" aria-label="All projects" title="All projects" data-aria="projects"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h5v5h-5zM14.5 4.5h5v5h-5zM4.5 14.5h5v5h-5zM14.5 14.5h5v5h-5z"/></svg></a>
+  <a class="site-mark" href="../#new" lang="en">Argus</a>
+  <nav class="site-nav" aria-label="Main" data-aria="main"><a href="../#run" data-t="navSearch">Search</a><a href="./" aria-current="page" data-t="navPlaces">Places</a><a href="../#how" data-t="navHow">How it works</a><a href="../#claude" data-t="navClaude">Ask from Claude</a></nav>
+  <div class="site-end"><button class="quiet" id="lang" type="button" lang="el">Ελληνικά</button></div>
+</div></header>
 <main class="wrap">
-  <nav class="pagenav" aria-label="Argus"><a href="../../greek-events/">🎉 <span data-t="navEvents"></span></a><a href="./" class="on" aria-current="page">📍 <span data-t="navPlaces"></span></a><a href="../">👁 <span data-t="navArgus"></span></a><span class="end"><button class="btn" id="lang" type="button"></button><a href="../../#argus" class="opt" data-t="projects"></a></span></nav>
-  <header class="hero"><span class="hero-mark" aria-hidden="true">📍</span><div><h1>Argus <span data-t="title"></span></h1><p><span data-t="intro"></span> <b data-t="motto"></b></p></div></header>
+  <div class="hello">
+    <h1 class="rise"><span data-t="titleA">Places</span> <i data-t="titleB">worth going</i></h1>
+    <p class="sub rise" data-t="intro" style="--i:1">Keep the places you want to go to, city by city, with a photo, your notes and the opening hours. The list stays in this browser.</p>
+    <div class="find rise" style="--i:2">
+      <label for="findQ" data-t="find">Add a place</label>
+      <form class="ask" id="find"><input id="findQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="Name or Google Maps link" data-hint="findHint"><button class="btn primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span data-t="findBtn">Find it</span></button></form>
+      <button class="quiet" id="byHand" type="button" data-t="byHand">Type it in by hand</button>
+    </div>
+  </div>
   <div id="gift"></div>
-  <div class="pills" id="cities" role="group" data-aria="cities"></div>
-  <form class="bar" id="newCity" hidden><label class="f"><span data-t="cityName"></span><input id="cityQ" type="search" autocomplete="off"></label><button class="btn primary" data-t="addCity"></button></form>
-  <div id="tools" class="tools"></div>
+  <div class="cities"><div class="row" id="cities" role="group" aria-label="Cities" data-aria="cities"></div>
+    <form class="row" id="newCity" hidden><input id="cityQ" type="search" autocomplete="off" aria-label="Name of a city" data-aria="cityName" placeholder="Name of a city" data-hint="cityName"><button class="btn primary" data-t="addCity">Add city</button></form></div>
   <div id="editor"></div>
+  <div id="tools"></div>
+  <p class="muted" id="mapNote" role="status"></p>
   <div id="map" hidden></div>
   <div id="spots"></div>
   <div id="ideas"></div>
   <div id="keep"></div>
 </main>
-<footer class="foot"><div><span data-t="foot"></span><span>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="../../" data-t="projects"></a></span></div></footer>
-<script type="module" src="app.js?v=2c5e1f9b"></script>
+<footer class="foot"><div><span><span data-t="foot">Hours come from OpenStreetMap or from you, holidays from the rules of each country, the clock of a city from Open-Meteo. Call before a long trip.</span> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span><nav aria-label="Elsewhere" data-aria="elsewhere"><a href="../../" data-t="projects">All projects</a><a href="../../#argus" data-t="project">About this project</a><a href="../../greek-events/" data-t="events">Greek Events</a></nav></div></footer>
+<script type="module" src="app.js?v=b70918e0"></script>
 </body>
 </html>

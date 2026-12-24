@@ -1,6 +1,6 @@
 // Filing search: reading a saved report, the filter, and what the filter loses. The filings are made up.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { LIMITS, amounts, limits, marked, near, next, periods, phrases, read, search, sentences, table } from '../filing-search/search.js'; import { SAMPLE } from '../filing-search/sample.js';
+import { LIMITS, amounts, limits, marked, near, next, periods, phrases, read, search, sentences, table } from '../filing-search/search.js'; import { SAMPLE } from '../filing-search/sample.js'; import { counted, facts, reason, sheet } from '../filing-search/view.js';
 
 const opts = (o = {}) => ({ phrases: ['tariff refund'], max: 400, need: 'dollars', ...o }), texts = l => l.map(x => x.s);
 test('the made-up example: the sentence that matters most is the one that the limit loses', () => {
@@ -47,4 +47,19 @@ test('marking keeps every letter, and a spreadsheet gets every sentence', () => 
 });
 test('a report of five megabytes is read in a moment', () => {
   const p = '<div><span>The Company sells goods in 1,900 stores. It opened 40 of them in the quarter.</span></div><table><tr><td>Sales</td><td>$</td><td>5.1</td></tr></table>', t = performance.now(), d = read(`<html><body>${p.repeat(33000)}<p>The tariff refund was $4 million.</p></body></html>`); assert.equal(search(d, opts()).length, 1); assert.ok(performance.now() - t < 6000, `${Math.round(performance.now() - t)} ms`);
+});
+test('the count is one sentence, whatever the filter kept', () => {
+  const d = read(SAMPLE), say = (o, l = ['tariff refund']) => counted(search(d, opts({ phrases: l, ...o })), l); assert.equal(say(), '8 sentences name “tariff refund”: 2 kept, 5 without an amount of money, 1 too long.'); assert.equal(say({ need: 'any', max: 0 }), '8 sentences name “tariff refund”: 4 kept, 4 without an amount.'); assert.equal(say({ need: '', max: 0 }), '8 sentences name “tariff refund”: 8 kept.');
+  assert.equal(say({}, ['inventories']), '2 sentences name “inventories”: 1 kept, 1 too long.'); assert.equal(say({}, ['transit']), '1 sentence names “transit”: 1 kept.'); assert.equal(say({}, ['import duties']), '1 sentence names “import duties”: 0 kept, 1 without an amount.'); assert.equal(say({}, ['zebra']), '“zebra” is nowhere in this filing.');
+  assert.match(say({}, ['tariff refund', 'transit']), /^9 sentences name “tariff refund” or “transit”: 3 kept/); assert.match(say({}, ['transit', 'gross margin', 'claims']), /^4 sentences name one of your phrases: /); assert.equal(say({}, ['zebra', 'okapi']), 'None of your phrases is in this filing.');
+});
+test('the report from top to bottom: every sentence stands once, the kept ones apart from the print, and of the tables only the rows with the phrase', () => {
+  const d = read(SAMPLE), hits = search(d, opts()), l = sheet(d, hits, near(d, ['tariff refund'])), said = l.flatMap(p => (p.kept ? [p.kept.s] : (p.print || []).map(x => x.s || x))); const names = new Set([...hits, ...near(d, ['tariff refund'])].map(x => x.s)), tables = new Set(d.tables.map(t => t.head)), rows = d.blocks.filter(b => b.row); assert.deepEqual(said.filter(x => !x.startsWith('(Unaudited')), d.blocks.flatMap(b => (b.row ? [b.s].filter(x => names.has(x)) : tables.has(b.head) ? [] : sentences(b.s))));
+  assert.equal(l.reduce((n, p) => n + (p.more || 0), 0), rows.filter(b => !names.has(b.s)).length, 'the other rows are counted');
+  assert.deepEqual(l.filter(p => p.kept).map(p => p.kept.amounts), [['$41.2'], ['$11.6 million']]); assert.deepEqual(l.flatMap(p => p.print || []).filter(x => x.s).map(reason), ['no amount', 'too long, 430 characters', 'same words, another order', 'no amount of money', 'no amount', 'no amount', 'no amount']);
+  assert.deepEqual(l.filter(p => p.head).map(p => p.head).slice(0, 6), ['FORM 10-Q', d.company, 'Item 1. Financial Statements › Condensed Consolidated Balance Sheets', 'Note 7. Import Duties', 'Note 8. Impairment and Closed Stores', 'Note 9. Credit Agreement and Shares']); assert.equal(sheet(d, search(d, opts({ max: 0 }))).filter(p => p.kept).length, 3); const m = read('We sell lamps. The tariff refund was $5. We open on Sundays.'); assert.deepEqual(sheet(m, search(m, opts())).map(p => p.kept?.s || p.print), [['We sell lamps.'], 'The tariff refund was $5.', ['We open on Sundays.']], 'what follows a kept sentence stands under it');
+});
+test('what stands beside a sentence', () => {
+  const [row, , long] = search(read(SAMPLE), opts()); assert.deepEqual(facts(row), ['table row, in millions', '36 characters']); assert.deepEqual(facts(long), ['thirty-nine weeks ended October 31, 2026', '4 amounts', '430 characters']); const [odd] = search(read('<table><tr><td>Tariff refund</td><td>$</td><td>9</td></tr></table>'), opts()); assert.deepEqual(facts(odd), ['table row, its unit was not found', '18 characters']);
+  const [twice] = search(read('The tariff refund was $5. The tariff refund was $5.'), opts()); assert.equal(facts(twice).at(-1), 'stands there 2 times'); assert.equal(reason(twice), ''); assert.equal(reason(search(read('We expect a tariff refund. It may reach $3 million.'), opts())[0]), 'no amount, but the next sentence has one');
 });

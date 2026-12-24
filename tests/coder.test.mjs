@@ -59,3 +59,8 @@ test('how long a download takes: bits and bytes are told apart', () => {
 });
 
 test('every answer has a source, and no line is empty', () => { for (const q of ['http 404', 'port 22', 'chmod 755', 'chmod +x', 'cron 0 9 * * 1', 'unix time', 'ascii 65', 'ascii table', 'unicode of €']) { const a = instant(q, '2026-12-24'); assert.equal(a.kind, 'basic', q); assert.match(a.source[1], /^https:/); assert.ok(a.lines.every(l => typeof l === 'string' && l && !/undefined|NaN/.test(l)), q); } });
+
+test('an answer to type as it stands says that it is code, and words do not', () => {
+  for (const q of ['chmod 755', 'rwxr-xr-x', 'cron every day at 9', 'cron κάθε Δευτέρα στις 8:30', 'unix timestamp', 'html code for euro sign', 'unicode of €']) assert.equal(ask(q).look, 'code', q);
+  for (const q of ['chmod u+x', '0 9 * * 1-5', 'unix timestamp 1700000000', 'ascii 65', 'http 404', 'port 443', '50 GB at 100 Mbps']) assert.ok(!ask(q).look, q);
+});

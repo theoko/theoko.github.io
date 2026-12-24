@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { explain, isError, toolFor, SAMPLE } from '../dev-env-ai/errors.js';
-import { promptFix, vet, ask } from '../dev-env-ai/planner.js';
+import { plan, promptFix, vet, ask } from '../dev-env-ai/planner.js';
 import { SAMPLE as GUIDE } from '../dev-env-ai/guide.js';
 /** What each program really prints, with made-up names and folders, and the title that has to come first. */
 const SEEN = [
@@ -30,6 +30,7 @@ const SEEN = [
   ['npm warn EBADENGINE Unsupported engine {', 'The project wants another Node.js'],
   ["Error: Cannot find module '@scope/thing/lib'", 'A JavaScript package is missing'],
   ["ModuleNotFoundError: No module named 'cv2'", 'A Python package is missing'],
+  ['bash: setup.sh: No such file or directory', 'The file is not in this folder'], ["The argument '.\\setup.ps1' to the -File parameter does not exist. Provide the path to an existing '.ps1' file as an argument to the -File parameter.", 'The file is not in this folder'],
   ['ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate', 'The certificate of the server is not trusted'],
   ['git@github.com: Permission denied (publickey).\nfatal: Could not read from remote repository.', 'The server does not know your key'],
   ['remote: Support for password authentication was removed on August 13, 2021.', 'GitHub does not take your password here'],
@@ -69,3 +70,4 @@ test('errors: every cause in the text is shown, and MySQL without a port is stil
   assert.deepEqual(explain(four, 'mac').map(x => x.title), ['Two packages want different versions', 'The port is taken', 'A Python package is missing', 'The database is not running']);
   const [my] = explain("ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/tmp/mysql.sock' (2)", 'mac'); assert.match(my.why, /3306, where MySQL/); assert.match(my.steps[0].cmd, /mysql/);
 });
+test('errors: a missing compiler on Windows gets the command of the plan, which ran on a real one', () => { const cmd = explain('error: Microsoft Visual C++ 14.0 or greater is required.', 'win')[0].steps[0].cmd; assert.match(cmd, /^winget install .*VCTools/); assert.equal(cmd, plan({ tools: ['cpp'] }, 'win').steps[0].commands[0]); });

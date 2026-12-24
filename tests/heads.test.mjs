@@ -33,3 +33,7 @@ test('no page asks another company for its fonts', () => {
   for (const p of PAGES) { const s = read(p); assert.doesNotMatch(s, /fonts\.(googleapis|gstatic)\.com/, p); for (const [, f] of s.matchAll(/rel="preload" href="([^"]+)"/g)) assert.ok(existsSync(new URL(f, new URL('../' + p, import.meta.url))), `${p}: ${f}`); }
   const css = read('assets/vendor/fonts/fonts.css'); for (const [, f] of css.matchAll(/url\(([^)]+)\)/g)) assert.ok(existsSync(at('assets/vendor/fonts/' + f)), f);
 });
+test('every picture that a page names is there', () => {
+  for (const p of PAGES) for (const [, f] of read(p).matchAll(/<(?:img|source)\b[^>]*? src(?:set)?="([^"]+)"/g)) if (!/^(https?:|data:|#|$)/.test(f)) assert.ok(existsSync(new URL(f.split(/[?\s]/)[0], new URL('../' + p, import.meta.url))), `${p}: ${f}`);
+  assert.equal([...read('index.html').matchAll(/<img\b[^>]*? src="images\/apps\/([^"]+)"/g)].length, 11, 'a picture of each project on the home page');
+});

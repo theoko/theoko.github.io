@@ -1,7 +1,7 @@
 // Small SVG charts: one series each, hover read-out, resizes with its container.
 import { h, fill } from './dom.js';
 
-export const UP = 'var(--chart-up, #1fa893)', DOWN = '#e2725b', LINE = 'var(--chart-line, #9cc9a8)', GRID = 'var(--chart-grid, rgba(236,235,230,.12))', INK = 'var(--chart-ink, rgba(236,235,230,.66))', TEXT = 'var(--fg, #ecebe6)';
+export const UP = 'var(--chart-up, #1fa893)', DOWN = 'var(--chart-down, #e2725b)', LINE = 'var(--chart-line, #9cc9a8)', GRID = 'var(--chart-grid, rgba(236,235,230,.12))', INK = 'var(--chart-ink, rgba(236,235,230,.66))', TEXT = 'var(--fg, #ecebe6)';
 
 const between = (lo, hi, step) => { const out = []; for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + step * 1e-9; v += step) out.push(+v.toPrecision(12)); return out; };
 /** Whether the label of a tick says its value. One that is rounded away does not: 2.5 as "3". Its neighbours tell, because a rounded number sits in the middle of the values that share its label. A neighbour in another unit, such as 900 next to 1K, says nothing. */
@@ -11,6 +11,9 @@ export function niceTicks(lo, hi, n = 4, fmt = null) {
   if (lo === hi) { lo -= 1; hi += 1; } const raw = (hi - lo) / n, p = 10 ** Math.floor(Math.log10(raw)), steps = [1, 2, 2.5, 5, 10, 20, 50, 100].map(m => m * p), at = steps.findIndex(s => s >= raw), first = between(lo, hi, steps[at]); if (!fmt) return first;
   for (const step of [steps[at], ...(at === 2 ? [steps[1]] : []), ...steps.slice(at + 1)]) { const l = between(lo, hi, step), names = l.map(fmt).filter(Boolean); if (l.length > 1 && new Set(names).size === names.length && l.every(t => exact(t, step, fmt))) return l; } return first;
 }
+
+/** What a line shows, for somebody who cannot see it: where it starts and ends, and its lowest and highest value. */
+const said = (label, v, at, fmt) => (v.length < 2 ? label : `${label}. ${at[0]}: ${fmt(v[0])}, ${at.at(-1)}: ${fmt(v.at(-1))}. ${document.documentElement.lang === 'el' ? 'Χαμηλότερο' : 'Lowest'} ${fmt(Math.min(...v))}, ${document.documentElement.lang === 'el' ? 'υψηλότερο' : 'highest'} ${fmt(Math.max(...v))}.`);
 
 /** Redraws on resize; `draw(width)` returns an <svg>. */
 export function mount(host, draw) {
@@ -43,7 +46,7 @@ export function lineChart(host, { values, labels, label, fmt = String, height = 
     const m = { l: 62, r: 14, t: 22, b: 26 }, H = height, n = values.length;
     let lo = Math.min(...values, zero ? 0 : Infinity), hi = Math.max(...values, zero ? 0 : -Infinity); const pad = (hi - lo || 1) * .06; lo -= pad; hi += pad;
     const { svg, y } = frame(w, H, { lo, hi, fmt, m }), x = i => m.l + (n < 2 ? .5 : i / (n - 1)) * (w - m.l - m.r);
-    svg.setAttribute('aria-label', label);
+    svg.setAttribute('aria-label', said(label, values, labels, fmt));
     if (zero) svg.append(h('line', { x1: m.l, x2: w - m.r, y1: y(0), y2: y(0), stroke: INK }));
     svg.append(h('path', { d: values.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(''), fill: 'none', stroke: LINE, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
     if (n) svg.append(h('circle', { cx: x(n - 1), cy: y(values[n - 1]), r: 4, fill: LINE }), h('text', { x: m.l, y: H - 8, fill: INK }, labels[0]), h('text', { x: w - m.r, y: H - 8, fill: INK, 'text-anchor': 'end' }, labels[n - 1]));

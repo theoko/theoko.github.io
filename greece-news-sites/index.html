@@ -1,42 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Greece news sites — ordered by how often they are opened</title>
+<title>Greece news sites: which ones are opened most</title>
 <meta name="description" content="The news sites of Greece in the order of how often they are opened in Greece: newspapers, sport, business and the local papers of every region, with two years of history.">
-<meta name="theme-color" content="#0a0b0d">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0e0b0b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <style data-fonts="Instrument Serif, Inter, IBM Plex Mono">@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/vendor/fonts/instrument-serif-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(../assets/vendor/fonts/instrument-serif-latin-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/vendor/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/vendor/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/vendor/fonts/inter-greek.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(../assets/vendor/fonts/ibm-plex-mono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-<script src="../assets/fresh.js?v=487fe770"></script>
-<link rel="stylesheet" href="../assets/app.css?v=37663864">
-<style>.strip{display:inline-flex;gap:1px;vertical-align:middle}.strip i{width:4px;height:16px;border-radius:1px;background:var(--line);display:flex;align-items:flex-end}.strip i::after{content:"";width:100%;height:var(--h);background:var(--accent);border-radius:1px}.site{display:grid;gap:2px}</style>
-<script type="importmap">{"imports":{"./app.js":"./app.js?v=24fe7a41","../assets/lib/dom.js":"../assets/lib/dom.js?v=2e84a5d5","../assets/lib/csv.js":"../assets/lib/csv.js?v=7bd01d99","../assets/lib/data.js":"../assets/lib/data.js?v=58d0b26c","../assets/lib/table.js":"../assets/lib/table.js?v=0a5203e3","./logic.js":"./logic.js?v=9d5bd9d3","./site.js":"./site.js?v=942591a7","./view.js":"./view.js?v=a14d4e10"}}</script>
-<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin><link rel="modulepreload" href="app.js?v=24fe7a41"><link rel="modulepreload" href="../assets/lib/dom.js?v=2e84a5d5"><link rel="modulepreload" href="../assets/lib/csv.js?v=7bd01d99"><link rel="modulepreload" href="../assets/lib/data.js?v=58d0b26c"><link rel="modulepreload" href="../assets/lib/table.js?v=0a5203e3"><link rel="modulepreload" href="logic.js?v=9d5bd9d3"><link rel="modulepreload" href="site.js?v=942591a7"><link rel="modulepreload" href="view.js?v=a14d4e10">
+<script>{let t;try{t=localStorage.getItem("greece-news-sites:theme")}catch{}if(t==="light"||t!=="dark"&&matchMedia("(prefers-color-scheme:light)").matches){document.documentElement.dataset.theme="light";document.querySelector("meta[name=theme-color]").content="#f4f2ee"}}</script>
+<script src="../assets/fresh.js?v=1fa39a7f"></script>
+<link rel="stylesheet" href="../assets/app.css?v=ea47e521"><link rel="stylesheet" href="news.css?v=a7ba2f78">
+<script type="importmap">{"imports":{"./app.js":"./app.js?v=51b2d7ef","../assets/lib/dom.js":"../assets/lib/dom.js?v=3ec43d15","../assets/lib/csv.js":"../assets/lib/csv.js?v=7bd01d99","../assets/lib/data.js":"../assets/lib/data.js?v=58d0b26c","../assets/lib/table.js":"../assets/lib/table.js?v=6d803cc2","./logic.js":"./logic.js?v=9d5bd9d3","./site.js":"./site.js?v=942591a7","./view.js":"./view.js?v=0562dc58"}}</script>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin><link rel="modulepreload" href="app.js?v=51b2d7ef"><link rel="modulepreload" href="../assets/lib/dom.js?v=3ec43d15"><link rel="modulepreload" href="../assets/lib/csv.js?v=7bd01d99"><link rel="modulepreload" href="../assets/lib/data.js?v=58d0b26c"><link rel="modulepreload" href="../assets/lib/table.js?v=6d803cc2"><link rel="modulepreload" href="logic.js?v=9d5bd9d3"><link rel="modulepreload" href="site.js?v=942591a7"><link rel="modulepreload" href="view.js?v=0562dc58">
 </head>
 <body>
-<header class="top"><a class="home" href="../">Theodore <i>Konstantopoulos</i></a><nav aria-label="Site"><a href="https://github.com/theoko/greece-news-sites" rel="noopener">Code</a><a href="../">All projects</a></nav></header>
+<header class="site-bar"><div>
+  <a class="site-up" href="../" aria-label="All projects" title="All projects"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h5v5h-5zM14.5 4.5h5v5h-5zM4.5 14.5h5v5h-5zM14.5 14.5h5v5h-5z"/></svg></a>
+  <a class="site-mark" href="./">Greece <i>news sites</i></a>
+  <nav class="site-nav" id="parts" aria-label="Parts of this page"><a href="./#list">The list</a><a href="./#changed">Up or down</a><a href="./#lookup">Look up a site</a><a href="./#counted">How it is counted</a></nav>
+  <div class="site-end"><button class="icon-btn" id="theme" type="button" aria-label="Switch to the light theme"><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM12 2.5v2m0 15v2M2.5 12h2m15 0h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
+</div></header>
 <main class="wrap">
-  <div class="intro"><h1>Greece news sites</h1><p>The news sites of Greece, in the order of how often they are opened in Greece, with the local papers of every region and what went up or down in a year.</p></div>
-  <div class="cols">
-    <div class="stack">
-      <form class="panel fields" id="form">
-        <label class="f">Name or address<input id="text" type="search" placeholder="kathimerini, Chania, sport" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-        <label class="f">Place<select id="place"><option value="">everywhere</option></select></label>
-        <label class="f">What it writes about<select id="about"><option value="">everything</option></select></label>
-        <label class="row small" style="flex-wrap:nowrap"><input type="checkbox" id="sure"> Leave out sites that are known from their address alone</label>
-      </form>
-      <form class="panel fields" id="look">
-        <h3 aria-level="2">Look up any site</h3>
-        <p class="muted small">Not only news. This reads the whole report of the month for Greece from GitHub, 1.3 MB, once.</p>
-        <label class="f">Address<span class="row" style="flex-wrap:nowrap"><input id="site" placeholder="example.gr" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url"><button class="btn">Look</button></span></label>
-        <div id="found" aria-live="polite"></div>
+  <div id="front">
+    <div class="ask">
+      <div><p class="eyebrow rise" id="month"></p><h1 class="display rise" style="--i:1">The news sites<br><i>Greece opens most.</i></h1></div>
+      <form id="form" class="rise" style="--i:2">
+        <p class="sub">The larger the name, the more often it is opened in Greece. Press one to see how it is doing.</p>
+        <div class="field"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20l-4.4-4.4M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg><label for="text">Find</label><input id="text" type="search" placeholder="kathimerini, Chania, sport" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
+        <p class="rule"><label>Place <select id="place"><option value="">everywhere</option></select></label> <label>Subject <select id="about"><option value="">everything</option></select></label> <span id="told" role="status"></span></p>
       </form>
     </div>
-    <div class="stack" id="out" aria-live="polite"><div class="row muted"><span class="spin"></span> Loading the list</div></div>
+    <p id="note">The order comes from a public Google report that puts sites in groups and gives no visitor counts. Sites with the same numbers share a rank: nobody can say who is first.</p>
+    <section id="wall" aria-label="The sites, the ones opened most first"><p class="row muted"><span class="spin"></span> Loading the list</p><noscript><p>This page puts the sites in order inside your browser, so it needs JavaScript.</p></noscript></section>
+    <section class="part" id="list" hidden>
+      <div class="row between"><h2>The list</h2><button class="btn" id="save" type="button">Save as a spreadsheet</button></div>
+      <p id="said"></p><p id="how">The rank is the average group of the last 12 months. <span id="world"></span></p>
+      <label class="check"><input type="checkbox" id="sure"> Leave out sites that are listed only because their address sounds like news</label>
+      <div id="rows"></div>
+    </section>
+    <section class="part" id="changed" hidden><h2>Up or down <i>in a year</i></h2><p>The last three months next to the same three a year before.</p><div id="moved"></div></section>
+    <section class="part" id="lookup" hidden>
+      <div><h2>Look up <i>any other site</i></h2><p>Not only news: a shop, a bank, your own page. This reads the whole report of the month for Greece from GitHub, 1.3 MB, once.</p></div>
+      <div><form class="field" id="look"><label for="address">Address</label><input id="address" placeholder="example.gr" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" enterkeyhint="go"><button class="btn">Look it up</button></form><div id="found" aria-live="polite"></div></div>
+    </section>
+    <section class="part" id="counted" hidden><h2>How it is <i>counted</i></h2><div>
+      <div><h3>What does the report count?</h3><p>Once a month Google publishes which sites are opened most in Chrome, per country. It puts them in groups, the top 1,000, the top 5,000 and so on, and does not say who is first inside one. Visits from Safari, Firefox and from apps are not in it, so the order is about people who use Chrome and share their usage with Google. It counts pages that were opened, not people.</p></div>
+      <div><h3>Who is on the list?</h3><p id="who"></p></div>
+      <div><h3>Where does the place come from?</h3><p>It is read from the address in most cases. A paper of a town with another kind of name stands without a place. It is not a judgment of what a site writes.</p></div>
+      <div><h3>How new is it?</h3><p id="when"></p></div>
+    </div></section>
   </div>
+  <div id="one" hidden><a class="back" id="back" href="./"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>All news sites</a><div id="site"><p class="row muted"><span class="spin"></span> Loading the site</p></div></div>
+  <script>if(/[?&]site=[^&]/.test(location.search)){document.getElementById("front").hidden=true;document.getElementById("one").hidden=false}</script>
 </main>
-<footer class="foot"><div><span>Groups: <a href="https://developer.chrome.com/docs/crux" rel="noopener">Chrome UX Report</a> by Google, CC BY 4.0, from the monthly files of the <a href="https://github.com/InternetHealthReport/crux-top-lists-country" rel="noopener">Internet Health Report</a> and the worldwide list kept by <a href="https://github.com/zakird/crux-top-lists" rel="noopener">zakird/crux-top-lists</a>. Names and years: Wikidata, CC0.</span><span>Began as <a href="https://github.com/theoko/greece-news-sites" rel="noopener">update.py</a></span></div></footer>
-<script type="module" src="app.js?v=24fe7a41"></script>
+<footer class="foot"><div><p>Groups: <a href="https://developer.chrome.com/docs/crux" rel="noopener">Chrome UX Report</a> by Google, CC BY 4.0, from the monthly files of the <a href="https://github.com/InternetHealthReport/crux-top-lists-country" rel="noopener">Internet Health Report</a> and the worldwide list kept by <a href="https://github.com/zakird/crux-top-lists" rel="noopener">zakird/crux-top-lists</a>. Names and years: Wikidata, CC0.</p><nav aria-label="Elsewhere"><a href="../">All projects</a><a href="https://github.com/theoko/greece-news-sites" rel="noopener">The first version, a Python script</a></nav></div></footer>
+<script type="module" src="app.js?v=51b2d7ef"></script>
 </body>
 </html>

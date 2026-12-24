@@ -1,14 +1,17 @@
 // Answers that are not plain page results: how two things connect, which project is meant, what the filings say about a company. No DOM here.
 import { words } from './text.js'; import { timely } from '../stock-trends/late.js';
 
+/** The kinds of result: the word in the address (?cat=…) and the name on the tab. The first ones are always there, the others come with More. */
+export const KINDS = [['web', 'Pages'], ['ai', 'Chat'], ['images', 'Images'], ['videos', 'Videos'], ['news', 'News'], ['forums', 'Forums'], ['finance', 'Insider trades'], ['notes', 'Notes'], ['maps', 'Places'], ['projects', 'Projects'], ['files', 'Your files']], FIRST = 5;
+
 export const PROJECTS = [
-  { id: 'tsearch', name: 'tSearch', about: 'The search engine you are using: a crawler, an index, a ranking made of words, meaning and links, and a map of how the pages connect.', keys: 'search engine teddy tsearch crawler elasticsearch laravel java index' },
-  { id: 'argus', name: 'Argus', about: 'Many eyes on many sources. Describe what you want to follow in a small manifest and it sweeps the open web for it.', keys: 'argus reconnaissance radar monitor manifest toml watch sources' },
-  { id: 'greek-events', name: 'Greek Community Events', about: 'Festivals, dances and gatherings of Greek communities, city by city, with a calendar you can subscribe to.', keys: 'greek events festival community church calendar panigiri εκδηλωσεισ πανηγυρι' },
-  { id: 'stock-trends', name: 'Stock Trends', about: 'What insiders, members of Congress, lobbyists and large holders report, next to an options calculator.', keys: 'stock trends insider congress lobbying options trades filings market' },
-  { id: '0dte', name: '0DTE Research Lab', about: 'Tests rules for options that expire the same day, with an opening range, dealer gamma and an honest result.', keys: '0dte options spx same day expiry gamma gex backtest opening range' },
-  { id: 'getmycoat', name: 'GetMyCoat', about: 'A coat check for venues that runs on a phone, with QR codes in place of paper tickets.', keys: 'getmycoat coat check cloakroom qr ticket venue nightclub γκαρνταρομπα' },
-  { id: 'dev-env-ai', name: 'Dev Env AI', about: 'Describe your stack and get the install commands for your computer, with an AI model that runs in the page.', keys: 'dev env ai development environment install setup vscode ollama' },
+  { id: 'tsearch', name: 'tSearch', about: 'The search you are using now: Wikipedia articles and short notes, ordered by words, meaning and links, and a map of how they connect.', keys: 'search engine teddy tsearch crawler elasticsearch laravel java index' },
+  { id: 'argus', name: 'Argus', about: 'Describe a subject in a few words. Argus searches eight open sources for it and shows what is new since last time.', keys: 'argus reconnaissance radar monitor manifest toml watch sources' },
+  { id: 'greek-events', name: 'Greek Events', about: 'Festivals, feast days, dances and food of the Greek community, city by city, with a calendar you can subscribe to.', keys: 'greek events festival community church calendar gatherings panigiri εκδηλωσεισ πανηγυρι' },
+  { id: 'stock-trends', name: 'Stock Trends', about: 'How fearful or greedy the market is today, and more than 3,500 single stocks. And who is buying: insiders, Congress and big funds.', keys: 'stock trends insider congress lobbying options calculator trades filings market' },
+  { id: '0dte', name: '0DTE Research Lab', about: 'Tests simple rules for trading options that end the same day, and lets you trade past sessions yourself.', keys: '0dte options spx same day expiry gamma gex backtest opening range' },
+  { id: 'getmycoat', name: 'GetMyCoat', about: 'A coat check for clubs and events that runs on one phone, with QR tickets instead of paper ones.', keys: 'getmycoat coat check cloakroom qr ticket venue nightclub γκαρνταρομπα' },
+  { id: 'dev-env-ai', name: 'Dev Env AI', about: 'Say what you want to build, and get the install script for your computer.', keys: 'dev env ai development environment stack install commands setup vscode ollama' },
   { id: 'filing-search', name: 'Filing search', about: 'Opens a company’s quarterly report and finds the sentences that name a phrase and state an amount, with the ones that the filter lost.', keys: 'filing search 10-q sec edgar tariff refund quarterly report sentences python' },
   { id: 'greece-news-sites', name: 'Greece news sites', about: 'The news sites of Greece in the order of how often they are opened in Greece, with the local papers of every region and what went up or down in a year.', keys: 'greek news media newspapers local list ranking python εφημεριδεσ ειδησεισ τοπικα νεα' },
   { id: 'supportbot', name: 'supportbot', about: 'Answers questions about FastAPI, or about the docs of any public repository, with the part of the documentation that says it, and admits it when there is none.', keys: 'support bot llm app build claude rag bm25 fastapi documentation docs questions episodes python mcp' },
@@ -38,7 +41,7 @@ export const PRIVATE = [
 /** Projects that a query names. A generic word alone, such as "search", is not enough for a card on the web tab. */
 export function findProjects(query, loose = false) {
   const q = words(query), text = q.join(' '), all = [...PROJECTS, ...CODE, ...PRIVATE]; if (!q.length) return loose ? all : [];
-  const hit = p => { const n = words(p.name).join(' '); if (p.repo) return (loose || !p.old) && (text === n || text === words(p.repo).join(' ')); if (p.shut) return text === n || (n.includes(' ') && (' ' + text + ' ').includes(' ' + n + ' ')); return text === n || text === p.id.replace(/-/g, ' ') || (n.length > 4 && (' ' + text + ' ').includes(' ' + n + ' ')) || (p.id === 'tsearch' && q.includes('teddy')) || (p.id === 'getmycoat' && text.replace(/ /g, '').includes('getmycoat')); };
+  const hit = p => { const n = words(p.name).join(' '); if (p.repo) return (loose || !p.old) && (text === n || text === words(p.repo).join(' ')); if (p.shut) return text === n || (n.includes(' ') && (' ' + text + ' ').includes(' ' + n + ' ')); return text === n || text === p.id.replace(/-/g, ' ') || (n.length > 4 && (' ' + text + ' ').includes(' ' + n + ' ')) || (p.id === 'tsearch' && q.includes('teddy')) || (p.id === 'greek-events' && text === 'greek community events') || (p.id === 'getmycoat' && text.replace(/ /g, '').includes('getmycoat')); };
   const exact = all.filter(hit); if (exact.length || !loose) return exact;
   return all.map(p => { const k = new Set(words(p.name + ' ' + p.keys + ' ' + p.about)); return [p, q.filter(w => k.has(w)).length]; }).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
 }
@@ -70,7 +73,12 @@ export function between(engine, a, b, sentences) {
 
 /** A short follow-up such as "and when was it built" is about the previous answer, so the previous subject joins the words. */
 export function followUp(query, topic) {
-  if (!topic) return query; const w = words(query), vague = /^(and|also|what about|how about|και|κι)\b|\b(it|its|they|them|their|he|she|his|her|this|that|these|those|αυτο|αυτοσ|αυτη|αυτα)\b/i.test(w.join(' ')); return vague && w.length < 9 && !w.join(' ').includes(words(topic).join(' ')) ? `${topic} ${query}` : query;
+  if (!topic) return query; const w = words(query), vague = /^(?:and|also|what about|how about|και|κι)(?!\p{L})|(?<!\p{L})(?:it|its|they|them|their|he|she|his|her|this|that|these|those|αυτο|αυτοσ|αυτη|αυτα)(?!\p{L})/iu.test(w.join(' ')); return vague && w.length < 9 && !w.join(' ').includes(words(topic).join(' ')) ? `${topic} ${query}` : query;
+}
+
+/** The page of a company by the name it files under: "NVIDIA CORP" is Nvidia. The company Fox is not the animal, so the page has to begin like one about a company. */
+export function pageOf({ titles, docs }, name, sentences) {
+  for (let w = words(name).map(x => ({ corp: 'corporation', co: 'company' })[x] || x); w.length; w.pop()) { const d = docs[titles.get(w.join(' '))]; if (d && !d.note && /\b(Inc|Corporation|Company)\b|^.{0,90}? is an? [A-Z]/.test(sentences(d.b)[0])) return d; if (!/^(inc|corp|corporation|co|company|ltd|plc|holdings?|group|nv|sa|se|ag|com|de|new|the|trust|class|[a-z])$/.test(w.at(-1))) return null; } return null;
 }
 
 /** Companies ranked by how many separate people and firms reported something about them. A trade that a House member reported more than 90 days after it was made says nothing about now, so it does not count, and neither does a holder who reports to have fallen under 5%. Buying counts more than selling, since people sell for many reasons. */

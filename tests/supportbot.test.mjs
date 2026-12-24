@@ -1,6 +1,6 @@
 // supportbot: reading Markdown, finding the page, saying that there is no answer, and the docs of other repositories. The made-up docs are about a coat rack.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { blocks, inline, lines, sections, slug, split, urlOf } from '../supportbot/docs.js'; import * as find from '../supportbot/find.js'; import { NO_ANSWER, cut, passages, promptFor, sums, trial } from '../supportbot/answer.js'; import { COUNTED, HELD, PROJECT, TUNED } from '../supportbot/questions.js'; import { choose, load, repoOf } from '../supportbot/repo.js';
+import { blocks, inline, lines, sections, slug, split, urlOf } from '../supportbot/docs.js'; import * as find from '../supportbot/find.js'; import { NO_ANSWER, cut, passages, promptFor, sums, trial } from '../supportbot/answer.js'; import { COUNTED, HELD, PROJECT, TUNED } from '../supportbot/questions.js'; import { choose, load, repoOf } from '../supportbot/repo.js'; import { inEnglish } from '../supportbot/greek.js'; import { room, sheets } from '../supportbot/stage.js';
 
 const DOCS = JSON.parse(fs.readFileSync(new URL('../assets/vendor/fastapi-docs/docs.json', import.meta.url), 'utf8')), ALL = sections(DOCS.pages, DOCS.code), FINDER = new find.Finder(ALL), FIRST = new find.First(DOCS.pages);
 test('Markdown: headings make sections, a "#" in code does not, and the marks go away', () => {
@@ -57,4 +57,14 @@ test('reading a repository: every file is asked for once, one that fails is coun
 });
 test('files of your own: a small documentation answers and does not guess', () => {
   const f = new find.Finder(sections([['notes.md', '# Coat rack\n\n## Opening hours\n\nThe rack opens at 9 in the evening.\n\n## Lost tickets\n\nAsk at the door and show a photo of the coat.\n']])); const h = f.search('I lost my ticket, what now?'); assert.equal(h[0].section.heading, 'Lost tickets'); assert.equal(f.covers('I lost my ticket, what now?', h).sure, true); assert.equal(f.covers('Do you sell umbrellas at the rack?', f.search('Do you sell umbrellas at the rack?')).sure, false); assert.deepEqual(new find.Finder([]).search('ticket'), []);
+});
+test('the questions on the first screen do what they are there for: the one in the field has a plain answer, and the weather has none', () => {
+  const html = fs.readFileSync(new URL('../supportbot/index.html', import.meta.url), 'utf8'), start = /<textarea id="question"[^>]*>([^<]+)</.exec(html)[1], tries = [...html.matchAll(/<button[^>]* data-q[^>]*>([^<]+)</g)].map(m => m[1]), found = q0 => { const q = inEnglish(q0) ?? q0, hits = FINDER.search(q, 4); return [hits[0]?.section.path, FINDER.covers(q, hits).sure]; };
+  const [top] = FINDER.search(start, 4); assert.equal(top.section.id, 'why-use-password-hashing'); assert.ok(FINDER.covers(start, FINDER.search(start, 4)).sure); assert.deepEqual(tries.map(found), [['environment-variables.md', true], ['tutorial/request-files.md', true], ['tutorial/request-files.md', true], [undefined, false]]); assert.ok(tries.some(q => /\p{Script=Greek}/u.test(q)));
+});
+test('the sheets over an answer: one for each page with its own lines, the parts of a short document, and room for all of them', () => {
+  const { list, at } = sheets(ALL), pages = [...new Set(ALL.map(s => s.path))]; assert.equal(list.length, pages.length); for (const s of ALL) assert.equal(at[s.n], pages.indexOf(s.path)); assert.ok(list.every(l => l.length && l.length <= 24 && l.every(([kind, long]) => ['head', 'text', 'code'].includes(kind) && long >= 0 && long <= 1)));
+  const short = sections([['a.md', '# Rack\n\nHang the coat.\n\n```\nrack open\n\nrack shut\n```\n\n## Lost\n\nAsk at the door.\n']]), two = sheets(short); assert.deepEqual(two.at, [0, 1]); assert.deepEqual(two.list[0].map(l => l[0]), ['head', 'text', 'code', 'code', 'code']); assert.equal(two.list[0][3][1], 0, 'an empty line stays empty'); assert.deepEqual(sheets([]), { list: [], at: [] });
+  const large = sheets(ALL, 50); assert.equal(large.list.length, Math.ceil(pages.length / 3)); assert.equal(large.at[ALL.at(-1).n], large.list.length - 1);
+  for (const [n, W, H] of [[1, 557, 110], [5, 358, 84], [147, 557, 110], [147, 358, 84], [147, 288, 84], [900, 557, 110], [2400, 358, 84]]) { const { w, h, spot } = room(n, W, H), all = Array.from({ length: n }, (_, i) => spot(i)); assert.ok(all.every(([x, y]) => x >= 0 && x + w <= W && y >= 0 && y + h <= H + 2), `${n} in ${W} by ${H}`); assert.equal(new Set(all.map(String)).size, n, 'no two on one place'); }
 });

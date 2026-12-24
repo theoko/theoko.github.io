@@ -1,13 +1,14 @@
 // Puts results about the same thing under one of them: a repository and the discussion of it, a paper and its preprint, the same news from two sites. Scores stay as they are. No DOM.
+import { talk } from './engine.js';
 import { COMMON } from './learn.js';
 const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, ''), LEAD = /^\s*(show|launch|ask|tell)\s+hn\s*:\s*/i, GENERIC = new Set('awesome demo docs example examples server client backend frontend website tutorial course starter template tools toolkit library framework engine index search database data code core main open source'.split(' '));
 const SMALL = new Set('the and for with from its are was our your you his her how why who not but can new all any has had one two via per via της του των τον την τις τους και που για από απο στο στη στην στον στα στις στους ένα ενα μια μία ειναι ήταν ηταν θα να με σε ως'.split(' ').map(fold)), PAPER = ['openalex', 'crossref'];
 /** Results whose titles share three rare words, and more than half of the shorter title, are taken as one story. Two papers can share a place, a method and a problem, so there nearly all of the shorter title has to be in the other. */
 const SHARED = 3, PART = 0.6, NEARLY = 0.85, RARE = 4;
 
-/** What a result is about: its words without the common ones and without the words that were searched for, the name of its repository, and the addresses it mentions. */
+/** What a result is about: its words without the common ones and without the words that were searched for, the name of its repository, and the addresses it mentions. A paper stays a paper when people talk about it. */
 function read(r, asked) {
-  const of = (...l) => r.sources.every(x => l.includes(x)), post = of('bluesky'), title = fold(r.title).replace(LEAD, ''), all = title.match(/[\p{L}\p{N}]+/gu) || [], repo = r.sources.includes('github') ? /^https?:\/\/(?:www\.)?github\.com\/[^/]+\/([^/?#]+)/i.exec(r.url)?.[1] : null, name = repo && fold(repo).replace(/\.git$/, '');
+  const page = r.sources.filter(s => !talk(s)), of = (...l) => (page.length ? page : r.sources).every(x => l.includes(x)), post = of('bluesky'), title = fold(r.title).replace(LEAD, ''), all = title.match(/[\p{L}\p{N}]+/gu) || [], repo = r.sources.includes('github') ? /^https?:\/\/(?:www\.)?github\.com\/[^/]+\/([^/?#]+)/i.exec(r.url)?.[1] : null, name = repo && fold(repo).replace(/\.git$/, '');
   return { r, post, paper: of(...PAPER), wiki: of('wikipedia'), repo, id: /\b(?:cve|euvd|ghsa)-[\da-z-]*\d[\da-z-]*/.exec(title)?.[0], plain: all.join(' '), words: new Set(all.filter(w => w.length > 2 && !COMMON.has(w) && !SMALL.has(w) && !asked.has(w) && !asked.has(w.replace(/s$/, '')))), name: name && name.length > 3 && !GENERIC.has(name) && !COMMON.has(name) && !asked.has(name) ? name : null, first: title.split(/\s+/).slice(0, 3).map(w => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')) };
 }
 /** Why two results belong together, or null. seen: in how many results each word stands. */

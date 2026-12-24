@@ -20,7 +20,7 @@ export const clean = (s, n = 400) => twice(String(s ?? '').replace(/<[^>]*>/g, '
 const plain = t => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const CANCELLED = /^\W*cancel|\bcancel+ed\b|ακυρω/;
 /** Family occasions name private people and are not open to everyone, so they are never kept. */
-const FAMILY = /\b(baptisms?|christening|chrismation|weddings?|bridal|funerals?|wakes?|viewing|visitation|trisagion|burial|birthdays?|showers?|engagement|memorial( services?)? (for|of)|\d+.?days? memorial|(40|forty)[\s-]*days? (blessing|churching)|makaria|churching|graveside (prayers?|services?)|baby \p{L}+, (son|daughter)|prayers? for (fr|father|pres|presvytera|deacon|dn)|memorial \d+ (years?|yrs?)|\d+ ?yrs?\b.*memorial)\b|βαπτισ|γαμο[ςυσ]|κηδει|μνημοσυν|σαραντισμ/u;
+const FAMILY = /\b(baptisms?|christening|chrismation|weddings?|bridal|funerals?|wakes?|viewing|visitation|trisagion|burial|birthdays?|showers?|engagement|memorial( services?)? (for|of)|\d+.?days? memorial|(40|forty)[\s-]*days? (blessing|churching)|makaria|churching|graveside (prayers?|services?)|baby \p{L}+, (son|daughter)|prayers? for (fr|father|pres|presvytera|deacon|dn)|memorial \d+ (years?|yrs?)|\d+ ?yrs?\b.*memorial)\b|βαπτισ|γαμο[ςυσ]|κηδει|μνημοσυν|σαραντισμ|^\W*chrismations\b/u;
 /** Lower case without accents, letter for letter, so that a place in it is the same place in the original. */
 const even = s => [...s].map(c => { const b = plain(c); return b.length === c.length ? b : c; }).join('');
 // Memorials and offerings say for whom. What stands before them stays, "Great Vespers", and the names go.
@@ -242,6 +242,8 @@ export function dedupe(list) {
   }
   return [...m.values()].sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : a.title.localeCompare(b.title)));
 }
+/** Whether a text names the street of an address, however it writes it: "30 Forge Road" and "30 E Forge Rd" are one. */
+export function hasStreet(text, address) { const [, number, street] = address.match(/^\s*(\d+)\S*\s+(?:[NSEW]\.?\s+|North |South |East |West )?([\p{L}\d]+)/iu) || []; return !!number && new RegExp(`\\b${number}\\b[^<]{0,12}\\b${street}`, 'i').test(text); }
 /**
  * A church with two calendars names the same service twice at the same hour: "Orthros" and "Orthros & Divine Liturgy", or "Divine Liturgy" and "Divine Liturgy, St. Stephen".
  * The fuller title stays, with the place and the end that only the other one had. "No - Book Club" next to "Book Club" at the same hour calls it off.
@@ -273,13 +275,15 @@ export function plausible(list) {
 }
 const icsText = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 const fold = line => { const enc = new TextEncoder(), out = []; let cur = '', n = 0; for (const ch of line) { const b = enc.encode(ch).length; if (n + b > 74) { out.push(cur); cur = ' '; n = 1; } cur += ch; n += b; } out.push(cur); return out.join('\r\n'); };
-export function toIcs(events, { name, tz, stamp = new Date().toISOString(), by = 'Greek Community Events' }) {
+/** How long an event stands in a calendar when the organizer gives no end. The entry says that this is a guess. */
+export const GUESS = 72e5, NO_END = 'The organizer gave no end time. The two hours are a guess.';
+export function toIcs(events, { name, tz, stamp = new Date().toISOString(), by = 'Greek Community Events', noEnd = NO_END }) {
   const z = ms => new Date(ms).toISOString().replace(/[-:]|\.\d+/g, ''), hash = s => { let a = 0x811c9dc5; for (const c of s) { a ^= c.codePointAt(0); a = Math.imul(a, 0x01000193); } return (a >>> 0).toString(36); }, L = ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//${by}//EN`, 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + icsText(name), 'X-WR-TIMEZONE:' + tz, 'REFRESH-INTERVAL;VALUE=DURATION:P1D'];
   for (const e of events) {
-    L.push('BEGIN:VEVENT', `UID:${hash(e.title + e.start)}-${hash(e.source + e.start)}@${by.toLowerCase().replace(/ /g, '-')}`, 'DTSTAMP:' + z(Date.parse(stamp)));
+    let open = false; L.push('BEGIN:VEVENT', `UID:${hash(e.title + e.start)}-${hash(e.source + e.start)}@${by.toLowerCase().replace(/ /g, '-')}`, 'DTSTAMP:' + z(Date.parse(stamp)));
     if (e.start.length === 10) { const last = e.end && e.end.slice(0, 10) > e.start ? e.end.slice(0, 10) : ymd(Date.parse(e.start + 'T00:00Z') + DAY); L.push('DTSTART;VALUE=DATE:' + e.start.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + last.replace(/-/g, '')); }
-    else { const at = e.tz || tz, s = toUtc(e.start, at), en = e.end && e.end.length > 10 ? toUtc(e.end, at) : 0; L.push('DTSTART:' + z(s), 'DTEND:' + z(en > s ? en : s + 36e5)); }
-    L.push('SUMMARY:' + icsText(e.title)); if (e.place) L.push('LOCATION:' + icsText(e.place)); if (e.about || e.source) L.push('DESCRIPTION:' + icsText([e.about, e.source].filter(Boolean).join('\n'))); if (e.url) L.push('URL:' + e.url); L.push('END:VEVENT');
+    else { const at = e.tz || tz, s = toUtc(e.start, at), en = e.end && e.end.length > 10 ? toUtc(e.end, at) : 0; open = !(en > s); L.push('DTSTART:' + z(s), 'DTEND:' + z(open ? s + GUESS : en)); }
+    L.push('SUMMARY:' + icsText(e.title)); if (e.place) L.push('LOCATION:' + icsText(e.place)); const says = [e.about, e.source, open && noEnd].filter(Boolean); if (says.length) L.push('DESCRIPTION:' + icsText(says.join('\n'))); if (e.url) L.push('URL:' + e.url); L.push('END:VEVENT');
   }
   return [...L, 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
 }

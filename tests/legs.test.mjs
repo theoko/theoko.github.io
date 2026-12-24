@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FEE, KINDS, below, curve, fees, first, ladder, made, offers, priced, volAt } from '../0dte/legs.js';
-import { span, words, moral } from '../0dte/legs-page.js';
+import { deal, headline, span, words, moral, where } from '../0dte/legs-page.js';
 import { analyse, price } from '../stock-trends/options.js';
 
 const NOW = Date.UTC(2026, 0, 5, 20), END = Date.UTC(2026, 0, 6, 8), F = 1000, T = (END - NOW) / 31536e6, NO = { share: 0, cap: 0 };
@@ -47,4 +47,13 @@ test('own numbers: the formula makes the quotes, and the fee is a flat one', () 
 test('the words of the page', () => {
   const leg = (side, K) => ({ side, K }); assert.equal(words([leg(-1, 90000), leg(1, 88000)]), 'sell 90,000, buy 88,000'); assert.equal(words([leg(1, 90000), leg(-1, 92000)]), 'buy 90,000, sell 92,000'); assert.equal(words([leg(-1, 90000), leg(1, 88000), leg(-1, 90000), leg(1, 92000)]), 'sell 90,000, buy 88,000 and 92,000');
   assert.equal(moral({ max: 10, min: -90, chance: 0.9 }), 'One full loss takes away 9.0 full wins.'); assert.equal(moral({ max: 20, min: -10, chance: 0.3 }), 'One full win pays for 2.0 full losses.'); assert.match(moral({ max: Infinity, min: -5, chance: 0.4 }), /60 times in 100/); assert.deepEqual([span(18e5), span(54e5), span(12 * 36e5), span(72 * 36e5)], ['30 minutes', '1.5 hours', '12 hours', '3 days']);
+});
+test('the answer of a trade: what it can make and lose, what is bought and sold, and where it makes money', () => {
+  const L = ladder(market(), END, NOW), at = (id, w = 2) => first(offers(L, kind(id), w, { fee: NO }).rows, kind(id)), said = Object.fromEntries(KINDS.map(k => [k.id, headline(at(k.id), 10).join(' ')]));
+  for (const id of ['put-credit', 'call-credit', 'condor', 'fly', 'call-debit', 'put-debit']) assert.match(said[id], /^You can make \$[\d.,]+ or lose \$[\d.,]+\.$/, id);
+  // A gain without an end is told as one. Bought puts end at a price of zero, which nobody expects, so that sum is not the answer.
+  for (const id of ['call', 'straddle', 'strangle', 'put']) assert.match(said[id], /^You can lose \$[\d.,]+, and make more the further it (rises|goes|falls)\.$/, id); assert.match(said.call, /rises/); assert.match(said.put, /falls/); assert.match(said.straddle, /goes/);
+  const leg = (type, side, K) => ({ type, side, K }); assert.equal(deal([leg('put', -1, 90000), leg('put', 1, 88000)]), 'sell the 90,000 put and buy the 88,000 put'); assert.equal(deal([leg('call', 1, 90000)]), 'buy the 90,000 call'); assert.equal(deal([leg('put', -1, 95), leg('put', 1, 90), leg('call', -1, 105), leg('call', 1, 110)]), 'sell the 95 put and the 105 call, and buy the 90 put and the 110 call');
+  const place = (id, re) => { const p = at(id), t = where(p, n => n.toFixed(0)); assert.match(t, re, id); for (const x of [905, 960, 1000, 1040, 1095]) { const n = p.breakevens.map(b => +b.toFixed(0)); if (n.includes(x)) continue; const inside = t.split(' or ').some(q => { const m = q.match(/\d+/g).map(Number); return q.startsWith('above') ? x > m[0] : q.startsWith('below') ? x < m[0] : x > m[0] && x < m[1]; }); assert.equal(inside, p.at(x) > 0, `${id} at ${x}: ${t}`); } };
+  place('put-credit', /^above \d+$/); place('call-credit', /^below \d+$/); place('condor', /^between \d+ and \d+$/); place('fly', /^between/); place('call', /^above/); place('put', /^below/); place('straddle', /^below \d+ or above \d+$/); place('strangle', /^below \d+ or above \d+$/);
 });

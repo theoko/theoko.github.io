@@ -40,6 +40,12 @@ export function span(when, today) {
   return null;
 }
 const night = e => !e.allDay && e.end && e.end.slice(0, 10) === shift(e.start.slice(0, 10), 1) && e.end.slice(11) <= '06:00'; // a dance until the small hours belongs to the day on which it starts
+/** Whether an event has begun at a local time such as 2027-01-01T12:00. Without an hour that is sure only when its first day is over. */
+export const begun = (e, now) => (e.start.length > 10 ? e.start <= now : e.start < now.slice(0, 10));
+/** Whether it is over at a local time. */
+export const ended = (e, now) => (!e.allDay && e.end?.length > 10 ? e.end.slice(0, 16) <= now : lastDay(e) < now.slice(0, 10));
+/** Whether the list still has it: what is on today stays until midnight, and what began on an earlier day goes when it ends. */
+export const still = (e, now) => e.start.slice(0, 10) >= now.slice(0, 10) || !ended(e, now);
 export const within = (e, s) => !s || (e.start.slice(0, 10) <= s[1] && (night(e) ? e.start.slice(0, 10) : lastDay(e)) >= s[0]);
 /** The next days, each with how many events it has and the feasts that fall on it: [{ day, n, feasts }]. An event of several days counts on each of them. */
 export function nextDays(list, today, feasts = [], many = 14) { return Array.from({ length: many }, (_, i) => { const day = shift(today, i); return { day, n: list.filter(e => within(e, [day, day])).length, feasts: feasts.filter(f => f.date === day) }; }); }

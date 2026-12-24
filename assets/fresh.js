@@ -11,7 +11,7 @@
   function tell() {
     if (document.getElementById('unfinished')) return; const box = document.createElement('div'), text = document.createElement('span'), again = document.createElement('button'); box.id = 'unfinished'; box.setAttribute('role', 'alert');
     box.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:520px;margin:0 auto;padding:12px 12px 12px 18px;border-radius:12px;background:#1f2937;color:#fff;font:15px/1.5 system-ui,sans-serif;display:flex;gap:14px;align-items:center;justify-content:space-between;box-shadow:0 8px 30px rgba(0,0,0,.35)';
-    text.textContent = el() ? 'Η σελίδα δεν φόρτωσε ολόκληρη. Έλεγξε τη σύνδεσή σου.' : 'This page did not load completely. Check your connection.'; again.type = 'button'; again.textContent = el() ? 'Ξανά' : 'Reload'; again.onclick = () => location.reload();
+    text.textContent = el() ? 'Η σελίδα δεν φόρτωσε ολόκληρη. Ελέγξτε τη σύνδεσή σας.' : 'This page did not load completely. Check your connection.'; again.type = 'button'; again.textContent = el() ? 'Ξανά' : 'Reload'; again.onclick = () => location.reload();
     again.style.cssText = 'flex:none;min-height:44px;padding:0 18px;border:0;border-radius:9px;background:#fff;color:#1f2937;font:600 15px system-ui,sans-serif;cursor:pointer'; box.append(text, again); document.body.append(box);
   }
   addEventListener('error', async e => {
