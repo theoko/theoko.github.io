@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.105.0 (2026-12-24)
+
+- GetMyCoat: bags, umbrellas or helmets can have numbers of their own, for example 301 to 350 on a shelf. The desk offers the next free one when you say what it is, a coat never gets one of them, and a typed or scanned number from the shelf says what the thing is. The desk counts the free places of the shelf apart from the hangers, the picture of the rail shows the shelf below it, and "Hanger numbers" prints its numbers too. A second device knows the shelf as well.
+- GetMyCoat: the warning that the hangers will run out counts only what hangs on them. A rush of bags with numbers of their own does not set it off.
+- GetMyCoat: in the picture of the rail, the numbers above the hangers of the settings can be reached with the keyboard. Until now only the mouse reached them.
+
 ## 3.104.0 (2026-12-24)
 
 - tSearch: small tools, in English and Greek: "password generator", "QR code for https://…" with a picture to save, "SOS in Morse code" and back, "word counter", "how many r in strawberry", "uuid", "sha256 of …", Base64, capitals, the NATO alphabet, palindromes, "is 2028 a leap year" and "what time is it". They work in the browser without asking any service.

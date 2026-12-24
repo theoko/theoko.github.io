@@ -6,12 +6,12 @@ const say = (t, k, o = {}) => Object.entries(o).reduce((s, [n, v]) => s.replace(
 /** One of a few buttons, for a hand that has no time for a menu. */
 export function choose(label, options, on, use) { const box = h('div', { class: 'picks', role: 'group', 'aria-label': label }), put = now => fill(box, options.map(([v, text]) => h('button', { type: 'button', class: 'pick', 'aria-pressed': v === now, onclick: () => { put(v); use(v); [...box.children][options.findIndex(o => o[0] === v)]?.focus(); } }, text))); put(on); return box; }
 
-/** What comes in and how it is paid. `draft` is the coat that somebody fills in. */
-export function intake({ st, t, cash, draft }) {
+/** What comes in and how it is paid. `draft` is the coat that somebody fills in. `picked` hears which thing it is, and `draw` of the box shows the draft again. */
+export function intake({ st, t, cash, draft, picked = () => {} }) {
   const S = st.settings, pay = h('div'), box = h('div', { class: 'fields' });
   const drawPay = () => { const p = priceOf(S, draft.kind || ''); if (!p) return fill(pay, h('p', { class: 'small muted' }, t('noCharge')));
     fill(pay, S.cards ? h('div', { class: 'f' }, h('span', {}, cash(p)), choose(t('paid'), [['', t('unpaid')], ['cash', t('byCash')], ['card', t('byCard')]], draft.paid ? draft.how || 'cash' : '', v => { draft.paid = !!v; draft.how = v; })) : h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: draft.paid, onchange: e => { draft.paid = e.target.checked; } }), `${t('paid')} ${cash(p)}`)); };
-  fill(box, S.kinds.length > 0 && h('div', { class: 'f' }, h('span', {}, t('kindQ')), choose(t('kindQ'), [['', t('coatK')], ...S.kinds.map(k => [k.n, k.n])], draft.kind || '', v => { draft.kind = v; drawPay(); })), pay); drawPay(); return box;
+  box.draw = () => { fill(box, S.kinds.length > 0 && h('div', { class: 'f' }, h('span', {}, t('kindQ')), choose(t('kindQ'), [['', t('coatK')], ...S.kinds.map(k => [k.n, k.n])], draft.kind || '', v => { draft.kind = v; drawPay(); picked(v); })), pay); drawPay(); }; box.draw(); return box;
 }
 
 const counts = { night: 0, how: {}, open: false };
@@ -33,8 +33,11 @@ export const verdict = (t, cash, off) => (off ? say(t, off < 0 ? 'tillShort' : '
 
 /** The list of things with a price of their own. */
 export function priceList({ st, t, btn, set }) {
-  const box = h('div', { class: 'stack' }), rows = st.settings.kinds.map(k => ({ ...k })); let bad = false;
-  const save = () => { const l = kinds(rows.map(r => ({ n: r.n, p: r.p === '' ? NaN : +r.p }))); bad = l.length < rows.filter(r => r.n.trim()).length; set(l); note(); }, hint = h('p', { class: 'small muted', 'aria-live': 'polite' }), note = () => fill(hint, bad ? t('kindBad') : null);
-  const draw = () => fill(box, h('h2', { class: 'h3' }, t('kindsH')), h('p', { class: 'muted' }, t('kindsS')), rows.map((r, i) => h('div', { class: 'row' }, h('input', { value: r.n, maxlength: 24, style: 'flex:2;min-width:0', 'aria-label': t('kindN'), placeholder: t('kindPh'), onchange: e => { r.n = e.target.value; save(); } }), h('input', { type: 'number', inputmode: 'decimal', step: 'any', min: 0, value: r.p, style: 'flex:1;min-width:0', 'aria-label': t('kindP'), placeholder: t('kindP'), onchange: e => { r.p = e.target.value === '' ? '' : cents(+e.target.value); save(); } }), btn('×', () => { rows.splice(i, 1); save(); draw(); }, '', { 'aria-label': say(t, 'kindDrop', { n: r.n || i + 1 }) }))), hint, rows.length < MOST && h('div', { class: 'row' }, btn(t('kindAdd'), () => { rows.push({ n: '', p: '' }); draw(); [...box.querySelectorAll('input')].at(-2)?.focus(); })));
+  const box = h('div', { class: 'stack' }), rows = st.settings.kinds.map(k => ({ ...k, own: !!k.from })); let bad = false, clash = '';
+  const save = () => { const l = kinds(rows.map(r => ({ n: r.n, p: r.p === '' ? NaN : +r.p, ...(r.own && { from: r.from, to: r.to }) }))); bad = l.length < rows.filter(r => r.n.trim()).length; clash = rows.find(r => r.own && (r.from || r.to) && l.some(k => k.n === r.n.trim() && !k.from))?.n.trim() || ''; set(l); note(); }, hint = h('p', { class: 'small muted', 'aria-live': 'polite' }), note = () => fill(hint, bad ? t('kindBad') : clash ? say(t, 'ownBad', { n: clash }) : null);
+  const edge = (r, k, label) => h('label', { class: 'f', style: 'flex:1;min-width:0' }, t(label), h('input', { type: 'number', inputmode: 'numeric', min: 1, max: 99999, value: r[k] ?? '', onchange: e => { r[k] = e.target.value === '' ? '' : +e.target.value; save(); } }));
+  /** Starts a shelf after the hangers and after every other shelf, at the next round number. */
+  const start = r => { const a = Math.ceil(Math.max(st.settings.hangers, ...rows.map(x => +x.to || 0)) / 100) * 100 + 1; if (!r.from && a + 49 <= 99999) Object.assign(r, { from: a, to: a + 49 }); };
+  const draw = () => fill(box, h('h2', { class: 'h3' }, t('kindsH')), h('p', { class: 'muted' }, t('kindsS')), rows.map((r, i) => [h('div', { class: 'row' }, h('input', { value: r.n, maxlength: 24, style: 'flex:2;min-width:0', 'aria-label': t('kindN'), placeholder: t('kindPh'), onchange: e => { r.n = e.target.value; save(); } }), h('input', { type: 'number', inputmode: 'decimal', step: 'any', min: 0, value: r.p, style: 'flex:1;min-width:0', 'aria-label': t('kindP'), placeholder: t('kindP'), onchange: e => { r.p = e.target.value === '' ? '' : cents(+e.target.value); save(); } }), btn('×', () => { rows.splice(i, 1); save(); draw(); }, '', { 'aria-label': say(t, 'kindDrop', { n: r.n || i + 1 }) })), h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: r.own, onchange: e => { r.own = e.target.checked; if (r.own) start(r); save(); draw(); } }), t('ownNo')), r.own && h('div', { class: 'row' }, edge(r, 'from', 'tFrom'), edge(r, 'to', 'tTo'))]), hint, rows.length < MOST && h('div', { class: 'row' }, btn(t('kindAdd'), () => { rows.push({ n: '', p: '' }); draw(); [...box.querySelectorAll('input[maxlength]')].at(-1)?.focus(); })));
   draw(); return box;
 }

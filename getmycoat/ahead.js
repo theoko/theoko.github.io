@@ -1,5 +1,5 @@
 // The rest of tonight: how fast coats come and go, when the hangers run out at that pace, and what earlier nights did from this hour on. Counted from the coats on this device. No DOM here.
-import { median, nightOf, weekday } from './nights.js';
+import { median, nightOf, weekday } from './nights.js'; import { room, shelfAt } from './shelves.js';
 const MIN = 6e4, HOUR = 60 * MIN, STEP = 15 * MIN, good = i => i && i.status !== 'cancelled' && Number.isFinite(i.in);
 const startOf = day => { const [y, m, d] = day.split('-').map(Number); return +new Date(y, m - 1, d, 7); }, clip = (x, a, b) => Math.min(b, Math.max(a, x));
 /** Coats that hang at a moment. */
@@ -15,9 +15,9 @@ export function like(st, now = Date.now()) { const all = earlier(st, now), d = w
 
 /** { came, inside, free, pace: { minutes, in, out }, full, usual }. full: the moment when no hanger is left at the pace of the last half hour, only when that is less than three hours away. */
 export function ahead(st, now = Date.now()) {
-  const day = nightOf(now), l = st.items.filter(good), mine = l.filter(i => nightOf(i.in) === day), hang = l.filter(i => i.status === 'active').length, free = Math.max(0, st.settings.hangers - hang), first = Math.min(...mine.map(i => i.in)); if (!mine.length) return null;
-  const minutes = clip(Math.round((now - first) / MIN), 1, 30), since = now - minutes * MIN, came = mine.filter(i => i.in > since || minutes < 30).length, went = l.filter(i => i.out && i.out > since).length, net = (came - went) / minutes, left = net > 0 ? free / net : Infinity;
-  const out = { came: mine.length, inside: hang, free, pace: { minutes, in: came, out: went }, full: minutes >= 10 && came >= 5 && left <= 180 ? now + left * MIN : null, usual: null }, k = like(st, now); if (!k) return out;
+  const day = nightOf(now), l = st.items.filter(good), mine = l.filter(i => nightOf(i.in) === day), hang = l.filter(i => i.status === 'active').length, free = room(st)[0].free, first = Math.min(...mine.map(i => i.in)); if (!mine.length) return null;
+  const minutes = clip(Math.round((now - first) / MIN), 1, 30), since = now - minutes * MIN, came = mine.filter(i => i.in > since || minutes < 30).length, went = l.filter(i => i.out && i.out > since).length, hook = i => !shelfAt(st.settings, i.hanger), coats = mine.filter(i => hook(i) && (i.in > since || minutes < 30)).length, net = (coats - l.filter(i => hook(i) && i.out && i.out > since).length) / minutes, left = net > 0 ? free / net : Infinity;
+  const out = { came: mine.length, inside: hang, free, pace: { minutes, in: came, out: went }, full: minutes >= 10 && coats >= 5 && left <= 180 ? now + left * MIN : null, usual: null }, k = like(st, now); if (!k) return out;
   // The made-up nights of the practice are at night, and somebody may practise at noon, so there the first coats are laid on top of each other.
   if (st.practice) k.nights = k.nights.map(n => { const by = first - startOf(day) - (Math.min(...n.items.map(i => i.in)) - startOf(n.day)); return { ...n, items: n.items.map(i => ({ ...i, in: i.in + by, out: i.out && i.out + by })) }; });
   const at = now - startOf(day), share = k.nights.map(n => n.items.filter(i => i.in - startOf(n.day) <= at).length / n.coats), mid = median(share), low = Math.min(...share), high = Math.max(...share), guess = s => Math.round(mine.length / s);
