@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.101.0 (2026-12-24)
+
+- tSearch: "how many states are in the USA" and "πολιτείες της Αμερικής" get the list of the states.
+- tSearch: the overview next to a list is about the place or person of the list. When no page here is about it, there is none.
+- tSearch: "why is the ocean blue" is about the colour and not about the blues, and "μιλάνε" is no longer Milan in a longer question.
+
 ## 3.100.0 (2026-12-24)
 
 - Dev Env AI: six more projects, each with its first file, the commands that start it and its address: React Router (Remix), Fastify, Hono, Gradio, Gin and Axum. Fastify and Gradio also in the version that a request names.
