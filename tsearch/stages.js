@@ -1,5 +1,5 @@
 // "Due date last period 1 November", "20 weeks pregnant in months", "πότε γεννάω", "dog years 5", "ηλικία γάτας 3": ages and weeks that are counted from a day or by a rule of thumb. No DOM and no network here.
-import { fold } from './figures.js'; import { named, plus } from './calendar.js';
+import { fold } from './figures.js'; import { named, plus } from './calendar.js'; import { cycle } from './cycle.js';
 
 const CLINIC = ['Cleveland Clinic', 'https://my.clevelandclinic.org/health/articles/22052-due-date-calculator'], NHS = ['NHS', 'https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/'], DOG = ['American Kennel Club', 'https://www.akc.org/expert-advice/health/how-to-calculate-dog-years-to-human-years/'], CAT = ['PetMD', 'https://www.petmd.com/cat/wellness/evr_ct_cat-years-to-human-years-how-old-is-my-cat'];
 const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
@@ -31,4 +31,4 @@ function pets(s, el, t) {
   if (!/human|years|ανθρωπ/.test(s)) return null; return say(cat ? t('Cat years in human years', 'Χρόνια γάτας σε ανθρώπινα') : t('Dog years in human years', 'Χρόνια σκύλου σε ανθρώπινα'), t(`5 years are about ${asPerson(5, cat)}`, `Τα 5 είναι περίπου ${asPerson(5, cat)}`), [[1, 2, 3, 7, 10, 15].map(y => `${y}: ${asPerson(y, cat)}`).join(', ') + '.', rule]);
 }
 /** The answer in the shape of basics.js, or null. */
-export function stages(text, today) { const s = fold(String(text)).replace(/['’]s\b/g, 's').replace(/[?;!()"“”«»]+|[.,:](?!\d)/g, ' ').replace(/(\d)-(?=year)/g, '$1 ').replace(/\s+/g, ' ').trim(); if (s.length < 6 || s.length > 100) return null; const el = /[α-ω]/.test(s), t = (en, gr) => (el ? gr : en), a = pregnancy(s, el, t, today) || pets(s, el, t); return a && { el, ...a }; }
+export function stages(text, today) { const s = fold(String(text)).replace(/['’]s\b/g, 's').replace(/[?;!()"“”«»]+|[.,:](?!\d)/g, ' ').replace(/(\d)-(?=year)/g, '$1 ').replace(/\s+/g, ' ').trim(); if (s.length < 6 || s.length > 100) return null; const el = /[α-ω]/.test(s), t = (en, gr) => (el ? gr : en), a = pregnancy(s, el, t, today) || cycle(s, el, t, today) || pets(s, el, t); return a && { el, ...a }; }

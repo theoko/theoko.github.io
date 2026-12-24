@@ -39,3 +39,14 @@ test('names without a question about their size stay a search', () => {
 test('every thing has both languages, and a page to read', () => {
   for (const [words, name, short, lines, source] of THINGS) { new RegExp(words, 'u'); for (const pair of [name, short, ...lines]) { assert.equal(pair.length, 2, name[0]); assert.ok(pair.every(Boolean)); assert.match(pair[1], /[α-ωΑ-Ω]/u, name[0]); } assert.ok(source[1].startsWith('https://')); }
 });
+
+test('all sizes of paper and of beds at once, and the penalty mark', () => {
+  const v = dimensions('paper sizes'); assert.match(v.lines[0], /A3 297 × 420, A4 210 × 297/); assert.equal(dimensions('διαστάσεις χαρτιού').answer, 'A4: 21 × 29,7 εκ.'); assert.ok(!/\.\./.test(dimensions('διαστάσεις χαρτιού').lines[0]));
+  assert.match(dimensions('bed sizes').lines[0], /double 137 × 191/); assert.match(dimensions('διαστάσεις διπλού στρώματος').answer, /160, 180 ή 200/); assert.equal(dimensions('what is the distance of the penalty spot')?.answer ?? dimensions('distance of the penalty spot').answer, '11 m from the goal'); assert.equal(dimensions('απόσταση πέναλτι').answer, '11 μέτρα από το τέρμα');
+  assert.equal(dimensions('penalty area size').answer, '40.3 × 16.5 m'); for (const q of ['paper', 'bed', 'penalty', 'πέναλτι', 'death penalty', 'penalty kick', 'bed bugs']) assert.equal(dimensions(q), null, q);
+});
+
+test('pictures for the social networks, cards and postcards', () => {
+  for (const [q, a] of [['instagram post size', '1080 × 1350 pixels'], ['instagram story dimensions', '1080 × 1920 pixels'], ['instagram profile picture size', '320 × 320 pixels'], ['μέγεθος φωτογραφίας instagram', '1080 × 1350 πίξελ'], ['διαστάσεις story instagram', '1080 × 1920 πίξελ'], ['facebook cover size', '851 × 315 pixels'], ['youtube thumbnail size', '1280 × 720 pixels'], ['youtube banner size', '2560 × 1440 pixels'], ['linkedin banner size', '1584 × 396 pixels'], ['linkedin post image size', '1200 × 627 pixels'], ['twitter header size', '1500 × 500 pixels'], ['business card size', '85 × 55 mm'], ['διαστάσεις επαγγελματικής κάρτας', '85 × 55 χιλ.'], ['postcard size', '148 × 105 mm']]) assert.equal(dimensions(q)?.answer, a, q);
+  for (const q of ['instagram', 'instagram post', 'youtube thumbnail', 'x post', 'business card', 'facebook', 'story']) assert.equal(dimensions(q), null, q);
+});

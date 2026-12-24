@@ -50,3 +50,8 @@ test('other searches stay what they were, and the new ones reach the page', () =
   for (const q of ['cancer', 'cancer symptoms', 'when does cancer start', 'leo messi', 'the dragon', 'dog years', 'aries', 'zodiac killer', 'generation of electricity', 'history of 1995', 'born in 1995', 'may 5', '1990', 'κριός', 'καρκίνος', 'καρκίνος του πνεύμονα', 'ζώδιο', 'next generation 2027 phones', 'horse', 'year 2024', 'how old is someone born in 1990', 'chinese new year 2027']) assert.equal(signs(q, NOW), null, q);
   for (const [q, kind] of [['speed of light', 'basic'], ['police number in Germany', 'emergency'], ['zodiac sign May 5', 'sign'], ['how old is someone born in 1990', 'handy'], ['chinese new year 2027', 'days'], ['how many countries are in Europe', 'club'], ['how many weeks in a year', 'unit'], ['how far is Mars', 'planet']]) assert.equal(instant(q, NOW)?.kind, kind, q);
 });
+test('the depth of the ocean, the age of the Earth and of the universe', () => {
+  for (const [q, a] of [['how deep is the ocean', '10,935 m at the deepest point'], ['mariana trench depth', '10,935 m at the deepest point'], ['βάθος τάφρου των μαριανών', '10.935 μέτρα στο πιο βαθύ σημείο'], ['age of the earth', '4.54 billion years'], ['ηλικία της γης', '4,54 δισεκατομμύρια χρόνια'], ['how old is the universe', '13.8 billion years'], ['πότε έγινε η μεγάλη έκρηξη', '13,8 δισεκατομμύρια χρόνια']]) assert.equal(basics(q)?.answer, a, q);
+  for (const q of ['big bang theory', 'miss universe age', 'marvel universe', 'deep sea fishing', 'earth', 'middle earth', 'deep learning', 'old earth map']) assert.equal(basics(q), null, q);
+  assert.equal(basics('oceans').answer, '5');
+});

@@ -16,7 +16,7 @@ test('sums as people type them', () => {
   for (const q of ['2026/12', '10-11-2026', '2.5-3.5', '50% 80', 'pi pi', '12 x 15 cm', 'nine to five', 'b2b + 1', '2 + 2 = 4', 'tan(90°)', 'sqrt(-1)']) assert.equal(calc(q), null, q);
 });
 test('per cents are added, taken off and asked for', () => {
-  for (const [q, v] of [['10% + 5%', '15%'], ['200 + 10% - 5%', '209'], ['(10% + 5%) * 200', '30'], ['80 - 20% off', '64'], ['20% έκπτωση στα 80', '64'], ['100 + 24% ΦΠΑ', '124'], ['what percent of 80 is 20', '25%'], ['20 is what percent of 80', '25%'], ['τι ποσοστό του 80 είναι το 20', '25%'], ['percent change from 80 to 100', '+25%'], ['ποσοστιαία μεταβολή από 100 σε 80', '-20%'], ['24 τοις εκατό του 100', '24']]) assert.equal(text(q), v, q);
+  for (const [q, v] of [['10% + 5%', '15%'], ['200 + 10% - 5%', '209'], ['(10% + 5%) * 200', '30'], ['80 - 20% off', '64'], ['20% έκπτωση στα 80', '64'], ['100 + 24% ΦΠΑ', '124'], ['what percent of 80 is 20', '25%'], ['20 is what percent of 80', '25%'], ['percentage of 20 out of 80', '25%'], ['what percent is 20 of 80', '25%'], ['τι ποσοστό είναι το 20 του 80', '25%'], ['τι ποσοστό του 80 είναι το 20', '25%'], ['percent change from 80 to 100', '+25%'], ['ποσοστιαία μεταβολή από 100 σε 80', '-20%'], ['24 τοις εκατό του 100', '24']]) assert.equal(text(q), v, q);
 });
 test('angles: degrees with their sign, and a remark when they come without one', () => {
   assert.equal(text('sin(30°)'), '0.5'); assert.equal(text('cos(90 degrees)'), '0'); assert.equal(text('sin(pi)'), '0'); assert.equal(sum('sin(30°)').note, ''); assert.match(sum('sin 90').note, /radians/); assert.equal(sum('sin(pi/2)').note, '');

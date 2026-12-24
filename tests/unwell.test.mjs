@@ -44,7 +44,7 @@ test('the poison centre', () => {
 
 test('every entry says it in both languages, names its page and is asked for by one name only', () => {
   const pairs = x => [x.t, x.signs, x.more, x.call, x.care, x.days, x.catch, x.after, x.women, ...(x.steps || [])].filter(Boolean);
-  for (const x of [...ILLS, ...AID]) { for (const p of pairs(x)) { assert.equal(p.length, 2, x.t[0]); assert.ok(p[0] && !/[α-ωά-ώ]/i.test(p[0]), p[0]); assert.ok(/[α-ωά-ώ]/i.test(p[1]), p[1]); assert.doesNotMatch(p[1], /[α-ωά-ώ][a-z]|[a-z][α-ωά-ώ]/i, p[1]); } assert.match(x.from[1], /^https:\/\/www\.(nhs|cdc|sja)\./); }
+  for (const x of [...ILLS, ...AID]) { for (const p of pairs(x)) { assert.equal(p.length, 2, x.t[0]); assert.ok(p[0] && !/[α-ωά-ώ]/i.test(p[0]), p[0]); assert.ok(/[α-ωά-ώ]/i.test(p[1]), p[1]); assert.doesNotMatch(p[1], /[α-ωά-ώ][a-z]|[a-z][α-ωά-ώ]/i, p[1]); } assert.match(x.from[1], /^https:\/\/www2?\.(nhs|cdc|sja|hse)\./); }
   for (const x of ILLS) assert.ok(x.signs && (x.now || x.call || x.first), x.t[0]);
   for (const l of [ILLS, AID].flatMap(a => ['', 'baby', 'child'].map(w => a.filter(x => (x.who || '') === w)))) for (const x of l) for (const word of x.name.replace(/\(\?:[^()]*\)\??|\([^()]*\)\??/g, '').split('|').filter(w => /^[a-zα-ω ]+$/.test(w))) assert.ok(l.filter(y => new RegExp(`^(?:${y.name})$`, 'u').test(word)).length <= 1, word);
   for (const q of ['flu symptoms', 'cold vs flu', 'how long does a cold last', 'migraine treatment', 'stroke symptoms']) assert.ok(unwell(q).lines.some(l => /no diagnosis/.test(l || '')), q);
@@ -52,4 +52,11 @@ test('every entry says it in both languages, names its page and is asked for by 
 
 test('they come before the readers that would only look the words up', () => {
   for (const q of ['covid symptoms', 'how long is covid contagious', 'how long does the flu last', 'how to do cpr', 'συμπτώματα γρίπης']) assert.equal(instant(q, DAY)?.kind, 'basic', q);
+});
+
+test('blood pressure, sleep, the back and what else people ask a search engine first', () => {
+  asks([['high blood pressure symptoms', 'Signs of high blood pressure'], ['how to lower blood pressure', 'What to do: high blood pressure'], ['συμπτώματα υψηλής πίεσης', 'Συμπτώματα: υψηλή πίεση'], ['low blood pressure symptoms', 'Signs of low blood pressure'], ['χαμηλή πίεση τι κάνω', 'Τι κάνεις: χαμηλή πίεση'], ['how to relieve constipation', 'What to do: constipation'], ['δυσκοιλιότητα τι κάνω', 'Τι κάνεις: δυσκοιλιότητα'], ['hangover cure', 'What to do: a hangover'], ['how long does a hangover last', 'How long it lasts: a hangover'], ['vertigo symptoms', 'Signs of vertigo'], ['ibs symptoms', 'Signs of irritable bowel syndrome'], ['back pain relief', 'What to do: back pain'], ['πονάει η μέση μου τι κάνω', 'Τι κάνεις: πόνος στη μέση'],
+    ['strep throat symptoms', 'Signs of strep A'], ['how to fall asleep fast', 'What to do: trouble sleeping'], ["can't sleep", 'What to do: trouble sleeping'], ['πώς να κοιμηθώ γρήγορα', 'Τι κάνεις: αϋπνία'], ['is shingles contagious', 'How long others can get it: shingles'], ['έρπης ζωστήρας συμπτώματα', 'Συμπτώματα: έρπης ζωστήρας']]);
+  asks(['blood pressure', 'constipation', 'the hangover', 'vertigo', 'vertigo movie', 'back pain', 'insomnia', 'how to fall asleep on a plane', 'tax relief', 'the cure', 'πώς να κοιμηθώ το μωρό', 'back'].map(q => [q, null]));
+  assert.match(unwell('normal blood pressure')?.ask || '', /^$/); assert.equal(instant('normal blood pressure', DAY).answer, 'Normal is below 120/80'); assert.equal(instant('πίεση ελαστικών', DAY).kind, 'basic'); assert.match(unwell('hangover cure').lines.join(' '), /No paracetamol/); assert.match(unwell('how to cure back pain').lines.join(' '), /both legs/);
 });
