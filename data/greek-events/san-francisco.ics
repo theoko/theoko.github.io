@@ -32,6 +32,16 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 12/23/2026 Saints and Feast
 URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:5svkkr-i4ic1i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T160000Z
+DTEND:20261223T170000Z
+SUMMARY:Royal Hours
+LOCATION:20104 Center Street\, Castro Valley
+DESCRIPTION:Resurrection Greek Orthodox Church
+URL:https://www.resurrectiongoc.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:192xqce-ewlh9n@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261223T163000Z
@@ -48,6 +58,16 @@ DTEND:20261223T213000Z
 SUMMARY:Akathist for the Nativity of Christ
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1g97904-1acmghu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T010000Z
+DTEND:20261224T020000Z
+SUMMARY:· Vesperal Liturgy
+LOCATION:20104 Center Street\, Castro Valley
+DESCRIPTION:Resurrection Greek Orthodox Church
+URL:https://www.resurrectiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:18ob84x-1gsvoua@greek-community-events
@@ -169,6 +189,16 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:jvfrpp-171epin@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T010000Z
+DTEND:20261225T020000Z
+SUMMARY:Great Vespers
+LOCATION:20104 Center Street\, Castro Valley
+DESCRIPTION:Resurrection Greek Orthodox Church
+URL:https://www.resurrectiongoc.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1af3be-8ikab5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T010000Z
@@ -261,6 +291,26 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 12/25/2026 Saints and Feast
 URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:13m0a2a-wtp9lg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T160000Z
+DTEND:20261225T170000Z
+SUMMARY:Orthros
+LOCATION:20104 Center Street\, Castro Valley
+DESCRIPTION:Resurrection Greek Orthodox Church
+URL:https://www.resurrectiongoc.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:wasdhd-e0mn69@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T161500Z
+DTEND:20261225T171500Z
+SUMMARY:08:15 Sunday after Nativity
+LOCATION:6430 Bose Lane\, San Jose
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://www.stbasil.com/new-events
+END:VEVENT
+BEGIN:VEVENT
 UID:13263o1-zzpmf5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T163000Z
@@ -295,6 +345,16 @@ DTEND:20261225T183000Z
 SUMMARY:Orthros + Liturgy
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yriarz-wspwox@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T170000Z
+DTEND:20261225T180000Z
+SUMMARY:Divine Liturgy
+LOCATION:20104 Center Street\, Castro Valley
+DESCRIPTION:Resurrection Greek Orthodox Church
+URL:https://www.resurrectiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:12ujd68-138z51d@greek-community-events
@@ -489,6 +549,16 @@ DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:g6prv5-1bhyv67@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T161500Z
+DTEND:20261227T171500Z
+SUMMARY:and Divine Liturgy
+LOCATION:6430 Bose Lane\, San Jose
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://www.stbasil.com/new-events
+END:VEVENT
+BEGIN:VEVENT
 UID:1qyvyt9-1llh0w6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T161500Z
@@ -583,6 +653,16 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:qtk3vm-7iontf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T190000Z
+DTEND:20261227T200000Z
+SUMMARY:08:15 11:00 Google Calendar ICS\, Orthros
+LOCATION:6430 Bose Lane\, San Jose
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://www.stbasil.com/new-events
+END:VEVENT
+BEGIN:VEVENT
 UID:8594i6-2c5pnu@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261228
@@ -644,6 +724,16 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 12/29/2026 Saints and Feast
 URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1048d14-1jske1w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261230T020000Z
+DTEND:20261230T030000Z
+SUMMARY:18:00 Vesperal Liturgy to Commemorate the Saints of the Week
+LOCATION:6430 Bose Lane\, San Jose
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://www.stbasil.com/new-events
+END:VEVENT
+BEGIN:VEVENT
 UID:x8u1dk-69zosx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261230T020000Z
@@ -686,6 +776,16 @@ DTEND:20261230T183000Z
 SUMMARY:Martyr Anysia Orthros & Liturgy
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zllq5m-63s9cm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T020000Z
+DTEND:20261231T030000Z
+SUMMARY:18:00 Great\, Vespers starting
+LOCATION:6430 Bose Lane\, San Jose
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://www.stbasil.com/new-events
 END:VEVENT
 BEGIN:VEVENT
 UID:v7awcn-1ia22w@greek-community-events
@@ -777,6 +877,15 @@ DTEND:20270101T181500Z
 SUMMARY:Orthros & Liturgy
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:k9sydo-1n89774@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T163000Z
+DTEND:20270101T183000Z
+SUMMARY:Circumcision of our Lord & St. Basil the Great Orthros & Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1javpyw-10q6u63@greek-community-events
@@ -902,6 +1011,17 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 01/02/2027 Saints and Feast
  genes of Parios\; Theopemptos\; Theodota\, Mother of the Holy A\nSaints C
  onstantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:9u5rll-1q1f35p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T163000Z
+DTEND:20270102T180000Z
+SUMMARY:St. Seraphim of Sarov & St. Sylvester Pre-Communion Prayers & Litu
+ rgy
+DESCRIPTION:Pre-Communion Prayers 8:30 am\, Divine Liturgy 8:45 am\nHoly T
+ rinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:15h1kku-myvsk8@greek-community-events
@@ -1125,6 +1245,16 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:zk6nzr-xep8f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270104T163000Z
+DTEND:20270104T180000Z
+SUMMARY:Synaxis of the Seventy Apostles Pre-Communion Prayers & Liturgy
+DESCRIPTION:Pre-Communion Prayers 8:30 am\, Divine Liturgy 8:45 am\nHoly T
+ rinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:kz36wc-1a5dr7k@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270105
@@ -1158,6 +1288,15 @@ DTEND;VALUE=DATE:20270106
 SUMMARY:Theophany Eve - Strict Fasting
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tth9kr-1emd8cc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T163000Z
+DTEND:20270105T180000Z
+SUMMARY:Great & Royal Hours of Theophany
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ypbyy3-unlnyf@greek-community-events
@@ -1205,6 +1344,15 @@ DTEND:20270106T033000Z
 SUMMARY:Vesperal Divine Liturgy & Holy Water
 DESCRIPTION:Eve of Theophany\nAnnunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qccd1x-f6czno@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T020000Z
+DTEND:20270106T040000Z
+SUMMARY:Vesperal Divine Liturgy and Great Blessing of the Waters
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:6wkyje-j0xo4n@greek-community-events
@@ -1308,6 +1456,16 @@ DTEND:20270106T190000Z
 SUMMARY:Orthros & Divine Liturgy & Blessing of the water
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:198qj2l-1n2o7e1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T163000Z
+DTEND:20270106T191500Z
+SUMMARY:Theophany Orthros\, Divine Liturgy\, and Great Blessing of the Wat
+ ers
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:dcdzm4-19iy33x@greek-community-events
@@ -1438,6 +1596,15 @@ DTEND:20270107T183000Z
 SUMMARY:Orthros + Liturgy
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5kx427-jz4erq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T163000Z
+DTEND:20270107T183000Z
+SUMMARY:Synaxis of John the Baptist Orthros & Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1kmepdm-14dqbmv@greek-community-events
@@ -1812,6 +1979,15 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 01/11/2027 Saints and Feast
 URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:yytt8c-1wvcms1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270111T163000Z
+DTEND:20270111T183000Z
+SUMMARY:St. Theodosios the Cenobiarch Orthros & Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:cbadtu-zdz2nw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270111T173000Z
@@ -1846,6 +2022,16 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 01/12/2027 Saints and Feast
   Virgin-Martyr\; Peter of Absalom\; Benedict Epistle Reading\nSaints Cons
  tantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1e7kkj5-1ijc05g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270112T163000Z
+DTEND:20270112T180000Z
+SUMMARY:St. Tatiana Pre-Communion Prayers & Liturgy
+DESCRIPTION:Pre-Communion Prayers 8:30 am\, Divine Liturgy 8:45 am\nHoly T
+ rinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1h0f9je-17zbitl@greek-community-events
@@ -1929,6 +2115,15 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 01/14/2027 Saints and Feast
 URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1ysqgxi-18wfsn6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T163000Z
+DTEND:20270114T183000Z
+SUMMARY:Leavetaking of Theophany Orthros & Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1e68hao-1qa8i6r@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270115T010000Z
@@ -1949,6 +2144,17 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 01/15/2027 Saints and Feast
   Spirit is love\, joy\, peace\, patience\, kindness\, goodness\,\nAnnunci
  ation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1txgic8-87czj9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270115T163000Z
+DTEND:20270115T180000Z
+SUMMARY:Sts. Paul of Thebes & John the Hut-Dweller Pre-Communion Prayers &
+  Liturgy
+DESCRIPTION:Pre-Communion Prayers 8:30 am\, Divine Liturgy 8:45 am\nHoly T
+ rinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:4lskhj-88lzkw@greek-community-events
@@ -1984,6 +2190,16 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 01/16/2027 Saints and Feast
  \, Elasippos\, Mesippos\, and Neonilla Epistle Reading: Acts \nSaints Con
  stantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:5cwu7g-1uc61q0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T163000Z
+DTEND:20270116T180000Z
+SUMMARY:Chains of the Apostle Peter Pre-Communion Prayers & Liturgy
+DESCRIPTION:Pre-Communion Prayers 8:30 am\, Divine Liturgy 8:45 am\nHoly T
+ rinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:18nsr9z-100sjq9@greek-community-events
@@ -2272,6 +2488,15 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1at9yxk-vt7odi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T163000Z
+DTEND:20270118T183000Z
+SUMMARY:Sts. Athanasios & Cyril of Alexandria Orthros & Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:uf4w05-o2twlf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270118T173000Z
@@ -2302,6 +2527,17 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 01/19/2027 Saints and Feast
   Gregory the Theologian\; Branwallader\, Bishop of Jersey Epis\nAnnunciat
  ion Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kf4c7n-1bblgax@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270119T163000Z
+DTEND:20270119T180000Z
+SUMMARY:Sts. Makarios the Great & Mark of Ephesus Pre-Communion Prayers & 
+ Liturgy
+DESCRIPTION:Pre-Communion Prayers 8:30 am\, Divine Liturgy 8:45 am\nHoly T
+ rinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:za0kdn-qzaxp8@greek-community-events
@@ -2348,6 +2584,15 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:g8iw3p-1x444jt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T163000Z
+DTEND:20270120T183000Z
+SUMMARY:St. Euthymios the Great Orthros & Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:6zruqv-xozb1s@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270121T010000Z
@@ -2368,6 +2613,16 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 01/21/2027 Saints and Feast
  s 1:12-20 Brethren\, I want you to know that what has happene\nAnnunciati
  on Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:w9e3fm-6fc3mu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T163000Z
+DTEND:20270121T180000Z
+SUMMARY:St. Maximos the Confessor Pre-Communion Prayers & Liturgy
+DESCRIPTION:Pre-Communion Prayers 8:30 am\, Divine Liturgy 8:45 am\nHoly T
+ rinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:yfiqf-5kjerp@greek-community-events
@@ -2693,6 +2948,15 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:13v5adf-19gganu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T163000Z
+DTEND:20270125T183000Z
+SUMMARY:St. Gregory the Theologian Orthros & Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1qkxcs5-n17a2f@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270125T173000Z
@@ -2762,6 +3026,15 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.saintnicholas.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1k7s8ti-o3sxn4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T163000Z
+DTEND:20270127T183000Z
+SUMMARY:Relics of St. John Chrysostom Orthros & Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:125mi62-11fhm1l@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270128T010000Z
@@ -2800,6 +3073,16 @@ DTEND;VALUE=DATE:20270129
 SUMMARY:Sts. Ephraim The Syrian & Isaac of Ninevah
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:134o865-jmr91t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T163000Z
+DTEND:20270128T180000Z
+SUMMARY:St. Ephraim the Syrian Pre-Communion Prayers & Liturgy
+DESCRIPTION:Pre-Communion Prayers 8:30 am\, Divine Liturgy 8:45 am\nHoly T
+ rinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1qxt4xs-1275u72@greek-community-events
@@ -2844,6 +3127,16 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 01/29/2027 Saints and Feast
   Reading: Hebrews 10:32-38 Brethren\, recall the former da\nSaints Consta
  ntine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ntzymo-h1nm1a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270129T163000Z
+DTEND:20270129T180000Z
+SUMMARY:Relics of St. Ignatius Pre-Communion Prayers & Liturgy
+DESCRIPTION:Pre-Communion Prayers 8:30 am\, Divine Liturgy 8:45 am\nHoly T
+ rinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1grig70-1nstgzv@greek-community-events
@@ -2918,6 +3211,15 @@ DTEND:20270130T183000Z
 SUMMARY:Orthros and Liturgy
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:cposal-1l6754c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T163000Z
+DTEND:20270130T183000Z
+SUMMARY:Three Hierarchs Orthros & Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:15macjf-khp5e9@greek-community-events
