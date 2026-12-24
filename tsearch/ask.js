@@ -6,7 +6,7 @@ import { counted, symbolOf } from '../stock-trends/market.js';
 import { events, findCompany } from '../stock-trends/following.js';
 import { title as proper } from '../stock-trends/daily.js';
 import { BANDS, PARTS, bandOf, rowOf, verdict } from '../stock-trends/gauge.js';
-import { CITIES } from '../greek-events/cities.js';
+import { CITIES } from '../greek-events/cities.js'; import { sortDays } from '../greek-events/daynames.js';
 import { AskError, check, day, text, tool, whole, yes } from '../assets/lib/tools.js';
 
 export const TOOLS = [
@@ -90,7 +90,7 @@ export function asker(get, clock = Date.now) {
     },
     async greek_events({ city, from, days, regular }) {
       const q = words(city).join(' '), c = CITIES.find(x => x.id === city || words(x.en).join(' ') === q || words(x.el).join(' ') === q) || CITIES.find(x => (' ' + words(`${x.en} ${x.el}`).join(' ') + ' ').includes(` ${q} `)); if (!c) throw new AskError(`No calendar for "${city}". Cities: ${CITIES.map(x => x.en).join(', ')}.`);
-      const j = await get(`greek-events/${c.id}.json`), a = from || todayIn(j.tz || c.tz, clock()), z = plus(a, days), l = j.events.filter(e => e.start.slice(0, 10) < z && (e.start.slice(0, 10) >= a || (e.end || '').slice(0, 10) > a)), show = l.filter(e => regular || e.kind !== 'regular').sort((x, y) => x.start.localeCompare(y.start)), hid = l.length - show.length;
+      const j = await get(`greek-events/${c.id}.json`), a = from || todayIn(j.tz || c.tz, clock()), z = plus(a, days), l = sortDays(j.events).filter(e => e.kind !== 'day').filter(e => e.start.slice(0, 10) < z && (e.start.slice(0, 10) >= a || (e.end || '').slice(0, 10) > a)), show = l.filter(e => regular || e.kind !== 'regular').sort((x, y) => x.start.localeCompare(y.start)), hid = l.length - show.length;
       const head = `Greek community events in ${c.en}, ${a} to ${plus(z, -1)}, in the time of the city. Read ${when(j.updated)} from ${many(j.sources.filter(s => s.events > 0).length, 'calendar')}.`, rest = hid ? `${many(hid, 'regular item')}, such as classes and office hours, are left out. Ask with regular set to true to see them.` : ''; if (!show.length) return [head, 'Nothing is listed.', rest].filter(Boolean).join('\n');
       return [head, ...show.slice(0, 60).map(e => `- ${e.start.slice(0, 10)}${e.allDay || e.start.length < 11 ? '' : ` ${e.start.slice(11, 16)}`}: ${e.title}${e.place ? `, ${e.place}` : ''}. ${e.source}. ${e.url}`), show.length > 60 && `and ${show.length - 60} more. Ask for fewer days.`, rest, `Times can change, so check the link before going.`].filter(Boolean).join('\n');
     },

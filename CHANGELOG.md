@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 3.69.0 (2026-12-24)
+
+- Greek Events: lines of a parish calendar that only name the day, such as "Trypho the Martyr" or "Fasting Day", no longer stand among the church services. They were 832 of 2,977. They have a choice of their own, "Saints and feasts of the day". A great feast or the church's own stays among the services as long as its calendar gives no hour for that day, and the card then says "Hour on its site" instead of "All day".
+- The calendars to subscribe to, the churches of each feast, the counts of the cities and the tool `greek_events` for Claude follow the same rule.
+
 ## 3.68.0 (2026-12-24)
 
 - Stock Trends: an insider's sale says "Options or grant" when all of its shares had come in on the same day, from options that were exercised or units that were paid out. The same Form 4 lists both, so no footnote has to say it. Shares that the company kept for taxes are taken off first, and a sale with some shares from before keeps its old label. A plan, taxes or an offering still come first. The person still chose the day, so Sentiment counts these sales as before.
