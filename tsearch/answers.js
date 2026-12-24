@@ -10,7 +10,7 @@ export const PROJECTS = [
   { id: 'getmycoat', name: 'GetMyCoat', about: 'A coat check for venues that runs on a phone, with QR codes in place of paper tickets.', keys: 'getmycoat coat check cloakroom qr ticket venue nightclub γκαρνταρομπα' },
   { id: 'dev-env-ai', name: 'Dev Env AI', about: 'Describe your stack and get the install commands for your computer, with an AI model that runs in the page.', keys: 'dev env ai development environment install setup vscode ollama' },
   { id: 'filing-search', name: 'Filing search', about: 'Opens a company’s quarterly report and finds the sentences that name a phrase and state an amount, with the ones that the filter lost.', keys: 'filing search 10-q sec edgar tariff refund quarterly report sentences python' },
-  { id: 'greece-news-sites', name: 'Greece news sites', about: 'The news sites of Greece in the order of how many people in Greece open them, with the local papers of every region and what went up or down in a year.', keys: 'greek news media newspapers local list ranking python εφημεριδεσ ειδησεισ τοπικα νεα' },
+  { id: 'greece-news-sites', name: 'Greece news sites', about: 'The news sites of Greece in the order of how often they are opened in Greece, with the local papers of every region and what went up or down in a year.', keys: 'greek news media newspapers local list ranking python εφημεριδεσ ειδησεισ τοπικα νεα' },
 ];
 /** Work that is public on GitHub and has no page here. `old`: finished and archived. Its name is a common word in most cases, so it is found on the projects tab only. */
 export const CODE = [

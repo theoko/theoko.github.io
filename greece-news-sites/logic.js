@@ -1,4 +1,4 @@
-// The news sites of Greece, in the order of how many people in Greece open them. No network and no DOM.
+// The news sites of Greece, in the order of how often they are opened in Greece. No network and no DOM.
 // It began as update.py in github.com/theoko/greece-news-sites. The order comes from the Chrome UX Report, which puts every site of a country in a group once a month: the top 1,000, the top 5,000 and so on.
 export const GROUPS = [1000, 5000, 10000, 50000, 100000, 500000, 1000000];
 /** Raise it when a rule below changes, so that the collector reads the months again. */
