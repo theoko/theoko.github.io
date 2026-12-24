@@ -58,3 +58,6 @@ test('the search boxes over the tables: all the words, the names that people use
   const sale = ['GOOGL', 'Alphabet Inc.', 'Sample Person'], trade = ['Ann Example', 'GOOG', 'Alphabet Inc. - Class C', 'TX12'], note = ['MSFT', 'Microsoft Corp', 'José Sample'];
   assert.ok(has('google', ...sale)); assert.ok(has('Google', ...trade)); assert.ok(has('alphabet', ...sale)); assert.ok(has('sample alphabet', ...sale)); assert.ok(!has('google', ...note)); assert.ok(has('jose', ...note)); assert.ok(has('', ...note)); assert.ok(has(' ', ...note)); assert.ok(has('texas', ...trade)); assert.ok(has('tx12', ...trade)); assert.ok(!has('ohio', ...trade)); assert.ok(!has('texas', ...sale)); assert.ok(!has('constructor', ...sale)); assert.ok(has('msft', 'MSFT', null, undefined));
 });
+test('a list of names can use another way to find a company', () => {
+  const all = [['AAA', 1, 'Aaa Corp'], ['BBB', 2, 'Bbb Corp']]; assert.deepEqual(readList(all, 'aaa corp, something', (l, q) => (q === 'something' ? l[1] : l[0])).found.map(x => x.t), ['AAA', 'BBB']);
+});
