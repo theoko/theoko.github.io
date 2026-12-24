@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.146.0 (2026-12-24)
+
+- tSearch answers what people ask when they are ill: "flu symptoms", "how long does a cold last", "how long is chickenpox contagious", "cold vs flu", "covid or flu", "how to get rid of a cold", "panic attack symptoms", "how to lower a fever", "συμπτώματα διαβήτη", for 38 illnesses, in English and Greek. It is what the health services of England and the United States tell everybody, said shortly, with the page it comes from, when to see a doctor, and that it is no diagnosis.
+- tSearch: where every minute counts ("heart attack symptoms", "συμπτώματα εγκεφαλικού", "meningitis symptoms") the answer is to call 112, and the signs come after it.
+- tSearch: first aid step by step: "how to do cpr", "choking", "how to stop a nosebleed", "burn first aid", "bee sting", "jellyfish sting", "snake bite", "sprained ankle", "seizure first aid", "έγκαυμα τι κάνω", "πνίγεται το μωρό". CPR and choking have steps of their own for a baby and for a child, and a fever in a child its own answer.
+- tSearch: whoever writes that they want to die sees the number of someone who listens, in the web tab and in the AI tab, and no results. "Suicide hotline", also with a country, "domestic violence hotline", "με χτυπάει ο άντρας μου", "child helpline", "poison control number" and "κέντρο δηλητηριάσεων" give the number too. A tap on a number calls it.
+
 ## 3.145.0 (2026-12-24)
 
 - Dev Env AI makes a bot: "a Discord bot in Python", "telegram bot with node" or just "a bot", also in Greek, now ends in an installed project with a file that answers "hello". It reads the token of the bot from a file that is kept out of git and says so when there is none. The four libraries were installed and started on Linux, macOS and Windows; none was tried with a real token.
