@@ -926,6 +926,15 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
+UID:1lyo5h6-zjrv8h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:🍇 Timothy the Apostle of the 70
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:zg3vef-p0d2bo@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270122T183000Z
