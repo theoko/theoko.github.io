@@ -176,7 +176,7 @@ const KEYS = WORDS.flatMap(([keys, en]) => keys.map(k => [k, en])).sort((a, b) =
 const fit = (w, k) => (k[0] === '=' ? w === k.slice(1) : w.startsWith(k));
 
 /** Is this documentation in Greek itself? Then a Greek question needs no other words. `df` counts in how many sections a word stands. */
-export const inGreek = df => { let n = 0; for (const w of df.keys()) if (/\p{Script=Greek}{3}/u.test(w) && ++n > 40) return true; return false; };
+export const inGreek = df => { let n = 0; for (const w of df.keys()) if (/\p{Script=Greek}{3}/u.test(w) && ++n > 40) return true; return n > df.size / 3; };
 /** The question with its Greek words in English, or null when it has none. Words that the table does not know stay as they are, so that the page can say that it missed them. */
 export function inEnglish(question) {
   if (!/\p{Script=Greek}{2}/u.test(question)) return null; const what = /^\W*τι (?:ειναι|σημαινει|εννοει) /u.test(plain(question)), all = question.match(/[\p{L}\p{N}_.+#-]*[\p{L}\p{N}_+#]/gu) || [], bare = all.map(plain), out = [];

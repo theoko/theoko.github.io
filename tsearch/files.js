@@ -5,7 +5,9 @@ import { readPdf } from './pdf.js';
 export class FileError extends Error {}
 export const LIMIT = 60e6, PIECE = 1400, MOST = 20000;
 const NAMES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', mdash: '—', ndash: '–', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', laquo: '«', raquo: '»', copy: '©', euro: '€', middot: '·', bull: '•', shy: '' };
-const letters = s => s.replace(/&(#x[0-9a-f]{1,6}|#\d{1,7}|[a-z]{2,8});/gi, (m, x) => { if (x[0] !== '#') return NAMES[x.toLowerCase()] ?? m; const n = /^#x/i.test(x) ? parseInt(x.slice(2), 16) : +x.slice(1); return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : ''; }), flat = s => s.replace(/\s+/g, ' ').trim();
+/** Text with its entities, such as &amp;, as letters. */
+export const letters = s => s.replace(/&(#x[0-9a-f]{1,6}|#\d{1,7}|[a-z]{2,8});/gi, (m, x) => { if (x[0] !== '#') return NAMES[x.toLowerCase()] ?? m; const n = /^#x/i.test(x) ? parseInt(x.slice(2), 16) : +x.slice(1); return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : ''; });
+const flat = s => s.replace(/\s+/g, ' ').trim();
 const base = path => path.split('/').pop(), stem = path => base(path).replace(/\.[a-z0-9]{1,8}$/i, '') || base(path), ending = path => (/\.([a-z0-9]{1,8})$/i.exec(path)?.[1] || '').toLowerCase();
 
 /** The text of a web page as Markdown: headings as "# …", paragraphs with an empty line between them. */

@@ -22,6 +22,9 @@ test('the ranking finds at least what the changelog and the page say, and all of
   const [own, tuned, held] = [PROJECT, TUNED, HELD].map(l => sums(trial(l, FINDER, FIRST, find))); assert.deepEqual([own.asked, own.nowTop, own.firstTop, own.silent, own.talked], [7, 7, 4, 0, 0]); assert.deepEqual([tuned.asked, tuned.nowTop, tuned.nowThree, tuned.firstTop, tuned.silent, tuned.talked], [177, 148, 171, 92, 7, 2]); assert.deepEqual(held, { asked: 45, none: 7, firstTop: 21, firstThree: 34, nowTop: 31, nowThree: 38, silent: 6, near: 3, talked: 1 });
   const log = fs.readFileSync(new URL('../CHANGELOG.md', import.meta.url), 'utf8'); assert.ok(log.includes(`comes first ${held.nowTop} times and is among the first three ${held.nowThree} times`)); assert.ok(log.includes(`${COUNTED[0]} and ${COUNTED[1]} at the first count`));
 });
+test('the page and the README say how many questions the test runs', () => {
+  const n = PROJECT.length + TUNED.length + HELD.length; for (const f of ['../supportbot/index.html', '../README.md']) assert.ok(fs.readFileSync(new URL(f, import.meta.url), 'utf8').includes(`${n} questions with known answers`), `${f}: ${n}`);
+});
 test('it does not answer what the docs do not have, and names the missing words', () => {
   const ask = q => FINDER.covers(q, FINDER.search(q)); assert.deepEqual([ask('How do I use MongoDB transactions with FastAPI?').sure, ask('How do I use MongoDB transactions with FastAPI?').missing], [false, ['mongodb']]); assert.deepEqual(ask('How do I bake sourdough bread?').unknown, ['bake', 'sourdough', 'bread']); assert.equal(ask('').sure, false); assert.deepEqual(FINDER.search('the of and'), []); assert.ok(ask('How do I log in?').share > 0.5); assert.equal(NO_ANSWER, 'I don’t know based on the docs.');
 });
