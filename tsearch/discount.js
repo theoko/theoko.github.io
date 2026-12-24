@@ -1,0 +1,16 @@
+// "80 ευρώ με έκπτωση 20%", "20% discount on 80", "έκπτωση 30% σε 50 ευρώ", "80 after 20% off, original price": what a price becomes, what is saved, and the way back. sums.js reads the shorter forms. No DOM and no network here.
+import { fold } from './figures.js';
+
+const EN = new Set('what is the a an of off on for with at to and after discount discounted sale price final new cost costs how much will i pay do it be if euro euros dollar dollars pound pounds eur usd gbp per cent percent reduced reduction by from calculate calculator save item original before was old'.split(' ')), GR = new Set('ποσο κανει κανουν ειναι κοστιζει πληρωνω πληρωσω θα το τα η οι την τησ του με σε στο στα στισ στην για απο αν εχει εχω εκπτωση εκπτωσησ εκπτωσεισ εκπτωσεων μειωση μειωμενο τιμη τιμησ τελικη νεα αρχικη παλια πριν μετα ευρω δολαρια τοισ εκατο υπολογισμοσ υπολογισε ποια ποιο τι ηταν και κατι κοστισε γινεται'.split(' '));
+/** { kind: 'handy', … } in the shape of handy.js, or null. */
+export function discount(text) {
+  const s = fold(String(text)).replace(/τοισ εκατο|per ?cent(?!age)/g, '%').replace(/(\d)\s+%/g, '$1%').replace(/[?;!:()]+|[.,](?!\d)/g, ' ').replace(/\s+/g, ' ').trim(); if (s.length < 8 || s.length > 90) return null; const el = /[α-ω]/.test(s), t = (en, gr) => (el ? gr : en);
+  if (!/discount|sale|reduc| off|εκπτωσ|μειωσ|μειωμεν|- ?\d+(?:[.,]\d+)?%/.test(s)) return null; const p = s.match(/\d+(?:[.,]\d+)?%/g) || []; if (p.length !== 1) return null; const sign = /€|euro|eur\b|ευρω/.test(s) ? '€' : /\$|dollar|usd|δολαρια/.test(s) ? '$' : /£|pound|gbp/.test(s) ? '£' : el ? '€' : '';
+  const r = s.replace(p[0], ' ').replace(/[€$£]/g, ' ').replace(/(?:^| )- ?(?= |$)/g, ' ').replace(/\s+/g, ' ').trim(), n = r.match(/\d+(?:[.,]\d+)*/g) || []; if (n.length !== 1 || !r.replace(n[0], ' ').split(' ').every(w => !w || (el ? GR.has(w) || EN.has(w) : EN.has(w)))) return null;
+  // 1.250,50 in Greek and 1,250.50 in English: a sign with three digits behind it parts thousands.
+  const raw = n[0], v = +(/[.,]\d{3}(?![\d])/.test(raw) && !/[.,]\d{1,2}$/.test(raw) ? raw.replace(/[.,]/g, '') : raw.replace(/[.,](?=.*[.,])/g, '').replace(',', '.')), q = +p[0].slice(0, -1).replace(',', '.'); if (/^20[23]\d$/.test(raw) && !sign && /sale|εκπτωσεισ/.test(s)) return null; if (!(v > 0 && v < 1e9) || !(q > 0 && q < 100)) return null;
+  const back = /original|before|\bwas\b|old price|αρχικη|παλια|πριν|ηταν/.test(s), show = x => { const y = Math.round(x * 100) / 100, a = y.toLocaleString(el ? 'el-GR' : 'en-US', { minimumFractionDigits: Number.isInteger(y) ? 0 : 2, maximumFractionDigits: 2 }); return !sign ? a : el || sign === '€' ? (el ? `${a} ${sign}` : `${sign}${a}`) : `${sign}${a}`; }, per = `${String(q).replace('.', el ? ',' : '.')}%`;
+  const card = (ask, answer, lines) => ({ kind: 'handy', label: t('DISCOUNT', 'ΕΚΠΤΩΣΗ'), ask, answer, lines, note: '', el });
+  if (back) { const was = v / (1 - q / 100); return card(t(`${show(v)} after ${per} off. Before it was`, `${show(v)} μετά από έκπτωση ${per}. Πριν ήταν`), show(was), [t(`${show(was - v)} less.`, `${show(was - v)} λιγότερα.`)]); }
+  const now = Math.round(v * (100 - q)) / 100; return card(t(`${show(v)} with ${per} off`, `${show(v)} με έκπτωση ${per}`), show(now), [t(`You save ${show(v - now)}.`, `Γλιτώνεις ${show(v - now)}.`)]);
+}
