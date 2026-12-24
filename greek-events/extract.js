@@ -91,7 +91,7 @@ export function classify(list) {
   const again = tally(clear); return clear.map(e => (e.kind === 'event' && again(e) ? { ...e, kind: 'regular' } : e));
 }
 /** Events that an earlier night wrote down, sorted by the rules of today. */
-export const sortAgain = list => list.map(e => (e.kind === 'event' ? { ...e, kind: kindOf(e.title) } : e));
+export const sortAgain = list => list.map(e => (e.kind === 'day' ? { ...e, kind: 'service' } : e)).map(e => (e.kind === 'event' ? { ...e, kind: kindOf(e.title) } : e));
 
 // ---------- iCalendar ----------
 const unesc = s => s.replace(/\\n/gi, ' ').replace(/\\([,;\\])/g, '$1');
