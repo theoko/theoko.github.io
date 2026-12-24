@@ -44,7 +44,11 @@ test('windows: PHP gets the usual parts turned on, and Composer a folder of its 
   assert.match(l[1], /https:\/\/getcomposer\.org\/download\/latest-stable\/composer\.phar/); assert.match(l[2], /SetEnvironmentVariable\('Path'/); assert.doesNotMatch(l.join('\n'), /"|\$\{/, 'VS Code could not run it');
   const away = undo(on('composer')), c = away.find(s => s.id === 'composer'); assert.match(c.commands[0], /-notlike/); assert.equal(c.commands[1], "Remove-Item -Recurse -Force ($env:LOCALAPPDATA + '\\Programs\\Composer')"); assert.match(undoScript(on('composer')), /if \(-not \(Test-Path \(\$env:LOCALAPPDATA \+ '\\Programs\\Composer\\composer\.phar'\)\)\)/); assert.equal(away.find(s => s.id === 'php').commands.length, 1);
 });
-test('windows: Elixir comes after the Erlang that it runs on', () => { assert.deepEqual(of('elixir').slice(0, 2).map(c => c.split(' ').at(-1)), ['Erlang.ErlangOTP', 'Elixir.Elixir']); assert.equal(undo(on('elixir'))[0].commands.length, 2); });
+test('windows: Elixir comes after the Erlang that it runs on, and both folders are in the Path before mix is asked', () => {
+  const c = of('elixir'); assert.deepEqual(c.filter(x => x.startsWith('winget')).map(x => x.split(' ').at(-1)), ['Erlang.ErlangOTP', 'Elixir.Elixir']); assert.match(c[1], /^\$d = \(Get-Item \$env:ProgramFiles\\erl\*\\bin /); assert.match(c[3], /^\$d = \(Get-Item \$env:ProgramFiles\\Elixir\\bin /); assert.deepEqual(c.slice(4), [PATH, 'mix local.hex --force']);
+  assert.match(on('elixir').steps[0].why, /after each one puts them there$/); const away = undo(on('elixir'))[0].commands; assert.deepEqual(away.map(x => x.split(' ')[0]), ['$u', 'winget', '$u', 'winget']); assert.match(away[1], /Elixir\.Elixir$/); assert.match(away[3], /ErlangOTP$/);
+});
+test('git comes before the projects that ask for it while they are made', () => { for (const name of ['Ruby on Rails', 'Phoenix']) assert.equal(STACKS.find(s => s.name === name).tools[0], 'git', name); });
 test('windows: a task goes on when winget only says that a tool is there already', () => {
   const run = editorFiles({ tools: ['postgres', 'composer'] })[0].text, of = n => JSON.parse(run).tasks.find(t => t.label.startsWith('Install ' + n)).windows.command; for (const n of ['PostgreSQL', 'PHP', 'Composer']) assert.doesNotMatch(of(n), /'User'\) \}; if \(\$LASTEXITCODE\)|php\.ini'\) \} \}; if \(\$LASTEXITCODE\)/, n); assert.match(of('Composer'), /' %\*'\) \}; if \(\$LASTEXITCODE\) \{ exit \$LASTEXITCODE \}/);
 });

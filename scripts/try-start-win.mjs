@@ -3,13 +3,15 @@
 // Usage: node scripts/try-start-win.mjs [node|python|other|a framework ...]   It removes and installs programs, so it runs only on a Windows of GitHub Actions, which is thrown away afterwards. It accepts no terms: a package that asks a person for that is reported, and its frameworks are left out.
 import fs from 'node:fs'; import net from 'node:net'; import os from 'node:os'; import path from 'node:path'; import { spawn, spawnSync } from 'node:child_process';
 import { STACKS } from '../dev-env-ai/registry.js'; import { plan, script } from '../dev-env-ai/planner.js'; import { begin, typing } from '../dev-env-ai/start.js'; import { STOP } from '../dev-env-ai/follow.js';
-const want = process.argv.slice(2), groupOf = s => (['node', 'python'].includes(s.tools[0]) ? s.tools[0] : 'other'), stacks = STACKS.filter(s => !want.length || want.includes(s.name) || want.includes(groupOf(s)));
+/** A name with spaces, such as Ruby on Rails, can be said with one of its short words. */
+const full = n => (['node', 'python', 'other'].includes(n) ? n : STACKS.find(s => s.name === n || s.words.includes(n.toLowerCase()))?.name || n);
+const want = process.argv.slice(2).map(full), groupOf = s => (['node', 'python'].includes(s.tools[0]) ? s.tools[0] : 'other'), stacks = STACKS.filter(s => !want.length || want.includes(s.name) || want.includes(groupOf(s)));
 if (!stacks.length) { console.error('Usage: node scripts/try-start-win.mjs [node|python|other|a framework ...]'); process.exit(2); }
 if (!process.env.GITHUB_ACTIONS || process.platform !== 'win32') { console.error('This removes and installs programs. It runs only on a Windows of GitHub Actions.'); process.exit(2); }
 
 // Large programs and database servers that the first start does not need, as in try-start.mjs, and what stands in for the start where a window would open or a server is missing.
 const LEAVE = ['androidstudio', 'mongodb', 'mysql', 'postgres'], PROOF = { Electron: 'npm run package', Tauri: "npm run tauri build '--' --no-bundle", 'MERN stack, the server': 'node --check server.js' };
-const dir = fs.mkdtempSync(path.join(os.homedir(), 'start-')), sleep = ms => new Promise(ok => setTimeout(ok, ms)), tail = (s, n = 25) => s.replace(/\x1b\[[\d;?]*[A-Za-z]/g, '').split(/[\r\n]+/).filter(l => /[\p{L}\p{N}]/u.test(l)).slice(-n).join('\n'), SHELL = ['-NoProfile', '-ExecutionPolicy', 'Bypass']; let calls = 0, failed = 0;
+const dir = fs.mkdtempSync(path.join(os.homedir(), 'start-')), sleep = ms => new Promise(ok => setTimeout(ok, ms)), tail = (s, n = 25) => s.replace(/\x1b\[[\d;?]*[A-Za-z]/g, '').split(/[\r\n]+/).filter(l => !/^\s+(from )?\S.*:\d+:in\b/.test(l)).filter(l => /[\p{L}\p{N}]/u.test(l)).slice(-n).join('\n'), SHELL = ['-NoProfile', '-ExecutionPolicy', 'Bypass']; let calls = 0, failed = 0;
 /** The output goes to a file, because a program that an installer leaves running would keep a pipe open. */
 const run = (args, { minutes = 10, ...o } = {}) => { const said = path.join(dir, `said-${++calls}.txt`), fd = fs.openSync(said, 'w'); let r; try { r = spawnSync('powershell', [...SHELL, ...args], { timeout: minutes * 60e3, killSignal: 'SIGKILL', ...o, stdio: ['ignore', fd, fd] }); } finally { fs.closeSync(fd); } return { good: r.status === 0, late: r.error?.code === 'ETIMEDOUT', out: fs.readFileSync(said, 'utf8') }; };
 const ps = (text, o) => run(['-Command', text], o);

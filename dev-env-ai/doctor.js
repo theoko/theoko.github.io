@@ -66,7 +66,7 @@ export function beside(id, want, os) {
   if (id === 'python') return [...(os === 'mac' ? ['brew install uv'] : os === 'win' ? ['winget install --source winget --exact --id astral-sh.uv'] : os === 'linux' ? ['sudo apt-get install -y pipx', 'pipx install uv'] : [install[os]('uv')]), `uv python install ${v.slice(0, 2).join('.')}`]; return null;
 }
 
-/** The names of our tools at endoflife.date. Rust is missing because the page asks rustup for its version, not the compiler. */
+/** The names of our tools at endoflife.date. Rust is missing because the page asks rustup or cargo for a version, not the compiler. */
 export const SLUGS = { node: 'nodejs', python: 'python', java: 'eclipse-temurin', go: 'go', php: 'php', ruby: 'ruby', dotnet: 'dotnet', postgres: 'postgresql', mysql: 'mysql', mongodb: 'mongodb', redis: 'redis', nginx: 'nginx', kubectl: 'kubernetes', terraform: 'terraform', docker: 'docker-engine', gradle: 'gradle', maven: 'apache-maven', composer: 'composer', kotlin: 'kotlin', deno: 'deno', bun: 'bun', elixir: 'elixir', perl: 'perl', tomcat: 'tomcat' };
 /** An answer of its API as [line, end of fixes, newest version], newest line first. The end is a date, true when it is over without a date, or null when none is set. */
 export const releases = j => (Array.isArray(j?.result?.releases) ? j.result.releases : []).filter(r => /^[\d.]+$/.test(r.name)).map(r => [r.name, /^\d{4}-\d\d-\d\d$/.test(r.eolFrom) ? r.eolFrom : r.isEol === true ? true : null, /^\d[\w.+-]*$/.test(r.latest?.name) ? r.latest.name : '']);

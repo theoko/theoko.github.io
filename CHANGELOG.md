@@ -10,6 +10,9 @@ Newest first.
 - Stock Trends and tSearch write the names of companies as people do: JPMorgan Chase, AT&T, 3M, Bank of America and United Therapeutics, no longer "Jpmorgan", "At&T", "3m", "Bank Of America Corp /De/" and "UNITED THERAPEUTICS". What a company writes in capitals itself, such as NIKE, Inc., stays.
 - Greek Events: report cards, assemblies by grade, days without a uniform and class trips of a parish's day school no longer stand among the events. They count as its regular programme.
 - Dev Env AI on Windows: Julia answers in the next window. Its installer leaves it off the Path, so the plan puts its folder there. The way back with --yes removes MiKTeX without a window that waits for a click.
+- Dev Env AI on a Mac: after Rust was installed, the terminal did not find cargo, because Homebrew leaves it out of the Path. The plan links it now, and a Mac where that is still missing gets it with the same plan. The trial with Tauri on a real Mac found it.
+- Dev Env AI on Windows: Elixir and Erlang are put into the Path, which their installers do not do. Without that the plan for Phoenix stopped at mix.
+- Dev Env AI: the plans for Ruby on Rails and Phoenix bring git, because both ask for it while the project is made.
 - Dev Env AI takes the version that you name for Vue, Nuxt and NestJS too: "vue 2", "nuxt 3" and "nestjs 10" get the command that makes such a project, and the page says when an old version gets no more fixes.
 - Argus: "greek church near me" and "closest pharmacy" ask for a map, which Argus does not have. It searches for the rest of the words and names the page that has one, Greek events or Places.
 
