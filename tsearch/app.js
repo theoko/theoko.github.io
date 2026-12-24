@@ -11,6 +11,7 @@ import { theme, icon, nf, pictures, filings } from './chrome.js';
 import { howMade } from '../stock-trends/sales.js';
 import { MiniMap } from './mini.js';
 import { beyond } from './beyond.js';
+import { phrase } from './phrase.js';
 import { siteAsk } from './site.js';
 import { firmOf } from '../stock-trends/names.js';
 import { MONEY, firmFor, maybe, pageOf as firmPage, shareOf } from './firm.js';
@@ -66,6 +67,7 @@ function web(live, only, plain = false) {
   const t0 = performance.now(), two = vs && pairIn(query); let r = E.search(two ? two.a + ' ' + two.b : query, { limit: 400, plain }), asked = ''; const better = plain || vs || mood ? null : E.suggest(query);
   if (better && better !== words(query).join(' ')) { const r2 = E.search(better, { limit: 400 }); if (r2.hits.length && r2.hits[0].score > (r.hits[0]?.score || 0) * 0.8) { asked = query; r = r2; } }
   const now = asked ? better : query, all = r.hits.filter(x => (only ? only(x.d) : mine || !x.d.own)), found = only ? [] : all.filter(x => x.d.own && x.parts.words > 0.25), ms = performance.now() - t0, tie = !only && !vs && !settled && !mood && tied(E, now), rel = tie?.rel; let hits = all.filter(x => !x.d.own), q = r.marks; const sure = hits[0] && !(all[0].d.own && !r.exact) && (r.exact || r.by || hits[0].parts.words > 0.3);
+  const guess = own.guess && phrase(now, texts(hits)); // a card that took one thing that pages write about for a question is left out
   const list = h('div', {}), more = h('button', { class: 'more', type: 'button', onclick: () => rows() }, 'more results'); let n = 0; const rows = () => { list.append(...hits.slice(n, n + 15).map(x => row(x.d, q))); n += 15; more.hidden = n >= hits.length; }; rows(); const said = h('div', { class: 'said' });
   /** The page that a fact leads to comes first, and the overview and the panel beside it are about that page. */
   const follow = d => { if (!live() || hits[0]?.d === d || n > 15) return; const hit = hits.find(x => x.d === d) || { d, score: hits[0]?.score || 1, parts: { words: 1 } }; hits = [hit, ...hits.filter(x => x !== hit)]; fill(list); n = 0; rows(); if (!tie && !deeper) fill(said, overview(E.overview({ ...r, about: d.i, hits }, 8), q)); left.parentNode?.querySelector('.kpanel')?.replaceWith(panel(d, live)); };
@@ -76,7 +78,7 @@ function web(live, only, plain = false) {
   const cards = h('div', {}), below = h('div', {}), left = h('div', { class: 'main' }, told,
     asked && h('div', { class: 'corrected' }, 'Showing results for ', h('b', {}, better), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(asked, only) }, `Search instead for “${asked}”`)),
     !vs && !r.by && r.found.length > 0 && h('div', { class: 'corrected' }, r.found.map((f, i) => [i ? ', ' : '', `“${f.name}” read as `, h('b', {}, bare(E.docs[f.i].t))]), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(query, only) }, 'Search for the words as typed')),
-    own.el, site?.el, cards, fact || who, settled || mood ? null : vs ? vs : said, below, found.length > 0 && inFiles(found, q), hits.length ? [list, more] : !settled && !vs && !found.length && (none.append(nothing(`Nothing in here matches “${now}”.`, ['Try other words, ask ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'news' }) }, 'the news'), ', ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'forums' }) }, 'the forums'), ' or ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'maps' }) }, 'the map of the world'), '.']), !only && further(now, live, [], () => wide)), none));
+    !guess && own.el, !site?.thing && site?.el, cards, fact || who, settled || mood ? null : vs ? vs : said, site?.thing && site.el, below, found.length > 0 && inFiles(found, q), hits.length ? [list, more] : !settled && !vs && !found.length && (none.append(nothing(`Nothing in here matches “${now}”.`, ['Try other words, ask ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'news' }) }, 'the news'), ', ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'forums' }) }, 'the forums'), ' or ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'maps' }) }, 'the map of the world'), '.']), !only && further(now, live, [], () => wide)), none));
   const how = !only && !settled && !mood && !vs && !tie && !fact && !who && asks(now), deeper = how && !(r.exact && how.kind === 'is') && how, lost = only || plain || vs || mood || tie || fact || who || better || r.exact || r.found.length ? [] : deeper ? unread(mostGreek(query), w => E.absent(w)) : words(mostGreek(query)).filter(w => E.absent(w));
   const wide = only || settled || mood || vs ? null : widen(asked ? now : query, plain, live, told);
   // Its pages go in where they belong, and a row that says the same as before stays the element that it was.
@@ -93,10 +95,11 @@ const fileRow = (x, q) => h('div', {}, row(x.d, q), x.more.length > 0 && !x.list
 const row = (d, q) => h('div', { class: 'result' }, h('div', { class: 'url' }, where(d)), h('h2', {}, h('a', open(d), pieces(d.t, q)), ' ', h('span', { class: 'chip-cat' }, '· ' + kind(d)), d.e && [' ', h('a', { class: 'el', lang: 'el', href: 'https://el.wikipedia.org/wiki/' + encodeURIComponent(d.e.replace(/ /g, '_')), ...ext }, d.e)]), h('div', { class: 'snip' }, pieces(E.snippet(d, q, 260), q)));
 /** Is it a word that no page has? */
 const unknown = w => !tokens(w).some(t => E.pages(t).length);
-/** The card for a question that the data of this site answers. `sure` means that pages about its words would only stand in the way of the answer. */
+/** The card for a question that the data of this site answers. `sure` means that pages about its words would only stand in the way of the answer, `thing` that the pages know these words as one thing, so that the card comes after them. */
+const texts = hits => hits.slice(0, 60).map(x => `${x.d.t}. ${x.d.b}`);
 function bySite(q) {
   const ask = siteAsk(q); if (!ask || ask.kind === 'insiders') return null; const el = h('div', { class: 'overview instant', role: 'region', 'aria-label': 'Answer from this site', hidden: true });
-  import('./site-card.js').then(m => m.show(el, ask, { query: q, odd: unknown, pageOf })).catch(() => el.remove()); return { el, sure: ['events', 'food', 'version'].includes(ask.kind) };
+  import('./site-card.js').then(m => m.show(el, ask, { query: q, odd: unknown, pageOf })).catch(() => el.remove()); const thing = ask.kind === 'events' && (E.titles.as(q) != null || (!ask.city && phrase(q, texts(E.search(q, { limit: 60 }).hits)))); return { el, thing, sure: !thing && ['events', 'food', 'version'].includes(ask.kind) };
 }
 /** What Wikipedia has now for words that are on no page here. It is asked only then, when the large index does not have them either, and the page says so. `lost` names those words when others of the search were found. */
 function further(q, live, lost = [], wide = () => null) {

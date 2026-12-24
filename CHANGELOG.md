@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.125.0 (2026-12-24)
+
+- tSearch: a search that is one thing in the pages is no question to a card. "Weather conditions" asked for the weather of a place called Conditions, "precise definition" for the word precise, and "λειτουργικό σύστημα", "ώρες λειτουργίας" and "Greek political parties" brought church services and parties. There is no list of such phrases: a card that guessed gives way when at least one in twenty of the best pages with these words has them side by side.
+- tSearch: a search that is the name of a page asks for that page. "Age of Enlightenment" asked how old Enlightenment is, and "Μητέρα Τερέζα" who the mother of Teresa is. Who holds an office is still answered.
+- "Greek dances" shows the page first and the dances that are on after it.
+- `scripts/question-rules.mjs` counts the names of pages that a card takes for a question, and fails when they are more than one in 200.
+
 ## 3.124.0 (2026-12-24)
 
 - tSearch answers when a new year begins somewhere else, on your own clock: "what time is New Year in Sydney", "is it 2027 in Tokyo", "which country celebrates New Year first", "New Year around the world", in English and Greek. The clocks are those that the browser knows, for 72 places; any other place is looked up.

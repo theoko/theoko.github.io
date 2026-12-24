@@ -1,7 +1,8 @@
 // Questions that the data of this site answers better than a page: what Greek communities do in a city, where to eat there, who owns a company and what its insiders did,
 // what the United States pay for their debt, which version of a tool is the latest and how to install it.
 // This file only reads the question. site-answers.js finds the answer in the files of /data and site-card.js shows it, and both load when a question needs them.
-import { fold } from './text.js';
+import { spare } from './phrase.js';
+import { fold, tokens } from './text.js';
 import { TERMS } from '../stock-trends/curve.js';
 
 /** Small letters without accents, the signs that part words as spaces, and a space at both ends. The points of "3.12" and "node.js" stay. */
@@ -54,7 +55,7 @@ export function daysIn(s, today, rare = false) {
 
 // ---------- reading the question ----------
 const GREEK = /(?<=\s)(?:greek|hellenic|ελλην\p{L}*)(?=\s)/u, HAPPENS = /(?<=\s)(?:events?|festivals?|glendi|concerts?|dances?|things to do|whats on|what is on|happening|calendar|parties|party|εκδηλωσ\p{L}*|φεστιβαλ|συναυλι\p{L}*|πανηγυρι\p{L}*|γλεντι\p{L}*|χοροεσπεριδ\p{L}*)(?=\s)/u;
-const LITURGY = /(?<=\s)(?:(?:greek |orthodox )*(?:church services?|mass|divine liturg(?:y|ies)|liturg(?:y|ies))|(?:θεια )?λειτουργι\p{L}*)(?=\s)/u, LITURGIES = /(?<=\s)(?:liturg(?:y|ies)|vespers|orthros)(?=\s)/, CHURCH = /(?<=\s)(?:church(?:es)?|parish(?:es)?|services?|mass|vespers|orthros|εκκλησι\p{L}*|ναοσ|ναοι|ακολουθι\p{L}*|εσπεριν\p{L}*|ορθροσ?)(?=\s)/u, NEAR = /(?<=\s)(?:near(?:by| me)?|closest|nearest|κοντα)(?=\s)/;
+const LITURGY = /(?<=\s)(?:(?:greek |orthodox )*(?:church services?|mass|divine liturg(?:y|ies)|liturg(?:y|ies))|(?:θει\p{L}{1,2} )?λειτουργι(?:α|ασ|εσ|ων))(?=\s)/u, LITURGIES = /(?<=\s)(?:liturg(?:y|ies)|vespers|orthros)(?=\s)/, CHURCH = /(?<=\s)(?:church(?:es)?|parish(?:es)?|services?|mass|vespers|orthros|εκκλησι\p{L}*|ναοσ|ναοι|ακολουθι\p{L}*|εσπεριν\p{L}*|ορθροσ?)(?=\s)/u, NEAR = /(?<=\s)(?:near(?:by| me)?|closest|nearest|κοντα)(?=\s)/;
 /** The feasts whose days feast-days.js knows, and those of them that Greeks keep on days or under names of their own. */
 export const FEAST = /(?<=\s)(?:christmas|xmas|new years?|theophany|epiphany|blessing of (?:the )?waters?|clean monday|palm sunday|holy week|(?:holy|great|good) (?:thursday|friday|saturday)|easter|pascha|independence day|25(?:th)? (?:of )?march|march 25(?:th)?|o[hx]i day|χριστουγενν\p{L}*|πρωτοχρονια\p{L}*|θεοφαν\p{L}*|φωτα|φωτων|καθαρα\p{L}? δευτερα\p{L}?|κυριακη των βαιων|μεγαλ\p{L}+ (?:[εο]βδομαδα|πεμπτη|παρασκευη|σαββατο)\p{L}?|πασχα\p{L}*|25η? μαρτιου|28η? οκτωβριου)(?=\s)/u;
 const OURS = /(?<=\s)(?:orthodox|theophany|pascha|blessing of (?:the )?waters?|clean monday|o[hx]i day|vasilopita|apokries|tsiknopempti|tarpon(?: springs)?|ορθοδοξ\p{L}*)(?=\s)/u, OTHERS = /(?<=\s)(?:jew(?:s|ish)?|synagogues?|russian|coptic|ethiopian|eritrean|serbian|ukrainian|romanian|bulgarian|syrian|armenian|antiochian|catholic)(?=\s)/u, CUSTOM = /(?<=\s)(vasilopita|βασιλοπιτ|apokries|αποκρι|tsiknopempti|τσικνοπεμπτ|parade|παρελασ)\p{L}*(?=\s)/u;
@@ -93,6 +94,9 @@ function firmAsk(s) {
   return give('insiders', clean(s.replace(new RegExp(`(?<=\\s)(?:insiders?|form 4|${DID}|are|is|did|do|have|has|been|latest|recent|today|at|by|who|which|what|and|or|now)(?=\\s)`, 'g'), ' ')));
 }
 
+/** A question about what is on without the name of a city has to be about nothing else: "Greek political parties" are no parties, and "λειτουργία" is a working before it is a liturgy. */
+const TOLD = [GREEK, HAPPENS, LITURGY, LITURGIES, CHURCH, NEAR, FEAST, OURS, CUSTOM].map(re => new RegExp(re.source, 'gu')), WORKING = /(?<=\s)λειτουργι/u, IN_CHURCH = /(?<=\s)(?:θει\p{L}{1,2}|αγι\p{L}{1,2}|εκκλησι\p{L}*|ναο\p{L}*|ορθοδοξ\p{L}*)(?=\s)/u;
+const about = (s, at) => (at && !(WORKING.test(s) && !IN_CHURCH.test(s)) ? [] : spare(TOLD.reduce((t, re) => t.replace(re, ' '), withoutPlaces(s)), w => !tokens(w).length));
 /** What a search asks this site for, or null. */
 export function siteAsk(query) {
   const s = flat(query); if (s.length < 6 || s.length > 90) return null; const local = /[α-ω]/.test(s), greek = GREEK.test(s) || /(?<=\s)glendi(?=\s)/.test(s), at = placeIn(s);
@@ -100,7 +104,7 @@ export function siteAsk(query) {
   if (!DEFINES.test(s) && !OTHERS.test(s)) {
     const ours = greek || OURS.test(s), feast = FEAST.test(s), custom = CUSTOM.exec(s)?.[1] || '', held = (LITURGY.test(s) && (ours || local)) || (LITURGIES.test(s) && (at || feast)) || (CHURCH.test(s) && (ours || local) && (at || feast || (ours && NEAR.test(s))));
     const wants = (held && 'service') || (HAPPENS.test(s) && (ours || (local && at)) && 'event') || (custom && at && (ours || local || !/^(?:parade|παρελασ)/.test(custom)) && 'event') || (feast && at && (ours || local) && !EATS.test(s) && !DISH.test(s) && 'both');
-    if (wants && (at || ours || held)) return { kind: 'events', ...at, wants, only: /(?<=\s)(?:festivals?|φεστιβαλ|πανηγυρι\p{L}*)(?=\s)/u.test(s) ? 'festival' : /(?<=\s)(?:glendi|dances?|γλεντι\p{L}*|χοροεσπεριδ\p{L}*)(?=\s)/u.test(s) ? 'dance' : /(?<=\s)(?:concerts?|συναυλι\p{L}*)(?=\s)/u.test(s) ? 'music' : '', ...(wants === 'event' && custom && { custom }), s };
+    if (wants && (at || ours || held) && !about(s, at).length) return { kind: 'events', ...at, wants, only: /(?<=\s)(?:festivals?|φεστιβαλ|πανηγυρι\p{L}*)(?=\s)/u.test(s) ? 'festival' : /(?<=\s)(?:glendi|dances?|γλεντι\p{L}*|χοροεσπεριδ\p{L}*)(?=\s)/u.test(s) ? 'dance' : /(?<=\s)(?:concerts?|συναυλι\p{L}*)(?=\s)/u.test(s) ? 'music' : '', ...(wants === 'event' && custom && { custom }), s };
     const eats = (greek || (local && at) || (DISH.test(s) && at)) && ((SWEET.test(s) && 'cafe') || (SHOP.test(s) && 'shop') || ((EATS.test(s) || DISH.test(s)) && 'eat'));
     if (eats && (at || (greek && /(?<=\s)near(?:by)?(?=\s)|κοντα/.test(s)))) return { kind: 'food', ...at, wants: eats, best: /(?<=\s)(?:best|top|good|καλυτερ\p{L}*|καλ\p{L}{1,2})(?=\s)/u.test(s) };
   }

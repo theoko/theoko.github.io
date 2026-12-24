@@ -659,15 +659,6 @@ DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:1jexoz6-kcey34@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T140000Z
-DTEND:20270118T033000Z
-SUMMARY:GOYA Basketball Tournament - January 15-17\, 2027
-DESCRIPTION:St. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:vio6fc-kcey34@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T140000Z
@@ -706,6 +697,15 @@ SUMMARY:Divine Liturgy
 DESCRIPTION:Also streaming at https://www.facebook.com/stjohndfw\nSaint Jo
  hn the Baptist Greek Orthodox Church
 URL:https://stjohndfw.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1buz18c-8nohbq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T153000Z
+DTEND:20270118T030000Z
+SUMMARY:GOYA Basketball Tournament - January 15-17\, 2027
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:2fw2br-yf4ago@greek-community-events
