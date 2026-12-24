@@ -1,5 +1,5 @@
 // The numbers behind Brief and Cycle, and the rules that read them. No DOM and no network here, so tests can import it.
-import { outside } from './deals.js'; import { chosen } from './sales.js';
+import { outside } from './deals.js'; import { chosen } from './sales.js'; import { timely } from './late.js';
 export const mean = l => l.reduce((s, x) => s + x, 0) / l.length;
 /** Wilder's relative strength index over the last n closes. */
 export function rsi(v, n = 14) {
@@ -66,10 +66,10 @@ export function buysByCompany(rows, min = 0) {
   const by = new Map(); for (const r of rows) { if (!r.b) continue; const k = r.k || r.c, g = by.get(k) || { k, t: r.t, c: r.c, v: 0, s: 0, last: '', who: new Map(), rows: [] }; g.v += r.v; g.s += r.s; g.last = r.f > g.last ? r.f : g.last; const w = g.who.get(r.o) || { o: r.o, r: r.r, v: 0 }; w.v += r.v; g.who.set(r.o, w); g.rows.push(r); by.set(k, g); }
   return [...by.values()].filter(g => g.v >= min).map(g => ({ ...g, p: g.v / g.s, who: [...g.who.values()].sort((a, b) => b.v - a.v) })).sort((a, b) => b.who.length - a.who.length || b.v - a.v);
 }
-/** How insiders and House members lean on each company: the share of people who bought, 0 to 100. A sale that nobody chose on that day counts for nothing, see sales.js. */
+/** How insiders and House members lean on each company: the share of people who bought, 0 to 100. A sale that nobody chose on that day counts for nothing, see sales.js, and neither does a trade that a House member reported after more than 90 days, see late.js. */
 export function leaning(insiders, congress, min = 3) {
   const by = new Map(), g = (t, c) => { let x = by.get(t); if (!x) by.set(t, x = { t, c: c || '', buy: new Set(), sell: new Set(), hb: new Set(), hs: new Set() }); x.c ||= c || ''; return x; };
-  for (const r of insiders) if (r.t && (r.b || chosen(r))) g(r.t, r.c)[r.b ? 'buy' : 'sell'].add(r.o); for (const r of congress) if (r.ticker) g(r.ticker, r.asset)[r.side === 'Buy' ? 'hb' : 'hs'].add(r.name);
+  for (const r of insiders) if (r.t && (r.b || chosen(r))) g(r.t, r.c)[r.b ? 'buy' : 'sell'].add(r.o); for (const r of congress) if (r.ticker && timely(r)) g(r.ticker, r.asset)[r.side === 'Buy' ? 'hb' : 'hs'].add(r.name);
   return [...by.values()].map(x => { const up = x.buy.size + x.hb.size, down = x.sell.size + x.hs.size; return { t: x.t, c: x.c, insidersUp: x.buy.size, insidersDown: x.sell.size, houseUp: x.hb.size, houseDown: x.hs.size, n: up + down, score: 100 * up / (up + down) }; }).filter(x => x.n >= min).sort((a, b) => b.n - a.n || b.score - a.score);
 }
 

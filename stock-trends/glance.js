@@ -1,4 +1,5 @@
 // What the start page shows of the day: numbers made of the filings that the site has collected. No DOM.
+import { oldWords, timely } from './late.js';
 
 /** For each day, oldest first, how many companies an insider bought, how many an insider sold, and the money on each side. Someone's purchase and somebody else's sale of the same company count on both sides. */
 export function daily(rows, days) {
@@ -14,10 +15,10 @@ export function members(trades, n = 5) {
   const by = new Map(); for (const t of trades) { if (!t.ticker) continue; const g = by.get(t.ticker) || { t: t.ticker, c: t.asset || '', up: new Set(), down: new Set() }; g[t.side === 'Buy' ? 'up' : 'down'].add(t.name); by.set(t.ticker, g); }
   return [...by.values()].map(g => ({ t: g.t, c: g.c, up: [...g.up], down: [...g.down], n: new Set([...g.up, ...g.down]).size })).sort((a, b) => b.n - a.n || b.up.length - a.up.length || (a.t < b.t ? -1 : 1)).slice(0, n);
 }
-/** What House members reported lately, in words. A number behind a share counts the members who reported it, not the trades, and a share that only one of them reported is not named. */
+/** What House members reported lately, in words. A number behind a share counts the members who reported it, not the trades, and a share that only one of them reported is not named. Trades that were old when they were reported are counted apart and name no share. */
 export function congressSays(trades) {
-  const who = new Set(trades.map(t => t.name)).size, top = members(trades, 3).filter(x => x.n > 1); if (!who) return '';
-  return `${who === 1 ? 'One House member' : `${who} House members`} reported ${trades.length === 1 ? 'one trade' : `${trades.length} trades`} in two weeks.${top.length ? ` Reported by the most members: ${top.map(x => `${x.t} (${x.n})`).join(', ')}.` : ''}`;
+  const who = new Set(trades.map(t => t.name)).size, top = members(trades.filter(timely), 3).filter(x => x.n > 1), old = oldWords(trades); if (!who) return '';
+  return `${who === 1 ? 'One House member' : `${who} House members`} reported ${trades.length === 1 ? 'one trade' : `${trades.length.toLocaleString('en-US')} trades`} in two weeks.${old && ` ${old}`}${top.length ? ` Reported by the most members: ${top.map(x => `${x.t} (${x.n})`).join(', ')}.` : ''}`;
 }
 /** The first part of what a filing says somebody is, in words that do not shout: "EXECUTIVE CHAIR & CEO, Director" is "Executive Chair & CEO". */
 export function role(r) {

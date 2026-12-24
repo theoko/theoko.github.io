@@ -36,6 +36,7 @@ on:
       - "stock-trends/curve.js"
       - "stock-trends/year.js"
       - "stock-trends/sales.js"
+      - "stock-trends/late.js"
       - "stock-trends/options.js"
       - "greek-events/extract.js"
       - "greek-events/kinds.js"
