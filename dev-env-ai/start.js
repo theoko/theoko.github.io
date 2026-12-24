@@ -15,6 +15,43 @@ app.get('/', async () => ({ message: 'It works.' }));
 
 app.listen({ port: 3000 });
 `;
+const DASH = `from dash import Dash, Input, Output, callback, dcc, html
+
+app = Dash()
+app.layout = [dcc.Input(id="name", placeholder="Your name"), html.P(id="hello")]
+
+
+@callback(Output("hello", "children"), Input("name", "value"))
+def greet(name):
+    return f"Hello {name or 'there'}"
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
+`;
+const THREE = `<!doctype html>
+<meta charset="utf-8">
+<title>A cube</title>
+<style>body { margin: 0 }</style>
+<script type="module">
+  import * as THREE from 'three';
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);
+  camera.position.z = 3;
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(innerWidth, innerHeight);
+  document.body.append(renderer.domElement);
+
+  const cube = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshNormalMaterial());
+  scene.add(cube);
+
+  renderer.setAnimationLoop(time => {
+    cube.rotation.set(time / 2000, time / 1000, 0);
+    renderer.render(scene, camera);
+  });
+</script>
+`;
 const GRADIO = `import gradio as gr
 
 
@@ -96,6 +133,12 @@ export const START = {
   Astro: [npm('npm run dev', 4321, { first: ['npm install'] })],
   Ember: [npm('npm start', 4200)],
   Svelte: [npm('npm run dev', 5173)],
+  SolidJS: [npm('npm run dev', 5173, { first: ['npm install'] })],
+  Preact: [npm('npm run dev', 5173, { first: ['npm install'] })],
+  'Three.js': [{ file: { path: 'index.html', text: THREE }, run: 'npx vite', at: web(5173) }],
+  'Browser extension': [{ in: 'my-app', first: ['npm install'], run: 'npm run dev', says: 'WXT opens a browser with the extension in it, and loads it again when you save a file. “npm run build” makes the finished one in the folder .output.' }],
+  Docusaurus: [npm('npm start', 3000)],
+  MkDocs: [{ run: 'mkdocs serve', at: web(8000), says: 'The pages are the Markdown files in the folder docs.' }],
   Angular: [npm('npm start', 4200, { asks: 'Angular asks once whether it may collect how you use it. Both answers are fine.' })],
   'React Native': [npm('npm run web', 8081, { says: 'That is the app in the browser. For a phone run “npm start” and scan the code with the Expo Go app.' })],
   Express: [{ file: { path: 'index.js', text: EXPRESS }, run: 'node index.js', at: web(3000) }],
@@ -113,6 +156,7 @@ export const START = {
   TensorFlow: [jupyter],
   Streamlit: [{ file: { path: 'streamlit_app.py', text: STREAMLIT }, run: 'streamlit run streamlit_app.py --server.headless true', at: web(8501) }],
   Gradio: [{ file: { path: 'gradio_app.py', text: GRADIO }, run: 'python gradio_app.py', at: web(7860) }],
+  Dash: [{ file: { path: 'dash_app.py', text: DASH }, run: 'python dash_app.py', at: web(8050) }],
   Gin: [{ file: { path: 'main.go', text: GIN }, first: ['go mod tidy'], run: 'go run .', at: web(8080) }],
   Axum: [{ file: { path: 'src/main.rs', text: AXUM }, run: 'cargo run', at: web(3000), says: 'The first start compiles for a minute or two.' }],
   Laravel: [{ in: 'my-app', run: 'php artisan serve', at: web(8000), data: 'the DB_ lines in .env' }],

@@ -23,3 +23,7 @@ test('wish: a name that this page has no commands for is said, and leads to its 
   assert.deepEqual(wish('RStudio').tools, ['rstudio']); assert.deepEqual(names('an ESP32 board, LaTeX notes and Azure'), []); assert.deepEqual(wish('an ESP32 board, LaTeX notes and Azure').tools.sort(), ['arduino', 'azurecli', 'latex']);
   const known = new Set([...TOOLS, ...STACKS].flatMap(t => t.words)), seen = new Set(); for (const o of OTHERS) { assert.match(o.link, /^https:\/\/[\w.-]+\//, o.name); for (const w of o.words) { assert.ok(!known.has(w), `${w} is a tool of this page`); assert.ok(!seen.has(w), w); seen.add(w); assert.equal(othersIn(`I want ${w} here`).length, 1, w); } } assert.equal(versionsIn('').size, 0);
 });
+test('wish: Solid, Preact, Three.js, Dash, browser extensions and sites for documentation, and “solid” alone is no framework', () => {
+  const of = t => wish(t).stacks.map(s => s.name).join(); for (const [t, n] of [['solidjs', 'SolidJS'], ['solid.js app', 'SolidJS'], ['a solid app with react', 'React'], ['preact', 'Preact'], ['three js', 'Three.js'], ['a webgl page', 'Three.js'], ['chrome extension', 'Browser extension'], ['a firefox extension', 'Browser extension'], ['vscode extension', ''], ['docusaurus', 'Docusaurus'], ['mkdocs', 'MkDocs'], ['plotly dash', 'Dash'], ['dashboard', '']]) assert.equal(of(t), n, t);
+  assert.deepEqual(['mkdocs 1.5', 'dash 2', 'threejs 0.160'].map(t => wish(t).named[0]?.version), ['1.5', '2', '0.160']);
+});

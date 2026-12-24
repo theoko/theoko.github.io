@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.106.0 (2026-12-24)
+
+- Dev Env AI: seven more projects, each with the commands that make it, start it and its address: SolidJS, Preact, Three.js with a first scene, a browser extension (with WXT), Docusaurus, MkDocs and Dash. Three.js, MkDocs and Dash also in the version that a request names.
+- Dev Env AI: a request for documentation, for something in 3D or for a dashboard offers the ways to make one. "Επέκταση για chrome", "τεκμηρίωση", "τρισδιάστατη σελίδα" and "πίνακας ελέγχου" are understood too.
+- tSearch: "how many days in February 2028", "weeks in 2026", "days in a leap year", "how many weeks until June", "how many months until Christmas" and "when does winter end" have an answer, in Greek too: "πόσες μέρες έχει ο Φεβρουάριος", "πότε τελειώνει ο χειμώνας".
+- Corrected: on December 24, "when does winter start" named the winter of next year. It now says that this one began on December 21, and until when it lasts.
+
 ## 3.105.0 (2026-12-24)
 
 - GetMyCoat: bags, umbrellas or helmets can have numbers of their own, for example 301 to 350 on a shelf. The desk offers the next free one when you say what it is, a coat never gets one of them, and a typed or scanned number from the shelf says what the thing is. The desk counts the free places of the shelf apart from the hangers, the picture of the rail shows the shelf below it, and "Hanger numbers" prints its numbers too. A second device knows the shelf as well.
