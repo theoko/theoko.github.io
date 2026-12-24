@@ -9,7 +9,7 @@ import { backtest } from './backtest-page.js';
 import { puts } from './puts-page.js'; import { resultsPage } from './results-page.js'; import { answerOf, leapsFile } from './results-live.js'; import { moved, record } from './results.js';
 import { past } from './past-page.js';
 import { funds, loadFunds, ownersOf } from './funds-page.js';
-import { edgar, title } from './daily.js'; import { lag, oldWords, timely } from './late.js'; import { shown } from './house.js';
+import { edgar, title } from './daily.js'; import { lag, oldWords, timely } from './late.js'; import { shown } from './house.js'; import { adds, press } from './press.js';
 import { dayList, dayPage } from './day-page.js';
 import { agree, voicesOf } from './agree-page.js'; import { gaugePage, fearOf } from './gauge-page.js';
 import { worth, worthBlock, worthCards, worthSentence } from './value-page.js';
@@ -182,7 +182,7 @@ preset();
 
 // ---------- what the market pages share ----------
 const day0 = s => new Date(s + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), sign = (x, d = 1) => (x > 0 ? '+' : '') + x.toFixed(d), one = x => (x == null ? null : x.toFixed(1)), cap = s => (s ? s[0].toUpperCase() + s.slice(1) : '');
-const news = once(() => loadData('stock-trends/news.json')), recent = once(() => dayFiles('insiders', 5)), lately = c => trades(c).filter(t => Date.now() - Date.parse(t.filed) < 14 * 864e5);
+const news = once(() => loadData('stock-trends/news.json').then(d => ({ ...d, press: press(d.press) }))), recent = once(() => dayFiles('insiders', 5)), lately = c => trades(c).filter(t => Date.now() - Date.parse(t.filed) < 14 * 864e5);
 const trades = d => Object.values(d.filings).flatMap(f => f.trades.map(t => ({ ...t, name: shown(f.name), dist: f.district, filed: f.filed })));
 const ok = (p, v = null) => p.catch(() => v);
 /** Everything the front pages talk about, gathered once. Whatever fails is left out and named. */
@@ -226,7 +226,7 @@ function sentencesOf(p) {
   if (week.length) out.push(congressSays(week));
   if (v.way) out.push(`Read together, ${v.up} of ${v.of} readings speak for stocks and ${v.down} against.`); return out;
 }
-const head = (x, n = 0) => h('li', {}, h('a', { href: x.url, target: '_blank', rel: 'noopener' }, x.title), h('small', {}, `${x.from}, ${day0(x.at.slice(0, 10))}`), n > 0 && x.text && h('span', { class: 'muted small' }, x.text));
+const head = (x, n = 0) => h('li', {}, h('a', { href: x.url, target: '_blank', rel: 'noopener' }, x.title), h('small', {}, `${x.from}, ${day0(x.at.slice(0, 10))}`), n > 0 && adds(x) && h('span', { class: 'muted small' }, x.text));
 const missing = m => { const n = { mood: 'CNN Fear & Greed', curve: 'Treasury yields', rates: 'the New York Fed', jobs: 'unemployment', prices: 'inflation', futures: 'futures positions', crypto: 'crypto' }, no = Object.keys(n).filter(k => !m[k]), old = Object.keys(n).filter(k => m[k]?.stale); return [no.length && `No answer now from: ${no.map(k => n[k]).join(', ')}.`, old.length && `From an earlier visit: ${old.map(k => n[k]).join(', ')}.`].filter(Boolean).join(' '); };
 
 // ---------- start ----------
@@ -266,7 +266,7 @@ async function cycle() {
 async function newsPage() {
   const host = $('#nout'); if (!host.firstChild) spin(host, 'Loading headlines'); let d; try { d = await news(); } catch { return fail(host, 'The headlines did not load. Reload the page to try again.'); }
   const q = $('#nq').value.trim(), kind = $('#nkind').value, box = (t, l, n) => h('div', { class: 'block' }, h('h2', { class: 'sect' }, `${t}, ${l.length}`), l.length ? h('ul', { class: 'lines' }, l.slice(0, 60).map(x => head(x, n))) : h('p', { class: 'muted' }, 'Nothing matches.')), pick = l => l.filter(x => has(q, x.title, x.from, x.text));
-  fill(host, h('div', { class: kind ? 'stack' : 'grid2', style: 'align-items:start' }, kind !== 'press' && box('Official announcements', pick(d.official), 1), kind !== 'official' && box('The press', pick(d.press), 0)), h('p', { class: 'muted small' }, `Collected ${new Date(d.updated).toLocaleString('en-US', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })}. Announcements come from the feeds of the Federal Reserve, SEC, CFTC, BEA, EIA and European Central Bank. Press headlines come from the GDELT index and link to the paper that wrote them.`));
+  fill(host, h('div', { class: kind ? 'stack' : 'grid2', style: 'align-items:start' }, kind !== 'press' && box('Official announcements', pick(d.official), 1), kind !== 'official' && box('The press', pick(d.press), 0)), h('p', { class: 'muted small' }, `Collected ${new Date(d.updated).toLocaleString('en-US', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })}. Announcements come from the feeds of the Federal Reserve, SEC, CFTC, BEA, EIA and European Central Bank. Press headlines come from the GDELT index and link to the paper that wrote them. Those about the whole market or the economy stand first on each day. Tips, questions and praise of one share are left out, and so is what another paper has told already.`));
 }
 listen(['#nq', '#nkind'], newsPage);
 
