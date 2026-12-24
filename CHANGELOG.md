@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 3.61.0 (2026-12-24)
+
+- tSearch answers questions that begin with why, how, what happened and effects of, such as "why did the Roman Empire fall", "how do bees make honey" or "τι έγινε στη Σμύρνη το 1922". It asks Wikipedia for the pages, reads up to three of them in full and shows the sentences that say it, word for word and with a link to the place. The overview from the index stands there until then, and stays when the pages have no answer. Greek questions are answered from the Greek Wikipedia.
+- A page about the causes, the effects or the event itself speaks first. Films, albums and clubs of the same name, another war with another number, myths, and sentences about the debate step back.
+- In AI Mode a follow-up such as "and why did it fall" is read with the thing it is about.
+- The model in Chrome writes the short answer here too. What it writes is now shown only when each statement also has its words in the sentence that it cites. Before, only names and numbers were compared.
+- A question that is still being typed is not sent to Wikipedia. It waits until the typing stops for about a second.
+- Sentences are no longer cut after "No. 4", "Gen." or "Prof.".
+
 ## 3.60.1 (2026-12-24)
 
 - tSearch, how two things are related: the names in the question have to be the whole name of a page. "World war 2" was read as the page War, and is now World War II. A name that the index does not know is looked up on Wikipedia, and the chain of links is drawn when that page turns out to be in the index.

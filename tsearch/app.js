@@ -5,6 +5,8 @@ import { tokens, words } from './text.js';
 import { between, findProjects, followUp } from './answers.js';
 import { tied, whole } from './ties.js';
 import { tieCard } from './ties-card.js';
+import { asks, meant } from './deep.js';
+import { deepCard } from './deep-card.js';
 import { compareCard } from './compare-card.js';
 import { factCard, whoCard } from './fact-card.js';
 import { sides } from './compare.js';
@@ -50,7 +52,7 @@ function web(live, only, plain = false) {
   const now = asked ? better : query, all = r.hits.filter(x => (only ? only(x.d) : mine || !x.d.own)), found = only ? [] : all.filter(x => x.d.own && x.parts.words > 0.25), ms = performance.now() - t0, tie = !only && !vs && !settled && !mood && tied(E, now), rel = tie?.rel; let hits = all.filter(x => !x.d.own), q = r.marks; const sure = hits[0] && !(all[0].d.own && !r.exact) && (r.exact || r.by || hits[0].parts.words > 0.3);
   const list = h('div', {}), more = h('button', { class: 'more', type: 'button', onclick: () => rows() }, 'more results'); let n = 0; const rows = () => { list.append(...hits.slice(n, n + 15).map(x => row(x.d, q))); n += 15; more.hidden = n >= hits.length; }; rows(); const said = h('div', { class: 'said' });
   /** The page that a fact leads to comes first, and the overview and the panel beside it are about that page. */
-  const follow = d => { if (!live() || hits[0]?.d === d || n > 15) return; const hit = hits.find(x => x.d === d) || { d, score: hits[0]?.score || 1, parts: { words: 1 } }; hits = [hit, ...hits.filter(x => x !== hit)]; fill(list); n = 0; rows(); if (!tie) fill(said, overview(E.overview({ ...r, about: d.i, hits }, 8), q)); left.parentNode?.querySelector('.kpanel')?.replaceWith(panel(d, live)); };
+  const follow = d => { if (!live() || hits[0]?.d === d || n > 15) return; const hit = hits.find(x => x.d === d) || { d, score: hits[0]?.score || 1, parts: { words: 1 } }; hits = [hit, ...hits.filter(x => x !== hit)]; fill(list); n = 0; rows(); if (!tie && !deeper) fill(said, overview(E.overview({ ...r, about: d.i, hits }, 8), q)); left.parentNode?.querySelector('.kpanel')?.replaceWith(panel(d, live)); };
   const count = () => (hits.length ? `About ${nf(hits.length)} ${hits.length === 1 ? 'result' : 'results'} (${Math.max(0.001, ms / 1000).toFixed(3)}s)` : 'No results'), none = h('div', {}), told = meta(count());
   /** A ticker is in no text. The pages about its company stand in for it. */
   const instead = d => { if (hits.length || !none.isConnected) return; r = E.search(d.t, { limit: 400 }); q = r.marks; hits = r.hits.filter(x => !x.d.own); told.textContent = count(); fill(list); n = 0; rows(); none.replaceWith(list, more); fill(said, overview(E.overview({ ...r, about: d.i }, 8), q)); left.parentNode.append(panel(d, live)); };
@@ -59,7 +61,8 @@ function web(live, only, plain = false) {
     asked && h('div', { class: 'corrected' }, 'Showing results for ', h('b', {}, better), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(asked, only) }, `Search instead for “${asked}”`)),
     !vs && !r.by && r.found.length > 0 && h('div', { class: 'corrected' }, r.found.map((f, i) => [i ? ', ' : '', `“${f.name}” read as `, h('b', {}, bare(E.docs[f.i].t))]), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(query, only) }, 'Search for the words as typed')),
     own.el, cards, fact || who, settled || mood ? null : vs ? vs : said, found.length > 0 && inFiles(found, q), hits.length ? [list, more] : !settled && !vs && !found.length && (none.append(nothing(`Nothing in here matches “${now}”.`, ['Try other words, ask ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'news' }) }, 'the news'), ', ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'forums' }) }, 'the forums'), ' or ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'maps' }) }, 'the map of the world'), '.']), !only && further(now, live)), none));
-  if (!settled && !mood && !vs) fill(said, tie ? relationCard(tie, now, live) : all.length > 1 && overview(alone(E.overview({ ...r, hits: all }, 8)), q));
+  const deeper = !only && !settled && !mood && !vs && !tie && !fact && !who && asks(now);
+  if (!settled && !mood && !vs) { const seen = !tie && all.length > 1 && overview(alone(E.overview({ ...r, hits: all }, 8)), q); fill(said, tie ? relationCard(tie, now, live) : deeper ? deepCard(now, deeper, pagesOf(hits, deeper), seen, { live, wait: typed() }) : seen); }
   fill(out, h('div', { class: 'split' }, left, !only && !settled && !vs && !mood && sure && panel(hits[0].d, live)));
   if (!only) { const p = findProjects(now); if (p.length) cards.append(...p.map(projectCard)); if (/^[A-Za-z.]{1,6}$/.test(query) || /\b(stock|shares?|insiders?|ticker|fear|greed)\b/i.test(query)) filings().then(f => { if (!live()) return; const c = companyCard(f, query) || (mood && moodCard()); if (c) cards.append(c); const firm = !only && company(f, query), d = firm && pageOf(firm.name); if (d) instead(d); }, () => {}); }
 }
@@ -83,11 +86,15 @@ function overview(picked, q, label = '✦ TEDDY OVERVIEW') {
 }
 /** What a comparison borrows from this page: how a name opens, and the line that says how the two connect. */
 const beside = { open: d => ({ href: '?q=' + encodeURIComponent(bare(d.t)), onclick: e => { if (plain(e)) { e.preventDefault(); go({ q: bare(d.t), cat: 'web' }); } } }), below: (a, b) => { const { path, shared } = between(E, a, b, sentences), map = path && h('a', { href: `graph.html?path=${encodeURIComponent(E.docs[a].t)}|${encodeURIComponent(E.docs[b].t)}`, style: 'text-decoration:underline' }, 'See the path on the map'); return h('div', { class: 'vs-link' }, path?.length > 2 ? ['They connect through ', path.slice(1, -1).map(chip), ' '] : path ? ['Their pages link to each other. ', shared.length > 0 && ['Both also link to ', shared.slice(0, 4).map(chip), ' ']] : 'No chain of links joins them in this index.', map); } };
+/** A question that is still being typed waits a moment before Wikipedia is asked. */
+const typed = () => (document.activeElement === qRes ? 900 : 0);
+/** The titles of the first pages of a search, as the Wikipedia of the question's language has them. */
+const pagesOf = (hits, { el }) => hits.slice(0, 3).filter(x => !x.d.note && !x.d.own).map(x => (el ? x.d.e : x.d.t)).filter(Boolean);
 /** How two things are related: what their pages say of each other, read on Wikipedia now, and below it the chain of links between them in this index, when it has both. */
 function relationCard({ x, y, rel }, question, live) {
   const chain = h('div', { style: 'margin-top:14px' }), note = h('div', {}), show = (r, quote) => { const l = linked(r); l.quote.hidden ||= !quote; fill(chain, l.text); fill(note, l.note); }; if (rel) show(rel, true);
   // A name that this index did not know may be one of its pages after all, once Wikipedia has said which page it is.
-  const said = tieCard(question, x, y, { live, found: t => { const [a, b] = [t.a, t.b].map(p => whole(E, p.title)); if (rel) show(rel, !t.direct.length); else if (a != null && b != null && a !== b) show(between(E, a, b, sentences), !t.direct.length); } });
+  const said = tieCard(question, x, y, { live, wait: typed(), found: t => { const [a, b] = [t.a, t.b].map(p => whole(E, p.title)); if (rel) show(rel, !t.direct.length); else if (a != null && b != null && a !== b) show(between(E, a, b, sentences), !t.direct.length); } });
   return h('div', { class: 'overview' }, h('div', { class: 'ov-label' }, '✦ HOW THEY CONNECT'), h('div', { class: 'ov-text' }, said, chain), note);
 }
 function linked({ a, b, path, shared, quote }) {
@@ -106,10 +113,11 @@ function panel(d, live) {
 // ---------- AI: a conversation made of the pages ----------
 function ai() {
   const last = talk.at(-1); if (last?.asked !== query) { const full = followUp(query, last?.topic), r = E.search(full, { limit: 60 }), tie = tied(E, full), rel = tie?.rel, fix = E.suggest(full), use = !tie && !r.hits.length && fix ? E.search(fix, { limit: 60 }) : r, top = use.hits[0]?.d;
-    talk.push({ asked: query, vs: !!sides(query), topic: rel ? E.docs[rel.a].t : top && !top.own ? bare(top.t) : last?.topic, r: use, tie, full }); if (talk.length > 12) talk.shift(); }
-  const answer = t => (t.vs && compareCard(E, t.asked, beside)) || (t.tie ? (t.card ??= relationCard(t.tie, t.full)) : overview(E.overview(t.r, 7), t.r.q, '✦ TEDDY') || h('div', { class: 'overview' }, h('div', { class: 'ov-text' }, t.r.hits.length ? ['I have pages near this, but none with a sentence that answers it: ', t.r.hits.slice(0, 5).map(x => chip(x.d.i))] : 'I have read nothing about that yet. Try other words, or the NEWS and FORUMS tabs.')));
+    talk.push({ asked: query, vs: !!sides(query), topic: rel ? E.docs[rel.a].t : top && !top.own ? bare(top.t) : last?.topic, r: use, tie, full, deep: !tie && !sides(query) && asks(meant(query, last?.topic)), ask: meant(query, last?.topic) }); if (talk.length > 12) talk.shift(); }
+  const answer = t => (t.vs && compareCard(E, t.asked, beside)) || (t.tie ? (t.card ??= relationCard(t.tie, t.full)) : t.deep ? (t.card ??= deepCard(t.ask, t.deep, pagesOf(t.r.hits, t.deep), plainly(t))) : plainly(t));
+  const plainly = t => (overview(E.overview(t.r, 7), t.r.q, '✦ TEDDY') || h('div', { class: 'overview' }, h('div', { class: 'ov-text' }, t.r.hits.length ? ['I have pages near this, but none with a sentence that answers it: ', t.r.hits.slice(0, 5).map(x => chip(x.d.i))] : 'I have read nothing about that yet. Try other words, or the NEWS and FORUMS tabs.')));
   const input = h('input', { type: 'text', 'aria-label': 'Ask a follow-up', placeholder: 'Ask a follow-up…', autocomplete: 'off' }), form = h('form', { class: 'chat-follow', onsubmit: e => { e.preventDefault(); if (input.value.trim()) go({ q: input.value, cat: 'ai' }); } }, input, h('button', { class: 'btn', type: 'submit' }, 'ask'));
-  const turns = talk.map(t => [h('div', { class: 'chat-q' }, t.asked), h('div', { class: 'chat-a' }, t.full !== t.asked && meta(`read as “${t.full}”`), answer(t), t.r.hits[0] && !t.r.hits[0].d.own && h('div', { style: 'margin:8px 0 14px' }, E.nb[t.r.hits[0].d.i].slice(0, 4).map(chip)))]);
+  const turns = talk.map(t => [h('div', { class: 'chat-q' }, t.asked), h('div', { class: 'chat-a' }, (t.deep ? t.ask : t.full) !== t.asked && meta(`read as “${t.deep ? t.ask : t.full}”`), answer(t), t.r.hits[0] && !t.r.hits[0].d.own && h('div', { style: 'margin:8px 0 14px' }, E.nb[t.r.hits[0].d.i].slice(0, 4).map(chip)))]);
   fill(out, meta('✦ a conversation with the pages. Answers are quoted from them, with their sources.'), turns, form); $$('.chat-q', out).at(-1)?.scrollIntoView({ block: 'start' }); scrollBy(0, -130); if (matchMedia('(hover:hover)').matches) input.focus({ preventScroll: true });
 }
 
