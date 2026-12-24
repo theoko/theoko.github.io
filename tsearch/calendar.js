@@ -58,6 +58,8 @@ const YEAR = /(?:^| )(?:(?:this year|ε?φετοσ)|(next year|του χρονο
  */
 export function dates(text, today) {
   // "What day is Christmas next year" and "what day does Christmas fall on in 2027" are the same question as "what day is Christmas 2027".
+  // "What day was I born, 5 May 1990": the day of the week of that date.
+  text = text.replace(/^(?:on )?what day (?:of the week )?(?:was i|were you|was he|was she) born(?: on| if i was born on| if born on)?,?\s+/i, 'what day was ').replace(/^(?:τι|ποια) (?:η)?μ[εέ]ρα (?:της εβδομ[αά]δας )?(?:γενν[ηή]θηκα|γενν[ηή]θηκε)(?: αν γενν[ηή]θηκα)?(?: στις| την| το)?,?\s+/iu, 'τι μέρα ήταν ');
   const s = fold(text), at = (m, year) => asked(`${(s.slice(0, m.index) + s.slice(m.index + m[0].length)).replace(/[\s?;.!]+$/, '').replace(/ (?:falls?|come|be|on|fall on)$/, '').trim()} ${year}`, today), m = YEAR.exec(s), d = (m && at(m, +today.slice(0, 4) + (m[1] ? 1 : m[2] ? -1 : 0))) || asked(text, today); if (d) return d;
   const n = INSIDE.exec(s); return n && at(n, n[1]);
 }

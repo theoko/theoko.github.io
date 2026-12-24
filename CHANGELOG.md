@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.139.0 (2026-12-24)
+
+- tSearch answers everyday questions about health, each with the organization that published the numbers: blood pressure ("πίεση 13 8", "normal blood pressure", by the European and the American limits), pulse, hours of sleep by age, water in a day, the normal weight for a height, which blood group gives to which ("από ποιον παίρνει ο Α+"), the groups a child can have, and the due date and weeks of a pregnancy. It says that this is no diagnosis, and when to call 112.
+- tSearch knows keyboard shortcuts for Windows and Mac ("how to screenshot on mac", "συντόμευση για αναίρεση", "ctrl alt delete mac") and how an iPhone or an Android phone takes a screenshot.
+- tSearch reads discounts in words ("80 ευρώ με έκπτωση 20%", "original price 80 after 20% off"), the age of a dog or a cat in human years, "τι μέρα γεννήθηκα 5 Μαΐου 1990" and "is it a full moon tonight".
+
 ## 3.138.0 (2026-12-24)
 
 - tSearch answers questions about English words: "past tense of go", "αόριστος του write", "past participle of swim", "conjugate to be", "plural of mouse", "πληθυντικός του child", "singular of criteria" and "comparative of good". The irregular words stand in lists, the others follow the rules, and a word that neither covers gets no answer.
