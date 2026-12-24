@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import http from 'node:http'; import { getJson } from '../assets/lib/dom.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import http from 'node:http'; import { getJson, pace } from '../assets/lib/dom.js';
 
 /** A server that sends a text in pieces: every `gap` ms one, and after `stop` pieces nothing more. */
 async function serving({ text, pieces, gap, stop = Infinity, status = 200, wait = 0 }, fn) {
@@ -16,4 +16,13 @@ test('slow connection: silence ends it, before the answer and in the middle of i
 });
 test('slow connection: an error page and broken data are errors', async () => {
   await serving({ text, pieces: 1, gap: 1, status: 404 }, url => assert.rejects(getJson(url), /HTTP 404/)); await serving({ text: text.slice(0, -5), pieces: 3, gap: 1 }, url => assert.rejects(getJson(url), SyntaxError));
+});
+test('slow connection: where answers take seconds to begin, every wait gets longer, up to four times', async () => {
+  assert.deepEqual([[], [9000], [200, 300, 250], [200, 1400, 9000], [3000, 3000, 3100], [17000, 20000, 9000]].map(l => pace.factor(l)), [1, 1, 1, 1, 2, 4]);
+  // One slow source among quick ones changes nothing, and what comes from the cache is not counted.
+  pace.took = []; for (const ms of [3, 5, 8, 2]) pace.note(ms); assert.deepEqual(pace.took, []); for (const ms of [200, 210, 9000, 190, 220]) pace.note(ms); assert.equal(pace.factor(), 1);
+  pace.took = [6000, 7000, 8000]; await serving({ text, pieces: 1, gap: 1, wait: 400 }, async url => { assert.deepEqual(await getJson(url, { timeout: 200 }), data, 'an answer after twice the limit'); });
+  pace.took = [100, 100, 100]; await serving({ text, pieces: 1, gap: 1, wait: 400 }, url => assert.rejects(getJson(url, { timeout: 200 }), { name: 'AbortError' }));
+  // A wait that ran out counts as an answer that took as long.
+  assert.ok(pace.took.at(-1) >= 200); pace.took = [];
 });

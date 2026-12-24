@@ -78,11 +78,15 @@ export const money = (n, d = 0) => (n < 0 && Math.abs(n) >= 0.5 / 10 ** d ? '−
 export const compact = n => (n < 0 ? '−$' : '$') + as('compact', { notation: 'compact', maximumFractionDigits: 1 }).format(Math.abs(n));
 export const pct = (x, d = 1) => (x * 100).toFixed(d) + '%';
 
+/** How long the last answers took to begin, in milliseconds. A connection where a second and a half is usual is slow, and there every wait gets longer, up to four times: a source that answers late has still answered. Less than 20 milliseconds is the cache. */
+export const pace = { took: [], note(ms) { if (ms > 20) this.took = [...this.took, ms].slice(-9); }, factor(l = this.took) { if (l.length < 2) return 1; const s = [...l].sort((a, b) => a - b); return Math.min(4, Math.max(1, s[s.length >> 1] / 1500)); } };
+/** The files of the site itself tell how slow the connection is before the first question. Those that came from the cache tell nothing. */
+const own = () => { if (pace.took.length || typeof location === 'undefined') return; for (const e of performance.getEntriesByType?.('resource') || []) if (e.transferSize > 0 && e.requestStart > 0 && e.name.startsWith(location.origin)) pace.note(e.responseStart - e.requestStart); };
 /** Reads JSON. `timeout` is the longest silence in milliseconds, not the longest download: a large file on a slow connection may take its time as long as something arrives. */
 export async function getJson(url, { timeout = 20000, ...opts } = {}) {
-  const c = new AbortController(); let t = 0; const heard = () => { clearTimeout(t); t = setTimeout(() => c.abort(), timeout); }; heard();
+  own(); const c = new AbortController(), most = timeout * pace.factor(), begun = performance.now(); let t = 0, late = false; const heard = () => { clearTimeout(t); t = setTimeout(() => { late = true; c.abort(); }, most); }; heard();
   try {
-    const r = await fetch(url, { ...opts, signal: c.signal }); heard();
+    const r = await fetch(url, { ...opts, signal: c.signal }).catch(e => { if (late) pace.note(most); throw e; }); pace.note(performance.now() - begun); heard();
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     if (!r.body?.getReader) return await r.json();
     const parts = [], from = r.body.getReader(); for (let x; !(x = await from.read()).done;) { heard(); parts.push(x.value); }
