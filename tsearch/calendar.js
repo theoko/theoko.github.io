@@ -52,10 +52,16 @@ function clocks(y, today) {
   return (y || here) >= 2007 && (y || here) <= 2031 ? { kind: 'clocks', year: y, eu: next(eu), us: next(us) } : null;
 }
 
+const YEAR = /(?:^| )(?:(?:this year|ε?φετοσ)|(next year|του χρονου|τον επομενο χρονο|την επομενη χρονια)|(last year|περσι|περυσι))(?= |$|[?;.!])/, INSIDE = /(?:^| )(?:in|το|on) ((?:19|20)\d\d)(?= |$|[?;.!])/;
 /**
  * The answer to a question about days, or null. Kinds: `days` (how far a day is), `on` (which day it is), `span` (between two days), `easter` (a feast in both churches), `names` (the name days of a name), `nameday` (the names of a day), `bell` (the hours of the stock market) and `clocks`.
  */
 export function dates(text, today) {
+  // "What day is Christmas next year" and "what day does Christmas fall on in 2027" are the same question as "what day is Christmas 2027".
+  const s = fold(text), at = (m, year) => asked(`${(s.slice(0, m.index) + s.slice(m.index + m[0].length)).replace(/[\s?;.!]+$/, '').replace(/ (?:falls?|come|be|on|fall on)$/, '').trim()} ${year}`, today), m = YEAR.exec(s), d = (m && at(m, +today.slice(0, 4) + (m[1] ? 1 : m[2] ? -1 : 0))) || asked(text, today); if (d) return d;
+  const n = INSIDE.exec(s); return n && at(n, n[1]);
+}
+function asked(text, today) {
   const s = fold(text).replace(/’/g, "'").replace(/[\s?;!]+$/, ''), el = greek(s), day = (words, past, from = today) => named(words, { today: NEAR.test(words.trim()) ? today : from, el, past }), old = d => (d < '1923-03-01' ? { note: OLD[el ? 1 : 0] } : {}), { count, from: since } = tongue(el); let m, d;
   const { short } = tongue(el), far = (x, unit) => x && { kind: 'days', date: x.date, name: x.name, days: gap(today, x.date), ...(unit ? { unit } : {}), ...old(x.date), ...(x.note ? { note: x.note } : {}) }, on = (date, said, note) => ({ kind: 'on', date, said, days: gap(today, date), ...old(date), ...(note ? { note } : {}) });
   // From one day to another

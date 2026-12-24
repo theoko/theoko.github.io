@@ -115,7 +115,8 @@ export function settle(w, a, b, A, B, greek = false) {
   if (!greek && out[1] && l[1].won && l[1].won === l[0].won) out[1] = out[1].replace(' has ', ' also has '); return (ask === 'is' ? (l[0].won === 'a' ? (greek ? 'Ναι. ' : 'Yes. ') : greek ? 'Όχι. ' : 'No. ') : '') + out.join(' ');
 }
 
-const EARTH = /Q2$/, rad = d => d * Math.PI / 180, WINDS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], GREEK_WINDS = ['βόρεια', 'βορειοανατολικά', 'ανατολικά', 'νοτιοανατολικά', 'νότια', 'νοτιοδυτικά', 'δυτικά', 'βορειοδυτικά'];
+const EARTH = /Q2$/, rad = d => d * Math.PI / 180;
+export const WINDS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], GREEK_WINDS = ['βόρεια', 'βορειοανατολικά', 'ανατολικά', 'νοτιοανατολικά', 'νότια', 'νοτιοδυτικά', 'δυτικά', 'βορειοδυτικά'];
 /** Where something lies on the Earth: { lat, lon }, or null for a place elsewhere or without one. */
 export function place(claims) { const v = valid(claims?.P625, 's')[0]?.mainsnak.datavalue.value; return v && EARTH.test(v.globe || 'Q2') && Math.abs(v.latitude) <= 90 && Math.abs(v.longitude) <= 180 ? { lat: v.latitude, lon: v.longitude } : null; }
 /** The shortest way over the surface, in kilometers, on a ball with the mean radius of the Earth. That is right to about half a percent. */
