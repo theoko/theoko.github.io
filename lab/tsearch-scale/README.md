@@ -20,7 +20,7 @@ Measured on 24 December 2026 with all of the Greek Wikipedia and 23 of the 67 fi
 
 | Pages | Index and map | Read for one search | Chrome, 60 ms and 10 Mbit | 150 ms and 4 Mbit | Same ten as whole lists | Self-test |
 | --- | --- | --- | --- | --- | --- | --- |
-| 533,339 | 344 MB | 184 kB, 54 requests | 0.59 s | 1.4 s | 100% | 130 of 134 |
+| 533,339 | 343 MB | 184 kB, 54 requests | 0.59 s | 1.4 s | 100% | 130 of 134 |
 | 1,111,687 | 665 MB | 201 kB, 56 requests | 0.63 s | 1.5 s | 98% | 130 of 134 |
 | 2,643,114 | 1.4 GB | 261 kB, 56 requests | 0.69 s | 1.6 s | 98% | 129 of 134 |
 
