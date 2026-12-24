@@ -6,7 +6,7 @@ Newest first.
 
 - Stock Trends: a word that several companies share, such as "united", "general" or "bank of", opens the one that most funds hold, and the page names the others with a link to each. Before, the shortest name won, which was often a small company that nobody meant.
 - Stock Trends: the list under the box offers the companies in the same order while you type. When nothing fits, the page names the closest tickers, and BRK alone finds Berkshire Hathaway.
-- Filing Search looks a company up in the same way.
+- Filing Search looks a company up in the same way, and so do the tools that tSearch gives to Claude. They name the others too, so that Claude can ask which one is meant.
 - Stock Trends and tSearch write the names of companies as people do: JPMorgan Chase, AT&T, 3M, Bank of America and United Therapeutics, no longer "Jpmorgan", "At&T", "3m", "Bank Of America Corp /De/" and "UNITED THERAPEUTICS". What a company writes in capitals itself, such as NIKE, Inc., stays.
 - Greek Events: report cards, assemblies by grade, days without a uniform and class trips of a parish's day school no longer stand among the events. They count as its regular programme.
 - Dev Env AI on Windows: Julia answers in the next window. Its installer leaves it off the Path, so the plan puts its folder there. The way back with --yes removes MiKTeX without a window that waits for a click.

@@ -3,8 +3,8 @@ import { Engine, sentences } from './engine.js';
 import { chain } from './answers.js';
 import { words } from './text.js';
 import { counted, symbolOf } from '../stock-trends/market.js';
-import { events, findCompany } from '../stock-trends/following.js';
-import { title as proper } from '../stock-trends/daily.js';
+import { events } from '../stock-trends/following.js'; import { byTicker } from '../stock-trends/names.js'; import { companyOf, placeOf, sharing } from '../stock-trends/same.js'; import { unpackFunds } from '../stock-trends/funds.js';
+import { title as proper } from '../stock-trends/title.js';
 import { BANDS, PARTS, bandOf, rowOf, verdict } from '../stock-trends/gauge.js';
 import { CITIES } from '../greek-events/cities.js'; import { sortDays } from '../greek-events/daynames.js'; import { doubts, keyFor } from '../greek-events/doubt.js';
 import { DAY_TOOLS, dayTools } from './ask-days.js';
@@ -41,6 +41,12 @@ export function asker(get, clock = Date.now) {
     const r = E.read(name), i = r.whole ?? E.title(name) ?? E.docs.find(d => d.t.split(' — ')[0].toLowerCase() === name.toLowerCase())?.i; if (i != null) return E.docs[i];
     const near = [...new Set([...E.complete(name, 5), ...E.search(E.suggest(name) || name, { limit: 5 }).hits.map(x => x.d.t)])].slice(0, 6); throw new AskError(`tSearch has no page called "${name}".${near.length ? ` Close ones: ${near.join('; ')}.` : ''}`);
   }
+  /** The company that was asked for. Of several with the same word it is the one that most funds hold, and `also` names the others, so that the assistant can ask which one is meant. */
+  async function firm(company) {
+    const all = await get('stock-trends/tickers.json'), exact = byTicker(all, company); if (exact) return { all, c: exact, also: '' };
+    const place = await get('funds/index.json').then(j => placeOf(unpackFunds(j).shares), () => undefined), c = companyOf(all, company, place); if (!c) throw new AskError(`No company at the SEC fits "${company}". Try its ticker.`);
+    const rest = sharing(all, company, place).filter(x => x[1] !== c[1]); return { all, c, also: rest.length ? ` Also with "${company}" in the name: ${rest.slice(0, 6).map(x => `${proper(x[2])} (${x[0]})`).join(', ')}${rest.length > 6 ? ` and ${rest.length - 6} more` : ''}.` : '' };
+  }
   const links = (E, i) => [...new Set(E.nb[i])].sort((a, b) => E.ix.pr[b] - E.ix.pr[a]), topic = (E, i) => { const c = E.ix.com[i], n = E.ix.names[c]; return n ? { c, name: E.docs[n.top[0]].t, size: n.size, terms: n.terms } : { c, name: '', size: E.ix.com.filter(x => x === c).length, terms: [] }; };
 
   const does = {
@@ -68,9 +74,9 @@ export function asker(get, clock = Date.now) {
       return [`${d.t} belongs to a group of ${many(all.length, 'page')}${g.name ? ` around ${g.name}` : ''}, ${many(notes, 'note')} and ${many(all.length - notes, 'article')}.${g.terms.length ? ` Its main words: ${g.terms.join(', ')}.` : ''}`, 'The groups were found from the links alone, with the Louvain method.', '', ...all.slice(0, limit).map(x => `- ${x.t}: ${first(x)}`), ...(all.length > limit ? [`and ${nf(all.length - limit)} more.`] : [])].join('\n');
     },
     async company_filings({ company }) {
-      const [all, ix, house, highs] = await Promise.all([get('stock-trends/tickers.json'), get('stock-trends/index.json'), get('stock-trends/congress.json'), get('stock-trends/highs.json')]), c = findCompany(all, company); if (!c) throw new AskError(`No company at the SEC fits "${company}". Try its ticker.`);
+      const [{ all, c, also }, ix, house, highs] = await Promise.all([firm(company), get('stock-trends/index.json'), get('stock-trends/congress.json'), get('stock-trends/highs.json')]);
       const days = (name, l) => Promise.all(l.map(async d => (await get(`stock-trends/${name}/${d}.json`)).map(r => ({ ...r, f: d })))).then(x => x.flat()), [insiders, holders] = await Promise.all([days('insiders', ix.insiders), days('holders', ix.holders)]);
-      const l = events([{ k: c[1], t: c[0], c: c[2] }], { all, insiders: (x => [...x.rows, ...x.away])(counted(insiders, highs)), holders, house: house.filings }), since = ix.insiders.at(-1), head = `${proper(c[2])} (${c[0]}), filings since ${since}, last read ${when(ix.updated)}.`;
+      const l = events([{ k: c[1], t: c[0], c: c[2] }], { all, insiders: (x => [...x.rows, ...x.away])(counted(insiders, highs)), holders, house: house.filings }), since = ix.insiders.at(-1), head = `${proper(c[2])} (${c[0]}), filings since ${since}, last read ${when(ix.updated)}.${also}`;
       if (!l.length) return `${head}\nNothing was filed about it by insiders, holders of over 5% or House members.`;
       return [head, ...l.slice(0, 60).map(e => `- ${e.f}: ${e.text}${e.note ? `, ${e.note[0].toLowerCase() + e.note.slice(1)}` : ''}. ${e.url}`), ...(l.length > 60 ? [`and ${l.length - 60} more on ${SITE}/stock-trends/#company=${encodeURIComponent(c[0])}`] : []), 'From SEC EDGAR and the Clerk of the House. Research only, not advice.'].join('\n');
     },
@@ -85,9 +91,9 @@ export function asker(get, clock = Date.now) {
         const names = new Map((await get('stock-trends/tickers.json')).map(x => [symbolOf(x[0]), x[2]])), good = Object.keys(d.good).map(t => rowOf(d, t)).filter(Boolean), l = good.sort((a, b) => (greedy ? b.score - a.score : a.score - b.score) || (a.t < b.t ? -1 : 1)).slice(0, limit), n = BANDS.map(([name], b) => `${good.filter(r => bandOf(r.score) === b).length} in ${name.toLowerCase()}`);
         return [`${many(good.length, 'company', 'companies')} that known funds own, by closing prices up to ${d.day}: ${n.join(', ')}.`, `The ${greedy ? 'greediest' : 'most fearful'} first, from 0, panic, to 100, euphoria:`, ...l.map(r => `- ${r.t}, ${proper(names.get(r.key) || r.c).trim()}: ${r.score}, ${band(r)}, ${usd(r.price)}, ${under(r)}`), '', page, last].join('\n');
       }
-      const all = await get('stock-trends/tickers.json'), c = findCompany(all, company), r = c && rowOf(d, c[0]); if (!c) throw new AskError(`No company at the SEC fits "${company}". Try its ticker.`); if (!r) return `${proper(c[2])} (${c[0]}) has no number. Its price is known on too few days of the last year.`;
+      const { c, also } = await firm(company), r = rowOf(d, c[0]); if (!r) return `${proper(c[2])} (${c[0]}) has no number. Its price is known on too few days of the last year.${also}`;
       const at = bandOf(r.score), s = d.past.spans[63], g = at < 2 ? s.fear : at > 2 ? s.greed : s.bands[2], who = at < 2 ? 'in fear' : at > 2 ? 'in greed' : 'at a neutral level', says = { better: 'That is more than the others, and the gap is larger than luck alone explains.', worse: 'That is less than the others, and the gap is larger than luck alone explains.', same: g && `A gap of ${sign(g.over)} can be luck.`, early: 'There are too few months to tell more.' };
-      return [`${proper(c[2])} (${c[0]}): ${r.score} of 100, ${band(r)}, by closing prices up to ${d.day}. 0 is panic, 100 is euphoria.`, `The price was ${usd(r.price)}, ${under(r)}.`, ...Object.values(PARTS).map(([w, name, what], i) => r.parts[i] != null && `- ${name}: ${r.parts[i]} of 100, counts for ${w}. It is ${what}.`).filter(Boolean),
+      return [`${proper(c[2])} (${c[0]}): ${r.score} of 100, ${band(r)}, by closing prices up to ${d.day}. 0 is panic, 100 is euphoria.${also}`, `The price was ${usd(r.price)}, ${under(r)}.`, ...Object.values(PARTS).map(([w, name, what], i) => r.parts[i] != null && `- ${name}: ${r.parts[i]} of 100, counts for ${w}. It is ${what}.`).filter(Boolean),
         ...(r.good ? [[r.funds && `It is among the ten largest positions of ${many(r.funds, 'known fund')}`, r.pickers && `${many(r.pickers, 'stock picker')} own it`].filter(Boolean).join('. ') + `, by the reports for the quarter to ${d.quarter}.`].filter(x => x[0] !== ',') : ['No known fund has it among its ten largest positions, so what is said below about the past comes from other companies.']),
         ...(g ? ['', `Did it pay before? Between ${d.past.from} and ${d.past.to} companies that known funds owned stood ${who} at the start of a month ${nf(g.n)} times. 3 months later they had made ${sign(g.mean)} on average, all these companies together ${sign(g.all)} and the S&P 500 ${sign(g.market)}. ${says[verdict(g)]}`] : []), '', page, last].join('\n');
     },
