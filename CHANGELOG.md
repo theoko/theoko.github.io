@@ -7,7 +7,9 @@ Newest first.
 - GetMyCoat with two devices: nothing is lost any more when the Wi-Fi between them goes and comes back. Until now the later copy of a whole coat counted, so a payment taken on one device could vanish when the other one gave the coat back, and a coat that had left could hang inside again because its ticket was scanned at the other door. Now the later change of each part counts: whether it is there, the money, the hanger, the runner's list, and the rest.
 - A night that was closed on one device while the other one was away has the same coats and the same money on both, also for coats that came and left at the second door. Before, a coat that had left could come back to both lists.
 - A night that is closed as of an earlier moment holds only what had happened by then. What was given back or paid later belongs to the next night, once and not twice.
+- A phone whose clock is behind no longer dates a coat before the night began.
 - Two made-up devices play 700 nights in the tests with a connection that comes and goes, and are compared with what really happened to every coat.
+- Stock Trends: what following the funds' reports and selling puts would have brought is worked out a second time in the tests, with money and shares in an account, by counting manager after manager, and by adding up every possible end of a share. The numbers on the page agree. One case that has not happened yet is put right: when nothing on a list can be bought, selling the old shares costs money too.
 
 ## 3.57.0 (2026-12-24)
 
