@@ -1,30 +1,58 @@
 // The places tracker without its page: opening hours, map answers, ideas from Wikipedia, and lists that travel in a link.
+import { isHoliday, move, quiet } from './holidays.js';
 
 export const CATS = ['eat', 'coffee', 'drink', 'culture', 'outdoors', 'shop', 'other'], VIBES = ['date', 'friends', 'solo', 'work', 'family', 'view', 'late', 'rain'];
 const DAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 
+const D = '(?:Mo|Tu|We|Th|Fr|Sa|Su|PH|SH)', T = '\\d{1,2}:\\d\\d(?:\\s*[-–]\\s*\\d{1,2}:\\d\\d\\+?|\\+)', HOURS = `(off|closed|${T}(?:\\s*,\\s*${T})*)`, MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], M = `(?:${MONTHS.join('|')})`, SPAN = '\\d{1,2}(?:\\s*-\\s*(?:' + M + '\\s+)?\\d{1,2})?';
+const DATED = new RegExp(`^(${M}\\s+${SPAN}(?:\\s*,\\s*(?:${M}\\s+)?${SPAN})*)\\s*:?\\s+${HOURS}$`, 'i');
+/** "10:00-12:00, 14:00-16:00" as [[600, 720], [840, 960]], "17:00+" as [[1020, null]] because nobody wrote when it closes, "off" as an empty list, and null for an hour that does not exist. */
+function slotsOf(text) { if (/^[oc]/i.test(text)) return []; const l = text.split(',').map(x => { const [a, b, c = 0, d = 0] = x.match(/\d+/g).map(Number), from = a * 60 + b, to = c * 60 + d; return a > 24 || c > 28 || b > 59 || d > 59 ? null : [from, /[-–]/.test(x) ? (to <= from ? to + 1440 : to) : null]; }); return l.includes(null) ? null : l; }
+/** "Dec 24-26, 31" as ["12-24", "12-25", "12-26", "12-31"]. Null for a day that does not exist. */
+function datesOf(text) {
+  const out = []; let month = -1; for (const x of text.split(',')) { const [, a, b, c, d] = x.trim().match(new RegExp(`^(${M})?\\s*(\\d{1,2})(?:\\s*-\\s*(${M})?\\s*(\\d{1,2}))?$`, 'i')) || [], at = m => MONTHS.findIndex(n => n.toLowerCase() === m.toLowerCase()); if (!b) return null; if (a) month = at(a);
+    const from = Date.UTC(2024, month, +b), last = c ? at(c) : month; let to = d ? Date.UTC(2024, last, +d) : from; if (new Date(from).getUTCMonth() !== month || new Date(to).getUTCMonth() !== last) return null; if (to < from) to = Date.UTC(2025, last, +d); for (let t = from; t <= to; t += 864e5) out.push(new Date(t).toISOString().slice(5, 10)); month = last; } return out;
+}
 /**
- * Weekly opening hours in the OpenStreetMap notation, as seven lists of [from, to] in minutes. "To" passes 1440 when a place closes after midnight.
+ * Opening hours in the OpenStreetMap notation: { week, dates, holiday }. week is seven lists of [from, to] in minutes, Monday first. "To" passes 1440 when a place closes after midnight, and is null when nobody wrote it down.
+ * dates holds the days with hours of their own, by "12-25", and holiday the hours of public holidays, or null when nothing is said about them.
  * Seasons, sunsets and other rules this does not know give null, because a wrong "open" is worse than "unknown".
  */
-export function parseHours(text) {
-  const s = String(text || '').trim(), week = DAYS.map(() => []); if (/^24\/7$/.test(s)) return DAYS.map(() => [[0, 1440]]);
+export function readHours(text) {
+  const s = String(text || '').trim(), week = DAYS.map(() => []), dates = new Map(); let holiday = null; if (/^24\/7$/.test(s)) return { week: DAYS.map(() => [[0, 1440]]), dates, holiday: [[0, 1440]] };
   for (const group of s.split(';').map(x => x.trim()).filter(Boolean)) {
+    const own = group.match(DATED); if (own) { const on = datesOf(own[1]), slots = slotsOf(own[2]); if (!on || !slots) return null; for (const d of on) dates.set(d, slots); continue; }
     // "Mo,We 10:00-12:00" is one rule, "Mo 10:00-12:00, We 14:00-16:00" is two. A new group replaces the days it names, a rule inside it adds.
-    const rule = new RegExp(`\\s*((?:${D}(?:-${D})?\\s*,?\\s*)*)(off|closed|${T}(?:\\s*,\\s*${T})*)\\s*(?:,|$)`, 'giy'), named = new Set(); let end = 0, m;
+    const rule = new RegExp(`\\s*((?:${D}(?:-${D})?\\s*,?\\s*)*)${HOURS}\\s*(?:,|$)`, 'giy'), named = new Set(); let end = 0, m;
     while (end < group.length && (m = rule.exec(group))) {
-      end = rule.lastIndex; const on = new Set(), days = m[1].match(new RegExp(`${D}(-${D})?`, 'g')) || []; for (const d of days) { if (/^[PS]H/.test(d)) continue; const [a, b = a] = d.split('-').map(x => DAYS.indexOf(x)); for (let i = a; ; i = (i + 1) % 7) { on.add(i); if (i === b) break; } } if (!days.length) for (let i = 0; i < 7; i++) on.add(i);
-      const slots = /^[oc]/i.test(m[2]) ? [] : m[2].split(',').map(x => { const [a, b, c, d] = x.match(/\d+/g).map(Number), from = a * 60 + b, to = c * 60 + d; return a > 24 || c > 28 || b > 59 || d > 59 ? null : [from, to <= from ? to + 1440 : to]; }); if (slots.includes(null)) return null;
-      for (const d of on) { week[d] = named.has(d) ? [...week[d], ...slots] : slots; named.add(d); }
+      end = rule.lastIndex; const on = new Set(), days = m[1].match(new RegExp(`${D}(-${D})?`, 'g')) || [], slots = slotsOf(m[2]); if (!slots) return null;
+      for (const d of days) { if (/^[PS]H/.test(d)) { if (d === 'PH') on.add('PH'); continue; } const [a, b = a] = d.split('-').map(x => DAYS.indexOf(x)); for (let i = a; ; i = (i + 1) % 7) { on.add(i); if (i === b) break; } } if (!days.length) for (let i = 0; i < 7; i++) on.add(i);
+      for (const d of on) { const add = l => (named.has(d) ? [...l, ...slots] : slots); if (d === 'PH') holiday = add(holiday); else week[d] = add(week[d]); named.add(d); }
     }
     if (end < group.length) return null;
   }
-  return s ? week : null;
+  return s ? { week, dates, holiday } : null;
 }
-const D = '(?:Mo|Tu|We|Th|Fr|Sa|Su|PH|SH)', T = '\\d{1,2}:\\d\\d\\s*[-–]\\s*\\d{1,2}:\\d\\d\\+?';
-/** Is it open on a day (0 is Monday) at a minute of that day? Without a minute: does it open at all? null when the hours are unknown. */
-export function openAt(hours, day, minute = null) {
-  const w = parseHours(hours); if (!w) return null; if (minute == null) return w[day].length > 0; return w[day].some(([a, b]) => minute >= a && minute < b) || w[(day + 6) % 7].some(([, b]) => minute + 1440 < b);
+/** The hours of an ordinary week, or null when they are unknown. */
+export const parseHours = text => readHours(text)?.week || null;
+/**
+ * The hours of one day, "2026-12-25", in a country: a list as in readHours(), or null when nobody can know. On a holiday on which most places close, the hours of an ordinary week say nothing.
+ */
+export function hoursOn(r, date, country = '') { return r.dates.get(date.slice(5)) || (isHoliday(date, country) && r.holiday) || (quiet(date, country) ? null : r.week[weekday(date)]); }
+export const weekday = date => (new Date(date + 'T12:00Z').getUTCDay() + 6) % 7;
+const LONGEST = 10 * 60;
+/**
+ * What the hours of a day and of the day before say about a minute: { open: true, from, to }, { open: false }, or { open: null } when nobody can know.
+ * usual: the ordinary hours of the day before. When its real ones are unknown, a place that usually stays open past midnight may still be open.
+ */
+export function look(day, before, minute, usual = []) {
+  const late = l => (l || []).map(([a, b]) => [a - 1440, b == null ? null : b - 1440]), all = [...(day || []), ...late(before)], on = all.filter(([a, b]) => b != null && minute >= a && minute < b).sort((a, b) => b[1] - a[1])[0]; if (on) return { open: true, from: on[0], to: on[1] };
+  const since = all.find(([a, b]) => b == null && minute >= a && minute < a + LONGEST); return since ? { open: null, from: since[0] } : { open: !day || (!before && late(usual).some(([, b]) => b > minute)) ? null : false };
+}
+/** Is it open on a day (0 is Monday) at a minute of that day? Without a minute: does it open at all? With a date, that day's own hours count. null when the hours are unknown. */
+export function openAt(hours, day, minute = null, date = '') {
+  const r = readHours(hours); if (!r) return null; const now = date ? hoursOn(r, date) : r.week[day]; if (minute == null) return now && now.length > 0;
+  return look(now, date ? hoursOn(r, move(date, -1)) : r.week[(day + 6) % 7], minute, r.week[(day + 6) % 7]).open;
 }
 
 const KINDS = [['coffee', /^(cafe|coffee|tea|ice_cream|bakery|pastry|confectionery)$/], ['drink', /^(bar|pub|biergarten|nightclub|wine_bar|brewery|winery|wine)$/], ['eat', /^(restaurant|fast_food|food_court|deli|marketplace)$/], ['culture', /^(museum|gallery|theatre|cinema|arts_centre|library|artwork|monument|memorial|castle|ruins|archaeological_site|place_of_worship|concert_hall|music_venue|opera_house|church|cathedral|attraction|planetarium)$/], ['outdoors', /^(park|garden|viewpoint|beach|peak|nature_reserve|playground|picnic_site|marina|zoo|aquarium|pitch|sports_centre|bay|island|waterfall|water|wood)$/]];

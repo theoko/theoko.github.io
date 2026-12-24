@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 3.59.0 (2026-12-24)
+
+- Stock Trends, own holdings: a bull call spread, a butterfly or a put spread is no longer called a loss without a limit. Every own share and every own option covers one sold option and not two, so one put that you hold no longer limits two that you sold. The largest loss on the page is compared in the tests with 400 made-up accounts at every price.
+- Greek Events, food and shops: on Christmas Day, New Year's Day, Thanksgiving, Boxing Day in Britain, and Good Friday in Canada and Australia, a place is no longer called open because an ordinary week says so. It says "Call first" with the usual hours, and such a day is not promised as the next opening. When the place wrote down hours for that day or for holidays, those count. A line above the list names the holiday, today or tomorrow.
+- Greek Events reads more opening hours: hours for single dates ("Dec 25 off"), for public holidays, and hours without an end ("17:00+"), where it says when the place opened and that nobody wrote when it closes.
+- Argus Places: a list for today follows the same rule on Christmas Day and New Year's Day.
+- The holidays are worked out from their rules and compared with published lists. A second calculation paints every minute of twelve days for 3,000 made-up places.
+
 ## 3.58.0 (2026-12-24)
 
 - GetMyCoat with two devices: nothing is lost any more when the Wi-Fi between them goes and comes back. Until now the later copy of a whole coat counted, so a payment taken on one device could vanish when the other one gave the coat back, and a coat that had left could hang inside again because its ticket was scanned at the other door. Now the later change of each part counts: whether it is there, the money, the hanger, the runner's list, and the rest.
