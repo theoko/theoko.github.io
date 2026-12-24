@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.141.0 (2026-12-24)
+
+- 0DTE has a new page, Option Spreads. It prices ten structures, from a single call to an iron condor, on Bitcoin or Ether with the bid and the ask that Deribit shows at that moment, in your own browser: what comes in or goes out after fees, the most that it can make and lose, the chance to end with a profit that the prices themselves imply, and the drawing of the result at every price. For an index you write your own price, volatility and hours, and the page says that these are calculated prices.
+- tSearch counts for walkers and runners: steps to kilometres and back, also for your own height ("10.000 βήματα πόσα χιλιόμετρα"), pace, speed and finishing times ("4 hour marathon pace", "12 km/h in min/km"), how long a walk takes, heart rates by age, and the calories that about twenty activities burn, from the 2024 Compendium of Physical Activities.
+- tSearch knows the price of electricity at home in the countries of the European Union, from Eurostat in your own browser ("electricity price in greece", "ακριβότερο ρεύμα στην Ευρώπη"), and what a device costs to run ("2000 W heater for 3 hours"), also with a price that you write yourself.
+- tSearch knows sizes: paper, screens in inches, sports fields and balls, batteries, beds, cards and SIM cards, passport photos, and the bag that seven airlines let into the cabin without an extra payment. It turns ring sizes and clothes sizes between Europe, the United Kingdom and the United States, and says that "EU" means two different scales for women's clothes.
+
 ## 3.140.0 (2026-12-24)
 
 - tSearch answers questions of the kitchen: cups, spoons and sticks to grams and back for about thirty ingredients ("how many grams in a cup of flour", "ένα φλιτζάνι ζάχαρη πόσα γραμμάρια"), oven dials, how hot meat must be inside, how long food keeps in the fridge and in the freezer, how long a turkey, a chicken or a leg of lamb takes, how long it thaws, how many kilos for how many people, and how much caffeine is in a cup. Every card names its source: King Arthur Baking, FAO/INFOODS, Which?, FoodSafety.gov, USDA or EFSA.
