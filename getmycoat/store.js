@@ -4,7 +4,7 @@ import { cents, entries, kinds, owes, priceOf, shut, till } from './drawer.js';
 import { known } from './guest.js'; import { nextFree, room, shelfAt } from './shelves.js';
 const b64 = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 export const newId = () => b64(crypto.getRandomValues(new Uint8Array(12)));
-export const DEFAULTS = { venue: '', hangers: 300, price: 3, currency: 'EUR', country: '30', keepPhones: false, pickup: '', kinds: [], cards: false, float: 0 };
+export const DEFAULTS = { venue: '', hangers: 300, price: 3, currency: 'EUR', country: '30', keepPhones: false, pickup: '', kinds: [], cards: false, slip: false, float: 0 };
 export const fresh = () => ({ v: 1, settings: { ...DEFAULTS }, night: { started: Date.now() }, items: [], past: [] });
 
 /** How the numbers of a country look after its code, where a digit too many or too few is sure to be a slip: North America, Greece and Cyprus. */
