@@ -80,20 +80,6 @@ DESCRIPTION:Church of the Holy Resurrection
 URL:https://www.resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:ufx11t-1u2knch@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T153000Z
-SUMMARY:Royal Hours of the Nativity
-LOCATION:Transfiguration of Christ Greek Orthodox Church\, 38-05 98th Stre
- et\, Corona\, New York\, 11368
-DESCRIPTION:The service of the Royal Hours in preparation for the Nativity
-  of Our Lord Jesus Christ.\nTransfiguration of Christ Greek Orthodox Chur
- ch
-URL:https://transfigurationcorona.com/parish-calendar/royal-hours-of-the-n
- ativity/
-END:VEVENT
-BEGIN:VEVENT
 UID:2naqg2-1ussf7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T143000Z

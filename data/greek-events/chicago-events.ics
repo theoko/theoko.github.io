@@ -248,6 +248,16 @@ DESCRIPTION:Vasilopita Sunday\nAnnunciation Greek Orthodox Cathedral
 URL:https://www.annunciationcathedralchicago.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:146gdyn-1srvk7n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T180000Z
+DTEND:20270110T190000Z
+SUMMARY:2027 Parish Vasilopita Cutting
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgechicago.net/events/parish-vasilopita-cutting-1-8dg
+ ps
+END:VEVENT
+BEGIN:VEVENT
 UID:8lpp8w-12u2ard@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T223000Z

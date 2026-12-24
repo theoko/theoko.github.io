@@ -91,6 +91,15 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:11h35zf-1uci3j7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T230000Z
+DTEND:20261225T020000Z
+SUMMARY:Christmas Eve Vesperal Liturgy
+DESCRIPTION:Saint John the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:10jgqr2-1v3ugg0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T233000Z

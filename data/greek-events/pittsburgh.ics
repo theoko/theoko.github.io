@@ -15,17 +15,6 @@ DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:9901jb-472v9a@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T133000Z
-DTEND:20261224T150000Z
-SUMMARY:Service of the Royal Hours of the Nativity of our Lord (HT)
-DESCRIPTION:This special service offers readings\, prophecies and hymns wh
- ich point to and interpret the Divine Incarnation.\nHoly Trinity Greek Or
- thodox Church
-URL:https://www.holytrinitypgh.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1l9zkde-dtmgqa@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T140000Z
@@ -751,6 +740,15 @@ DTEND:20270107T141500Z
 SUMMARY:Orthros
 DESCRIPTION:Holy Cross Greek Orthodox Church
 URL:https://holycrosspgh.org/event/orthros-157
+END:VEVENT
+BEGIN:VEVENT
+UID:10pmdej-dl8fts@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T143000Z
+DTEND:20270107T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/divine-liturgy-161
 END:VEVENT
 BEGIN:VEVENT
 UID:1jfsybj-171i9mt@greek-community-events
