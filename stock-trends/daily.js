@@ -1,10 +1,9 @@
 // One trading day of public filings in words, and the feed made of those days. No DOM here: the page and the collector both use it.
 import { compact, money } from '../assets/lib/dom.js';
 import { buysByCompany, counted, symbolOf } from './market.js';
-import { howBought } from './deals.js'; import { chosen, howSold, shares } from './sales.js'; import { shown } from './house.js';
+import { howBought } from './deals.js'; import { chosen, howSold, shares } from './sales.js'; import { shown } from './house.js'; import { title } from './title.js';
 
-/** Names in filings come in capitals, with the class of the share behind them. */
-export const title = t => ((s => (s && s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s\-/&(.'])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(Llc|Llp|Lp|Dc|Inc|Plc|Usa|Ltd|Ii|Iii|Iv|Etf|Nv|Sa|Ag)\b/g, m => (/^(Inc|Ltd)$/.test(m) ? m : m.toUpperCase())) : s || ''))(t?.replace(/\s+-\s+(class [a-z] )?(common|ordinary|capital).*$/i, '')));
+export { title };
 export const edgar = u => 'https://www.sec.gov/Archives/edgar/data/' + u.replace(/\/(\d{10})-(\d\d)-(\d{6})\.txt$/, '/$1$2$3/$1-$2-$3-index.htm');
 export const longDay = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const many = (n, one, more = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : more}`, cents = v => money(v, v < 1000 ? 2 : 0), sum = l => l.reduce((s, r) => s + r.v, 0), names = (l, n = 5) => (l.length > n ? `${l.slice(0, n).join(', ')} and ${l.length - n} more` : l.join(', '));
