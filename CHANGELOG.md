@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.112.0 (2026-12-24)
+
+- tSearch: some sixty small questions have an answer with its source: "how many bones does a human have", "speed of light", "boiling point of water", "how many continents are there", "seven wonders of the world", "12 gods of Olympus", "Greek alphabet", "how long is a marathon", "how many players on a volleyball team", "how many states does Germany have", and in Greek "πόσα δόντια έχει ένας ενήλικας", "πόσες περιφέρειες έχει η Ελλάδα".
+- tSearch: emergency numbers of 60 countries. "Emergency number in Greece", "police number in Germany", "911 in Japan", "τηλέφωνο ασθενοφόρου". A search in Greek without a place means Greece. The numbers are in the page itself, read on 24 December 2026.
+- tSearch: "zodiac sign May 5" (worked out from the place of the Sun, with the hour on the days between two signs when the year is given), "leo dates", "chinese zodiac 1990", "year of the dragon", "what generation is 1995", "gen z years", and the same in Greek.
+
 ## 3.111.0 (2026-12-24)
 
 - tSearch: countries, unions and continents have an answer. "How many countries are in Europe", "NATO members", "is Norway in the EU", "does Bulgaria use the euro", "when did Greece join the EU", "when did the UK leave the EU", "what continent is Egypt in", and in Greek "πόσες χώρες έχει η Ευρώπη", "χώρες της ευρωζώνης", "είναι η Τουρκία στην Ευρώπη". Lists of the European Union, the eurozone, the Schengen area, NATO, the G7, the G20, OPEC, ASEAN, EFTA, the Commonwealth, the United Nations and the continents, read at their own pages on 24 December 2026, with the year in which each country joined for the first four. The card names the source and that day, and says where a line is not clear, such as countries on two continents. BRICS and the OECD have no list, because sources do not agree on who is in.
