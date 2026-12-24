@@ -40,7 +40,7 @@ test('Roman and Greek numerals, there and back', () => {
   says('2026 σε ρωμαϊκούς αριθμούς', 'MMXXVI'); says('xiv in numbers', '14'); says('MCMXCIX', '1999'); assert.equal(ask('mix'), null); assert.equal(ask('CIVIC'), null); assert.equal(ask('Livid'), null);
 });
 test('number systems, primes and lists', () => {
-  says('0xff in decimal', '255', 'NUMBER SYSTEMS'); says('255 to hex', 'FF'); says('1010 binary to decimal', '10'); says('10 in binary', '1010'); assert.equal(ask('12 binary to decimal'), null); assert.equal(ask('decimal'), null);
+  says('0xff in decimal', '255', 'NUMBER SYSTEMS'); says('255 to hex', 'FF'); says('1010 binary to decimal', '10'); says('10 in binary', '1010'); says('binary 101010', '42'); says('binary to decimal 1010', '10'); says('what is 1010 in decimal', '10'); says('convert 255 to hex', 'FF'); says('0xff', '255'); says('το 255 στο δεκαεξαδικό', 'FF'); says('1010 από δυαδικό σε δεκαδικό', '10'); assert.equal(ask('binary search'), null); assert.equal(ask('binary 12'), null); assert.equal(ask('12 binary to decimal'), null); assert.equal(ask('decimal'), null);
   for (const n of [2, 360, 1001, 97, 999983, 600851475143]) assert.equal(primes(n).reduce((a, [p, k]) => a * p ** k, 1), n); assert.deepEqual(primes(360), [[2, 3], [3, 2], [5, 1]]);
   says('is 97 prime', 'Yes', 'PRIME NUMBERS'); says('is 91 a prime number', 'No'); says('is 1 prime', 'No'); says('prime factors of 360', '2³ × 3² × 5', 'FACTORS');
   says('gcd of 12 and 18', '6'); says('lcm 4 6 10', '60'); says('average of 3,5,9', '5.6666666667'); says('μέσος όρος των 3,5 και 4,5', '4'); says('median 1 2 3 100', '2.5'); assert.equal(ask('average temperature in July 2026'), null);

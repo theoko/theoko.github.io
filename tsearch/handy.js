@@ -103,8 +103,16 @@ function numerals(s, raw) {
   return null;
 }
 const NAMES = { 2: 'binary', 8: 'octal', 10: 'decimal', 16: 'hexadecimal' }, BASE = [[2, 'binary|bin|base 2|δυαδικο'], [8, 'octal|oct|base 8|οκταδικο'], [10, 'decimal|dec|base 10|δεκαδικο'], [16, 'hex|hexadecimal|base 16|δεκαεξαδικο']], baseOf = t => BASE.find(([, re]) => new RegExp(`^(?:${re})$`).test(t))?.[0];
-function bases(s) {
-  const B = BASE.map(x => x[1]).join('|'), m = new RegExp(`^(?:(${B}) )?(0x[\\da-f]+|0b[01]+|0o[0-7]+|[\\da-f]+)(?: (${B}))? (?:in|to|into|σε|στο) (${B})$`).exec(s); if (!m) return null; const mark = /^0[xbo]/.exec(m[2])?.[0], from = { '0x': 16, '0b': 2, '0o': 8 }[mark] || baseOf(m[1] || m[3] || 'decimal'), to = baseOf(m[4]), t = mark ? m[2].slice(2) : m[2]; if (from === to || !(from === 2 ? /^[01]+$/ : from === 8 ? /^[0-7]+$/ : from === 10 ? /^\d+$/ : /^[\da-f]+$/).test(t) || t.length > 64) return null;
+/** The other ways to ask, written as "101010 binary to decimal": "binary to decimal 101010", "το 255 στο δεκαεξαδικό", "1010 από δυαδικό σε δεκαδικό", "0xff", "binary 101010". */
+function plainBases(q, B) {
+  let s = q.replace(/^(?:(?:please )?(?:convert|change|write|turn)|what(?: is|'s|s)|how (?:do you write|to write)|μετατροπη|μετατρεψε|κανε|γραψε|ποσο ειναι|τι ειναι|πωσ γραφεται) /, '').replace(/^(?:the (?:number )?|number |το |του |ο αριθμοσ |τον αριθμο |τον |αριθμοσ )/, ''), m;
+  if ((m = new RegExp(`^(?:from |απο )?(${B}) (?:to|in|into|σε|στο) (${B}):? (\\S+)$`).exec(s))) s = `${m[3]} ${m[1]} to ${m[2]}`; else if ((m = new RegExp(`^(\\S+) (?:from|απο) (?:το )?(${B}) (?:to|into|σε|στο) (${B})$`).exec(s))) s = `${m[1]} ${m[2]} to ${m[3]}`;
+  else if ((m = /^(?:binary|δυαδικο|δυαδικοσ)(?: number| αριθμοσ)? ([01]{3,})$/.exec(s))) s = `${m[1]} binary to decimal`; else if (/^(?:0x[\da-f]+|0b[01]+)$/.test(s)) s += ' to decimal';
+  // Only ones and zeros, asked for in decimal, can only be binary.
+  return s.replace(/^([01]{3,}) (?=(?:in|to|into|σε|στο) (?:decimal|dec|base 10|δεκαδικο)$)/, '$1 binary ');
+}
+function bases(q) {
+  const B = BASE.map(x => x[1]).join('|'), s = plainBases(q, B), m = new RegExp(`^(?:(${B}) )?(0x[\\da-f]+|0b[01]+|0o[0-7]+|[\\da-f]+)(?: (${B}))? (?:in|to|into|σε|στο) (${B})$`).exec(s); if (!m) return null; const mark = /^0[xbo]/.exec(m[2])?.[0], from = { '0x': 16, '0b': 2, '0o': 8 }[mark] || baseOf(m[1] || m[3] || 'decimal'), to = baseOf(m[4]), t = mark ? m[2].slice(2) : m[2]; if (from === to || !(from === 2 ? /^[01]+$/ : from === 8 ? /^[0-7]+$/ : from === 10 ? /^\d+$/ : /^[\da-f]+$/).test(t) || t.length > 64) return null;
   const n = BigInt({ 2: '0b', 8: '0o', 10: '', 16: '0x' }[from] + t), w = b => n.toString(b).toUpperCase(), el = { 2: 'δυαδικό', 8: 'οκταδικό', 10: 'δεκαδικό', 16: 'δεκαεξαδικό' }; if (/[α-ω]/.test(s)) return card('ΑΡΙΘΜΗΤΙΚΑ ΣΥΣΤΗΜΑΤΑ', `${t.toUpperCase()} στο ${el[from]} =`, w(to), [`${[2, 8, 10, 16].filter(b => b !== from && b !== to).map(b => `${w(b)} στο ${el[b]}`).join(', ')}.`]); return card('NUMBER SYSTEMS', `${t.toUpperCase()} in ${NAMES[from]} =`, w(to), [`${[2, 8, 10, 16].filter(b => b !== from && b !== to).map(b => `${w(b)} in ${NAMES[b]}`).join(', ')}.`]);
 }
 

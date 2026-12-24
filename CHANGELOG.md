@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.138.0 (2026-12-24)
+
+- tSearch answers questions about English words: "past tense of go", "αόριστος του write", "past participle of swim", "conjugate to be", "plural of mouse", "πληθυντικός του child", "singular of criteria" and "comparative of good". The irregular words stand in lists, the others follow the rules, and a word that neither covers gets no answer.
+- tSearch says the average salary in every country of the European Union that has a number ("average salary greece", "μέσος μισθός στη Γερμανία", also for another year since 2014): gross for a year and for a month, a year and ten years before, the place among the countries, and for Greece about how much is left after tax and insurance. "Average salary by country" gives the whole list. The numbers come from Eurostat, in your own browser.
+- tSearch turns shoe sizes: "42 eu to us", "νούμερο 42 σε uk", "us 9 to eu", "27 cm shoe size", "νούμερα παπουτσιών". It says that the sizes are rounded and differ from maker to maker.
+- tSearch understands more ways to ask for number systems ("binary 101010", "το 255 στο δεκαεξαδικό", "0xff"), colours ("rgb to hex 255 0 0") and passwords ("κωδικός 16 χαρακτήρων").
+
 ## 3.137.0 (2026-12-24)
 
 - tSearch: more champions, year by year. The football leagues of Spain, Italy, Germany and France since they began, the Greek Cup with every final since 1932, the Copa América, the Nations League and the Tour de France, with the reason where a year has no winner. "Πόσα πρωταθλήματα έχει η Ρεάλ Μαδρίτης" finds the league by the club.
