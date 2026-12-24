@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Tampa and Tarpon Springs
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:kxc7j7-b42qb6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:☦️ Forefeast of the Nativity
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6381851
-END:VEVENT
-BEGIN:VEVENT
 UID:1r189hy-gho2iw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261223T230000Z
@@ -36,24 +27,6 @@ DESCRIPTION:Annual Eve before Christmas Eve Concert and Living Nativity Fe
  Doors Open at 5:45 PM. Reception to Follow.\nSaints Raphael\, Nicholas & 
  Irene Greek Orthodox Church
 URL:https://straphael.fl.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:etof5f-9q4pub@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:☦️ Eve of the Nativity of Christ
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6382001
-END:VEVENT
-BEGIN:VEVENT
-UID:wwsedl-1fi0x20@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:The Nativity of our Lord
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1gyz2vl-c0n3s5@greek-community-events
@@ -166,29 +139,11 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:ytyvr-aa3x89@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261226
-DTEND;VALUE=DATE:20261227
-SUMMARY:Afterfeast of the Nativity
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6381821
-END:VEVENT
-BEGIN:VEVENT
 UID:gd0j2g-1g204fy@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Philoptochos - Hosting Potluck Dinner & Artoklasia
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:vckc1u-1g204fy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261226
-DTEND;VALUE=DATE:20261227
-SUMMARY:St Stefanos
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT
@@ -219,24 +174,6 @@ SUMMARY:District Event: Winter Youth Rally
 LOCATION:Atlanta\, GA\, USA
 DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jd3frb-1gbzq4x@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:St. Stefanos
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:55t03n-a04bja@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:Sunday after Nativity
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6381963
 END:VEVENT
 BEGIN:VEVENT
 UID:wfvh91-a04bja@greek-community-events
@@ -343,15 +280,6 @@ DESCRIPTION:A fundraising Event Benefitting Saints Raphael\, Nicholas & Ir
 URL:https://straphael.fl.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:8594i6-d1zy5z@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
-SUMMARY:20\,000 Martyrs burned in Nicomedia
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6382088
-END:VEVENT
-BEGIN:VEVENT
 UID:syegz9-nfhly5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261228T143000Z
@@ -359,15 +287,6 @@ DTEND:20261228T160000Z
 SUMMARY:Diving Liturgy
 DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
 URL:https://straphael.fl.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:105nnpe-cs0ch0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261229
-DTEND;VALUE=DATE:20261230
-SUMMARY:14\,000 infants (Holy Innocents) slain by Herod in Bethlehem
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6382167
 END:VEVENT
 BEGIN:VEVENT
 UID:1s0w0vm-40dem0@greek-community-events
@@ -379,15 +298,6 @@ DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
 URL:https://straphael.fl.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1v29lso-962cye@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261230
-DTEND;VALUE=DATE:20261231
-SUMMARY:Great Martyr Anysia
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6382049
-END:VEVENT
-BEGIN:VEVENT
 UID:11trsq2-1flkgns@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261230T230000Z
@@ -396,15 +306,6 @@ SUMMARY:Parakleisis Prayer Service
 LOCATION:3600 76th St North St Petersburg FL 33710 United States
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:v7awcn-9g1ynd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Apodosis of Nativity
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6381990
 END:VEVENT
 BEGIN:VEVENT
 UID:143is5q-1gv7pu0@greek-community-events
@@ -452,24 +353,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
 URL:https://stnicholastarpon.org/calendar/event/6470972
 END:VEVENT
 BEGIN:VEVENT
-UID:i127x4-15rrwst@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:Circumcision of Our Lord and Savior Jesus Christ
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6382106
-END:VEVENT
-BEGIN:VEVENT
-UID:j142k0-dsbuc6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:St. Basil the Great
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1yf2ycx-1a1edgg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T143000Z
@@ -486,15 +369,6 @@ DTEND:20270102T000000Z
 SUMMARY:Paraklisis
 DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:srw62r-14xt3pw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
-SUMMARY:Forefeast of Epiphany Begins
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6381966
 END:VEVENT
 BEGIN:VEVENT
 UID:1fchppp-1ewsm1k@greek-community-events
@@ -523,15 +397,6 @@ SUMMARY:Hierarchal Divine Liturgy with His Eminence Archbishop Elpidophoro
  s
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:7ki2dt-157spev@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
-SUMMARY:Sunday before Epiphany
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6382132
 END:VEVENT
 BEGIN:VEVENT
 UID:qc5nv2-12o4hgt@greek-community-events
@@ -606,15 +471,6 @@ DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ek42cd-14dtwby@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
-SUMMARY:Forefeast of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6381805
-END:VEVENT
-BEGIN:VEVENT
 UID:1ozbdx5-8ma6u9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270104T140000Z
@@ -658,15 +514,6 @@ DTEND;VALUE=DATE:20270106
 SUMMARY:☦️ Eve of the Theophany of Our Lord and Saviour Jesus Christ
 DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
 URL:https://stnicholastarpon.org/calendar/event/6381891
-END:VEVENT
-BEGIN:VEVENT
-UID:12e3xfd-ewa942@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
-SUMMARY:Eve of Epiphany
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:18imvyj-14nti0x@greek-community-events
@@ -732,15 +579,6 @@ DTEND:20270106T043000Z
 SUMMARY:AHEPA Epiphany Banquet
 DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
 URL:https://stnicholastarpon.org/calendar/event/6575672
-END:VEVENT
-BEGIN:VEVENT
-UID:q8nit7-emanf3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:Epiphany
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1wd06yl-13tuoy0@greek-community-events
@@ -855,24 +693,6 @@ DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:w8j6oa-ecb1q4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270107
-DTEND;VALUE=DATE:20270108
-SUMMARY:St. John the Baptist
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1dvo2rf-143uamz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270107
-DTEND;VALUE=DATE:20270108
-SUMMARY:Synaxis of John the Holy Glorious Prophet\, Baptist\, & Forerunner
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6382131
-END:VEVENT
-BEGIN:VEVENT
 UID:rl4r26-ar804j@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T140000Z
@@ -895,16 +715,6 @@ DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1s9j6u0-139vhk2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270108
-DTEND;VALUE=DATE:20270109
-SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
- hrist
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6382003
-END:VEVENT
-BEGIN:VEVENT
 UID:14g076n-15m5mba@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270108T230000Z
@@ -912,15 +722,6 @@ DTEND:20270109T000000Z
 SUMMARY:Paraklisis
 DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1bdjreo-13jv391@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
-SUMMARY:Martyr Polyeuctus
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6381803
 END:VEVENT
 BEGIN:VEVENT
 UID:rjn5ah-18defea@greek-community-events
@@ -966,15 +767,6 @@ DTEND;VALUE=DATE:20270111
 SUMMARY:Philoptochos - Vasilopita Cutting & Luncheon
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:10nu9io-1xsqxcz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:Sunday after Epiphany
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6382122
 END:VEVENT
 BEGIN:VEVENT
 UID:ii9wu6-byj649@greek-community-events
@@ -1049,15 +841,6 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:pjspa1-1xirbo0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270111
-DTEND;VALUE=DATE:20270112
-SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6381913
-END:VEVENT
-BEGIN:VEVENT
 UID:uaqq2a-1ujsxvu@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270111T143000Z
@@ -1076,15 +859,6 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:optw74-1ycq4qx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270112
-DTEND;VALUE=DATE:20270113
-SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6381860
-END:VEVENT
-BEGIN:VEVENT
 UID:t1e4qv-tkyv3l@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270112T220000Z
@@ -1092,16 +866,6 @@ DTEND:20270112T224500Z
 SUMMARY:Paraklesis
 DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
 URL:https://straphael.fl.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:rd5eog-1y2qj1y@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270113
-DTEND;VALUE=DATE:20270114
-SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
- hrist
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6381934
 END:VEVENT
 BEGIN:VEVENT
 UID:2fqq4v-uvm393@greek-community-events
@@ -1132,24 +896,6 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:11uxkxe-1ywpc4v@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270114
-DTEND;VALUE=DATE:20270115
-SUMMARY:Leavetaking of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6382012
-END:VEVENT
-BEGIN:VEVENT
-UID:1c30s5g-1ympqfw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:☦️ Paul of Thebes
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6381868
-END:VEVENT
-BEGIN:VEVENT
 UID:1p2tl6d-13nm0w8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270115T230000Z
@@ -1157,15 +903,6 @@ DTEND:20270116T000000Z
 SUMMARY:Paraklisis
 DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1hzkn7c-fkhjp@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
-SUMMARY:Veneration of Apostle Peter's Precious Chains
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6382125
 END:VEVENT
 BEGIN:VEVENT
 UID:ey9ti6-mxo34j@greek-community-events
@@ -1186,29 +923,11 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:t7qcb4-5kvuq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
-SUMMARY:12th Sunday of Luke
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6382112
-END:VEVENT
-BEGIN:VEVENT
 UID:1vf6pk3-ec7w85@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:AHEPA Selling Loukoumades for St. Jude
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1dsv1i9-ec7w85@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
-SUMMARY:St. Anthony the Great
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT
@@ -1294,15 +1013,6 @@ DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:a1v5k4-zjoxn@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270118
-DTEND;VALUE=DATE:20270119
-SUMMARY:Athanasios and Cyril\, Patriarchs of Alexandria
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6381818
-END:VEVENT
-BEGIN:VEVENT
 UID:7pql4p-s9gi69@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270118T143000Z
@@ -1321,15 +1031,6 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1tnx6xu-pk38o@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270119
-DTEND;VALUE=DATE:20270120
-SUMMARY:Macarius the Great of Egypt
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6382161
-END:VEVENT
-BEGIN:VEVENT
 UID:p4yq52-15wa838@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270119T220000Z
@@ -1337,15 +1038,6 @@ DTEND:20270119T224500Z
 SUMMARY:Paraklesis
 DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
 URL:https://straphael.fl.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:zdivfd-125qrs8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270120
-DTEND;VALUE=DATE:20270121
-SUMMARY:🍇 Righteous Euthymius the Great
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6382059
 END:VEVENT
 BEGIN:VEVENT
 UID:v8xcv9-6rv9n1@greek-community-events
@@ -1365,24 +1057,6 @@ SUMMARY:Parakleisis Prayer Service
 LOCATION:3600 76th St North St Petersburg FL 33710 United States
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:s6x8pp-12fqdh7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270121
-DTEND;VALUE=DATE:20270122
-SUMMARY:Maximus the Confessor
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6381968
-END:VEVENT
-BEGIN:VEVENT
-UID:1lyo5h6-12ppz66@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270122
-DTEND;VALUE=DATE:20270123
-SUMMARY:🍇 Timothy the Apostle of the 70
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6382013
 END:VEVENT
 BEGIN:VEVENT
 UID:1beran7-g819hy@greek-community-events
@@ -1503,15 +1177,6 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:w9ty0j-fqc7oy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
-SUMMARY:Three Hierarchs
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:vj4iog-rngha5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T140000Z
@@ -1602,15 +1267,6 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:6y8nug-16pidkk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270202
-DTEND;VALUE=DATE:20270203
-SUMMARY:Presentation of our Lord
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1ttb3qn-wfuxq3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270202T140000Z
@@ -1683,15 +1339,6 @@ DTEND:20270206T000000Z
 SUMMARY:Paraklisis
 DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1h61nhd-15ljyso@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270206
-DTEND;VALUE=DATE:20270207
-SUMMARY:St. Photios the Great
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:orpxya-o5wrtz@greek-community-events

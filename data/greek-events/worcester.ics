@@ -292,15 +292,6 @@ DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
 URL:https://www.schwebster.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:19ruihe-1cc8jq9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
-SUMMARY:Anthony the Great
-DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
-URL:https://spyridoncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1no4e92-p7f99q@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T133000Z
@@ -415,15 +406,6 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
 URL:https://spyridoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:2e1nqk-7u68k0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270125
-DTEND;VALUE=DATE:20270126
-SUMMARY:Gregory the Theologian
-DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
-URL:https://spyridoncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1ogkcda-1xizy0f@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270125T140000Z
@@ -440,15 +422,6 @@ DTEND:20270128T003000Z
 SUMMARY:Paraclesis Service
 DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
 URL:https://www.schwebster.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:w9ty0j-172mejq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
-SUMMARY:Three Hierarchs
-DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
-URL:https://spyridoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1328x4b-1x89brg@greek-community-events

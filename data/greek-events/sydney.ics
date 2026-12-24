@@ -6,36 +6,6 @@ X-WR-CALNAME:Greek events: Sydney
 X-WR-TIMEZONE:Australia/Sydney
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:etof5f-kp8ya0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:☦️ Eve of the Nativity of Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/24/2026 Saints and Feast
- s: Eve of the Nativity of Christ\; Martyr Eugenia and those with her Stri
- ct Fast Epistle Reading: Hebrews 1:1-12 IN MANY AND VARIOUS WAYS God spok
- e of old to our fathers by the prophets\; but in these l\nGreek Orthodox 
- Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:lmha5l-kp8ya0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:☦️ Παραμονή τῆς Ἐορτής τῶν Χριστο
- υγέννων
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Πέμπτη\, 24 Δεκεμβρίου 2026 Ἅγιοι καὶ ἑορτ
- αί: Παραμονή τῆς Ἐορτής τῶν Χριστουγέν
- νων\; Ὁσιομάρτυρος Εὐγενίας καί τῶν σύ
- ν αὐτῇ Αυστηρή Νηστεία Ἀνάγνωσις Ἐπισ
- τολῆς: Εβρ. 1:1-12 Πολυμερῶς καὶ πολυτρόπ
- ως πάλαι ὁ θεὸς λαλήσας τοῖς πατρά\nGreek 
- Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:127jwgr-1hy9zyv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261223T190000Z
@@ -94,36 +64,6 @@ DESCRIPTION:Parish of All Saints
 URL:https://www.allsaints.com.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:1tvnapm-kz8jyz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:The Nativity of Our Lord and Savior\, Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/25/2026 Saints and Feast
- s: The Nativity of Our Lord and Savior\, Jesus Christ\; The Adoration of 
- the Magi\; The Commemoration of the Shepherds Fast Free Matins Gospel Rea
- ding: Matthew 1:18-25 The birth of Jesus Christ took plac\nGreek Orthodox
-  Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:ejkomq-kz8jyz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:Ἡ Γέννησις τοῦ Σωτήρος ημων Iησοῦ Χ
- ριστοῦ
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Παρασκευή\, 25 Δεκεμβρίου 2026 Ἅγιοι καὶ ἑ
- ορταί: Ἡ Γέννησις τοῦ Σωτήρος ημων Iησο
- ῦ Χριστοῦ\; Λατρεία τῶν μάγων\; Τῶν θεα
- σαμένων Ποιμένων τὸν Κύριον Κατάλυσι
- ς Πάντων Ἀνάγνωσις Εὐαγγελίου Ὄρθρου: 
- Κατὰ Ματθαῖον 1:18-25 Τοῦ δὲ ᾿Ιησοῦ Χ\nGree
- k Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:1v7057o-1lfxco@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T180000Z
@@ -169,35 +109,6 @@ DESCRIPTION:Greek Orthodox Christian Church of Saint George
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:ytyvr-l985ny@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261226
-DTEND;VALUE=DATE:20261227
-SUMMARY:Afterfeast of the Nativity
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/26/2026 Saints and Feast
- s: Afterfeast of the Nativity\; Synaxis of the Theotokos\; Euthemios the 
- Confessor\; Hieromartyr Constantine of Russia\; Constantius the Holy Mart
- yr\; Barlaam of Valaam Fast Free Epistle Reading: I Timothy\nGreek Orthod
- ox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:e2k3kb-l985ny@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261226
-DTEND;VALUE=DATE:20261227
-SUMMARY:Μεθεόρτια των Χριστουγέννων
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Σάββατο\, 26 Δεκεμβρίου 2026 Ἅγιοι καὶ ἑορ
- ταί: Μεθεόρτια των Χριστουγέννων\; Σύναξ
- ις της Θεοτόκου\; Ἱερομάρτυρος Εὐθυμίο
- υ\, Ἐπισκόπου Σάρδεων\; Ἱερομάρτυς Κωνσ
- ταντῖνος Ρώσου\; Ἱερομάρτυς Κωνσταντῖ
- νος\; Βαρλαὰμ ὁ ἐν Βαλαὰμ Κατάλυσις Πά
- ν\nGreek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:39vh41-1utyd47@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T203000Z
@@ -219,35 +130,6 @@ SUMMARY:Synaxis of the Theotokos\, Matins and Divine Liturgy
 LOCATION:Belmore
 DESCRIPTION:Parish of All Saints
 URL:https://www.allsaints.com.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:55t03n-lj7rcx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:Sunday after Nativity
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/27/2026 Saints and Feast
- s: Sunday after Nativity\; Afterfeast of the Nativity\; Protomartyr Steve
- n\; Theodore the Branded\; Theodore\, Patriarch of Constantinople Fast Fr
- ee Plagal of the First Tone Eothinon 8 Matins Gospel Readin\nGreek Orthod
- ox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1crnvg-lj7rcx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:Κυριακή μετά την Χριστοῦ Γἐννησιν
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Κυριακή\, 27 Δεκεμβρίου 2026 Ἅγιοι καὶ ἑορ
- ταί: Κυριακή μετά την Χριστοῦ Γἐννησιν\
- ; Μεθεόρτια των Χριστουγέννων\; Στεφάνου
-  Πρωτομάρτυρος\; Θεόδωρος ὁ Γραπτός\; Θε
- όδωρος\, Πατριάρχης Κωνσταντινουπόλεως 
- Κατάλυσις Πάντων Ηχος πλ. α' Εωθιν\nGreek Orth
- odox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:z5dohs-32d32r@greek-community-events
@@ -309,65 +191,6 @@ DESCRIPTION:Greek Orthodox Parish of St Ioannis
 URL:https://stioannis.org/church-services-english/
 END:VEVENT
 BEGIN:VEVENT
-UID:8594i6-jlaji4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
-SUMMARY:20\,000 Martyrs burned in Nicomedia
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/28/2026 Saints and Feast
- s: 20\,000 Martyrs burned in Nicomedia\; Martyr Glycerus\; Simon of Simon
- opetra\; Afterfeast of the Nativity Fast Free Epistle Reading: Hebrews 11
- :17-31 Brethren\, by faith Abraham\, when he was tested\, off\nGreek Orth
- odox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1q02wv1-jlaji4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
-SUMMARY:20\,000 Μάρτυρες έν Νικομηδείᾳ
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Δευτέρα\, 28 Δεκεμβρίου 2026 Ἅγιοι καὶ ἑορ
- ταί: 20\,000 Μάρτυρες έν Νικομηδείᾳ\; Γλυκε
- ρίου Ιερομάρτυρος\; Σίμων\, κτήτωρ τῆς μ
- ονῆς Σιμωνόπετρας\; Μεθεόρτια των Χριστ
- ουγέννων Κατάλυσις Πάντων Ἀνάγνωσις Ἐ
- πιστολῆς: Εβρ. 11:17-31 Ἀδελφοί\, \nGreek Orthodox Ch
- ristian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:105nnpe-jva573@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261229
-DTEND;VALUE=DATE:20261230
-SUMMARY:14\,000 infants (Holy Innocents) slain by Herod in Bethlehem
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/29/2026 Saints and Feast
- s: 14\,000 infants (Holy Innocents) slain by Herod in Bethlehem\; Abbot M
- arcellus\; Thaddeus the Confessor\; Afterfeast of the Nativity\; George\,
-  Bishop of Nicomedia Fast Free Epistle Reading: Hebrews 2:11\nGreek Ortho
- dox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tsn9af-jva573@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261229
-DTEND;VALUE=DATE:20261230
-SUMMARY:14\,000 Νήπια ὑπὸ τοῦ Ἡρώδου ἀναιρεθ
- έντα
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Τρίτη\, 29 Δεκεμβρίου 2026 Ἅγιοι καὶ ἑορτα
- ί: 14\,000 Νήπια ὑπὸ τοῦ Ἡρώδου ἀναιρεθέν
- τα\; Μαρκέλλου Οσίου\; Θαδδαῖος Ὁμολογη
- τής\; Μεθεόρτια των Χριστουγέννων\; Γεώρ
- γιος Ἐπίσκοπος Νικομήδειας ὁ ποιητής Κ
- ατάλυσις Πάντων Ἀνάγνωσις Ἐπιστολῆ\nGre
- ek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:1g2ysxk-1lzohvo@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261229T073000Z
@@ -375,64 +198,6 @@ DTEND:20261229T080000Z
 SUMMARY:Small Compline (English)
 DESCRIPTION:St. Gerasimos Greek Orthodox Church
 URL:https://stgerasimos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1v29lso-nh84pp@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261230
-DTEND;VALUE=DATE:20261231
-SUMMARY:Great Martyr Anysia
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/30/2026 Saints and Feast
- s: Great Martyr Anysia\; Gideon the New\; Martyr Philetaerus\; Archimandr
- ite Leondus\; Afterfeast of the Nativity Fast Free Epistle Reading: James
-  1:1-18 James\, a servant of God and of the Lord Jesus Chri\nGreek Orthod
- ox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:i27ryb-nh84pp@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261230
-DTEND;VALUE=DATE:20261231
-SUMMARY:Ανυσίας Οσιομάρτυρος
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Τετάρτη\, 30 Δεκεμβρίου 2026 Ἅγιοι καὶ ἑορ
- ταί: Ανυσίας Οσιομάρτυρος\; Γεδεών ὁ Νέο
- ς\; Φιλεταίρος\, Μάρτυς\; Λέοντος Οσίου\; Μ
- εθεόρτια των Χριστουγέννων Κατάλυσις Π
- άντων Ἀνάγνωσις Ἐπιστολῆς: Ιακ. 1:1-18 Ἰά
- κωβος\, θεοῦ καὶ κυρίου Ἰησοῦ Χ\nGreek Orthod
- ox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:v7awcn-n78j0q@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Apodosis of Nativity
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/31/2026 Saints and Feast
- s: Apodosis of Nativity\; Righteous Melania\; Zoticus\, Patron of Orphans
-  Fast Free Epistle Reading: James 1:19-27 My beloved brethren\, let every
-  man be quick to hear\, slow to speak\, slow to anger\, for t\nGreek Orth
- odox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:18c1w39-n78j0q@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Απόδοσις Γέννησις τοῦ Χριστοῦ
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Πέμπτη\, 31 Δεκεμβρίου 2026 Ἅγιοι καὶ ἑορτ
- αί: Απόδοσις Γέννησις τοῦ Χριστοῦ\; Μελ
- ανία Οσίας\; Ζωτικοῦ τοῦ Ὀρφανοτρόφου 
- Κατάλυσις Πάντων Ἀνάγνωσις Ἐπιστολῆς:
-  Ιακ. 1:19-27 Ἀδελφοί μου ἀγαπητοί\, ἔστω π
- ᾶς ἄνθρωπος ταχὺς εἰς τὸ ἀκοῦσαι\,\nGre
- ek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:gxsygp-n4k3ui@greek-community-events
@@ -443,35 +208,6 @@ SUMMARY:Vespers
 LOCATION:Parramatta
 DESCRIPTION:Greek Orthodox Parish of St Ioannis
 URL:https://stioannis.org/church-services-english/
-END:VEVENT
-BEGIN:VEVENT
-UID:i127x4-s75i12@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:Circumcision of Our Lord and Savior Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/01/2027 Saints and Feast
- s: Circumcision of Our Lord and Savior Jesus Christ\; Basil the Great\; E
- mmelia\; Gregory\, Bishop of Nanzianzos\; Peter the New Martyr of the Pel
- oponnesos\; Theodotos the Martyr\; Righteous Theodosios\; Mart\nGreek Ort
- hodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:ni644r-s75i12@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:Περιτομή του Ιησού Χριστού
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Παρασκευή\, 1 Ιανουαρίου 2027 Ἅγιοι καὶ ἑ
- ορταί: Περιτομή του Ιησού Χριστού\; Βασι
- λείου του Μεγάλου\; Ἐμμέλεια Μήτηρ τοῦ 
- Βασιλείου τοῦ Μεγάλου\; Γρηγόριος Ἐπίσ
- κοπος Νανζιανοῦ\; \; Θεόδοτος Μάρτυς\; Ὅσ
- ιος Θεοδόσιος Τριγλίας\; Τελέμαχος Μά\nGre
- ek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:2ansiy-mpddga@greek-community-events
@@ -506,64 +242,6 @@ DESCRIPTION:Greek Orthodox Christian Church of Saint George
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:srw62r-rx5wc3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
-SUMMARY:Forefeast of Epiphany Begins
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/02/2027 Saints and Feast
- s: Forefeast of Epiphany Begins\; Pope Sylvester\; Cosmas\, Abp. of Const
- antinople\; Seraphim of Sarov\; Juliana of Lazarevskoe\; Hieromartyr Thea
- genes of Parios\; Theopemptos\; Theodota\, Mother of the Holy A\nGreek Or
- thodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1pb52y2-rx5wc3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
-SUMMARY:Παραμονή των Φώτων
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Σάββατο\, 2 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: Παραμονή των Φώτων\; Σιλβέστρου Ρώμ
- ης\; Κοσμά\, Αρχιεπισκόπου Κωνσταντινουπ
- όλεως\; Σεραφείμ Θαυματουργός τοῦ Σάρωφ
- \; Ὁσία Ἰουλιανή\; Θεαγένης Ἱερομάρτυς 
- Ἐπίσκοπος Παρίου\; Θεόπεμπτος\; Θεοδότ\nG
- reek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:7ki2dt-rn6an4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
-SUMMARY:Sunday before Epiphany
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/03/2027 Saints and Feast
- s: Sunday before Epiphany\; Forefeast of the Theophany\; Prophet Malachi\
- ; Martyr Gordios\; Genevieve of Paris\; Peter of Atroas\; Akakios the Won
- derworker\; Thomais of Lesbos Fast Free Plagal of the Second \nGreek Orth
- odox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:15v8ljy-rn6an4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
-SUMMARY:Κυριακή πρό τῶν Φώτον
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Κυριακή\, 3 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: Κυριακή πρό τῶν Φώτον \; Προεόρτια τ
- ῶν Φώτων\; Μαλαχίου Προφήτου\; Γορδίου Μ
- άρτυρος\; Ἡ Ὁσία Γενεβιέβη ἐκ Παρισίων\
- ; Ὅσιος Πέτρος Ἀτρώας\; Ὅσιος Ἀκάκιος Θ
- αυματουργός\; Ὁσία Θωμαΐς ἐκ Λέσβου \nGre
- ek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:147pidk-1pi84ce@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270102T200000Z
@@ -595,64 +273,6 @@ SUMMARY:Sunday Before Theophany\, Matins\, D. Liturgy
 LOCATION:Parramatta
 DESCRIPTION:Greek Orthodox Parish of St Ioannis
 URL:https://stioannis.org/church-services-english-alt/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ek42cd-tl3ihx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
-SUMMARY:Forefeast of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/04/2027 Saints and Feast
- s: Forefeast of the Theophany of Our Lord and Saviour Jesus Christ\; Syna
- xis of the 70 Apostles\; Theoctistus the Righteous\; Nikephoros the Leper
- \; Monk Zosimos and Athanasios the Notary\; Righteous Apoll\nGreek Orthod
- ox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1sfz4kc-tl3ihx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
-SUMMARY:Προεόρτια τῶν Φώτων
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Δευτέρα\, 4 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: Προεόρτια τῶν Φώτων\; Σύναξις των Α
- γίων 70 Αποστόλων\; Οσίου Θεοκτίστου\; Νικ
- ηφόρος ὁ Λεπρός\; Ζώσιμος Μοναχός καί Ἀ
- θανάσιος Κομενταρήσιος\; Ὁσία Ἀπολλινα
- ρία Συγκλητική\; Χρύσανθος καί Εὐφη\nGreek 
- Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:kz36wc-tb3wsy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
-SUMMARY:☦️ Eve of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/05/2027 Saints and Feast
- s: Eve of the Theophany of Our Lord and Saviour Jesus Christ\; Martyrs Th
- eopemptus and Theonas\; Syncletiki of Alexandria\; Gregory of Akrita\; Ap
- ollinaria of Egypt Strict Fast Epistle Reading: I Corinthi\nGreek Orthodo
- x Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:u9l77u-tb3wsy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
-SUMMARY:☦️ Προεόρτια τῶν Φώτων
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Τρίτη\, 5 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορτα
- ί: Προεόρτια τῶν Φώτων\; Θεόμεμπτος και 
- Θεόνας Μαρτύρων\; Συγκλίτου Οσίου\; Γρηγ
- όριος ὁ ἐν Ἀκρίτᾳ\; Ἀπολλιναρία Αἰγύπ
- του Αυστηρή Νηστεία Ἀνάγνωσις Ἐπιστολ
- ῆς: Α' Κορινθ. 9:19-27 Ἀδελφοί\, ἐλεύθε\nGreek O
- rthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:11v6vci-18k4mph@greek-community-events
@@ -758,36 +378,6 @@ DESCRIPTION:Great Hierarchical Vespers 7 – 8.30pm\, then dinner in our h
 URL:https://stioannis.org/church-services-english-alt/
 END:VEVENT
 BEGIN:VEVENT
-UID:1dvo2rf-sr4pf0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270107
-DTEND;VALUE=DATE:20270108
-SUMMARY:Synaxis of John the Holy Glorious Prophet\, Baptist\, & Forerunner
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/07/2027 Saints and Feast
- s: Synaxis of John the Holy Glorious Prophet\, Baptist\, & Forerunner\; A
- fterfeast of the Theophany\; Cedd\, Bishop of Scotland\; Abbot Fursey of 
- Lagny Epistle Reading: Acts 19:1-8 In those days\, while Apol\nGreek Orth
- odox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:q1dmj8-sr4pf0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270107
-DTEND;VALUE=DATE:20270108
-SUMMARY:Σύναξις τοῦ τιμίου Ιωάννου τοῦ Προ
- δρόμου
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Πέμπτη\, 7 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορτ
- αί: Σύναξις τοῦ τιμίου Ιωάννου τοῦ Προδ
- ρόμου\; Μεθεόρτια τῶν Φώτων\; Σέντ Ἐπίσκ
- οπος Σκωτίας\; Ἀνάγνωσις Ἐπιστολῆς: Πρ
- άξ. 19:1-8 Ἐν ταῖς ἡμεραῖς ἐκείναις\, ἐγέ
- νετο δέ\, ἐν τῷ τὸν Ἀπολλὼ εἶναι ἐν\nGre
- ek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:tt6wv4-dguj64@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T200000Z
@@ -816,94 +406,6 @@ SUMMARY:Synaxis of St John the Baptist\, Matins and Divine Liturgy
 LOCATION:Belmore
 DESCRIPTION:Parish of All Saints
 URL:https://www.allsaints.com.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1s9j6u0-up1x9t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270108
-DTEND;VALUE=DATE:20270109
-SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
- hrist
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/08/2027 Saints and Feast
- s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; Geo
- rge of Hozeva\; Dominica the Righteous\; Attikos and Cyrus of Constantino
- ple\; Emilianos the Confessor\, Bishop of Cyzikos\; Gregory \nGreek Ortho
- dox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1g5qqgs-up1x9t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270108
-DTEND;VALUE=DATE:20270109
-SUMMARY:☦️ Μεθεόρτια τῶν Φώτων
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Παρασκευή\, 8 Ιανουαρίου 2027 Ἅγιοι καὶ ἑ
- ορταί: Μεθεόρτια τῶν Φώτων\; Ὅσιος Γεώρ
- γιος ὁ Χοζεβίτης\; Ὁσία Δομνίκη Κωνσταν
- τινουπόλεως\; Ἀττικός καὶ Κῦρος Κωνστα
- ντινουπόλεως\; Γρηγόριος ὁ ἐν Κίεβ\; Αἱ
- μιλιανὸς ὁ Ὁμολογητής\; Αυστηρή Νηστεί
- α\nGreek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1bdjreo-uf2bku@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
-SUMMARY:Martyr Polyeuctus
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/09/2027 Saints and Feast
- s: Martyr Polyeuctus\; Eustratios the Wonderworker\; Peter\, Bishop of Se
- baste\; Theophany Afterfeast\; Philip\, Metropolitan of Moscow Epistle Re
- ading: Ephesians 6:10-17 Brethren\, be strong in the Lord and\nGreek Orth
- odox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:8fn5zw-uf2bku@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
-SUMMARY:Πολύευκτος Μάρτυς
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Σάββατο\, 9 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: Πολύευκτος Μάρτυς\; Εὐστράτιος Θαυ
- ματουργός\; Πέτρος Ἐπίσκοπος Σεβαστεία
- ς\; Μεθεόρτια τῶν Φώτων\; Φίλιππος Ἱερομ
- άρτυς Ἀνάγνωσις Ἐπιστολῆς: Εφεσ. 6:10-17 
- Ἀδελφοί\, ἐνδυναμοῦσθε ἐν κυρίῳ\, κα\nGr
- eek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:10nu9io-qt4c28@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:Sunday after Epiphany
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/10/2027 Saints and Feast
- s: Sunday after Epiphany\; Gregory of Nyssa\; Dometian\, Bishop of Melite
- ne\; Theosebia the Deaconess\; Theophany Afterfeast\; Markianos\, Priest 
- of the Great Church Grave Tone Eothinon 10 Matins Gospel Read\nGreek Orth
- odox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1dqepgs-qt4c28@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:Κυριακή μετά τῶν Φώτων
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Κυριακή\, 10 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: Κυριακή μετά τῶν Φώτων\; Γρηγορίου 
- Επισκόπου Νύσσης\; Δομητιανού Επισκόπου
-  Μελιτίνης\; Θεοσεβία ἡ διακονίσσα\; Μεθ
- εόρτια τῶν Φώτων\; Μαρκιανὸς Πρεσβύτερ
- ος τῆς Μεγάλης Ἐκκλησίας Ηχος βαρύς\nGree
- k Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:7j3nnb-131oo7u@greek-community-events
@@ -960,64 +462,6 @@ DESCRIPTION:Followed by Festival\nGreek Orthodox Parish of St Ioannis
 URL:https://stioannis.org/church-services-english-alt/
 END:VEVENT
 BEGIN:VEVENT
-UID:pjspa1-r33xr7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270111
-DTEND;VALUE=DATE:20270112
-SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/11/2027 Saints and Feast
- s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; The
- odosius the Cenobiarch\; Martyr Nikephoros of Crete\; Vitalis of Gaza Mat
- ins Gospel Reading: Luke 6:17-23 At that time\, Jesus stoo\nGreek Orthodo
- x Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:dvk8av-r33xr7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270111
-DTEND;VALUE=DATE:20270112
-SUMMARY:Μεθεόρτια τῶν Φώτων
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Δευτέρα\, 11 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: Μεθεόρτια τῶν Φώτων\; Ὅσιος Θεοδόσ
- ιος ὁ Κοινοβιάρχης\; Νικηφόρος ὁ Νεομάρ
- τυρας\; Ὅσιος Βιτάλιος Ἀνάγνωσις Εὐαγγ
- ελίου Ὄρθρου: Κατὰ Λουκᾶν 6:17-23 Τῷ καιρ
- ῷ ἐκείνῳ\, ἔστη ὁ Ἰησοῦς ἐπὶ τόπου\nG
- reek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:optw74-rd3jg6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270112
-DTEND;VALUE=DATE:20270113
-SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/12/2027 Saints and Feast
- s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; Mar
- tyr Tatiana\; Hieromartyrs Basil and John\; Martyr Mertios\; Euthasia the
-  Virgin-Martyr\; Peter of Absalom\; Benedict Epistle Reading\nGreek Ortho
- dox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:e5jtzu-rd3jg6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270112
-DTEND;VALUE=DATE:20270113
-SUMMARY:Μεθεόρτια τῶν Φώτων
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Τρίτη\, 12 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορτα
- ί: Μεθεόρτια τῶν Φώτων\; Τατιανής Μάρτυρ
- ος\; Ἱερομάρτυρες Βασίλειος καί Ἰωάννη
- ς\; Μάρτυς Μέρτιος\; Εὐθασία\; Πέτρος ὁ Ἀ
- βεσαλαμίτης\; Βενέδικτος Ἀνάγνωσις Ἐπι
- στολῆς: Πράξ. 18:22-28 Ἐν ταῖς ἡμερα\nGreek Orth
- odox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:18kq2zd-4g78qt@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270112T073000Z
@@ -1025,153 +469,6 @@ DTEND:20270112T080000Z
 SUMMARY:Small Compline (English)
 DESCRIPTION:St. Gerasimos Greek Orthodox Church
 URL:https://stgerasimos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:rd5eog-rn3555@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270113
-DTEND;VALUE=DATE:20270114
-SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
- hrist
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/13/2027 Saints and Feast
- s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; The
-  Holy Martyrs Hermylus and Stratonicus\; Theotokos - Mediatress\; Maximos
-  the Righteous\; Hilary of Poitiers\; Kentigern\, Bishop of \nGreek Ortho
- dox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1j7pilg-rn3555@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270113
-DTEND;VALUE=DATE:20270114
-SUMMARY:☦️ Μεθεόρτια τῶν Φώτων
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Τετάρτη\, 13 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: Μεθεόρτια τῶν Φώτων\; Ερμύλου και Σ
- τρατονίκου Μαρτύρων\; Σύναξις τῆς Θεοτό
- κου τῆς Μεσοπαντητίσσης\; Ὅσιος Μάξιμο
- ς\; Ἱλάριος Ἐπίσκοπος Πικτώνων\; Κεντιγ
- κέρνος Ἐπίσκοπος Γλασκόβης Αυστηρή Ν\nGr
- eek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:11uxkxe-rx2qu4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270114
-DTEND;VALUE=DATE:20270115
-SUMMARY:Leavetaking of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/14/2027 Saints and Feast
- s: Leavetaking of the Theophany of Our Lord and Saviour Jesus Christ\; Ho
- ly Fathers Slain at Sinai and Raitho\; Hieromartyrs Plato\, Michael and N
- icholas\; Agnes the Virgin-martyr\; Sabbas (Sava)\, Archbish\nGreek Ortho
- dox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:4bpobg-rx2qu4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270114
-DTEND;VALUE=DATE:20270115
-SUMMARY:Απόδοσις τών Αγίων Θεοφανείων
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Πέμπτη\, 14 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορτ
- αί: Απόδοσις τών Αγίων Θεοφανείων\; Ἀββά
- δες ἀναιρεθέντες ἐν Σινᾳ καὶ Ραιθῳ\; 
- Ἱερομάρτυρες Πλάτων\, Μιχαὴλ καὶ Νικόλ
- αος\; Ἁγνὴ Παρθενομάρτυς\; Σάββας Α'\, Ἁρ
- χιεπίσκοπος Σερβίας\; Νίνα της Γεωργία\nG
- reek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1c30s5g-s72cj3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:☦️ Paul of Thebes
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/15/2027 Saints and Feast
- s: Paul of Thebes\; John the Hut-Dweller\; Pansophios the Martyr Strict F
- ast Epistle Reading: Galatians 5:22-26\;6:1-2 Brethren\, the fruit of the
-  Spirit is love\, joy\, peace\, patience\, kindness\, goodness\,\nGreek O
- rthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:14f2ig7-s72cj3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:☦️ Παῦλος ὁ Θηβαῖος
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Παρασκευή\, 15 Ιανουαρίου 2027 Ἅγιοι καὶ ἑ
- ορταί: Παῦλος ὁ Θηβαῖος\; Ιωάννου Καλυβ
- ίτου\; Πανσόφιος Μάρτυς Αυστηρή Νηστεία 
- Ἀνάγνωσις Ἐπιστολῆς: Γαλ. 5:22-26\, 6:1-2 Ἀδε
- λφοί\, ὁ καρπὸς τοῦ πνεύματός ἐστιν ἀγ
- άπη\, χαρά\, εἰρήνη\, μακροθυμία\nGreek Orthodox 
- Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1hzkn7c-sh1y82@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
-SUMMARY:Veneration of Apostle Peter's Precious Chains
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/16/2027 Saints and Feast
- s: Veneration of Apostle Peter's Precious Chains\; Righteous Makarios of 
- Kalogeras\; Romilo the Monk\; New-Martyr Nicholas of Mytilene\; Peusippos
- \, Elasippos\, Mesippos\, and Neonilla Epistle Reading: Acts \nGreek Orth
- odox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:a5z4vv-sh1y82@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
-SUMMARY:Προσκύνησις Ἀλύσεως Αποστόλου Πέτρ
- ου
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Σάββατο\, 16 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: Προσκύνησις Ἀλύσεως Αποστόλου Πέτ
- ρου\; Ὅσιος Ἱεροδιάκονος Μακάριος τοῦ 
- Καλογερᾶ\; \; Νικόλαος ὁ Νεομάρτυρας\; Πε
- ύσιππος\, Ἐλάσιππος\, Μέσιππος\, καὶ Νεο
- νίλλη Ἀνάγνωσις Ἐπιστολῆς: Πράξ. 12:1\nGree
- k Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:t7qcb4-sr1jx1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
-SUMMARY:12th Sunday of Luke
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/17/2027 Saints and Feast
- s: 12th Sunday of Luke\; Anthony the Great\; Anthony the New of Veria\; N
- ew Martyr George of Ioannina\; Theodosius the Emperor Plagal of the Fourt
- h Tone Eothinon 11 Matins Gospel Reading: John 21:14-25 At\nGreek Orthodo
- x Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1lqmq4p-sr1jx1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
-SUMMARY:ΙΒ΄ Λουκᾶ
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Κυριακή\, 17 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: ΙΒ΄ Λουκᾶ\; Αντωνίου του Μεγάλου\; Ἀ
- ντώνιος τῆς Βερροίας\; Γεωργίου Ιωαννίν
- ων Νεομάρτυρος\; Θεοδόσιος ὁ Βασιλεύς Η
- χος πλ. δ' Εωθινόν 11 Ἀνάγνωσις Εὐαγγελί
- ου Ὄρθρου: Κατὰ Ἰωάννην 21:14-25\nGreek Orthodox Ch
- ristian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:11fkueh-1d02kf3@greek-community-events
@@ -1208,36 +505,6 @@ DESCRIPTION:Greek Orthodox Parish of St Ioannis
 URL:https://stioannis.org/church-services-english-alt/
 END:VEVENT
 BEGIN:VEVENT
-UID:a1v5k4-t115m0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270118
-DTEND;VALUE=DATE:20270119
-SUMMARY:Athanasios and Cyril\, Patriarchs of Alexandria
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/18/2027 Saints and Feast
- s: Athanasios and Cyril\, Patriarchs of Alexandria\; Zenia the Martyr Mat
- ins Gospel Reading: John 10:1-9 The Lord said to the Jews who had come to
-  him\, "Truly\, truly\, I say to you\, he who does not enter\nGreek Ortho
- dox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1363cqi-t115m0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270118
-DTEND;VALUE=DATE:20270119
-SUMMARY:Ἁθανάσιος καὶ Κύριλλος\, Πατρ. Αλεξ
- ανδρείας
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Δευτέρα\, 18 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: Ἁθανάσιος καὶ Κύριλλος\, Πατρ. Αλεξ
- ανδρείας\; Ἁγία Ξένη Ἀνάγνωσις Εὐαγγελ
- ίου Ὄρθρου: Κατὰ Ἰωάννην 10:1-9 Εἶπεν ὁ Κ
- ύριος πρὸς τοὺς ἐληλυθότας πρὸς αὐτὸ
- ν Ἰουδαίους· Ἀμὴν ἀμὴν λέγω ὑμῖν\, \nGr
- eek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:vtzax9-s3idqo@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T200000Z
@@ -1268,35 +535,6 @@ DESCRIPTION:Parish of All Saints
 URL:https://www.allsaints.com.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:1tnx6xu-tb0raz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270119
-DTEND;VALUE=DATE:20270120
-SUMMARY:Macarius the Great of Egypt
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/19/2027 Saints and Feast
- s: Macarius the Great of Egypt\; Makarios of Alexandria\; Mark\, Bp. Of E
- phesus\; Hierodeacon Makarios of Kalogera\; Arsenius of Corfu\; Relics of
-  Gregory the Theologian\; Branwallader\, Bishop of Jersey Epis\nGreek Ort
- hodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:fcvj95-tb0raz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270119
-DTEND;VALUE=DATE:20270120
-SUMMARY:Μακάριος ὁ Αἰγύπτιος
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Τρίτη\, 19 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορτα
- ί: Μακάριος ὁ Αἰγύπτιος\; Μακάριος Ἀλεξ
- ανδρείας\; Μάρκου Επισκόπου Εφέσου\; Μακ
- άριος\, Ἱεροδιακόνου τοῦ Καλογερᾶ\; Ἀρ
- σένιος Ἀρχιεπίσκοπος Κερκύρας\; Λείψαν
- οι Ἁγίου Γρηγορίου Θεολόγου\; Ἀνάγνωσι
- ς\nGreek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:738ex8-e1clso@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270119T073000Z
@@ -1304,93 +542,6 @@ DTEND:20270119T080000Z
 SUMMARY:Small Compline (English)
 DESCRIPTION:St. Gerasimos Greek Orthodox Church
 URL:https://stgerasimos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:zdivfd-vt6n1n@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270120
-DTEND;VALUE=DATE:20270121
-SUMMARY:🍇 Righteous Euthymius the Great
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/20/2027 Saints and Feast
- s: Righteous Euthymius the Great\; Hieromartyr John\; Zacharias the New M
- artyr of Patra Fast Day (Wine and Oil Allowed) Epistle Reading: II Corint
- hians 4:6-15 Brethren\, it is the God who said\, "Let ligh\nGreek Orthodo
- x Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:ilhwas-vt6n1n@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270120
-DTEND;VALUE=DATE:20270121
-SUMMARY:🍇 Ὅσιος Εὐθύμιος ὁ Μέγας
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Τετάρτη\, 20 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: Ὅσιος Εὐθύμιος ὁ Μέγας\; Ἱερομάρτ
- υρος Ἰωάννης\; Ζαχαρίας Νεομάρτυς Ημέρα
-  Νηστείας (Κατάλυσις οίνου και ελαίου) Ἀ
- νάγνωσις Ἐπιστολῆς: Β' Κορινθ. 4:6-15 Ἀδελ
- φοί\, ὁ θεὸς ὁ εἰπὼν ἐκ σκότους\nGreek Ortho
- dox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:s6x8pp-vj71co@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270121
-DTEND;VALUE=DATE:20270122
-SUMMARY:Maximus the Confessor
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/21/2027 Saints and Feast
- s: Maximus the Confessor\; Neophytos\, Agnes\, Patroclus\, Maximus and Eu
- gene\; Martyr Neophytos\; Patroclus of Troyes Epistle Reading: Philippian
- s 1:12-20 Brethren\, I want you to know that what has happene\nGreek Orth
- odox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1l9z2om-vj71co@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270121
-DTEND;VALUE=DATE:20270122
-SUMMARY:Μάξιμος Ὁμολογητής
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Πέμπτη\, 21 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορτ
- αί: Μάξιμος Ὁμολογητής\; Νεόφυτος\, Ἁγν
- ῆς\, Πάτροκλος\, Μάξιμος καὶ Εὐγένιος\; 
- Νεόφυτος Μάρτυς\; Πάτροκλος της Τροαίας 
- Ἀνάγνωσις Ἐπιστολῆς: Φιλιπ. 1:12-20 Ἀδελφ
- οί\, γνώσκειν δὲ ὑμᾶς βούλομαι\, ἀδ\nGreek 
- Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1lyo5h6-wd5ufl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270122
-DTEND;VALUE=DATE:20270123
-SUMMARY:🍇 Timothy the Apostle of the 70
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/22/2027 Saints and Feast
- s: Timothy the Apostle of the 70\; Martyr Anastasius the Persian\; Joseph
-  the Sanctified Fast Day (Wine and Oil Allowed) Epistle Reading: II Timot
- hy 1:3-8 Timothy\, my son\, I thank God whom I serve with \nGreek Orthodo
- x Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ttfwaf-wd5ufl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270122
-DTEND;VALUE=DATE:20270123
-SUMMARY:🍇 Τιμόθεος Ἀπόστολος ἐκ τῶν 70
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Παρασκευή\, 22 Ιανουαρίου 2027 Ἅγιοι καὶ ἑ
- ορταί: Τιμόθεος Ἀπόστολος ἐκ τῶν 70\; Αν
- αστασίου Οσιομάρτυρος του Πέρσου\; Ἰωσή
- φ ὁ Ἡγιασμένος Ημέρα Νηστείας (Κατάλυσ
- ις οίνου και ελαίου) Ἀνάγνωσις Ἐπιστολ
- ῆς: Β' Τιμ. 1:3-8 Τέκνον Τιμόθεε\, \nGreek Orthodox C
- hristian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:1jza3db-8f0a8g@greek-community-events
@@ -1401,65 +552,6 @@ SUMMARY:St Timothy the Apostle\, Matins and Divine Liturgy
 LOCATION:Belmore
 DESCRIPTION:Parish of All Saints
 URL:https://www.allsaints.com.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1das82u-w368qm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
-SUMMARY:Hieromartyr Clement\, Bishop of Ancyra
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/23/2027 Saints and Feast
- s: Hieromartyr Clement\, Bishop of Ancyra\; Martyr Agathangelus\; Dionysi
- us of Olympus Epistle Reading: Philippians 3:20-21\;4:1-3 Brethren\, our 
- commonwealth is in heaven\, and from it we await a Savior\, t\nGreek Orth
- odox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1yrgr08-w368qm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
-SUMMARY:Ἱερομάρτυρος Κλήμεντος\, Ἐπισκόπου
-  Ἀγκύρας
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Σάββατο\, 23 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: Ἱερομάρτυρος Κλήμεντος\, Ἐπισκόπο
- υ Ἀγκύρας\; Ἅγιος Μάρτυς Αγαθάγγελος\; Δ
- ιονύσιος ὁ ἐν Ὀλύμπῳ Ἀνάγνωσις Ἐπιστ
- ολῆς: Φιλιπ. 3:20-21\, 4:1-3 Ἀδελφοί\, ἡμῶν γὰ
- ρ τὸ πολίτευμα ἐν οὐρανοῖς ὑπάρχ\nGreek O
- rthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:ow1lio-wx51tj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270124
-DTEND;VALUE=DATE:20270125
-SUMMARY:14th Sunday of Luke
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/24/2027 Saints and Feast
- s: 14th Sunday of Luke\; Xenia\, Deaconess of Rome\; Hieromartyr Babylas\
- ; Xenia of Petersburg\; Bishop Philo the Wonderworker Tone One Eothinon 1
-  Matins Gospel Reading: Matthew 28:16-20 At that time\, the \nGreek Ortho
- dox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tdiz5s-wx51tj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270124
-DTEND;VALUE=DATE:20270125
-SUMMARY:ΙΔ' Λουκᾶ
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Κυριακή\, 24 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: ΙΔ' Λουκᾶ\; Ξένης Οσίας\; Βαβύλα Ιερο
- μάρτυρος\; Ξένη ἥ διὰ Χριστὸν σαλός\; Φί
- λωνας ὁ Θαυματουργός Ηχος α' Εωθινόν 1 Ἀ
- νάγνωσις Εὐαγγελίου Ὄρθρου: Κατὰ Ματθ
- αῖον 28:16-20 Τῷ καιρῷ ἐκείνῳ\, ο\nGreek Orthodox
-  Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:14shrip-1ji6rl@greek-community-events
@@ -1496,36 +588,6 @@ DESCRIPTION:Bilingual Booklets here: https://dcs.goarch.org/goa/dcs/servic
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:c1nthd-wn5g4k@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270125
-DTEND;VALUE=DATE:20270126
-SUMMARY:Gregory the Theologian\, Archbishop of Constantinople
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/25/2027 Saints and Feast
- s: Gregory the Theologian\, Archbishop of Constantinople\; Kastinos\, Arc
- hbishop of Constantinople Matins Gospel Reading: John 10:1-9 The Lord sai
- d to the Jews who had come to him\, "Truly\, truly\, I say t\nGreek Ortho
- dox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1m5sjbb-wn5g4k@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270125
-DTEND;VALUE=DATE:20270126
-SUMMARY:Γρηγόριος Ὁ Θεολόγος Ἁρχιεπίσκοπο
- ς Κωνστ.
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Δευτέρα\, 25 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: Γρηγόριος Ὁ Θεολόγος Ἁρχιεπίσκοπο
- ς Κωνστ.\; Κάστινος\, Ἀρχιεπίσκοπος Κωνσ
- ταντινουπόλεως Ἀνάγνωσις Εὐαγγελίου 
- Ὄρθρου: Κατὰ Ἰωάννην 10:1-9 Εἶπεν ὁ Κύρι
- ος πρὸς τοὺς ἐληλυθότας πρὸς αὐτὸν \nG
- reek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:w6hbl3-11j7jp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T210000Z
@@ -1536,35 +598,6 @@ DESCRIPTION:Parish of All Saints
 URL:https://www.allsaints.com.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ljjuk7-xh497h@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270126
-DTEND;VALUE=DATE:20270127
-SUMMARY:Xenophon & his Companions
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/26/2027 Saints and Feast
- s: Xenophon & his Companions\; Symeon the Elder Epistle Reading: Romans 1
- 0:1-10 Brethren\, my heart's desire and prayer to God for Israel is that 
- they may be saved. I bear them witness that they have a \nGreek Orthodox 
- Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:722i6z-xh497h@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270126
-DTEND;VALUE=DATE:20270127
-SUMMARY:Ξενοφώντος Οσίου και συνοδίας αυτού
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Τρίτη\, 26 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορτα
- ί: Ξενοφώντος Οσίου και συνοδίας αυτού\; 
- Ὅσιος Συμεὼν ὁ Παλαιός Ἀνάγνωσις Ἐπι
- στολῆς: Ρωμ. 10:1-10 Ἀδελφοί\, ἡ μὲν εὐδοκ
- ία τῆς ἐμῆς καρδίας καὶ ἡ δέησις ἡ πρ
- ὸς τὸν θεὸν ὑπὲρ τοῦ Ἰσραήλ ἐστιν\nGre
- ek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:4bho3a-9e4dsq@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270126T073000Z
@@ -1572,126 +605,6 @@ DTEND:20270126T080000Z
 SUMMARY:Small Compline (English)
 DESCRIPTION:St. Gerasimos Greek Orthodox Church
 URL:https://stgerasimos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:19w1z3p-x74nii@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270127
-DTEND;VALUE=DATE:20270128
-SUMMARY:🍇 Removal of the Relics of John Chrysostom\, Archbishop of Cons
- tantinople
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/27/2027 Saints and Feast
- s: Removal of the Relics of John Chrysostom\, Archbishop of Constantinopl
- e\; Peter the Righteous of Egypt\; Demetrios the New Martyr of Constantin
- ople Fast Day (Wine and Oil Allowed) Matins Gospel Readin\nGreek Orthodox
-  Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jizrfm-x74nii@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270127
-DTEND;VALUE=DATE:20270128
-SUMMARY:🍇 Ἀνακομιδή Λειψάνων Ἰωάννου Χρυσ
- οστόμου
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Τετάρτη\, 27 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: Ἀνακομιδή Λειψάνων Ἰωάννου Χρυσοσ
- τόμου\; Ὅσιος Πέτρος ὁ Αἰγύπτιος\; Δημή
- τριος Νεομάρτυς ὁ ἐν Κωνσταντινοπόλει 
- Ημέρα Νηστείας (Κατάλυσις οίνου και ελα
- ίου) Ἀνάγνωσις Εὐαγγελίου Ὄρθρου: Κ\nGree
- k Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:dzuhuu-tl9thv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270128
-DTEND;VALUE=DATE:20270129
-SUMMARY:Ephraim the Syrian
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/28/2027 Saints and Feast
- s: Ephraim the Syrian\; Isaac the Syrian\; James the Righteous\; Palladio
- s the Hermit\; Theodosius of Totma\; Grace Epistle Reading: Galatians 5:2
- 2-26\;6:1-2 Brethren\, the fruit of the Spirit is love\, joy\, \nGreek Or
- thodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1v1s6nk-tl9thv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270128
-DTEND;VALUE=DATE:20270129
-SUMMARY:Ὅσιος Ἐφραὶμ ὁ Σύρος
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Πέμπτη\, 28 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορτ
- αί: Ὅσιος Ἐφραὶμ ὁ Σύρος\; Ἰσαὰκ ὁ Σύρ
- ος\; Ὅσιος Ἰάκωβος\; Παλλάδιος ὁ μέγας 
- ἀσκητὴς\; Ὅσιος Θεοδόσιος τῆς Τότμα\; Χ
- άρις ἡ Μάρτυς Ἀνάγνωσις Ἐπιστολῆς: Γα
- λ. 5:22-26\, 6:1-2 Ἀδελφοί\, ὁ καρπὸς τοῦ\nGreek Or
- thodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1wred4p-tba7sw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270129
-DTEND;VALUE=DATE:20270130
-SUMMARY:☦️ Removal of the Relics of Ignatius the God-bearer
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/29/2027 Saints and Feast
- s: Removal of the Relics of Ignatius the God-bearer\; Ignatius and Nicand
- rus of Sinai\; Laurence the Recluse\; Gildas the Wise Strict Fast Epistle
-  Reading: Hebrews 10:32-38 Brethren\, recall the former da\nGreek Orthodo
- x Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:19hla6h-tba7sw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270129
-DTEND;VALUE=DATE:20270130
-SUMMARY:☦️ Ἀνακομιδή Λειψάνων Ἰγνατίου το
- ῦ Θεοφόρου
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Παρασκευή\, 29 Ιανουαρίου 2027 Ἅγιοι καὶ ἑ
- ορταί: Ἀνακομιδή Λειψάνων Ἰγνατίου το
- ῦ Θεοφόρου\; Ἰγνατίος καί Νικάνδρος οἱ 
- Σιναϊτῶν\; Ὅσιος Λαυρέντιος\; Γκίλντας 
- τοῦ Γουάϊς Αυστηρή Νηστεία Ἀνάγνωσις 
- Ἐπιστολῆς: Εβρ. 10:32-38 Ἀδελφοί\, ἀναμ\nGreek
-  Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:12xwjfn-u55vdu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
-SUMMARY:Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theo
- logian\, & John Chrysostom
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/30/2027 Saints and Feast
- s: Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theologi
- an\, & John Chrysostom\; Hippolytos\, Pope of Rome\; Athanasia the Martyr
-  & her 3 daughters Matins Gospel Reading: John 10:9-16 The \nGreek Orthod
- ox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:v6zhmd-u55vdu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
-SUMMARY:Οἱ Ἅγιοι Τρεῖς Ἱεράρχες
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Σάββατο\, 30 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: Οἱ Ἅγιοι Τρεῖς Ἱεράρχες\; Ἱππόλυτ
- ος Πάπας Ρώμης\; Ἀθανασία καὶ αἱ 3 Θυγατ
- έρες αὐτῆς Ἀνάγνωσις Εὐαγγελίου Ὄρθρ
- ου: Κατὰ Ἰωάννην 10:9-16 Εἶπεν ὁ Κύριος· 
- ἐγώ εἰμι ἡ θύρα· δι᾽ ἐμοῦ ἐάν τις \nG
- reek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:1gi0ja5-icrtwy@greek-community-events
@@ -1722,35 +635,6 @@ SUMMARY:The Three Hierarchs\, Basil the Great\, Gregory the Theologian & J
 LOCATION:Belmore
 DESCRIPTION:Parish of All Saints
 URL:https://www.allsaints.com.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:zvf4n7-uf5h2t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270131
-DTEND;VALUE=DATE:20270201
-SUMMARY:15th Sunday of Luke
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/31/2027 Saints and Feast
- s: 15th Sunday of Luke\; Unmercenaries Cyrus & John\; Martyrs Theodote\, 
- Theoctiste & Eudoxia\; Arsenios of Parus\; New-Martyr Elias Ardounis\; Ae
- d from Ferns Tone Two Eothinon 2 Matins Gospel Reading: Mark\nGreek Ortho
- dox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1y7a1ea-uf5h2t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270131
-DTEND;VALUE=DATE:20270201
-SUMMARY:ΙΕ΄ Λουκᾶ
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Κυριακή\, 31 Ιανουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: ΙΕ΄ Λουκᾶ\; Κύρου και Ιωάννου Αναργ
- ύρων\; Θεοδότη\, Θεοκτίστη και Ευδοξία Μα
- ρτύρων\; Ὁσίου Ἀρσενίου τοῦ ἐν Πάρῳ\; 
- Ἠλίας ὁ Νέος Ὁσιομάρτυρας τοῦ Ἀρδούν
- η\; Αἲδ ἀπὸ τὸ Φέρνς Ηχος β' Εωθινόν 2\nGre
- ek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:8ckxiw-g0jm43@greek-community-events
@@ -1786,64 +670,6 @@ DESCRIPTION:Greek Orthodox Parish of St Ioannis
 URL:https://stioannis.org/church-services-english-alt/
 END:VEVENT
 BEGIN:VEVENT
-UID:16fyxx-15y64f1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270201
-DTEND;VALUE=DATE:20270202
-SUMMARY:Trypho the Martyr
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/01/2027 Saints and Feast
- s: Trypho the Martyr\; Forefeast of the Meeting of the Lord\; Martyr Perp
- etua & Companions\; Basil\, Abp. Of Thessolonica\; New Martyr Anastasios 
- of Nauplios\; Martyrs Andrianus\, Polyeuktos\, Plato and Georg\nGreek Ort
- hodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:18sur3l-15y64f1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270201
-DTEND;VALUE=DATE:20270202
-SUMMARY:Τρύφων Μάρτυς
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Δευτέρα\, 1 Φεβρουαρίου 2027 Ἅγιοι καὶ ἑο
- ρταί: Τρύφων Μάρτυς\; Προεόρτια Υπαπαντή
- ς του Κυρίου\; Περπετούα μάρτυς καὶ οἱ σ
- ὺν αὐτῃ\; Βασιλείου Αρχιεπισκόπου Θεσσ
- αλονίκης\; Αναστασίου Νεομάρτυρος Ναυπλ
- ίου\; Ἀνδριανός\, Πολυεύκτος\, Πλάτων \nGree
- k Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:576vf-1547bc4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270202
-DTEND;VALUE=DATE:20270203
-SUMMARY:The Presentation of Our Lord and Savior in the Temple
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/02/2027 Saints and Feast
- s: The Presentation of Our Lord and Savior in the Temple\; Gabriel the Ne
- w Martyr\; Jordan the New Martyr\; Agathadoros the Martyr Matins Gospel R
- eading: Luke 2:25-32 At that time\, there was a man in Jer\nGreek Orthodo
- x Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1erhrze-1547bc4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270202
-DTEND;VALUE=DATE:20270203
-SUMMARY:Ἡ 'Υπαπαντή τοῦ Κυρίου
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Τρίτη\, 2 Φεβρουαρίου 2027 Ἅγιοι καὶ ἑορτ
- αί: Ἡ 'Υπαπαντή τοῦ Κυρίου\; Γαβριήλ ὁ Ν
- εομάρτυς\; Ἰορδάνης ὁ Νεομάρτυς\; Ἀγαθό
- δωρος Μάρτυς Ἀνάγνωσις Εὐαγγελίου Ὄρθ
- ρου: Κατὰ Λουκᾶν 2:25-32 Τῷ καιρῷ ἐκείνῳ\
- , ἦν ἄνθρωπος ἐν Ἱερουσαλήμ\, ᾧ ὄνομ\nGr
- eek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:q1tqzx-1hib7hi@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270201T210000Z
@@ -1862,153 +688,6 @@ DTEND:20270202T080000Z
 SUMMARY:Small Compline (English)
 DESCRIPTION:St. Gerasimos Greek Orthodox Church
 URL:https://stgerasimos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1w4myr7-15e6x13@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270203
-DTEND;VALUE=DATE:20270204
-SUMMARY:☦️ Afterfeast of the Presentation of Our Lord and Savior in th
- e Temple
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/03/2027 Saints and Feast
- s: Afterfeast of the Presentation of Our Lord and Savior in the Temple\; 
- Symeon & Anna\; New Martyrs John\, Nicholas and Stamatios\; Theotokos\; N
- icholas\, Archbishop of Japan\; Ansgar of Hamburg-Bremen Stri\nGreek Orth
- odox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1bleyej-15e6x13@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270203
-DTEND;VALUE=DATE:20270204
-SUMMARY:☦️ Μεθεόρτια τῆς Ὑπαπαντῆς
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Τετάρτη\, 3 Φεβρουαρίου 2027 Ἅγιοι καὶ ἑο
- ρταί: Μεθεόρτια τῆς Ὑπαπαντῆς\; Συμεών 
- Θεοδόχου και Άννης Προφήτιδος\; Ἰωάννης
- \, Νικόλαος καὶ Σταμάτιος\; Σύναξις τῆς 
- Θεοτόκου τῆς Βρεφοτρόφου\; Νικόλαος Ἀρ
- χιεπίσκοπος Ἰαπωνίας Αυστηρή Νηστεία \n
- Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:ik1vog-14k83y6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270204
-DTEND;VALUE=DATE:20270205
-SUMMARY:Isidore of Pelusium
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/04/2027 Saints and Feast
- s: Isidore of Pelusium\; Nicholas the Confessor\; Hieromartyr Abramius\; 
- John the Righteous\; Theodosios the Righteous\; Joseph the New Martyr\; A
- fterfeast of the Presentation Epistle Reading: James 1:19-27\nGreek Ortho
- dox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vjo61s-14k83y6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270204
-DTEND;VALUE=DATE:20270205
-SUMMARY:Ισιδώρου Πηλουσιώτου
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Πέμπτη\, 4 Φεβρουαρίου 2027 Ἅγιοι καὶ ἑορ
- ταί: Ισιδώρου Πηλουσιώτου\; Νικόλαος Ὁμ
- ολογητής τοῦ Στουδίου\; Ἀβράμιος Ἱερομ
- άρτυς\; Ὅσιος Ἰωάννης\; Ὅσιος Θεοδόσιος
- \; Ἰωσὴφ Νεομάρτυς\; Μεθεόρτια τῆς Ὑπαπ
- αντῆς Ἀνάγνωσις Ἐπιστολῆς: Ιακ. 1:19-27\nGr
- eek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1crstvb-14u7pn5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270205
-DTEND;VALUE=DATE:20270206
-SUMMARY:☦️ Martyr Agatha
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/05/2027 Saints and Feast
- s: Martyr Agatha\; Polyectus\, Pat. Of Constantinople\; Antonios the New 
- Martyr\; Theodosios\, Archbishop of Chernigov\; Afterfeast of the Present
- ation\; Theodosios of Antioch Strict Fast Epistle Reading: Ja\nGreek Orth
- odox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1yf4ubt-14u7pn5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270205
-DTEND;VALUE=DATE:20270206
-SUMMARY:☦️ Αγαθής Μάρτυρος
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Παρασκευή\, 5 Φεβρουαρίου 2027 Ἅγιοι καὶ 
- ἑορταί: Αγαθής Μάρτυρος\; Πολυτεύκτου Π
- ατριάρχου Κωνσταντινουπόλεως\; Ἀντώνιο
- ς Νεομάρτυς\; Ὅσιος Θεοδόσιος\; Μεθεόρτι
- α τῆς Ὑπαπαντῆς\; Θεοδόσιος ὁ ἐξ Ἀντι
- οχείας Αυστηρή Νηστεία Ἀνάγνωσις Ἐπισ
- το\nGreek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1oxj9si-1408wk8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270206
-DTEND;VALUE=DATE:20270207
-SUMMARY:Photius the Great\, Patriarch of Constantinople
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/06/2027 Saints and Feast
- s: Photius the Great\, Patriarch of Constantinople\; Bucolus\, Bp. Of Smy
- rna\; Barsanuphius & John of Gaza\; Afterfeast of the Presentation\; Ilya
- n of Homs Matins Gospel Reading: John 10:1-9 The Lord said t\nGreek Ortho
- dox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:manxn6-1408wk8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270206
-DTEND;VALUE=DATE:20270207
-SUMMARY:Φώτιος Πατριάρχης Κωνσταντινουπόλε
- ως
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Σάββατο\, 6 Φεβρουαρίου 2027 Ἅγιοι καὶ ἑο
- ρταί: Φώτιος Πατριάρχης Κωνσταντινουπό
- λεως\; Βουκόλου Επισκόπου Σμύρνης\; Βαρσ
- ανούφιος ὁ Μέγας καὶ Ἰωάννης\; Μεθεόρτ
- ια τῆς Ὑπαπαντῆς\; Ὁ Ἅγιος Ἰουλιανὸς 
- ὁ ἐν Ἐμέσῃ Ἀνάγνωσις Εὐαγγελίου Ὄρθ
- ρου:\nGreek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1kcz9mh-14a8i97@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270207
-DTEND;VALUE=DATE:20270208
-SUMMARY:16th Sunday of Matthew
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/07/2027 Saints and Feast
- s: 16th Sunday of Matthew\; Parthenius\, Bishop of Lampsacus\; Luke the R
- ighteous\; George the New Martyr of Crete\; Theopemptos the Martyr & his 
- Companions\; The Synaxis of the New Martyrs of Russia\; After\nGreek Orth
- odox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:xpmo1q-14a8i97@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270207
-DTEND;VALUE=DATE:20270208
-SUMMARY:ΙΣΤ΄ Ματθαῖου (τῶν Ταλάντων)
-DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις - 
- Κυριακή\, 7 Φεβρουαρίου 2027 Ἅγιοι καὶ ἑο
- ρταί: ΙΣΤ΄ Ματθαῖου (τῶν Ταλάντων)\; Παρ
- θενίου Επισκόπου Λαμψάκου\; Ὅσιος Λουκ
- ᾶς\; Νεομάρτυρος Γεωργίου\, τοῦ ἐξ Ἀλικ
- ιανοῦ\; Θεόπεμπτος Μάρτυς καὶ οἱ σὺν α
- ὐτῳ\; Η Σύναξις των Αγίων Νεομαρτύρων Ρ\
- nGreek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:2ci0r7-115xkud@greek-community-events

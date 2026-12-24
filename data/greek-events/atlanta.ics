@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Atlanta
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:kxc7j7-zisom5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:☦️ Forefeast of the Nativity
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:15bjvey-w7saad@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261223T131500Z
@@ -33,15 +24,6 @@ SUMMARY:GOYA (Youth Group) Christmas Party
 LOCATION:PLC Banquet Hall/Atrium/Gym
 DESCRIPTION:c\nHoly Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:etof5f-xkvgrc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:☦️ Eve of the Nativity of Christ
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:vo8b8f-r80oxa@greek-community-events
@@ -97,15 +79,6 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:1tvnapm-xuv2gb@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:The Nativity of Our Lord and Savior\, Jesus Christ
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:tm4ao9-p2gtx5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T130000Z
@@ -136,15 +109,6 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:ytyvr-y4uo5a@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261226
-DTEND;VALUE=DATE:20261227
-SUMMARY:Afterfeast of the Nativity
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:1vde5g2-qof2w2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T131500Z
@@ -170,15 +134,6 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261231
 SUMMARY:Metropolis Winter Youth Rally
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
-UID:55t03n-yeu9u9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:Sunday after Nativity
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
@@ -214,15 +169,6 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:8594i6-wgx1zg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
-SUMMARY:20\,000 Martyrs burned in Nicomedia
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:zkgf1n-1duc4bk@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261228T160000Z
@@ -233,24 +179,6 @@ DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://www.atlgoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:105nnpe-wqwnof@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261229
-DTEND;VALUE=DATE:20261230
-SUMMARY:14\,000 infants (Holy Innocents) slain by Herod in Bethlehem
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
-UID:1v29lso-ubq0d@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261230
-DTEND;VALUE=DATE:20261231
-SUMMARY:Great Martyr Anysia
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:18rputq-1iu3bmt@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261230T131500Z
@@ -259,15 +187,6 @@ SUMMARY:St. Anysia the Virgin-Martyr of Thessaloniki (Metropolis Chapel)
 DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
  al of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/1883928802
-END:VEVENT
-BEGIN:VEVENT
-UID:v7awcn-kc4be@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Apodosis of Nativity
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:13xxgxq-ssxaip@greek-community-events
@@ -291,15 +210,6 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:i127x4-1uwag0m@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:Circumcision of Our Lord and Savior Jesus Christ
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:17aeqbg-zu9k3t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T140000Z
@@ -320,15 +230,6 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:srw62r-1umaubn@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
-SUMMARY:Forefeast of Epiphany Begins
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:dyu4im-45o65l@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270102T220000Z
@@ -337,15 +238,6 @@ SUMMARY:Great Vespers
 LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:7ki2dt-1ucb8mo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
-SUMMARY:Sunday before Epiphany
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:1pw3mys-12k4yb6@greek-community-events
@@ -378,15 +270,6 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ek42cd-1wa8ghh@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
-SUMMARY:Forefeast of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:aq3sh6-1xk4lcx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270104T160000Z
@@ -395,15 +278,6 @@ SUMMARY:Seniors @ Play
 LOCATION:Gym
 DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://www.atlgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:kz36wc-1w08usi@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
-SUMMARY:☦️ Eve of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:68ubzp-1p5tmto@greek-community-events
@@ -436,15 +310,6 @@ SUMMARY:Great Vespers of Holy Theophany
 LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:gmninv-1vq993j@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:The Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:16kgqyy-1t9u04l@greek-community-events
@@ -498,15 +363,6 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:1dvo2rf-1vg9nek@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270107
-DTEND;VALUE=DATE:20270108
-SUMMARY:Synaxis of John the Holy Glorious Prophet\, Baptist\, & Forerunner
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:8ufwo0-28msm4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T131500Z
@@ -537,16 +393,6 @@ DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2208405892
 END:VEVENT
 BEGIN:VEVENT
-UID:1s9j6u0-1xe6v9d@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270108
-DTEND;VALUE=DATE:20270109
-SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
- hrist
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:1gfltid-y7080t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270108
@@ -554,15 +400,6 @@ DTEND;VALUE=DATE:20270109
 SUMMARY:ADS - Report Cards
 DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2039920759
-END:VEVENT
-BEGIN:VEVENT
-UID:1bdjreo-1x479ke@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
-SUMMARY:Martyr Polyeuctus
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:1q6njbz-ft420s@greek-community-events
@@ -573,15 +410,6 @@ SUMMARY:Great Vespers
 LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:10nu9io-1ti9a1s@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:Sunday after Epiphany
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:nwvvvb-171du76@greek-community-events
@@ -624,24 +452,6 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
-UID:pjspa1-1ts8vqr@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270111
-DTEND;VALUE=DATE:20270112
-SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
-UID:optw74-1u28hfq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270112
-DTEND;VALUE=DATE:20270113
-SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:1wxb1y6-p5gmny@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270112T132000Z
@@ -659,16 +469,6 @@ DTEND:20270113T000000Z
 SUMMARY:Part I—”Journey to Oneness” Pre-Marital Seminar
 DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2123850323
-END:VEVENT
-BEGIN:VEVENT
-UID:rd5eog-1uc834p@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270113
-DTEND;VALUE=DATE:20270114
-SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
- hrist
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:1p2cwgr-1ygrqxt@greek-community-events
@@ -700,15 +500,6 @@ DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2110051150
 END:VEVENT
 BEGIN:VEVENT
-UID:11uxkxe-1um7oto@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270114
-DTEND;VALUE=DATE:20270115
-SUMMARY:Leavetaking of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:1yn91h8-rljx0c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270114T132000Z
@@ -728,15 +519,6 @@ DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2039920754
 END:VEVENT
 BEGIN:VEVENT
-UID:1c30s5g-1uw7ain@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:☦️ Paul of Thebes
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:1tyqo0c-1ls0yhf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270115T131500Z
@@ -744,15 +526,6 @@ DTEND:20270115T140000Z
 SUMMARY:ADS - Assembly (2nd grade)
 DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2119904072
-END:VEVENT
-BEGIN:VEVENT
-UID:xoi7j2-1v66w7m@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
-SUMMARY:Veneration of Apostle Peter’s Precious Chains
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:nako7b-1hmpjsg@greek-community-events
@@ -773,15 +546,6 @@ SUMMARY:Hope & Joy PJ Party+Activities
 LOCATION:PLC/Atrium/Kitchen
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:t7qcb4-1vg6hwl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
-SUMMARY:12th Sunday of Luke
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:1jymnef-1g20lnz@greek-community-events
@@ -814,15 +578,6 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:a1v5k4-1vq63lk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270118
-DTEND;VALUE=DATE:20270119
-SUMMARY:Athanasios and Cyril\, Patriarchs of Alexandria
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:1wvu20q-le3beo@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270118T131500Z
@@ -833,15 +588,6 @@ DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644775
 END:VEVENT
 BEGIN:VEVENT
-UID:1tnx6xu-1w05paj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270119
-DTEND;VALUE=DATE:20270120
-SUMMARY:Macarius the Great of Egypt
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:1nadqq7-j0x7zj@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270119T132000Z
@@ -850,15 +596,6 @@ SUMMARY:TOA Divine Liturgy & Fellowship
 LOCATION:Lighthouse
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:zdivfd-yzsnuj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270120
-DTEND;VALUE=DATE:20270121
-SUMMARY:🍇 Righteous Euthymius the Great
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:1og1hv6-1hk60zr@greek-community-events
@@ -889,15 +626,6 @@ DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2192797525
 END:VEVENT
 BEGIN:VEVENT
-UID:s6x8pp-ypt25k@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270121
-DTEND;VALUE=DATE:20270122
-SUMMARY:Maximus the Confessor
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:1lqyt1s-31ecs0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270121T132000Z
@@ -922,15 +650,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270121T143000Z
 DTEND:20270121T161500Z
 SUMMARY:Divine Liturgy-Maximus the Confessor
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
-UID:1lyo5h6-zjrv8h@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270122
-DTEND;VALUE=DATE:20270123
-SUMMARY:🍇 Timothy the Apostle of the 70
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
