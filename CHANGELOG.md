@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.143.0 (2026-12-24)
+
+- tSearch answers what one asks before a journey. "tolls Athens to Thessaloniki" adds up the toll stations of the road one by one, with the prices of 2026 until 31 December and those of 2027 from 1 January on. "fuel cost 500 km" and "βενζίνη για 300 χλμ" count what the fuel costs, and any consumption or price can be put into the question. "KTEO Greece" says when a car is due, what it costs and what a missed date costs.
+- tSearch: "best time to call New York from Athens" shows the hours in which both sides are awake or at work, by the clocks of both places on that day, "jet lag Athens to New York" says how many hours the clock moves, which way and for how many days that is felt, and "gmt+2" says what that time zone is now and who lives in it.
+- tSearch: "what temperature is a fever" gives the number, the rule for babies and when to call a doctor.
+
 ## 3.142.0 (2026-12-24)
 
 - Stock Trends says how much the shares of your account move together: the swing of the whole account in a usual week, how many separate shares it really behaves like, what a move of 1% in the S&P 500 did to it, which shares went up and down together and which did not, and how much of the moves comes from each share next to how much of the money sits in it. It is worked out in your browser from one closing price a week for a year. The daily collector now also writes down on which day each of these prices was made, because two funds on the same index looked different when one was read on a Thursday and the other on a Friday.

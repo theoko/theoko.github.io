@@ -70,7 +70,7 @@ export const cityTime = f => { const m = /^(.+?) time(?: now| right now)?$/.exec
 /** "Αθήνα Νέα Υόρκη", with nothing between the two: every way to cut it, for the page to try. */
 export const cuts = name => { const w = name.split(' '); return w.length > 4 ? [] : w.slice(1).map((_, i) => [w.slice(0, i + 1).join(' '), w.slice(i + 1).join(' ')]); };
 /** Where one place ends and the next begins, in a folded text: "athens and new york", "athens new york". */
-function cut(s) {
+export function cut(s) {
   const m = / (?:and|και|to|vs\.?|versus|με|απο|with|-|–|\/) |, | ?[–/] ?|(?<=\w)-(?=\w)/.exec(s); if (m) return [[0, m.index], [m.index + m[0].length, s.length]];
   for (let i = s.indexOf(' '); i > 0; i = s.indexOf(' ', i + 1)) if (known(s.slice(0, i)) && known(s.slice(i + 1))) return [[0, i], [i + 1, s.length]]; return [[0, s.length]];
 }
