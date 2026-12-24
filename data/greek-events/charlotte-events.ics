@@ -15,15 +15,6 @@ DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
 URL:https://htgo.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:nhy3fq-dllfmv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T150000Z
-DTEND:20270101T151500Z
-SUMMARY:Artoklasia
-DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
-URL:https://htgo.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:rkdjq9-1iksx1f@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T163000Z

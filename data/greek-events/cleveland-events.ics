@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Cleveland
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:ifhcr9-13wdi4c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T150000Z
-SUMMARY:Royals Hours of the Nativity 9–10 AM
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationakron.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1gzd40c-q43phv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T003000Z

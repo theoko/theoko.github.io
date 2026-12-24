@@ -15,15 +15,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:olafb9-1nohzzm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261229
-DTEND;VALUE=DATE:20261230
-SUMMARY:14\,000 Infants Slain by Herod
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://www.saintdemetrios.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:x6tgr0-og2xd2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261229T220000Z

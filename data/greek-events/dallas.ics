@@ -1287,16 +1287,6 @@ DESCRIPTION:Pre-Pay Reservations.Tickets: $25/person\, children age 10 and
 URL:https://stjohndfw.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:1419mht-dt7ovm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270506T230000Z
-DTEND:20270507T003000Z
-SUMMARY:Vigil
-DESCRIPTION:Also streaming at https://www.facebook.com/stjohndfw\nSaint Jo
- hn the Baptist Greek Orthodox Church
-URL:https://stjohndfw.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:12f9mvo-16k16t3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270509T154500Z

@@ -429,13 +429,4 @@ SUMMARY:AHEPA Sunday
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.htgoc.org/
 END:VEVENT
-BEGIN:VEVENT
-UID:fiswj1-1kynf2b@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270519
-DTEND;VALUE=DATE:20270520
-SUMMARY:Festal Vigil / Holy Ascension
-DESCRIPTION:Presentation of Christ Greek Orthodox Church
-URL:https://www.ypapanti.net/
-END:VEVENT
 END:VCALENDAR

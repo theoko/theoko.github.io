@@ -55,16 +55,6 @@ DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:1miivt1-1j519fa@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T000000Z
-DTEND:20270107T013000Z
-SUMMARY:Vigil
-DESCRIPTION:Also streaming at https://www.facebook.com/stjohndfw\nSaint Jo
- hn the Baptist Greek Orthodox Church
-URL:https://stjohndfw.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:3pjkhu-1dcp78e@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270109T150000Z
@@ -163,16 +153,6 @@ LOCATION:TBD
 DESCRIPTION:______________________________________________________________
  __________________\nSt. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:onnmn-pc5lfc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270202T000000Z
-DTEND:20270202T020000Z
-SUMMARY:Vigil
-DESCRIPTION:Also streaming at https://www.facebook.com/stjohndfw\nSaint Jo
- hn the Baptist Greek Orthodox Church
-URL:https://stjohndfw.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:12ul5gr-jimatf@greek-community-events
@@ -306,16 +286,6 @@ SUMMARY:Agape Dinner
 DESCRIPTION:Pre-Pay Reservations.Tickets: $25/person\, children age 10 and
   under: $10/person. Call … …\nSaint John the Baptist Greek Orthodox C
  hurch
-URL:https://stjohndfw.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:1419mht-dt7ovm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270506T230000Z
-DTEND:20270507T003000Z
-SUMMARY:Vigil
-DESCRIPTION:Also streaming at https://www.facebook.com/stjohndfw\nSaint Jo
- hn the Baptist Greek Orthodox Church
 URL:https://stjohndfw.info/
 END:VEVENT
 BEGIN:VEVENT
