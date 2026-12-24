@@ -5,6 +5,7 @@ Newest first.
 ## 3.102.0 (2026-12-24)
 
 - tSearch: other words, opposites and translations, in English and Greek: "synonyms of happy", "the opposite of hot", "how do you say hello in Greek", "πώς λένε το butterfly στα ελληνικά", "πώς λέγεται η πεταλούδα στα αγγλικά". Wiktionary is asked at that moment and only the word goes there. A translation that Wiktionary itself marks as unchecked is left out.
+- Dev Env AI: a new React Router project is made without a Git repository of its own. In a trial on Windows its maker stopped at that step.
 
 ## 3.101.0 (2026-12-24)
 
