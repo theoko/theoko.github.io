@@ -10,10 +10,11 @@ export const SOLD = {
   c: ['To the company', 'to the company itself'],
   n: ['Another holder', 'privately to another holder'],
   g: ['Takeover', 'for cash in a takeover of the company'],
+  e: ['Options or grant', 'of shares received the same day, from options or a grant'],
 };
 /** Raise it when `soldBy` changes, so that the collector reads the footnotes of older sales again. */
-export const SALES_VERSION = 2;
-/** Sales that say nothing about what somebody thinks of the price on that day. An offering is a choice too, so it is not among them. */
+export const SALES_VERSION = 3;
+/** Sales that say nothing about what somebody thinks of the price on that day. An offering is a choice too, and so is the day on which options are exercised, so they are not among them. */
 const FORCED = new Set(['d', 't', 'c', 'n', 'g']);
 export const chosen = r => !r.b && (r.w == null ? !r.x : !FORCED.has(r.w));
 
@@ -39,6 +40,13 @@ export function soldBy(notes = []) {
 export function withPlan(ways, plan) { return plan && !ways.includes('d') ? ways.map(w => (w === '' || w === 'm' ? 'd' : w)) : ways; }
 
 /**
+ * Sales of shares that came in on the same day, from options that were exercised or units that were paid out. No footnote has to say so: the same form lists both.
+ * sales: { way, d, n }, got: { d, n }, where shares that the company kept for taxes count below zero. Only sales without another reason, and only days on which not more was sold than came in, so that no share from before is among them.
+ */
+export function justReceived(sales, got) {
+  const on = (l, d) => l.reduce((a, x) => a + (x.d === d ? x.n : 0), 0), open = sales.filter(s => s.way === '' || s.way === 'm'), in_ = d => on(got, d), whole = new Set([...new Set(open.map(s => s.d))].filter(d => d && in_(d) > 0 && on(sales, d) <= in_(d) * 1.001)); return sales.map(s => (open.includes(s) && whole.has(s.d) ? 'e' : s.way));
+}
+/**
  * The same for the sales of a quarter from the SEC's tables: adds `way` to each. `planned` holds the filings with the box for a plan, `footnotes` the rows of the table of the same name.
  */
 export function tellSold(trades, footnotes, planned = new Set()) {
@@ -60,5 +68,5 @@ export function howSold(rows) {
 }
 /** The same for trades on one side, whichever it is. */
 export const howMade = rows => (rows[0]?.b ? howBought(rows) : howSold(rows));
-/** The amounts of a list of sales by how they came about: { d, t, o, c, n, g, rest }. */
-export function shares(rows) { const out = { d: 0, t: 0, o: 0, c: 0, n: 0, g: 0, rest: 0 }; for (const r of rows) { const w = r.w == null && r.x ? 'd' : r.w; out[SOLD[w] ? w : 'rest'] += r.v; } return out; }
+/** The amounts of a list of sales by how they came about: { d, t, o, c, n, g, e, rest }. */
+export function shares(rows) { const out = { d: 0, t: 0, o: 0, c: 0, n: 0, g: 0, e: 0, rest: 0 }; for (const r of rows) { const w = r.w == null && r.x ? 'd' : r.w; out[SOLD[w] ? w : 'rest'] += r.v; } return out; }

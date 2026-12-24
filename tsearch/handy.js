@@ -2,6 +2,7 @@
 // Each reader takes the whole question apart and gives up when a word is left that it does not know. No DOM.
 import { NUM, amount, fold, greek, number, plain, show } from './figures.js';
 import { dates } from './calendar.js';
+import { MONTHS } from './periods.js';
 
 const cents = (v, sign = '') => sign + v.toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }), money = (v, sign = '') => sign + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), round = (v, d = 1) => +v.toFixed(d);
 const many = (n, one, more = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : more}`, card = (label, ask, answer, lines = [], note = '') => ({ kind: 'handy', label, ask, answer, lines: lines.filter(Boolean), note });
@@ -128,12 +129,7 @@ function shape(s, o) {
   return card(kind === 'length' ? (/^(circle|κυκλ)/.test(what[2]) ? 'CIRCUMFERENCE' : 'PERIMETER') : kind.toUpperCase(), `${/circle|κυκλ/.test(row[1]) && /^κυκλ|circle/.test(what[2]) ? 'Circle' : row[1].split('|')[0][0].toUpperCase() + row[1].split('|')[0].slice(1)}, ${row[2].map(k => `${names[k]} ${show(got[k])}${unit ? ' ' + unit : ''}`).join(', ')}`, `${show(+v.toPrecision(8))}${unit ? ` ${unit}${row[4] > 1 ? '²³'[row[4] - 2] : ''}` : ''}`, [row[5]]);
 }
 
-// ---------- colours, weeks, chance ----------
-function colour(s) {
-  let m = /^#?([\da-f]{6}|(?<=#)[\da-f]{3})$/.exec(s), c; if (m && (s[0] === '#')) c = m[1].length === 3 ? [...m[1]].map(x => parseInt(x + x, 16)) : m[1].match(/../g).map(x => parseInt(x, 16)); else if ((m = /^rgb ?\(? ?(\d{1,3})[, ] ?(\d{1,3})[, ] ?(\d{1,3}) ?\)?(?: (?:to|in|σε) hex)?$/.exec(s))) c = m.slice(1).map(Number); if (!c || c.some(x => x > 255)) return null;
-  const [r, g, b] = c.map(x => x / 255), hi = Math.max(r, g, b), lo = Math.min(r, g, b), d = hi - lo, l = (hi + lo) / 2, sat = d ? d / (1 - Math.abs(2 * l - 1)) : 0, hue = !d ? 0 : 60 * (hi === r ? ((g - b) / d + 6) % 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4), hex = '#' + c.map(x => x.toString(16).padStart(2, '0')).join('');
-  return { ...card('COLOUR', s[0] === '#' ? hex : `rgb(${c.join(', ')})`, s[0] === '#' ? `rgb(${c.join(', ')})` : hex, [`hsl(${Math.round(hue)}, ${Math.round(sat * 100)}%, ${Math.round(l * 100)}%)`]), swatch: hex };
-}
+// ---------- weeks, chance ----------
 /** The week of a day by ISO 8601: weeks start on Monday, and the first one has the first Thursday. */
 export function week(day) { const t = Date.parse(day + 'T00:00Z'), thu = t + (3 - (new Date(t).getUTCDay() + 6) % 7) * 864e5, y = new Date(thu).getUTCFullYear(); return { year: y, week: 1 + Math.floor((thu - Date.UTC(y, 0, 1)) / 6048e5), from: new Date(thu - 3 * 864e5).toISOString().slice(0, 10) }; }
 function weeks(s, today) {
@@ -157,8 +153,10 @@ function timer(s, o) {
 }
 
 // ---------- the sky ----------
-function sky(s, raw) {
+function sky(s, raw, today) {
   let m; const after = '(?: (?:today|tomorrow|now|σημερα|αυριο))?'; if ((m = new RegExp(`^(?:when is (?:the )?|(?:date of )?(?:the )?|ποτε (?:εχει |εχουμε |ειναι )?(?:η |το )?)?(?:next |επομενη |επομενο )?(?:(full moon|πανσεληνο(?:σ)?)|(new moon|νεα σεληνη|νεο φεγγαρι)|(?:moon phases?|phases? of the moon|lunar phase|φασ(?:η|εισ) (?:τησ σεληνησ|του φεγγαριου)))${after}$`).exec(s))) return { kind: 'moon', phase: m[1] ? 'full' : m[2] ? 'new' : '' };
+  // "full moon december 2026", "πανσέληνος Αυγούστου", "full moons 2027"
+  if ((m = new RegExp(`^(?:when is (?:the )?|when are (?:the )?|(?:dates? of )?(?:the )?|ποτε (?:εχει |εχουμε |ειναι )?(?:η |οι |το )?)?(?:(full moons?|πανσεληνο(?:σ|ι)?)|(new moons?|νεα σεληνη|νεεσ σεληνεσ|νεο φεγγαρι))(?: dates?)?(?: in| of| for| του| τον?| στισ)?(?: ([a-zα-ω]{3,12}))?(?: (?:του )?((?:19|20|21)\\d\\d))?$`).exec(s)) && (m[3] || m[4])) { const at = m[3] ? MONTHS.findIndex(re => re.test(m[3])) : -1; if (m[3] && at < 0) return null; const [y, now] = today.split('-').map(Number), year = +m[4] || (at >= 0 && at + 1 < now ? y + 1 : y); return { kind: 'moon', phase: m[1] ? 'full' : 'new', year, month: at + 1 }; }
   if ((m = new RegExp(`^(?:what time is |when is |time of )?(?:the )?(?:sunset|sunrise|sundown|sunrise and sunset|sunset and sunrise|day length|daylight)(?: times?)?${after}(?: (?:in|at|for) (.+?))?${after}$`).exec(s)) || (m = new RegExp(`^(?:what time|when) (?:does|will) the sun (?:set|rise|go down|come up)${after}(?: (?:in|at) (.+?))?${after}$`).exec(s)) || (m = new RegExp(`^(?:ωρα |ποτε (?:ειναι )?(?:η )?|η )?(?:δυση|ανατολη|δυσησ|ανατολησ|ανατολη και δυση)(?: του)? ηλιου${after}(?: (?:στην |στη |στον |στο |στα |στισ |στουσ |σε )?(.+?))?${after}$`).exec(s)) || (m = new RegExp(`^(?:τι ωρα|ποτε) (?:δυει|ανατελλει|βγαινει|πεφτει) ο ηλιοσ${after}(?: (?:στην |στη |στον |στο |στα |στισ |στουσ |σε )?(.+?))?${after}$`).exec(s))) {
     const p = m[1] || '', at = raw.length === s.length ? s.lastIndexOf(p) : -1; return { kind: 'sun', place: p && at >= 0 ? raw.slice(at, at + p.length) : p, tomorrow: / (tomorrow|αυριο)\b/.test(' ' + s) || /αυριο/.test(s) };
   }
@@ -171,5 +169,5 @@ function sky(s, raw) {
 /** The answer to an everyday sum, or null. `handy` is a card of words; `chance`, `timer`, `moon` and `sun` are for the page to work out. */
 export function handy(text, today) {
   const raw = text.trim().replace(/\s+/g, ' ').replace(/[?;!\s]+$/, ''), list = fold(raw).replace(/’/g, "'"), s = plain(list), o = { greek: greek(s) }; if (!s || s.length > 90) return null; const same = [...raw].map(c => fold(c) || c).join('');
-  return numerals(s, raw) || chance(s, o) || timer(s, o) || sky(same, raw) || weeks(s, today) || colour(s) || bases(s) || whole(list, o) || shape(list, o) || mass(list, o) || age(s, today, o) || tax(s, o) || tip(s, o) || fuel(s, o) || loan(s, o) || pay(s, o) || savings(s, o);
+  return numerals(s, raw) || chance(s, o) || timer(s, o) || sky(same, raw, today) || weeks(s, today) || bases(s) || whole(list, o) || shape(list, o) || mass(list, o) || age(s, today, o) || tax(s, o) || tip(s, o) || fuel(s, o) || loan(s, o) || pay(s, o) || savings(s, o);
 }

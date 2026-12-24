@@ -2,9 +2,9 @@
 import { h, fill, compact } from '../assets/lib/dom.js';
 import { GRID, INK, TEXT, lineChart, linesChart, mount, niceTicks } from '../assets/lib/chart.js';
 import { TERMS } from './curve.js';
-import { arc, change, daily, largest, members, onDial, role } from './glance.js';
+import { arc, change, daily, largest, members, onDial, role } from './glance.js'; import { OLD, oldOnes, timely } from './late.js';
 
-const short = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }), many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`, UPS = 'var(--good)', DOWNS = 'var(--bad)', AGO = '#8a93a6';
+const short = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }), many = (n, one, more = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : more}`, UPS = 'var(--good)', DOWNS = 'var(--bad)', AGO = '#8a93a6';
 const key = l => h('div', { class: 'gl-key' }, l.map(([color, text, shape]) => h('span', {}, h('i', { class: shape, style: `background:${color}`, 'aria-hidden': 'true' }), text)));
 const panel = (id, title, big, said, body, note) => h('section', { class: 'gl', id: 'gl-' + id }, h('h2', {}, h('a', { href: '#' + title[0] }, title[1])), h('p', { class: 'gl-big' }, big, said && h('small', {}, said)), body, note && h('p', { class: 'gl-note' }, note));
 
@@ -29,11 +29,11 @@ function insiders({ rows, days }) {
 }
 function purchases(groups, days, title) {
   const l = largest(groups), top = l[0]; if (!top) return null;
-  return { node: panel('largest', ['insiders', 'Largest purchases'], compact(top.v), ` into ${title(top.c)}`, h('ol', { class: 'gl-rows' }, l.map(g => h('li', {}, company(g.t, g.c, title), h('span', { class: 'gl-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${Math.max(1.5, 100 * g.v / top.v)}%` })), h('b', {}, compact(g.v)), h('small', {}, `${g.who.length > 1 ? `${g.who.length} insiders` : g.who[0]?.r ? role(g.who[0].r) : 'one insider'} at $${g.p.toFixed(2)}`)))), `Companies on an exchange, ${many(days, 'trading day')}.`) };
+  return { node: panel('largest', ['insiders', 'Largest purchases'], compact(top.v), ` into ${title(top.c)}`, h('ol', { class: 'gl-rows' }, l.map(g => h('li', {}, company(g.t, g.c, title), h('span', { class: 'gl-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${Math.max(1.5, 100 * g.v / top.v)}%` })), h('b', {}, compact(g.v)), h('small', {}, `${g.who.length > 1 ? `${g.who.length} insiders` : g.who[0]?.r ? role(g.who[0].r) : 'one insider'} at $${g.p.toFixed(2)}${g.rows.every(r => r.w === 'b') ? ', in one block' : g.rows.every(r => r.x) ? ', on a plan set earlier' : ''}`)))), `Companies on an exchange, ${many(days, 'trading day')}.`) };
 }
 function house(week, title) {
-  const l = members(week), who = new Set(week.map(t => t.name)).size; if (!l.length) return null; const dots = (n, cls) => Array.from({ length: Math.min(n, 8) }, () => h('i', { class: cls }));
-  return { node: panel('house', ['politics', 'House members'], many(week.length, 'trade'), ` by ${many(who, 'member')}`, [key([[UPS, 'A member who bought'], [DOWNS, 'A member who sold', 'sq']]), h('ol', { class: 'gl-rows gl-dots' }, l.map(g => h('li', {}, company(g.t, g.c, title), h('span', { 'aria-hidden': 'true' }, dots(g.up.length, 'up'), dots(g.down.length, 'down')), h('small', {}, [g.up.length && `${g.up.length} bought`, g.down.length && `${g.down.length} sold`].filter(Boolean).join(', ')))))], 'Reports of two weeks, and the shares that most members traded.') };
+  const now = week.filter(timely), old = oldOnes(week), l = members(now), who = new Set(now.map(t => t.name)).size; if (!l.length) return null; const dots = (n, cls) => Array.from({ length: Math.min(n, 8) }, () => h('i', { class: cls }));
+  return { node: panel('house', ['politics', 'House members'], many(now.length, 'trade'), ` by ${many(who, 'member')}`, [key([[UPS, 'A member who bought'], [DOWNS, 'A member who sold', 'sq']]), h('ol', { class: 'gl-rows gl-dots' }, l.map(g => h('li', {}, company(g.t, g.c, title), h('span', { 'aria-hidden': 'true' }, dots(g.up.length, 'up'), dots(g.down.length, 'down')), h('small', {}, [g.up.length && `${g.up.length} bought`, g.down.length && `${g.down.length} sold`].filter(Boolean).join(', ')))))], `Reports of two weeks, and the shares that most members traded.${old ? ` Left out: ${many(old.n, 'trade')} made more than ${OLD} days before the report.` : ''}`) };
 }
 function treasury(d) {
   const at = TERMS.map((_, i) => i).filter(i => d.now[1][i] != null), names = at.map(i => TERMS[i].replace(' Mo', ' months').replace(' Yr', ' years').replace(/^1 (month|year)s/, '1 $1')), ten = TERMS.indexOf('10 Yr'), now = d.now[1][ten], ago = d.ago?.[1][ten], host = h('div'), said = h('div'), pc = v => `${v.toFixed(2)}%`;

@@ -6,16 +6,6 @@ X-WR-CALNAME:Greek events: Toronto
 X-WR-TIMEZONE:America/Toronto
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1xlmok3-xt571o@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T140000Z
-DTEND:20261223T150000Z
-SUMMARY:The 10 Maryrs of Crete\, Divine Liturgy
-LOCATION:66 Gough Avenue\, Toronto
-DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
-URL:https://www.greekcommunity.org/st-irene-chrisovalantou
-END:VEVENT
-BEGIN:VEVENT
 UID:yxqhdt-n6jws@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T124500Z

@@ -3,10 +3,12 @@
 export const cents = v => Math.round(v * 100) / 100;
 const money = (v, most = 999999) => (Number.isFinite(v) && v >= 0 && v <= most ? cents(v) : null);
 export const MOST = 8;
+/** Numbers of its own, from one to another, for a thing that does not hang between the coats. At most 500, and never one that another thing has already. */
+const WIDE = 500, own = (k, out) => { const a = +k?.from, b = +k?.to; return k?.from !== '' && k?.to !== '' && Number.isInteger(a) && Number.isInteger(b) && a >= 1 && b <= 99999 && a <= b && b - a < WIDE && !out.some(o => o.from && a <= o.to && b >= o.from) ? { from: a, to: b } : null; };
 
-/** The things of the settings that cost something else than a coat, as { n: name, p: price }. What has no name, a price that cannot be, or a name that is there already falls out. */
+/** The things of the settings that cost something else than a coat, as { n: name, p: price }, and { from, to } when it has numbers of its own. What has no name, a price that cannot be, or a name that is there already falls out. */
 export function kinds(list) {
-  const seen = new Set(), out = []; for (const k of Array.isArray(list) ? list : []) { const n = typeof k?.n === 'string' ? k.n.replace(/\s+/g, ' ').trim().slice(0, 24) : '', p = money(k?.p, 9999.99); if (!n || p == null || seen.has(n.toLowerCase()) || out.length === MOST) continue; seen.add(n.toLowerCase()); out.push({ n, p }); } return out;
+  const seen = new Set(), out = []; for (const k of Array.isArray(list) ? list : []) { const n = typeof k?.n === 'string' ? k.n.replace(/\s+/g, ' ').trim().slice(0, 24) : '', p = money(k?.p, 9999.99); if (!n || p == null || seen.has(n.toLowerCase()) || out.length === MOST) continue; seen.add(n.toLowerCase()); out.push({ n, p, ...own(k, out) }); } return out;
 }
 /** The price of a thing. A name that the settings no longer have costs what a coat costs. */
 export const priceOf = (settings, kind) => settings.kinds?.find(k => k.n === kind)?.p ?? settings.price;

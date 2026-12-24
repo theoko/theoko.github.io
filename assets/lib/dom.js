@@ -78,12 +78,14 @@ export const money = (n, d = 0) => (n < 0 && Math.abs(n) >= 0.5 / 10 ** d ? '−
 export const compact = n => (n < 0 ? '−$' : '$') + as('compact', { notation: 'compact', maximumFractionDigits: 1 }).format(Math.abs(n));
 export const pct = (x, d = 1) => (x * 100).toFixed(d) + '%';
 
-export async function getJson(url, opts = {}) {
-  const c = new AbortController();
-  const t = setTimeout(() => c.abort(), opts.timeout || 20000);
+/** Reads JSON. `timeout` is the longest silence in milliseconds, not the longest download: a large file on a slow connection may take its time as long as something arrives. */
+export async function getJson(url, { timeout = 20000, ...opts } = {}) {
+  const c = new AbortController(); let t = 0; const heard = () => { clearTimeout(t); t = setTimeout(() => c.abort(), timeout); }; heard();
   try {
-    const r = await fetch(url, { ...opts, signal: c.signal });
+    const r = await fetch(url, { ...opts, signal: c.signal }); heard();
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return await r.json();
+    if (!r.body?.getReader) return await r.json();
+    const parts = [], from = r.body.getReader(); for (let x; !(x = await from.read()).done;) { heard(); parts.push(x.value); }
+    return JSON.parse(await new Blob(parts).text());
   } finally { clearTimeout(t); }
 }

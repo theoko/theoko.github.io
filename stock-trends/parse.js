@@ -1,5 +1,5 @@
 // Parsers for the public filings behind Stock Trends. Pure functions, shared by the collector and the tests.
-import { wayOf } from './deals.js'; import { soldBy, withPlan } from './sales.js';
+import { blockOr, wayOf } from './deals.js'; import { justReceived, soldBy, withPlan } from './sales.js';
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 export const unescapeXml = s => String(s).replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => { try { return e[0] === '#' ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)) : ENT[e.toLowerCase()] ?? m; } catch { return m; } });
 const blocks = (x, tag) => [...x.matchAll(new RegExp(`<(?:\\w+:)?${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</(?:\\w+:)?${tag}>`, 'g'))].map(m => m[1]);
@@ -23,21 +23,22 @@ export function parseFormIndex(text) {
 const notesAt = (t, notes) => [...new Set([...t.replace(/<(postTransactionAmounts|ownershipNature)>[\s\S]*?<\/\1>/g, '').matchAll(/<footnoteId\s+id="([^"]+)"/g)].map(m => m[1]))].map(id => notes.get(id)).filter(Boolean);
 /**
  * One Form 4 -> purchases (P) and sales (S), summed per code. Trades that came about in different ways stay apart, and `way` says how, see deals.js and sales.js.
- * Grants, gifts, option exercises and tax withholding are left out.
+ * Grants, gifts, option exercises and tax withholding are left out, but a sale of shares that an exercise brought on the same day says so.
  */
 export function parseForm4(doc) {
   const x = blocks(doc, 'ownershipDocument')[0]; if (!x) return null;
   const owners = blocks(x, 'reportingOwner').map(o => { const rel = blocks(o, 'reportingOwnerRelationship')[0] || ''; return { name: tag(o, 'rptOwnerName'), role: [truthy(tag(rel, 'isOfficer')) && (tag(rel, 'officerTitle') || 'Officer'), truthy(tag(rel, 'isDirector')) && 'Director', truthy(tag(rel, 'isTenPercentOwner')) && '10% owner'].filter(Boolean).join(', ') }; });
   const sum = {}, notes = new Map([...x.matchAll(/<footnote\s+id="([^"]+)"\s*>([\s\S]*?)<\/footnote>/g)].map(m => [m[1], unescapeXml(m[2].replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim()]));
-  const plan = truthy(tag(x, 'aff10b5One')), all = blocks(x, 'nonDerivativeTransaction'), sales = all.filter(t => tag(t, 'transactionCode') === 'S'), reason = new Map(withPlan(sales.map(t => soldBy(notesAt(t, notes))), plan).map((w, i) => [sales[i], w]));
+  const plan = truthy(tag(x, 'aff10b5One')), all = blocks(x, 'nonDerivativeTransaction'), sales = all.filter(t => tag(t, 'transactionCode') === 'S'), size = t => ({ d: iso(tag(t, 'transactionDate')), n: num(tag(t, 'transactionShares')) || 0 }), ways = withPlan(sales.map(t => soldBy(notesAt(t, notes))), plan);
+  const got = all.map(t => [tag(t, 'transactionCode') + (tag(t, 'transactionAcquiredDisposedCode') || ''), size(t)]).filter(([c]) => /^(?:[MX]A|FD)$/.test(c)).map(([c, x]) => ({ d: x.d, n: c === 'FD' ? -x.n : x.n })), reason = new Map(justReceived(sales.map((t, i) => ({ ...size(t), way: ways[i] })), got).map((w, i) => [sales[i], w]));
   for (const t of all) {
     const code = tag(t, 'transactionCode'); if (code !== 'P' && code !== 'S') continue;
     const sh = num(tag(t, 'transactionShares')), px = num(tag(t, 'transactionPricePerShare')); if (!(sh > 0) || !(px > 0)) continue;
-    const way = code === 'P' ? wayOf({ notes: notesAt(t, notes), security: tag(t, 'securityTitle'), held: tag(t, 'natureOfOwnership') }) : reason.get(t), s = sum[code + way] ||= { code, way, shares: 0, value: 0, date: null, after: null };
-    s.shares += sh; s.value += sh * px; const d = iso(tag(t, 'transactionDate')); if (d && (!s.date || d > s.date)) s.date = d; s.after = num(tag(t, 'sharesOwnedFollowingTransaction')) ?? s.after;
+    const way = code === 'P' ? wayOf({ notes: notesAt(t, notes), security: tag(t, 'securityTitle'), held: tag(t, 'natureOfOwnership') }) : reason.get(t), s = sum[code + way] ||= { code, way, shares: 0, value: 0, date: null, after: null, prices: new Set() };
+    s.shares += sh; s.value += sh * px; s.prices.add(px); const d = iso(tag(t, 'transactionDate')); if (d && (!s.date || d > s.date)) s.date = d; s.after = num(tag(t, 'sharesOwnedFollowingTransaction')) ?? s.after;
   }
   const ticker = (tag(x, 'issuerTradingSymbol') || '').toUpperCase().replace(/^(NONE|N\/A|NA)$/, '');
-  return { ticker, company: tag(x, 'issuerName'), cik: +tag(x, 'issuerCik') || null, owner: owners[0]?.name || null, owners: owners.length, role: owners[0]?.role || '', plan, trades: Object.values(sum).map(s => ({ ...s, value: Math.round(s.value), shares: Math.round(s.shares), price: +(s.value / s.shares).toFixed(2) })) };
+  return { ticker, company: tag(x, 'issuerName'), cik: +tag(x, 'issuerCik') || null, owner: owners[0]?.name || null, owners: owners.length, role: owners[0]?.role || '', plan, trades: Object.values(sum).map(({ prices, ...s }) => ({ ...s, way: s.code === 'P' ? blockOr(s.way, prices, s.value) : s.way, value: Math.round(s.value), shares: Math.round(s.shares), price: +(s.value / s.shares).toFixed(2) })) };
 }
 
 /** Schedule 13D or 13G, structured XML since December 2024. */
@@ -82,9 +83,11 @@ export function parsePtr(text) {
   return out;
 }
 
+/** What the activities of one report say, each text once: many filers write the same words under every issue. */
+const told = list => { const l = [...new Set(list.map(s => unescapeXml(s || '').replace(/\s+/g, ' ').trim()).filter(Boolean))], low = l.map(s => s.toLowerCase()); return l.filter((s, i) => !low.some((o, j) => j !== i && o.startsWith(low[i]) && (o.length > low[i].length || j < i))).join(' · '); };
 /** One page of the Lobbying Disclosure Act API. */
 export function parseLobby(json) {
-  return (json.results || []).map(f => ({ id: f.filing_uuid, posted: iso(f.dt_posted), type: f.filing_type_display, period: f.filing_period_display, year: f.filing_year, client: f.client?.name || null, firm: f.registrant?.name || null, amount: num(f.income) ?? num(f.expenses), issues: [...new Set((f.lobbying_activities || []).map(a => a.general_issue_code_display).filter(Boolean))], about: (f.lobbying_activities || []).map(a => a.description).filter(Boolean).join(' ').replace(/\s+/g, ' ').slice(0, 280), url: f.filing_document_url || null }));
+  return (json.results || []).map(f => ({ id: f.filing_uuid, posted: iso(f.dt_posted), type: f.filing_type_display, period: f.filing_period_display, year: f.filing_year, client: f.client?.name ? unescapeXml(f.client.name) : null, firm: f.registrant?.name ? unescapeXml(f.registrant.name) : null, amount: num(f.income) ?? num(f.expenses), issues: [...new Set((f.lobbying_activities || []).map(a => a.general_issue_code_display).filter(Boolean))], about: told((f.lobbying_activities || []).map(a => a.description)).slice(0, 280), url: f.filing_document_url || null }));
 }
 
 /** RSS 2.0 or Atom into { title, url, at, text }. Items without a title, a web link or a date are left out. */
@@ -97,4 +100,5 @@ export const isAd = title => /class action|lead plaintiff|shareholder alert|dead
 /** GDELT puts spaces around punctuation: "Trip. com ( OI ) $1, 000 Long - Term". */
 export const headline = t => t.replace(/\s+/g, ' ').replace(/\s+([,.:;!?'’%)])/g, '$1').replace(/\(\s+/g, '(').replace(/(\d), (?=\d{3}\b)/g, '$1,').replace(/\. (?=(?:com|org|net|io|ai)\b)/g, '.').replace(/\b(long|short|mid|near|high|low|year|multi|non|pre|post|self|full|part|first|second|third|fourth|all|re|co|anti|ex|cyber|semi) - (?=\p{L})/giu, '$1-')
   .replace(/(?<=\p{L}) - (of|to|in|and|by|on|the|for|up|a) - (?=\p{L})/giu, '-$1-').replace(/(?<=[\p{L}\d]) - (?=(?:led|based|backed|related|driven|linked|owned|free|wide|high|low|year|month|week|day|term|time|style|like|old|size|scale|made|run|focused|listed|traded|rated)\b)/gu, '-').replace(/(?<=\d) - (?=\d)/g, '-').replace(/(?<=\b(?:NASDAQ|Nasdaq|Russell|COVID|Covid|Form)) - (?=\d)/g, '-')
+  .replace(/\bU\. S\./g, 'U.S.').replace(/\bS & P\b/g, 'S&P').replace(/(?<=\b\d{1,3}) - (?=(?:year|month|week|day|point)\b)/gi, '-').replace(/ \| [^|]{2,40}$/, '')
   .replace(/(?<=\d)\. (?=\d+ ?(?:%|[BMKT]\b|bn\b|percent\b|(?:m|b|tr)illion\b))/g, '.').trim();

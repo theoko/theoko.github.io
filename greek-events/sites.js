@@ -77,6 +77,9 @@ export const SITES = {
   houston: [
     S('The Original Greek Festival', 'association', 'https://www.greekfestival.org/', '3511 Yoakum Blvd, Houston', ['https://www.greekfestival.org/pages/attending'], { fair: true }),
   ],
+  'st-louis': [
+    S('St. Louis Greek Festival', 'association', 'https://www.stlgreekfest.com/', '1755 Des Peres Road, Des Peres', ['https://www.stlgreekfest.com/'], { fair: true }),
+  ],
 };
 export const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 /** The map gives these places the website of somebody else: a museum in San Jose has the one of the museum in Chicago. */

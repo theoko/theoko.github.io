@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Denver
+X-WR-TIMEZONE:America/Denver
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:expzf6-1vx545i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T040000Z
+DTEND:20261225T050000Z
+SUMMARY:Holiday Fellowship - Egg Nog and Cookies
+LOCATION:Lobby - Hot Cider
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kdg3vl-kzb1cu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T060000Z
+DTEND:20261225T070000Z
+SUMMARY:Festive potluck
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qm70sp-1m0brue@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T010000Z
+DTEND:20261227T030000Z
+SUMMARY:'Second Day of Christmas' Community Night
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14ltu9x-1i3dhmf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T173000Z
+DTEND:20270101T183000Z
+SUMMARY:Vasilopita Blessing
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gubh8m-gl8rkp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T020000Z
+DTEND:20270110T063000Z
+SUMMARY:Greek Night ft. Enigma Detroit Presented by the Denver School of M
+ odern Greek
+LOCATION:Assumption of the Theotokos\, 4610 East Alameda Avenue Denver\, C
+ O\, 80246 United States
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/events/grace-in-grief-ministry
+END:VEVENT
+BEGIN:VEVENT
+UID:1x9pv3h-1qzneq2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270608
+SUMMARY:Denver Greek Festival
+LOCATION:4610 East Alameda Avenue\, Denver
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.thegreekfestival.com/
+END:VEVENT
+END:VCALENDAR

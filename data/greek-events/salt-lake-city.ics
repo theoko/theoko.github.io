@@ -1,0 +1,729 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Salt Lake City
+X-WR-TIMEZONE:America/Denver
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:tm1sm9-1gr69y8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T160000Z
+DTEND:20261224T180000Z
+SUMMARY:Orthros and Royal Hours of the Nativity of Christ
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1p6hpm5-13goqbi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T170000Z
+DTEND:20261224T183000Z
+SUMMARY:PE only - Matins/Royal Hours of Nativity
+DESCRIPTION:Holy Trinity Cathedral
+URL:https://gocslc.org/holy-trinity-cathedral/
+END:VEVENT
+BEGIN:VEVENT
+UID:1p6hpm5-1mpir1n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T170000Z
+DTEND:20261224T183000Z
+SUMMARY:PE only - Matins/Royal Hours of Nativity
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://gocslc.org/prophet-elias-church/
+END:VEVENT
+BEGIN:VEVENT
+UID:da7zsp-4lsan5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T000000Z
+DTEND:20261225T020000Z
+SUMMARY:Vesperal Divine Liturgy for the Nativity of Christ
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pime18-rufi8m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T010000Z
+DTEND:20261225T030000Z
+SUMMARY:PE - Vesperal Liturgy of St. Basil
+DESCRIPTION:Holy Trinity Cathedral
+URL:https://gocslc.org/holy-trinity-cathedral/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pime18-pxlrqr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T010000Z
+DTEND:20261225T030000Z
+SUMMARY:PE - Vesperal Liturgy of St. Basil
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://gocslc.org/prophet-elias-church/
+END:VEVENT
+BEGIN:VEVENT
+UID:12yxfbw-4eapef@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T160000Z
+DTEND:20261225T183000Z
+SUMMARY:Holy Nativity of Christ
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Orthros at 9:00 am Followed by the Divine Liturgy at 10:00 am\
+ nSaint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qowl25-6rsrj7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T160000Z
+DTEND:20261225T180000Z
+SUMMARY:HT ONLY- Nativity of our Lord
+DESCRIPTION:Holy Trinity Cathedral
+URL:https://gocslc.org/holy-trinity-cathedral/
+END:VEVENT
+BEGIN:VEVENT
+UID:qowl25-bppqv2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T160000Z
+DTEND:20261225T180000Z
+SUMMARY:HT ONLY- Nativity of our Lord
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://gocslc.org/prophet-elias-church/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jl047-ju8o7c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T160000Z
+DTEND:20261225T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lv09ut-1tqeu22@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T170000Z
+DTEND:20261225T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nj85mz-8o0tjz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T000000Z
+DTEND:20261227T010000Z
+SUMMARY:Great Vespers
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:j5ujqp-exw0vu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T160000Z
+DTEND:20261227T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:i0h4o8-m0k90x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T160000Z
+DTEND:20261227T170000Z
+SUMMARY:Orthros (Matins)
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vi4izb-fcu0bz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T170000Z
+DTEND:20261227T190000Z
+SUMMARY:Divine Liturgy
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:No Sunday School\nSaint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vi4izb-a4094k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T170000Z
+DTEND:20261227T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dtldmp-1jgdph1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T020000Z
+DTEND:20270101T040000Z
+SUMMARY:HT - St. Basil Liturgy
+DESCRIPTION:Holy Trinity Cathedral
+URL:https://gocslc.org/holy-trinity-cathedral/
+END:VEVENT
+BEGIN:VEVENT
+UID:dtldmp-83h8ok@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T020000Z
+DTEND:20270101T040000Z
+SUMMARY:HT - St. Basil Liturgy
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://gocslc.org/prophet-elias-church/
+END:VEVENT
+BEGIN:VEVENT
+UID:7fkflo-xg38cu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T160000Z
+DTEND:20270101T183000Z
+SUMMARY:The Circumcision of our Lord
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Orthros at 9:00 am Followed by the Divine Liturgy at 10:00 am\
+ nSaint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dyu4im-tuikoa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T000000Z
+DTEND:20270103T010000Z
+SUMMARY:Great Vespers
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vhdcx8-1i8nes7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T160000Z
+DTEND:20270103T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xd3rb1-n5ot7w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T160000Z
+DTEND:20270103T170000Z
+SUMMARY:Orthros (Matins)
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:148es2e-ttf1wu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T170000Z
+DTEND:20270103T190000Z
+SUMMARY:Divine Liturgy
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:148es2e-tlvocd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T170000Z
+DTEND:20270103T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:isjhi2-7cmgj9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T160000Z
+DTEND:20270105T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yw4c9y-19hyzru@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T160000Z
+DTEND:20270105T180000Z
+SUMMARY:The Forefeast of Theophany
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nl5w4c-kw5wyr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T170000Z
+DTEND:20270105T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q7gkb-mzwdcc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T010000Z
+DTEND:20270106T030000Z
+SUMMARY:Vesperal Liturgy and Lesser Blessing of the Waters
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9ayfzz-38gl5w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T160000Z
+DTEND:20270106T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t1ugl6-18sf8ce@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T160000Z
+DTEND:20270106T183000Z
+SUMMARY:Pe - Epiphany
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://gocslc.org/prophet-elias-church/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t1ugl6-1x01g23@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T160000Z
+DTEND:20270106T183000Z
+SUMMARY:Pe - Epiphany
+DESCRIPTION:Holy Trinity Cathedral
+URL:https://gocslc.org/holy-trinity-cathedral/
+END:VEVENT
+BEGIN:VEVENT
+UID:7dir54-c5o5a7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T160000Z
+DTEND:20270106T170000Z
+SUMMARY:The Feast of the Theophany of Christ
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Orthros at 9:00 am Followed by the Divine Liturgy at 10:00 am\
+ nSaint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bjl1i5-cm06ye@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T170000Z
+DTEND:20270106T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1va2p60-1emdrf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T160000Z
+DTEND:20270107T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:d9kjxv-pnzgqs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T160000Z
+DTEND:20270107T180000Z
+SUMMARY:PE- St John the Baptist (kids)
+DESCRIPTION:Holy Trinity Cathedral
+URL:https://gocslc.org/holy-trinity-cathedral/
+END:VEVENT
+BEGIN:VEVENT
+UID:d9kjxv-yzgojx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T160000Z
+DTEND:20270107T180000Z
+SUMMARY:PE- St John the Baptist (kids)
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://gocslc.org/prophet-elias-church/
+END:VEVENT
+BEGIN:VEVENT
+UID:o1alzb-1y4seg8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T160000Z
+DTEND:20270107T183000Z
+SUMMARY:Synaxis of St. John the Baptist
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Orthros at 9:00 am Followed by the Divine Liturgy at 10:00 am\
+ nSaint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i2ofea-1nj8etd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T170000Z
+DTEND:20270107T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q6njbz-1ehre4r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T010000Z
+SUMMARY:Great Vespers
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:elecsw-1oshbk7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T160000Z
+DTEND:20270110T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f8vao9-hg4234@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T160000Z
+DTEND:20270110T170000Z
+SUMMARY:Orthros (Matins)
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yrbu7e-afouv6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T170000Z
+DTEND:20270110T190000Z
+SUMMARY:Divine Liturgy
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yrbu7e-u0q84t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T170000Z
+DTEND:20270110T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nako7b-mt20d7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T010000Z
+SUMMARY:Great Vespers
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jcljee-6dc5ta@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Liturgy at HT ONLY
+DESCRIPTION:Holy Trinity Cathedral
+URL:https://gocslc.org/holy-trinity-cathedral/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jcljee-1syrpuj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Liturgy at HT ONLY
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://gocslc.org/prophet-elias-church/
+END:VEVENT
+BEGIN:VEVENT
+UID:htjdlx-rh2g1i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T160000Z
+DTEND:20270117T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vbmr98-18iyvvp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T160000Z
+DTEND:20270117T170000Z
+SUMMARY:Orthros (Matins)
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jfeqxn-1ik4frn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T170000Z
+DTEND:20270117T190000Z
+SUMMARY:Divine Liturgy
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jfeqxn-1p9ylsg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T170000Z
+DTEND:20270117T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rqo6hy-8kfzon@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270122T170000Z
+DTEND:20270122T180000Z
+SUMMARY:Paraklesis to the Ancestor of God St. Anna
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k0ukzf-1w4ags7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T010000Z
+SUMMARY:Great Vespers
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1n636wj-qf718c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T160000Z
+DTEND:20270124T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tce3r6-euen77@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T160000Z
+DTEND:20270124T170000Z
+SUMMARY:Orthros (Matins)
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sdy22p-1j3rlqx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T170000Z
+DTEND:20270124T190000Z
+SUMMARY:Divine Liturgy
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sdy22p-x2x9xa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T170000Z
+DTEND:20270124T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5qvaiu-x70uam@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T010000Z
+DTEND:20270130T030000Z
+SUMMARY:PE - Three Hierarchs
+DESCRIPTION:Holy Trinity Cathedral
+URL:https://gocslc.org/holy-trinity-cathedral/
+END:VEVENT
+BEGIN:VEVENT
+UID:5qvaiu-inc44f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T010000Z
+DTEND:20270130T030000Z
+SUMMARY:PE - Three Hierarchs
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://gocslc.org/prophet-elias-church/
+END:VEVENT
+BEGIN:VEVENT
+UID:vn2a2z-gre7if@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T010000Z
+SUMMARY:Great Vespers
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dn3xyh-1q64ady@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T160000Z
+DTEND:20270131T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:84wb6s-5bfe95@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T160000Z
+DTEND:20270131T170000Z
+SUMMARY:Orthros (Matins)
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oovy9r-1ox4fg7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T170000Z
+DTEND:20270131T190000Z
+SUMMARY:Divine Liturgy
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oovy9r-1f5httc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T170000Z
+DTEND:20270131T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6p6un1-q2ljez@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T010000Z
+DTEND:20270202T030000Z
+SUMMARY:PE- Presentation of the Lord
+DESCRIPTION:Holy Trinity Cathedral
+URL:https://gocslc.org/holy-trinity-cathedral/
+END:VEVENT
+BEGIN:VEVENT
+UID:6p6un1-1txxcqq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T010000Z
+DTEND:20270202T030000Z
+SUMMARY:PE- Presentation of the Lord
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://gocslc.org/prophet-elias-church/
+END:VEVENT
+BEGIN:VEVENT
+UID:4d2qfd-11jkiv1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T000000Z
+DTEND:20270207T010000Z
+SUMMARY:Great Vespers
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lcm8jf-1vabhco@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T160000Z
+DTEND:20270207T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:plz516-1o7bxtn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T160000Z
+DTEND:20270207T170000Z
+SUMMARY:Orthros (Matins)
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1emog0p-1dxfdch@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T170000Z
+DTEND:20270207T190000Z
+SUMMARY:Divine Liturgy
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1emog0p-165dl8a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T170000Z
+DTEND:20270207T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hftk0t-teuzrn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:OBOA Parish Retreat
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17qb434-1vzzqpl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270405
+SUMMARY:GOYA-Lenten Retreat
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9kqnqg-112rnu8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T160000Z
+DTEND:20270424T190000Z
+SUMMARY:St. John Chrysostom Oratorical Festival
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+END:VCALENDAR

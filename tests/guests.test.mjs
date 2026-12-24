@@ -31,3 +31,11 @@ test('prints: every number stands on one sheet, once', () => {
 test('prints: a saved choice from another version cannot break the poster', () => {
   assert.deepEqual(choice(undefined, 'el'), { langs: ['el', 'en'], form: 'a4', price: false }); assert.deepEqual(choice(null, 'en').langs, ['en']); assert.deepEqual(choice({ langs: ['de', 'de', 'xx', 5, 'el'], form: 'huge', price: 1 }, 'el'), { langs: ['de', 'el'], form: 'a4', price: true }); assert.equal(choice({ langs: LANGS }, 'el').langs.length, 6);
 });
+test('a phone number with a digit too many or too few is refused, and the short ones of other countries are read', () => {
+  for (const [raw, cc, want] of [['697 123 4567', '30', '+306971234567'], ['69712345678', '30', null], ['697123456', '30', null], ['+30 697 123 456', '44', null], ['0697 1234567', '30', '+306971234567'], ['12125550123', '30', null], ['99 123456', '357', '+35799123456'], ['+357 99 1234567', '30', null], ['612 345 678', '34', '+34612345678'], ['0151 23456789', '49', '+4915123456789'], ['8 912 345-67-89', '7', '+79123456789'], ['٦٩٧١٢٣٤٥٦٧', '30', '+306971234567'], ['+۳۰۶۹۷۱۲۳۴۵۶۷', '1', '+306971234567'], ['6971234567', '', '+6971234567'], ['697123', '', null]]) assert.equal(C.phone(raw, cc), want, `${raw} in ${cc}`);
+  assert.equal(C.guestPhone('2101234567', '30'), null); assert.equal(C.guestPhone('+30 210 1234567', '30'), '+302101234567'); assert.equal(C.guestPhone('6971234567', ''), null);
+});
+test('the desk finds a phone by its first and by its last digits', () => {
+  const st = { ...C.fresh(), items: [['a', 1, '+306971234567'], ['b', 2, '+306999971230'], ['c', 3, '+447700900123']].map(([id, hanger, phone]) => ({ id, hanger, phone, name: '', note: '', status: 'active', in: hanger })) }, ids = q => C.search(st, q).map(i => i.id);
+  assert.deepEqual(ids('4567'), ['a']); assert.deepEqual(ids('69 71'), ['a']); assert.deepEqual(ids('+30697'), ['a']); assert.deepEqual(ids('7700 9'), ['c']); assert.deepEqual(ids('1234'), []); assert.deepEqual(ids('0697 123 4567'), ['a']); assert.deepEqual(ids('2'), ['b']);
+});

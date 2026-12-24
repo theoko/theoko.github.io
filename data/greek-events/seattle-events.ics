@@ -1,0 +1,172 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Seattle
+X-WR-TIMEZONE:America/Los_Angeles
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:jlbm50-ptswgm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T193000Z
+DTEND:20261227T203000Z
+SUMMARY:Childrens Nativity Pageant
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:x6tgr0-og2xd2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261229T220000Z
+DTEND:20261230T013000Z
+SUMMARY:Christmas Pajama Party
+LOCATION:Lower Hall
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16c9mrk-o7muk3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T040000Z
+DTEND:20270101T050000Z
+SUMMARY:New Year's Eve Celebration @ St. Demetrios
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:70ywea-rju3ft@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T190000Z
+DTEND:20270103T193000Z
+SUMMARY:Vasilopita Celebration in Honor of St. Basil
+LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
+ eline\, WA 98133\, USA
+DESCRIPTION:Ring in the new year with the blessing and cutting of the Vasi
+ lopita. Whoever finds the coin is said to receive a special blessing for 
+ the year ahead!\nHoly Apostles Orthodox Church
+URL:https://www.holyapostlesgo.org/events-1/vasilopita-celebration-in-hono
+ r-of-st-basil
+END:VEVENT
+BEGIN:VEVENT
+UID:4gspbd-qsh1ee@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T200000Z
+DTEND:20270110T211500Z
+SUMMARY:Blessing of Puget Sound and Polar Plunge for the Cross
+LOCATION:Brackett's Landing North\, Brackett's Landing North\, 50 Railroad
+  Ave\, Edmonds\, WA 98020\, USA
+DESCRIPTION:Celebrate Theophany with our brave volunteers who plunge into 
+ Puget Sound to retrieve the Cross. Hot chocolate and donuts after!\nHoly 
+ Apostles Orthodox Church
+URL:https://www.holyapostlesgo.org/events-1/blessing-of-puget-sound-and-po
+ lar-plunge-for-the-cross
+END:VEVENT
+BEGIN:VEVENT
+UID:1qvh0fl-1aiujdz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T193000Z
+DTEND:20270117T194500Z
+SUMMARY:Cutting of the Vasilopita!
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lgkbnr-q5q6ru@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T020000Z
+DTEND:20270131T030000Z
+SUMMARY:All Saints Camp Fundraising Dinner
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:b2gu3f-1aosb22@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T210000Z
+DTEND:20270131T230000Z
+SUMMARY:FDF Performances & Coffee Hour by Dance Group
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:14aodtj-h03um@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T170000Z
+DTEND:20270207T073000Z
+SUMMARY:Lg Hall: FDF Extra Practices
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:12dqnan-190iy2q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Godparent Sunday
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wpq2zf-erjygt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:1st & 2nd Finding St. John's Head
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:jverdz-1hkiige@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270306T033000Z
+DTEND:20270306T043000Z
+SUMMARY:Capella Romana
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1btgp0e-55tsmv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:FOCUS America
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:cm4hp6-19t1xb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Project Mexico Presentation
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:15vjlc0-yx70be@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270327T160000Z
+DTEND:20270327T200000Z
+SUMMARY:Philoptochos Retreat
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1axw6pr-k1njiy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270515T023000Z
+DTEND:20270515T033000Z
+SUMMARY:Capella Romana
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pty53v-1hi9gv2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:Dance Group Dinner-Dance
+DESCRIPTION:per Maria 070626\nSaint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+END:VCALENDAR

@@ -2,6 +2,444 @@
 
 Newest first.
 
+## 3.122.0 (2026-12-24)
+
+- Filing search shows what else stands in a quarterly report, for when you do not know which phrase to look for: 24 subjects, from doubt that the company can go on, impairments, lawsuits and loan conditions to buybacks, dividends and what it expects. Each sentence is told as a fact, as "there is none", or as something that could happen, and with the quarter before open it says what is new. It goes by words, so it misses what is told in other words. A spreadsheet has all of it.
+- Filing search opens PDF and Word files. Rows of tables stay rows, a paragraph that goes over the end of a page is one again, and a row label of two lines too. Tried with invented reports only.
+- The made-up example has an impairment, a buyback, a loan condition and a lawsuit, so that the new part has something to show.
+
+## 3.121.0 (2026-12-24)
+
+- The home page and tSearch name five private projects, each with one line: Ergon, Agentic Fleet Sim, Downtime Watcher, Temporal Learning and Deisolate. There is no link and none of their code is here.
+
+## 3.120.0 (2026-12-24)
+
+- tSearch opens faster. The cards that answer questions had grown to two thirds of its code, and the home waited for all of them. Now it opens without them; a question, the first letter typed or the end of loading fetches them. On an imitated slow network and phone (1.6 Mbit/s) the home is ready in 1.4 seconds instead of 3.6, on a faster one in 0.45 instead of 0.9. A page that opens with a question takes about as long as before, at most 0.3 seconds more on the slow one.
+- Going back to the home while a search waits for the index no longer throws you into that search when the index arrives.
+
+## 3.119.0 (2026-12-24)
+
+- Greece News Sites has a page for each site: its group in Greece and worldwide, its place among all, in its region, in its town and among those with its subject, and when it changed group in two years. "more" under a name opens it, and the address can be shared.
+- Up to four sites next to each other: who comes first and why, in how many months each was in the higher group, every month in a table and as a spreadsheet. A site can be named in Greek letters too, such as "Πρώτο Θέμα". When the report does not tell two apart, the page says so.
+- tSearch answers "protothema.gr vs kathimerini.gr", "is LiFO more popular than iefimerida" and "ποιο ανοίγει περισσότερο, το skai.gr ή το ant1", and goes on to the two next to each other. The tool for Claude, `greek_news_sites`, compares two sites too.
+
+## 3.118.0 (2026-12-24)
+
+- tSearch knows the 118 chemical elements, in English and Greek: "symbol of gold", "melting point of iron", "electron configuration of sodium", "ατομικός αριθμός άνθρακα". Also about 75 compounds, the molar mass of any formula, and moles: "molar mass of Ca(OH)2", "how many moles in 36 g of water".
+- Telephone codes: "+44", "country code of France", "how to call Greece from the US", and 242 Greek area codes: "2310", "κωδικός Χανίων". For a whole number it names the country or the area and says that it cannot tell whose it is. The number is not sent anywhere. Also the endings of web addresses, such as ".io".
+- Records of the world and of Greece, each with its source: "smallest country", "deepest lake", "fastest animal", "ψηλότερο βουνό της Ελλάδας". A narrower question, such as the largest country in Africa, still goes to the pages.
+- "τι ώρα κλείνουν οι τράπεζες" and "are banks open today in Greece", with the public holidays.
+
+## 3.117.0 (2026-12-24)
+
+- supportbot answers from your own documents, not only from Markdown: PDF, Word, PowerPoint, Excel, OpenDocument, EPUB and web pages, one by one or a whole folder. The answer names the page, and a PDF opens there. In a long document each chapter counts for itself, so that one does not answer for another. Nothing is uploaded.
+- It understands documents and questions in Greek: "πόσο κρατάει η εγγύηση" finds "Η εγγύηση ισχύει για τρία χρόνια". In your own documents it also knows words for the same thing from manuals and terms of sale, such as warranty and guarantee, and a word with one wrong letter. Tried with four invented documents; two of them were asked only after the words for the other two were chosen, and 22 of their 29 questions went right. Then general words were added, and now it is 27. The answers about FastAPI did not change.
+- New: "Take it with you" saves a documentation and its bot as one file. It works without a server and without internet, may load and send nothing, and can stand on any site, as a part of a page or behind a button in the corner. You can give it a name, questions to begin with, and an address where a person answers.
+- The page and the README said 179 questions with known answers; the test runs 262, and they now say so.
+- Claude reads the same kinds of documents in the folders that you name, says on which page of a PDF something stands, and which files could not be read.
+
+## 3.116.0 (2026-12-24)
+
+- teddyOS reads the documents in your folder: PDF, Word, PowerPoint, Excel, OpenDocument and EPUB, up to 40 MB each. Before, it read text and code only and passed them over. They are read after the folder is open, in the same frame without a network, and found by their name until then. A word inside a PDF or a presentation is shown with its page. What could not be read is listed under Files with the reason.
+- teddyOS answers questions about the files themselves: "files I changed today", "what was I working on last week", "biggest files", "word documents from last month", "how many files do I have", and in Greek "τι άλλαξα χθες", "μεγαλύτερα αρχεία", "αρχεία αυτής της εβδομάδας". Files shows when each one changed and its size.
+- tSearch: your own files can also be PowerPoint, Excel and OpenDocument tables and presentations. A row of a table stays one line, and a day in Excel is read as a day and not as the number that Excel keeps for it.
+
+## 3.115.0 (2026-12-24)
+
+- tSearch: the news sites of Greece, from the list of Greece News Sites. "Most visited news sites in Greece", "local news Crete", "how popular is kathimerini.gr", "greek sports sites", and in Greek "τοπικά νέα Χανιά", "εφημερίδες Ηρακλείου", "αθλητικά site". Some sixty regions, islands and towns are known in both languages, and a place without a site of its own gets those of its region. The card says that the list counts how often a site is opened in Chrome, in groups, and that tSearch does not collect the news of the day.
+- Ask from Claude has a tool for them, `greek_news_sites`, and its page shows how fresh this list and the winners of prizes are.
+
+## 3.114.0 (2026-12-24)
+
+- Filing search: with two quarters of one company open, the page shows what changed in the text: sentences that are new, gone or reworded, with the words marked, and those that kept their words and changed only their numbers or dates. All of it, or only the sentences with the phrase, also as a spreadsheet. Tables are not compared. The example at the start has a second made-up quarter for it.
+
+## 3.113.0 (2026-12-24)
+
+- 0DTE: the page knows the days of the Fed's decisions, of the CPI and of the jobs report from February 2021 to the end of 2027, read by hand from the calendars of the Federal Reserve and the Bureau of Labor Statistics. The backtest has a tab "News days" that puts those sessions next to the others, with the 95% range of the difference, the 3:30 spread and Expected Move compare them too, and the trade log can be narrowed to them.
+- 0DTE: a new rule, "Skip days with a Fed decision, the CPI or the jobs report". It is off, since the live engine has none. The parameter sweep and the luck check try it next to the other settings, and a forward test can freeze it. Live Session says in its log and among the rules when there is news today.
+- tSearch: "when is the next Fed meeting", "ECB meetings 2027", "Bank of England interest rate decision dates 2028", "next CPI report", "is there a Fed meeting today", and in Greek "πότε συνεδριάζει η ΕΚΤ", with the hour there and where the visitor is.
+- Ask from Claude has a tool for them, `release_dates`.
+
+## 3.112.0 (2026-12-24)
+
+- tSearch: some sixty small questions have an answer with its source: "how many bones does a human have", "speed of light", "boiling point of water", "how many continents are there", "seven wonders of the world", "12 gods of Olympus", "Greek alphabet", "how long is a marathon", "how many players on a volleyball team", "how many states does Germany have", and in Greek "πόσα δόντια έχει ένας ενήλικας", "πόσες περιφέρειες έχει η Ελλάδα".
+- tSearch: emergency numbers of 60 countries. "Emergency number in Greece", "police number in Germany", "911 in Japan", "τηλέφωνο ασθενοφόρου". A search in Greek without a place means Greece. The numbers are in the page itself, read on 24 December 2026.
+- tSearch: "zodiac sign May 5" (worked out from the place of the Sun, with the hour on the days between two signs when the year is given), "leo dates", "chinese zodiac 1990", "year of the dragon", "what generation is 1995", "gen z years", and the same in Greek.
+
+## 3.111.0 (2026-12-24)
+
+- tSearch: countries, unions and continents have an answer. "How many countries are in Europe", "NATO members", "is Norway in the EU", "does Bulgaria use the euro", "when did Greece join the EU", "when did the UK leave the EU", "what continent is Egypt in", and in Greek "πόσες χώρες έχει η Ευρώπη", "χώρες της ευρωζώνης", "είναι η Τουρκία στην Ευρώπη". Lists of the European Union, the eurozone, the Schengen area, NATO, the G7, the G20, OPEC, ASEAN, EFTA, the Commonwealth, the United Nations and the continents, read at their own pages on 24 December 2026, with the year in which each country joined for the first four. The card names the source and that day, and says where a line is not clear, such as countries on two continents. BRICS and the OECD have no list, because sources do not agree on who is in.
+- Ask from Claude has a tool for them, `countries_in`.
+
+## 3.110.0 (2026-12-24)
+
+- Argus, places: what is open knows the public holidays of the city's own country. Until now it knew only Christmas and New Year's Day, also for Athens and New York. Greece, Cyprus, Germany, France, Italy, Austria, Belgium, Portugal and Ireland joined the United States, the United Kingdom, Canada and Australia. A shop or a museum on the continent counts as unknown on every public holiday, a taverna only on the quietest ones, unless its own hours say more ("PH off", "Dec 25 14:00-20:00").
+- Argus, places: a chosen day of the week is the next such day, so on 24 December "Friday" is Christmas Day and says so. "Today" is the day in the city, not the visitor's.
+- Greek Events: a city that is not in the list, found on the map, has its own clock and country for what is open now. It had the visitor's clock. A spot that is kept in Argus takes both along.
+
+## 3.109.0 (2026-12-24)
+
+- tSearch: who won which prize. "Nobel Prize in Physics 1921", "best picture 2020", "how many Oscars does Meryl Streep have", "did Einstein win the Nobel Prize", "Greek Nobel Prize winners", "who has won the most Ballon d'Ors", "which country has the most Nobel Prizes", "who won best actor last year", and in Greek "ποιος πήρε το Νόμπελ Λογοτεχνίας το 1963", "πόσες χρυσές μπάλες έχει ο Μέσι", "Έλληνες νομπελίστες". The six Nobel Prizes come from the prize's own service with the reason of the committee; eight Oscars, the Palme d'Or, the Golden Lion, the Ballon d'Or, the NBA's most valuable player, the Fields Medal, the Turing Award, the Abel, Pritzker and Booker prizes come from Wikidata, with corrections made by hand and written down with their sources. The card says when a prize was declined, why a year has none, and which Oscars are not on the list.
+- The list is collected every six days (`data/prizes`), and "Refresh data" can be started by hand for one folder.
+- Ask from Claude has a tool for them, `prize_winners`.
+
+## 3.108.0 (2026-12-24)
+
+- tSearch: questions about the planets, the Sun and the Moon have an answer. "How far is Mars" gives the distance of this moment, how long the light takes and the day of the next closest approach, worked out from the orbits that JPL publishes and tested against published oppositions. Also moons, size, a day, a year, temperature, "80 kg on the moon", "biggest planet", "closest planet to Earth", "is Pluto a planet", and the same in Greek: "πόσο απέχει ο Άρης", "πόσα φεγγάρια έχει ο Κρόνος", "μεγαλύτερος πλανήτης".
+- Ask from Claude has a tool for them, `planet_now`.
+
+## 3.107.0 (2026-12-24)
+
+- tSearch: public holidays have an answer. "Public holidays in Greece 2027", "next bank holiday UK", "is Monday a holiday in Greece", "long weekends 2027", and in Greek "αργίες 2027", "επόμενη αργία", "είναι αργία αύριο", "τριήμερα 2027". Thirteen lists, from Greece and Cyprus to the United States and the parts of the United Kingdom, worked out from the rules of each country and tested against the lists published for 2027. The card says which day off stands for a weekend, which ones private firms in Greece keep only by custom, and when the ministry can move May Day.
+- Ask from Claude has a tool for them too, `public_holidays`.
+- Greek Events: groups that meet, matters of the clergy, last days for an order and Sundays known by their Gospel no longer stand among the outings, titles such as "Church event" and the name day of a priest are left out, and a note for the staff no longer stands in the place.
+
+## 3.106.0 (2026-12-24)
+
+- Dev Env AI: seven more projects, each with the commands that make it, start it and its address: SolidJS, Preact, Three.js with a first scene, a browser extension (with WXT), Docusaurus, MkDocs and Dash. Three.js, MkDocs and Dash also in the version that a request names.
+- Dev Env AI: a request for documentation, for something in 3D or for a dashboard offers the ways to make one. "Επέκταση για chrome", "τεκμηρίωση", "τρισδιάστατη σελίδα" and "πίνακας ελέγχου" are understood too.
+- tSearch: "how many days in February 2028", "weeks in 2026", "days in a leap year", "how many weeks until June", "how many months until Christmas" and "when does winter end" have an answer, in Greek too: "πόσες μέρες έχει ο Φεβρουάριος", "πότε τελειώνει ο χειμώνας".
+- Corrected: on December 24, "when does winter start" named the winter of next year. It now says that this one began on December 21, and until when it lasts.
+
+## 3.105.0 (2026-12-24)
+
+- GetMyCoat: bags, umbrellas or helmets can have numbers of their own, for example 301 to 350 on a shelf. The desk offers the next free one when you say what it is, a coat never gets one of them, and a typed or scanned number from the shelf says what the thing is. The desk counts the free places of the shelf apart from the hangers, the picture of the rail shows the shelf below it, and "Hanger numbers" prints its numbers too. A second device knows the shelf as well.
+- GetMyCoat: the warning that the hangers will run out counts only what hangs on them. A rush of bags with numbers of their own does not set it off.
+- GetMyCoat: in the picture of the rail, the numbers above the hangers of the settings can be reached with the keyboard. Until now only the mouse reached them.
+
+## 3.104.0 (2026-12-24)
+
+- tSearch: small tools, in English and Greek: "password generator", "QR code for https://…" with a picture to save, "SOS in Morse code" and back, "word counter", "how many r in strawberry", "uuid", "sha256 of …", Base64, capitals, the NATO alphabet, palindromes, "is 2028 a leap year" and "what time is it". They work in the browser without asking any service.
+- tSearch: "what can I ask" and "τι μπορώ να ρωτήσω" show the kinds of questions that have an answer of their own, each with examples to click.
+- tSearch: "name day Maria" and "γιορτή Μαρία" find the name day, as "Maria's name day" did.
+- tSearch: the full moons of a month or a year: "full moon December 2026", "πανσέληνος Αυγούστου", "full moons 2027".
+- tSearch: a question about a share shows first the latest price that a filing on this site gives, with its day.
+- tSearch: one card for colours. The older one, which knew fewer ways of writing them, is gone.
+
+## 3.103.0 (2026-12-24)
+
+- tSearch: what a food has in it: "calories in a banana", "how much protein in 200 g chicken", "πόσες θερμίδες έχει μια μπανάνα". The numbers come from the table on the Wikipedia page of the food, asked at that moment.
+- tSearch: earthquakes of the past seven days: "earthquake today", "σεισμός τώρα", "earthquakes in California". The list is that of the United States Geological Survey. The card says that smaller ones outside the United States can be missing.
+- tSearch: the price of Bitcoin and eleven other coins, in dollars or euros, from Deribit: "bitcoin price", "0.5 btc in euros", "τιμή bitcoin".
+- tSearch: colours: "#ff8800", "rgb(255, 136, 0) to hex", "hex code for navy", with the contrast of white and black letters.
+- tSearch: calling codes both ways: "country code Greece" and "what country is +30".
+- tSearch: "Apple stock price" shows the overview of the company, and "stock market" no longer shows the card of a company with that word in its name.
+
+## 3.102.0 (2026-12-24)
+
+- tSearch: other words, opposites and translations, in English and Greek: "synonyms of happy", "the opposite of hot", "how do you say hello in Greek", "πώς λένε το butterfly στα ελληνικά", "πώς λέγεται η πεταλούδα στα αγγλικά". Wiktionary is asked at that moment and only the word goes there. A translation that Wiktionary itself marks as unchecked is left out.
+- Dev Env AI: a new React Router project is made without a Git repository of its own. In a trial on Windows its maker stopped at that step.
+
+## 3.101.0 (2026-12-24)
+
+- tSearch: "how many states are in the USA" and "πολιτείες της Αμερικής" get the list of the states.
+- tSearch: the overview next to a list is about the place or person of the list. When no page here is about it, there is none.
+- tSearch: "why is the ocean blue" is about the colour and not about the blues, and "μιλάνε" is no longer Milan in a longer question.
+
+## 3.100.0 (2026-12-24)
+
+- Dev Env AI: six more projects, each with its first file, the commands that start it and its address: React Router (Remix), Fastify, Hono, Gradio, Gin and Axum. Fastify and Gradio also in the version that a request names.
+- Dev Env AI understands "next 15", "nest js", "ror" and "tensor flow".
+- Dev Env AI: Rails 7.0 was made and started on Ubuntu, so the warning about it is gone.
+- tSearch: more everyday questions are about their subject: "is coffee bad for you", "what color is the sun", "how long does it take to get to Mars", "when was the first computer invented".
+
+## 3.99.0 (2026-12-24)
+
+- tSearch: a question for a how or a why is about its subject: "how do planes fly" finds the airplane and not the insect, "what causes thunder" is about thunder and not about causality.
+- tSearch: "world war 1" is World War I. A plain number stands for the Roman one when a title has that and not the plain one.
+- tSearch: when Wikidata is silent, the answer to when something began or ended, or when somebody was born or died, is the date that the first sentence of the page gives, with that sentence under it. In a Greek card the date is in Greek.
+- tSearch: next to such a question the overview is about that person or event from the start.
+
+## 3.98.0 (2026-12-24)
+
+- tSearch: a search that wants a list gets one, in English and Greek: "which countries use the euro", "largest islands in Greece", "movies by Kubrick", "ποιες χώρες είναι στην ΕΕ", "πού μιλάνε ισπανικά". Wikidata is asked at that moment, the best known or the largest come first, and the card links to the question that was asked.
+- Greek Events: a vigil, an artoklasia and the royal hours count as services.
+
+## 3.97.0 (2026-12-24)
+
+- tSearch: the answer card knows more questions, in English and Greek: how long an animal lives and what it eats, how fast it is, what something is made of or named after, where it comes from, what somebody does for a living, where they studied, which team they play for, who plays in a film, what a program is written in, where a river ends, how many floors a tower has and how many died in a war. When the best known page of a name is no film, the actors are looked up in the film of that name.
+- tSearch: the capital of a state is no answer to a question for the capital of the country, and "μιλάνε" is no longer read as Milan.
+- Greek Events: a memorial that a parish marks with a cross and a name ("+ Name") stays out, and so do the churches of other peoples that follow the Greek rite.
+
+## 3.96.0 (2026-12-24)
+
+- tSearch reads more questions for the most of something: "which planet is the smallest", "which country has the most people", "ποιος είναι ο μεγαλύτερος πλανήτης", "ποιο βουνό είναι το ψηλότερο". In Greek also with πιο and with the words in -ότερος: "ο πιο ψηλός", "η πλουσιότερη", "το πιο δημοφιλές". It knows that the largest "in the Solar System" is a planet when the sentence or the title says so, and that "among the 50 largest" is not the largest.
+- tSearch: when no page answers such a question, there is no overview made of other rivers or other cities.
+- tSearch: the overview next to a question for a population, a size or an age is about that place or person from the start. "The population of Greece" was about the exchange of populations of 1923.
+- tSearch: "what happens when you die" is about death and not about dice.
+
+## 3.95.0 (2026-12-24)
+
+- Greek Events has twelve cities more: Cleveland, Pittsburgh, Hartford and New Haven, Charlotte, Miami and Fort Lauderdale, St. Louis, Dallas and Fort Worth, Denver, Salt Lake City, Phoenix, San Diego and Seattle. They have the calendar of every night and the map of places to eat, as the seventeen before them, and tSearch knows them too: "greek events in seattle".
+- Greek Events leaves out more of what is private or no event: who serves on a Sunday and who hosts the coffee hour, halls booked by a client, the name of a person alone, memorials with the years, and where a priest travels. The readings and the saints of a calendar that has one for every day count as days of the church, and the next Sunday on the page of a festival is not taken for its date.
+- tSearch: "largest city in Greece" finds Athens first. Patras stood there, as the largest city of Western Greece. It also reads "most populous" and "most visited", "Africa's largest country", and a nation for a country. A question for the largest or the oldest one gets no overview made of the eighth-largest.
+- Dev Env AI on Windows: the plan sets up the compiler that comes with Ruby. Without it a new Rails project had no openssl and did not start, which the trial on a real Windows showed.
+- Dev Env AI takes the version of Ruby on Rails from the request, from 7 on: "rails 7.2" makes the project with the newest 7.2, on each system.
+
+## 3.94.0 (2026-12-24)
+
+- tSearch answers where, when and how long: "where is Ithaca" with a link to the map, "when was the battle of Marathon", "when did the war end", "how long did the Peloponnesian War last". Also "who won Euro 2004", "who owns YouTube" and "who killed Julius Caesar". The answers come from Wikidata, and the same works in Greek: "πού βρίσκεται η Ιθάκη;", "πόσο διήρκεσε ο πόλεμος".
+- tSearch answers questions for a number, such as "how many islands does Greece have", "how deep is the ocean" and "πόσα οστά έχει το ανθρώπινο σώμα", with the sentence of Wikipedia that has the number and names what is counted. A year does not count as a number, and a question about depth or heat wants the measure beside it.
+- When Wikidata has no answer to a question, tSearch reads the pages of Wikipedia for it before it gives up.
+
+## 3.93.0 (2026-12-24)
+
+- tSearch answers questions with yes or no: "is Sydney the capital of Australia", "did Shakespeare write Hamlet", "is Cyprus in the EU", "was Einstein born in Germany", "is Bob Dylan still alive". The answer comes from Wikidata, with what it says instead when the answer is no. The same works in Greek: "είναι η Αθήνα πρωτεύουσα της Ελλάδας;", "ζει ο Μπομπ Ντίλαν;".
+- tSearch says neither yes nor no where Wikidata cannot tell: a mountain on a border is shown with both countries, a place whose country is disputed is not judged, and the head of a state is not called a king.
+- Any other question of that kind, such as "is a tomato a fruit" or "can dogs eat chocolate", gets the sentences of Wikipedia that have all its words, word for word. When no page says it, the usual results stay.
+- In the AI tab "is he still alive" is read with the person that was just spoken of.
+
+## 3.92.0 (2026-12-24)
+
+- tSearch answers a question about two things in one sentence: "which is bigger, Crete or Cyprus", "is Plato older than Aristotle", "who lived longer", "which river is longer". The figures come from Wikidata, and the page says so when Wikidata has nothing for both, or when its dates are too rough to tell. The same works in Greek, with the answer in Greek.
+- tSearch says how far two places are apart: "how far is Athens from Sparta", "πόσο απέχει η Αθήνα από τη Σπάρτη". It is the straight line, with a link to the way by road on OpenStreetMap.
+- Dev Env AI: the plans for Angular and Electron bring git, as those for Rails and Phoenix do. All four call it while the project is made and stop when it is not there, which a new Windows showed.
+- Dev Env AI: a new Astro project asks for its packages once more before it starts, because Astro's own installation gives up on a slow computer.
+- Dev Env AI on Windows: the way back with --yes removes Elixir and Erlang without a window that waits for a click.
+
+## 3.91.0 (2026-12-24)
+
+- Stock Trends: a word that several companies share, such as "united", "general" or "bank of", opens the one that most funds hold, and the page names the others with a link to each. Before, the shortest name won, which was often a small company that nobody meant.
+- Stock Trends: the list under the box offers the companies in the same order while you type. When nothing fits, the page names the closest tickers, and BRK alone finds Berkshire Hathaway.
+- Following and Filing Search look a company up in the same way, and so do the tools that tSearch gives to Claude. They name the others too, so that Claude can ask which one is meant.
+- Stock Trends and tSearch write the names of companies as people do: JPMorgan Chase, AT&T, 3M, Bank of America and United Therapeutics, no longer "Jpmorgan", "At&T", "3m", "Bank Of America Corp /De/" and "UNITED THERAPEUTICS". What a company writes in capitals itself, such as NIKE, Inc., stays.
+- Greek Events: report cards, assemblies by grade, days without a uniform and class trips of a parish's day school no longer stand among the events. They count as its regular programme.
+- Dev Env AI on Windows: Julia answers in the next window. Its installer leaves it off the Path, so the plan puts its folder there. The way back with --yes removes MiKTeX without a window that waits for a click.
+- Dev Env AI on a Mac: after Rust was installed, the terminal did not find cargo, because Homebrew leaves it out of the Path. The plan links it now, and a Mac where that is still missing gets it with the same plan. The trial with Tauri on a real Mac found it.
+- Dev Env AI on Windows: Elixir and Erlang are put into the Path, which their installers do not do. Without that the plan for Phoenix stopped at mix.
+- Dev Env AI: the plans for Ruby on Rails and Phoenix bring git, because both ask for it while the project is made.
+- Dev Env AI takes the version that you name for Vue, Nuxt and NestJS too: "vue 2", "nuxt 3" and "nestjs 10" get the command that makes such a project, and the page says when an old version gets no more fixes.
+- Argus: "greek church near me" and "closest pharmacy" ask for a map, which Argus does not have. It searches for the rest of the words and names the page that has one, Greek events or Places.
+
+## 3.90.0 (2026-12-24)
+
+- Dev Env AI on Windows: Laravel, Symfony, Spring Boot and Phoenix no longer need a step by hand. The plan installs Composer the way that its makers describe, turns on the parts of PHP that Composer and Laravel need (PHP for Windows comes with all of them off), and takes Erlang and Elixir from winget.
+- Dev Env AI: a new Spring Boot project runs with the Maven that it brings along, so nobody has to install one.
+- Dev Env AI: a task of VS Code on Windows stopped when winget said that a tool is there already. It goes on now.
+- A new project with every framework is now made and started on a real Windows too, as before on Linux and on a Mac.
+
+## 3.89.0 (2026-12-24)
+
+- Dev Env AI takes the version that you name for five more: TensorFlow, PyTorch, Streamlit, Express and React ("tensorflow 2.15", "react 18", "express 4"). For TensorFlow and PyTorch it also takes a Python that their packages on PyPI are made for, because with a newer one pip finds nothing to install. A PyTorch before 2.3 gets the NumPy that it was built for. Where a version cannot work, the page still says that it takes the newest.
+- Dev Env AI on Ubuntu and Debian: when a project asks for a range of Python that leaves out the one of the system, such as "below 3.12", the plan now brings a fitting one with uv. Before, it took the one of the system.
+
+## 3.88.0 (2026-12-24)
+
+- Dev Env AI on Arch: since 3.85.0 Perl counted as missing right after it was installed, because Arch keeps its cpanm in a folder that an open terminal does not look into. The trial on a real Arch found it, and the script looks there now.
+- tSearch answers who has a name day over several days: "εορτολόγιο Ιανουαρίου", "ποιος γιορτάζει το Σαββατοκύριακο", "name days next week", "τις επόμενες 10 μέρες", "επόμενη γιορτή". Before, only one day or the seven days from today worked. When nobody has one in that time, the card says so and names the next one.
+
+## 3.87.0 (2026-12-24)
+
+- Dev Env AI: a script for a named version could say that a missing tool is already installed. The shell answers "line 22: node: command not found" or "python3.14: command not found", and the script took the number in that message for the version. TensorFlow on a Mac never got its Python that way. Now only what the program itself prints counts.
+- Dev Env AI on a Mac: the script and the tasks for VS Code no longer stop at every tool. Homebrew 6 asks before it brings more than the tool itself. The script answers yes, as it always did on Linux, says so, and holds the line to take away for those who want to be asked.
+
+## 3.86.0 (2026-12-24)
+
+- teddyOS understands requests in Greek: "απάντησε στα μηνύματά μου στο WhatsApp", "θέλω να δουλέψω στο filing-search", "πίτσα κοντά μου", "απόρρητο". Before, only Latin letters counted, so a Greek question found nothing, not even in your own files. Accents and the ending of a word no longer matter.
+- teddyOS reads your files to the end. It looked only at the first 4,000 characters of each, as the original does. What stands further inside now comes under "Further inside your files", with its line, and opens there. It also reads more kinds of text, such as HTML, CSV, Java and subtitles. Nothing leaves the computer, as before.
+- tSearch gives Claude and other assistants two more tools: who has a name day in Greece on a day or when a name celebrates, and whether the stock market in New York is open, with its next session, holidays and half days.
+
+## 3.85.0 (2026-12-24)
+
+- Dev Env AI on a Mac: Homebrew no longer gives `python@3.14` the name `python3`, so after the plan `python3` was still the old one of macOS. The plan now installs `python3`, the newest Python of Homebrew. A project that needs an older one, such as TensorFlow, gets `python@3.14` and makes its environment with `python3.14`.
+- Dev Env AI sees when only a part of a tool is there. Ubuntu brings a Python that cannot make an environment, `apt install nodejs` leaves npm out, and some computers have a Java that runs programs but cannot compile. The script took them for installed. It now adds the rest, for Python, Node.js, Java, C++, PHP, Ruby, Perl, Haskell and Lua, and the way back does not take away what was there before. The page also knows Python's message about the missing part.
+- Dev Env AI writes a range of versions as a sentence: "asks for ^20.19.0 or ^22.12.0".
+- supportbot finds a little more for short questions, such as "redirect to another page", "regex for a parameter" and "virtualenv". 83 of them joined its own test. Of the short ones that were looked at while the ranking was changed, 32 of 38 now show the right page first, after 29; of 38 that were only counted it was 26 before and after. On the 45 older questions that stayed aside the right page comes first 31 times and is among the first three 38 times. They gave 30 and 36 at the first count. A page about testing now comes after the page about the thing itself, unless the question is about tests.
+
+## 3.84.0 (2026-12-24)
+
+- The pages know which day it is. Stock Trends took the day in London for today, so in the evening in New York it said "today" for results that are expected tomorrow. It now goes by the day in New York. Places goes by the visitor's own calendar, and so do the files that GetMyCoat saves: a night that begins on December 31 is saved under that date.
+- Dev Env AI makes a project with the version of Angular or Next.js that a request names, such as "an Angular 17 app", and takes a Node.js that this Angular runs with. It says when a version gets no more security fixes.
+- Dev Env AI reads "Node 20 app", "Django 4.2 project" and "MySQL 8 database" as versions. It took the number for a count, as in "3 projects".
+
+## 3.83.0 (2026-12-24)
+
+- tSearch says who has a name day: «ποιος γιορτάζει σήμερα», «εορτολόγιο αύριο», «τι γιορτάζουμε στις 28 Οκτωβρίου», "whose name day is it today", for a day or for a week. A new list has the saints with a fixed date that Greek Events does not have, so «πότε γιορτάζει η Ευγενία» has an answer too.
+- tSearch knows the hours of the New York stock market: "is the stock market open on Christmas Eve", "what time does Wall Street close today", "stock market holidays 2027". The times are also shown on the visitor's own clock. They are worked out from the rules of the exchange, and a test compares three years with the calendar that the exchange published.
+- tSearch says so when no page has the thing that a question is about. «Γιατί κόβουμε βασιλόπιτα» showed the page about Sun Yat-sen, and "how is halloumi made" the one about butter.
+- tSearch no longer takes new words for slips of others. "How does wifi work" was read as "how does wife work", and matcha, paella, Kindle, Patreon and almost thirty more had the same fault.
+
+## 3.82.0 (2026-12-24)
+
+- tSearch answers the questions of the season. "Christmas liturgy in Astoria", "Greek Orthodox church Christmas Eve Boston" and "Epiphany Tarpon Springs" had no answer. It knows the days of the great feasts, from Christmas and Theophany to Clean Monday, Easter and Ohi Day, in both languages.
+- tSearch answers for the church that a question names, such as "St. Demetrios Astoria" or «Άγιος Δημήτριος στην Αστόρια». It tells apart churches with the same name in different towns, says when a church lists nothing for these days, and links to the church itself. The churches of the part of the city that a question names come first.
+- tSearch lists the cuttings of the vasilopita and the parades of a city. A service that a parish writes in Greek and in English is one line.
+- Seven pages have their headings in order, for people who listen to a page. Nothing looks different.
+
+## 3.81.0 (2026-12-24)
+
+- tSearch answers "How do I make a website", "how to build a game" and «πώς να φτιάξω εφαρμογή για κινητό» with the ways that Dev Env AI has commands for, and a word on each. A question about anything else, such as a cake or a board game, stays with the encyclopedia.
+- tSearch: "how to install Claude Code", or another program that Dev Env AI has no commands for, leads to the instructions of its maker.
+- Dev Env AI has choices for a request that says only "an app".
+
+## 3.80.0 (2026-12-24)
+
+- Stock Trends: the search boxes over the tables know the names that people use. "Google" and "Facebook" found no trade of a House member, because the reports say Alphabet and Meta. The name of a state finds the trades of its members.
+- Dev Env AI understands a request in Greek, such as «περιβάλλον για Python με Django και PostgreSQL».
+- Dev Env AI has an answer for a request that names no tool. "Build a website" or "a game" came back with "No known tool in that text". The page now shows the ways to do it, says what speaks for each one, and leaves the choice to the visitor. A plan without the database that the request asks for offers the five it knows.
+- Dev Env AI: "statistics in R" and "a program in C" are read, and Claude Code, XAMPP, IntelliJ IDEA, PyCharm and WSL lead to their own instructions.
+- Dev Env AI: on a phone the page goes to the answer when a request names no tool. The answer stood below the form, out of sight.
+- Dev Env AI: Fedora 45 has no package for RStudio and .NET 8 any more, which the real installs found. RStudio leads to its own download there, and the plan gives .NET 10 and says so.
+
+## 3.79.0 (2026-12-24)
+
+- Argus takes a whole sentence. "What do people say about Claude Code this month?" was searched word for word and found nothing. It now looks for "Claude Code" in the last month, "papers on sleep" asks the two sources of papers, and "Claude Code vs Cursor" looks for both. The page says what it made of the sentence, and quotes keep one as it is. It works in Greek too.
+- Argus looks up a Greek subject in the Greek Wikipedia. A new subject always went to the English one.
+- Filing Search finds the reports of a company by its name. "Target" went to the SEC as a ticker and came back with nothing.
+- supportbot answers questions in Greek about a documentation in English, and says which English words it searched. Of 16 questions that were written after its list of words, it put the right page first for 11 and among the first three for 14. Before, a question in Greek found a page only when it had an English word in it.
+
+## 3.78.0 (2026-12-24)
+
+- Greek Events: the search finds a church, a feast or a kind of event in both alphabets and however a calendar writes it. "Άγιος Δημήτριος", "agios dimitrios" and "St Demetrios" bring the same events, and so do "χορός" and "dance". Until now a search in Greek found nothing in most cities, because the calendars are in English.
+- GetMyCoat: a coat is found by the name as it sounds. A guest who typed "Giorgos" on the phone was not found when the desk typed "Γιώργος", and "γιωργος" without the accent did not find "Γιώργος" either.
+- Places finds a spot the same way ("ταβέρνα" and "taverna"), and by its kind in both languages. The box that searches in the results of Argus takes several words in any order and no longer minds accents.
+- GetMyCoat refuses a Greek, Cypriot or North American phone number with a digit too many or too few. "69712345678" became a ticket for a phone that does not exist. The desk of a venue in Spain, Cyprus or Norway can type the numbers of its country, which have fewer than ten digits, and digits in Arabic or Persian are read. The search finds a phone also by its first digits.
+- 0DTE opens price files as other programs write them. Of the 17 ways of writing that were tried it read 4. Now it reads files with semicolons or tabs, dates like 20261222, 12/22/2026 or 22.12.2026, a date and a time in two columns, decimal commas, AM and PM, no names at all, and Greek names. A file that names no time zone was always read as New York time, so one in UTC gave wrong opening ranges without a word. The page now finds the zone from the hours of the days, and also whether a time is the start or the end of its bar, and says what it took. Bars outside 9:30 to 16:00 are left out. A file with one price a day says why it cannot be tested. A gamma file may be written in any of these ways too.
+
+## 3.77.0 (2026-12-24)
+
+- Dev Env AI has fifteen more tools: Google Cloud CLI, Azure CLI, Firebase CLI, Ansible, Julia, Haskell, Lua, Zig, RStudio, RabbitMQ, LaTeX, Neovim, Postman, Godot and the Arduino IDE. Until now it only linked to their own instructions.
+- A request for Django, Flask, Laravel or Symfony with a version makes a project of that version: "Django 4.2" installs the newest 4.2 with a Python that it runs with, and the page says when that version stopped getting security fixes. Which Python or PHP a version runs with comes from endoflife.date.
+- Greek news sites: 151 of the 351 sites shared the first place, because the report only says that all of them are in the top 1,000 of Greece. Among sites with the same place, the one in the higher group of the worldwide report now comes first, and the row names that group.
+- 0DTE, Forward Test: when no exchange answers the page says so, instead of asking for a moment of patience.
+- tSearch answers from the data of this site what used to bring only pages about the words: "greek events in Chicago this weekend", "greek restaurant in Astoria", "who owns GameStop", "nvidia insider selling", "treasury yields today", "is Python 3.9 still supported" and "how to install Docker", in English and, for events, food and installing, in Greek too. Each card says where its numbers come from and links to the app that has the rest.
+- tSearch no longer makes an overview when the main word of a search is on no page. "Who owns gamestop" was answered with sentences about real estate trusts and suicide, which only share the word "own". The page now names the missing word and asks Wikipedia. The tool for assistants says the same.
+- Stock Trends finds a company by the name that people use. "Google", "Facebook", "Lowe's", "P&G" and "JP Morgan" found nothing, and others led to the wrong one: "Coca-Cola", the example on the page Following, to a bottler, "Zoom" to Zoomcar, "Chase" to a packaging company and "Shell" to its foreign share. The searches of tSearch and its tool for assistants read names the same way.
+- A link can bring a request to Dev Env AI: `/dev-env-ai/?ask=flask+with+postgres`.
+
+## 3.76.0 (2026-12-24)
+
+- Dev Env AI on a Mac: the setup script no longer takes the old Python and Ruby of macOS, or the empty `java` that only offers a download, for installed tools. In the last trial on a real Mac it said that Python and Ruby were already there, and they were 3.9 and 2.6. "Check this computer" names them as those of macOS.
+- A version in a request is the version that is installed: "Python 3.12 with node 22 and java 17" gives these three, for Node.js, Python, Java, .NET, PostgreSQL, PHP and Ruby. The same holds for a version that a project names. The script looks for that version and not only for any, and where two cannot stand next to each other it says so and changes nothing. Where no package brings a version the page says that the newest one comes.
+- The page names the frameworks whose version the commands do not follow, and 35 technologies that it has no commands for, each with a link to its own instructions. A request for "a web API with SQL Server" had left out the database without a word.
+
+## 3.75.0 (2026-12-24)
+
+- Stock Trends, Holders: a report of less than 5% says "under 5% now" and has a choice of its own. Such a report means that the holder fell below the line, and 187 of the 2,043 here are of that kind. Following says the same, and the company rankings of tSearch no longer count these holders as large ones.
+- The page explains how a holder can own 100%: the percentage is of one class of share, and a founder often holds all shares of a class with more votes.
+- Greek places to eat: tavernas that name another country, such as "Lebanese Taverna", are left out unless the map calls their kitchen Greek. The number on the home page counts only the places that the page shows, 1,381 and not 1,443.
+
+## 3.74.0 (2026-12-24)
+
+- Following and the tool `company_filings` for Claude: trades that a House member reported more than 90 days after they were made have a line of their own and carry their years. A line read "bought $53K to $445K, 25 trades, traded Aug 23 to Jul 22", and the first of these days was in 2019.
+- tSearch: such trades no longer count in the company rankings. They were the only reason why 280 of 759 companies stood there under Congress. The map of owners leaves them out too.
+- Stock Trends, Cycle: numbers below zero in the table of ten years have the same minus sign as everywhere else.
+
+## 3.73.0 (2026-12-24)
+
+- Stock Trends, Lobbying: a report that the same filer has amended since no longer stands next to its correction. Of the 821 filings here, 22 were such earlier versions. One of them had put a group second on the list with $5,338,780 for a quarter, and its amendment a week later says $538,780. The row of the amendment names the first amount, and one button shows the earlier versions.
+- The same page writes a text once that stands under every issue of a report, ends it at a whole word, puts the year next to the quarter, and knows a filer who reports for itself also when the two names differ by a comma or a "The". It says what an amount covers and why some reports have none.
+- Stock Trends, Insiders: a purchase of $5 million or more at a single price, in a filing that does not say how it came about, is marked "One block", also on the start page and in the brief. On December 21 $50.5 million into KNOT Offshore Partners stood second among the purchases of the week. A filing of the sellers shows that they had agreed to that price directly. The start page also says when a purchase was on a plan set earlier.
+- Greek Events: "Feast of the Nativity Celebrated on Christmas Eve" and the removal of relics are services, not events.
+
+## 3.72.0 (2026-12-24)
+
+- Stock Trends: the headlines of the press are about the market. The index they come from finds every page that has the words "stock market" somewhere, so 60 of the 80 headlines of today were tips ("3 Key Takeaways for Long-Term Investors"), questions, praise of one share, a list of celebrities who died, or a thing that another paper had told already. They are left out.
+- On each day the whole market and the economy stand before single companies, and no site has more than three headlines of a day.
+- An announcement whose text only says its title again, as those of the Federal Reserve do, stands once. "U. S. stocks" and "S & P 500" are written without the gaps.
+
+## 3.71.0 (2026-12-24)
+
+- Stock Trends: a trade that a House member reported more than 90 days after it was made no longer counts as something that members do now. On December 22 one report brought 3,013 trades, 2,852 of them old, the first from August 2019. It was behind most of the "3,251 trades in two weeks" and moved Sentiment, Agreement and the shares that most members traded.
+- Politics leaves the old trades out of the list, says how many they are and in whose report most of them stand, and shows them with one button. The brief and the start page say the same.
+- Titles such as "Ms", which the index of the House puts in the middle of a name, are not shown.
+
+## 3.70.0 (2026-12-24)
+
+- Greek Events: a class or a meeting that repeats every week and falls on Christmas Day, New Year's Day or Thanksgiving says so on its card and tells you to ask first. A calendar repeats it on the holiday too, because nobody takes that one week out. The tool `greek_events` for Claude says the same.
+
+## 3.69.0 (2026-12-24)
+
+- Greek Events: lines of a parish calendar that only name the day, such as "Trypho the Martyr" or "Fasting Day", no longer stand among the church services. They were 832 of 2,977. They have a choice of their own, "Saints and feasts of the day". A great feast or the church's own stays among the services as long as its calendar gives no hour for that day, and the card then says "Hour on its site" instead of "All day".
+- The calendars to subscribe to, the churches of each feast, the counts of the cities and the tool `greek_events` for Claude follow the same rule.
+
+## 3.68.0 (2026-12-24)
+
+- Stock Trends: an insider's sale says "Options or grant" when all of its shares had come in on the same day, from options that were exercised or units that were paid out. The same Form 4 lists both, so no footnote has to say it. Shares that the company kept for taxes are taken off first, and a sale with some shares from before keeps its old label. A plan, taxes or an offering still come first. The person still chose the day, so Sentiment counts these sales as before.
+- The day page, Following and tSearch say the same.
+
+## 3.67.0 (2026-12-24)
+
+- Claude can ask supportbot by itself. The program `supportbot/mcp.mjs` gives it three tools: ask a documentation, read a whole page, and list the pages. It answers for FastAPI, for any public repository on GitHub, and for folders of your own that you name when you start it. The text comes word for word with its code and a link, and Claude hears when the docs may not have the answer. It opens no port, needs no key, and reads only the folders that you name.
+- The page of supportbot says how to connect it and shows the exact text that Claude gets for a question.
+- Corrected: a link around a name of code, such as the one to `orjson`, stood in the text of supportbot with its brackets and its address. That was so in 80 places.
+
+## 3.66.0 (2026-12-24)
+
+- supportbot finds more. 125 new questions were written before the ranking was changed, single words and "What is …?" among them. On the 45 that stayed aside and have an answer in the documentation, the right page comes first 30 times and is among the first three 37 times. The ranking of 3.64.0 managed 28 and 35, the first version 21 and 34. The gain on unseen questions is small. They gave 30 and 36 at the first count; three small changes came after it.
+- "What is a dependency?" opens the page that says what a dependency is, not the one that uses the word most. A heading that is the question, and words that stand together as in the question, count more.
+- Corrected: "cookies" and "cookie" counted as two different words; "fast" was found in every mention of FastAPI; a link in a text counted as a word about HTTPS; and Python 3.8 was read as a 3 and an 8.
+- It says "I don't know" less often when the page exists: a verb such as "add" that is not on the page no longer counts against it.
+- The page runs all 179 questions.
+
+## 3.65.0 (2026-12-24)
+
+- New: [teddyOS](https://theoko.github.io/teddyos/), a Linux desktop that was public as code only. Its Search now runs in the browser: write what you want to do, such as "work on lantern", "reply to my messages" or a question. It decides with the same rules and ranks with the same formula as the original, which a test compares on 132 questions.
+- Your files: choose a folder and search its text files. They are read in a frame whose requests the browser refuses, and a button tries that lock in front of you. Nothing is changed in the folder, and the page forgets it when it is closed.
+- Permissions work as in the original: built-in help, your files and the web each have a switch, and the page says which of them is a lock and which is only a switch. The web is the pages that tSearch has read, searched on your device.
+- Help with replies on WhatsApp, LinkedIn and email: paste a message and take the request to the assistant that you use, or let Chrome's own model draft two replies on the device. It never sends anything.
+- With this every project that the home page names, coursework aside, can be opened and used.
+
+## 3.64.0 (2026-12-24)
+
+- New: [supportbot](https://theoko.github.io/supportbot/), which was public as code only. Ask about FastAPI in your own words and read the part of the documentation that answers, with its code and a link. The first version needs a key and Claude for every answer; this page needs neither, and hands the question with its sources over to Claude on request.
+- It finds the right page more often than the keyword search of episode 1. On 23 questions that were kept aside until the ranking was done, the right page came first 17 times instead of 13, and was among the first three 22 times instead of 16. The page runs all 54 questions in the browser and shows every one of them, also where it is wrong.
+- The examples of code are part of the answers. The first version cut them off, because the documentation keeps them in files of their own.
+- It says "I don't know based on the docs" when the page it found does not speak of the names and the rare words of the question, and says which words those are.
+- It reads the Markdown documentation of any public repository on GitHub, or files from your device, which are not uploaded.
+
+## 3.63.1 (2026-12-24)
+
+- Greece news sites: 68 sites more, picked by reading the names of the most opened sites of Greece, such as ANT1, Esos, Fos ton Spor, Koini Gnomi of Syros and Sto Nisi of Lesbos. Most of their addresses do not say that they are news sites, so no rule found them.
+- Five addresses of the list made by hand were not opened by anybody in two years. The same titles stand there with the address they have now, such as Open TV at tvopen.gr.
+- New subjects: celebrities, education and local government.
+
+## 3.63.0 (2026-12-24)
+
+- New: [Greece news sites](https://theoko.github.io/greece-news-sites/), which was public as a Python script only. The news sites of Greece in the order of how often they are opened in Greece, by place and by subject, with two years of history, what went up or down in a year, and a spreadsheet to save.
+- The order comes from the Chrome UX Report, which has an open license and a list for Greece alone. The script took it from pages of Similarweb and Ahrefs and from a world list. The report has groups such as "top 1,000" and no order inside them, so sites with the same numbers share a rank and the page says so.
+- To the 117 sites put together by hand come those of Wikidata, and sites among the top 10,000 whose address looks like a news site, which are mostly local papers. The last ones are marked, because nobody has checked them.
+- Any other address can be looked up in the report of the month.
+
+## 3.62.0 (2026-12-24)
+
+- New: [Filing search](https://theoko.github.io/filing-search/), which was public as a Python script only. Open a company's quarterly report, write a phrase such as "tariff refund", and read the sentences that state an amount. At a limit of 300 characters the script lost the sentence that mattered most, which has 315, so the page shows what was left out and why, the limit to try next, sentences whose amount stands in the sentence after them, and the same words in another order.
+- It reads the page of a filing as SEC EDGAR has it. A table row stays one row and says what unit its numbers are in. Several filings are compared side by side and saved as a spreadsheet. Nothing is uploaded, and the example at the start is made up and says so.
+- The home page and tSearch lead to it.
+
+## 3.61.2 (2026-12-24)
+
+- tSearch, "what happened": more than the first sentence of the page about the event is shown.
+- Greek sentences are no longer cut after abbreviations such as "αρ. 4", "κ." or "δηλ.".
+
+## 3.61.1 (2026-12-24)
+
+- tSearch, "what happened": the answer begins with the first sentence of the page about the event, which says what it was. In Greek it began with a sentence that hung on the one before it.
+- Accidents, explosions, shipwrecks and uprisings count as events, so "τι έγινε στο Τσερνόμπιλ" is answered from the page about the accident and not about the town. Of two events the one that the question names more plainly comes first.
+- Greek sentences are no longer cut after an initial, such as "Γ." before a surname.
+
+## 3.61.0 (2026-12-24)
+
+- tSearch answers questions that begin with why, how, what happened and effects of, such as "why did the Roman Empire fall", "how do bees make honey" or "τι έγινε στη Σμύρνη το 1922". It asks Wikipedia for the pages, reads up to three of them in full and shows the sentences that say it, word for word and with a link to the place. The overview from the index stands there until then, and stays when the pages have no answer. Greek questions are answered from the Greek Wikipedia.
+- A page about the causes, the effects or the event itself speaks first. Films, albums and clubs of the same name, another war with another number, myths, and sentences about the debate step back.
+- In AI Mode a follow-up such as "and why did it fall" is read with the thing it is about.
+- The model in Chrome writes the short answer here too. What it writes is now shown only when each statement also has its words in the sentence that it cites. Before, only names and numbers were compared.
+- A question that is still being typed is not sent to Wikipedia. It waits until the typing stops for about a second.
+- Sentences are no longer cut after "No. 4", "Gen." or "Prof.".
+
+## 3.60.1 (2026-12-24)
+
+- tSearch, how two things are related: the names in the question have to be the whole name of a page. "World war 2" was read as the page War, and is now World War II. A name that the index does not know is looked up on Wikipedia, and the chain of links is drawn when that page turns out to be in the index.
+- The card no longer says that Chrome downloads its model when the model is there already.
+
+## 3.60.0 (2026-12-24)
+
+- tSearch answers questions about how two things are related, such as "how does the Gaza war link to World War II" or "πώς συνδέεται η Σμύρνη με την Αθήνα". It reads both pages on Wikipedia in full and shows the sentences where one names the other, word for word and with a link to the place. For two that say nothing about each other it looks for a page that joins them. The chain of links that it showed before stands below.
+- Where Chrome has its own language model, that model turns the numbered sentences into one answer, on the visitor's device. It does not get sentences that pass on what somebody claims, the answer is shown only when every number and every name in it stands in the others, and the card says that it can be wrong. Without the model the sentences are the answer.
+- More ways of asking are understood: relationship between, role of, effect of, influence, have to do with, lead to, and the Greek ones. A name that is not in the index is looked up on Wikipedia.
+- tSearch knows the projects that are public as code: teddyOS, supportbot, the list of Greek news sites, the filter for quarterly reports, and ten older ones. The home page names the first four.
+- All pages: a slow connection no longer looks like a failure. A download was cut after 7 to 20 seconds even while it was arriving, so tSearch said that its index did not answer below about 2 Mbps. Now only silence of that length counts.
+
 ## 3.59.0 (2026-12-24)
 
 - Stock Trends, own holdings: a bull call spread, a butterfly or a put spread is no longer called a loss without a limit. Every own share and every own option covers one sold option and not two, so one put that you hold no longer limits two that you sold. The largest loss on the page is compared in the tests with 400 made-up accounts at every price.

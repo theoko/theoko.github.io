@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { easter, isHoliday, move, quiet } from '../argus/places/holidays.js'; import { hoursOn, openAt, parseHours, readHours } from '../argus/places/logic.js'; import { holidayNear, opening } from '../greek-events/food.js';
+import { countryOf, easter, isHoliday, move, quiet, shut } from '../argus/places/holidays.js'; import { hoursOn, openAt, parseHours, readHours, weekday } from '../argus/places/logic.js'; import { holidayNear, opening } from '../greek-events/food.js';
 
 const all = (y, c) => { const l = []; for (let d = `${y}-01-01`; d < `${y + 1}`; d = move(d, 1)) if (isHoliday(d, c)) l.push(d.slice(5)); return l.join(' '); };
 test('the rules give the holidays that were published', () => {
@@ -10,6 +10,18 @@ test('the rules give the holidays that were published', () => {
   assert.equal(all(2026, 'US'), '01-01 01-19 02-16 05-25 06-19 07-04 09-07 10-12 11-11 11-26 12-25'); assert.equal(all(2027, ''), '01-01 12-25', 'elsewhere only the two that hold nearly everywhere');
   assert.deepEqual([2024, 2025, 2026, 2027, 2028, 2038].map(easter), ['2024-03-31', '2025-04-20', '2026-04-05', '2027-03-28', '2028-04-16', '2038-04-25']);
   assert.equal(quiet('2026-11-26', 'US')[0], 'Thanksgiving'); assert.equal(quiet('2026-11-26', 'GB'), null); assert.equal(quiet('2026-12-26', 'GB')[0], 'Boxing Day'); assert.equal(quiet('2027-03-26', 'AU')[0], 'Good Friday'); assert.equal(quiet('2027-03-26', 'US'), null); assert.equal(quiet('2026-12-25', 'GR')[1], 'Χριστούγεννα');
+});
+test('nine countries of Europe have the holidays of tSearch, and the Easter Sunday of their church', () => {
+  assert.equal(all(2027, 'GR'), '01-01 01-06 03-15 03-25 04-30 05-01 05-02 05-03 06-21 08-15 10-28 12-25 12-26'); assert.equal(all(2027, 'DE'), '01-01 03-26 03-28 03-29 05-01 05-06 05-17 10-03 12-25 12-26'); assert.ok(!isHoliday('2027-12-24', 'CY'), 'not everyone has Christmas Eve');
+  assert.equal(quiet('2027-05-02', 'GR')[1], 'Κυριακή του Πάσχα'); assert.equal(quiet('2027-03-28', 'GR'), null); assert.equal(quiet('2027-03-28', 'FR')[0], 'Easter Sunday'); assert.equal(quiet('2026-12-26', 'GR')[1], 'η δεύτερη μέρα των Χριστουγέννων'); assert.equal(quiet('2026-12-26', 'FR'), null, 'no holiday in France'); assert.equal(quiet('2027-05-01', 'IE'), null); assert.equal(quiet('2027-08-15', 'GR'), null, 'a taverna works on 15 August');
+  assert.equal(shut('2027-08-15', 'GR')[1], 'Κοίμηση της Θεοτόκου'); assert.equal(shut('2027-10-28', 'GR')[0], 'Ohi Day'); assert.equal(shut('2027-08-02', 'IE'), null, 'Irish shops open on a bank holiday'); assert.equal(shut('2026-07-04', 'US'), null); assert.equal(shut('2026-11-26', 'US')[0], 'Thanksgiving'); assert.equal(shut('2027-08-16', 'GR'), null);
+});
+test('a country is known by its name on the map', () => {
+  for (const [n, c] of [['Greece', 'GR'], ['Ελλάδα', 'GR'], ['Ελλάς', 'GR'], ['United States', 'US'], ['United States of America', 'US'], ['Ηνωμένες Πολιτείες Αμερικής', 'US'], ['United Kingdom', 'GB'], ['Ηνωμένο Βασίλειο', 'GB'], ['Scotland', 'GB'], ['Canada', 'CA'], ['Καναδάς', 'CA'], ['Australia', 'AU'], ['Κύπρος - Kıbrıs', 'CY'], ['Éire / Ireland', 'IE'], ['Γερμανία', 'DE'], ['Japan', ''], ['', ''], [undefined, '']]) assert.equal(countryOf(n), c, String(n));
+});
+test('the holidays of the city decide what is open in it', () => {
+  const daily = 'Mo-Su 10:00-20:00', on = (d, c, shop) => openAt(daily, weekday(d), 720, d, c, shop); assert.equal(on('2027-05-02', 'GR'), null, 'Easter Sunday in Athens'); assert.equal(on('2027-05-02', 'US'), true, 'and an ordinary Sunday in New York'); assert.equal(on('2026-11-26', 'US'), null); assert.equal(on('2026-11-26', 'GR'), true);
+  assert.equal(on('2027-08-15', 'GR'), true, 'a taverna'); assert.equal(on('2027-08-15', 'GR', true), null, 'a shop'); assert.equal(on('2027-08-15', 'US', true), true); assert.equal(openAt(`${daily}; PH off`, 6, 720, '2027-08-15', 'GR'), false); assert.equal(openAt(`${daily}; PH off`, 6, 720, '2027-08-15', 'US'), true); assert.equal(openAt(`${daily}; PH 11:00-15:00`, 6, 720, '2027-08-15', 'GR', true), true, 'its own hours for holidays say more');
 });
 test('days with hours of their own are read', () => {
   const r = readHours('Mo-Su 11:00-22:00; Dec 24 11:00-16:00; Dec 25-26, Jan 1 off; PH 12:00-20:00'); assert.deepEqual([...r.dates], [['12-24', [[660, 960]]], ['12-25', []], ['12-26', []], ['01-01', []]]); assert.deepEqual(r.holiday, [[720, 1200]]); assert.deepEqual(r.week[3], [[660, 1320]]);

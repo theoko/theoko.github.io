@@ -1,0 +1,137 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Charlotte
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:1v0t0ac-1u0t21o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20270101
+SUMMARY:WYR in ATL
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rkdjq9-1iksx1f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T163000Z
+DTEND:20270110T183000Z
+SUMMARY:HDF Luncheon
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:q3rlwb-1v48sof@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270112T230000Z
+DTEND:20270112T234500Z
+SUMMARY:Greek School Cutting of the Vasilopita
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:154unz9-udmym4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270118
+SUMMARY:HDF in Orlando\, Florida
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:h7ppt5-1r9ems2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T220000Z
+DTEND:20270202T233000Z
+SUMMARY:Greek School Three Hierarchs Celebration
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12dqnan-138h13f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Godparent Sunday
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4eru0n-zcpqvs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270222
+SUMMARY:Queen City Classic
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6jinrt-1rsdg8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:QCC
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13a3ic8-21rz57@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:QCC Championship Games
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:povu2l-t04bh7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270226T230000Z
+DTEND:20270227T010000Z
+SUMMARY:End-of-Season Baskeball
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mesz3v-e298qr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T150000Z
+DTEND:20270502T160000Z
+SUMMARY:Easter Egg Hunt
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tisws2-3sjbb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270504T210000Z
+DTEND:20270504T223000Z
+SUMMARY:Greek School May Day Celebration
+LOCATION:Hellenic Recreation Park\, 2700 McKee Rd\, Charlotte\, NC 28270\,
+  USA
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dd1yld-2j4q2k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270520T160000Z
+DTEND:20270520T180000Z
+SUMMARY:Forever Young Picnic
+LOCATION:Elatos Park\, 125 Jim Parker Rd\, Monroe\, NC 28110\, USA
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1iv61za-1n0v94q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:12th Grade Graduation
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+END:VCALENDAR

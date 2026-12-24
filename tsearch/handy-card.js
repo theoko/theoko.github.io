@@ -16,7 +16,7 @@ function ring() { try { const c = new AudioContext(); for (let i = 0; i < 3; i++
 export function handyCards({ find, gone, called, say, big, note, link }) {
   const button = (text, onclick) => h('button', { class: 'linkish', type: 'button', onclick }, text);
   return {
-    handy: q => [q.label, say(q.ask), big(q.swatch && h('span', { 'aria-hidden': 'true', style: `display:inline-block;width:.8em;height:.8em;margin-right:.35em;border-radius:4px;border:1px solid var(--line);background:${q.swatch}` }), q.answer), q.lines.map(l => say(l)), q.note && note(q.note)],
+    handy: q => [q.label, say(q.ask), big(q.answer), q.lines.map(l => say(l)), q.note && note(q.note)],
     chance: q => {
       const out = big(), more = say(), seen = new Map(); let n = 0;
       const go = () => {
@@ -33,7 +33,7 @@ export function handyCards({ find, gone, called, say, big, note, link }) {
       word.setAttribute('role', 'status'); if (up) fill(b, 'Start'); else start(); return [up ? 'STOPWATCH' : 'TIMER', out, word, b, ' ', button('Reset', () => { stop(); had = 0; fill(word); show(); fill(b, 'Start'); }), !up && note('It rings while this page is open. In a tab in the background it can be up to a minute late.')];
     },
     moon: q => {
-      const now = Date.now(), about = note('Worked out here, good to a few minutes. The times are those of your clock.'); if (q.phase) { const l = nextMoon(q.phase, now), before = nextMoon(q.phase, now - 31 * DAY).filter(x => x.at <= now).at(-1); return ['MOON', say(`The next ${PHASE[q.phase].toLowerCase()}:`), big(date(l[0].at)), say(`At ${clock(l[0].at)}, ${until(l[0].at - now)}. The one after it is on ${date(l[1].at, { weekday: undefined })}.`), before && say(`The last one was on ${date(before.at, { weekday: undefined })} at ${clock(before.at)}.`), about]; }
+      const now = Date.now(), about = note('Worked out here, good to a few minutes. The times are those of your clock.'); if (q.year) { const from = +new Date(q.year, q.month ? q.month - 1 : 0, 1), to = +new Date(q.month ? q.year : q.year + 1, q.month || 0, 1), l = moonsAfter(from - 1, 54).filter(x => x.phase === q.phase && x.at < to), name = `${PHASE[q.phase]}${l.length === 1 ? '' : 's'}, ${q.month ? new Date(from).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : q.year}`; return ['MOON', say(`${name}:`), q.month ? l.map(x => [big(date(x.at)), say(`At ${clock(x.at)}.`)]) : l.map(x => say(h('b', {}, date(x.at, { year: undefined })), ` at ${clock(x.at)}`)), about]; } if (q.phase) { const l = nextMoon(q.phase, now), before = nextMoon(q.phase, now - 31 * DAY).filter(x => x.at <= now).at(-1); return ['MOON', say(`The next ${PHASE[q.phase].toLowerCase()}:`), big(date(l[0].at)), say(`At ${clock(l[0].at)}, ${until(l[0].at - now)}. The one after it is on ${date(l[1].at, { weekday: undefined })}.`), before && say(`The last one was on ${date(before.at, { weekday: undefined })} at ${clock(before.at)}.`), about]; }
       const m = moonNow(now); return ['MOON', say('Now:'), big(PHASE[m.name] || (m.lit > 0.5 ? (m.grows ? 'Growing, more than half' : 'Shrinking, more than half') : m.grows ? 'Growing crescent' : 'Shrinking crescent')), say(`About ${Math.round(m.lit * 100)}% of it is lit.`), moonsAfter(now, 4).map(x => say(h('b', {}, PHASE[x.phase]), `: ${date(x.at, { year: undefined })} at ${clock(x.at)}`)), about];
     },
     sun: (q, box, go) => {

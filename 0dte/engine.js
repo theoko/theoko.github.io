@@ -4,6 +4,7 @@
 // Python original on the same bars.
 import { csvObjects } from '../assets/lib/csv.js';
 import { range } from './range.js';
+import { KINDS, NONE, known, newsName, newsOn } from './news.js';
 
 export const DEFAULTS = Object.freeze({
   orbStart: 570, orbEnd: 584,            // 9:30–9:44, minutes after midnight New York
@@ -48,39 +49,7 @@ export const hhmm = m => m == null ? '' : `${String(Math.floor(m / 60)).padStart
 const dayNo = iso => Date.parse(iso + 'T00:00:00Z') / 864e5;
 
 // ---------- bars ----------
-const pick = (o, names) => { for (const k of Object.keys(o)) if (names.includes(k.toLowerCase().trim())) return k; };
-
-/** Parse an intraday OHLC CSV. Timestamps with an offset are exact; without one they are read as New York time. */
-export function parseBars(text) {
-  const rows = csvObjects(text);
-  if (!rows.length) throw new Error('The file has no data rows.');
-  const s = rows[0];
-  const kt = pick(s, ['datetime', 'timestamp', 'time', 'date', 'ts']), ko = pick(s, ['open', 'o']), kh = pick(s, ['high', 'h']), kl = pick(s, ['low', 'l']), kc = pick(s, ['close', 'c', 'last']);
-  if (!kt || !ko || !kh || !kl || !kc) throw new Error('Expected columns: Datetime, Open, High, Low, Close.');
-  const bars = []; let bad = 0;
-  for (const r of rows) {
-    const ms = parseTime(r[kt]), o = +r[ko], h = +r[kh], l = +r[kl], c = +r[kc];
-    if (!Number.isFinite(ms) || r[ko] === '' || ![o, h, l, c].every(Number.isFinite)) { bad++; continue; }
-    bars.push(makeBar(ms, o, h, l, c));
-  }
-  if (!bars.length) throw new Error('No row had a readable timestamp and prices.');
-  bars.sort((a, b) => a.ms - b.ms);
-  return { bars, bad };
-}
 export function makeBar(ms, o, h, l, c) { const p = nyParts(ms); return { ms, date: p.date, min: p.min, o, h, l, c }; }
-
-export function parseTime(v) {
-  const s = String(v).trim();
-  if (/^\d{10}$/.test(s)) return +s * 1000;
-  if (/^\d{13}$/.test(s)) return +s;
-  const m = s.match(/^(\d{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d)(?::(\d\d)(?:\.\d+)?)?\s*(Z|[+-]\d\d:?\d\d)?$/);
-  if (!m) return NaN;
-  const utc = Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0));
-  if (m[7] === 'Z') return utc;
-  if (m[7]) { const sg = m[7][0] === '-' ? -1 : 1, d = m[7].replace(/\D/g, ''); return utc - sg * (+d.slice(0, 2) * 60 + +d.slice(2)) * 6e4; }
-  let ms = utc - nyOffset(utc) * 6e4;          // naive: New York wall clock
-  return utc - nyOffset(ms) * 6e4;
-}
 
 export function groupDays(bars) {
   const m = new Map();
@@ -89,6 +58,7 @@ export function groupDays(bars) {
 }
 
 // ---------- GEX ----------
+const pick = (o, names) => { for (const k of Object.keys(o)) if (names.includes(k.toLowerCase().trim())) return k; };
 /** Gamma exposure per day: real rows where a file has them, otherwise a price-action proxy. */
 export class Gex {
   constructor(cfg = DEFAULTS) { this.cfg = cfg; this.rows = null; this.dates = []; this.avgRange = new Map(); }
@@ -174,6 +144,7 @@ export function simulateDay(bars, orb, gex, date, cfg = DEFAULTS) {
   if (!trig) return { ...out, result: 'NO_BREAKOUT' };
   out.entryMin = trig.min;
 
+  if (cfg.skipNews && newsOn(date).length) return { ...out, result: 'FILTERED', reason: `News day: ${newsName(date)}` };
   if (g.net > cfg.chopThreshold) return { ...out, result: 'GEX_FILTERED', reason: 'Net GEX above the chop threshold' };
   const long = out.direction === 'LONG';
   if (cfg.direction && out.direction !== cfg.direction) return { ...out, result: 'FILTERED', reason: `${out.direction} blocked` };
@@ -238,7 +209,8 @@ export function sweepGrid(base) {
   if (rng) { g.push(v(`Opening range ≤ ${Math.round(rng * .8)}`, { maxOrbRange: Math.round(rng * .8) }), v(`Opening range ≤ ${Math.round(rng * 1.2)}`, { maxOrbRange: Math.round(rng * 1.2) }), v('No opening-range cap', { maxOrbRange: null })); }
   if (base.maxOrbPct) { const p = x => (base.maxOrbPct * x * 100).toFixed(2); g.push(v(`Opening range ≤ ${p(.8)}%`, { maxOrbPct: base.maxOrbPct * .8 }), v(`Opening range ≤ ${p(1.2)}%`, { maxOrbPct: base.maxOrbPct * 1.2 }), v('No opening-range cap', { maxOrbPct: null })); }
   for (const d of ['SHORT', 'LONG', null]) if (d !== base.direction) g.push(v(d ? `${d[0]}${d.slice(1).toLowerCase()} only` : 'Both directions', { direction: d }));
-  g.push(v('Direction follows gamma sign', { direction: null, directionalGex: true }), v('No GEX filter', { chopThreshold: Infinity }), v('No filters at all', { chopThreshold: Infinity, direction: null, directionalGex: false, maxOrbRange: null, maxOrbPct: null }));
+  g.push(base.skipNews ? v('News days too', { skipNews: false }) : v('Skip news days', { skipNews: true }));
+  g.push(v('Direction follows gamma sign', { direction: null, directionalGex: true }), v('No GEX filter', { chopThreshold: Infinity }), v('No filters at all', { chopThreshold: Infinity, direction: null, directionalGex: false, maxOrbRange: null, maxOrbPct: null, skipNews: false }));
   return g;
 }
 
@@ -279,8 +251,9 @@ export function byWeekday(late, c) { return ['Monday', 'Tuesday', 'Wednesday', '
 /** Equal-width bins from the lowest to the highest value; the highest value falls in the last bin. */
 export function histogram(values, bins) { const lo = Math.min(...values), hi = Math.max(...values), w = (hi - lo) / bins || 1, out = Array.from({ length: bins }, (_, i) => ({ from: lo + i * w, to: lo + (i + 1) * w, n: 0 })); for (const v of values) out[Math.min(bins - 1, Math.floor((v - lo) / w))].n++; return out; }
 const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], SIDE = { LONG: 'Long', SHORT: 'Short' };
-const TRAIT = { result: r => r.result, side: r => SIDE[r.direction] || null, reason: r => (r.result === 'TRADED' ? r.reason : null), day: r => DAY[new Date(r.date + 'T00:00Z').getUTCDay()] };
+const TRAIT = { result: r => r.result, side: r => SIDE[r.direction] || null, reason: r => (r.result === 'TRADED' ? r.reason : null), day: r => DAY[new Date(r.date + 'T00:00Z').getUTCDay()], news: r => (known(r.date) ? newsOn(r.date).map(k => KINDS[k].name).concat(newsOn(r.date).length ? [] : NONE) : null) };
+const of = (k, r) => [TRAIT[k](r)].flat().filter(Boolean);   // a day can have two kinds of news
 /** What the trade log can be narrowed by: [key, label, [[value, sessions]]]. */
-export const logFilters = all => [['result', 'Result'], ['side', 'Side'], ['reason', 'Exit'], ['day', 'Day']].map(([k, label]) => { const m = new Map(); for (const r of all) { const v = TRAIT[k](r); if (v) m.set(v, (m.get(v) || 0) + 1); } const l = [...m]; return [k, label, k === 'day' ? l.sort((a, b) => DAY.indexOf(a[0]) - DAY.indexOf(b[0])) : l.sort((a, b) => b[1] - a[1])]; }).filter(x => x[2].length);
+export const logFilters = all => [['result', 'Result'], ['side', 'Side'], ['reason', 'Exit'], ['day', 'Day'], ['news', 'News']].map(([k, label]) => { const m = new Map(); for (const r of all) for (const v of of(k, r)) m.set(v, (m.get(v) || 0) + 1); const l = [...m]; return [k, label, k === 'day' ? l.sort((a, b) => DAY.indexOf(a[0]) - DAY.indexOf(b[0])) : l.sort((a, b) => b[1] - a[1])]; }).filter(x => x[2].length);
 /** Choices of one kind add up, and different kinds narrow each other. A kind with nothing chosen does not count. */
-export const pickLog = (all, on) => all.filter(r => Object.entries(on).every(([k, s]) => !s?.size || s.has(TRAIT[k](r))));
+export const pickLog = (all, on) => all.filter(r => Object.entries(on).every(([k, s]) => !s?.size || of(k, r).some(v => s.has(v))));

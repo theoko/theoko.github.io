@@ -4,7 +4,7 @@ const NOW = Date.parse('2027-01-10T12:00Z'), CITIES = [{ id: 'boston', en: 'Bost
 const DATA = {
   'tsearch/docs.json': { updated: '2027-01-09T10:23Z', docs: Array(1234).fill(['A', 'b', 0]) }, 'tsearch/index.json': { edges: Array(5000).fill(0) }, 'stock-trends/days.json': [{ day: '2027-01-08', title: 'Insiders bought $5.0M in 9 companies' }, { day: '2027-01-07', title: 'Older' }],
   'gamma/index.json': { days: { BTC: [['2027-01-08', 1, 1, 1, 1, 1], ['2027-01-09', 40000.4, -12345678, 1, 1, 1]] } }, 'versions/index.json': { updated: '2027-01-09T10:23Z', tools: { node: [['27', null, null], ['26', null, '26.1.0']], python: [['3.15', null, '3.15.1']], java: [['27', null, '27.0.1+4']] } },
-  'greek-food/boston.json': { spots: [1, 2, 3] },
+  'greek-food/boston.json': { spots: [{ name: 'Sample Taverna', food: 'greek' }, { name: 'Sample Diner', food: 'american, greek' }, { name: 'Sample Souvlaki' }, { name: 'The Halal Sample', food: 'chicken, falafel, gyros' }] },
   'greek-events/boston.json': { tz: 'America/New_York', events: [e('Winter Glendi', '2027-01-16T19:00'), e('Winter Glendi, again', '2027-01-16T19:00'), e('Nursery School Party', '2027-01-11T10:00'), e('YAL Party', '2027-01-11T10:00'), e('Bake Sale', '2027-01-11T10:00'), e('Dance Group Practice', '2027-01-11T10:00'), e('Festival', '2027-01-12'), e('Old Concert', '2027-01-10T06:00'), e('Vespers and Reception', '2027-01-11T10:00', { kind: 'service' })] },
   'greek-events/london.json': { tz: 'Europe/London', events: [e('Lecture on Rhodes', '2027-01-16T19:00'), e('Συναυλία', '2027-01-20T20:00')] },
 };

@@ -1,0 +1,143 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Hartford and New Haven
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:1aeu8lp-1f3w6cv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T130000Z
+DTEND:20261226T140000Z
+SUMMARY:GOYA Trip to NYC - depart Church at 8:00am
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rsoy2e-1l4q303@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Vasilopita Luncheon
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11wel1t-1mio3gy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Pan Macedonian Vasilopita Luncheon
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1g6ay3-dzb8eh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T153000Z
+DTEND:20270118T183000Z
+SUMMARY:Prosphoro Workshop
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:w57c33-1g1cp9r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270119T000000Z
+DTEND:20270119T020000Z
+SUMMARY:AHEPA Dinner of the Month
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17kea0j-1h0thm7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T233000Z
+DTEND:20270131T030000Z
+SUMMARY:Ladies Philoptochos "Dueling Pianos" Fundraiser
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8gdi8u-fwpnfw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:LPS Go Red for Women
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bp30qx-3wz33c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270226T230000Z
+DTEND:20270227T003000Z
+SUMMARY:Hope/Joy February Gathering
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nhkieh-6wkofb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270320T220000Z
+DTEND:20270321T010000Z
+SUMMARY:GOYA Faith and Fun Night (Stamford)
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:136t9pv-bx5h1l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270328T153000Z
+DTEND:20270328T173000Z
+SUMMARY:Parish Level Oratorical Festival
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wc8xo6-e5c6sf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270402T210000Z
+DTEND:20270403T000000Z
+SUMMARY:Hope/Joy Lenten Gathering
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7z9tf-12muk7m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T160000Z
+DTEND:20270424T180000Z
+SUMMARY:PTO Communion Breakfast and Palms Making
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13jmr00-1akbt09@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T160000Z
+DTEND:20270425T180000Z
+SUMMARY:St. George Philoptochos Palm Sunday Luncheon
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wbsurr-50icxx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T140000Z
+DTEND:20270430T183000Z
+SUMMARY:Holy Friday Youth Retreat
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ng2cy6-dvlaxy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270507T220000Z
+DTEND:20270507T233000Z
+SUMMARY:Hope/Joy End of Year Gathering
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+END:VCALENDAR

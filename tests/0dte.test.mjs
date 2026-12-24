@@ -1,9 +1,9 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import * as E from '../0dte/engine.js'; import { simulate, rng } from '../0dte/data.js'; import { coin, halves } from '../0dte/luck.js';
+import * as E from '../0dte/engine.js'; import { simulate, rng } from '../0dte/data.js'; import { readBars } from '../0dte/files.js'; import { coin, halves } from '../0dte/luck.js';
 const want = JSON.parse(fs.readFileSync(new URL('./fixtures/orb-reference.json', import.meta.url))).configs;
 const configs = { live: {}, both_nocap: { direction: null, maxOrbRange: null }, dirgex: { direction: null, directionalGex: true, maxOrbRange: null }, nofilter: { direction: null, maxOrbRange: null, chopThreshold: 1e15 }, tight: { direction: null, maxOrbRange: null, stopPct: 0.002, targetPct: 0.003, chopThreshold: 1e15 } };
 const result = { NO_BREAKOUT: 'NO_BREAKOUT', GEX_FILTERED: 'GEX_FILTERED', FILTERED: 'CUSTOM_FILTERED', TRADED: 'TRADED' }, why = { Stop: 'STOP_LOSS', Target: 'TAKE_PROFIT (DEFAULT_1PCT)', 'Target at call wall': 'TAKE_PROFIT (CALL_WALL)', 'Target at put wall': 'TAKE_PROFIT (PUT_WALL)', 'End of day': 'EOD_AUTO_CLOSE', 'Last bar': 'EOD_FALLBACK' };
-const bars = simulate({ sessions: 120, seed: 11, end: Date.UTC(2026, 10, 30) }), days = E.groupDays(E.parseBars('Datetime,Open,High,Low,Close\n' + bars.map(b => `${new Date(b.ms).toISOString()},${b.o},${b.h},${b.l},${b.c}`).join('\n')).bars);
+const bars = simulate({ sessions: 120, seed: 11, end: Date.UTC(2026, 10, 30) }), days = E.groupDays(readBars('Datetime,Open,High,Low,Close\n' + bars.map(b => `${new Date(b.ms).toISOString()},${b.o},${b.h},${b.l},${b.c}`).join('\n')).bars);
 for (const [name, o] of Object.entries(configs)) test(`matches the original Python backtester day by day: ${name}`, () => {
   const got = E.runBacktest(days, new E.Gex(), { ...E.DEFAULTS, fill: 'level', ...o }), w = want[name];
   assert.equal(got.length, w.rows.length);
@@ -42,8 +42,8 @@ test('halves: the winner is chosen before the cut and judged after it', () => {
 });
 test('trade log: choices of one kind add up, and different kinds narrow each other', () => {
   const r = (date, result, direction, reason) => ({ date, result, direction, reason }), all = [r('2026-01-05', 'TRADED', 'LONG', 'Target'), r('2026-01-06', 'TRADED', 'SHORT', 'Stop'), r('2026-01-06', 'NO_BREAKOUT'), r('2026-01-12', 'TRADED', 'SHORT', 'Target'), r('2026-01-13', 'FILTERED', 'LONG', 'Range too wide')];
-  const f = E.logFilters(all); assert.deepEqual(f.map(x => x[0]), ['result', 'side', 'reason', 'day']); assert.deepEqual(f[3][2], [['Monday', 2], ['Tuesday', 3]]); assert.deepEqual(f[2][2], [['Target', 2], ['Stop', 1]], 'why a session was skipped is not an exit');
-  const n = on => E.pickLog(all, Object.fromEntries(Object.entries(on).map(([k, v]) => [k, new Set(v)]))).length; assert.equal(n({}), 5); assert.equal(n({ side: [] }), 5); assert.equal(n({ side: ['Long', 'Short'] }), 4); assert.equal(n({ side: ['Short'], reason: ['Target'] }), 1); assert.equal(n({ result: ['TRADED'], day: ['Monday'] }), 2);
+  const f = E.logFilters(all); assert.deepEqual(f.map(x => x[0]), ['result', 'side', 'reason', 'day', 'news']); assert.deepEqual(f[4][2], [['No such news', 4], ['CPI', 1]]); assert.deepEqual(f[3][2], [['Monday', 2], ['Tuesday', 3]]); assert.deepEqual(f[2][2], [['Target', 2], ['Stop', 1]], 'why a session was skipped is not an exit');
+  const n = on => E.pickLog(all, Object.fromEntries(Object.entries(on).map(([k, v]) => [k, new Set(v)]))).length; assert.equal(n({}), 5); assert.equal(n({ side: [] }), 5); assert.equal(n({ side: ['Long', 'Short'] }), 4); assert.equal(n({ side: ['Short'], reason: ['Target'] }), 1); assert.equal(n({ result: ['TRADED'], day: ['Monday'] }), 2); assert.equal(n({ news: ['CPI', 'Fed decision'] }), 1); assert.equal(n({ news: ['No such news'], side: ['Long'] }), 1);
 });
 test('daily gamma: one reading a day, the first one stays, and the oldest go when it is full', async () => {
   const { addDay, reading, unpack } = await import('../0dte/history.js'), g = { net: 1234.6, callWall: 110, putWall: 90 }, a = addDay([], reading('2026-01-02', 100.129, g, 99.6)), b = addDay(a, reading('2026-01-02', 1, g, null)); assert.equal(b, a);

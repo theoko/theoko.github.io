@@ -15,6 +15,10 @@ const BACK = [
   [/^sudo snap install (\S+)/, m => ({ off: [`sudo snap remove ${m[1]}`], here: `snap list ${m[1]}${quiet}` })],
   [/^sudo npm install -g n$/, () => ({ off: ['sudo npm uninstall -g n'] })],
   [/^sudo n \S+$/, () => ({ off: ["printf 'y\\n' | sudo n uninstall", 'sudo rm -rf /usr/local/n'] })],
+  [/^N_PREFIX="\$\(brew --prefix\)" n \S+$/, () => ({ off: [`printf 'y\\n' | N_PREFIX="$(brew --prefix)" n uninstall`, 'rm -rf "$(brew --prefix)/n"'] })],
+  [/^if brew list node >\/dev\/null 2>&1; then brew unlink node; fi$/, () => ({ off: ['if brew list node >/dev/null 2>&1; then brew link node; fi'] })],
+  [/^brew link --overwrite --force \S+$|^sudo dnf config-manager setopt /, () => ({ off: [] })],
+  [/^sudo \/usr\/share\/postgresql-common\/pgdg\/apt\.postgresql\.org\.sh -y$/, () => ({ off: ['sudo rm -f /etc/apt/sources.list.d/pgdg.sources /etc/apt/sources.list.d/pgdg.list'] })],
   [/^(sudo )?npm install -g (\S+)$/, (m, os) => ({ off: [`${m[1] || ''}npm uninstall -g ${m[2]}`], here: os === 'win' ? null : `npm ls -g ${m[2]}${quiet}` })],
   [/^pipx install (\S+)$/, m => ({ off: [`pipx uninstall ${m[1]}`], here: `pipx list --short 2>/dev/null | grep -q '^${m[1]} '` })],
   [/^pip install (\S+)$/, m => ({ off: [`pip uninstall -y ${m[1]}`] })],
@@ -22,10 +26,12 @@ const BACK = [
   // winget starts the uninstaller of rustup, which waits for a yes that nobody sees. Asked directly it asks in the same window.
   [/^winget install --source winget --exact --id Rustlang\.Rustup$/, () => ({ off: ['& $HOME\\.cargo\\bin\\rustup.exe self uninstall'], here: "There 'Rustlang.Rustup'" })],
   [/^winget install --source winget --exact --id (\S+)(?: --custom '[^']+')?$/, m => ({ off: [`winget uninstall --source winget --exact --id ${m[1]}`], here: `There '${m[1]}'` })],
-  [/^\$env:Path = /, () => ({ off: [] })],
+  [/^\$env:Path = |^foreach \(\$p in @\(Get-Command php /, () => ({ off: [] })],
+  [/^\$c = \$env:LOCALAPPDATA \+ '\\Programs\\Composer'; /, () => ({ off: ["Remove-Item -Recurse -Force ($env:LOCALAPPDATA + '\\Programs\\Composer')"], here: "Test-Path ($env:LOCALAPPDATA + '\\Programs\\Composer\\composer.phar')" })],
   [/^\$d = \(Get-Item (\S+(?:, \S+)*) -ErrorAction /, m => ({ off: [`$u = [Environment]::GetEnvironmentVariable('Path', 'User') -split ';' | Where-Object { $_${m[1].split(', ').map(f => { const [root, ...rest] = f.split('\\'); return ` -and $_ -notlike (${root} + '\\${rest.join('\\')}')`; }).join('')} }; [Environment]::SetEnvironmentVariable('Path', ($u -join ';'), 'User')`] })],
   [/^brew services start (\S+)$/, m => ({ off: [`brew services stop ${m[1]}`] })],
   [/^sudo systemctl enable --now (\S+)$/, m => ({ off: [`sudo systemctl disable --now ${m[1]}`] })],
+  [/^ridk\.cmd install 1 3$/, () => ({ off: [] })], // It works inside the folder of Ruby, which goes away with it.
   [/^rustup default stable$/, (m, os) => ({ off: os === 'win' ? [] : ['rustup toolchain uninstall stable'] })],
   [/^rustup-init -y$/, () => ({ off: ['"$HOME/.cargo/bin/rustup" self uninstall -y'] })],
   [/^uv python install (\S+)$/, m => ({ off: [`uv python uninstall ${m[1]}`] })],
@@ -54,9 +60,13 @@ const TELL = ['It asks before each tool. With --yes it asks nothing, and takes a
 /** The installer of Visual Studio opens its window even when winget is told to be silent, so with --yes it is asked itself. It shows how far it is, and Windows asks for the administrator. */
 const BUILD_TOOLS = "$vs = ${env:ProgramFiles(x86)} + '\\Microsoft Visual Studio\\Installer'; $at = & ($vs + '\\vswhere.exe') -latest -products Microsoft.VisualStudio.Product.BuildTools -version '[17,18)' -property installationPath; if ($at) { Start-Process -Wait -Verb RunAs -FilePath ($vs + '\\setup.exe') -ArgumentList ('uninstall --installPath \"' + $at + '\" --passive --norestart') }";
 /** The uninstaller of PostgreSQL opens a window too, and only this makes it work without one. */
-const POSTGRES = "$at = $env:ProgramFiles + '\\PostgreSQL\\17\\uninstall-postgresql.exe'; if (Test-Path $at) { Start-Process -Wait -Verb RunAs -FilePath $at -ArgumentList '--mode', 'unattended' }";
-const ALONE = { 'Microsoft.VisualStudio.2022.BuildTools': BUILD_TOOLS, 'PostgreSQL.PostgreSQL.17': POSTGRES };
-const surely = c => { const id = /^winget uninstall .*--id (\S+)$/.exec(c)?.[1]; return id ? (ALONE[id] ? `if ($Sure) { ${ALONE[id]} } else { Away '${id}' }` : `Away '${id}'`) : c.endsWith('rustup.exe self uninstall') ? c + ' @Yes' : c; };
+const POSTGRES = v => "$at = $env:ProgramFiles + '\\PostgreSQL\\" + v + "\\uninstall-postgresql.exe'; if (Test-Path $at) { Start-Process -Wait -Verb RunAs -FilePath $at -ArgumentList '--mode', 'unattended' }";
+/** The uninstaller of MiKTeX waits in a window as well. Its own setup program removes it without one: https://docs.miktex.org/manual/miktexsetup.html */
+const MIKTEX = "$at = $env:LOCALAPPDATA + '\\Programs\\MiKTeX\\miktex\\bin\\x64\\miktexsetup.exe'; if (Test-Path $at) { & $at --verbose --shared=no uninstall } else { Away 'MiKTeX.MiKTeX' }";
+/** The uninstallers of Elixir and Erlang wait in a window too, while winget says that they are done. Windows knows where they are, and with /S they need no window. */
+const NO_WINDOW = (id, name) => `$at = @(Get-ItemProperty HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*, HKLM:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\* -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like '${name}*' -and $_.UninstallString } | ForEach-Object { $_.UninstallString.Trim([char]34) })[0]; if ($at -and (Test-Path $at)) { Start-Process -Wait -Verb RunAs -FilePath $at -ArgumentList '/S' } else { Away '${id}' }`, WAITS = { 'Elixir.Elixir': 'Elixir', 'Erlang.ErlangOTP': 'Erlang OTP' };
+const alone = id => (WAITS[id] ? NO_WINDOW(id, WAITS[id]) : id === 'Microsoft.VisualStudio.2022.BuildTools' ? BUILD_TOOLS : id === 'MiKTeX.MiKTeX' ? MIKTEX : id.startsWith('PostgreSQL.PostgreSQL.') ? POSTGRES(id.split('.')[2]) : '');
+const surely = c => { const id = /^winget uninstall .*--id (\S+)$/.exec(c)?.[1]; return id ? (alone(id) ? `if ($Sure) { ${alone(id)} } else { Away '${id}' }` : `Away '${id}'`) : c.endsWith('rustup.exe self uninstall') ? c + ' @Yes' : c; };
 /** The way back as a script for bash or PowerShell. */
 export function undoScript(p) {
   const steps = undo(p), win = p.os === 'win', q = s => `'${s.replace(/'/g, win ? "''" : "'\\''")}'`, L = [];

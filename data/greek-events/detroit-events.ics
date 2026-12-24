@@ -179,16 +179,6 @@ DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:v8xmvj-1j5d08i@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270124
-DTEND;VALUE=DATE:20270125
-SUMMARY:Stewardship Sunday
-DESCRIPTION:- Lydia will speak before the passing of the tray. - Parish Co
- uncil Oath of Office - Cut Vasilopita\nAssumption Greek Orthodox Church
-URL:https://www.goassumption.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1gibmdc-1tlk0c6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T170000Z
@@ -525,15 +515,6 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.goassumption.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:15cw7ct-1c8az48@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270321
-DTEND;VALUE=DATE:20270322
-SUMMARY:Youth Sunday with Procession of Icons
-DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
-URL:https://www.nativitygochurch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1jlfimm-1v62mii@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270321T140000Z
@@ -743,15 +724,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnickaa.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:j0yki8-27x8hq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270425T153000Z
-DTEND:20270425T170000Z
-SUMMARY:DOP: Tsoureki/Tiropita pick up
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnickaa.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:vj191p-27x8hq@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270425T153000Z
@@ -894,5 +866,23 @@ DTEND:20270516T173000Z
 SUMMARY:HOPE/JOY end of yr celebration
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnickaa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jqxhl7-1ybldf3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:Greek School and Sunday School Graduation Luncheon
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.goassumption.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bp01vv-q21ukm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:Sunday School Graduation and Luncheon
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
 END:VEVENT
 END:VCALENDAR

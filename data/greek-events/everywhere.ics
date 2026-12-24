@@ -6,6 +6,16 @@ X-WR-CALNAME:Greek festivals\, parades and dances
 X-WR-TIMEZONE:UTC
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
+UID:1eif8ws-53th7p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T000000Z
+DTEND:20261225T020000Z
+SUMMARY:Dallas and Fort Worth: Vesperal Liturgy of Saint Basil followed by
+  Christmas Carols Concert
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://stjohndfw.info/
+END:VEVENT
+BEGIN:VEVENT
 UID:13jwkl1-18ye0kp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T190000Z
@@ -52,6 +62,36 @@ DTEND:20270101T050000Z
 SUMMARY:New York: New Years Eve Party
 DESCRIPTION:Church of the Holy Resurrection
 URL:https://www.resurrectiongoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:n8zu6p-1r4e5md@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T010000Z
+DTEND:20270101T013000Z
+SUMMARY:Pittsburgh: New Year's Eve Celebration at St. Nicks
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yrsamt-855doi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T010000Z
+DTEND:20270101T050000Z
+SUMMARY:Pittsburgh: St. Nicholas New Year's Eve Party
+LOCATION:St. Nicholas Greek Orthodox Cathedral\, 419 S Dithridge St\, Pitt
+ sburgh\, PA 15213\, USA
+DESCRIPTION:St. Nicholas Cathedral New Year's Eve Celebration.\nPresentati
+ on of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:ywhceo-o7muk3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T040000Z
+DTEND:20270101T050000Z
+SUMMARY:Seattle: New Year's Eve Celebration @ St. Demetrios
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:dkomfe-1qqdn1r@greek-community-events
@@ -139,6 +179,19 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1y6c5bj-179fj7l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T203000Z
+DTEND:20270110T230000Z
+SUMMARY:San Diego: Cenntenial Epiphany Cross Dive & Luncheon
+LOCATION:Kona Kai Club\, 1551 Shelter Island Dr\, San Diego\, CA 92106\, U
+ SA
+DESCRIPTION:Paid Reservations only. Please call the church office for more
+  information … or visit https://www.stspyridoncentennial.org/\nSaint Sp
+ yridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1lmvol9-gryht6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T180000Z
@@ -176,13 +229,14 @@ DESCRIPTION:The Hellenic Centre
 URL:https://helleniccentre.org/event/a-new-year-back-to-the-greek-60s-70s/
 END:VEVENT
 BEGIN:VEVENT
-UID:16win8m-1yjqgw4@greek-community-events
+UID:1to6qw9-b4s393@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270121
-DTEND;VALUE=DATE:20270122
-SUMMARY:Atlanta: ADS - PreK Field Trip to Alliance Theater
-DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
-URL:https://teamup.com/kskenssvvxzgy73wzk/events/2192797525
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270201
+SUMMARY:Miami and Fort Lauderdale: Greek Festival
+LOCATION:2100 Yamato Road\, Boca Raton
+DESCRIPTION:Saint Mark Greek Orthodox Church
+URL:https://saintmarkboca.net/greek-festival/
 END:VEVENT
 BEGIN:VEVENT
 UID:3cow40-1b35191@greek-community-events
@@ -214,6 +268,15 @@ LOCATION:Oak Brook Park District 1450 Forest Gate Rd\, Oak Brook\, IL 6052
  3\, United States
 DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
 URL:https://www.saintdemetrioselmhurst.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tjxlru-18qjcdr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270208
+SUMMARY:Miami and Fort Lauderdale: Fort Lauderdale Greek Festival
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.org/fort-lauderdale-greek-festival
 END:VEVENT
 BEGIN:VEVENT
 UID:tlve2o-16firvl@greek-community-events
@@ -256,6 +319,16 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:j6egmc-125g6ip@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270216
+SUMMARY:San Diego: Folk Dance Festival Weekend
+LOCATION:Anaheim\, CA
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:11pchdo-111askq@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270212
@@ -264,6 +337,15 @@ SUMMARY:Philadelphia: Metropolis of NJ Music and Dance Festival
 LOCATION:Philadelphia\, PA
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fzjl5h-z59ilo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270212T230000Z
+DTEND:20270213T020000Z
+SUMMARY:Miami and Fort Lauderdale: Candlelight Concert
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1qwv0jq-yjzk9r@greek-community-events
@@ -345,6 +427,15 @@ DESCRIPTION:Saints Peter & Paul Greek Orthodox Church
 URL:https://ssppglenview.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:yxxy5z-1j5d2ec@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270220T230000Z
+DTEND:20270221T040000Z
+SUMMARY:Miami and Fort Lauderdale: Ahepa Comedy Event (Angelo Tsarouchas)
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:19sxlrh-1k5xu78@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270221T000000Z
@@ -383,6 +474,15 @@ LOCATION:Lonsdale Street\, Melbourne
 DESCRIPTION:The date is set! Antipodes returns to Lonsdale Street on 27 + 
  28 February 2027. Mark your calendars.\nAntipodes Festival
 URL:https://www.antipodesfestival.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1j44nk0-1974r00@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Phoenix: Philoptochos Taverna Night: Celebration of Giving
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1lmjpci-34wjrl@greek-community-events
@@ -498,6 +598,15 @@ DTEND:20270305T010000Z
 SUMMARY:New York: Tsiknopempti
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kutmse-5s32ug@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270308
+SUMMARY:Miami and Fort Lauderdale: Greek Festival
+DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
+URL:https://saintsophiamiami.org/greekfest/
 END:VEVENT
 BEGIN:VEVENT
 UID:8i5v4n-1ihv0ls@greek-community-events
@@ -622,6 +731,16 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:3i5sbt-1uubk5s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270321T190000Z
+DTEND:20270321T210000Z
+SUMMARY:San Diego: Greek Independence Day Luncheon
+LOCATION:Church Hall\, Kitchen and Lounge
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:n9xcvi-1ip4nbh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270325
@@ -639,6 +758,17 @@ SUMMARY:Baltimore and Washington: Greek Independence Day Celebration\, Mar
  ch 27 Γιορτή της 25ης Μαρτίου
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lz4df3-znb6uf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270327T150000Z
+DTEND:20270327T170000Z
+SUMMARY:Cleveland: Greek Independence Day Parade
+LOCATION:Annunciation Greek Orthodox Church\, 2187 W 14th St\, Cleveland\,
+  OH 44113\, USA
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:mxwra1-i7npnc@greek-community-events
@@ -805,6 +935,15 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:71us17-uelddr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270515T140000Z
+DTEND:20270516T040000Z
+SUMMARY:Dallas and Fort Worth: AHEPA Glendi
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:xzqdlp-1r5we2r@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270515T230000Z
@@ -849,6 +988,27 @@ SUMMARY:Boston: Woburn Greek Festival
 LOCATION:70 Montvale Avenue\, Woburn
 DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.woburngreekfestival.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:10wc0tf-1qzneq2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270608
+SUMMARY:Denver: Denver Greek Festival
+LOCATION:4610 East Alameda Avenue\, Denver
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.thegreekfestival.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:rivk50-fpq1p2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270719
+SUMMARY:Cleveland: Grecian Festival
+LOCATION:4548 West Wallings Road\, North Royalton
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/festival/festival
 END:VEVENT
 BEGIN:VEVENT
 UID:sdzmbz-vbsn5d@greek-community-events

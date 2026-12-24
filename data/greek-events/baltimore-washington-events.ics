@@ -215,21 +215,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholasmd.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1f8931k-11knofq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270127T214500Z
-DTEND:20270128T004500Z
-SUMMARY:Greek School- Report Cards Distributed & Parent-Teacher Conference
- s before/ after class. Please email your teacher to schedule a time to me
- et
-LOCATION:520 Ponca St\, Baltimore\, MD 21224\, USA
-DESCRIPTION:4:45 PM- 6:10PM- First Session 6:20 PM- 7:45PM- Second Session
-  Report Cards Distributed& Parent-Teacher Conferences before/ after class
- . Please email your teacherto schedule a time to meet\nSaint Nicholas Gre
- ek Orthodox Church
-URL:https://stnicholasmd.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1t6atrw-1b35191@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270129
@@ -401,15 +386,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholasmd.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:111knoc-avjj37@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270221
-DTEND;VALUE=DATE:20270222
-SUMMARY:FAITH TIME
-DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
-URL:https://www.saintsophiadc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:wmbax2-xfxzzw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270227
@@ -508,15 +484,6 @@ DTEND:20270307T010000Z
 SUMMARY:Oratorical Festival (Elementary Division)
 DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:f5pi11-6c2a8e@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270307
-DTEND;VALUE=DATE:20270308
-SUMMARY:FAITH TIME
-DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
-URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:5sh8yq-14obd67@greek-community-events
@@ -867,15 +834,6 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:i2ngnd-16n8swk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270425
-DTEND;VALUE=DATE:20270426
-SUMMARY:Bake Sale Distribution
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:910ci5-145p56t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270425
@@ -993,6 +951,15 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270515T220000Z
 DTEND:20270516T010000Z
 SUMMARY:Mission Team Cookout: FH
+DESCRIPTION:Greek Orthodox Church of Saint George
+URL:https://stgeorge.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bg05ic-od1ssr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:Mission Team Carwash??
 DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT

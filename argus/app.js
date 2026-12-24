@@ -1,11 +1,11 @@
 import { $, h, fill, tabs, download, toast } from '../assets/lib/dom.js';
 import { TONE, warning } from './notes.js';
-import { toCsv } from '../assets/lib/csv.js';
+import { toCsv } from '../assets/lib/csv.js'; import { has } from '../assets/lib/alike.js';
 import { checkUrl } from './guard.js';
 import { ERRORS, SOURCES, keyOf, run, score, shorten } from './engine.js';
 import { groups } from './groups.js';
 import { ADVICE, again, hints, mark, tally, view, worth } from './learn.js';
-import { AGES, fromForm, read, readingList, save, saved, toToml } from './manifest.js';
+import { AGES, fromForm, read, readingList, save, saved, toToml } from './manifest.js'; import { heard, understood } from './sentence.js'; import { nearby } from './nearby.js';
 import { PRESETS } from './presets.js';
 import { trendBox } from './trend-box.js';
 import { rootsBox } from './roots-box.js';
@@ -49,7 +49,8 @@ function lay(m) {
 }
 /** Opening a subject searches it when nothing is there from the last half day. A draft waits for the button. */
 function wake(m) { if (!m || busy || data.asleep || navigator.onLine === false || ![...mine(), ...PRESETS].some(p => p[1] === box.value)) return; const r = seen.get(m.name); if (!r || stale(r.last.at)) search(m, true); }
-function parse() { const r = read(box.value); fill($('#problems'), !r.ok && h('div', { class: 'note bad' }, r.problems.map(p => h('div', {}, p)))); return r.ok ? r.manifest : null; }
+let took = null;   // what was made of a sentence, and for which phrases
+function parse() { const r = read(box.value); fill($('#problems'), !r.ok ? h('div', { class: 'note bad' }, r.problems.map(p => h('div', {}, p))) : took?.of === r.manifest.phrases.join('|') && h('div', { class: 'note' }, took.text, took.near && [took.text && ' ', 'Argus reads what people write and has no map. ', h('a', { href: took.near.href }, took.near.name), ` ${took.near.what}.`])); return r.ok ? r.manifest : null; }
 let t; box.addEventListener('input', () => { clearTimeout(t); t = setTimeout(keep, 350); });
 $('#save').onclick = () => download('manifest.toml', box.value, 'application/toml');
 
@@ -61,12 +62,14 @@ function form(m) {
   fill($('#fSources'), Object.entries(SOURCES).map(([id, s]) => h('button', { class: 'pill-b', type: 'button', 'aria-pressed': m.sources.includes(id), onclick: e => { e.currentTarget.setAttribute('aria-pressed', e.currentTarget.getAttribute('aria-pressed') !== 'true'); write(); } }, s.name)));
 }
 /** Returns false, and says what is missing, while the form cannot make a manifest. */
-function write() {
-  const on = [...$('#fSources').children], next = fromForm(base, { phrases: F.phrases.value, prefer: F.prefer.value, exclude: F.exclude.value, days: days.value, sources: Object.keys(SOURCES).filter((_, i) => on[i].getAttribute('aria-pressed') === 'true') }), missing = !next.phrases.length ? 'Write what to look for.' : !next.sources.length ? 'Choose at least one source.' : '';
+function write(over = {}) {
+  const on = [...$('#fSources').children], next = fromForm(base, { phrases: F.phrases.value, prefer: F.prefer.value, exclude: F.exclude.value, days: over.days || days.value, sources: over.sources || Object.keys(SOURCES).filter((_, i) => on[i].getAttribute('aria-pressed') === 'true') }), missing = !next.phrases.length ? 'Write what to look for.' : !next.sources.length ? 'Choose at least one source.' : '';
   if (missing) { fill($('#problems'), h('div', { class: 'note' }, missing)); return false; } box.value = toToml(next); keep(); return true;
 }
 function blank() { fold(false); if (![...mine(), ...PRESETS].some(p => p[1] === box.value) && box.value) data.mine = box.value; box.value = ''; last = null; pills(); fill($('#problems')); fill($('#results'), h('div', { class: 'empty' }, 'Write what to look for, then press “Open the eyes”.')); rest(); form({ name: 'Untitled', language: 'en', phrases: [], prefer: [], require: [], exclude: [], sources: Object.keys(SOURCES), pages: [], perSource: 25, days: 365, minScore: 1 }); F.phrases.focus(); }
-for (const i of Object.values(F)) i.addEventListener('input', () => { clearTimeout(t); t = setTimeout(write, 350); }); days.onchange = write;
+for (const i of Object.values(F)) i.addEventListener('input', () => { clearTimeout(t); t = setTimeout(write, 350); }); days.onchange = () => write();
+/** A whole sentence in the box becomes the subject it is about, before anything is asked. */
+F.phrases.addEventListener('change', () => { const near = nearby(F.phrases.value), said = understood(near ? near.phrase : F.phrases.value), got = said || (near && { phrases: [near.phrase], prefer: [], days: null, sources: null }); if (!got) return; clearTimeout(t); F.phrases.value = got.phrases.join(', '); if (got.prefer.length && !F.prefer.value.trim()) F.prefer.value = got.prefer.join(', '); took = { of: got.phrases.join('|'), text: heard(got), near }; write(got); });
 
 /** Searches one subject and remembers what it found. */
 async function look(m, text, onLane) {
@@ -117,7 +120,7 @@ const eye = (name, note, state = '') => h('div', { class: `eye ${state}` }, h('s
 let show = 'all', find = '', most = 100, asking = null;
 const VIEWS = [['all', 'All'], ['fresh', 'New'], ['kept', 'Kept'], ['out', 'Left out']], NONE = { all: 'Nothing scored high enough. Add phrases, or lower min_score under [limits].', fresh: 'Nothing new since your last run.', kept: 'You have not kept anything yet.', out: 'You have not left anything out.' };
 /** The rows on the screen: the chosen view, through the filter. */
-function shown() { const w = find.toLowerCase(), rows = view(last.results, marksOf(last.name))[show]; return w ? rows.filter(r => [r.title, r.about, ...(r.notes || []).map(n => n.text)].join(' ').toLowerCase().includes(w)) : rows; }
+function shown() { const w = find.trim(), rows = view(last.results, marksOf(last.name))[show]; return w ? rows.filter(r => has([r.title, r.about, ...(r.notes || []).map(n => n.text)].join(' '), w)) : rows; }
 /** The rows on the screen, each group in the place of its best result, or every result by itself. */
 const joined = () => (data.apart ? shown().map(r => ({ head: r, more: [] })) : groups(shown(), lastOf));
 const lined = () => joined().flatMap(g => [g.head, ...g.more.map(x => ({ ...x.r, with: g.head.url }))]);

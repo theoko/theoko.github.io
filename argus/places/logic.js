@@ -1,5 +1,5 @@
 // The places tracker without its page: opening hours, map answers, ideas from Wikipedia, and lists that travel in a link.
-import { isHoliday, move, quiet } from './holidays.js';
+import { isHoliday, move, quiet, shut } from './holidays.js'; import { isZone } from '../../assets/lib/zone.js';
 
 export const CATS = ['eat', 'coffee', 'drink', 'culture', 'outdoors', 'shop', 'other'], VIBES = ['date', 'friends', 'solo', 'work', 'family', 'view', 'late', 'rain'];
 const DAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
@@ -36,9 +36,9 @@ export function readHours(text) {
 /** The hours of an ordinary week, or null when they are unknown. */
 export const parseHours = text => readHours(text)?.week || null;
 /**
- * The hours of one day, "2026-12-25", in a country: a list as in readHours(), or null when nobody can know. On a holiday on which most places close, the hours of an ordinary week say nothing.
+ * The hours of one day, "2026-12-25", in a country: a list as in readHours(), or null when nobody can know. On a holiday on which most places close, the hours of an ordinary week say nothing. shop: a shop or a museum, which in many countries closes on more of them.
  */
-export function hoursOn(r, date, country = '') { return r.dates.get(date.slice(5)) || (isHoliday(date, country) && r.holiday) || (quiet(date, country) ? null : r.week[weekday(date)]); }
+export function hoursOn(r, date, country = '', shop = false) { return r.dates.get(date.slice(5)) || (isHoliday(date, country) && r.holiday) || ((shop ? shut : quiet)(date, country) ? null : r.week[weekday(date)]); }
 export const weekday = date => (new Date(date + 'T12:00Z').getUTCDay() + 6) % 7;
 const LONGEST = 10 * 60;
 /**
@@ -49,10 +49,10 @@ export function look(day, before, minute, usual = []) {
   const late = l => (l || []).map(([a, b]) => [a - 1440, b == null ? null : b - 1440]), all = [...(day || []), ...late(before)], on = all.filter(([a, b]) => b != null && minute >= a && minute < b).sort((a, b) => b[1] - a[1])[0]; if (on) return { open: true, from: on[0], to: on[1] };
   const since = all.find(([a, b]) => b == null && minute >= a && minute < a + LONGEST); return since ? { open: null, from: since[0] } : { open: !day || (!before && late(usual).some(([, b]) => b > minute)) ? null : false };
 }
-/** Is it open on a day (0 is Monday) at a minute of that day? Without a minute: does it open at all? With a date, that day's own hours count. null when the hours are unknown. */
-export function openAt(hours, day, minute = null, date = '') {
-  const r = readHours(hours); if (!r) return null; const now = date ? hoursOn(r, date) : r.week[day]; if (minute == null) return now && now.length > 0;
-  return look(now, date ? hoursOn(r, move(date, -1)) : r.week[(day + 6) % 7], minute, r.week[(day + 6) % 7]).open;
+/** Is it open on a day (0 is Monday) at a minute of that day? Without a minute: does it open at all? With a date, that day's own hours count, and the holidays of the country. null when the hours are unknown. */
+export function openAt(hours, day, minute = null, date = '', country = '', shop = false) {
+  const r = readHours(hours); if (!r) return null; const now = date ? hoursOn(r, date, country, shop) : r.week[day]; if (minute == null) return now && now.length > 0;
+  return look(now, date ? hoursOn(r, move(date, -1), country, shop) : r.week[(day + 6) % 7], minute, r.week[(day + 6) % 7]).open;
 }
 
 const KINDS = [['coffee', /^(cafe|coffee|tea|ice_cream|bakery|pastry|confectionery)$/], ['drink', /^(bar|pub|biergarten|nightclub|wine_bar|brewery|winery|wine)$/], ['eat', /^(restaurant|fast_food|food_court|deli|marketplace)$/], ['culture', /^(museum|gallery|theatre|cinema|arts_centre|library|artwork|monument|memorial|castle|ruins|archaeological_site|place_of_worship|concert_hall|music_venue|opera_house|church|cathedral|attraction|planetarium)$/], ['outdoors', /^(park|garden|viewpoint|beach|peak|nature_reserve|playground|picnic_site|marina|zoo|aquarium|pitch|sports_centre|bay|island|waterfall|water|wood)$/]];
@@ -95,13 +95,13 @@ export function cleanSpot(x) {
   if (!x || typeof x !== 'object') return null; const name = text(x.name, 120); if (!name) return null; const lat = +x.lat, lon = +x.lon, at = x.lat != null && x.lon != null && x.lat !== '' && Math.abs(lat) <= 90 && Math.abs(lon) <= 180;
   return { name, cat: CATS.includes(x.cat) ? x.cat : 'other', vibes: (Array.isArray(x.vibes) ? x.vibes : []).filter(v => VIBES.includes(v)), about: text(x.about, 400), notes: String(x.notes ?? '').trim().slice(0, 2000), address: text(x.address, 200), lat: at ? lat : null, lon: at ? lon : null, hours: text(x.hours, 300), url: web(x.url), from: web(x.from), img: web(x.img), osm: /^[NWR]\d+$/.test(x.osm) ? x.osm : '', status: ['want', 'been', 'archived'].includes(x.status) ? x.status : 'want' };
 }
-export const cleanCity = c => { const name = text(c?.name, 80), lat = +c?.lat, lon = +c?.lon; return name && c.lat != null && c.lon != null && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? { name, country: text(c.country, 60), lat, lon } : null; };
+export const cleanCity = c => { const name = text(c?.name, 80), lat = +c?.lat, lon = +c?.lon; return name && c.lat != null && c.lon != null && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? { name, country: text(c.country, 60), lat, lon, ...(isZone(c.tz) && { tz: c.tz }) } : null; };
 
 /** The cities that a new visitor starts with. */
-export const START = [['New York', 'United States', 40.7484, -73.9857], ['Athens', 'Greece', 37.9756, 23.7348], ['Boston', 'United States', 42.3554, -71.0605]].map(([name, country, lat, lon]) => ({ id: name.toLowerCase().replace(/\W/g, '-'), name, country, lat, lon }));
+export const START = [['New York', 'United States', 40.7484, -73.9857, 'America/New_York'], ['Athens', 'Greece', 37.9756, 23.7348, 'Europe/Athens'], ['Boston', 'United States', 42.3554, -71.0605, 'America/New_York']].map(([name, country, lat, lon, tz]) => ({ id: name.toLowerCase().replace(/\W/g, '-'), name, country, lat, lon, tz }));
 /** Puts spots into the city of that name nearby, or into a new one. Known names are not added twice. Says how many were new and where they went. */
 export function addSpots(data, c, spots, { uid, now = new Date().toISOString() }) {
-  if (!c) return { n: 0, city: null }; let to = data.cities.find(x => meters(x, c) < 25000); if (!to) data.cities.push(to = { ...c, id: uid() }); let n = 0;
+  if (!c) return { n: 0, city: null }; let to = data.cities.find(x => meters(x, c) < 25000); if (!to) data.cities.push(to = { ...c, id: uid() }); for (const k of ['country', 'tz']) if (!to[k] && c[k]) to[k] = c[k]; let n = 0;
   for (const { clean, added } of spots.map(s => ({ clean: cleanSpot(s), added: s?.added })).filter(s => s.clean)) { if (data.spots.some(x => x.city === to.id && x.name.toLowerCase() === clean.name.toLowerCase() && (!x.osm || !clean.osm || x.osm === clean.osm))) continue; data.spots.push({ ...clean, id: uid(), city: to.id, added: typeof added === 'string' ? added : now, checked: '', news: '' }); n++; } return { n, city: to };
 }
 

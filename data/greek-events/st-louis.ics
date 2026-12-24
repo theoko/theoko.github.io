@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: St. Louis
+X-WR-TIMEZONE:America/Chicago
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:13fjrsy-12cf34l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T000000Z
+DTEND:20270101T040000Z
+SUMMARY:Vigil for St. Basil\; Vespers\, Matins\, and Divine Liturgy
+LOCATION:405 Huntwood Rd. Swansea\, IL 62226
+DESCRIPTION:Saint Constantine and Saint Helen Church
+URL:https://www.ssconstantinehelen.org/calendar-of-events/2026/12/31/vigil
+ -for-st-basil-vespers-matins-and-divine-liturgy
+END:VEVENT
+END:VCALENDAR

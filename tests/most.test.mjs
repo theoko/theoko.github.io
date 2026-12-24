@@ -1,0 +1,13 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { mostGreek } from '../tsearch/most.js'; import { Engine } from '../tsearch/engine.js'; import { build } from '../tsearch/build.js';
+test('most: the Greek ways to say the most of something become the English of the pages', () => {
+  for (const [q, x] of [['ποιος είναι ο πιο ψηλός άνθρωπος', 'ποιος είναι ο tallest άνθρωπος'], ['το πιο δημοφιλές άθλημα', 'το most popular άθλημα'], ['η δημοφιλέστερη γλώσσα', 'η most popular γλώσσα'], ['η πλουσιότερη χώρα', 'η richest χώρα'], ['το βαθύτερο σημείο', 'το deepest σημείο'], ['το πιο βαρύ ζώο', 'το heaviest ζώο'], ['η παλιότερη πόλη της Ευρώπης', 'η oldest πόλη της Ευρώπης'], ['ο μεγαλύτερος πλανήτης', 'ο largest πλανήτης'], ['ο νεότερος πρόεδρος', 'ο youngest πρόεδρος'], ['Η ΠΙΟ ΠΟΛΥΠΛΗΘΗΣ ΧΩΡΑ', 'Η most populous ΧΩΡΑ']]) assert.equal(mostGreek(q), x, q);
+});
+test('most: what only looks like it stays', () => { for (const q of ['πώς να τρέχω πιο γρήγορα', 'η νέα τάξη πραγμάτων', 'ο κοινός τόπος', 'το μεγάλο νησί', 'ο δεύτερος παγκόσμιος πόλεμος', 'η υστερία', 'η νεότερη ιστορία της Ελλάδας', 'τα νεότερα', 'largest city', '', 'πιο']) assert.equal(mostGreek(q), q, q); });
+test('most: the search answers them, and a name with such a word stays a name', () => {
+  const docs = [['Country', 'A country is a land with a state of its own.', 'Χώρα'], ['Examplia', 'Examplia is a country in the south. It is the richest country in the world, with a small population.', 'Παραδειγμία'], ['Samplia', 'Samplia is a country in the north. It is the second-richest country in the world.', 'Δοκιμία'], ['Pliny the Younger', 'Pliny the Younger was a lawyer and an author of Rome.', 'Πλίνιος ο Νεότερος'], ['Pliny the Elder', 'Pliny the Elder was a naturalist of Rome.', 'Πλίνιος ο Πρεσβύτερος']];
+  const e = new Engine(docs, build(docs.map(([t, b, g]) => ({ t, b, e: g, links: [] })), { k: 2 })); for (const q of ['ποια είναι η πλουσιότερη χώρα', 'η πιο πλούσια χώρα', 'ποια χώρα είναι η πλουσιότερη']) assert.equal(e.search(q).hits[0].d.t, 'Examplia', q); assert.equal(e.search('Πλίνιος ο Νεότερος').about, 3); assert.equal(e.search('χώρα').about, 0);
+});
+test('most: a Greek verb is not a city that sounds like it', () => {
+  const docs = [['Milan', 'Milan is a city in the north of Italy.', 'Μιλάνο'], ['Brazil', 'Brazil is a country where people speak Portuguese.', 'Βραζιλία']], e = new Engine(docs, build(docs.map(([t, b, g]) => ({ t, b, e: g, links: [] })), { k: 2 }));
+  const names = q => e.read(q).found.map(f => e.docs[f.i].t); assert.deepEqual(names('τι γλώσσα μιλάνε στη Βραζιλία'), ['Brazil']); assert.deepEqual(names('Μιλάνο'), ['Milan']); assert.deepEqual(names('ταξίδι στο Μιλάνο'), ['Milan']);
+});

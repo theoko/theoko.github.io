@@ -8,6 +8,11 @@ on:
     - cron: "52 16 * * *"
     - cron: "37 20 * * *"
   workflow_dispatch:
+    inputs:
+      only:
+        description: One folder of data/ to collect, such as prizes. Empty for all of them.
+        type: string
+        default: ""
   push:
     paths:
       - ".github/workflows/refresh-data.yml"
@@ -18,8 +23,10 @@ on:
       - "!scripts/check-registry.mjs"
       - "!scripts/heads.mjs"
       - "!scripts/due.mjs"
+      - "!scripts/docs.mjs"
       - "stock-trends/parse.js"
       - "stock-trends/daily.js"
+      - "stock-trends/title.js"
       - "stock-trends/market.js"
       - "stock-trends/deals.js"
       - "stock-trends/backtest.js"
@@ -35,10 +42,14 @@ on:
       - "stock-trends/curve.js"
       - "stock-trends/year.js"
       - "stock-trends/sales.js"
+      - "stock-trends/late.js"
+      - "stock-trends/press.js"
       - "stock-trends/options.js"
       - "greek-events/extract.js"
       - "greek-events/kinds.js"
+      - "greek-events/routine.js"
       - "greek-events/parades.js"
+      - "greek-events/daynames.js"
       - "greek-events/clock.js"
       - "greek-events/links.js"
       - "greek-events/readers.js"
@@ -48,24 +59,34 @@ on:
       - "tsearch/pdf.js"
       - "argus/guard.js"
       - "argus/places/holidays.js"
+      - "assets/lib/zone.js"
+      - "greek-events/feasts.js"
+      - "tsearch/days.js"
+      - "tsearch/figures.js"
+      - "tsearch/lands.js"
       - "argus/places/logic.js"
       - "greek-events/big.js"
       - "greek-events/sites.js"
       - "assets/lib/deribit.js"
       - "0dte/history.js"
       - "greek-events/cities.js"
+      - "greece-news-sites/logic.js"
+      - "greece-news-sites/seed.js"
       - "greek-events/food.js"
       - "dev-env-ai/doctor.js"
       - "dev-env-ai/files.js"
       - "dev-env-ai/registry.js"
       - "dev-env-ai/linux.js"
       - "dev-env-ai/start.js"
+      - "dev-env-ai/frameworks.js"
+      - "dev-env-ai/whole.js"
       - "tsearch/build.js"
       - "tsearch/text.js"
       - "tsearch/pack.js"
       - "tsearch/seeds.js"
       - "tsearch/names.js"
       - "tsearch/notes.json"
+      - "tsearch/prizes.js"
 
 permissions:
   contents: read
@@ -113,6 +134,8 @@ jobs:
           - { name: Tool versions, folder: versions, run: "node scripts/versions.mjs" }
           - { name: Market value, folder: valuation, run: "node scripts/valuation.mjs" }
           - { name: Interest rates, folder: rates, run: "node scripts/rates.mjs" }
+          - { name: Greek news sites, folder: greek-news, run: "node scripts/greek-news.mjs" }
+          - { name: Prizes, folder: prizes, run: "node scripts/prizes.mjs" }
           - { name: Fund holdings, folder: funds, run: "node --max-old-space-size=8192 scripts/funds.mjs && node --max-old-space-size=8192 scripts/funds-past.mjs" }
     steps:
       - uses: actions/checkout@v5
@@ -123,10 +146,11 @@ jobs:
         with:
           node-version: 22
       - name: Install PDF tools
-        if: matrix.folder == 'stock-trends' || matrix.folder == 'house'
+        if: (!inputs.only || inputs.only == matrix.folder) && (matrix.folder == 'stock-trends' || matrix.folder == 'house')
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils unzip
       - name: Collect
         id: collect
+        if: ${{ !inputs.only || inputs.only == matrix.folder }}
         continue-on-error: true
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
@@ -134,10 +158,11 @@ jobs:
       - name: Open every page with it
         # GitHub Pages publishes every push at once, so a page that the new data breaks has to be found before.
         id: open
+        if: steps.collect.outcome != 'skipped'
         continue-on-error: true
         run: node scripts/open-pages.mjs
       - name: Save what changed
-        if: steps.open.outputs.broken != 'true'
+        if: steps.collect.outcome != 'skipped' && steps.open.outputs.broken != 'true'
         env:
           FOLDER: ${{ matrix.folder }}
           NAME: ${{ matrix.name }}
@@ -160,7 +185,7 @@ jobs:
     # The lines on the home page come from what the jobs above wrote.
     name: Home page
     needs: [due, collect]
-    if: always() && needs.due.outputs.go == 'true'
+    if: always() && needs.due.outputs.go == 'true' && !inputs.only
     runs-on: ubuntu-latest
     permissions:
       contents: write

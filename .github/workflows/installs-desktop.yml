@@ -1,6 +1,7 @@
 name: Real installs on Mac and Windows
 
 # Installs every tool of Dev Env AI on a Mac and on Windows with the script of the page, asks each one for its version, and takes them away again with the second script.
+# It also makes a new project with every framework, starts it, and asks its address for an answer.
 # These machines belong to GitHub and are thrown away afterwards. No terms are accepted here: a package that asks for that is reported and left out.
 # It takes up to an hour, so it runs only when something about those commands changes, or when you start it by hand.
 on:
@@ -8,10 +9,17 @@ on:
     branches: ["**"]
     paths:
       - dev-env-ai/registry.js
+      - dev-env-ai/lines.js
       - dev-env-ai/planner.js
       - dev-env-ai/doctor.js
       - dev-env-ai/move.js
       - dev-env-ai/undo.js
+      - dev-env-ai/whole.js
+      - dev-env-ai/start.js
+      - dev-env-ai/frameworks.js
+      - scripts/try-start.mjs
+      - scripts/try-start-win.mjs
+      - scripts/lib/mac.mjs
       - scripts/try-desktop.mjs
       - .github/workflows/installs-desktop.yml
   workflow_dispatch:
@@ -24,6 +32,9 @@ on:
       tools:
         description: Only these tools, with spaces between them, such as "mongodb redis". Empty for all.
         type: string
+      start:
+        description: Only make and start these frameworks, such as "Django Rails", or node, python or other.
+        type: string
 
 permissions:
   contents: read
@@ -31,6 +42,7 @@ permissions:
 jobs:
   desktop:
     name: ${{ matrix.system }}
+    if: ${{ !inputs.start }}
     runs-on: ${{ matrix.system == 'mac' && 'macos-latest' || 'windows-latest' }}
     timeout-minutes: 120
     strategy:
@@ -48,3 +60,51 @@ jobs:
         env:
           TOOLS: ${{ inputs.tools }}
         run: node scripts/try-desktop.mjs ${{ matrix.system }}
+
+  start:
+    name: start (${{ matrix.system }}, ${{ matrix.group }})
+    if: ${{ !inputs.tools }}
+    runs-on: ${{ matrix.system == 'mac' && 'macos-latest' || 'windows-latest' }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        system: ${{ fromJSON((inputs.system == 'mac' && '["mac"]') || (inputs.system == 'win' && '["win"]') || '["mac","win"]') }}
+        group: ${{ inputs.start && fromJSON('["some"]') || fromJSON('["node", "python", "other"]') }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Every new project starts and answers
+        env:
+          NAMES: ${{ inputs.start || matrix.group }}
+        shell: bash
+        run: node scripts/try-start${{ matrix.system == 'mac' && '.mjs mac' || '-win.mjs' }} $NAMES
+
+  lines:
+    name: ${{ matrix.system }}, single lines
+    if: ${{ !inputs.tools && !inputs.start }}
+    runs-on: ${{ matrix.system == 'mac' && 'macos-latest' || 'windows-latest' }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        system: ${{ fromJSON((inputs.system == 'mac' && '["mac"]') || (inputs.system == 'win' && '["win"]') || '["mac","win"]') }}
+        include:
+          - { system: mac, tools: "node@22 python@3.12 java@17 dotnet@8 postgres@16 php@8.3 ruby@3.3" }
+          - { system: win, tools: "node@22 python@3.12 java@17 dotnet@8 postgres@16 php@8.3 ruby@3.3" }
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: A line that somebody names is the one that comes
+        run: node scripts/try-desktop.mjs ${{ matrix.system }} ${{ matrix.tools }}
+      - name: Older ones that only another way brings
+        if: ${{ !cancelled() }}
+        run: node scripts/try-desktop.mjs ${{ matrix.system }} node@20 python@3.9

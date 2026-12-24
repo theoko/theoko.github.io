@@ -1,0 +1,16 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { found, neat, nutrition, read, table, titles } from '../tsearch/nutrition.js';
+const ask = q => { const x = nutrition(q); return x && [x.part, x.food, x.grams, x.sure]; };
+test('nutrition: which food, which part of it and how much of it', () => {
+  for (const [q, l] of [['calories in a banana', ['energy', 'banana', 0, true]], ['How many calories does a big mac have?', ['energy', 'big mac', 0, true]], ['banana calories', ['energy', 'banana', 0, true]], ['calories 2 eggs', ['energy', 'eggs', 0, false]], ['how much protein in 200g chicken', ['protein', 'chicken', 200, true]], ['how much vitamin c is in an orange', ['vitc', 'orange', 0, true]], ['calories in 1.5 kg of feta', ['energy', 'feta', 1500, true]], ['nutrition facts of rice', ['energy', 'rice', 0, true]],
+    ['Πόσες θερμίδες έχει μια μπανάνα;', ['energy', 'μπανάνα', 0, true]], ['θερμίδες σε 100 γρ ρύζι', ['energy', 'ρύζι', 100, true]], ['πόση πρωτεΐνη έχει το αυγό', ['protein', 'αυγό', 0, true]], ['λιπαρά φέτας', ['fat', 'φέτας', 0, false]], ['how much water is in a watermelon', ['water', 'watermelon', 0, true]]]) assert.deepEqual(ask(q), l, q);
+  for (const q of ['how many calories should i eat', 'how many calories do i burn walking', 'calories per day', 'calories burned running', 'protein', 'iron man', 'water in the sahara', 'fat cat', 'high protein foods', 'calorie deficit', '']) assert.equal(ask(q), null, q);
+});
+const PAGE = 'Blonk is a fruit.\n{{Nutritional value\n| name = Blonks, raw <!-- not cooked -->\n| kJ = 418.4\n| fat = {{convert|0.3|g|oz}}\n| protein=1.1 g<ref name="a">x=2|y {{z}}</ref>\n| carbs=[[Starch|23 g]]\n| vitC_mg=8.7\n| vitB12_ug = 2\n| sugars=\n}}\n{{Nutritional value | kJ=1 }}';
+test('nutrition: the table of a page', () => {
+  const f = read(table(PAGE)); assert.equal(f.name, 'Blonks, raw'); assert.equal(f.per, 100); assert.equal(Math.round(f.of('energy').v), 100); assert.deepEqual([f.of('fat'), f.of('protein'), f.of('carbs'), f.of('vitc'), f.of('vitb12')], [{ v: 0.3, unit: 'g' }, { v: 1.1, unit: 'g' }, { v: 23, unit: 'g' }, { v: 8.7, unit: 'mg' }, { v: 2, unit: 'µg' }]); assert.equal(f.of('sugars'), null); assert.equal(f.of('iron'), null);
+  const kcal = read(table('{{Infobox nutritional value|kcal=250|serving_size=1 blonk (50 g)}}')); assert.deepEqual([kcal.of('energy').v, kcal.per], [250, 50]); assert.equal(read(table('{{nutritional value|kJ={{convert|90|kcal|kJ|abbr=on}}|serving size=1 slice}}')).of('energy').v, 90); assert.equal(read(table('{{nutritional value|kJ=9|serving size=1 slice}}')).per, 0);
+  assert.equal(table('{{Infobox fruit|kJ=3}}'), null); assert.equal(table('{{Nutritional value|kJ=3'), null); assert.equal(table(undefined), null); assert.equal(read(table('{{nutritional value|kJ=}}')).of('energy'), null);
+});
+test('nutrition: the first page with the number, and the names that a page can have', () => {
+  const pages = new Map([['Blonk', 'no table'], ['Blonk as food', PAGE]]); assert.equal(found('energy', pages).title, 'Blonk as food'); assert.equal(found('zinc', pages), null); assert.deepEqual(titles('egg', ['Egg']), ['Egg', 'Egg as food', 'Egg (fruit)', 'Egg (food)']); assert.deepEqual(titles('μπλονκ'), []); assert.deepEqual([95.61, 1234.5, 0.034, 1.09].map(neat), ['95.6', '1,235', '0.034', '1.1']);
+});

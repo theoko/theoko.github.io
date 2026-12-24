@@ -6,19 +6,6 @@ X-WR-CALNAME:Greek events: Tampa and Tarpon Springs
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1a531mj-1q8ydtt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T230000Z
-DTEND:20261224T010000Z
-SUMMARY:Ss Raphael\, Nichols & Irene Presents The Redemption of Scrooge\, 
- as Told Through the Birth of Christ
-DESCRIPTION:Annual Eve before Christmas Eve Concert and Living Nativity Fe
- aturing 80 Musicians\, Actors\, Instrumentalists\, Narrators and Readers 
- Doors Open at 5:45 PM. Reception to Follow.\nSaints Raphael\, Nicholas & 
- Irene Greek Orthodox Church
-URL:https://straphael.fl.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1s39nxv-13z9i0c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T233000Z
@@ -219,15 +206,6 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:2fqq4v-uvm393@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270113T150000Z
-DTEND:20270113T180000Z
-SUMMARY:Homeschool Co-Op
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6689972/date/2027-01-13
-END:VEVENT
-BEGIN:VEVENT
 UID:16e3ed2-1csopze@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270114
@@ -244,15 +222,6 @@ DTEND;VALUE=DATE:20270118
 SUMMARY:AHEPA Selling Loukoumades for St. Jude
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:v8xcv9-6rv9n1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270120T150000Z
-DTEND:20270120T180000Z
-SUMMARY:Homeschool Co-Op
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6689972/date/2027-01-20
 END:VEVENT
 BEGIN:VEVENT
 UID:56pker-16firvl@greek-community-events
@@ -454,6 +423,16 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270516T140000Z
 DTEND:20270516T150000Z
 SUMMARY:End of Ministry Year Celebration
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cgwbe4-maneei@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:Hope and Joy - End of Year Gradution and Luncheon after Divine Lit
+ urgy
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT

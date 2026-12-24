@@ -1,0 +1,779 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Cleveland
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:1gzd40c-q43phv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T003000Z
+DTEND:20261225T020000Z
+SUMMARY:Christmas Eve Reception
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
+URL:https://www.stsconstantine.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1u7qar2-12eflbs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270106
+SUMMARY:OCT Upstream College Conference in Wewoka\, OK
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:c14y4q-1ot5hf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Vasiloptia Sunday
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pb85l0-13ren8p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T153000Z
+DTEND:20270103T163000Z
+SUMMARY:Vasilopita Cutting
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i486aa-1ram1xl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T223000Z
+DTEND:20270107T003000Z
+SUMMARY:Greek School Lessons Resume New Year Celebration & Cutting of Vasi
+ lopita
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:12thb9a-1sujwc7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T230000Z
+DTEND:20270110T010000Z
+SUMMARY:St Kyranna cooking class
+LOCATION:Cathedral Center\; upstairs kitchen
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
+URL:https://www.stsconstantine.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r7sbmi-14mfkdj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Cutting of the Vasilopita
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:fwq0s7-1w986ln@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T160000Z
+DTEND:20270110T200000Z
+SUMMARY:Baklava Workshop
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ombbih-1p7m761@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270111T230000Z
+DTEND:20270112T010000Z
+SUMMARY:Blessed and Bonded
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1n9b2ej-1r2yldc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T173000Z
+DTEND:20270114T193000Z
+SUMMARY:Sunshine Lunch
+LOCATION:Cheesecake Factory
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
+URL:https://www.stsconstantine.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:wq6y06-1j0td9p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T233000Z
+DTEND:20270119T003000Z
+SUMMARY:COCA
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18rzu0v-9wrq9f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T140000Z
+DTEND:20270120T210000Z
+SUMMARY:Galaktoboureko Workshop
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lfeu8-17uw8bh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Parish Leadership Conference at the metropolis session
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v158vb-17uw8bh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Winter Parish Retreat
+DESCRIPTION:Winter Parish Retreat with Fr. Stavros Akrotiriotakis. Theme i
+ s “Let Not YourHearts be Troubled – Encouragement Through the Journey
+  of Life.” Learn more...\nSaint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1avqxuz-1y0xrsw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Godparent Sunday
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:x0ysal-14elng6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T171500Z
+DTEND:20270124T191500Z
+SUMMARY:Library Movie
+LOCATION:Fellowship Hall
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
+URL:https://www.stsconstantine.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sdnvi8-1yuwkvt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270131
+SUMMARY:Youth and Camp Workers Conference
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1alo6o1-110efcy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Godparent Sunday
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12fm8fp-110efcy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Greek Letters Program/Open House
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:12s5xd3-110efcy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Oratorical Education Sunday
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:128rw0u-1kvaerr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T190000Z
+DTEND:20270131T210000Z
+SUMMARY:HOPE JOY Dive for the Cross
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:boevoq-10recdq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270208
+SUMMARY:1st GOYA Tournament
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fenv8s-10recdq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270208
+SUMMARY:GOYA Basketball Tournament 1 at Holy Trinity\, Pittsburgh or Saint
+  Demetrios\, Rocky River
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ic6kx0-1jwgqmp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:GOYA BB Tournament
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
+URL:https://www.stsconstantine.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pf5b6z-gwve56@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T000000Z
+DTEND:20270207T170000Z
+SUMMARY:Metropolis GOYA Basketball Tournament
+LOCATION:St. Demetrios Greek Orthodox Church\, 22909 Center Ridge Rd\, Roc
+ ky River\, OH 44116\, USA
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:j65dzx-1j2hxjs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:GOYA BB Tournament
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
+URL:https://www.stsconstantine.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cbok2r-14jb5sq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T161500Z
+DTEND:20270207T173000Z
+SUMMARY:Loukoumades sale
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:j8uccl-14lc68u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270208T140000Z
+DTEND:20270208T210000Z
+SUMMARY:Kourambiethes Workshop
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:b70igo-fzccix@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270209T170000Z
+DTEND:20270209T210000Z
+SUMMARY:Senior Lunch
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7lisee-9xn80o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270212T220000Z
+DTEND:20270213T010000Z
+SUMMARY:Fish Fry Begins
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:14ebk22-rrxzyn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270216T150000Z
+DTEND:20270216T210000Z
+SUMMARY:Koulourakia & Paximathia Workshop
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fes0fh-yjedbz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270221
+SUMMARY:GOYA Basketball Tournament 2 at Saint Haralambos\, Canton
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vldi3r-fy7bug@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:GOYA Tournament
+LOCATION:St. Haralambos Greek Orthodox Church\, 251 25th St NW\, Canton\, 
+ OH 44709\, USA
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
+URL:https://www.stsconstantine.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:18bs7eq-1cab5f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270220T000000Z
+DTEND:20270221T030000Z
+SUMMARY:Metropolis GOYA Basketball Tournament
+LOCATION:St. Haralambos Greek Orthodox Church\, 251 25th St NW\, Canton\, 
+ OH 44709\, USA
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yl0gnr-1hee0e0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:GOYA Tournament
+LOCATION:St. Haralambos Greek Orthodox Church\, 251 25th St NW\, Canton\, 
+ OH 44709\, USA
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
+URL:https://www.stsconstantine.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:11tcz3g-55c1lb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270220T200000Z
+DTEND:20270220T230000Z
+SUMMARY:Stewardship Outreach at St Herman's House
+LOCATION:St. Herman House - FOCUS Cleveland\, 4410 Franklin Blvd\, Clevela
+ nd\, OH 44113\, USA
+DESCRIPTION:Will be using the St Herman Kitchen\nSaint Paul Greek Orthodox
+  Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1d4n7z-h67bah@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270302T140000Z
+DTEND:20270302T210000Z
+SUMMARY:Tsourekia Bread
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1u2iyn4-t21pbj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270308
+SUMMARY:GOYA Basketball Tournament 3 at Holy Cross\, Pittsburgh or Saints 
+ Constantine and Helen\, Reading
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:iebs5u-7ki6z7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270306T000000Z
+DTEND:20270307T170000Z
+SUMMARY:Metropolis GOYA Basketball Tournament
+LOCATION:Holy Cross Greek Orthodox Church\, 123 Gilkeson Rd\, Pittsburgh\,
+  PA 15228\, USA
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pqwjjq-xso52f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270308T140000Z
+DTEND:20270308T210000Z
+SUMMARY:Finikia Workshop
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19ggqzd-14ev93c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270309T170000Z
+DTEND:20270309T210000Z
+SUMMARY:Senior Lunch
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:n50k1o-si5nfk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Northwestern HOPE/JOY Lenten Mini Retreat at Saint Paul\, North Ro
+ yalton
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t9r7be-si5nfk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Tentative Greek School Apokriatiko Glendi
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:bw1uwj-1u0nxh3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270313T140000Z
+DTEND:20270313T190000Z
+SUMMARY:HOPE | JOY Regional Lenten Mini Retreat
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q0klx4-16lnbjx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Loukoumades Sale
+DESCRIPTION:Help support our Greek School by purchasing loukoumades and fr
+ appes during coffee social!\nSaint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hfg75c-mnqvct@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270314T150000Z
+DTEND:20270314T151500Z
+SUMMARY:Greek Independence Day Program
+DESCRIPTION:Our Greek School students will present a Greek Independence Da
+ y program following Liturgy\nSaint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bqbl0h-2fkzwy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270317T210000Z
+DTEND:20270317T223000Z
+SUMMARY:Presanctified Liturgy followed by Lenten Dinner
+DESCRIPTION:Philoptochos will be sponsoring the meal\nSaint Paul Greek Ort
+ hodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sgog5h-b3tlzj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270319T140000Z
+DTEND:20270319T200000Z
+SUMMARY:Baking & Cupping Workshop
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:twuvo5-v0586a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:Southwestern HOPE/JOY Lenten Mini Retreat at St. Spyridon\, Clarks
+ burg
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r8u1az-1kfiefv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270320T143000Z
+DTEND:20270320T160000Z
+SUMMARY:St Theodore reception
+LOCATION:Fellowship Hall
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
+URL:https://www.stsconstantine.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:om1gix-qrcw82@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270321T160000Z
+DTEND:20270321T170000Z
+SUMMARY:Scholarship luncheon.
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4ivjzo-tw6tee@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270324
+DTEND;VALUE=DATE:20270326
+SUMMARY:Philoptochs Bake Sale
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14k8dpj-1my5j4q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270325T133000Z
+DTEND:20270325T173000Z
+SUMMARY:Annunciation Liturgy & luncheon
+LOCATION:Annunciation Greek Orthodox Church\, 2187 West 14th St\, Clevelan
+ d\, OH 44113\, United States
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
+URL:https://www.stsconstantine.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:15b85f8-1mzaw3y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270326T210000Z
+DTEND:20270326T220000Z
+SUMMARY:Last Fish Fry
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:56ya01-znb6uf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270327T150000Z
+DTEND:20270327T170000Z
+SUMMARY:Greek Independence Day Parade
+LOCATION:Annunciation Greek Orthodox Church\, 2187 W 14th St\, Cleveland\,
+  OH 44113\, USA
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14u8ada-x821q2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Parish Oratorical Festival
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:fovawv-1jbpop0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270407T210000Z
+DTEND:20270407T223000Z
+SUMMARY:Presanctified Liturgy followed by Lenten Dinner
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1al6td4-188q16k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270412
+SUMMARY:GOYA Spring Retreat at Camp Nazareth
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:frh44q-188q16k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270412
+SUMMARY:Young Adult Spring Retreat at Camp Nazareth
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:t90xhr-1ejf164@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270409T230000Z
+DTEND:20270411T150000Z
+SUMMARY:Metropolis GOYA Spring Retreat
+LOCATION:Camp Nazareth\, 339 Pew Rd\, Mercer\, PA 16137\, USA
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bljx86-19mkw5g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270419
+SUMMARY:Young Adult Spring Retreat at Camp Nazareth
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wf7bwy-1vsrc2s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270416T230000Z
+DTEND:20270418T160000Z
+SUMMARY:Metropolis Young Adult Retreat
+LOCATION:Camp Nazareth\, 339 Pew Rd\, Mercer\, PA 16137\, USA
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xeg9me-19wkhuf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:Metropolis Oratorical Festival
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xdz6i4-19wkhuf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:Metropolis Oratorical Festival - Center.
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qe3q8i-1kac5t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270423T213000Z
+DTEND:20270423T223000Z
+SUMMARY:Making of the Palms
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:13qj0cf-lt0sx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270423T220000Z
+DTEND:20270424T000000Z
+SUMMARY:GOYA Lenten Retreat and Palm Making
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kxydzz-ajrpvy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T160000Z
+DTEND:20270424T170000Z
+SUMMARY:Hope/Joy Retreat
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:7w3cab-1rw65rs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270429T143000Z
+DTEND:20270429T153000Z
+SUMMARY:Egg Dying
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qzmbll-165tbo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T150000Z
+DTEND:20270430T183000Z
+SUMMARY:Holy Friday Retreat
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vclih0-1ai3rcr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T160000Z
+DTEND:20270430T170000Z
+SUMMARY:Youth Retreat
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vn9xqh-1082crg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T150000Z
+DTEND:20270502T160000Z
+SUMMARY:Agape Service 11:00\, Followed by Easter Egg Hunt
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:orabl3-7nz1k4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T150000Z
+DTEND:20270502T153000Z
+SUMMARY:Egg Hunt
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:o6ygcv-egpa2r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270511T153000Z
+DTEND:20270511T160000Z
+SUMMARY:Agape Ovens
+DESCRIPTION:Meal provided for those with special circumstances. Contact 
+ … with any questions.\nSaint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17dvibc-nrkngc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:St. Photios Awards Banquet
+LOCATION:Doubletree by Hilton\, Pittsburgh-Cranberry\, Mars\, PA
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rxchrh-1hbtipp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:Sunday School Certificate Program
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:p2zh8f-sgtt40@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270517T223000Z
+DTEND:20270517T233000Z
+SUMMARY:COCA
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ndiwru-yctg7z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270521T153000Z
+DTEND:20270521T170000Z
+SUMMARY:Nameday Luncheon
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
+URL:https://www.stsconstantine.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:16o3wew-1qvoy5q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:GOYA Sand Volleyball Tournament
+LOCATION:Sandbox Volleyball Club\, 1 Eagle Valley Ct\, Broadview Heights\,
+  OH 44147\, USA
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uwstvr-1gqn2li@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270522T190000Z
+DTEND:20270522T220000Z
+SUMMARY:Stewardship Outreach at St Herman House
+LOCATION:St. Herman House - FOCUS Cleveland\, 4410 Franklin Blvd\, Clevela
+ nd\, OH 44113\, USA
+DESCRIPTION:Will be using the St Herman Kitchen\nSaint Paul Greek Orthodox
+  Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fbs88t-1r5ojup@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:Graduate Sunday
+DESCRIPTION:Honoring all High School and College Graduates\nSaint Paul Gre
+ ek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:r38ctm-fpq1p2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270719
+SUMMARY:Grecian Festival
+LOCATION:4548 West Wallings Road\, North Royalton
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/festival/festival
+END:VEVENT
+END:VCALENDAR

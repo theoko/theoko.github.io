@@ -1,5 +1,5 @@
 // Answers that are not plain page results: how two things connect, which project is meant, what the filings say about a company. No DOM here.
-import { words } from './text.js';
+import { words } from './text.js'; import { timely } from '../stock-trends/late.js';
 
 export const PROJECTS = [
   { id: 'tsearch', name: 'tSearch', about: 'The search engine you are using: a crawler, an index, a ranking made of words, meaning and links, and a map of how the pages connect.', keys: 'search engine teddy tsearch crawler elasticsearch laravel java index' },
@@ -9,13 +9,38 @@ export const PROJECTS = [
   { id: '0dte', name: '0DTE Research Lab', about: 'Tests rules for options that expire the same day, with an opening range, dealer gamma and an honest result.', keys: '0dte options spx same day expiry gamma gex backtest opening range' },
   { id: 'getmycoat', name: 'GetMyCoat', about: 'A coat check for venues that runs on a phone, with QR codes in place of paper tickets.', keys: 'getmycoat coat check cloakroom qr ticket venue nightclub γκαρνταρομπα' },
   { id: 'dev-env-ai', name: 'Dev Env AI', about: 'Describe your stack and get the install commands for your computer, with an AI model that runs in the page.', keys: 'dev env ai development environment install setup vscode ollama' },
+  { id: 'filing-search', name: 'Filing search', about: 'Opens a company’s quarterly report and finds the sentences that name a phrase and state an amount, with the ones that the filter lost.', keys: 'filing search 10-q sec edgar tariff refund quarterly report sentences python' },
+  { id: 'greece-news-sites', name: 'Greece news sites', about: 'The news sites of Greece in the order of how often they are opened in Greece, with the local papers of every region and what went up or down in a year.', keys: 'greek news media newspapers local list ranking python εφημεριδεσ ειδησεισ τοπικα νεα' },
+  { id: 'supportbot', name: 'supportbot', about: 'Answers questions about FastAPI, or about the docs of any public repository, with the part of the documentation that says it, and admits it when there is none.', keys: 'support bot llm app build claude rag bm25 fastapi documentation docs questions episodes python mcp' },
+  { id: 'teddyos', name: 'teddyOS', about: 'A Linux desktop that starts with a question. Its Search runs in the browser, over your own folder, its help and what tSearch has read.', keys: 'os operating system linux debian desktop gnome utm virtual machine iso intent permissions' },
 ];
+/** Work that is public on GitHub and has no page here. `old`: finished and archived. Its name is a common word in most cases, so it is found on the projects tab only. */
+export const CODE = [
+  { repo: 'Kallendr', name: 'Kallendr', about: 'A calendar app for teams.', keys: 'calendar teams android', old: 1 },
+  { repo: 'socket-radar-web', name: 'socket-radar', about: 'Reads and steers a radar built on an Arduino Uno from the browser.', keys: 'arduino uno radar socket.io', old: 1 },
+  { repo: 'GameEngine', name: 'GameEngine', about: 'A game engine in Java on OpenGL.', keys: 'java opengl game engine', old: 1 },
+  { repo: 'messenger', name: 'messenger', about: 'A messenger in PHP and JavaScript with MySQL.', keys: 'php mysql chat', old: 1 },
+  { repo: 'PHPigeon', name: 'PHPigeon', about: 'A web application for mailing many people, made with Laravel 5.2.', keys: 'php laravel mail', old: 1 },
+  { repo: 'fin-website-crawler', name: 'fin-website-crawler', about: 'Textual analysis for stocks, a project of the studies at WPI.', keys: 'stocks crawler text analysis python iqp', old: 1 },
+  { repo: 'PDO_FUNCTIONS', name: 'PDO_FUNCTIONS', about: 'Methods in PHP that fetch from a database with little code.', keys: 'php pdo database query builder mysql', old: 1 },
+  { repo: 'P2P-Botnet', name: 'P2P-Botnet', about: 'Coursework on network security: how machines of a botnet find each other without a center.', keys: 'network security coursework peer', old: 1 },
+  { repo: 'cs3516-project1', name: 'HTTP client and server', about: 'Coursework: an HTTP client and an HTTP server in Python 2.7.', keys: 'http server client python coursework network', old: 1 },
+  { repo: 'cs3013-project1', name: 'A simple shell', about: 'Coursework on operating systems: a shell in C.', keys: 'shell c coursework operating systems', old: 1 },
+];
+/** Work that is private: the owner chose on 2026-12-24 to name these five here, each with this one line. There is no link, and nothing else about them belongs in this repository. */
+export const PRIVATE = [
+  { name: 'Ergon', about: 'A work graph of an engineering organization, built from its real work signals.' },
+  { name: 'Agentic Fleet Sim', about: 'A simulated factory floor, run by agents through MCP.' },
+  { name: 'Downtime Watcher', about: 'A camera that notices when a machine stops.' },
+  { name: 'Temporal Learning', about: 'A learning pack for Temporal and Playwright on Kubernetes.' },
+  { name: 'Deisolate', about: 'A catalogue of ways back into a room, and one move a day.' },
+].map(p => ({ ...p, keys: '', shut: 1 }));
 /** Projects that a query names. A generic word alone, such as "search", is not enough for a card on the web tab. */
 export function findProjects(query, loose = false) {
-  const q = words(query), text = q.join(' '); if (!q.length) return loose ? PROJECTS : [];
-  const hit = p => { const n = words(p.name).join(' '); return text === n || text === p.id.replace(/-/g, ' ') || (n.length > 4 && (' ' + text + ' ').includes(' ' + n + ' ')) || (p.id === 'tsearch' && q.includes('teddy')) || (p.id === 'getmycoat' && text.replace(/ /g, '').includes('getmycoat')); };
-  const exact = PROJECTS.filter(hit); if (exact.length || !loose) return exact;
-  return PROJECTS.map(p => { const k = new Set(words(p.name + ' ' + p.keys + ' ' + p.about)); return [p, q.filter(w => k.has(w)).length]; }).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  const q = words(query), text = q.join(' '), all = [...PROJECTS, ...CODE, ...PRIVATE]; if (!q.length) return loose ? all : [];
+  const hit = p => { const n = words(p.name).join(' '); if (p.repo) return (loose || !p.old) && (text === n || text === words(p.repo).join(' ')); if (p.shut) return text === n || (n.includes(' ') && (' ' + text + ' ').includes(' ' + n + ' ')); return text === n || text === p.id.replace(/-/g, ' ') || (n.length > 4 && (' ' + text + ' ').includes(' ' + n + ' ')) || (p.id === 'tsearch' && q.includes('teddy')) || (p.id === 'getmycoat' && text.replace(/ /g, '').includes('getmycoat')); };
+  const exact = all.filter(hit); if (exact.length || !loose) return exact;
+  return all.map(p => { const k = new Set(words(p.name + ' ' + p.keys + ' ' + p.about)); return [p, q.filter(w => k.has(w)).length]; }).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
 }
 
 const CUES = new Set(words('connect connected connects connection related relate relates relationship relation versus compare comparison linked link links between vs path common σχεση συνδεονται συνδεεται συνδεση μεταξυ κοινο'));
@@ -48,13 +73,13 @@ export function followUp(query, topic) {
   if (!topic) return query; const w = words(query), vague = /^(and|also|what about|how about|και|κι)\b|\b(it|its|they|them|their|he|she|his|her|this|that|these|those|αυτο|αυτοσ|αυτη|αυτα)\b/i.test(w.join(' ')); return vague && w.length < 9 && !w.join(' ').includes(words(topic).join(' ')) ? `${topic} ${query}` : query;
 }
 
-/** Companies ranked by how many separate people and firms reported something about them. Buying counts more than selling, since people sell for many reasons. */
+/** Companies ranked by how many separate people and firms reported something about them. A trade that a House member reported more than 90 days after it was made says nothing about now, so it does not count, and neither does a holder who reports to have fallen under 5%. Buying counts more than selling, since people sell for many reasons. */
 export function rankCompanies({ insiders = [], congress = [], holders = [] }) {
   const by = new Map(), get = (key, t, c) => { let g = by.get(key); if (!g) by.set(key, g = { t: t || '', c: c || '', buyers: new Set(), sellers: new Set(), bought: 0, sold: 0, members: new Set(), holders: new Set(), last: '' }); g.t ||= t || ''; g.c ||= c || ''; return g; };
   const names = new Map(), norm = s => words(s || '').filter(w => !/^(inc|corp|corporation|co|company|ltd|plc|holdings|group|class|common|stock|the|sa|nv|de)$/.test(w)).join(' ');
   for (const r of insiders) { if (!r.t) continue; const g = get(r.t, r.t, r.c); names.set(norm(r.c), r.t); (r.b ? g.buyers : g.sellers).add(r.o); g[r.b ? 'bought' : 'sold'] += r.v || 0; if (r.f > g.last) g.last = r.f; }
-  for (const r of congress) { if (!r.ticker) continue; const g = get(r.ticker, r.ticker, r.asset); g.members.add(r.name); if (r.filed > g.last) g.last = r.filed; }
-  for (const r of holders) { const t = names.get(norm(r.company)); if (!t) continue; const g = by.get(t); g.holders.add(r.holder); if (r.f > g.last) g.last = r.f; }
+  for (const r of congress) { if (!r.ticker || !timely(r)) continue; const g = get(r.ticker, r.ticker, r.asset); g.members.add(r.name); if (r.filed > g.last) g.last = r.filed; }
+  for (const r of holders) { const t = names.get(norm(r.company)); if (!t || (r.pct != null && r.pct < 5)) continue; const g = by.get(t); g.holders.add(r.holder); if (r.f > g.last) g.last = r.f; }
   const rows = [...by.values()].map(g => ({ t: g.t, c: g.c.replace(/\s+-\s+(class [a-z] )?(common|ordinary|capital).*$/i, ''), buyers: g.buyers.size, sellers: g.sellers.size, bought: g.bought, sold: g.sold, members: g.members.size, holders: g.holders.size, last: g.last, score: 3 * g.buyers.size + 2 * g.members.size + 2 * g.holders.size + g.sellers.size })); const top = Math.max(1, ...rows.map(r => r.score));
   return rows.map(r => ({ ...r, share: r.score / top })).sort((x, y) => y.score - x.score || y.bought + y.sold - x.bought - x.sold || (x.t < y.t ? -1 : 1));
 }

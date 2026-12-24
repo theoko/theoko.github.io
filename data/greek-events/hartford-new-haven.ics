@@ -1,0 +1,614 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Hartford and New Haven
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:1ataq3y-1q4qtjf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T140000Z
+DTEND:20261224T160000Z
+SUMMARY:Christmas Eve Day. The Great Hours
+LOCATION:Saint George NB\, 301 West Main Street\, New Britain\, CT\, 06052
+ -1753\, United States
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://stgeorgenb.com/event/christmas-eve-day-the-great-hours/
+END:VEVENT
+BEGIN:VEVENT
+UID:199mfsn-o4cx14@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T140000Z
+DTEND:20261224T150000Z
+SUMMARY:Royal Hours
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ufx11t-1j93q54@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T140000Z
+DTEND:20261224T150000Z
+SUMMARY:Royal Hours of the Nativity
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7ftia3-j5fyd8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T210000Z
+DTEND:20261224T230000Z
+SUMMARY:Vesperal Divine Liturgy of St. Basil
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1j7o9tw-1pahss2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T223000Z
+DTEND:20261225T003000Z
+SUMMARY:Vesperal Liturgy - Eve of the Nativity of Christ
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:k990oi-y3lnzt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T230000Z
+DTEND:20261225T010000Z
+SUMMARY:Vesperal Liturgy of St. Basil
+LOCATION:Saint George NB\, 301 West Main Street\, New Britain\, CT\, 06052
+ -1753\, United States
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://stgeorgenb.com/event/vesperal-liturgy-of-st-basil-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jl047-qhil4f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T140000Z
+DTEND:20261225T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1penlil-1efozsv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T143000Z
+DTEND:20261225T170000Z
+SUMMARY:The Nativity of our Lord Jesus Christ
+LOCATION:Saint George NB\, 301 West Main Street\, New Britain\, CT\, 06052
+ -1753\, United States
+DESCRIPTION:Matins 9:30 followed by St. John Chrysostom Divine Liturgy 10:
+ 40ish\nSaint George Greek Orthodox Church
+URL:https://stgeorgenb.com/event/the-nativity-of-our-lord-jesus-christ-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mtctbl-g7m0n9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T150000Z
+DTEND:20261225T163000Z
+SUMMARY:Divine Liturgy for the Nativity
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ln0wm7-u8j55x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T150000Z
+DTEND:20261225T170000Z
+SUMMARY:Orthros and Divine Liturgy - The Nativity of Our Lord and Savior J
+ esus Christ
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1aeu8lp-1f3w6cv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T130000Z
+DTEND:20261226T140000Z
+SUMMARY:GOYA Trip to NYC - depart Church at 8:00am
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1df7rnj-1qo0xqv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T134500Z
+DTEND:20261227T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mdgk38-1owua47@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T134500Z
+DTEND:20261227T163000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1g4kvhx-lxz4r6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T143000Z
+DTEND:20261227T163000Z
+SUMMARY:Orthros and Divine Liturgy - St Stephen the First Martyr
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gp5or2-1p2ok26@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T144500Z
+DTEND:20261227T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uldj2m-1uiy8jq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T140000Z
+DTEND:20270101T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7rpd6o-ni4jq8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T150000Z
+DTEND:20270101T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ltbaq2-g588hs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T150000Z
+DTEND:20270101T170000Z
+SUMMARY:Orthros and Divine Liturgy - Circumcision of Our Lord and St Basil
+  the Great
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11h9rem-1ptk3x2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T134500Z
+DTEND:20270103T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mac1rp-1bkmjsm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T134500Z
+DTEND:20270103T163000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fsbjr3-1o5uf27@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T144500Z
+DTEND:20270103T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ppkky5-1m6bw36@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T140000Z
+DTEND:20270105T153000Z
+SUMMARY:Royal Hours
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:s0jtex-1hb20uh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T143000Z
+DTEND:20270105T170000Z
+SUMMARY:Orthros and Divine Liturgy - Forefeast of Theophany and Blessing o
+ f the Water
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3kjvqv-16hdwo4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T223000Z
+DTEND:20270105T233000Z
+SUMMARY:Vesperal Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9gni12-1atd58f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T233000Z
+DTEND:20270106T003000Z
+SUMMARY:Service of the Blessing of the Waters
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9ayfzz-mo9p3r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T140000Z
+DTEND:20270106T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:v3l3o0-1dolh0c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T143000Z
+DTEND:20270106T170000Z
+SUMMARY:Orthros and Divine Liturgy - Holy Theophany and Blessing of the Wa
+ ter
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bjl1i5-1x2m0n1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T150000Z
+DTEND:20270106T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16q613p-17dmx23@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T163000Z
+DTEND:20270106T173000Z
+SUMMARY:Service of the Great Blessing of the Waters
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qe3h74-19358pn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T143000Z
+DTEND:20270107T163000Z
+SUMMARY:Orthros and Divine Liturgy - Synaxis of St John the Baptist
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rsoy2e-1l4q303@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Vasilopita Luncheon
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4a3xeq-1m3lonu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T134500Z
+DTEND:20270110T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hrznol-1vnp14q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T134500Z
+DTEND:20270110T163000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lc7sib-1tpqntf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T144500Z
+DTEND:20270110T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mjyavj-n90agv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T230000Z
+DTEND:20270114T000000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11wel1t-1mio3gy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Pan Macedonian Vasilopita Luncheon
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rzqakz-1gtzeuj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T134500Z
+DTEND:20270117T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18cy14w-103psb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T134500Z
+DTEND:20270117T163000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c309xa-1yha1ba@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T143000Z
+DTEND:20270117T163000Z
+SUMMARY:Orthros & Divine Liturgy - St Anthony the Great
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ryoa6q-10c75hu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T144500Z
+DTEND:20270117T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1g6ay3-dzb8eh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T153000Z
+DTEND:20270118T183000Z
+SUMMARY:Prosphoro Workshop
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:w57c33-1g1cp9r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270119T000000Z
+DTEND:20270119T020000Z
+SUMMARY:AHEPA Dinner of the Month
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rhusr9-19kq4sl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T230000Z
+DTEND:20270121T000000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4741ap-ib0tk9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T134500Z
+DTEND:20270124T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1j20gry-jsiqh5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T134500Z
+DTEND:20270124T163000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2nw0ls-b1evww@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T144500Z
+DTEND:20270124T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pz5yu0-8vvy2w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T230000Z
+DTEND:20270128T000000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yvp8hs-hkzuh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T143000Z
+DTEND:20270130T163000Z
+SUMMARY:Orthros and Divine Liturgy - Synaxis of the Three Hierarchs
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17kea0j-1h0thm7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T233000Z
+DTEND:20270131T030000Z
+SUMMARY:Ladies Philoptochos "Dueling Pianos" Fundraiser
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h09ovr-1vhy4jz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T134500Z
+DTEND:20270131T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1p1cie8-1gwn01b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T134500Z
+DTEND:20270131T163000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1os4y3q-1x5nteu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T144500Z
+DTEND:20270131T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17thmbt-rb3v7n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T143000Z
+DTEND:20270202T163000Z
+SUMMARY:Orthros and Divine Liturgy - Presentation of Our Lord to the Templ
+ e
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:huvn5p-1jcpm5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270203T230000Z
+DTEND:20270204T000000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8gdi8u-fwpnfw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:LPS Go Red for Women
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pi70zd-ysz95d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T134500Z
+DTEND:20270207T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18bhbgq-1isu641@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T134500Z
+DTEND:20270207T163000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f61ofs-1njkjqw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T144500Z
+DTEND:20270207T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bp30qx-3wz33c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270226T230000Z
+DTEND:20270227T003000Z
+SUMMARY:Hope/Joy February Gathering
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nhkieh-6wkofb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270320T220000Z
+DTEND:20270321T010000Z
+SUMMARY:GOYA Faith and Fun Night (Stamford)
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:136t9pv-bx5h1l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270328T153000Z
+DTEND:20270328T173000Z
+SUMMARY:Parish Level Oratorical Festival
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wc8xo6-e5c6sf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270402T210000Z
+DTEND:20270403T000000Z
+SUMMARY:Hope/Joy Lenten Gathering
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7z9tf-12muk7m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T160000Z
+DTEND:20270424T180000Z
+SUMMARY:PTO Communion Breakfast and Palms Making
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13jmr00-1akbt09@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T160000Z
+DTEND:20270425T180000Z
+SUMMARY:St. George Philoptochos Palm Sunday Luncheon
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wbsurr-50icxx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T140000Z
+DTEND:20270430T183000Z
+SUMMARY:Holy Friday Youth Retreat
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ng2cy6-dvlaxy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270507T220000Z
+DTEND:20270507T233000Z
+SUMMARY:Hope/Joy End of Year Gathering
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+END:VCALENDAR

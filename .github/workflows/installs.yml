@@ -9,11 +9,14 @@ on:
     paths:
       - dev-env-ai/registry.js
       - dev-env-ai/linux.js
+      - dev-env-ai/lines.js
       - dev-env-ai/planner.js
       - dev-env-ai/doctor.js
       - dev-env-ai/move.js
       - dev-env-ai/start.js
+      - dev-env-ai/frameworks.js
       - dev-env-ai/undo.js
+      - dev-env-ai/whole.js
       - scripts/try-plan.mjs
       - scripts/try-start.mjs
       - scripts/check-registry.mjs
@@ -49,6 +52,9 @@ jobs:
       - name: The plan installs what it says, and the way back takes it away
         if: ${{ !cancelled() }}
         run: node scripts/try-plan.mjs ${{ matrix.system }}
+      - name: A line that somebody names is the one that comes
+        if: ${{ !cancelled() }}
+        run: node scripts/try-plan.mjs ${{ matrix.system }} node@20 python@3.11 java@17 ${{ matrix.system == 'fedora' && 'dotnet@10' || 'dotnet@8' }} ${{ matrix.system == 'linux' && 'postgres@16' || '' }}
 
   start:
     runs-on: ubuntu-latest
@@ -60,6 +66,8 @@ jobs:
         group: [node, python, other]
         include:
           - { system: linux, image: "ubuntu:24.04", options: "--init", ready: "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq sudo git tzdata curl" }
+          # This one begins as a used Ubuntu does: with a Python that cannot make an environment, a Node.js without npm, a PHP without its extensions and a Java that only runs programs.
+          - { system: linux, group: versions, names: "Django@4.2 Flask@2 Laravel@11 Symfony@6.4 Angular@17 Next.js@14 React@18 Express@4 TensorFlow@2.15 PyTorch@2.1 Vue@2 Nuxt@3 NestJS@10 Rails@7.0", image: "ubuntu:24.04", options: "--init", ready: "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends sudo git tzdata curl ca-certificates python3 nodejs php-cli openjdk-21-jre-headless" }
           - { system: fedora, image: "fedora:latest", options: "--hostname fedora", ready: "dnf install -y -q sudo git tar gzip util-linux util-linux-script which" }
           - { system: arch, image: "archlinux:latest", options: "--hostname arch", ready: "pacman -Syu --noconfirm --needed sudo git" }
     container: { image: "${{ matrix.image }}", options: "${{ matrix.options }}" }
@@ -73,4 +81,4 @@ jobs:
       - name: Every new project starts and answers
         run: |
           useradd -m person && echo 'person ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/person && echo 'Defaults env_keep += DEBIAN_FRONTEND' >> /etc/sudoers.d/person
-          sudo -u person -H env PATH="$PATH" GITHUB_ACTIONS=true "$(command -v node)" scripts/try-start.mjs ${{ matrix.system }} ${{ matrix.group }}
+          sudo -u person -H env PATH="$PATH" GITHUB_ACTIONS=true "$(command -v node)" scripts/try-start.mjs ${{ matrix.system }} ${{ matrix.names || matrix.group }}

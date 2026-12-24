@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: New York
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1ooivas-l13llz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T003000Z
-DTEND:20261224T013000Z
-SUMMARY:Jr. GOYA Movie Night
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://saint-demetrios.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1nf588-mby9ie@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T150000Z
@@ -159,6 +150,20 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:9jx73g-ni9ukr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T150000Z
+DTEND:20270124T163000Z
+SUMMARY:14th Sunday of Luke — Divine Liturgy & Vasilopita Celebration
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Divine Liturgy for 14th Sunday of Luke. Vasilopita celebration
+  follows the Divine Liturgy. The exact time of the celebration is not spe
+ cified. Calendar end time is approximate\; the source schedule specifies 
+ only the starting time.\nSaint Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1w0n3s3-1kdhioe@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T170000Z
@@ -237,15 +242,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270131T163000Z
 DTEND:20270131T174500Z
 SUMMARY:Godparents & Grandparents
-DESCRIPTION:Cathedral of Saint Paul
-URL:https://www.stpaulhempstead.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1j0tqp9-1idl9r2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270204T003000Z
-DTEND:20270204T020000Z
-SUMMARY:Daughters of Penelope-HR
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
@@ -719,15 +715,6 @@ DTEND:20270517T190000Z
 SUMMARY:Merc Mini Camp
 DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:13mmzk2-1qzif3a@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270519T233000Z
-DTEND:20270520T010000Z
-SUMMARY:Daughters of Penelope
-DESCRIPTION:Cathedral of Saint Paul
-URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:fzj5a6-q3z7w7@greek-community-events

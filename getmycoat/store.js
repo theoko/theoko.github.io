@@ -1,26 +1,28 @@
 // Coat-check rules and state. No DOM in here, so the rules can be tested on their own.
-import { nightOf, trim } from './nights.js';
+import { nightOf, trim } from './nights.js'; import { fits } from '../assets/lib/alike.js';
 import { cents, entries, kinds, owes, priceOf, shut, till } from './drawer.js';
-import { known } from './guest.js';
+import { known } from './guest.js'; import { nextFree, room, shelfAt } from './shelves.js';
 const b64 = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 export const newId = () => b64(crypto.getRandomValues(new Uint8Array(12)));
 export const DEFAULTS = { venue: '', hangers: 300, price: 3, currency: 'EUR', country: '30', keepPhones: false, pickup: '', kinds: [], cards: false, float: 0 };
 export const fresh = () => ({ v: 1, settings: { ...DEFAULTS }, night: { started: Date.now() }, items: [], past: [] });
 
-/** National or international number -> "+30…", or null. Ten digits is the shortest number the original accepted. */
+/** How the numbers of a country look after its code, where a digit too many or too few is sure to be a slip: North America, Greece and Cyprus. */
+const WHOLE = { 1: /^[2-9]\d{9}$/, 30: /^[26]\d{9}$/, 357: /^\d{8}$/ };
+const whole = s => { const c = Object.keys(WHOLE).find(c => s.startsWith(c)); return c && !WHOLE[c].test(s.slice(c.length)) ? null : '+' + s; };
+/** Phones in Arabic and Persian may type digits of their own. */
+const latinDigits = s => String(s || '').replace(/[٠-٩۰-۹]/g, c => c.codePointAt(0) & 15);
+/** National or international number -> "+30…", or null. A number without + or 00 belongs to the country of the venue. */
 export function phone(raw, country) {
-  let s = String(raw || '').replace(/[^\d+]/g, ''); if (!s) return null; const plus = s.startsWith('+') || s.startsWith('00'); s = s.replace(/^\+|^00/, '').replace(/\+/g, ''); if (!/^\d{8,15}$/.test(s)) return null;
-  if (plus) return '+' + s; if (s.length < 10) return null; const cc = String(country || ''); if (cc && s.startsWith(cc) && s.length >= 10 + cc.length) return '+' + s; return '+' + cc + (cc === '30' ? s : s.replace(/^0/, ''));
+  let s = latinDigits(raw).replace(/[^\d+]/g, ''); if (!s) return null; const plus = /^(\+|00)/.test(s), c = String(country || '').replace(/\D/g, ''); s = s.replace(/^\+|^00/, '').replace(/\+/g, '');
+  if (plus) return /^\d{8,15}$/.test(s) ? whole(s) : null; if (!c) return /^\d{10,15}$/.test(s) ? '+' + s : null; const n = c === '7' && /^8\d{10}$/.test(s) ? s.slice(1) : s.replace(/^0+/, '');
+  if (WHOLE[c]) return whole(n.startsWith(c) && WHOLE[c].test(n.slice(c.length)) ? n : c + n); return n.length < 7 || n.length > 13 ? null : n.length >= 10 && n.startsWith(c) && n.length >= 8 + c.length ? '+' + n : '+' + c + n;
 }
-/** The number a guest types next to a country code. Many countries have fewer than ten digits, and a Greek mobile always starts with 69. */
-export function guestPhone(raw, code) {
-  const c = String(code || '').replace(/\D/g, ''), s = String(raw || '').replace(/[^\d+]/g, ''), d = s.replace(/\D/g, ''); if (/^(\+|00)/.test(s)) return phone(s); if (!c) return null;
-  if (c === '30') { const n = d.replace(/^30(?=69\d{8}$)/, ''); return /^69\d{8}$/.test(n) ? '+30' + n : null; } if (c === '1') return d.replace(/^1(?=\d{10}$)/, '').length === 10 ? phone(d, '1') : null;
-  const n = c === '7' && /^8\d{10}$/.test(d) ? d.slice(1) : d.replace(/^0+/, ''); return n.length < 7 || n.length > 13 ? null : n.length >= 10 && n.startsWith(c) && n.length >= 8 + c.length ? '+' + n : '+' + c + n;
-}
+/** The number a guest types next to a country code. A Greek one has to be a mobile, which always starts with 69. */
+export function guestPhone(raw, code) { const abroad = /^\s*(\+|00)/.test(String(raw || '')), n = abroad || String(code || '').replace(/\D/g, '') ? phone(raw, code) : null; return n && !abroad && n.startsWith('+30') && !n.startsWith('+3069') ? null : n; }
 export const active = st => st.items.filter(i => i.status === 'active');
-/** The lowest free hanger. Of two paired devices one offers the odd numbers first and the other the even ones, so they do not pick the same hanger at the same moment. */
-export function nextHanger(st) { const used = new Set(active(st).map(i => i.hanger)), free = ok => { for (let n = 1; n <= st.settings.hangers; n++) if (!used.has(n) && ok(n)) return n; return null; }; return (st.pair && free(n => n % 2 !== st.pair.me)) ?? free(() => true); }
+/** The lowest free hanger, or the lowest free place on the shelf of a thing that has one. */
+export const nextHanger = nextFree;
 /** The ticket of a coat as the guest gets it: the first hanger, the others next to it, and the pieces of all of them. */
 export function ticketOf(st, i) { const l = together(st, i), a = l[0] || i; return l.length < 2 ? a : { ...a, pieces: l.reduce((s, x) => s + x.pieces, 0), also: l.slice(1).map(x => x.hanger) }; }
 /** Every change returns { ok, state, item } or { ok: false, error } and leaves the old state untouched. */
@@ -55,8 +57,8 @@ export const unwant = (st, ids) => each(st, ids, i => (i.want ? calm(i) : i));
 export function wanted(st) { const l = active(st).filter(i => i.want).sort((a, b) => a.hanger - b.hanger), times = l.map(i => i.want), longest = Math.min(...times), told = longest !== Math.max(...times); return l.map(i => ({ ...i, first: told && i.want === longest })); }
 /** The rail as a picture: what hangs on every number from `from` to `to`. `age` is 0 for a free one, then 1 under an hour, 2 up to three hours and 3 for longer. */
 export function slots(st, from, to, now = Date.now()) { const on = new Map(); for (const i of active(st)) on.set(i.hanger, [...(on.get(i.hanger) || []), i]); return Array.from({ length: Math.max(0, to - from + 1) }, (_, k) => { const n = from + k, coats = on.get(n) || [], hours = coats.length ? (now - Math.min(...coats.map(i => i.in))) / 36e5 : -1; return { n, coats, age: hours < 0 ? 0 : hours < 1 ? 1 : hours < 3 ? 2 : 3, want: coats.some(i => i.want) }; }); }
-/** Numbers in use that are higher than the hangers of the venue, for example a coat with a number of its own. */
-export const beyond = st => [...new Set(active(st).map(i => i.hanger))].filter(n => n > st.settings.hangers).sort((a, b) => a - b);
+/** Numbers in use that are higher than the hangers of the venue and on no shelf, for example a coat with a number of its own. */
+export const beyond = st => [...new Set(active(st).map(i => i.hanger))].filter(n => n > st.settings.hangers && !shelfAt(st.settings, n)).sort((a, b) => a - b);
 /** Puts a coat on another hanger. The guest's ticket opens it by its id, so it stays good, but it still says the first number: `was` keeps that one. */
 export function move(st, id, hanger) {
   const n = Number(hanger), it = st.items.find(i => i.id === id); if (!Number.isInteger(n) || n < 1 || n > 99999) return { ok: false, error: 'badHanger' }; if (active(st).some(i => i.id !== id && i.hanger === n)) return { ok: false, error: 'hangerBusy' };
@@ -71,12 +73,12 @@ export function undo(st, id) {
   const it = st.items.find(i => i.id === id); if (it && it.status !== 'active' && active(st).some(i => i.hanger === it.hanger)) return { ok: false, error: 'hangerBusy' }; const r = change(st, id, null, ({ bare, ...i }) => ({ ...i, status: 'active', out: null }), true);
   return r.ok && it.out <= st.night.started ? { ...r, state: { ...r.state, past: st.past.map(p => recount(p, it, r.item)) } } : r;
 }
-/** Finds by hanger number, end of the phone number, or name. */
-export function search(st, q) { q = q.trim(); if (!q) return []; const d = q.replace(/\D/g, ''), low = q.toLowerCase(); return st.items.filter(i => (/^\d+$/.test(q) && (i.hanger === +q || i.was === +q)) || (d.length >= 4 && i.phone.endsWith(d)) || (d.length >= 10 && i.phone.includes(d.slice(-10))) || (!/^[\d\s+]+$/.test(q) && (i.name + ' ' + i.note).toLowerCase().includes(low))).sort((a, b) => (a.status === 'active' ? 0 : 1) - (b.status === 'active' ? 0 : 1) || b.in - a.in); }
+/** Finds by hanger number, by the end or the beginning of the phone number, or by the name as it sounds, in Greek or Latin letters. */
+export function search(st, q) { q = q.trim(); if (!q) return []; const d = q.replace(/\D/g, ''); return st.items.filter(i => (/^\d+$/.test(q) && (i.hanger === +q || i.was === +q)) || (d.length >= 4 && (i.phone.endsWith(d) || /^\+\d{0,3}$/.test(i.phone.split(d)[0]))) || (d.length >= 10 && i.phone.includes(d.slice(-10))) || (!/^[\d\s+]+$/.test(q) && fits(i.name + ' ' + i.note, q))).sort((a, b) => (a.status === 'active' ? 0 : 1) - (b.status === 'active' ? 0 : 1) || b.in - a.in); }
 /** The numbers of this night. A coat that stayed from an earlier one is inside, but it was neither taken nor paid tonight: that night has counted it. */
 export function stats(st, now = Date.now()) {
   const l = st.items.filter(i => i.status !== 'cancelled'), here = t => t >= st.night.started, took = l.filter(i => i.paid && here(i.paidAt ?? i.in)), sum = x => cents(x.reduce((s, i) => s + i.price, 0)), card = sum(took.filter(i => i.how === 'card')), came = l.filter(i => here(i.in)), hours = new Map(), k = t => { const d = new Date(t); d.setMinutes(0, 0, 0); return +d; }; for (const i of came) { hours.set(k(i.in), (hours.get(k(i.in)) || 0) + 1); } const ks = [...hours.keys()].sort((a, b) => a - b), series = []; if (ks.length) for (let t = ks[0]; t <= Math.min(k(now), ks[0] + 48 * 36e5); t += 36e5) series.push([t, hours.get(t) || 0]);
-  return { inside: l.filter(i => i.status === 'active').length, total: came.length, returned: l.filter(i => i.status === 'collected' && !(i.out <= st.night.started)).length, paid: sum(took), card, cash: cents(sum(took) - card), unpaid: l.filter(owes).length, free: Math.max(0, st.settings.hangers - active(st).length), series };
+  return { inside: l.filter(i => i.status === 'active').length, total: came.length, returned: l.filter(i => i.status === 'collected' && !(i.out <= st.night.started)).length, paid: sum(took), card, cash: cents(sum(took) - card), unpaid: l.filter(owes).length, free: room(st)[0].free, series };
 }
 /** The till of tonight. */
 export const drawer = st => till(st.night, st.settings, stats(st));

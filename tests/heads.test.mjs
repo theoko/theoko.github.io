@@ -15,6 +15,13 @@ test('a script that changes gets a new address, in the page and in everything th
   }
   const later = JSON.parse(/<script type="importmap">(.*)<\/script>/.exec(read('tsearch/index.html'))[1]).imports; assert.ok(later['./files-page.js'] && later['./pdf.js'], 'what is fetched later has an address too'); assert.ok(!read('tsearch/index.html').includes('modulepreload" href="pdf.js'), 'and is not fetched at once');
 });
+test('tSearch: the cards that answer are not in the way of the page, and all of them can be asked for at once', () => {
+  const s = read('tsearch/index.html'), next = JSON.parse(/<script type="application\/json" id="later">(.*?)<\/script>/.exec(s)[1]).map(u => u.split('?v=')), first = [...s.matchAll(/rel="modulepreload" href="([^"?]+)/g)].map(m => m[1]), name = f => f.replace(at('tsearch/'), '').replace(at(''), '../');
+  const now = [...modules(at('tsearch/app.js'))].map(name), all = [...modules(at('tsearch/replies.js'))].map(name); assert.deepEqual(first.sort(), now.sort()); for (const f of ['cards.js', 'instant.js', 'elements.js', 'fact-card.js', 'deep-card.js']) assert.ok(!now.includes(f), `${f} would hold the page up`);
+  assert.deepEqual(next.map(u => u[0]).sort(), all.filter(f => !now.includes(f)).sort()); for (const [f, v] of next) assert.equal(v, stamp(at('tsearch/' + f)), f); assert.ok(next.length > now.length, 'most of the code comes later');
+  // Everything that app.js takes from there is there.
+  const app = read('tsearch/app.js'), there = [...read('tsearch/replies.js').matchAll(/export \{ ([^}]+) \}/g)].flatMap(m => m[1].split(', ')); assert.deepEqual(/\(\{ ([^}]+) \} = m\)/.exec(app)[1].split(', ').sort(), there.sort());
+});
 test('every page with a module is in the list', () => {
   const found = []; (function walk(d) { for (const e of readdirSync(at(d) || '.', { withFileTypes: true })) if (e.isDirectory()) { if (!/^(\.|node_modules$|assets$|data$|tests$|scripts$)/.test(e.name)) walk(`${d}${e.name}/`); } else if (e.name.endsWith('.html') && read(d + e.name).includes('type="module"')) found.push(d + e.name); })('');
   assert.deepEqual(found.sort(), [...PAGES].sort());

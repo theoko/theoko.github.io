@@ -6,32 +6,6 @@ X-WR-CALNAME:Greek events: Houston
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:kxc7j7-177p4uo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:☦️ Forefeast of the Nativity
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/23/2026 Saints and Feast
- s: Forefeast of the Nativity\; 10 Martyrs of Crete\; Paul of Neo-Caesarea
- \; Founding of Agia Sophia\; Naoum the Illuminator\; Nicholas & John the 
- New Martyrs Strict Fast Epistle Reading: Hebrews 10:1-18 Br\nSaint John t
- he Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:etof5f-195mcph@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:☦️ Eve of the Nativity of Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/24/2026 Saints and Feast
- s: Eve of the Nativity of Christ\; Martyr Eugenia and those with her Stri
- ct Fast Epistle Reading: Hebrews 1:1-12 IN MANY AND VARIOUS WAYS God spok
- e of old to our fathers by the prophets\; but in these l\nSaint John the 
- Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1tfg92k-geqdry@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T150000Z
@@ -90,32 +64,6 @@ DESCRIPTION:Saint Basil the Great Greek Orthodox Church
 URL:https://www.stbasilstx.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:ytyvr-18ln5bj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261226
-DTEND;VALUE=DATE:20261227
-SUMMARY:Afterfeast of the Nativity
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/26/2026 Saints and Feast
- s: Afterfeast of the Nativity\; Synaxis of the Theotokos\; Euthemios the 
- Confessor\; Hieromartyr Constantine of Russia\; Constantius the Holy Mart
- yr\; Barlaam of Valaam Fast Free Epistle Reading: I Timothy\nSaint John t
- he Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:55t03n-18bnjmk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:Sunday after Nativity
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/27/2026 Saints and Feast
- s: Sunday after Nativity\; Afterfeast of the Nativity\; Protomartyr Steve
- n\; Theodore the Branded\; Theodore\, Patriarch of Constantinople Fast Fr
- ee Plagal of the First Tone Eothinon 8 Matins Gospel Readin\nSaint John t
- he Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1aozohd-ytuak5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T141500Z
@@ -143,58 +91,6 @@ DESCRIPTION:Saint Basil the Great Greek Orthodox Church
 URL:https://www.stbasilstx.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:8594i6-1a9krhd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
-SUMMARY:20\,000 Martyrs burned in Nicomedia
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/28/2026 Saints and Feast
- s: 20\,000 Martyrs burned in Nicomedia\; Martyr Glycerus\; Simon of Simon
- opetra\; Afterfeast of the Nativity Fast Free Epistle Reading: Hebrews 11
- :17-31 Brethren\, by faith Abraham\, when he was tested\, off\nSaint John
-  the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:105nnpe-19zl5se@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261229
-DTEND;VALUE=DATE:20261230
-SUMMARY:14\,000 infants (Holy Innocents) slain by Herod in Bethlehem
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/29/2026 Saints and Feast
- s: 14\,000 infants (Holy Innocents) slain by Herod in Bethlehem\; Abbot M
- arcellus\; Thaddeus the Confessor\; Afterfeast of the Nativity\; George\,
-  Bishop of Nicomedia Fast Free Epistle Reading: Hebrews 2:11\nSaint John 
- the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1v29lso-6v21hc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261230
-DTEND;VALUE=DATE:20261231
-SUMMARY:Great Martyr Anysia
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/30/2026 Saints and Feast
- s: Great Martyr Anysia\; Gideon the New\; Martyr Philetaerus\; Archimandr
- ite Leondus\; Afterfeast of the Nativity Fast Free Epistle Reading: James
-  1:1-18 James\, a servant of God and of the Lord Jesus Chri\nSaint John t
- he Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:v7awcn-751n6b@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Apodosis of Nativity
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/31/2026 Saints and Feast
- s: Apodosis of Nativity\; Righteous Melania\; Zoticus\, Patron of Orphans
-  Fast Free Epistle Reading: James 1:19-27 My beloved brethren\, let every
-  man be quick to hear\, slow to speak\, slow to anger\, for t\nSaint John
-  the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1fm8g4y-mtuhi8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T230000Z
@@ -219,45 +115,6 @@ DTSTART:20270101T000000Z
 DTEND:20270101T030000Z
 SUMMARY:Orthros followed by Divine Liturgy of St. Basil
 DESCRIPTION:Saint John the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:i127x4-14q6wfj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:Circumcision of Our Lord and Savior Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/01/2027 Saints and Feast
- s: Circumcision of Our Lord and Savior Jesus Christ\; Basil the Great\; E
- mmelia\; Gregory\, Bishop of Nanzianzos\; Peter the New Martyr of the Pel
- oponnesos\; Theodotos the Martyr\; Righteous Theodosios\; Mart\nSaint Joh
- n the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:srw62r-1506i4i@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
-SUMMARY:Forefeast of Epiphany Begins
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/02/2027 Saints and Feast
- s: Forefeast of Epiphany Begins\; Pope Sylvester\; Cosmas\, Abp. of Const
- antinople\; Seraphim of Sarov\; Juliana of Lazarevskoe\; Hieromartyr Thea
- genes of Parios\; Theopemptos\; Theodota\, Mother of the Holy A\nSaint Jo
- hn the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:7ki2dt-15a63th@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
-SUMMARY:Sunday before Epiphany
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/03/2027 Saints and Feast
- s: Sunday before Epiphany\; Forefeast of the Theophany\; Prophet Malachi\
- ; Martyr Gordios\; Genevieve of Paris\; Peter of Atroas\; Akakios the Won
- derworker\; Thomais of Lesbos Fast Free Plagal of the Second \nSaint John
-  the Theologian Greek Orthodox Church
 URL:https://www.stjohnclearlake.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -288,32 +145,6 @@ DESCRIPTION:Saint Basil the Great Greek Orthodox Church
 URL:https://www.stbasilstx.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ek42cd-13c8vyo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
-SUMMARY:Forefeast of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/04/2027 Saints and Feast
- s: Forefeast of the Theophany of Our Lord and Saviour Jesus Christ\; Syna
- xis of the 70 Apostles\; Theoctistus the Righteous\; Nikephoros the Leper
- \; Monk Zosimos and Athanasios the Notary\; Righteous Apoll\nSaint John t
- he Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:kz36wc-13m8hnn@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
-SUMMARY:☦️ Eve of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/05/2027 Saints and Feast
- s: Eve of the Theophany of Our Lord and Saviour Jesus Christ\; Martyrs Th
- eopemptus and Theonas\; Syncletiki of Alexandria\; Gregory of Akrita\; Ap
- ollinaria of Egypt Strict Fast Epistle Reading: I Corinthi\nSaint John th
- e Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:17jbtu1-1e7qxzs@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T150000Z
@@ -322,28 +153,6 @@ SUMMARY:Hours followed by Vesperal Divine Liturgy of St. Basil - Lesser Bl
  essing of the Waters
 DESCRIPTION:Saint John the Theologian Greek Orthodox Church
 URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:gmninv-13w83cm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:The Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/06/2027 Saints and Feast
- s: The Theophany of Our Lord and Saviour Jesus Christ\; Theophan the Recl
- use Fast Free Matins Gospel Reading: Mark 1:9-11 At that time\, Jesus cam
- e from Nazareth of Galilee and was baptized by John in t\nSaint John the 
- Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:7pcwnd-1nx348n@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:Theophany
-DESCRIPTION:Saint Basil the Great Greek Orthodox Church
-URL:https://www.stbasilstx.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1idusv4-1y3ajs4@greek-community-events
@@ -366,19 +175,6 @@ DESCRIPTION:Saint John the Theologian Greek Orthodox Church
 URL:https://www.stjohnclearlake.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1dvo2rf-1467p1l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270107
-DTEND;VALUE=DATE:20270108
-SUMMARY:Synaxis of John the Holy Glorious Prophet\, Baptist\, & Forerunner
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/07/2027 Saints and Feast
- s: Synaxis of John the Holy Glorious Prophet\, Baptist\, & Forerunner\; A
- fterfeast of the Theophany\; Cedd\, Bishop of Scotland\; Abbot Fursey of 
- Lagny Epistle Reading: Acts 19:1-8 In those days\, while Apol\nSaint John
-  the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:bcdrwk-1w9gcdn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T150000Z
@@ -394,46 +190,6 @@ DTSTART:20270107T150000Z
 DTEND:20270107T180000Z
 SUMMARY:Orthros followed by Divine Liturgy
 DESCRIPTION:Saint John the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1s9j6u0-16o44ac@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270108
-DTEND;VALUE=DATE:20270109
-SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
- hrist
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/08/2027 Saints and Feast
- s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; Geo
- rge of Hozeva\; Dominica the Righteous\; Attikos and Cyrus of Constantino
- ple\; Emilianos the Confessor\, Bishop of Cyzikos\; Gregory \nSaint John 
- the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1bdjreo-16y3pzb@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
-SUMMARY:Martyr Polyeuctus
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/09/2027 Saints and Feast
- s: Martyr Polyeuctus\; Eustratios the Wonderworker\; Peter\, Bishop of Se
- baste\; Theophany Afterfeast\; Philip\, Metropolitan of Moscow Epistle Re
- ading: Ephesians 6:10-17 Brethren\, be strong in the Lord and\nSaint John
-  the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:10nu9io-16482ed@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:Sunday after Epiphany
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/10/2027 Saints and Feast
- s: Sunday after Epiphany\; Gregory of Nyssa\; Dometian\, Bishop of Melite
- ne\; Theosebia the Deaconess\; Theophany Afterfeast\; Markianos\, Priest 
- of the Great Church Grave Tone Eothinon 10 Matins Gospel Read\nSaint John
-  the Theologian Greek Orthodox Church
 URL:https://www.stjohnclearlake.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -482,72 +238,6 @@ DESCRIPTION:Saint Basil the Great Greek Orthodox Church
 URL:https://www.stbasilstx.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:pjspa1-15u8gpe@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270111
-DTEND;VALUE=DATE:20270112
-SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/11/2027 Saints and Feast
- s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; The
- odosius the Cenobiarch\; Martyr Nikephoros of Crete\; Vitalis of Gaza Mat
- ins Gospel Reading: Luke 6:17-23 At that time\, Jesus stoo\nSaint John th
- e Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:optw74-15k8v0f@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270112
-DTEND;VALUE=DATE:20270113
-SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/12/2027 Saints and Feast
- s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; Mar
- tyr Tatiana\; Hieromartyrs Basil and John\; Martyr Mertios\; Euthasia the
-  Virgin-Martyr\; Peter of Absalom\; Benedict Epistle Reading\nSaint John 
- the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:rd5eog-15a99bg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270113
-DTEND;VALUE=DATE:20270114
-SUMMARY:☦️ Afterfeast of the Theophany of Our Lord and Saviour Jesus C
- hrist
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/13/2027 Saints and Feast
- s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; The
-  Holy Martyrs Hermylus and Stratonicus\; Theotokos - Mediatress\; Maximos
-  the Righteous\; Hilary of Poitiers\; Kentigern\, Bishop of \nSaint John 
- the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:11uxkxe-1509nmh@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270114
-DTEND;VALUE=DATE:20270115
-SUMMARY:Leavetaking of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/14/2027 Saints and Feast
- s: Leavetaking of the Theophany of Our Lord and Saviour Jesus Christ\; Ho
- ly Fathers Slain at Sinai and Raitho\; Hieromartyrs Plato\, Michael and N
- icholas\; Agnes the Virgin-martyr\; Sabbas (Sava)\, Archbish\nSaint John 
- the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1c30s5g-14qa1xi@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:☦️ Paul of Thebes
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/15/2027 Saints and Feast
- s: Paul of Thebes\; John the Hut-Dweller\; Pansophios the Martyr Strict F
- ast Epistle Reading: Galatians 5:22-26\;6:1-2 Brethren\, the fruit of the
-  Spirit is love\, joy\, peace\, patience\, kindness\, goodness\,\nSaint J
- ohn the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1775eij-1n315nr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270115
@@ -557,19 +247,6 @@ DESCRIPTION:Saint Basil the Great Greek Orthodox Church
 URL:https://www.stbasilstx.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1hzkn7c-14gag8j@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
-SUMMARY:Veneration of Apostle Peter's Precious Chains
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/16/2027 Saints and Feast
- s: Veneration of Apostle Peter's Precious Chains\; Righteous Makarios of 
- Kalogeras\; Romilo the Monk\; New-Martyr Nicholas of Mytilene\; Peusippos
- \, Elasippos\, Mesippos\, and Neonilla Epistle Reading: Acts \nSaint John
-  the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:842qvn-1xf3ore@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270116T154500Z
@@ -577,19 +254,6 @@ DTEND:20270116T164500Z
 SUMMARY:HEP Vasilopita Cutting (regular class schedule)
 DESCRIPTION:Saint Basil the Great Greek Orthodox Church
 URL:https://www.stbasilstx.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:t7qcb4-146aujk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
-SUMMARY:12th Sunday of Luke
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/17/2027 Saints and Feast
- s: 12th Sunday of Luke\; Anthony the Great\; Anthony the New of Veria\; N
- ew Martyr George of Ioannina\; Theodosius the Emperor Plagal of the Fourt
- h Tone Eothinon 11 Matins Gospel Reading: John 21:14-25 At\nSaint John th
- e Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1fqyrp-ii61kp@greek-community-events
@@ -626,97 +290,6 @@ DTEND:20270117T163000Z
 SUMMARY:Divine Liturgy: 12th Sunday of Luke
 DESCRIPTION:Saint Basil the Great Greek Orthodox Church
 URL:https://www.stbasilstx.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:a1v5k4-18c4vy5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270118
-DTEND;VALUE=DATE:20270119
-SUMMARY:Athanasios and Cyril\, Patriarchs of Alexandria
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/18/2027 Saints and Feast
- s: Athanasios and Cyril\, Patriarchs of Alexandria\; Zenia the Martyr Mat
- ins Gospel Reading: John 10:1-9 The Lord said to the Jews who had come to
-  him\, "Truly\, truly\, I say to you\, he who does not enter\nSaint John 
- the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tnx6xu-1825a96@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270119
-DTEND;VALUE=DATE:20270120
-SUMMARY:Macarius the Great of Egypt
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/19/2027 Saints and Feast
- s: Macarius the Great of Egypt\; Makarios of Alexandria\; Mark\, Bp. Of E
- phesus\; Hierodeacon Makarios of Kalogera\; Arsenius of Corfu\; Relics of
-  Gregory the Theologian\; Branwallader\, Bishop of Jersey Epis\nSaint Joh
- n the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:zdivfd-17s8u26@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270120
-DTEND;VALUE=DATE:20270121
-SUMMARY:🍇 Righteous Euthymius the Great
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/20/2027 Saints and Feast
- s: Righteous Euthymius the Great\; Hieromartyr John\; Zacharias the New M
- artyr of Patra Fast Day (Wine and Oil Allowed) Epistle Reading: II Corint
- hians 4:6-15 Brethren\, it is the God who said\, "Let ligh\nSaint John th
- e Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:s6x8pp-1828fr5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270121
-DTEND;VALUE=DATE:20270122
-SUMMARY:Maximus the Confessor
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/21/2027 Saints and Feast
- s: Maximus the Confessor\; Neophytos\, Agnes\, Patroclus\, Maximus and Eu
- gene\; Martyr Neophytos\; Patroclus of Troyes Epistle Reading: Philippian
- s 1:12-20 Brethren\, I want you to know that what has happene\nSaint John
-  the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1lyo5h6-1789mo8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270122
-DTEND;VALUE=DATE:20270123
-SUMMARY:🍇 Timothy the Apostle of the 70
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/22/2027 Saints and Feast
- s: Timothy the Apostle of the 70\; Martyr Anastasius the Persian\; Joseph
-  the Sanctified Fast Day (Wine and Oil Allowed) Epistle Reading: II Timot
- hy 1:3-8 Timothy\, my son\, I thank God whom I serve with \nSaint John th
- e Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1das82u-17i98d7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
-SUMMARY:Hieromartyr Clement\, Bishop of Ancyra
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/23/2027 Saints and Feast
- s: Hieromartyr Clement\, Bishop of Ancyra\; Martyr Agathangelus\; Dionysi
- us of Olympus Epistle Reading: Philippians 3:20-21\;4:1-3 Brethren\, our 
- commonwealth is in heaven\, and from it we await a Savior\, t\nSaint John
-  the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ow1lio-18w78u2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270124
-DTEND;VALUE=DATE:20270125
-SUMMARY:14th Sunday of Luke
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/24/2027 Saints and Feast
- s: 14th Sunday of Luke\; Xenia\, Deaconess of Rome\; Hieromartyr Babylas\
- ; Xenia of Petersburg\; Bishop Philo the Wonderworker Tone One Eothinon 1
-  Matins Gospel Reading: Matthew 28:16-20 At that time\, the \nSaint John 
- the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1wkysd7-1i7bof3@greek-community-events
@@ -768,59 +341,6 @@ DESCRIPTION:Saint Basil the Great Greek Orthodox Church
 URL:https://www.stbasilstx.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ljjuk7-18c81g4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270126
-DTEND;VALUE=DATE:20270127
-SUMMARY:Xenophon & his Companions
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/26/2027 Saints and Feast
- s: Xenophon & his Companions\; Symeon the Elder Epistle Reading: Romans 1
- 0:1-10 Brethren\, my heart's desire and prayer to God for Israel is that 
- they may be saved. I bear them witness that they have a \nSaint John the 
- Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:19w1z3p-18m7n53@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270127
-DTEND;VALUE=DATE:20270128
-SUMMARY:🍇 Removal of the Relics of John Chrysostom\, Archbishop of Cons
- tantinople
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/27/2027 Saints and Feast
- s: Removal of the Relics of John Chrysostom\, Archbishop of Constantinopl
- e\; Peter the Righteous of Egypt\; Demetrios the New Martyr of Constantin
- ople Fast Day (Wine and Oil Allowed) Matins Gospel Readin\nSaint John the
-  Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:dzuhuu-15kc0ie@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270128
-DTEND;VALUE=DATE:20270129
-SUMMARY:Ephraim the Syrian
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/28/2027 Saints and Feast
- s: Ephraim the Syrian\; Isaac the Syrian\; James the Righteous\; Palladio
- s the Hermit\; Theodosius of Totma\; Grace Epistle Reading: Galatians 5:2
- 2-26\;6:1-2 Brethren\, the fruit of the Spirit is love\, joy\, \nSaint Jo
- hn the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1wred4p-15ubm7d@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270129
-DTEND;VALUE=DATE:20270130
-SUMMARY:☦️ Removal of the Relics of Ignatius the God-bearer
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/29/2027 Saints and Feast
- s: Removal of the Relics of Ignatius the God-bearer\; Ignatius and Nicand
- rus of Sinai\; Laurence the Recluse\; Gildas the Wise Strict Fast Epistle
-  Reading: Hebrews 10:32-38 Brethren\, recall the former da\nSaint John th
- e Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1wcr3pm-pilrbu@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270130
@@ -830,20 +350,6 @@ DESCRIPTION:Saint Basil the Great Greek Orthodox Church
 URL:https://www.stbasilstx.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:12xwjfn-19g9lpz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
-SUMMARY:Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theo
- logian\, & John Chrysostom
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/30/2027 Saints and Feast
- s: Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theologi
- an\, & John Chrysostom\; Hippolytos\, Pope of Rome\; Athanasia the Martyr
-  & her 3 daughters Matins Gospel Reading: John 10:9-16 The \nSaint John t
- he Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:10dis2h-1po05xh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T150000Z
@@ -851,19 +357,6 @@ DTEND:20270130T160000Z
 SUMMARY:Divine Liturgy: Three Hierarchs
 DESCRIPTION:Saint Basil the Great Greek Orthodox Church
 URL:https://www.stbasilstx.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:zvf4n7-196a010@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270131
-DTEND;VALUE=DATE:20270201
-SUMMARY:15th Sunday of Luke
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/31/2027 Saints and Feast
- s: 15th Sunday of Luke\; Unmercenaries Cyrus & John\; Martyrs Theodote\, 
- Theoctiste & Eudoxia\; Arsenios of Parus\; New-Martyr Elias Ardounis\; Ae
- d from Ferns Tone Two Eothinon 2 Matins Gospel Reading: Mark\nSaint John 
- the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1y9v7j1-1dow6zd@greek-community-events
@@ -911,41 +404,6 @@ DESCRIPTION:Saint John the Theologian Greek Orthodox Church
 URL:https://www.stjohnclearlake.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:16fyxx-1mbk0bg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270201
-DTEND;VALUE=DATE:20270202
-SUMMARY:Trypho the Martyr
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/01/2027 Saints and Feast
- s: Trypho the Martyr\; Forefeast of the Meeting of the Lord\; Martyr Perp
- etua & Companions\; Basil\, Abp. Of Thessolonica\; New Martyr Anastasios 
- of Nauplios\; Martyrs Andrianus\, Polyeuktos\, Plato and Georg\nSaint Joh
- n the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ec3jh4-17j0p0c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270202
-DTEND;VALUE=DATE:20270203
-SUMMARY:Presentation of Our Lord
-DESCRIPTION:Saint Basil the Great Greek Orthodox Church
-URL:https://www.stbasilstx.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:576vf-1n5ited@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270202
-DTEND;VALUE=DATE:20270203
-SUMMARY:The Presentation of Our Lord and Savior in the Temple
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/02/2027 Saints and Feast
- s: The Presentation of Our Lord and Savior in the Temple\; Gabriel the Ne
- w Martyr\; Jordan the New Martyr\; Agathadoros the Martyr Matins Gospel R
- eading: Luke 2:25-32 At that time\, there was a man in Jer\nSaint John th
- e Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:40u4wt-xe2war@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270202T150000Z
@@ -955,57 +413,31 @@ DESCRIPTION:Saint Basil the Great Greek Orthodox Church
 URL:https://www.stbasilstx.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1w4myr7-1mvj7pe@greek-community-events
+UID:1mzwi67-7w06pf@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270203
-DTEND;VALUE=DATE:20270204
-SUMMARY:☦️ Afterfeast of the Presentation of Our Lord and Savior in th
- e Temple
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/03/2027 Saints and Feast
- s: Afterfeast of the Presentation of Our Lord and Savior in the Temple\; 
- Symeon & Anna\; New Martyrs John\, Nicholas and Stamatios\; Theotokos\; N
- icholas\, Archbishop of Japan\; Ansgar of Hamburg-Bremen Stri\nSaint John
-  the Theologian Greek Orthodox Church
+DTSTART:20270207T141500Z
+DTEND:20270207T153000Z
+SUMMARY:Orthros Service
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:f0slsf-fjq3lj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T144500Z
+DTEND:20270207T174500Z
+SUMMARY:Orthros followed by Divine Liturgy
+DESCRIPTION:Saint John the Theologian Greek Orthodox Church
 URL:https://www.stjohnclearlake.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:ik1vog-1lhl78j@greek-community-events
+UID:mqxgam-npxhlf@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270204
-DTEND;VALUE=DATE:20270205
-SUMMARY:Isidore of Pelusium
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/04/2027 Saints and Feast
- s: Isidore of Pelusium\; Nicholas the Confessor\; Hieromartyr Abramius\; 
- John the Righteous\; Theodosios the Righteous\; Joseph the New Martyr\; A
- fterfeast of the Presentation Epistle Reading: James 1:19-27\nSaint John 
- the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1crstvb-1l7lljk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270205
-DTEND;VALUE=DATE:20270206
-SUMMARY:☦️ Martyr Agatha
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/05/2027 Saints and Feast
- s: Martyr Agatha\; Polyectus\, Pat. Of Constantinople\; Antonios the New 
- Martyr\; Theodosios\, Archbishop of Chernigov\; Afterfeast of the Present
- ation\; Theodosios of Antioch Strict Fast Epistle Reading: Ja\nSaint John
-  the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1oxj9si-1m1kemh@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270206
-DTEND;VALUE=DATE:20270207
-SUMMARY:Photius the Great\, Patriarch of Constantinople
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/06/2027 Saints and Feast
- s: Photius the Great\, Patriarch of Constantinople\; Bucolus\, Bp. Of Smy
- rna\; Barsanuphius & John of Gaza\; Afterfeast of the Presentation\; Ilya
- n of Homs Matins Gospel Reading: John 10:1-9 The Lord said t\nSaint John 
- the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
+DTSTART:20270207T153000Z
+DTEND:20270207T163000Z
+SUMMARY:Divine Liturgy: 16th Sunday of Matthew
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1gd2wns-76ag51@greek-community-events

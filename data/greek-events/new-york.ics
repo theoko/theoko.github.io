@@ -6,127 +6,6 @@ X-WR-CALNAME:Greek events: New York
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:w33bve-1i9mhap@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:Forefeast of the Nativity
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/23/2026 Saints and Feast
- s: Forefeast of the Nativity\; 10 Martyrs of Crete\; Paul of Neo-Caesarea
- \; Founding of Agia Sophia\; Naoum the Illuminator\; Nicholas & John the 
- New Martyrs Strict Fast Epistle Reading: Hebrews 10:1-18 Br\nSaint Parask
- evi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:x6gx0g-xp9dvx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T124500Z
-DTEND:20261223T150000Z
-SUMMARY:Orthros and Divine Liturgy -Forefeast of the Nativity
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/23/2026 Saints and Feast
- s: Forefeast of the Nativity\; 10 Martyrs of Crete\; Paul of Neo-Caesarea
- \; Founding of Agia Sophia\; Naoum the Illuminator\; Nicholas & John the 
- New Martyrs Strict Fast Epistle Reading: Hebrews 10:1-18 Br\nChurch of th
- e Holy Resurrection
-URL:https://www.resurrectiongoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:159fx7z-a3k4jc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T133000Z
-DTEND:20261223T153000Z
-SUMMARY:Feast of the 10 Martyrs of Crete: (Orthros 8:30am\, Liturgy 9:30am
- )
-DESCRIPTION:Archangel Michael Greek Orthodox Church
-URL:http://www.archangelmichaelchurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ufii7h-1yqk5pu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T140000Z
-DTEND:20261223T150000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:2oypxy-1tqev72@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T230000Z
-DTEND:20261224T003000Z
-SUMMARY:Christmas Holy Unction
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1spiw21-1ti30y5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T230000Z
-DTEND:20261224T000000Z
-SUMMARY:Paraklesis (St. Demetrios)
-DESCRIPTION:Saint Demetrios Cathedral
-URL:https://saintdemetriosastoria.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:16ne69h-2vtcby@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T230000Z
-DTEND:20261224T000000Z
-SUMMARY:Paraklesis to the Theotokos
-DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
-URL:http://www.stnicholasbabylon.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:vmc5tj-tdmo1m@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T003000Z
-DTEND:20261224T010000Z
-SUMMARY:Confession
-DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ooivas-l13llz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T003000Z
-DTEND:20261224T013000Z
-SUMMARY:Jr. GOYA Movie Night
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://saint-demetrios.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:fcm7s6-jbywcu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:Christmas Eve
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1z132j2-1efregj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:Eve of the Nativity of Christ
-DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
-URL:https://www.thecathedralnyc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1z132j2-1ijm2zo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:Eve of the Nativity of Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/24/2026 Saints and Feast
- s: Eve of the Nativity of Christ\; Martyr Eugenia and those with her Stri
- ct Fast Epistle Reading: Hebrews 1:1-12 IN MANY AND VARIOUS WAYS God spok
- e of old to our fathers by the prophets\; but in these l\nSaint Paraskevi
-  Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1l5su4f-10mc2o9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T130000Z
@@ -297,16 +176,6 @@ DESCRIPTION:Church of the Holy Resurrection
 URL:https://www.resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:z1d3ce-1tl7fft@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T223000Z
-DTEND:20261224T233000Z
-SUMMARY:Christmas Eve Vesperal Divine Liturgy
-DESCRIPTION:Sts. Constantine and Helen Greek Orthodox Cathedral
-URL:https://stconstantinecathedral.org/event/24548460-2026-12-24-christmas
- -eve-vesperal-divine-liturgy
-END:VEVENT
-BEGIN:VEVENT
 UID:1gp5bhx-1i690zl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T224500Z
@@ -380,37 +249,6 @@ DTEND:20261225T050000Z
 SUMMARY:Orthros and Liturgy of Christmas
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:http://holytrinityhicksville.ny.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1haytw3-jlyi1t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:Christmas – Nativity of our Lord Jesus Christ
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:7yus5f-1vvb1q6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:Nativity of our Lord
-DESCRIPTION:Saint John the Theologian Cathedral
-URL:https://stjohntenafly.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tvnapm-1itloon@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:The Nativity of Our Lord and Savior\, Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/25/2026 Saints and Feast
- s: The Nativity of Our Lord and Savior\, Jesus Christ\; The Adoration of 
- the Magi\; The Commemoration of the Shepherds Fast Free Matins Gospel Rea
- ding: Matthew 1:18-25 The birth of Jesus Christ took plac\nSaint Paraskev
- i Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1i7raax-yf26w7@greek-community-events
@@ -561,19 +399,6 @@ URL:https://stnicholaswtc.org/event/the-nativity-of-our-lord-divine-liturg
  y/
 END:VEVENT
 BEGIN:VEVENT
-UID:ytyvr-1j3ladm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261226
-DTEND;VALUE=DATE:20261227
-SUMMARY:Afterfeast of the Nativity
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/26/2026 Saints and Feast
- s: Afterfeast of the Nativity\; Synaxis of the Theotokos\; Euthemios the 
- Confessor\; Hieromartyr Constantine of Russia\; Constantius the Holy Mart
- yr\; Barlaam of Valaam Fast Free Epistle Reading: I Timothy\nSaint Parask
- evi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:yebgoa-ziv9h1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T140000Z
@@ -590,37 +415,6 @@ DTEND:20261226T160000Z
 SUMMARY:Synaxis of the Theotokos - Orthros and Divine Liturgy
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:http://holytrinityhicksville.ny.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1sy4f29-1vbbuc8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:St. Stephen the Protomartyr
-DESCRIPTION:Saint John the Theologian Cathedral
-URL:https://stjohntenafly.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:55t03n-1jdkw2l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:Sunday after Nativity
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/27/2026 Saints and Feast
- s: Sunday after Nativity\; Afterfeast of the Nativity\; Protomartyr Steve
- n\; Theodore the Branded\; Theodore\, Patriarch of Constantinople Fast Fr
- ee Plagal of the First Tone Eothinon 8 Matins Gospel Readin\nSaint Parask
- evi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:18f04eg-1epr05i@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:Sunday after Nativity - St. Stephen the Protomartyr
-DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
-URL:https://www.thecathedralnyc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1cpy6kf-1ltdxi9@greek-community-events
@@ -852,32 +646,6 @@ DESCRIPTION:St. Nicholas Greek Orthodox Church
 URL:https://stnicholaswtc.org/event/divine-liturgy-36/
 END:VEVENT
 BEGIN:VEVENT
-UID:8594i6-1f7quo0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
-SUMMARY:20\,000 Martyrs burned in Nicomedia
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/28/2026 Saints and Feast
- s: 20\,000 Martyrs burned in Nicomedia\; Martyr Glycerus\; Simon of Simon
- opetra\; Afterfeast of the Nativity Fast Free Epistle Reading: Hebrews 11
- :17-31 Brethren\, by faith Abraham\, when he was tested\, off\nSaint Para
- skevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:105nnpe-1fhqgcz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261229
-DTEND;VALUE=DATE:20261230
-SUMMARY:14\,000 infants (Holy Innocents) slain by Herod in Bethlehem
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/29/2026 Saints and Feast
- s: 14\,000 infants (Holy Innocents) slain by Herod in Bethlehem\; Abbot M
- arcellus\; Thaddeus the Confessor\; Afterfeast of the Nativity\; George\,
-  Bishop of Nicomedia Fast Free Epistle Reading: Hebrews 2:11\nSaint Paras
- kevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:b9o0pl-la5o5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261229T230000Z
@@ -885,19 +653,6 @@ DTEND:20261230T000000Z
 SUMMARY:Paraklesis
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.annunciation-nyc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1v29lso-jl5iox@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261230
-DTEND;VALUE=DATE:20261231
-SUMMARY:Great Martyr Anysia
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/30/2026 Saints and Feast
- s: Great Martyr Anysia\; Gideon the New\; Martyr Philetaerus\; Archimandr
- ite Leondus\; Afterfeast of the Nativity Fast Free Epistle Reading: James
-  1:1-18 James\, a servant of God and of the Lord Jesus Chri\nSaint Parask
- evi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:lcy9vq-1bktkqr@greek-community-events
@@ -916,19 +671,6 @@ DTEND:20261231T000000Z
 SUMMARY:Paraklesis (St. Demetrios)
 DESCRIPTION:Saint Demetrios Cathedral
 URL:https://saintdemetriosastoria.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:v7awcn-jb5wzy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Apodosis of Nativity
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/31/2026 Saints and Feast
- s: Apodosis of Nativity\; Righteous Melania\; Zoticus\, Patron of Orphans
-  Fast Free Epistle Reading: James 1:19-27 My beloved brethren\, let every
-  man be quick to hear\, slow to speak\, slow to anger\, for t\nSaint Para
- skevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1nf588-mby9ie@greek-community-events
@@ -977,44 +719,18 @@ DESCRIPTION:Church of the Holy Resurrection
 URL:https://www.resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:6zgmjj-1n9y3jh@greek-community-events
+UID:1t63xkr-desnjr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
-SUMMARY:Circumcision of our Lord - St. Basil the Great
-DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
-URL:https://www.thecathedralnyc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:i127x4-11ilj7u@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:Circumcision of Our Lord and Savior Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/01/2027 Saints and Feast
- s: Circumcision of Our Lord and Savior Jesus Christ\; Basil the Great\; E
- mmelia\; Gregory\, Bishop of Nanzianzos\; Peter the New Martyr of the Pel
- oponnesos\; Theodotos the Martyr\; Righteous Theodosios\; Mart\nSaint Par
- askevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:j142k0-11ilj7u@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:St. Basil the Great
-DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:yzmj1t-wqywzn@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:St. Basil the Great/Circumcision of Christ
-DESCRIPTION:Saint John the Theologian Cathedral
-URL:https://stjohntenafly.org/
+SUMMARY:Circumcision of Our Lord and Feast of St. Basil — No Divine Litu
+ rgy at Saint Spyridon
+LOCATION:Saints Anargyroi Greek Orthodox Church
+DESCRIPTION:No Divine Liturgy will be celebrated at Saint Spyridon. Parish
+ ioners wishing to attend the Divine Liturgy are warmly welcome to worship
+  at Saints Anargyroi Greek Orthodox Church. Please confirm the service ti
+ mes with Saints Anargyroi.\nSaint Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:fwrtkj-bbuy52@greek-community-events
@@ -1155,19 +871,6 @@ DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
 URL:https://www.thecathedralnyc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:kyzmc7-118lxiv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
-SUMMARY:St. Seraphim of Sarov
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/02/2027 Saints and Feast
- s: Forefeast of Epiphany Begins\; Pope Sylvester\; Cosmas\, Abp. of Const
- antinople\; Seraphim of Sarov\; Juliana of Lazarevskoe\; Hieromartyr Thea
- genes of Parios\; Theopemptos\; Theodota\, Mother of the Holy A\nSaint Pa
- raskevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1vnrscb-1k1mzwb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270102T130000Z
@@ -1193,28 +896,6 @@ DTEND:20270102T161500Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:7ki2dt-10ymbtw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
-SUMMARY:Sunday before Epiphany
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/03/2027 Saints and Feast
- s: Sunday before Epiphany\; Forefeast of the Theophany\; Prophet Malachi\
- ; Martyr Gordios\; Genevieve of Paris\; Peter of Atroas\; Akakios the Won
- derworker\; Thomais of Lesbos Fast Free Plagal of the Second \nSaint Para
- skevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:4ii3t-1mpyw5j@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
-SUMMARY:Sunday before Theophany
-DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
-URL:https://www.thecathedralnyc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:agtlq-1liy18w@greek-community-events
@@ -1316,6 +997,19 @@ URL:https://transfigurationcorona.com/parish-calendar/sunday-orthros-divin
  e-liturgy-14/
 END:VEVENT
 BEGIN:VEVENT
+UID:f50map-pg5yme@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T140000Z
+DTEND:20270103T150000Z
+SUMMARY:Sunday before Epiphany — Orthros
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Orthros for Sunday before Epiphany. Scheduled start: 9:00 AM. 
+ The next service begins at 10:00 AM.\nSaint Spyridon Greek Orthodox Churc
+ h
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1h6xubj-1ehha1r@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T143000Z
@@ -1381,6 +1075,19 @@ DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
 URL:https://www.thecathedralnyc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1n81c41-1hggbs0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T163000Z
+SUMMARY:Sunday before Epiphany — Divine Liturgy
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Divine Liturgy for Sunday before Epiphany. Calendar end time i
+ s approximate\; the source schedule specifies only the starting time.\nSa
+ int Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1bg1alp-1q0f5nk@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T153000Z
@@ -1410,19 +1117,6 @@ DESCRIPTION:Saint John the Theologian Cathedral
 URL:https://stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ek42cd-10omq4x@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
-SUMMARY:Forefeast of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/04/2027 Saints and Feast
- s: Forefeast of the Theophany of Our Lord and Saviour Jesus Christ\; Syna
- xis of the 70 Apostles\; Theoctistus the Righteous\; Nikephoros the Leper
- \; Monk Zosimos and Athanasios the Notary\; Righteous Apoll\nSaint Parask
- evi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:zxtxb5-1m77xvx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270104T130000Z
@@ -1432,19 +1126,6 @@ DESCRIPTION:Church of the Holy Resurrection
 URL:https://www.resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1lb5gkt-10en4fy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
-SUMMARY:Eve of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/05/2027 Saints and Feast
- s: Eve of the Theophany of Our Lord and Saviour Jesus Christ\; Martyrs Th
- eopemptus and Theonas\; Syncletiki of Alexandria\; Gregory of Akrita\; Ap
- ollinaria of Egypt Strict Fast Epistle Reading: I Corinthi\nSaint Paraske
- vi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1040et5-xuxbrj@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270105
@@ -1452,15 +1133,6 @@ DTEND;VALUE=DATE:20270106
 SUMMARY:Eve of Theophany
 DESCRIPTION:Saint John the Theologian Cathedral
 URL:https://stjohntenafly.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:r65oq4-1m5zorl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
-SUMMARY:Forefeast of Theophany
-DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
-URL:https://www.thecathedralnyc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:zot96g-eq7k1v@greek-community-events
@@ -1550,6 +1222,33 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:nq887d-1giouwk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T210000Z
+DTEND:20270105T220000Z
+SUMMARY:Eve of Epiphany — Great Hours of Epiphany
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Great Hours of Epiphany for Eve of Epiphany. Scheduled start: 
+ 4:00 PM. The next service begins at 5:00 PM.\nSaint Spyridon Greek Orthod
+ ox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1g6jp6n-1gu32e9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T220000Z
+DTEND:20270106T000000Z
+SUMMARY:Eve of Epiphany — Divine Liturgy of St. Basil the Great
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Divine Liturgy of St. Basil the Great for Eve of Epiphany. Gre
+ at Blessing of Waters follows the Divine Liturgy. Calendar end time is ap
+ proximate\; the source schedule specifies only the starting time.\nSaint 
+ Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1a26xa9-j530bz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T220000Z
@@ -1582,37 +1281,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270106T003000Z
 DTEND:20270106T010000Z
 SUMMARY:Great Blessing of the Waters
-DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
-URL:https://www.thecathedralnyc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:q8nit7-1n31m4h@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:Epiphany
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:gmninv-104niqz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:The Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/06/2027 Saints and Feast
- s: The Theophany of Our Lord and Saviour Jesus Christ\; Theophan the Recl
- use Fast Free Matins Gospel Reading: Mark 1:9-11 At that time\, Jesus cam
- e from Nazareth of Galilee and was baptized by John in t\nSaint Paraskevi
-  Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:birib-1lc0voo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:Theophany of Our Lord
 DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
 URL:https://www.thecathedralnyc.org/
 END:VEVENT
@@ -1712,6 +1380,18 @@ DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
 URL:https://www.thecathedralnyc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:yxjjpb-1y8v0s1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T140000Z
+DTEND:20270106T150000Z
+SUMMARY:Holy Epiphany — Orthros
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Orthros for Holy Epiphany. Scheduled start: 9:00 AM. The next 
+ service begins at 10:00 AM.\nSaint Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:b62eod-msoq78@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T141500Z
@@ -1748,6 +1428,20 @@ DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
 URL:https://www.thecathedralnyc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1xmapjx-1rl4s33@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T150000Z
+DTEND:20270106T170000Z
+SUMMARY:Holy Epiphany — Divine Liturgy
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Divine Liturgy for Holy Epiphany. Great Blessing of Waters fol
+ lows the Divine Liturgy. Calendar end time is approximate\; the source sc
+ hedule specifies only the starting time.\nSaint Spyridon Greek Orthodox C
+ hurch
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1plyhdv-c8vwkf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T230000Z
@@ -1775,15 +1469,6 @@ DESCRIPTION:Church of the Holy Resurrection
 URL:https://www.resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:w8j6oa-1lm0hdn@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270107
-DTEND;VALUE=DATE:20270108
-SUMMARY:St. John the Baptist
-DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
-URL:https://www.thecathedralnyc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:zoeysm-1nmzkoe@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270107
@@ -1791,19 +1476,6 @@ DTEND;VALUE=DATE:20270108
 SUMMARY:St. John the Baptist Feast Day Divine Liturgy
 DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1dvo2rf-zunx20@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270107
-DTEND;VALUE=DATE:20270108
-SUMMARY:Synaxis of John the Holy Glorious Prophet\, Baptist\, & Forerunner
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/07/2027 Saints and Feast
- s: Synaxis of John the Holy Glorious Prophet\, Baptist\, & Forerunner\; A
- fterfeast of the Theophany\; Cedd\, Bishop of Scotland\; Abbot Fursey of 
- Lagny Epistle Reading: Acts 19:1-8 In those days\, while Apol\nSaint Para
- skevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:3hk92j-alda9g@greek-community-events
@@ -1898,19 +1570,6 @@ DESCRIPTION:Archangel Michael Greek Orthodox Church
 URL:http://www.archangelmichaelchurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1sobtl3-zkobd1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270108
-DTEND;VALUE=DATE:20270109
-SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/08/2027 Saints and Feast
- s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; Geo
- rge of Hozeva\; Dominica the Righteous\; Attikos and Cyrus of Constantino
- ple\; Emilianos the Confessor\, Bishop of Cyzikos\; Gregory \nSaint Paras
- kevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1jtzhp0-14aafgp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270108T130000Z
@@ -1956,19 +1615,6 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:http://holytrinityhicksville.ny.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1bdjreo-zaopo2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
-SUMMARY:Martyr Polyeuctus
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/09/2027 Saints and Feast
- s: Martyr Polyeuctus\; Eustratios the Wonderworker\; Peter\, Bishop of Se
- baste\; Theophany Afterfeast\; Philip\, Metropolitan of Moscow Epistle Re
- ading: Ephesians 6:10-17 Brethren\, be strong in the Lord and\nSaint Para
- skevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1bzgdcw-af0m0b@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270109T170000Z
@@ -1976,19 +1622,6 @@ DTEND:20270109T210000Z
 SUMMARY:St Anna's Philoptochos fundraiser luncheon- HR
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:10nu9io-104kd90@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:Sunday after Epiphany
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/10/2027 Saints and Feast
- s: Sunday after Epiphany\; Gregory of Nyssa\; Dometian\, Bishop of Melite
- ne\; Theosebia the Deaconess\; Theophany Afterfeast\; Markianos\, Priest 
- of the Great Church Grave Tone Eothinon 10 Matins Gospel Read\nSaint Para
- skevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1i0ozda-zuyb90@greek-community-events
@@ -2064,6 +1697,18 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:http://holytrinityhicksville.ny.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:66xcvg-1ok2cra@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T140000Z
+DTEND:20270110T150000Z
+SUMMARY:Sunday after Epiphany — Orthros
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Orthros for Sunday after Epiphany. Scheduled start: 9:00 AM. T
+ he next service begins at 10:00 AM.\nSaint Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ki5txf-12x94ir@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T143000Z
@@ -2120,6 +1765,18 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:fmpzna-1djfw6o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T150000Z
+DTEND:20270110T163000Z
+SUMMARY:Sunday after Epiphany — Divine Liturgy
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Divine Liturgy for Sunday after Epiphany.\nSaint Spyridon Gree
+ k Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1x3b2jl-clfb8c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T153000Z
@@ -2138,6 +1795,16 @@ DTEND:20270110T173000Z
 SUMMARY:Maids of Athena – Bake Sale
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dgvqy-18xgave@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T170000Z
+DTEND:20270110T180000Z
+SUMMARY:Great Blessing of Waters at the Little Red Lighthouse near the Geo
+ rge Washington Bridge follows the Divine Liturgy.
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:scgomp-1aihghq@greek-community-events
@@ -2176,32 +1843,6 @@ DESCRIPTION:Archangel Michael Greek Orthodox Church
 URL:http://www.archangelmichaelchurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:pjspa1-10ejyxz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270111
-DTEND;VALUE=DATE:20270112
-SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/11/2027 Saints and Feast
- s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; The
- odosius the Cenobiarch\; Martyr Nikephoros of Crete\; Vitalis of Gaza Mat
- ins Gospel Reading: Luke 6:17-23 At that time\, Jesus stoo\nSaint Paraske
- vi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:optw74-10ojkmy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270112
-DTEND;VALUE=DATE:20270113
-SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/12/2027 Saints and Feast
- s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; Mar
- tyr Tatiana\; Hieromartyrs Basil and John\; Martyr Mertios\; Euthasia the
-  Virgin-Martyr\; Peter of Absalom\; Benedict Epistle Reading\nSaint Paras
- kevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1t0qt8k-7rlvfh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270112T150000Z
@@ -2238,19 +1879,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:ozthw3-10yj6bx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270113
-DTEND;VALUE=DATE:20270114
-SUMMARY:Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/13/2027 Saints and Feast
- s: Afterfeast of the Theophany of Our Lord and Saviour Jesus Christ\; The
-  Holy Martyrs Hermylus and Stratonicus\; Theotokos - Mediatress\; Maximos
-  the Righteous\; Hilary of Poitiers\; Kentigern\, Bishop of \nSaint Paras
- kevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1oco756-1i6wjxj@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270113T153000Z
@@ -2276,19 +1904,6 @@ DTEND:20270114T000000Z
 SUMMARY:Paraklesis to the Theotokos
 DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:19ositx-z0lyh4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270114
-DTEND;VALUE=DATE:20270115
-SUMMARY:St. Agnes the Virgin-Martyr
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/14/2027 Saints and Feast
- s: Leavetaking of the Theophany of Our Lord and Saviour Jesus Christ\; Ho
- ly Fathers Slain at Sinai and Raitho\; Hieromartyrs Plato\, Michael and N
- icholas\; Agnes the Virgin-martyr\; Sabbas (Sava)\, Archbish\nSaint Paras
- kevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ti0h46-1y4w345@greek-community-events
@@ -2327,19 +1942,6 @@ DESCRIPTION:Archangel Michael Greek Orthodox Church
 URL:http://www.archangelmichaelchurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1uwkc47-zalk63@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:Paul of Thebes
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/15/2027 Saints and Feast
- s: Paul of Thebes\; John the Hut-Dweller\; Pansophios the Martyr Strict F
- ast Epistle Reading: Galatians 5:22-26\;6:1-2 Brethren\, the fruit of the
-  Spirit is love\, joy\, peace\, patience\, kindness\, goodness\,\nSaint P
- araskevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:jwndcv-h0zduz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270115T130000Z
@@ -2367,19 +1969,6 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1hzkn7c-zkl5v2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
-SUMMARY:Veneration of Apostle Peter's Precious Chains
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/16/2027 Saints and Feast
- s: Veneration of Apostle Peter's Precious Chains\; Righteous Makarios of 
- Kalogeras\; Romilo the Monk\; New-Martyr Nicholas of Mytilene\; Peusippos
- \, Elasippos\, Mesippos\, and Neonilla Epistle Reading: Acts \nSaint Para
- skevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:5qskzr-1m1isb2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270116T143000Z
@@ -2388,28 +1977,6 @@ SUMMARY:Challenge Liturgy & Vasilpita & Pizza Chef (Orthros 9:30 am\, Divi
  ne Liturgy 10:30 am)
 DESCRIPTION:Archangel Michael Greek Orthodox Church
 URL:http://www.archangelmichaelchurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:t7qcb4-zukrk1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
-SUMMARY:12th Sunday of Luke
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/17/2027 Saints and Feast
- s: 12th Sunday of Luke\; Anthony the Great\; Anthony the New of Veria\; N
- ew Martyr George of Ioannina\; Theodosius the Emperor Plagal of the Fourt
- h Tone Eothinon 11 Matins Gospel Reading: John 21:14-25 At\nSaint Paraske
- vi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1dsv1i9-1msyuxj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
-SUMMARY:St. Anthony the Great
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:ozc5sz-1f2neql@greek-community-events
@@ -2494,6 +2061,18 @@ DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1rvvvm4-n6qqp3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T140000Z
+DTEND:20270117T150000Z
+SUMMARY:12th Sunday of Luke — Orthros
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Orthros for 12th Sunday of Luke. Scheduled start: 9:00 AM. The
+  next service begins at 10:00 AM.\nSaint Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1q3r606-1enlkhy@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T143000Z
@@ -2548,6 +2127,19 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1698wa8-1rg3p8t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T150000Z
+DTEND:20270117T163000Z
+SUMMARY:12th Sunday of Luke — Divine Liturgy
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Divine Liturgy for 12th Sunday of Luke. Calendar end time is a
+ pproximate\; the source schedule specifies only the starting time.\nSaint
+  Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:xq7w34-1tol8nv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T160000Z
@@ -2555,19 +2147,6 @@ DTEND:20270117T170000Z
 SUMMARY:GOYA Volleyball Souvlaki Sale
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:a1v5k4-xwnjp8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270118
-DTEND;VALUE=DATE:20270119
-SUMMARY:Athanasios and Cyril\, Patriarchs of Alexandria
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/18/2027 Saints and Feast
- s: Athanasios and Cyril\, Patriarchs of Alexandria\; Zenia the Martyr Mat
- ins Gospel Reading: John 10:1-9 The Lord said to the Jews who had come to
-  him\, "Truly\, truly\, I say to you\, he who does not enter\nSaint Paras
- kevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:6u5zzr-ybk0oc@greek-community-events
@@ -2616,19 +2195,6 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1tnx6xu-y6n5e7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270119
-DTEND;VALUE=DATE:20270120
-SUMMARY:Macarius the Great of Egypt
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/19/2027 Saints and Feast
- s: Macarius the Great of Egypt\; Makarios of Alexandria\; Mark\, Bp. Of E
- phesus\; Hierodeacon Makarios of Kalogera\; Arsenius of Corfu\; Relics of
-  Gregory the Theologian\; Branwallader\, Bishop of Jersey Epis\nSaint Par
- askevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:14asuw9-goce4f@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270119T130000Z
@@ -2666,19 +2232,6 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1w2i0ws-1vrkitr@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270120
-DTEND;VALUE=DATE:20270121
-SUMMARY:Righteous Euthymius the Great
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/20/2027 Saints and Feast
- s: Righteous Euthymius the Great\; Hieromartyr John\; Zacharias the New M
- artyr of Patra Fast Day (Wine and Oil Allowed) Epistle Reading: II Corint
- hians 4:6-15 Brethren\, it is the God who said\, "Let ligh\nSaint Paraske
- vi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1uss25p-188iwyr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270120T130000Z
@@ -2713,28 +2266,6 @@ DTEND:20270121T000000Z
 SUMMARY:Paraklesis to the Theotokos
 DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:s6x8pp-1vhkx4s@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270121
-DTEND;VALUE=DATE:20270122
-SUMMARY:Maximus the Confessor
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/21/2027 Saints and Feast
- s: Maximus the Confessor\; Neophytos\, Agnes\, Patroclus\, Maximus and Eu
- gene\; Martyr Neophytos\; Patroclus of Troyes Epistle Reading: Philippian
- s 1:12-20 Brethren\, I want you to know that what has happene\nSaint Para
- skevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:4kcpq5-1k0zohu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270121
-DTEND;VALUE=DATE:20270122
-SUMMARY:St. Maximos the Confessor and St. Neophytos the martyr
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:fwdw6v-1allj9s@greek-community-events
@@ -2791,19 +2322,6 @@ DESCRIPTION:Archangel Michael Greek Orthodox Church
 URL:http://www.archangelmichaelchurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:13rk1wv-1wbjq7p@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270122
-DTEND;VALUE=DATE:20270123
-SUMMARY:Timothy the Apostle of the 70
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/22/2027 Saints and Feast
- s: Timothy the Apostle of the 70\; Martyr Anastasius the Persian\; Joseph
-  the Sanctified Fast Day (Wine and Oil Allowed) Epistle Reading: II Timot
- hy 1:3-8 Timothy\, my son\, I thank God whom I serve with \nSaint Paraske
- vi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:j3llpx-fss3c9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270122T130000Z
@@ -2831,19 +2349,6 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:http://holytrinityhicksville.ny.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1das82u-1w1k4iq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
-SUMMARY:Hieromartyr Clement\, Bishop of Ancyra
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/23/2027 Saints and Feast
- s: Hieromartyr Clement\, Bishop of Ancyra\; Martyr Agathangelus\; Dionysi
- us of Olympus Epistle Reading: Philippians 3:20-21\;4:1-3 Brethren\, our 
- commonwealth is in heaven\, and from it we await a Savior\, t\nSaint Para
- skevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1vor23-12dhsg3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270123T140000Z
@@ -2851,19 +2356,6 @@ DTEND:20270123T231500Z
 SUMMARY:Michael Baritas Volleyball Tournament
 DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:ow1lio-1unm41v@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270124
-DTEND;VALUE=DATE:20270125
-SUMMARY:14th Sunday of Luke
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/24/2027 Saints and Feast
- s: 14th Sunday of Luke\; Xenia\, Deaconess of Rome\; Hieromartyr Babylas\
- ; Xenia of Petersburg\; Bishop Philo the Wonderworker Tone One Eothinon 1
-  Matins Gospel Reading: Matthew 28:16-20 At that time\, the \nSaint Paras
- kevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:141p7jb-1pla4gk@greek-community-events
@@ -2939,6 +2431,18 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:http://holytrinityhicksville.ny.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:hthasg-1r9gnfx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T140000Z
+DTEND:20270124T150000Z
+SUMMARY:14th Sunday of Luke — Orthros
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Orthros for 14th Sunday of Luke. Scheduled start: 9:00 AM. The
+  next service begins at 10:00 AM.\nSaint Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:199q1c-1amtfg0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T143000Z
@@ -2984,6 +2488,20 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:9jx73g-ni9ukr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T150000Z
+DTEND:20270124T163000Z
+SUMMARY:14th Sunday of Luke — Divine Liturgy & Vasilopita Celebration
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Divine Liturgy for 14th Sunday of Luke. Vasilopita celebration
+  follows the Divine Liturgy. The exact time of the celebration is not spe
+ cified. Calendar end time is approximate\; the source schedule specifies 
+ only the starting time.\nSaint Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1w0n3s3-1kdhioe@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T170000Z
@@ -2999,19 +2517,6 @@ DTSTART:20270124T203000Z
 DTEND:20270124T213000Z
 SUMMARY:St. Paraskevi JB WhiteSt. Nicholas JB White
 DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:c1nthd-1udmicw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270125
-DTEND;VALUE=DATE:20270126
-SUMMARY:Gregory the Theologian\, Archbishop of Constantinople
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/25/2027 Saints and Feast
- s: Gregory the Theologian\, Archbishop of Constantinople\; Kastinos\, Arc
- hbishop of Constantinople Matins Gospel Reading: John 10:1-9 The Lord sai
- d to the Jews who had come to him\, "Truly\, truly\, I say t\nSaint Paras
- kevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -3069,19 +2574,6 @@ DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ljjuk7-1v7lbft@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270126
-DTEND;VALUE=DATE:20270127
-SUMMARY:Xenophon & his Companions
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/26/2027 Saints and Feast
- s: Xenophon & his Companions\; Symeon the Elder Epistle Reading: Romans 1
- 0:1-10 Brethren\, my heart's desire and prayer to God for Israel is that 
- they may be saved. I bear them witness that they have a \nSaint Paraskevi
-  Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1tfjo6r-gunoje@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270126T150000Z
@@ -3106,20 +2598,6 @@ DTSTART:20270126T230000Z
 DTEND:20270127T000000Z
 SUMMARY:Paraklesis to St. Paraskevi
 DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:doxhii-1uxlpqu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270127
-DTEND;VALUE=DATE:20270128
-SUMMARY:Removal of the Relics of John Chrysostom\, Archbishop of Constanti
- nople
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/27/2027 Saints and Feast
- s: Removal of the Relics of John Chrysostom\, Archbishop of Constantinopl
- e\; Peter the Righteous of Egypt\; Demetrios the New Martyr of Constantin
- ople Fast Day (Wine and Oil Allowed) Matins Gospel Readin\nSaint Paraskev
- i Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -3178,19 +2656,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:dzuhuu-1xzhcdj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270128
-DTEND;VALUE=DATE:20270129
-SUMMARY:Ephraim the Syrian
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/28/2027 Saints and Feast
- s: Ephraim the Syrian\; Isaac the Syrian\; James the Righteous\; Palladio
- s the Hermit\; Theodosius of Totma\; Grace Epistle Reading: Galatians 5:2
- 2-26\;6:1-2 Brethren\, the fruit of the Spirit is love\, joy\, \nSaint Pa
- raskevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:15fvnld-13d8imz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270128T130000Z
@@ -3236,19 +2701,6 @@ DESCRIPTION:Archangel Michael Greek Orthodox Church
 URL:http://www.archangelmichaelchurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1t4rry2-1xphqok@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270129
-DTEND;VALUE=DATE:20270130
-SUMMARY:Removal of the Relics of Ignatius the God-bearer
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/29/2027 Saints and Feast
- s: Removal of the Relics of Ignatius the God-bearer\; Ignatius and Nicand
- rus of Sinai\; Laurence the Recluse\; Gildas the Wise Strict Fast Epistle
-  Reading: Hebrews 10:32-38 Brethren\, recall the former da\nSaint Paraske
- vi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1xqgd8m-1n274ko@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270129T130000Z
@@ -3283,30 +2735,6 @@ DTSTART:20270129T230000Z
 DTEND:20270130T000000Z
 SUMMARY:Paraklesis to the Mother of God
 DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:12xwjfn-j4ddqk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
-SUMMARY:Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theo
- logian\, & John Chrysostom
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:12xwjfn-1u3jr5y@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
-SUMMARY:Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theo
- logian\, & John Chrysostom
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/30/2027 Saints and Feast
- s: Synaxis of The Three Hierarchs: Basil the Great\, Gregory the Theologi
- an\, & John Chrysostom\; Hippolytos\, Pope of Rome\; Athanasia the Martyr
-  & her 3 daughters Matins Gospel Reading: John 10:9-16 The \nSaint Parask
- evi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -3401,19 +2829,6 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:http://holytrinityhicksville.ny.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:zvf4n7-1udjcux@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270131
-DTEND;VALUE=DATE:20270201
-SUMMARY:15th Sunday of Luke
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/31/2027 Saints and Feast
- s: 15th Sunday of Luke\; Unmercenaries Cyrus & John\; Martyrs Theodote\, 
- Theoctiste & Eudoxia\; Arsenios of Parus\; New-Martyr Elias Ardounis\; Ae
- d from Ferns Tone Two Eothinon 2 Matins Gospel Reading: Mark\nSaint Paras
- kevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:6dyxzl-1udjcux@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270131
@@ -3487,6 +2902,18 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:http://holytrinityhicksville.ny.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1fxyhmz-15h4qlv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T140000Z
+DTEND:20270131T150000Z
+SUMMARY:15th Sunday of Luke — Orthros
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Orthros for 15th Sunday of Luke. Scheduled start: 9:00 AM. The
+  next service begins at 10:00 AM.\nSaint Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:uj2szu-ono46i@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T143000Z
@@ -3532,6 +2959,19 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1xmqf8h-apdn6h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T150000Z
+DTEND:20270131T163000Z
+SUMMARY:15th Sunday of Luke — Divine Liturgy
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Divine Liturgy for 15th Sunday of Luke. Calendar end time is a
+ pproximate\; the source schedule specifies only the starting time.\nSaint
+  Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:sh1bqm-qg1la0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T163000Z
@@ -3541,19 +2981,6 @@ DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:16fyxx-1me3lc1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270201
-DTEND;VALUE=DATE:20270202
-SUMMARY:Trypho the Martyr
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/01/2027 Saints and Feast
- s: Trypho the Martyr\; Forefeast of the Meeting of the Lord\; Martyr Perp
- etua & Companions\; Basil\, Abp. Of Thessolonica\; New Martyr Anastasios 
- of Nauplios\; Martyrs Andrianus\, Polyeuktos\, Plato and Georg\nSaint Par
- askevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1xdxe3-hph5am@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270201T230000Z
@@ -3561,38 +2988,6 @@ DTEND:20270202T000000Z
 SUMMARY:Great Vespers- Presentation of the Lord
 DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1bf877y-t8t5j7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270202
-DTEND;VALUE=DATE:20270203
-SUMMARY:Presentation of the Lord in the Temple
-DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
-URL:https://www.thecathedralnyc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:576vf-1lk4s94@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270202
-DTEND;VALUE=DATE:20270203
-SUMMARY:The Presentation of Our Lord and Savior in the Temple
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/02/2027 Saints and Feast
- s: The Presentation of Our Lord and Savior in the Temple\; Gabriel the Ne
- w Martyr\; Jordan the New Martyr\; Agathadoros the Martyr Matins Gospel R
- eading: Luke 2:25-32 At that time\, there was a man in Jer\nSaint Paraske
- vi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:4ntv4v-xsbq9m@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270202
-DTEND;VALUE=DATE:20270203
-SUMMARY:The Presentation of the Lord in the Temple
-LOCATION:the Temple
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:lh2cht-ku1094@greek-community-events
@@ -3669,28 +3064,6 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1uf3457-1lu4dy3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270203
-DTEND;VALUE=DATE:20270204
-SUMMARY:New Martyrs John\, Nicholas and Stamatios
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/03/2027 Saints and Feast
- s: Afterfeast of the Presentation of Our Lord and Savior in the Temple\; 
- Symeon & Anna\; New Martyrs John\, Nicholas and Stamatios\; Theotokos\; N
- icholas\, Archbishop of Japan\; Ansgar of Hamburg-Bremen Stri\nSaint Para
- skevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:xiu85z-y2bbyl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270203
-DTEND;VALUE=DATE:20270204
-SUMMARY:St. Symeon the God-Receiver and Sts. John\, Stamatios and Nicholas
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:hy4oea-1mh6evh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270203T130000Z
@@ -3736,28 +3109,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1j0tqp9-1idl9r2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270204T003000Z
-DTEND:20270204T020000Z
-SUMMARY:Daughters of Penelope-HR
-DESCRIPTION:Cathedral of Saint Paul
-URL:https://www.stpaulhempstead.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ik1vog-1n82eey@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270204
-DTEND;VALUE=DATE:20270205
-SUMMARY:Isidore of Pelusium
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/04/2027 Saints and Feast
- s: Isidore of Pelusium\; Nicholas the Confessor\; Hieromartyr Abramius\; 
- John the Righteous\; Theodosios the Righteous\; Joseph the New Martyr\; A
- fterfeast of the Presentation Epistle Reading: James 1:19-27\nSaint Paras
- kevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:vkwf6z-12lw602@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270204T130000Z
@@ -3783,19 +3134,6 @@ DTEND:20270205T013000Z
 SUMMARY:Small Vespers (7pm) & Bible Study (7:30pm)
 DESCRIPTION:Archangel Michael Greek Orthodox Church
 URL:http://www.archangelmichaelchurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1cnglle-1ni203x@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270205
-DTEND;VALUE=DATE:20270206
-SUMMARY:Martyr Agatha
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/05/2027 Saints and Feast
- s: Martyr Agatha\; Polyectus\, Pat. Of Constantinople\; Antonios the New 
- Martyr\; Theodosios\, Archbishop of Chernigov\; Afterfeast of the Present
- ation\; Theodosios of Antioch Strict Fast Epistle Reading: Ja\nSaint Para
- skevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1oivev8-wedpsr@greek-community-events
@@ -3825,28 +3163,6 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1w613fc-1mo3710@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270206
-DTEND;VALUE=DATE:20270207
-SUMMARY:Photios the Great\, Patriarch of Constantinople
-DESCRIPTION:Saints\, Feasts\, and Readings for 02/06/2027 Saints and Feast
- s: Photius the Great\, Patriarch of Constantinople\; Bucolus\, Bp. Of Smy
- rna\; Barsanuphius & John of Gaza\; Afterfeast of the Presentation\; Ilya
- n of Homs Matins Gospel Reading: John 10:1-9 The Lord said t\nSaint Paras
- kevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1h61nhd-wodbhq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270206
-DTEND;VALUE=DATE:20270207
-SUMMARY:St. Photios the Great
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:194xfed-1e6x0tw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270206T130000Z
@@ -3872,6 +3188,115 @@ DTEND:20270206T143000Z
 SUMMARY:St. Photius
 DESCRIPTION:Saint John the Theologian Cathedral
 URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:q7ecjd-82dxp3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T124500Z
+DTEND:20270207T160000Z
+SUMMARY:Orthros 7:45am / Divine Liturgy 9:00am
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:o4nu46-ubolqf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T130000Z
+DTEND:20270207T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
+URL:http://www.stnicholasbabylon.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rcvwkt-147xvpx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T130000Z
+DTEND:20270207T160000Z
+SUMMARY:Orthros 8am\, Divine Liturgy 9:30am
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:oeqlb4-zzqo84@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T131500Z
+DTEND:20270207T143000Z
+SUMMARY:Orthros
+LOCATION:Sanctuary
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciation-nyc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uut9u5-a9q2sr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T133000Z
+DTEND:20270207T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uut9u5-1c3bf4a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T133000Z
+DTEND:20270207T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
+URL:https://www.stparaskevi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14vsyfy-g8p2sl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T133000Z
+DTEND:20270207T143000Z
+SUMMARY:Orthros -
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1drfdvc-am0t3s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T143000Z
+DTEND:20270207T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1drfdvc-1sm1d12@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T143000Z
+DTEND:20270207T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1drfdvc-ydibdl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T143000Z
+DTEND:20270207T161500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
+URL:http://www.stnicholasbabylon.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ud6oe9-1mad8do@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T143000Z
+DTEND:20270207T153000Z
+SUMMARY:Liturgy
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciation-nyc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f61ofs-5njte7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T144500Z
+DTEND:20270207T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
+URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:197f463-ylvmgt@greek-community-events
@@ -4316,15 +3741,6 @@ DTEND:20270517T190000Z
 SUMMARY:Merc Mini Camp
 DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:13mmzk2-1qzif3a@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270519T233000Z
-DTEND:20270520T010000Z
-SUMMARY:Daughters of Penelope
-DESCRIPTION:Cathedral of Saint Paul
-URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:fzj5a6-q3z7w7@greek-community-events

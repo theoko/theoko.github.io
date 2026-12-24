@@ -9,6 +9,77 @@ app.get('/', (req, res) => res.send('It works.'));
 
 app.listen(3000, () => console.log('Open http://localhost:3000'));
 `;
+const FASTIFY = `const app = require('fastify')({ logger: true });
+
+app.get('/', async () => ({ message: 'It works.' }));
+
+app.listen({ port: 3000 });
+`;
+const DASH = `from dash import Dash, Input, Output, callback, dcc, html
+
+app = Dash()
+app.layout = [dcc.Input(id="name", placeholder="Your name"), html.P(id="hello")]
+
+
+@callback(Output("hello", "children"), Input("name", "value"))
+def greet(name):
+    return f"Hello {name or 'there'}"
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
+`;
+const THREE = `<!doctype html>
+<meta charset="utf-8">
+<title>A cube</title>
+<style>body { margin: 0 }</style>
+<script type="module">
+  import * as THREE from 'three';
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);
+  camera.position.z = 3;
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(innerWidth, innerHeight);
+  document.body.append(renderer.domElement);
+
+  const cube = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshNormalMaterial());
+  scene.add(cube);
+
+  renderer.setAnimationLoop(time => {
+    cube.rotation.set(time / 2000, time / 1000, 0);
+    renderer.render(scene, camera);
+  });
+</script>
+`;
+const GRADIO = `import gradio as gr
+
+
+def greet(name):
+    return f"Hello {name or 'there'}"
+
+
+gr.Interface(fn=greet, inputs="text", outputs="text").launch()
+`;
+const GIN = `package main
+
+import "github.com/gin-gonic/gin"
+
+func main() {
+	app := gin.Default()
+	app.GET("/", func(c *gin.Context) { c.String(200, "It works.") })
+	app.Run("127.0.0.1:8080")
+}
+`;
+const AXUM = `use axum::{routing::get, Router};
+
+#[tokio::main]
+async fn main() {
+    let app = Router::new().route("/", get(|| async { "It works." }));
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:3000").await.unwrap();
+    axum::serve(listener, app).await.unwrap();
+}
+`;
 const MERN = `const express = require('express');
 const mongoose = require('mongoose');
 
@@ -58,12 +129,22 @@ export const START = {
   'Next.js': [npm('npm run dev', 3000)],
   Vue: [npm('npm run dev', 5173, { first: ['npm install'] })],
   Nuxt: [npm('npm run dev', 3000)],
-  Astro: [npm('npm run dev', 4321)],
+  // Its own installation gives up after a while on a slow computer and only says so, so the packages are asked for once more. That does nothing when they are there.
+  Astro: [npm('npm run dev', 4321, { first: ['npm install'] })],
   Ember: [npm('npm start', 4200)],
   Svelte: [npm('npm run dev', 5173)],
+  SolidJS: [npm('npm run dev', 5173, { first: ['npm install'] })],
+  Preact: [npm('npm run dev', 5173, { first: ['npm install'] })],
+  'Three.js': [{ file: { path: 'index.html', text: THREE }, run: 'npx vite', at: web(5173) }],
+  'Browser extension': [{ in: 'my-app', first: ['npm install'], run: 'npm run dev', says: 'WXT opens a browser with the extension in it, and loads it again when you save a file. “npm run build” makes the finished one in the folder .output.' }],
+  Docusaurus: [npm('npm start', 3000)],
+  MkDocs: [{ run: 'mkdocs serve', at: web(8000), says: 'The pages are the Markdown files in the folder docs.' }],
   Angular: [npm('npm start', 4200, { asks: 'Angular asks once whether it may collect how you use it. Both answers are fine.' })],
   'React Native': [npm('npm run web', 8081, { says: 'That is the app in the browser. For a phone run “npm start” and scan the code with the Expo Go app.' })],
   Express: [{ file: { path: 'index.js', text: EXPRESS }, run: 'node index.js', at: web(3000) }],
+  'React Router': [npm('npm run dev', 5173)],
+  Fastify: [{ file: { path: 'app.js', text: FASTIFY }, run: 'node app.js', at: web(3000) }],
+  Hono: [npm('npm run dev', 3000)],
   NestJS: [npm('npm run start:dev', 3000)],
   Electron: [{ in: 'my-app', run: 'npm start', says: 'The app opens in a window of its own.' }],
   'MERN stack': [{ part: 'the page', in: 'client', first: ['npm install'], run: 'npm run dev', at: web(5173) }, { part: 'the server', file: { path: 'server.js', text: MERN }, run: 'node server.js', at: web(3000) + '/api/notes', says: 'It needs MongoDB to be running, and a terminal of its own next to the one of the page.' }],
@@ -74,12 +155,16 @@ export const START = {
   PyTorch: [jupyter],
   TensorFlow: [jupyter],
   Streamlit: [{ file: { path: 'streamlit_app.py', text: STREAMLIT }, run: 'streamlit run streamlit_app.py --server.headless true', at: web(8501) }],
+  Gradio: [{ file: { path: 'gradio_app.py', text: GRADIO }, run: 'python gradio_app.py', at: web(7860) }],
+  Dash: [{ file: { path: 'dash_app.py', text: DASH }, run: 'python dash_app.py', at: web(8050) }],
+  Gin: [{ file: { path: 'main.go', text: GIN }, first: ['go mod tidy'], run: 'go run .', at: web(8080) }],
+  Axum: [{ file: { path: 'src/main.rs', text: AXUM }, run: 'cargo run', at: web(3000), says: 'The first start compiles for a minute or two.' }],
   Laravel: [{ in: 'my-app', run: 'php artisan serve', at: web(8000), data: 'the DB_ lines in .env' }],
   Symfony: [{ in: 'my-app', run: 'php -S localhost:8000 -t public', at: web(8000), says: 'Symfony greets you with its welcome page until you write a first page of your own.' }],
   WordPress: [{ run: 'php -S localhost:8000 -t wordpress', at: web(8000), says: 'WordPress asks there for the name, user and password of an empty database in MySQL.' }],
   'LAMP stack': [{ file: { path: 'index.php', text: PHP }, run: 'php -S localhost:8000', at: web(8000), says: 'PHP serves the page itself here. Apache is only needed on a real server.' }],
   'Ruby on Rails': [{ in: 'my-app', first: ['ruby bin/rails db:prepare'], run: 'ruby bin/rails server', at: web(3000), data: 'config/database.yml' }],
-  'Spring Boot': [{ in: 'my-app', run: 'mvn spring-boot:run', at: web(8080) + '/actuator/health' }],
+  'Spring Boot': [{ in: 'my-app', run: 'sh ./mvnw spring-boot:run', at: web(8080) + '/actuator/health' }],
   Phoenix: [{ in: 'my_app', first: ['mix ecto.create'], run: 'mix phx.server', at: web(4000), data: 'config/dev.exs' }],
   Tauri: [{ in: 'my-app', first: ['npm install'], run: 'npm run tauri dev', says: 'The first start compiles for some minutes. Then the app opens in a window of its own.' }],
   'ASP.NET': [{ run: 'dotnet run --project my-app --urls http://localhost:5080', at: web(5080) }],
@@ -109,7 +194,9 @@ export function begin(stacks, tools = []) {
 /** The command of one system, from one that is the same everywhere or from { linux, fedora, arch }. Empty when that system needs none. */
 export const forSystem = (c, os) => (typeof c === 'string' ? c : c[os] || '');
 /** One start as the lines to type, one after the other. */
-export const typing = (s, os) => [...(s.in ? [`cd ${s.in}`] : []), ...s.first, s.run].map(c => (os === 'win' ? c.replace(/ -- /g, " '--' ") : c));
+/** The programs that a project of Gradle or Maven brings along, by their names on Windows. */
+export const wrapped = c => c.replace(/^sh \.\/gradlew/, '.\\gradlew.bat').replace(/^sh \.\/mvnw/, '.\\mvnw.cmd');
+export const typing = (s, os) => [...(s.in ? [`cd ${s.in}`] : []), ...s.first, s.run].map(c => (os === 'win' ? wrapped(c).replace(/ -- /g, " '--' ") : c));
 /** Two of them on one port cannot run side by side. Returns the names that share one, like [['Flask', 'Laravel', '8000']]. */
 export function clashes(starts) {
   const seen = new Map(), out = []; for (const s of starts) { const port = s.at?.match(/:(\d+)/)?.[1]; if (!port) continue; if (seen.has(port)) out.push([seen.get(port), s.name, port]); else seen.set(port, s.name); }

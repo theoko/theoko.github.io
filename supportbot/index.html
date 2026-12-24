@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>supportbot — answers from the documentation, with the source</title>
+<meta name="description" content="Ask about FastAPI in your own words and read the part of the documentation that answers, with its code and a link. It says so when the docs have no answer. Works with the docs of any public repository and with PDF, Word and other files of yours too.">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<style data-fonts="Instrument Serif, Inter, IBM Plex Mono">@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/vendor/fonts/instrument-serif-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(../assets/vendor/fonts/instrument-serif-latin-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/vendor/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/vendor/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/vendor/fonts/inter-greek.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(../assets/vendor/fonts/ibm-plex-mono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<script src="../assets/fresh.js?v=487fe770"></script>
+<link rel="stylesheet" href="../assets/app.css?v=37663864">
+<style>.doc{gap:12px}.doc p{margin:0}.doc .li{padding-left:18px;position:relative}.doc .li::before{content:"•";position:absolute;left:4px;color:var(--muted)}.doc pre{max-height:460px;overflow:auto}.doc :not(pre)>code{font:400 .88em var(--mono);background:var(--raise);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}.linkish{background:none;border:0;padding:0;color:var(--accent);font:inherit;text-align:left;cursor:pointer}.linkish:hover{text-decoration:underline}.ov-note{color:var(--muted);font-size:13px}#question{font:inherit}@media (max-width:900px){.side{display:contents}#form{order:-2}#out{order:-1}}</style>
+
+<script type="importmap">{"imports":{"./app.js":"./app.js?v=08c68f50","../assets/lib/dom.js":"../assets/lib/dom.js?v=e2dac708","./answer.js":"./answer.js?v=e24e4738","./docs.js":"./docs.js?v=9baaa659","./everyday.js":"./everyday.js?v=667711df","../assets/lib/alike.js":"../assets/lib/alike.js?v=7fa7ed7c","./find.js":"./find.js?v=feb43477","./greek.js":"./greek.js?v=a790d1b8","./questions.js":"./questions.js?v=a5272a6c","./repo.js":"./repo.js?v=9c992828","../tsearch/writer.js":"../tsearch/writer.js?v=9419cc5d","../tsearch/ties.js":"../tsearch/ties.js?v=8545d147","../tsearch/answers.js":"../tsearch/answers.js?v=7bb736d0","../tsearch/text.js":"../tsearch/text.js?v=ad822624","../stock-trends/late.js":"../stock-trends/late.js?v=d4698cc3","../tsearch/engine.js":"../tsearch/engine.js?v=7b9c2af5","../tsearch/names.js":"../tsearch/names.js?v=55557812","../tsearch/titles.js":"../tsearch/titles.js?v=feaa1629","../tsearch/greek.js":"../tsearch/greek.js?v=1d2bce0c","../tsearch/spell.js":"../tsearch/spell.js?v=f63d9d69","../tsearch/pack.js":"../tsearch/pack.js?v=5876e3ab","../tsearch/told.js":"../tsearch/told.js?v=22a6976a","../tsearch/most.js":"../tsearch/most.js?v=57ee53de","../tsearch/seat.js":"../tsearch/seat.js?v=f57f6685","../tsearch/gist.js":"../tsearch/gist.js?v=10f10fde","../tsearch/deeds.js":"../tsearch/deeds.js?v=75458e8f","../tsearch/everyday.js":"../tsearch/everyday.js?v=1025c87e","./claude-page.js":"./claude-page.js?v=831d41c1","../assets/lib/command.js":"../assets/lib/command.js?v=b04a6a0d","./ask.js":"./ask.js?v=7424403a","../assets/lib/tools.js":"../assets/lib/tools.js?v=afc3ab29","./own.js":"./own.js?v=193b8c4e","../tsearch/files.js":"../tsearch/files.js?v=abde8717","../tsearch/pdf.js":"../tsearch/pdf.js?v=40b60142","./take-page.js":"./take-page.js?v=19911665","./take.js":"./take.js?v=69c7ac4b","./bot.js":"./bot.js?v=50a3e01f"}}</script>
+<link rel="modulepreload" href="app.js?v=08c68f50"><link rel="modulepreload" href="../assets/lib/dom.js?v=e2dac708"><link rel="modulepreload" href="answer.js?v=e24e4738"><link rel="modulepreload" href="docs.js?v=9baaa659"><link rel="modulepreload" href="everyday.js?v=667711df"><link rel="modulepreload" href="../assets/lib/alike.js?v=7fa7ed7c"><link rel="modulepreload" href="find.js?v=feb43477"><link rel="modulepreload" href="greek.js?v=a790d1b8"><link rel="modulepreload" href="questions.js?v=a5272a6c"><link rel="modulepreload" href="repo.js?v=9c992828">
+</head>
+<body>
+<header class="top"><a class="home" href="../">Theodore <i>Konstantopoulos</i></a><nav aria-label="Site"><a href="https://github.com/theoko/llm-app-build" rel="noopener">Code</a><a href="../">All projects</a></nav></header>
+<main class="wrap">
+  <div class="intro"><h1>supportbot</h1><p>Ask about FastAPI in your own words and read the part of the documentation that answers, with its code and a link. When the docs have no answer, it says so. It does the same for your own files.</p></div>
+  <div class="cols">
+    <div class="stack side">
+      <form class="panel fields" id="form">
+        <label class="f">Question<textarea id="question" rows="3" maxlength="300" placeholder="How do I accept a file upload?" autocapitalize="sentences"></textarea></label>
+        <button class="btn primary">Ask</button>
+        <p class="small" id="which"></p>
+        <button class="btn sm" type="button" id="back" hidden>Back to FastAPI</button>
+      </form>
+      <div class="panel fields small" id="examples"><h3 aria-level="2">The project’s own questions</h3></div>
+      <div class="panel fields">
+        <h3 aria-level="2">How good is it?</h3>
+        <p class="muted small">262 questions with known answers, run in your browser against the first version.</p>
+        <button class="btn" type="button" id="test">Run the test</button>
+      </div>
+      <div class="panel fields">
+        <h3 aria-level="2">From Claude</h3>
+        <p class="muted small">Claude can ask these docs by itself, and the docs of your own project. No key.</p>
+        <button class="btn" type="button" id="claude">Connect it</button>
+      </div>
+      <div class="panel fields">
+        <h3 aria-level="2">Take it with you</h3>
+        <p class="muted small">These docs and their bot as one file, for a site of yours or for a place without internet. No server.</p>
+        <button class="btn" type="button" id="take">Make the file</button>
+      </div>
+      <div class="panel fields">
+        <h3 aria-level="2">Other documentation</h3>
+        <form class="fields" id="github">
+          <label class="f">Public repository on GitHub<input id="repo" placeholder="pallets/flask" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <label class="f">Folder, if it has one for the docs<input id="folder" placeholder="docs" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <button class="btn">Read it</button>
+        </form>
+        <p class="muted small">Up to 400 Markdown files, straight from GitHub to your browser. Or your own files, which are not uploaded: PDF, Word, PowerPoint, Excel, OpenDocument, EPUB, web pages, Markdown and text, in English or in Greek.</p>
+        <label class="btn">Open files<input type="file" id="files" accept=".pdf,.docx,.pptx,.xlsx,.odt,.odp,.ods,.epub,.html,.htm,.xhtml,.md,.mdx,.markdown,.txt,.rst" multiple hidden></label>
+        <label class="btn">Open a folder<input type="file" id="dir" webkitdirectory multiple hidden></label>
+      </div>
+    </div>
+    <div class="stack" id="out" aria-live="polite"><div class="row muted"><span class="spin"></span> Loading the documentation</div></div>
+  </div>
+</main>
+<footer class="foot"><div><span>Texts: <a href="https://github.com/fastapi/fastapi" rel="noopener">the documentation of FastAPI</a> by Sebastián Ramírez and contributors, <a href="../assets/vendor/fastapi-docs/LICENSE">MIT License</a>. This page is independent of FastAPI.</span><span>Began as <a href="https://github.com/theoko/llm-app-build" rel="noopener">supportbot</a>, episode 1</span></div></footer>
+<script type="module" src="app.js?v=08c68f50"></script>
+</body>
+</html>

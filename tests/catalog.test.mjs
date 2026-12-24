@@ -17,3 +17,6 @@ test('wishes: Go, R and C count where they stand alone in the list, and nowhere 
   for (const s of ['let us go', 'ready to go', 'go home', 'vitamin C', 'plan B or plan C', 'r u there']) assert.equal(ids(s), '', s);
   assert.equal(ids('steps a, b and c', false), '', 'a guide is no wish');
 });
+test('catalog: the README says how many frameworks there are, and every one is in the list', async () => {
+  const { STACKS } = await import('../dev-env-ai/registry.js'), fs = await import('node:fs'), all = catalog().flatMap(g => g.items); assert.deepEqual(STACKS.map(s => s.name).filter(n => !all.includes(n)), []); assert.match(fs.readFileSync(new URL('../README.md', import.meta.url), 'utf8'), new RegExp(`any of ${STACKS.length} frameworks and stacks`));
+});
