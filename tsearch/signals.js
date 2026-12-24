@@ -55,8 +55,18 @@ function morse(s, el, t) {
   const m = new RegExp(`^(?:${MORSE}) ([\\p{L}\\d ]{1,40})$`, 'u').exec(s), w = m?.[1].replace(/^(?:for|of|για|του|τησ) /, '').trim(); if (!w || ABOUT.test(w)) return null; const out = toMorse(w); return out ? { el, label, ask: w.toUpperCase(), answer: out, lines: [wide], source } : null;
 }
 
+// ---------- Braille ----------
+const DOTS = { en: Object.fromEntries([...'abcdefghijklmnopqrstuvwxyz'].map((c, i) => [c, [...'⠁⠃⠉⠙⠑⠋⠛⠓⠊⠚⠅⠇⠍⠝⠕⠏⠟⠗⠎⠞⠥⠧⠺⠭⠽⠵'][i]])), el: Object.fromEntries([...'αβγδεζηθικλμνξοπρστυφχψω'].map((c, i) => [c, [...'⠁⠃⠛⠙⠑⠵⠜⠹⠊⠅⠇⠍⠝⠭⠕⠏⠗⠎⠞⠽⠋⠓⠯⠚'][i]])) };
+/** A word letter by letter in Braille, without the shorter forms of whole words, or an empty text. */
+export const toBraille = w => { const l = [...fold(w)].map(c => (c === ' ' ? '\u2800' : DOTS.el[c] || DOTS.en[c] || '')); return l.every(Boolean) ? l.join('') : ''; };
+function braille(s, el, t) {
+  const B = '(?:braille|μπραιγ|μπραιλ)', label = t('BRAILLE', 'ΓΡΑΦΗ ΜΠΡΑΪΓ'), source = el ? WIKI('Greek_Braille') : WIKI('Braille'), table = l => Object.entries(DOTS[l]).map(([c, d]) => `${c.toUpperCase()}\u00a0${d}`).join('\u2003'), cells = t('Each letter is a cell of up to six raised dots, two wide and three high.', 'Κάθε γράμμα είναι ένα κελί με έως έξι ανάγλυφες κουκκίδες, δύο στο πλάτος και τρεις στο ύψος.');
+  if (new RegExp(`^(?:the |το |τα |η |what is (?:the )?|τι ειναι (?:η |το )?)?(?:greek |english |ελληνικ(?:ο|η) )?(?:γραφη (?:τησ )?|αλφαβητο (?:τησ )?|κωδικασ )?${B}(?: (?:alphabet|chart|table|letters|code|αλφαβητο|ελληνικα))?$`).test(s) && s !== 'braille') { const g = (el || /greek/.test(s)) && !/english/.test(s); return { el, label, ask: g ? t('The Greek Braille alphabet', 'Το ελληνικό αλφάβητο Μπράιγ') : t('The Braille alphabet', 'Το αγγλικό αλφάβητο Μπράιγ'), answer: table(g ? 'el' : 'en'), small: true, lines: [cells, t('Write “Anna in Braille” for a word.', 'Γράψε «Άννα σε Μπράιγ» για μια λέξη.')], source: g ? WIKI('Greek_Braille') : WIKI('Braille') }; }
+  const w = new RegExp(`^(?:write |how do you write |πωσ γραφεται (?:το |η |ο )?)?([\\p{L} ]{2,30}?) (?:in|σε|με|στη|στη γραφη)(?: γραφη)? ${B}$`, 'u').exec(s)?.[1], out = w && toBraille(w); return out ? { el, label, ask: w.toUpperCase(), answer: out, lines: [t('Letter by letter. English texts in Braille also use shorter forms for common words.', isGreek(w) ? 'Γράμμα προς γράμμα, χωρίς τόνους και κεφαλαία.' : 'Γράμμα προς γράμμα, με το αγγλικό αλφάβητο.'), cells], source: isGreek(w) ? WIKI('Greek_Braille') : source } : null;
+}
+
 /** The answer in the shape of basics.js, or null. */
 export function signals(text) {
   const raw = String(text).normalize('NFC').replace(/Ω|Ω/g, ' ohm').replace(/(\d)[ -]?R\b/g, '$1 ohm'), s = fold(raw).replace(/['’]s\b/g, '').replace(/[?;!()"“”«»:]+/g, ' ').replace(/,(?!\d)|\.(?!\d)/g, ' ').replace(/\s+/g, ' ').trim(); if (s.length < 5 || s.length > 100) return null;
-  const el = isGreek(s.replace(/(\d ?)[κμ]\b/g, '$1')), t = (en, gr) => (el ? gr : en); return resistor(s, el, t) || radio(s, el, t) || morse(s, el, t);
+  const el = isGreek(s.replace(/(\d ?)[κμ]\b/g, '$1')), t = (en, gr) => (el ? gr : en); return resistor(s, el, t) || radio(s, el, t) || morse(s, el, t) || braille(s, el, t);
 }

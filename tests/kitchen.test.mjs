@@ -39,3 +39,9 @@ test('caffeine in a cup and in a day, by EFSA', () => {
 test('every answer names its page, and the search takes it', () => {
   for (const q of ['gas mark 4', 'how many grams in a cup of sugar', 'πόση ώρα ψήνεται η γαλοπούλα', 'caffeine in tea', 'εσωτερική θερμοκρασία γαλοπούλας']) { const a = instant(q, '2026-12-24'); assert.equal(a?.kind, 'basic', q); assert.match(a.source[1], /^https:\/\//); assert.ok(a.lines.length && a.lines.every(l => typeof l === 'string' && l && !/undefined|NaN|\.\./.test(l)), q); }
 });
+
+test('what the freezer is good for, how long milk and cheese keep, and how cold the fridge should be', () => {
+  for (const [q, a] of [['can you freeze milk', 'Yes, for 3 months'], ['can you freeze eggs', 'Better not'], ['can you freeze yogurt', 'Better not'], ['μπορώ να βάλω το γάλα στην κατάψυξη', 'Ναι, για 3 μήνες'], ['καταψύχεται το τυρί', 'Ναι, αλλά μετά θρυμματίζεται'], ['how long does milk last in the fridge', '1 week'], ['πόσο κρατάει το βούτυρο', '2 εβδομάδες'], ['fridge temperature', '4 °C (40 °F) or colder'], ['what temperature should a freezer be', '−18 °C (0 °F) or colder'], ['θερμοκρασία ψυγείου', '4 °C ή πιο κρύο']]) assert.equal(cook(q), a, q);
+  assert.match(kitchen('can you freeze eggs').lines.join(' '), /Out of the shell.*12 months/); assert.match(kitchen('can you freeze milk').source[1], /uconn\.edu/, 'the dairy numbers name their own source');
+  for (const q of ['can you freeze time', 'freezer', 'milk', 'room temperature', 'fridge price', 'can i freeze my credit']) assert.equal(kitchen(q), null, q);
+});

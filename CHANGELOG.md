@@ -2,6 +2,30 @@
 
 Newest first.
 
+## 3.148.0 (2026-12-24)
+
+- tSearch says what fuel costs: "τιμή βενζίνης", "diesel price in Germany", "τιμή πετρελαίου θέρμανσης", "lpg price greece". The answer has the average price of the week, the one of a week and a year before, the place among the countries of the European Union, the highest price since the list began and a line of three years. "Cheapest petrol in Europe" puts all countries in order, "petrol price Italy vs Greece" two next to each other
+- tSearch counts the fuel of a drive ("fuel cost 500 km") with the average price in Greece of that week, for petrol and diesel, instead of a guess
+- A new collector, `scripts/fuel.mjs`, reads the prices once a week from the Weekly Oil Bulletin of the European Commission (CC BY 4.0). `scripts/lib/sheet.mjs` reads the Excel file without a library
+- tSearch knows nine more things that people ask about their health, with the pages of the NHS and the Irish HSE as the source: high and low blood pressure, constipation, a hangover, vertigo, irritable bowel, back pain, strep A, trouble sleeping and shingles. "How to fall asleep" and "πονάει η μέση μου τι κάνω" get steps, and the signs with which an ambulance is due stand below
+- tSearch counts the days of a cycle: "ovulation last period 10 December cycle 30", "πότε έχω ωορρηξία", "next period calculator". It is worked out in the browser
+- tSearch answers what whoever lives with an animal asks: "can dogs eat chocolate", "έφαγε ο σκύλος μου σταφύλια τι κάνω", "how long do cats live", "how long is an elephant pregnant". Four animal charities, the Royal Veterinary College and the Merck Veterinary Manual are the sources. For something dangerous the first line says to call a vet at once, and a food that they do not name gets no answer
+- tSearch knows the Greek school year: "πότε ανοίγουν τα σχολεία", "έχει σχολείο αύριο", "σχολικές αργίες", and the days of the Panhellenic exams of 2027, whole or for one subject
+- tSearch tells the steps beside the road, for a wheel and for jump leads: "πώς αλλάζω λάστιχο", "how to jump start a car"
+- "Next meteor shower", "πότε πέφτουν οι Περσείδες": the showers of 2027 with their best night, how many to expect and how much the moon disturbs
+- "ΕΝΦΙΑ" and "πότε λήγουν τα τέλη κυκλοφορίας" lead to the page of the tax office, with what being late costs a car. "Paper sizes", "bed sizes", "percentage of 45 out of 60", "length of a marathon", "distance of the penalty spot" and "rio carnival 2027" have an answer too
+- tSearch says when the big events of 2027 are: "next f1 race", "μαραθώνιος Αθήνας 2027", "Coachella 2027", "Φεστιβάλ Καννών 2027", "ΔΕΘ 2027", "when is the Met Gala", "world athletics championships 2027". Fifty events and the 24 races of Formula 1, each with its source. After the last day an event has no answer until the next date is known
+- "Πότε είναι οι εκλογές", "French election 2027", "next UK general election": the day where one is set, and that none is set where none is
+- World days: "world book day", "ημέρα της γυναίκας", "what world day is it today", "παγκόσμιες ημέρες Μαρτίου"
+- "ΦΠΑ", "ΦΠΑ στα βιβλία", "ΦΠΑ στα νησιά", "VAT in Germany" and "υψηλότερος ΦΠΑ στην Ευρώπη": the rates of the 27 countries of the European Union and of the United Kingdom, and what belongs to which rate in Greece
+- "Ευχές για το νέο έτος", "τι λέμε σε βάφτιση", "birthday wishes", "what do Greeks say at a wedding": the saying, when it is said and what it means, and a message to send, for thirteen occasions
+- "Λεκές από κόκκινο κρασί", "how to get blood out of a shirt", "σύμβολα πλυσίματος" and "how to tie a tie" have an answer
+- "Instagram post size", "YouTube thumbnail size", "business card size", "how deep is the ocean", "age of the Earth" and "how old is the universe" have one too
+- "Calories in a banana", "πόσες θερμίδες έχει ένα αυγό", "protein in 200 g of chicken breast", "foods high in iron" and "διατροφική αξία μπανάνας": what is in 123 foods, from FoodData Central of the United States Department of Agriculture
+- "Can you freeze milk", "μπορώ να βάλω το γάλα στην κατάψυξη", "how long does butter last", "fridge temperature" and "oven temperature conversion" have an answer
+- "pH scale", "pH λεμονιού", "offside rule", "roman numerals", "IBAN format Greece", "braille alphabet" and "Άννα σε μπράιγ" have an answer. An IBAN that somebody types is not looked at
+- "Why is the ocean salty", "how does wifi work", "why do onions make you cry", "why did the Challenger explode", "γιατί ο ουρανός είναι μπλε" and "πώς φτιάχνεται το γυαλί" get the sentence that answers. Before, about half of such questions got the wrong page or the wrong sentence: a product or a band of the same name, or what the thing causes instead of what causes it. tSearch now also tells "why is it called", "what is it for" and "how is it made" apart
+
 ## 3.147.0 (2026-12-24)
 
 - Dev Env AI has nine more first projects: Tailwind CSS, Hugo, Jekyll, Eleventy, VitePress, Pygame, an extension for VS Code, and a conversation with the Claude API in Python or JavaScript. That makes 55. It also installs Claude Code and Hugo alone.
