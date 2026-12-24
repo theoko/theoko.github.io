@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 3.151.0 (2026-12-25)
+
+- GetMyCoat takes over a new version as a whole. The offline copy used to replace its files one by one. When the line dropped in the middle of that, or every file took longer than 3.5 seconds, the desk got half of each version and stayed empty until there was a good line. Now it goes on with the version it has until every file of the new one is there. A file that is here already no longer waits for the network either
+
 ## 3.150.0 (2026-12-24)
 
 - tSearch says what fuel costs: "τιμή βενζίνης", "diesel price in Germany", "τιμή πετρελαίου θέρμανσης", "lpg price greece". The answer has the average price of the week, the one of a week and a year before, the place among the countries of the European Union, the highest price since the list began and a line of three years. "Cheapest petrol in Europe" puts all countries in order, "petrol price Italy vs Greece" two next to each other
