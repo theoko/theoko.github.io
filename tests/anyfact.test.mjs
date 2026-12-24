@@ -1,0 +1,44 @@
+// Any fact that Wikidata has a name for. What Wikidata answers here is made up, in the shape of the real answers.
+import { test } from 'node:test'; import assert from 'node:assert/strict';
+import { cuts, properties, trivial, value } from '../tsearch/anyfact.js'; import { asked, told } from '../tsearch/facts.js'; import { solve } from '../tsearch/fact-card.js'; import { LAND } from '../tsearch/traits.js';
+import { anyFact } from '../tsearch/anyfact-card.js'; import { Engine } from '../tsearch/engine.js'; import { readFileSync } from 'node:fs';
+
+const read = f => JSON.parse(readFileSync(new URL(`../data/tsearch/${f}.json`, import.meta.url), 'utf8')), first = q => { const c = cuts(q)[0]; return c && [c.noun, c.name, c.loose]; };
+const st = (v, o = {}) => ({ rank: o.rank || 'normal', mainsnak: { snaktype: 'value', datavalue: { value: v } }, qualifiers: o.q }), qty = (amount, unit = '1', at) => st({ amount: `+${amount}`, unit: unit === '1' ? '1' : `http://www.wikidata.org/entity/${unit}` }, { q: at && { P585: [{ datavalue: { value: { time: `+${at}-00-00T00:00:00Z` } } }] } });
+test('a search is cut into the name of a fact and its subject', () => {
+  assert.deepEqual(first('what is the literacy rate in India?'), ['literacy rate', 'India', false]); assert.deepEqual(first('wingspan of the albatross'), ['wingspan', 'albatross', false]); assert.deepEqual(first("Greece's literacy rate"), ['literacy rate', 'Greece', false]);
+  assert.deepEqual(first('ποιο είναι το παρατσούκλι της Νέας Υόρκης;'), ['παρατσούκλι', 'Νέας Υόρκης', false]); assert.deepEqual(cuts('cost of living in athens').map(c => c.name), ['living in athens', 'athens']);
+  const l = cuts('postal code athens'); assert.ok(l.every(c => c.loose)); assert.ok(l.some(c => c.noun === 'postal code' && c.name === 'athens')); assert.deepEqual(cuts('coffee'), []); assert.deepEqual(cuts('what is love'), []);
+});
+test('only a fact that is called just that counts, and only one that can be told in words', () => {
+  const p = (id, label, datatype, text = label) => ({ id, label, datatype, match: { type: 'label', text } });
+  assert.deepEqual(properties([p('P1', 'EU VAT number', 'external-id', 'VAT identification number'), p('P2855', 'VAT rate', 'quantity')], 'vat'), [{ id: 'P2855', label: 'VAT rate', kind: 'n' }]);
+  assert.equal(properties([p('P2184', 'history of topic', 'wikibase-item')], 'History')[0].id, 'P2184'); assert.equal(properties([p('P2853', 'electrical plug type', 'wikibase-item', 'plug type')], 'plug-type').length, 1); assert.equal(properties([p('P9', 'IQ', 'quantity', 'iqamet')], 'iq').length, 1);
+  for (const x of [p('P2', 'minimum wage earner', 'quantity'), p('P242', 'minimum wage', 'commonsMedia'), p('P3', 'Minimum Wage ID', 'external-id', 'minimum wage')]) assert.deepEqual(properties([x], 'minimum wage'), []); assert.deepEqual(properties([p('P5', 'x', 'string'), p('P5', 'x', 'string')], 'x').length, 1); assert.deepEqual(properties(undefined, 'x'), []);
+});
+test('a value in words', () => {
+  const n = { id: 'P1', kind: 'n' }, v = (l, p = n, lang = 'en') => value({ P1: l }, p, lang);
+  assert.deepEqual(v([qty(24, 'Q11229')]), { text: '24%', note: '' }); assert.deepEqual(v([qty(26, 'Q11229', 2014), qty(18.5, 'Q11229', 2019)], n, 'el'), { text: '18,5%', note: '2019' }); assert.equal(v([qty(3.4, 'Q11573')]).text, '3.4 m'); assert.deepEqual(v([qty(2, 'Q99999')]), { n: 2, text: '2', unit: 'Q99999', note: '' });
+  assert.equal(v([qty(1), qty(5)]), null, 'two numbers without a year that do not agree'); assert.equal(v([]), null); assert.equal(value({}, n, 'en'), null);
+  const s = { id: 'P1', kind: 's' }, t = { id: 'P1', kind: 't' }; assert.equal(v([st('104 00'), st('111 00'), st('104 00')], s).text, '104 00, 111 00'); assert.equal(v([st({ text: 'Big Apple', language: 'en' }), st({ text: 'Μεγάλο Μήλο', language: 'el' })], t, 'el').text, 'Μεγάλο Μήλο');
+  assert.deepEqual(v([st({ id: 'Q5' }), st({ id: 'Q5' })], { id: 'P1', kind: 'i' }), { ids: ['Q5'] }); assert.ok(trivial([{ name: 'history of Rome' }], 'history of rome')); assert.ok(!trivial([{ name: 'Hinduism' }], 'religion in india'));
+});
+test('several values at once, more than are told, and a number that is old', () => {
+  const s = [1, 2, 3, 4, 5, 6].map(x => st(`0${x}`)); assert.equal(told({ P281: s }, 'P281', 'en', '2026-12-24').text, '01, 02, 03, 04 and 2 more'); assert.equal(value({ P1: s }, { id: 'P1', kind: 's' }, 'el').text, '01, 02, 03, 04 και άλλα 2');
+  assert.equal(told({ P2855: [qty(5, 'Q11229'), qty(20, 'Q11229'), qty(0, 'Q11229')] }, 'P2855', 'en', '2026-12-24').text, '20%, 5%, 0%'); const hz = n => ({ P2144: [{ datavalue: { value: { amount: `+${n}` } } }] }), volt = n => ({ ...qty(100, 'Q25250'), qualifiers: hz(n) }); assert.deepEqual((x => [x.text, x.note])(told({ P2884: [volt(50), volt(60)] }, 'P2884', 'el', '2026-12-24')), ['100 V', '50 ή 60 Hz']);
+  const u = y => told({ P2855: [qty(16, 'Q11229', y)] }, 'P2855', 'en', '2026-12-24'); assert.equal(u(2020).old, 'The newest number that Wikidata has is from 2020.'); assert.equal(u(2024).old, undefined); assert.match(value({ P1: [qty(7, 'Q11229', 2019)] }, { id: 'P1', kind: 'n' }, 'el', '2026-12-24').old, /του 2019/);
+});
+test('what a traveller asks for', () => {
+  for (const [q, p, name] of [['vat in greece', 'P2855', 'greece'], ['πόσος είναι ο ΦΠΑ στην Κύπρο;', 'P2855', 'Κύπρο'], ['do they drive on the left in cyprus', 'P1622', 'cyprus'], ['which side of the road do they drive on in Japan', 'P1622', 'Japan'], ['σε ποια πλευρά οδηγούν στην Κύπρο', 'P1622', 'Κύπρο'], ['τι πρίζες έχει η Αγγλία', 'P2853', 'Αγγλία'], ['do i need an adapter for italy', 'P2853', 'italy'], ['plug type in uk', 'P2853', 'uk'], ['voltage in usa', 'P2884', 'usa'], ['ΤΚ Θεσσαλονίκης', 'P281', 'Θεσσαλονίκης'], ['currency of london', 'P38', 'london']]) { const a = asked(q); assert.equal(a?.p[0], p, q); assert.equal(a.name, name, q); }
+  for (const q of ['spark plug', 'sales tax', 'inflation', 'zip']) assert.equal(asked(q), null, q);
+});
+const answers = (byUrl, seen = []) => { const real = globalThis.fetch; globalThis.fetch = async u => { const q = new URL(String(u)).searchParams; seen.push(q); const j = byUrl(q, new URL(String(u)).hostname); if (!j) throw new TypeError(`no answer for ${u}`); return new Response(JSON.stringify(j), { headers: { 'content-type': 'application/json' } }); }; return () => { globalThis.fetch = real; }; };
+const wiki = { Edinburgh: 'Q1', Country: 'Q2', India: 'Q3', Greece: 'Q4' }, page = t => ({ title: t, extract: `${t} is made up here.`, pageprops: { wikibase_item: wiki[t] } });
+test('a town has the plugs of its country, and the answer says which country', async () => {
+  assert.ok(LAND.has('P2853')); const back = answers((q, host) => (host.endsWith('wikipedia.org') ? { query: { pages: [page(q.get('titles'))] } } : q.get('action') === 'wbgetclaims' ? { claims: { 'Q1P17': { P17: [st({ id: 'Q2' })] }, 'Q2P2853': { P2853: [st({ id: 'Q9' })] } }[q.get('entity') + q.get('property')] || {} } : { entities: { Q2: { sitelinks: { enwiki: { title: 'Country' } } }, Q9: { labels: { en: { value: 'Type G' } } } } }));
+  try { const r = await solve(asked('plug type in edinburgh'), [{ t: 'Edinburgh' }], 'en', '2026-12-24'); assert.equal(r.page.title, 'Country'); assert.equal(r.page.land, true); assert.equal(r.names[0].name, 'Type G'); assert.equal(await solve({ p: ['P1082'], name: 'edinburgh' }, [{ t: 'Edinburgh' }], 'en', '2026-12-24'), null, 'its people are not those of its country'); } finally { back(); }
+});
+test('a fact is found by any of its names, and nothing is said when there is none', async () => {
+  const E = new Engine(read('docs').docs, read('index')), seen = [], back = answers((q, host) => (host.endsWith('wikipedia.org') ? { query: { pages: q.get('titles').split('|').map(page) } } : q.get('action') === 'wbsearchentities' ? { search: q.get('search') === 'religion' ? [{ id: 'P140', label: 'religion or worldview', datatype: 'wikibase-item', match: { text: 'religion or worldview' } }] : [] } : q.get('action') === 'wbgetclaims' ? { claims: { P140: [st({ id: 'Q7' }), st({ id: 'Q8' })] } } : q.get('props') === 'aliases' ? { entities: { P140: { aliases: { en: [{ value: 'faith' }, { value: 'religion' }] } } } } : { entities: { Q7: { labels: { en: { value: 'First' } } }, Q8: { labels: { en: { value: 'Second' } } } } }), seen);
+  try { const x = await anyFact(E, 'religion in india'); assert.equal(x.prop.id, 'P140'); assert.deepEqual(x.names.map(n => n.name), ['First', 'Second']); assert.equal(x.own.t, 'India'); const n = seen.length; await anyFact(E, 'religion in india'); assert.equal(seen.length, n, 'asked once'); assert.equal(await anyFact(E, 'nonsense in india'), null); const m = seen.length; assert.equal(await anyFact(E, 'black tea', true), null); assert.equal(seen.length, m, 'words that pages write side by side are not asked about'); } finally { back(); }
+});
