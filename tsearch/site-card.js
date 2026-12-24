@@ -5,6 +5,8 @@ import { CITIES } from '../greek-events/cities.js';
 import { title as proper } from '../stock-trends/daily.js';
 import { firmOf } from '../stock-trends/names.js';
 import { OS, detect, plan } from '../dev-env-ai/planner.js';
+import { goalsIn, having, inEnglish, onlyGoals } from '../dev-env-ai/goals.js';
+import { othersIn } from '../dev-env-ai/wish.js';
 import { eventsFor, foodFor, ownersFor, ratesFor, versionFor } from './site-answers.js';
 import { sentences } from './engine.js';
 import { nf } from './chrome.js';
@@ -49,9 +51,13 @@ const SHOW = {
       note('Dates from ', out(`https://endoflife.date/${v.slug}`, 'endoflife.date'), ` (MIT), read on ${said(v.updated)}. `, here(`../dev-env-ai/?ask=${encodeURIComponent(v.name)}`, `How to install ${v.name}`))];
   },
   install(ask) {
-    const os = /(?<!\p{L})(?:mac|macos|macbook)(?!\p{L})/u.test(ask.what) ? 'mac' : /(?<!\p{L})(?:windows|pc)(?!\p{L})/u.test(ask.what) ? 'win' : /fedora/.test(ask.what) ? 'fedora' : /(?<!\p{L})arch(?!\p{L})/u.test(ask.what) ? 'arch' : /ubuntu|debian|linux/.test(ask.what) ? 'linux' : system(), found = detect(ask.what.replace(/^(?:the|την|το|τον) /, ''), true); if (!found.tools.length || found.tools.length > 6) return null;
+    const os = /(?<!\p{L})(?:mac|macos|macbook)(?!\p{L})/u.test(ask.what) ? 'mac' : /(?<!\p{L})(?:windows|pc)(?!\p{L})/u.test(ask.what) ? 'win' : /fedora/.test(ask.what) ? 'fedora' : /(?<!\p{L})arch(?!\p{L})/u.test(ask.what) ? 'arch' : /ubuntu|debian|linux/.test(ask.what) ? 'linux' : system(), found = detect(ask.what.replace(/^(?:the|την|το|τον) /, ''), true), other = found.tools.length ? [] : othersIn(ask.what); if (other.length) return [`INSTALL ${list(other.map(o => o.name)).toUpperCase()}`, other.map(o => say(`${o.name}: `, out(o.link, 'its own instructions'))), note('Dev Env AI has no commands of its own for ', other.length > 1 ? 'these' : 'this', '. ', here('../dev-env-ai/', 'What it can set up'))]; if (!found.tools.length || found.tools.length > 6) return null;
     const names = plan(found, os).steps.filter(s => found.tools.includes(s.id)).map(s => s.name), body = h('div', {}), draw = k => { const p = plan(found, k); fill(body, say(`On ${OS[k]}:`), p.steps.map(s => (s.commands?.length ? [s.commands.filter(c => !c.startsWith('$')).map(code), s.commands.some(c => c.startsWith('$')) && say(`${s.name} also has to go onto the path of Windows. The whole plan does that.`)] : say(`${s.name}: `, s.link ? out(s.link, 'its own instructions') : 'there already'))), say('Or on ', Object.keys(OS).filter(x => x !== k).map((x, i) => [i > 0 && ', ', h('button', { class: 'linkish', type: 'button', onclick: () => draw(x) }, OS[x])]), '.')); }; draw(os);
     return [`INSTALL ${list(names).toUpperCase()}`, body, note('From Dev Env AI. ', here(`../dev-env-ai/?ask=${encodeURIComponent(ask.what)}`, 'The whole plan, with what is on your computer already and the way back'))];
+  },
+  make(ask) {
+    const said = inEnglish(ask.what), learn = /^learn/.test(said), named = detect(said, true).tools.length > 0, goals = goalsIn(said).filter(g => (learn ? g.name === 'learning to program' : /^an? /.test(g.name))); if (!goals.length) return null; if (named) return learn ? null : SHOW.install({ what: said }); if (!onlyGoals(ask.what)) return null;
+    return [learn ? 'LANGUAGES TO START WITH' : `WAYS TO MAKE ${list(goals.map(g => g.name)).toUpperCase()}`, goals.map(g => [goals.length > 1 && say(`For ${g.name}:`), g.ways.map(w => say(here(`../dev-env-ai/?ask=${encodeURIComponent(having(ask.what, w.way))}`, w.way), `: ${w.why}`)), g.note && note(g.note)]), note('From Dev Env AI. Each one leads to the commands that set it up on your computer.')];
   },
 };
 /** Is the page about a company? "Gold" is the metal and "Sun" the star, although companies have these names. */

@@ -66,6 +66,8 @@ function versionAsk(s) {
   } return null;
 }
 function installAsk(s) { const m = /^ (?:(?:how|where) (?:do i|to|can i|do you) )?(?:install|set up|setup|download|get)(?:ing)? (.+) $/.exec(s) || /^ (?:πωσ )?(?:να )?(?:εγκαθιστω|εγκαταστησω|εγκατασταση|κατεβαζω|κατεβασω) (.+) $/.exec(s), get = /^ (?:(?:how|where) (?:do i|to|can i|do you) )?(?:download|get) /.test(s); return m && !(get && !/(?<=\s)(?:mac|macos|windows|linux|ubuntu|fedora|debian|arch|pc|laptop|computer)(?=\s)/.test(s)) ? { kind: 'install', what: m[1] } : null; }
+/** "How do I make a website": what somebody wants to build. site-card.js looks whether Dev Env AI knows ways for it. */
+function makeAsk(s) { const m = /^ (?:how (?:do i|do you|do we|to|can i|can we|should i) |i (?:want|need|would like) to |(?:πωσ|θελω|μπορω) (?:μπορω |θελω )?(?:να )?)(?:make|build|create|develop|program|code|start|set up|φτιαξω|φτιαχνω|φτιαξουμε|δημιουργησω|αναπτυξω|προγραμματισω|κανω|στησω|ξεκινησω) (.+) $/.exec(s) || /^ (?:how (?:do i|do you|to|can i|should i) |i want to |(?:πωσ|θελω) (?:μπορω )?(?:να )?)((?:learn|μαθω) .+) $/.exec(s); return m ? { kind: 'make', what: m[1] } : null; }
 const RATE = /(?<=\s)(?:treasury|treasuries|t bills?|tbills?|yield curve|(?:us |american )?government bonds?|αμερικανικ\p{L}* ομολογ\p{L}*|ομολογ\p{L}* (?:των )?ηπα)(?=\s)/u, TERM = /(?<=\s)(\d\d?) ?(year|yr|y|month|mo)s?(?=\s)/;
 function rateAsk(s) {
   const t = TERM.exec(s), of = t ? TERMS.indexOf(`${t[1]} ${/^y/.test(t[2]) ? 'Yr' : 'Mo'}`) : -1, about = RATE.test(s), rate = /(?<=\s)(?:yields?|rates?|curve|today|now|inverted|επιτοκι\p{L}*|αποδοσ\p{L}*)(?=\s)/u.test(s); if (!rate || /(?<=\s)(?:mortgage|greece|greek|german|germany|uk|japan|italy|corporate|secretary)(?=\s)/.test(s)) return null;
@@ -86,7 +88,7 @@ function firmAsk(s) {
 /** What a search asks this site for, or null. */
 export function siteAsk(query) {
   const s = flat(query); if (s.length < 6 || s.length > 90) return null; const local = /[α-ω]/.test(s), greek = GREEK.test(s) || /(?<=\s)glendi(?=\s)/.test(s), at = placeIn(s);
-  const go = versionAsk(s) || installAsk(s) || rateAsk(s); if (go) return go;
+  const go = versionAsk(s) || installAsk(s) || makeAsk(s) || rateAsk(s); if (go) return go;
   if (!DEFINES.test(s)) {
     const wants = (LITURGY.test(s) && (greek || local || /orthodox/.test(s)) && 'service') || (HAPPENS.test(s) && (greek || (local && at)) && 'event');
     if (wants && (at || greek)) return { kind: 'events', ...at, wants, only: /(?<=\s)(?:festivals?|φεστιβαλ|πανηγυρι\p{L}*)(?=\s)/u.test(s) ? 'festival' : /(?<=\s)(?:glendi|dances?|γλεντι\p{L}*|χοροεσπεριδ\p{L}*)(?=\s)/u.test(s) ? 'dance' : /(?<=\s)(?:concerts?|συναυλι\p{L}*)(?=\s)/u.test(s) ? 'music' : '', s };

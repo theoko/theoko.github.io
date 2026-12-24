@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.81.0 (2026-12-24)
+
+- tSearch answers "How do I make a website", "how to build a game" and «πώς να φτιάξω εφαρμογή για κινητό» with the ways that Dev Env AI has commands for, and a word on each. A question about anything else, such as a cake or a board game, stays with the encyclopedia.
+- tSearch: "how to install Claude Code", or another program that Dev Env AI has no commands for, leads to the instructions of its maker.
+- Dev Env AI has choices for a request that says only "an app".
+
 ## 3.80.0 (2026-12-24)
 
 - Stock Trends: the search boxes over the tables know the names that people use. "Google" and "Facebook" found no trade of a House member, because the reports say Alphabet and Meta. The name of a state finds the trades of its members.
