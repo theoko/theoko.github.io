@@ -3,6 +3,7 @@ import { h, fill } from '../assets/lib/dom.js';
 import { nf, pictures } from './chrome.js';
 import { sentences } from './engine.js';
 import { Wide } from './far.js';
+export { standing } from './far.js';
 const HOUR = 36e5, short = (t, n) => (t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t);
 /** "3:00 PM", with the day when it is not today. */
 export const clock = (t, now = new Date()) => (now.toDateString() === t.toDateString() ? '' : t.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) + ', ') + t.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });

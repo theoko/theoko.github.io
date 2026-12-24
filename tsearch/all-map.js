@@ -26,7 +26,9 @@ export class WorldMap extends StarMap {
     o.names.sort((a, b) => o.page[a[0]] - o.page[b[0]]); o.said = new Map(o.names); return o;
   }
   /** The scene for this view. It is laid out anew when other squares are here, or when the zoom has changed a good deal. */
-  set() { const l = this.shown(), ids = l.map(q => q.id).join(), s = this.scene; if (s && s.ids === ids && Math.abs(Math.log2(s.k / this.view.k)) < 0.35 && Math.hypot(this.view.x - s.ox, this.view.y - s.oy) * this.view.k < 60000) return s; const o = this.lay(l), grow = this.growth(this.view.k); for (let i = 0; i < o.n; i++) o.r[i] = sizeOf(o.page[i], this.view.k) / grow; o.grow = grow; return (this.scene = o); }
+  set() { const l = this.shown(), ids = l.map(q => q.id).join(), s = this.scene; if (s && s.ids === ids && Math.abs(Math.log2(s.k / this.view.k)) < 0.35 && Math.hypot(this.view.x - s.ox, this.view.y - s.oy) * this.view.k < 60000) return s; const o = this.lay(l), grow = this.growth(this.view.k); for (let i = 0; i < o.n; i++) o.r[i] = sizeOf(o.page[i], this.view.k) / grow; o.grow = grow; this.hot = -1; this.forget(new Set(l.map(q => q.id))); return (this.scene = o); }
+  /** After a long walk the squares that were left behind go. */
+  forget(keep) { if (this.got.size > 240) for (const id of this.got.keys()) if (!keep.has(id)) { this.got.delete(id); this.index.tiles.kept.delete(id); } }
   growth(k) { return 2 ** (0.42 * Math.log2(k * W / 900)); }
   // ---------- the graphics card ----------
   /** Room for as many lines and pages as a scene has, made anew when a scene needs more. */

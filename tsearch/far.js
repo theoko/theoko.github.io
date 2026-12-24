@@ -10,7 +10,7 @@ export class Wide {
   start() { return this.opening ||= this.load(this.home).then(async ({ now, open }) => { const index = open(now, this.home); await Promise.all([index.large.start(), index.ready, index.small?.start()]); return (this.index = index); }).catch(e => { this.opening = null; throw e; }); }
   /** How many pages there are, and when Wikipedia looked like this. */
   get pages() { return this.index?.pagesNow || 0; } get at() { return this.index ? new Date(this.index.at) : null; }
-  /** { asked, hits: [{ d, score }], engine, marks }: the best pages of both, best first. A page that the core has keeps its number `i` there. */
+  /** { asked, hits: [{ d, score }], engine, marks, called }: the best pages of both, best first. `called` says that a page has the search as its name. A page that the core has keeps its number `i` there. */
   search(query, o) { const k = JSON.stringify([query, o]), had = this.kept.get(k); if (had) return had; const p = this.look(query, o); this.kept.set(k, p); p.catch(() => this.kept.delete(k)); if (this.kept.size > 30) this.kept.delete(this.kept.keys().next().value); return p; }
   async look(query, { limit = 60, plain = false } = {}) { try { return this.join(query, await this.bring(query, plain), limit, plain); } catch (e) { if (!/answered 4\d\d/.test(e.message) || !this.index) throw e; /* The hour is over and the files have moved on. */ this.opening = this.index = null; return this.join(query, await this.bring(query, plain), limit, plain); } }
   /** What the large index has for the question as the core reads it. */
@@ -31,11 +31,13 @@ export class Wide {
     // Both speak the same scale. A page of the core keeps the points it has there, where its place by meaning is known too.
     const r = E.search(read.found.length ? read.text : asked, { limit: 60, plain }), score = new Map(r.hits.map(h => [h.d.i, h.score])); for (const h of near.hits) { if (h.d.own) continue; const i = at.get(key(h.d.t)); score.set(i, Math.max(score.get(i) ?? -1, h.score)); }
     const hits = [...score].map(([i, s]) => { const x = from[i], c = x.core, d = E.docs[i]; Object.assign(d, x.t ? { b: x.b, g: x.g, page: x.page, time: x.time, el: x.el, url: address(x.el ? 'el' : 'en', x.t) } : { url: c.url }, c && { note: c.note, src: c.src }); d.core = c || null; return { d, score: s, parts: { words: 1, meaning: 0, rank: pr[i] } }; }).sort((a, b) => b.score - a.score || a.d.i - b.d.i).slice(0, limit);
-    return { asked, hits, engine: E, marks: r.marks, exact: r.exact, about: r.about, ask: r.ask, q: r.q };
+    return { asked, hits, engine: E, marks: r.marks, exact: r.exact, about: r.about, ask: r.ask, q: r.q, called: list.some(h => h.name === 1) };
   }
   /** The pages that a page is tied to, with their titles. */
   async near(page) { const i = await this.start(); return (await i.near([page]))[0].near; }
   /** Where a page stands among all: 1 is the best known. */
   rank(page) { const { index } = this; return Math.max(1, Math.round((1 + index.n) ** (1 - index.prior(page)))); }
 }
-async function current(home) { const r = await fetch(home + 'now.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(`the large index answered ${r.status}`); const now = await r.json(); return { now, open: (await import(home + now.reader)).open }; }
+/** What the small file says that goes with the index: how many pages, as of when, where the files are. */
+export async function standing(home = HOME) { const r = await fetch(home + 'now.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(`the large index answered ${r.status}`); return r.json(); }
+async function current(home) { const now = await standing(home); return { now, open: (await import(home + now.reader)).open }; }
