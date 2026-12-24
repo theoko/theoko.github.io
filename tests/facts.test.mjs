@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { PROPS, asked, called, needs, same, subjects, told, yearsBetween } from '../tsearch/facts.js';
+import { PROPS, asked, called, needs, same, stays, subjects, told, yearsBetween } from '../tsearch/facts.js';
 import { clear, solve } from '../tsearch/fact-card.js'; import { Engine } from '../tsearch/engine.js'; import { build } from '../tsearch/build.js';
 const T = '2026-12-22', of = q => { const a = asked(q); return a && [a.p[0], a.name]; };
 
@@ -22,6 +22,9 @@ test('an age counts full years, across the year 0 too, and is not told when the 
   const living = { P569: [date('+1956-12-23T00:00:00Z')] }; assert.equal(told(living, 'age', 'en', T).text, '69 years old'); assert.equal(told(living, 'age', 'en', '2026-12-23').text, '70 years old'); assert.match(told(living, 'age', 'el', T).text, /^69 ετών$/);
   const dead = { P569: [date('+1879-03-14T00:00:00Z')], P570: [date('+1955-04-18T00:00:00Z')] }, r = told(dead, 'age', 'en', T); assert.equal(r.text, '76 years old'); assert.equal(r.note, 'Born: March 14, 1879. Died: April 18, 1955'); assert.equal(yearsBetween({ time: '-0063-09-23T00:00:00Z', precision: 11 }, { time: '+0014-08-19T00:00:00Z', precision: 11 }).n, 75);
   assert.equal(told({ P569: [date('+1700-01-01T00:00:00Z')] }, 'age', 'en', T), null, 'nobody is 326'); assert.equal(told({ ...living, P570: [{ mainsnak: { snaktype: 'somevalue' }, rank: 'normal' }] }, 'age', 'en', T), null); assert.equal(told({ P569: [date('+1956-01-01T00:00:00Z', 9)] }, 'age', 'en', T).text, 'about 70 years old');
+});
+test('a number about the subject keeps to the page of the subject, and a capital does not', () => {
+  for (const q of ['what is the population of greece', 'how many people live in athens', 'how old is the universe', 'how big is texas', 'ποιος είναι ο πληθυσμός της Ελλάδας']) assert.ok(stays(asked(q)), q); for (const q of ['capital of france', 'who founded apple', 'when was the battle of marathon']) assert.ok(!stays(asked(q)), q); assert.ok(!stays(null));
 });
 test('when, where, how long, who won, who owns and who killed', () => {
   const p = q => { const a = asked(q); return a && a.p[0] + '|' + a.name; };

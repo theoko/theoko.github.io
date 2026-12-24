@@ -2,7 +2,7 @@
 import { h, fill, safeUrl } from '../assets/lib/dom.js';
 import { sentences } from './engine.js';
 import { api, among, look } from './compare-card.js';
-import { asked, called, needs, same, subjects, told } from './facts.js';
+import { asked, called, needs, same, stays, subjects, told } from './facts.js';
 
 const bare = t => t.replace(/\s*\([^)]*\)$/, ''), isGreek = s => /\p{Script=Greek}/u.test(s), ext = { target: '_blank', rel: 'noopener' }, MOST = 6;
 /** The Wikipedia pages that the name can mean: those of the index, or the most read one that is called just that. */
@@ -35,6 +35,8 @@ export function factCard(engine, query, { open, follow, found = () => null, othe
   const a = asked(query), own = a && (a.earth ? [] : subjects(engine, a, query)); if (!a || !own) return null; const lang = isGreek(query) ? 'el' : 'en', el = lang === 'el', today = new Date().toLocaleDateString('en-CA');
   const box = h('div', { class: 'overview fact', lang }, h('div', { class: 'ov-label' }, el ? '✦ ΑΠΑΝΤΗΣΗ' : '✦ ANSWER'), h('div', { class: 'ov-note', role: 'status' }, el ? 'Ρωτάω τα Wikidata…' : 'Asking Wikidata…')), find = t => t && engine.docs.find(d => d.t === t && !d.note && !d.own);
   const link = n => { const d = find(n.title), url = n.title && safeUrl(`https://en.wikipedia.org/wiki/${encodeURIComponent(n.title.replace(/ /g, '_'))}`); return d ? h('a', open(d), n.name) : url ? h('a', { href: url, ...ext }, n.name) : n.name; };
+  // “The population of Greece” is about Greece from the start, and not about the exchange of populations of 1923.
+  if (own[0] && stays(a)) setTimeout(() => follow(own[0]));
   once(`${lang}|${query}`, () => solve(a, own, lang, today)).then(r => {
     if (!r) { const c = clear(found()); if (c) return fill(box, named(c, query, open, el)); const x = other(); return x ? box.replaceWith(x) : box.remove(); } const { page, fact, names, more } = r, sub = own.find(d => d.t === page.title), about = (el && sub?.e) || bare(page.title), one = names.length === 1 && fact.p !== 'where' && find(names[0].title), said = one && sentences(one.b)[0], pic = h('div', { class: 'fact-pic' });
     fill(box, h('div', { class: 'ov-label' }, el ? '✦ ΑΠΑΝΤΗΣΗ' : '✦ ANSWER'), h('div', { class: 'fact-in' }, h('div', {}, h('p', { class: 'fact-of' }, `${about} · ${fact.label}`), h('p', { class: `fact-is${names.length > 2 ? ' many' : ''}` }, names.length ? [names.map((n, i) => [i > 0 && ', ', link(n)]), more > 0 && (el ? ` και άλλα ${more}` : ` and ${more} more`)] : fact.text, fact.note && !fact.said && h('small', {}, ` ${fact.note}`)), fact.said && h('p', { class: 'fact-said' }, fact.note), said && h('p', { class: 'fact-said', lang: 'en' }, said)), pic),
