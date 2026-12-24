@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.71.0 (2026-12-24)
+
+- Stock Trends: a trade that a House member reported more than 90 days after it was made no longer counts as something that members do now. On December 22 one report brought 3,013 trades, 2,852 of them old, the first from August 2019. It was behind most of the "3,251 trades in two weeks" and moved Sentiment, Agreement and the shares that most members traded.
+- Politics leaves the old trades out of the list, says how many they are and in whose report most of them stand, and shows them with one button. The brief and the start page say the same.
+- Titles such as "Ms", which the index of the House puts in the middle of a name, are not shown.
+
 ## 3.70.0 (2026-12-24)
 
 - Greek Events: a class or a meeting that repeats every week and falls on Christmas Day, New Year's Day or Thanksgiving says so on its card and tells you to ask first. A calendar repeats it on the holiday too, because nobody takes that one week out. The tool `greek_events` for Claude says the same.
