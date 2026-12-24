@@ -20,6 +20,8 @@ test('start: a framework that begins with SQLite says where the named server is 
   // The gems of Ubuntu and Arch belong to the system, so a person's own go to the home folder and the project remembers it.
   const keep = '\\n\\(cd my-app && bundle config set --local path "\\2"\\)$'; assert.match(rails('Rails', 'linux'), new RegExp(`^GEM_HOME="(.+)" gem install --no-document --bindir "\\1/bin" rails\\nGEM_HOME="\\1" BUNDLE_PATH="(.+)" "\\1/bin/rails" new my-app${keep}`, 'm')); assert.match(rails('Rails', 'arch'), new RegExp(`^GEM_HOME="(.+)" BUNDLE_PATH="(.+)" gem exec rails new my-app${keep}`, 'm'));
   assert.match(rails('Rails', 'fedora'), /\ngem exec rails new my-app$/); assert.equal(rails('Rails', 'mac'), 'gem exec rails new my-app');
+  // Jekyll reads erb, which Arch keeps apart from ruby. Its first try there stopped with "cannot load such file -- erb".
+  assert.match(rails('Jekyll', 'arch'), /^sudo pacman -S --needed --noconfirm base-devel ruby-erb$/m); for (const os of ['mac', 'win', 'linux', 'fedora']) assert.doesNotMatch(rails('Jekyll', os), /ruby-erb/);
 });
 test('start: two that want one port are named', () => { assert.deepEqual(clashes(wish('Flask and Laravel').starts).map(x => x.sort()), [['8000', 'Flask', 'Laravel']]); assert.deepEqual(clashes(wish('React with Django').starts), []); });
 test('start: what only one system needs shows up there and nowhere else', () => {

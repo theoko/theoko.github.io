@@ -7,6 +7,18 @@ Newest first.
 - tSearch understands long questions better, by general rules. The name of a page inside a question asks for that page: "who sang take me to church" is about Take Me to Church. A word is corrected in a longer question only when the corrected words find a page that fits better, so "gonna" stays "gonna". The best of the pages that come with the site counts by how much of the question it has.
 - Measured on 1,656 questions that people typed into Google (MKQA by Apple): the answer stands in the title or the opening of the first page for 25%, up from 18%, among the first three for 39%, up from 36%, and among the first ten for 50%, up from 48%. The 258 searches that the order was made with stay as good as they were, with 218 first.
 
+## 3.147.0 (2026-12-24)
+
+- Dev Env AI has nine more first projects: Tailwind CSS, Hugo, Jekyll, Eleventy, VitePress, Pygame, an extension for VS Code, and a conversation with the Claude API in Python or JavaScript. That makes 55. It also installs Claude Code and Hugo alone.
+- Dev Env AI: "React with Tailwind" is one project and not two. Tailwind CSS goes into React, Vue, Svelte, Astro, Angular, SolidJS, Preact, Three.js and the page of a MERN stack, and with Next.js, React Router, Laravel and Phoenix the page says that it is there already.
+- Dev Env AI: a request for a chatbot, an app or an agent with Claude gets the program in the language that it names. For a language without one here, the page links to the library.
+- Dev Env AI: a blog or a static site is a question of its own, with Hugo, Jekyll, Eleventy and Astro next to WordPress. Greek requests for a blog and for an extension of VS Code are understood.
+- Dev Env AI links to the instructions of Prisma, shadcn/ui, Storybook, Playwright, Puppeteer, Scrapy, Strapi, LangChain, htmx, Podman, Caddy and Prometheus, which it has no checked commands for.
+- Dev Env AI: a new Next.js project no longer agrees to send feedback on its own.
+- The real installs build each pair with Tailwind CSS on Ubuntu, Fedora, Arch, a Mac and Windows, and look for it in the finished styles.
+- Dev Env AI: "a game in Python" or "a website in PHP" names a language and not a library, so the page offers the ways in that language: Pygame there, WordPress and Laravel here.
+- Dev Env AI: the tasks for VS Code keep a file for a folder that is not there yet beside the tasks, and put it in once the project is made.
+
 ## 3.146.0 (2026-12-24)
 
 - tSearch answers what people ask when they are ill: "flu symptoms", "how long does a cold last", "how long is chickenpox contagious", "cold vs flu", "covid or flu", "how to get rid of a cold", "panic attack symptoms", "how to lower a fever", "συμπτώματα διαβήτη", for 38 illnesses, in English and Greek. It is what the health services of England and the United States tell everybody, said shortly, with the page it comes from, when to see a doctor, and that it is no diagnosis.
