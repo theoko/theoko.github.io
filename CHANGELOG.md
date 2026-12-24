@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 3.103.0 (2026-12-24)
+
+- tSearch: what a food has in it: "calories in a banana", "how much protein in 200 g chicken", "πόσες θερμίδες έχει μια μπανάνα". The numbers come from the table on the Wikipedia page of the food, asked at that moment.
+- tSearch: earthquakes of the past seven days: "earthquake today", "σεισμός τώρα", "earthquakes in California". The list is that of the United States Geological Survey. The card says that smaller ones outside the United States can be missing.
+- tSearch: the price of Bitcoin and eleven other coins, in dollars or euros, from Deribit: "bitcoin price", "0.5 btc in euros", "τιμή bitcoin".
+- tSearch: colours: "#ff8800", "rgb(255, 136, 0) to hex", "hex code for navy", with the contrast of white and black letters.
+- tSearch: calling codes both ways: "country code Greece" and "what country is +30".
+- tSearch: "Apple stock price" shows the overview of the company, and "stock market" no longer shows the card of a company with that word in its name.
+
 ## 3.102.0 (2026-12-24)
 
 - tSearch: other words, opposites and translations, in English and Greek: "synonyms of happy", "the opposite of hot", "how do you say hello in Greek", "πώς λένε το butterfly στα ελληνικά", "πώς λέγεται η πεταλούδα στα αγγλικά". Wiktionary is asked at that moment and only the word goes there. A translation that Wiktionary itself marks as unchecked is left out.

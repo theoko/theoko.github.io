@@ -30,9 +30,11 @@ const RULES = [
   [`${STEP}(?:${BIG})?(movies|films) (?:with|starring|featuring) ${N}`, 'skn', 'with'], [`(?:which|what) (movies|films) (?:is|was|did) (.{2,60}?) (?:in|star in|play in|act in|appear in)`, 'kn', 'with'], [`${ASK}(?:${GREAT})?(ταινιεσ) (?:με|που παιζει|που επαιξε|στισ οποιεσ παιζει) ${N}`, 'skn', 'with'],
 ].map(([s, is, rel, count]) => [new RegExp(`^${s}$`, 'd'), is, rel, !!count]);
 
+/** "what country is +30", "0030", "κωδικός +30": the number behind which a country answers, as Wikidata writes it. */
+const DIAL = /^(?:(?:which|what) (?:country|countries) (?:is|are|has|have|uses?)(?: (?:the )?(?:country |calling |dialling |dialing |phone |area |dial )?(?:code|prefix))?|(?:country |calling |dialling |dialing |phone |dial )+(?:code|prefix)|whose (?:country |calling )?code is|where is|(?:σε )?ποια χωρα (?:εχει|ειναι|ανηκει)(?: (?:τον? |το )?(?:κωδικο|προθεμα))?(?: το)?|κωδικοσ(?: χωρασ| κλησησ)?|χωρα(?: με κωδικο)?)? ?(?:\+|00(?=[1-9]\d))([1-9]\d{0,2})(?: (?:country|calling|dialling|dialing|phone|dial|area)?(?: ?code)?(?: (?:which|what) country)?(?: country)?| χωρα| ποια χωρα(?: ειναι)?| κωδικοσ(?: χωρασ)?)?$/;
 /** { kind, rel, name, count, big } for a search that wants a list, or null. The name is as it was typed. */
 export function wanted(query) {
-  const q = String(query).normalize('NFC').trim().replace(/\s+/g, ' ').replace(/[?;.!\s]+$/u, ''), f = fold(q); if (q.length > 100 || f.length !== q.length) return null;
+  const q = String(query).normalize('NFC').trim().replace(/\s+/g, ' ').replace(/[?;.!\s]+$/u, ''), f = fold(q); if (q.length > 100 || f.length !== q.length) return null; const d = DIAL.exec(f); if (d) return { kind: 'country', rel: 'dial', name: `+${d[1]}`, count: false, big: false };
   for (const [re, is, rel, count] of RULES) {
     const m = re.exec(f); if (!m) continue; const at = {}; let g = 1; for (const c of is) { at[c] = g; g++; } const text = c => (at[c] && m.indices[at[c]] ? q.slice(...m.indices[at[c]]) : ''), low = c => fold(text(c));
     const kind = at.k ? which(low('k'), /[α-ω]/.test(low('k')) ? 'el' : 'en') : 'country', land = at.a && LANDS[low('a')], name = at.a ? land : text('n'); if (!kind || !name || /^(?:the )?(?:world|earth|κοσμου?|γη|my|common|future|past|same|all|world war.*|\d+)$/.test(fold(name))) { if (at.a) continue; return null; }
@@ -47,8 +49,8 @@ export const called = w => (w.rel === 'speak' && !/[α-ω]/i.test(fold(w.name)) 
 const PATH = { use: 'wdt:P38', speak: 'wdt:P37', in: 'wdt:P30|wdt:P463', at: 'wdt:P17|wdt:P30|wdt:P131|wdt:P131/wdt:P131|wdt:P706' };
 /** The question in SPARQL for the item `id` on the other side. The best known come first, or the largest. */
 export function sparql(w, id, lang, limit = 300) {
-  if (!/^Q\d+$/.test(id)) throw new Error('Not an item'); const k = KINDS[w.kind], path = w.kind === 'country' && w.rel === 'at' ? PATH.in : PATH[w.rel] || `wdt:${k[w.rel]}`, size = w.big ? k.sort : null;
-  return ['SELECT DISTINCT ?x ?xLabel ?page ?links' + (size ? ' ?size' : '') + ' WHERE {', `  VALUES ?kind { ${k.q.map(q => 'wd:' + q).join(' ')} }`, `  ?x (${path}) wd:${id} .`, `  ?x wdt:P31${k.deep ? '/wdt:P279*' : ''} ?kind .`, '  ?x wikibase:sitelinks ?links .', ...(size ? [size[1] ? `  ?x p:${size[0]}/psn:${size[0]}/wikibase:quantityAmount ?size .` : `  ?x wdt:${size[0]} ?size .`] : []),
+  const dial = w.rel === 'dial'; if (dial ? !/^\+\d{1,3}$/.test(w.name) : !/^Q\d+$/.test(id)) throw new Error('Not an item'); const k = KINDS[w.kind], path = w.kind === 'country' && w.rel === 'at' ? PATH.in : PATH[w.rel] || `wdt:${k[w.rel]}`, size = w.big ? k.sort : null;
+  return ['SELECT DISTINCT ?x ?xLabel ?page ?links' + (size ? ' ?size' : '') + ' WHERE {', `  VALUES ?kind { ${k.q.map(q => 'wd:' + q).join(' ')} }`, dial ? `  ?x wdt:P474 "${w.name}" .` : `  ?x (${path}) wd:${id} .`, `  ?x wdt:P31${k.deep ? '/wdt:P279*' : ''} ?kind .`, '  ?x wikibase:sitelinks ?links .', ...(size ? [size[1] ? `  ?x p:${size[0]}/psn:${size[0]}/wikibase:quantityAmount ?size .` : `  ?x wdt:${size[0]} ?size .`] : []),
     ...(k.by ? [] : ['  FILTER NOT EXISTS { ?x wdt:P576 ?gone . }']), '  OPTIONAL { ?article schema:about ?x ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?page . }', `  SERVICE wikibase:label { bd:serviceParam wikibase:language "${lang === 'el' ? 'el,en,mul' : 'en,mul'}" . }`, '}', `ORDER BY DESC(${size ? '?size' : '?links'})`, `LIMIT ${limit}`].join('\n');
 }
 /** The answer of Wikidata as [{ id, name, title, size }], each thing once and none without a name. */
