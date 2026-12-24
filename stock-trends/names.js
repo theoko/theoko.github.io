@@ -6,6 +6,8 @@ const CALLED = {
   google: 'GOOGL', alphabet: 'GOOGL', facebook: 'META', disney: 'DIS', chase: 'JPM', jpmorgan: 'JPM', 'jp morgan': 'JPM', 'jp morgan chase': 'JPM', 'jpmorgan chase': 'JPM', tsmc: 'TSM', 'taiwan semiconductor': 'TSM', kfc: 'YUM', 'mcdonald': 'MCD', exxon: 'XOM', 'exxon mobil': 'XOM', att: 'T', 'p g': 'PG', 'procter gamble': 'PG', 'procter and gamble': 'PG',
   'j j': 'JNJ', 'johnson and johnson': 'JNJ', 'eli lilly and company': 'LLY', raytheon: 'RTX', snapchat: 'SNAP', square: 'XYZ', delta: 'DAL', supermicro: 'SMCI', 'super micro': 'SMCI', hims: 'HIMS', 'united health': 'UNH', 'ford motor': 'F', amd: 'AMD', ibm: 'IBM', gm: 'GM', ge: 'GE', ups: 'UPS', arm: 'ARM', hp: 'HPQ', 'hewlett packard': 'HPQ', 'coca cola': 'KO', citi: 'C', spacex: 'SPCX', vertex: 'VRTX', emerson: 'EMR', hartford: 'HIG', prudential: 'PRU', apollo: 'APO', rockwell: 'ROK', xcel: 'XEL',
 };
+/** Is this one of those names? */
+export const nicknamed = name => Object.hasOwn(CALLED, flat(name));
 /** What a company's name may end with without being another company: "nvidia" is NVIDIA CORP, and "target" is not Target Hospitality. */
 const TAIL = /^(?:inc|corp|corporation|co|company|companies|cos|ltd|limited|plc|holdings?|group|nv|sa|se|ag|as|ab|spa|lp|llc|com|de|new|the|trust|class|platforms?|technolog(?:y|ies)|international|industries|enterprises|brands|motors?|systems|incorporated|stores|worldwide|global|entertainment|markets|wholesale|automotive|communications|uk|[a-z]|\d)$/;
 /** Small letters without accents, "Lowe's" as one word, and spaces for all other signs. */

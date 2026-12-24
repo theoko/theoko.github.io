@@ -2,6 +2,20 @@
 
 Newest first.
 
+## 3.124.0 (2026-12-24)
+
+- tSearch answers when a new year begins somewhere else, on your own clock: "what time is New Year in Sydney", "is it 2027 in Tokyo", "which country celebrates New Year first", "New Year around the world", in English and Greek. The clocks are those that the browser knows, for 72 places; any other place is looked up.
+- tSearch answers what is left of a year, a month, a week or the day, how much of it has passed, and how many Fridays, weekends or working days are in a month or a year. Public holidays are taken off for the countries that the holiday card knows, and holidays that not everybody has are named.
+- "When was the last Fed meeting" gives the day of the last decision or report, next to the next one. The decisions of 2026 of the European Central Bank and the Bank of England are there too.
+- The unemployment numbers behind the interest rate page are asked again for the last five years and not two, because every January the numbers of five years are revised.
+- All pages and tests were tried with the clock on 1 and 4 January 2027 and on 2 March 2027.
+
+## 3.123.0 (2026-12-24)
+
+- tSearch no longer puts a company above a common word. "coffee" showed Coffee Holding Co, "cat" Caterpillar, "cake" the Cheesecake Factory, and so did 944 of the 979 short words that are also a ticker or a name. The rule has no list of words: what the pages write in small letters is a thing, and the thing comes first. A company with that name comes below it, and only when at least 11% of the investors that report to the SEC own it, such as Apple, Target or Visa. A ticker in capitals, a name that is nothing else ("walmart", "nvda") and a word such as "stock" still bring the company first.
+- A title counts without its brackets: "cell" brings Cell (biology) and no longer T cell.
+- `scripts/search-rules.mjs` checks both rules on all titles in both languages and on all names and tickers of companies, so that they hold while the index grows. A new index that breaks the rule for titles does not replace the one before.
+
 ## 3.122.0 (2026-12-24)
 
 - Filing search shows what else stands in a quarterly report, for when you do not know which phrase to look for: 24 subjects, from doubt that the company can go on, impairments, lawsuits and loan conditions to buybacks, dividends and what it expects. Each sentence is told as a fact, as "there is none", or as something that could happen, and with the quarter before open it says what is new. It goes by words, so it misses what is told in other words. A spreadsheet has all of it.
