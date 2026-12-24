@@ -3,7 +3,7 @@ import { loadData } from '../assets/lib/data.js';
 import { address, readRepo, ASIDE, WANT, NAME_ONLY } from './github.js';
 import { holesBox } from './holes-box.js';
 import { OS, readProject, guideAsks, plan, script, ask, promptFix } from './planner.js'; import { undo, undoScript } from './undo.js';
-import { SLUGS, probe, readProbe, support } from './doctor.js';
+import { SLUGS, probe, readProbe, support } from './doctor.js'; import { FRAMEWORKS, settle } from './frameworks.js';
 import { TOOLS, intoPath } from './registry.js'; import { same, WHOLE } from './move.js'; import { agree, wish } from './wish.js'; import { catalog, gather } from './catalog.js';
 import { hasHeadings, isGuide, readGuide, forOs, envFile, SAMPLE } from './guide.js';
 import { explain, isError, SAMPLE as BROKEN } from './errors.js';
@@ -79,7 +79,7 @@ function checkPc() {
   } });
 }
 /** The dates come with the site's daily data. Without them the page says so and compares the versions only. */
-let asking = false; async function dates() { if (asking || (ends && !ends.failed)) return; asking = true; try { ends = await loadData('versions/index.json'); } catch { ends = { failed: true, tools: {} }; } asking = false; if (onPc) pc(); else if (cur) show(); }
+let asking = null; function dates() { return ends && !ends.failed ? null : (asking ||= (async () => { try { ends = await loadData('versions/index.json'); } catch { ends = { failed: true, tools: {} }; } asking = null; if (onPc) pc(); else if (cur) show(); })()); }
 const life = (id, v) => { const s = SLUGS[id] && ends && support(v, ends.tools[id]); return s && { ...s, text: s.over ? `Version ${s.line} gets no more fixes${s.ends ? `. They ended on ${human(s.ends)}` : ''}.` : s.ends ? `Version ${s.line} gets fixes until ${human(s.ends)}.` : '' }; };
 const badge = s => (s.state === 'missing' ? h('span', { class: 'tag' }, 'Not here yet') : s.state === 'old' ? h('span', { class: 'tag warn' }, `${s.version} is too old`) : s.state === 'other' ? h('span', { class: 'tag warn' }, `${s.version}, another version`) : s.state === 'out' ? h('span', { class: 'tag warn' }, `${s.version}, outside the Path`) : h('span', { class: 'tag good' }, `✓ ${s.version}`));
 function pc() {
@@ -197,8 +197,9 @@ function make() {
 /** What somebody asked for and this page has no commands for, with the way to its own instructions. */
 const unknown = l => l?.length > 0 && h('p', {}, `This page has no checked commands for ${l.map(o => o.name).join(', ').replace(/, (?=[^,]*$)/, ' and ')}. ${l.length > 1 ? 'Their own instructions' : 'Its own instructions'}: `, l.map((o, i) => [i ? ', ' : '', h('a', { href: o.link, target: '_blank', rel: 'noopener' }, o.name)]), '.');
 /** The plan for { tools, stacks, why }, however they were chosen. */
-function planFor(d) {
-  const fresh = begin(d.stacks, d.tools), { asks, notes } = agree(d.asks, fresh.asks); if (d.named?.length) notes.push(`Your request names ${d.named.join(' and ')}. The commands take the newest version, so change them if you need ${d.named.length > 1 ? 'those' : 'that one'}.`);
+async function planFor(d) {
+  const mine = ++asked; if (d.named?.some(n => FRAMEWORKS[n.name]?.slug) && !ends?.frameworks) { await dates(); if (mine !== asked) return; }
+  const set = settle(d.stacks, d.named, ends?.frameworks, new Date().toISOString().slice(0, 10)), fresh = begin(set.stacks, d.tools), { asks, notes } = agree(d.asks, new Map([...set.need, ...fresh.asks])), left = set.left.map(n => `${n.name} ${n.version}`); notes.push(...set.notes); if (left.length) notes.push(`Your request names ${left.join(' and ')}. The commands take the newest version, so change them if you need ${left.length > 1 ? 'those' : 'that one'}.`);
   cur = { tools: d.tools, project: fresh.project, begin: fresh.starts, asks, why: d.why, notes, others: d.others }; tab = 'plan'; show(); toPlan();
 }
 /** On a phone the plan sits under the form, so bring it into view. */
@@ -248,4 +249,4 @@ async function askModel(q, write) {
     fill(out, h('div', { class: 'note warn' }, 'A model wrote these commands. It can name packages that do not exist, so read each one first.'), r.description && h('p', {}, r.description), good.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, `For ${OS[sys]}`), good.map(c => cmd(c.cmd)), h('div', {}, h('button', { class: 'btn sm', onclick: () => copy(good.map(c => c.cmd).join('\n')) }, 'Copy all'))), odd.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, 'Held back'), h('p', { class: 'muted small' }, 'These did not pass the safety check, so there is no copy button.'), odd.map(c => h('div', {}, h('pre', {}, c.cmd), h('p', { class: 'small warn' }, c.why)))));
   } catch (err) { fill(out, h('div', { class: 'note bad' }, `The model stopped: ${err.message || 'unknown reason'}. Check that it is running and try again.`)); } finally { b.disabled = false; }
 }
-log('Dev Env AI is ready.'); setOs(os); { const q = new URLSearchParams(location.search), b = q.get('branch'); if (q.get('repo')) repo(q.get('repo') + (b ? `/tree/${b}` : '')); else welcome(); }
+log('Dev Env AI is ready.'); setOs(os); { const q = new URLSearchParams(location.search), b = q.get('branch'); if (q.get('repo')) repo(q.get('repo') + (b ? `/tree/${b}` : '')); else { welcome(); const ask = (q.get('ask') || '').trim().slice(0, 300); if (ask) { $('#what').value = ask; make(); } } }

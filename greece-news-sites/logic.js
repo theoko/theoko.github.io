@@ -2,7 +2,7 @@
 // It began as update.py in github.com/theoko/greece-news-sites. The order comes from the Chrome UX Report, which puts every site of a country in a group once a month: the top 1,000, the top 5,000 and so on.
 export const GROUPS = [1000, 5000, 10000, 50000, 100000, 500000, 1000000];
 /** Raise it when a rule below changes, so that the collector reads the months again. */
-export const RULES = 2;
+export const RULES = 3;
 /** Left out: pages of front pages, weather and other addresses that are no publisher, and titles from outside Greece. */
 const SKIP = new Set('weather.gr k24.net akous.gr athensparty.com demokritos.gr atticaradios.gr mad.tv protoselidaefimeridon.gr protoselida-efimerides.gr topgeargreece.gr greekreporter.com thenationalherald.com greeknewsonline.com eleftheria.co.uk actioninsports.com cyprusnews.eu cytoday.eu omonoianews.com pafospress.com paideia-news.com philenews.com sigmalive.com sportscy.net'.split(' '));
 export const skip = d => SKIP.has(d) || /\.cy$/.test(d);
@@ -62,20 +62,20 @@ export const QUERY = 'SELECT ?site ?el ?en ?start WHERE { VALUES ?kind { wd:Q110
 
 /**
  * The list as it is saved. `read` is a list of [month, site => group or null], the oldest first; null is a month that did not load.
- * A site is [address, name, year it began, where it is known from: s by hand, r read in the report, w Wikidata, n its address alone, and one character a month: 1 to 7 for the group, 0 for not in the report, ? for not read].
+ * A site is [address, name, year it began, where it is known from: s by hand, r read in the report, w Wikidata, n its address alone, and one character a month: 1 to 7 for the group, 0 for not in the report, ? for not read]. With `world`, the worldwide report as site => group, a sixth entry is the group there, 0 for none.
  */
-export function build(seed, wiki, read, { moved = {}, more = new Map() } = {}) {
+export function build(seed, wiki, read, { moved = {}, more = new Map(), world = null } = {}) {
   const now = [...read].reverse().find(r => r[1])?.[1] || new Map(), all = new Map(); for (const [old, name] of seed) { const d = moved[old] || old; if (!skip(d) && !all.has(d)) all.set(d, [name, wiki.get(d)?.year || wiki.get(old)?.year || 0, 's']); }
   for (const [d, name] of more) if (!all.has(d)) all.set(d, [name, wiki.get(d)?.year || 0, 'r']);
   for (const [d, w] of wiki) if (!all.has(d)) all.set(d, [w.name || d, w.year, 'w']); for (const [d, g] of now) if (g <= 3 && !all.has(d) && !skip(d) && looks(d)) all.set(d, [d, 0, 'n']);
-  return [...all].map(([d, [name, year, from]]) => [d, name, year, from, read.map(r => (r[1] ? r[1].get(d) || 0 : '?')).join('')]).filter(s => s[3] === 's' || /[1-7]/.test(s[4])).sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  return [...all].map(([d, [name, year, from]]) => [d, name, year, from, read.map(r => (r[1] ? r[1].get(d) || 0 : '?')).join(''), ...(world ? [world.get(d) || 0] : [])]).filter(s => s[3] === 's' || /[1-7]/.test(s[4])).sort((a, b) => (a[0] < b[0] ? -1 : 1));
 }
 
 const OUT = GROUPS.length + 1, steps = codes => [...codes].filter(c => c !== '?').map(c => +c || OUT), mean = l => (l.length ? l.reduce((a, b) => a + b, 0) / l.length : OUT);
-/** The saved list for the page: ordered by the average group of the last 12 months, then by the newest group, then by all months. Sites with the same numbers share a rank. */
+/** The saved list for the page: ordered by the average group of the last 12 months, then by the newest group, then by the group in the worldwide report, then by all months. Sites with the same numbers share a rank. */
 export function ranked(data) {
-  const rows = data.sites.map(([domain, name, year, from, codes]) => ({ domain, name, year, from, codes, about: aboutOf(domain), ...(placeOf(domain) || { place: '', region: '' }), group: +codes.at(-1) || 0, year12: mean(steps(codes.slice(-12))), all: mean(steps(codes)) }));
-  const by = (a, b) => a.year12 - b.year12 || (a.group || OUT) - (b.group || OUT) || a.all - b.all; rows.sort((a, b) => by(a, b) || a.name.localeCompare(b.name, 'el'));
+  const rows = data.sites.map(([domain, name, year, from, codes, world = 0]) => ({ domain, name, year, from, codes, world, about: aboutOf(domain), ...(placeOf(domain) || { place: '', region: '' }), group: +codes.at(-1) || 0, year12: mean(steps(codes.slice(-12))), all: mean(steps(codes)) }));
+  const by = (a, b) => a.year12 - b.year12 || (a.group || OUT) - (b.group || OUT) || (a.world || OUT) - (b.world || OUT) || a.all - b.all; rows.sort((a, b) => by(a, b) || a.name.localeCompare(b.name, 'en'));
   rows.forEach((r, i) => { const p = rows[i - 1]; r.rank = p && !by(p, r) ? p.rank : i + 1; }); return rows;
 }
 /** Which sites changed group: the last three months next to the same three a year before, by one group or more. `up` and `down` with the largest change first, `fresh` for those that were not in the report then. */
@@ -91,4 +91,4 @@ export function regions(rows) { const m = new Map(); for (const r of rows) if (r
 export const groupName = g => (g ? `top ${GROUPS[g - 1].toLocaleString('en-US')}` : 'not in the report');
 /** How long a site has been in its group: "for 24 months", or since when. */
 export function since(codes, months) { let i = codes.length - 1; while (i > 0 && codes[i - 1] === codes.at(-1)) i--; return i ? `since ${months[i]}` : `all ${codes.length} months`; }
-export const table = (rows, data) => [['news_rank', 'country', 'domain', 'name', 'group', 'average_group_12_months', 'about', 'place', 'region', 'since', 'known_from', 'month'], ...rows.map(r => [r.rank, 'Greece', r.domain, r.name, r.group ? GROUPS[r.group - 1] : '', r.year12.toFixed(2), r.about, r.place, r.region, r.year || '', { s: 'by hand', r: 'the names in the report', w: 'Wikidata', n: 'its address' }[r.from], data.month])];
+export const table = (rows, data) => [['news_rank', 'country', 'domain', 'name', 'group', 'average_group_12_months', 'group_worldwide', 'about', 'place', 'region', 'since', 'known_from', 'month'], ...rows.map(r => [r.rank, 'Greece', r.domain, r.name, r.group ? GROUPS[r.group - 1] : '', r.year12.toFixed(2), r.world ? GROUPS[r.world - 1] : '', r.about, r.place, r.region, r.year || '', { s: 'by hand', r: 'the names in the report', w: 'Wikidata', n: 'its address' }[r.from], data.month])];
