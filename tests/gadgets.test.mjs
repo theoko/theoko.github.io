@@ -1,7 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { SIGNS, counted, from64, fromMorse, gadget, leap, password, to64, toMorse, toNato } from '../tsearch/gadgets.js'; import { draw, handy } from '../tsearch/handy.js'; import { instant } from '../tsearch/instant.js';
 const DAY = '2026-12-24', is = (q, tool, o = {}) => { const x = gadget(q, DAY); assert.equal(x?.tool, tool, q); for (const [k, v] of Object.entries(o)) assert.deepEqual(x[k], v, `${q}: ${k}`); };
 test('gadgets: passwords of every kind of sign, by chance', () => {
-  is('password generator', 'password', { n: 20 }); is('Generate a password with 32 characters', 'password', { n: 32 }); is('strong password 4', 'password', { n: 8 }); is('ισχυρός κωδικός', 'password', { el: true }); is('φτιάξε μου έναν ισχυρό κωδικό με 24 χαρακτήρες', 'password', { n: 24 }); is('uuid', 'uuid');
+  is('password generator', 'password', { n: 20 }); is('Generate a password with 32 characters', 'password', { n: 32 }); is('strong password 4', 'password', { n: 8 }); is('ισχυρός κωδικός', 'password', { el: true }); is('φτιάξε μου έναν ισχυρό κωδικό με 24 χαρακτήρες', 'password', { n: 24 }); is('κωδικός 16 χαρακτήρων', 'password', { n: 16 }); is('κωδικός με 12 ψηφία', 'password', { n: 12 }); is('uuid', 'uuid');
   for (const q of ['password', 'wifi password', 'κωδικός', 'forgot password', 'κωδικός wifi']) assert.equal(gadget(q, DAY), null, q); const seen = new Set(); for (let i = 0; i < 200; i++) { const s = password(12, draw); assert.equal(s.length, 12); assert.ok(SIGNS.every(k => [...s].some(c => k.includes(c))), s); assert.ok(!/[lIO01]/.test(s), s); seen.add(s); } assert.equal(seen.size, 200);
 });
 test('gadgets: Morse in both alphabets, and back', () => {
