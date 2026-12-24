@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 3.70.0 (2026-12-24)
+
+- Greek Events: a class or a meeting that repeats every week and falls on Christmas Day, New Year's Day or Thanksgiving says so on its card and tells you to ask first. A calendar repeats it on the holiday too, because nobody takes that one week out. The tool `greek_events` for Claude says the same.
+
 ## 3.69.0 (2026-12-24)
 
 - Greek Events: lines of a parish calendar that only name the day, such as "Trypho the Martyr" or "Fasting Day", no longer stand among the church services. They were 832 of 2,977. They have a choice of their own, "Saints and feasts of the day". A great feast or the church's own stays among the services as long as its calendar gives no hour for that day, and the card then says "Hour on its site" instead of "All day".
