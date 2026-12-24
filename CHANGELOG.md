@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 3.120.0 (2026-12-24)
+
+- tSearch opens faster. The cards that answer questions had grown to two thirds of its code, and the home waited for all of them. Now it opens without them; a question, the first letter typed or the end of loading fetches them. On an imitated slow network and phone (1.6 Mbit/s) the home is ready in 1.4 seconds instead of 3.6, on a faster one in 0.45 instead of 0.9. A page that opens with a question takes about as long as before, at most 0.3 seconds more on the slow one.
+- Going back to the home while a search waits for the index no longer throws you into that search when the index arrives.
+
 ## 3.119.0 (2026-12-24)
 
 - Greece News Sites has a page for each site: its group in Greece and worldwide, its place among all, in its region, in its town and among those with its subject, and when it changed group in two years. "more" under a name opens it, and the address can be shared.
