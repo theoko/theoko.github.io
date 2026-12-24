@@ -1394,10 +1394,10 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://www.saint-katherines.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:51hl28-1cqto0l@greek-community-events
+UID:p0ks5i-mph01f@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270119T140000Z
-DTEND:20270119T163000Z
+DTSTART:20270119T133000Z
+DTEND:20270119T160000Z
 SUMMARY:Orthros & Divine Liturgy for St. Makarios and St. Mark of Ephesus
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
@@ -1629,9 +1629,9 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:nq2ha9-rc1bmo@greek-community-events
+UID:e7vfzj-ymqcza@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270125T133000Z
+DTSTART:20270125T140000Z
 DTEND:20270125T160000Z
 SUMMARY:Orthros & Divine Liturgy for St. Gregory the Theologian
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
@@ -1864,10 +1864,10 @@ DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:w0fob6-qsubx6@greek-community-events
+UID:f445q1-1nov635@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270201T220000Z
-DTEND:20270201T230000Z
+DTSTART:20270201T230000Z
+DTEND:20270202T000000Z
 SUMMARY:Vespers for the Meeting of our Lord
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
