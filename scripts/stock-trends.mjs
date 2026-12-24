@@ -43,15 +43,15 @@ async function offerings(filed, rows) {
 let salesRead = read('index.json')?.sales || 1;
 async function reread() {
   const stale = r => r.w == null || (!r.b && salesRead < SALES_VERSION && !/^[dto]$/.test(r.w)); let late = false;
-  const files = fs.existsSync(path.join(OUT, 'insiders')) ? fs.readdirSync(path.join(OUT, 'insiders')).filter(f => /^\d{4}-\d\d-\d\d\.json$/.test(f)).sort().reverse() : []; let read1 = 0, failed = 0, offers = 0;
+  const files = fs.existsSync(path.join(OUT, 'insiders')) ? fs.readdirSync(path.join(OUT, 'insiders')).filter(f => /^\d{4}-\d\d-\d\d\.json$/.test(f)).sort().reverse() : []; let read1 = 0, failed = 0, offers = 0, same = 0;
   for (const f of files) {
     if (Date.now() > until) { report.push('edgar: out of time, next run reads the older footnotes'); late = true; break; }
     const rows = read(`insiders/${f}`) || [], lack = new Set(rows.filter(stale).map(r => r.u + r.b)), old = [...new Set(rows.filter(stale).map(r => r.u))]; if (!old.length) continue;
     const got = await pool(old, 6, async u => { const x = await net.get(`${ARCHIVE}edgar/data/${u}`), p = x.ok ? parseForm4(x.body) : null; return p && [u, rowsOf(p, u).filter(r => lack.has(u + r.b))]; }, until), now = new Map(got.results.filter(Boolean)), fresh = [...now.values()].flat();
-    failed += old.length - now.size; read1 += now.size; if (!now.size) continue; offers += await offerings(f.slice(0, 10), fresh);
+    failed += old.length - now.size; read1 += now.size; if (!now.size) continue; offers += await offerings(f.slice(0, 10), fresh); same += fresh.filter(r => r.w === 'e').length;
     write(`insiders/${f}`, [...rows.filter(r => !lack.has(r.u + r.b) || !now.has(r.u)), ...fresh].sort((x, y) => y.v - x.v));
   }
-  if (read1 + failed) { report.push(`edgar: footnotes of ${read1} older filings read, ${failed} did not answer, ${offers} trades at the price of an offering`); log(report.at(-1)); }
+  if (read1 + failed) { report.push(`edgar: footnotes of ${read1} older filings read, ${failed} did not answer, ${offers} trades at the price of an offering, ${same} sales of shares received the same day`); log(report.at(-1)); }
   if (!late && failed <= read1 * 0.02) salesRead = SALES_VERSION;
 }
 
