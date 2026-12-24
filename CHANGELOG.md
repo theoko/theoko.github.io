@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 3.87.0 (2026-12-24)
+
+- Dev Env AI: a script for a named version could say that a missing tool is already installed. The shell answers "line 22: node: command not found" or "python3.14: command not found", and the script took the number in that message for the version. TensorFlow on a Mac never got its Python that way. Now only what the program itself prints counts.
+- Dev Env AI on a Mac: the script and the tasks for VS Code no longer stop at every tool. Homebrew 6 asks before it brings more than the tool itself. The script answers yes, as it always did on Linux, says so, and holds the line to take away for those who want to be asked.
+
 ## 3.86.0 (2026-12-24)
 
 - teddyOS understands requests in Greek: "απάντησε στα μηνύματά μου στο WhatsApp", "θέλω να δουλέψω στο filing-search", "πίτσα κοντά μου", "απόρρητο". Before, only Latin letters counted, so a Greek question found nothing, not even in your own files. Accents and the ending of a word no longer matter.

@@ -12,8 +12,8 @@ const found = (s, os) => (s.here ? (os === 'win' ? `if (${s.here})` : `if ${s.he
 function install(s, os) {
   const here = found(s, os), byHand = `echo ${q(`Install ${s.name} by hand${s.link ? ': ' + s.link : ''}`, os)}`, first = `echo ${q(`${s.name} is already here`, os)}`, another = q(`Another version is here, and only one can answer at a time, so nothing was changed. To get ${s.name}, remove the other one first.`, os);
   if (os === 'win') { const other = s.alone ? `${any(s, os)} { echo ${another} } else ` : '', go = s.commands ? s.commands.map(c => `${c}; ${c.startsWith('winget') ? `if ($LASTEXITCODE -and $LASTEXITCODE -notin ${ALREADY}) { exit $LASTEXITCODE }` : STOP}`).join('; ') : byHand; return `${PATH}; ${here ? `${here} { ${first}; ${s.check} } else { ${other ? `${other}{ ${go} }` : go} }` : go}`; }
-  // Where pipx and rustup put their programs. VS Code may have started before that folder was there.
-  const home = os !== 'mac' && s.commands?.some(c => /^pipx install |^rustup-init /.test(c)) ? 'export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"; ' : '', go = s.commands ? s.commands.join(' && ') : byHand;
+  // Where pipx and rustup put their programs. VS Code may have started before that folder was there. Homebrew asks before each tool that brings others, so step after step would wait for an answer.
+  const home = os !== 'mac' && s.commands?.some(c => /^pipx install |^rustup-init /.test(c)) ? 'export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"; ' : os === 'mac' && s.commands?.some(c => c.startsWith('brew install')) ? 'export HOMEBREW_NO_ASK=1; ' : '', go = s.commands ? s.commands.join(' && ') : byHand;
   return home + (here ? `${here}; then ${first}; ${s.past ? 'uv --version' : s.check}; ${s.alone ? `el${any(s, os)}; then echo ${another}; ` : ''}else ${go}; fi` : go);
 }
 /** Homebrew, winget or the package manager of the Linux, before anything needs it. */
