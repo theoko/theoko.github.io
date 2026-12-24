@@ -14,6 +14,8 @@ const NAMES = [
   ['new-york', 'new york city|new york|nyc|νεασ? υορκησ?'], ['boston', 'boston|βοστωνησ?'], ['worcester', 'worcester'], ['chicago', 'chicago|σικαγου?'], ['philadelphia', 'philadelphia|philly|(?<!νεασ? )φιλαδελφειασ?'],
   ['baltimore-washington', 'baltimore|washington dc|washington d.c|washington|βαλτιμορησ?|ουασιγκτον'], ['tampa-tarpon-springs', 'tampa|ταμπα'], ['atlanta', 'atlanta|ατλαντασ?'], ['detroit', 'detroit|ντιτροιτ'], ['houston', 'houston|χιουστον'],
   ['los-angeles', 'los angeles|λοσ αντζελεσ'], ['san-francisco', 'san francisco|bay area|σαν φρανσισκο'], ['toronto', 'toronto|τοροντο'], ['montreal', 'montreal|μοντρεαλ'], ['london', 'london|λονδινου?'], ['melbourne', 'melbourne|μελβουρνησ?'], ['sydney', 'sydney|σιδνευ|σιδνει'],
+  ['cleveland', 'cleveland|κλιβελαντ'], ['pittsburgh', 'pittsburgh|πιτσμπουργκ'], ['hartford-new-haven', 'hartford|new haven|connecticut|χαρτφορντ|κονεκτικατ'], ['charlotte', 'charlotte|σαρλοτ'], ['miami', 'miami|fort lauderdale|μαιαμι'], ['st-louis', 'st.? louis|saint louis|σεντ λουισ'],
+  ['dallas', 'dallas|fort worth|ντ?αλασ'], ['denver', 'denver|ντενβερ'], ['salt-lake-city', 'salt lake city|salt lake|σολτ λεικ(?: σιτι)?'], ['phoenix', 'phoenix|φοινιξ|φοινικα'], ['san-diego', 'san diego|σαν ντιεγκο'], ['seattle', 'seattle|σιατλ'],
 ];
 /** Parts of those cities, and towns beside them, with a point in their middle: the list of places to eat starts from there. */
 const QUARTERS = [
@@ -21,6 +23,7 @@ const QUARTERS = [
   ['new-york', 'Flushing', 'flushing', 40.765, -73.817], ['tampa-tarpon-springs', 'Tarpon Springs', 'tarpon springs|tarpon|ταρπον σπρινγκσ', 28.146, -82.757], ['tampa-tarpon-springs', 'Clearwater', 'clearwater', 27.966, -82.8], ['baltimore-washington', 'Baltimore', 'baltimore|βαλτιμορησ?', 39.29, -76.612],
   ['baltimore-washington', 'Washington', 'washington dc|washington d.c|washington|ουασιγκτον', 38.907, -77.037], ['chicago', 'Greektown, Chicago', 'greektown', 41.8787, -87.6473], ['detroit', 'Greektown, Detroit', 'greektown', 42.335, -83.042], ['toronto', 'the Danforth', 'greektown|danforth', 43.678, -79.349],
   ['san-francisco', 'Oakland', 'oakland', 37.804, -122.271], ['san-francisco', 'San Jose', 'san jose', 37.338, -121.886], ['los-angeles', 'Long Beach', 'long beach', 33.77, -118.19], ['melbourne', 'Oakleigh', 'oakleigh', -37.9, 145.088], ['sydney', 'Marrickville', 'marrickville', -33.911, 151.155], ['london', 'Palmers Green', 'palmers green', 51.618, -0.109],
+  ['miami', 'Fort Lauderdale', 'fort lauderdale', 26.122, -80.137], ['dallas', 'Fort Worth', 'fort worth', 32.756, -97.331], ['hartford-new-haven', 'New Haven', 'new haven', 41.308, -72.928], ['hartford-new-haven', 'Hartford', 'hartford|χαρτφορντ', 41.764, -72.685],
 ];
 const has = (s, re) => new RegExp(`(?<=\\s)(?:${re})(?=\\s)`).test(s);
 /** The calendar that a question is about: { city, near } or null. "greektown" alone may be in three of them. */

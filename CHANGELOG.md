@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 3.95.0 (2026-12-24)
+
+- Greek Events has twelve cities more: Cleveland, Pittsburgh, Hartford and New Haven, Charlotte, Miami and Fort Lauderdale, St. Louis, Dallas and Fort Worth, Denver, Salt Lake City, Phoenix, San Diego and Seattle. They have the calendar of every night and the map of places to eat, as the seventeen before them, and tSearch knows them too: "greek events in seattle".
+- Greek Events leaves out more of what is private or no event: who serves on a Sunday and who hosts the coffee hour, halls booked by a client, the name of a person alone, memorials with the years, and where a priest travels. The readings and the saints of a calendar that has one for every day count as days of the church, and the next Sunday on the page of a festival is not taken for its date.
+- tSearch: "largest city in Greece" finds Athens first. Patras stood there, as the largest city of Western Greece. It also reads "most populous" and "most visited", "Africa's largest country", and a nation for a country. A question for the largest or the oldest one gets no overview made of the eighth-largest.
+- Dev Env AI on Windows: the plan sets up the compiler that comes with Ruby. Without it a new Rails project had no openssl and did not start, which the trial on a real Windows showed.
+- Dev Env AI takes the version of Ruby on Rails from the request, from 7 on: "rails 7.2" makes the project with the newest 7.2, on each system.
+
 ## 3.94.0 (2026-12-24)
 
 - tSearch answers where, when and how long: "where is Ithaca" with a link to the map, "when was the battle of Marathon", "when did the war end", "how long did the Peloponnesian War last". Also "who won Euro 2004", "who owns YouTube" and "who killed Julius Caesar". The answers come from Wikidata, and the same works in Greek: "πού βρίσκεται η Ιθάκη;", "πόσο διήρκεσε ο πόλεμος".

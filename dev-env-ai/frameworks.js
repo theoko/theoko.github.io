@@ -5,6 +5,7 @@
  * runs: what its versions run with where that list does not say it. For Angular from https://angular.dev/reference/versions, which old versions do not change any more.
  * from is the part of the usual command that to(version) takes the place of. A version there is “4.2.*”, the newest release of that line. With after(version), the usual command stays and that one follows it.
  * For TensorFlow and PyTorch, runs comes from the ready-made packages on PyPI: each line with the newest and the oldest Python that all of Linux, Windows and a Mac get one for. Without one, pip finds nothing to install.
+ * with(command, version) changes a command itself, where from and to do not reach: Rails comes in another way on each system.
  * says: what somebody should know about a version. only: the oldest version that the usual project works with.
  */
 const npm = (name, v) => `${name}@${v.replace(/\.\*$/, '')}`;   // npm takes “17” for the newest 17, and some shells would look for files called “17.*”
@@ -30,6 +31,8 @@ export const FRAMEWORKS = {
   Nuxt: { slug: 'nuxt', only: 3, from: '--template minimal', to: v => (v.startsWith('3.') ? '--template v3' : '--template minimal') },
   // Version 10 does not know the last three options.
   NestJS: { slug: 'nestjs', only: 9, from: '@nestjs/cli@latest new my-app --package-manager npm --no-interactive --no-observe --skip-skills', to: v => `${npm('@nestjs/cli', v)} new my-app --package-manager npm${/^(?:9|10)\./.test(v) ? '' : ' --no-interactive --no-observe --skip-skills'}` },
+  // “~> 7.2.0” is the newest 7.2 for RubyGems. On Ubuntu the usual command starts the newest Rails that is there, so this one names it.
+  'Ruby on Rails': { slug: 'rails', only: 7, from: 'rails', says: v => (v === '7.0' ? 'Rails 7.0 may ask for older parts than the ones that come with it today. 7.1 and later do not.' : ''), with: (c, v) => { const only = `"~> ${v.replace('.*', '.0')}"`; return c.replace('gem exec rails', () => `gem exec -v ${only} rails`).replace(/( rails)$/, `$1 -v ${only}`).replace('"$HOME/.local/share/gem/bin/rails"', () => `ruby -e 'load Gem.activate_bin_path("railties", "rails", ${only})'`); } },
   'Next.js': { slug: 'nextjs', from: 'create-next-app@latest', to: v => npm('create-next-app', v) },
 };
 const TITLE = { python: 'Python', php: 'PHP', node: 'Node.js' }, order = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); return x[0] - y[0] || (x[1] || 0) - (y[1] || 0); };
@@ -50,6 +53,7 @@ export function settle(stacks, named = [], known = null, today = '') {
     const lines = known?.[s.name] || [], l = lineOf(n.version, lines), title = `${n.name} ${n.version}`; if (f.slug && lines.length && !l) { notes.push(`There is no ${title}. The newest one is ${lines[0][0]}, and the commands take that.`); return s; }
     const v = l && !n.version.startsWith(l[0]) ? n.version : l ? l[0] : n.version.split('.').slice(0, 2).join('.'), range = l?.[2] || (typeof f.runs === 'function' ? f.runs(v) : f.runs?.[v.split('.')[0]]) || ''; if (range) need.set(f.of, { range, from: `${n.name} ${v}` });
     if (l && today && l[1] && l[1] <= today) notes.push(`${n.name} ${l[0]} gets no more security fixes. They ended on ${day(l[1])}.`); if (f.of && !range) notes.push(`Look up which ${TITLE[f.of]} ${title} runs with. The list that this page reads does not say it${known || !f.slug ? '' : ', because it did not load'}.`); if (f.says?.(v)) notes.push(f.says(v));
+    if (f.with) return { ...s, project: s.project.map(c => (typeof c === 'string' ? f.with(c, `${v}.*`) : Object.fromEntries(Object.entries(c).map(([os, x]) => [os, f.with(x, `${v}.*`)])))) };
     return { ...s, project: s.project.flatMap(c => (typeof c !== 'string' || !c.includes(f.from) ? [c] : f.after ? [c, f.after(`${v}.*`)] : [c.replace(f.from, () => f.to(`${v}.*`))])) };
   });
   return { stacks: out, need, notes, left };

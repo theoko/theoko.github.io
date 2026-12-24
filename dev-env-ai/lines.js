@@ -1,6 +1,6 @@
 // One line of a tool, such as Python 3.12 or Java 17: which package brings it on each system, and how a script sees that it is there already. Pure functions, no DOM.
 // scripts/check-registry.mjs looks every name up in the real package indexes, and the real installs try some of them.
-import { NODE_MAC, beside, bounded, fits, major, newestNode } from './doctor.js'; import { intoPath } from './registry.js'; import { install } from './linux.js';
+import { NODE_MAC, beside, bounded, fits, major, newestNode } from './doctor.js'; import { RIDK, intoPath } from './registry.js'; import { install } from './linux.js';
 
 const winget = id => [`winget install --source winget --exact --id ${id}`], brew = (name, link) => [`brew install ${name}`, ...(link ? [`brew link --overwrite --force ${name}`] : [])];
 const n = v => ['sudo npm install -g n', `sudo n ${v}`], uv = (v, os) => beside('python', v, os);
@@ -15,7 +15,7 @@ export const LINES = {
   dotnet: { parts: 1, name: v => `.NET SDK ${v}`, list: 'dotnet --list-sdks', mac: { have: ['8', '9', '10'], make: v => [`brew install --cask dotnet-sdk@${v}`] }, win: { have: ['6', '7', '8', '9', '10', '11'], make: v => winget(`Microsoft.DotNet.SDK.${v}`) }, linux: { have: ['8', '10'], make: v => [install.linux(`dotnet-sdk-${v}.0`)] }, fedora: { have: ['10'], make: v => [install.fedora(`dotnet-sdk-${v}.0`)] }, arch: { have: ['8', '10'], make: v => [install.arch(`dotnet-sdk-${v}.0`)] } },
   postgres: { parts: 1, alone: true, name: v => `PostgreSQL ${v}`, mac: { have: ['14', '15', '16', '17', '18'], make: v => [...brew(`postgresql@${v}`), `brew services start postgresql@${v}`] }, win: { have: ['14', '15', '16', '17', '18'], make: v => [...winget(`PostgreSQL.PostgreSQL.${v}`), intoPath([`$env:ProgramFiles\\PostgreSQL\\${v}\\bin`])] }, linux: { have: ['14', '15', '16', '17', '18'], make: v => [install.linux('postgresql-common'), 'sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y', install.linux(`postgresql-${v}`)] } },
   php: { parts: 2, alone: true, name: v => `PHP ${v}`, mac: { have: ['8.2', '8.3', '8.4', '8.5', '8.6'], make: v => brew(`php@${v}`, true) }, win: { have: ['8.2', '8.3', '8.4', '8.5'], make: v => winget(`PHP.PHP.${v}`) } },
-  ruby: { parts: 2, alone: true, name: v => `Ruby ${v}`, mac: { have: ['3.3', '3.4', '4.0'], make: v => brew(`ruby@${v}`, true) }, win: { have: ['3.2', '3.3', '3.4'], make: v => winget(`RubyInstallerTeam.RubyWithDevKit.${v}`) } },
+  ruby: { parts: 2, alone: true, name: v => `Ruby ${v}`, mac: { have: ['3.3', '3.4', '4.0'], make: v => brew(`ruby@${v}`, true) }, win: { have: ['3.2', '3.3', '3.4'], make: v => [...winget(`RubyInstallerTeam.RubyWithDevKit.${v}`), RIDK] } },
 };
 
 const next = v => v.replace(/\d+$/, x => +x + 1), cut = (v, parts) => v.split('.').slice(0, parts).join('.');

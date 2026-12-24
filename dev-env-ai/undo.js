@@ -31,6 +31,7 @@ const BACK = [
   [/^\$d = \(Get-Item (\S+(?:, \S+)*) -ErrorAction /, m => ({ off: [`$u = [Environment]::GetEnvironmentVariable('Path', 'User') -split ';' | Where-Object { $_${m[1].split(', ').map(f => { const [root, ...rest] = f.split('\\'); return ` -and $_ -notlike (${root} + '\\${rest.join('\\')}')`; }).join('')} }; [Environment]::SetEnvironmentVariable('Path', ($u -join ';'), 'User')`] })],
   [/^brew services start (\S+)$/, m => ({ off: [`brew services stop ${m[1]}`] })],
   [/^sudo systemctl enable --now (\S+)$/, m => ({ off: [`sudo systemctl disable --now ${m[1]}`] })],
+  [/^ridk\.cmd install 1 3$/, () => ({ off: [] })], // It works inside the folder of Ruby, which goes away with it.
   [/^rustup default stable$/, (m, os) => ({ off: os === 'win' ? [] : ['rustup toolchain uninstall stable'] })],
   [/^rustup-init -y$/, () => ({ off: ['"$HOME/.cargo/bin/rustup" self uninstall -y'] })],
   [/^uv python install (\S+)$/, m => ({ off: [`uv python uninstall ${m[1]}`] })],
