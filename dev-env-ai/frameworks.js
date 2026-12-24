@@ -24,6 +24,12 @@ export const FRAMEWORKS = {
   Express: { slug: 'express', from: 'npm install express', to: v => `npm install ${npm('express', v)}` },
   // The project of Vite starts with createRoot, which came with React 18.
   React: { slug: 'react', from: 'npm create vite@latest my-app -- --template react-ts --no-interactive', only: 18, after: v => `npm --prefix my-app install ${['react', 'react-dom', '@types/react', '@types/react-dom'].map(p => npm(p, v.replace(/^(\d+)\..*/, '$1.*'))).join(' ')}` },
+  // create-vue has one line for Vue 3 and an old one, called “legacy”, for Vue 2.
+  Vue: { slug: 'vue', only: 2, says: v => (/^3\.[0-4]\b/.test(v) ? 'The commands take the newest Vue 3. It runs what was written for an earlier Vue 3.' : ''), from: 'npm create vue@latest my-app -- --typescript --router', to: v => (v.startsWith('2.') ? 'npm create vue@legacy my-app -- --default' : 'npm create vue@latest my-app -- --typescript --router') },
+  // The templates of Nuxt: https://nuxt.com/docs/3.x/getting-started/installation
+  Nuxt: { slug: 'nuxt', only: 3, from: '--template minimal', to: v => (v.startsWith('3.') ? '--template v3' : '--template minimal') },
+  // Version 10 does not know the last three options.
+  NestJS: { slug: 'nestjs', only: 9, from: '@nestjs/cli@latest new my-app --package-manager npm --no-interactive --no-observe --skip-skills', to: v => `${npm('@nestjs/cli', v)} new my-app --package-manager npm${/^(?:9|10)\./.test(v) ? '' : ' --no-interactive --no-observe --skip-skills'}` },
   'Next.js': { slug: 'nextjs', from: 'create-next-app@latest', to: v => npm('create-next-app', v) },
 };
 const TITLE = { python: 'Python', php: 'PHP', node: 'Node.js' }, order = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); return x[0] - y[0] || (x[1] || 0) - (y[1] || 0); };

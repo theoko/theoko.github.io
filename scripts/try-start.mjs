@@ -12,7 +12,7 @@ const LEAVE = ['androidstudio', 'mongodb', 'mysql', 'postgres'];
 // What stands in for the start where a window would open or a server is missing.
 const PROOF = { Electron: 'npm run package', Tauri: 'npm run tauri build -- --no-bundle', 'MERN stack, the server': 'node --check server.js' };
 // What says that the thing itself works and which version came, for those whose start only shows a notebook, and for a version that somebody named.
-const SAYS = { TensorFlow: 'python -c "import tensorflow as t; print(t.__version__, t.constant([1]).numpy())"', PyTorch: 'python -c "import torch, torchvision; print(torch.__version__, torch.ones(2).numpy())"', React: 'node -p "require(\'./my-app/node_modules/react/package.json\').version"', Express: 'node -p "require(\'express/package.json\').version"' };
+const SAYS = { TensorFlow: 'python -c "import tensorflow as t; print(t.__version__, t.constant([1]).numpy())"', PyTorch: 'python -c "import torch, torchvision; print(torch.__version__, torch.ones(2).numpy())"', React: 'node -p "require(\'./my-app/node_modules/react/package.json\').version"', Express: 'node -p "require(\'express/package.json\').version"', Vue: 'node -p "require(\'./my-app/node_modules/vue/package.json\').version"', Nuxt: 'node -p "JSON.parse(require(\'fs\').readFileSync(\'my-app/node_modules/nuxt/package.json\')).version"', NestJS: 'node -p "require(\'./my-app/node_modules/@nestjs/core/package.json\').version"' };
 const home = os.homedir(), PATH = [...(mac ? FRESH : process.env.PATH).split(':').filter(d => d !== path.dirname(process.execPath)), `${home}/.local/bin`, `${home}/.cargo/bin`].join(':'), env = { ...process.env, PATH, DEBIAN_FRONTEND: 'noninteractive', npm_config_yes: 'true', NG_CLI_ANALYTICS: 'false', ...(mac && QUIET) };
 const dir = fs.mkdtempSync(path.join(home, 'start-')), tail = (s, n = 25) => s.replace(/\x1b\[[\d;?]*[A-Za-z]/g, '').split(/[\r\n]+/).filter(x => x.trim()).slice(-n).join('\n'), sleep = ms => new Promise(ok => setTimeout(ok, ms)); let failed = 0;
 const file = (name, text) => { const f = path.join(dir, name.replace(/\W/g, '-') + '.sh'); fs.writeFileSync(f, text); return f; };
@@ -40,7 +40,7 @@ for (const one of stacks) {
   const made = typed(file(s.name + ' make', ['set -e', ...p.project].join('\n') + '\n'), cwd, 15); if (!made.good) { say(false, `${s.name}: ${made.late ? 'nothing happened any more while it was made' : 'the project was not made'}`, made.out); continue; }
   const venv = project.includes('VENV') ? ['source .venv/bin/activate'] : [];
   if (SAYS[s.name] && (venv.length || named.some(n => n.name === s.name))) {
-    const r = typed(file(s.name + ' says', ['set -e', ...(s.name === 'React' ? ['(cd my-app && npm install)'] : []), ...venv, SAYS[s.name]].join('\n') + '\n'), cwd, 10), v = named.find(n => n.name === s.name)?.version, last = tail(r.out, 1).trim(); say(r.good && (!v || last.startsWith(v + '.')), `${s.name} says ${last.slice(0, 80)}${v ? `, asked for ${v}` : ''}`, r.out);
+    const r = typed(file(s.name + ' says', ['set -e', ...(['React', 'Vue'].includes(s.name) ? ['(cd my-app && npm install)'] : []), ...venv, SAYS[s.name]].join('\n') + '\n'), cwd, 10), v = named.find(n => n.name === s.name)?.version, last = tail(r.out, 1).trim(); say(r.good && (!v || last.startsWith(v + '.')), `${s.name} says ${last.slice(0, 80)}${v ? `, asked for ${v}` : ''}`, r.out);
   }
   for (const x of p.begin) {
     const name = s.name + (x.part ? `, ${x.part}` : ''), l = typing(x, system); if (x.file) fs.writeFileSync(path.join(cwd, x.file.path), x.file.text);
