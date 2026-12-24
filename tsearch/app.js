@@ -83,10 +83,10 @@ function web(live, only, plain = false) {
   const how = !only && !settled && !mood && !vs && !tie && !fact && !who && asks(now), deeper = how && !(r.exact && how.kind === 'is') && how, lost = only || plain || vs || mood || tie || fact || who || better || r.exact || r.found.length ? [] : deeper ? unread(mostGreek(query), w => E.absent(w)) : words(mostGreek(query)).filter(w => E.absent(w));
   /** No page here is called so. One word of a page is not what the page is about, so nothing beside the results says it is. */
   const orphan = !only && !plain && !(own.el && !guess) && !vs && !mood && !tie && !fact && !who && !how && !asked && !r.exact && !r.found.length && !lost.length && hits.length > 0 && nameLike(now) && !meantBy(now, hits[0].d, texts(hits));
-  const wide = only || settled || mood || vs ? null : widen(asked ? now : query, plain, live, told);
+  const wide = only || settled || mood || vs ? null : widen(query, plain, live, told);
   // Its pages go in where they belong. A row that says the same as before stays the element that it was, and the page that a fact led to stays first.
   wide?.then(x => {
-    if (!x?.w.hits.length || n > 15) return; const { l, w } = x, first = hits[0]?.d.t, had = new Map([...list.children].map((el, i) => [hits[i].d.t, el])), top = (led && w.hits.find(h => isIt(h, led))) || w.hits[0]; hits = [top, ...w.hits.filter(h => h !== top)]; q = [...new Set([...q, ...w.marks])];
+    if (!x?.w.hits.length || n > 15) return; const { l, w } = x; if (w.typed) for (const el of left.querySelectorAll('.corrected')) el.remove(); const first = hits[0]?.d.t, had = new Map([...list.children].map((el, i) => [hits[i].d.t, el])), top = (led && w.hits.find(h => isIt(h, led))) || w.hits[0]; hits = [top, ...w.hits.filter(h => h !== top)]; q = [...new Set([...q, ...w.marks])];
     fill(list, hits.slice(0, 15).map(h => (!h.d.far && !edited(h.d.time) && had.get(h.d.t)) || row(h.d, q))); n = 15; more.hidden = n >= hits.length; if (none.isConnected) none.replaceWith(list, more); if (top.d.t === first && left.parentNode?.querySelector('.kpanel')) return;
     if (orphan && !w.called && tokens(now).length === 1) return; if (!tie && !deeper && !fact && !who) fill(said, overview(w.engine.overview({ ...w, hits: w.raw }, 8), q)); const side = top.d.far ? l.panel(top.d, { live, open, go: t => go({ q: t, cat: 'web' }) }) : panel(top.d, live), old = left.parentNode?.querySelector('.kpanel'); if (old) old.replaceWith(side); else left.parentNode?.append(side);
   });
