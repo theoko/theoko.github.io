@@ -8,6 +8,7 @@ on:
     branches: ["**"]
     paths:
       - dev-env-ai/registry.js
+      - dev-env-ai/lines.js
       - dev-env-ai/planner.js
       - dev-env-ai/doctor.js
       - dev-env-ai/move.js
@@ -48,3 +49,28 @@ jobs:
         env:
           TOOLS: ${{ inputs.tools }}
         run: node scripts/try-desktop.mjs ${{ matrix.system }}
+
+  lines:
+    name: ${{ matrix.system }}, single lines
+    if: ${{ !inputs.tools }}
+    runs-on: ${{ matrix.system == 'mac' && 'macos-latest' || 'windows-latest' }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        system: ${{ fromJSON((inputs.system == 'mac' && '["mac"]') || (inputs.system == 'win' && '["win"]') || '["mac","win"]') }}
+        include:
+          - { system: mac, tools: "node@22 python@3.12 java@17 dotnet@8 postgres@16 php@8.3 ruby@3.3" }
+          - { system: win, tools: "node@22 python@3.12 java@17 dotnet@8 postgres@16 php@8.3 ruby@3.3" }
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: A line that somebody names is the one that comes
+        run: node scripts/try-desktop.mjs ${{ matrix.system }} ${{ matrix.tools }}
+      - name: Older ones that only another way brings
+        if: ${{ !cancelled() }}
+        run: node scripts/try-desktop.mjs ${{ matrix.system }} node@20 python@3.9

@@ -9,6 +9,7 @@ on:
     paths:
       - dev-env-ai/registry.js
       - dev-env-ai/linux.js
+      - dev-env-ai/lines.js
       - dev-env-ai/planner.js
       - dev-env-ai/doctor.js
       - dev-env-ai/move.js
@@ -49,6 +50,9 @@ jobs:
       - name: The plan installs what it says, and the way back takes it away
         if: ${{ !cancelled() }}
         run: node scripts/try-plan.mjs ${{ matrix.system }}
+      - name: A line that somebody names is the one that comes
+        if: ${{ !cancelled() }}
+        run: node scripts/try-plan.mjs ${{ matrix.system }} node@20 python@3.11 java@17 dotnet@8 ${{ matrix.system == 'linux' && 'postgres@16' || '' }}
 
   start:
     runs-on: ubuntu-latest

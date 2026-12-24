@@ -19,7 +19,7 @@ test('windows: a program outside the Path is seen, and put there without install
   const ask = probe('win'); for (const t of TOOLS.filter(t => t.folder)) for (const f of t.folder) assert.ok(ask.includes(`"${f}"`), f); assert.match(ask, /; t git git @\('--version'\);/);
   const said = ['devenv: Windows', 'git: 2.51.0', 'postgres: 17.2 outside the Path', 'r: 4.1.0 outside the Path'], { have } = readProbe(said.join('\r\n')); assert.deepEqual([have.get('git').out, have.get('postgres').out, have.get('postgres').version], [undefined, true, '17.2']);
   assert.equal(readProbe('devenv: Linux ID=debian\ngit: 2.51.0 outside the Path').have.get('git').out, undefined);
-  const p = plan({ tools: ['postgres', 'r'], asks: new Map([['r', { range: '>=4.4', from: 'DESCRIPTION' }]]) }, 'win', have), [pg, r] = p.steps; assert.equal(pg.state, 'out'); assert.equal(pg.commands.length, 1); assert.match(pg.commands[0], /^\$d = .*PostgreSQL\\17\\bin/); assert.match(pg.why, /outside the Path/);
+  const p = plan({ tools: ['postgres', 'r'], asks: new Map([['r', { range: '>=4.4', from: 'DESCRIPTION' }]]) }, 'win', have), [pg, r] = p.steps; assert.equal(pg.state, 'out'); assert.equal(pg.commands.length, 1); assert.match(pg.commands[0], /^\$d = .*PostgreSQL\\\*\\bin/); assert.match(pg.why, /outside the Path/);
   assert.equal(r.state, 'old'); assert.match(r.commands[0], /^winget install /); assert.match(r.commands.at(-1), /^\$d = /);
   const alone = script({ ...p, steps: [pg] }); assert.doesNotMatch(alone, /winget install|Note |Has 'psql'/); assert.match(alone, /SetEnvironmentVariable\('Path'/);
 });

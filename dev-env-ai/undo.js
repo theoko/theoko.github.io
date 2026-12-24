@@ -15,6 +15,10 @@ const BACK = [
   [/^sudo snap install (\S+)/, m => ({ off: [`sudo snap remove ${m[1]}`], here: `snap list ${m[1]}${quiet}` })],
   [/^sudo npm install -g n$/, () => ({ off: ['sudo npm uninstall -g n'] })],
   [/^sudo n \S+$/, () => ({ off: ["printf 'y\\n' | sudo n uninstall", 'sudo rm -rf /usr/local/n'] })],
+  [/^N_PREFIX="\$\(brew --prefix\)" n \S+$/, () => ({ off: [`printf 'y\\n' | N_PREFIX="$(brew --prefix)" n uninstall`, 'rm -rf "$(brew --prefix)/n"'] })],
+  [/^if brew list node >\/dev\/null 2>&1; then brew unlink node; fi$/, () => ({ off: ['if brew list node >/dev/null 2>&1; then brew link node; fi'] })],
+  [/^brew link --overwrite --force \S+$|^sudo dnf config-manager setopt /, () => ({ off: [] })],
+  [/^sudo \/usr\/share\/postgresql-common\/pgdg\/apt\.postgresql\.org\.sh -y$/, () => ({ off: ['sudo rm -f /etc/apt/sources.list.d/pgdg.sources /etc/apt/sources.list.d/pgdg.list'] })],
   [/^(sudo )?npm install -g (\S+)$/, (m, os) => ({ off: [`${m[1] || ''}npm uninstall -g ${m[2]}`], here: os === 'win' ? null : `npm ls -g ${m[2]}${quiet}` })],
   [/^pipx install (\S+)$/, m => ({ off: [`pipx uninstall ${m[1]}`], here: `pipx list --short 2>/dev/null | grep -q '^${m[1]} '` })],
   [/^pip install (\S+)$/, m => ({ off: [`pip uninstall -y ${m[1]}`] })],
@@ -54,9 +58,9 @@ const TELL = ['It asks before each tool. With --yes it asks nothing, and takes a
 /** The installer of Visual Studio opens its window even when winget is told to be silent, so with --yes it is asked itself. It shows how far it is, and Windows asks for the administrator. */
 const BUILD_TOOLS = "$vs = ${env:ProgramFiles(x86)} + '\\Microsoft Visual Studio\\Installer'; $at = & ($vs + '\\vswhere.exe') -latest -products Microsoft.VisualStudio.Product.BuildTools -version '[17,18)' -property installationPath; if ($at) { Start-Process -Wait -Verb RunAs -FilePath ($vs + '\\setup.exe') -ArgumentList ('uninstall --installPath \"' + $at + '\" --passive --norestart') }";
 /** The uninstaller of PostgreSQL opens a window too, and only this makes it work without one. */
-const POSTGRES = "$at = $env:ProgramFiles + '\\PostgreSQL\\17\\uninstall-postgresql.exe'; if (Test-Path $at) { Start-Process -Wait -Verb RunAs -FilePath $at -ArgumentList '--mode', 'unattended' }";
-const ALONE = { 'Microsoft.VisualStudio.2022.BuildTools': BUILD_TOOLS, 'PostgreSQL.PostgreSQL.17': POSTGRES };
-const surely = c => { const id = /^winget uninstall .*--id (\S+)$/.exec(c)?.[1]; return id ? (ALONE[id] ? `if ($Sure) { ${ALONE[id]} } else { Away '${id}' }` : `Away '${id}'`) : c.endsWith('rustup.exe self uninstall') ? c + ' @Yes' : c; };
+const POSTGRES = v => "$at = $env:ProgramFiles + '\\PostgreSQL\\" + v + "\\uninstall-postgresql.exe'; if (Test-Path $at) { Start-Process -Wait -Verb RunAs -FilePath $at -ArgumentList '--mode', 'unattended' }";
+const alone = id => (id === 'Microsoft.VisualStudio.2022.BuildTools' ? BUILD_TOOLS : id.startsWith('PostgreSQL.PostgreSQL.') ? POSTGRES(id.split('.')[2]) : '');
+const surely = c => { const id = /^winget uninstall .*--id (\S+)$/.exec(c)?.[1]; return id ? (alone(id) ? `if ($Sure) { ${alone(id)} } else { Away '${id}' }` : `Away '${id}'`) : c.endsWith('rustup.exe self uninstall') ? c + ' @Yes' : c; };
 /** The way back as a script for bash or PowerShell. */
 export function undoScript(p) {
   const steps = undo(p), win = p.os === 'win', q = s => `'${s.replace(/'/g, win ? "''" : "'\\''")}'`, L = [];

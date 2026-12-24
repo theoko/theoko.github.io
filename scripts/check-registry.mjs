@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Looks up every package name in dev-env-ai/registry.js in the index it comes from. Exits 1 if one does not exist.
+// Looks up every package name in dev-env-ai/registry.js and dev-env-ai/lines.js in the index it comes from. Exits 1 if one does not exist.
 // Usage: node scripts/check-registry.mjs   (apt names are checked when apt-cache is present, winget names need GH_TOKEN)
 //        node scripts/check-registry.mjs fedora|arch   (only the names for that Linux, with its own dnf or pacman)
-import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; import { TOOLS } from '../dev-env-ai/registry.js'; import { Net, pool } from './lib/net.mjs'; import { ended } from './lib/pins.mjs'; import { PYTHON } from '../dev-env-ai/start.js';
+import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; import { TOOLS } from '../dev-env-ai/registry.js'; import { everyLine } from '../dev-env-ai/lines.js'; import { Net, pool } from './lib/net.mjs'; import { ended } from './lib/pins.mjs'; import { PYTHON } from '../dev-env-ai/start.js';
 const net = new Net({ defaultPerSec: 5, retries: 2 }), jobs = [], has = async (url, headers) => { const r = await net.get(url, { headers }); return r.ok ? true : r.status === 404 ? false : `could not check (${r.error})`; };
 const gh = process.env.GH_TOKEN && { authorization: 'Bearer ' + process.env.GH_TOKEN, accept: 'application/vnd.github+json' };
 /** Extensions that VS Code itself calls deprecated. They still answer, so they have to be looked up in its list. */
@@ -16,17 +16,25 @@ const page = x => has('https://marketplace.visualstudio.com/items?itemName=' + x
 const own = { fedora: ['dnf', 'dnf', p => ['-q', 'repoquery', '--whatprovides', p], p => ['-q', 'repoquery', '--qf', '%{name}\\n', p.replace(/[\d.]+/g, '*')]], arch: ['pacman', 'pac', p => ['-Sp', '--print-format', '%n', p], p => ['-Ssq', `^${p.replace(/[\d.]+/g, '[0-9.]*')}`]] }[process.argv[2]];
 /** The names that differ from a missing one only in their numbers, so that the log says what to write instead. */
 const near = p => { try { return [...new Set(execFileSync(own[0], own[3](p), { stdio: ['ignore', 'pipe', 'ignore'] }).toString().split('\n').filter(Boolean))].slice(0, 12).join(', '); } catch { return ''; } };
-if (own) for (const t of TOOLS) for (const p of (t[own[1]] || '').split(' ').filter(Boolean)) jobs.push([own[0], p, async () => { try { return !!execFileSync(own[0], own[2](p), { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch (e) { return e.code === 'ENOENT' ? `could not check (no ${own[0]} here)` : false; } }]);
+const theirs = p => [own[0], p, async () => { try { return !!execFileSync(own[0], own[2](p), { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch (e) { return e.code === 'ENOENT' ? `could not check (no ${own[0]} here)` : false; } }];
+const cask = x => ['brew cask', x, () => has(`https://formulae.brew.sh/api/cask/${x}.json`)], winget = x => ['winget', x, () => has(`https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/${x[0].toLowerCase()}/${x.replace(/\./g, '/')}`, gh)];
+/** Homebrew gives its newest line a second name with the number, such as node@26, until that line gets a formula of its own. */
+const formula = x => ['brew', x, async () => { const r = await has(`https://formulae.brew.sh/api/formula/${encodeURIComponent(x)}.json`); if (r !== false || !x.includes('@')) return r; try { return JSON.parse((await net.get(`https://formulae.brew.sh/api/formula/${x.split('@')[0]}.json`)).body).aliases.includes(x); } catch { return false; } }];
+const apt = p => ['apt', p, async () => { try { return /^Package: /m.test(execFileSync('apt-cache', ['show', p], { stdio: ['ignore', 'pipe', 'ignore'] }).toString()); } catch (e) { return e.code === 'ENOENT' ? 'could not check (no apt here)' : false; } }];
+if (own) for (const t of TOOLS) for (const p of (t[own[1]] || '').split(' ').filter(Boolean)) jobs.push(theirs(p));
 for (const t of own ? [] : TOOLS) {
-  if (t.brew?.startsWith('cask:')) jobs.push(['brew cask', t.brew.slice(5), () => has(`https://formulae.brew.sh/api/cask/${t.brew.slice(5)}.json`)]);
-  else if (t.brew && !t.brew.includes('/')) jobs.push(['brew', t.brew, () => has(`https://formulae.brew.sh/api/formula/${encodeURIComponent(t.brew)}.json`)]);
+  if (t.brew?.startsWith('cask:')) jobs.push(cask(t.brew.slice(5)));
+  else if (t.brew && !t.brew.includes('/')) jobs.push(formula(t.brew));
   else for (const name of t.brew?.split(' ') || []) { const [o, r, f] = name.split('/'); jobs.push(['brew tap', name, async () => { for (const d of ['Formula/', '']) { const x = await has(`https://raw.githubusercontent.com/${o}/homebrew-${r}/HEAD/${d}${f}.rb`); if (x === true) return true; } return false; }]); }
-  if (t.winget && gh) jobs.push(['winget', t.winget, () => has(`https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/${t.winget[0].toLowerCase()}/${t.winget.replace(/\./g, '/')}`, gh)]);
+  if (t.winget && gh) jobs.push(winget(t.winget));
   for (const n of [t.npm, t.pipx].filter(Boolean)) jobs.push([t.npm === n ? 'npm' : 'pypi', n, () => has(t.npm === n ? `https://registry.npmjs.org/${n}` : `https://pypi.org/pypi/${n}/json`)]);
   for (const x of t.code || []) { const [p, n] = x.split('.'); jobs.push(['vscode', x, async () => { if ((await retired()).has(x.toLowerCase())) return false; const r = await has(`https://${p}.gallery.vsassets.io/_apis/public/gallery/publisher/${p}/extension/${n}/latest/assetbyname/Microsoft.VisualStudio.Code.Manifest`); return r === false ? listed(x) : r; }]); }
   if (t.snap) jobs.push(['snap', t.snap.split(' ')[0], () => has(`https://api.snapcraft.io/v2/snaps/info/${t.snap.split(' ')[0]}`, { 'snap-device-series': '16' })]);
-  for (const p of (t.apt || '').split(' ').filter(Boolean)) jobs.push(['apt', p, async () => { try { return /^Package: /m.test(execFileSync('apt-cache', ['show', p], { stdio: ['ignore', 'pipe', 'ignore'] }).toString()); } catch (e) { return e.code === 'ENOENT' ? 'could not check (no apt here)' : false; } }]);
+  for (const p of (t.apt || '').split(' ').filter(Boolean)) jobs.push(apt(p));
 }
+// The single lines, such as Java 17. A package that comes from a list which the command before it adds cannot be looked up here, only installed.
+const READ = { mac: [[/^brew install --cask (\S+)$/, cask], [/^brew install (\S+)$/, formula]], win: gh ? [[/^winget install .*--id (\S+)$/, winget]] : [], linux: [[/^sudo apt-get install -y (.+)$/, apt]], fedora: [[/^sudo dnf install -y (.+)$/, theirs]], arch: [[/^sudo pacman -S --needed --noconfirm (.+)$/, theirs]] };
+for (const { os, commands } of everyLine()) if (own ? process.argv[2] === os : !['fedora', 'arch'].includes(os)) for (const c of commands) for (const [re, job] of READ[os]) { const m = re.exec(c); if (!m) continue; for (const p of m[1].split(' ')) if (!/^temurin-\d+-jdk$|^postgresql-\d+$/.test(p) && !jobs.some(j => j[1] === p && j[0] === job(p)[0])) jobs.push(job(p)); break; }
 const { results } = await pool(jobs, 6, async ([k, n, f]) => [k, n, await f()]); const bad = results.filter(r => r[2] === false), unsure = results.filter(r => typeof r[2] === 'string');
 console.log(`${results.length} names checked, ${bad.length} missing, ${unsure.length} not checked`); for (const [k, n, r] of [...bad, ...unsure]) { console.log(`${r === false ? 'MISSING' : 'UNSURE'} ${k} ${n} ${r || (own ? `(there are: ${near(n) || 'none like it'})` : '')}`); if (process.env.GITHUB_ACTIONS) console.log(`::${r === false ? 'error' : 'warning'} title=registry::${k} ${n}: ${r === false ? 'does not exist' : r}`); } if (process.env.GITHUB_ACTIONS) console.log(`::notice title=registry::${results.length} names checked, ${bad.length} missing, ${unsure.length} not checked`); 
 // A version that ends in the next three months is only a warning: it still installs, but the page should name a newer one.
