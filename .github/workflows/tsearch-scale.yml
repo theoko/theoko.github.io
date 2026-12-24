@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: tsearch-scale
@@ -19,48 +20,8 @@ env:
   DUMP: https://dumps.wikimedia.org/other/cirrus_search_index/20261220
 
 jobs:
-  # All of the Greek Wikipedia and a third of the English one: 23 of its 67 files. At most three machines read at a time, one file each.
-  read:
-    name: Read ${{ matrix.wiki }} ${{ matrix.part }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    strategy:
-      max-parallel: 3
-      matrix:
-        include:
-          - { wiki: el, part: 0, from: 1, step: 1 }
-          - { wiki: en, part: 0, from: 1, step: 9 }
-          - { wiki: en, part: 1, from: 4, step: 9 }
-          - { wiki: en, part: 2, from: 7, step: 9 }
-    env:
-      WIKI: ${{ matrix.wiki }}
-      PART: ${{ matrix.part }}
-      FROM: ${{ matrix.from }}
-      STEP: ${{ matrix.step }}
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-      - run: sudo apt-get install -y -qq lbzip2 > /dev/null
-      - name: Read the dumps
-        run: |
-          mkdir -p "$RUNNER_TEMP/pages" && cd lab/tsearch-scale
-          curl -sSf -A static-index-trial/1.0 "$DUMP/index_name=${WIKI}wiki_content/" | grep -o 'href="[^"]*\.bz2"' | cut -d'"' -f2 | sed 's|.*/||' | sort -u > "$RUNNER_TEMP/all"
-          wc -l < "$RUNNER_TEMP/all"
-          for f in $(awk -v a="$FROM" -v s="$STEP" 'NR >= a && (NR - a) % s == 0' "$RUNNER_TEMP/all"); do
-            date +%T; echo "$f"; curl -sSf -A static-index-trial/1.0 "$DUMP/index_name=${WIKI}wiki_content/$f" | lbzip2 -dc | node extract.mjs | gzip -1 >> "$RUNNER_TEMP/pages/$WIKI$PART.gz"
-          done; date +%T; ls -la "$RUNNER_TEMP/pages"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: pages-${{ matrix.wiki }}${{ matrix.part }}
-          path: ${{ runner.temp }}/pages
-          retention-days: 1
-          compression-level: 0
-
   build:
     name: Build and measure, ${{ matrix.pages }}
-    needs: read
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -76,11 +37,15 @@ jobs:
         with:
           path: ${{ runner.temp }}/pages
           pattern: pages-*
+          # The pages that an earlier run has read; they are kept for a day.
+          run-id: 51484698051
+          github-token: ${{ github.token }}
           merge-multiple: true
       - name: Build and measure
         env:
           PAGES: ${{ matrix.pages }}
         run: |
+          test "$PAGES" = 300000 && node lab/tsearch-scale/look.mjs "$RUNNER_TEMP/pages/en2.gz" && node lab/tsearch-scale/look.mjs "$RUNNER_TEMP/pages/el0.gz"
           ls -la "$RUNNER_TEMP/pages"; df -h / | tail -1; P=$RUNNER_TEMP/pages
           node --max-old-space-size=13000 lab/tsearch-scale/trial.mjs "$RUNNER_TEMP/far" "$P/en0.gz,$P/en1.gz,$P/en2.gz" "$P/el0.gz" "${PAGES/all/}"
           df -h / | tail -1
