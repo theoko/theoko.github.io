@@ -5,7 +5,7 @@
 // Usage: node scripts/open-pages.mjs [path ...]   CHROME=/path/to/chrome when it is not found by itself. It needs Node 22, and nothing to install.
 import fs from 'node:fs'; import http from 'node:http'; import os from 'node:os'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { fileURLToPath, pathToFileURL } from 'node:url';
 
-export const PAGES = ['/', '/stock-trends/', '/0dte/', '/greek-events/', '/dev-env-ai/', '/tsearch/', '/getmycoat/', '/argus/'];
+export const PAGES = ['/', '/stock-trends/', '/0dte/', '/greek-events/', '/dev-env-ai/', '/tsearch/', '/getmycoat/', '/argus/', '/filing-search/'];
 const TABS = 4, EACH = 60, LONGEST = 15000, STILL = 700, PHONE = 390;
 /** Words that only a mistake writes, each with what stands around it. */
 export function slips(text) { return [...text.matchAll(/\bNaN\b|\bundefined\b|\[object \w+\]|\bInvalid Date\b|\bInfinity\b/g)].map(m => text.slice(Math.max(0, m.index - 40), m.index + 50).replace(/\s+/g, ' ').trim()); }

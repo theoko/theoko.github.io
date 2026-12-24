@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.62.0 (2026-12-24)
+
+- New: [Filing search](https://theoko.github.io/filing-search/), which was public as a Python script only. Open a company's quarterly report, write a phrase such as "tariff refund", and read the sentences that state an amount. At a limit of 300 characters the script lost the sentence that mattered most, which has 315, so the page shows what was left out and why, the limit to try next, sentences whose amount stands in the sentence after them, and the same words in another order.
+- It reads the page of a filing as SEC EDGAR has it. A table row stays one row and says what unit its numbers are in. Several filings are compared side by side and saved as a spreadsheet. Nothing is uploaded, and the example at the start is made up and says so.
+- The home page and tSearch lead to it.
+
 ## 3.61.2 (2026-12-24)
 
 - tSearch, "what happened": more than the first sentence of the page about the event is shown.
