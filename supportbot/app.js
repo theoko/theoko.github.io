@@ -1,3 +1,4 @@
+if (!document.querySelector('.site-bar')) throw new Error('module script: this page is older than its files');
 import { $, $$, h, fill, toast } from '../assets/lib/dom.js';
 import { NO_ANSWER, SMALL_RULES, cut, passages, promptFor, smallPrompt, sums, trial } from './answer.js';
 import { chapters, sections, urlOf } from './docs.js';
@@ -131,3 +132,8 @@ look(root.dataset.theme); $('#theme').addEventListener('click', () => { const t 
 const q = new URLSearchParams(location.search); box.value = (q.get('q') || '').slice(0, 300) || (q.get('repo') ? '' : START); echo();
 const began = (async () => { try { if (q.get('repo') && await repository(q.get('repo').slice(0, 200))) return ready(); use(await first()); if ($('.answer.bad')) return; box.value ||= START; answer(!q.get('q') && !kept); kept = false; } catch (e) { failed(e); } })();
 for (const e of ['hashchange', 'popstate']) addEventListener(e, () => here(true)); here();
+// Back and Forward bring the question that the address names, and its document. What the visitor's own files answer is in no address.
+addEventListener('popstate', () => {
+  if (!docs || docs.local) return; const s = new URLSearchParams(location.search), to = (s.get('q') || '').slice(0, 300).trim(); if ((s.get('repo') || '') !== (docs.repo || '')) return location.reload();
+  const now = to || (docs.repo ? '' : START); if (now && now !== box.value.trim()) { box.value = now; answer(!to); }
+});

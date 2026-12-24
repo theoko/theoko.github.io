@@ -26,4 +26,4 @@ export async function ask(ks, each = () => {}) {
   return { answers, failed };
 }
 /** How far the shares went in their largest steps of the last year, from the closing prices of the SEC. */
-export const leapsFile = () => loadData('backtest/leaps.json').catch(() => null);
+export const leapsFile = () => loadData('backtest/steps.json').catch(() => null);

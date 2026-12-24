@@ -1,3 +1,4 @@
+if (!document.querySelector('.site-bar')) throw new Error('module script: this page is older than its files');
 import { $, $$, h, fill, toast, download, getJson } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js'; import { zoneAt } from '../assets/lib/zone.js';
 import { KINDS, asSpot, food, foodQuery, holidayNear, isGreek, opening } from './food.js'; import { START, addSpots, cleanCity, meters } from '../argus/places/logic.js';
@@ -113,10 +114,10 @@ async function choose(id, keep = true) {
 }
 /** Opens the event that a shared link names, in the list of its kind. */
 function land() { if (!want || cur.loading) return; const e = apply(upcoming(), mine).list.find(x => idOf(x.key) === want); want = null; if (!e) return toast(t('gone')); clear(e.kind || ''); reveal(e.key); }
-/** #e=city.event, as the Share button writes it, or #add= with an event that a friend found. The city of a link is remembered only by somebody who has none yet. */
+/** #e=city.event, as the Share button writes it, or #add= with an event that a friend found. The city of a link is remembered only by somebody who has none yet. For the others it stays in the address, so that the page shows it again when it is loaded again. */
 function fromLink() {
   const [, kind, text] = /^#(e|add)=(.*)$/s.exec(location.hash) || []; if (!kind) return false; const [, place, id] = (kind === 'e' && /^([a-z-]+)\.([a-z0-9]{6,14})$/.exec(text)) || [], e = kind === 'add' && text.length < 6000 ? readLink(text) : null, city = CITIES.find(c => c.id === (place || e?.city))?.id;
-  history.replaceState(null, '', location.pathname + location.search); show('events'); if (!city) { toast(t('cut'), 8000); return !!cur; } if (e) { given = e; adding = true; } else want = id; choose(city, !known(mem.get('city'))).then(() => given && seeAdd()); return true;
+  const own = mem.get('city'), first = !known(own); history.replaceState(null, '', location.pathname + (!city ? location.search : first || own === city ? '' : '?city=' + city)); show('events'); if (!city) { toast(t('cut'), 8000); return !!cur; } if (e) { given = e; adding = true; } else want = id; choose(city, first).then(() => given && seeAdd()); return true;
 }
 const pause = ms => new Promise(r => setTimeout(r, ms));
 /** Names first, which takes a few seconds, then the full map search if one of its servers answers. */
@@ -347,7 +348,10 @@ $('#when').onchange = $('#q').oninput = () => { if ($('#when').value !== 'day') 
 $('#sift').onclick = () => $('#sift').setAttribute('aria-expanded', $('#filters').classList.toggle('open'));
 $('#lang').onclick = () => { lang = lang === 'el' ? 'en' : 'el'; mem.set('lang', lang); words(); drawAdd(); draw(); };
 // A link can name the city, greek-events/?city=chicago. The visitor's own city is remembered as before.
-const asked = new URLSearchParams(location.search).get('city'), known = id => id === 'all' || CITIES.some(c => c.id === id); words(); const start = known(asked) ? asked : known(mem.get('city')) ? mem.get('city') : 'new-york';
+const known = id => id === 'all' || CITIES.some(c => c.id === id), asked = () => new URLSearchParams(location.search).get('city'), wanted = () => [asked(), mem.get('city'), 'new-york'].find(known); words();
 loadData('greek-events/index.json').then(l => { counts = Object.fromEntries(l.map(x => [x.id, x])); cities(); }).catch(() => { /* the names work without counts */ });
 loadData('greek-events/everywhere.json').then(d => { afar = d.events; if (tab === 'events' && cur && !cur.loading) drawFront(); }).catch(() => { /* this city's own events are enough */ });
-if (!fromLink()) { show(location.hash.slice(1)); choose(start, start !== asked); } addEventListener('hashchange', () => { if (fromLink()) return; show(location.hash.slice(1)); $('h1').focus({ preventScroll: true }); });
+if (!fromLink()) { show(location.hash.slice(1)); choose(wanted(), wanted() !== asked()); }
+// Back can lead to an address with another city in it. The browser tells only this event of that.
+addEventListener('popstate', () => { if (/^#(e|add)=/.test(location.hash)) return; if (!cur?.custom && wanted() !== cur?.id) choose(wanted(), false); show(location.hash.slice(1)); });
+addEventListener('hashchange', () => { if (fromLink()) return; show(location.hash.slice(1)); $('h1').focus({ preventScroll: true }); });

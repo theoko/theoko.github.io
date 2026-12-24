@@ -1,3 +1,4 @@
+if (!document.querySelector('.site-bar')) throw new Error('module script: this page is older than its files');
 import { $, $$, h, fill, toast, download, pct } from '../assets/lib/dom.js';
 import { lineChart, barChart, candleChart } from '../assets/lib/chart.js';
 import { toCsv } from '../assets/lib/csv.js';

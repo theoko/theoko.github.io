@@ -2,9 +2,9 @@
 
 Newest first.
 
-## 4.0.0 (2026-12-24)
+## 4.0.0 (2026-12-25)
 
-A new design for the home page and all eleven projects. They share one frame: the same bar, titles, fonts, buttons and tables. Every project keeps its own colours, and every address that worked before still works. Everything up to 3.150.0 is in it. Where the entries below name a page or a button, it can have a plainer name now.
+A new design for the home page and all eleven projects. They share one frame: the same bar, titles, fonts, buttons and tables. Every project keeps its own colours, and every address that worked before still works. Everything up to 3.151.0 is in it. Where the entries below name a page or a button, it can have a plainer name now.
 
 ### Home
 - Seven projects have a picture and one or two plain sentences each, the four younger ones stand below them as cards, and the private ones are a list of names. How the first version was built stands behind a line that opens.
@@ -42,6 +42,7 @@ A new design for the home page and all eleven projects. They share one frame: th
 - The search finds English titles by Greek words, forgives accents, apostrophes and the order of words, and says how many services and classes it also finds.
 - Days written one by one ("June 4, 5 & 6") are read as first and last day. When the organizer gave no end, the calendar entry says that its two hours are a guess.
 - A great feast of today or tomorrow, such as Christmas, stands large under the title when it comes before the next celebration. A page that stays open changes its day at midnight.
+- A shared event of another city shows that city again when the page is loaded again, and your own city stays as it was. Back also brings back the city that the address names.
 
 ### Dev Env AI
 - One sentence goes in and the commands come out while you type, for macOS, Windows, Ubuntu or Debian, Fedora and Arch. The imitation of an editor window is gone.
@@ -76,7 +77,6 @@ A new design for the home page and all eleven projects. They share one frame: th
 - A give-back can be undone from its message, and a double tap gives back only one coat. Cash that was card, or the other way round, is put right with one button and stays with the night it was paid on.
 - A ticket link that lost its end says so in the guest's language and shows no other ticket. Another language keeps what a guest has typed.
 - Repaired: going Back in Safari could bring up an old list, and the next coat then erased the newer ones. The count of the drawer stays with its evening when the last guest leaves after 7 in the morning.
-- From this version on, a later one that arrives over a weak line no longer keeps the desk from opening: the version before it goes on until the new one is complete.
 - When a night is closed, the coats that still hang count as left behind at once. On a small phone the whole form with its button stands above the menu.
 - A comma in a price counts as a decimal point in every number field, typed or pasted. This holds for the other projects too.
 
@@ -92,10 +92,14 @@ A new design for the home page and all eleven projects. They share one frame: th
 - Every page of a document lies there as a small sheet. Your question lights one of them, and its light falls on the part that answers. Without an answer the light stays off.
 - The first example needs no knowledge of programming, and your own file, a folder or a GitHub project is one press away. Making a bot, asking from Claude and the test of its answers are pages of their own.
 - Repaired: words with fi, fl or ff in some PDFs were not found, and "Ask" in the preview of the bot did nothing.
+- Every question and every page has its own step, so Back brings the earlier question with its answer.
 
 ### teddyOS
 - An empty desktop with the search as its only window, light and dark. Beside the answer stand the five things it understands, each with an example to press, and one line says what the real desktop would open.
 - Your files, Permissions and Install have addresses of their own, and what is found in your own files comes before the web.
+
+### Every project
+- A page that the browser kept from before a new version fetches everything again by itself when its files no longer fit. Without this it could stay empty for up to ten minutes after this version came out.
 
 ## 3.150.0 (2026-12-24)
 

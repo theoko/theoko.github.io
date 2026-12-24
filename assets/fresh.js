@@ -1,4 +1,5 @@
 // GitHub Pages lets a browser keep a file for ten minutes. Right after a new version goes out, a page can get an old file next to a new one that needs more from it, and then nothing starts.
+// The other way round, an old page with new files, each page's own script looks for the bar on top first, and stops with an error that starts with "module script" when it is not there.
 // When that happens this fetches the files of the page again and opens the page once more. When that does not help, for example without a connection, it says so instead of leaving the page half empty. A classic script, because it has to run before the modules.
 (() => {
   const KEY = 'fresh', AGAIN = 5 * 60e3, MISFIT = /provide an export|importing binding name|module script|dynamically imported module/i, IMPORT = /(?:\bfrom|\bimport)\s*\(?\s*['"](\.[^'"]+)['"]/g; let busy = false;

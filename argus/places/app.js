@@ -1,3 +1,4 @@
+if (!document.querySelector('.site-bar')) throw new Error('module script: this page is older than its files');
 import { $, $$, h, fill, toast, download, getJson } from '../../assets/lib/dom.js'; import { fits } from '../../assets/lib/alike.js'; import { dayOf } from '../../assets/lib/day.js'; import { zoneAt } from '../../assets/lib/zone.js';
 import { eye } from '../eyes.js';
 import { hold } from '../hold.js';

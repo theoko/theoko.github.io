@@ -17,6 +17,11 @@ test('Safari, Firefox and a missing file count, an ordinary error does not', asy
   for (const e of [{ message: "SyntaxError: Importing binding name 'a' is not found." }, { message: "SyntaxError: The requested module 'https://site.test/app/a.js' doesn't provide an export named: 'a'" }, { target: { type: 'module', src: '/app/app.js' } }]) { const p = page(); await p.error(e); assert.equal(p.opened, 1, JSON.stringify(e)); }
   for (const e of [{ message: 'TypeError: x is not a function' }, { target: { type: '', src: '/photo.jpg' } }, {}]) { const p = page(); await p.error(e); assert.equal(p.opened, 0, JSON.stringify(e)); assert.equal(p.asked.length, 0); assert.equal(p.said.length, 0); }
 });
+test('a page older than its files is one of those: each script that starts a page looks for the bar on top first', async () => {
+  const p = page(); await p.error({ message: 'Uncaught Error: module script: this page is older than its files' }); assert.equal(p.opened, 1);
+  const starts = execFileSync('git', ['ls-files', '*.html'], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').flatMap(f => { const s = fs.readFileSync(new URL(f, ROOT), 'utf8'); return s.includes('class="site-bar') ? [...s.matchAll(/<script type="module" src="([^"?]+)/g)].map(m => new URL(m[1], new URL(f, ROOT))) : []; }); assert.ok(starts.length >= 18);
+  for (const f of starts) assert.match(fs.readFileSync(f, 'utf8'), /^(\/\/.*\n)*if \(!document\.querySelector\('\.site-bar'\)\) throw new Error\('module script: /, f.pathname);
+});
 test('without a connection the page says so once, in its language, and a later try is allowed', async () => {
   const p = page({ offline: true, lang: 'el' }); await p.error(MISFIT); await p.error(MISFIT); assert.equal(p.opened, 0); assert.equal(p.kept.size, 0); assert.equal(p.said.length, 1); assert.match(p.said[0].kids[0].textContent, /δεν φόρτωσε ολόκληρη/);
 });

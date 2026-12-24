@@ -1,3 +1,4 @@
+if (!document.querySelector('.site-bar')) throw new Error('module script: this page is older than its files');
 import { $, $$, again, h, fill, toast, money, compact, pct, getJson, download } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
 import { dataTable } from '../assets/lib/table.js'; import { marketDay } from '../assets/lib/day.js';

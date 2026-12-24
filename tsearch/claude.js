@@ -1,4 +1,5 @@
 // The page Ask from Claude. The tools run here exactly as they run in mcp.mjs, so what the page shows is what Claude gets.
+if (!document.querySelector('.site-bar')) throw new Error('module script: this page is older than its files');
 import { $, h, fill, getJson, safeUrl } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
 import { date, many, theme } from './chrome.js';

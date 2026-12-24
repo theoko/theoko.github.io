@@ -1,4 +1,5 @@
 // The page around the map of the large index: finding a page, the sheet about one, the largest areas.
+if (!document.querySelector('.site-bar')) throw new Error('module script: this page is older than its files');
 import { $, $$, h, fill } from '../assets/lib/dom.js';
 import { icon, nf, pictures } from './chrome.js';
 import { sentences } from './engine.js';
