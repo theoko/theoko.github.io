@@ -2,10 +2,12 @@
 import { compact, money } from '../assets/lib/dom.js';
 import { edgar, title } from './daily.js';
 import { symbolOf } from './market.js';
-import { howMade } from './sales.js'; import { shown } from './house.js';
+import { howMade } from './sales.js'; import { shown } from './house.js'; import { OLD, timely } from './late.js';
 
 const dash = t => (t || '').toUpperCase().trim().replace(/[./]/, '-'), many = (n, one, more = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : more}`, cents = v => money(v, v < 1000 ? 2 : 0);
 const day = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+/** First and last day, with their years when one of them is not in the year of the filing. */
+const span = (a, b, filed) => { const far = [a, b].some(d => d.slice(0, 4) !== String(filed || d).slice(0, 4)), one = d => day(d) + (far ? `, ${d.slice(0, 4)}` : ''); return a === b ? one(a) : `${one(a)} to ${one(b)}`; };
 const shortest = l => l.reduce((a, b) => (!a || b[2].length < a[2].length ? b : a), null);
 
 /** One company from a ticker or a part of its name. `all` holds [ticker, number at the SEC, name] rows. Of several names the shortest one wins, so "apple" finds Apple Inc. */
@@ -66,8 +68,9 @@ export function events(list, { all = [], insiders = [], holders = [], house = {}
   const trades = new Map(); for (const r of insiders) if (on.has(r.k)) { const id = `${r.u}|${r.o}|${r.b}`, g = trades.get(id) || { id, r, v: 0, s: 0, plan: true, rows: [] }; g.v += r.v; g.s += r.s; g.rows.push(r); g.plan &&= Boolean(r.x); trades.set(id, g); }
   for (const { id, r, v, s, plan, rows } of trades.values()) out.push({ id, k: r.k, f: r.f, kind: 'insiders', up: r.b ? 1 : -1, text: `${title(r.o)}${who(r.r)} ${r.b ? 'bought' : 'sold'} ${compact(v)} at ${cents(v / s)}`, note: (how => (how ? how[0].toUpperCase() + how.slice(1) : plan ? 'On a plan set earlier' : ''))(howMade(rows)), url: edgar(r.u) });
   for (const x of holders) if (on.has(x.cik)) out.push({ id: `${x.u}|${x.holder}`, k: x.cik, f: x.f, kind: 'holders', up: 0, text: `${title(x.holder) || 'A large holder'} reported ${x.pct == null ? 'a stake' : x.pct.toFixed(1) + '%'}`, note: /A$/.test(x.form) ? 'A change to an earlier report' : x.form === '13D' ? 'May seek influence' : 'Says that it seeks no influence', url: edgar(x.u) });
-  for (const [id, f] of Object.entries(house)) { const by = new Map(); for (const t of f.trades) { const k = t.ticker && tickers.get(symbolOf(t.ticker)); if (!k) continue; const up = t.side === 'Buy' ? 1 : /sale/i.test(t.side) ? -1 : 0, key = `${id}|${k}|${up}`; by.set(key, [...(by.get(key) || []), { ...t, k, up }]); }
-    for (const [key, l] of by) { const days = l.map(t => t.date).filter(Boolean).sort(); out.push({ id: key, k: l[0].k, f: f.filed, kind: 'house', up: l[0].up, text: `${shown(f.name)}${f.district ? ` (${f.district})` : ''} ${l[0].up > 0 ? 'bought' : l[0].up < 0 ? 'sold' : 'exchanged'} ${amount(l)}`, note: [l.length > 1 && many(l.length, 'trade'), days.length && `traded ${days[0] === days.at(-1) ? day(days[0]) : `${day(days[0])} to ${day(days.at(-1))}`}`].filter(Boolean).join(', '), url: `https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/${f.year}/${id}.pdf` }); } }
+  for (const [id, f] of Object.entries(house)) { const by = new Map(); for (const t of f.trades) { const k = t.ticker && tickers.get(symbolOf(t.ticker)); if (!k) continue; const up = t.side === 'Buy' ? 1 : /sale/i.test(t.side) ? -1 : 0, key = `${id}|${k}|${up}${timely({ date: t.date, filed: f.filed }) ? '' : '|old'}`; by.set(key, [...(by.get(key) || []), { ...t, k, up }]); }
+    for (const [key, l] of by) { const days = l.map(t => t.date).filter(Boolean).sort(), late = key.endsWith('|old');   // old trades have a line of their own, so that their dollars do not look like today's
+      out.push({ id: key, k: l[0].k, f: f.filed, kind: 'house', up: l[0].up, text: `${shown(f.name)}${f.district ? ` (${f.district})` : ''} ${l[0].up > 0 ? 'bought' : l[0].up < 0 ? 'sold' : 'exchanged'} ${amount(l)}`, note: [l.length > 1 && many(l.length, 'trade'), days.length && `traded ${span(days[0], days.at(-1), f.filed)}`, late && `more than ${OLD} days before the report`].filter(Boolean).join(', '), url: `https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/${f.year}/${id}.pdf` }); } }
   for (const [k, l] of Object.entries(filings)) if (on.has(+k)) for (const x of l) { const words = itemWords(x.items); out.push({ id: x.id, k: +k, f: x.f, kind: 'filings', up: 0, text: words.length ? `${x.what}: ${words.join(', ')}` : x.what, note: x.n > 1 ? `${x.form}, ${x.n} of them` : x.form, url: x.url }); }
   const order = { insiders: 0, house: 1, holders: 2, filings: 3 }; return out.sort((a, b) => (a.f < b.f ? 1 : a.f > b.f ? -1 : order[a.kind] - order[b.kind]));
 }

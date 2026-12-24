@@ -10,7 +10,7 @@ test('owners: two kinds of shares of one company are one company, and index fund
   assert.deepEqual(g.nodes.map(x => [x.kind, x.name]), [['fund', 'One'], ['company', 'Acme']]); assert.equal(g.ties.length, 1); assert.ok(Math.abs(g.ties[0].part - 0.15) < 1e-9); assert.equal(g.ties[0].change, null, 'two different changes are not one');
 });
 test('owners: a member shows the fifteen largest purchases of the last year, shared amounts split', () => {
-  const l = lately([buy('OLD', '2025-01-02', 9e6, 'a'), buy('ACMA', '2026-06-01', 30000, 'a', 'b'), buy('ACMA', '2026-07-01', 1000, 'a'), ...Array.from({ length: 20 }, (_, i) => buy('T' + i, '2026-08-01', 2000 + i, 'a'))], '2026-12-18');
+  const l = lately([buy('OLD', '2025-01-02', 9e6, 'a'), { ...buy('LATE', '2026-07-01', 9e6, 'a'), lag: 91 }, buy('ACMA', '2026-06-01', 30000, 'a', 'b'), buy('ACMA', '2026-07-01', 1000, 'a'), ...Array.from({ length: 20 }, (_, i) => buy('T' + i, '2026-08-01', 2000 + i, 'a'))], '2026-12-18');
   const a = l.find(x => x.who === 'a').hold; assert.equal(a.length, 15); assert.deepEqual(a[0], { k: 'ACMA', value: 16000, d: '2026-07-01' }); assert.ok(!a.some(x => x.k === 'OLD')); assert.equal(l.find(x => x.who === 'b').hold[0].value, 15000);
 });
 const g = common(owners([fund('One', ['AAA', 'AAA INC', 0.3], ['BBB', 'BBB INC', 0.1]), fund('Two', ['AAA', 'AAA INC', 0.2], ['CCC', 'CCC INC', 0.1]), fund('Alone', ['DDD', 'DDD INC', 0.5])], [{ who: 'Member M', hold: [{ k: 'BBB', value: 1001, d: '2026-08-01' }] }], { BBB: 'BBB Inc. - Common Stock' }));

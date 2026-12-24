@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.74.0 (2026-12-24)
+
+- Following and the tool `company_filings` for Claude: trades that a House member reported more than 90 days after they were made have a line of their own and carry their years. A line read "bought $53K to $445K, 25 trades, traded Aug 23 to Jul 22", and the first of these days was in 2019.
+- tSearch: such trades no longer count in the company rankings. They were the only reason why 280 of 759 companies stood there under Congress. The map of owners leaves them out too.
+- Stock Trends, Cycle: numbers below zero in the table of ten years have the same minus sign as everywhere else.
+
 ## 3.73.0 (2026-12-24)
 
 - Stock Trends, Lobbying: a report that the same filer has amended since no longer stands next to its correction. Of the 821 filings here, 22 were such earlier versions. One of them had put a group second on the list with $5,338,780 for a quarter, and its amendment a week later says $538,780. The row of the amendment names the first amount, and one button shows the earlier versions.
