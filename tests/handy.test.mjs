@@ -45,9 +45,8 @@ test('number systems, primes and lists', () => {
   says('is 97 prime', 'Yes', 'PRIME NUMBERS'); says('is 91 a prime number', 'No'); says('is 1 prime', 'No'); says('prime factors of 360', '2³ × 3² × 5', 'FACTORS');
   says('gcd of 12 and 18', '6'); says('lcm 4 6 10', '60'); says('average of 3,5,9', '5.6666666667'); says('μέσος όρος των 3,5 και 4,5', '4'); says('median 1 2 3 100', '2.5'); assert.equal(ask('average temperature in July 2026'), null);
 });
-test('shapes and colours', () => {
+test('shapes', () => {
   says('area of circle with diameter 10 cm', '78.539816 cm²', 'AREA'); says('circumference of a circle radius 5', '31.415927', 'CIRCUMFERENCE'); says('volume of a cylinder radius 2 height 10', '125.66371', 'VOLUME'); says('εμβαδόν κύκλου ακτίνα 5', '78.539816'); says('area of a rectangle 4 x 5 m', '20 m²'); says('hypotenuse 3 4', '5'); assert.equal(ask('area of greece'), null); assert.equal(ask('volume of trade'), null);
-  says('#ff8800', 'rgb(255, 136, 0)', 'COLOUR'); assert.equal(ask('#f80').swatch, '#ff8800'); says('rgb(255, 136, 0) to hex', '#ff8800'); assert.equal(ask('#1'), null); assert.equal(ask('decade'), null); assert.equal(ask('rgb(300, 0, 0)'), null);
 });
 test('weeks start on Monday, and the first one has the first Thursday', () => {
   assert.deepEqual([DAY, '2027-01-01', '2027-01-03', '2027-01-04', '2024-12-30', '2020-12-31'].map(d => { const w = week(d); return `${w.year} ${w.week} ${w.from}`; }), ['2026 52 2026-12-21', '2026 53 2026-12-28', '2026 53 2026-12-28', '2027 1 2027-01-04', '2025 1 2024-12-30', '2020 53 2020-12-28']);

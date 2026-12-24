@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 3.104.0 (2026-12-24)
+
+- tSearch: small tools, in English and Greek: "password generator", "QR code for https://…" with a picture to save, "SOS in Morse code" and back, "word counter", "how many r in strawberry", "uuid", "sha256 of …", Base64, capitals, the NATO alphabet, palindromes, "is 2028 a leap year" and "what time is it". They work in the browser without asking any service.
+- tSearch: "what can I ask" and "τι μπορώ να ρωτήσω" show the kinds of questions that have an answer of their own, each with examples to click.
+- tSearch: "name day Maria" and "γιορτή Μαρία" find the name day, as "Maria's name day" did.
+- tSearch: the full moons of a month or a year: "full moon December 2026", "πανσέληνος Αυγούστου", "full moons 2027".
+- tSearch: a question about a share shows first the latest price that a filing on this site gives, with its day.
+- tSearch: one card for colours. The older one, which knew fewer ways of writing them, is gone.
+
 ## 3.103.0 (2026-12-24)
 
 - tSearch: what a food has in it: "calories in a banana", "how much protein in 200 g chicken", "πόσες θερμίδες έχει μια μπανάνα". The numbers come from the table on the Wikipedia page of the food, asked at that moment.
