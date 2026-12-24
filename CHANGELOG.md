@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.82.0 (2026-12-24)
+
+- tSearch answers the questions of the season. "Christmas liturgy in Astoria", "Greek Orthodox church Christmas Eve Boston" and "Epiphany Tarpon Springs" had no answer. It knows the days of the great feasts, from Christmas and Theophany to Clean Monday, Easter and Ohi Day, in both languages.
+- tSearch answers for the church that a question names, such as "St. Demetrios Astoria" or «Άγιος Δημήτριος στην Αστόρια». It tells apart churches with the same name in different towns, says when a church lists nothing for these days, and links to the church itself. The churches of the part of the city that a question names come first.
+- tSearch lists the cuttings of the vasilopita and the parades of a city. A service that a parish writes in Greek and in English is one line.
+- Seven pages have their headings in order, for people who listen to a page. Nothing looks different.
+
 ## 3.81.0 (2026-12-24)
 
 - tSearch answers "How do I make a website", "how to build a game" and «πώς να φτιάξω εφαρμογή για κινητό» with the ways that Dev Env AI has commands for, and a word on each. A question about anything else, such as a cake or a board game, stays with the encyclopedia.
