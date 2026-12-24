@@ -21,7 +21,7 @@ test('the answer of the computer names a tool only when all of it is there', () 
 });
 test('the tasks of VS Code look for the parts too, and no condition has a sign that they or a pipe would trip over', () => {
   const { tasks } = JSON.parse(editorFiles({ tools: ['node'] })[0].text), t = tasks.find(x => /^Install Node/.test(x.label)); assert.match(JSON.stringify(t.linux || t), /command -v npm/);
-  for (const id of ['python', 'node', 'java', 'cpp', 'perl', 'php', 'ruby', 'haskell', 'lua']) for (const s of ['mac', 'linux', 'fedora', 'arch']) { const c = whole(id, s); assert.doesNotMatch(c.replace(/'[^']*'/g, ''), /["$|`]/, `${id} ${s}`); if (c) assert.equal(spawnSync('/bin/bash', ['-n', '-c', `if ${c}; then :; fi`]).status, 0); } assert.equal(whole('python', 'win'), ''); assert.equal(whole('git', 'linux'), '');
+  for (const id of ['python', 'node', 'java', 'cpp', 'perl', 'php', 'ruby', 'haskell', 'lua']) for (const s of ['mac', 'linux', 'fedora', 'arch']) { const c = whole(id, s); assert.doesNotMatch(c.replace(/'[^']*'/g, '').replaceAll(' || ', ' or '), /["$|`]/, `${id} ${s}`); if (c) assert.equal(spawnSync('/bin/bash', ['-n', '-c', `if ${c}; then :; fi`]).status, 0); } assert.equal(whole('python', 'win'), ''); assert.equal(whole('git', 'linux'), '');
 });
 test('a named Java counts only with its compiler, and a PHP of any version only with its extensions', () => {
   const of = (id, range, from) => plan({ tools: [id], asks: new Map([[id, { range, from }]]) }, 'linux').steps[0], s = of('java', '21', 'pom.xml'), php = of('php', '^8.2', 'Laravel 11'); assert.ok(php.loose); assert.equal(php.here, whole('php', 'linux')); assert.ok(php.parts); assert.equal(of('node', '22', '.nvmrc').parts, undefined);
@@ -29,4 +29,8 @@ test('a named Java counts only with its compiler, and a PHP of any version only 
 });
 test('the message of Python about its missing part is known', () => {
   const [x] = explain('The virtual environment was not created successfully because ensurepip is not\navailable.  On Debian/Ubuntu systems, you need to install the python3-venv\npackage using the following command.\n\n    apt install python3.12-venv\n', 'linux'); assert.equal(x.title, 'This Python cannot make an environment'); assert.deepEqual(x.steps.map(s => s.cmd), ['sudo apt-get install -y python3-venv python3-pip', 'python3 -m venv --clear .venv\nsource .venv/bin/activate']);
+});
+test('Arch keeps cpanm in a folder that an open terminal does not look into, so the script looks there itself', () => {
+  assert.ok(whole('perl', 'arch').endsWith('{ command -v cpanm >/dev/null 2>&1 || [ -x /usr/bin/vendor_perl/cpanm ]; }')); assert.doesNotMatch(whole('perl', 'linux'), /vendor_perl/);
+  const says = programs => computer({ pacman: 'exit 1', perl: 'echo v5.44.0', ...programs }).run(`if ${whole('perl', 'arch')}; then echo here; else echo missing; fi`).stdout.trim(); assert.equal(says({ cpanm: 'true' }), 'here'); if (!fs.existsSync('/usr/bin/vendor_perl/cpanm')) assert.equal(says({}), 'missing');
 });

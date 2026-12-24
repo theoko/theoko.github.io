@@ -2,6 +2,7 @@
 import { feasts } from '../greek-events/feasts.js';
 import { fold } from './figures.js';
 import { MORE } from './name-list.js';
+import { period } from './periods.js';
 
 // The list has one or two forms of a name. These are other forms of the same names, folded, with the form in the list first.
 const SAME = Object.fromEntries(('γιωργοσ γεωργιοσ γιωργησ|γιαννησ ιωαννησ|ιωαννα γιαννα|δημητρησ δημητριοσ μητσοσ|νικοσ νικολαοσ νικολασ|βαγγελησ ευαγγελοσ|ευαγγελια λιτσα|βασιλησ βασιλειοσ|βασιλικη βασω|κωστασ κωνσταντινοσ κωστησ ντινοσ|κωνσταντινα ντινα|θανασησ αθανασιοσ|λευτερησ ελευθεριοσ|μανωλησ εμμανουηλ μανοσ|τασοσ αναστασιοσ|παντελησ παντελεημων|σπυροσ σπυριδων|σταθησ ευσταθιοσ|γρηγορησ γρηγοριοσ|μιχαλησ μιχαηλ|θοδωρησ θεοδωροσ θοδωροσ|αποστολησ αποστολοσ|διονυσησ διονυσιοσ|στελιοσ στυλιανοσ|στυλιανη στελλα|παναγιωτα γιωτα|χαραλαμποσ μπαμπησ|φωτησ φωτιοσ|αντωνησ αντωνιοσ|σωτηρησ σωτηριοσ|ειρηνη ρενα|κατερινα κατινα|στρατοσ ευστρατιοσ|ευθυμησ ευθυμιοσ|θεοδοσησ θεοδοσιοσ|λαυρεντησ λαυρεντιοσ|προκοπησ προκοπιοσ|ευτυχησ ευτυχιοσ|αλεξησ αλεξιοσ|ελισαβετ ελισσαβετ|ιασονασ ιασων|πλατωνασ πλατων|νεστορασ νεστωρ|βικτωρασ βικτωρ|μελετησ μελετιοσ|ξενια ξενη|ξενοφωντασ ξενοφων|ορεστησ|αρτεμησ αρτεμιοσ'
@@ -22,12 +23,13 @@ export function nameDays(name, article, today) {
   return [];
 }
 
-const WEEK = /^(?:this week|αυτη την ε?βδομαδα|(?:την )?ε?βδομαδα)$/, LEAD = /^(?:for|on|in|στισ|στη[νσ]?|στο|για|τησ|του|την|τη|το) (?!week|ε?βδομαδα)/;
+const COMING = /^(?:(?:ποια|ποτε) ειναι )?(?:η )?επομενη (?:ονομαστικη )?(?:γιορτη|εορτη)$|^(?:(?:what|when|whose) is )?(?:the )?next (?:greek )?name ?day$/, LEAD = /^(?:for|on|in|στισ|στη[νσ]?|στο|για|τησ|του|την|τη|το) (?!week|ε?βδομαδα)/;
 // "ποιος γιορτάζει σήμερα", "whose name day is it": who. "τι γιορτάζουμε στις 28 Οκτωβρίου", "εορτολόγιο": feasts without a name are an answer too.
 const WHO = [/^ποι(?:οσ|οι|α|εσ) (?:γιορταζ(?:ει|ουν)|εχ(?:ει|ουν) (?:την )?(?:ονομαστικη )?(?:γιορτη|εορτη))(?: (.+))?$/, /^ποια ονοματα γιορταζουν(?: (.+))?$/, /^(?:whose|what|which) (?:greek )?name ?days? (?:is it|is|are)(?: (.+))?$/, /^who (?:has|celebrates) (?:an? |their |his |her )?name ?days?(?: (.+))?$/, /^(?:greek )?name ?days (?:for |on )?(.+)$/, /^(?:greek )?name ?day (?:for |on )?(today|tomorrow|yesterday)$/, /^(today|tomorrow)'?s (?:greek )?name ?days?$/];
 const WHAT = [/^τι γιορταζ(?:ουμε|εται|ει)(?: (.+))?$/, /^εορτολογιο(?: (.+))?$/, /^(?:ονομαστικ(?:η|εσ) )?(?:γιορτ|εορτ)(?:η|εσ) (.+)$/];
-/** The question who has a name day on a day: { kind: 'nameday', from, to, lang, list, next }. `s` is folded and `day` reads a day in words. `next` is the first name day after days without one. */
+/** The question who has a name day on a day: { kind: 'nameday', from, to, lang, list, next }. `s` is folded and `day` reads a day in words; several days come from periods.js. `next` is the first name day after days without one. */
 export function whoHas(s, today, day) {
-  const who = WHO.map(re => re.exec(s)).find(Boolean), m = who || WHAT.map(re => re.exec(s)).find(Boolean); if (!m) return null; const said = (m[1] || '').replace(LEAD, ''), week = WEEK.test(said), from = week || !said ? today : day(said)?.date; if (!from) return null;
-  const to = week ? next(from, 6) : from, list = namesOn(from, to, !who); return { kind: 'nameday', from, to, lang: /[α-ω]/.test(s) ? 'el' : 'en', list, next: list.length ? null : namesOn(next(to, 1), next(to, 30))[0] || null };
+  if (COMING.test(s)) { const f = namesOn(next(today, 1), next(today, 40))[0]; return f && { kind: 'nameday', from: f.date, to: f.date, lang: /[α-ω]/.test(s) ? 'el' : 'en', list: namesOn(f.date, f.date), next: null }; }
+  const who = WHO.map(re => re.exec(s)).find(Boolean), m = who || WHAT.map(re => re.exec(s)).find(Boolean); if (!m) return null; const said = (m[1] || '').replace(LEAD, ''), one = said ? day(said)?.date : today, span = one ? { from: one, to: one } : period(said, today); if (!span) return null;
+  const { from, to } = span, list = namesOn(from, to, !who); return { kind: 'nameday', from, to, lang: /[α-ω]/.test(s) ? 'el' : 'en', list, next: list.length ? null : namesOn(next(to, 1), next(to, 30))[0] || null };
 }

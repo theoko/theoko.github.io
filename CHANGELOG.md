@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 3.88.0 (2026-12-24)
+
+- Dev Env AI on Arch: since 3.85.0 Perl counted as missing right after it was installed, because Arch keeps its cpanm in a folder that an open terminal does not look into. The trial on a real Arch found it, and the script looks there now.
+- tSearch answers who has a name day over several days: "εορτολόγιο Ιανουαρίου", "ποιος γιορτάζει το Σαββατοκύριακο", "name days next week", "τις επόμενες 10 μέρες", "επόμενη γιορτή". Before, only one day or the seven days from today worked. When nobody has one in that time, the card says so and names the next one.
+
 ## 3.87.0 (2026-12-24)
 
 - Dev Env AI: a script for a named version could say that a missing tool is already installed. The shell answers "line 22: node: command not found" or "python3.14: command not found", and the script took the number in that message for the version. TensorFlow on a Mac never got its Python that way. Now only what the program itself prints counts.
