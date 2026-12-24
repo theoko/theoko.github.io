@@ -69,13 +69,13 @@ export class Far {
     let k = 0; while (k < n && from[k + 1] <= end) { run(t.b, from[k], from[k + 1], first[k], add); k++; } if (k < n) t.horizon = k ? first[k] : -1;
     t.chunk = i => { let a = k, b = n - 1; if (i > p) return -1; while (a < b) { const m = (a + b + 1) >> 1; if (first[m] < i) a = m; else b = m - 1; } return a; }; t.where = i => [from[i], from[i + 1], first[i]];
   }
-  /** The records of pages from a file of packed blocks: "docs" has title, Greek title and text, "near" has the neighbours on the map. */
+  /** The records of pages from a file of packed blocks: "docs" has title, Greek title, text and Greek text, "near" has the neighbours on the map. */
   async records(name, list, open) {
     const { per, blocks: all } = this.h[name], blocks = [...new Set(list.map(i => Math.floor(i / per)))], W = 6, PAGE = 256; this.rounds += 2;
     const spots = await Promise.all(blocks.map(async b => { const k = Math.floor(b / PAGE), at = await this.files.read(name + '-at', k * PAGE * W, Math.min(all + 1, (k + 1) * PAGE + 1) * W), o = i => { let v = 0; for (let c = W - 1; c >= 0; c--) v = v * 256 + at[(i - k * PAGE) * W + c]; return v; }; return [o(b), o(b + 1)]; }));
     const out = new Map(), got = await Promise.all(blocks.map(async (b, n) => [b, await inflate(await this.files.read(name, ...spots[n]))])); for (const [b, raw] of got) { const r = new In(raw); for (let i = b * per; r.more; i++) out.set(i, { page: i, ...open(r) }); } return list.map(i => out.get(i));
   }
-  pages(list) { return this.records('docs', list, r => ({ t: r.text(), e: r.text(), b: r.text() })); }
+  pages(list) { return this.records('docs', list, r => ({ t: r.text(), e: r.text(), b: r.text(), g: r.text() })); }
   /** The pages that a page is tied to, with their titles, so that the map can go on from any of them. */
   near(list) { return this.records('near', list, r => { const l = []; for (let n = r.num(); n; n--) l.push([r.num(), r.text()]); return { near: l }; }); }
   async search(query, o) { const r = await this.rank(query, o), d = await this.pages(r.hits.map(h => h.page)); return { ...r, hits: r.hits.map((h, n) => ({ ...h, ...d[n] })) }; }

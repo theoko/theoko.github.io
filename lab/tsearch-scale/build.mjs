@@ -15,15 +15,15 @@ class Table { constructor(n) { this.size = 2 ** Math.ceil(Math.log2(n * 1.6 + 8)
 /** Standing by links: PageRank with the links as two arrays, where page i leads to to[from[i]] … to[from[i + 1] - 1]. */
 export function standing(from, to, n, iters = 25, d = 0.85) { let p = new Float64Array(n).fill(1 / n), q = new Float64Array(n); for (let t = 0; t < iters; t++) { q.fill(0); let hang = 0; for (let i = 0; i < n; i++) { const a = from[i], b = from[i + 1]; if (a === b) { hang += p[i]; continue; } const x = p[i] / (b - a); for (let j = a; j < b; j++) q[to[j]] += x; } const base = (1 - d) / n + d * hang / n; for (let i = 0; i < n; i++) q[i] = base + d * q[i]; [p, q] = [q, p]; } return p; }
 
-/** source: async iterable of { t, e, b, to: [titles], also: [other titles], pop } ; returns sizes and times. */
+/** source: async iterable of { t, e: Greek title, b, g: Greek text, to: [titles], also: [other titles], pop } ; returns sizes and times. */
 export async function buildIndex(source, dir, { part = PART, say = () => {}, near = 12 } = {}) {
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); const tmp = path.join(dir, 'tmp'); fs.mkdirSync(tmp); const t0 = Date.now(), times = {}, mark = k => { times[k] = Date.now() - t0 - Object.values(times).reduce((a, b) => a + b, 0); say(`${k}: ${(times[k] / 1000).toFixed(1)} s, ${Math.round(process.memoryUsage().rss / 1e6)} MB`); };
   // 1. Read once: records and word counts to the disk, words and titles to memory.
   const rec = fs.openSync(path.join(tmp, 'rec'), 'w+'), fwd = fs.openSync(path.join(tmp, 'fwd'), 'w+'), ids = new Map(), df = new Pile(Uint32Array), at = new Pile(Float64Array), len = new Pile(Uint16Array), title = new Map(), names = [], linkFrom = new Pile(Float64Array), link = new Pile(Float64Array, 1 << 20), pop = new Pile(Float32Array), other = [];
   let R = new Out(1 << 22), F = new Out(1 << 22), recAt = 0, n = 0, all = 0, terms = 0; const flush = (o, fd) => { fs.writeSync(fd, o.done); o.n = 0; };
   for await (const d of source) {
-    if (title.has(d.t)) continue; title.set(d.t, n); at.push(recAt + R.n); R.text(d.t).text(d.e || '').text(d.b); if (R.n > 4e6) { recAt += R.n; flush(R, rec); }
-    const tf = new Map(); let sum = 0; for (const [s, by] of [[d.t, 3], [d.e, 3], [d.b, 1]]) if (s) for (const w of tokens(s)) { tf.set(w, (tf.get(w) || 0) + by); sum += by; } len.push(Math.min(65535, sum)); all += sum;
+    if (title.has(d.t)) continue; title.set(d.t, n); at.push(recAt + R.n); R.text(d.t).text(d.e || '').text(d.b).text(d.g || ''); if (R.n > 4e6) { recAt += R.n; flush(R, rec); }
+    const tf = new Map(); let sum = 0; for (const [s, by] of [[d.t, 3], [d.e, 3], [d.b, 1], [d.g, 1]]) if (s) for (const w of tokens(s)) { tf.set(w, (tf.get(w) || 0) + by); sum += by; } len.push(Math.min(65535, sum)); all += sum;
     F.num(tf.size); for (const [w, f] of tf) { let i = ids.get(w); if (i === undefined) { ids.set(w, i = terms++); df.push(0); } df.a[i]++; F.num(i * 32 + Math.min(31, f)); } if (F.n > 4e6) flush(F, fwd);
     linkFrom.push(link.n); for (const x of d.to || []) link.push(hash(x)); pop.push(d.pop || 0); if (d.also?.length) other.push([n, d.also]); n++;
   }
