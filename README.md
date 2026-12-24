@@ -1,6 +1,6 @@
 # theoko.github.io
 
-My home page and nine projects that run in the browser. There is no server: GitHub Pages serves the files, and each app does its work on the visitor's device.
+My home page and ten projects that run in the browser. There is no server: GitHub Pages serves the files, and each app does its work on the visitor's device.
 
 | Address | What it does | Where its data comes from |
 |---|---|---|
@@ -13,6 +13,7 @@ My home page and nine projects that run in the browser. There is no server: GitH
 | [/dev-env-ai/](https://theoko.github.io/dev-env-ai/) | Turns a stack that you type or pick from a list, a project folder, the address of a public GitHub project or a pasted setup guide into an install script for macOS, Windows, Ubuntu, Fedora or Arch and into tasks that VS Code runs step by step, with a second script that takes it all away again, gives the commands that make a new project with any of 29 frameworks and start it, checks what a computer has already, writes a dev container, a Compose file and a CI workflow with matching versions, says which packages of a project have known security holes and which version closes them, and explains a pasted error | Built-in package list; security holes from OSV.dev, only when asked; end-of-support dates daily from endoflife.date, image versions from Docker Hub and the Microsoft registry; optional Ollama or in-browser model |
 | [/filing-search/](https://theoko.github.io/filing-search/) | Finds the sentences of a quarterly report (10-Q) that name a phrase and state an amount. Shows what the filter left out and why, the same words in another order, what each limit would keep, and several companies side by side | A filing that you save from SEC EDGAR and open on the page. The example at the start is made up |
 | [/greece-news-sites/](https://theoko.github.io/greece-news-sites/) | The news sites of Greece in the order of how often they are opened in Greece, with the local papers of every region, two years of history, what went up or down in a year, and a look at any other site | The Chrome UX Report by Google (CC BY 4.0) from the monthly files of the Internet Health Report, Wikidata, and a list made by hand; collected when a new month is out |
+| [/supportbot/](https://theoko.github.io/supportbot/) | Answers questions about FastAPI with the part of its documentation that says it, the code and a link, and admits it when the docs have no answer; runs 54 questions with known answers to show how often it finds the right page; reads the Markdown docs of any public repository or your own files | The documentation of FastAPI (MIT) at the commit that the project uses, kept in `assets/vendor/fastapi-docs` and written there by `scripts/docs.mjs`; other docs come from GitHub when you ask for them |
 
 ## Work on it
 
@@ -33,4 +34,4 @@ Optional: set the repository variable `SEC_CONTACT` to an address where the SEC 
 
 ## Third-party code
 
-[Leaflet](https://leafletjs.com) (BSD-2), [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0), [Tesseract.js](https://github.com/naptha/tesseract.js) with its English and Greek data (Apache-2.0) and [QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) are in `assets/vendor/` with their licenses. So are the fonts Inter, JetBrains Mono, Space Grotesk, Source Sans 3, Source Code Pro, Instrument Serif, IBM Plex Mono and Roboto (SIL Open Font License 1.1). `src/`, `dist/`, `package.json` and `webpack.config.js` belong to the 2019 version of the site and are not used.
+[Leaflet](https://leafletjs.com) (BSD-2), [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0), [Tesseract.js](https://github.com/naptha/tesseract.js) with its English and Greek data (Apache-2.0) [QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) and the [documentation of FastAPI](https://github.com/fastapi/fastapi) (MIT) are in `assets/vendor/` with their licenses. So are the fonts Inter, JetBrains Mono, Space Grotesk, Source Sans 3, Source Code Pro, Instrument Serif, IBM Plex Mono and Roboto (SIL Open Font License 1.1). `src/`, `dist/`, `package.json` and `webpack.config.js` belong to the 2019 version of the site and are not used.

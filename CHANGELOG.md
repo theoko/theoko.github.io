@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 3.64.0 (2026-12-24)
+
+- New: [supportbot](https://theoko.github.io/supportbot/), which was public as code only. Ask about FastAPI in your own words and read the part of the documentation that answers, with its code and a link. The first version needs a key and Claude for every answer; this page needs neither, and hands the question with its sources over to Claude on request.
+- It finds the right page more often than the keyword search of episode 1. On 23 questions that were kept aside until the ranking was done, the right page came first 17 times instead of 13, and was among the first three 22 times instead of 16. The page runs all 54 questions in the browser and shows every one of them, also where it is wrong.
+- The examples of code are part of the answers. The first version cut them off, because the documentation keeps them in files of their own.
+- It says "I don't know based on the docs" when the page it found does not speak of the names and the rare words of the question, and says which words those are.
+- It reads the Markdown documentation of any public repository on GitHub, or files from your device, which are not uploaded.
+
 ## 3.63.1 (2026-12-24)
 
 - Greece news sites: 68 sites more, picked by reading the names of the most opened sites of Greece, such as ANT1, Esos, Fos ton Spor, Koini Gnomi of Syros and Sto Nisi of Lesbos. Most of their addresses do not say that they are news sites, so no rule found them.

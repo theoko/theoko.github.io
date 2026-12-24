@@ -18,6 +18,7 @@ on:
       - "!scripts/check-registry.mjs"
       - "!scripts/heads.mjs"
       - "!scripts/due.mjs"
+      - "!scripts/docs.mjs"
       - "stock-trends/parse.js"
       - "stock-trends/daily.js"
       - "stock-trends/market.js"
