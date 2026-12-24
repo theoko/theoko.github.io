@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 3.111.0 (2026-12-24)
+
+- tSearch: countries, unions and continents have an answer. "How many countries are in Europe", "NATO members", "is Norway in the EU", "does Bulgaria use the euro", "when did Greece join the EU", "when did the UK leave the EU", "what continent is Egypt in", and in Greek "πόσες χώρες έχει η Ευρώπη", "χώρες της ευρωζώνης", "είναι η Τουρκία στην Ευρώπη". Lists of the European Union, the eurozone, the Schengen area, NATO, the G7, the G20, OPEC, ASEAN, EFTA, the Commonwealth, the United Nations and the continents, read at their own pages on 24 December 2026, with the year in which each country joined for the first four. The card names the source and that day, and says where a line is not clear, such as countries on two continents. BRICS and the OECD have no list, because sources do not agree on who is in.
+- Ask from Claude has a tool for them, `countries_in`.
+
 ## 3.110.0 (2026-12-24)
 
 - Argus, places: what is open knows the public holidays of the city's own country. Until now it knew only Christmas and New Year's Day, also for Athens and New York. Greece, Cyprus, Germany, France, Italy, Austria, Belgium, Portugal and Ireland joined the United States, the United Kingdom, Canada and Australia. A shop or a museum on the continent counts as unknown on every public holiday, a taverna only on the quietest ones, unless its own hours say more ("PH off", "Dec 25 14:00-20:00").
