@@ -1,10 +1,10 @@
-// Who won the big competitions, year by year: World Cups, European Championships, the European cups of football and basketball, the championships of Greece, the NBA, the Super Bowl, Formula 1, the Eurovision Song Contest, and where the Olympic Games were. Facts read from the pages named in COMPS on the day in READ. No DOM and no network here.
+// Who won the big competitions, year by year: World Cups, European Championships, the European cups of football and basketball, the championships of Greece, the NBA, the Super Bowl, Formula 1, the Eurovision Song Contest, and where the Olympic Games were. The lists of champion-more.js are in COMPS too. Facts read from the pages named in COMPS on the day in READ. No DOM and no network here.
+import { names, rows, run } from './champion-rows.js'; import { MORE, MORE_NAMES } from './champion-more.js';
 
 export const READ = '2026-12-24';
 
 /** Names that are no countries of today: key -> [English, Greek, how people write it, folded]. Countries stand by their two letters, and clubs.js knows their names. */
-const names = text => Object.fromEntries(text.trim().split('\n').map(l => { const [key, en, el, re] = l.split(' = '); return [key, [en, el, re]]; }));
-export const NAMES = names(`
+export const NAMES = { ...MORE_NAMES, ...names(`
 SU = Soviet Union = Σοβιετική Ένωση = soviet union|ussr|σοβιετικ(?:η|ησ) ενωσ(?:η|ησ)|εσσδ
 YU = Yugoslavia = Γιουγκοσλαβία = yugoslavia|γιουγκοσλαβια[σ]?
 CS = Czechoslovakia = Τσεχοσλοβακία = czechoslovakia|τσεχοσλοβακια[σ]?
@@ -200,13 +200,10 @@ nrosberg = Nico Rosberg = Νίκο Ρόσμπεργκ = (?:nico )?rosberg|(?:ν�
 verstappen = Max Verstappen = Μαξ Φερστάπεν = (?:max )?verstappen|(?:μαξ )?φερσταπεν
 norris = Lando Norris = Λάντο Νόρις = (?:lando )?norris|(?:λαντο )?νορισ
 antonelli = Kimi Antonelli = Κίμι Αντονέλι = (?:(?:andrea )?kimi )?antonelli|(?:κιμι )?αντονελι
-`);
-
-/** Wembley to some, "a.e.t." to others: P goals on penalties, X extra time. A row is "year winner runner-up score host", and - stands for what is not known. Two winners or hosts have a + between them. */
-const rows = text => text.trim().split('\n').flatMap(l => l.split(' | ')).map(r => { const [y, w, r2, s, h] = r.split(' '); const l = v => (v && v !== '-' ? v.split('+') : []); return { y: +y, w: l(w), r: l(r2), s: s && s !== '-' ? s : '', h: l(h) }; });
-const run = (from, text) => text.trim().split(/\s+/).flatMap((w, i) => (w === '-' ? [] : [{ y: from + i, w: w.split('+'), r: [], s: '', h: [] }]));
+`) };
 
 export const COMPS = {
+  ...MORE,
   world: { name: ['World Cup', 'Μουντιάλ'], many: ['World Cups', 'Μουντιάλ'], page: 'FIFA World Cup', until: '2030-07-21', rows: rows(`
 1930 UY AR 4–2 UY | 1934 IT CS 2–1X IT | 1938 IT HU 4–2 FR | 1950 UY BR 2–1 BR | 1954 WG HU 3–2 CH | 1958 BR SE 5–2 SE | 1962 BR CS 3–1 CL | 1966 EN WG 4–2X EN | 1970 BR IT 4–1 MX | 1974 WG NL 2–1 WG | 1978 AR NL 3–1X AR | 1982 IT WG 3–1 ES | 1986 AR WG 3–2 MX | 1990 WG AR 1–0 IT
 1994 BR IT 0–0P3–2 US | 1998 FR BR 3–0 FR | 2002 BR DE 2–0 KR+JP | 2006 IT FR 1–1P5–3 DE | 2010 ES NL 1–0X ZA | 2014 DE AR 1–0X BR | 2018 FR HR 4–2 RU | 2022 AR FR 3–3P4–2 QA | 2026 ES AR 1–0X CA+MX+US`), more: { 1950: ['There was no final that year. This was the last match of a group of four.', 'Εκείνη τη χρονιά δεν έγινε τελικός. Αυτός ήταν ο τελευταίος αγώνας ενός ομίλου τεσσάρων.'] },
@@ -228,7 +225,7 @@ export const COMPS = {
   europa: { name: ['Europa League', 'Europa League'], many: ['Europa League titles', 'Europa League'], page: 'UEFA Europa League', until: '2027-05-15', club: true, rows: run(1972, 'spurs liverpool feyenoord gladbach liverpool juve psv gladbach frankfurt ipswich goteborg anderlecht spurs real real goteborg leverkusen napoli juve inter ajax juve inter parma bayern schalke inter parma galatasaray liverpool feyenoord porto valencia cska_f sevilla sevilla zenit shakhtar atletico porto atletico chelsea sevilla sevilla sevilla united atletico chelsea sevilla villarreal frankfurt sevilla atalanta spurs villa'), old: [2009, ['Until 2009 it was called the UEFA Cup.', 'Ως το 2009 λεγόταν Κύπελλο ΟΥΕΦΑ.']] },
   premier: { name: ['Premier League', 'Premier League'], many: ['Premier League titles', 'Premier League'], page: 'List of English football champions', until: '2027-05-01', club: true, season: true, rows: rows(`
 1993 united villa | 1994 united blackburn | 1995 blackburn united | 1996 united newcastle | 1997 united newcastle | 1998 arsenal united | 1999 united arsenal | 2000 united arsenal | 2001 united arsenal | 2002 arsenal liverpool | 2003 united arsenal | 2004 arsenal chelsea | 2005 chelsea arsenal | 2006 chelsea united | 2007 united chelsea | 2008 united chelsea | 2009 united liverpool | 2010 chelsea united
-2011 united chelsea | 2012 city united | 2013 united city | 2014 city liverpool | 2015 chelsea city | 2016 leicester arsenal | 2017 chelsea spurs | 2018 city united | 2019 city liverpool | 2020 liverpool city | 2021 city united | 2022 city liverpool | 2023 city arsenal | 2024 city arsenal | 2025 liverpool arsenal | 2026 arsenal city`), ever: { liverpool: 20, united: 20, arsenal: 14, city: 10, chelsea: 6, blackburn: 3, leicester: 1, villa: 7, newcastle: 4, spurs: 2 } },
+2011 united chelsea | 2012 city united | 2013 united city | 2014 city liverpool | 2015 chelsea city | 2016 leicester arsenal | 2017 chelsea spurs | 2018 city united | 2019 city liverpool | 2020 liverpool city | 2021 city united | 2022 city liverpool | 2023 city arsenal | 2024 city arsenal | 2025 liverpool arsenal | 2026 arsenal city`), all: ['English championships since 1888', 'Πρωταθλήματα Αγγλίας από το 1888'], ever: { liverpool: 20, united: 20, arsenal: 14, city: 10, chelsea: 6, blackburn: 3, leicester: 1, villa: 7, newcastle: 4, spurs: 2 } },
   conference: { name: ['Conference League', 'Conference League'], many: ['Conference League titles', 'Conference League'], page: 'UEFA Conference League', until: '2027-06-02', club: true, rows: rows('2022 roma feyenoord 1–0 | 2023 westham fiorentina 2–1 | 2024 OLY fiorentina 1–0 | 2025 chelsea betis 4–1 | 2026 palace rayo 1–0'), next: [{ y: 2027, city: ['Istanbul', 'Κωνσταντινούπολη'], final: '2027-06-02' }] },
   euroleague: { name: ['EuroLeague', 'EuroLeague'], many: ['EuroLeague titles', 'EuroLeague'], page: 'EuroLeague Championship Game', until: '2027-05-30', club: true, rows: rows(`
 1958 riga academic | 1959 riga academic | 1960 riga tbilisi | 1961 cska riga | 1962 tbilisi real 90–83 | 1963 cska real | 1964 real brno | 1965 real cska | 1966 milano praha 77–72 | 1967 real milano 91–83 | 1968 real brno 98–95 | 1969 cska real 103–99X | 1970 varese cska 79–74 | 1971 cska varese 67–53 | 1972 varese split 70–69 | 1973 varese cska 71–66 | 1974 real varese 84–82

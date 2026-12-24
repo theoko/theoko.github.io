@@ -8,7 +8,7 @@ export const TOUR = {
     ['Days and times', ['days until Easter', 'when does winter end', 'days in February 2028', 'next public holiday in Greece', 'long weekends 2027 UK', 'time in Tokyo', 'full moon January 2027', 'next solar eclipse', 'sunset in Athens', 'name day Maria', 'timer 5 minutes']],
     ['The year', ['how many days are left in the year', 'working days in March 2027 in Greece', 'what percentage of the year has passed', 'how many Fridays are in 2027', 'what time is New Year in Tokyo', 'which country celebrates New Year first', 'New Year around the world']],
     ['One fact', ['capital of Australia', 'how old is Barack Obama', 'population of Greece', 'country code Greece', 'who painted Guernica']],
-    ['Who won', ['euro 2004', 'how many World Cups has Brazil won', 'who has won the most Champions Leagues', 'next Olympics', 'NBA champions', 'who won Eurovision 2005', 'when is the next World Cup']],
+    ['Who won', ['euro 2004', 'how many World Cups has Brazil won', 'who has won the most Champions Leagues', 'next Olympics', 'NBA champions', 'who won Eurovision 2005', 'who won Wimbledon in 2023', 'how many Grand Slams has Djokovic won', 'when is the next World Cup']],
     ['Before a journey', ['best time to visit Crete', 'weather in Rome in May', 'rainiest month in London', 'does it snow in Athens']],
     ['In Greece', ['are shops open in Greece on Sunday', 'when do sales start in Greece', 'quiet hours in Greece', 'Athens metro ticket price', 'trains in Greece']],
     ['Animals', ['what is a baby kangaroo called', 'group of lions', 'what sound does a donkey make']],
@@ -34,7 +34,7 @@ export const TOUR = {
   el: [
     ['Αριθμοί', ['5 μίλια σε χιλιόμετρα', '100 δολάρια σε ευρώ', 'τιμή bitcoin', '50000 δραχμές σε ευρώ']],
     ['Χρήμα', ['επιτόκιο ΕΚΤ', 'επιτόκια', 'τιμή χρυσού', 'πόσο κάνει η χρυσή λίρα', 'κατώτατος μισθός', 'κατώτατος μισθός ανά χώρα', 'πόσο είναι ο ΦΠΑ']],
-    ['Ποιος κέρδισε', ['ποιος πήρε το Euro 2004', 'πόσα πρωταθλήματα έχει ο Ολυμπιακός', 'πόσα ευρωπαϊκά έχει ο Παναθηναϊκός', 'ποιος έχει τα περισσότερα Μουντιάλ', 'επόμενοι Ολυμπιακοί Αγώνες', 'πότε κέρδισε η Ελλάδα τη Eurovision']],
+    ['Ποιος κέρδισε', ['ποιος πήρε το Euro 2004', 'πόσα πρωταθλήματα έχει ο Ολυμπιακός', 'πόσα ευρωπαϊκά έχει ο Παναθηναϊκός', 'πόσα κύπελλα έχει ο ΠΑΟΚ', 'πόσα πρωταθλήματα έχει η Ρεάλ Μαδρίτης', 'πόσα Grand Slam έχει ο Φέντερερ', 'ποιος έχει τα περισσότερα Μουντιάλ', 'επόμενοι Ολυμπιακοί Αγώνες', 'πότε κέρδισε η Ελλάδα τη Eurovision']],
     ['Πριν από ένα ταξίδι', ['πότε να πάω στην Κρήτη', 'καιρός στη Ρώμη τον Μάιο', 'πιο βροχερός μήνας στο Λονδίνο', 'χιονίζει στην Αθήνα']],
     ['Μαγαζιά και ωράρια', ['είναι ανοιχτά τα μαγαζιά την Κυριακή', 'ποιες Κυριακές είναι ανοιχτά τα καταστήματα', 'πότε αρχίζουν οι εκπτώσεις', 'τράπεζες 2 Ιανουαρίου', 'ώρες κοινής ησυχίας']],
     ['Δουλειά', ['1500 μικτά σε καθαρά', '1000 καθαρά πόσα μικτά', 'φορολογική κλίμακα 2026', 'πότε μπαίνει το δώρο Πάσχα', 'πόσες μέρες άδεια δικαιούμαι', 'αποζημίωση απόλυσης με 8 χρόνια', 'υπερωρίες με μισθό 1200', 'επίδομα ανεργίας']],

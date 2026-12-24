@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.137.0 (2026-12-24)
+
+- tSearch: more champions, year by year. The football leagues of Spain, Italy, Germany and France since they began, the Greek Cup with every final since 1932, the Copa América, the Nations League and the Tour de France, with the reason where a year has no winner. "Πόσα πρωταθλήματα έχει η Ρεάλ Μαδρίτης" finds the league by the club.
+- tSearch: tennis. Who won the Australian Open, Roland Garros, Wimbledon and the US Open in singles, men and women, since 1968, how many Grand Slam titles a player has and in which years, who has the most, and when the next one is played. The totals of the lists are checked against the totals of the pages they come from.
+- All apps: on a slow connection a source gets more time before it counts as silent, up to four times as much. How long the first files of the site and the last answers took to begin says how slow the connection is.
+
 ## 3.136.0 (2026-12-24)
 
 - Filing search: what changed in the numbers of a report's tables. Each line stands against the same time a year before, as the report itself shows it, or against the report of the quarter before when both are open, with the change and its share. Only changes of 10% or more at first, or all of them, or only the lines with a word, and as a spreadsheet. A row whose columns the page cannot name is counted and left out, columns of change are not taken for periods, and nine months are never held against six. Tried with invented reports only.
