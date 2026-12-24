@@ -1,0 +1,18 @@
+// The two tools about days: Greek name days and the hours of the stock market in New York.
+import { test } from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import { AskError, TOOLS, asker } from '../tsearch/ask.js';
+const at = iso => { const a = asker(async () => { throw new Error('these tools need no data'); }, () => Date.parse(iso)); return (name, args = {}) => a.run(name, args); };
+
+test('name days: today in Athens, a span with feasts that nobody is named after, and the next one after a day without any', async () => {
+  const ask = at('2026-12-23T22:30Z'); assert.match(await ask('greek_name_days'), /2026-12-24: names: Evgenia \/ Ευγενία/, 'after midnight in Athens it is the 24th'); assert.match(await ask('greek_name_days', { from: '2027-10-28' }), /Protection of the Virgin/i);
+  const l = await ask('greek_name_days', { from: '2027-01-01', days: 8 }); for (const x of ['2027-01-01: Saint Basil', 'Βασίλης', '2027-01-06: Theophany', '2027-01-07: Saint John']) assert.ok(l.includes(x), x);
+});
+test('a name: its next days, with Saint George after Easter when April 23 falls into Lent, and an error for a name that is not known', async () => {
+  const ask = at('2026-12-24T10:00Z'); assert.match(await ask('greek_name_days', { name: 'Γιώργος', from: '2027-01-01' }), /Monday 2027-05-03: Saint George/); assert.match(await ask('greek_name_days', { name: 'maria' }), /Sunday 2027-08-15/); await assert.rejects(ask('greek_name_days', { name: 'Xyz' }), AskError);
+});
+test('the market: open, closed after a half day, before the opening, and one day by its date', async () => {
+  const now = await at('2026-12-24T16:00Z')('market_hours'); assert.match(now, /are open now, Thursday 2026-12-24 11:00 in New York\.\nToday: 09:30 to 13:00 in New York, a half day, which is 16:30 to 20:00 in Athens/); assert.match(now, /Friday 2026-12-25: Christmas/);
+  assert.match(await at('2026-12-24T19:00Z')('market_hours'), /closed now.*\nThe next session is on Monday 2026-12-28: 09:30 to 16:00/); assert.match(await at('2026-12-28T10:00Z')('market_hours', { days: 3 }), /They open today: .*\nNo holiday in the next 3 days\.$/);
+  const ask = at('2026-12-24T16:00Z'); assert.equal(await ask('market_hours', { date: '2027-01-01' }), 'Friday 2027-01-01: closed, New Year’s Day.'); assert.match(await ask('market_hours', { date: '2027-03-15' }), /15:30 to 22:00 in Athens/, 'New York changes its clocks two weeks before Athens');
+});
+test('the page for Claude has an example for every tool', () => { const text = fs.readFileSync(new URL('../tsearch/claude.js', import.meta.url), 'utf8'); for (const t of TOOLS) assert.match(text, new RegExp(`[{ ]${t.name}: \\{`), t.name); });
+test('both stand in the list that an assistant reads', () => { for (const n of ['greek_name_days', 'market_hours']) assert.ok(TOOLS.some(t => t.name === n)); });
