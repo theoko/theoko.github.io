@@ -24,9 +24,9 @@ const bare = s => s.replace(/\s*\([^)]*\)$/, '');
 /** The question for the numbers of some pages of the English Wikipedia, and its answer: title => { wiki, name }. */
 export const pagesQuery = titles => `SELECT ?x ?xLabel ?name WHERE { VALUES ?name { ${titles.map(t => JSON.stringify(t) + '@en').join(' ')} } ?page schema:name ?name ; schema:isPartOf <https://en.wikipedia.org/> ; schema:about ?x . SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul" } }`;
 export const pagesFound = json => new Map(list(json).map(b => [text(b.name?.value, 200), { wiki: qid(b.x), name: bare(text(b.xLabel?.value, 160)) }]).filter(([t, o]) => t && o.wiki && !/^Q\d+$/.test(o.name)));
-/** The winners of one prize with its corrections. found: what pagesFound() gave. A page that was not found stands with its name alone. */
+/** The winners of one prize with its corrections. found: what pagesFound() gave. One that was not found stands with its name, and with its page when the title is surely one, with something in brackets. */
 export function fixed(id, won, found, fixes = FIXES) {
-  const l = [...won], as = t => found.get(t) || { wiki: '', name: bare(t) }, is = (w, x) => (x.wiki ? w.wiki === x.wiki : w.name === x.name);
+  const l = [...won], as = t => found.get(t) || { wiki: '', name: bare(t), page: t === bare(t) ? '' : t }, is = (w, x) => (x.wiki ? w.wiki === x.wiki : w.name === x.name);
   for (const [prize, year, page, work] of fixes) { if (prize !== id) continue; const x = as(page), at = l.findIndex(w => is(w, x) && w.year === Math.abs(year)); if (year < 0) { if (at >= 0) l.splice(at, 1); } else if (at < 0) l.push({ ...x, year, of: work ? [as(work)] : [] }); }
   return l.sort((a, b) => a.year - b.year);
 }
@@ -58,8 +58,8 @@ export function winners(json, { only = '', oscars = false } = {}) {
  * nobel: what laureates() gives. others: id => what winners() gives. more: what details() gives.
  */
 export function pack(nobel, others, more) {
-  const things = [], at = new Map(), prizes = {}, thing = (wiki, name) => { const key = wiki || name; if (at.has(key)) return at.get(key); const d = more.get(wiki), row = [name, (d?.el !== name && d?.el) || 0, (d?.page !== name && d?.page) || 0, d?.lands?.join('|') || 0]; while (row.length > 1 && !row.at(-1)) row.pop(); at.set(key, things.length); return things.push(row) - 1; };
+  const things = [], at = new Map(), prizes = {}, thing = (wiki, name, known) => { const key = wiki || name; if (at.has(key)) return at.get(key); const d = more.get(wiki), page = d?.page || known || 1, row = [name, (d?.el !== name && d?.el) || 0, page === name ? 0 : page, d?.lands?.join('|') || 0]; while (row.length > 1 && !row.at(-1)) row.pop(); at.set(key, things.length); return things.push(row) - 1; };
   for (const id of Object.keys(NOBEL)) prizes[id] = nobel.flatMap(l => l.prizes.filter(p => p.id === id).map(p => [p, l])).sort(([a], [b]) => a.year - b.year).map(([p, l]) => [p.year, thing(l.wiki, l.name), p.why, ...(p.how ? [p.how] : [])]);
-  for (const id of Object.keys(OTHERS)) if (others[id]?.length) prizes[id] = others[id].map(w => [w.year, thing(w.wiki, w.name), ...(w.of.length ? [w.of.map(o => thing(o.wiki, o.name))] : [])]);
+  for (const id of Object.keys(OTHERS)) if (others[id]?.length) prizes[id] = others[id].map(w => [w.year, thing(w.wiki, w.name, w.page), ...(w.of.length ? [w.of.map(o => thing(o.wiki, o.name, o.page))] : [])]);
   return { things, prizes };
 }
