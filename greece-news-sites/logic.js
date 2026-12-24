@@ -2,7 +2,7 @@
 // It began as update.py in github.com/theoko/greece-news-sites. The order comes from the Chrome UX Report, which puts every site of a country in a group once a month: the top 1,000, the top 5,000 and so on.
 export const GROUPS = [1000, 5000, 10000, 50000, 100000, 500000, 1000000];
 /** Raise it when a rule below changes, so that the collector reads the months again. */
-export const RULES = 1;
+export const RULES = 2;
 /** Left out: pages of front pages, weather and other addresses that are no publisher, and titles from outside Greece. */
 const SKIP = new Set('weather.gr k24.net akous.gr athensparty.com demokritos.gr atticaradios.gr mad.tv protoselidaefimeridon.gr protoselida-efimerides.gr topgeargreece.gr greekreporter.com thenationalherald.com greeknewsonline.com eleftheria.co.uk actioninsports.com cyprusnews.eu cytoday.eu omonoianews.com pafospress.com paideia-news.com philenews.com sigmalive.com sportscy.net'.split(' '));
 export const skip = d => SKIP.has(d) || /\.cy$/.test(d);
@@ -36,15 +36,16 @@ const PLACES = [
   ['South Aegean', 'Rhodes', /^rodos|^rhodes|rodiaki/], ['South Aegean', 'Kos', /^kos(?=news|voice|today|press|live|24|-)/], ['South Aegean', 'Kalymnos', /kal[yi]mn/], ['South Aegean', 'Leros', /^leros/], ['South Aegean', 'Karpathos', /karpath/], ['South Aegean', 'Syros', /^s[yi]ros/], ['South Aegean', 'Naxos', /^naxos/], ['South Aegean', 'Paros', /^paros|parian/], ['South Aegean', 'Santorini', /santorini/], ['South Aegean', 'Mykonos', /m[yi]konos/], ['South Aegean', 'Milos', /^milos/], ['South Aegean', 'Tinos', /^tinos/], ['South Aegean', 'Cyclades', /[ck][yi][ck]lad/], ['South Aegean', 'Dodecanese', /dode[ck]an/],
 ];
 /** Papers of a place that their address does not name. */
-const HOME = { 'voria.gr': 'Thessaloniki', 'thestival.gr': 'Thessaloniki', 'parallaxi.gr': 'Thessaloniki', 'karfitsa.gr': 'Thessaloniki', 'makthes.gr': 'Thessaloniki', 'emakedonia.gr': 'Thessaloniki', 'patris.gr': 'Heraklion', 'pelop.gr': 'Achaea', 'thebest.gr': 'Achaea', 'taxydromos.gr': 'Volos and Magnesia', 'e-thessalia.gr': 'Volos and Magnesia', 'eleftheria.gr': 'Larissa', 'xronos.gr': 'Rhodope', 'dimokratiki.gr': 'Rhodes', 'alithia.gr': 'Chios', 'tharrosnews.gr': 'Messenia', 'flashnews.gr': 'Crete' };
+const HOME = { 'voria.gr': 'Thessaloniki', 'thestival.gr': 'Thessaloniki', 'parallaxi.gr': 'Thessaloniki', 'karfitsa.gr': 'Thessaloniki', 'makthes.gr': 'Thessaloniki', 'emakedonia.gr': 'Thessaloniki', 'patris.gr': 'Heraklion', 'pelop.gr': 'Achaea', 'thebest.gr': 'Achaea', 'taxydromos.gr': 'Volos and Magnesia', 'e-thessalia.gr': 'Volos and Magnesia', 'eleftheria.gr': 'Larissa', 'xronos.gr': 'Rhodope', 'dimokratiki.gr': 'Rhodes', 'alithia.gr': 'Chios', 'tharrosnews.gr': 'Messenia', 'flashnews.gr': 'Crete',
+  'parallaximag.gr': 'Thessaloniki', 'rthess.gr': 'Thessaloniki', 'veriotis.gr': 'Imathia', 'faretra.info': 'Imathia', 'olympiobima.gr': 'Pieria', 'gegonota.news': 'Volos and Magnesia', 'neosagon.gr': 'Karditsa', 'goodnet.gr': 'Rethymno', 'tempo24.news': 'Achaea', 'sinidisi.gr': 'Aetolia-Acarnania', 'apela.gr': 'Laconia', 'eleftheriaonline.gr': 'Messenia', 'fouit.gr': 'Kastoria', 'kozan.gr': 'Kozani', 'e-ptolemeos.gr': 'Kozani', 'imerazante.gr': 'Zakynthos', 'enimerosi.com': 'Corfu', 'koinignomi.gr': 'Syros', 'stonisi.gr': 'Lesbos', 'emprosnet.gr': 'Lesbos', 'politischios.gr': 'Chios', 'thriassio.gr': 'Attica' };
 /** Where a site writes about, as { place, region }, or null for the whole country. */
 export function placeOf(domain) { const own = HOME[domain], n = domain.replace(/\.[^.]+$/, ''), p = own ? PLACES.find(x => x[1] === own) : PLACES.find(x => x[2].test(n)); return p ? { place: p[1], region: p[0] } : null; }
 
 const ABOUT = [
-  ['Sport', /sport|sdna|gazzetta|goal|athlo|filathl|soccer|football|podosf|tennis|voll?ey|basket|running|^contra$|match|^liga|thrylos|newspao|^paok|^aek/],
-  ['Business', /capital|money|euro2day|bank|financ|econom|oikonom|business|naftempor|powergame|insider|forbes|fortune|sofokleous|^ot$|mononews|energ|imerisia|shipping|^reporter$/],
-  ['Defence', /defen[cs]e|onalert|militaire|army|pentapostagma/], ['Farming', /agro(?!t?ouris)|olivenews/], ['Church', /orthodox|romfea|ekklisi/], ['Cars', /auto|moto(?!r?way)/], ['Health', /health|ygei|pharma|medic/],
-  ['Building and transport', /ypodom|limenik/], ['Culture', /culture|book|theat|cinema|^lifo$|athinorama/], ['Technology', /tech/],
+  ['Sport', /(?<!tran)sport|sdna|gazzetta|goal|athlo|athl[ei]tik|filathl|soccer|football|podosf|tennis|voll?ey|basket|running|^contra$|match|^liga|^to10$|fosonline|monobala|thrylos|newspao|^paok|^aek/],
+  ['Business', /capital|money|euro2day|bank|financ|econom|oikonom|business|naftempor|powergame|insider|forbes|fortune|sofokleous|^ot$|mononews|energ|imerisia|taxheaven|shipping|nautil|^reporter$/],
+  ['Defence', /defen[cs]e|onalert|militaire|army|pentapostagma/], ['Farming', /agro(?!t?ouris)|olivenews|ypaithros/], ['Church', /orthodox|romfea|ekklisi/], ['Cars', /auto|moto(?!r?way)/], ['Health', /health|ygei|pharma|medic/],
+  ['Building and transport', /ypodom|limenik|transport/], ['Culture', /culture|book|theat|cinema|^lifo$|athinorama/], ['Technology', /tech/], ['Celebrities', /tlife|gossip|youweekly/], ['Education', /^esos$|alfavita/], ['Local government', /aftodioik/],
 ];
 /** What a site writes about, read from its address. '' for news of every kind. */
 export const aboutOf = domain => ABOUT.find(a => a[1].test(domain.replace(/\.[^.]+$/, '')))?.[0] || '';
@@ -61,10 +62,11 @@ export const QUERY = 'SELECT ?site ?el ?en ?start WHERE { VALUES ?kind { wd:Q110
 
 /**
  * The list as it is saved. `read` is a list of [month, site => group or null], the oldest first; null is a month that did not load.
- * A site is [address, name, year it began, where it is known from: s by hand, w Wikidata, n its address alone, and one character a month: 1 to 7 for the group, 0 for not in the report, ? for not read].
+ * A site is [address, name, year it began, where it is known from: s by hand, r read in the report, w Wikidata, n its address alone, and one character a month: 1 to 7 for the group, 0 for not in the report, ? for not read].
  */
-export function build(seed, wiki, read) {
-  const now = [...read].reverse().find(r => r[1])?.[1] || new Map(), all = new Map(); for (const [d, name] of seed) if (!skip(d)) all.set(d, [name, wiki.get(d)?.year || 0, 's']);
+export function build(seed, wiki, read, { moved = {}, more = new Map() } = {}) {
+  const now = [...read].reverse().find(r => r[1])?.[1] || new Map(), all = new Map(); for (const [old, name] of seed) { const d = moved[old] || old; if (!skip(d) && !all.has(d)) all.set(d, [name, wiki.get(d)?.year || wiki.get(old)?.year || 0, 's']); }
+  for (const [d, name] of more) if (!all.has(d)) all.set(d, [name, wiki.get(d)?.year || 0, 'r']);
   for (const [d, w] of wiki) if (!all.has(d)) all.set(d, [w.name || d, w.year, 'w']); for (const [d, g] of now) if (g <= 3 && !all.has(d) && !skip(d) && looks(d)) all.set(d, [d, 0, 'n']);
   return [...all].map(([d, [name, year, from]]) => [d, name, year, from, read.map(r => (r[1] ? r[1].get(d) || 0 : '?')).join('')]).filter(s => s[3] === 's' || /[1-7]/.test(s[4])).sort((a, b) => (a[0] < b[0] ? -1 : 1));
 }
@@ -89,4 +91,4 @@ export function regions(rows) { const m = new Map(); for (const r of rows) if (r
 export const groupName = g => (g ? `top ${GROUPS[g - 1].toLocaleString('en-US')}` : 'not in the report');
 /** How long a site has been in its group: "for 24 months", or since when. */
 export function since(codes, months) { let i = codes.length - 1; while (i > 0 && codes[i - 1] === codes.at(-1)) i--; return i ? `since ${months[i]}` : `all ${codes.length} months`; }
-export const table = (rows, data) => [['news_rank', 'country', 'domain', 'name', 'group', 'average_group_12_months', 'about', 'place', 'region', 'since', 'known_from', 'month'], ...rows.map(r => [r.rank, 'Greece', r.domain, r.name, r.group ? GROUPS[r.group - 1] : '', r.year12.toFixed(2), r.about, r.place, r.region, r.year || '', { s: 'by hand', w: 'Wikidata', n: 'its address' }[r.from], data.month])];
+export const table = (rows, data) => [['news_rank', 'country', 'domain', 'name', 'group', 'average_group_12_months', 'about', 'place', 'region', 'since', 'known_from', 'month'], ...rows.map(r => [r.rank, 'Greece', r.domain, r.name, r.group ? GROUPS[r.group - 1] : '', r.year12.toFixed(2), r.about, r.place, r.region, r.year || '', { s: 'by hand', r: 'the names in the report', w: 'Wikidata', n: 'its address' }[r.from], data.month])];

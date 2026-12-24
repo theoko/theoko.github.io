@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import http from 'node:http'; import os from 'node:os'; import path from 'node:path'; import zlib from 'node:zlib'; import { execFile } from 'node:child_process';
-import { aboutOf, build, filter, fromWikidata, groupName, hostOf, looks, month, monthsTo, moves, placeOf, ranked, regions, since, skip, table } from '../greece-news-sites/logic.js'; import { SEED } from '../greece-news-sites/seed.js';
+import { aboutOf, build, filter, fromWikidata, groupName, hostOf, looks, month, monthsTo, moves, placeOf, ranked, regions, since, skip, table } from '../greece-news-sites/logic.js'; import { MOVED, READ, SEED } from '../greece-news-sites/seed.js';
 // The numbers and most of the addresses here are made up.
 const wiki = rows => ({ results: { bindings: rows.map(([site, en, start]) => ({ site: { value: site }, ...(en && { en: { value: en } }), ...(start && { start: { value: start } }) })) } });
 
@@ -15,8 +15,12 @@ test('the place is read from the address, or known', () => {
   assert.deepEqual(['haniotika-nea.gr', 'patris.gr', 'pelop.gr', 'kosnews24.gr', 'newsthessaloniki.gr', 'thessaliatv.gr', 'magnesianews.gr'].map(d => placeOf(d)?.place), ['Chania', 'Heraklion', 'Achaea', 'Kos', 'Thessaloniki', 'Thessaly', 'Volos and Magnesia']);
   assert.deepEqual(['kosmos.gr', 'secretnews.gr', 'in.gr', 'kritikinews.gr', 'dramatic.gr', 'pressaris.gr', 'skai.gr', 'newsit.gr', 'documentonews.gr'].map(placeOf), Array(9).fill(null));
 });
-test('what a site writes about', () => assert.deepEqual(['sport24.gr', 'ot.gr', 'foot.gr', 'agronews.gr', 'onalert.gr', 'tanea.gr', 'autotypos.gr'].map(aboutOf), ['Sport', 'Business', '', 'Farming', 'Defence', '', 'Cars']));
-test('no site of the list made by hand is left out or has a wrong shape', () => { assert.equal(SEED.size, 117); for (const d of SEED.keys()) { assert.equal(hostOf(d), d); assert.ok(!skip(d), d); } });
+test('what a site writes about', () => assert.deepEqual(['sport24.gr', 'ot.gr', 'foot.gr', 'agronews.gr', 'onalert.gr', 'tanea.gr', 'autotypos.gr', 'athenstransport.com', 'athletiko.gr'].map(aboutOf), ['Sport', 'Business', '', 'Farming', 'Defence', '', 'Cars', 'Building and transport', 'Sport']));
+test('no site of the list made by hand is left out or has a wrong shape', () => { assert.equal(SEED.size, 117); for (const d of [...SEED.keys(), ...READ.keys(), ...Object.values(MOVED)]) { assert.equal(hostOf(d), d); assert.ok(!skip(d), d); } for (const d of READ.keys()) assert.ok(!SEED.has(d), d); for (const d of Object.keys(MOVED)) assert.ok(SEED.has(d), d); });
+test('an address that moved keeps its name, and stands once', () => {
+  const g = [['2026-11', new Map([['new.gr', 1], ['both.gr', 2], ['more.gr', 4]])]], s = build(new Map([['old.gr', 'Title'], ['past.gr', 'Both, before'], ['both.gr', 'Both']]), new Map([['old.gr', { name: 'x', year: 1950 }]]), g, { moved: { 'old.gr': 'new.gr', 'past.gr': 'both.gr' }, more: new Map([['more.gr', 'More'], ['new.gr', 'Not twice'], ['away.gr', 'Not in the report']]) });
+  assert.deepEqual(s, [['both.gr', 'Both, before', 0, 's', '2'], ['more.gr', 'More', 0, 'r', '4'], ['new.gr', 'Title', 1950, 's', '1']]);
+});
 test('Wikidata: one line a site, the earliest year, and no page inside another site', () => {
   const m = fromWikidata(wiki([['https://www.paper.gr/', 'Paper', '1950-01-01T00:00:00Z'], ['http://paper.gr/el/', 'Paper', '1931-01-01T00:00:00Z'], ['https://host.gr/pages/radio', 'Radio'], ['https://weather.gr', 'Weather'], ['not an address', 'X'], ['https://plain.gr']]));
   assert.deepEqual([...m], [['paper.gr', { name: 'Paper', year: 1931 }], ['plain.gr', { name: '', year: 0 }]]); assert.equal(fromWikidata(null).size, 0);

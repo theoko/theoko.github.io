@@ -118,3 +118,14 @@ export const SEED = new Map(Object.entries({
   "alithia.gr": "Alithia",
   "e-thessalia.gr": "Thessalia",
 }));
+/** Addresses of that list which nobody in Greece opened in two years, and where the same title is now. */
+export const MOVED = { 'opentv.gr': 'tvopen.gr', 'dimokratianews.gr': 'dimokratia.gr', 'fortunegreece.gr': 'fortunegreece.com', 'typos-thes.gr': 'typosthes.gr', 'e-typos.com': 'eleftherostypos.gr' };
+/** News sites picked on 24 December 2026 by reading the names of the most opened sites of Greece. Most of their addresses do not say that they are one. */
+export const READ = new Map(Object.entries({
+  'antenna.gr': 'ANT1', 'flash.gr': 'Flash', 'aftodioikisi.gr': 'Aftodioikisi', 'esos.gr': 'Esos', 'policenet.gr': 'Policenet', 'economistas.gr': 'Economistas', 'taxheaven.gr': 'Taxheaven', 'moneyonline.gr': 'Moneyonline', 'defence-point.gr': 'Defence Point', 'defencereview.gr': 'Defence Review', 'energymag.gr': 'Energymag', 'e-nautilia.gr': 'E-Nautilia', 'ypaithros.gr': 'Ypaithros Chora', 'ygeiamou.gr': 'Ygeia Mou', 'athenstransport.com': 'Athens Transport',
+  'athletiko.gr': 'Athletiko', 'fosonline.gr': 'Fos ton Spor', 'metrosport.gr': 'Metrosport', 'monobala.gr': 'Monobala', 'sportal.gr': 'Sportal', 'sportdog.gr': 'Sportdog', 'to10.gr': 'To10', 'tlife.gr': 'TLIFE', 'youweekly.gr': 'YOU Weekly', 'gossip-tv.gr': 'Gossip-tv',
+  'parallaximag.gr': 'Parallaxi', 'rthess.gr': 'RThess', 'veriotis.gr': 'Veriotis', 'faretra.info': 'Faretra', 'olympiobima.gr': 'Olympio Vima', 'larissanet.gr': 'Larissanet', 'onlarissa.gr': 'OnLarissa', 'kosmoslarissa.gr': 'Kosmos Larissa', 'gegonota.news': 'Gegonota', 'thessaliatv.gr': 'Thessalia TV', 'trikalaola.gr': 'Trikala Ola', 'neosagon.gr': 'Neos Agon',
+  'cretaone.gr': 'Creta One', 'ekriti.gr': 'ekriti', 'goodnet.gr': 'Goodnet', 'radiolasithi.gr': 'Radio Lasithi', 'tempo24.news': 'Tempo24', 'sinidisi.gr': 'Sinidisi', 'arcadiaportal.gr': 'Arcadia Portal', 'kalimera-arkadia.gr': 'Kalimera Arkadia', 'lakonikos.gr': 'Lakonikos', 'apela.gr': 'Apela', 'korinthostv.gr': 'Korinthos TV', 'eleftheriaonline.gr': 'Eleftheria Kalamata',
+  'fouit.gr': 'Fouit', 'kozan.gr': 'Kozan', 'kozanilife.gr': 'Kozani Life', 'e-ptolemeos.gr': 'E-Ptolemeos', 'greveniotis.gr': 'Greveniotis', 'e-evros.gr': 'E-Evros', 'radioevros.gr': 'Radio Evros', 'kavala-portal.gr': 'Kavala Portal',
+  'inkefalonia.gr': 'Inkefalonia', 'imerazante.gr': 'Imera Zakynthou', 'enimerosi.com': 'Enimerosi', 'koinignomi.gr': 'Koini Gnomi', 'stonisi.gr': 'Sto Nisi', 'emprosnet.gr': 'Empros', 'politischios.gr': 'Politis Chios', 'lamiafm1.gr': 'Lamia FM1', 'evrytanika.gr': 'Evrytanika', 'thriassio.gr': 'Thriassio', 'aeginaportal.gr': 'Aegina Portal',
+}));
