@@ -26,7 +26,8 @@ const BACK = [
   // winget starts the uninstaller of rustup, which waits for a yes that nobody sees. Asked directly it asks in the same window.
   [/^winget install --source winget --exact --id Rustlang\.Rustup$/, () => ({ off: ['& $HOME\\.cargo\\bin\\rustup.exe self uninstall'], here: "There 'Rustlang.Rustup'" })],
   [/^winget install --source winget --exact --id (\S+)(?: --custom '[^']+')?$/, m => ({ off: [`winget uninstall --source winget --exact --id ${m[1]}`], here: `There '${m[1]}'` })],
-  [/^\$env:Path = /, () => ({ off: [] })],
+  [/^\$env:Path = |^foreach \(\$p in @\(Get-Command php /, () => ({ off: [] })],
+  [/^\$c = \$env:LOCALAPPDATA \+ '\\Programs\\Composer'; /, () => ({ off: ["Remove-Item -Recurse -Force ($env:LOCALAPPDATA + '\\Programs\\Composer')"], here: "Test-Path ($env:LOCALAPPDATA + '\\Programs\\Composer\\composer.phar')" })],
   [/^\$d = \(Get-Item (\S+(?:, \S+)*) -ErrorAction /, m => ({ off: [`$u = [Environment]::GetEnvironmentVariable('Path', 'User') -split ';' | Where-Object { $_${m[1].split(', ').map(f => { const [root, ...rest] = f.split('\\'); return ` -and $_ -notlike (${root} + '\\${rest.join('\\')}')`; }).join('')} }; [Environment]::SetEnvironmentVariable('Path', ($u -join ';'), 'User')`] })],
   [/^brew services start (\S+)$/, m => ({ off: [`brew services stop ${m[1]}`] })],
   [/^sudo systemctl enable --now (\S+)$/, m => ({ off: [`sudo systemctl disable --now ${m[1]}`] })],

@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.90.0 (2026-12-24)
+
+- Dev Env AI on Windows: Laravel, Symfony, Spring Boot and Phoenix no longer need a step by hand. The plan installs Composer the way that its makers describe, turns on the parts of PHP that Composer and Laravel need (PHP for Windows comes with all of them off), and takes Erlang and Elixir from winget.
+- Dev Env AI: a new Spring Boot project runs with the Maven that it brings along, so nobody has to install one.
+- Dev Env AI: a task of VS Code on Windows stopped when winget said that a tool is there already. It goes on now.
+- A new project with every framework is now made and started on a real Windows too, as before on Linux and on a Mac.
+
 ## 3.89.0 (2026-12-24)
 
 - Dev Env AI takes the version that you name for five more: TensorFlow, PyTorch, Streamlit, Express and React ("tensorflow 2.15", "react 18", "express 4"). For TensorFlow and PyTorch it also takes a Python that their packages on PyPI are made for, because with a newer one pip finds nothing to install. A PyTorch before 2.3 gets the NumPy that it was built for. Where a version cannot work, the page still says that it takes the newest.

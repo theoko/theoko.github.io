@@ -1,6 +1,6 @@
 // The plan as tasks that VS Code runs one after the other in its own terminal. Pure functions that return text, nothing in here runs.
 // One file serves everyone on a project: each task holds the command for macOS, Windows and Linux, and VS Code picks the right one.
-import { ALREADY, onMac, plan, sign } from './planner.js'; import { extensions, safe } from './files.js'; import { FIRST, anyLinux } from './linux.js'; import { follow, line, STOP } from './follow.js'; import { PATH } from './registry.js'; import { forSystem } from './start.js';
+import { ALREADY, onMac, plan, sign } from './planner.js'; import { extensions, safe } from './files.js'; import { FIRST, anyLinux } from './linux.js'; import { follow, line, STOP } from './follow.js'; import { PATH } from './registry.js'; import { forSystem, wrapped } from './start.js';
 const SYSTEMS = [['osx', 'mac'], ['windows', 'win'], ['linux', 'linux']], FAMILIES = ['fedora', 'arch'], IN = /^cd "([^"]+)" && (.+)$/;
 // VS Code puts the whole command between double quotes for PowerShell, and reads ${…} as a name of its own. So neither may be in a command.
 const q = (s, os) => `'${String(s).replace(/'/g, os === 'win' ? "''" : "'\\''")}'`;
@@ -11,7 +11,7 @@ const found = (s, os) => (s.here ? (os === 'win' ? `if (${s.here})` : `if ${s.he
 /** Installs one tool, or says which version is already there. */
 function install(s, os) {
   const here = found(s, os), byHand = `echo ${q(`Install ${s.name} by hand${s.link ? ': ' + s.link : ''}`, os)}`, first = `echo ${q(`${s.name} is already here`, os)}`, another = q(`Another version is here, and only one can answer at a time, so nothing was changed. To get ${s.name}, remove the other one first.`, os);
-  if (os === 'win') { const other = s.alone ? `${any(s, os)} { echo ${another} } else ` : '', go = s.commands ? s.commands.map(c => `${c}; ${c.startsWith('winget') ? `if ($LASTEXITCODE -and $LASTEXITCODE -notin ${ALREADY}) { exit $LASTEXITCODE }` : STOP}`).join('; ') : byHand; return `${PATH}; ${here ? `${here} { ${first}; ${s.check} } else { ${other ? `${other}{ ${go} }` : go} }` : go}`; }
+  if (os === 'win') { const other = s.alone ? `${any(s, os)} { echo ${another} } else ` : '', go = s.commands ? s.commands.map(c => `${c}; ${c.startsWith('winget') ? `if ($LASTEXITCODE -and $LASTEXITCODE -notin ${ALREADY}) { exit $LASTEXITCODE }` : /^\$(?!c = )|^foreach /.test(c) ? '' : STOP}`).join('; ') : byHand; return `${PATH}; ${here ? `${here} { ${first}; ${s.check} } else { ${other ? `${other}{ ${go} }` : go} }` : go}`; }
   // Where pipx and rustup put their programs. VS Code may have started before that folder was there. Homebrew asks before each tool that brings others, so step after step would wait for an answer.
   const home = os !== 'mac' && s.commands?.some(c => /^pipx install |^rustup-init /.test(c)) ? 'export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"; ' : os === 'mac' && s.commands?.some(c => c.startsWith('brew install')) ? 'export HOMEBREW_NO_ASK=1; ' : '', go = s.commands ? s.commands.join(' && ') : byHand;
   return home + (here ? `${here}; then ${first}; ${s.past ? 'uv --version' : s.check}; ${s.alone ? `el${any(s, os)}; then echo ${another}; ` : ''}else ${go}; fi` : go);
@@ -26,7 +26,7 @@ function summary(steps, os) {
 /** Commands of the project, in the folder where each one belongs. The Python environment is opened in the same shell, or it would be gone again. */
 function inside(commands, os, venv = []) {
   if (os !== 'win') return [...(venv.some(c => c.startsWith('uv ')) ? ['export PATH="$HOME/.local/bin:$PATH"'] : []), ...venv, ...commands.map(c => (IN.test(c) && commands.length > 1 ? `(${c})` : c))].join(' && ');
-  return [PATH, ...venv.map(c => c.replace(/^\.venv/, '& .\\.venv')), ...commands.map(c => { const m = c.match(IN), run = (m ? m[2] : c).replace(/^sh \.\/gradlew/, '.\\gradlew.bat').replace(/^bin\//, 'ruby bin/').replace(/^curl /, 'curl.exe ').replace(/"/g, "'").replace(/ -- /g, " '--' "); return m ? `Push-Location ${q(m[1].replace(/\//g, '\\'), os)}; ${run}; ${STOP}; Pop-Location` : `${run}; ${STOP}`; })].join('; ');
+  return [PATH, ...venv.map(c => c.replace(/^\.venv/, '& .\\.venv')), ...commands.map(c => { const m = c.match(IN), run = wrapped(m ? m[2] : c).replace(/^bin\//, 'ruby bin/').replace(/^curl /, 'curl.exe ').replace(/"/g, "'").replace(/ -- /g, " '--' "); return m ? `Push-Location ${q(m[1].replace(/\//g, '\\'), os)}; ${run}; ${STOP}; Pop-Location` : `${run}; ${STOP}`; })].join('; ');
 }
 /** Writes files into a folder of the File System Access API. What is there already stays as it is. Returns { put, kept }, both as paths. */
 export async function putInto(dir, files) {
