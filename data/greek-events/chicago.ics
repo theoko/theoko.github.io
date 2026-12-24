@@ -93,16 +93,6 @@ DESCRIPTION:Θεία Λειτουργία 9:30 π.μ.\nSaint Demetrios Gre
 URL:https://www.stdemetrioschicago.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1o3x5tu-1fhrj2f@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T154500Z
-DTEND:20261223T164500Z
-SUMMARY:Divine Liturgy
-LOCATION:1017 North LaSalle Drive\, Chicago
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:https://www.annunciationcathedralchicago.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1fsnsou-inwuue@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261223T230000Z
@@ -291,18 +281,6 @@ DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
 URL:https://www.saintdemetrioselmhurst.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:yftief-1esll1j@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T141500Z
-DTEND:20261224T151500Z
-SUMMARY:Church Learn More\, Royal Hours of Christmas & Liturgy for St. Eug
- enia Upcoming Event Vesperal Liturgy of Christmas - Christmas Carols to F
- ollow
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1s2v79x-ben35y@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T143000Z
@@ -341,17 +319,6 @@ LOCATION:St. Basil Greek Orthodox Church\, 733 S Ashland Ave\, Chicago\, I
  L 60607\, USA
 DESCRIPTION:Saint Basil Greek Orthodox Church
 URL:https://www.stbasilchicago.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1hjlsyp-1f3np50@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T150000Z
-DTEND:20261224T190000Z
-SUMMARY:Christmas Eve\, Royal Hours of Christmas & Liturgy for St. Eugenia
-  Church
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/our-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:wnl2y-oixtli@greek-community-events
@@ -783,17 +750,6 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:1stdtd9-1phu180@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T141500Z
-DTEND:20261225T151500Z
-SUMMARY:Church Learn More : Nativity of our Lord\, Orthros & Divine Liturg
- y Upcoming Event
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:6lgxmc-15zoc0u@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T141500Z
@@ -1203,16 +1159,6 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
-UID:k52pnz-9b1ut6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T141500Z
-DTEND:20261227T174500Z
-SUMMARY:All day Parish Council Hosting Coffee Hour All day
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/our-events/
-END:VEVENT
-BEGIN:VEVENT
 UID:h9t4hg-abbx9z@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T141500Z
@@ -1240,16 +1186,6 @@ LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
  go\, IL 60614\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ikfx1x-17055sw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T141500Z
-DTEND:20261227T164500Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Orthros begins at 8:15 am followed by the Divine Liturgy.\nAll
-  Saints Greek Orthodox Church
-URL:https://www.allsaintsjoliet.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ikfx1x-w1417y@greek-community-events
@@ -1429,17 +1365,6 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:8lb8zw-1cnr56y@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T183000Z
-DTEND:20261227T193000Z
-SUMMARY:Sunday After Nativity - St. Stefanos the First-Martyr\, Orthros & 
- Divine Liturgy Church
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/our-events/
-END:VEVENT
-BEGIN:VEVENT
 UID:lmkeur-12kt40l@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T200000Z
@@ -1563,10 +1488,10 @@ DESCRIPTION:https://www.oca.org/saints/lives/2023/12/30\nHoly Taxiarhai an
 URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1mserpv-4owa2x@greek-community-events
+UID:3j94lh-179ypen@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261230T220000Z
-DTEND:20261231T030000Z
+DTSTART:20261230T160000Z
+DTEND:20261230T200000Z
 SUMMARY:Prosphoro Workshop
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
@@ -2202,6 +2127,15 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
+UID:1vfkv7z-1pe7v3t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T141500Z
+DTEND:20270103T153000Z
+SUMMARY:Orthros
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1vfkv7z-156hvh1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T141500Z
@@ -2220,16 +2154,6 @@ LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
  go\, IL 60614\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:q3cot0-1pe7v3t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T141500Z
-DTEND:20270103T164500Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Orthros begins at 8:15 am followed by the Divine Liturgy.\nAll
-  Saints Greek Orthodox Church
-URL:https://www.allsaintsjoliet.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:q3cot0-8yo6mn@greek-community-events
@@ -2371,16 +2295,6 @@ DTEND:20270103T171500Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Basil Greek Orthodox Church
 URL:https://www.stbasilchicago.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:zdxbxa-102qurx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T164500Z
-DTEND:20270103T183000Z
-SUMMARY:Sunday Before Holy Theophany Church
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/our-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:fbppo4-1qqibx1@greek-community-events
@@ -2569,17 +2483,6 @@ DTEND:20270105T150000Z
 SUMMARY:Royal Hours of Epiphany (Cathedral)
 DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
 URL:https://www.ssconstantineandhelen.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:wgnw59-koi6zc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270105T143000Z
-DTEND:20270105T164500Z
-SUMMARY:Eve of Holy Theophany - Theophany\, Royal Hours & Vesperal Liturgy
-  - Agiasmos to follow Church
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/our-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:wg4hlp-1k291s4@greek-community-events
@@ -2905,16 +2808,6 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:9ccu9d-1sk4x14@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T141500Z
-DTEND:20270106T164500Z
-SUMMARY:Feast of Theophany Divine Services Church
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/our-events/
-END:VEVENT
-BEGIN:VEVENT
 UID:hlwg1o-zn4o2q@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T141500Z
@@ -3219,16 +3112,6 @@ DTEND:20270107T163000Z
 SUMMARY:St. John\, Orthros & Divine Liturgy
 DESCRIPTION:St. John the Baptist\nSaint Spyridon Greek Orthodox Church
 URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:a65fur-mtipwv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T141500Z
-DTEND:20270107T164500Z
-SUMMARY:Feast of St. John the Baptist\, Orthros & Divine Liturgy Church
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/our-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:17s03vg-1b8r2lf@greek-community-events
@@ -3640,14 +3523,13 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
-UID:18s0rwc-1ses1fj@greek-community-events
+UID:174tr0r-1dbk749@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T141500Z
-DTEND:20270110T174500Z
-SUMMARY:All day No Coffee Hour Sponsors All day
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/our-events/
+DTEND:20270110T153000Z
+SUMMARY:Orthros
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:174tr0r-1rsswth@greek-community-events
@@ -3668,16 +3550,6 @@ LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
  go\, IL 60614\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1km4cp0-1dbk749@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T141500Z
-DTEND:20270110T164500Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Orthros begins at 8:15 am followed by the Divine Liturgy.\nAll
-  Saints Greek Orthodox Church
-URL:https://www.allsaintsjoliet.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1km4cp0-1jp14ej@greek-community-events
@@ -3819,16 +3691,6 @@ DTEND:20270110T171500Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Basil Greek Orthodox Church
 URL:https://www.stbasilchicago.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1bzyixv-uuboip@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T164500Z
-DTEND:20270110T183000Z
-SUMMARY:Sunday After Holy Theophany\, Orthros & Divine Liturgy Church
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/our-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:izwx9i-12a0bfh@greek-community-events
@@ -4027,16 +3889,6 @@ DTEND:20270114T010000Z
 SUMMARY:Paraklesis (Chapel)
 DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
 URL:https://www.ssconstantineandhelen.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:7tg9cc-1bhle43@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270114T000000Z
-DTEND:20270114T010000Z
-SUMMARY:Paraklesis to St. Nectarios Church
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/our-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:ldlji9-2219if@greek-community-events
@@ -4381,6 +4233,15 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
+UID:y0nr62-1etwth0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T141500Z
+DTEND:20270117T153000Z
+SUMMARY:Orthros
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:y0nr62-1tfk9bc@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T141500Z
@@ -4399,16 +4260,6 @@ LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
  go\, IL 60614\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:9xvjmh-1etwth0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T141500Z
-DTEND:20270117T164500Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Orthros begins at 8:15 am followed by the Divine Liturgy.\nAll
-  Saints Greek Orthodox Church
-URL:https://www.allsaintsjoliet.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:9xvjmh-1akv4ju@greek-community-events
@@ -4445,16 +4296,6 @@ DTEND:20270117T171500Z
 SUMMARY:Orthros and Divine Liturgy
 DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
 URL:https://www.saintdemetrioselmhurst.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:46a3c0-1449p3a@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T141500Z
-DTEND:20270117T174500Z
-SUMMARY:Sunday\, Orthros & Divine Liturgy Church
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/our-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:dsmnt4-b5bca1@greek-community-events
@@ -4866,16 +4707,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholasil.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:xv8iit-18kun6u@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270118T233000Z
-DTEND:20270119T003000Z
-SUMMARY:Sts Athanasios & Cyril Divine Services Church
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/our-events/
-END:VEVENT
-BEGIN:VEVENT
 UID:fhuih-1btij2a@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270119
@@ -5090,16 +4921,6 @@ DESCRIPTION:Saint Clement\, who was from Ancyra in Galatia\, was the son o
 URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:9xjjly-105ti11@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270123T200000Z
-DTEND:20270123T210000Z
-SUMMARY:Orthros and Divine Liturgy
-LOCATION:1017 North LaSalle Drive\, Chicago
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:https://www.annunciationcathedralchicago.org/about_us/worship
-END:VEVENT
-BEGIN:VEVENT
 UID:17218a0-17vix2e@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270123T210000Z
@@ -5259,6 +5080,15 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
+UID:33nlmg-1ka950i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T141500Z
+DTEND:20270124T153000Z
+SUMMARY:Orthros
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:33nlmg-8w7r7a@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T141500Z
@@ -5277,16 +5107,6 @@ LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
  go\, IL 60614\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:dz7im7-1ka950i@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270124T141500Z
-DTEND:20270124T164500Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Orthros begins at 8:15 am followed by the Divine Liturgy.\nAll
-  Saints Greek Orthodox Church
-URL:https://www.allsaintsjoliet.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:dz7im7-fnuz08@greek-community-events
@@ -5323,16 +5143,6 @@ DTEND:20270124T171500Z
 SUMMARY:Orthros and Divine Liturgy
 DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
 URL:https://www.saintdemetrioselmhurst.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1hz7lvy-100ktj8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270124T141500Z
-DTEND:20270124T174500Z
-SUMMARY:Sunday\, Orthros & Divine Liturgy Church
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/our-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:10o2zyd-9d7u3f@greek-community-events
@@ -5546,16 +5356,6 @@ DTEND:20270125T160000Z
 SUMMARY:St. Gregory\, Orthros & Liturgy
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:wfehx7-1ke1nfv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270125T141500Z
-DTEND:20270125T164500Z
-SUMMARY:St Gregory the Theologian Divine Services Church
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/our-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:yc8zc2-iet6m0@greek-community-events
@@ -5980,16 +5780,6 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:c31u5z-5zylk9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270130T141500Z
-DTEND:20270130T164500Z
-SUMMARY:Three Hierarchs Divine Services Church
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/our-events/
-END:VEVENT
-BEGIN:VEVENT
 UID:bkbfjo-1riy3ma@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T143000Z
@@ -6231,6 +6021,15 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
+UID:1dowfnq-f1koa0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T141500Z
+DTEND:20270131T153000Z
+SUMMARY:Orthros
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1dowfnq-psfmf8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T141500Z
@@ -6249,16 +6048,6 @@ LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
  go\, IL 60614\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1q4sy2h-f1koa0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270131T141500Z
-DTEND:20270131T164500Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Orthros begins at 8:15 am followed by the Divine Liturgy.\nAll
-  Saints Greek Orthodox Church
-URL:https://www.allsaintsjoliet.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1q4sy2h-1q93t1i@greek-community-events
@@ -6295,16 +6084,6 @@ DTEND:20270131T171500Z
 SUMMARY:Orthros and Divine Liturgy
 DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
 URL:https://www.saintdemetrioselmhurst.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1k1oufw-1gg018a@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270131T141500Z
-DTEND:20270131T174500Z
-SUMMARY:Sunday\, Orthros & Divine Liturgy Church
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/our-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ievzg7-h5z711@greek-community-events
@@ -6634,16 +6413,6 @@ DESCRIPTION:Presentation of our Lord\nSaint Spyridon Greek Orthodox Church
 URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:1nrx3ms-rkev7j@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270202T141500Z
-DTEND:20270202T164500Z
-SUMMARY:Presentation of our Lord into the Temple Divine Services Church
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/our-events/
-END:VEVENT
-BEGIN:VEVENT
 UID:1sil0pm-1qcgcz3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270202T143000Z
@@ -6802,16 +6571,6 @@ DTEND:20270203T170000Z
 SUMMARY:Paraklesis (Chapel)
 DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
 URL:https://www.ssconstantineandhelen.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:pbd3e6-t86a1d@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270204T000000Z
-DTEND:20270204T010000Z
-SUMMARY:Paraklesis to St. Nectarios Church
-LOCATION:133 South Roselle Road\, Palatine
-DESCRIPTION:Saint Nectarios Greek Orthodox Church
-URL:https://stnectariosgoc.org/our-events/
 END:VEVENT
 BEGIN:VEVENT
 UID:ik1vog-12fixpn@greek-community-events

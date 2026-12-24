@@ -1912,17 +1912,6 @@ DESCRIPTION:Archangel Michael Greek Orthodox Church
 URL:http://www.archangelmichaelchurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:ikrzdq-1490roi@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270108T010000Z
-DTEND:20270108T020000Z
-SUMMARY:Paraklisis in the ChurchFollowing Paraklisis\, Bible Study in the 
- Church Hall until approximately
-LOCATION:Corona
-DESCRIPTION:Transfiguration of Christ Greek Orthodox Church
-URL:https://transfigurationcorona.com/events/
-END:VEVENT
-BEGIN:VEVENT
 UID:1sobtl3-zkobd1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270108
