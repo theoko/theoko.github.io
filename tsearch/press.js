@@ -1,6 +1,7 @@
-// "Most visited news sites in Greece", "τοπικά νέα Χανιά", "how popular is kathimerini.gr": the question, and the answer from the list of Greece News Sites. No DOM and no network.
+// "Most visited news sites in Greece", "τοπικά νέα Χανιά", "how popular is kathimerini.gr", "is lifo.gr more popular than in.gr": the question, and the answer from the list of Greece News Sites. No DOM and no network.
 // The list says how often a site is opened in Chrome in Greece, in groups. It is no judgment of what a site writes.
 import { GROUPS, filter, hostOf, ranked } from '../greece-news-sites/logic.js';
+import { find, higher, versus } from '../greece-news-sites/site.js';
 import { fold } from './figures.js';
 
 /** Place or region as the list calls it, its names in a search in both languages (folded), and "in …" in Greek. */
@@ -26,10 +27,19 @@ const NOUN = /(?:^| )(?:news ?(?:sites?|websites?|portals?|outlets?|pages)|newsp
 const TOP = /(?:^| )(?:(?:the )?(?:most (?:visited|read|popular|opened|viewed)|top(?: (?:5|10|20))?|biggest|largest|main|best|popular)|(?:τα |το |οι |τισ |η )?(?:πιο )?(?:δημοφιλη(?:σ)?|δημοφιλεσ|δημοφιλεστερ(?:α|εσ|ο|η)|μεγαλυτερ(?:α|εσ|ο|η)|επισκεψιμ(?:α|εσ|ο|η)|διαβασμεν(?:α|εσ|ο|η)|καλυτερ(?:α|εσ|ο|η)|κορυφαι(?:α|εσ|ο|η)))(?= |$)/;
 const LAND = /(?:^| )(?:(?:in |of )?greece|greek|(?:στην |τησ )?ελλαδα(?:σ)?|ελληνικ(?:α|εσ|ο|η|ων))(?= |$)/, FILL = new Set('what which is are the a list of in all local ποια ποιο ποιεσ ποιοι ειναι τα το οι η ο λιστα με ολα ολεσ online today now latest breaking σημερα τωρα τελευταια τελευταιεσ'.split(' '));
 
-/** The question behind a search: { ask: `site`, site } or { ask: `list`, top, place, about, el }, or null. */
+/** Which of two is opened more. A name can be anything here, the list decides later whether it has both. Without a word such as "popular" both have to be addresses. */
+const NAME = '([a-zα-ω0-9][a-zα-ω0-9 .&-]{0,38}?)', URL = '((?:[a-z0-9-]+\\.)+[a-z]{2,})', MUCH = 'ειναι πιο (?:δημοφιλ|διαβασμεν|επισκεψιμ)\\S+|ανοιγει περισσοτερο|διαβαζεται περισσοτερο|εχει (?:την )?(?:περισσοτερη|μεγαλυτερη) (?:επισκεψιμοτητα|κινηση)|εχει περισσοτερουσ (?:επισκεπτεσ|αναγνωστεσ)', TWO = [
+  `(?:is )?${NAME} (?:is )?more (?:popular|visited|read) than ${NAME}`, `(?:which|what)(?: (?:news )?(?:site|website|newspaper|one))? (?:is more (?:popular|visited|read)|(?:has|gets) more (?:visitors|visits|readers|traffic)) ${NAME} or ${NAME}`, `${NAME} or ${NAME} (?:which|what)(?: (?:site|one))? is more (?:popular|visited|read)`,
+  `(?:ειναι )?${NAME} (?:ειναι )?πιο (?:δημοφιλ|διαβασμεν|επισκεψιμ)\\S+ απο ${NAME}`, `ποι(?:ο|α|οσ)(?: (?:site|σαιτ|εφημεριδα|ειδησεογραφικο(?: site)?))? (?:${MUCH}) ${NAME} η ${NAME}`, `${NAME} η ${NAME} ποι(?:ο|α|οσ)(?: (?:site|εφημεριδα))? (?:${MUCH})`,
+  `${URL} (?:vs\\.?|versus|or|and|η|και|με) ${URL}(?: (?:popularity|traffic|visitors|δημοτικοτητα|επισκεψιμοτητα))?`].map(s => new RegExp(`^${s}$`));
+/** One site by its name. The search has to say that it means a site or a paper, since "how popular is Messi" is another question. */
+const POPULAR = /^(?:how popular is|popularity of|ποσο δημοφιλ(?:εσ|ησ) ειναι) (?:(?:the |το |η )?(?:news ?site|site|website|newspaper|ειδησεογραφικο site|εφημεριδα) ([a-zα-ω0-9][a-zα-ω0-9 &-]{1,38})|([a-zα-ω0-9][a-zα-ω0-9 &-]{1,38}?) (?:news ?site|site|website|newspaper))$/;
+
+/** The question behind a search: { ask: `site`, site }, or { ask: `site`, name } when it is no address, { ask: `two`, a, b }, or { ask: `list`, top, place, about, el }, or null. */
 export function press(text) {
   let s = fold(String(text)).replace(/[?;!,\u037e]+/g, ' ').replace(/\s+/g, ' ').trim(); if (s.length < 7 || s.length > 90) return null; const el = /[α-ω]/.test(s), whole = s;
   const one = /^(?:how popular is|how many (?:people )?(?:visit|read)|popularity of|rank(?:ing)? of|ποσο δημοφιλεσ ειναι (?:το|η|ο)|ποσο δημοφιλησ ειναι (?:η|ο)|καταταξη (?:του|τησ)?) ?([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,})$/.exec(s) || /^([a-z0-9-]+\.(?:gr|com|eu)) (?:rank|ranking|popularity|δημοτικοτητα|καταταξη)$/.exec(s); if (one) return { ask: 'site', site: hostOf(one[1]), el };
+  for (const re of TWO) { const m = re.exec(s); if (m) return { ask: 'two', a: m[1].trim(), b: m[2].trim(), paper: /εφημεριδ|newspaper|διαβα[ζσ]|read/.test(s), el }; } const by = POPULAR.exec(s.replace(/ (?:in greece|στην ελλαδα)$/, '')); if (by) return { ask: 'site', name: by[1] || by[2], el };
   const cut = re => { const m = re.exec(s); if (m) s = `${s.slice(0, m.index)} ${s.slice(m.index + m[0].length)}`.replace(/\s+/g, ' ').trim(); return !!m; };
   let place = '', about = ''; for (const [name, en, gr] of [...WHERE].sort((a, b) => b[1].length - a[1].length)) if (cut(new RegExp(`(?:^| )${IN}(?:${en}|${gr})(?= |$)`))) { place = name; break; }
   const land = cut(LAND); for (const [name, en, gr] of ABOUT) if (cut(new RegExp(`(?:^| )(?:${en}|${gr})(?= |$)`))) { about = name; break; }
@@ -41,25 +51,32 @@ export function press(text) {
 const nf = (n, el) => n.toLocaleString(el ? 'el-GR' : 'en-US'), named = (m, el) => new Date(m + '-15T12:00Z').toLocaleDateString(el ? 'el-GR' : 'en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }), first = s => s[0].toUpperCase() + s.slice(1);
 /** "in the top 1,000 of Greece", or that the report does not have it. */
 const group = (g, el, wide) => (g ? (el ? `στα πρώτα ${nf(GROUPS[g - 1], el)} ${wide ? 'όλου του κόσμου' : 'της Ελλάδας'}` : `in the top ${nf(GROUPS[g - 1])} ${wide ? 'worldwide' : 'of Greece'}`) : el ? 'εκτός της έκθεσης' : 'not in the report');
+const PAPER = (t, all) => t(`The list counts how often a site is opened, not how many papers are sold${all ? ', and has the sites of television and radio too' : ''}.`, `Η λίστα μετράει πόσο ανοίγει ένα site, όχι πόσα φύλλα πουλάει μια εφημερίδα${all ? ', και έχει και τα sites της τηλεόρασης και του ραδιοφώνου' : ''}.`);
 /** "in Crete", but "in the Peloponnese". */
 const inside = place => `in ${/Aegean|Islands|Peloponnese/.test(place) ? 'the ' : ''}${place || 'Greece'}`;
 const TITLES = { Sport: 'Sports sites', Business: 'Business news sites', Farming: 'Farming news sites', Defence: 'Defence news sites', Cars: 'Car sites', Technology: 'Technology sites' };
 /**
- * The answer from data/greek-news/index.json, or null when the list does not know: { ask, answer, rows: [{ name, domain, rank, group }], lines, more, total, place, region, about, month }.
+ * The answer from data/greek-news/index.json, or null when the list does not know: { ask, answer, rows: [{ name, domain, rank, group }], lines, more, total, place, region, about, month, site and sites for a question about one or two }.
  * more: how many sites stand after the rows. region: the region of a place with few sites of its own, with their number, to go on with.
  */
 export function answerPress(q, data) {
   const { el } = q, t = (en, gr) => (el ? gr : en), all = ranked(data), base = { rows: [], more: 0, total: all.length, place: '', region: null, about: '', month: named(data.month, el) };
   if (q.ask === 'site') {
-    const r = all.find(x => x.domain === q.site); if (!r) return null; const same = all.filter(x => x.rank === r.rank).length - 1, shared = !same ? '' : same === 1 ? t(', together with one other', ', μαζί με ένα ακόμη') : t(`, together with ${same} others`, `, μαζί με άλλα ${same}`);
-    return { ...base, ask: r.name === r.domain ? r.domain : `${r.name}, ${r.domain}`, answer: first(group(r.group, el)), site: r.domain, lines: [t(`Number ${r.rank} of the ${nf(all.length)} news sites on the list${shared}, by the average of twelve months.`, `Νούμερο ${r.rank} από τα ${nf(all.length, el)} ειδησεογραφικά sites της λίστας${shared}, με τον μέσο όρο δώδεκα μηνών.`), r.world > 0 && `${first(group(r.world, el, true))}.`].filter(Boolean) };
+    const r = q.site ? all.find(x => x.domain === q.site) : find(all, q.name); if (!r) return null; const same = all.filter(x => x.rank === r.rank).length - 1, shared = !same ? '' : same === 1 ? t(', together with one other', ', μαζί με ένα ακόμη') : t(`, together with ${same} others`, `, μαζί με άλλα ${same}`);
+    return { ...base, ask: r.name === r.domain ? r.domain : `${r.name}, ${r.domain}`, answer: first(group(r.group, el)), site: r.domain, sites: [r.domain], lines: [t(`Number ${r.rank} of the ${nf(all.length)} news sites on the list${shared}, by the average of twelve months.`, `Νούμερο ${r.rank} από τα ${nf(all.length, el)} ειδησεογραφικά sites της λίστας${shared}, με τον μέσο όρο δώδεκα μηνών.`), r.world > 0 && `${first(group(r.world, el, true))}.`].filter(Boolean) };
+  }
+  if (q.ask === 'two') {
+    const a = find(all, q.a), b = find(all, q.b); if (!a || !b || a === b) return null; const top = higher(a, b), [x, y] = top === b ? [b, a] : [a, b], v = versus(x, y), wide = r => (r.world ? t(`top ${nf(GROUPS[r.world - 1])}`, `πρώτα ${nf(GROUPS[r.world - 1], el)}`) : t('not in the report', 'εκτός της έκθεσης'));
+    const lines = [v.same === v.read ? t(`In all ${v.read} months the two were in the same group, ${group(x.group, el).replace('in the ', '')}.`, `Και στους ${v.read} μήνες τα δύο ήταν στην ίδια ομάδα, ${group(x.group, el)}.`) : t(`Of ${v.read} months, ${x.name} was in the higher group in ${v.over}, ${y.name} in ${v.under}, and ${v.same} had both in the same.`, `Από ${v.read} μήνες, ψηλότερα ήταν το ${x.name} σε ${v.over}, το ${y.name} σε ${v.under}, και στην ίδια ομάδα ήταν σε ${v.same}.`),
+      v.same === v.read && top && x.world !== y.world && t(`The worldwide report tells them apart: ${wide(x)}, and ${wide(y)}.`, `Τα ξεχωρίζει η έκθεση όλου του κόσμου: ${wide(x)} και ${wide(y)}.`), top ? t(`On the list of ${nf(all.length)} news sites they are number ${x.rank} and ${y.rank}.`, `Στη λίστα με τα ${nf(all.length, el)} ειδησεογραφικά sites έχουν το νούμερο ${x.rank} και ${y.rank}.`) : t(`Both are number ${x.rank} on the list of ${nf(all.length)} news sites.`, `Και τα δύο έχουν το νούμερο ${x.rank} στη λίστα με τα ${nf(all.length, el)} ειδησεογραφικά sites.`), q.paper && PAPER(t)].filter(Boolean);
+    return { ...base, ask: t(`Which is opened more in Greece, ${a.name} or ${b.name}`, `Ποιο ανοίγει περισσότερο στην Ελλάδα, ${a.name} ή ${b.name}`), answer: top ? top.name : t('The report does not tell them apart', 'Η έκθεση δεν τα ξεχωρίζει'), sites: [x.domain, y.domain], lines };
   }
   const get = place => filter(all, { place, about: q.about }).filter(r => r.group); let place = WHOLE[q.place] || q.place, l = get(place); if (!l.length && REGION[place]) l = get(place = REGION[place]); if (!l.length) return null;
   const at = WHERE.find(w => w[0] === place), kind = ABOUT.find(a => a[0] === q.about), shown = l.slice(0, q.n || 8), one = shown.every(r => r.group === shown[0].group), best = q.top && !place ? l.filter(r => r.rank === l[0].rank) : [], region = place && l[0].region !== place && l.length < 5 ? l[0].region : '';
   const what = t(TITLES[q.about] || (place ? 'Local news sites' : 'News sites'), kind ? `${first(kind[3])} sites` : place ? 'Τοπικά ειδησεογραφικά sites' : 'Ειδησεογραφικά sites');
   return { ...base, ask: t(`${what} ${inside(place)}, those that are opened most first`, `${what} ${at ? at[3] : 'στην Ελλάδα'}, πρώτα όσα ανοίγουν περισσότερο`),
     answer: best.length && best.length < 4 ? best.map(r => r.name).join(t(' and ', ' και ')) : '', rows: shown.map(r => ({ name: r.name, domain: r.domain, rank: r.rank, group: one ? '' : group(r.group, el) })),
-    lines: [q.today && t('tSearch does not collect the news of the day. These are the sites that have them.', 'Το tSearch δεν μαζεύει τις ειδήσεις της ημέρας. Αυτά είναι τα sites που τις έχουν.'), q.paper && t('The list counts how often a site is opened, not how many papers are sold, and has the sites of television and radio too.', 'Η λίστα μετράει πόσο ανοίγει ένα site, όχι πόσα φύλλα πουλάει μια εφημερίδα, και έχει και τα sites της τηλεόρασης και του ραδιοφώνου.'), place !== q.place && t('This is the whole region.', 'Αυτή είναι ολόκληρη η περιφέρεια.'), one && (shown.length === 1 ? `${first(group(shown[0].group, el))}.` : t(`All of these are ${group(shown[0].group, el)}.`, `Όλα αυτά είναι ${group(shown[0].group, el)}.`))].filter(Boolean),
+    lines: [q.today && t('tSearch does not collect the news of the day. These are the sites that have them.', 'Το tSearch δεν μαζεύει τις ειδήσεις της ημέρας. Αυτά είναι τα sites που τις έχουν.'), q.paper && PAPER(t, true), place !== q.place && t('This is the whole region.', 'Αυτή είναι ολόκληρη η περιφέρεια.'), one && (shown.length === 1 ? `${first(group(shown[0].group, el))}.` : t(`All of these are ${group(shown[0].group, el)}.`, `Όλα αυτά είναι ${group(shown[0].group, el)}.`))].filter(Boolean),
     more: l.length - shown.length, place, about: q.about, region: region ? { name: region, n: get(region).length } : null };
 }
 /** The place or region of the list that a name means, such as "Chania", "Patras" or "Κρήτη", or ''. */
