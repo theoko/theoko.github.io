@@ -49,6 +49,7 @@ A new design for the home page and all eleven projects. They share one frame: th
 - Words are understood as people write them ("next js", "fast api", "python3.12"), and a typing mistake gets the question "Did you mean Django?". A name behind "without", "not", "no" or "neither" is left out.
 - The page says what a terminal is, how to open it, how to get to the folder of the saved script and how to start it. On Windows it says when a new window is needed, and "Copy" ends there. On a Mac copied lines wait for each other.
 - "Take it all away again" also stands under the list of what is on this computer. It now says what goes with Docker, Rust, Conda and Ollama, and that MySQL on Windows may take its databases along. Before, it said that the volumes of Docker stay on Windows, and they do not. What was there before the script is left alone.
+- "Without TypeScript" gives a project in JavaScript, with its settings file for Tailwind under the name that Vite reads. Before, these words were ignored.
 
 ### tSearch
 - The search box stands inside its own map, where every page is a dot, on a phone the best linked third of them. Every answer from a page or a service still shows its source.

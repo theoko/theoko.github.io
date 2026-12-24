@@ -2,7 +2,7 @@
 import { h, fill } from '../assets/lib/dom.js';
 import { FASTEST, SLOWEST, colour, noteOf, pace, readJson, tapped, tempoOf, writeJson } from './bench.js';
 
-const FIELD = 'color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:6px 9px', AREA = `${FIELD};width:100%;min-height:150px;font:400 13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical`, HERE = ['It works in your browser. Nothing you type here is sent or kept.', 'Γίνεται στον browser σου. Ό,τι γράφεις εδώ δεν στέλνεται και δεν κρατιέται πουθενά.'];
+const FIELD = 'border:1px solid var(--line);border-radius:8px;padding:6px 9px', AREA = `${FIELD};width:100%;min-height:150px;font:400 13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical`, HERE = ['It works in your browser. Nothing you type here is sent or kept.', 'Γίνεται στον browser σου. Ό,τι γράφεις εδώ δεν στέλνεται και δεν κρατιέται πουθενά.'];
 /** What is wrong with a JSON, by the codes of readJson(). */
 export const WHY = {
   end: ['The text ends too early: a bracket, a value or a name is missing.', 'Το κείμενο τελειώνει νωρίς: λείπει μια αγκύλη, μια τιμή ή ένα όνομα.'], more: ['There is something after the end.', 'Υπάρχει κάτι ακόμα μετά το τέλος.'],

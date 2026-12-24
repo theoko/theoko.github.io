@@ -11,6 +11,6 @@ const DRESS = { 'ov-label': 'part', 'in-big': 'read big', 'in-say': 'say', 'in-n
 /** The card of tSearch in the clothes of this page, or null. */
 export function answer(query, go, live) {
   const c = card(query, go, live); if (!c) return null; const el = c.el; el.className = 'told';
-  const dress = root => { for (const x of root.querySelectorAll(Object.keys(DRESS).map(k => '.' + k).join(','))) { const was = Object.keys(DRESS).find(k => x.classList.contains(k)); x.className = DRESS[was]; } for (const b of root.querySelectorAll('.linkish')) b.className = 'btn sm'; for (const b of el.querySelectorAll('button,input,select,textarea')) if (!b.closest('.say,.read,.pad,.part')) { const pad = h('div', { class: 'pad' }); b.replaceWith(pad); pad.append(b); } }; dress(el);
+  const dress = root => { for (const x of root.querySelectorAll(Object.keys(DRESS).map(k => '.' + k).join(','))) { const was = Object.keys(DRESS).find(k => x.classList.contains(k)); x.className = DRESS[was]; } for (const b of root.querySelectorAll('.linkish,.kg-chip')) b.className = 'btn sm'; for (const b of el.querySelectorAll('button,input,select,textarea')) if (!b.closest('.say,.read,.pad,.part')) { const pad = h('div', { class: 'pad' }); b.replaceWith(pad); pad.append(b); } }; dress(el);
   new MutationObserver(() => dress(el)).observe(el, { childList: true, subtree: true }); return el;
 }
