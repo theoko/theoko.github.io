@@ -39,7 +39,11 @@ export function blocks(text, code = {}) {
 }
 /** The pages of a documentation as sections that can be searched. `pages` is a list of [path, Markdown]. */
 export function sections(pages, code = {}) {
-  const all = []; for (const [path, md] of pages) { const l = split(md), title = l.find(s => s.level === 1)?.heading || l.find(s => s.heading)?.heading || path.split('/').pop().replace(/\.mdx?$/, ''); for (const s of l) { const b = blocks(s.text, code); if (b.length) all.push({ path, title, heading: s.heading || title, id: s.id, blocks: b, n: all.length }); } } return all;
+  const all = []; for (const [path, md] of pages) { const l = split(md), title = l.find(s => s.level === 1)?.heading || l.find(s => s.heading)?.heading || path.split('/').pop().replace(/\.mdx?$/, ''); for (const s of l) { const b = blocks(s.text, code); if (b.length) all.push({ path, title, heading: s.heading || title, id: s.id, level: s.level, blocks: b, n: all.length }); } } return all;
+}
+/** A long file is not one page: what stands in its tenth chapter does not answer for the first. From 25 sections on every chapter counts for itself. */
+export function chapters(l, most = 24) {
+  const by = new Map(); for (const s of l) by.set(s.path, [...(by.get(s.path) || []), s]); return l.map(s => { const own = by.get(s.path); if (own.length <= most) return s; const two = own.some(x => x.level === 2), at = own.indexOf(s), from = two ? own.findLastIndex((x, i) => i <= at && x.level <= 2) : at; return { ...s, group: `${s.path}#${Math.max(0, from)}` }; });
 }
 /** Where a section can be read. `site` is an address that has a page for every file, as MkDocs builds it; without it the file itself. */
 export function urlOf(s, { site = '', source = '', commit = '', folder = '' } = {}) {

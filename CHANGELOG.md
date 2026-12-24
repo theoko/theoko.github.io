@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 3.117.0 (2026-12-24)
+
+- supportbot answers from your own documents, not only from Markdown: PDF, Word, PowerPoint, Excel, OpenDocument, EPUB and web pages, one by one or a whole folder. The answer names the page, and a PDF opens there. In a long document each chapter counts for itself, so that one does not answer for another. Nothing is uploaded.
+- It understands documents and questions in Greek: "πόσο κρατάει η εγγύηση" finds "Η εγγύηση ισχύει για τρία χρόνια". In your own documents it also knows words for the same thing from manuals and terms of sale, such as warranty and guarantee, and a word with one wrong letter. Tried with four invented documents; two of them were asked only after the words for the other two were chosen, and 22 of their 29 questions went right. Then general words were added, and now it is 27. The answers about FastAPI did not change.
+- New: "Take it with you" saves a documentation and its bot as one file. It works without a server and without internet, may load and send nothing, and can stand on any site, as a part of a page or behind a button in the corner. You can give it a name, questions to begin with, and an address where a person answers.
+- The page and the README said 179 questions with known answers; the test runs 262, and they now say so.
+- Claude reads the same kinds of documents in the folders that you name, says on which page of a PDF something stands, and which files could not be read.
+
 ## 3.116.0 (2026-12-24)
 
 - teddyOS reads the documents in your folder: PDF, Word, PowerPoint, Excel, OpenDocument and EPUB, up to 40 MB each. Before, it read text and code only and passed them over. They are read after the folder is open, in the same frame without a network, and found by their name until then. A word inside a PDF or a presentation is shown with its page. What could not be read is listed under Files with the reason.
