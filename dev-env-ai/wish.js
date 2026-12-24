@@ -35,7 +35,10 @@ export function othersIn(text) { let s = ' ' + text.toLowerCase().replace(/\s+/g
 /**
  * The whole request: what detect() returns, with asks, notes and others. need: the versions that a framework needs, from begin(). One that somebody named wins as long as the framework can use it.
  */
-export function wish(text) { const s = spaced(text), d = detect(s, true); return { ...d, asks: new Map([...versionsIn(s)].filter(([id]) => d.tools.includes(id))), named: namedStacks(s, d.stacks), others: othersIn(s) }; }
+/** “A Discord bot in Python” names the site and the language, not the library that joins them. */
+const BOTS = [['discord', 'python', 'discord.py'], ['discord', 'node', 'discord.js'], ['telegram', 'python', 'python-telegram-bot'], ['telegram', 'node', 'grammY']];
+function botsIn(s, d) { const t = s.toLowerCase(); return /\bbots?\b/.test(t) ? BOTS.filter(([site, id]) => t.includes(site) && d.why.get(id) === 'You asked for it').map(b => b[2]) : []; }
+export function wish(text) { const said = spaced(text), first = detect(said, true), bots = botsIn(said, first), s = [said, ...bots].join(' '), d = bots.length ? detect(s, true) : first; return { ...d, asks: new Map([...versionsIn(s)].filter(([id]) => d.tools.includes(id))), named: namedStacks(s, d.stacks), others: othersIn(s) }; }
 /** The versions for the plan, and a line for each one that a framework cannot use. */
 export function agree(asked = new Map(), need = new Map()) {
   const asks = new Map(asked), notes = []; for (const [id, n] of need) { const a = asked.get(id); if (a && /^\d/.test(a.range) && fits(`${a.range}.99`, n.range)) continue; asks.set(id, n); if (a && /^\d/.test(a.range)) notes.push(`${n.from} needs ${{ python: 'Python', php: 'PHP', node: 'Node.js' }[id] || id} ${n.range.replace(/ \|\| /g, ' or ')}, so the plan does not take ${a.range} from your request.`); } return { asks, notes };

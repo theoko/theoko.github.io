@@ -115,9 +115,105 @@ const STREAMLIT = `import streamlit as st
 name = st.text_input("Your name")
 st.write("Hello", name or "there")
 `;
+const DISCORD_JS = `const { Client, Events, GatewayIntentBits } = require('discord.js');
+
+const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+
+client.once(Events.ClientReady, async me => {
+  await me.application.commands.create({ name: 'ping', description: 'Says whether the bot is awake' });
+  console.log(me.user.tag + ' is online. Write /ping on your server.');
+});
+
+client.on(Events.InteractionCreate, async i => {
+  if (i.isChatInputCommand() && i.commandName === 'ping') await i.reply('It works.');
+});
+
+try { process.loadEnvFile(); } catch { /* there is no .env yet */ }
+const token = process.env.DISCORD_TOKEN;
+if (token) client.login(token);
+else console.log('No token yet. Put it into the file .env, as DISCORD_TOKEN=...');
+`;
+const DISCORD_PY = `import os
+
+import discord
+from discord import app_commands
+from dotenv import load_dotenv
+
+
+class Bot(discord.Client):
+    async def setup_hook(self):
+        await tree.sync()
+
+    async def on_ready(self):
+        print(f"{self.user} is online. Write /ping on your server.")
+
+
+bot = Bot(intents=discord.Intents.default())
+tree = app_commands.CommandTree(bot)
+
+
+@tree.command(description="Says whether the bot is awake")
+async def ping(interaction: discord.Interaction):
+    await interaction.response.send_message("It works.")
+
+
+load_dotenv()
+token = os.getenv("DISCORD_TOKEN")
+if token:
+    bot.run(token)
+else:
+    print("No token yet. Put it into the file .env, as DISCORD_TOKEN=...")
+`;
+const GRAMMY = `const { Bot } = require('grammy');
+
+function begin(token) {
+  const bot = new Bot(token);
+  bot.command('start', ctx => ctx.reply('It works. Write something.'));
+  bot.on('message:text', ctx => ctx.reply('You wrote: ' + ctx.message.text));
+  bot.start({ onStart: me => console.log('@' + me.username + ' is online. Write to it in Telegram.') });
+}
+
+try { process.loadEnvFile(); } catch { /* there is no .env yet */ }
+const token = process.env.TELEGRAM_TOKEN;
+if (token) begin(token);
+else console.log('No token yet. Put it into the file .env, as TELEGRAM_TOKEN=...');
+`;
+const TELEGRAM_PY = `import os
+
+from dotenv import load_dotenv
+from telegram import Update
+from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes, MessageHandler, filters
+
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("It works. Write something.")
+
+
+async def answer(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("You wrote: " + update.message.text)
+
+
+async def online(app):
+    print(f"@{app.bot.username} is online. Write to it in Telegram.")
+
+
+load_dotenv()
+token = os.getenv("TELEGRAM_TOKEN")
+if token:
+    app = ApplicationBuilder().token(token).post_init(online).build()
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, answer))
+    app.run_polling()
+else:
+    print("No token yet. Put it into the file .env, as TELEGRAM_TOKEN=...")
+`;
 const PHP = `<?php
 echo 'It works. This is PHP ' . PHP_VERSION;
 `;
+/** A bot signs in with a token. The starting files read it from the file .env, so that it never stands in the code. */
+const SECRET = name => `Save it next to the bot in a file with the name .env, as one line: ${name}=, and the token right after it. Whoever has the token has the bot, so show it to nobody, and write .env into the file .gitignore before you use Git.`;
+const DISCORD = `The bot needs an account first. At discord.com/developers/applications press “New Application”, and on its page “Bot” get the token. ${SECRET('DISCORD_TOKEN')} Under “OAuth2” tick “bot” and “applications.commands”, and open the address that comes out to bring the bot to your server.`;
+const TELEGRAM = `The bot needs an account first. Write /newbot to @BotFather in Telegram, and it gives you the token. ${SECRET('TELEGRAM_TOKEN')}`;
 const jupyter = { run: 'jupyter lab', at: web(8888) + '/lab', says: 'Jupyter opens in your browser by itself.' };
 
 /**
@@ -157,6 +253,10 @@ export const START = {
   Streamlit: [{ file: { path: 'streamlit_app.py', text: STREAMLIT }, run: 'streamlit run streamlit_app.py --server.headless true', at: web(8501) }],
   Gradio: [{ file: { path: 'gradio_app.py', text: GRADIO }, run: 'python gradio_app.py', at: web(7860) }],
   Dash: [{ file: { path: 'dash_app.py', text: DASH }, run: 'python dash_app.py', at: web(8050) }],
+  'discord.js': [{ file: { path: 'discord-bot.js', text: DISCORD_JS }, run: 'node discord-bot.js', says: DISCORD }],
+  'discord.py': [{ file: { path: 'discord_bot.py', text: DISCORD_PY }, run: 'python discord_bot.py', says: DISCORD }],
+  grammY: [{ file: { path: 'telegram-bot.js', text: GRAMMY }, run: 'node telegram-bot.js', says: TELEGRAM }],
+  'python-telegram-bot': [{ file: { path: 'telegram_bot.py', text: TELEGRAM_PY }, run: 'python telegram_bot.py', says: TELEGRAM }],
   Gin: [{ file: { path: 'main.go', text: GIN }, first: ['go mod tidy'], run: 'go run .', at: web(8080) }],
   Axum: [{ file: { path: 'src/main.rs', text: AXUM }, run: 'cargo run', at: web(3000), says: 'The first start compiles for a minute or two.' }],
   Laravel: [{ in: 'my-app', run: 'php artisan serve', at: web(8000), data: 'the DB_ lines in .env' }],

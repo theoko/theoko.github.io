@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 3.145.0 (2026-12-24)
+
+- Dev Env AI makes a bot: "a Discord bot in Python", "telegram bot with node" or just "a bot", also in Greek, now ends in an installed project with a file that answers "hello". It reads the token of the bot from a file that is kept out of git and says so when there is none. The four libraries were installed and started on Linux, macOS and Windows; none was tried with a real token.
+- Dev Env AI: "a website with docker" or "a site and git" asks what the site is to be made with, as "a website" did.
+- tSearch has tools to work with on the page: "json validator" checks a JSON by the standard, shows the line of the first mistake and says in words what is wrong, "metronome 120 bpm" keeps the beat and finds the pace of your taps, "color picker" and "tone generator". Nothing you type there is sent.
+- tSearch knows what one looks up before buying or measuring: "clothing size chart", "chest 100 cm what size", "jeans size 32", "ring size chart", "tv size for 3 meters", "how to calculate bmi", "tyre pressure", also in Greek.
+- tSearch: "wind chill 20 f 15 mph", "heat index 90 f 70%" and "dew point 25 c 60%" by the formulas of the weather services, "resistor brown black red gold" and "4.7k resistor color code" both ways, "phonetic alphabet" and "φωνητικό αλφάβητο", "morse code".
+- tSearch: "what is my zodiac sign" shows the days of all twelve.
+- tSearch: the overview no longer opens with a page that shares one word with the question by chance. "Ring size chart" showed the Ring of Fire and "resistor colour bands" the colour blue; now a page opens it when the question names that page or when its first sentence has half of the question.
+
 ## 3.144.0 (2026-12-24)
 
 - tSearch knows who held an office and when: "16th president of the United States", "who was president before Obama", "ποιος ήταν πρωθυπουργός το 1981", "πρωθυπουργοί της Ελλάδας", "kings of England", "mayors of Chicago", "how many popes have there been", "longest serving US president", "youngest US president", "when was Merkel chancellor". It works for the head of the state and of the government of any country and for every mayor, governor or bishop that Wikidata has as an office. The answers are worked out in your browser from the days on which each one began and ended, as they stand in Wikidata at that moment.

@@ -5,6 +5,7 @@ const GROUPS = [
   ['Pages and apps', ['React', 'Next.js', 'React Router', 'Vue', 'Nuxt', 'Astro', 'Svelte', 'SolidJS', 'Preact', 'Angular', 'Ember', 'Three.js', 'Browser extension', 'React Native', 'flutter', 'Electron', 'Tauri']],
   ['Servers and sites', ['Express', 'Fastify', 'Hono', 'NestJS', 'Django', 'Flask', 'FastAPI', 'Laravel', 'Symfony', 'WordPress', 'Ruby on Rails', 'Spring Boot', 'ASP.NET', 'Phoenix', 'Gin', 'Axum', 'MERN stack', 'LAMP stack', 'Docusaurus', 'MkDocs']],
   ['Data and AI', ['Data science', 'jupyter', 'Streamlit', 'Gradio', 'Dash', 'PyTorch', 'TensorFlow', 'ollama', 'conda', 'r', 'rstudio', 'julia']],
+  ['Bots', ['discord.js', 'discord.py', 'grammY', 'python-telegram-bot']],
   ['Languages', ['node', 'typescript', 'python', 'java', 'kotlin', 'scala', 'go', 'rust', 'cpp', 'dotnet', 'php', 'ruby', 'perl', 'elixir', 'deno', 'bun', 'haskell', 'lua', 'zig']],
   ['Databases and queues', ['postgres', 'mysql', 'mongodb', 'redis', 'sqlite', 'rabbitmq']],
   ['Packages and builds', ['pnpm', 'yarn', 'uv', 'poetry', 'pipenv', 'composer', 'maven', 'gradle', 'sbt', 'cmake']],
