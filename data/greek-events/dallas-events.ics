@@ -108,10 +108,10 @@ DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:1buz18c-8nohbq@greek-community-events
+UID:1jexoz6-kcey34@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270117T153000Z
-DTEND:20270118T030000Z
+DTSTART:20270117T140000Z
+DTEND:20270118T033000Z
 SUMMARY:GOYA Basketball Tournament - January 15-17\, 2027
 DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
@@ -246,8 +246,8 @@ DTSTART:20270502T180000Z
 DTEND:20270502T193000Z
 SUMMARY:Agape Dinner
 DESCRIPTION:Pre-Pay Reservations.Tickets: $25/person\, children age 10 and
-  under: $10/person. Call … …\nSaint John the Baptist Greek Orthodox C
- hurch
+  under: $10/person. Call …\nSaint John the Baptist Greek Orthodox Churc
+ h
 URL:https://stjohndfw.info/
 END:VEVENT
 BEGIN:VEVENT

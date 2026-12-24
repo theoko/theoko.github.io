@@ -45,15 +45,6 @@ DESCRIPTION:Follow along the service: https://dcs.goarch.org/goa/dcs/dcs.h
 URL:https://www.stphilipnashua.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:jvfrpp-d6815c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T220000Z
-DTEND:20261225T020000Z
-SUMMARY:Great Vespers
-DESCRIPTION:Saint John the Baptist Hellenic Orthodox Church
-URL:https://www.saintjohnthebaptist.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1eoh1u8-s32py7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T220000Z
