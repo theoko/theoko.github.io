@@ -1,8 +1,9 @@
 // "capital of Italy": the card with the one fact that a search asks for. facts.js has the rules, this file asks Wikipedia and Wikidata and draws.
 import { h, fill, safeUrl } from '../assets/lib/dom.js';
+import { fact } from './compare.js';
 import { sentences } from './engine.js';
 import { api, among, look } from './compare-card.js';
-import { TRAITS } from './traits.js';
+import { LAND, TRAITS } from './traits.js';
 import { PROPS, WORKS, asked, called, needs, nearly, same, stays, subjects, told } from './facts.js';
 import { dated, greekDate } from './spans.js';
 
@@ -19,7 +20,12 @@ async function works(a, seen) {
 }
 /** The first subject with an answer: { page, fact, names }, or null when Wikidata has none. */
 export async function solve(a, own, lang, today, near = null) {
-  const l = await pages(a, own); return (await oneOf(l, a, lang, today)) || (await oneOf(await works(a, new Set(l.map(p => p?.id))), a, lang, today)) || (near ? oneOf(await look('en', [near.t]), a, lang, today) : null);
+  const l = await pages(a, own), land = LAND.has(a.p[0]) ? landOf(l.find(p => p?.id)).catch(() => []) : null; return (await oneOf(l, a, lang, today)) || (await oneOf(await works(a, new Set(l.map(p => p?.id))), a, lang, today)) || (near ? oneOf(await look('en', [near.t]), a, lang, today) : null) || (land ? oneOf(await land, a, lang, today) : null);
+}
+/** The country that a town or an island is in, for what holds for the whole country. */
+async function landOf(page) {
+  if (!page) return []; const { claims } = await api('www.wikidata.org', { action: 'wbgetclaims', entity: page.id, property: 'P17' }), ids = (fact(claims, ['P17', '', 'i'])?.ids || []).filter(i => i !== page.id); if (ids.length !== 1) return [];
+  const { entities } = await api('www.wikidata.org', { action: 'wbgetentities', ids: ids[0], props: 'sitelinks', sitefilter: 'enwiki' }), t = entities?.[ids[0]]?.sitelinks?.enwiki?.title; return t ? (await look('en', [t])).filter(Boolean).map(p => ({ ...p, land: true })) : [];
 }
 async function oneOf(l, a, lang, today) {
   for (const page of l) if (page?.id) for (const p of a.p) {
@@ -52,8 +58,8 @@ export function factCard(engine, query, { open, follow, found = () => null, othe
   // “The population of Greece” is about Greece from the start, and not about the exchange of populations of 1923.
   if (own[0] && stays(a)) setTimeout(() => follow(own[0]));
   once(`${lang}|${query}`, () => solve(a, own, lang, today, near())).then(r => {
-    if (!r) { const c = first(); if (c) return tell(c); const x = other(); return x ? box.replaceWith(x) : box.remove(); } const { page, fact, names, more } = r, sub = own.find(d => d.t === page.title) || (!own.length && !page.full && page.wiki === 'en' && find(page.title)) || undefined, about = (el && sub?.e) || (page.full ? page.title : bare(page.title)), one = names.length === 1 && fact.p !== 'where' && find(names[0].title), said = one && sentences(one.b)[0], pic = h('div', { class: 'fact-pic' });
-    fill(box, h('div', { class: 'ov-label' }, el ? '✦ ΑΠΑΝΤΗΣΗ' : '✦ ANSWER'), h('div', { class: 'fact-in' }, h('div', {}, h('p', { class: 'fact-of' }, `${about} · ${fact.label}`), h('p', { class: `fact-is${names.length > 2 ? ' many' : ''}` }, names.length ? [names.map((n, i) => [i > 0 && ', ', link(n)]), more > 0 && (el ? ` και άλλα ${more}` : ` and ${more} more`)] : fact.text, fact.note && !fact.said && h('small', {}, ` ${fact.note}`)), fact.said && h('p', { class: 'fact-said' }, fact.note), said && h('p', { class: 'fact-said', lang: 'en' }, said)), pic),
+    if (!r) { const c = first(); if (c) return tell(c); const x = other(); return x ? box.replaceWith(x) : box.remove(); } const { page, fact, names, more } = r, sub = own.find(d => d.t === page.title) || (!own.length && !page.full && page.wiki === 'en' && find(page.title)) || undefined, about = (el && (sub || (page.land && find(page.title)))?.e) || (page.full ? page.title : bare(page.title)), one = names.length === 1 && fact.p !== 'where' && find(names[0].title), said = one && sentences(one.b)[0], pic = h('div', { class: 'fact-pic' });
+    fill(box, h('div', { class: 'ov-label' }, el ? '✦ ΑΠΑΝΤΗΣΗ' : '✦ ANSWER'), h('div', { class: 'fact-in' }, h('div', {}, h('p', { class: 'fact-of' }, `${about} · ${fact.label}`), h('p', { class: `fact-is${names.length > 2 ? ' many' : ''}` }, names.length ? [names.map((n, i) => [i > 0 && ', ', link(n)]), more > 0 && (el ? ` και άλλα ${more}` : ` and ${more} more`)] : fact.text, fact.note && !fact.said && h('small', {}, ` ${fact.note}`)), (fact.said || fact.old) && h('p', { class: 'fact-said' }, fact.old || fact.note), said && h('p', { class: 'fact-said', lang: 'en' }, said)), pic),
       h('div', { class: 'ov-note' }, el ? 'Από τα ' : 'From ', h('a', { href: `https://www.wikidata.org/wiki/${page.id}${/^P/.test(fact.p) ? '#' + fact.p : ''}`, ...ext }, `Wikidata: ${bare(page.title)}`), el ? ' (CC0), μόλις τώρα.' : ' (CC0), asked just now.', fact.at && [' ', h('a', { href: `https://www.openstreetmap.org/?mlat=${fact.at[0].toFixed(4)}&mlon=${fact.at[1].toFixed(4)}#map=8/${fact.at[0].toFixed(4)}/${fact.at[1].toFixed(4)}`, ...ext }, el ? 'Στον χάρτη του OpenStreetMap' : 'On the map of OpenStreetMap')]));
     const its = sub || (page.wiki === 'en' && find(page.title)), lead = fact.p in TRAITS ? its || one : one || its; if (lead) follow(lead);
     const t = names.length === 1 ? names[0].title : !names.length && page.wiki === 'en' ? page.title : ''; if (t === page.title) show(page.src); else if (t) look('en', [t]).then(([p]) => show(p?.src), () => {}); function show(src) { const u = src && safeUrl(src); if (u) fill(pic, h('img', { src: u, alt: '', referrerpolicy: 'no-referrer', onerror: () => fill(pic) })); }

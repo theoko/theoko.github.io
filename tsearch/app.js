@@ -32,10 +32,10 @@ const meta = (...t) => h('div', { class: 'meta' }, ...t), fails = what => nothin
 
 // ---------- the cards that answer ----------
 // They are most of the code of this page, and the home does not need them. A question fetches them at once, the first letter typed does too, and otherwise they come after the index.
-let card, compareCard, deepCard, factCard, whoCard, listCard, nutritionCard, tieCard, whetherCard, fetched = null;
+let anyFact, anyFactCard, card, compareCard, deepCard, factCard, whoCard, listCard, nutritionCard, tieCard, whetherCard, fetched = null;
 function replies() {
   if (fetched) return fetched; const there = new Set($$('link[rel=modulepreload]').map(l => l.getAttribute('href'))); for (const u of JSON.parse($('#later')?.textContent || '[]')) if (!there.has(u)) document.head.append(h('link', { rel: 'modulepreload', href: u }));
-  fetched = import('./replies.js').then(m => { ({ card, compareCard, deepCard, factCard, whoCard, listCard, nutritionCard, tieCard, whetherCard } = m); }); fetched.catch(() => { fetched = null; }); return fetched;
+  fetched = import('./replies.js').then(m => { ({ anyFact, anyFactCard, card, compareCard, deepCard, factCard, whoCard, listCard, nutritionCard, tieCard, whetherCard } = m); }); fetched.catch(() => { fetched = null; }); return fetched;
 }
 /** Runs the search that waits for the index or for the cards. While one of them is missing it waits on. */
 const resume = () => { if (waiting) go(waiting, false); };
@@ -93,6 +93,8 @@ function web(live, only, plain = false) {
   if (!settled && !mood && !vs) { const seen = !tie && !fact?.alone && all.length > 1 && overview(alone(E.overview({ ...r, hits: all }, 8)), q); fill(said, tie ? relationCard(tie, now, live) : deeper ? deepCard(now, deeper, pagesOf(hits, deeper).filter(t => !lost.length || tokens(t).some(w => q.includes(w))), lost.length ? hits.length > 0 && further(now, live, lost, () => wide) : seen, { live, wait: typed() }) : lost.length && hits.length ? further(now, live, lost, () => wide) : seen); }
   fill(out, h('div', { class: 'split' }, left, !only && !settled && !vs && !mood && !lost.length && sure && !(orphan && tokens(now).length === 1) && panel(hits[0].d, live)));
   if (orphan) wide.then(x => (live() && !x?.w.called ? named(now) : null)).then(p => { if (!live() || !p) return; const d = !p.many && E.docs.find(x => !x.note && !x.own && x.t === p.t); if (d) return follow(d); if (p.many && !p.means.length) return below.prepend(called(p, now)); cards.prepend(called(p, now)); if (tokens(now).length === 1) fill(said); }).catch(() => {});
+  // Any other fact that Wikidata has a name for. Until it answers, nothing says that it was asked.
+  if (!only && !plain && !settled && !(own.el && !guess) && !site?.el && !vs && !mood && !tie && !fact && !who && !asked && !r.exact) setTimeout(() => live() && anyFact(E, now, phrase(now, texts(hits))).then(x => { if (!x || !live()) return; cards.prepend(anyFactCard(E, now, x, open)); if (deeper) fill(said); if (x.own) follow(x.own); }).catch(() => {}), typed());
   if (!only) { const p = findProjects(now); if (p.length) cards.append(...p.map(projectCard)); if (!MONEY.test(query)) firmHere(query, hits, asked).then(async x => { if (!x || !live()) return; const f = await filings(); if (!live()) return; (x.at === 'top' ? cards : below).append(companyCard(f, about(f, x.row), x.at === 'below')); const d = x.at === 'top' && pageOf(x.row[2]); if (d) instead(d); }).catch(() => {}); else filings().then(f => { if (!live()) return; const firm = company(f, query), c = firm ? companyCard(f, firm) : mood && moodCard(); if (c) cards.append(c); const d = firm && pageOf(firm.name); if (!d) return; instead(d); if (hits.length && /\b(?:stock|shares?)\b/i.test(query) && words(d.t).join(' ').startsWith(words(query).filter(w => !/^(?:stocks?|shares?|price|today|now|the|of|current)$/.test(w)).join(' '))) follow(d); }, () => {}); }
 }
 function exact(q, only) { query = q; const now = ++turn; web(() => now === turn, only, true); }

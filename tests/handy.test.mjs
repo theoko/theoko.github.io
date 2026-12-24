@@ -60,7 +60,7 @@ test('a coin, dice and a number are drawn evenly', () => {
 test('timers, the moon and the sun are asked for by name', () => {
   assert.deepEqual([ask('timer 5 minutes'), ask('set a timer for 1 hour 30 minutes'), ask('χρονόμετρο 5 λεπτά'), ask('stopwatch')].map(x => x.seconds), [300, 5400, 300, 0]); assert.deepEqual([0, 5, 300, 3723, 36000].map(digits), ['0:00', '0:05', '5:00', '1:02:03', '10:00:00']); assert.equal(lasting(34320000), '9 hours 32 minutes'); assert.equal(lasting(60000), '1 minute'); assert.equal(lasting(7200000), '2 hours');
   assert.deepEqual([ask('next full moon'), ask('πανσέληνος'), ask('moon phase')].map(x => x.phase), ['full', 'full', '']); assert.equal(ask('moon landing'), null); assert.equal(ask('full moon party thailand'), null);
-  assert.deepEqual(ask('when does the sun set in New York tomorrow'), { kind: 'sun', place: 'New York', tomorrow: true }); assert.equal(ask('τι ώρα δύει ο ήλιος στη Θεσσαλονίκη').place, 'Θεσσαλονίκη');
+  assert.deepEqual(ask('when does the sun set in New York tomorrow'), { kind: 'sun', place: 'New York', tomorrow: true }); assert.equal(ask('τι ώρα δύει ο ήλιος στη Θεσσαλονίκη').place, 'Θεσσαλονίκη'); for (const [q, place] of [['ώρα ανατολής', ''], ['τι ώρα νυχτώνει στα Χανιά', 'Χανιά'], ['τι ώρα ξημερώνει', ''], ['what time does it get dark in London', 'London'], ['ώρα δύσης στην Αθήνα', 'Αθήνα']]) assert.deepEqual([ask(q)?.kind, ask(q)?.place], ['sun', place], q);
   // Without "in" the page asks for a large city, because films and streets are called so too.
   assert.deepEqual(ask('sunset Boulevard'), { kind: 'sun', place: 'Boulevard', tomorrow: false, loose: true });
 });

@@ -2,6 +2,21 @@
 
 Newest first.
 
+## 3.129.0 (2026-12-24)
+
+- tSearch: one thing about the weather is answered by itself, for now or for a day: "will it rain tomorrow in Athens", "θα χιονίσει το Σάββατο στη Λάρισα", "πόσα μποφόρ έχει η Νάξος", "θερμοκρασία θάλασσας Κρήτη", "αφρικανική σκόνη Αθήνα", "air quality London", "UV index", "humidity in Singapore". The numbers come from Open-Meteo at that moment. For the sea the card also looks around the place, since the middle of an island is land, and says so.
+- tSearch: a mountain, a region or an island that the gazetteer does not know, such as "Κρήτη" and "Πάρνηθα" in Greek, is found through the coordinates of its page in Wikipedia. That holds for every card that needs a place: weather, time, sunset.
+- tSearch: an answer that takes the value of the country of a town asks for both at the same time, so it comes sooner.
+- tSearch: "ώρα ανατολής" is the sunrise, not the time in a place of that name.
+
+## 3.128.0 (2026-12-24)
+
+- tSearch: what a traveller asks has an answer from Wikidata: "τι πρίζες έχει η Αγγλία", "do they drive on the left in Cyprus", "voltage in Japan", "ΦΠΑ στην Ελλάδα", "postal code of Athens". A town or an island has the plugs, the voltage, the VAT and the currency of its country, and the card names the country.
+- tSearch: any other fact that Wikidata keeps about a page is found by the name that Wikidata itself gives to it, for example "religion in India" or "wingspan of the albatross". There is no list of such facts here. The card says how the fact is called there; when nothing is called just that, or the pages write the words side by side as one thing, there is no card.
+- tSearch: "ανεργία στην Ελλάδα", "inflation in Spain 2022", "country with the highest birth rate" and 24 more measures of a country are answered with the numbers of the World Bank (CC BY 4.0), asked at that moment: the newest one, ten years before, the European Union and the world. Poverty lines differ among countries, so poverty is not compared.
+- When the newest number of a source is more than three years old, the card says from which year it is.
+- Several postal codes or symbols of one thing are told, with how many more there are, and a country with several VAT rates shows them all.
+
 ## 3.127.0 (2026-12-24)
 
 - tSearch: "when is the next eclipse", "πότε είναι η επόμενη έκλειψη Ηλίου που φαίνεται από την Ελλάδα" and "lunar eclipse 2028" have an answer: the day, the kind, who sees it, whether Greece does, and the ones after it, until the end of 2030. The dates are from the tables of NASA (Eclipse Predictions by Fred Espenak, NASA's GSFC). A search for the word alone, or for "how does an eclipse work", still brings the pages.

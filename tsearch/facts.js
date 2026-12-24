@@ -71,10 +71,14 @@ export function nearly(engine, a) {
 const L = { el: 'el-GR', en: 'en-US' }, WORDS = { trillion: 'τρισ.', billion: 'δισ.', million: 'εκατ.', years: 'χρόνια', year: 'χρόνος', days: 'ημέρες', day: 'ημέρα', hours: 'ώρες', hour: 'ώρα', minutes: 'λεπτά', minute: 'λεπτό', seconds: 'δευτερόλεπτα', second: 'δευτερόλεπτο' }, MONTHS = 'Ιανουαρίου Φεβρουαρίου Μαρτίου Απριλίου Μαΐου Ιουνίου Ιουλίου Αυγούστου Σεπτεμβρίου Οκτωβρίου Νοεμβρίου Δεκεμβρίου'.split(' ');
 export const greekNumber = s => s.replace(/[\d.,]*\d/g, n => n.replace(/[.,]/g, c => (c === '.' ? ',' : '.'))).replace(/^\$(.*)$/, '$1 δολάρια').replace(/[a-z]+/g, w => WORDS[w] || w);
 const day = v => { const m = /^([+-])0*(\d+)-(\d\d)-(\d\d)/.exec(v?.time || ''); return m && { y: +m[2] * (m[1] === '-' ? -1 : 1), m: v.precision >= 10 ? +m[3] : 0, d: v.precision >= 11 ? +m[4] : 0, sure: v.precision >= 9 }; };
-const greekDate = v => { const x = day(v); if (!x?.sure) return ''; const y = `${Math.abs(x.y)}${x.y < 0 ? ' π.Χ.' : ''}`; return x.d ? `${x.d} ${MONTHS[x.m - 1]} ${y}` : x.m ? `${MONTHS[x.m - 1].replace(/ου$/, 'ος').replace('Μαΐος', 'Μάιος')} ${y}` : y; };
+export const greekDate = v => { const x = day(v); if (!x?.sure) return ''; const y = `${Math.abs(x.y)}${x.y < 0 ? ' π.Χ.' : ''}`; return x.d ? `${x.d} ${MONTHS[x.m - 1]} ${y}` : x.m ? `${MONTHS[x.m - 1].replace(/ου$/, 'ος').replace('Μαΐος', 'Μάιος')} ${y}` : y; };
 const first = (claims, p) => valid(claims?.[p], 'd').map(s => s.mainsnak.datavalue.value).sort((a, b) => (day(a)?.y ?? 0) - (day(b)?.y ?? 0))[0];
 /** Full years between two days, or null when one of the days is not known and the year alone does not tell. There is no year 0. */
 export function yearsBetween(a, b) { const x = day(a), y = day(b); if (!x?.sure || !y?.sure) return null; const n = y.y - x.y - (x.y < 0 && y.y > 0 ? 1 : 0); if (!(x.d && y.d)) return { n, about: true }; return { n: n - (y.m < x.m || (y.m === x.m && y.d < x.d) ? 1 : 0), about: false }; }
+/** More values than are told. */
+export const rest = (n, el) => (n > 0 ? (el ? ` και άλλα ${n}` : ` and ${n} more`) : '');
+/** A number that Wikidata has not renewed for three years says so. */
+export const old = (year, today) => !!year && +today.slice(0, 4) - year > 3, stale = (year, el) => (el ? `Ο πιο πρόσφατος αριθμός που έχουν τα Wikidata είναι του ${year}.` : `The newest number that Wikidata has is from ${year}.`);
 /** One fact in words: { p, label, text, note } or { p, label, ids } for names that still need theirs. said: the note is a sentence of its own. today: "2026-12-22". self: the number of the subject, because Greece says that it lies in Greece. */
 export function told(claims, p, lang, today, self = '') {
   const el = lang === 'el', date = v => (el ? greekDate(v) : dateText(v)), name = k => PROPS[k][el ? 2 : 1];
@@ -89,8 +93,8 @@ export function told(claims, p, lang, today, self = '') {
     return { p, label: el ? 'Διάρκεια' : 'Lasted', text: days && days < 731 ? (el ? many(days, 'ημέρα', 'ημέρες') : many(days, 'day', 'days')) : `${n.about ? (el ? 'περίπου ' : 'about ') : ''}${el ? many(n.n, 'χρόνος', 'χρόνια') : many(n.n, 'year', 'years')}`, note: `${date(from)}${el ? ' έως ' : ' to '}${date(to)}`, said: true };
   }
   const [kind, , , measure] = PROPS[p], f = fact(claims, [p, '', kind, measure]); if (!f) return null; if (f.ids) return { p, label: OVER[p] && valid(claims[p], kind).every(s => s.qualifiers?.P582) ? OVER[p][el ? 1 : 0] : name(p), ids: f.ids };
-  if (kind === 'd') { const t = date(first(claims, p)); return t ? { p, label: name(p), text: t, note: '' } : null; } if (kind === 's') return { p, label: name(p), text: f.text, note: '' };
-  const text = measure === '' ? f.n.toLocaleString(L[lang], { maximumFractionDigits: 2 }) : el ? greekNumber(f.text) : f.text; return { p, label: name(p), text, note: f.year ? String(f.year) : '' };
+  if (kind === 'd') { const t = date(first(claims, p)); return t ? { p, label: name(p), text: t, note: '' } : null; } if (kind === 's') return { p, label: name(p), text: f.text + rest(f.rest, el), note: '' };
+  const text = measure === '' ? f.n.toLocaleString(L[lang], { maximumFractionDigits: 2 }) : el ? greekNumber(f.text) : f.text; const hz = p === 'P2884' ? [...new Set(valid(claims[p], kind).flatMap(s => (s.qualifiers?.P2144 || []).map(x => +x.datavalue?.value?.amount)).filter(Number.isFinite))] : []; return { p, label: name(p), text, note: hz.length ? `${hz.join(el ? ' ή ' : ' or ')} Hz` : f.year ? String(f.year) : '', ...(old(f.year, today) && { old: stale(f.year, el) }) };
 }
 /** The claims that a fact needs. */
 export const needs = p => ({ age: ['P569', 'P570', 'P571'], when: ['P585', 'P580', 'P582'], lasted: ['P580', 'P582'], where: ['P131', 'P17', 'P30', 'P625'] })[p] || [p];
