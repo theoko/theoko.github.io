@@ -47,6 +47,7 @@ const ABOUT = [
   ['Defence', /defen[cs]e|onalert|militaire|army|pentapostagma/], ['Farming', /agro(?!t?ouris)|olivenews|ypaithros/], ['Church', /orthodox|romfea|ekklisi/], ['Cars', /auto|moto(?!r?way)/], ['Health', /health|ygei|pharma|medic/],
   ['Building and transport', /ypodom|limenik|transport/], ['Culture', /culture|book|theat|cinema|^lifo$|athinorama/], ['Technology', /tech/], ['Celebrities', /tlife|gossip|youweekly/], ['Education', /^esos$|alfavita/], ['Local government', /aftodioik/],
 ];
+export const SUBJECTS = new Set(ABOUT.map(a => a[0]));
 /** What a site writes about, read from its address. '' for news of every kind. */
 export const aboutOf = domain => ABOUT.find(a => a[1].test(domain.replace(/\.[^.]+$/, '')))?.[0] || '';
 

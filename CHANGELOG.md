@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.119.0 (2026-12-24)
+
+- Greece News Sites has a page for each site: its group in Greece and worldwide, its place among all, in its region, in its town and among those with its subject, and when it changed group in two years. "more" under a name opens it, and the address can be shared.
+- Up to four sites next to each other: who comes first and why, in how many months each was in the higher group, every month in a table and as a spreadsheet. A site can be named in Greek letters too, such as "Πρώτο Θέμα". When the report does not tell two apart, the page says so.
+- tSearch answers "protothema.gr vs kathimerini.gr", "is LiFO more popular than iefimerida" and "ποιο ανοίγει περισσότερο, το skai.gr ή το ant1", and goes on to the two next to each other. The tool for Claude, `greek_news_sites`, compares two sites too.
+
 ## 3.118.0 (2026-12-24)
 
 - tSearch knows the 118 chemical elements, in English and Greek: "symbol of gold", "melting point of iron", "electron configuration of sodium", "ατομικός αριθμός άνθρακα". Also about 75 compounds, the molar mass of any formula, and moles: "molar mass of Ca(OH)2", "how many moles in 36 g of water".
