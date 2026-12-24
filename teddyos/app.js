@@ -2,6 +2,7 @@ import { $, h, fill, toast } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
 import { box } from './box.js';
 import { Guide, MOST, enter, locate, readable, rest, search, terms } from './engine.js';
+import { inEnglish } from './greek.js';
 import { classify, draftPrompt, label, pick, replyPrompt, under } from './intent.js';
 
 const body = $('#body'), ask = $('#ask'), nf = n => n.toLocaleString('en-US'), many = (n, one, more = one + 's') => `${nf(n)} ${n === 1 ? one : more}`, away = { target: '_blank', rel: 'noopener' }, KEY = 'teddyos:permissions';
@@ -54,19 +55,28 @@ function goal(i) {
 }
 function idle() {
   const on = [grants.files && `“${root}”`, grants.web && 'the guide', grants.help && 'built-in help'].filter(Boolean), off = [!grants.files && 'your files', !grants.web && 'search the web', !grants.help && 'built-in help'].filter(Boolean);
-  fill(body, h('p', { class: 'idle' }, on.length ? 'Try “work on …” for a project, “reply to my WhatsApp messages”, or type any question.' : 'Everything is turned off. Open Permissions to turn on what teddyOS may search.', on.length > 0 && ` Looking in: ${on.join(', ')}.`), h('div', { class: 'tries' }, ['what is teddyOS', 'reply to my messages', 'work on theoko/filing-search', 'pizza near me', 'privacy'].map(q => h('button', { class: 'btn sm', type: 'button', onclick: () => { ask.value = q; run(q); } }, q))), off.length > 0 && h('div', { class: 'off' }, h('span', {}, `Turned off: ${off.join(', ')}`), h('button', { class: 'btn sm', type: 'button', onclick: () => show('permissions') }, 'Change permissions')));
+  fill(body, h('p', { class: 'idle' }, on.length ? 'Try “work on …” for a project, “reply to my WhatsApp messages”, or type any question, in English or in Greek.' : 'Everything is turned off. Open Permissions to turn on what teddyOS may search.', on.length > 0 && ` Looking in: ${on.join(', ')}.`), h('div', { class: 'tries' }, ['what is teddyOS', 'reply to my messages', 'work on theoko/filing-search', 'pizza near me', 'privacy'].map(q => h('button', { class: 'btn sm', type: 'button', onclick: () => { ask.value = q; run(q); } }, q))), off.length > 0 && h('div', { class: 'off' }, h('span', {}, `Turned off: ${off.join(', ')}`), h('button', { class: 'btn sm', type: 'button', onclick: () => show('permissions') }, 'Change permissions')));
+}
+/** A Greek request is understood by its English, and stays as it was typed. */
+const own = (i, query) => ({ ...i, query, options: i.options.map(o => ({ ...o, query })) });
+/** Words that stand further inside a file than the search above looks. */
+async function deeper(q, seen, mine, none) {
+  const spot = h('div', { 'aria-live': 'polite' }, wait('Reading the files to the end')); body.append(spot); let o; try { o = await (await theFrame()).deep(q, seen); } catch (e) { if (mine === turn) fill(spot, note(`The files were not read to the end: ${e.message}.`, true)); return; }
+  if (mine !== turn) return; fill(spot, !o.results.length && none, o.results.length > 0 && [head('Further inside your files'), o.results.map(r => row(r.title, `Line ${nf(r.line)}: ${r.snippet}`, () => reader(r), r.times > 1 ? `${nf(r.times)} lines` : ''))], o.read < o.of && note(`That took too long, so ${nf(o.read)} of ${many(o.of, 'long file')} were read to the end.`));
 }
 async function run(text) {
-  const q = text.trim().slice(0, 400), mine = ++turn; view = 'search'; mark(); if (!q) { forced = null; return idle(); } if (forced && forced.query !== q) forced = null; const i = forced || classify(q), first = goal(i), slow = setTimeout(() => mine === turn && fill(body, first, wait(grants.web && !guide?.ready ? 'Getting the guide, about 6 MB, once' : 'Searching')), 250); if (first) fill(body, first);
-  let o, bad = ''; const parts = { help: help || [], folders: root ? [root] : [], files: async (x, n) => { try { return await (await theFrame()).search(x, n); } catch (e) { bad = `Your files were not searched: ${e.message}.`; return []; } }, web: async (x, n) => { try { const g = await theGuide(); guide.ready = true; return g.search(x, n); } catch { bad = 'The guide did not load. Check the connection and try again.'; return []; } } };
-  await helped; parts.help = help || []; o = await search(q, grants, parts); clearTimeout(slow); if (mine !== turn) return; if (help === null && grants.help) bad ||= 'The built-in help did not load.';
-  const said = [bad && note(bad, true), o.notes.map(t => note(t))], hits = o.results.map(found); if (first) return fill(body, first, hits.length > 0 && [head('Also found'), hits], said);
-  if (o.webFirst) return fill(body, web(q, true), said, hits.length > 0 && [head('Also on this computer'), hits]); fill(body, hits, said, !hits.length && !bad && note(terms(q).length ? `Nothing found in what is turned on.${o.denied.length ? ` Turned off: ${o.denied.join(', ').toLowerCase()}.` : ''}` : 'Type a word to look for.'), web(q));
+  const q = text.trim().slice(0, 400), mine = ++turn; view = 'search'; mark(); if (!q) { forced = null; return idle(); } if (forced && forced.query !== q) forced = null; const en = inEnglish(q) || q, i = forced || own(classify(en), q), first = goal(i), slow = setTimeout(() => mine === turn && fill(body, first, wait(grants.web && !guide?.ready ? 'Getting the guide, about 6 MB, once' : 'Searching')), 250); if (first) fill(body, first);
+  let o, bad = '', fits = []; const parts = { help: help || [], folders: root ? [root] : [], files: async (x, n) => { try { return (fits = await (await theFrame()).search(q, n)); } catch (e) { bad = `Your files were not searched: ${e.message}.`; return []; } }, web: async (x, n) => { try { const g = await theGuide(); guide.ready = true; return g.search(x, n); } catch { bad = 'The guide did not load. Check the connection and try again.'; return []; } } };
+  await helped; parts.help = help || []; o = await search(en, grants, parts); clearTimeout(slow); if (mine !== turn) return; if (o.webFirst && en !== q) o.results.push(...fits.filter(r => r.matched === r.terms && !o.results.includes(r)));
+  if (help === null && grants.help) bad ||= 'The built-in help did not load.';
+  const said = [bad && note(bad, true), o.notes.map(t => note(t))], hits = o.results.map(found); const whole = grants.files && !bad && terms(q).length > 0, more = none => { if (whole) deeper(q, o.results.filter(r => r.source === 'your files').map(r => r.url), mine, none); }, none = !hits.length && !bad && note(terms(q).length ? `Nothing found in what is turned on.${o.denied.length ? ` Turned off: ${o.denied.join(', ').toLowerCase()}.` : ''}` : 'Type a word to look for.');
+  if (first) { fill(body, first, hits.length > 0 && [head('Also found'), hits], said); return i.kind === 'project' ? undefined : more(); }
+  if (o.webFirst) { fill(body, web(q, true), said, hits.length > 0 && [head('Also on this computer'), hits]); return more(); } fill(body, hits, said, !whole && none, web(q)); more(none);
 }
 /** One result, whole. */
 async function reader(r) {
   const mine = ++turn, back = h('button', { class: 'btn sm', type: 'button', onclick: () => run(ask.value) }, 'Back to the results'), top = [h('div', { class: 'pad' }, back), h('h2', { class: 'pad' }, r.title)];
-  if (r.source === 'your files') { fill(body, top, wait('Opening')); try { const { text, more } = await (await theFrame()).open(r.url); if (mine !== turn) return; fill(body, top, h('p', { class: 'say' }, `${root}/${r.url}${more ? ', the beginning of it' : ''}`), h('pre', { class: 'file' }, text)); } catch (e) { fill(body, top, note(`It did not open: ${e.message}.`, true)); } return; }
+  if (r.source === 'your files') { fill(body, top, wait('Opening')); try { const { text, more, from } = await (await theFrame()).open(r.url, r.line); if (mine !== turn) return; fill(body, top, h('p', { class: 'say' }, `${root}/${r.url}${from ? `, from line ${nf(from)}` : more ? ', the beginning of it' : ''}`), h('pre', { class: 'file' }, text)); } catch (e) { fill(body, top, note(`It did not open: ${e.message}.`, true)); } return; }
   if (r.source === 'built-in') return fill(body, top, h('p', { class: 'read' }, r.text || r.snippet), h('p', { class: 'say' }, 'From the help that comes with teddyOS. It is written for the real system, so it also speaks of things that a page cannot do.'));
   const d = (await theGuide()).docs.find(x => x.t === r.title && x.u === r.url); if (mine === turn) fill(body, top, h('p', { class: 'read' }, d?.b || r.snippet), h('p', { class: 'say' }, r.category === 'note' ? h('a', { href: r.url }, 'Open the note in tSearch') : [h('a', { href: r.url, ...away }, 'The whole article on Wikipedia'), ', from which this is, CC BY-SA 4.0']));
 }

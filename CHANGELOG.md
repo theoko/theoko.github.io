@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.86.0 (2026-12-24)
+
+- teddyOS understands requests in Greek: "απάντησε στα μηνύματά μου στο WhatsApp", "θέλω να δουλέψω στο filing-search", "πίτσα κοντά μου", "απόρρητο". Before, only Latin letters counted, so a Greek question found nothing, not even in your own files. Accents and the ending of a word no longer matter.
+- teddyOS reads your files to the end. It looked only at the first 4,000 characters of each, as the original does. What stands further inside now comes under "Further inside your files", with its line, and opens there. It also reads more kinds of text, such as HTML, CSV, Java and subtitles. Nothing leaves the computer, as before.
+- tSearch gives Claude and other assistants two more tools: who has a name day in Greece on a day or when a name celebrates, and whether the stock market in New York is open, with its next session, holidays and half days.
+
 ## 3.85.0 (2026-12-24)
 
 - Dev Env AI on a Mac: Homebrew no longer gives `python@3.14` the name `python3`, so after the plan `python3` was still the old one of macOS. The plan now installs `python3`, the newest Python of Homebrew. A project that needs an older one, such as TensorFlow, gets `python@3.14` and makes its environment with `python3.14`.
