@@ -11,7 +11,7 @@ import { eye, fly, watch } from './eyes.js';
 import { hold } from './hold.js';
 import { trendBox } from './trend-box.js';
 import { rootsBox } from './roots-box.js';
-import { deepBox } from './deep-box.js';
+import { deepBox } from './deep-box.js'; import { reached } from './deep.js';
 import { turn } from './deep.js';
 import { whoBox } from './who-box.js';
 import { takenBox } from './taken-box.js';
@@ -96,7 +96,7 @@ let took = null, stands = null;   // what was made of a sentence, and what of it
 /** What was made of a sentence stands under the name of the subject, for as long as it is true of it. It is written once, because every change is read aloud. */
 function made(m) { const now = took && m && still(took, m) ? took : null; if (now === stands) return; stands = now; fill($('#took'), now && [now.near && h('div', { class: 'note row between' }, h('span', {}, `Argus reads what people write and has no map. ${now.near.name} ${now.near.what}.`), h('a', { class: 'btn sm', href: now.near.href }, `Open ${now.near.name}`)), h('p', { class: 'small muted' }, now.text)]); }
 function parse() { const r = read(box.value); fill($('#problems'), !r.ok && h('div', { class: 'note bad' }, r.problems.map(p => h('div', {}, p)))); if (!r.ok) fold(true); return r.ok ? r.manifest : null; }
-let t, typed = false; box.addEventListener('input', () => { typed = false; clearTimeout(t); t = setTimeout(keep, 350); });
+let t, typed = false, owed = false; /* owed: what stands in the form is not in the manifest yet */ box.addEventListener('input', () => { typed = owed = false; clearTimeout(t); t = setTimeout(keep, 350); });
 $('#save').onclick = () => download('manifest.toml', box.value, 'application/toml');
 
 // The form writes the manifest and the manifest fills the form. The field that has the cursor is left alone.
@@ -110,9 +110,9 @@ function form(m) {
 /** Returns false while the form cannot make a manifest. */
 function write(over = {}) {
   const next = fromForm(base, { phrases: F.phrases.value, prefer: F.prefer.value, exclude: F.exclude.value, days: over.days || days.value, sources: over.sources || [...$('#fSources').children].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.id) }, data.saved);
-  if (!next.sources.length) fill($('#problems'), h('div', { class: 'note bad' }, 'Choose at least one source.')); if (!next.phrases.length) { base = next; if (first()) box.value = ''; } if (!next.phrases.length || !next.sources.length) return false; box.value = toToml(next); keep(); return true;
+  if (!next.sources.length) fill($('#problems'), h('div', { class: 'note bad' }, 'Choose at least one source.')); if (!next.phrases.length) { base = next; if (first()) box.value = ''; } if (!next.phrases.length || !next.sources.length) return false; owed = false; box.value = toToml(next); keep(); return true;
 }
-F.phrases.addEventListener('input', () => { typed = true; }); for (const i of Object.values(F)) i.addEventListener('input', () => { F.phrases.setCustomValidity(''); clearTimeout(t); t = setTimeout(write, 350); }); days.onchange = () => write();
+F.phrases.addEventListener('input', () => { typed = true; }); for (const i of Object.values(F)) i.addEventListener('input', () => { owed = true; F.phrases.setCustomValidity(''); clearTimeout(t); t = setTimeout(write, 350); }); days.onchange = () => write();
 /** A whole sentence in the box becomes the subject it is about, before anything is asked. What narrowed an open subject down does not follow it to another one, as with a phrase that is typed over it. The start screen has no name to put the note under, so there it stands in “Narrow it down”. */
 F.phrases.addEventListener('change', () => { const near = nearby(F.phrases.value), said = understood(near ? near.phrase : F.phrases.value), got = said || (near && { phrases: [near.phrase], prefer: [], days: null, sources: null }); if (!got) return void (took = null); clearTimeout(t); if (typed && !first() && write()) form(cleared(base, got.phrases, lastOf)); typed = false; F.phrases.value = got.phrases.join(', '); if (got.prefer.length && !F.prefer.value.trim()) F.prefer.value = got.prefer.join(', '); took = { ...got, text: heard(got), near }; write(got); if (first()) fill($('#problems'), h('p', { class: 'small muted', role: 'status' }, took.text)); });
 
@@ -120,7 +120,7 @@ const stay = n => { const { text, last, fresh, also, read } = seen.get(n); remem
 let mute = false; const kept = () => { if (!store.set(data) && !mute) { mute = true; toast('This browser is not saving results, so the next run cannot show what is new.'); } };
 $('#form').onsubmit = e => {
   e.preventDefault(); clearTimeout(t); if (leaving) return; const before = first() || !typed ? null : lastOf;
-  if ((!box.value || Object.values(F).includes(document.activeElement)) && !write()) { if (F.phrases.value.trim()) return fold(true); F.phrases.setCustomValidity('Write what to look for.'); return void F.phrases.reportValidity(); }
+  if ((!box.value || owed || Object.values(F).includes(document.activeElement)) && !write()) { if (F.phrases.value.trim()) return fold(true); F.phrases.setCustomValidity('Write what to look for.'); return void F.phrases.reportValidity(); }
   let m = parse(); if (!m) return; const own = clean(m, before); typed = false; if (own !== m) { box.value = toToml(m = own); keep(); }
   leave(() => { if (going.get(m.name)?.text === box.value) lay(m); else search(m); aim('#name'); });
 };
@@ -219,7 +219,7 @@ function render() {
   const told = () => { const runs = Math.max(0, ...Object.values(data.ledger[last.name] || {}).map(l => l.runs)); say(last.name, lastOf, ran && deaf(last) ? (cut(last) ? 'No source answered.' : silent(last)) : ran ? [brought(last, runs).map(([main, rest]) => [main && h('b', {}, main), rest]), since(last), silent(last)] : `What you kept${last.at ? `. You last searched for this on ${day(last.at.slice(0, 10))}` : ''}. Search again to see what is new.`); };
   /** The panel that reads on: it changes the results in place, so that nothing jumps while someone reads. */
   const name = last.name, own = () => (last?.name === name ? last : seen.get(name)?.last); // it reads on while another subject is open, and must not write into that one
-  const deep = ran && !last.part && deepBox(lastOf, { at: last.at, results: () => own()?.results || [], set: (results, also, more) => { const was = own(), r = was && { ...was, results, seen: Math.max(was.seen, more) }; if (!r) return; if (seen.has(name)) { Object.assign(seen.get(name), { last: r, also }); stay(name); } if (was !== last) return; last = r; lastOf = { ...lastOf, also }; redraw(true); },
+  const deep = ran && !last.part && deepBox(lastOf, { at: last.at, results: () => own()?.results || [], set: (results, also, more, rows) => { const was = own(), r = was && { ...was, results, seen: Math.max(was.seen, more), lanes: reached(was.lanes, rows) }; if (!r) return; if (seen.has(name)) { Object.assign(seen.get(name), { last: r, also }); stay(name); } if (was !== last) return; last = r; lastOf = { ...lastOf, also }; looked(r); redraw(true); },
     known: keys => { data.known = { ...data.known, [name]: noted(keys, data.known[name]) }; store.set(data); },
     adopt: names => { const { also, ...from } = base?.name === lastOf.name ? base : lastOf, m = { ...from, phrases: [...new Set([...from.phrases, ...names])].slice(0, 6) }; box.value = toToml(m); if (data.saved[m.name]) data.saved = save(data.saved, m.name, box.value); keep(true); toast('From now on every search of this subject uses these names too. You find them in the field on top.'); } });
   /** A link that the visitor brought. It is kept like a result, and a change of the subject counts from the next search on. */

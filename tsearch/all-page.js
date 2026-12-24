@@ -18,7 +18,7 @@ let gap = false; const hole = e => { gap = true; console.warn(e); note('A part o
 
 /** Opens a page by its number: its place, its text, and the pages it is tied to with their places. A page that changed has another number every hour, so its title goes along. */
 async function pick(page, travel = true, title = '') {
-  const mine = ++turn; $('#tip').hidden = true; note(); if (page < 0) { const had = $('#sheet').contains(document.activeElement); M.choose(null); $('#sheet').hidden = true; fill($('#sheet')); if (had) $('#sky').focus(); return address(); }
+  const mine = ++turn; $('#tip').hidden = true; note(); if (page < 0) { const had = $('#sheet').contains(document.activeElement); M?.choose(null); $('#sheet').hidden = true; fill($('#sheet')); if (had) $('#sky').focus(); return address(); }
   try {
     const first = I, [[d], spot, [{ near }]] = await ask(async () => { if (I !== first && page >= I.n) page = await I.titled(title); page = page === null ? null : await I.newest(page); return page === null ? [[]] : Promise.all([I.pages([page]), I.spot(page), I.near([page])]); }).then(l => (l.length === 3 ? l : [[], null, [{ near: [] }]])); if (mine !== turn) return;
     if (!d) { M.choose(null); $('#sheet').hidden = true; address(); return note(`Wikipedia no longer has ${title ? `the page “${title}”` : 'this page'}.`); } const spots = await Promise.all(near.map(([k]) => I.spot(k).catch(() => null))); if (mine !== turn) return;

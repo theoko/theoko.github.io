@@ -39,6 +39,17 @@ export function again(box, draw) {
   const all = () => [...box.querySelectorAll('button, a, select, input, textarea')], i = all().indexOf(document.activeElement); draw(); if (i < 0) return; const l = all(); (l[i] || l.at(-1))?.focus({ preventScroll: true });
 }
 
+/**
+ * Chrome in English throws the comma of a field for numbers away, so that "2,50" becomes 250. Where the comma was lost, a point takes its place. A browser that reads the comma itself is left alone,
+ * and so is one that keeps it and says that the field is wrong. Fields for whole numbers have no step="any" and no point.
+ */
+function comma(e) {
+  const i = e.target, said = e.data ?? ''; if (i?.type !== 'number' || i.step !== 'any' || !said.includes(',')) return; const was = i.value, lost = () => !i.validity.badInput;
+  if (said === ',') return void setTimeout(() => { if (i === document.activeElement && i.value === was && lost() && !was.includes('.')) document.execCommand('insertText', false, '.'); });
+  const m = /^[^\d,.]*(\d+),(\d{1,2})\D*$/.exec(said); if (m) setTimeout(() => { if (i.value === m[1] + m[2] && lost()) { i.value = `${m[1]}.${m[2]}`; i.dispatchEvent(new Event('input', { bubbles: true })); } });
+}
+if (typeof document !== 'undefined') document.addEventListener?.('beforeinput', comma);
+
 export function toast(msg, ms = 3200) {
   $('.toast')?.remove();
   const t = h('div', { class: 'toast', role: 'status' }, msg);

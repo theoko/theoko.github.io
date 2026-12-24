@@ -24,6 +24,12 @@ test('the next big event stands on the poster, and a city without one shows the 
   const one = front({ own: [e('2027-02-28')], near, feast }); assert.deepEqual([one.poster.day, one.coming.map(x => x.day), one.far.length], ['2027-02-28', ['2026-12-25'], 3]);
   const many = front({ own: Array.from({ length: 12 }, (_, i) => e(`2026-12-${23 + (i % 2)}`)), near: [], feast }); assert.equal(many.coming.length, 6); assert.equal(many.coming.at(-1).feast, feast, 'a full column still has the feast');
 });
+test('a great feast of today or tomorrow has the poster until an event comes first', () => {
+  const at = (today, own, f = feast) => front({ own: own.map(s => e(s)), near: [], feast: f, today }), l = at('2026-12-24', ['2026-12-31T20:00', '2027-01-10']);
+  assert.deepEqual([l.poster, l.coming.map(x => x.day)], [{ day: '2026-12-25', feast }, ['2026-12-31', '2027-01-10']]); assert.equal(at('2026-12-25', ['2026-12-31T20:00']).poster.feast, feast);
+  assert.equal(at('2026-12-23', ['2026-12-31T20:00']).poster.day, '2026-12-31', 'two days before, the event has it'); assert.equal(at('2026-12-24', ['2026-12-24T19:00']).poster.day, '2026-12-24'); assert.equal(at('2026-12-25', ['2026-12-25T19:00']).poster.event.start, '2026-12-25T19:00', 'a party on the day itself has it');
+  assert.equal(at('2026-12-26', ['2026-12-31T20:00'], { id: 'stephen', date: '2026-12-27' }).poster.day, '2026-12-31', 'a name day does not take it');
+});
 test('the sun is up on the day, and only a cap shows from two months on', () => {
   assert.deepEqual([0, 30, 60, 300, -3].map(risen), [1, 0.65, 0.3, 0.3, 1]); assert.equal(daysTo('2026-12-22', '2026-12-31T20:00'), 9); assert.equal(daysTo('2027-03-13', '2027-03-15'), 2);
 });

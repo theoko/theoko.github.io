@@ -116,5 +116,7 @@ export const first = names => names.filter(x => x.sure && !x.short).slice(0, 3).
 export function bySource(rows, ids) {
   return ids.map(id => { const l = rows.filter(r => r.id === id), said = l.filter(r => r.of != null); return { id, of: said.length && said.length === l.filter(r => r.end !== 'error').length ? said.reduce((s, r) => s + Math.max(r.of, r.read), 0) : null, read: l.reduce((s, r) => s + r.read, 0), end: ['error', 'limit', 'loose', 'all'].find(e => l.some(r => r.end === e)) || 'all', error: l.find(r => r.error)?.error || null }; });
 }
+/** The lanes of a search with what was read in each of them since. When a name is taken out again, its count goes with it. */
+export const reached = (lanes, rows) => lanes.map(l => { const once = l.once ?? l.found, n = Math.max(once, bySource(rows, [l.id])[0].read); return n === l.found ? l : { ...l, once, found: n }; });
 /** passes from counted(), with a name when they looked under another one. Returns 'none' without another name, 'little' when the last name brought next to nothing, 'more' when it brought a lot, else 'some'. */
 export function saturation(passes) { const l = passes.filter(p => p.name && p.found > 0), x = l.at(-1); if (!x) return 'none'; const part = x.fresh / x.found; return part <= 0.05 || x.fresh <= 2 ? 'little' : part >= 0.3 ? 'more' : 'some'; }

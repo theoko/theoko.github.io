@@ -17,9 +17,12 @@ export function titleOf(page, c, lang) {
  * What stands large under the title, and the few lines beside it. `own` are the big events of the city, soonest first, `near` those of the cities around, `feast` the next feast day.
  * A city without a festival, dance or show of its own shows the feast. The feast is never left out, and the cities around get the more room the less is on here. What began on an earlier day is "on" and stands under today,
  * and an exhibition that has been open for days comes after what is still to begin. `begun` tells whether an event has begun: in a city to the west it can still be the evening before.
+ * A great feast of today or tomorrow has the poster when it comes before the first of the events.
  */
+const GREAT = new Set(['christmas', 'basil', 'theophany', 'annunciation', 'friday', 'pascha', 'dormition', 'ohi']);
 export function front({ own, near, feast, today = '', begun = () => true }, rows = 6) {
-  const at = event => { const day = event.start.slice(0, 10), on = day < today && begun(event); return { day: on ? today : day, on, event }; }, open = e => e.type === 'stage' && at(e).on, [big, ...rest] = [...own].sort((a, b) => open(a) - open(b)), far = near.slice(0, Math.max(2, rows - 1 - rest.length)).map(x => ({ ...x, ...at(x.event) })), holy = { day: feast.date, feast };
+  const at = event => { const day = event.start.slice(0, 10), on = day < today && begun(event); return { day: on ? today : day, on, event }; }, open = e => e.type === 'stage' && at(e).on, [big, ...rest] = [...own].sort((a, b) => open(a) - open(b)), far = near.slice(0, Math.max(2, rows - 1 - rest.length)).map(x => ({ ...x, ...at(x.event) })), holy = { day: feast.date, feast }, first = !big || (GREAT.has(feast.id) && [0, 1].includes(daysTo(today, feast.date)) && feast.date < at(big).day);
+  if (big && first) return { poster: holy, coming: [big, ...rest].slice(0, rows - far.length).map(at), far };
   return { poster: big ? at(big) : holy, coming: big ? [holy, ...rest.slice(0, rows - 1 - far.length).map(at)].sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0)) : [], far };
 }
 export const daysTo = (from, day) => Math.round((Date.parse(day.slice(0, 10)) - Date.parse(from.slice(0, 10))) / 864e5);

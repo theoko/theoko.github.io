@@ -270,3 +270,5 @@ const of = (k, r) => [TRAIT[k](r)].flat().filter(Boolean);   // a day can have t
 export const logFilters = all => [['result', 'Result'], ['side', 'Side'], ['reason', 'Exit'], ['day', 'Day'], ['news', 'News']].map(([k, label]) => { const m = new Map(); for (const r of all) for (const v of of(k, r)) m.set(v, (m.get(v) || 0) + 1); const l = [...m]; return [k, label, k === 'day' ? l.sort((a, b) => DAY.indexOf(a[0]) - DAY.indexOf(b[0])) : l.sort((a, b) => b[1] - a[1])]; }).filter(x => x[2].length);
 /** Choices of one kind add up, and different kinds narrow each other. A kind with nothing chosen does not count. */
 export const pickLog = (all, on) => all.filter(r => Object.entries(on).every(([k, s]) => !s?.size || of(k, r).some(v => s.has(v))));
+/** How many sessions each choice of one kind has under what is chosen of the other kinds: a Map from choice to number. With only the traded days shown, “Monday” counts the traded Mondays. */
+export const logCounts = (all, on, key) => new Map(logFilters(pickLog(all, { ...on, [key]: null })).find(x => x[0] === key)?.[2]);

@@ -8,7 +8,7 @@ import { hold } from './hold.js';
 const kept = new Map(), nf = n => n.toLocaleString('en-US'), HEAD = 'Is this everything?', listed = l => (l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0] || ''), few = l => (l.length > 3 ? `${l.slice(0, 2).join(', ')} and ${l.length - 2} more` : listed(l)), name = id => SOURCES[id].name.replace(/ papers$/, '');
 const END = { all: 'Read to the end', limit: 'Has more', loose: 'The rest no longer fits', error: 'Stopped answering' };
 /**
- * m: the manifest of the search. page: at, when the search ran; results(), what is on the page; set(results, names, seen) puts more there, seen being how many different pages were read; known(keys) remembers them; adopt(names) writes names into the subject.
+ * m: the manifest of the search. page: at, when the search ran; results(), what is on the page; set(results, names, seen, rows) puts more there, seen being how many different pages were read and rows what each source gave; known(keys) remembers them; adopt(names) writes names into the subject.
  * Nothing is asked before the button is pressed.
  */
 export function deepBox(m, page) {
@@ -18,16 +18,16 @@ export function deepBox(m, page) {
   async function look(phrases, name) {
     S.busy = `Reading ${few(phrases.map(p => `“${p}”`))} in ${m.sources.length} ${m.sources.length === 1 ? 'source' : 'sources'}`; S.stop = false; S.live = new Map(); S.draw(); const M = subject();
     const r = await pass(M, phrases, { stop: () => S.stop, onRow: x => { S.live.set(`${x.id} ${x.phrase}`, x); S.tell(); }, onWait: (id, ms) => S.tell(`${name(id)} allows only a few searches a minute, so this waits ${Math.ceil(ms / 1000)} seconds for it.`) });
-    const t = name && meant(page.results(), r.items, m.phrases, name, M), a = add(page.results(), t ? t.items : r.items, M); if (t?.left) S.rest.set(name, r.items); if (t?.words.length) S.words = t.words; S.rows.push(...r.rows); S.passes.push({ name, keys: a.keys, left: t?.left || 0 }); S.busy = ''; for (const x of r.items) S.all.add(keyOf(x.url)); page.set(a.results, M.also, S.all.size); page.known(a.keys);
+    const t = name && meant(page.results(), r.items, m.phrases, name, M), a = add(page.results(), t ? t.items : r.items, M); if (t?.left) S.rest.set(name, r.items); if (t?.words.length) S.words = t.words; S.rows.push(...r.rows); S.passes.push({ name, keys: a.keys, left: t?.left || 0 }); S.busy = ''; for (const x of r.items) S.all.add(keyOf(x.url)); page.set(a.results, M.also, S.all.size, S.rows); page.known(a.keys);
   }
   S.tell = said => { status.textContent = said || `${S.busy}. ${nf([...S.live.values()].reduce((s, x) => s + x.read, 0))} read so far.`; };
   async function start() {
     S.all = new Set(page.results().map(r => r.key)); S.passes = [{ name: null, keys: new Set(S.all) }]; const names = namesOf(m), done = look(m.phrases, null); const n = await names; S.names = n.names; S.from = n.from; S.lost = n.error; await done; for (const x of first(S.names)) { if (S.stop) break; S.also.push(x); await look([x], x); } S.draw();
   }
   /** The results under a name that seemed to speak of something else, after all. */
-  function rest(x) { const M = subject(), a = add(page.results(), S.rest.get(x), M); S.rest.delete(x); S.passes = S.passes.map(p => (p.name === x ? { ...p, keys: a.keys, left: 0 } : p)); page.set(a.results, M.also, 0); S.draw(x); }
+  function rest(x) { const M = subject(), a = add(page.results(), S.rest.get(x), M); S.rest.delete(x); S.passes = S.passes.map(p => (p.name === x ? { ...p, keys: a.keys, left: 0 } : p)); page.set(a.results, M.also, 0, S.rows); S.draw(x); }
   async function under(x) { if (S.busy || S.also.includes(x)) return; S.also.push(x); await look([x], x); S.draw(x); }
-  function without(x) { S.also = S.also.filter(n => n !== x); S.rest.delete(x); S.passes = S.passes.filter(p => p.name !== x); S.rows = S.rows.filter(r => r.phrase !== x); const M = subject(); page.set(again(page.results(), M), M.also, 0); S.draw(x); }
+  function without(x) { S.also = S.also.filter(n => n !== x); S.rest.delete(x); S.passes = S.passes.filter(p => p.name !== x); S.rows = S.rows.filter(r => r.phrase !== x); const M = subject(); page.set(again(page.results(), M), M.also, 0, S.rows); S.draw(x); }
 
   const intro = () => h('div', { class: 'row between' }, h('div', {}, h('h3', {}, HEAD), h('p', { class: 'small muted' }, `A search reads the first ${m.perSource} results that each source has for each phrase. This reads on until a source has nothing more, then looks under the other names of the subject, and says how much was new each time.`)), h('button', { class: 'btn sm', type: 'button', onclick: start }, 'Keep looking'));
   const table = (head, rows, cls) => h('div', { class: 'tw' }, h('table', { class: cls }, h('thead', {}, h('tr', {}, head.map((x, i) => h('th', { class: i > 0 && i < 3 && 'num' }, x)))), h('tbody', {}, rows)));

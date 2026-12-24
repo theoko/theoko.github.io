@@ -37,7 +37,8 @@ export function nights(st, now = Date.now()) {
   }
   // What was counted in the drawer. Two events on one evening are one night, so what was missing or too much adds up.
   for (const p of st.past) { const n = p.till && m.get(p.till.day); if (n && Number.isFinite(p.till.off)) n.off = cents((n.off || 0) + p.till.off); if (n?.bare && p.till.card > 0) n.card = p.till.card; }
-  return [...m.values()].map(n => ({ ...n, over: !!n.bare || n.last < st.night.started || (!st.practice && endOf(n.day) <= now) })).sort((a, b) => (a.day < b.day ? 1 : -1));
+  // Whoever closes a night at four in the morning sees at once what still hangs, and not only after seven.
+  return [...m.values()].map(n => { const over = !!n.bare || n.last < st.night.started || (!st.practice && endOf(n.day) <= now); return { ...n, over, left: over && !n.bare ? n.coats - n.back : n.left }; }).sort((a, b) => (a.day < b.day ? 1 : -1));
 }
 const BREAK = 4 * HOUR;
 /** A night that nobody closed: { day, at }, or null. It ended with the last coat that came or went before a long break, if the break led into another night. */

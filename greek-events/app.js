@@ -330,6 +330,9 @@ function drawCalendar() {
     mem.set('own', dedupe([...own().filter(x => x.city !== cur.id), ...own().filter(x => x.city === cur.id), ...l.map(x => ({ ...x, city: cur.id }))])); toast(t('ownOk')(l.length)); draw(); } }), own().some(e => !e.added) && h('div', {}, h('button', { class: 'btn sm', type: 'button', onclick: () => { mem.set('own', own().filter(e => e.added)); draw(); } }, t('remove'))))));
 }
 const draw = () => ({ events: drawEvents, feasts: drawFeasts, food: drawFood, places: drawPlaces, calendar: drawCalendar })[tab]();
+/** A page that stays open past midnight in its city moves on to the new day. Whoever is correcting an event is left alone until that is done. */
+let turned = ''; const midnight = () => { if (!cur || cur.loading || editing || document.hidden) return; const now = today(); if (turned && turned !== now) draw(); turned = now; };
+setInterval(midnight, 30000); document.addEventListener('visibilitychange', midnight);
 /** The pages stand behind a # in the address, so that each has a link of its own and Back goes to the one before. */
 function show(id) {
   tab = PAGES.includes(id) ? id : 'events'; for (const p of $$('[data-panel]')) p.hidden = p.dataset.panel !== tab; const nav = $('.site-nav');

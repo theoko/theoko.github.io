@@ -89,8 +89,8 @@ footer p.label{margin-top:40px;font:500 11px/1.2 var(--mono)}
 @media (max-width:900px){.row{grid-template-columns:44px minmax(0,1fr)}.body{grid-column:2}.legend{display:none}.nav .lnk{display:none}}
 @media (max-width:560px){body{font-size:16px}.eyebrow{letter-spacing:.12em;font-size:10px}.row{grid-template-columns:1fr;gap:14px}.more{grid-template-columns:minmax(0,1fr)}.body{grid-column:auto}.num{line-height:1}}
 </style>
-<script type="importmap">{"imports":{"./assets/now.js":"./assets/now.js?v=5920d02a","./assets/lib/dom.js":"./assets/lib/dom.js?v=3ec43d15","./assets/lib/data.js":"./assets/lib/data.js?v=58d0b26c"}}</script>
-<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin><link rel="modulepreload" href="assets/now.js?v=5920d02a"><link rel="modulepreload" href="assets/lib/dom.js?v=3ec43d15"><link rel="modulepreload" href="assets/lib/data.js?v=58d0b26c">
+<script type="importmap">{"imports":{"./assets/now.js":"./assets/now.js?v=5920d02a","./assets/lib/dom.js":"./assets/lib/dom.js?v=c4550202","./assets/lib/data.js":"./assets/lib/data.js?v=58d0b26c"}}</script>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin><link rel="modulepreload" href="assets/now.js?v=5920d02a"><link rel="modulepreload" href="assets/lib/dom.js?v=c4550202"><link rel="modulepreload" href="assets/lib/data.js?v=58d0b26c">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -226,6 +226,9 @@ footer p.label{margin-top:40px;font:500 11px/1.2 var(--mono)}
       if(!moved)break}
     // Where the names do not fit above the text, the page does without the map.
     if(!wide){const y=nodes.filter(n=>n.show).map(n=>n.by),lo=Math.min(...y),hi=Math.max(...y);if(hi-lo>B-T)nodes=edges=[];else for(const n of nodes)n.by+=Math.max(T-lo,0)+Math.min(B-hi,0)}
+    // A dot without a name of its own keeps clear of the names, and of the few pixels by which everything drifts.
+    const names=nodes.filter(n=>n.show).map(box),clear=n=>!names.some(([a,b,c,d])=>n.bx>a-7&&n.bx<c+7&&n.by>b-7&&n.by<d+7);
+    for(const n of nodes)if(!n.show&&!clear(n)){const y=n.by;for(let d=2;d<90;d+=2){n.by=y-d;if(clear(n))break;n.by=y+d;if(clear(n))break}}
     for(const n of nodes){n.x=n.bx;n.y=n.by}
   }
   function size(){

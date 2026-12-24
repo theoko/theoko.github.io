@@ -61,7 +61,7 @@ export function finder({ names, gauges, owners, label = 'Ticker or name', button
     const me = ++turn; said.textContent = 'Looking it up'; let l, g; try { [l, g] = await Promise.all([find(q, 5000), gauges().catch(() => null)]); } catch { return void (me === turn && (said.textContent = LOST)); }
     if (me !== turn || location.hash !== page) return; if (!l.length) return void (said.textContent = none(q)); if (!l[0].near) return go(l[0].t); said.textContent = near(q); box.focus(); show(l, g, q);
   };
-  return h('form', { class: 'finder', role: 'search', onsubmit: send }, h('div', { class: 'find-row' }, h('svg', { class: 'icon', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('circle', { cx: 11, cy: 11, r: 6.5 }), h('path', { d: 'M16 16l4.5 4.5' })), box, button && h('button', { class: 'btn primary', type: 'submit' }, button)), list, said);
+  return h('form', { class: 'finder', role: 'search', onsubmit: send }, h('div', { class: 'find-row' }, h('svg', { class: 'icon', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('circle', { cx: 11, cy: 11, r: 6.5 }), h('path', { d: 'M16 16l4.5 4.5' })), box, button && h('button', { class: 'btn primary', type: 'submit' }, button)), h('div', { class: 'find-drop' }, said, list)); // what it says stands over the list, never behind it
 }
 /** One number on a line from fear to greed. */
 export const scale = (v, rough, today) => h('div', { class: 'gbar' }, h('b', {}, v), h('span', { class: 'scale', 'aria-hidden': 'true' }, h('i', { class: toneOf(v), style: `left:${v}%` })), h('small', {}, wordOf(v) + (today ? ', today' : rough ? ', roughly' : '')));

@@ -11,6 +11,7 @@ A new design for the home page and all eleven projects. They share one frame: th
 - On the map the names of the projects can be pressed, not only the dots beside them. On small phones the names no longer lie across the headline.
 - Printed or saved as a PDF, the page shows all projects. Before, they were missing until somebody had scrolled to them.
 - Greek places to eat and shop are counted without those that Greek Events leaves out because they are not Greek.
+- The dots without a name keep clear of the names on a small screen, so that a name can be read and pressed.
 
 ### Stock Trends
 - Fear and greed for every stock with enough prices. The first page shows CNN's index for the market on a dial and a field for one stock. A stock's page says whether it was in fear or in greed, on which day, and why, in three short sentences. Funds such as VOO, VTI and ARKK have a page too.
@@ -21,6 +22,8 @@ A new design for the home page and all eleven projects. They share one frame: th
 - How a purchase or a sale came about stands next to each trade of insiders, and the page of a stock says it in a sentence.
 - Repaired: the day and the price beside it did not belong together on many pages. A large fall on the day of results could be told as "less than 5%" when no price was known or when two days added up. Preferred shares, warrants and notes of a bank showed the number of another company or of the bank. A possible share split is named with both of its weeks. A reading of CNN shows its day and hour, and one of more than four days ago is told in the past and names its own day.
 - The calculator, the page of puts and the readings on the page about the market are about stocks only. Live options of other markets are in the 0DTE Research Lab.
+- In the list of fear and greed a share whose price about halved within a week is marked as a possible split, with the week, because its fear can come from that alone.
+- A word in Greek letters finds nothing in the filters by ticker or name. Before, it was passed over and the whole list stood there. "Did you mean one of these?" stands above the names in the bar and no longer under them.
 
 ### Argus
 - Opens with one question, one field and a hundred eyes instead of 222 results that nobody asked for. Whoever keeps subjects still gets the one that was open last.
@@ -30,6 +33,7 @@ A new design for the home page and all eleven projects. They share one frame: th
 - Words in Hebrew, Japanese and Korean ask the Wikipedia of that language, as Greek ones do since 3.79.0. Apostrophes and hyphens of any kind are the same.
 - A retracted paper counts less also when people discuss it. "Is this everything?" writes only into its own subject.
 - Places can be used on a phone, shows most opening hours in words, reads hours typed as "Mo-fr", and says when a shared link is cut off or the map does not load.
+- A quick press of Search takes the words that stand in the field, also when the last change is a moment old. After a deep search the row of sources counts what was read in each of them since.
 
 ### Greek Events
 - The title is a sentence, "What's on in New York", and the city in it is the control that changes it. The next celebration stands large under it, above the row with the next 14 days. On a phone a feast of today or tomorrow stands over it, with the way to the hours of the services.
@@ -37,6 +41,7 @@ A new design for the home page and all eleven projects. They share one frame: th
 - Services of two churches with one name stand under the right one. When a parish holds a service in another church, the hours of the feast say where.
 - The search finds English titles by Greek words, forgives accents, apostrophes and the order of words, and says how many services and classes it also finds.
 - Days written one by one ("June 4, 5 & 6") are read as first and last day. When the organizer gave no end, the calendar entry says that its two hours are a guess.
+- A great feast of today or tomorrow, such as Christmas, stands large under the title when it comes before the next celebration. A page that stays open changes its day at midnight.
 
 ### Dev Env AI
 - One sentence goes in and the commands come out while you type, for macOS, Windows, Ubuntu or Debian, Fedora and Arch. The imitation of an editor window is gone.
@@ -62,6 +67,7 @@ A new design for the home page and all eleven projects. They share one frame: th
 - Option Spreads is now called Price a trade and stands beside the 3:30 spread. You pick what you expect of the price, and one sentence says what the trade can make and lose.
 - Results count only sessions that are over. When Binance does not answer, Coinbase now fills in on weekday mornings too.
 - Every entry is 0.25 points worse than the close. Below a price of 2,500 these points now shrink with the price, because on a share of $40 they were more than the whole stop. Results for Ether change a little, and forward tests that already run keep their numbers.
+- The numbers on the buttons over the list of trades say how many each one shows together with the other choices.
 
 ### GetMyCoat
 - The first page shows the whole idea: press the button, the ticket tears, one half stays on the hanger and the other goes to the guest's phone. The same night goes on as practice, one step at a time.
@@ -71,6 +77,8 @@ A new design for the home page and all eleven projects. They share one frame: th
 - A ticket link that lost its end says so in the guest's language and shows no other ticket. Another language keeps what a guest has typed.
 - Repaired: going Back in Safari could bring up an old list, and the next coat then erased the newer ones. The count of the drawer stays with its evening when the last guest leaves after 7 in the morning.
 - From this version on, a later one that arrives over a weak line no longer keeps the desk from opening: the version before it goes on until the new one is complete.
+- When a night is closed, the coats that still hang count as left behind at once. On a small phone the whole form with its button stands above the menu.
+- A comma in a price counts as a decimal point in every number field, typed or pasted. This holds for the other projects too.
 
 ### Filing search
 - Opens with a made-up report from which the sentences with an amount are lifted out. Beside every sentence that was left out stands why.

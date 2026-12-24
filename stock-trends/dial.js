@@ -84,12 +84,12 @@ const NAMES = new Map(Object.entries(CALLED)); for (const [name, t] of Object.en
 const ready = all => { if (read.get(all)?.rows.length !== all.length) read.set(all, { at: all.filter(x => x[1]), rows: all.map(([t, , c]) => { const n = plain(c), also = plain(NAMES.get(t) || ''); return { t, c, T: tight(plain(t)), n: ' ' + n, N: tight(n), also: ' ' + also, A: tight(also), one: n.split(' ')[0] }; }) }); return read.get(all); };
 /**
  * Whether a row fits what somebody typed into a filter: by the rule of has() in names.js, which alone decides about everyday names such as P&G, or because every typed word begins a word of one of its texts or of what people call the company, when a text is its ticker.
- * Dots, accents and apostrophes do not matter, words joined by a sign stay together ("at&t"), and a space may be missing ("tmobile"), but never between two texts.
+ * A word in letters that no text here has, such as Greek ones, finds nothing. Dots, accents and apostrophes do not matter, words joined by a sign stay together ("at&t"), and a space may be missing ("tmobile"), but never between two texts.
  */
 export function matches(typed, ...texts) {
-  const Q = plain(typed); if (!Q || (tight(Q).length > 1 && has(typed, ...texts))) return true; if (Object.hasOwn(EVERYDAY, flat(typed))) return false;
+  const Q = plain(typed); if (!Q) return has(typed, ...texts); if (tight(Q).length > 1 && has(typed, ...texts)) return true; if (Object.hasOwn(EVERYDAY, flat(typed))) return false;
   const l = texts.map(x => ' ' + plain(NAMES.has(x) ? `${x} ${NAMES.get(x)}` : x || '')), glued = q => q.length > 3 && l.some(s => { const w = s.split(' '); return w.some((_, i) => w.slice(i, i + 5).join('').startsWith(q)); });
-  return typed.trim().split(/\s+/).map(plain).every(w => l.some(s => s.includes(' ' + w)) || glued(tight(w))) || glued(tight(Q));
+  return typed.trim().split(/\s+/).every(t => { const w = plain(t); return w ? l.some(s => s.includes(' ' + w)) || glued(tight(w)) : !/[\p{L}\p{N}]/u.test(t); }) || (!/[^\P{L}\p{Script=Latin}]/u.test(typed) && glued(tight(Q)));
 }
 /** Letters to change, add, drop or swap to get from one word to the other, or more than `most`. */
 export function apart(a, b, most) {
