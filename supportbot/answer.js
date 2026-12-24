@@ -12,10 +12,11 @@ export function passages(hits, link, most = 24) {
 }
 /** The rules that supportbot gives to Claude, answer.py in github.com/theoko/llm-app-build, for the documentation called `name`. */
 export const rules = name => `You answer questions about ${name} using only the numbered sources you are given. Cite every claim with its source number in square brackets, like [2]. Keep answers under 120 words and include a short code example when the sources have one. If the sources do not contain the answer, reply exactly: I don't know based on the docs.`;
+/** A section as Markdown, up to a length. A cut inside an example closes it. */
+export const textOf = (s, most = 4000) => { const t = s.blocks.map(b => (b.kind === 'code' ? '```' + b.lang + '\n' + b.text + '\n```' : b.kind === 'li' ? '- ' + b.text : b.text)).join('\n\n'); if (t.length <= most) return t; const cut = t.slice(0, most).replace(/\s+\S*$/, ''); return cut + (cut.split('```').length % 2 ? '' : '\n```') + '\n[…]'; };
 /** The question with its sources, to paste into any assistant. Unlike the first version it carries the examples of code. */
 export function promptFor(name, question, hits, link) {
-  const of = s => s.blocks.map(b => (b.kind === 'code' ? '```' + b.lang + '\n' + b.text + '\n```' : b.kind === 'li' ? '- ' + b.text : b.text)).join('\n\n').slice(0, 4000);
-  const l = [...new Set(hits.flatMap(x => [x.section, x.code, x.more[0]]).filter(Boolean))].slice(0, 6); return `${rules(name)}\n\n<sources>\n${l.map((s, i) => `[${i + 1}] ${s.path}, ${s.heading}${link(s) ? ` (${link(s)})` : ''}\n${of(s)}`).join('\n\n')}\n</sources>\n\nQuestion: ${question}`;
+  const l = [...new Set(hits.flatMap(x => [x.section, x.code, x.more[0]]).filter(Boolean))].slice(0, 6); return `${rules(name)}\n\n<sources>\n${l.map((s, i) => `[${i + 1}] ${s.path}, ${s.heading}${link(s) ? ` (${link(s)})` : ''}\n${textOf(s)}`).join('\n\n')}\n</sources>\n\nQuestion: ${question}`;
 }
 /** For the model in the browser, which gets the numbered passages without code. */
 export const SMALL_RULES = 'You answer a question about software. Use only the numbered passages you are given. Do not add facts, names or numbers that are not in them. Write two to four plain sentences in English, the direct answer first. After each statement write the number of its passage in square brackets, such as [2]. If the passages do not answer the question, write only: NO ANSWER. No headings, no lists, no code blocks.';

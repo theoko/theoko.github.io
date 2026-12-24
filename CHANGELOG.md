@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.67.0 (2026-12-24)
+
+- Claude can ask supportbot by itself. The program `supportbot/mcp.mjs` gives it three tools: ask a documentation, read a whole page, and list the pages. It answers for FastAPI, for any public repository on GitHub, and for folders of your own that you name when you start it. The text comes word for word with its code and a link, and Claude hears when the docs may not have the answer. It opens no port, needs no key, and reads only the folders that you name.
+- The page of supportbot says how to connect it and shows the exact text that Claude gets for a question.
+- Corrected: a link around a name of code, such as the one to `orjson`, stood in the text of supportbot with its brackets and its address. That was so in 80 places.
+
 ## 3.66.0 (2026-12-24)
 
 - supportbot finds more. 125 new questions were written before the ranking was changed, single words and "What is …?" among them. On the 45 that stayed aside and have an answer in the documentation, the right page comes first 30 times and is among the first three 37 times. The ranking of 3.64.0 managed 28 and 35, the first version 21 and 34. The gain on unseen questions is small. They gave 30 and 36 at the first count; three small changes came after it.

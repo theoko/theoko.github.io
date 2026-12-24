@@ -1,13 +1,9 @@
 // The section "Ask from Claude" of Argus: how to connect the program in mcp.mjs, what Claude can ask, and the exact text that it gets.
 import { h, fill } from '../assets/lib/dom.js';
+import { command } from '../assets/lib/command.js';
 import { AskError } from '../assets/lib/tools.js';
 import { TOOLS, asker } from './ask.js';
 
-/** A command with a button that copies it. Where copying is not allowed, the text gets selected instead. */
-function command(s) {
-  const code = h('pre', { tabindex: 0 }, s), b = h('button', { class: 'btn sm', type: 'button', onclick: async () => { try { await navigator.clipboard.writeText(s); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren(code); b.textContent = 'Selected'; } setTimeout(() => { b.textContent = 'Copy'; }, 1600); } }, 'Copy');
-  return h('div', { class: 'stack' }, code, h('div', { class: 'row' }, b));
-}
 const DESKTOP = JSON.stringify({ mcpServers: { argus: { command: 'node', args: ['/the/folder/theoko.github.io/argus/mcp.mjs'] } } }, null, 2);
 /** subject() gives the manifest that is in the form at that moment. */
 export function claudePage(box, subject) {
