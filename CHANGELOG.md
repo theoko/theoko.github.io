@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 3.80.0 (2026-12-24)
+
+- Stock Trends: the search boxes over the tables know the names that people use. "Google" and "Facebook" found no trade of a House member, because the reports say Alphabet and Meta. The name of a state finds the trades of its members.
+- Dev Env AI understands a request in Greek, such as «περιβάλλον για Python με Django και PostgreSQL».
+- Dev Env AI has an answer for a request that names no tool. "Build a website" or "a game" came back with "No known tool in that text". The page now shows the ways to do it, says what speaks for each one, and leaves the choice to the visitor. A plan without the database that the request asks for offers the five it knows.
+- Dev Env AI: "statistics in R" and "a program in C" are read, and Claude Code, XAMPP, IntelliJ IDEA, PyCharm and WSL lead to their own instructions.
+- Dev Env AI: on a phone the page goes to the answer when a request names no tool. The answer stood below the form, out of sight.
+- Dev Env AI: Fedora 45 has no package for RStudio and .NET 8 any more, which the real installs found. RStudio leads to its own download there, and the plan gives .NET 10 and says so.
+
 ## 3.79.0 (2026-12-24)
 
 - Argus takes a whole sentence. "What do people say about Claude Code this month?" was searched word for word and found nothing. It now looks for "Claude Code" in the last month, "papers on sleep" asks the two sources of papers, and "Claude Code vs Cursor" looks for both. The page says what it made of the sentence, and quotes keep one as it is. It works in Greek too.

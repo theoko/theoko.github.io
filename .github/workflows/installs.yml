@@ -53,7 +53,7 @@ jobs:
         run: node scripts/try-plan.mjs ${{ matrix.system }}
       - name: A line that somebody names is the one that comes
         if: ${{ !cancelled() }}
-        run: node scripts/try-plan.mjs ${{ matrix.system }} node@20 python@3.11 java@17 dotnet@8 ${{ matrix.system == 'linux' && 'postgres@16' || '' }}
+        run: node scripts/try-plan.mjs ${{ matrix.system }} node@20 python@3.11 java@17 ${{ matrix.system == 'fedora' && 'dotnet@10' || 'dotnet@8' }} ${{ matrix.system == 'linux' && 'postgres@16' || '' }}
 
   start:
     runs-on: ubuntu-latest

@@ -1,4 +1,5 @@
 // Which listed company a name means. The list of the SEC has every company under the name it files with, often several times, once for each of its tickers. No DOM here.
+import { plain } from '../assets/lib/alike.js';
 
 /** Names that people use and the SEC does not. */
 const CALLED = {
@@ -29,4 +30,16 @@ export function findCompany(all, q) {
   const n = flat(q), sym = String(q || '').toUpperCase().trim().replace(/[\s./]+/g, '-'); if (!n) return null; const exact = all.find(x => x[0] === sym) || firmOf(all, q); if (exact) return exact;
   const pick = fits => home(all, shortest(listOf(all).filter(o => fits(o.s)).map(o => o.x))), fits = part => pick(s => s.includes(part)), starts = part => pick(s => s.startsWith(part));
   return starts(` ${n} `) || starts(` ${n}`) || (n.length > 2 && (fits(` ${n} `) || fits(` ${n}`) || fits(n))) || null;
+}
+
+const STATES = Object.fromEntries('AL Alabama,AK Alaska,AZ Arizona,AR Arkansas,CA California,CO Colorado,CT Connecticut,DE Delaware,DC District of Columbia,FL Florida,GA Georgia,HI Hawaii,ID Idaho,IL Illinois,IN Indiana,IA Iowa,KS Kansas,KY Kentucky,LA Louisiana,ME Maine,MD Maryland,MA Massachusetts,MI Michigan,MN Minnesota,MS Mississippi,MO Missouri,MT Montana,NE Nebraska,NV Nevada,NH New Hampshire,NJ New Jersey,NM New Mexico,NY New York,NC North Carolina,ND North Dakota,OH Ohio,OK Oklahoma,OR Oregon,PA Pennsylvania,PR Puerto Rico,RI Rhode Island,SC South Carolina,SD South Dakota,TN Tennessee,TX Texas,UT Utah,VT Vermont,VA Virginia,WA Washington,WV West Virginia,WI Wisconsin,WY Wyoming'.split(',').map(s => [s.slice(3).toLowerCase(), s.slice(0, 2)]));
+/** Two tickers of one company, for the names in the table above. */
+const TWIN = { GOOGL: 'GOOG', 'BRK-B': 'BRK-A' };
+/**
+ * Does a row of a table fit what somebody typed into its search box? All the words have to be in it, in any order and without minding accents.
+ * A name that people use finds the row by its ticker as well, "google" those of GOOGL, and the name of a state finds the members of the House by their district, such as TX12.
+ */
+export function has(q, ...fields) {
+  const n = flat(q); if (!String(q || '').trim()) return true; const f = fields.map(x => String(x ?? '')), all = plain(f.join(' ')); if (plain(q).trim().split(/\s+/).every(w => all.includes(w))) return true;
+  const t = Object.hasOwn(CALLED, n) ? CALLED[n] : null, st = STATES[n]; return Boolean((t && f.some(x => x === t || x === TWIN[t])) || (st && f.some(x => x.slice(0, 2) === st && /^[A-Z]{2}\d\d$/.test(x))));
 }

@@ -16,7 +16,7 @@ import { worth, worthBlock, worthCards, worthSentence } from './value-page.js';
 import { curveBlock, rates } from './curve-page.js'; import { yearBox } from './year-page.js'; import { listOf } from './compare.js';
 import { ACCURACY, followingPage, setup, star, whatIsNew } from './following-page.js';
 import { heldTickers, holdings } from './holdings-page.js';
-import { findCompany, itemWords, lastClose, nextResults } from './following.js';
+import { findCompany, itemWords, lastClose, nextResults } from './following.js'; import { has } from './names.js';
 import { agents, verdict, counted, buysByCompany, leaning, holding, together, indexReturn } from './market.js';
 import { WAYS, outside } from './deals.js'; import { SOLD, chosen } from './sales.js';
 
@@ -26,7 +26,6 @@ const spin = (host, t) => fill(host, h('div', { class: 'panel row' }, h('span', 
 const fail = (host, t) => fill(host, h('div', { class: 'note bad' }, t));
 const link = (href, t) => h('a', { href, target: '_blank', rel: 'noopener' }, t);
 const metric = (k, v, c) => h('div', {}, h('div', { class: 'k' }, k), h('div', { class: 'v ' + (c || '') }, v));
-const has = (q, ...f) => !q || q.toLowerCase().split(/\s+/).every(w => f.some(x => String(x || '').toLowerCase().includes(w)));
 /** Marks the link of the part of a page that is open. */
 const tabsOf = (id, hash) => { for (const l of $(id).children) { const on = l.hash === hash; l.classList.toggle('on', on); if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); } };
 const debounce = (f, ms = 180) => { let t; return () => { clearTimeout(t); t = setTimeout(f, ms); }; };

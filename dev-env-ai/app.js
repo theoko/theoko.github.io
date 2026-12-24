@@ -4,7 +4,7 @@ import { address, readRepo, ASIDE, WANT, NAME_ONLY } from './github.js';
 import { holesBox } from './holes-box.js';
 import { OS, readProject, guideAsks, plan, script, ask, promptFix } from './planner.js'; import { undo, undoScript } from './undo.js';
 import { SLUGS, probe, readProbe, support } from './doctor.js'; import { FRAMEWORKS, settle } from './frameworks.js';
-import { TOOLS, intoPath } from './registry.js'; import { same, WHOLE } from './move.js'; import { agree, wish } from './wish.js'; import { catalog, gather } from './catalog.js';
+import { TOOLS, intoPath } from './registry.js'; import { same, WHOLE } from './move.js'; import { agree, wish } from './wish.js'; import { goalsIn, having, inEnglish } from './goals.js'; import { catalog, gather } from './catalog.js';
 import { hasHeadings, isGuide, readGuide, forOs, envFile, SAMPLE } from './guide.js';
 import { explain, isError, SAMPLE as BROKEN } from './errors.js';
 import { projectFiles, zip } from './files.js'; import { editorFiles, putInto } from './tasks.js';
@@ -175,6 +175,7 @@ function show() {
   if (text !== was) { log(`📋 ${p.steps.length} ${p.steps.length === 1 ? 'tool' : 'tools'} for ${OS[os]}: ${p.steps.map(s => s.name).join(', ')}`); if (auto.length) log(`➕ Added because others need ${auto.length === 1 ? 'it' : 'them'}: ${auto.map(s => s.name).join(', ')}`); for (const m of manual) log(`⚠️ ${m.name} has no package for ${OS[os]}`); log(`✅ ${file()} is ready. ${run.length} ${run.length === 1 ? 'command' : 'commands'}, none was run.`); }
   fill($('#out'), h('div', { class: 'row between' }, h('h1', { class: 'tally' }, `${p.steps.length} ${p.steps.length === 1 ? 'tool' : 'tools'} for ${OS[os]}${auto.length ? `, ${auto.length} added because others need ${auto.length === 1 ? 'it' : 'them'}` : ''}`), h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: () => { tab = 'code'; editor(); } }, `Open ${file()}`), h('button', { class: 'btn sm primary', type: 'button', onclick: save }, 'Download script'))),
     notes.length > 0 && h('div', { class: 'note' }, notes.map(n => h('div', {}, n))), cur.others?.length > 0 && h('div', { class: 'note' }, unknown(cur.others)),
+    cur.said && goalsIn(cur.said, cur.tools, cur.others?.length).map(goal => ways(goal, way => { for (const t of wish(way).tools) { cur.tools.push(t); cur.why.set(t, 'You chose it'); } log(`➕ ${way}, for ${goal.name}`); show(); })),
     g?.asks.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, 'Ask a person first'), h('ul', {}, g.asks.map(a => h('li', {}, a)))),
     p.steps.length > 0 && !found && h('div', { class: 'note row between' }, h('span', {}, 'Some of these may already be on this computer.'), h('button', { class: 'btn sm', type: 'button', onclick: checkPc }, 'Check this computer')),
     here.length > 0 && h('div', { class: 'panel stack' }, h('h3', {}, todo.length ? 'Already here' : 'Everything is already here'), h('div', { class: 'tw' }, h('table', {}, h('tbody', {}, here.map(x => { const l = life(x.id, x.version); return h('tr', {}, h('td', {}, x.name), h('td', { class: 'mono' }, x.version), h('td', { class: 'small' + (l?.over ? ' warn' : ' muted') }, l?.over ? l.text : x.want ? `Fits ${x.want} from ${x.from}` : l?.text || '')); }))))),
@@ -190,17 +191,19 @@ function show() {
   editor(); panel();
 }
 function make() {
-  const q = $('#what').value.trim(); if (!q) return toast('Describe your project first.'); if (/github\.com[/:]/i.test(q) && address(q)) return repo(q); if (isError(q) && !(isGuide(q) && hasHeadings(q))) return fix(q); if (isGuide(q)) return guide(q); log(`🔍 Request: ${q}`); const d = wish(q);
-  if (!d.tools.length) { log('⚠️ No known tool in that text'); return page(h('div', { class: 'panel stack' }, h('h3', {}, 'No known tool in that text'), unknown(d.others), h('p', { class: 'muted' }, 'Name the languages, frameworks or databases you want, for example “Flask with SQLite”. For anything unusual, ask the AI model.'))); }
-  planFor(d);
+  const q = $('#what').value.trim(); if (!q) return toast('Describe your project first.'); if (/github\.com[/:]/i.test(q) && address(q)) return repo(q); if (isError(q) && !(isGuide(q) && hasHeadings(q))) return fix(q); if (isGuide(q)) return guide(q); log(`🔍 Request: ${q}`); const said = inEnglish(q), d = wish(said);
+  if (!d.tools.length) { const goals = goalsIn(said); log(goals.length ? `🧭 No tool named. The request is about ${goals.map(g => g.name).join(', ')}` : '⚠️ No known tool in that text'); page(goals.map(g => ways(g, way => { $('#what').value = having(q, way); make(); })), h('div', { class: 'panel stack' }, h('h3', {}, goals.length ? 'Something else in mind?' : 'No known tool in that text'), unknown(d.others), h('p', { class: 'muted' }, 'Name the languages, frameworks or databases you want, for example “Flask with SQLite”. For anything unusual, ask the AI model.'))); return toPlan(); }
+  planFor({ ...d, said });
 }
+/** The choices for a goal that the request leaves open. The page says what speaks for each one and takes none by itself. */
+const ways = (g, choose) => h('div', { class: 'panel stack' }, h('h3', {}, `What would you like for ${g.name}?`), g.ways.map(w => h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: () => choose(w.way) }, w.way), h('span', { class: 'small muted' }, w.why))), g.note && h('p', { class: 'small muted' }, g.note));
 /** What somebody asked for and this page has no commands for, with the way to its own instructions. */
 const unknown = l => l?.length > 0 && h('p', {}, `This page has no checked commands for ${l.map(o => o.name).join(', ').replace(/, (?=[^,]*$)/, ' and ')}. ${l.length > 1 ? 'Their own instructions' : 'Its own instructions'}: `, l.map((o, i) => [i ? ', ' : '', h('a', { href: o.link, target: '_blank', rel: 'noopener' }, o.name)]), '.');
 /** The plan for { tools, stacks, why }, however they were chosen. */
 async function planFor(d) {
   const mine = ++asked; if (d.named?.some(n => FRAMEWORKS[n.name]?.slug) && !ends?.frameworks) { await dates(); if (mine !== asked) return; }
   const set = settle(d.stacks, d.named, ends?.frameworks, new Date().toISOString().slice(0, 10)), fresh = begin(set.stacks, d.tools), { asks, notes } = agree(d.asks, new Map([...set.need, ...fresh.asks])), left = set.left.map(n => `${n.name} ${n.version}`); notes.push(...set.notes); if (left.length) notes.push(`Your request names ${left.join(' and ')}. The commands take the newest version, so change them if you need ${left.length > 1 ? 'those' : 'that one'}.`);
-  cur = { tools: d.tools, project: fresh.project, begin: fresh.starts, asks, why: d.why, notes, others: d.others }; tab = 'plan'; show(); toPlan();
+  cur = { tools: d.tools, project: fresh.project, begin: fresh.starts, asks, why: d.why, notes, others: d.others, said: d.said }; tab = 'plan'; show(); toPlan();
 }
 /** On a phone the plan sits under the form, so bring it into view. */
 function toPlan() { if (matchMedia('(max-width:900px)').matches) $('#etabs').scrollIntoView({ behavior: 'smooth' }); }

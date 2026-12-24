@@ -1,0 +1,89 @@
+// What somebody wants to build, when the request names no tool: "a website", "an app for my phone", «θέλω να φτιάξω ένα παιχνίδι». No DOM and no network.
+import { plain } from '../assets/lib/alike.js';
+
+/** Greek words without accents, and what they are for the lists of this page. Beginnings of words; "=" stands for the whole word and "+" joins words that follow each other. */
+const WORDS = `
+μηχανικ+μαθησ: machine learning
+βαθια+μαθησ βαθιασ+μαθησ: deep learning
+επιστημ+δεδομεν αναλυσ+δεδομεν: data science
+τεχνητ+νοημοσυν: ai
+βασ+δεδομεν βασεισ+δεδομεν =βαση =βασεισ: database
+ηλεκτρονικ+καταστημ: online shop
+εφαρμογ+για+κινητ εφαρμογ+κινητ εφαρμογ+στο+κινητ εφαρμογ+για+τηλεφων εφαρμογ+για+smartphone: mobile app
+εφαρμογ+για+υπολογιστ εφαρμογ+υπολογιστ προγραμμα+για+υπολογιστ: desktop app
+γραμμη+εντολων τερματικ: command line tool
+ιστοσελιδ ιστοτοπ ιστολογ ιστοχωρ σελιδ =σαιτ: website
+διαδικτυακ+εφαρμογ εφαρμογ+ιστου =web+εφαρμογ: web app
+παιχνιδ: game
+στατιστικ: statistics
+διπλωματικ πτυχιακ διατριβ: thesis
+βιντεο: video
+ρομποτ: robot
+=μποτ: bot
+μαθω+προγραμματισμ αρχαρι ξεκινησω+προγραμματισμ μαθω+να+προγραμματιζ μαθω+κωδικα: learn to code
+σημειωματαρι: notebook
+κοντεινερ: containers
+εκδοσ: version
+=παιθον =πυθον: python
+=τζαβασκριπτ =γιαβασκριπτ: javascript
+=τζαβα =γιαβα: java
+=ντοκερ: docker
+=ριακτ: react
+=τζανγκο: django
+=νοουντ: node
+=ποστγκρεσ =ποστγκρε: postgres
+=γκιτ: git
+=γουορντπρεσ =γουορντπρεσσ: wordpress
+=λαραβελ: laravel
+=και =κι: and
+=με =μαζι: with
+=σε: in
+=ή =η: or
+=για: for
+=θελω =χρειαζομαι =εγκαταστησε =εγκατασταση =βαλε =στησε =φτιαξε: install
+`.trim().split('\n').flatMap(l => { const [from, to] = l.split(': '); return from.split(' ').map(f => ({ parts: f.split('+').map(p => ({ whole: p[0] === '=', at: p.replace('=', '') })), to })); }).sort((a, b) => b.parts.length - a.parts.length);
+
+/** A request with Greek words, in the words that this page knows. A word that it does not know stays, and so does everything in Latin letters. */
+export function inEnglish(text) {
+  if (!/[α-ωά-ώ]/i.test(text)) return String(text); const l = String(text).split(/(\s+|[,;()«»"!?]+|\.(?=\s|$))/).filter(Boolean), words = l.map((w, i) => ({ w: plain(w), i })).filter(x => /[\p{L}\p{N}]/u.test(x.w)), out = [...l];
+  for (let i = 0; i < words.length;) {
+    const hit = WORDS.find(({ parts }) => parts.every((p, k) => { const w = words[i + k]?.w; return w && (p.whole ? w === p.at : w.startsWith(p.at)) && (!k || /^\s+$/.test(l.slice(words[i + k - 1].i + 1, words[i + k].i).join(''))); }));
+    if (!hit) { i++; continue; } out[words[i].i] = hit.to; for (let k = 1; k < hit.parts.length; k++) for (let j = words[i + k - 1].i + 1; j <= words[i + k].i; j++) out[j] = ''; i += hit.parts.length;
+  }
+  return out.join('');
+}
+
+/**
+ * Goals and the ways to reach them that this page has checked commands for: the question, the words, and [a name that detect() knows, what speaks for it].
+ * They are a choice for the visitor. The page never takes one of them by itself.
+ */
+export const GOALS = [
+  ['a database', /\bdata ?bases?\b|\bsql\b/, [['PostgreSQL', 'the usual choice for a new project'], ['MySQL', 'what WordPress and many PHP sites use'], ['SQLite', 'one file, no server to run'], ['MongoDB', 'documents in place of tables'], ['Redis', 'a cache or a queue in memory']]],
+  ['a mobile app', /\b(?:mobile|phone|smartphone|cell ?phone) apps?\b|\bapps? (?:for|on) (?:my |the |a )?(?:mobile|phones?|smartphones?|cell ?phones?)\b/, [['Flutter', 'one code for Android and iPhone, in Dart'], ['React Native', 'one code for both, in JavaScript'], ['Android Studio', 'Android alone, in Kotlin or Java']], 'An app for iPhone is built on a Mac with Xcode, whichever you take.'],
+  ['a desktop app', /\bdesktop (?:apps?|applications?|programs?|software)\b/, [['Electron', 'HTML and JavaScript, a large download'], ['Tauri', 'HTML with Rust behind it, a small download'], ['Flutter', 'Dart, the same code as on a phone'], ['.NET', 'C#, most of all for Windows']]],
+  ['a game', /\b(?:video ?)?games?\b|\bgamedev\b/, [['Godot', 'an editor for 2D and 3D games, free'], ['Python', 'small 2D games with the pygame library'], ['C++', 'an engine of your own']]],
+  ['a bot', /\b(?:discord|telegram|slack|chat|trading)?[ -]?bots?\b/, [['Python', 'discord.py and python-telegram-bot'], ['Node.js', 'discord.js and grammY']]],
+  ['web scraping', /\bscrap(?:e|er|ers|ing)\b|\bcrawl(?:er|ers|ing)?\b/, [['Python', 'requests, Beautiful Soup and Scrapy'], ['Node.js', 'Playwright and Puppeteer, which drive a browser']]],
+  ['something with AI', /\bai\b|\bllms?\b|\bchat ?bots?\b|\bchat ?gpt\b|\bopenai\b|\bartificial intelligence\b|\blanguage models?\b/, [['Ollama', 'a model that runs on your own computer'], ['Python', 'the libraries of most providers of models'], ['PyTorch', 'to train or change a model yourself']]],
+  ['statistics', /\bstatistics?\b|\bstatistical\b|\beconometrics\b/, [['RStudio', 'R with its usual editor'], ['Data science', 'Python with pandas and notebooks'], ['Julia', 'fast numerical work']]],
+  ['an API', /\bapis?\b|\bback ?end\b|\bmicroservices?\b|\bweb services?\b|\bweb server\b/, [['FastAPI', 'Python, with documentation that writes itself'], ['Express', 'JavaScript, small'], ['Spring Boot', 'Java, for large systems'], ['Go', 'one small program without anything else'], ['ASP.NET', 'C#']]],
+  ['a website', /\bweb ?-?(?:sites?|pages?|apps?|applications?|development|dev)\b|\bsites?\b|\bblogs?\b|\blanding pages?\b|\b(?:online|web) (?:shop|store)s?\b|\be-?(?:shops?|commerce)\b|\bportfolio\b|\bfront ?end\b|\bfull ?-?stack\b|\bhtml\b|\bcss\b/, [['WordPress', 'a site that you write in the browser'], ['Astro', 'pages with mostly text, very fast'], ['Next.js', 'a web app in JavaScript with React'], ['Django', 'users, forms and a database, in Python'], ['Laravel', 'the same in PHP']]],
+  ['a thesis or a paper', /\b(?:thesis|theses|dissertation|academic paper|scientific paper|research paper)\b/, [['LaTeX', 'the usual way to write one with formulas']]],
+  ['work with video', /\b(?:edit|convert|cut|compress|join)\w* (?:a |the |my |some )?videos?\b|\bvideo (?:editing|editor|conversion|converter)\b|\bvideos?\b/, [['FFmpeg', 'cuts, joins and converts, by command']]],
+  ['electronics', /\brobot(?:s|ics)?\b|\bmicrocontrollers?\b|\belectronics\b|\bsensors?\b/, [['Arduino', 'programs for small boards'], ['Python', 'for a Raspberry Pi']]],
+  ['running programs on servers', /\bdev ?-?ops\b|\bci\/cd\b|\bdeploy(?:ment|ing)?\b|\bcloud\b|\bservers?\b/, [['Docker', 'programs packed with all they need'], ['Terraform', 'servers and networks from a file'], ['Ansible', 'the same set up on many machines'], ['kubectl', 'to work with a Kubernetes cluster']]],
+  ['a command line tool', /\bcommand[ -]line (?:tools?|apps?|programs?|utilit(?:y|ies))\b|\bcli(?: tools?| apps?)?\b/, [['Python', 'quick to write'], ['Go', 'one file that runs anywhere'], ['Rust', 'the same, with the most speed']]],
+  ['learning to program', /\blearn(?:ing)?(?: how)?(?: to)? (?:code|coding|programming|program)\b|\b(?:start|begin)(?:ning)? (?:to code|coding|programming)\b|\bbeginners?\b/, [['Python', 'the usual first language'], ['Node.js', 'JavaScript, the language of web pages'], ['Java', 'what many schools and universities teach']]],
+].map(([name, words, ways, note]) => ({ name, words, ways: ways.map(([way, why]) => ({ way, why })), ...(note && { note }) }));
+
+const DATABASES = ['postgres', 'mysql', 'sqlite', 'mongodb', 'redis', 'firebase'];
+/**
+ * What a request leaves open, in the words of inEnglish(). When it names no tool, that is every goal in it, in the order of the text and three at most. When it names tools, it is a database that none of them is. others: how many names it has that this page only links to.
+ */
+export function goalsIn(text, tools = [], others = 0) {
+  let s = plain(text); const l = []; for (const g of GOALS) { const m = g.words.exec(s); if (!m) continue; l.push({ g, at: m.index }); s = s.replace(new RegExp(g.words, 'g'), x => ' '.repeat(x.length)); }
+  if (tools.length) return l.map(x => x.g).filter(g => g.name === 'a database' && !others && !tools.some(t => DATABASES.includes(t)));
+  return l.sort((a, b) => a.at - b.at).slice(0, 3).map(x => x.g);
+}
+/** The request with one of the ways in it, as somebody would have typed it. */
+export const having = (text, way) => `${text.trim().replace(/[.!?;]+$/, '')} ${/[α-ωά-ώ]/i.test(text) ? 'με' : 'with'} ${way}`;
