@@ -45,7 +45,7 @@ test('frameworks: TensorFlow and PyTorch take a Python that their packages are m
   assert.match(go('pytorch 2.99').notes[0], /^Look up which Python PyTorch 2\.99 runs with\. The list that this page reads does not say it\.$/); assert.match(go('tensorflow 2.15 on python 3.13').notes[0], /TensorFlow 2\.15 needs Python >=3\.9,<3\.12, so the plan does not take 3\.13/);
 });
 test('frameworks: Express, Streamlit and React with the version of the request', () => {
-  assert.deepEqual(go('express 4').project, ['npm init -y', 'npm install express@4']); assert.ok(go('streamlit 1.30').project.includes('pip install "streamlit==1.30.*"'));
+  assert.deepEqual(go('express 4').project, ['npm init -y', 'npm install express@4']); assert.ok(go('streamlit 1.30').project.includes('pip install "streamlit==1.30.*"')); assert.deepEqual(go('fastify 4').project, ['npm init -y', 'npm install fastify@4']); assert.ok(go('gradio 5').project.includes('pip install "gradio==5.*"'));
   const r = go('react 18.2').project; assert.equal(r.length, 2); assert.match(r[0], /^npm create vite@latest my-app /); assert.equal(r[1], 'npm --prefix my-app install react@18 react-dom@18 @types/react@18 @types/react-dom@18'); assert.deepEqual(go('react 17').left, [{ name: 'React', version: '17' }], 'the project of Vite needs 18'); assert.deepEqual(go('react 16').project, go('react').project);
   assert.match(go('laravel 11 and react 18').project.join('\n'), /npm --prefix react-app install react@18/); assert.deepEqual(go('react 20', { React: [['19', null, ''], ['18', null, '']] }).notes, ['There is no React 20. The newest one is 19, and the commands take that.']); assert.deepEqual(go('react native 0.72').left, [{ name: 'React Native', version: '0.72' }]);
 });

@@ -15,6 +15,8 @@ const up = v => v.replace(/\d+$/, x => +x + 1);
 export const FRAMEWORKS = {
   Django: { slug: 'django', of: 'python', field: 'supportedPythonVersions', from: 'pip install django', to: v => `pip install "django==${v}"` },
   Flask: { from: 'pip install flask', to: v => `pip install "flask==${v}"` },
+  Gradio: { from: 'pip install gradio', to: v => `pip install "gradio==${v}"` },
+  Fastify: { from: 'npm install fastify', to: v => `npm install ${npm('fastify', v)}` },
   Laravel: { slug: 'laravel', of: 'php', field: 'supportedPhpVersions', from: 'laravel/laravel my-app', to: v => `"laravel/laravel:${v}" my-app` },
   Symfony: { slug: 'symfony', from: 'symfony/skeleton my-app', to: v => `"symfony/skeleton:${v}" my-app` },
   Angular: { slug: 'angular', of: 'node', from: '@angular/cli@latest', to: v => npm('@angular/cli', v), runs: { 22: '^22.22.3 || ^24.15.0 || ^26.0.0', 21: '^20.19.0 || ^22.12.0 || ^24.0.0', 20: '^20.19.0 || ^22.12.0 || ^24.0.0', 19: '^18.19.1 || ^20.11.1 || ^22.0.0', 18: '^18.19.1 || ^20.11.1 || ^22.0.0', 17: '^18.13.0 || ^20.9.0', 16: '^16.14.0 || ^18.10.0', 15: '^14.20.0 || ^16.13.0 || ^18.10.0', 14: '^14.15.0 || ^16.10.0', 13: '^12.20.0 || ^14.15.0 || ^16.10.0' } },
@@ -32,7 +34,7 @@ export const FRAMEWORKS = {
   // Version 10 does not know the last three options.
   NestJS: { slug: 'nestjs', only: 9, from: '@nestjs/cli@latest new my-app --package-manager npm --no-interactive --no-observe --skip-skills', to: v => `${npm('@nestjs/cli', v)} new my-app --package-manager npm${/^(?:9|10)\./.test(v) ? '' : ' --no-interactive --no-observe --skip-skills'}` },
   // “~> 7.2.0” is the newest 7.2 for RubyGems. On Ubuntu the usual command starts the newest Rails that is there, so this one names it.
-  'Ruby on Rails': { slug: 'rails', only: 7, from: 'rails', says: v => (v === '7.0' ? 'Rails 7.0 may ask for older parts than the ones that come with it today. 7.1 and later do not.' : ''), with: (c, v) => { const only = `"~> ${v.replace('.*', '.0')}"`; return c.replace('gem exec rails', () => `gem exec -v ${only} rails`).replace(/( rails)$/, `$1 -v ${only}`).replace('"$HOME/.local/share/gem/bin/rails"', () => `ruby -e 'load Gem.activate_bin_path("railties", "rails", ${only})'`); } },
+  'Ruby on Rails': { slug: 'rails', only: 7, from: 'rails', with: (c, v) => { const only = `"~> ${v.replace('.*', '.0')}"`; return c.replace('gem exec rails', () => `gem exec -v ${only} rails`).replace(/( rails)$/, `$1 -v ${only}`).replace('"$HOME/.local/share/gem/bin/rails"', () => `ruby -e 'load Gem.activate_bin_path("railties", "rails", ${only})'`); } },
   'Next.js': { slug: 'nextjs', from: 'create-next-app@latest', to: v => npm('create-next-app', v) },
 };
 const TITLE = { python: 'Python', php: 'PHP', node: 'Node.js' }, order = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); return x[0] - y[0] || (x[1] || 0) - (y[1] || 0); };
