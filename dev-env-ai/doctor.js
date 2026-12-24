@@ -1,5 +1,5 @@
 // What is already on the computer. The page cannot look, so it writes a command that only asks each tool for its version, and reads what the person pastes back. No DOM, and nothing in here runs a command.
-import { TOOLS, checkOf } from './registry.js'; import { familyOf, install, isLinux } from './linux.js';
+import { TOOLS, checkOf } from './registry.js'; import { familyOf, install, isLinux } from './linux.js'; import { whole } from './whole.js';
 const byId = new Map(TOOLS.map(t => [t.id, t]));
 
 // "t" asks one tool. On Windows it also looks into the folders where some installers leave a program without putting it into the Path, and says so. Only the number is kept of what a tool says, because some also print settings and addresses. A tool that fails can name the version of another one, so lines with an error do not count.
@@ -14,7 +14,7 @@ const askSh = mac => `t() { n=$1; shift; command -v "$1" >/dev/null 2>&1 || retu
 export function probe(os, ids = TOOLS.map(t => t.id)) {
   const list = ids.map(id => byId.get(id)).map(t => [t.id, checkOf(t, os)]).filter(x => x[1]);
   if (os === 'win') return `& { 'devenv: Windows'; ${[ASK_WIN, "t winget winget @('--version')", ...list.map(([id, c]) => { const [bin, ...a] = c.split(' '); const f = byId.get(id).folder; return `t ${id} ${bin} @(${a.map(x => `'${x}'`).join(', ')})${f ? ` @(${f.map(x => `"${x}"`).join(', ')})` : ''}`; })].join('; ')} }`;
-  return `( echo "devenv: $(uname -sm)${isLinux(os) ? ` $(grep -E '^ID(_LIKE)?=' /etc/os-release 2>/dev/null | tr '\\n' ' ')` : ''}"; ${[askSh(os === 'mac'), ...(os === 'mac' ? ['t brew brew --version'] : []), ...list.map(([id, c]) => `t ${id} ${c}`)].join('; ')} )`;
+  return `( echo "devenv: $(uname -sm)${isLinux(os) ? ` $(grep -E '^ID(_LIKE)?=' /etc/os-release 2>/dev/null | tr '\\n' ' ')` : ''}"; ${[askSh(os === 'mac'), ...(os === 'mac' ? ['t brew brew --version'] : []), ...list.map(([id, c]) => (whole(id, os) ? `if ${whole(id, os)}; then t ${id} ${c}; fi` : `t ${id} ${c}`))].join('; ')} )`;
 }
 
 /** The first version number in a line. Java 8 still calls itself 1.8. */

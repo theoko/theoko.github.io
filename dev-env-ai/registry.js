@@ -11,7 +11,7 @@ export const TOOLS = [
   P('yarn', 'Yarn', ['yarn'], { needs: ['node'], brew: 'yarn', winget: 'Yarn.Yarn', npm: 'yarn', pac: 'yarn', check: 'yarn --version' }),
   P('bun', 'Bun', ['bun', 'bunjs'], { brew: 'oven-sh/bun/bun', winget: 'Oven-sh.Bun', npm: 'bun', pac: 'bun', check: 'bun --version', code: ['oven.bun-vscode'] }),
   P('deno', 'Deno', ['deno'], { brew: 'deno', winget: 'DenoLand.Deno', npm: 'deno', pac: 'deno', check: 'deno --version', code: ['denoland.vscode-deno'] }),
-  P('python', 'Python 3', ['python', 'python3', 'py', 'pip'], { brew: 'python@3.14', winget: 'Python.Python.3.14', apt: 'python3 python3-venv python3-pip', dnf: 'python3 python3-pip', pac: 'python python-pip', check: 'python3 --version', checkWin: 'python --version', code: ['ms-python.python'] }),
+  P('python', 'Python 3', ['python', 'python3', 'py', 'pip'], { brew: 'python3', winget: 'Python.Python.3.14', apt: 'python3 python3-venv python3-pip', dnf: 'python3 python3-pip', pac: 'python python-pip', check: 'python3 --version', checkWin: 'python --version', code: ['ms-python.python'] }),
   P('uv', 'uv', ['uv'], { needs: ['python'], brew: 'uv', winget: 'astral-sh.uv', pipx: 'uv', dnf: 'uv', pac: 'uv', check: 'uv --version' }),
   P('jupyter', 'JupyterLab', ['jupyter', 'jupyterlab', 'notebook', 'notebooks'], { needs: ['python'], brew: 'jupyterlab', pipx: 'jupyterlab', pac: 'jupyterlab', check: 'jupyter-lab --version', code: ['ms-toolsai.jupyter'] }),
   P('poetry', 'Poetry', ['poetry'], { needs: ['python'], brew: 'poetry', pipx: 'poetry', dnf: 'poetry', pac: 'python-poetry', check: 'poetry --version' }),

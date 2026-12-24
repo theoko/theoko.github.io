@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.85.0 (2026-12-24)
+
+- Dev Env AI on a Mac: Homebrew no longer gives `python@3.14` the name `python3`, so after the plan `python3` was still the old one of macOS. The plan now installs `python3`, the newest Python of Homebrew. A project that needs an older one, such as TensorFlow, gets `python@3.14` and makes its environment with `python3.14`.
+- Dev Env AI sees when only a part of a tool is there. Ubuntu brings a Python that cannot make an environment, `apt install nodejs` leaves npm out, and some computers have a Java that runs programs but cannot compile. The script took them for installed. It now adds the rest, for Python, Node.js, Java, C++, PHP, Ruby, Perl, Haskell and Lua, and the way back does not take away what was there before. The page also knows Python's message about the missing part.
+- Dev Env AI writes a range of versions as a sentence: "asks for ^20.19.0 or ^22.12.0".
+- supportbot finds a little more for short questions, such as "redirect to another page", "regex for a parameter" and "virtualenv". 83 of them joined its own test. Of the short ones that were looked at while the ranking was changed, 32 of 38 now show the right page first, after 29; of 38 that were only counted it was 26 before and after. On the 45 older questions that stayed aside the right page comes first 31 times and is among the first three 38 times. They gave 30 and 36 at the first count. A page about testing now comes after the page about the thing itself, unless the question is about tests.
+
 ## 3.84.0 (2026-12-24)
 
 - The pages know which day it is. Stock Trends took the day in London for today, so in the evening in New York it said "today" for results that are expected tomorrow. It now goes by the day in New York. Places goes by the visitor's own calendar, and so do the files that GetMyCoat saves: a night that begins on December 31 is saved under that date.

@@ -8,9 +8,10 @@ test('lines: a version that somebody names is the one that comes, on every syste
   assert.deepEqual([step('mac', 'java', '17'), step('win', 'dotnet', '8'), step('linux', 'postgres', '16'), step('mac', 'python', '3.12'), step('linux', 'node', '20')].map(s => s.name), ['Java 17', '.NET SDK 8', 'PostgreSQL 16', 'Python 3.12', 'Node.js 20']);
 });
 test('lines: the usual package stays where it brings that version, and where a range has room for it', () => {
-  assert.equal(brings(tool('python'), 'mac'), '3.14'); assert.equal(brings(tool('java'), 'fedora'), '25'); assert.equal(brings(tool('dotnet'), 'linux'), '10'); assert.equal(brings(tool('node'), 'win'), '');
+  assert.equal(brings(tool('python'), 'win'), '3.14'); assert.equal(brings(tool('python'), 'mac'), ''); assert.equal(brings(tool('java'), 'fedora'), '25'); assert.equal(brings(tool('dotnet'), 'linux'), '10'); assert.equal(brings(tool('node'), 'win'), '');
   const own = step('mac', 'java', '21'); assert.deepEqual(own.commands, ['brew install --cask temurin@21']); assert.match(own.here, /java_home -F -v 21/, 'another Java does not count as this one');
-  for (const [id, want] of [['python', '>=3.10,<3.15'], ['java', '>=17'], ['node', '>=18'], ['postgres', '>=14'], ['python', '3'], ['node', '^18 || ^20 || >=22 <' + (newestNode() + 1)]]) for (const s of ['mac', 'linux']) assert.equal(pick(tool(id), want, s), null, `${id} ${want} on ${s}`);
+  assert.equal(pick(tool('python'), '>=3.10,<3.15', 'linux'), null); assert.equal(pick(tool('python'), '>=3.10,<3.15', 'mac').line, '3.14', 'the newest Python of Homebrew is past that range');
+  for (const [id, want] of [['python', '>=3.10'], ['java', '>=17'], ['node', '>=18'], ['postgres', '>=14'], ['python', '3'], ['node', '^18 || ^20 || >=22 <' + (newestNode() + 1)]]) for (const s of ['mac', 'linux']) assert.equal(pick(tool(id), want, s), null, `${id} ${want} on ${s}`);
   assert.equal(pick(tool('php'), '^8.2', 'mac'), null); assert.deepEqual(pick(tool('php'), '^8.2', 'linux'), { loose: true }, 'nobody here knows which PHP a Linux has'); assert.equal(pick(tool('python'), '>=3.10,<3.13', 'mac').line, '3.12'); assert.equal(pick(tool('java'), '>=25', 'mac').line, '25'); assert.equal(exact('3.12.x'), '3.12'); assert.equal(exact('>=3'), '');
 });
 test('lines: no page may say that a version comes when nothing here is sure to bring it', () => {

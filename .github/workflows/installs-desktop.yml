@@ -1,6 +1,7 @@
 name: Real installs on Mac and Windows
 
 # Installs every tool of Dev Env AI on a Mac and on Windows with the script of the page, asks each one for its version, and takes them away again with the second script.
+# On the Mac it also makes a new project with every framework, starts it, and asks its address for an answer.
 # These machines belong to GitHub and are thrown away afterwards. No terms are accepted here: a package that asks for that is reported and left out.
 # It takes up to an hour, so it runs only when something about those commands changes, or when you start it by hand.
 on:
@@ -13,6 +14,11 @@ on:
       - dev-env-ai/doctor.js
       - dev-env-ai/move.js
       - dev-env-ai/undo.js
+      - dev-env-ai/whole.js
+      - dev-env-ai/start.js
+      - dev-env-ai/frameworks.js
+      - scripts/try-start.mjs
+      - scripts/lib/mac.mjs
       - scripts/try-desktop.mjs
       - .github/workflows/installs-desktop.yml
   workflow_dispatch:
@@ -25,6 +31,9 @@ on:
       tools:
         description: Only these tools, with spaces between them, such as "mongodb redis". Empty for all.
         type: string
+      start:
+        description: Only make and start these frameworks on a Mac, such as "Django Rails", or node, python or other.
+        type: string
 
 permissions:
   contents: read
@@ -32,6 +41,7 @@ permissions:
 jobs:
   desktop:
     name: ${{ matrix.system }}
+    if: ${{ !inputs.start }}
     runs-on: ${{ matrix.system == 'mac' && 'macos-latest' || 'windows-latest' }}
     timeout-minutes: 120
     strategy:
@@ -50,9 +60,30 @@ jobs:
           TOOLS: ${{ inputs.tools }}
         run: node scripts/try-desktop.mjs ${{ matrix.system }}
 
+  start:
+    name: start (mac, ${{ matrix.group }})
+    if: ${{ inputs.system != 'win' && !inputs.tools }}
+    runs-on: macos-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ inputs.start && fromJSON('["some"]') || fromJSON('["node", "python", "other"]') }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Every new project starts and answers
+        env:
+          NAMES: ${{ inputs.start || matrix.group }}
+        run: node scripts/try-start.mjs mac $NAMES
+
   lines:
     name: ${{ matrix.system }}, single lines
-    if: ${{ !inputs.tools }}
+    if: ${{ !inputs.tools && !inputs.start }}
     runs-on: ${{ matrix.system == 'mac' && 'macos-latest' || 'windows-latest' }}
     timeout-minutes: 90
     strategy:
