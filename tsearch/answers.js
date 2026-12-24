@@ -10,12 +10,29 @@ export const PROJECTS = [
   { id: 'getmycoat', name: 'GetMyCoat', about: 'A coat check for venues that runs on a phone, with QR codes in place of paper tickets.', keys: 'getmycoat coat check cloakroom qr ticket venue nightclub γκαρνταρομπα' },
   { id: 'dev-env-ai', name: 'Dev Env AI', about: 'Describe your stack and get the install commands for your computer, with an AI model that runs in the page.', keys: 'dev env ai development environment install setup vscode ollama' },
 ];
+/** Work that is public on GitHub and has no page here. `old`: finished and archived. Its name is a common word in most cases, so it is found on the projects tab only. */
+export const CODE = [
+  { repo: 'os', name: 'teddyOS', about: 'A Linux desktop for every day: Debian with its own search, dock and apps, started in a virtual machine or from a live image.', keys: 'os operating system linux debian desktop gnome utm virtual machine iso' },
+  { repo: 'llm-app-build', name: 'supportbot', about: 'An assistant that answers from the documentation of FastAPI and cites it, built from an empty folder one episode at a time.', keys: 'support bot llm app build claude rag bm25 fastapi documentation episodes python' },
+  { repo: 'greece-news-sites', name: 'Greece news sites', about: 'Builds a list of the news sites of Greece from free public sources, ordered by how much they are visited.', keys: 'greek news media newspapers list ranking tranco python εφημεριδεσ ειδησεισ' },
+  { repo: 'filing-search', name: 'Filing search', about: 'Finds the sentences of a company’s quarterly report that name a phrase and an amount, and tests the filter that finds them.', keys: '10-q sec edgar tariff refund filings search python' },
+  { repo: 'Kallendr', name: 'Kallendr', about: 'A calendar app for teams.', keys: 'calendar teams android', old: 1 },
+  { repo: 'socket-radar-web', name: 'socket-radar', about: 'Reads and steers a radar built on an Arduino Uno from the browser.', keys: 'arduino uno radar socket.io', old: 1 },
+  { repo: 'GameEngine', name: 'GameEngine', about: 'A game engine in Java on OpenGL.', keys: 'java opengl game engine', old: 1 },
+  { repo: 'messenger', name: 'messenger', about: 'A messenger in PHP and JavaScript with MySQL.', keys: 'php mysql chat', old: 1 },
+  { repo: 'PHPigeon', name: 'PHPigeon', about: 'A web application for mailing many people, made with Laravel 5.2.', keys: 'php laravel mail', old: 1 },
+  { repo: 'fin-website-crawler', name: 'fin-website-crawler', about: 'Textual analysis for stocks, a project of the studies at WPI.', keys: 'stocks crawler text analysis python iqp', old: 1 },
+  { repo: 'PDO_FUNCTIONS', name: 'PDO_FUNCTIONS', about: 'Methods in PHP that fetch from a database with little code.', keys: 'php pdo database query builder mysql', old: 1 },
+  { repo: 'P2P-Botnet', name: 'P2P-Botnet', about: 'Coursework on network security: how machines of a botnet find each other without a center.', keys: 'network security coursework peer', old: 1 },
+  { repo: 'cs3516-project1', name: 'HTTP client and server', about: 'Coursework: an HTTP client and an HTTP server in Python 2.7.', keys: 'http server client python coursework network', old: 1 },
+  { repo: 'cs3013-project1', name: 'A simple shell', about: 'Coursework on operating systems: a shell in C.', keys: 'shell c coursework operating systems', old: 1 },
+];
 /** Projects that a query names. A generic word alone, such as "search", is not enough for a card on the web tab. */
 export function findProjects(query, loose = false) {
-  const q = words(query), text = q.join(' '); if (!q.length) return loose ? PROJECTS : [];
-  const hit = p => { const n = words(p.name).join(' '); return text === n || text === p.id.replace(/-/g, ' ') || (n.length > 4 && (' ' + text + ' ').includes(' ' + n + ' ')) || (p.id === 'tsearch' && q.includes('teddy')) || (p.id === 'getmycoat' && text.replace(/ /g, '').includes('getmycoat')); };
-  const exact = PROJECTS.filter(hit); if (exact.length || !loose) return exact;
-  return PROJECTS.map(p => { const k = new Set(words(p.name + ' ' + p.keys + ' ' + p.about)); return [p, q.filter(w => k.has(w)).length]; }).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  const q = words(query), text = q.join(' '), all = [...PROJECTS, ...CODE]; if (!q.length) return loose ? all : [];
+  const hit = p => { const n = words(p.name).join(' '); if (p.repo) return (loose || !p.old) && (text === n || text === words(p.repo).join(' ')); return text === n || text === p.id.replace(/-/g, ' ') || (n.length > 4 && (' ' + text + ' ').includes(' ' + n + ' ')) || (p.id === 'tsearch' && q.includes('teddy')) || (p.id === 'getmycoat' && text.replace(/ /g, '').includes('getmycoat')); };
+  const exact = all.filter(hit); if (exact.length || !loose) return exact;
+  return all.map(p => { const k = new Set(words(p.name + ' ' + p.keys + ' ' + p.about)); return [p, q.filter(w => k.has(w)).length]; }).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
 }
 
 const CUES = new Set(words('connect connected connects connection related relate relates relationship relation versus compare comparison linked link links between vs path common σχεση συνδεονται συνδεεται συνδεση μεταξυ κοινο'));

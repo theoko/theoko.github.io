@@ -38,7 +38,7 @@ test('holes left by pronunciations are closed, real parentheses stay', () => {
   assert.deepEqual(sentences('Aristotle (Ancient Greek: Ἀριστοτέλης; 384–322 BC) was an ancient Greek philosopher. He wrote a great deal about nature.'), ['Aristotle (Ancient Greek: Ἀριστοτέλης; 384–322 BC) was an ancient Greek philosopher.', 'He wrote a great deal about nature.']);
 });
 
-import { topics, withNotes } from '../tsearch/build.js'; import { chain, relation, findProjects, followUp, rankCompanies, named } from '../tsearch/answers.js'; import fs from 'node:fs';
+import { topics, withNotes } from '../tsearch/build.js'; import { CODE, PROJECTS, chain, relation, findProjects, followUp, rankCompanies, named } from '../tsearch/answers.js'; import fs from 'node:fs';
 test('notes: what they point to is read first, and their links find articles and other notes', () => {
   const notes = [['Tea', 'About tea.', 'tea', ['green leaf', 'Cup']], ['Cups — a guide', 'About cups.', 'cups', ['cup', 'tea', 'Nowhere']]];
   assert.deepEqual(topics(notes), ['Cup', 'Green leaf', 'Tea', 'Nowhere']); const at = new Map([['Green leaf', 0], ['Cup', 1]]), all = withNotes([{ t: 'Green leaf', links: [] }, { t: 'Cup', links: [] }], notes, t => at.get(t));
@@ -59,6 +59,7 @@ test('connections: the shortest chain is found, it avoids the page everyone link
 });
 test('answers: projects by name only, follow-ups keep their subject', () => {
   assert.deepEqual(findProjects('Stock Trends').map(p => p.id), ['stock-trends']); assert.deepEqual(findProjects('get my coat').map(p => p.id), ['getmycoat']); assert.deepEqual(findProjects('stock'), []); assert.equal(findProjects('coat check', true)[0].id, 'getmycoat');
+  assert.deepEqual(findProjects('teddyOS').map(p => p.repo), ['os']); assert.deepEqual(findProjects('messenger'), [], 'a common word alone brings no card on the web tab'); assert.deepEqual(findProjects('messenger', true).map(p => p.repo), ['messenger']); assert.equal(findProjects('linux desktop', true)[0].repo, 'os'); assert.equal(findProjects('', true).length, PROJECTS.length + CODE.length); assert.equal(new Set(CODE.map(p => p.repo)).size, CODE.length);
   assert.equal(followUp('and when was it built?', 'Parthenon'), 'Parthenon and when was it built?'); assert.equal(followUp('history of Rome', 'Parthenon'), 'history of Rome'); assert.equal(followUp('where is it', undefined), 'where is it');
 });
 test('rankings: people count once, buying weighs more than selling, holders match by company name', () => {
