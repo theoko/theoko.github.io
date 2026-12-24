@@ -4,20 +4,12 @@ import { Engine, mark, sentences } from './engine.js';
 import { tokens, words } from './text.js';
 import { between, findProjects, followUp } from './answers.js';
 import { tied, whole } from './ties.js';
-import { tieCard } from './ties-card.js';
 import { asks, meant, unread } from './deep.js';
 import { mostGreek } from './most.js';
-import { deepCard } from './deep-card.js';
-import { compareCard } from './compare-card.js';
-import { factCard, whoCard } from './fact-card.js';
-import { listCard } from './list-card.js';
-import { nutritionCard } from './nutrition-card.js';
-import { whetherCard } from './whether-card.js';
 import { pairIn } from './which.js';
 import { theme, icon, nf, pictures, filings } from './chrome.js';
 import { howMade } from '../stock-trends/sales.js';
 import { MiniMap } from './mini.js';
-import { card } from './cards.js';
 import { beyond } from './beyond.js';
 import { siteAsk } from './site.js';
 import { firmOf } from '../stock-trends/names.js';
@@ -35,13 +27,24 @@ const chip = i => h('button', { class: 'kg-chip', type: 'button', onclick: () =>
 const nothing = (title, ...more) => h('div', { id: 'noresults' }, h('h2', { class: 'h5' }, title), more.map(m => h('p', {}, m)));
 const meta = (...t) => h('div', { class: 'meta' }, ...t), fails = what => nothing(`${what} did not answer.`, 'Check your connection, wait a moment and search again.');
 
+// ---------- the cards that answer ----------
+// They are most of the code of this page, and the home does not need them. A question fetches them at once, the first letter typed does too, and otherwise they come after the index.
+let card, compareCard, deepCard, factCard, whoCard, listCard, nutritionCard, tieCard, whetherCard, fetched = null;
+function replies() {
+  if (fetched) return fetched; const there = new Set($$('link[rel=modulepreload]').map(l => l.getAttribute('href'))); for (const u of JSON.parse($('#later')?.textContent || '[]')) if (!there.has(u)) document.head.append(h('link', { rel: 'modulepreload', href: u }));
+  fetched = import('./replies.js').then(m => { ({ card, compareCard, deepCard, factCard, whoCard, listCard, nutritionCard, tieCard, whetherCard } = m); }); fetched.catch(() => { fetched = null; }); return fetched;
+}
+/** Runs the search that waits for the index or for the cards. While one of them is missing it waits on. */
+const resume = () => { if (waiting) go(waiting, false); };
+
 // ---------- moving around ----------
 function go({ q = '', cat: c = cat, note = '', file = '', at = 0 }, push = true) {
+  waiting = null;
   const p = new URLSearchParams(); if (note) p.set('note', note); else if (file) { p.set('file', file); if (at) p.set('at', at); if (q) p.set('q', q); } else { if (q) p.set('q', q); if ((q && c !== 'web') || c === 'files') p.set('cat', c); } const url = location.pathname + (p.size ? '?' + p : ''); if (push && url !== location.pathname + location.search) history.pushState(null, '', url);
   cat = CATS.some(x => x[0] === c) ? c : 'web'; query = q.trim(); if (file) cat = 'files'; const home = !query && !note && !file && cat !== 'files'; $('#home').hidden = !home; $('#results-view').hidden = home; if (document.activeElement !== qRes) qRes.value = query; closeLists();
   for (const b of $$('.res-tab')) { const on = b.dataset.cat === cat && !note; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'center' }); }
   if (home) { document.title = 'teddy'; qHome.value = ''; if (push) qHome.focus({ preventScroll: true }); living(); scrollTo(0, 0); return; } mini?.stop(); document.title = (note ? 'note' : query || 'your files') + ' · teddy';
-  if (!E && cat !== 'maps' && cat !== 'forums' && cat !== 'news' && cat !== 'videos' && cat !== 'projects') { waiting = { q, cat, note, file, at }; if (note || file || !query) quick = null; else answer(); fill(out, cat === 'web' && quick?.el, h('div', { class: 'wait' }, 'Loading the index. Your search runs in a moment…')); return; }
+  if (!(E && card) && cat !== 'maps' && cat !== 'forums' && cat !== 'news' && cat !== 'videos' && cat !== 'projects') { waiting = { q, cat, note, file, at }; if (!card) replies().then(resume, () => { if (waiting) fill(out, fails('A part of this page')); }); if (note || file || !query || !card) quick = null; else answer(); fill(out, cat === 'web' && quick?.el, h('div', { class: 'wait' }, E ? 'One moment…' : 'Loading the index. Your search runs in a moment…')); return; }
   const now = ++turn, live = () => now === turn; if (push) scrollTo(0, 0); if (note) return showNote(note); if (cat === 'files') return own(live, file, at); ({ web: () => web(live), ai: () => ai(), images: () => images(live), videos: () => videos(live), notes: () => web(live, d => d.note), news: () => news(live), forums: () => forums(live), finance: () => finance(live), projects: () => projects(), maps: () => maps(live) })[cat]();
 }
 const fromUrl = () => { const p = new URLSearchParams(location.search); go({ q: p.get('q') || '', cat: p.get('cat') || 'web', note: p.get('note') || '', file: p.get('file') || '', at: Math.max(0, parseInt(p.get('at'), 10) || 0) }, false); };
@@ -237,7 +240,7 @@ function complete(input, list, pick) {
   input.addEventListener('input', () => { items = E ? E.complete(input.value, 8) : []; sel = -1; if (!items.length) return close(); fill(list, items.map(t => { const i = E.titles.as(t), n = i == null ? 0 : E.nb[i].length; return h('div', { class: 'ac-item', onmousedown: e => { e.preventDefault(); pick(t); } }, h('span', { style: 'display:flex;align-items:center;gap:9px;min-width:0' }, icon('search'), h('span', { style: 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap' }, t)), h('span', { class: 'freq' }, `${n} links`)); })); list.classList.add('open'); });
   input.addEventListener('keydown', e => { if (!items.length) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; paint(); } else if (e.key === 'Enter' && sel >= 0) { e.preventDefault(); pick(items[sel]); } else if (e.key === 'Escape') { e.stopPropagation(); close(); } }); input.addEventListener('blur', () => setTimeout(close, 120));
 }
-complete(qHome, $('#ac-home'), t => go({ q: bare(t), cat: qHome.dataset.cat || 'web' })); complete(qRes, $('#ac-res'), t => { qRes.blur(); go({ q: bare(t) }); });
+qHome.addEventListener('input', () => { replies().catch(() => {}); }, { once: true }); complete(qHome, $('#ac-home'), t => go({ q: bare(t), cat: qHome.dataset.cat || 'web' })); complete(qRes, $('#ac-res'), t => { qRes.blur(); go({ q: bare(t) }); });
 $('#res-form').onsubmit = e => { e.preventDefault(); const q = qRes.value; qRes.blur(); if (q.trim()) go({ q }); };
 // Results follow the typing on the tabs that are answered inside the page. The live services are asked only on Enter.
 let typing = 0; qRes.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => { const q = qRes.value.trim(); if (q.length > 1 && (cat === 'web' || cat === 'notes' || cat === 'files') && document.activeElement === qRes) { const url = '?' + new URLSearchParams(cat === 'web' ? { q } : { q, cat }); history.replaceState(null, '', url); const l = $('#ac-res').classList.contains('open'); go({ q }, false); if (l) $('#ac-res').classList.add('open'); } }, 260); });
@@ -254,6 +257,6 @@ const ready = loadData('tsearch/words.json').catch(() => null); Promise.all([loa
   E = await Engine.build(d.docs, ix, { ready }); const notes = d.docs.filter(x => x[3]).length, when = new Date(d.updated).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); fill($('#stats'), `${nf(d.docs.length)} pages indexed`); fill($('#mapline'), `${nf(d.docs.length)} pages and ${nf(ix.edges.length / 2)} connections. See how every idea in here connects to the others`);
   fill($('#corpus'), `${nf(d.docs.length - notes)} Wikipedia articles (opening section, CC BY-SA)${notes ? ` and ${nf(notes)} notes from the original library` : ''}, read on ${when}.`); living = () => (mini ||= new MiniMap($('#mini'), ix)).start(); if (!$('#home').hidden) living();
   const lib = E.docs.filter(x => x.note), day = Math.floor(Date.now() / 864e5), pick = lib[(day * 7919) % (lib.length || 1)]; if (pick) { fill($('#lucky-line'), bare(pick.t)); Object.assign($('#lucky'), { href: '?note=' + pick.note, onclick: e => { if (plain(e)) { e.preventDefault(); go({ note: pick.note }); } } }); } else $('#lucky').hidden = true;
-  let some = null; try { some = localStorage.getItem('teddy-files'); } catch { /* private window */ } if (waiting) { const w = waiting; waiting = null; go(w, false); }
+  let some = null; try { some = localStorage.getItem('teddy-files'); } catch { /* private window */ } resume(); replies().catch(() => {});
   if (some) library().then(() => { if (!$('#results-view').hidden && query && (cat === 'web' || cat === 'ai')) { talk = []; go({ q: query, cat }, false); } }, () => {});
 }).catch(e => { console.error(e); fill($('#stats'), 'the index did not load. Check your connection and reload the page'); if (waiting) fill(out, fails('The index')); });
