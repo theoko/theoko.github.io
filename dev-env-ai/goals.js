@@ -13,6 +13,7 @@ const WORDS = `
 εφαρμογ+για+υπολογιστ εφαρμογ+υπολογιστ προγραμμα+για+υπολογιστ: desktop app
 γραμμη+εντολων τερματικ: command line tool
 ιστοσελιδ ιστοτοπ ιστολογ ιστοχωρ σελιδ =σαιτ: website
+εφαρμογ: app
 διαδικτυακ+εφαρμογ εφαρμογ+ιστου =web+εφαρμογ: web app
 παιχνιδ: game
 στατιστικ: statistics
@@ -74,7 +75,15 @@ export const GOALS = [
   ['running programs on servers', /\bdev ?-?ops\b|\bci\/cd\b|\bdeploy(?:ment|ing)?\b|\bcloud\b|\bservers?\b/, [['Docker', 'programs packed with all they need'], ['Terraform', 'servers and networks from a file'], ['Ansible', 'the same set up on many machines'], ['kubectl', 'to work with a Kubernetes cluster']]],
   ['a command line tool', /\bcommand[ -]line (?:tools?|apps?|programs?|utilit(?:y|ies))\b|\bcli(?: tools?| apps?)?\b/, [['Python', 'quick to write'], ['Go', 'one file that runs anywhere'], ['Rust', 'the same, with the most speed']]],
   ['learning to program', /\blearn(?:ing)?(?: how)?(?: to)? (?:code|coding|programming|program)\b|\b(?:start|begin)(?:ning)? (?:to code|coding|programming)\b|\bbeginners?\b/, [['Python', 'the usual first language'], ['Node.js', 'JavaScript, the language of web pages'], ['Java', 'what many schools and universities teach']]],
+  ['an app', /\bapps?\b|\bapplications?\b/, [['Flutter', 'for phones, Android and iPhone'], ['Next.js', 'in the browser'], ['Electron', 'for computers']]],
 ].map(([name, words, ways, note]) => ({ name, words, ways: ways.map(([way, why]) => ({ way, why })), ...(note && { note }) }));
+
+const SMALL = new Set('a an the my our your own some first new another simple small basic little easy free good nice personal professional modern fast business company shop restaurant online mobile web desktop full complete 2d 3d for with in on of from and to scratch zero home beginners code coding myself yourself me us it kids fun using without'.split(' ')), MIKRA = new Set('ενα εναν μια μιασ ενοσ το τα τη την τησ του των ο η οι δικο δικη μου μασ σου μονοσ μονη απλο απλη απλεσ μικρο μικρη δωρεαν νεο νεα καινουργιο καινουρια πρωτο πρωτη δικια για με σε στο στη στην απο το μηδεν επιχειρηση εταιρεια εστιατοριο μαγαζι'.split(' '));
+/** Is a text about its goals and nothing else? "A simple website" is, "a board game" and "a website about the war" are not, because a page of an encyclopedia answers them better. */
+export function onlyGoals(text) {
+  let s = plain(inEnglish(text)); const had = s; for (const g of GOALS) s = s.replace(new RegExp(g.words, 'g'), ' ');
+  return s !== had && s.split(/[^\p{L}\p{N}]+/u).every(w => !w || SMALL.has(w) || MIKRA.has(w));
+}
 
 const DATABASES = ['postgres', 'mysql', 'sqlite', 'mongodb', 'redis', 'firebase'];
 /**
