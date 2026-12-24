@@ -1,6 +1,6 @@
 import { $, h, fill, tabs, download, toast } from '../assets/lib/dom.js';
 import { TONE, warning } from './notes.js';
-import { toCsv } from '../assets/lib/csv.js';
+import { toCsv } from '../assets/lib/csv.js'; import { has } from '../assets/lib/alike.js';
 import { checkUrl } from './guard.js';
 import { ERRORS, SOURCES, keyOf, run, score, shorten } from './engine.js';
 import { groups } from './groups.js';
@@ -117,7 +117,7 @@ const eye = (name, note, state = '') => h('div', { class: `eye ${state}` }, h('s
 let show = 'all', find = '', most = 100, asking = null;
 const VIEWS = [['all', 'All'], ['fresh', 'New'], ['kept', 'Kept'], ['out', 'Left out']], NONE = { all: 'Nothing scored high enough. Add phrases, or lower min_score under [limits].', fresh: 'Nothing new since your last run.', kept: 'You have not kept anything yet.', out: 'You have not left anything out.' };
 /** The rows on the screen: the chosen view, through the filter. */
-function shown() { const w = find.toLowerCase(), rows = view(last.results, marksOf(last.name))[show]; return w ? rows.filter(r => [r.title, r.about, ...(r.notes || []).map(n => n.text)].join(' ').toLowerCase().includes(w)) : rows; }
+function shown() { const w = find.trim(), rows = view(last.results, marksOf(last.name))[show]; return w ? rows.filter(r => has([r.title, r.about, ...(r.notes || []).map(n => n.text)].join(' '), w)) : rows; }
 /** The rows on the screen, each group in the place of its best result, or every result by itself. */
 const joined = () => (data.apart ? shown().map(r => ({ head: r, more: [] })) : groups(shown(), lastOf));
 const lined = () => joined().flatMap(g => [g.head, ...g.more.map(x => ({ ...x.r, with: g.head.url }))]);

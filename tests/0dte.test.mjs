@@ -1,9 +1,9 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import * as E from '../0dte/engine.js'; import { simulate, rng } from '../0dte/data.js'; import { coin, halves } from '../0dte/luck.js';
+import * as E from '../0dte/engine.js'; import { simulate, rng } from '../0dte/data.js'; import { readBars } from '../0dte/files.js'; import { coin, halves } from '../0dte/luck.js';
 const want = JSON.parse(fs.readFileSync(new URL('./fixtures/orb-reference.json', import.meta.url))).configs;
 const configs = { live: {}, both_nocap: { direction: null, maxOrbRange: null }, dirgex: { direction: null, directionalGex: true, maxOrbRange: null }, nofilter: { direction: null, maxOrbRange: null, chopThreshold: 1e15 }, tight: { direction: null, maxOrbRange: null, stopPct: 0.002, targetPct: 0.003, chopThreshold: 1e15 } };
 const result = { NO_BREAKOUT: 'NO_BREAKOUT', GEX_FILTERED: 'GEX_FILTERED', FILTERED: 'CUSTOM_FILTERED', TRADED: 'TRADED' }, why = { Stop: 'STOP_LOSS', Target: 'TAKE_PROFIT (DEFAULT_1PCT)', 'Target at call wall': 'TAKE_PROFIT (CALL_WALL)', 'Target at put wall': 'TAKE_PROFIT (PUT_WALL)', 'End of day': 'EOD_AUTO_CLOSE', 'Last bar': 'EOD_FALLBACK' };
-const bars = simulate({ sessions: 120, seed: 11, end: Date.UTC(2026, 10, 30) }), days = E.groupDays(E.parseBars('Datetime,Open,High,Low,Close\n' + bars.map(b => `${new Date(b.ms).toISOString()},${b.o},${b.h},${b.l},${b.c}`).join('\n')).bars);
+const bars = simulate({ sessions: 120, seed: 11, end: Date.UTC(2026, 10, 30) }), days = E.groupDays(readBars('Datetime,Open,High,Low,Close\n' + bars.map(b => `${new Date(b.ms).toISOString()},${b.o},${b.h},${b.l},${b.c}`).join('\n')).bars);
 for (const [name, o] of Object.entries(configs)) test(`matches the original Python backtester day by day: ${name}`, () => {
   const got = E.runBacktest(days, new E.Gex(), { ...E.DEFAULTS, fill: 'level', ...o }), w = want[name];
   assert.equal(got.length, w.rows.length);
