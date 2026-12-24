@@ -10,7 +10,8 @@ import { pairIn } from './which.js';
 import { theme, icon, nf, pictures, filings } from './chrome.js';
 import { howMade } from '../stock-trends/sales.js';
 import { MiniMap } from './mini.js';
-import { beyond } from './beyond.js';
+import { beyond, langOf } from './beyond.js';
+import { meantBy, named, nameLike } from './namesake.js';
 import { phrase } from './phrase.js';
 import { siteAsk } from './site.js';
 import { firmOf } from '../stock-trends/names.js';
@@ -74,8 +75,11 @@ function web(live, only, plain = false) {
     !vs && !r.by && r.found.length > 0 && h('div', { class: 'corrected' }, r.found.map((f, i) => [i ? ', ' : '', `“${f.name}” read as `, h('b', {}, bare(E.docs[f.i].t))]), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(query, only) }, 'Search for the words as typed')),
     !guess && own.el, !site?.thing && site?.el, cards, fact || who, settled || mood ? null : vs ? vs : said, site?.thing && site.el, below, found.length > 0 && inFiles(found, q), hits.length ? [list, more] : !settled && !vs && !found.length && (none.append(nothing(`Nothing in here matches “${now}”.`, ['Try other words, ask ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'news' }) }, 'the news'), ', ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'forums' }) }, 'the forums'), ' or ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'maps' }) }, 'the map of the world'), '.']), !only && further(now, live)), none));
   const how = !only && !settled && !mood && !vs && !tie && !fact && !who && asks(now), deeper = how && !(r.exact && how.kind === 'is') && how, lost = only || plain || vs || mood || tie || fact || who || better || r.exact || r.found.length ? [] : deeper ? unread(mostGreek(query), w => E.absent(w)) : words(mostGreek(query)).filter(w => E.absent(w));
+  /** No page here is called so. One word of a page is not what the page is about, so nothing beside the results says it is. */
+  const orphan = !only && !plain && !(own.el && !guess) && !vs && !mood && !tie && !fact && !who && !how && !asked && !r.exact && !r.found.length && !lost.length && hits.length > 0 && nameLike(now) && !meantBy(now, hits[0].d, texts(hits));
   if (!settled && !mood && !vs) { const seen = !tie && !fact?.alone && all.length > 1 && overview(alone(E.overview({ ...r, hits: all }, 8)), q); fill(said, tie ? relationCard(tie, now, live) : deeper ? deepCard(now, deeper, pagesOf(hits, deeper).filter(t => !lost.length || tokens(t).some(w => q.includes(w))), lost.length ? hits.length > 0 && further(now, live, lost) : seen, { live, wait: typed() }) : lost.length && hits.length ? further(now, live, lost) : seen); }
-  fill(out, h('div', { class: 'split' }, left, !only && !settled && !vs && !mood && !lost.length && sure && panel(hits[0].d, live)));
+  fill(out, h('div', { class: 'split' }, left, !only && !settled && !vs && !mood && !lost.length && sure && !(orphan && tokens(now).length === 1) && panel(hits[0].d, live)));
+  if (orphan) named(now).then(p => { if (!live() || !p) return; const d = !p.many && E.docs.find(x => !x.note && !x.own && x.t === p.t); if (d) follow(d); else if (p.many) below.prepend(called(p, now)); else cards.prepend(called(p, now)); }).catch(() => {});
   if (!only) { const p = findProjects(now); if (p.length) cards.append(...p.map(projectCard)); if (!MONEY.test(query)) firmHere(query, hits, asked).then(async x => { if (!x || !live()) return; const f = await filings(); if (!live()) return; (x.at === 'top' ? cards : below).append(companyCard(f, about(f, x.row), x.at === 'below')); const d = x.at === 'top' && pageOf(x.row[2]); if (d) instead(d); }).catch(() => {}); else filings().then(f => { if (!live()) return; const firm = company(f, query), c = firm ? companyCard(f, firm) : mood && moodCard(); if (c) cards.append(c); const d = firm && pageOf(firm.name); if (!d) return; instead(d); if (hits.length && /\b(?:stock|shares?)\b/i.test(query) && words(d.t).join(' ').startsWith(words(query).filter(w => !/^(?:stocks?|shares?|price|today|now|the|of|current)$/.test(w)).join(' '))) follow(d); }, () => {}); }
 }
 function exact(q, only) { query = q; const now = ++turn; web(() => now === turn, only, true); }
@@ -91,6 +95,8 @@ function bySite(q) {
   const ask = siteAsk(q); if (!ask || ask.kind === 'insiders') return null; const el = h('div', { class: 'overview instant', role: 'region', 'aria-label': 'Answer from this site', hidden: true });
   import('./site-card.js').then(m => m.show(el, ask, { query: q, odd: unknown, pageOf })).catch(() => el.remove()); const thing = ask.kind === 'events' && (E.titles.as(q) != null || (!ask.city && phrase(q, texts(E.search(q, { limit: 60 }).hits)))); return { el, thing, sure: !thing && ['events', 'food', 'version'].includes(ask.kind) };
 }
+/** The page of Wikipedia that is called as the search, when none here is. */
+function called(p, q) { const el = langOf(q) === 'el', say = (en, gr) => (el ? gr : en); return h('div', { class: 'overview', lang: el ? 'el' : 'en' }, h('div', { class: 'ov-label' }, say('✦ FROM WIKIPEDIA, JUST NOW', '✦ ΑΠΟ ΤΗ ΒΙΚΙΠΑΙΔΕΙΑ, ΜΟΛΙΣ ΤΩΡΑ')), h('div', { class: 'ov-text' }, h('a', { href: p.url, ...ext }, h('b', {}, p.t)), p.many ? say(' can mean several things, and Wikipedia has a list of them.', ' σημαίνει πολλά πράγματα, και η Βικιπαίδεια έχει τη λίστα τους.') : [' · ', p.b]), h('div', { class: 'ov-note' }, say(`No page here is called “${q}”, so Wikipedia was asked for the one that is. Its text is CC BY-SA. The results have the word in them and may be about something else.`, `Καμία σελίδα εδώ δεν λέγεται «${q}», γι’ αυτό ρωτήθηκε η Βικιπαίδεια για τη δική της. Το κείμενό της έχει άδεια CC BY-SA. Τα αποτελέσματα έχουν τη λέξη μέσα τους και μπορεί να μιλούν για κάτι άλλο.`))); }
 /** What Wikipedia has now for words that are on no page here. It is asked only then, and the page says so. `lost` names those words when others of the search were found. */
 function further(q, live, lost = []) {
   const box = h('div', {}, meta(`Asking Wikipedia for “${q}”…`)), marks = tokens(q), at = p => p.url.replace(/^https:\/\//, '').replace(/\/wiki\/.*/, '/wiki/') + p.t.replace(/ /g, '_');

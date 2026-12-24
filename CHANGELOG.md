@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 3.126.0 (2026-12-24)
+
+- tSearch: a word that pages use but that no page here is called, such as "husband", "jaguar" or "gift", now brings its own page from Wikipedia first. Before, the first thing was a page that only has the word in it, such as the one about Pasiphaë. Every fourth of the everyday words was tried: of 464 that the pages have, 321 are such words. When Wikipedia leads to a page that is here, that page goes first; when a word can mean several things, the page says so.
+- No panel beside the results says any more that such a word is the page that happens to have it.
+
 ## 3.125.0 (2026-12-24)
 
 - tSearch: a search that is one thing in the pages is no question to a card. "Weather conditions" asked for the weather of a place called Conditions, "precise definition" for the word precise, and "λειτουργικό σύστημα", "ώρες λειτουργίας" and "Greek political parties" brought church services and parties. There is no list of such phrases: a card that guessed gives way when at least one in twenty of the best pages with these words has them side by side.
