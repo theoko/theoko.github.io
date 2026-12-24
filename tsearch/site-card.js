@@ -4,6 +4,7 @@ import { loadData } from '../assets/lib/data.js'; import { dayOf } from '../asse
 import { CITIES } from '../greek-events/cities.js';
 import { title as proper } from '../stock-trends/daily.js';
 import { firmOf } from '../stock-trends/names.js';
+import { business } from './firm.js';
 import { OS, detect, plan } from '../dev-env-ai/planner.js';
 import { goalsIn, having, inEnglish, onlyGoals } from '../dev-env-ai/goals.js';
 import { othersIn } from '../dev-env-ai/wish.js';
@@ -61,8 +62,6 @@ const SHOW = {
     return [learn ? 'LANGUAGES TO START WITH' : `WAYS TO MAKE ${list(goals.map(g => g.name)).toUpperCase()}`, goals.map(g => [goals.length > 1 && say(`For ${g.name}:`), g.ways.map(w => say(here(`../dev-env-ai/?ask=${encodeURIComponent(having(ask.what, w.way))}`, w.way), `: ${w.why}`)), g.note && note(g.note)]), note('From Dev Env AI. Each one leads to the commands that set it up on your computer.')];
   },
 };
-/** Is the page about a company? "Gold" is the metal and "Sun" the star, although companies have these names. */
-const business = d => /\b(compan(?:y|ies)|corporation|conglomerate|retailer|manufacturer|automaker|bank|brand|chain|firm|airline|business|developer|platform|provider|service|subsidiary)\b/i.test(sentences(d.b).slice(0, 2).join(' '));
 
 /**
  * Fills the box with the answer to a question that site.js has read. A question without an answer in the data takes the box away.

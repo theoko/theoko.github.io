@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.123.0 (2026-12-24)
+
+- tSearch no longer puts a company above a common word. "coffee" showed Coffee Holding Co, "cat" Caterpillar, "cake" the Cheesecake Factory, and so did 944 of the 979 short words that are also a ticker or a name. The rule has no list of words: what the pages write in small letters is a thing, and the thing comes first. A company with that name comes below it, and only when at least 11% of the investors that report to the SEC own it, such as Apple, Target or Visa. A ticker in capitals, a name that is nothing else ("walmart", "nvda") and a word such as "stock" still bring the company first.
+- A title counts without its brackets: "cell" brings Cell (biology) and no longer T cell.
+- `scripts/search-rules.mjs` checks both rules on all titles in both languages and on all names and tickers of companies, so that they hold while the index grows. A new index that breaks the rule for titles does not replace the one before.
+
 ## 3.122.0 (2026-12-24)
 
 - Filing search shows what else stands in a quarterly report, for when you do not know which phrase to look for: 24 subjects, from doubt that the company can go on, impairments, lawsuits and loan conditions to buybacks, dividends and what it expects. Each sentence is told as a fact, as "there is none", or as something that could happen, and with the quarter before open it says what is new. It goes by words, so it misses what is told in other words. A spreadsheet has all of it.
