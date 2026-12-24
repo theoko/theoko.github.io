@@ -24,6 +24,12 @@ const WORDS = `
 μαθω+προγραμματισμ αρχαρι ξεκινησω+προγραμματισμ μαθω+να+προγραμματιζ μαθω+κωδικα: learn to code
 σημειωματαρι: notebook
 κοντεινερ: containers
+επεκτασ+για+chrome επεκτασ+για+τον+chrome επεκτασ+του+chrome επεκτασ+στον+chrome επεκτασ+chrome: chrome extension
+επεκτασ+για+firefox επεκτασ+για+τον+firefox επεκτασ+του+firefox επεκτασ+firefox: firefox extension
+επεκτασ+για+browser επεκτασ+για+τον+browser επεκτασ+του+browser επεκτασ+browser επεκτασ+για+περιηγητ επεκτασ+για+τον+περιηγητ επεκτασ+περιηγητ επεκτασ+φυλλομετρητ: browser extension
+τρισδιαστατ: 3d
+τεκμηριωσ: documentation
+πινακ+ελεγχ: dashboard
 εκδοσ: version
 =παιθον =πυθον: python
 =τζαβασκριπτ =γιαβασκριπτ: javascript
@@ -68,6 +74,9 @@ export const GOALS = [
   ['something with AI', /\bai\b|\bllms?\b|\bchat ?bots?\b|\bchat ?gpt\b|\bopenai\b|\bartificial intelligence\b|\blanguage models?\b/, [['Ollama', 'a model that runs on your own computer'], ['Python', 'the libraries of most providers of models'], ['PyTorch', 'to train or change a model yourself']]],
   ['statistics', /\bstatistics?\b|\bstatistical\b|\beconometrics\b/, [['RStudio', 'R with its usual editor'], ['Data science', 'Python with pandas and notebooks'], ['Julia', 'fast numerical work']]],
   ['an API', /\bapis?\b|\bback ?end\b|\bmicroservices?\b|\bweb services?\b|\bweb server\b/, [['FastAPI', 'Python, with documentation that writes itself'], ['Express', 'JavaScript, small'], ['Spring Boot', 'Java, for large systems'], ['Go', 'one small program without anything else'], ['ASP.NET', 'C#']]],
+  ['documentation', /\bdocumentation(?: (?:web ?)?(?:sites?|pages?))?\b|\bdocs? (?:web ?)?(?:sites?|pages?)\b/, [['MkDocs', 'pages from Markdown files, with one file of settings'], ['Docusaurus', 'a larger site with versions and a blog, in React']]],
+  ['something in 3D', /\b3d (?:web ?)?(?:sites?|pages?|scenes?|graphics|animations?|viewers?)\b/, [['Three.js', 'in a web page, in JavaScript'], ['Godot', 'an editor for games and other programs']]],
+  ['a dashboard', /\bdashboards?\b/, [['Streamlit', 'a page from a few lines of Python'], ['Dash', 'charts that react to a click, in Python'], ['Next.js', 'a page of your own design, in JavaScript']]],
   ['a website', /\bweb ?-?(?:sites?|pages?|apps?|applications?|development|dev)\b|\bsites?\b|\bblogs?\b|\blanding pages?\b|\b(?:online|web) (?:shop|store)s?\b|\be-?(?:shops?|commerce)\b|\bportfolio\b|\bfront ?end\b|\bfull ?-?stack\b|\bhtml\b|\bcss\b/, [['WordPress', 'a site that you write in the browser'], ['Astro', 'pages with mostly text, very fast'], ['Next.js', 'a web app in JavaScript with React'], ['Django', 'users, forms and a database, in Python'], ['Laravel', 'the same in PHP']]],
   ['a thesis or a paper', /\b(?:thesis|theses|dissertation|academic paper|scientific paper|research paper)\b/, [['LaTeX', 'the usual way to write one with formulas']]],
   ['work with video', /\b(?:edit|convert|cut|compress|join)\w* (?:a |the |my |some )?videos?\b|\bvideo (?:editing|editor|conversion|converter)\b|\bvideos?\b/, [['FFmpeg', 'cuts, joins and converts, by command']]],
