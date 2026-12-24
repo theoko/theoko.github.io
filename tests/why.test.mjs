@@ -8,7 +8,7 @@ test('questions that want an explanation are told apart from the others', () => 
   for (const q of ['how old is the acropolis', 'how many moons has mars', 'how do i cook rice', 'how to make bread', 'what is a black hole', 'why', 'why not', 'roman empire', 'πώς σε λένε', 'τι ώρα είναι', 'πώς να μαγειρέψω ρύζι', '', 'why '.repeat(80)]) assert.equal(asks(q), null, q);
 });
 test('the search goes without the asking words and with other words for the same thing', () => {
-  assert.equal(core('why did the salt empire fall'), 'salt empire (fall OR fell OR collapse OR decline OR downfall)'); assert.equal(core('how does photosynthesis work'), 'photosynthesis'); assert.equal(core('τι έγινε στη Σμύρνη το 1922'), 'σμυρνη 1922'); assert.match(core('πώς λειτουργεί ένας πυρηνικός αντιδραστήρας'), /^πυρηνικος αντιδραστηρας$/); assert.deepEqual(terms('how do bees make honey'), ['bee', 'honey']);
+  assert.equal(core('why did the salt empire fall'), 'salt empire (fall OR fell OR collapse OR decline OR downfall OR dissolution OR breakup)'); assert.equal(core('how does photosynthesis work'), 'photosynthesis'); assert.equal(core('τι έγινε στη Σμύρνη το 1922'), 'σμυρνη 1922'); assert.match(core('πώς λειτουργεί ένας πυρηνικός αντιδραστήρας'), /^πυρηνικος αντιδραστηρας$/); assert.deepEqual(terms('how do bees make honey'), ['bee', 'honey']);
   assert.ok(fits('why did the salt empire fall', 'Fall of the Salt Empire') > fits('why did the salt empire fall', 'The History of the Decline and Fall of the Salt Empire in Books')); assert.ok(fits('how do bees make honey', 'Honey') > fits('how do bees make honey', 'Bees Make Honey (film)')); assert.equal(fits('how do bees make honey', 'Honey (2003 film)'), -1);
 });
 
@@ -46,6 +46,16 @@ test('a page about the causes speaks first, and myths and talk about the debate 
   const causes = page('Causes of the Salt War', 'The Salt War is much discussed. It began because the wells of the north were closed, which led to a siege of the harbour.'), war = page('Salt War', 'The Salt War was fought on the shore. The last battle of the Salt War was caused by a storm.\n\n== Mythology ==\nThe Salt War began because a giant drank the wells of the shore.', true);
   const l = pick('why did the salt war start', 'why', [war, causes]); assert.equal(l[0].page.title, 'Causes of the Salt War'); assert.match(l[0].s, /wells of the north were closed/); assert.ok(!l.some(x => !x.more && /giant/.test(x.s)));
   const h = pick('why did the salt war start', 'why', [page('Salt War', 'Historians disagree about the cause of the Salt War and its start.\nThe Salt War started because the wells of the north were closed.')]); assert.match(h[0].s, /wells/);
+});
+test('an accident is an event in both languages', () => {
+  for (const [q, thing, event] of [['τι έγινε στην Αλατούπολη', 'Αλατούπολη', 'Σιδηροδρομικό δυστύχημα της Αλατούπολης'], ['what happened at salt harbour', 'Salt Harbour', 'Salt Harbour explosion']]) assert.ok(fits(q, event) > fits(q, thing), event);
+});
+test('of two events of the same name the plainer one comes first', () => {
+  const at = (title, year) => page(title, `Η σφαγή έγινε το ${year}, όταν στρατιώτες μπήκαν νύχτα στην αυλή της σχολής.`), l = pick('τι έγινε στην Αλατούπολη', 'what', [at('Σφαγή της Αλατούπολης της Αμμουδιάς', 1989), at('Εξέγερση της Αλατούπολης', 1973)]); assert.match(l[0].s, /1973/);
+});
+test('what happened begins with what it was, and not with a sentence that hangs on another', () => {
+  const l = pick('τι έγινε στην Αλατούπολη το 1900', 'what', [page('Καταστροφή της Αλατούπολης', 'Η Καταστροφή της Αλατούπολης αφορά την πλημμύρα που σκέπασε την πόλη και τα πηγάδια της. Η τελευταία διήρκεσε από τις 3 έως τις 9 Μαΐου του 1900.\n\n== Ιστορικό ==\nΚατά την πλημμύρα του 1900 η Αλατούπολη άδειασε μέσα σε μία νύχτα.')]); assert.match(l[0].s, /^Η Καταστροφή της Αλατούπολης αφορά/); assert.ok(!l.some(x => /^Η τελευταία/.test(x.s)));
+  assert.deepEqual(sentences('Το πλοίο έφυγε με τον πλοίαρχο Γ. Αλατά για το νησί. Η μάχη στην ακτή του νησιού έγινε το 480 π.Χ. Η πόλη χάθηκε μετά από αυτήν.'), ['Το πλοίο έφυγε με τον πλοίαρχο Γ. Αλατά για το νησί.', 'Η μάχη στην ακτή του νησιού έγινε το 480 π.Χ.', 'Η πόλη χάθηκε μετά από αυτήν.']);
 });
 test('weaker passages follow the answer and are marked', () => {
   const l = pick('why did the salt empire fall', 'why', [page('Salt Empire', SALT + '\n\n== Background ==\n' + ['wells', 'ships', 'roads', 'mills', 'boats', 'carts', 'farms', 'walls'].map(x => `The salt empire fell because its ${x} were lost in the north.`).join('\n'))]), at = l.findIndex(x => x.more); assert.equal(at, 4); assert.ok(l.slice(at).every(x => x.more)); assert.equal(l.length, 8);
