@@ -3,7 +3,7 @@ import { loadData } from '../assets/lib/data.js';
 import { Engine, mark, sentences } from './engine.js';
 import { tokens, words } from './text.js';
 import { between, findProjects, followUp } from './answers.js';
-import { tied } from './ties.js';
+import { tied, whole } from './ties.js';
 import { tieCard } from './ties-card.js';
 import { compareCard } from './compare-card.js';
 import { factCard, whoCard } from './fact-card.js';
@@ -85,8 +85,10 @@ function overview(picked, q, label = '✦ TEDDY OVERVIEW') {
 const beside = { open: d => ({ href: '?q=' + encodeURIComponent(bare(d.t)), onclick: e => { if (plain(e)) { e.preventDefault(); go({ q: bare(d.t), cat: 'web' }); } } }), below: (a, b) => { const { path, shared } = between(E, a, b, sentences), map = path && h('a', { href: `graph.html?path=${encodeURIComponent(E.docs[a].t)}|${encodeURIComponent(E.docs[b].t)}`, style: 'text-decoration:underline' }, 'See the path on the map'); return h('div', { class: 'vs-link' }, path?.length > 2 ? ['They connect through ', path.slice(1, -1).map(chip), ' '] : path ? ['Their pages link to each other. ', shared.length > 0 && ['Both also link to ', shared.slice(0, 4).map(chip), ' ']] : 'No chain of links joins them in this index.', map); } };
 /** How two things are related: what their pages say of each other, read on Wikipedia now, and below it the chain of links between them in this index, when it has both. */
 function relationCard({ x, y, rel }, question, live) {
-  const links = rel && linked(rel), said = tieCard(question, x, y, { live, found: t => { if (t.direct.length && links) links.quote.hidden = true; } });
-  return h('div', { class: 'overview' }, h('div', { class: 'ov-label' }, '✦ HOW THEY CONNECT'), h('div', { class: 'ov-text' }, said, links && h('div', { style: 'margin-top:14px' }, links.text)), links?.note);
+  const chain = h('div', { style: 'margin-top:14px' }), note = h('div', {}), show = (r, quote) => { const l = linked(r); l.quote.hidden ||= !quote; fill(chain, l.text); fill(note, l.note); }; if (rel) show(rel, true);
+  // A name that this index did not know may be one of its pages after all, once Wikipedia has said which page it is.
+  const said = tieCard(question, x, y, { live, found: t => { const [a, b] = [t.a, t.b].map(p => whole(E, p.title)); if (rel) show(rel, !t.direct.length); else if (a != null && b != null && a !== b) show(between(E, a, b, sentences), !t.direct.length); } });
+  return h('div', { class: 'overview' }, h('div', { class: 'ov-label' }, '✦ HOW THEY CONNECT'), h('div', { class: 'ov-text' }, said, chain), note);
 }
 function linked({ a, b, path, shared, quote }) {
   const name = i => bare(E.docs[i].t), step = i => h('button', { class: 'kg-chip' + (i === a || i === b ? ' end' : ''), type: 'button', onclick: () => go({ q: name(i), cat: 'web' }) }, name(i));

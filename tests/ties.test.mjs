@@ -1,6 +1,6 @@
 // "How does X link to Y": the question, the sentences, the pages between the two and the check of what a model writes. The pages are made up.
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { asked, cited, cut, evidence, namer, promptFor, sound, tie, tied, worth } from '../tsearch/ties.js';
+import { asked, cited, cut, evidence, namer, promptFor, sound, tie, tied, whole, worth } from '../tsearch/ties.js';
 import { gather } from '../tsearch/ties-card.js';
 
 test('questions about how two things are related are read, in English and in Greek', () => {
@@ -19,6 +19,7 @@ const engine = { nb: [[1], [0], []], ix: { pr: [1, 1, 1], com: [] }, docs: [doc(
 test('the index gives the titles it knows and the names go along', () => {
   const r = tied(engine, 'how does Gaza war link to world war 2'); assert.deepEqual([r.x, r.y], [{ name: 'Gaza war', title: 'Gaza war' }, { name: 'world war 2', title: 'World War II' }]); assert.deepEqual(r.rel.path, [0, 1]);
   const led = tied(engine, 'did the Gaza war influence world war 2'); assert.deepEqual([led.x.title, led.y.title, led.rel.path.length], ['Gaza war', 'World War II', 2], 'a question without the word "link" finds the chain too');
+  const loose = { ...engine, docs: [...engine.docs, doc('War', { b: '' })], nb: [...engine.nb, []], titles: new Map([...engine.titles, ['war', 3]]), names: { find: () => [] } }; assert.deepEqual(tied(loose, 'how does Gaza war link to world war 2').y, { name: 'world war 2', title: 'World War II' }, 'a Roman number'); assert.deepEqual(tied(loose, 'how does Gaza war link to the great war').y, { name: 'great war' }, 'the page War is not the Great War'); assert.equal(whole(loose, 'war'), 3); assert.equal(whole(loose, 'the war 2 of'), null);
   assert.deepEqual(tied(engine, 'Gaza war world war 2 connection').y, { name: 'World War II', title: 'World War II' }, 'keywords alone are enough');
   const far = tied(engine, 'how is Atlantis related to Mars'); assert.deepEqual([far.x, far.y, far.rel], [{ name: 'Atlantis' }, { name: 'Mars' }, null]);
   assert.deepEqual(tied(engine, 'how is Gaza war related to graphs').y, { name: 'graphs' }, 'a note is no page of Wikipedia'); assert.equal(tied(engine, 'Gaza war'), null); assert.equal(tied(engine, 'link between seas and moons'), null, 'the title of a page is that page');

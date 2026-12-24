@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 3.60.1 (2026-12-24)
+
+- tSearch, how two things are related: the names in the question have to be the whole name of a page. "World war 2" was read as the page War, and is now World War II. A name that the index does not know is looked up on Wikipedia, and the chain of links is drawn when that page turns out to be in the index.
+- The card no longer says that Chrome downloads its model when the model is there already.
+
 ## 3.60.0 (2026-12-24)
 
 - tSearch answers questions about how two things are related, such as "how does the Gaza war link to World War II" or "πώς συνδέεται η Σμύρνη με την Αθήνα". It reads both pages on Wikipedia in full and shows the sentences where one names the other, word for word and with a link to the place. For two that say nothing about each other it looks for a page that joins them. The chain of links that it showed before stands below.
