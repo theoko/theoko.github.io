@@ -16,6 +16,7 @@ const MONTHS = ['jan|january|ιανουαριοσ?|ιανουαριου|γενα
 const WEEK = ['sunday|κυριακη', 'monday|δευτερα', 'tuesday|τριτη', 'wednesday|τεταρτη', 'thursday|πεμπτη', 'friday|παρασκευη', 'saturday|σαββατο'].map(re => new RegExp(`^(?:${re})$`));
 // Feasts that both churches keep, as days from Easter.
 const MOVES = [['easter(?: sunday)?|πασχα|pascha', 0, 'Easter'], ['palm sunday|κυριακη των βαιων', -7, 'Palm Sunday'], ['(?:holy|maundy|great) thursday|μεγαλη πεμπτη', -3, 'Holy Thursday'], ['(?:good|holy|great) friday|μεγαλη παρασκευη', -2, 'Good Friday'], ['(?:holy|great) saturday|μεγαλο σαββατο', -1, 'Holy Saturday'], ['easter monday|δευτερα του πασχα', 1, 'Easter Monday'], ['ascension(?: day)?|(?:τησ )?αναληψ(?:η|εωσ)', 39, 'Ascension'], ['pentecost(?: sunday)?|whitsun|(?:τησ )?πεντηκοστη(?:σ)?', 49, 'Pentecost'], ['whit monday|(?:monday of )?(?:the )?holy spirit(?: monday)?|(?:δευτερα )?(?:του )?αγιου πνευματοσ', 50, 'Monday of the Holy Spirit']].map(([re, n, name]) => [new RegExp(`^(?:${re})$`), n, name]);
+export { at, nth, plus };
 const orthodox = n => y => plus(pascha(y), n), catholic = n => y => plus(western(y), n), day = (m, d) => y => at(y, m, d), us = (m, d, n, k = 0) => y => plus(nth(y, m, d, n), k);
 const FIXED = [
   ['christmas(?: day)?|(?:τα )?χριστουγεννα|(?:των )?χριστουγεννων', day(12, 25), 'Christmas'], ['christmas eve|παραμονη (?:των )?χριστουγεννων', day(12, 24), 'Christmas Eve'], ["new year(?:'?s)?(?: day)?|(?:την )?(?:πρωτοχρονια|νεο ετοσ|νεα χρονια)", day(1, 1), 'New Year’s Day'], ["new year(?:'?s)? eve|(?:the )?end of (?:the )?year|παραμονη (?:τησ )?πρωτοχρονιασ|τελοσ του (?:χρονου|ετουσ)", day(12, 31), 'New Year’s Eve'], ["(?:saint |st\\.? )?valentine(?:'?s)?(?: day)?|(?:του )?αγιου βαλεντινου", day(2, 14), 'Valentine’s Day'], ['halloween', day(10, 31), 'Halloween'], ["(?:saint |st\\.? )patrick(?:'?s)?(?: day)?", day(3, 17), 'Saint Patrick’s Day'],
@@ -26,7 +27,7 @@ const FIXED = [
 ].map(([re, f, name]) => [new RegExp(`^(?:${re})$`), f, name]);
 
 /** A day in words -> { date, name, set } or null. Without a year it is the next one from today, or with `past` the last one; `set` says that the words fix the year. `el`: the question is in Greek, so Easter is the Orthodox one and 3/4 is in April. */
-function named(words, { today, el, past = false }) {
+export function named(words, { today, el, past = false }) {
   let s = words.trim().replace(/^(?:the|την|τη|τον|το|τα|τισ|οι|η|ο)\s+(?=\S)/, ''), m; const fixed = (date, name = '') => date && { date, name, set: true };
   const near = { today: 0, 'σημερα': 0, tomorrow: 1, 'αυριο': 1, 'μεθαυριο': 2, yesterday: -1, 'χθεσ': -1, 'χτεσ': -1 }[s]; if (near !== undefined) return fixed(plus(today, near));
   if (/^\d{4}-\d\d-\d\d$/.test(s)) return fixed(real(s));

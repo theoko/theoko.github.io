@@ -42,6 +42,7 @@ on:
       - "stock-trends/options.js"
       - "greek-events/extract.js"
       - "greek-events/kinds.js"
+      - "greek-events/routine.js"
       - "greek-events/parades.js"
       - "greek-events/daynames.js"
       - "greek-events/clock.js"
