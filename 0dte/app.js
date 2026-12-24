@@ -79,7 +79,7 @@ async function run() {
     await loadBars(both);
     S.cfg = config(); S.results = E.runBacktest(S.days, gex(S.cfg), S.cfg);
     render(); home(); if (!$('[data-panel=spread]').hidden) spread(); if (!$('[data-panel=forward]').hidden) forward.draw($('#fwdOut')); if (!$('[data-panel=replay]').hidden) replay.draw($('#replayOut'), S); if (!$('[data-panel=sets]').hidden) rulesPage.draw($('#setsOut'), S); if (!$('[data-panel=moves]').hidden) movesPage.draw($('#movesOut'), S);
-  } catch (e) { if (e === STALE) return; const said = () => [h('div', { class: 'note bad' }, e.message, live() && '. You can still run simulated sessions or your own file.'), live() && instead()]; for (const x of new Set([...seen, ...(S.results ? [] : [$('#replayOut'), $('#setsOut'), $('#movesOut')])])) fill(x, said()); early(said(), true); }
+  } catch (e) { if (e === STALE) return; if (!S.results) { S.failed = e.message; if (!$('[data-panel=forward]').hidden) forward.draw($('#fwdOut')); } const said = () => [h('div', { class: 'note bad' }, e.message, live() && '. You can still run simulated sessions or your own file.'), live() && instead()]; for (const x of new Set([...seen, ...(S.results ? [] : [$('#replayOut'), $('#setsOut'), $('#movesOut')])])) fill(x, said()); early(said(), true); }
 }
 /** What to do when no exchange answers, for example behind a firewall. */
 const pickSource = v => { $('#source').value = v; $('#source').onchange(); };

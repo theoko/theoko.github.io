@@ -4,12 +4,12 @@ import { TOOLS, STACKS } from './registry.js';
 const GROUPS = [
   ['Pages and apps', ['React', 'Next.js', 'Vue', 'Nuxt', 'Astro', 'Svelte', 'Angular', 'Ember', 'React Native', 'flutter', 'Electron', 'Tauri']],
   ['Servers and sites', ['Express', 'NestJS', 'Django', 'Flask', 'FastAPI', 'Laravel', 'Symfony', 'WordPress', 'Ruby on Rails', 'Spring Boot', 'ASP.NET', 'Phoenix', 'MERN stack', 'LAMP stack']],
-  ['Data and AI', ['Data science', 'jupyter', 'Streamlit', 'PyTorch', 'TensorFlow', 'ollama', 'conda', 'r']],
-  ['Languages', ['node', 'typescript', 'python', 'java', 'kotlin', 'scala', 'go', 'rust', 'cpp', 'dotnet', 'php', 'ruby', 'perl', 'elixir', 'deno', 'bun']],
-  ['Databases', ['postgres', 'mysql', 'mongodb', 'redis', 'sqlite']],
+  ['Data and AI', ['Data science', 'jupyter', 'Streamlit', 'PyTorch', 'TensorFlow', 'ollama', 'conda', 'r', 'rstudio', 'julia']],
+  ['Languages', ['node', 'typescript', 'python', 'java', 'kotlin', 'scala', 'go', 'rust', 'cpp', 'dotnet', 'php', 'ruby', 'perl', 'elixir', 'deno', 'bun', 'haskell', 'lua', 'zig']],
+  ['Databases and queues', ['postgres', 'mysql', 'mongodb', 'redis', 'sqlite', 'rabbitmq']],
   ['Packages and builds', ['pnpm', 'yarn', 'uv', 'poetry', 'pipenv', 'composer', 'maven', 'gradle', 'sbt', 'cmake']],
-  ['Containers and cloud', ['docker', 'kubectl', 'helm', 'minikube', 'terraform', 'awscli', 'nginx', 'tomcat']],
-  ['For every day', ['git', 'gh', 'vscode', 'androidstudio', 'ffmpeg']],
+  ['Containers and cloud', ['docker', 'kubectl', 'helm', 'minikube', 'terraform', 'awscli', 'gcloud', 'azurecli', 'firebase', 'ansible', 'nginx', 'tomcat']],
+  ['For every day', ['git', 'gh', 'vscode', 'neovim', 'androidstudio', 'postman', 'ffmpeg', 'latex', 'godot', 'arduino']],
 ];
 const tool = new Map(TOOLS.map(t => [t.id, t])), byName = new Map([...TOOLS.map(t => [t.name, { tool: t }]), ...STACKS.map(s => [s.name, { stack: s }])]);
 /** [{ name, items: [names] }]. A name that the registry no longer has is left out. */

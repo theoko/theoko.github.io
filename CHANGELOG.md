@@ -2,6 +2,17 @@
 
 Newest first.
 
+## 3.77.0 (2026-12-24)
+
+- Dev Env AI has fifteen more tools: Google Cloud CLI, Azure CLI, Firebase CLI, Ansible, Julia, Haskell, Lua, Zig, RStudio, RabbitMQ, LaTeX, Neovim, Postman, Godot and the Arduino IDE. Until now it only linked to their own instructions.
+- A request for Django, Flask, Laravel or Symfony with a version makes a project of that version: "Django 4.2" installs the newest 4.2 with a Python that it runs with, and the page says when that version stopped getting security fixes. Which Python or PHP a version runs with comes from endoflife.date.
+- Greek news sites: 151 of the 351 sites shared the first place, because the report only says that all of them are in the top 1,000 of Greece. Among sites with the same place, the one in the higher group of the worldwide report now comes first, and the row names that group.
+- 0DTE, Forward Test: when no exchange answers the page says so, instead of asking for a moment of patience.
+- tSearch answers from the data of this site what used to bring only pages about the words: "greek events in Chicago this weekend", "greek restaurant in Astoria", "who owns GameStop", "nvidia insider selling", "treasury yields today", "is Python 3.9 still supported" and "how to install Docker", in English and, for events, food and installing, in Greek too. Each card says where its numbers come from and links to the app that has the rest.
+- tSearch no longer makes an overview when the main word of a search is on no page. "Who owns gamestop" was answered with sentences about real estate trusts and suicide, which only share the word "own". The page now names the missing word and asks Wikipedia. The tool for assistants says the same.
+- Stock Trends finds a company by the name that people use. "Google", "Facebook", "Lowe's", "P&G" and "JP Morgan" found nothing, and others led to the wrong one: "Coca-Cola", the example on the page Following, to a bottler, "Zoom" to Zoomcar, "Chase" to a packaging company and "Shell" to its foreign share. The searches of tSearch and its tool for assistants read names the same way.
+- A link can bring a request to Dev Env AI: `/dev-env-ai/?ask=flask+with+postgres`.
+
 ## 3.76.0 (2026-12-24)
 
 - Dev Env AI on a Mac: the setup script no longer takes the old Python and Ruby of macOS, or the empty `java` that only offers a download, for installed tools. In the last trial on a real Mac it said that Python and Ruby were already there, and they were 3.9 and 2.6. "Check this computer" names them as those of macOS.

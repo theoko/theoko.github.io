@@ -1,20 +1,15 @@
 // Companies that a visitor follows: what was filed about each one, day by day, and what is new since the last visit. No DOM here.
 import { compact, money } from '../assets/lib/dom.js';
 import { edgar, title } from './daily.js';
-import { symbolOf } from './market.js';
+import { symbolOf } from './market.js'; import { findCompany } from './names.js';
 import { howMade } from './sales.js'; import { shown } from './house.js'; import { OLD, timely } from './late.js';
 
 const dash = t => (t || '').toUpperCase().trim().replace(/[./]/, '-'), many = (n, one, more = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : more}`, cents = v => money(v, v < 1000 ? 2 : 0);
 const day = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 /** First and last day, with their years when one of them is not in the year of the filing. */
 const span = (a, b, filed) => { const far = [a, b].some(d => d.slice(0, 4) !== String(filed || d).slice(0, 4)), one = d => day(d) + (far ? `, ${d.slice(0, 4)}` : ''); return a === b ? one(a) : `${one(a)} to ${one(b)}`; };
-const shortest = l => l.reduce((a, b) => (!a || b[2].length < a[2].length ? b : a), null);
 
-/** One company from a ticker or a part of its name. `all` holds [ticker, number at the SEC, name] rows. Of several names the shortest one wins, so "apple" finds Apple Inc. */
-export function findCompany(all, q) {
-  const s = (q || '').toUpperCase().trim(); if (!s) return null;
-  return all.find(x => x[0] === dash(s)) || shortest(all.filter(x => x[2].toUpperCase().startsWith(s))) || (s.length > 2 && shortest(all.filter(x => x[2].toUpperCase().includes(s)))) || null;
-}
+export { findCompany };
 /** Several companies typed at once: tickers with spaces or commas between them, or names with commas. */
 export function readList(all, text) {
   const parts = String(text || '').split(/[,;\n]+/).map(s => s.trim()).filter(Boolean), found = new Map(), missing = [], put = x => found.set(x[1], { k: x[1], t: x[0], c: x[2] }), tickers = new Set(all.map(x => x[0]));

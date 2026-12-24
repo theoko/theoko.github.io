@@ -15,6 +15,8 @@ import { howMade } from '../stock-trends/sales.js';
 import { MiniMap } from './mini.js';
 import { card } from './cards.js';
 import { beyond } from './beyond.js';
+import { siteAsk } from './site.js';
+import { firmOf } from '../stock-trends/names.js';
 import { SOURCES as FILM, rank, clock } from './videos.js';
 
 // The ways to search stand in the page, so that they are there from the first moment.
@@ -46,7 +48,7 @@ let quick = null;
 /** The card that answers the search itself. It is kept while the index loads, so nothing is asked twice. */
 function answer() { if (quick?.q !== query || !quick.el?.childNodes.length) { const q = query; quick = { q, ...(card(q, x => go({ q: x, cat: 'web' }), () => query === q && !!quick?.el?.isConnected) || {}) }; } return quick; }
 function web(live, only, plain = false) {
-  const own = only ? {} : answer(), settled = !!own.settled, vs = !only && !settled && !plain && compareCard(E, query, beside), fact = !only && !settled && !plain && !vs && factCard(E, query, { open, follow: d => follow(d), found: () => r.by }), mood = !only && !settled && !plain && /\bfear\W+(and\W+)?greed\b/i.test(query); plain ||= settled;
+  const own = only ? {} : answer(), site = !only && !own.settled && !plain ? bySite(query) : null, settled = !!own.settled || !!site?.sure, vs = !only && !settled && !plain && compareCard(E, query, beside), fact = !only && !settled && !plain && !vs && factCard(E, query, { open, follow: d => follow(d), found: () => r.by }), mood = !only && !settled && !plain && /\bfear\W+(and\W+)?greed\b/i.test(query); plain ||= settled;
   const t0 = performance.now(), two = vs && sides(query); let r = E.search(two ? two.a + ' ' + two.b : query, { limit: 400, plain }), asked = ''; const better = plain || vs || mood ? null : E.suggest(query);
   if (better && better !== words(query).join(' ')) { const r2 = E.search(better, { limit: 400 }); if (r2.hits.length && r2.hits[0].score > (r.hits[0]?.score || 0) * 0.8) { asked = query; r = r2; } }
   const now = asked ? better : query, all = r.hits.filter(x => (only ? only(x.d) : mine || !x.d.own)), found = only ? [] : all.filter(x => x.d.own && x.parts.words > 0.25), ms = performance.now() - t0, tie = !only && !vs && !settled && !mood && tied(E, now), rel = tie?.rel; let hits = all.filter(x => !x.d.own), q = r.marks; const sure = hits[0] && !(all[0].d.own && !r.exact) && (r.exact || r.by || hits[0].parts.words > 0.3);
@@ -60,10 +62,10 @@ function web(live, only, plain = false) {
   const cards = h('div', {}), left = h('div', { class: 'main' }, told,
     asked && h('div', { class: 'corrected' }, 'Showing results for ', h('b', {}, better), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(asked, only) }, `Search instead for “${asked}”`)),
     !vs && !r.by && r.found.length > 0 && h('div', { class: 'corrected' }, r.found.map((f, i) => [i ? ', ' : '', `“${f.name}” read as `, h('b', {}, bare(E.docs[f.i].t))]), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(query, only) }, 'Search for the words as typed')),
-    own.el, cards, fact || who, settled || mood ? null : vs ? vs : said, found.length > 0 && inFiles(found, q), hits.length ? [list, more] : !settled && !vs && !found.length && (none.append(nothing(`Nothing in here matches “${now}”.`, ['Try other words, ask ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'news' }) }, 'the news'), ', ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'forums' }) }, 'the forums'), ' or ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'maps' }) }, 'the map of the world'), '.']), !only && further(now, live)), none));
-  const deeper = !only && !settled && !mood && !vs && !tie && !fact && !who && asks(now);
-  if (!settled && !mood && !vs) { const seen = !tie && all.length > 1 && overview(alone(E.overview({ ...r, hits: all }, 8)), q); fill(said, tie ? relationCard(tie, now, live) : deeper ? deepCard(now, deeper, pagesOf(hits, deeper), seen, { live, wait: typed() }) : seen); }
-  fill(out, h('div', { class: 'split' }, left, !only && !settled && !vs && !mood && sure && panel(hits[0].d, live)));
+    own.el, site?.el, cards, fact || who, settled || mood ? null : vs ? vs : said, found.length > 0 && inFiles(found, q), hits.length ? [list, more] : !settled && !vs && !found.length && (none.append(nothing(`Nothing in here matches “${now}”.`, ['Try other words, ask ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'news' }) }, 'the news'), ', ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'forums' }) }, 'the forums'), ' or ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'maps' }) }, 'the map of the world'), '.']), !only && further(now, live)), none));
+  const deeper = !only && !settled && !mood && !vs && !tie && !fact && !who && asks(now), lost = only || plain || vs || mood || tie || fact || who || deeper || better || r.exact || r.found.length ? [] : words(query).filter(w => E.strange(w) === 3);
+  if (!settled && !mood && !vs) { const seen = !tie && all.length > 1 && overview(alone(E.overview({ ...r, hits: all }, 8)), q); fill(said, tie ? relationCard(tie, now, live) : deeper ? deepCard(now, deeper, pagesOf(hits, deeper), seen, { live, wait: typed() }) : lost.length && hits.length ? further(now, live, lost) : seen); }
+  fill(out, h('div', { class: 'split' }, left, !only && !settled && !vs && !mood && !lost.length && sure && panel(hits[0].d, live)));
   if (!only) { const p = findProjects(now); if (p.length) cards.append(...p.map(projectCard)); if (/^[A-Za-z.]{1,6}$/.test(query) || /\b(stock|shares?|insiders?|ticker|fear|greed)\b/i.test(query)) filings().then(f => { if (!live()) return; const c = companyCard(f, query) || (mood && moodCard()); if (c) cards.append(c); const firm = !only && company(f, query), d = firm && pageOf(firm.name); if (d) instead(d); }, () => {}); }
 }
 function exact(q, only) { query = q; const now = ++turn; web(() => now === turn, only, true); }
@@ -71,10 +73,18 @@ function exact(q, only) { query = q; const now = ++turn; web(() => now === turn,
 function inFiles(hits, q) { const l = mine.group(hits); return h('div', { class: 'own-box' }, h('div', { class: 'ov-label' }, '✦ IN YOUR FILES'), l.slice(0, 3).map(x => fileRow(x, q)), l.length > 3 && h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'files' }) }, `All ${nf(l.length)} in your files`)); }
 const fileRow = (x, q) => h('div', {}, row(x.d, q), x.more.length > 0 && !x.list && h('div', { class: 'own-more' }, 'Also ', x.more.slice(0, 5).map((m, i) => [i > 0 && ', ', h('a', mine.opens(m.d, query), m.d.page ? `page ${m.d.page}` : short(m.d.t.split(' › ').slice(1).join(' › ') || `part ${m.d.at + 1}`, 36))]), x.more.length > 5 && ` and ${x.more.length - 5} more`));
 const row = (d, q) => h('div', { class: 'result' }, h('div', { class: 'url' }, where(d)), h('h2', {}, h('a', open(d), pieces(d.t, q)), ' ', h('span', { class: 'chip-cat' }, '· ' + kind(d)), d.e && [' ', h('a', { class: 'el', lang: 'el', href: 'https://el.wikipedia.org/wiki/' + encodeURIComponent(d.e.replace(/ /g, '_')), ...ext }, d.e)]), h('div', { class: 'snip' }, pieces(E.snippet(d, q, 260), q)));
-/** What Wikipedia has now for words that are on no page here. It is asked only then, and the page says so. */
-function further(q, live) {
+/** Is it a word that no page has? */
+const unknown = w => !tokens(w).some(t => E.pages(t).length);
+/** The card for a question that the data of this site answers. `sure` means that pages about its words would only stand in the way of the answer. */
+function bySite(q) {
+  const ask = siteAsk(q); if (!ask || ask.kind === 'insiders') return null; const el = h('div', { class: 'overview instant', role: 'region', 'aria-label': 'Answer from this site', hidden: true });
+  import('./site-card.js').then(m => m.show(el, ask, { query: q, odd: unknown, pageOf })).catch(() => el.remove()); return { el, sure: ['events', 'food', 'version'].includes(ask.kind) };
+}
+/** What Wikipedia has now for words that are on no page here. It is asked only then, and the page says so. `lost` names those words when others of the search were found. */
+function further(q, live, lost = []) {
   const box = h('div', {}, meta(`Asking Wikipedia for “${q}”…`)), marks = tokens(q), at = p => p.url.replace(/^https:\/\//, '').replace(/\/wiki\/.*/, '/wiki/') + p.t.replace(/ /g, '_');
-  beyond(q).then(l => { if (!live()) return; if (!l.length) return fill(box, meta('Wikipedia, asked just now, has nothing for it either.')); fill(box, meta(`Wikipedia, asked just now, has these pages for “${q}”. The texts are its opening sentences, CC BY-SA.`), l.map(p => h('div', { class: 'result' }, h('div', { class: 'url' }, at(p)), h('h2', {}, h('a', { href: p.url, ...ext }, pieces(p.t, marks)), ' ', h('span', { class: 'chip-cat' }, '· live')), h('div', { class: 'snip' }, pieces(p.b, marks))))); }, () => { if (live()) fill(box, meta('Wikipedia was asked too and did not answer.')); });
+  const missing = lost.length > 0 && `No page here has ${lost.map(w => `“${w}”`).join(' or ')}, so the results below are about the other words. `, about = l => (lost.length ? l.filter(p => lost.some(w => words(p.t + ' ' + p.b).includes(w))).sort((a, b) => lost.some(w => words(b.t).includes(w)) - lost.some(w => words(a.t).includes(w))).slice(0, 3) : l);
+  beyond(q).then(async l => about(l).length || !lost.length ? about(l) : about(await beyond(lost.join(' ')))).then(l => { if (!live()) return; if (!l.length) return fill(box, meta(missing, 'Wikipedia, asked just now, has nothing for it either.')); fill(box, meta(missing, `Wikipedia, asked just now, has ${l.length === 1 ? 'this page' : 'these pages'} for “${q}”. The texts are its opening sentences, CC BY-SA.`), l.map(p => h('div', { class: 'result' }, h('div', { class: 'url' }, at(p)), h('h2', {}, h('a', { href: p.url, ...ext }, pieces(p.t, marks)), ' ', h('span', { class: 'chip-cat' }, '· live')), h('div', { class: 'snip' }, pieces(p.b, marks))))); }, () => { if (live()) fill(box, meta(missing, 'Wikipedia was asked too and did not answer.')); });
   return box;
 }
 /** Sentences taken from the pages, each with the number of its source. The second half opens on request, as in the original. */
@@ -169,7 +179,7 @@ const money = r => (r.v != null ? compact(r.v) : r.lo ? `${compact(r.lo)}${r.hi 
 function pageOf(name) { for (let w = words(name); w.length; w.pop()) { const at = E.titles.get(w.join(' ')); if (at != null && !E.docs[at].note) return E.docs[at]; if (!/^(inc|corp|corporation|co|company|ltd|plc|holdings?|group|nv|sa|se|ag|com|de|new|the|trust|class|[a-z])$/.test(w.at(-1))) return null; } return null; }
 /** Filings about one ticker or company name. A ticker must match whole. */
 function company(f, q) {
-  const w = words(q).filter(x => !/^(stock|stocks|share|shares|insider|insiders|ticker|price|fear|greed|and|index)$/.test(x)), sym = w.join('').toUpperCase(), t = f.tickers.find(x => x[0] === sym) || (w.join('').length > 3 && f.tickers.find(x => (' ' + words(x[2]).join(' ') + ' ').startsWith(' ' + w.join(' ') + ' '))); if (!t || !w.length) return null;
+  const ask = siteAsk(q), w = words(q).filter(x => !/^(stock|stocks|share|shares|insider|insiders|ticker|price|fear|greed|and|index)$/.test(x)), sym = w.join('').toUpperCase(), t = f.tickers.find(x => x[0] === sym) || firmOf(f.tickers, ask?.kind === 'insiders' ? ask.name : w.join(' '), q, unknown) || (w.join('').length > 3 && f.tickers.find(x => (' ' + words(x[2]).join(' ') + ' ').startsWith(' ' + w.join(' ') + ' '))); if (!t || !w.length) return null;
   return { t: t[0], name: t[2], rows: [...[...f.insiders, ...f.away].filter(r => r.t === t[0]).map(r => ({ buy: !!r.b, who: r.o, role: r.r, how: howMade([r]), amt: money(r), day: r.d, url: edgar(r.u), src: 'SEC Form 4' })), ...f.congress.filter(r => r.ticker === t[0]).map(r => ({ buy: r.side === 'Buy', who: r.name, role: `House, ${r.dist}`, amt: money(r), day: r.date, url: `https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/${r.year}/${r.id}.pdf`, src: 'House report' }))].sort((a, b) => (a.day < b.day ? 1 : -1)) };
 }
 const finRow = r => h('div', { class: 'fin' }, h('span', { class: 'badge ' + (r.buy ? 'buy' : 'sell') }, r.buy ? 'bought' : 'sold'), h('a', { href: r.url, ...ext }, r.t ? h('b', {}, r.t + ' ') : null, r.who), h('span', { class: 'amt' }, r.amt), h('span', { class: 'sub' }, [r.role, r.how, r.day, r.src].filter(Boolean).join(' · ')));

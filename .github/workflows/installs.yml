@@ -14,6 +14,7 @@ on:
       - dev-env-ai/doctor.js
       - dev-env-ai/move.js
       - dev-env-ai/start.js
+      - dev-env-ai/frameworks.js
       - dev-env-ai/undo.js
       - scripts/try-plan.mjs
       - scripts/try-start.mjs
@@ -64,6 +65,7 @@ jobs:
         group: [node, python, other]
         include:
           - { system: linux, image: "ubuntu:24.04", options: "--init", ready: "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq sudo git tzdata curl" }
+          - { system: linux, group: versions, names: "Django@4.2 Flask@2 Laravel@11 Symfony@6.4", image: "ubuntu:24.04", options: "--init", ready: "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq sudo git tzdata curl" }
           - { system: fedora, image: "fedora:latest", options: "--hostname fedora", ready: "dnf install -y -q sudo git tar gzip util-linux util-linux-script which" }
           - { system: arch, image: "archlinux:latest", options: "--hostname arch", ready: "pacman -Syu --noconfirm --needed sudo git" }
     container: { image: "${{ matrix.image }}", options: "${{ matrix.options }}" }
@@ -77,4 +79,4 @@ jobs:
       - name: Every new project starts and answers
         run: |
           useradd -m person && echo 'person ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/person && echo 'Defaults env_keep += DEBIAN_FRONTEND' >> /etc/sudoers.d/person
-          sudo -u person -H env PATH="$PATH" GITHUB_ACTIONS=true "$(command -v node)" scripts/try-start.mjs ${{ matrix.system }} ${{ matrix.group }}
+          sudo -u person -H env PATH="$PATH" GITHUB_ACTIONS=true "$(command -v node)" scripts/try-start.mjs ${{ matrix.system }} ${{ matrix.names || matrix.group }}

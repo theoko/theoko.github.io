@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Makes a new project with every framework of Dev Env AI the way the page says, starts it, and asks its address for an answer.
-// Usage: node scripts/try-start.mjs linux|fedora|arch [node|python|other|a framework ...]   It installs things, so run it in a container only, as a person who may use sudo.
+// Usage: node scripts/try-start.mjs linux|fedora|arch [node|python|other|a framework ...]   A framework can name its version, such as Django@4.2. It installs things, so run it in a container only, as a person who may use sudo.
 import fs from 'node:fs'; import os from 'node:os'; import net from 'node:net'; import path from 'node:path'; import { spawn, spawnSync } from 'node:child_process';
-import { STACKS } from '../dev-env-ai/registry.js'; import { plan, script } from '../dev-env-ai/planner.js'; import { begin, typing } from '../dev-env-ai/start.js'; import { isLinux } from '../dev-env-ai/linux.js';
-const [system, ...want] = process.argv.slice(2), groupOf = s => (['node', 'python'].includes(s.tools[0]) ? s.tools[0] : 'other'), stacks = STACKS.filter(s => !want.length || want.includes(s.name) || want.includes(groupOf(s)));
+import { STACKS } from '../dev-env-ai/registry.js'; import { plan, script } from '../dev-env-ai/planner.js'; import { begin, typing } from '../dev-env-ai/start.js'; import { FRAMEWORKS, linesOf, settle } from '../dev-env-ai/frameworks.js'; import { isLinux } from '../dev-env-ai/linux.js';
+const [system, ...typedNames] = process.argv.slice(2), want = typedNames.map(n => n.split('@')[0]), named = typedNames.filter(n => n.includes('@')).map(n => ({ name: n.split('@')[0], version: n.split('@')[1] })), groupOf = s => (['node', 'python'].includes(s.tools[0]) ? s.tools[0] : 'other'), stacks = STACKS.filter(s => !want.length || want.includes(s.name) || want.includes(groupOf(s)));
 if (!isLinux(system) || !stacks.length) { console.error('Usage: node scripts/try-start.mjs linux|fedora|arch [node|python|other|a framework ...]'); process.exit(2); }
 if (!process.env.GITHUB_ACTIONS && !fs.existsSync('/.dockerenv')) { console.error('This installs programs. Run it in a container.'); process.exit(2); }
 // Large programs and database servers that the first start does not need. A container could not run them as a service anyway.
@@ -29,8 +29,9 @@ async function answers(f, cwd, at, minutes) {
   if (!status) out += `\nThe first tries:${why}`;
   const ended = over; try { process.kill(-p.pid, 'SIGTERM'); await sleep(1500); process.kill(-p.pid, 'SIGKILL'); } catch { /* it is gone already */ } sweep(mark); await sleep(500); return { status, out, over: ended };
 }
-for (const s of stacks) {
-  const began = Date.now(), tools = s.tools.filter(t => !LEAVE.includes(t)), { project, starts, asks } = begin([s], tools), p = plan({ tools, project, begin: starts, asks }, system), cwd = path.join(dir, s.name.replace(/\W/g, '-')); fs.mkdirSync(cwd);
+for (const one of stacks) {
+  const slug = named.some(n => n.name === one.name) && FRAMEWORKS[one.name]?.slug, known = slug ? { [one.name]: linesOf(await fetch(`https://endoflife.date/api/v1/products/${slug}/`).then(r => r.json()).catch(() => null), FRAMEWORKS[one.name].field) } : null, set = settle([one], named, known, new Date().toISOString().slice(0, 10)), s = set.stacks[0]; for (const n of set.notes) console.log(`${one.name}: ${n}`);
+  const began = Date.now(), tools = s.tools.filter(t => !LEAVE.includes(t)), { project, starts, asks: own } = begin([s], tools), asks = new Map([...set.need, ...own]), p = plan({ tools, project, begin: starts, asks }, system), cwd = path.join(dir, s.name.replace(/\W/g, '-')); fs.mkdirSync(cwd);
   const say = (good, what, out) => { console.log(`${good ? 'ok  ' : 'FAIL'} ${what} (${Math.round((Date.now() - began) / 1000)} s)`); if (good) return; failed++; console.log(tail(out)); if (process.env.GITHUB_ACTIONS) console.log(`::error title=${s.name} on ${system}::${what}. ${tail(out, 6).replace(/\n/g, ' | ').slice(0, 900)}`); };
   const tool = typed(file(s.name + ' tools', script({ ...p, project: [], begin: [] })), cwd, 12); if (!tool.good) { say(false, `${s.name}: the tools did not install`, tool.out); continue; }
   const made = typed(file(s.name + ' make', ['set -e', ...p.project].join('\n') + '\n'), cwd, 15); if (!made.good) { say(false, `${s.name}: ${made.late ? 'nothing happened any more while it was made' : 'the project was not made'}`, made.out); continue; }

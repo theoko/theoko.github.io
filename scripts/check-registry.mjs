@@ -24,7 +24,7 @@ const apt = p => ['apt', p, async () => { try { return /^Package: /m.test(execFi
 if (own) for (const t of TOOLS) for (const p of (t[own[1]] || '').split(' ').filter(Boolean)) jobs.push(theirs(p));
 for (const t of own ? [] : TOOLS) {
   if (t.brew?.startsWith('cask:')) jobs.push(cask(t.brew.slice(5)));
-  else if (t.brew && !t.brew.includes('/')) jobs.push(formula(t.brew));
+  else if (t.brew && !t.brew.includes('/')) jobs.push(...t.brew.split(' ').map(formula));
   else for (const name of t.brew?.split(' ') || []) { const [o, r, f] = name.split('/'); jobs.push(['brew tap', name, async () => { for (const d of ['Formula/', '']) { const x = await has(`https://raw.githubusercontent.com/${o}/homebrew-${r}/HEAD/${d}${f}.rb`); if (x === true) return true; } return false; }]); }
   if (t.winget && gh) jobs.push(winget(t.winget));
   for (const n of [t.npm, t.pipx].filter(Boolean)) jobs.push([t.npm === n ? 'npm' : 'pypi', n, () => has(t.npm === n ? `https://registry.npmjs.org/${n}` : `https://pypi.org/pypi/${n}/json`)]);

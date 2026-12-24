@@ -18,7 +18,7 @@ const DATABASES = {
   redis: { image: 'redis', port: 6379, env: {}, data: () => '/data', health: 'redis-cli ping', url: h => ['REDIS_URL', `redis://${h}:6379`] },
 };
 /** What a Linux package or npm brings into the container, and what has a feature of its own. The rest stays on the computer. */
-const CLUSTER = 'kubectl-helm-minikube:1', FEATURES = { docker: ['docker-in-docker:4', {}], kubectl: [CLUSTER], helm: [CLUSTER], minikube: [CLUSTER], conda: ['conda:1', {}], terraform: ['terraform:1', {}], awscli: ['aws-cli:1', {}], gh: ['github-cli:1', {}] }, NPM = ['typescript', 'pnpm', 'yarn', 'bun', 'deno'], APT = ['cpp', 'cmake', 'r', 'sqlite', 'nginx', 'ffmpeg', 'perl', 'elixir'], PIPX = ['uv', 'poetry', 'pipenv'];
+const CLUSTER = 'kubectl-helm-minikube:1', FEATURES = { docker: ['docker-in-docker:4', {}], kubectl: [CLUSTER], helm: [CLUSTER], minikube: [CLUSTER], conda: ['conda:1', {}], terraform: ['terraform:1', {}], awscli: ['aws-cli:1', {}], gh: ['github-cli:1', {}], azurecli: ['azure-cli:1', {}] }, NPM = ['typescript', 'pnpm', 'yarn', 'bun', 'deno', 'firebase'], APT = ['cpp', 'cmake', 'r', 'sqlite', 'nginx', 'ffmpeg', 'perl', 'elixir', 'haskell', 'lua', 'ansible', 'latex'], PIPX = ['uv', 'poetry', 'pipenv'];
 /** Images whose tags the daily job looks up, so that no file names a version that nobody can download. */
 export const IMAGES = { ...Object.fromEntries(Object.entries(LANGUAGES).filter(([id]) => id !== 'rust').map(([id, l]) => [id, { at: `mcr.microsoft.com/devcontainers/${l.image || id}`, tag: l.tag || (v => v) }])), ...Object.fromEntries(Object.entries(DATABASES).map(([id, d]) => [id, { at: `docker.io/library/${d.image}`, tag: v => v }])) };
 
