@@ -26,6 +26,36 @@ test('sold puts and calls: what they need, what covers them, what limits them', 
   assert.match(meaning(by('AAPL', 210)), /under \$210 at the end, you buy 100 shares for \$21,000/); assert.match(meaning(by('AAPL', 220)), /For 1 contract you hold no shares, so the loss has no limit/); assert.match(meaning(by('KO', 60)), /limits the loss to \$1,000/); assert.match(meaning(by('KO', 50)), /right to sell 100 shares at \$50\. It ends worthless if the price is over \$50/); assert.match(meaning(by('KO', 80)), /has ended/);
 });
 test('two sold calls do not count the same shares twice', () => { const a = run(file([share('KO', 100, 7000)], [opt('KO', false, 80, -1, '2027-01-15'), opt('KO', false, 85, -1, '2027-02-19')])); assert.deepEqual(a.options.map(o => o.covered), [1, 0]); assert.match(meaning(a.options[0]), /You hold them/); assert.match(meaning(a.options[1]), /You hold no shares for it, so the loss has no limit/); });
+const sold = (shares, options) => run(file(shares, options)).options.filter(o => o.q < 0);
+test('a spread is not a loss without a limit: an own option that pays at least as much covers the sold one', () => {
+  const [bull] = sold([], [opt('KO', false, 70, 1), opt('KO', false, 80, -1)]); assert.deepEqual([bull.held, bull.free, bull.worst], [[[70, 1]], 0, 0]); assert.match(meaning(bull), /you sell 100 shares at \$80\. The call that you hold at \$70 covers it\.$/);
+  const [bear] = sold([], [opt('KO', true, 60, 1), opt('KO', true, 55, -1)]); assert.deepEqual([bear.needs, bear.cash], [5500, 0]); assert.match(meaning(bear), /The put that you hold at \$60 covers it\.$/);
+  const [wings] = sold([], [opt('KO', false, 70, 1), opt('KO', false, 75, -2), opt('KO', false, 80, 1)]); assert.deepEqual([wings.held, wings.capped, wings.free, wings.worst], [[[70, 1]], [[80, 1]], 0, 500]); assert.match(meaning(wings), /at \$70 covers 1 contract\. The call that you hold at \$80 limits the loss on the rest to \$500, less/);
+  for (const l of [[opt('KO', false, 70, 1), opt('KO', false, 80, -1)], [opt('KO', true, 60, 1), opt('KO', true, 55, -1)]]) assert.deepEqual(stands(run(file([], l, { cash: { USD: 10 } })), { today }), [], 'and nothing is pressing');
+});
+test('one own option stands behind one sold one, not behind two', () => {
+  const a = run(file([], [opt('KO', true, 60, -1), opt('KO', true, 55, -1), opt('KO', true, 50, 1)], { cash: { USD: 6000 } })), l = a.options.filter(o => o.q < 0); assert.deepEqual(l.map(o => o.free).sort(), [0, 1]); assert.equal(l.reduce((s, o) => s + o.cash, 0), 6500); assert.match(stands(a, { today })[0].text, /you need \$6,500\. The file shows \$6,000/);
+  const [ratio] = sold([], [opt('KO', false, 80, -3), opt('KO', false, 90, 1)]); assert.equal(ratio.free, 2); assert.equal(ratio.worst, null); assert.match(meaning(ratio), /limits the loss on 1 contract\. For 2 contracts you hold no shares, so the loss has no limit\.$/); assert.match(stands(run(file([], [opt('KO', false, 80, -3), opt('KO', false, 90, 1)])), { today })[0].text, /You sold 2 calls at \$80 without the shares/);
+  assert.deepEqual(sold([], [opt('KO', true, 40, 1), opt('KO', true, 60, -1), opt('KO', true, 50, 1)])[0].capped, [[50, 1]], 'the nearest one limits it');
+  assert.match(meaning(sold([], [opt('KO', true, 60, -2), opt('KO', true, 50, 1)])[0]), /limits the loss on 1 contract\. Nothing covers 1 contract\.$/);
+});
+test('what ends earlier stands behind nothing later, and shares free an option for another', () => {
+  assert.equal(sold([], [opt('KO', false, 80, -1, '2027-02-19'), opt('KO', false, 70, 1, '2027-01-15')])[0].free, 1); assert.equal(sold([], [opt('KO', false, 80, -1, '2027-01-15'), opt('KO', false, 70, 1, '2027-02-19')])[0].free, 0); assert.equal(sold([], [opt('AAPL', false, 80, -1), opt('KO', false, 70, 1)])[0].free, 1);
+  const [c] = sold([share('KO', 100, 7000)], [opt('KO', false, 80, -1), opt('KO', false, 90, 1)]); assert.deepEqual([c.covered, c.capped, c.worst], [1, [], 0], 'who has the shares does not lose up to the next strike'); assert.equal(sold([share('KO', 60, 4200), share('KO', 40, 2800, { cur: 'USD' })], [opt('KO', false, 80, -1)])[0].covered, 1);
+});
+test('sold options worked out a second time: every way to match them, and the whole account at every price', () => {
+  const random = s => () => { s |= 0; s = s + 0x6d2b79f5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }, ends = ['2027-01-15', '2027-02-19', '2027-03-19'];
+  /** The most sold contracts that can have something behind them, by trying everything. */
+  const most = (short, long, k = 0, used = 0) => (k === short.length ? 0 : Math.max(most(short, long, k + 1, used), ...long.map((l, i) => (used >> i & 1 || l && l < short[k] ? 0 : 1 + most(short, long, k + 1, used | 1 << i)))));
+  for (let seed = 1; seed <= 400; seed++) {
+    const r = random(seed), one = seed % 2 === 0, all = Array.from({ length: 2 + Math.floor(r() * 5) }, () => opt('KO', r() < 0.5, 50 + 5 * Math.floor(r() * 10), Math.round(r() * 4) - 2 || -1, one ? ends[0] : ends[Math.floor(r() * 3)])), n = Math.floor(r() * 4) * 75, l = sold(n ? [share('KO', n, n * 70)] : [], all), say = `account ${seed}`;
+    for (const kind of [true, false]) { const each = f => all.filter(o => o.put === kind && f(o)).flatMap(o => Array(Math.abs(o.q)).fill(o.exp)), short = each(o => o.q < 0), long = [...each(o => o.q > 0), ...Array(kind ? 0 : Math.floor(n / 100)).fill('')]; if (short.length > 6 || long.length > 6) continue; assert.equal(l.filter(o => o.put === kind).reduce((s, o) => s + o.free, 0), short.length - most(short, long), say); }
+    for (const o of l) assert.equal(o.free + o.covered + [...o.held, ...o.capped].reduce((s, x) => s + x[1], 0), -o.q, say); if (!one) continue;
+    const pays = (o, S) => o.q * 100 * Math.max(0, o.put ? o.K - S : S - o.K), loss = (kind, S) => -all.filter(o => o.put === kind).reduce((s, o) => s + pays(o, S), 0), prices = Array.from({ length: 60 }, (_, i) => i * 5);
+    assert.ok(Math.max(...prices.map(S => loss(true, S))) <= l.filter(o => o.put).reduce((s, o) => s + o.cash, 0) + 1e-9, `${say}: the puts never cost more than it says`);
+    const calls = l.filter(o => !o.put), rises = all.filter(o => !o.put).reduce((s, o) => s + o.q * 100, 0) + n; assert.equal(calls.some(o => o.free), calls.length > 0 && rises < 0, `${say}: without a limit only when it is so`); if (!n && !calls.some(o => o.free)) assert.ok(Math.max(0, ...prices.map(S => loss(false, S))) <= calls.reduce((s, o) => s + o.worst, 0) + 1e-9, `${say}: the calls never cost more than it says`);
+  }
+});
 test('a strike is compared with the price of the share in the file, and without a price nothing is claimed', () => { const a = run(file([], [opt('AAPL', true, 100, -1)])); assert.deepEqual([a.options[0].S, a.options[0].inside, a.options[0].away], [null, null, null]); assert.equal(stands(a, { today }).length, 0); });
 test('what deserves a look, the pressing things first', () => {
   const a = run(file([share('AAPL', 10, 3000), share('KO', 10, 1000)], [opt('AAPL', true, 310, -1, '2026-12-24'), opt('KO', false, 200, -1)], { cash: { USD: 500 } }));

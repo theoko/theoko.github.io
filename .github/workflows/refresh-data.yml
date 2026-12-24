@@ -47,6 +47,7 @@ on:
       - "greek-events/mine.js"
       - "tsearch/pdf.js"
       - "argus/guard.js"
+      - "argus/places/holidays.js"
       - "argus/places/logic.js"
       - "greek-events/big.js"
       - "greek-events/sites.js"

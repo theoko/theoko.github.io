@@ -1,0 +1,51 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { easter, isHoliday, move, quiet } from '../argus/places/holidays.js'; import { hoursOn, openAt, parseHours, readHours } from '../argus/places/logic.js'; import { holidayNear, opening } from '../greek-events/food.js';
+
+const all = (y, c) => { const l = []; for (let d = `${y}-01-01`; d < `${y + 1}`; d = move(d, 1)) if (isHoliday(d, c)) l.push(d.slice(5)); return l.join(' '); };
+test('the rules give the holidays that were published', () => {
+  // England and Wales: the proclamation of July 2026 and the list for 2027. Australia: fairwork.gov.au, the days that New South Wales and Victoria share. Canada: Ontario, the days that hold in most provinces.
+  assert.equal(all(2027, 'GB'), '01-01 03-26 03-29 05-03 05-31 08-30 12-25 12-26 12-27 12-28'); assert.equal(all(2026, 'GB'), '01-01 04-03 04-06 05-04 05-25 08-31 12-25 12-26 12-28');
+  assert.equal(all(2022, 'GB').slice(-17), '12-25 12-26 12-27', 'Christmas on a Sunday: the 26th is a holiday of its own, so the 27th takes its place');
+  assert.equal(all(2027, 'AU'), '01-01 01-26 03-26 03-29 04-25 12-25 12-26 12-27 12-28'); assert.equal(all(2027, 'CA'), '01-01 03-26 05-24 07-01 09-06 10-11 12-25'); assert.ok(isHoliday('2026-05-18', 'CA') && !isHoliday('2026-05-25', 'CA'), 'Victoria Day is before the 25th, also when that is a Monday');
+  assert.equal(all(2026, 'US'), '01-01 01-19 02-16 05-25 06-19 07-04 09-07 10-12 11-11 11-26 12-25'); assert.equal(all(2027, ''), '01-01 12-25', 'elsewhere only the two that hold nearly everywhere');
+  assert.deepEqual([2024, 2025, 2026, 2027, 2028, 2038].map(easter), ['2024-03-31', '2025-04-20', '2026-04-05', '2027-03-28', '2028-04-16', '2038-04-25']);
+  assert.equal(quiet('2026-11-26', 'US')[0], 'Thanksgiving'); assert.equal(quiet('2026-11-26', 'GB'), null); assert.equal(quiet('2026-12-26', 'GB')[0], 'Boxing Day'); assert.equal(quiet('2027-03-26', 'AU')[0], 'Good Friday'); assert.equal(quiet('2027-03-26', 'US'), null); assert.equal(quiet('2026-12-25', 'GR')[1], 'Χριστούγεννα');
+});
+test('days with hours of their own are read', () => {
+  const r = readHours('Mo-Su 11:00-22:00; Dec 24 11:00-16:00; Dec 25-26, Jan 1 off; PH 12:00-20:00'); assert.deepEqual([...r.dates], [['12-24', [[660, 960]]], ['12-25', []], ['12-26', []], ['01-01', []]]); assert.deepEqual(r.holiday, [[720, 1200]]); assert.deepEqual(r.week[3], [[660, 1320]]);
+  assert.deepEqual([...readHours('Mo-Su 10:00-18:00; Dec 30-Jan 2 off').dates.keys()], ['12-30', '12-31', '01-01', '01-02']); assert.equal(readHours('Mo-Su 10:00-18:00; Feb 30 off'), null); assert.equal(readHours('Mo-Su 10:00-18:00; Apr-Oct 10:00-20:00'), null, 'a season is not guessed');
+  assert.deepEqual(parseHours('Mo-Fr 11:30-14:30, Mo-Su 17:00+')[0], [[690, 870], [1020, null]]); assert.deepEqual(readHours('Mo-Su,PH 10:00-20:00').holiday, [[600, 1200]]); assert.equal(readHours('Mo-Su 10:00-20:00').holiday, null, 'nothing is said about holidays'); assert.deepEqual(readHours('Mo-Su 10:00-20:00; PH off').holiday, []);
+});
+test('on a holiday an ordinary week does not make a place open', () => {
+  const daily = 'Mo-Su 12:00-22:00', on = (hours, now, country = 'US') => opening(hours, now, country);
+  assert.deepEqual(on(daily, '2026-12-25T13:00'), { open: null, usual: [['12:00', '22:00']] }); assert.deepEqual(on(daily, '2026-12-25T09:00'), { open: null, usual: [['12:00', '22:00']] }); assert.deepEqual(on(daily, '2026-12-25T13:00', ''), { open: null, usual: [['12:00', '22:00']] }, 'also where no country is known');
+  assert.deepEqual(on(daily, '2026-12-24T23:00'), { open: false, day: 2, at: '12:00' }, 'the 25th is not promised as the next opening'); assert.deepEqual(on(daily, '2026-12-25T23:00'), { open: false, day: 1, at: '12:00' }); assert.deepEqual(on(daily, '2026-12-24T23:00', 'GB'), { open: false, day: 3, at: '12:00' });
+  assert.deepEqual(on('Tu-Su 12:00-22:00', '2028-12-25T13:00'), { open: false, day: 1, at: '12:00' }, 'a Monday, when it is closed anyway');
+  assert.deepEqual(on(`${daily}; PH off`, '2026-12-25T13:00'), { open: false, day: 1, at: '12:00' }); assert.deepEqual(on(`${daily}; Dec 25 14:00-20:00`, '2026-12-25T15:00'), { open: true, till: '20:00' }); assert.deepEqual(on(`${daily}; PH off; Dec 25 14:00-20:00`, '2026-12-25T15:00'), { open: true, till: '20:00' }, 'the day itself says more than all holidays'); assert.deepEqual(on('24/7', '2026-12-25T15:00'), { open: true, till: null });
+  assert.deepEqual(on(`${daily}; PH off`, '2026-09-07T13:00'), { open: false, day: 1, at: '12:00' }, 'Labor Day'); assert.deepEqual(on(daily, '2026-09-07T13:00'), { open: true, till: '22:00' }, 'on Labor Day most kitchens keep their hours'); assert.deepEqual(on(`${daily}; PH off`, '2026-09-07T13:00', 'GB'), { open: true, till: '22:00' });
+  const late = 'Mo-Su 18:00-02:00'; assert.deepEqual(on(late, '2026-12-25T01:00'), { open: true, till: '02:00' }, 'the night of the 24th'); assert.deepEqual(on(late, '2026-12-26T01:00'), { open: null, usual: [['18:00', '02:00']] }, 'the night of the 25th'); assert.deepEqual(on(late, '2026-12-26T03:00'), { open: false, day: 0, at: '18:00' });
+});
+test('a place that does not say when it closes', () => {
+  const on = now => opening('Tu-Su 17:00+', now, 'US'); assert.deepEqual(on('2026-12-22T19:00'), { open: null, from: '17:00' }); assert.deepEqual(on('2026-12-22T16:00'), { open: false, day: 0, at: '17:00' }); assert.deepEqual(on('2026-12-23T01:00'), { open: null, from: '17:00' }); assert.deepEqual(on('2026-12-23T04:00'), { open: false, day: 0, at: '17:00' }); assert.deepEqual(on('2026-12-21T19:00'), { open: false, day: 1, at: '17:00' });
+  assert.equal(openAt('Tu-Su 17:00+', 1, 19 * 60), null, 'not open, not closed'); assert.equal(openAt('Tu-Su 17:00+', 1, 9 * 60), false); assert.equal(openAt('Tu-Su 17:00+', 0), false); assert.equal(openAt('Mo-Su 10:00-20:00', 4, 720, '2026-12-25'), null); assert.equal(openAt('Mo-Su 10:00-20:00', 3, 720, '2026-12-24'), true); assert.equal(openAt('Mo-Su 10:00-20:00', 4, 720), true, 'a Friday in general'); assert.equal(openAt('Mo-Su 10:00-20:00', 4, null, '2026-12-25'), null); assert.equal(openAt('Mo-Su 18:00-02:00', 5, 60, '2026-12-26'), null, 'the night of the 25th'); assert.equal(openAt('Mo-Su 18:00-02:00', 5, 180, '2026-12-26'), false);
+  assert.deepEqual(opening('Mo-Su 10:00-14:00, Mo-Su 12:00-20:00', '2026-12-22T13:00', 'US'), { open: true, till: '20:00' }, 'the later end counts');
+});
+test('the line above the list', () => {
+  assert.deepEqual(holidayNear('2026-12-24T10:00', 'US'), { name: ['Christmas Day', 'Χριστούγεννα'], today: false, eve: true }); assert.equal(holidayNear('2026-12-25T10:00', 'GB').today, true); assert.equal(holidayNear('2026-12-26T10:00', 'US'), null); assert.equal(holidayNear('2026-12-31T10:00').eve, true); assert.equal(holidayNear('2026-11-25T10:00', 'US').eve, false); assert.equal(holidayNear('2026-11-25T10:00', 'GB'), null);
+});
+
+// A second calculation that shares nothing with the first: it paints every minute of twelve days and then only looks.
+test('3,000 made-up places agree with a count of every minute', () => {
+  let seed = 7; const rnd = n => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return Math.floor(seed / 0x7fffffff * n) % n; }, names = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], two = n => String(n).padStart(2, '0'), text = ([a, b]) => `${two(a / 60 | 0)}:${two(a % 60)}-${two((b / 60 | 0) % 24)}:${two(b % 60)}`, slots = () => { const n = rnd(3), l = []; let at = 360 + 30 * rnd(12); for (let i = 0; i < n; i++) { const a = at + 30 * rnd(6), b = a + 60 + 30 * rnd(20); if (a >= 1440 || b > a + 1380) break; l.push([a, b]); at = b + 60; if (b >= 1440) break; } return l; };
+  const HOLIDAYS = { US: ['2026-12-25', '2027-01-01', '2026-11-26', '2026-11-11'], GB: ['2026-12-25', '2026-12-26', '2026-12-28', '2027-01-01'], '': ['2026-12-25', '2027-01-01'] }, HARD = { US: ['2026-12-25', '2027-01-01', '2026-11-26'], GB: ['2026-12-25', '2026-12-26', '2027-01-01'], '': ['2026-12-25', '2027-01-01'] }, seen = { open: 0, shut: 0, ask: 0 };
+  for (let run = 0; run < 3000; run++) {
+    const week = names.map(slots), ph = rnd(3) ? null : slots(), own = rnd(3) ? null : slots(), say = l => (l.length ? l.map(text).join(',') : 'off'), hours = [...week.map((l, i) => `${names[i]} ${say(l)}`), ph && `PH ${say(ph)}`, own && `Dec 25 ${say(own)}`].filter(Boolean).join('; '), country = ['US', 'GB', ''][rnd(3)], start = Date.UTC(2026, 10, 9 + 1) + 864e5 * (rnd(3) ? 44 + rnd(3) : rnd(54)), minute = rnd(1440), date = i => new Date(start + i * 864e5).toISOString().slice(0, 10);
+    const real = i => { const d = date(i), usual = week[(new Date(start + i * 864e5).getUTCDay() + 6) % 7]; return own && d.endsWith('12-25') ? own : ph && HOLIDAYS[country].includes(d) ? ph : HARD[country].includes(d) ? null : usual; }, usual = i => week[(new Date(start + i * 864e5).getUTCDay() + 6) % 7];
+    const N = 1440 * 12, sure = new Uint8Array(N), maybe = new Uint8Array(N), begins = new Uint8Array(N); for (let i = 0; i < 11; i++) { const r = real(i - 1); for (const [a, b] of r || usual(i - 1)) { for (let m = a; m < b && i * 1440 + m < N; m++) (r ? sure : maybe)[i * 1440 + m] = 1; if (r) begins[i * 1440 + a] = 1; } }
+    const got = opening(hours, `${date(0)}T${two(minute / 60 | 0)}:${two(minute % 60)}`, country), here = 1440 + minute, why = `${hours} | ${date(0)} ${minute} ${country} ${JSON.stringify(got)}`;
+    if (sure[here]) { seen.open++; assert.equal(got.open, true, why); let end = here; const [h, m] = got.till.split(':').map(Number); while (sure[end] && !(end > here && (end % 1440) === h * 60 + m)) end++; assert.equal(end % 1440, h * 60 + m, why); continue; }
+    let left = maybe[here]; if (real(0) === null) for (let m = here; m < 2880; m++) left ||= maybe[m]; if (left) { seen.ask++; assert.equal(got.open, null, why); assert.ok(got.usual.length, why); continue; }
+    seen.shut++; assert.equal(got.open, false, why); let next = here + 1; while (next < 1440 * 10 && !begins[next]) next++; if (next < 1440 * 10) { assert.equal(got.day, Math.floor(next / 1440) - 1, why); assert.equal(got.at, `${two((next % 1440) / 60 | 0)}:${two(next % 60)}`, why); } else assert.equal(got.at, '', why);
+  }
+  assert.ok(Object.values(seen).every(n => n > 100), JSON.stringify(seen));
+});

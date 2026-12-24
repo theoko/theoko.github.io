@@ -37,21 +37,40 @@ export function account(file, { all = [], moves = null, trading = [], today }) {
 
 /** The options: how far the price is from the strike, how many days are left, and what a sold one can oblige to. */
 function readOptions(list, shares, { find, moves, trading, today }) {
-  const left = new Map(shares.map(x => [x.t, Math.max(0, x.q)])), rows = list.map(o => { const x = find({ ...o, id: '', n: '' }), t = x?.[0] || o.t, own = shares.find(s => s.t === t && s.p != null), last = own ? null : lastClose(moves, t, trading), S = own?.p ?? last?.price ?? null; return { ...o, t, k: x?.[1] || 0, S, from: own ? own.old : last?.day || '', days: days(today, o.exp), inside: S == null ? null : o.put ? S < o.K : S > o.K, away: S == null ? null : S / o.K - 1 }; }).sort((a, b) => a.days - b.days || (a.t < b.t ? -1 : 1));
-  for (const o of rows) {
-    if (o.q > 0 || o.days < 0) continue; const n = -o.q, size = n * o.mult, twin = rows.find(x => x !== o && x.q >= n && x.t === o.t && x.put === o.put && x.days >= o.days && x.mult === o.mult && (o.put ? x.K < o.K : x.K > o.K));
-    if (o.put) { o.needs = o.K * size; o.worst = twin ? (o.K - twin.K) * size : null; }
-    else { const have = left.get(o.t) || 0, by = Math.min(n, Math.floor(have / o.mult)); left.set(o.t, have - by * o.mult); o.covered = by; o.worst = twin ? (twin.K - o.K) * size : null; }
+  const rows = list.map(o => { const x = find({ ...o, id: '', n: '' }), t = x?.[0] || o.t, own = shares.find(s => s.t === t && s.p != null), last = own ? null : lastClose(moves, t, trading), S = own?.p ?? last?.price ?? null; return { ...o, t, k: x?.[1] || 0, S, from: own ? own.old : last?.day || '', days: days(today, o.exp), inside: S == null ? null : o.put ? S < o.K : S > o.K, away: S == null ? null : S / o.K - 1 }; }).sort((a, b) => a.days - b.days || (a.t < b.t ? -1 : 1));
+  cover(rows, shares); return rows;
+}
+/**
+ * What stands behind each sold option. Every share and every option that is held counts once, and only for what ends no later than itself. Adds to each sold one:
+ * covered: contracts for which the shares are there. held: [[strike, contracts]] of own options that pay at least as much as this one costs. capped: the same for own options that only limit the loss.
+ * free: contracts with nothing behind them. worst: the most that can be lost at the end without counting what was paid, or null when there is no limit or nothing that limits it. needs and cash, for puts: what the shares cost, and how much of it nothing covers.
+ */
+function cover(rows, shares) {
+  const left = new Map(); for (const x of shares) left.set(x.t, (left.get(x.t) || 0) + Math.max(0, x.q)); const own = rows.filter(o => o.q > 0 && o.days >= 0).map(o => ({ o, n: o.q })), sold = rows.filter(o => o.q < 0 && o.days >= 0), over = (o, K) => (o.put ? o.K - K : K - o.K), first = o => (o.put ? -o.K : o.K);
+  // The one that ends last has the fewest that can stand behind it, so it chooses first, and of two that end together the one that costs more.
+  for (const o of [...sold].sort((a, b) => b.days - a.days || first(a) - first(b))) {
+    o.free = -o.q; o.covered = 0; const fits = own.filter(x => x.o.t === o.t && x.o.put === o.put && x.o.mult === o.mult && x.o.days >= o.days).map(x => ({ x, gap: over(o, x.o.K) })), take = l => l.flatMap(({ x }) => { const k = Math.min(o.free, x.n); if (!(k > 0)) return []; x.n -= k; o.free -= k; return [[x.o.K, k]]; });
+    o.held = take(fits.filter(y => y.gap <= 0).sort((a, b) => b.gap - a.gap)); o.capped = take(fits.filter(y => y.gap > 0).sort((a, b) => a.gap - b.gap));
   }
-  return rows;
+  // Shares go to calls with nothing behind them, the one that ends first before the others, and then take the place of options that only limit the loss.
+  const calls = sold.filter(o => !o.put), give = (o, most) => { const k = Math.min(most, Math.floor((left.get(o.t) || 0) / o.mult)); if (k > 0) { left.set(o.t, left.get(o.t) - k * o.mult); o.covered += k; } return Math.max(0, k); };
+  for (const o of calls) o.free -= give(o, o.free); for (const o of calls) for (const c of [...o.capped].reverse()) c[1] -= give(o, c[1]);
+  for (const o of sold) { o.capped = o.capped.filter(c => c[1] > 0); const loss = sum(o.capped.map(([K, k]) => over(o, K) * k * o.mult)); o.worst = o.free ? null : loss; if (o.put) { o.needs = -o.q * o.mult * o.K; o.cash = loss + o.free * o.mult * o.K; } }
 }
 const many = (n, one, more = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : more}`, cents = (v, cur) => amount(v, cur, Number.isInteger(v) ? 0 : 2);
+/** What stands behind a sold option, in words. A number of contracts is only said when it is not all of them. */
+function behind(o) {
+  const n = -o.q, word = o.put ? 'put' : 'call', count = l => sum(l.map(x => x[1])), part = (k, all, some) => (!k ? '' : k === n ? all : some(many(k, 'contract'))), at = l => l.map(x => cents(x[0], o.cur)).join(' and '), names = l => `The ${count(l) === 1 ? `${word} that you hold` : `${word}s that you hold`} at ${at(l)}`, verb = l => (count(l) === 1 ? 's' : ''), held = count(o.held), capped = count(o.capped);
+  return [part(o.covered, 'You hold them.', k => `You hold the shares for ${k}.`), part(held, `${names(o.held)} cover${verb(o.held)} it.`, k => `${names(o.held)} cover${verb(o.held)} ${k}.`),
+    capped && (capped === n ? `${names(o.capped)} limit${verb(o.capped)} the loss to ${cents(o.worst, o.cur)}, less what you were paid.` : o.free ? `${names(o.capped)} limit${verb(o.capped)} the loss on ${many(capped, 'contract')}.` : `${names(o.capped)} limit${verb(o.capped)} the loss on the rest to ${cents(o.worst, o.cur)}, less what you were paid.`),
+    o.free && !o.put && `${o.free === n ? 'You hold no shares for it' : `For ${many(o.free, 'contract')} you hold no shares`}, so the loss has no limit.`, o.free && o.put && o.free < n && `Nothing covers ${many(o.free, 'contract')}.`].filter(Boolean).map(x => ' ' + x).join('');
+}
 /** What one option means at its end, in one sentence. */
 export function meaning(o) {
   const n = Math.abs(o.q), size = n * o.mult, K = cents(o.K, o.cur); if (o.days < 0) return 'It has ended. Download a new file to see what became of it.';
   if (o.q > 0) return `The right to ${o.put ? 'sell' : 'buy'} ${many(size, 'share')} at ${K}. It ends worthless if the price is ${o.put ? 'over' : 'under'} ${K}.`;
-  if (o.put) return `If the price is under ${K} at the end, you buy ${many(size, 'share')} for ${cents(o.needs, o.cur)}.${o.worst != null ? ` The put that you hold below it limits the loss to ${cents(o.worst, o.cur)}, less what you were paid.` : ''}`;
-  const free = n - o.covered; return `If the price is over ${K} at the end, you sell ${many(size, 'share')} at ${K}.${o.worst != null && free > 0 ? ` The call that you hold above it limits the loss to ${cents(o.worst, o.cur)}, less what you were paid.` : free > 0 ? ` ${free === n ? 'You hold no shares for it' : `For ${many(free, 'contract')} you hold no shares`}, so the loss has no limit.` : ' You hold them.'}`;
+  if (o.put) return `If the price is under ${K} at the end, you buy ${many(size, 'share')} for ${cents(o.needs, o.cur)}.${behind(o)}`;
+  return `If the price is over ${K} at the end, you sell ${many(size, 'share')} at ${K}.${behind(o)}`;
 }
 
 const SERIOUS = ['bankruptcy', 'a cyber attack', 'a write-down', 'a listing at risk', 'earlier accounts that no longer hold', 'a change of control'], near = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -69,8 +88,8 @@ export function before(o, next, past = [], today) {
 export function stands(a, { found = [], next = {}, past = {}, day = null, today }) {
   const l = [], put = (rank, t, text, more = {}) => l.push({ rank, t, text, ...more }), of = new Map([...a.options.filter(o => o.days >= 0), ...a.shares].filter(x => x.k).map(x => [x.k, x.t])), age = day ? days(day, today) : 0;
   if (age > 7) put(0, '', `The prices of the file are ${age} days old. Download a new one for the values of today.`, { bad: true });
-  for (const o of a.options) { if (o.days < 0) continue; const what = `the ${o.put ? 'put' : 'call'} at ${cents(o.K, o.cur)} that you sold`; if (o.q < 0 && !o.put && o.covered < -o.q && o.worst == null) put(1, o.t, `You sold ${many(-o.q - o.covered, 'call')} at ${cents(o.K, o.cur)} without the shares for it. The loss has no limit.`, { bad: true }); if (o.q < 0 && o.inside && o.days <= 14) put(1, o.t, `The price is ${o.put ? 'under' : 'over'} the strike of ${what}, ${o.days === 0 ? 'and it ends today' : `with ${many(o.days, 'day')} left`}.${o.from ? ` The price is of ${near(o.from)}.` : ''}`, { bad: true }); }
-  const needs = sum(a.options.filter(o => o.needs && o.days >= 0 && (o.cur || a.main) === a.main).map(o => o.worst ?? o.needs)); if (needs > 0 && a.cash != null && needs > a.cash) put(2, '', `If every put that you sold is used, you need ${amount(needs, a.main)}. The file shows ${amount(a.cash, a.main)} in cash.`, { bad: true });
+  for (const o of a.options) { if (o.days < 0) continue; const what = `the ${o.put ? 'put' : 'call'} at ${cents(o.K, o.cur)} that you sold`; if (o.q < 0 && !o.put && o.free) put(1, o.t, `You sold ${many(o.free, 'call')} at ${cents(o.K, o.cur)} without the shares for it. The loss has no limit.`, { bad: true }); if (o.q < 0 && o.inside && o.days <= 14) put(1, o.t, `The price is ${o.put ? 'under' : 'over'} the strike of ${what}, ${o.days === 0 ? 'and it ends today' : `with ${many(o.days, 'day')} left`}.${o.from ? ` The price is of ${near(o.from)}.` : ''}`, { bad: true }); }
+  const needs = sum(a.options.filter(o => o.cash && (o.cur || a.main) === a.main).map(o => o.cash)); if (needs > 0 && a.cash != null && needs > a.cash) put(2, '', `If every put that you sold is used, you need ${amount(needs, a.main)}. The file shows ${amount(a.cash, a.main)} in cash.`, { bad: true });
   const big = a.shares[0]; if (big?.part >= 0.25 && a.shares.length > 1) put(3, big.t, `It is ${Math.round(big.part * 100)}% of the account.`);
   for (const e of found) { const t = of.get(e.k); if (!t) continue; if (e.kind === 'filings' && SERIOUS.some(s => e.text.includes(s))) put(2, t, `${e.text}, ${near(e.f)}.`, { url: e.url, bad: true }); else if (e.kind === 'insiders' && e.up > 0) put(4, t, `${e.text}, filed ${near(e.f)}.`, { url: e.url, good: true }); else if (e.kind === 'holders' && /influence$/.test(e.note) && /^May/.test(e.note)) put(4, t, `${e.text} and may seek influence, filed ${near(e.f)}.`, { url: e.url }); }
   const due = r => (r.day < today ? 'any day now' : `around ${near(r.day)}`);
