@@ -118,15 +118,6 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:11xzieh-1yjt2b9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T133000Z
-DTEND:20261225T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationbrockton.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:11xzieh-1xtt22c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T133000Z
@@ -212,15 +203,6 @@ DESCRIPTION:Christmas Day Services are Orthros at 9:00am with Divine Litur
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:4ktsgi-1qa25u1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T150000Z
-DTEND:20261225T160000Z
-SUMMARY:The Nativity of Our Lord Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationbrockton.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:fnkl9x-5df4ew@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261227
@@ -237,15 +219,6 @@ DTEND:20261227T140000Z
 SUMMARY:Orthros
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholaslex.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1etu27z-1gnpydn@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T133000Z
-DTEND:20261227T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationbrockton.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1etu27z-rs5m3m@greek-community-events
@@ -349,15 +322,6 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:10u2so4-12li93f@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T150000Z
-DTEND:20261227T160000Z
-SUMMARY:Sunday After the Nativity of Christ Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationbrockton.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1s4vuku-1wtk1s@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261230T144500Z
@@ -393,15 +357,6 @@ DTEND;VALUE=DATE:20270102
 SUMMARY:MBC NYE
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholaslex.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:13yl8an-3ikxgg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261231T223000Z
-DTEND:20261231T233000Z
-SUMMARY:Great Vespers of St. Basil the Great
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationbrockton.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1mv1y6x-t3r2fx@greek-community-events

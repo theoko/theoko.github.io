@@ -17,6 +17,15 @@ DESCRIPTION:Saint Anna Greek Orthodox Church
 URL:https://www.stannautah.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1p6hpm5-13goqbi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T170000Z
+DTEND:20261224T183000Z
+SUMMARY:PE only - Matins/Royal Hours of Nativity
+DESCRIPTION:Holy Trinity Cathedral
+URL:https://gocslc.org/holy-trinity-cathedral/
+END:VEVENT
+BEGIN:VEVENT
 UID:1p6hpm5-1mpir1n@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T170000Z
@@ -35,6 +44,15 @@ LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
  \, USA
 DESCRIPTION:Saint Anna Greek Orthodox Church
 URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pime18-rufi8m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T010000Z
+DTEND:20261225T030000Z
+SUMMARY:PE - Vesperal Liturgy of St. Basil
+DESCRIPTION:Holy Trinity Cathedral
+URL:https://gocslc.org/holy-trinity-cathedral/
 END:VEVENT
 BEGIN:VEVENT
 UID:1pime18-pxlrqr@greek-community-events
@@ -56,6 +74,15 @@ LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
 DESCRIPTION:Orthros at 9:00 am Followed by the Divine Liturgy at 10:00 am\
  nSaint Anna Greek Orthodox Church
 URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qowl25-6rsrj7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T160000Z
+DTEND:20261225T180000Z
+SUMMARY:HT ONLY- Nativity of our Lord
+DESCRIPTION:Holy Trinity Cathedral
+URL:https://gocslc.org/holy-trinity-cathedral/
 END:VEVENT
 BEGIN:VEVENT
 UID:qowl25-bppqv2@greek-community-events
@@ -134,6 +161,15 @@ DTEND:20261227T180000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Transfiguration Greek Orthodox Church
 URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dtldmp-1jgdph1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T020000Z
+DTEND:20270101T040000Z
+SUMMARY:HT - St. Basil Liturgy
+DESCRIPTION:Holy Trinity Cathedral
+URL:https://gocslc.org/holy-trinity-cathedral/
 END:VEVENT
 BEGIN:VEVENT
 UID:dtldmp-83h8ok@greek-community-events
@@ -266,6 +302,15 @@ DESCRIPTION:Prophet Elias Greek Orthodox Church
 URL:https://gocslc.org/prophet-elias-church/
 END:VEVENT
 BEGIN:VEVENT
+UID:1t1ugl6-1x01g23@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T160000Z
+DTEND:20270106T183000Z
+SUMMARY:Pe - Epiphany
+DESCRIPTION:Holy Trinity Cathedral
+URL:https://gocslc.org/holy-trinity-cathedral/
+END:VEVENT
+BEGIN:VEVENT
 UID:7dir54-c5o5a7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T160000Z
@@ -294,6 +339,15 @@ DTEND:20270107T170000Z
 SUMMARY:Orthros
 DESCRIPTION:Transfiguration Greek Orthodox Church
 URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:d9kjxv-pnzgqs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T160000Z
+DTEND:20270107T180000Z
+SUMMARY:PE- St John the Baptist (kids)
+DESCRIPTION:Holy Trinity Cathedral
+URL:https://gocslc.org/holy-trinity-cathedral/
 END:VEVENT
 BEGIN:VEVENT
 UID:d9kjxv-yzgojx@greek-community-events
@@ -386,6 +440,15 @@ LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
  \, USA
 DESCRIPTION:Saint Anna Greek Orthodox Church
 URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jcljee-6dc5ta@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Liturgy at HT ONLY
+DESCRIPTION:Holy Trinity Cathedral
+URL:https://gocslc.org/holy-trinity-cathedral/
 END:VEVENT
 BEGIN:VEVENT
 UID:1jcljee-1syrpuj@greek-community-events
@@ -499,6 +562,15 @@ DESCRIPTION:Transfiguration Greek Orthodox Church
 URL:https://www.orthodoxogden.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:5qvaiu-x70uam@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T010000Z
+DTEND:20270130T030000Z
+SUMMARY:PE - Three Hierarchs
+DESCRIPTION:Holy Trinity Cathedral
+URL:https://gocslc.org/holy-trinity-cathedral/
+END:VEVENT
+BEGIN:VEVENT
 UID:5qvaiu-inc44f@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T010000Z
@@ -557,6 +629,15 @@ DTEND:20270131T180000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Transfiguration Greek Orthodox Church
 URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6p6un1-q2ljez@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T010000Z
+DTEND:20270202T030000Z
+SUMMARY:PE- Presentation of the Lord
+DESCRIPTION:Holy Trinity Cathedral
+URL:https://gocslc.org/holy-trinity-cathedral/
 END:VEVENT
 BEGIN:VEVENT
 UID:6p6un1-1txxcqq@greek-community-events
