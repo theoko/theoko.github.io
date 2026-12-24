@@ -1,0 +1,153 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Miami and Fort Lauderdale
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:1362pqt-bo4g3d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T003000Z
+DTEND:20261227T020000Z
+SUMMARY:YAL Christmas Karaoke
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1e2u0cs-1o8h7dk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Philoptochos-Vasilopita sales & distribution
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1je45f-ivldg1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T160000Z
+DTEND:20270103T163000Z
+SUMMARY:Philoptochos: Vasilopita for St. Basil Academy
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xtc4g-1m8httc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Vasilopita- Pass Tray
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:7z9785-b4s393@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270201
+SUMMARY:Greek Festival
+LOCATION:2100 Yamato Road\, Boca Raton
+DESCRIPTION:Saint Mark Greek Orthodox Church
+URL:https://saintmarkboca.net/greek-festival/
+END:VEVENT
+BEGIN:VEVENT
+UID:ctdk4e-18qjcdr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270208
+SUMMARY:Fort Lauderdale Greek Festival
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.org/fort-lauderdale-greek-festival
+END:VEVENT
+BEGIN:VEVENT
+UID:gtyguh-z59ilo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270212T230000Z
+DTEND:20270213T020000Z
+SUMMARY:Candlelight Concert
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:vup5jf-1j5d2ec@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270220T230000Z
+DTEND:20270221T040000Z
+SUMMARY:Ahepa Comedy Event (Angelo Tsarouchas)
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1njgwoy-5s32ug@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270308
+SUMMARY:Greek Festival
+DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
+URL:https://saintsophiamiami.org/greekfest/
+END:VEVENT
+BEGIN:VEVENT
+UID:10lrq5c-4vu6xw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Basile the comedian-AHEPA
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bsnqt9-ubuuh4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270314T160000Z
+DTEND:20270314T183000Z
+SUMMARY:JOY/HOPE: Martakia & Lenten Retreat
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ou6nhm-v73pp1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270315T220000Z
+DTEND:20270315T230000Z
+SUMMARY:Hope/Joy Clean Monday celebration
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:glwo6y-j9ql7u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270320T210000Z
+DTEND:20270320T213000Z
+SUMMARY:Greek Independence Day Glendi_Greek School Hosts
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hielbv-8azff8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T160000Z
+DTEND:20270424T183000Z
+SUMMARY:Breakfast & Palm folding
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v86u0x-8azff8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T160000Z
+DTEND:20270424T163000Z
+SUMMARY:Hope/Joy Retreat & Egg Hunt
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:81r6ad-1hxrmhw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T170000Z
+DTEND:20270430T190000Z
+SUMMARY:Kouvouklion- Youth Decorating
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+END:VCALENDAR

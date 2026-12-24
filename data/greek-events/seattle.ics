@@ -1,0 +1,621 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Seattle
+X-WR-TIMEZONE:America/Los_Angeles
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:xtf12b-1wk279w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T020000Z
+DTEND:20261224T030000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:p8ypb3-1v2nz7a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T160000Z
+DTEND:20261224T173000Z
+SUMMARY:Great Hours of Nativity
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k8z0ey-1nryxuo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T173000Z
+DTEND:20261224T183000Z
+SUMMARY:Vesperal Divine Liturgy of Nativity
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14a49hj-1osgeri@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Nativity of Christ
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1njx3j6-16w68rl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T153000Z
+DTEND:20261225T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yriarz-9m3ho4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T170000Z
+DTEND:20261225T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1iilrde-1hp9m3v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T020000Z
+DTEND:20261227T033000Z
+SUMMARY:9th Hr\, Vespers & Small Compline (w/ PreCommunion Canon)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1etu27z-2jxj40@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T163000Z
+DTEND:20261227T180000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vi4izb-11uwxm8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T180000Z
+DTEND:20261227T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jlbm50-ptswgm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T193000Z
+DTEND:20261227T203000Z
+SUMMARY:Childrens Nativity Pageant
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:olafb9-1nohzzm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:14\,000 Infants Slain by Herod
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:x6tgr0-og2xd2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261229T220000Z
+DTEND:20261230T013000Z
+SUMMARY:Christmas Pajama Party
+LOCATION:Lower Hall
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1s6bi7w-18n87ky@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261230T020000Z
+DTEND:20261230T030000Z
+SUMMARY:Vespers
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vblgq7-kytehw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T020000Z
+DTEND:20261231T030000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gxsygp-13gjauv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T020000Z
+DTEND:20270101T030000Z
+SUMMARY:Vespers
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16c9mrk-o7muk3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T040000Z
+DTEND:20270101T050000Z
+SUMMARY:New Year's Eve Celebration @ St. Demetrios
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:16mfl2z-1pevw1c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T153000Z
+DTEND:20270101T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18njp0m-1dezmkl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T170000Z
+DTEND:20270101T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:106kdl7-1ekjvl7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T020000Z
+DTEND:20270102T030000Z
+SUMMARY:Small Compline (w/ Canon)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ho8dqv-114hmy6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T020000Z
+DTEND:20270103T033000Z
+SUMMARY:9th Hr\, Vespers & Small Compline (w/ PreCommunion Canon)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xv5gw2-zmzmfh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T163000Z
+DTEND:20270103T180000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:148es2e-fuw0nl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T180000Z
+DTEND:20270103T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:143y087-48mskp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270104T020000Z
+DTEND:20270104T030000Z
+SUMMARY:Vespers
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ekvck1-1rth22a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270104T143000Z
+DTEND:20270104T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12e3xfd-qs2osv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Eve of Epiphany
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:15poei0-605pki@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T003000Z
+DTEND:20270106T020000Z
+SUMMARY:Great Hours
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:j6rtjl-j0xo4n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T020000Z
+DTEND:20270106T033000Z
+SUMMARY:Vesperal Divine Liturgy w/ Great Blessing of Waters
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:n12u56-wfdlat@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T153000Z
+DTEND:20270106T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7esp24-59fesw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T170000Z
+DTEND:20270106T183000Z
+SUMMARY:Divine Liturgy w/ Great Blessing of Waters
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10qndi8-1l9m8hs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T020000Z
+DTEND:20270109T030000Z
+SUMMARY:Small Compline (w/ Canon)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ypt7ki-1y79gj7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T020000Z
+DTEND:20270110T033000Z
+SUMMARY:9th Hr\, Vespers & Small Compline (w/ PreCommunion Canon)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2wnw1i-u03x4t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T163000Z
+DTEND:20270110T180000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yrbu7e-173xs3l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T180000Z
+DTEND:20270110T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:idpy9t-1x8zhsr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T020000Z
+DTEND:20270113T030000Z
+SUMMARY:Vespers
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mjyavj-1e9gurs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T020000Z
+DTEND:20270114T030000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1unaoos-1v9mhgn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T143000Z
+DTEND:20270114T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r8rkga-1mfmlm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T020000Z
+DTEND:20270116T030000Z
+SUMMARY:Small Compline (w/ Canon)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6juwmm-1oe5b2v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T020000Z
+DTEND:20270117T033000Z
+SUMMARY:9th Hr\, Vespers & Small Compline (w/ PreCommunion Canon)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r5oc03-il22bg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T163000Z
+DTEND:20270117T180000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jfeqxn-6s1wcc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T180000Z
+DTEND:20270117T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bd4w8-53v5uu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T020000Z
+DTEND:20270120T030000Z
+SUMMARY:Vespers
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rhusr9-uhqqli@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T020000Z
+DTEND:20270121T030000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wbzamo-6w9dc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T020000Z
+DTEND:20270123T030000Z
+SUMMARY:Small Compline (w/ Canon)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nuqsu6-14eebdv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T020000Z
+DTEND:20270124T033000Z
+SUMMARY:9th Hr\, Vespers & Small Compline (w/ PreCommunion Canon)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10o2zyd-1ql5f72@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T163000Z
+DTEND:20270124T180000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sdy22p-1dhbk8a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T180000Z
+DTEND:20270124T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bwwfh2-huamek@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T020000Z
+DTEND:20270127T030000Z
+SUMMARY:Vespers
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pz5yu0-1sml75r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T020000Z
+DTEND:20270128T030000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8ut64f-10c4bno@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T143000Z
+DTEND:20270128T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qqvoe1-hunb15@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T020000Z
+DTEND:20270130T030000Z
+SUMMARY:Small Compline (w/ Canon)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:p2kqc2-2vgp2n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T020000Z
+DTEND:20270131T033000Z
+SUMMARY:9th Hr\, Vespers & Small Compline (w/ PreCommunion Canon)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lgkbnr-q5q6ru@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T020000Z
+DTEND:20270131T030000Z
+SUMMARY:All Saints Camp Fundraising Dinner
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ievzg7-194bvh0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T163000Z
+DTEND:20270131T180000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oovy9r-1f3gu04@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T180000Z
+DTEND:20270131T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:b2gu3f-1aosb22@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T210000Z
+DTEND:20270131T230000Z
+SUMMARY:FDF Performances & Coffee Hour by Dance Group
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:197iikn-7vuw91@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270203T020000Z
+DTEND:20270203T030000Z
+SUMMARY:Vespers
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:huvn5p-1sm7lbe@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270204T020000Z
+DTEND:20270204T030000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ix3c4m-18wqh3h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270204T143000Z
+DTEND:20270204T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ly638o-1684rig@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T020000Z
+DTEND:20270206T030000Z
+SUMMARY:Small Compline (w/ Canon)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14aodtj-h03um@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T170000Z
+DTEND:20270207T073000Z
+SUMMARY:Lg Hall: FDF Extra Practices
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:19vdr54-1jgjp09@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T020000Z
+DTEND:20270207T033000Z
+SUMMARY:9th Hr\, Vespers & Small Compline (w/ PreCommunion Canon)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wpq2zf-erjygt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:1st & 2nd Finding St. John's Head
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:jverdz-1hkiige@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270306T033000Z
+DTEND:20270306T043000Z
+SUMMARY:Capella Romana
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1btgp0e-55tsmv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:FOCUS America
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:cm4hp6-19t1xb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Project Mexico Presentation
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:15vjlc0-yx70be@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270327T160000Z
+DTEND:20270327T200000Z
+SUMMARY:Philoptochos Retreat
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1axw6pr-k1njiy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270515T023000Z
+DTEND:20270515T033000Z
+SUMMARY:Capella Romana
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pty53v-1hi9gv2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:Dance Group Dinner-Dance
+DESCRIPTION:per Maria 070626\nSaint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,276 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Hartford and New Haven
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:1aeu8lp-1f3w6cv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T130000Z
+DTEND:20261226T140000Z
+SUMMARY:GOYA Trip to NYC - depart Church at 8:00am
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dp6i7u-sazz9l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T150000Z
+DTEND:20270101T153000Z
+SUMMARY:+ Sedlak
+LOCATION:Church
+DESCRIPTION:Anna & Stephen Sedlak\; Catherine\, Peter\, Catherine\, Andrew
+ \, John\, Peter\, Helen\, Alexander\nSt. John the Baptist Carpatho-Russia
+ n Orthodox Church
+URL:https://www.stjohnsmillhill.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1l51o3h-sazz9l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T150000Z
+DTEND:20270101T153000Z
+SUMMARY:+ Sedlak - Sepelak/Datzenko
+LOCATION:Church
+DESCRIPTION:Anna & Stephen Sedlak\; Catherine\, Peter\, Catherine\, Andrew
+ \, John\, Peter\, Helen\, Alexander\nSt. John the Baptist Carpatho-Russia
+ n Orthodox Church
+URL:https://www.stjohnsmillhill.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:pz646c-7gsopq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T140000Z
+DTEND:20270102T150000Z
+SUMMARY:+ Michael Kudravy
+DESCRIPTION:By Michele Kudravy\nSt. John the Baptist Carpatho-Russian Orth
+ odox Church
+URL:https://www.stjohnsmillhill.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ilyyco-ba6vqo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T153000Z
+DTEND:20270103T163000Z
+SUMMARY:+ 40th day Mary Lesko
+DESCRIPTION:By Church officers and board or directors\nSt. John the Baptis
+ t Carpatho-Russian Orthodox Church
+URL:https://www.stjohnsmillhill.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rsoy2e-1l4q303@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Vasilopita Luncheon
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6ukqy-9nz7a8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:+ Tvardzik (closest Sunday)
+DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
+URL:https://www.stjohnsmillhill.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:11wel1t-1mio3gy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Pan Macedonian Vasilopita Luncheon
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1g6ay3-dzb8eh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T153000Z
+DTEND:20270118T183000Z
+SUMMARY:Prosphoro Workshop
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:w57c33-1g1cp9r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270119T000000Z
+DTEND:20270119T020000Z
+SUMMARY:AHEPA Dinner of the Month
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17kea0j-1h0thm7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T233000Z
+DTEND:20270131T030000Z
+SUMMARY:Ladies Philoptochos "Dueling Pianos" Fundraiser
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8gdi8u-fwpnfw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:LPS Go Red for Women
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bp30qx-3wz33c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270226T230000Z
+DTEND:20270227T003000Z
+SUMMARY:Hope/Joy February Gathering
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qkexi1-1ue97wg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270320T130000Z
+DTEND:20270320T140000Z
+SUMMARY:+ Butchko
+DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
+URL:https://www.stjohnsmillhill.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:nhkieh-6wkofb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270320T220000Z
+DTEND:20270321T010000Z
+SUMMARY:GOYA Faith and Fun Night (Stamford)
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13tzu1b-eom1yb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270326T223000Z
+DTEND:20270326T233000Z
+SUMMARY:+ Peter Symochko
+DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
+URL:https://www.stjohnsmillhill.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uqeljc-6d1cug@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270327T143000Z
+DTEND:20270327T150000Z
+SUMMARY:+ Guman (Sunday)
+DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
+URL:https://www.stjohnsmillhill.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:136t9pv-bx5h1l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270328T153000Z
+DTEND:20270328T173000Z
+SUMMARY:Parish Level Oratorical Festival
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wc8xo6-e5c6sf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270402T210000Z
+DTEND:20270403T000000Z
+SUMMARY:Hope/Joy Lenten Gathering
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7z9tf-12muk7m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T160000Z
+DTEND:20270424T180000Z
+SUMMARY:PTO Communion Breakfast and Palms Making
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:scx7ms-1wt44ux@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T143000Z
+DTEND:20270425T150000Z
+SUMMARY:+ Suchyak
+DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
+URL:https://www.stjohnsmillhill.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:13jmr00-1akbt09@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T160000Z
+DTEND:20270425T180000Z
+SUMMARY:St. George Philoptochos Palm Sunday Luncheon
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wbsurr-50icxx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T140000Z
+DTEND:20270430T183000Z
+SUMMARY:Holy Friday Youth Retreat
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fg6903-1h4umcm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T141500Z
+DTEND:20270502T143000Z
+SUMMARY:+ Skirkanich Children
+LOCATION:Church
+DESCRIPTION:Parents: Michael\, Susan\; Brothers: John\, Michael\, Joseph\,
+  Peter\; Sister: Anne\, Joyce\, Peter\, Josephine Skirkanich\; Suzanne\, 
+ J. Peter\, Eric\nSt. John the Baptist Carpatho-Russian Orthodox Church
+URL:https://www.stjohnsmillhill.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ng2cy6-dvlaxy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270507T220000Z
+DTEND:20270507T233000Z
+SUMMARY:Hope/Joy End of Year Gathering
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ur4mk8-6j5ckz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270509T141500Z
+DTEND:20270509T143000Z
+SUMMARY:+ Semanchik Hritz
+LOCATION:Church
+DESCRIPTION:Anna & Andrew Semnachik\, John\, Andrew & Mary\, George & Ann\
+ , Edward Wyskiel\, William & Alek Gilbert\, Joseph Malyszka\nSt. John the
+  Baptist Carpatho-Russian Orthodox Church
+URL:https://www.stjohnsmillhill.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:15t25l6-1jjnw21@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:Final Day of Religious Education
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r5w97u-1dmcc0f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270516T130000Z
+DTEND:20270516T140000Z
+SUMMARY:+ Robert Louis by Ann Louis
+LOCATION:Church
+DESCRIPTION:Husband: Robert Louis\nSt. John the Baptist Carpatho-Russian O
+ rthodox Church
+URL:https://www.stjohnsmillhill.com/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,1738 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Pittsburgh
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:16hlpji-zpxido@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T120000Z
+DTEND:20261224T133000Z
+SUMMARY:Pre-Communion Prayers & Liturgy
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9901jb-472v9a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T133000Z
+DTEND:20261224T150000Z
+SUMMARY:Service of the Royal Hours of the Nativity of our Lord (HT)
+DESCRIPTION:This special service offers readings\, prophecies and hymns wh
+ ich point to and interpret the Divine Incarnation.\nHoly Trinity Greek Or
+ thodox Church
+URL:https://www.holytrinitypgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1l9zkde-dtmgqa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T140000Z
+DTEND:20261224T163000Z
+SUMMARY:Orthros & Nativity Royal Hours
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18vkoif-1l02j0g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T143000Z
+DTEND:20261224T153000Z
+SUMMARY:Forefeast Vesperal Liturgy
+DESCRIPTION:9:30 AM - Vesperal Liturgy for Forefeast of the Nativity\nPres
+ entation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:u0x8xi-jmvv5x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T150000Z
+DTEND:20261224T160000Z
+SUMMARY:Royal Hours of Christmas
+LOCATION:Holy Cross Greek Orthodox Church\, 123 Gilkeson Rd\, Pittsburgh\,
+  PA 15228\, USA
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/royal-hours-of-christmas/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wsphoa-u45u0q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T150000Z
+DTEND:20261224T163000Z
+SUMMARY:Royal Hours of Nativity
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jyhkup-s1kcd4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T203000Z
+DTEND:20261224T210000Z
+SUMMARY:Christmas Eve Royal Hours
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ohm58r-1ejqe26@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T220000Z
+DTEND:20261225T000000Z
+SUMMARY:Vesperal Divine Liturgy
+LOCATION:Holy Cross Greek Orthodox Church\, 123 Gilkeson Rd\, Pittsburgh\,
+  PA 15228\, USA
+DESCRIPTION:The Vesperal Divine Liturgy of St. Basil the Great is the Litu
+ rgy of Christmas Eve and does not take the place of Christmas morning's L
+ iturgy of St. John Chrysostom. Please make every effort to attend both. W
+ e are open at half capacity. Please use the followin\nHoly Cross Greek Or
+ thodox Church
+URL:https://holycrosspgh.org/event/vesperal-divine-liturgy
+END:VEVENT
+BEGIN:VEVENT
+UID:ro6zhg-1ynadld@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T220000Z
+DTEND:20261224T223000Z
+SUMMARY:Vesperal Divine Liturgy of St. Basil the Great
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1d1zhhx-tromvz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T220000Z
+DTEND:20261225T000000Z
+SUMMARY:Vesperal Liturgy (This is not the Christmas Liturgy)
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8ryvmd-fveix5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T220000Z
+DTEND:20261225T000000Z
+SUMMARY:Vesperal Liturgy of Nativity
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kduu3n-ym0ys9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T233000Z
+DTEND:20261225T010000Z
+SUMMARY:Vesperal Liturgy of the Nativity of our Lord (HT)
+DESCRIPTION:This service “opens the liturgical day” and begins the cel
+ ebration of the Nativity. Also\, the Holy Trinity Choir will be offering 
+ a selection of beautiful Christmas carols following the service. (Note: T
+ his is a Divine Liturgy. Those wishing to receive Holy Co\nHoly Trinity G
+ reek Orthodox Church
+URL:https://www.holytrinitypgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6lgxmc-3gcddf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T131500Z
+DTEND:20261225T141500Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/orthros-98/
+END:VEVENT
+BEGIN:VEVENT
+UID:ai95az-1usntf0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T131500Z
+DTEND:20261225T160000Z
+SUMMARY:Orthros/9:30 Liturgy: The Nativity of our Lord and Savior Jesus Ch
+ rist (HT)
+DESCRIPTION:This is the main service of the Birth of our Lord and Savior J
+ esus Christ. Open the best gift first by attending Liturgy with your fami
+ ly and receiving the Holy Mysteries together! Make it a family tradition 
+ to keep the most important thing about Christmas the\nHoly Trinity Greek 
+ Orthodox Church
+URL:https://www.holytrinitypgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zukc00-18xs121@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T133000Z
+DTEND:20261225T140000Z
+SUMMARY:Festal Orthros
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qtfc0m-ts6m8a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T133000Z
+DTEND:20261225T143000Z
+SUMMARY:Matins
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:j4s9au-1uyxvch@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T140000Z
+DTEND:20261225T161500Z
+SUMMARY:Nativity Orthros & Divine Liturgy (This is the Christmas Liturgy)
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yigru-qhil4f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T140000Z
+DTEND:20261225T163000Z
+SUMMARY:Orthros & Liturgy - Nativity
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:34i578-ja9o9f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T143000Z
+DTEND:20261225T161500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/divine-liturgy-102/
+END:VEVENT
+BEGIN:VEVENT
+UID:34i578-1ns5d1r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T143000Z
+DTEND:20261225T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:lt1z4c-davn0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T143000Z
+DTEND:20261225T150000Z
+SUMMARY:Divine Liturgy of St John Chrysostom
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:156y7m-qofuao@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T140000Z
+DTEND:20261226T153000Z
+SUMMARY:Pre-Communion Prayers & Liturgy
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rec7xp-d5r696@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T230000Z
+DTEND:20261227T003000Z
+SUMMARY:9th Hour\, Great Vespers & Small Compline
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14s3evz-74gd8p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T000000Z
+DTEND:20261227T010000Z
+SUMMARY:** Hospitality Hour “Open Table” Sunday
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitypgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jgwnu6-1twwdvp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T131500Z
+DTEND:20261227T141500Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/orthros-47/
+END:VEVENT
+BEGIN:VEVENT
+UID:jgwnu6-1mgweqm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T131500Z
+DTEND:20261227T134500Z
+SUMMARY:Orthros
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mqba8c-18o7h7k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T143000Z
+SUMMARY:Matins
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1etu27z-1qbgkon@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T143000Z
+SUMMARY:Orthros
+LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
+  15003\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1etu27z-epys15@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dkg9g2-146n96p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T143000Z
+DTEND:20261227T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/divine-liturgy-50/
+END:VEVENT
+BEGIN:VEVENT
+UID:dkg9g2-nnxwb1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T143000Z
+DTEND:20261227T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:dkg9g2-1o68mp6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T143000Z
+DTEND:20261227T150000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tqslkj-1n7pauq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T143000Z
+DTEND:20261227T163000Z
+SUMMARY:Liturgy
+LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
+  15003\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vi4izb-opwla5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T150000Z
+DTEND:20261227T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ofurik-12dh1f2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261228T140000Z
+DTEND:20261228T153000Z
+SUMMARY:Pre-Communion Prayers & Liturgy
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jfrqwb-xn9z6t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261229T233000Z
+DTEND:20261230T013000Z
+SUMMARY:Adult Fellowship & Fitness Pickleball
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/adult-fellowship-fitness-pickleball-22/
+END:VEVENT
+BEGIN:VEVENT
+UID:4va4ee-2qpkjd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Final Day for 2026 Donations
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:psc7py-251arb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T220000Z
+DTEND:20270101T000000Z
+SUMMARY:Evening Orthros & Liturgy - St. Basil the Great
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16ynr82-14pxp3i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T230000Z
+DTEND:20270101T000000Z
+SUMMARY:Vespers for St. Basil
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17ere0h-1r4e5md@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T010000Z
+DTEND:20270101T013000Z
+SUMMARY:New Year's Eve Celebration at St. Nicks
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:y4zofp-855doi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T010000Z
+DTEND:20270101T050000Z
+SUMMARY:St. Nicholas New Year's Eve Party
+LOCATION:St. Nicholas Greek Orthodox Cathedral\, 419 S Dithridge St\, Pitt
+ sburgh\, PA 15213\, USA
+DESCRIPTION:St. Nicholas Cathedral New Year's Eve Celebration.\nPresentati
+ on of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lsyg7l-zv75xa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T131500Z
+DTEND:20270101T141500Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/orthros-155/
+END:VEVENT
+BEGIN:VEVENT
+UID:uldj2m-ip4w72@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T140000Z
+DTEND:20270101T143000Z
+SUMMARY:Orthros
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k1o80q-17iiyig@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T140000Z
+DTEND:20270101T150000Z
+SUMMARY:Orthros & Divine Liturgy for St. Basil
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fv67jx-1185thm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T143000Z
+DTEND:20270101T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/divine-liturgy-159/
+END:VEVENT
+BEGIN:VEVENT
+UID:qxz8kr-1v481wo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T150000Z
+DTEND:20270101T153000Z
+SUMMARY:Divine Liturgy of St Basil
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dyu4im-9bqpd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T220000Z
+DTEND:20270102T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/great-vespers-40
+END:VEVENT
+BEGIN:VEVENT
+UID:1hmr5e8-cmg5pr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T230000Z
+DTEND:20270103T003000Z
+SUMMARY:9th Hour\, Great Vespers & Small Compline
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bhde1q-ztsiq6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T230000Z
+DTEND:20270103T010000Z
+SUMMARY:Christmas Party - Grec. Odyssey Dancers
+LOCATION:Olympia Banquet Facility\, 1575 Electric Ave\, East Pittsburgh\, 
+ PA 15112\, USA
+DESCRIPTION:Grecian Odyssey Dancers Christmas Party\nPresentation of Chris
+ t Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:qafh3f-13fxd67@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Cutting of Vasilopita
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zzsify-sjrv1z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Vasilopita
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vfkv7z-h7dw78@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T131500Z
+DTEND:20270103T141500Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/orthros-48
+END:VEVENT
+BEGIN:VEVENT
+UID:1vfkv7z-pzhren@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T131500Z
+DTEND:20270103T134500Z
+SUMMARY:Orthros
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ntbfht-1gemrot@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T133000Z
+DTEND:20270103T143000Z
+SUMMARY:Matins
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:xv5gw2-hbkeoq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T133000Z
+DTEND:20270103T143000Z
+SUMMARY:Orthros
+LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
+  15003\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xv5gw2-1ivbc44@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T133000Z
+DTEND:20270103T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h6xubj-170c5ak@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T143000Z
+DTEND:20270103T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/divine-liturgy-51
+END:VEVENT
+BEGIN:VEVENT
+UID:1h6xubj-1xwig1s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T143000Z
+DTEND:20270103T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h6xubj-v1ck3b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T143000Z
+DTEND:20270103T150000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xpcvue-1ehha1r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T143000Z
+DTEND:20270103T163000Z
+SUMMARY:Liturgy
+LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
+  15003\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:148es2e-1ougan8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fdnzvw-1e3mtzn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270104T233000Z
+DTEND:20270105T003000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/paraklesis-28
+END:VEVENT
+BEGIN:VEVENT
+UID:1040et5-sfhx8v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Eve of Theophany
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tp9nyo-vpyzoo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T130000Z
+DTEND:20270105T140000Z
+SUMMARY:Royal Hours
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/royal-hours-2
+END:VEVENT
+BEGIN:VEVENT
+UID:1c68vn6-12td2d8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T150000Z
+DTEND:20270105T163000Z
+SUMMARY:Royal Hours of Theophany
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c68vn6-1w464k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T150000Z
+DTEND:20270105T153000Z
+SUMMARY:Royal Hours of Theophany
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1p5n6ll-lx0drn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T150000Z
+DTEND:20270105T170000Z
+SUMMARY:Vesperal Liturgy of St. Basil Blessing of Water
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/vesperal-liturgy-of-st-basil-blessing-o
+ f-water
+END:VEVENT
+BEGIN:VEVENT
+UID:1f7ljto-33a09r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T220000Z
+DTEND:20270106T000000Z
+SUMMARY:Vesperal Liturgy of Theophany w/ Great Blessing of the Water
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dgh3b3-16hdwo4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T223000Z
+DTEND:20270105T233000Z
+SUMMARY:Greek School attending Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nrhys7-pj48u4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T230000Z
+DTEND:20270105T233000Z
+SUMMARY:Vesperal Divine Liturgy of St. Basil the Great (followed by the Gr
+ eat Agiasmos)
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:blfzxt-fgfqum@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T231500Z
+DTEND:20270106T001500Z
+SUMMARY:Family Night: Today - Attending Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hlwg1o-1a5lm47@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T131500Z
+DTEND:20270106T141500Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/orthros-156
+END:VEVENT
+BEGIN:VEVENT
+UID:bdzrfm-1liqcae@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T133000Z
+DTEND:20270106T143000Z
+SUMMARY:Matins
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:u3sj4i-3xxtkx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T133000Z
+DTEND:20270106T140000Z
+SUMMARY:THEOPHANY Festal Orthros
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nmlegm-mo9p3r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T140000Z
+DTEND:20270106T170000Z
+SUMMARY:Orthros & Liturgy w/ Great Blessing of the Water
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15b2lp8-168re7j@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T143000Z
+DTEND:20270106T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/divine-liturgy-160
+END:VEVENT
+BEGIN:VEVENT
+UID:15b2lp8-36f223@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T143000Z
+DTEND:20270106T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ohdalk-xtuook@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T143000Z
+DTEND:20270106T150000Z
+SUMMARY:Divine Liturgy (followed by the Great Agiasmos)
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wxuad8-l6mk0j@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T230000Z
+DTEND:20270107T000000Z
+SUMMARY:Small Paraklesis
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fkd6tf-l608dc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T131500Z
+DTEND:20270107T141500Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/orthros-157
+END:VEVENT
+BEGIN:VEVENT
+UID:1jfsybj-171i9mt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T180000Z
+DTEND:20270109T190000Z
+SUMMARY:Memorial & Bereavement Group
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c1nj5l-5c8w9m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T230000Z
+DTEND:20270110T003000Z
+SUMMARY:9th Hour\, Great Vespers & Small Compline
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4d42z0-spkoft@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Vasilopita Sunday
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:174tr0r-1cd2t7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T131500Z
+DTEND:20270110T134500Z
+SUMMARY:Orthros
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ch3zj5-1betasd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T133000Z
+DTEND:20270110T143000Z
+SUMMARY:Matins
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:2wnw1i-1ua8zri@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T133000Z
+DTEND:20270110T143000Z
+SUMMARY:Orthros
+LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
+  15003\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2wnw1i-1536ck@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T133000Z
+DTEND:20270110T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ki5txf-1wf2vow@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T143000Z
+DTEND:20270110T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ki5txf-1d6hly3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T143000Z
+DTEND:20270110T150000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ootv1e-12x94ir@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T143000Z
+DTEND:20270110T163000Z
+SUMMARY:Liturgy
+LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
+  15003\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yrbu7e-3lwfxw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T150000Z
+DTEND:20270110T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mjyavj-1y2p2uv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T230000Z
+DTEND:20270113T233000Z
+SUMMARY:Paraklesis
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bk7mz6-j7duzx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T230000Z
+DTEND:20270114T000000Z
+SUMMARY:Small Paraklesis
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qd6yc1-148q78m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T230000Z
+DTEND:20270117T003000Z
+SUMMARY:9th Hour\, Great Vespers & Small Compline
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rfzyh9-1mio3gy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Combined Cross Toss & Pool Party
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:y0nr62-1r9b4xm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T131500Z
+DTEND:20270117T134500Z
+SUMMARY:Orthros
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dsmnt4-celfa4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T133000Z
+DTEND:20270117T143000Z
+SUMMARY:Matins
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r5oc03-61r7f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T133000Z
+DTEND:20270117T143000Z
+SUMMARY:Orthros
+LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
+  15003\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r5oc03-dwvb7p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T133000Z
+DTEND:20270117T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q3r606-hy5qyx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T143000Z
+DTEND:20270117T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q3r606-1d2l3fi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T143000Z
+DTEND:20270117T150000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:e57aw7-1enlkhy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T143000Z
+DTEND:20270117T163000Z
+SUMMARY:Liturgy
+LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
+  15003\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jfeqxn-5n4eqh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T150000Z
+DTEND:20270117T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nkr0uu-hc5y30@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T180000Z
+DTEND:20270117T210000Z
+SUMMARY:Epiphany Pool Party - HOPE & JOY
+LOCATION:Comfort Suites Pittsburgh Airport 750 Aten Rd\, Coraopolis\, PA 1
+ 5108\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ef458u-15pl186@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T180000Z
+DTEND:20270117T210000Z
+SUMMARY:JOY Cross Diving & Pizza Party
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uxjoda-791nf2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T133000Z
+DTEND:20270118T140000Z
+SUMMARY:Orthros
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1j59c57-1ex5u5f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T143000Z
+DTEND:20270118T150000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rhusr9-i500d9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T230000Z
+DTEND:20270120T233000Z
+SUMMARY:Paraklesis
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pjjmeg-yb0fxv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T230000Z
+DTEND:20270121T000000Z
+SUMMARY:Small Paraklesis
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1llje0t-k34f26@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T140000Z
+DTEND:20270121T150000Z
+SUMMARY:OCB Liturgy
+LOCATION:Dormition of the Theotokos Greek Orthodox Church\, 12 Washington 
+ Ave\, Oakmont\, PA 15139\, USA
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hbmwkj-t43odf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T153000Z
+DTEND:20270121T163000Z
+SUMMARY:OCB Blessing of the Waters
+LOCATION:Dormition of the Theotokos Greek Orthodox Church\, 12 Washington 
+ Ave\, Oakmont\, PA 15139\, USA
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:e892gq-1v70cp5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T143000Z
+DTEND:20270123T200000Z
+SUMMARY:Parish Leadership Conference
+LOCATION:St John the Forerunner Greek Orthodox Church 4955 Glenwood Ave\, 
+ Youngstown\, OH 44512\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zt2ukp-146h8l2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T230000Z
+DTEND:20270124T003000Z
+SUMMARY:9th Hour\, Great Vespers & Small Compline
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:33nlmg-ffwi5k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T131500Z
+DTEND:20270124T134500Z
+SUMMARY:Orthros
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10usbqy-h1ee1a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T133000Z
+DTEND:20270124T143000Z
+SUMMARY:Matins
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:10o2zyd-pmjujh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T133000Z
+DTEND:20270124T143000Z
+SUMMARY:Orthros
+LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
+  15003\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10o2zyd-vnoapj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T133000Z
+DTEND:20270124T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:199q1c-1opikrn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T143000Z
+DTEND:20270124T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:199q1c-7v4pm0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T143000Z
+DTEND:20270124T150000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1siqqix-1amtfg0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T143000Z
+DTEND:20270124T163000Z
+SUMMARY:Liturgy
+LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
+  15003\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sdy22p-bgh8fr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T150000Z
+DTEND:20270124T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6cau18-1d24yol@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T170000Z
+DTEND:20270124T180000Z
+SUMMARY:Catechism Class - The Church & the Theotokos (Mother of God)
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yc8zc2-1rx9xhu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T133000Z
+DTEND:20270125T140000Z
+SUMMARY:Orthros
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13q6dzz-z0tz2v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T143000Z
+DTEND:20270125T150000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11yc4xx-54mzys@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270126T150000Z
+DTEND:20270126T170000Z
+SUMMARY:Rankin CC Lunch Assembly
+DESCRIPTION:Rankin Christian Center Lunch Assembly\nPresentation of Christ
+  Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pz5yu0-1o7jc0w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T230000Z
+DTEND:20270127T233000Z
+SUMMARY:Paraklesis
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ofks9x-5m9ggy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T230000Z
+DTEND:20270128T000000Z
+SUMMARY:Small Paraklesis
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bkbfjo-1axhwh0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T133000Z
+DTEND:20270130T140000Z
+SUMMARY:Orthros
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r566ih-1gk665t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T143000Z
+DTEND:20270130T150000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mnryex-tf2hqi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T230000Z
+DTEND:20270131T003000Z
+SUMMARY:9th Hour\, Great Vespers & Small Compline
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12s5xd3-qvr3e6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Oratorical Education Sunday
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dowfnq-62y912@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T131500Z
+DTEND:20270131T134500Z
+SUMMARY:Orthros
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c3yzc8-18dv7jo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T133000Z
+DTEND:20270131T143000Z
+SUMMARY:Matins
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ievzg7-1ib9alr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T133000Z
+DTEND:20270131T143000Z
+SUMMARY:Orthros
+LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
+  15003\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ievzg7-dj3ft5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T133000Z
+DTEND:20270131T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uj2szu-ehycg1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T143000Z
+DTEND:20270131T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:uj2szu-13d06ua@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T143000Z
+DTEND:20270131T150000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7yhppr-ono46i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T143000Z
+DTEND:20270131T163000Z
+SUMMARY:Liturgy
+LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
+  15003\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oovy9r-e81jx9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T150000Z
+DTEND:20270131T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ji17kq-1dpbdes@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270201T230000Z
+DTEND:20270202T000000Z
+SUMMARY:Vespers
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:12ejwlt-1plup90@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T131500Z
+DTEND:20270202T154500Z
+SUMMARY:Presentation of Our Lord Into the Temple Matins 8:15 AM Divine Lit
+ urgy 9:30 AM
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:ndk0uh-mrq08l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T134500Z
+DTEND:20270202T150000Z
+SUMMARY:Matins
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:x6r06i-1m4sgyl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T150000Z
+DTEND:20270202T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:4cocl6-zy79x7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T163000Z
+DTEND:20270202T173000Z
+SUMMARY:Name Day Luncheon at Hall
+LOCATION:Olympia Banquet Facility\, 1575 Electric Ave\, East Pittsburgh\, 
+ PA 15112\, USA
+DESCRIPTION:Metropolitan Savis will be here for the Name Day Feast Luncheo
+ n\nPresentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tum03j-1s30wms@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T231500Z
+DTEND:20270203T003000Z
+SUMMARY:Family Night: 70s
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:huvn5p-1nam45h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270203T230000Z
+DTEND:20270203T233000Z
+SUMMARY:Paraklesis
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17v5by8-fhn8cv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270203T230000Z
+DTEND:20270204T000000Z
+SUMMARY:Small Paraklesis
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zku0ki-ggoutu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270208
+SUMMARY:GOMoP GOYA Basketball Tournament 1 - Holy Trinity\, Pittsburgh
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kzfaf1-1a3yz4s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270208
+SUMMARY:GOYA BBall Tournament #1
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1w49vq7-50l7nk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T230000Z
+DTEND:20270207T003000Z
+SUMMARY:9th Hour\, Great Vespers & Small Compline
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:oeqlb4-72qk9c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T131500Z
+DTEND:20270207T134500Z
+SUMMARY:Orthros
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1l6rmzq-xs6iyi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T133000Z
+DTEND:20270207T143000Z
+SUMMARY:Matins
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uut9u5-g8p2sl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T133000Z
+DTEND:20270207T143000Z
+SUMMARY:Orthros
+LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
+  15003\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uut9u5-12x590r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T133000Z
+DTEND:20270207T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1drfdvc-1rs59rz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T143000Z
+DTEND:20270207T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1drfdvc-1yj2tow@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T143000Z
+DTEND:20270207T150000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ud6oe9-am0t3s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T143000Z
+DTEND:20270207T163000Z
+SUMMARY:Liturgy
+LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
+  15003\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1emog0p-1eq5ezv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T150000Z
+DTEND:20270207T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:e0stsy-qizlif@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T160000Z
+DTEND:20270214T170000Z
+SUMMARY:Feast Day Celebration
+DESCRIPTION:Feast day (Name day) celebration at Olympia Hall after Divine 
+ Liturgy\nPresentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:cyzurl-gglpbv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270222
+SUMMARY:GOMoP GOYA Basketball Tournament 2 - St. Haralambos\, Canton
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lakx15-f14bxx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270222
+SUMMARY:GOYA BBall Tournament #2
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:187fjrj-16kvky9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270302T231500Z
+DTEND:20270303T001500Z
+SUMMARY:Family Night: 80s
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1l5cur8-1d56ag3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270308
+SUMMARY:GOMoP GOYA Basketball Tournament 3 - Sts. Constantine & Helen\, Re
+ ading
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hb6pqq-7d88gt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270308
+SUMMARY:GOYA BBall Tournament #3
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kh94sa-1dp5hu1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:OCPM Visit
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rrba7y-6ty2cs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270313T160000Z
+DTEND:20270313T190000Z
+SUMMARY:Daffodil Luncheon
+LOCATION:Holy Trinity Greek Orthodox Church 300 S Fourth St\, Steubenville
+ \, OH 43952\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nbrr3z-1iz7eif@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270402
+SUMMARY:Clergy Family Retreat
+LOCATION:Antiochian Village 140 Church Camp Trail\, Bolivar\, PA 15923\, U
+ nited States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fgrjhp-1dg29cu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:GOMoP GOYA Volleyball Tournament - St. Nicholas\, Pittsburgh
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10yqis0-1uzgwc8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:GOYA Volleyball Tournament
+LOCATION:St. Nicholas Greek Orthodox Cathedral\, 419 S Dithridge St\, Pitt
+ sburgh\, PA 15213\, USA
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:aybqf0-1uzgwc8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:HOPE/JOY Mini Retreat
+LOCATION:All Saints Greek Orthodox Church\, 601 W McMurray Rd\, Canonsburg
+ \, PA 15317\, USA
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2rvbcp-1uzgwc8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:Walk for Life
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fc9ff8-1ea12fr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:Greek School March 25th Program
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14duzk7-nx7jje@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270406T221500Z
+DTEND:20270406T231500Z
+SUMMARY:Family Night: 90s
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1a54o7q-1ao68f4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270412
+SUMMARY:GOMoP GOYA Spring Retreat at Camp Nazareth
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mzrqvl-1tbja6e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270412
+SUMMARY:GOYA Spring Retreat
+LOCATION:Camp Nazareth\, 339 Pew Rd\, Mercer\, PA 16137\, USA
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5urugm-19u49u8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270419
+SUMMARY:Young Adult Retreat @ Camp Nazareth
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xeg9me-1a43vj7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:Metropolis Oratorical Festival
+LOCATION:100 Enterprise Rd\, Washington\, PA 15301
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1u1btxr-bkbqdw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T160000Z
+DTEND:20270424T190000Z
+SUMMARY:Lazarus Saturday Retreat
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18e3m21-b5esmq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Palm Sunday Fish Luncheon
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:580ouc-zybctc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:Anastasi Meal
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17dvibc-10sdbe8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:St. Photios Awards Banquet
+LOCATION:DoubleTree by Hilton 910 Sheraton Dr\, Mars\, PA 16046\, United S
+ tates
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ggqzit-11mc4h5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:AHEPA Sunday
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fiswj1-1kynf2b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:Festal Vigil / Holy Ascension
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+END:VCALENDAR

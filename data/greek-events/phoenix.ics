@@ -1,0 +1,1056 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Phoenix
+X-WR-TIMEZONE:America/Phoenix
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:uktpkp-1ujkhhr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T140000Z
+DTEND:20261224T160000Z
+SUMMARY:Royal Hours
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zkykp-egjarf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T150000Z
+DTEND:20261224T170000Z
+SUMMARY:Great & Royal Hours of the Nativity of Christ
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nq57zv-7kk201@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T160000Z
+DTEND:20261224T180000Z
+SUMMARY:Vesperal Liturgy
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vawnmo-1x88jpe@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T223000Z
+DTEND:20261225T003000Z
+SUMMARY:Vesperal Liturgy of St. Basil
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2pitvf-1t9zi95@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T033000Z
+DTEND:20261225T044500Z
+SUMMARY:Nativity Vespers
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nqlgaz-1mjznl8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T044500Z
+DTEND:20261225T063000Z
+SUMMARY:Nativity Orthros
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16c5ojl-wmod32@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T063000Z
+DTEND:20261225T080000Z
+SUMMARY:Nativity Divine Liturgy
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tvnapm-1ti7ds1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:The Nativity of Our Lord and Savior\, Jesus Christ
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:af76ju-h01y2z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T150000Z
+DTEND:20261225T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/events/divine-liturgy-45/
+END:VEVENT
+BEGIN:VEVENT
+UID:12eva8f-2hz3ew@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T150000Z
+DTEND:20261225T163000Z
+SUMMARY:Nativity Matins
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1miahuz-1phz48e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T163000Z
+DTEND:20261225T180000Z
+SUMMARY:Nativity Liturgy
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nj85mz-xl2hi5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T000000Z
+DTEND:20261227T010000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:i5n47x-wy9et1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T010000Z
+DTEND:20261227T020000Z
+SUMMARY:Great Vespers & Pre-Communion Prayers
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:p8e1oe-s0zefo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Philoptochos Vasilopita Sale
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r8yq07-8qmyvq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T150000Z
+DTEND:20261227T161000Z
+SUMMARY:Matins
+LOCATION:Assumption Greek Orthodox Church\, 8202 E Cactus Rd\, Scottsdale\
+ , AZ 85260\, USA
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jgwnu6-136963r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T151500Z
+DTEND:20261227T161500Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/events/orthros-2/2026-12-27/
+END:VEVENT
+BEGIN:VEVENT
+UID:11bvoar-1ojjgi3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T151500Z
+DTEND:20261227T163000Z
+SUMMARY:Orthros (Matins)
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dkg9g2-12rqn4v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T163000Z
+DTEND:20261227T173000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/events/divine-liturgy-3/2026-12-27/
+END:VEVENT
+BEGIN:VEVENT
+UID:dkg9g2-1106d9n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T163000Z
+DTEND:20261227T181500Z
+SUMMARY:Divine Liturgy
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tqslkj-xg55s0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T163000Z
+DTEND:20261227T181500Z
+SUMMARY:Liturgy
+LOCATION:Assumption Greek Orthodox Church\, 8202 E Cactus Rd\, Scottsdale\
+ , AZ 85260\, USA
+DESCRIPTION:Weekly Sermons - http://assumptionaz.org/sermons/ www.assumpti
+ onaz.org\nAssumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vcsn6h-1g9fa4t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261230T143000Z
+DTEND:20261230T153000Z
+SUMMARY:Divine Liturgy - St. Anysia The Virgin-Martyr
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:owrao3-mbnes9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T013000Z
+DTEND:20261231T024500Z
+SUMMARY:Jesus Prayer Service
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oxwt6u-1njzu69@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T000000Z
+DTEND:20270101T013000Z
+SUMMARY:Liturgy
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1o3w43-1kedkdy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T150000Z
+DTEND:20270101T160000Z
+SUMMARY:Orthros (Matins) - St. Basil the Great
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8c3n8n-il7wu3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T160000Z
+DTEND:20270101T170000Z
+SUMMARY:Divine Liturgy - St. Basil the Great
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dyu4im-2mpz7s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T000000Z
+DTEND:20270103T010000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oizpq8-6soimw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T010000Z
+DTEND:20270103T020000Z
+SUMMARY:Great Vespers & Pre-Communion Prayers
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:phc75m-qyorh7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T161000Z
+SUMMARY:Matins
+LOCATION:Assumption Greek Orthodox Church\, 8202 E Cactus Rd\, Scottsdale\
+ , AZ 85260\, USA
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1561xhe-mk0ene@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T151500Z
+DTEND:20270103T163000Z
+SUMMARY:Orthros (Matins)
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h6xubj-80wsr2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T163000Z
+DTEND:20270103T181500Z
+SUMMARY:Divine Liturgy
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xpcvue-13z9pbh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T163000Z
+DTEND:20270103T181500Z
+SUMMARY:Liturgy
+LOCATION:Assumption Greek Orthodox Church\, 8202 E Cactus Rd\, Scottsdale\
+ , AZ 85260\, USA
+DESCRIPTION:Weekly Sermons - http://assumptionaz.org/sermons/ www.assumpti
+ onaz.org\nAssumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zaowe5-qb74cx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T184500Z
+DTEND:20270103T191500Z
+SUMMARY:Vasilopita Cutting
+LOCATION:Community Center
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:g7fiso-1mu9gqa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T143000Z
+DTEND:20270105T163000Z
+SUMMARY:Royal Hours
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1obxvs0-1mhvh9p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T150000Z
+DTEND:20270105T170000Z
+SUMMARY:Great & Royal Hours of Theophany
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:aifzvb-vcdzik@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T163000Z
+DTEND:20270105T180000Z
+SUMMARY:Vesperal Liturgy of St. Basil the Great
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xlw28a-1i7v77o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T230000Z
+DTEND:20270106T010000Z
+SUMMARY:Vesperal Liturgy of St. Basil
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:119510h-hsh3lm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T010000Z
+DTEND:20270106T013000Z
+SUMMARY:Blessing of the Water
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1grhor1-9ze47y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T013000Z
+DTEND:20270106T024500Z
+SUMMARY:Orthodox Catechism Class #16: Divine Liturgy I - Instructed by Nik
+ o Makarios
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9pyzrt-1tnypck@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T150000Z
+DTEND:20270106T163000Z
+SUMMARY:Matins
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4u8b0u-1x0ll4t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T151500Z
+DTEND:20270106T163000Z
+SUMMARY:Holy Theophany Orthros
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15b2lp8-ybl88p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T163000Z
+DTEND:20270106T173000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1p2jc01-1vb043u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T163000Z
+DTEND:20270106T173000Z
+SUMMARY:Liturgy
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yo26g-1ttt3t0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T173000Z
+DTEND:20270106T180000Z
+SUMMARY:Blessing of the Waters
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yo26g-1fcotd3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T173000Z
+DTEND:20270106T183000Z
+SUMMARY:Blessing of the Waters
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xm7ie5-ihnw27@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T013000Z
+DTEND:20270107T024500Z
+SUMMARY:Jesus Prayer Service
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1a2fqbq-10k7tfw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T013000Z
+DTEND:20270107T030000Z
+SUMMARY:Young Adult Ministry
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ewfoi6-1rv2jqf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T150000Z
+DTEND:20270107T160000Z
+SUMMARY:Matins
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1m04njd-1u2lc3m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T160000Z
+DTEND:20270107T170000Z
+SUMMARY:Liturgy
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lj8z1c-1ln34hb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Philoptochos Membership Event
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q6njbz-jy8ohh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T010000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7i09t5-1ldx1e9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T010000Z
+DTEND:20270110T020000Z
+SUMMARY:Great Vespers & Pre-Communion Prayers
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4d42z0-1p913zx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Vasilopita Sunday
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:e54r6y-17mbckr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T150000Z
+DTEND:20270110T161000Z
+SUMMARY:Matins
+LOCATION:Assumption Greek Orthodox Church\, 8202 E Cactus Rd\, Scottsdale\
+ , AZ 85260\, USA
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1iiwq4c-1bx10as@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T150000Z
+DTEND:20270110T161500Z
+SUMMARY:Orthros (Matins)
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ki5txf-1dk2f22@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T163000Z
+DTEND:20270110T181500Z
+SUMMARY:Divine Liturgy
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ootv1e-hlzgot@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T163000Z
+DTEND:20270110T181500Z
+SUMMARY:Liturgy
+LOCATION:Assumption Greek Orthodox Church\, 8202 E Cactus Rd\, Scottsdale\
+ , AZ 85260\, USA
+DESCRIPTION:Weekly Sermons - http://assumptionaz.org/sermons/ www.assumpti
+ onaz.org\nAssumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6g8ctl-19k87ny@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T013000Z
+DTEND:20270113T024500Z
+SUMMARY:Orthodox Catechism Class #17: Divine Liturgy II - Instructed by Ni
+ ko Makarios
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1a8o8zv-1xxn5mt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T143000Z
+DTEND:20270113T160000Z
+SUMMARY:Divine Liturgy - Martyrs Hermylos & Stratonikos
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7dscd3-1rfy8m9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T013000Z
+DTEND:20270114T024500Z
+SUMMARY:Jesus Prayer Service
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hcvvup-1nv33j2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270118
+SUMMARY:Annual Youth Winter Retreat
+LOCATION:CAMP WAMATOCHICK\, 5101 S Senator Hwy\, Groom Creek\, AZ 86303\, 
+ USA
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h19g3x-18gl7ja@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270115T230000Z
+DTEND:20270116T030000Z
+SUMMARY:Encountering the Livving Christ Retreat
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vdxzsq-1cgv4q3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T160000Z
+DTEND:20270116T210000Z
+SUMMARY:Encountering the Living Christ Retreat
+LOCATION:St. Katherine All Saints Ministry House\, 2814 N Dobson Rd\, Chan
+ dler\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nako7b-hpfq69@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T010000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:oeswe9-1jyb3yx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T010000Z
+DTEND:20270117T020000Z
+SUMMARY:Great Vespers & Pre-Communion Prayers
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19fmtdv-e9gy6q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T150000Z
+DTEND:20270117T161000Z
+SUMMARY:Matins
+LOCATION:Assumption Greek Orthodox Church\, 8202 E Cactus Rd\, Scottsdale\
+ , AZ 85260\, USA
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ra1hsv-bb3yp3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T151500Z
+DTEND:20270117T163000Z
+SUMMARY:Orthros (Matins)
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q3r606-awlfq7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T163000Z
+DTEND:20270117T181500Z
+SUMMARY:Divine Liturgy
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:e57aw7-71vuu4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T163000Z
+DTEND:20270117T181500Z
+SUMMARY:Liturgy
+LOCATION:Assumption Greek Orthodox Church\, 8202 E Cactus Rd\, Scottsdale\
+ , AZ 85260\, USA
+DESCRIPTION:Weekly Sermons - http://assumptionaz.org/sermons/ www.assumpti
+ onaz.org\nAssumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1soxdpf-9z0y7z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270119T143000Z
+DTEND:20270119T160000Z
+SUMMARY:Divine Liturgy - St. Macarius the Great
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yk8s2p-1nfqkzf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T013000Z
+DTEND:20270121T024500Z
+SUMMARY:Jesus Prayer Service
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:winf6u-k0ekp0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T013000Z
+DTEND:20270121T030000Z
+SUMMARY:Young Adult Ministry
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q6gxaq-a1xee7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T150000Z
+DTEND:20270121T160000Z
+SUMMARY:Matins
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1iiwo7p-1kqqc56@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T160000Z
+DTEND:20270121T170000Z
+SUMMARY:Liturgy
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wflbym-13pfevt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270122T143000Z
+DTEND:20270122T160000Z
+SUMMARY:Divine Liturgy - Holy Apostle Timothy of the 70
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k0ukzf-prph6h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T010000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1shg709-1e3av01@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T010000Z
+DTEND:20270124T020000Z
+SUMMARY:Great Vespers & Pre-Communion Prayers
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:z6rk35-13vogao@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T150000Z
+DTEND:20270124T161000Z
+SUMMARY:Matins
+LOCATION:Assumption Greek Orthodox Church\, 8202 E Cactus Rd\, Scottsdale\
+ , AZ 85260\, USA
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qusk71-17jt0th@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T151500Z
+DTEND:20270124T163000Z
+SUMMARY:Orthros (Matins)
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:199q1c-htjw4h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T163000Z
+DTEND:20270124T181500Z
+SUMMARY:Divine Liturgy
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1siqqix-rukf52@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T163000Z
+DTEND:20270124T181500Z
+SUMMARY:Liturgy
+LOCATION:Assumption Greek Orthodox Church\, 8202 E Cactus Rd\, Scottsdale\
+ , AZ 85260\, USA
+DESCRIPTION:Weekly Sermons - http://assumptionaz.org/sermons/ www.assumpti
+ onaz.org\nAssumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4wik2z-166y1bg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T143000Z
+DTEND:20270125T160000Z
+SUMMARY:Divine Liturgy - St. Gregory the Theologian
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rc5z5s-55ift2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T013000Z
+DTEND:20270128T024500Z
+SUMMARY:Jesus Prayer Service
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3dg581-1wknmc3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T143000Z
+DTEND:20270128T160000Z
+SUMMARY:Divine Liturgy - St. Ephraim the Syrian
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1e2tf4g-ss3wx5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T150000Z
+DTEND:20270130T160000Z
+SUMMARY:Matins
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13mwrk-gfbpcj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T160000Z
+DTEND:20270130T173000Z
+SUMMARY:Divine Liturgy - Three Hierarchs
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v00g3f-sjtnfg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T160000Z
+DTEND:20270130T170000Z
+SUMMARY:Liturgy
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h58r1l-wseysh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T010000Z
+DTEND:20270131T020000Z
+SUMMARY:Great Vespers & Pre-Communion Prayers
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8pv2xv-itzyou@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T150000Z
+DTEND:20270131T161000Z
+SUMMARY:Matins
+LOCATION:Assumption Greek Orthodox Church\, 8202 E Cactus Rd\, Scottsdale\
+ , AZ 85260\, USA
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:146ezqf-1ooi0wf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T151500Z
+DTEND:20270131T163000Z
+SUMMARY:Orthros (Matins)
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uj2szu-u7twef@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T163000Z
+DTEND:20270131T181500Z
+SUMMARY:Divine Liturgy
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7yhppr-bjaxc8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T163000Z
+DTEND:20270131T181500Z
+SUMMARY:Liturgy
+LOCATION:Assumption Greek Orthodox Church\, 8202 E Cactus Rd\, Scottsdale\
+ , AZ 85260\, USA
+DESCRIPTION:Weekly Sermons - http://assumptionaz.org/sermons/ www.assumpti
+ onaz.org\nAssumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4nnwbj-1rg1yo2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T000000Z
+DTEND:20270202T010000Z
+SUMMARY:Vesperal Liturgy
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11q9dr6-4gnwx2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T003000Z
+DTEND:20270202T013000Z
+SUMMARY:Great Vespers - Presentation of Our Lord in the Temple (Observed)
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gp0hj8-17nq4kl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T013000Z
+DTEND:20270202T030000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ihyis5-1i6ilsj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270204T013000Z
+DTEND:20270204T024500Z
+SUMMARY:Jesus Prayer Service
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4d2qfd-1o4u7ov@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T000000Z
+DTEND:20270207T010000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14ap2tr-1f2wqef@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T010000Z
+DTEND:20270207T020000Z
+SUMMARY:Great Vespers & Pre-Communion Prayers
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1see5j1-1dx4rro@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T150000Z
+DTEND:20270207T161000Z
+SUMMARY:Matins
+LOCATION:Assumption Greek Orthodox Church\, 8202 E Cactus Rd\, Scottsdale\
+ , AZ 85260\, USA
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1do7i2d-11l19q5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T151500Z
+DTEND:20270207T163000Z
+SUMMARY:Orthros (Matins)
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1drfdvc-2w0wu1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T163000Z
+DTEND:20270207T181500Z
+SUMMARY:Divine Liturgy
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ud6oe9-1fk66iy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T163000Z
+DTEND:20270207T181500Z
+SUMMARY:Liturgy
+LOCATION:Assumption Greek Orthodox Church\, 8202 E Cactus Rd\, Scottsdale\
+ , AZ 85260\, USA
+DESCRIPTION:Weekly Sermons - http://assumptionaz.org/sermons/ www.assumpti
+ onaz.org\nAssumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1aiesuh-1974r00@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Philoptochos Taverna Night: Celebration of Giving
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12ztscm-1j8m2v5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270303T013000Z
+DTEND:20270303T024500Z
+SUMMARY:Orthodox Catechism Class #24: Church Tour - Instructed by Fr. Timo
+ thy
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+END:VCALENDAR

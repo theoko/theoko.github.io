@@ -525,15 +525,6 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.goassumption.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:15cw7ct-1c8az48@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270321
-DTEND;VALUE=DATE:20270322
-SUMMARY:Youth Sunday with Procession of Icons
-DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
-URL:https://www.nativitygochurch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1jlfimm-1v62mii@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270321T140000Z

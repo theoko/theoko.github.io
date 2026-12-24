@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Salt Lake City
+X-WR-TIMEZONE:America/Denver
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:1hftk0t-teuzrn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:OBOA Parish Retreat
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17qb434-1vzzqpl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270405
+SUMMARY:GOYA-Lenten Retreat
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9kqnqg-112rnu8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T160000Z
+DTEND:20270424T190000Z
+SUMMARY:St. John Chrysostom Oratorical Festival
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+END:VCALENDAR

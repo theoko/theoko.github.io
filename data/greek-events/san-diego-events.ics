@@ -1,0 +1,112 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: San Diego
+X-WR-TIMEZONE:America/Los_Angeles
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:y9mile-dyruxp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Philoptochos Vasilopita Cutting
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:m95ynt-179fj7l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T203000Z
+DTEND:20270110T230000Z
+SUMMARY:Cenntenial Epiphany Cross Dive & Luncheon
+LOCATION:Kona Kai Club\, 1551 Shelter Island Dr\, San Diego\, CA 92106\, U
+ SA
+DESCRIPTION:Paid Reservations only. Please call the church office for more
+  information … or visit https://www.stspyridoncentennial.org/\nSaint Sp
+ yridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vo3ej5-19azfom@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T020000Z
+DTEND:20270131T070000Z
+SUMMARY:Dance & Choral's FDF Preview and Glendi
+LOCATION:Church Hall\, Lounge\, and Kitchen
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vhulwi-125g6ip@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270216
+SUMMARY:Folk Dance Festival Weekend
+LOCATION:Anaheim\, CA
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xpjtbm-y9ilb4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Oratorical Festival Participants Workshop
+LOCATION:Youth Room
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tr8ir8-1s96t66@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Oratorical Festival Participants Workshop
+LOCATION:Hall and Lounge
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:108wjoc-k5rkk4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270320T220000Z
+DTEND:20270321T033000Z
+SUMMARY:GOYA Lenten Retreat
+LOCATION:Youth Room and Upstairs Education Building
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6qryqz-1uubk5s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270321T190000Z
+DTEND:20270321T210000Z
+SUMMARY:Greek Independence Day Luncheon
+LOCATION:Church Hall\, Kitchen and Lounge
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16och1k-pegzk5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Oratorical Festival and Reception
+LOCATION:Church Temple\, Lounge\, Hall\, Kitchen
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yc6urr-18btko2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T180000Z
+DTEND:20270502T230000Z
+SUMMARY:Agape Service with Community Pascha Picnic to Follow
+LOCATION:Flinn Springs County Park\, 14787 Olde Hwy 80\, El Cajon\, CA 920
+ 21\, USA
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+END:VCALENDAR

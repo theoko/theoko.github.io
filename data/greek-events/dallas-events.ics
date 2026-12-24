@@ -1,0 +1,357 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Dallas and Fort Worth
+X-WR-TIMEZONE:America/Chicago
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:ou9ba3-53th7p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T000000Z
+DTEND:20261225T020000Z
+SUMMARY:Vesperal Liturgy of Saint Basil followed by Christmas Carols Conce
+ rt
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://stjohndfw.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kot15-8tszdw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261228T150000Z
+DTEND:20261228T230000Z
+SUMMARY:Vasilopita
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:4xlm15-ost1ae@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T010000Z
+DTEND:20270101T030000Z
+SUMMARY:YAL (Young Adult League) Community Night
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://stjohndfw.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1exe85i-weee4p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T000000Z
+DTEND:20270103T030000Z
+SUMMARY:Holiday Party
+LOCATION:2020 NW 21st St\, Fort Worth\, TX\, 76164-7708
+DESCRIPTION:https://e.onrealm.org/events/e78cd72f-38ec-463a-b45a-b513015cb
+ 5fb/meetings/f9286c67-98c6-49b6-9006-b513015cb605?from=news\nSt. Demetrio
+ s Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:r5syj6-dfohod@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T163000Z
+DTEND:20270103T173000Z
+SUMMARY:Philoptochos : Vasilopita Cutting
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1miivt1-1j519fa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T000000Z
+DTEND:20270107T013000Z
+SUMMARY:Vigil
+DESCRIPTION:Also streaming at https://www.facebook.com/stjohndfw\nSaint Jo
+ hn the Baptist Greek Orthodox Church
+URL:https://stjohndfw.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:3pjkhu-1dcp78e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T150000Z
+DTEND:20270109T190000Z
+SUMMARY:Transform 1012 Blessing Ceremony
+LOCATION:1012 N Main St\, Fort Worth\, TX 76164\, USA
+DESCRIPTION:Please arrive between 9-9:30am Program Begins at 10am Program 
+ Ends at 12pm Transportation to Airport leaves at 1pm\nSt. Demetrios Greek
+  Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qdpymr-u8zzwo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T160000Z
+DTEND:20270109T180000Z
+SUMMARY:Transform 1012
+LOCATION:1012 N Main St\, Fort Worth\, TX 76164\, USA
+DESCRIPTION:The Blessing Ceremony will now transform into an annual gather
+ ing at the top of the year with spiritual leaders and community members t
+ o learn about the updates of our work in an environment of spirituality\,
+  healing\, & reparative justice. We want all attendees\nSt. Demetrios Gre
+ ek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:14o0oi7-147nq4t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270112T000000Z
+DTEND:20270112T030000Z
+SUMMARY:St Euphro the Cook Prosphora for Tournament (K)
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitydallas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ptymd1-18hvm5y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Fr. Conan’s name day
+DESCRIPTION:Conan is said to have been a disciple of St. Patrick\, and to 
+ have lived to a very advanced age. The Bollandists place Saint Conan amon
+ gst the early bishops of Man\, and John Colgan gives an account of his li
+ fe and labours. Unfortunately\, the history of the Isle\nSt. Demetrios Gr
+ eek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:10msqbe-4c0uo8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270115T153000Z
+DTEND:20270116T030000Z
+SUMMARY:GOYA Basketball Tournament - January 15-17\, 2027
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:z6xddn-1nirp6d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T153000Z
+DTEND:20270117T030000Z
+SUMMARY:GOYA Basketball Tournament - January 15-17\, 2027
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jexoz6-kcey34@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T140000Z
+DTEND:20270118T033000Z
+SUMMARY:GOYA Basketball Tournament - January 15-17\, 2027
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:189p2u7-agufzk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T150000Z
+DTEND:20270118T210000Z
+SUMMARY:Denver Metropolis Clergy Assembly
+LOCATION:Hyatt Regency in Frisco\, Texas
+DESCRIPTION:The Assembly will take place on January 18\, 2027 at the Hyatt
+  Regency in Frisco\, Texas. We look forward to gathering with our beloved
+  Metropolitan\, Metropolis Council\, Metropolis Philoptochos\, Clergy\, P
+ arish Council Presidents\, and two other lay delegates from\nSt. Demetrio
+ s Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:4tz7w-2xkbav@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T140000Z
+DTEND:20270130T190000Z
+SUMMARY:NICA Board Retreat
+LOCATION:TBD
+DESCRIPTION:______________________________________________________________
+ __________________\nSt. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:onnmn-pc5lfc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T000000Z
+DTEND:20270202T020000Z
+SUMMARY:Vigil
+DESCRIPTION:Also streaming at https://www.facebook.com/stjohndfw\nSaint Jo
+ hn the Baptist Greek Orthodox Church
+URL:https://stjohndfw.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:12ul5gr-jimatf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T170000Z
+DTEND:20270206T175000Z
+SUMMARY:Sacraments
+LOCATION:St. Demetrios Greek Orthodox Church 2020 NW 21st. St Fort Worth
+ ‎ TX‎ 76164 United States
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:14uqy32-b8zlrg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T170000Z
+DTEND:20270207T190000Z
+SUMMARY:DOP: Save a Life Bake Sale (O)
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitydallas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2q1uqt-bu52ak@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T170000Z
+DTEND:20270214T183000Z
+SUMMARY:AHEPA/GOYA Gyro Fundraiser
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitydallas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4k1gaq-xaup55@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270221T164000Z
+DTEND:20270221T172500Z
+SUMMARY:Sunday Church School- Oratorical Festival
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:4hk23d-11bg44o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270227T230000Z
+DTEND:20270228T060000Z
+SUMMARY:Philoptochos - Cattleman’s Party
+LOCATION:St. Demetrios Greek Orthodox Church 2020 NW 21st. St Fort Worth
+ ‎ TX‎ 76164 United States
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:tjfydt-14r57pe@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270321T163000Z
+DTEND:20270321T173000Z
+SUMMARY:Philoptochos: Yiayia's Soup Sale
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitydallas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:89a8pp-d8jhd9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270327T153000Z
+DTEND:20270327T180000Z
+SUMMARY:Philoptochos Lenten Retreat
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1y7tako-1jsfhlx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T160000Z
+DTEND:20270424T180000Z
+SUMMARY:Sunday Church School- Lazarus Saturday Retreat
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ksnqtn-ms5xdc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T154500Z
+DTEND:20270425T170000Z
+SUMMARY:Palm Sunday Luncheon
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:12ix3rj-1kr6lrh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T163000Z
+DTEND:20270425T173000Z
+SUMMARY:DOP Baked Goods Fundraiser (O)
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitydallas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:epf01x-1kr6lrh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T163000Z
+DTEND:20270425T173000Z
+SUMMARY:MOA Bunny Bags Fundraiser (O)
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitydallas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1p2hqz1-1kr6lrh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T163000Z
+DTEND:20270425T173000Z
+SUMMARY:Philoptochos: Tsoureki Sale
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitydallas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vegza8-rnzbqf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T170000Z
+DTEND:20270502T190000Z
+SUMMARY:Agape Picnic
+LOCATION:St. Demetrios Greek Orthodox Church\, 2020 NW 21st St\, Fort Wort
+ h\, TX 76164\, USA
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:gmb62v-1x349ap@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T180000Z
+DTEND:20270502T193000Z
+SUMMARY:Agape Dinner
+DESCRIPTION:Pre-Pay Reservations.Tickets: $25/person\, children age 10 and
+  under: $10/person. Call … …\nSaint John the Baptist Greek Orthodox C
+ hurch
+URL:https://stjohndfw.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1419mht-dt7ovm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270506T230000Z
+DTEND:20270507T003000Z
+SUMMARY:Vigil
+DESCRIPTION:Also streaming at https://www.facebook.com/stjohndfw\nSaint Jo
+ hn the Baptist Greek Orthodox Church
+URL:https://stjohndfw.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:12f9mvo-16k16t3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270509T154500Z
+DTEND:20270509T190000Z
+SUMMARY:MOA: Mother's Day Bake/Rose Sale
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitydallas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:45vgak-uelddr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270515T140000Z
+DTEND:20270516T040000Z
+SUMMARY:AHEPA Glendi
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nah5yx-m95zw0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270516T154000Z
+DTEND:20270516T162500Z
+SUMMARY:Sunday Church School :Year end Certificate program
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1b0v1sg-mmk5t8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270517T153000Z
+DTEND:20270517T161500Z
+SUMMARY:AHEPA Sunday
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+END:VCALENDAR

@@ -293,15 +293,6 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgedowney.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:uqnkot-1i9inl9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270320
-DTEND;VALUE=DATE:20270321
-SUMMARY:Miracle of Koliva
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnanaheim.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1voegha-1hzj1wa@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270321

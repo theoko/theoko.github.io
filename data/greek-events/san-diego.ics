@@ -1,0 +1,475 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: San Diego
+X-WR-TIMEZONE:America/Los_Angeles
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:kndn50-13ol4oy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T170000Z
+DTEND:20261224T180000Z
+SUMMARY:Royal Hours of Christmas
+LOCATION:3459 Manchester Ave\, 3459 Manchester Ave\, Cardiff\, CA 92007\, 
+ USA
+DESCRIPTION:The Great (or Royal) Hours are celebrated only three times a y
+ ear: on the Eve of the Nativity\, the Eve of Theophany\, and Great Friday
+ .\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stsconstantinehelen.com/events/royal-hours-of-christmas-3
+END:VEVENT
+BEGIN:VEVENT
+UID:1gvogfy-s8bk74@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T180000Z
+DTEND:20261224T200000Z
+SUMMARY:Reading/Chanting of the Royal Hours for the Nativity of Christ
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1p2bcxd-1dhnxv3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T010000Z
+DTEND:20261225T020000Z
+SUMMARY:Christmas Eve - Vesperal Liturgy
+LOCATION:3459 Manchester Ave\, 3459 Manchester Ave\, Cardiff\, CA 92007\, 
+ USA
+DESCRIPTION:Join us for this joyous Christmas Eve Vesperal Liturgy as we p
+ repare our hearts for the birth of Christ. Celebrate this holy night with
+  prayer\, reflection\, and the beautiful traditions of our Greek Orthodox
+  faith. All are welcome to experience the peace and jo\nSaints Constantin
+ e and Helen Greek Orthodox Church
+URL:https://www.stsconstantinehelen.com/events/christmas-eve-vesperal-litu
+ rgy-2
+END:VEVENT
+BEGIN:VEVENT
+UID:19fubs1-4c1v3c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T020000Z
+DTEND:20261225T040000Z
+SUMMARY:Vesperal Liturgy for The Nativity of Christ
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t5pz62-14wzwp6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T173000Z
+DTEND:20261225T183000Z
+SUMMARY:Christmas Day - Nativity of Christ Divine Liturgy Service
+LOCATION:3459 Manchester Ave\, 3459 Manchester Ave\, Cardiff\, CA 92007\, 
+ USA
+DESCRIPTION:We commemorate the birth of Jesus\, the adoration of the sheph
+ erds\, and the arrival of the wise men!\nSaints Constantine and Helen Gre
+ ek Orthodox Church
+URL:https://www.stsconstantinehelen.com/events/christmas-day-nativity-of-c
+ hrist-divine-liturgy-service-3
+END:VEVENT
+BEGIN:VEVENT
+UID:j5ujqp-ebht3f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T170000Z
+DTEND:20261227T180000Z
+SUMMARY:Orthros
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vi4izb-xf70f5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T180000Z
+DTEND:20261227T200000Z
+SUMMARY:Divine Liturgy
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15mn48k-99obv1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T180000Z
+DTEND:20261227T193000Z
+SUMMARY:Sunday Services
+LOCATION:3459 Manchester Ave\, 3459 Manchester Ave\, Cardiff\, CA 92007\, 
+ USA
+DESCRIPTION:We invite you to join us each Sunday for our regular worship s
+ ervices where ancient faith and living tradition come together in prayer\
+ , Scripture\, and sacrament. If you are new to our community please stop 
+ by the welcome cart of chat with a Parish Council memb\nSaints Constantin
+ e and Helen Greek Orthodox Church
+URL:https://www.stsconstantinehelen.com/events/sunday-services-2026-12-27-
+ 10-00
+END:VEVENT
+BEGIN:VEVENT
+UID:17zniz-8v0fib@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T173000Z
+DTEND:20270101T183000Z
+SUMMARY:New Year’s Day - Saint Basil Divine Liturgy
+LOCATION:3459 Manchester Ave\, 3459 Manchester Ave\, Cardiff\, CA 92007\, 
+ USA
+DESCRIPTION:The Divine Liturgy of Saint Basil the Great is a celebration o
+ f the Eucharist (Divine Liturgy) that is held in Greek Orthodox churches 
+ on January 1\, the feast day of Saint Basil. All are welcome to attend.\n
+ Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.stsconstantinehelen.com/events/new-years-day-saint-basil-d
+ ivine-liturgy-3
+END:VEVENT
+BEGIN:VEVENT
+UID:y9mile-dyruxp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Philoptochos Vasilopita Cutting
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vhdcx8-pg5yme@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T170000Z
+DTEND:20270103T180000Z
+SUMMARY:Orthros
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:148es2e-1hggbs0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T180000Z
+DTEND:20270103T200000Z
+SUMMARY:Divine Liturgy
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1p4ijgd-12ivwtw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T180000Z
+DTEND:20270103T193000Z
+SUMMARY:Sunday Services
+LOCATION:3459 Manchester Ave\, 3459 Manchester Ave\, Cardiff\, CA 92007\, 
+ USA
+DESCRIPTION:We invite you to join us each Sunday for our regular worship s
+ ervices where ancient faith and living tradition come together in prayer\
+ , Scripture\, and sacrament. If you are new to our community please stop 
+ by the welcome cart of chat with a Parish Council memb\nSaints Constantin
+ e and Helen Greek Orthodox Church
+URL:https://www.stsconstantinehelen.com/events/sunday-services-2027-01-03-
+ 10-00
+END:VEVENT
+BEGIN:VEVENT
+UID:hn26rx-1y8v0s1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T170000Z
+DTEND:20270106T180000Z
+SUMMARY:Orthros - Holy Epiphany w/ Blessing of the Waters
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mxb283-1rl4s33@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T180000Z
+DTEND:20270106T193000Z
+SUMMARY:Divine Liturgy - Holy Epiphany w/ Blessing of the Waters
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bz98ac-1ilo16g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T053000Z
+DTEND:20270107T063000Z
+SUMMARY:Feast of Holy Theophany (Epiphany) of our Lord God and Savior Jesu
+ s Christ
+LOCATION:3459 Manchester Ave\, 3459 Manchester Ave\, Cardiff\, CA 92007\, 
+ USA
+DESCRIPTION:Join us to celebrate this Feast day of the church. All are wel
+ come! When Jesus came up from the water\, the heavens opened suddenly\, a
+ nd the Holy Spirit descended upon Him. The Bible records that the Spirit 
+ descended like a dove and alighted on him.\nSaints Constantine and Helen 
+ Greek Orthodox Church
+URL:https://www.stsconstantinehelen.com/events/feast-of-holy-theophany-epi
+ phany-of-our-lord-god-and-savior-jesus-christ
+END:VEVENT
+BEGIN:VEVENT
+UID:1ls36jo-1c1kzdx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T173000Z
+DTEND:20270107T183000Z
+SUMMARY:Snynaxis Service — St. John the Baptist
+LOCATION:Encinitas\, 3459 Manchester Ave\, Cardiff\, CA 92007\, USA
+DESCRIPTION:Join us for service at 9:30am.\nSaints Constantine and Helen G
+ reek Orthodox Church
+URL:https://www.stsconstantinehelen.com/events/snynaxis-service-st-john-th
+ e-baptist
+END:VEVENT
+BEGIN:VEVENT
+UID:elecsw-1ok2cra@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T170000Z
+DTEND:20270110T180000Z
+SUMMARY:Orthros
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yrbu7e-1djfw6o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T180000Z
+DTEND:20270110T200000Z
+SUMMARY:Divine Liturgy
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pjd38t-1q1syv8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T180000Z
+DTEND:20270110T193000Z
+SUMMARY:Sunday Services
+LOCATION:3459 Manchester Ave\, 3459 Manchester Ave\, Cardiff\, CA 92007\, 
+ USA
+DESCRIPTION:We invite you to join us each Sunday for our regular worship s
+ ervices where ancient faith and living tradition come together in prayer\
+ , Scripture\, and sacrament. If you are new to our community please stop 
+ by the welcome cart of chat with a Parish Council memb\nSaints Constantin
+ e and Helen Greek Orthodox Church
+URL:https://www.stsconstantinehelen.com/events/sunday-services-2027-01-10-
+ 10-00
+END:VEVENT
+BEGIN:VEVENT
+UID:m95ynt-179fj7l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T203000Z
+DTEND:20270110T230000Z
+SUMMARY:Cenntenial Epiphany Cross Dive & Luncheon
+LOCATION:Kona Kai Club\, 1551 Shelter Island Dr\, San Diego\, CA 92106\, U
+ SA
+DESCRIPTION:Paid Reservations only. Please call the church office for more
+  information … or visit https://www.stspyridoncentennial.org/\nSaint Sp
+ yridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:htjdlx-n6qqp3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T170000Z
+DTEND:20270117T180000Z
+SUMMARY:Orthros
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jfeqxn-1rg3p8t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T180000Z
+DTEND:20270117T200000Z
+SUMMARY:Divine Liturgy
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lrhexc-55kox5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T180000Z
+DTEND:20270117T193000Z
+SUMMARY:Sunday Services
+LOCATION:3459 Manchester Ave\, 3459 Manchester Ave\, Cardiff\, CA 92007\, 
+ USA
+DESCRIPTION:We invite you to join us each Sunday for our regular worship s
+ ervices where ancient faith and living tradition come together in prayer\
+ , Scripture\, and sacrament. If you are new to our community please stop 
+ by the welcome cart of chat with a Parish Council memb\nSaints Constantin
+ e and Helen Greek Orthodox Church
+URL:https://www.stsconstantinehelen.com/events/sunday-services-2027-01-17-
+ 10-00
+END:VEVENT
+BEGIN:VEVENT
+UID:1n636wj-1r9gnfx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T170000Z
+DTEND:20270124T180000Z
+SUMMARY:Orthros
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sdy22p-ni9ukr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T180000Z
+DTEND:20270124T200000Z
+SUMMARY:Divine Liturgy
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1slk51a-70y7d3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T180000Z
+DTEND:20270124T193000Z
+SUMMARY:Sunday Services
+LOCATION:3459 Manchester Ave\, 3459 Manchester Ave\, Cardiff\, CA 92007\, 
+ USA
+DESCRIPTION:We invite you to join us each Sunday for our regular worship s
+ ervices where ancient faith and living tradition come together in prayer\
+ , Scripture\, and sacrament. If you are new to our community please stop 
+ by the welcome cart of chat with a Parish Council memb\nSaints Constantin
+ e and Helen Greek Orthodox Church
+URL:https://www.stsconstantinehelen.com/events/sunday-services-2027-01-24-
+ 10-00
+END:VEVENT
+BEGIN:VEVENT
+UID:1vo3ej5-19azfom@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T020000Z
+DTEND:20270131T070000Z
+SUMMARY:Dance & Choral's FDF Preview and Glendi
+LOCATION:Church Hall\, Lounge\, and Kitchen
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dn3xyh-15h4qlv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T170000Z
+DTEND:20270131T180000Z
+SUMMARY:Orthros
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oovy9r-apdn6h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T180000Z
+DTEND:20270131T200000Z
+SUMMARY:Divine Liturgy
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bn0my8-oypjl9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T180000Z
+DTEND:20270131T193000Z
+SUMMARY:Sunday Services
+LOCATION:3459 Manchester Ave\, 3459 Manchester Ave\, Cardiff\, CA 92007\, 
+ USA
+DESCRIPTION:We invite you to join us each Sunday for our regular worship s
+ ervices where ancient faith and living tradition come together in prayer\
+ , Scripture\, and sacrament. If you are new to our community please stop 
+ by the welcome cart of chat with a Parish Council memb\nSaints Constantin
+ e and Helen Greek Orthodox Church
+URL:https://www.stsconstantinehelen.com/events/sunday-services-2027-01-31-
+ 10-00
+END:VEVENT
+BEGIN:VEVENT
+UID:v3ryuj-9pc11i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T170000Z
+DTEND:20270202T180000Z
+SUMMARY:Orthros - The Presentation of the Lord Into the Temple
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bu0w2h-11pme74@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T180000Z
+DTEND:20270202T193000Z
+SUMMARY:Divine Liturgy - The Presentation of the Lord Into the Temple
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vhulwi-125g6ip@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270216
+SUMMARY:Folk Dance Festival Weekend
+LOCATION:Anaheim\, CA
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xpjtbm-y9ilb4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Oratorical Festival Participants Workshop
+LOCATION:Youth Room
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tr8ir8-1s96t66@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Oratorical Festival Participants Workshop
+LOCATION:Hall and Lounge
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:108wjoc-k5rkk4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270320T220000Z
+DTEND:20270321T033000Z
+SUMMARY:GOYA Lenten Retreat
+LOCATION:Youth Room and Upstairs Education Building
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6qryqz-1uubk5s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270321T190000Z
+DTEND:20270321T210000Z
+SUMMARY:Greek Independence Day Luncheon
+LOCATION:Church Hall\, Kitchen and Lounge
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16och1k-pegzk5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Oratorical Festival and Reception
+LOCATION:Church Temple\, Lounge\, Hall\, Kitchen
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yc6urr-18btko2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T180000Z
+DTEND:20270502T230000Z
+SUMMARY:Agape Service with Community Pascha Picnic to Follow
+LOCATION:Flinn Springs County Park\, 14787 Olde Hwy 80\, El Cajon\, CA 920
+ 21\, USA
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+END:VCALENDAR

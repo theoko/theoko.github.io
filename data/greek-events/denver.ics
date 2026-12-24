@@ -1,0 +1,943 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Denver
+X-WR-TIMEZONE:America/Denver
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:t5ocn8-ex0kp5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T150000Z
+DTEND:20261224T160000Z
+SUMMARY:Nativity Royal Hours
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bh585u-qqr5cz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T150000Z
+DTEND:20261224T163000Z
+SUMMARY:Royal Hours
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i8lu74-108y6np@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T163000Z
+DTEND:20261224T190000Z
+SUMMARY:Vesperal Liturgy
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:155e1cz-1mppfx3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T163000Z
+DTEND:20261224T173000Z
+SUMMARY:Vesperal Liturgy of St. Basil
+LOCATION:Cathedral
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14fhryy-ucdnew@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T005000Z
+DTEND:20261225T020000Z
+SUMMARY:Nativity Orthros
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:e31wuc-7fklgb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T020000Z
+DTEND:20261225T040000Z
+SUMMARY:Nativity Hierarchal Divine Liturgy with His Eminence Metropolitan 
+ Constantine
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1buio0o-nxr8ld@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T030000Z
+DTEND:20261225T060000Z
+SUMMARY:Vigil for the Feast of the Nativity of our Lord: Great Compline\, 
+ Orthros\, Divine Liturgy
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:expzf6-1vx545i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T040000Z
+DTEND:20261225T050000Z
+SUMMARY:Holiday Fellowship - Egg Nog and Cookies
+LOCATION:Lobby - Hot Cider NO COFFEE SECURITY
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kdg3vl-kzb1cu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T060000Z
+DTEND:20261225T070000Z
+SUMMARY:Festive potluck
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jjowa4-siztc2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:The Holy Nativity of Christ
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:y2clfe-1w8kbhc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T145000Z
+DTEND:20261225T160000Z
+SUMMARY:Nativity Orthros
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1n0tuhl-1r70c0z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T160000Z
+DTEND:20261225T170000Z
+SUMMARY:Nativity Divine Liturgy
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mhx136-12pqh11@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T000000Z
+DTEND:20261227T010000Z
+SUMMARY:Vespers
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qm70sp-1m0brue@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T010000Z
+DTEND:20261227T030000Z
+SUMMARY:'Second Day of Christmas' Community Night
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8j1ap2-1mkz1wi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Feast Day\, St. Stephen
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:j6twn8-1pgv2ls@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T150000Z
+DTEND:20261227T163000Z
+SUMMARY:Orthros
+LOCATION:Cathedral
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1etu27z-1lpznth@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T153000Z
+DTEND:20261227T163000Z
+SUMMARY:Orthros
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dkg9g2-1dfr1g6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T163000Z
+DTEND:20261227T180000Z
+SUMMARY:Divine Liturgy
+LOCATION:Cathedral
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dkg9g2-1g3be4o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T163000Z
+DTEND:20261227T181500Z
+SUMMARY:Divine Liturgy
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4hzexb-1jg27b7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T003000Z
+DTEND:20261231T013000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18rg0jn-1gudhgg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T003000Z
+DTEND:20270101T013000Z
+SUMMARY:Great Vespers & Artoklasia - Celebrating the Feast of St. Basil an
+ d the Circumcision of our Lord
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1javpyw-sw44d8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T153000Z
+DTEND:20270101T163000Z
+SUMMARY:Orthros
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1javpyw-t9umia@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T153000Z
+DTEND:20270101T163000Z
+SUMMARY:Orthros
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fv67jx-yfog21@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T163000Z
+DTEND:20270101T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fv67jx-wdlwc7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T163000Z
+DTEND:20270101T180000Z
+SUMMARY:Divine Liturgy
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14ltu9x-1i3dhmf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T173000Z
+DTEND:20270101T183000Z
+SUMMARY:Vasilopita Blessing
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12wqwa7-1vmou1s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T000000Z
+DTEND:20270103T010000Z
+SUMMARY:Vespers
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vpnmex-1fwqri5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T161500Z
+SUMMARY:Orthros
+LOCATION:Cathedral
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xv5gw2-oekiw8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T153000Z
+DTEND:20270103T163000Z
+SUMMARY:Orthros
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h6xubj-q7rnx7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T163000Z
+DTEND:20270103T180000Z
+SUMMARY:Divine Liturgy
+LOCATION:Cathedral
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h6xubj-1tjrprp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T163000Z
+DTEND:20270103T181500Z
+SUMMARY:Divine Liturgy
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uf5tqp-kxerkj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T193000Z
+DTEND:20270103T203000Z
+SUMMARY:Basketball Sunday
+LOCATION:Assumption of the Theotokos\, 4610 East Alameda Avenue Denver\, C
+ O\, 80246 United States
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/events/basketball-sunday
+END:VEVENT
+BEGIN:VEVENT
+UID:1pjilix-y5ozja@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T160000Z
+DTEND:20270105T170000Z
+SUMMARY:Epiphany Royal Hours
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i0j77a-wbvm4z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T163000Z
+DTEND:20270105T180000Z
+SUMMARY:Royal Hours
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xllmqk-wcabbd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T000000Z
+DTEND:20270106T020000Z
+SUMMARY:Vesperal Liturgy
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:172fjkq-76vcfk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T003000Z
+DTEND:20270106T013000Z
+SUMMARY:Vesperal Divine Liturgy and Blessings of the Water Agiasmos
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1x67xs6-gesekl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T014500Z
+DTEND:20270106T021500Z
+SUMMARY:Blessing of the Water
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hhh39o-11xnmew@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T145000Z
+DTEND:20270106T160000Z
+SUMMARY:Orthros
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lu2b0x-7r8b3r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T153000Z
+DTEND:20270106T163000Z
+SUMMARY:Orthros
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bnjewb-1ie4ykr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T160000Z
+DTEND:20270106T173000Z
+SUMMARY:Divine Liturgy and Blessing of the Waters Agiasmos
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15b2lp8-4nh19u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T163000Z
+DTEND:20270106T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:401qhh-1oso36a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T180000Z
+DTEND:20270106T183000Z
+SUMMARY:Blessing of the Water
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:i2crk5-b13mcx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T150000Z
+DTEND:20270107T160000Z
+SUMMARY:Orthros
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1j8yo0e-zxrt6c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T153000Z
+DTEND:20270107T163000Z
+SUMMARY:Orthros
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v82zls-b22z9g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T160000Z
+DTEND:20270107T170000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10pmdej-61uy2p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T163000Z
+DTEND:20270107T180000Z
+SUMMARY:Divine Liturgy
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i08jc3-f21ntk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T210000Z
+DTEND:20270109T230000Z
+SUMMARY:Life After Death Women’s Book Study
+LOCATION:Assumption of the Theotokos\, 4610 East Alameda Avenue Denver\, C
+ O\, 80246 United States
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/events/adult-tuesday-bible-study-5
+ zs5z-j4d3f-e2bpe-xbxgx-a36xb-j6x2m-fs7sb-4mhjt-kgcfn-rb5gm
+END:VEVENT
+BEGIN:VEVENT
+UID:1dl7t9q-epg7y5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T010000Z
+SUMMARY:Vespers
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gubh8m-gl8rkp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T020000Z
+DTEND:20270110T063000Z
+SUMMARY:Greek Night ft. Enigma Detroit Presented by the Denver School of M
+ odern Greek
+LOCATION:Assumption of the Theotokos\, 4610 East Alameda Avenue Denver\, C
+ O\, 80246 United States
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/events/grace-in-grief-ministry
+END:VEVENT
+BEGIN:VEVENT
+UID:19mtbrh-1li4gox@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T150000Z
+DTEND:20270110T161500Z
+SUMMARY:Orthros
+LOCATION:Cathedral
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2wnw1i-8n81mg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T153000Z
+DTEND:20270110T163000Z
+SUMMARY:Orthros
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ki5txf-i4zx73@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T163000Z
+DTEND:20270110T180000Z
+SUMMARY:Divine Liturgy
+LOCATION:Cathedral
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ki5txf-hs8091@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T163000Z
+DTEND:20270110T181500Z
+SUMMARY:Divine Liturgy
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:y5982p-j4frbm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T190000Z
+DTEND:20270110T200000Z
+SUMMARY:Blessing of the Water
+LOCATION:https://maps.apple/p/7jj.1Ie0-.~Vr8
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15old6u-8img6o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T013000Z
+DTEND:20270114T030000Z
+SUMMARY:Grace in Grief Ministry
+LOCATION:Multi purpose room SECURITY
+DESCRIPTION:per Fr. Jordan ma 12/17\nAssumption of the Theotokos Greek Ort
+ hodox Metropolis Cathedral of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:z8yc0a-1vvi210@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T153000Z
+DTEND:20270114T163000Z
+SUMMARY:Orthros
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tl3rvr-5zdyoh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T163000Z
+DTEND:20270114T180000Z
+SUMMARY:Divine Liturgy
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nako7b-1bww2dr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T010000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ey9ti6-1dn67ix@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T010000Z
+SUMMARY:Vespers
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vio6fc-1oy1ad0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T150000Z
+DTEND:20270117T161500Z
+SUMMARY:Orthros
+LOCATION:Cathedral
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r5oc03-b6emoh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T153000Z
+DTEND:20270117T163000Z
+SUMMARY:Orthros
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q3r606-1qxg9ii@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T163000Z
+DTEND:20270117T180000Z
+SUMMARY:Divine Liturgy
+LOCATION:Cathedral
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q3r606-21eo1w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T163000Z
+DTEND:20270117T181500Z
+SUMMARY:Divine Liturgy
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uxjoda-fngb9s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T153000Z
+DTEND:20270118T163000Z
+SUMMARY:Orthros
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1j59c57-1toascd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T163000Z
+DTEND:20270118T180000Z
+SUMMARY:Divine Liturgy
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1d9uyos-iufab5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T003000Z
+DTEND:20270120T013000Z
+SUMMARY:Evening Liturgy
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k0ukzf-ewqiir@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T010000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16almvi-qod8pd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T010000Z
+SUMMARY:Vespers
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2tkufi-1bo9fe@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T150000Z
+DTEND:20270124T161500Z
+SUMMARY:Orthros
+LOCATION:Cathedral
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10o2zyd-gi0nnn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T153000Z
+DTEND:20270124T163000Z
+SUMMARY:Orthros
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:199q1c-1t23a1w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T163000Z
+DTEND:20270124T180000Z
+SUMMARY:Divine Liturgy
+LOCATION:Cathedral
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:199q1c-17v0iwe@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T163000Z
+DTEND:20270124T181500Z
+SUMMARY:Divine Liturgy
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:177bl4f-1jlb76r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T150000Z
+DTEND:20270130T160000Z
+SUMMARY:Orthros
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bkbfjo-8v7sbe@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T153000Z
+DTEND:20270130T163000Z
+SUMMARY:Orthros
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tao0zm-1urj05a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T160000Z
+DTEND:20270130T170000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r566ih-1614nof@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T163000Z
+DTEND:20270130T180000Z
+SUMMARY:Divine Liturgy
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oi8num-1wrkx65@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T010000Z
+SUMMARY:Vespers
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1detogs-px5he8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T150000Z
+DTEND:20270131T161500Z
+SUMMARY:Orthros
+LOCATION:Cathedral
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ievzg7-1hl2gsd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T153000Z
+DTEND:20270131T163000Z
+SUMMARY:Orthros
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uj2szu-e8f0mu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T163000Z
+DTEND:20270131T180000Z
+SUMMARY:Divine Liturgy
+LOCATION:Cathedral
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uj2szu-3k7zps@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T163000Z
+DTEND:20270131T181500Z
+SUMMARY:Divine Liturgy
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mbowaw-jyizkk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T160000Z
+DTEND:20270202T170000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dubc9x-18j240p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270204T003000Z
+DTEND:20270204T013000Z
+SUMMARY:Paraklesis
+LOCATION:Chapel of St. Basil
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4d2qfd-ztx6dt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T000000Z
+DTEND:20270207T010000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vaco8-1wzhjgn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T000000Z
+DTEND:20270207T010000Z
+SUMMARY:Vespers
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:o4nu46-bsflia@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T150000Z
+DTEND:20270207T161500Z
+SUMMARY:Orthros
+LOCATION:Cathedral
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uut9u5-12gkypj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T153000Z
+DTEND:20270207T163000Z
+SUMMARY:Orthros
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1drfdvc-10l1qek@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T163000Z
+DTEND:20270207T180000Z
+SUMMARY:Divine Liturgy
+LOCATION:Cathedral
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1drfdvc-zctovm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T163000Z
+DTEND:20270207T181500Z
+SUMMARY:Divine Liturgy
+LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
+ 0301\, United States
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1x9pv3h-1qzneq2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270608
+SUMMARY:Denver Greek Festival
+LOCATION:4610 East Alameda Avenue\, Denver
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.thegreekfestival.com/
+END:VEVENT
+END:VCALENDAR

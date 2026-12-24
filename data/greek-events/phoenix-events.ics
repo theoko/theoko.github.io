@@ -1,0 +1,117 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Phoenix
+X-WR-TIMEZONE:America/Phoenix
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:p8e1oe-s0zefo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Philoptochos Vasilopita Sale
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zaowe5-qb74cx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T184500Z
+DTEND:20270103T191500Z
+SUMMARY:Vasilopita Cutting
+LOCATION:Community Center
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1a2fqbq-10k7tfw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T013000Z
+DTEND:20270107T030000Z
+SUMMARY:Young Adult Ministry
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lj8z1c-1ln34hb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Philoptochos Membership Event
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4d42z0-1p913zx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Vasilopita Sunday
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hcvvup-1nv33j2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270118
+SUMMARY:Annual Youth Winter Retreat
+LOCATION:CAMP WAMATOCHICK\, 5101 S Senator Hwy\, Groom Creek\, AZ 86303\, 
+ USA
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h19g3x-18gl7ja@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270115T230000Z
+DTEND:20270116T030000Z
+SUMMARY:Encountering the Livving Christ Retreat
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vdxzsq-1cgv4q3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T160000Z
+DTEND:20270116T210000Z
+SUMMARY:Encountering the Living Christ Retreat
+LOCATION:St. Katherine All Saints Ministry House\, 2814 N Dobson Rd\, Chan
+ dler\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:winf6u-k0ekp0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T013000Z
+DTEND:20270121T030000Z
+SUMMARY:Young Adult Ministry
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1aiesuh-1974r00@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Philoptochos Taverna Night: Celebration of Giving
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12ztscm-1j8m2v5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270303T013000Z
+DTEND:20270303T024500Z
+SUMMARY:Orthodox Catechism Class #24: Church Tour - Instructed by Fr. Timo
+ thy
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+END:VCALENDAR

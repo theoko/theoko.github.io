@@ -1,0 +1,575 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Miami and Fort Lauderdale
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:14qz4uv-zqy84j@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T203000Z
+DTEND:20261224T220000Z
+SUMMARY:Royal Hours
+DESCRIPTION:Saint Mark Greek Orthodox Church
+URL:https://saintmarkboca.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:x2ojfz-i0g1d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T213000Z
+DTEND:20261224T223000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xckkid-qe5y82@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T220000Z
+DTEND:20261224T233000Z
+SUMMARY:Candlelight Christmas Eve Liturgy
+DESCRIPTION:Saint Mark Greek Orthodox Church
+URL:https://saintmarkboca.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:lrrb1r-qwuija@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T220000Z
+DTEND:20261225T003000Z
+SUMMARY:Holy Nativity of Our Lord - Orthros & Divine Liturgy
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:82wi35-c1zlpd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T130000Z
+DTEND:20261225T140000Z
+SUMMARY:Christmas Day Orthros (Matins)
+DESCRIPTION:Saint Mark Greek Orthodox Church
+URL:https://saintmarkboca.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:179snf8-bqle7o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T140000Z
+DTEND:20261225T150000Z
+SUMMARY:Christmas Day Liturgy
+DESCRIPTION:Saint Mark Greek Orthodox Church
+URL:https://saintmarkboca.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:79ma5u-64k4ek@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T233000Z
+DTEND:20261227T003000Z
+SUMMARY:Vespers
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:70oged-423au@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T000000Z
+DTEND:20261227T004500Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehollywood.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1362pqt-bo4g3d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T003000Z
+DTEND:20261227T020000Z
+SUMMARY:YAL Christmas Karaoke
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1e2u0cs-1o8h7dk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Philoptochos-Vasilopita sales & distribution
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:t1uf3i-4356y3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T130000Z
+DTEND:20261227T160000Z
+SUMMARY:Matins & Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehollywood.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1df7rnj-1r3tibg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T134500Z
+DTEND:20261227T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox 
+ Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1df7rnj-cb3991@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T134500Z
+DTEND:20261227T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Join with Google Hangouts: https://plus.google.com/hangouts/_/
+ stdemetrios.org/orthros?hceid=c3RkZW1ldHJpb3Mub3JnX2NwcXB0ZGNxb3JkbnBzbDR
+ 0aXJhMTQ2NW1jQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20.9hhklouck10kd4b33oodem6g
+ 40&hs=121\nSaint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vi4izb-19zvxxo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T150000Z
+DTEND:20261227T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox 
+ Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1g1hskl-16n0vmg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T220000Z
+DTEND:20270101T003000Z
+SUMMARY:Circumcision of our Lord - Orthros & Divine LIturgy
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k5z8c0-891ag3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T000000Z
+DTEND:20270103T004500Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehollywood.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3a8ywj-1y9qeva@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T130000Z
+DTEND:20270103T160000Z
+SUMMARY:Matins & Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehollywood.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11h9rem-1i7h2jh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T134500Z
+DTEND:20270103T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox 
+ Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:11h9rem-1erx2kk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T134500Z
+DTEND:20270103T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Join with Google Hangouts: https://plus.google.com/hangouts/_/
+ stdemetrios.org/orthros?hceid=c3RkZW1ldHJpb3Mub3JnX2NwcXB0ZGNxb3JkbnBzbDR
+ 0aXJhMTQ2NW1jQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20.9hhklouck10kd4b33oodem6g
+ 40&hs=121\nSaint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:148es2e-1qyigdx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox 
+ Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1je45f-ivldg1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T160000Z
+DTEND:20270103T163000Z
+SUMMARY:Philoptochos: Vasilopita for St. Basil Academy
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:37n3u9-si3d5q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T004500Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehollywood.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xtc4g-1m8httc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Vasilopita- Pass Tray
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:kxifib-1gsjlx2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T130000Z
+DTEND:20270110T160000Z
+SUMMARY:Matins & Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehollywood.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4a3xeq-16v9mkt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T134500Z
+DTEND:20270110T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox 
+ Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:4a3xeq-1w2sys4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T134500Z
+DTEND:20270110T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Join with Google Hangouts: https://plus.google.com/hangouts/_/
+ stdemetrios.org/orthros?hceid=c3RkZW1ldHJpb3Mub3JnX2NwcXB0ZGNxb3JkbnBzbDR
+ 0aXJhMTQ2NW1jQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20.9hhklouck10kd4b33oodem6g
+ 40&hs=121\nSaint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yrbu7e-jm3s6d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T150000Z
+DTEND:20270110T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox 
+ Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:8lrxzd-a31tqa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T004500Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehollywood.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oo4fai-1touduv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T130000Z
+DTEND:20270117T160000Z
+SUMMARY:Matins & Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehollywood.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rzqakz-98ew20@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T134500Z
+DTEND:20270117T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox 
+ Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rzqakz-1d7o3kh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T134500Z
+DTEND:20270117T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Join with Google Hangouts: https://plus.google.com/hangouts/_/
+ stdemetrios.org/orthros?hceid=c3RkZW1ldHJpb3Mub3JnX2NwcXB0ZGNxb3JkbnBzbDR
+ 0aXJhMTQ2NW1jQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20.9hhklouck10kd4b33oodem6g
+ 40&hs=121\nSaint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jfeqxn-1v1whhk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T150000Z
+DTEND:20270117T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox 
+ Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:3iavqt-s3821a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T004500Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehollywood.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i32kpk-lzzs6t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T130000Z
+DTEND:20270124T160000Z
+SUMMARY:Matins & Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehollywood.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4741ap-1p50eja@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T134500Z
+DTEND:20270124T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox 
+ Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:4741ap-qzpp6f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T134500Z
+DTEND:20270124T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Join with Google Hangouts: https://plus.google.com/hangouts/_/
+ stdemetrios.org/orthros?hceid=c3RkZW1ldHJpb3Mub3JnX2NwcXB0ZGNxb3JkbnBzbDR
+ 0aXJhMTQ2NW1jQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20.9hhklouck10kd4b33oodem6g
+ 40&hs=121\nSaint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sdy22p-1bxdxzq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T150000Z
+DTEND:20270124T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox 
+ Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:7z9785-b4s393@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270201
+SUMMARY:Greek Festival
+LOCATION:2100 Yamato Road\, Boca Raton
+DESCRIPTION:Saint Mark Greek Orthodox Church
+URL:https://saintmarkboca.net/greek-festival/
+END:VEVENT
+BEGIN:VEVENT
+UID:1e5mmth-18b2gwq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T004500Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehollywood.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3cjb1y-1n23hi7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T130000Z
+DTEND:20270131T160000Z
+SUMMARY:Matins & Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehollywood.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h09ovr-jp1elk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T134500Z
+DTEND:20270131T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox 
+ Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h09ovr-1amqu7p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T134500Z
+DTEND:20270131T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Join with Google Hangouts: https://plus.google.com/hangouts/_/
+ stdemetrios.org/orthros?hceid=c3RkZW1ldHJpb3Mub3JnX2NwcXB0ZGNxb3JkbnBzbDR
+ 0aXJhMTQ2NW1jQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20.9hhklouck10kd4b33oodem6g
+ 40&hs=121\nSaint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oovy9r-12hm6aw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T150000Z
+DTEND:20270131T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox 
+ Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ctdk4e-18qjcdr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270208
+SUMMARY:Fort Lauderdale Greek Festival
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.org/fort-lauderdale-greek-festival
+END:VEVENT
+BEGIN:VEVENT
+UID:j1vgnb-1uqbf6k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T000000Z
+DTEND:20270207T004500Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehollywood.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kitbu4-1xiquqp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T130000Z
+DTEND:20270207T160000Z
+SUMMARY:Matins & Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehollywood.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pi70zd-h2uouq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T134500Z
+DTEND:20270207T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox 
+ Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:pi70zd-zbzgb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T134500Z
+DTEND:20270207T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Join with Google Hangouts: https://plus.google.com/hangouts/_/
+ stdemetrios.org/orthros?hceid=c3RkZW1ldHJpb3Mub3JnX2NwcXB0ZGNxb3JkbnBzbDR
+ 0aXJhMTQ2NW1jQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20.9hhklouck10kd4b33oodem6g
+ 40&hs=121\nSaint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1emog0p-1e3n1ma@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T150000Z
+DTEND:20270207T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox 
+ Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:gtyguh-z59ilo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270212T230000Z
+DTEND:20270213T020000Z
+SUMMARY:Candlelight Concert
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:vup5jf-1j5d2ec@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270220T230000Z
+DTEND:20270221T040000Z
+SUMMARY:Ahepa Comedy Event (Angelo Tsarouchas)
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1njgwoy-5s32ug@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270308
+SUMMARY:Greek Festival
+DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
+URL:https://saintsophiamiami.org/greekfest/
+END:VEVENT
+BEGIN:VEVENT
+UID:10lrq5c-4vu6xw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Basile the comedian-AHEPA
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bsnqt9-ubuuh4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270314T160000Z
+DTEND:20270314T183000Z
+SUMMARY:JOY/HOPE: Martakia & Lenten Retreat
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ou6nhm-v73pp1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270315T220000Z
+DTEND:20270315T230000Z
+SUMMARY:Hope/Joy Clean Monday celebration
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:glwo6y-j9ql7u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270320T210000Z
+DTEND:20270320T213000Z
+SUMMARY:Greek Independence Day Glendi_Greek School Hosts
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hielbv-8azff8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T160000Z
+DTEND:20270424T183000Z
+SUMMARY:Breakfast & Palm folding
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v86u0x-8azff8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T160000Z
+DTEND:20270424T163000Z
+SUMMARY:Hope/Joy Retreat & Egg Hunt
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:81r6ad-1hxrmhw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T170000Z
+DTEND:20270430T190000Z
+SUMMARY:Kouvouklion- Youth Decorating
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+END:VCALENDAR

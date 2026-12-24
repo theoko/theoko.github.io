@@ -1,0 +1,506 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Greek Community Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Greek events: Charlotte
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:199mfsn-pmc44n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T140000Z
+DTEND:20261224T150000Z
+SUMMARY:Royal Hours
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:l6sdm0-x3s3dh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T230000Z
+DTEND:20261225T020000Z
+SUMMARY:Vesperal Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13m0a2a-horyp9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T130000Z
+DTEND:20261225T140000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yriarz-mi9hbk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T140000Z
+DTEND:20261225T154500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19nsv2s-zl1uuv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T124500Z
+DTEND:20261227T140000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bwfhs9-1d47miq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T140000Z
+DTEND:20261227T151500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v0t0ac-1u0t21o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20270101
+SUMMARY:WYR in ATL
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17ghjnv-1uwuwvg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T124500Z
+DTEND:20270101T140000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18njp0m-mjnj15@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T140000Z
+DTEND:20270101T150000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nhy3fq-dllfmv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T150000Z
+DTEND:20270101T151500Z
+SUMMARY:Artoklasia
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:g2unro-199eatj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T121500Z
+DTEND:20270103T133000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:148es2e-1gl2mut@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ppkky5-1591g71@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T140000Z
+DTEND:20270105T150000Z
+SUMMARY:Royal Hours
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xaeu7e-xm2d0j@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T230000Z
+DTEND:20270106T003000Z
+SUMMARY:Vesperal Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:e8jdp-1749eb9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T003000Z
+DTEND:20270106T013000Z
+SUMMARY:Small Blessing of the Waters
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ha4z92-19bd4lx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T124500Z
+DTEND:20270106T140000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ab4won-1w185qk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T140000Z
+DTEND:20270106T150000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gfgz8l-12u1wum@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T150000Z
+DTEND:20270106T160000Z
+SUMMARY:The Great Blessing of the Waters
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:i2crk5-yk5sni@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T130000Z
+DTEND:20270107T140000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v82zls-jvk35f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T140000Z
+DTEND:20270107T150000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hw3lqu-301w35@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T140000Z
+DTEND:20270109T150000Z
+SUMMARY:Orthros at Chapel of Panagia Prousiotissa - Elatos
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12emi5h-1vdfpdb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T150000Z
+DTEND:20270109T160000Z
+SUMMARY:Divine Liturgy at the Chapel of Panagia Prousiotissa - Elatos Park
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17pg25k-1xfps1j@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T121500Z
+DTEND:20270110T133000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yrbu7e-98nyn9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T150000Z
+DTEND:20270110T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rkdjq9-1iksx1f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T163000Z
+DTEND:20270110T183000Z
+SUMMARY:HDF Luncheon
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:q3rlwb-1v48sof@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270112T230000Z
+DTEND:20270112T234500Z
+SUMMARY:Greek School Cutting of the Vasilopita
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:154unz9-udmym4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270118
+SUMMARY:HDF in Orlando\, Florida
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rzc161-1dg6hv6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T121500Z
+DTEND:20270117T133000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hmq5bj-1whgtxk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T133000Z
+DTEND:20270117T144500Z
+SUMMARY:1st Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:m76kgj-1kognyg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T150000Z
+DTEND:20270117T161500Z
+SUMMARY:2nd Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t9iwph-1woksiq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T130000Z
+DTEND:20270118T140000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:emlwdc-1qyqb7r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T140000Z
+DTEND:20270118T150000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yj8iqj-bl0cv0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T121500Z
+DTEND:20270124T133000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sdy22p-11jy4gm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T150000Z
+DTEND:20270124T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wo87o9-szkm12@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T130000Z
+DTEND:20270125T140000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8368f8-1q7j0gb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T140000Z
+DTEND:20270125T150000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:177bl4f-xqjj9s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T130000Z
+DTEND:20270130T140000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tao0zm-1sryi8d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T140000Z
+DTEND:20270130T150000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1s1twzh-cqerf6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T121500Z
+DTEND:20270131T133000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oovy9r-1fyw5rc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T150000Z
+DTEND:20270131T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qaiu58-1sesbqg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270201T230000Z
+DTEND:20270202T000000Z
+SUMMARY:Great Vespers for the Feast of the Presentation of our Lord
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7t1qlp-1569vba@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T130000Z
+DTEND:20270202T140000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mbowaw-3d47rf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T140000Z
+DTEND:20270202T150000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:h7ppt5-1r9ems2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T220000Z
+DTEND:20270202T233000Z
+SUMMARY:Greek School Three Hierarchs Celebration
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12dqnan-138h13f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Godparent Sunday
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2c2yk3-ayjfo8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T121500Z
+DTEND:20270207T133000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1emog0p-13q7836@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T150000Z
+DTEND:20270207T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4eru0n-zcpqvs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270222
+SUMMARY:Queen City Classic
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6jinrt-1rsdg8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:QCC
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13a3ic8-21rz57@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:QCC Championship Games
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:povu2l-t04bh7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270226T230000Z
+DTEND:20270227T010000Z
+SUMMARY:End-of-Season Baskeball
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mesz3v-e298qr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T150000Z
+DTEND:20270502T160000Z
+SUMMARY:Easter Egg Hunt
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tisws2-3sjbb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270504T210000Z
+DTEND:20270504T223000Z
+SUMMARY:Greek School May Day Celebration
+LOCATION:Hellenic Recreation Park\, 2700 McKee Rd\, Charlotte\, NC 28270\,
+  USA
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dd1yld-2j4q2k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270520T160000Z
+DTEND:20270520T180000Z
+SUMMARY:Forever Young Picnic
+LOCATION:Elatos Park\, 125 Jim Parker Rd\, Monroe\, NC 28110\, USA
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1iv61za-1n0v94q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:12th Grade Graduation
+DESCRIPTION:Holy Trinity Greek Orthodox Catherdral
+URL:https://htgo.org/
+END:VEVENT
+END:VCALENDAR
