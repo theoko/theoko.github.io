@@ -12,13 +12,15 @@ const FORMS = [
   ['far', `^(?:(?:ποια|ποση|τι) (?:ειναι )?)?(?:η )?(?:χιλιομετρικη )?αποσταση(?: (?:εχει|εχουν|ειναι))? ${LINKS}(?<two>.+)$`], ['far', '^(?<two>.+?) (?:χιλιομετρικη )?αποσταση$'], ['far', `^(?:ποσα )?(?:χιλιομετρα|χλμ|km)(?: (?:ειναι|απεχει|απεχουν|εχει))? ${LINKS}(?<two>.+)$`], ['far', '^(?<two>.+?) (?:ποσα )?(?:χιλιομετρα|χλμ|km)$'], ['far', `^ποσο (?:μακρια (?:ειναι|βρισκεται)|απεχει|απεχουν) ${LINKS}(?<two>.+)$`],
 ].map(([ask, re]) => [ask, new RegExp(re, 'd')]);
 const PART = [/ (?:to|and|till|until|μεχρι|εωσ|ωσ|και|προσ|για|με|απο|στην?|στον?|στισ?|στα|στουσ|σε) /, / [-–/] |, /, /[-–/]/], THE = /^(?:the|from|between|απο|ο|η|το|οι|τα|τον|την|τη|τουσ|τισ|του|τησ|των|στον|στην|στη|στο|στα|στισ|στουσ|σε) (?=\S)/;
+/** What stands in a question and in no name of a place: "how many steps in a km" is not about the way from "How" to somewhere. */
+const NONE = /^(?:how|what|which|who|why|when|where|is|are|do|does|ποσ\p{L}+|τι|ποι\p{L}+|πωσ|γιατι|ποτε|που)(?: |$)|(?:^| )(?:in|at|of|an?|the|per|ανα|το|ενα|μια)$/u;
 /** { ask, cuts: [[a, b], …] } for a search about the way between two places, or null. ask: far, fly or drive. The cuts are the ways to part the names, as they were typed, for the page to try. */
 export function way(query) {
   const q = query.normalize('NFC').trim().replace(/\s+/g, ' ').replace(/[\s?;.!,]+$/u, ''), f = [...q].map(c => fold(c) || c).join(''); if (f.length !== q.length || f.length > 90 || which(query)) return null;
   for (const [ask, re] of FORMS) {
     const m = re.exec(f); if (!m) continue; const [i, j] = m.indices.groups.two, two = f.slice(i, j), sep = PART.map(p => p.exec(two)).find(Boolean), at = [];
     if (sep) at.push([sep.index, sep.index + sep[0].length]); else if (two.split(' ').length <= 5) for (let k = two.indexOf(' '); k > 0; k = two.indexOf(' ', k + 1)) at.push([k, k + 1]);
-    const name = (x, y) => { for (let t; (t = THE.exec(f.slice(x, y))); ) x += t[0].length; return q.slice(x, y).trim(); }, fine = p => p.length > 1 && p.length < 40 && /^[\p{L}\p{M}.'’ -]+$/u.test(p) && !THE.test(fold(p) + ' x');
+    const name = (x, y) => { for (let t; (t = THE.exec(f.slice(x, y))); ) x += t[0].length; return q.slice(x, y).trim(); }, fine = p => p.length > 1 && p.length < 40 && /^[\p{L}\p{M}.'’ -]+$/u.test(p) && !THE.test(fold(p) + ' x') && !NONE.test(fold(p));
     const cuts = at.map(([x, y]) => [name(i, i + x), name(i + y, j)]).filter(([a, b]) => fine(a) && fine(b) && fold(a) !== fold(b)); if (cuts.length) return { ask, cuts };
   } return null;
 }

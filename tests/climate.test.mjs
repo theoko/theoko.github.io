@@ -1,0 +1,17 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { climate, climateUrl, monthsIn, most, pleasant, spans, years } from '../tsearch/climate.js'; import { instant } from '../tsearch/instant.js'; import { way } from '../tsearch/way.js';
+
+const read = q => { const c = climate(q); return c && [c.place, c.month, c.ask].join('|'); };
+test('climate: which place, which month and what is asked', () => {
+  for (const [q, a] of [['weather in Athens in May', 'Athens|5|'], ['Athens weather May', 'Athens|5|'], ['How hot is it in Cairo in July?', 'Cairo|7|'], ['climate of Lisbon', 'Lisbon|0|'], ['best time to visit Crete', 'Crete|0|best'], ['rainiest month in London', 'London|0|wet'], ['does it snow in Athens in January', 'Athens|1|snow'], ['καιρός Αθήνα Αύγουστος', 'Αθήνα|8|'], ['θερμοκρασία στη Ρόδο τον Μάιο', 'Ρόδο|5|'], ['κλίμα Αθήνας', 'Αθήνας|0|'], ['πότε να πάω στο Τόκιο;', 'Τόκιο|0|best'], ['πόσο κρύο κάνει στο Όσλο τον Ιανουάριο', 'Όσλο|1|'], ['πιο βροχερός μήνας στο Λονδίνο', 'Λονδίνο|0|wet']]) assert.equal(read(q), a, q);
+  for (const q of ['weather Athens', 'καιρός Αθήνα', 'weather in May', 'may weather', 'climate change', 'κλιματική αλλαγή', 'κλίμα', 'best time to visit Greece', 'πιο ζεστός μήνας στην Ιταλία', 'best time to visit a doctor', 'temperature of the sun', 'the march of time', 'χιονίζει στην Αθήνα', 'weather tomorrow', 'weather in Athens in 5 days']) assert.equal(read(q), null, q);
+  assert.equal(climate('desert climate').loose, true, 'a kind of climate is no place, so the place has to be a known one'); assert.equal(climate('climate of Lisbon').loose, undefined); assert.equal(instant('weather in Athens in May', '2026-12-24').kind, 'climate'); assert.equal(instant('weather in Athens', '2026-12-24').kind, 'weather');
+});
+test('climate: the averages of the months', () => {
+  const time = [], end = Date.UTC(2025, 11, 31); for (let d = Date.UTC(2024, 0, 1); d <= end; d += 864e5) time.push(new Date(d).toISOString().slice(0, 10)); const m = d => +d.slice(5, 7), day = d => +d.slice(8);
+  const l = monthsIn({ daily: { time, temperature_2m_max: time.map(d => (m(d) === 7 ? 35 : m(d) > 4 && m(d) < 10 ? 25 : 10)), temperature_2m_min: time.map(d => (m(d) === 1 ? -5 : 8)), precipitation_sum: time.map(d => (m(d) === 5 && day(d) <= 12 ? 2 : m(d) === 6 && day(d) <= 3 ? 4 : .2)), snowfall_sum: time.map(d => (m(d) === 1 && day(d) <= 2 ? 3 : 0)) } });
+  assert.equal(l.length, 12); assert.equal(l[6].high, 35); assert.equal(l[0].low, -5); assert.equal(l[4].wet, 12, 'days of one year, not of both'); assert.equal(l[5].wet, 3); assert.equal(l[0].snow, 2); assert.deepEqual(pleasant(l), [6, 8, 9], 'May has too much rain, July is too hot'); assert.deepEqual(['hot', 'cold', 'snow', 'wet'].map(k => most(l, k)), [7, 1, 1, 5]);
+  assert.equal(monthsIn({ daily: { time: time.slice(0, 200), temperature_2m_max: time.map(() => 1), temperature_2m_min: time.map(() => 1) } }), null, 'half a year is no year'); assert.equal(monthsIn({}), null);
+  assert.deepEqual(spans([6, 8, 9]), [[6, 6], [8, 9]]); assert.deepEqual(spans([1, 2, 11, 12]), [[11, 2]]); assert.deepEqual(years(2026), [2016, 2025]); assert.match(climateUrl({ latitude: 1, longitude: 2 }, 2026), /start_date=2016-01-01&end_date=2025-12-31/);
+});
+test('a question word is not a place to measure from', () => { assert.equal(way('how many steps in a km'), null); assert.equal(way('how many calories in a km'), null); assert.ok(way('πόσα χιλιόμετρα Αθήνα Πάτρα')); });
