@@ -45,3 +45,8 @@ test('the large index: after its files have moved on, nothing of the old ones is
   await w.anew(); const next = await w.search('zibble'); assert.equal(opened, 1); assert.equal(next.index, again); assert.notEqual(next, first);
 });
 test('the large index: a page that is called just as it was typed undoes a correction, however rare its name is', async () => { const w = wide(), r = await w.search('zibble film'); assert.ok(r.hits[0].d.t.startsWith('Zibble')); w.core.suggest = () => 'river'; const one = await wide().search('Stone 7'); assert.equal(one.hits[0].d.t, 'Stone 7'); const x = wide(); x.core.suggest = () => 'mill'; const y = await x.search('Lantera Castle'); assert.equal(y.hits[0].d.t, 'Lantera Castle'); assert.equal(y.typed, true); });
+test('the large index: a longer question keeps its words as they were typed, unless the corrected ones find a page that fits better', async () => {
+  const w = wide(); w.core.suggest = () => 'who saw a pebble in northern fog'; const r = await w.search('who saw a zibble in northern fog'); assert.equal(r.hits[0].d.t, 'Zibble'); assert.equal(r.typed, true);
+  const x = wide(); x.core.suggest = () => 'who grinds grain in the mill'; const y = await x.search('who grinds grain in the mlil'); assert.equal(y.hits[0].d.t, 'Mill'); assert.equal(y.typed, false);
+});
+test('the large index: the best page of the core counts as much as it has of the question', async () => { const w = wide(), q = 'river animal northern'; assert.equal(w.core.search(q).hits[0].d.t, 'River'); assert.equal((await w.search(q)).hits[0].d.t, 'Zibble'); assert.equal((await w.search('river water')).hits[0].d.t, 'River'); });

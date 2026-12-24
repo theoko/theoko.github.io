@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 3.148.0 (2026-12-24)
+
+- tSearch understands long questions better, by general rules. The name of a page inside a question asks for that page: "who sang take me to church" is about Take Me to Church. A word is corrected in a longer question only when the corrected words find a page that fits better, so "gonna" stays "gonna". The best of the pages that come with the site counts by how much of the question it has.
+- Measured on 1,656 questions that people typed into Google (MKQA by Apple): the answer stands in the title or the opening of the first page for 25%, up from 18%, among the first three for 39%, up from 36%, and among the first ten for 50%, up from 48%. The 258 searches that the order was made with stay as good as they were, with 218 first.
+
 ## 3.146.0 (2026-12-24)
 
 - tSearch answers what people ask when they are ill: "flu symptoms", "how long does a cold last", "how long is chickenpox contagious", "cold vs flu", "covid or flu", "how to get rid of a cold", "panic attack symptoms", "how to lower a fever", "συμπτώματα διαβήτη", for 38 illnesses, in English and Greek. It is what the health services of England and the United States tell everybody, said shortly, with the page it comes from, when to see a doctor, and that it is no diagnosis.
