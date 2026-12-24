@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.136.0 (2026-12-24)
+
+- Filing search: what changed in the numbers of a report's tables. Each line stands against the same time a year before, as the report itself shows it, or against the report of the quarter before when both are open, with the change and its share. Only changes of 10% or more at first, or all of them, or only the lines with a word, and as a spreadsheet. A row whose columns the page cannot name is counted and left out, columns of change are not taken for periods, and nine months are never held against six. Tried with invented reports only.
+- Filing search: a line such as "Three Months Ended" or "Operating Expenses" inside a table no longer makes the page forget that the table is in millions.
+- The check that opens every page starts Chrome again when it hangs at the start. Such a start had cost one refresh of the interest rates.
+
 ## 3.135.0 (2026-12-24)
 
 - tSearch: pay in Greece. "1500 μικτά σε καθαρά", "1000 καθαρά πόσα μικτά", "κατώτατος μισθός καθαρά", "net salary greece 1500", also with children and by age. The rates are those of 2026, and the tests hold them against published tables.

@@ -23,15 +23,22 @@ function serve(root) {
 }
 const found = () => [process.env.CHROME, '/usr/bin/google-chrome', '/usr/bin/chromium', '/opt/pw-browsers/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(p => p && fs.existsSync(p));
 
+/** Tries something that sometimes hangs, such as the start of Chrome on a busy machine, up to `times` times. The last error is thrown. */
+export async function again(run, times = 3, tell = () => {}) { for (let i = 1; ; i++) try { return await run(i); } catch (e) { if (i >= times) throw e; tell(`${e.message} Try ${i + 1} of ${times}.`); } }
+
 /** Chrome's own debugging protocol over one WebSocket. */
 async function browser() {
-  const bin = found(); if (!bin) throw new Error('No Chrome here. Set CHROME to its path.'); const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'open-pages-'));
+  const bin = found(); if (!bin) throw new Error('No Chrome here. Set CHROME to its path.'); return again(() => start(bin), 3, m => console.log(m));
+}
+async function start(bin, ms = 30000) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'open-pages-'));
   const p = spawn(bin, ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--window-size=1280,900', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1', '--no-proxy-server', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
-  const url = await new Promise((ok, no) => { let t = ''; p.stderr.on('data', d => { t += d; const m = /DevTools listening on (ws:\S+)/.exec(t); if (m) ok(m[1]); }); p.on('exit', c => no(new Error(`Chrome stopped with ${c}: ${t.slice(-300)}`))); setTimeout(() => no(new Error('Chrome does not answer.')), 30000).unref(); });
-  const ws = new WebSocket(url), wait = new Map(), hear = new Map(); let n = 0; await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = () => no(new Error('Chrome does not answer.')); });
+  const clean = () => { try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10 }); } catch { /* the folder is in the temporary files */ } }, gone = () => { p.removeAllListeners('exit'); if (p.exitCode !== null || p.signalCode) return clean(); p.on('exit', clean); p.kill('SIGKILL'); };
+  const url = await new Promise((ok, no) => { let t = ''; p.stderr.on('data', d => { t += d; const m = /DevTools listening on (ws:\S+)/.exec(t); if (m) ok(m[1]); }); p.on('exit', c => no(new Error(`Chrome stopped with ${c}: ${t.slice(-300)}`))); setTimeout(() => no(new Error('Chrome does not answer.')), ms).unref(); }).catch(e => { gone(); throw e; });
+  const ws = new WebSocket(url), wait = new Map(), hear = new Map(); let n = 0; await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = () => no(new Error('Chrome does not answer.')); }).catch(e => { gone(); throw e; });
   ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id) { const w = wait.get(m.id); wait.delete(m.id); return m.error ? w.no(new Error(m.error.message)) : w.ok(m.result); } hear.get(m.sessionId)?.(m.method, m.params); };
   const send = (method, params = {}, sessionId) => new Promise((ok, no) => { wait.set(++n, { ok, no }); ws.send(JSON.stringify({ id: n, method, params, sessionId })); });
-  return { send, hear, close: () => new Promise(ok => { p.removeAllListeners('exit'); p.on('exit', () => { try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10 }); } catch { /* the folder is in the temporary files */ } ok(); }); ws.close(); p.kill(); }) };
+  return { send, hear, close: () => new Promise(ok => { p.removeAllListeners('exit'); p.on('exit', () => { clean(); ok(); }); ws.close(); p.kill(); }) };
 }
 /** One page in a window of its own, so that nothing an earlier page kept is there. */
 async function look(b, url, origin) {
