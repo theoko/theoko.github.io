@@ -7,6 +7,7 @@ import { MARKETS, candles, stream } from './data.js';
 import { groupDays, hhmm, makeBar, nyParts } from './engine.js';
 import { unpack } from './history.js';
 import { about, isSession } from './calendar.js';
+import { notice } from './news.js';
 import * as movesPage from './moves-page.js';
 
 let tools, P = null, alerts = false, readings = null; export const setup = t => { tools = t; };
@@ -72,7 +73,7 @@ function paint(p, d, cfg, forming, all) {
   put(p, 'head', JSON.stringify([s.title, s.why, shown, tag, wait == null ? 0 : span(wait), line, d.date, d.day]), () => h('div', { class: 'panel stack' }, h('div', { class: 'row between' }, h('h2', {}, d.on ? s.title : `${dayName(d.date)}: ${s.title[0].toLowerCase() + s.title.slice(1)}`), h('span', { class: `tag ${tag[0]}` }, tag[1])), s.why && h('p', {}, s.why),
     h('div', { class: 'stats lv-stats' }, tools.stat(MARKETS[p.market].name, price(shown), d.on || p.price == null ? `${signed(s.price / first - 1)} from the open` : 'now', d.on ? (s.price >= first ? 'good' : 'bad') : ''),
       d.on ? s.next && tools.stat(s.next.text, span(wait), `${mine(at(d.date, s.next.min))} your time`) : tools.stat('Next session', span(wait), `opens ${mine(nextOpen(d.t), true)} your time`),
-      p.gamma && tools.stat(d.today ? 'Gamma this morning' : 'Gamma that morning', compact(p.gamma.net), p.gamma.net > 0 ? 'hedging calms the price' : 'hedging adds to moves', p.gamma.net > 0 ? 'good' : 'bad')), h('p', { class: 'muted small' }, line && `${line}. `, about(d.day), `${tools.rules(cfg)} ${cfg.cash ? `$${cfg.cash.toLocaleString('en-US')} in a trade` : `$${cfg.multiplier} a point`}, $${cfg.costPerTrade} for costs. `, h('a', { href: '#backtest' }, 'Change the rules'))));
+      p.gamma && tools.stat(d.today ? 'Gamma this morning' : 'Gamma that morning', compact(p.gamma.net), p.gamma.net > 0 ? 'hedging calms the price' : 'hedging adds to moves', p.gamma.net > 0 ? 'good' : 'bad')), h('p', { class: 'muted small' }, line && `${line}. `, about(d.day), notice(d.day), `${tools.rules(cfg)} ${cfg.cash ? `$${cfg.cash.toLocaleString('en-US')} in a trade` : `$${cfg.multiplier} a point`}, $${cfg.costPerTrade} for costs. `, h('a', { href: '#backtest' }, 'Change the rules'))));
   put(p, 'trade', JSON.stringify(s.trade), () => s.trade && position(s.trade));
   const c = p.box.chart, bars = forming ? [...d.bars, forming] : d.bars; if (all || (forming && Date.now() - (p.inked || 0) > 2000 && !c.matches(':hover'))) {
     p.inked = Date.now(); const t = s.trade, levels = [s.orb && { v: s.orb.high, name: 'Range high' }, s.orb && { v: s.orb.low, name: 'Range low' }, t && { v: t.tp, name: 'Target' }, t && { v: t.sl, name: 'Stop' }, ...(p.far?.levels || [])].filter(Boolean);

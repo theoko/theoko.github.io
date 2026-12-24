@@ -14,7 +14,7 @@ import * as replay from './replay-page.js';
 import * as rulesPage from './rules-page.js';
 import * as movesPage from './moves-page.js';
 import * as livePage from './live-page.js'; import * as exitsPage from './exits-page.js';
-import * as runsPage from './runs-page.js';
+import * as runsPage from './runs-page.js'; import * as newsPage from './news-page.js'; import { notice } from './news.js';
 import { byCalm } from './rules.js';
 
 const S = { bars: null, days: null, label: '', gexText: null, results: null, cfg: null, key: '', sub: {} };
@@ -24,7 +24,7 @@ const RESULT = { TRADED: 'Traded', NO_BREAKOUT: 'No breakout', GEX_FILTERED: 'Sk
 function config() {
   const chop = num('#chop'), cap = num('#maxOrb') || null, pct = $('#orbUnit').value === 'pct', cash = $('#sizeUnit').value === 'cash';
   return { ...E.DEFAULTS, direction: $('#direction').value || null, stopPct: num('#stop') / 100, targetPct: num('#target') / 100, maxOrbRange: pct ? null : cap, maxOrbPct: pct && cap ? cap / 100 : null,
-    chopThreshold: chop == null ? Infinity : chop * 1e9, directionalGex: $('#dirgex').checked, ...(cash ? { cash: num('#mult') } : { multiplier: num('#mult') }), costPerTrade: num('#cost') || 0, fill: $('#fill').value };
+    chopThreshold: chop == null ? Infinity : chop * 1e9, directionalGex: $('#dirgex').checked, ...($('#skipnews').checked && { skipNews: true }), ...(cash ? { cash: num('#mult') } : { multiplier: num('#mult') }), costPerTrade: num('#cost') || 0, fill: $('#fill').value };
 }
 function gex(cfg) { const g = new E.Gex(cfg); if (S.gexText) g.load(S.gexText); return g; }
 
@@ -103,14 +103,14 @@ function render() {
       barChart(each, { values: traded.map(x => x.dollars), labels: traded.map(x => x.date), label: 'Profit and loss of each trade', fmt: v => money(v), height: 300 });
       if (months.size > 1) barChart(pl, { values: [...months.values()], labels: [...months.keys()], label: 'Profit and loss by month', fmt: v => money(v) });
     }],
-    ['trial', 'Verdict', box => rulesPage.trial(box, S, gex)], ['trades', 'Trade log', box => fill(box, log(S.results))], dates.length > 130 && ['years', 'Through time', years], s.trades > 0 && ['exits', 'Stop and target', box => exitsPage.draw(box, S, { grid })], ['sweep', 'Parameter sweep', sweep], ['luck', 'Luck check', luck], s.trades > 0 && ['runs', 'Bad runs', box => runsPage.draw(box, S, { grid, stat })],
+    ['trial', 'Verdict', box => rulesPage.trial(box, S, gex)], ['trades', 'Trade log', box => fill(box, log(S.results))], dates.length > 130 && ['years', 'Through time', years], s.trades > 0 && ['exits', 'Stop and target', box => exitsPage.draw(box, S, { grid })], ['sweep', 'Parameter sweep', sweep], ['news', 'News days', box => newsPage.trades(box, S, { grid })], ['luck', 'Luck check', luck], s.trades > 0 && ['runs', 'Bad runs', box => runsPage.draw(box, S, { grid, stat })],
     ['chart', 'Chart', box => { const l = traded.length ? traded : S.results.filter(x => x.orbHigh != null), pick = h('select', { 'aria-label': 'Session', style: 'max-width:260px', onchange: () => showDay(l[+pick.value]) }, l.map((x, i) => h('option', { value: i }, `${x.date}, ${RESULT[x.result].toLowerCase()}`)).reverse()); fill(box, l.length ? [h('label', { class: 'f' }, 'Session', pick), h('div', { id: 'day' })] : h('div', { class: 'note' }, 'No session to draw.')); if (l.length) { const i = S.pick && l.findIndex(x => x.date === S.pick); pick.value = i >= 0 && i != null ? i : l.length - 1; showDay(l[+pick.value]); } }]]);
   fill($('#out'), parts, t.nodes); t.open();
 }
 /** The limit on gamma and the cap on the range work against each other when gamma is only estimated from the range. */
 const clash = c => !S.gexText && Number.isFinite(c.chopThreshold) && !!(c.maxOrbRange || c.maxOrbPct);
 /** The filters in words, for the line above the results. */
-const rules = c => [c.direction ? `${c.direction === 'SHORT' ? 'Short' : 'Long'} only` : 'Both directions', `stop ${pct(c.stopPct)}`, `target ${pct(c.targetPct)}`, c.maxOrbRange && `range up to ${c.maxOrbRange} points`, c.maxOrbPct && `range up to ${pct(c.maxOrbPct, 2)} of the price`, Number.isFinite(c.chopThreshold) && `net GEX up to $${c.chopThreshold / 1e9}B`].filter(Boolean).join(', ') + '.';
+const rules = c => [c.direction ? `${c.direction === 'SHORT' ? 'Short' : 'Long'} only` : 'Both directions', `stop ${pct(c.stopPct)}`, `target ${pct(c.targetPct)}`, c.maxOrbRange && `range up to ${c.maxOrbRange} points`, c.maxOrbPct && `range up to ${pct(c.maxOrbPct, 2)} of the price`, Number.isFinite(c.chopThreshold) && `net GEX up to $${c.chopThreshold / 1e9}B`, c.skipNews && 'no days with news'].filter(Boolean).join(', ') + '.';
 /** Every session with a filter, as in the original trade log. */
 function log(all) {
   const box = h('div', { class: 'stack' }), whole = E.summarize(all), F = E.logFilters(all), on = S.log ||= { result: new Set(['TRADED']) }, has = new Map(F.map(([k, , l]) => [k, new Set(l.map(x => x[0]))])), clear = h('button', { class: 'btn sm', type: 'button', onclick: () => { S.log = null; const x = log(all); host.replaceWith(x); } }, 'Clear');
@@ -141,7 +141,7 @@ function early(top, failed = false) {
 }
 function home() {
   const s = E.summarize(S.results), late = E.lateReturns(S.days), rets = late.map(x => x.ret), c = S.cfg, dates = [...S.days.keys()], last = dates.at(-1), btc = !!S.live, day = h('div'), der = h('div'), src = S.label.split(',')[0], w25 = rets.length ? E.byCushion(rets, [0.0025])[0] : null, row = S.results.find(r => r.date === last), old = S.kept;
-  fill($('#homeOut'), old && h('div', { class: 'note warn row between' }, `No exchange answered. What you see comes from the ${old.sessions} sessions that this device kept, up to ${old.last}.`, h('button', { class: 'btn sm', type: 'button', onclick: run }, 'Try again')), h('div', { class: 'stats' }, stat('Price feed', old ? 'Offline' : btc ? 'Online' : 'Local', old ? 'saved candles' : btc ? `↑ ${src}` : src, btc && !old ? 'good' : ''), der, stat('ORB + GEX trades', s.trades, s.trades ? `${money(s.total)} on this sample` : 'none passed the filters'), stat('3:30 priced sessions', late.length, `${dates[0]} to ${last}`)), h('hr'),
+  fill($('#homeOut'), old && h('div', { class: 'note warn row between' }, `No exchange answered. What you see comes from the ${old.sessions} sessions that this device kept, up to ${old.last}.`, h('button', { class: 'btn sm', type: 'button', onclick: run }, 'Try again')), h('div', { class: 'stats' }, stat('Price feed', old ? 'Offline' : btc ? 'Online' : 'Local', old ? 'saved candles' : btc ? `↑ ${src}` : src, btc && !old ? 'good' : ''), der, stat('ORB + GEX trades', s.trades, s.trades ? `${money(s.total)} on this sample` : 'none passed the filters'), stat('3:30 priced sessions', late.length, `${dates[0]} to ${last}`)), btc && h('p', { class: 'muted small' }, notice(E.nyParts(Date.now()).date)), h('hr'),
     plans(c, w25 ? `${pct(w25.rate)} of ${w25.n} sessions closed above a strike 0.25% below` : 'No 3:30 prices in these bars'),
     h('hr'), h('h2', {}, `Last session, ${last}`), row && h('p', { class: 'muted' }, row.result === 'TRADED' ? `${row.direction === 'LONG' ? 'Long' : 'Short'} from ${row.entry.toFixed(2)} at the close of the ${E.hhmm(row.entryMin)} candle, closed at ${row.exit.toFixed(2)}: ${row.reason.toLowerCase()}, ${money(row.dollars, 2)}.` : `${RESULT[row.result]}.`), day, h('hr'), h('h2', {}, 'Data'),
     grid(['Source', 'Description', 'Status', { t: 'Rows', r: 1 }, 'Up to'], [[btc ? `${S.live} candles` : src, btc ? `5-minute bars from ${src}, full New York sessions without the exchange’s holidays and half days${old ? ', kept on this device' : ''}` : 'The bars picked in the sidebar', '✅', S.bars.length.toLocaleString('en-US'), last], ['Gamma exposure', S.gexText ? 'Your file, applied to the next session' : 'Estimated from the size of the opening range', S.gexText ? '✅' : '—', S.gexText ? new E.Gex().load(S.gexText).toLocaleString('en-US') : '', ''], ['Open options', 'Deribit, read when you open GEX Data', book ? '✅' : '—', book ? book.rows.length.toLocaleString('en-US') : '', book ? new Date(book.at).toLocaleTimeString() : '']]),
@@ -224,6 +224,7 @@ async function spread() {
       barChart(a, { values: bins.map(y => y.n), labels: bins.map(y => signed((y.from + y.to) / 2, 2)), label: 'Sessions by size of the move from 3:30 to the close', fmt: v => (Number.isInteger(v) ? String(v) : ''), height: 300 }); barChart(b, { values: c.map(y => y.rate * 100), labels: c.map(y => below(y.c)), label: 'Share of sessions that closed above the short strike', fmt: v => `${Math.round(v * 10) / 10}%`, height: 300, every: 1 });
     }],
     ['week', 'Weekday', box => { const w = E.byWeekday(late, 0.0025), c = h('div', { style: '--chart-up:#3498db' }); fill(box, h('p', { class: 'muted' }, 'Sessions that closed above a strike 0.25% below the 3:30 price. A few sessions per weekday are too few to choose a day by.'), c, grid(['Day', { t: 'Sessions', r: 1 }, { t: 'Win %', r: 1 }], w.map(y => [y.day, y.n, pct(y.rate)]))); barChart(c, { values: w.map(y => y.rate * 100), labels: w.map(y => y.day), label: 'Win rate by weekday', fmt: v => `${Math.round(v)}%`, height: 260, every: 1 }); }],
+    ['news', 'News days', box => newsPage.late(box, late, S, { grid })],
     ['exp', 'Expectancy', box => fill(box, h('h3', {}, 'Theoretical breakeven (no options data)'), h('div', { class: 'two' }, [0.0025, 0.005].map(c => { const y = E.spreadExpectancy(r, c, WIDTH); return h('div', { class: 'panel stack' }, h('h3', {}, `${pct(c, 2)} below the price`), h('div', { class: 'stats' }, stat('Ends below the strike', pct(y.pBreach)), stat('Breakeven credit', pct(y.breakeven), 'of the width')), h('p', { class: 'muted' }, `The spread here is ${pct(WIDTH, 2)} of the price wide, and a narrower one needs a larger share. 25 points on an index at 7,000 are ${pct(IDX, 2)}: that needs ${pct(E.spreadExpectancy(r, c, IDX).breakeven)}, or ${money(E.spreadExpectancy(r, c, IDX).breakeven * 2500)} of the $2,500, if the index moved as these bars did.`)); })), h('p', { class: 'muted' }, 'If the credit you are really offered is above breakeven, the trade was worth more than it cost on this sample, before commissions.'))],
     S.live && ['priced', 'Priced', priced(late)],
     ['mine', 'Your credit', box => {
@@ -302,7 +303,7 @@ $('#gex').onchange = async e => {
   const f = e.target.files[0]; if (!f) { S.gexText = null; return; }
   try { const F = await import('./files.js'), t = F.plainGex(await F.textOf(f)), n = new E.Gex().load(t); S.gexText = t; if ($('#chop').value === '') $('#chop').value = 1; toast(`${n} day${n === 1 ? '' : 's'} of gamma exposure loaded.`); } catch (x) { S.gexText = null; e.target.value = ''; toast(x.message); }
 };
-$('#preset').onclick = () => { $('#direction').value = 'SHORT'; $('#stop').value = 0.5; $('#target').value = 1; units(); $('#maxOrb').value = live() ? 0.5 : 30; $('#chop').value = S.gexText ? 1 : ''; $('#dirgex').checked = false; if (!S.gexText) toast('The GEX limit stays off until you load a gamma file. The estimate calls gamma low only after a wide opening range, and the cap allows only narrow ones.', 9000); run(); };
+$('#preset').onclick = () => { $('#direction').value = 'SHORT'; $('#stop').value = 0.5; $('#target').value = 1; units(); $('#maxOrb').value = live() ? 0.5 : 30; $('#chop').value = S.gexText ? 1 : ''; $('#dirgex').checked = $('#skipnews').checked = false; if (!S.gexText) toast('The GEX limit stays off until you load a gamma file. The estimate calls gamma low only after a wide opening range, and the cap allows only narrow ones.', 9000); run(); };
 $('#form').onsubmit = e => { e.preventDefault(); run(); };
 srcUi();
 if (location.hash === '#sweep') { S.sub.backtest = 'sweep'; history.replaceState(null, '', '#backtest'); }
