@@ -29,6 +29,24 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.stspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1ai2km5-1ar5qx3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T180000Z
+DTEND:20261224T193000Z
+SUMMARY:Royal Hours
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lwsq5h-1bei2mm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T230000Z
+DTEND:20261225T003000Z
+SUMMARY:Vesperal Liturgy for Christmas Eve
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1p2bcxd-1dhnxv3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T010000Z
@@ -55,6 +73,15 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.stspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1tchzxi-ni4k7u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T170000Z
+DTEND:20261225T180000Z
+SUMMARY:Great Festal Matins
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1t5pz62-14wzwp6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T173000Z
@@ -69,6 +96,47 @@ URL:https://www.stsconstantinehelen.com/events/christmas-day-nativity-of-c
  hrist-divine-liturgy-service-3
 END:VEVENT
 BEGIN:VEVENT
+UID:1jd5kji-1c1scno@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T180000Z
+DTEND:20261225T191500Z
+SUMMARY:Great Festal Liturgy
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:u3tojx-e0jipr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T170000Z
+DTEND:20261226T180000Z
+SUMMARY:Great Doxology and Divine Liturgy
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nj85mz-1v71dha@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T010000Z
+DTEND:20261227T020000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1aq1f18-yjpwo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T170000Z
+DTEND:20261227T180000Z
+SUMMARY:Morning Prayers (Orthros)
+LOCATION:St. Gregory's\, 1454 Jamacha Road\, El Cajon\, CA 92019
+DESCRIPTION:In the Eastern Churches\, matins is called "Orthros" in Greek\
+ , meaning "early dawn" or "daybreak". It is the last of the four night of
+ fices\, which also include Vespers (Saturday evenings at 5-6 pm)\, Compli
+ ne and Midnight office. In traditional monasteries\, it i\nSaint Gregory 
+ of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:j5ujqp-ebht3f@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T170000Z
@@ -77,6 +145,25 @@ SUMMARY:Orthros
 LOCATION:Church Temple
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mr6g9-18827pm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T180000Z
+DTEND:20261227T193000Z
+SUMMARY:Chrismations (Kawa & Goga)
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vi4izb-18827pm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T180000Z
+DTEND:20261227T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Chrismation of Kawa & Goga\nSaint Gregory of Nyssa Orthodox Ch
+ ristian Church
+URL:https://www.saintgregoryofnyssa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1vi4izb-xf70f5@greek-community-events
@@ -105,6 +192,25 @@ URL:https://www.stsconstantinehelen.com/events/sunday-services-2026-12-27-
  10-00
 END:VEVENT
 BEGIN:VEVENT
+UID:filhs1-1itzdag@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:New Year’s Eve
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:a1vfwn-73og7g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T230000Z
+DTEND:20270101T003000Z
+SUMMARY:Vesperal Liturgy of St. Basil for New Years Eve/St. Basil with Ble
+ ssing of the New Year
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:17zniz-8v0fib@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T173000Z
@@ -120,6 +226,15 @@ URL:https://www.stsconstantinehelen.com/events/new-years-day-saint-basil-d
  ivine-liturgy-3
 END:VEVENT
 BEGIN:VEVENT
+UID:dyu4im-1lmz9qb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T010000Z
+DTEND:20270103T020000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:y9mile-dyruxp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270103
@@ -128,6 +243,20 @@ SUMMARY:Philoptochos Vasilopita Cutting
 LOCATION:Church Temple
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jenkrt-1gb6cjh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T170000Z
+DTEND:20270103T180000Z
+SUMMARY:Morning Prayers (Orthros)
+LOCATION:St. Gregory's\, 1454 Jamacha Road\, El Cajon\, CA 92019
+DESCRIPTION:In the Eastern Churches\, matins is called "Orthros" in Greek\
+ , meaning "early dawn" or "daybreak". It is the last of the four night of
+ fices\, which also include Vespers (Saturday evenings at 5-6 pm)\, Compli
+ ne and Midnight office. In traditional monasteries\, it i\nSaint Gregory 
+ of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1vhdcx8-pg5yme@greek-community-events
@@ -166,6 +295,42 @@ URL:https://www.stsconstantinehelen.com/events/sunday-services-2027-01-03-
  10-00
 END:VEVENT
 BEGIN:VEVENT
+UID:1llbc1p-1we84v3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T170000Z
+DTEND:20270105T180000Z
+SUMMARY:Matins
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bh82y3-ggta7p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T180000Z
+DTEND:20270105T193000Z
+SUMMARY:Royal Hours
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gv4lp8-1ed3d90@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T230000Z
+DTEND:20270106T003000Z
+SUMMARY:Vesperal Liturgy with the 1st Blessing of the Waters
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pj9mc3-2ylp16@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T170000Z
+DTEND:20270106T180000Z
+SUMMARY:Festal Matins
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:hn26rx-1y8v0s1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T170000Z
@@ -186,6 +351,15 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.stspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:kjz4n3-1x5tz90@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T180000Z
+DTEND:20270106T194500Z
+SUMMARY:Festal Liturgy with 2nd Blessing of Waters
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:bz98ac-1ilo16g@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T053000Z
@@ -203,6 +377,15 @@ URL:https://www.stsconstantinehelen.com/events/feast-of-holy-theophany-epi
  phany-of-our-lord-god-and-savior-jesus-christ
 END:VEVENT
 BEGIN:VEVENT
+UID:iewx3k-1lgi8d5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T170000Z
+DTEND:20270107T181500Z
+SUMMARY:Great Doxology and Liturgy
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ls36jo-1c1kzdx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T173000Z
@@ -213,6 +396,38 @@ DESCRIPTION:Join us for service at 9:30am.\nSaints Constantine and Helen G
  reek Orthodox Church
 URL:https://www.stsconstantinehelen.com/events/snynaxis-service-st-john-th
  e-baptist
+END:VEVENT
+BEGIN:VEVENT
+UID:3bpicc-3uk776@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T010000Z
+DTEND:20270110T020000Z
+SUMMARY:Our Festal Great Vespers
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1899xuw-m4g909@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T020000Z
+DTEND:20270110T033000Z
+SUMMARY:Celebration?
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19dloo5-y6xvwp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T170000Z
+DTEND:20270110T180000Z
+SUMMARY:Morning Prayers (Orthros)
+LOCATION:St. Gregory's\, 1454 Jamacha Road\, El Cajon\, CA 92019
+DESCRIPTION:In the Eastern Churches\, matins is called "Orthros" in Greek\
+ , meaning "early dawn" or "daybreak". It is the last of the four night of
+ fices\, which also include Vespers (Saturday evenings at 5-6 pm)\, Compli
+ ne and Midnight office. In traditional monasteries\, it i\nSaint Gregory 
+ of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:elecsw-1ok2cra@greek-community-events
@@ -251,6 +466,16 @@ URL:https://www.stsconstantinehelen.com/events/sunday-services-2027-01-10-
  10-00
 END:VEVENT
 BEGIN:VEVENT
+UID:6ord6a-1j5xdex@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T193000Z
+DTEND:20270110T220000Z
+SUMMARY:St. Spyridon’s 100th Anniversary Celebration/Water Blessing at t
+ he Kona Kai\, Shelter Island
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:m95ynt-179fj7l@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T203000Z
@@ -262,6 +487,65 @@ DESCRIPTION:Paid Reservations only. Please call the church office for more
   information … or visit https://www.stspyridoncentennial.org/\nSaint Sp
  yridon Greek Orthodox Church
 URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sotw52-t9uo0y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Leave of Epiphany
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k275r0-1gq0wbx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T170000Z
+DTEND:20270114T183000Z
+SUMMARY:Great Doxology and Liturgy
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mjhilg-1y2ubxn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T200000Z
+DTEND:20270116T210000Z
+SUMMARY:Outdoor Water Blessing at La Jolla Cove
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1esdzuv-10uvxie@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T210000Z
+DTEND:20270117T010000Z
+SUMMARY:Afternoon at the La Jolla Cove Bridge Club
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5y0e2x-1ew5bay@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T010000Z
+DTEND:20270117T020000Z
+SUMMARY:Great Vespers AT La Jolla Cove Bridge Club
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:165gnv4-e9pcho@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T170000Z
+DTEND:20270117T180000Z
+SUMMARY:Morning Prayers (Orthros)
+LOCATION:St. Gregory's\, 1454 Jamacha Road\, El Cajon\, CA 92019
+DESCRIPTION:In the Eastern Churches\, matins is called "Orthros" in Greek\
+ , meaning "early dawn" or "daybreak". It is the last of the four night of
+ fices\, which also include Vespers (Saturday evenings at 5-6 pm)\, Compli
+ ne and Midnight office. In traditional monasteries\, it i\nSaint Gregory 
+ of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:htjdlx-n6qqp3@greek-community-events
@@ -300,6 +584,47 @@ URL:https://www.stsconstantinehelen.com/events/sunday-services-2027-01-17-
  10-00
 END:VEVENT
 BEGIN:VEVENT
+UID:196i0z4-km0p7l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T170000Z
+DTEND:20270118T180000Z
+SUMMARY:Great Doxology and Liturgy
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:twxncg-im24wo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T020000Z
+DTEND:20270121T030000Z
+SUMMARY:Vesperal Liturgy for St. Maximos
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k0ukzf-per94y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T010000Z
+DTEND:20270124T020000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pna78m-cagozm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T170000Z
+DTEND:20270124T180000Z
+SUMMARY:Morning Prayers (Orthros)
+LOCATION:St. Gregory's\, 1454 Jamacha Road\, El Cajon\, CA 92019
+DESCRIPTION:In the Eastern Churches\, matins is called "Orthros" in Greek\
+ , meaning "early dawn" or "daybreak". It is the last of the four night of
+ fices\, which also include Vespers (Saturday evenings at 5-6 pm)\, Compli
+ ne and Midnight office. In traditional monasteries\, it i\nSaint Gregory 
+ of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1n636wj-1r9gnfx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T170000Z
@@ -308,6 +633,15 @@ SUMMARY:Orthros
 LOCATION:Church Temple
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sdy22p-mnezv0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T180000Z
+DTEND:20270124T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1sdy22p-ni9ukr@greek-community-events
@@ -336,6 +670,69 @@ URL:https://www.stsconstantinehelen.com/events/sunday-services-2027-01-24-
  10-00
 END:VEVENT
 BEGIN:VEVENT
+UID:l0ksl0-buupc1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T170000Z
+DTEND:20270125T183000Z
+SUMMARY:Great Doxology and Liturgy
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1a96d67-1o96dmm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T170000Z
+DTEND:20270128T180000Z
+SUMMARY:Great Doxology and Liturgy
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:59hgmu-wvmcjm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Removal to Relics for St. Ignatius - Livestream
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bdwzyh-3fycj7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T020000Z
+DTEND:20270130T030000Z
+SUMMARY:Festal Vespers for the Eve of the Three Holy Hierarchs
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:a34c3x-1oa8qzv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T170000Z
+DTEND:20270130T180000Z
+SUMMARY:Matins
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1etcbm9-1bdqq2p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T180000Z
+DTEND:20270130T191500Z
+SUMMARY:Liturgy for the 3 Hierarchs
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vn2a2z-1dhsofm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T010000Z
+DTEND:20270131T020000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1vo3ej5-19azfom@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T020000Z
@@ -344,6 +741,20 @@ SUMMARY:Dance & Choral's FDF Preview and Glendi
 LOCATION:Church Hall\, Lounge\, and Kitchen
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:joge0g-1q42yec@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T170000Z
+DTEND:20270131T180000Z
+SUMMARY:Morning Prayers (Orthros)
+LOCATION:St. Gregory's\, 1454 Jamacha Road\, El Cajon\, CA 92019
+DESCRIPTION:In the Eastern Churches\, matins is called "Orthros" in Greek\
+ , meaning "early dawn" or "daybreak". It is the last of the four night of
+ fices\, which also include Vespers (Saturday evenings at 5-6 pm)\, Compli
+ ne and Midnight office. In traditional monasteries\, it i\nSaint Gregory 
+ of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1dn3xyh-15h4qlv@greek-community-events
@@ -400,6 +811,29 @@ SUMMARY:Divine Liturgy - The Presentation of the Lord Into the Temple
 LOCATION:Church Temple
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4d2qfd-ipr8bo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T010000Z
+DTEND:20270207T020000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:izib4u-8k1q9m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T170000Z
+DTEND:20270207T180000Z
+SUMMARY:Morning Prayers (Orthros)
+LOCATION:St. Gregory's\, 1454 Jamacha Road\, El Cajon\, CA 92019
+DESCRIPTION:In the Eastern Churches\, matins is called "Orthros" in Greek\
+ , meaning "early dawn" or "daybreak". It is the last of the four night of
+ fices\, which also include Vespers (Saturday evenings at 5-6 pm)\, Compli
+ ne and Midnight office. In traditional monasteries\, it i\nSaint Gregory 
+ of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1lcm8jf-1ii1375@greek-community-events

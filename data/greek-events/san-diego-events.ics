@@ -6,6 +6,24 @@ X-WR-CALNAME:Greek events: San Diego
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
+UID:mr6g9-18827pm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T180000Z
+DTEND:20261227T193000Z
+SUMMARY:Chrismations (Kawa & Goga)
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:filhs1-1itzdag@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:New Year’s Eve
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:y9mile-dyruxp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270103
@@ -14,6 +32,25 @@ SUMMARY:Philoptochos Vasilopita Cutting
 LOCATION:Church Temple
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1899xuw-m4g909@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T020000Z
+DTEND:20270110T033000Z
+SUMMARY:Celebration?
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6ord6a-1j5xdex@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T193000Z
+DTEND:20270110T220000Z
+SUMMARY:St. Spyridon’s 100th Anniversary Celebration/Water Blessing at t
+ he Kona Kai\, Shelter Island
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:m95ynt-179fj7l@greek-community-events
@@ -27,6 +64,42 @@ DESCRIPTION:Paid Reservations only. Please call the church office for more
   information … or visit https://www.stspyridoncentennial.org/\nSaint Sp
  yridon Greek Orthodox Church
 URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sotw52-t9uo0y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Leave of Epiphany
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mjhilg-1y2ubxn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T200000Z
+DTEND:20270116T210000Z
+SUMMARY:Outdoor Water Blessing at La Jolla Cove
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1esdzuv-10uvxie@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T210000Z
+DTEND:20270117T010000Z
+SUMMARY:Afternoon at the La Jolla Cove Bridge Club
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:59hgmu-wvmcjm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Removal to Relics for St. Ignatius - Livestream
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1vo3ej5-19azfom@greek-community-events

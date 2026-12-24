@@ -34,6 +34,34 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.saintdemetrios.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:70ywea-rju3ft@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T190000Z
+DTEND:20270103T193000Z
+SUMMARY:Vasilopita Celebration in Honor of St. Basil
+LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
+ eline\, WA 98133\, USA
+DESCRIPTION:Ring in the new year with the blessing and cutting of the Vasi
+ lopita. Whoever finds the coin is said to receive a special blessing for 
+ the year ahead!\nHoly Apostles Orthodox Church
+URL:https://www.holyapostlesgo.org/events-1/vasilopita-celebration-in-hono
+ r-of-st-basil
+END:VEVENT
+BEGIN:VEVENT
+UID:4gspbd-qsh1ee@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T200000Z
+DTEND:20270110T211500Z
+SUMMARY:Blessing of Puget Sound and Polar Plunge for the Cross
+LOCATION:Brackett's Landing North\, Brackett's Landing North\, 50 Railroad
+  Ave\, Edmonds\, WA 98020\, USA
+DESCRIPTION:Celebrate Theophany with our brave volunteers who plunge into 
+ Puget Sound to retrieve the Cross. Hot chocolate and donuts after!\nHoly 
+ Apostles Orthodox Church
+URL:https://www.holyapostlesgo.org/events-1/blessing-of-puget-sound-and-po
+ lar-plunge-for-the-cross
+END:VEVENT
+BEGIN:VEVENT
 UID:1qvh0fl-1aiujdz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T193000Z

@@ -90,19 +90,6 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitydallas.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ptymd1-18hvm5y@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270113
-DTEND;VALUE=DATE:20270114
-SUMMARY:Fr. Conan’s name day
-DESCRIPTION:Conan is said to have been a disciple of St. Patrick\, and to 
- have lived to a very advanced age. The Bollandists place Saint Conan amon
- gst the early bishops of Man\, and John Colgan gives an account of his li
- fe and labours. Unfortunately\, the history of the Isle\nSt. Demetrios Gr
- eek Orthodox Church
-URL:https://www.stdemetrios.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:10msqbe-4c0uo8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270115T153000Z
@@ -121,37 +108,12 @@ DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:1buz18c-8nohbq@greek-community-events
+UID:1jexoz6-kcey34@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270117T153000Z
-DTEND:20270118T030000Z
+DTSTART:20270117T140000Z
+DTEND:20270118T033000Z
 SUMMARY:GOYA Basketball Tournament - January 15-17\, 2027
 DESCRIPTION:St. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:189p2u7-agufzk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270118T150000Z
-DTEND:20270118T210000Z
-SUMMARY:Denver Metropolis Clergy Assembly
-LOCATION:Hyatt Regency in Frisco\, Texas
-DESCRIPTION:The Assembly will take place on January 18\, 2027 at the Hyatt
-  Regency in Frisco\, Texas. We look forward to gathering with our beloved
-  Metropolitan\, Metropolis Council\, Metropolis Philoptochos\, Clergy\, P
- arish Council Presidents\, and two other lay delegates from\nSt. Demetrio
- s Greek Orthodox Church
-URL:https://www.stdemetrios.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:4tz7w-2xkbav@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270130T140000Z
-DTEND:20270130T190000Z
-SUMMARY:NICA Board Retreat
-LOCATION:TBD
-DESCRIPTION:______________________________________________________________
- __________________\nSt. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT

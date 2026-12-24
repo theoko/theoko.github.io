@@ -25,15 +25,6 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1a2fqbq-10k7tfw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T013000Z
-DTEND:20270107T030000Z
-SUMMARY:Young Adult Ministry
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://assumptionaz.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1lj8z1c-1ln34hb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270109
@@ -85,15 +76,6 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:winf6u-k0ekp0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270121T013000Z
-DTEND:20270121T030000Z
-SUMMARY:Young Adult Ministry
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://assumptionaz.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1aiesuh-1974r00@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270227
@@ -101,17 +83,5 @@ DTEND;VALUE=DATE:20270228
 SUMMARY:Philoptochos Taverna Night: Celebration of Giving
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:12ztscm-1j8m2v5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270303T013000Z
-DTEND:20270303T024500Z
-SUMMARY:Orthodox Catechism Class #24: Church Tour - Instructed by Fr. Timo
- thy
-LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
- er\, AZ 85224\, USA
-DESCRIPTION:Saint Katherine Greek Orthodox Church
-URL:https://stkatherineaz.org/
 END:VEVENT
 END:VCALENDAR

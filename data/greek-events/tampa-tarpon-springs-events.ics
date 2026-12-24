@@ -206,15 +206,6 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:2fqq4v-uvm393@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270113T150000Z
-DTEND:20270113T180000Z
-SUMMARY:Homeschool Co-Op
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6689972/date/2027-01-13
-END:VEVENT
-BEGIN:VEVENT
 UID:16e3ed2-1csopze@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270114
@@ -231,15 +222,6 @@ DTEND;VALUE=DATE:20270118
 SUMMARY:AHEPA Selling Loukoumades for St. Jude
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:v8xcv9-6rv9n1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270120T150000Z
-DTEND:20270120T180000Z
-SUMMARY:Homeschool Co-Op
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6689972/date/2027-01-20
 END:VEVENT
 BEGIN:VEVENT
 UID:56pker-16firvl@greek-community-events

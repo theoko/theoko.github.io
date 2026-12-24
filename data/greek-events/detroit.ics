@@ -1185,16 +1185,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholastroy.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:v8xmvj-1j5d08i@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270124
-DTEND;VALUE=DATE:20270125
-SUMMARY:Stewardship Sunday
-DESCRIPTION:- Lydia will speak before the passing of the tray. - Parish Co
- uncil Oath of Office - Cut Vasilopita\nAssumption Greek Orthodox Church
-URL:https://www.goassumption.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:4741ap-a79sob@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T134500Z
@@ -2237,15 +2227,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270424T160000Z
 DTEND:20270424T170000Z
 SUMMARY:Retreat and Palm Cross making
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnickaa.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:j0yki8-27x8hq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270425T153000Z
-DTEND:20270425T170000Z
-SUMMARY:DOP: Tsoureki/Tiropita pick up
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnickaa.org/
 END:VEVENT

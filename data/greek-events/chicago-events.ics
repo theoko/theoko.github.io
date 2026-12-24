@@ -47,15 +47,6 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:11kkdxi-6tj3n9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261229T173000Z
-DTEND:20261229T190000Z
-SUMMARY:Tenderhearted Ministry
-DESCRIPTION:Grab Bag\nGreek Orthodox Church of the Assumption
-URL:https://www.assumptionchicago.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:feb037-10gvs15@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261229T180000Z
@@ -65,10 +56,10 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1mserpv-4owa2x@greek-community-events
+UID:3j94lh-179ypen@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261230T220000Z
-DTEND:20261231T030000Z
+DTSTART:20261230T160000Z
+DTEND:20261230T200000Z
 SUMMARY:Prosphoro Workshop
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
@@ -267,15 +258,6 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:tiymkw-1xtmcx6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270111T170000Z
-DTEND:20270111T200000Z
-SUMMARY:Golden Circle
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.st-sophia.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:5llxj0-1kl78x5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270112T230000Z
@@ -436,15 +418,6 @@ DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
 URL:https://www.saintdemetrioselmhurst.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:8801de-666atc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270121T233000Z
-DTEND:20270122T010000Z
-SUMMARY:Starlight Hope Group
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.st-sophia.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1tl8go9-s13c3v@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270122T003000Z
@@ -490,18 +463,6 @@ DTEND:20270124T191500Z
 SUMMARY:Godparent Sunday Luncheon
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:yb0cl7-11rf9z4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270126T010000Z
-DTEND:20270126T030000Z
-SUMMARY:Conference Room for Introduction to Orthodoxy
-LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
- go\, IL 60614\, USA
-DESCRIPTION:Meeting is hybrid\, but in-person attendance is preferred. Con
- tact … for meeting link.\nSaint George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ha56uo-16a14tx@greek-community-events
@@ -657,15 +618,6 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1uv6g29-5nrakf@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270208T170000Z
-DTEND:20270208T200000Z
-SUMMARY:Golden Circle
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.st-sophia.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:jdhhv4-13fw33l@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270210T163000Z
@@ -702,15 +654,6 @@ LOCATION:St. Andrew's Greek Orthodox Church-L-Kitchen (10)\, St. Andrew's
  Greek Orthodox Church-L-President's Room (75)
 DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
-END:VEVENT
-BEGIN:VEVENT
-UID:162feys-1rlzqu6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270214
-DTEND;VALUE=DATE:20270215
-SUMMARY:Superbowl Sunday
-DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
-URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1g6nq4c-87ol5m@greek-community-events
@@ -1014,15 +957,6 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:k99l64-1u7fv22@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270308T170000Z
-DTEND:20270308T200000Z
-SUMMARY:Golden Circle
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.st-sophia.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1i9guej-14df6jn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270313T160000Z
@@ -1278,15 +1212,6 @@ DTEND:20270411T203000Z
 SUMMARY:Greek Independence Day Parade
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1g3yy0q-knq3vm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270412T160000Z
-DTEND:20270412T190000Z
-SUMMARY:Golden Circlev
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.st-sophia.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1rzijjb-67wzdp@greek-community-events
@@ -1584,24 +1509,6 @@ DTEND:20270508T180000Z
 SUMMARY:ASGS-Mother's Day event Preschool-K
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:krfpki-5r3bo6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270509
-DTEND;VALUE=DATE:20270510
-SUMMARY:CS RESUMES
-DESCRIPTION:Saints Peter & Paul Greek Orthodox Church
-URL:https://ssppglenview.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:as45lp-1ct43l1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270510T160000Z
-DTEND:20270510T190000Z
-SUMMARY:Golden Circlev
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.st-sophia.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:92xfz0-ujmf4j@greek-community-events

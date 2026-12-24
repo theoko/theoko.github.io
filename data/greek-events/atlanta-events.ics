@@ -25,26 +25,6 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
-UID:zkgf1n-1duc4bk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261228T160000Z
-DTEND:20261228T190000Z
-SUMMARY:Seniors @ Play
-LOCATION:Gym
-DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
-URL:https://www.atlgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:aq3sh6-1xk4lcx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270104T160000Z
-DTEND:20270104T190000Z
-SUMMARY:Seniors @ Play
-LOCATION:Gym
-DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
-URL:https://www.atlgoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1pom2wl-7xuqyw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T140000Z
@@ -224,25 +204,6 @@ DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2039920766
 END:VEVENT
 BEGIN:VEVENT
-UID:1k43h1n-jc13v2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270226T213000Z
-DTEND:20270227T223000Z
-SUMMARY:Parish Council Retreat (off-site)
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:a59pjj-tkuysy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270228T124500Z
-DTEND:20270228T160000Z
-SUMMARY:Prodigal Son (Cathedral)
-DESCRIPTION:7:45 am Orthros 9:15 am Divine Liturgy\nGreek Orthodox Cathedr
- al of the Annunciation
-URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644811
-END:VEVENT
-BEGIN:VEVENT
 UID:11f8nh2-1nu3obw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270228T173000Z
@@ -383,15 +344,6 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:14l7yf2-gishxc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270330
-DTEND;VALUE=DATE:20270331
-SUMMARY:K-8 Spring Pics
-DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
-URL:https://teamup.com/kskenssvvxzgy73wzk/events/2221977208
-END:VEVENT
-BEGIN:VEVENT
 UID:6a3mvq-1uk8gdb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270406T220000Z
@@ -505,16 +457,6 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://www.mariettagreekfestival.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:14u8op-mjt9iw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270516T114500Z
-DTEND:20270516T150000Z
-SUMMARY:Myrrhbearers (Cathedral)
-DESCRIPTION:7:45 am Orthros 9:15 am Divine Liturgy\nGreek Orthodox Cathedr
- al of the Annunciation
-URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644822
-END:VEVENT
-BEGIN:VEVENT
 UID:db949d-16s0ydg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270520T130000Z
@@ -532,26 +474,6 @@ DTEND;VALUE=DATE:20270522
 SUMMARY:ADS - 2s & 3s Last Day
 DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2040007233
-END:VEVENT
-BEGIN:VEVENT
-UID:z2elao-vmhzd0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270521T121500Z
-DTEND:20270521T140000Z
-SUMMARY:S.S. Constantine and Helen (Cathedral)
-DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
- al of the Annunciation
-URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644715
-END:VEVENT
-BEGIN:VEVENT
-UID:n4fn7g-5g3eck@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270523T114500Z
-DTEND:20270523T150000Z
-SUMMARY:Paralytic (Cathedral)
-DESCRIPTION:7:45 am Orthros 9:15 am Divine Liturgy\nGreek Orthodox Cathedr
- al of the Annunciation
-URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644826
 END:VEVENT
 BEGIN:VEVENT
 UID:1ms6xyk-1u9qh37@greek-community-events

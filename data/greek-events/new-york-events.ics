@@ -246,15 +246,6 @@ DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1j0tqp9-1idl9r2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270204T003000Z
-DTEND:20270204T020000Z
-SUMMARY:Daughters of Penelope-HR
-DESCRIPTION:Cathedral of Saint Paul
-URL:https://www.stpaulhempstead.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1oivev8-wedpsr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270205
@@ -724,15 +715,6 @@ DTEND:20270517T190000Z
 SUMMARY:Merc Mini Camp
 DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:13mmzk2-1qzif3a@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270519T233000Z
-DTEND:20270520T010000Z
-SUMMARY:Daughters of Penelope
-DESCRIPTION:Cathedral of Saint Paul
-URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:fzj5a6-q3z7w7@greek-community-events

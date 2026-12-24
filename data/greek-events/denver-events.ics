@@ -11,7 +11,7 @@ DTSTAMP:20261201T000000Z
 DTSTART:20261225T040000Z
 DTEND:20261225T050000Z
 SUMMARY:Holiday Fellowship - Egg Nog and Cookies
-LOCATION:Lobby - Hot Cider NO COFFEE SECURITY
+LOCATION:Lobby - Hot Cider
 DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
  l of Denver
 URL:https://www.assumptioncathedral.org/
@@ -56,17 +56,6 @@ LOCATION:Assumption of the Theotokos\, 4610 East Alameda Avenue Denver\, C
 DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
  l of Denver
 URL:https://www.assumptioncathedral.org/events/grace-in-grief-ministry
-END:VEVENT
-BEGIN:VEVENT
-UID:15old6u-8img6o@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270114T013000Z
-DTEND:20270114T030000Z
-SUMMARY:Grace in Grief Ministry
-LOCATION:Multi purpose room SECURITY
-DESCRIPTION:per Fr. Jordan ma 12/17\nAssumption of the Theotokos Greek Ort
- hodox Metropolis Cathedral of Denver
-URL:https://www.assumptioncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1x9pv3h-1qzneq2@greek-community-events

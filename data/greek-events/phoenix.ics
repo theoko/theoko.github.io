@@ -380,18 +380,6 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1grhor1-9ze47y@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T013000Z
-DTEND:20270106T024500Z
-SUMMARY:Orthodox Catechism Class #16: Divine Liturgy I - Instructed by Nik
- o Makarios
-LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
- er\, AZ 85224\, USA
-DESCRIPTION:Saint Katherine Greek Orthodox Church
-URL:https://stkatherineaz.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:9pyzrt-1tnypck@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T150000Z
@@ -455,15 +443,6 @@ LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
  er\, AZ 85224\, USA
 DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1a2fqbq-10k7tfw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T013000Z
-DTEND:20270107T030000Z
-SUMMARY:Young Adult Ministry
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ewfoi6-1rv2jqf@greek-community-events
@@ -565,18 +544,6 @@ LOCATION:Assumption Greek Orthodox Church\, 8202 E Cactus Rd\, Scottsdale\
 DESCRIPTION:Weekly Sermons - http://assumptionaz.org/sermons/ www.assumpti
  onaz.org\nAssumption Greek Orthodox Church
 URL:https://assumptionaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:6g8ctl-19k87ny@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270113T013000Z
-DTEND:20270113T024500Z
-SUMMARY:Orthodox Catechism Class #17: Divine Liturgy II - Instructed by Ni
- ko Makarios
-LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
- er\, AZ 85224\, USA
-DESCRIPTION:Saint Katherine Greek Orthodox Church
-URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1a8o8zv-1xxn5mt@greek-community-events
@@ -715,15 +682,6 @@ LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
  er\, AZ 85224\, USA
 DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:winf6u-k0ekp0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270121T013000Z
-DTEND:20270121T030000Z
-SUMMARY:Young Adult Ministry
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1q6gxaq-a1xee7@greek-community-events
@@ -1040,17 +998,5 @@ DTEND;VALUE=DATE:20270228
 SUMMARY:Philoptochos Taverna Night: Celebration of Giving
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:12ztscm-1j8m2v5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270303T013000Z
-DTEND:20270303T024500Z
-SUMMARY:Orthodox Catechism Class #24: Church Tour - Instructed by Fr. Timo
- thy
-LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
- er\, AZ 85224\, USA
-DESCRIPTION:Saint Katherine Greek Orthodox Church
-URL:https://stkatherineaz.org/
 END:VEVENT
 END:VCALENDAR

@@ -15,6 +15,19 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:ufx11t-2fy7ru@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T170000Z
+DTEND:20261224T181500Z
+SUMMARY:Royal Hours of the Nativity
+LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
+ eline\, WA 98133\, USA
+DESCRIPTION:On Christmas Eve morning\, hear the prophecies and Gospel read
+ ings of the Royal Hours as the Church keeps watch for Christ's birth.\nHo
+ ly Apostles Orthodox Church
+URL:https://www.holyapostlesgo.org/events-1/royal-hours-2026-12-24
+END:VEVENT
+BEGIN:VEVENT
 UID:1k8z0ey-1nryxuo@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T173000Z
@@ -22,6 +35,20 @@ DTEND:20261224T183000Z
 SUMMARY:Vesperal Divine Liturgy of Nativity
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jznipx-t2olo2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T000000Z
+DTEND:20261225T013000Z
+SUMMARY:Christmas Eve Vesperal Liturgy
+LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
+ eline\, WA 98133\, USA
+DESCRIPTION:On Christmas Eve afternoon\, the Vesperal Liturgy of St. Basil
+  closes the 40-day Nativity Fast and opens the celebration of Christ's bi
+ rth.\nHoly Apostles Orthodox Church
+URL:https://www.holyapostlesgo.org/events-1/christmas-eve-vesperal-liturgy
+ -2026-12-24
 END:VEVENT
 BEGIN:VEVENT
 UID:14a49hj-1osgeri@greek-community-events
@@ -42,6 +69,21 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1dfmus7-dvz8hz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T163000Z
+DTEND:20261225T190000Z
+SUMMARY:The Nativity of Our Lord
+LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
+ eline\, WA 98133\, USA
+DESCRIPTION:Today the Orthodox Church celebrates the Nativity of our Lord\
+ , God\, and Savior Jesus Christ. Celebrate the wonder of the Incarnation 
+ at Christmas morning Orthros and Divine Liturgy.\nHoly Apostles Orthodox 
+ Church
+URL:https://www.holyapostlesgo.org/events-1/the-nativity-of-our-lord-2026-
+ 12-25
+END:VEVENT
+BEGIN:VEVENT
 UID:yriarz-9m3ho4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T170000Z
@@ -58,6 +100,20 @@ DTEND:20261227T033000Z
 SUMMARY:9th Hr\, Vespers & Small Compline (w/ PreCommunion Canon)
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xwgcnm-15hh1ap@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T163000Z
+DTEND:20261227T190000Z
+SUMMARY:Feast of St. Stephen the Protomartyr
+LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
+ eline\, WA 98133\, USA
+DESCRIPTION:On the Sunday after Christmas\, we honor St. Stephen\, one of 
+ the first deacons and the first to give his life for Christ.\nHoly Apostl
+ es Orthodox Church
+URL:https://www.holyapostlesgo.org/events-1/st-stephen-the-protomartyr-202
+ 6-12-27
 END:VEVENT
 BEGIN:VEVENT
 UID:1etu27z-2jxj40@greek-community-events
@@ -187,6 +243,20 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:70ywea-rju3ft@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T190000Z
+DTEND:20270103T193000Z
+SUMMARY:Vasilopita Celebration in Honor of St. Basil
+LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
+ eline\, WA 98133\, USA
+DESCRIPTION:Ring in the new year with the blessing and cutting of the Vasi
+ lopita. Whoever finds the coin is said to receive a special blessing for 
+ the year ahead!\nHoly Apostles Orthodox Church
+URL:https://www.holyapostlesgo.org/events-1/vasilopita-celebration-in-hono
+ r-of-st-basil
+END:VEVENT
+BEGIN:VEVENT
 UID:143y087-48mskp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270104T020000Z
@@ -223,6 +293,19 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1dfoi52-1lb33kd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T010000Z
+DTEND:20270106T033000Z
+SUMMARY:Holy Theophany
+LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
+ eline\, WA 98133\, USA
+DESCRIPTION:Celebrate Christ's baptism in the Jordan\, where the Holy Trin
+ ity was revealed. The Great Blessing of the Water follows.\nHoly Apostles
+  Orthodox Church
+URL:https://www.holyapostlesgo.org/events-1/holy-theophany
+END:VEVENT
+BEGIN:VEVENT
 UID:j6rtjl-j0xo4n@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T020000Z
@@ -248,6 +331,19 @@ DTEND:20270106T183000Z
 SUMMARY:Divine Liturgy w/ Great Blessing of Waters
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ijr86k-jlk5dp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T173000Z
+DTEND:20270107T190000Z
+SUMMARY:Synaxis of St. John the Baptist
+LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
+ eline\, WA 98133\, USA
+DESCRIPTION:The day after Theophany\, honor St. John the Forerunner\, last
+  of the Prophets\, who baptized Christ and pointed the world to the Lamb 
+ of God.\nHoly Apostles Orthodox Church
+URL:https://www.holyapostlesgo.org/events-1/synaxis-of-st-john-the-baptist
 END:VEVENT
 BEGIN:VEVENT
 UID:10qndi8-1l9m8hs@greek-community-events
@@ -284,6 +380,20 @@ DTEND:20270110T193000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4gspbd-qsh1ee@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T200000Z
+DTEND:20270110T211500Z
+SUMMARY:Blessing of Puget Sound and Polar Plunge for the Cross
+LOCATION:Brackett's Landing North\, Brackett's Landing North\, 50 Railroad
+  Ave\, Edmonds\, WA 98020\, USA
+DESCRIPTION:Celebrate Theophany with our brave volunteers who plunge into 
+ Puget Sound to retrieve the Cross. Hot chocolate and donuts after!\nHoly 
+ Apostles Orthodox Church
+URL:https://www.holyapostlesgo.org/events-1/blessing-of-puget-sound-and-po
+ lar-plunge-for-the-cross
 END:VEVENT
 BEGIN:VEVENT
 UID:idpy9t-1x8zhsr@greek-community-events

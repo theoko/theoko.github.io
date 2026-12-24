@@ -24,16 +24,6 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.annunciationakron.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:3ic2qz-11wqb1k@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270102T140000Z
-DTEND:20270102T190000Z
-SUMMARY:Library event
-LOCATION:Conference Room
-DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
-URL:https://www.stsconstantine.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:c14y4q-1ot5hf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270103
@@ -41,16 +31,6 @@ DTEND;VALUE=DATE:20270104
 SUMMARY:Vasiloptia Sunday
 DESCRIPTION:Saint Paul Greek Orthodox Church
 URL:https://www.stpaulgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:5c6a5g-1eyq3un@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T140000Z
-DTEND:20270103T190000Z
-SUMMARY:Library event
-LOCATION:Conference Room
-DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
-URL:https://www.stsconstantine.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:pb85l0-13ren8p@greek-community-events
@@ -109,16 +89,6 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.annunciationakron.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:b7yg7j-1y18t2a@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270111T230000Z
-DTEND:20270112T013000Z
-SUMMARY:Mah Jong Mondays
-LOCATION:Fellowship Hall
-DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
-URL:https://www.stsconstantine.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1n9b2ej-1r2yldc@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270114T173000Z
@@ -134,15 +104,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270118T233000Z
 DTEND:20270119T003000Z
 SUMMARY:COCA
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationakron.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1c8t5f5-7l28oh@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270119T230000Z
-DTEND:20270120T010000Z
-SUMMARY:Men’s club 6pm
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.annunciationakron.org/
 END:VEVENT
@@ -306,16 +267,6 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.annunciationakron.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:3bf98q-1xmz5ib@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270208T230000Z
-DTEND:20270209T013000Z
-SUMMARY:Mah Jong Mondays
-LOCATION:Fellowship Hall
-DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
-URL:https://www.stsconstantine.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:b70igo-fzccix@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270209T170000Z
@@ -334,29 +285,11 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.annunciationcleveland.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:1j8adv0-zncs3v@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270215
-DTEND;VALUE=DATE:20270216
-SUMMARY:President's Day
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationcleveland.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:14ebk22-rrxzyn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270216T150000Z
 DTEND:20270216T210000Z
 SUMMARY:Koulourakia & Paximathia Workshop
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationakron.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:vcnjr-7dzzsn@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270216T230000Z
-DTEND:20270217T010000Z
-SUMMARY:Men’s club 6pm
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.annunciationakron.org/
 END:VEVENT
@@ -454,16 +387,6 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.annunciationakron.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:15uznm7-kwf166@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270308T230000Z
-DTEND:20270309T013000Z
-SUMMARY:Mah Jong Mondays
-LOCATION:Fellowship Hall
-DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
-URL:https://www.stsconstantine.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:19ggqzd-14ev93c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270309T170000Z
@@ -519,15 +442,6 @@ SUMMARY:Greek Independence Day Program
 DESCRIPTION:Our Greek School students will present a Greek Independence Da
  y program following Liturgy\nSaint Paul Greek Orthodox Church
 URL:https://www.stpaulgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1yponly-u1xqva@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270316T220000Z
-DTEND:20270317T000000Z
-SUMMARY:Men’s club 6pm
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationakron.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:bqbl0h-2fkzwy@greek-community-events
@@ -625,16 +539,6 @@ DTEND;VALUE=DATE:20270329
 SUMMARY:Parish Oratorical Festival
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.annunciationcleveland.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:105octn-fk8pv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270330
-DTEND;VALUE=DATE:20270402
-SUMMARY:Clergy Family Lenten Retreat
-LOCATION:Antiochian Village\, Bolivar\, PA
-DESCRIPTION:Saint Paul Greek Orthodox Church
-URL:https://www.stpaulgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:fovawv-1jbpop0@greek-community-events

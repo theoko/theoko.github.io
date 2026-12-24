@@ -177,15 +177,6 @@ DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:7ps1u0-1mcfny4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T200000Z
-DTEND:20261226T210000Z
-SUMMARY:Church event
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.assumptionlb.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1kcf6m1-1tpzvvy@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T013000Z
@@ -707,15 +698,6 @@ DTEND;VALUE=DATE:20270111
 SUMMARY:Parish Vasilopita
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1xj34i0-1tl8tz4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:Stewardship Sunday
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:4d42z0-4urj5k@greek-community-events
@@ -1946,15 +1928,6 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1y417up-4jczn@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270410T190000Z
-DTEND:20270410T210000Z
-SUMMARY:Church: Event
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.assumptionlb.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1umjhej-1wfdl2p@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270411T160000Z
@@ -2102,15 +2075,6 @@ DTEND;VALUE=DATE:20270509
 SUMMARY:GOYA Vollyball Tournament
 DESCRIPTION:Saint Anthony Greek Orthodox Church
 URL:https://saint-anthonys.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:n2ezfx-eq1vtl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270508T210000Z
-DTEND:20270508T220000Z
-SUMMARY:Church Event
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:kg3ntn-1olsxng@greek-community-events

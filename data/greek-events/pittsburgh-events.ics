@@ -24,15 +24,6 @@ DESCRIPTION:Holy Cross Greek Orthodox Church
 URL:https://holycrosspgh.org/event/adult-fellowship-fitness-pickleball-22/
 END:VEVENT
 BEGIN:VEVENT
-UID:4va4ee-2qpkjd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Final Day for 2026 Donations
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.htgoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:17ere0h-1r4e5md@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T010000Z
@@ -272,17 +263,6 @@ DTEND:20270313T190000Z
 SUMMARY:Daffodil Luncheon
 LOCATION:Holy Trinity Greek Orthodox Church 300 S Fourth St\, Steubenville
  \, OH 43952\, United States
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.htgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:nbrr3z-1iz7eif@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270330
-DTEND;VALUE=DATE:20270402
-SUMMARY:Clergy Family Retreat
-LOCATION:Antiochian Village 140 Church Camp Trail\, Bolivar\, PA 15923\, U
- nited States
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.htgoc.org/
 END:VEVENT

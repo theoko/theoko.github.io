@@ -611,13 +611,4 @@ SUMMARY:Hope/Joy End of Year Gathering
 DESCRIPTION:Saint George Greek Orthodox Cathedral
 URL:https://stgeorgecathedral.org/
 END:VEVENT
-BEGIN:VEVENT
-UID:15t25l6-1jjnw21@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270516
-DTEND;VALUE=DATE:20270517
-SUMMARY:Final Day of Religious Education
-DESCRIPTION:Saint George Greek Orthodox Cathedral
-URL:https://stgeorgecathedral.org/
-END:VEVENT
 END:VCALENDAR
