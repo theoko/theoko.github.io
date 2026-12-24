@@ -6,83 +6,6 @@ X-WR-CALNAME:Greek events: New York
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:x6gx0g-xp9dvx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T124500Z
-DTEND:20261223T150000Z
-SUMMARY:Orthros and Divine Liturgy -Forefeast of the Nativity
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/23/2026 Saints and Feast
- s: Forefeast of the Nativity\; 10 Martyrs of Crete\; Paul of Neo-Caesarea
- \; Founding of Agia Sophia\; Naoum the Illuminator\; Nicholas & John the 
- New Martyrs Strict Fast Epistle Reading: Hebrews 10:1-18 Br\nChurch of th
- e Holy Resurrection
-URL:https://www.resurrectiongoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:159fx7z-a3k4jc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T133000Z
-DTEND:20261223T153000Z
-SUMMARY:Feast of the 10 Martyrs of Crete: (Orthros 8:30am\, Liturgy 9:30am
- )
-DESCRIPTION:Archangel Michael Greek Orthodox Church
-URL:http://www.archangelmichaelchurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ufii7h-1yqk5pu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T140000Z
-DTEND:20261223T150000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:2oypxy-1tqev72@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T230000Z
-DTEND:20261224T003000Z
-SUMMARY:Christmas Holy Unction
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1spiw21-1ti30y5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T230000Z
-DTEND:20261224T000000Z
-SUMMARY:Paraklesis (St. Demetrios)
-DESCRIPTION:Saint Demetrios Cathedral
-URL:https://saintdemetriosastoria.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:16ne69h-2vtcby@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T230000Z
-DTEND:20261224T000000Z
-SUMMARY:Paraklesis to the Theotokos
-DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
-URL:http://www.stnicholasbabylon.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:vmc5tj-tdmo1m@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T003000Z
-DTEND:20261224T010000Z
-SUMMARY:Confession
-DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ooivas-l13llz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T003000Z
-DTEND:20261224T013000Z
-SUMMARY:Jr. GOYA Movie Night
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://saint-demetrios.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1l5su4f-10mc2o9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T130000Z
@@ -251,16 +174,6 @@ SUMMARY:Vespers with Divine Liturgy of St Basil the Great and Christmas Ca
  rols
 DESCRIPTION:Church of the Holy Resurrection
 URL:https://www.resurrectiongoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:z1d3ce-1tl7fft@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T223000Z
-DTEND:20261224T233000Z
-SUMMARY:Christmas Eve Vesperal Divine Liturgy
-DESCRIPTION:Sts. Constantine and Helen Greek Orthodox Cathedral
-URL:https://stconstantinecathedral.org/event/24548460-2026-12-24-christmas
- -eve-vesperal-divine-liturgy
 END:VEVENT
 BEGIN:VEVENT
 UID:1gp5bhx-1i690zl@greek-community-events
@@ -3284,6 +3197,115 @@ DTEND:20270206T143000Z
 SUMMARY:St. Photius
 DESCRIPTION:Saint John the Theologian Cathedral
 URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:q7ecjd-82dxp3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T124500Z
+DTEND:20270207T160000Z
+SUMMARY:Orthros 7:45am / Divine Liturgy 9:00am
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:o4nu46-ubolqf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T130000Z
+DTEND:20270207T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
+URL:http://www.stnicholasbabylon.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rcvwkt-147xvpx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T130000Z
+DTEND:20270207T160000Z
+SUMMARY:Orthros 8am\, Divine Liturgy 9:30am
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:oeqlb4-zzqo84@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T131500Z
+DTEND:20270207T143000Z
+SUMMARY:Orthros
+LOCATION:Sanctuary
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciation-nyc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uut9u5-a9q2sr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T133000Z
+DTEND:20270207T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uut9u5-1c3bf4a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T133000Z
+DTEND:20270207T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
+URL:https://www.stparaskevi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14vsyfy-g8p2sl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T133000Z
+DTEND:20270207T143000Z
+SUMMARY:Orthros -
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1drfdvc-am0t3s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T143000Z
+DTEND:20270207T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1drfdvc-1sm1d12@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T143000Z
+DTEND:20270207T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint John the Theologian Cathedral
+URL:https://stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1drfdvc-ydibdl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T143000Z
+DTEND:20270207T161500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
+URL:http://www.stnicholasbabylon.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ud6oe9-1mad8do@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T143000Z
+DTEND:20270207T153000Z
+SUMMARY:Liturgy
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciation-nyc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f61ofs-5njte7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T144500Z
+DTEND:20270207T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
+URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:197f463-ylvmgt@greek-community-events

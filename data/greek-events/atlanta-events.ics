@@ -6,16 +6,6 @@ X-WR-CALNAME:Greek events: Atlanta
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1wk8n0-t3kt5x@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T000000Z
-DTEND:20261224T040000Z
-SUMMARY:GOYA (Youth Group) Christmas Party
-LOCATION:PLC Banquet Hall/Atrium/Gym
-DESCRIPTION:c\nHoly Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:1gzd40c-ia1rxf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T003000Z

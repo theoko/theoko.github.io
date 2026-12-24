@@ -6,19 +6,6 @@ X-WR-CALNAME:Greek events: Tampa and Tarpon Springs
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1a531mj-1q8ydtt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T230000Z
-DTEND:20261224T010000Z
-SUMMARY:Ss Raphael\, Nichols & Irene Presents The Redemption of Scrooge\, 
- as Told Through the Birth of Christ
-DESCRIPTION:Annual Eve before Christmas Eve Concert and Living Nativity Fe
- aturing 80 Musicians\, Actors\, Instrumentalists\, Narrators and Readers 
- Doors Open at 5:45 PM. Reception to Follow.\nSaints Raphael\, Nicholas & 
- Irene Greek Orthodox Church
-URL:https://straphael.fl.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1s39nxv-13z9i0c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T233000Z

@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Boston
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1wbb5gw-t3xltt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T150000Z
-DTEND:20261223T160000Z
-SUMMARY:Matins
-DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:199mfsn-c50jsi@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T140000Z
@@ -31,15 +22,6 @@ DTEND:20261224T150000Z
 SUMMARY:Royal Hours of Christmas
 DESCRIPTION:Transfiguration Greek Othodox Church
 URL:https://www.transfigurationlowell.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1mg9mqf-1ak3qta@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T150000Z
-DTEND:20261224T160000Z
-SUMMARY:The Great and Royal Hours of Christmas
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationbrockton.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1b18rv0-8dqn1m@greek-community-events
@@ -107,15 +89,6 @@ DTEND:20261225T010000Z
 SUMMARY:Christmas Eve Vesperal Liturgy
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ft9ryc-165h19p@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T233000Z
-DTEND:20261225T003000Z
-SUMMARY:Vesperal Divine Liturgy of St. Basil the Great
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationbrockton.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:10jgqr2-1v3ugg0@greek-community-events
@@ -1502,6 +1475,116 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:HAA: Greek Letters Day Program
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:o4nu46-b3faxd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T130000Z
+DTEND:20270207T140000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uut9u5-1ftwkag@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T133000Z
+DTEND:20270207T144500Z
+SUMMARY:Orthros
+DESCRIPTION:8:30am Orthros followed by 9:45 Divine Liturgy\nSaint John the
+  Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uut9u5-wa5qhg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T133000Z
+DTEND:20270207T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16y1a3i-ugsyz4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T133000Z
+DTEND:20270207T163000Z
+SUMMARY:Orthros & Divine Liturgy
+LOCATION:The Cathedral-Boston
+DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
+URL:https://www.bostoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9zzexm-118jc2z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T133000Z
+DTEND:20270207T163000Z
+SUMMARY:Orthros & Divine Liturgy w Children's Sermon & Godparent Sunday
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oinsd5-znsy23@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T133000Z
+DTEND:20270207T163000Z
+SUMMARY:Orthros & Liturgy
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:adbhgz-1dsxx5w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T140000Z
+DTEND:20270207T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lcm8jf-1690yoj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T140000Z
+DTEND:20270207T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:17osubu-14ufk81@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T140000Z
+DTEND:20270207T150000Z
+SUMMARY:Orthros 9am Divine Liturgy 10am
+DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church
+URL:https://www.stphilipnashua.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1drfdvc-11wu069@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T143000Z
+DTEND:20270207T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f61ofs-shxk9d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T144500Z
+DTEND:20270207T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint John the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1emog0p-bh9v95@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T150000Z
+DTEND:20270207T170000Z
+SUMMARY:Divine Liturgy
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT

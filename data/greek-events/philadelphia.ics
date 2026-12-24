@@ -6,24 +6,6 @@ X-WR-CALNAME:Greek events: Philadelphia
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1qvxh86-jlnx2p@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:40 Day Litourgies-Sarantalitourgo
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jwixua-10mpzbw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T133000Z
-DTEND:20261223T143000Z
-SUMMARY:Liturgy
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1bh585u-swsf46@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T130000Z
@@ -1344,6 +1326,69 @@ DTEND;VALUE=DATE:20270208
 SUMMARY:GodParents Sunday
 DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9k1mrq-vtqbtl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T133000Z
+DTEND:20270207T143000Z
+SUMMARY:MATINS
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uut9u5-3kmj5w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T133000Z
+DTEND:20270207T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
+URL:https://evangelismosbustleton.pa.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uut9u5-5nkfe@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T133000Z
+DTEND:20270207T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:m2cqkf-1qikphv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T134500Z
+DTEND:20270207T163000Z
+SUMMARY:Orthros and Divine Liturgy
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1drfdvc-cpmhsh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T143000Z
+DTEND:20270207T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
+URL:https://evangelismosbustleton.pa.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1drfdvc-tt8qun@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T143000Z
+DTEND:20270207T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1drfdvc-1mad8do@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T143000Z
+DTEND:20270207T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:322o5s-16cah57@greek-community-events

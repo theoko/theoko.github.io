@@ -6,26 +6,6 @@ X-WR-CALNAME:Greek events: Atlanta
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:15bjvey-w7saad@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T131500Z
-DTEND:20261223T150000Z
-SUMMARY:Ten Martyrs of Crete (Metropolis Chapel)
-DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
- al of the Annunciation
-URL:https://teamup.com/kskenssvvxzgy73wzk/events/1883928783
-END:VEVENT
-BEGIN:VEVENT
-UID:1wk8n0-t3kt5x@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T000000Z
-DTEND:20261224T040000Z
-SUMMARY:GOYA (Youth Group) Christmas Party
-LOCATION:PLC Banquet Hall/Atrium/Gym
-DESCRIPTION:c\nHoly Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:vo8b8f-r80oxa@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T130000Z
@@ -1034,6 +1014,36 @@ DTSTART:20270206T220000Z
 DTEND:20270206T230000Z
 SUMMARY:Great Vespers
 LOCATION:Main Sanctuary
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:mc5csr-bjo05h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T124500Z
+DTEND:20270207T160000Z
+SUMMARY:16th Sunday of Luke (Cathedral)
+DESCRIPTION:7:45 am Orthros 9:15 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644705
+END:VEVENT
+BEGIN:VEVENT
+UID:pi70zd-12vqmv6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T134500Z
+DTEND:20270207T150000Z
+SUMMARY:Orthros
+LOCATION:Main Church
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1emog0p-19oxjz6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T150000Z
+DTEND:20270207T164500Z
+SUMMARY:Divine Liturgy
+LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
