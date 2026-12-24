@@ -18,11 +18,11 @@ export class Wide {
   /** Pages of the other host have no place on the map. */
   mapped(page, index = this.index) { return !(page >= index.last); }
   /** { asked, hits: [{ d, score }], engine, marks, called, typed }: the best pages of both, best first. `called` says that a page has the search as its name, `typed` that it is meant as it was typed and not as the core corrected or read it. A page that the core has keeps its number `i` there. */
-  search(query, o) { const k = JSON.stringify([query, o]), had = this.kept.get(k); if (had) return had; const p = this.look(query, o); this.kept.set(k, p); p.then(r => { if (r.index.silent) this.kept.delete(k); }, () => this.kept.delete(k)); if (this.kept.size > 30) this.kept.delete(this.kept.keys().next().value); return p; }
+  search(query, o) { const k = JSON.stringify([query, o]), had = this.kept.get(k); if (had) return had; const p = this.look(query, o); this.kept.set(k, p); p.then(r => { if (r.silent) this.kept.delete(k); }, () => this.kept.delete(k)); if (this.kept.size > 30) this.kept.delete(this.kept.keys().next().value); return p; }
   async look(query, { limit = 60, plain = false } = {}) { try { return this.join(query, await this.bring(query, plain), limit, plain); } catch (e) { if (!/answered 4\d\d/.test(e.message) || !this.index) throw e; await this.anew(); return this.join(query, await this.bring(query, plain), limit, plain); } }
   /** What the large index has for the question as the core reads it. */
   async bring(query, plain) {
-    const { core } = this, index = await this.start(), as = words(query).join(' '), bring = t => index.rank(t, { limit: TAKE }), typed = core.search(query, { limit: 60, plain }), sent = as && bring(as); let better = plain ? null : core.suggest(query), undone = false;
+    const { core } = this, index = await this.start(), as = words(query).join(' '), all = [], bring = t => { const p = index.rank(t, { limit: TAKE }); all.push(p); return p; }, typed = core.search(query, { limit: 60, plain }), sent = as && bring(as); let better = plain ? null : core.suggest(query), undone = false;
     // The core corrects what none of its pages has. What a page of the large index is called is no slip, nor are words that it has together on a page. One word alone is: among so many pages every slip stands somewhere.
     // Of a longer question no page may have every word. Then the pages say which was meant: what is found for the words as they were typed, or for the corrected ones, whichever fits its question better.
     if (better && as) { const { found, hits } = await sent; if (hits.some(h => h.name === 1) || (found.length > 1 && found.every(t => t.df > 2) && hits.some(h => h.has === found.length)) || (found.length > 2 && (hits[0]?.score || 0) >= ((await bring(better)).hits[0]?.score || 0))) { better = null; undone = true; } }
@@ -31,7 +31,11 @@ export class Wide {
     const texts = [...new Set([read.text, asked].map(t => words(t).join(' ')).filter(Boolean))], got = await Promise.all(texts.map(t => (t === as ? sent : bring(t)))), rare = new Map(got.flatMap(g => g.found.map(t => [t.w, scarce(t.df, index.of)]))), kept = texts.length > 1 ? this.share(asked, read, rare) : 1, best = new Map();
     // What the reading left out of the question counts against it: "λίμνη Πλαστήρα" is read as "Lake", and that is only half of it.
     got.forEach((g, n) => { const own = n === texts.length - 1, by = own ? 1 : kept; for (const h of g.hits) { const x = best.get(h.page), score = by * (h.score - (h.name || 0)), name = by > 0.99 ? h.name || 0 : 0, worth = name ? h.worth ?? index.prior(h.page) : 0; if (!x) best.set(h.page, { page: h.page, score, name, worth, by: n, own: own && name > 0 }); else { x.score = Math.max(x.score, score); x.worth = Math.max(x.worth, worth); if (name >= x.name) { x.name = name; x.by = n; x.own ||= own && name > 0; } } } });
-    const list = [...best.values()], pages = await index.pages(list.map(h => h.page)); this.call(asked, list, pages); return { index, near, asked, read, texts, rare, kept, found: got.flatMap(g => g.found), list, pages, undone };
+    let list = [...best.values()], pages = await index.pages(list.map(h => h.page));
+    // A page that came into the index of the best known ones, or changed there, may still stand among the others as it was. The newer one counts.
+    const id = d => `${d.wiki === 2} ${d.t}`, newer = new Set(pages.filter(d => d.page < index.last).map(id)), stay = pages.map(d => !(d.page >= index.last && newer.has(id(d)))); list = list.filter((_, n) => stay[n]); pages = pages.filter((_, n) => stay[n]);
+    // `silent`: why the host of the other pages was not heard for a part of this search.
+    this.call(asked, list, pages); return { index, near, asked, read, texts, rare, kept, found: got.flatMap(g => g.found), list, pages, undone, silent: (await Promise.all(all)).map(r => r.silent).find(Boolean) || null };
   }
   /** Of all pages that carry the question as a name only one is meant: one that is written just so, accent and all ("Αθηνά" is not Αθήνα), and otherwise the one that the name is worth most for, which is mostly the best known. That a page is called as it was typed, and not in another case, counts too: "Ηράκλειο" is no Ηράκλειος. */
   call(asked, list, pages) {
@@ -44,12 +48,12 @@ export class Wide {
   cover(d, text, rare) { const q = [...new Set(tokens(text).map(w => root(w)))], on = new Set([d.t, d.e, d.b].filter(Boolean).flatMap(t => tokens(t).map(w => root(w)))), sum = l => l.reduce((s, w) => s + (rare.get(w) || 0), 0); return sum(q.filter(w => [w, ...alike(w)].some(x => on.has(root(x))))) / (sum(q) || 1); }
   /** The words of a question in a page that only the core brought, on the scale of the large index. */
   points(d, text, rare, avg) { const q = [...new Set(tokens(text).map(w => root(w)))], all = q.reduce((s, w) => s + (rare.get(w) || 0), 0) || 1, n = new Map(); let len = 0; for (const [t, by] of [[d.t, 3], [d.e, 3], [d.b, 1]]) if (t) for (const w of tokens(t)) { const r = root(w); n.set(r, (n.get(r) || 0) + by); len += by; } let s = 0, c = 0; for (const w of q) { const f = n.get(w); if (!f) continue; const x = (rare.get(w) || 0) / all; c += x; s += x * f / (f + 1.3 * (0.4 + 0.6 * len / avg)); } return 0.7 * s + 0.9 * c; }
-  join(query, { index, near, asked, read, texts, rare, kept, list, pages, undone }, limit, plain) {
+  join(query, { index, near, asked, read, texts, rare, kept, list, pages, undone, silent }, limit, plain) {
     const { core } = this, docs = [], pr = [], also = [], from = [], base = [], at = new Map(), lift = x => (100 ** x - 1) / 99, key = d => (d.el ? 'el:' : d.note ? 'note:' : '') + d.t;
     const add = (k, d, p) => { if (at.has(k)) return at.get(k); at.set(k, docs.length); docs.push(d); pr.push(p); also.push(0); base.push(-1); return docs.length - 1; };
     pages.forEach((d, n) => { const el = d.wiki === 2, i = add(key({ t: d.t, el }), [d.t, d.g ? d.b + ' ' + d.g : d.b, d.e || 0], lift(index.prior(d.page))); from[i] = { ...d, el }; base[i] = list[n].score; if (list[n].first) also[i] = texts[list[n].by]; });
     near.hits.forEach((h, n) => { const d = h.d; if (d.own) return; const i = add(key(d), [d.t, d.b, d.e || 0, d.note || undefined], core.ix.pr[d.i]); from[i] = { ...from[i], core: d }; if (base[i] < 0) base[i] = kept * this.points(d, texts[0], rare, index.avg) + 0.5 * Math.log1p(99 * pr[i]) / Math.log(100); if (!also[i] && core.ix.also?.[d.i]) also[i] = core.ix.also[d.i]; if (!n) from[i].top = true; });
-    if (!docs.length) return { index, asked, hits: [], engine: null, marks: tokens(query) }; const n = docs.length, E = new Engine(docs, { k: 1, sigma: [1], len: Array(n).fill(1), vec: btoa('\0'.repeat(n)), pr, com: Array(n).fill(0), names: [], edges: [], also });
+    if (!docs.length) return { index, silent, asked, hits: [], engine: null, marks: tokens(query) }; const n = docs.length, E = new Engine(docs, { k: 1, sigma: [1], len: Array(n).fill(1), vec: btoa('\0'.repeat(n)), pr, com: Array(n).fill(0), names: [], edges: [], also });
     // How rare a word is comes from all pages and not from the few that are here.
     const own = E.idf.bind(E); E.idf = w => rare.get(root(w)) ?? own(w); E.avg = index.avg;
     const r = E.search(read.found.length ? read.text : asked, { limit: 60, plain }), by = new Set(); for (const [l, of] of [[near.by, d => at.get(key(d))], [r.by, d => d.i]]) for (const x of l || []) { const i = of(x.d); if (i !== undefined) by.add(i); }
@@ -61,7 +65,7 @@ export class Wide {
     [...by].forEach((i, n) => { hits[i].score = Math.max(hits[i].score, lead + 0.5 - 0.1 * n); }); hits.sort((a, b) => b.score - a.score || a.d.i - b.d.i).splice(limit);
     // Of “λίμνη Πλαστήρα” the reading knows only the lake. What is said about the question then goes by the words that were typed, and not by the half that was read. A question in Greek whose first page has a Greek text is told in Greek, so its own words count there too.
     const el = greek(asked), full = kept >= SURE.whole, whole = r.ask || !read.found.length || (full && !(el && hits[0]?.d.g)) ? r : E.search(asked, { limit: 60, plain });
-    return { index, asked, hits, engine: E, marks: whole.marks, exact: whole.exact, about: whole === r || full ? r.about : null, ask: r.ask, el, q: whole.q, called: list.some(h => h.first), typed: undone || (texts.length > 1 && list.some((h, n) => h.first && h.by === texts.length - 1 && !read.found.some(f => core.docs[f.i].t === pages[n].t))) };
+    return { index, silent, asked, hits, engine: E, marks: whole.marks, exact: whole.exact, about: whole === r || full ? r.about : null, ask: r.ask, el, q: whole.q, called: list.some(h => h.first), typed: undone || (texts.length > 1 && list.some((h, n) => h.first && h.by === texts.length - 1 && !read.found.some(f => core.docs[f.i].t === pages[n].t))) };
   }
   /** The pages that a page is tied to, with their titles. */
   async near(page, index = null) { const i = index || await this.start(); return (await i.near([page]))[0].near; }

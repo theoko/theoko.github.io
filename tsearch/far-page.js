@@ -19,10 +19,10 @@ export class Large {
   /** { hits, marks, engine, raw, told }: the results of a search, as the page lists them. A page that this site has itself keeps its place in the map and its links there, with the newer text. What answers a question for the most of something is said in English, because only there the sentences are understood. */
   async search(q, o) {
     const t = performance.now(), r = await this.wide.search(q, o), hits = r.hits.map(x => { const { core, ...d } = x.d; return { ...x, d: inGreek(core ? { ...core, b: d.b, g: d.g, time: d.time, page: d.page } : { ...d, i: -1, far: true }, r.el) }; });
-    return { ...r, hits, raw: r.ask ? r.hits : r.hits.map(x => ({ ...x, d: inGreek(x.d, r.el) })), told: this.told(r.index, (performance.now() - t) / 1000) };
+    return { ...r, hits, raw: r.ask ? r.hits : r.hits.map(x => ({ ...x, d: inGreek(x.d, r.el) })), told: this.told(r, (performance.now() - t) / 1000) };
   }
   /** What the results were chosen from. When the host of the less known pages did not answer, they were not among it. */
-  told(index, seconds) { const { pages, at, others } = basis(index.now), none = index.silent && others; return `The best of ${nf(none ? pages - others.pages : pages)} pages, ${asOf({ at, others: none ? null : others })} (${Math.max(0.01, seconds).toFixed(2)}s)${none ? `. The index of ${nf(others.pages)} less known pages did not answer.` : ''}`; }
+  told({ index, silent }, seconds) { const { pages, at, others } = basis(index.now), none = silent && others; return `The best of ${nf(none ? pages - others.pages : pages)} pages, ${asOf({ at, others: none ? null : others })} (${Math.max(0.01, seconds).toFixed(2)}s)${none ? `. The index of ${nf(others.pages)} less known pages did not answer.` : ''}`; }
   /** Does a page among the results have each of these words? */
   has(r, words) { return r.hits.length > 0 && words.every(w => r.engine.pages(r.engine.stem(w)).length > 0); }
   /** The panel about a page that only the large index has. */

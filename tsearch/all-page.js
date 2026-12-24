@@ -28,7 +28,7 @@ async function pick(page, travel = true, title = '') {
 }
 function sheet(d, near) {
   const box = $('#sheet'), about = h('span', {}, wiki(d)), text = sentences(d.b).slice(0, 2).join(' '), url = `https://${wiki(d)}/wiki/${encodeURIComponent(d.t.replace(/ /g, '_'))}`;
-  fill(box, h('button', { class: 'x', type: 'button', 'aria-label': 'Close', onclick: () => pick(-1) }, '×'), h('div', {}, h('h2', {}, d.t), h('div', { class: 'sm' }, about, ` · rank #${nf(wide.rank(d.page))}`, edited(d.time) && ` · ${edited(d.time)}`), h('p', {}, text.length > 340 ? text.slice(0, 330).replace(/\s+\S*$/, '') + '…' : text)),
+  fill(box, h('button', { class: 'x', type: 'button', 'aria-label': 'Close', onclick: () => pick(-1) }, '×'), h('div', {}, h('h2', {}, d.t), h('div', { class: 'sm' }, about, ` · rank #${nf(wide.rank(d.page))} of ${nf(wide.pages)} on this map`, edited(d.time) && ` · ${edited(d.time)}`), h('p', {}, text.length > 340 ? text.slice(0, 330).replace(/\s+\S*$/, '') + '…' : text)),
     near.length > 0 && [h('div', { class: 'hd' }, 'CONNECTS TO'), h('div', { class: 'sn' }, near.map(p => h('button', { type: 'button', onclick: () => pick(p.page, true, p.t) }, p.t)))], h('div', { class: 'go' }, h('a', { href: './?q=' + encodeURIComponent(d.t) }, 'Search for this'), h('a', { href: url, target: '_blank', rel: 'noopener' }, 'Wikipedia'))); box.hidden = false; box.scrollTop = 0;
   if (d.wiki !== 2) pictures([d.t]).then(m => { const p = m.get(d.t); if (!p || !about.isConnected) return; if (p.about) fill(about, p.about); if (p.src) box.prepend(h('img', { src: p.src, alt: '', referrerpolicy: 'no-referrer', onerror: e => e.target.remove() })); }, () => {});
 }
