@@ -51,7 +51,7 @@ export function asked(query) {
   for (const r of RULES) { const m = r.re.exec(f); if (!m) continue; if (r.earth) return { p: r.p, name: 'Earth', earth: true, loose: false }; const [a, b] = m.indices[1]; if (/^(?:when|where)$/.test(r.p[0]) && /^(?:my|your|our|his|her|their|nearest|closest|it|this|that|here|there|everyone|everybody|last time|εδω|εκει|αυτ\p{L}+|κοντινοτερ\p{L}+|πιο κοντιν\p{L}+|τελευταια φορα)(?!\p{L})/u.test(f.slice(a, b))) return null; return { p: r.p, name: q.slice(a, b), loose: !!r.loose, earth: false }; } return null;
 }
 /** Is the answer a number about the subject itself? Then the page of the subject is the one to read. A capital or a founder has a page of its own. */
-export const stays = a => !!a && !a.loose && !a.earth && (/^(?:P1082|P2046|age)$/.test(a.p[0]) || (a.p[0] in TRAITS && WORKS[a.p[0]] == null));
+export const stays = a => !!a && !a.loose && !a.earth && (/^(?:P1082|P2046|age|P5(?:69|70|71|76|80|82|85))$/.test(a.p[0]) || (a.p[0] in TRAITS && WORKS[a.p[0]] == null));
 /** Facts that only a film, a book or a game has, and the word that finds one of that name: the actors of “Titanic” are those of the film, not of the ship. */
 export const WORKS = { P161: 'film', P57: 'film', P58: 'film', P400: 'video game', P144: '', P50: '', P86: '', P577: '', P175: '' };
 /** The pages of the index that the name can mean, at most three. A loose one has to be a page, and the search must not be a page itself: "venture capital" is no capital. */
