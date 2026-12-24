@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.130.0 (2026-12-24)
+
+- tSearch: a question in Greek gets its answer in Greek. Units, old drachmas, sums, dates, feasts, loans, savings, VAT, ages, shapes, weeks, clocks, sunrise and sunset, the moon, timers, coins and dice, the price of bitcoin, colours, synonyms and the hours of the New York exchange answered in English before. Numbers are written the Greek way too: "8,04672 χιλιόμετρα".
+- tSearch: "πόσες μέρες είναι από 1/1/2026 μέχρι σήμερα" and "days from January 1 2026 to today" counted 0. "Today" at the end of a stretch is now the real today.
+- tSearch: "πόσα λεπτά έχει η ώρα", "πόσα χρόνια έχει ο αιώνας", "years in a decade" and "φάση σελήνης", "τι φεγγάρι έχει απόψε", "what phase is the moon in" have an answer.
+
 ## 3.129.0 (2026-12-24)
 
 - tSearch: one thing about the weather is answered by itself, for now or for a day: "will it rain tomorrow in Athens", "θα χιονίσει το Σάββατο στη Λάρισα", "πόσα μποφόρ έχει η Νάξος", "θερμοκρασία θάλασσας Κρήτη", "αφρικανική σκόνη Αθήνα", "air quality London", "UV index", "humidity in Singapore". The numbers come from Open-Meteo at that moment. For the sea the card also looks around the place, since the middle of an island is land, and says so.
