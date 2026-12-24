@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.92.0 (2026-12-24)
+
+- Dev Env AI: the plans for Angular and Electron bring git, as those for Rails and Phoenix do. All four call it while the project is made and stop when it is not there, which a new Windows showed.
+- Dev Env AI: a new Astro project asks for its packages once more before it starts, because Astro's own installation gives up on a slow computer.
+- Dev Env AI on Windows: the way back with --yes removes Elixir and Erlang without a window that waits for a click.
+
 ## 3.91.0 (2026-12-24)
 
 - Stock Trends: a word that several companies share, such as "united", "general" or "bank of", opens the one that most funds hold, and the page names the others with a link to each. Before, the shortest name won, which was often a small company that nobody meant.

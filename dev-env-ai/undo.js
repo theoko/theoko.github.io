@@ -62,7 +62,9 @@ const BUILD_TOOLS = "$vs = ${env:ProgramFiles(x86)} + '\\Microsoft Visual Studio
 const POSTGRES = v => "$at = $env:ProgramFiles + '\\PostgreSQL\\" + v + "\\uninstall-postgresql.exe'; if (Test-Path $at) { Start-Process -Wait -Verb RunAs -FilePath $at -ArgumentList '--mode', 'unattended' }";
 /** The uninstaller of MiKTeX waits in a window as well. Its own setup program removes it without one: https://docs.miktex.org/manual/miktexsetup.html */
 const MIKTEX = "$at = $env:LOCALAPPDATA + '\\Programs\\MiKTeX\\miktex\\bin\\x64\\miktexsetup.exe'; if (Test-Path $at) { & $at --verbose --shared=no uninstall } else { Away 'MiKTeX.MiKTeX' }";
-const alone = id => (id === 'Microsoft.VisualStudio.2022.BuildTools' ? BUILD_TOOLS : id === 'MiKTeX.MiKTeX' ? MIKTEX : id.startsWith('PostgreSQL.PostgreSQL.') ? POSTGRES(id.split('.')[2]) : '');
+/** The uninstallers of Elixir and Erlang wait in a window too, while winget says that they are done. Windows knows where they are, and with /S they need no window. */
+const NO_WINDOW = (id, name) => `$at = @(Get-ItemProperty HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*, HKLM:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\* -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like '${name}*' -and $_.UninstallString } | ForEach-Object { $_.UninstallString.Trim([char]34) })[0]; if ($at -and (Test-Path $at)) { Start-Process -Wait -Verb RunAs -FilePath $at -ArgumentList '/S' } else { Away '${id}' }`, WAITS = { 'Elixir.Elixir': 'Elixir', 'Erlang.ErlangOTP': 'Erlang OTP' };
+const alone = id => (WAITS[id] ? NO_WINDOW(id, WAITS[id]) : id === 'Microsoft.VisualStudio.2022.BuildTools' ? BUILD_TOOLS : id === 'MiKTeX.MiKTeX' ? MIKTEX : id.startsWith('PostgreSQL.PostgreSQL.') ? POSTGRES(id.split('.')[2]) : '');
 const surely = c => { const id = /^winget uninstall .*--id (\S+)$/.exec(c)?.[1]; return id ? (alone(id) ? `if ($Sure) { ${alone(id)} } else { Away '${id}' }` : `Away '${id}'`) : c.endsWith('rustup.exe self uninstall') ? c + ' @Yes' : c; };
 /** The way back as a script for bash or PowerShell. */
 export function undoScript(p) {

@@ -58,7 +58,8 @@ export const START = {
   'Next.js': [npm('npm run dev', 3000)],
   Vue: [npm('npm run dev', 5173, { first: ['npm install'] })],
   Nuxt: [npm('npm run dev', 3000)],
-  Astro: [npm('npm run dev', 4321)],
+  // Its own installation gives up after a while on a slow computer and only says so, so the packages are asked for once more. That does nothing when they are there.
+  Astro: [npm('npm run dev', 4321, { first: ['npm install'] })],
   Ember: [npm('npm start', 4200)],
   Svelte: [npm('npm run dev', 5173)],
   Angular: [npm('npm start', 4200, { asks: 'Angular asks once whether it may collect how you use it. Both answers are fine.' })],
