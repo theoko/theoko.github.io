@@ -17,6 +17,6 @@ function render() {
 
 theme(); $('#q').addEventListener('input', () => { shown = 50; render(); });
 filings().then(f => {
-  rows = rankCompanies(f).map((r, i) => ({ ...r, rank: i + 1 })); const r = rows[0]; fill($('#sub'), `From the filings on this site: insider trades and large holders filed ${f.from} to ${f.to}, and House trade reports of the last 120 days. Sources: SEC EDGAR and the Clerk of the House.`);
+  rows = rankCompanies(f).map((r, i) => ({ ...r, rank: i + 1 })); const r = rows[0]; fill($('#sub'), `From the filings on this site: insider trades and large holders filed ${f.from} to ${f.to}, and House trade reports of the last 120 days, without trades that were made more than 90 days before their report. Sources: SEC EDGAR and the Clerk of the House.`);
   if (r) { fill($('#hero'), h('div', { class: 'kicker' }, '★ number 1 right now'), h('a', { class: 'big', href: link(r.t) }, r.t), h('div', { class: 'nm' }, r.c), h('div', { class: 'edge' }, why(r)), h('div', { class: 'meta' }, [r.bought > 0 && `bought for ${usd(r.bought)}`, r.sold > 0 && `sold for ${usd(r.sold)}`, `last filing ${r.last}`].filter(Boolean).join(' · '))); $('#hero').hidden = false; } $('#filters').hidden = false; render();
 }, e => { console.error(e); fill($('#sub'), 'The filings did not load. Check your connection and reload the page.'); });
