@@ -71,7 +71,8 @@ export class Engine {
   title(query) { const w = words(query), at = this.titles.as(query); if (at != null) return at; while (w.length && !tokens(w[0]).length) w.shift(); while (w.length && !tokens(w.at(-1)).length) w.pop(); return this.titles.get(w.join(' ')) ?? this.stems.get(tokens(query).join(' ')) ?? this.cases.get(tokens(query), spoken(query)) ?? this.bare.get(tokens(query).join(' ')); }
   search(query, { limit = 60, plain = false } = {}) {
     const { found, text, whole } = plain ? { found: [], text: query, whole: null } : this.read(query), typed = query; query = text;
-    const q = [...new Set(tokens(query))]; if (!q.length) return { q, marks: q, hits: [], total: 0, found }; const bm = new Map(), hit = new Map();
+    // "γιατί" only asks. It is also the beginning of a name, Γιατ-Σεν, so it counts only when it stands alone.
+    const q = [...new Set(tokens(query))].filter((w, _, l) => w !== 'γιατι' || l.length === 1); if (!q.length) return { q, marks: q, hits: [], total: 0, found }; const bm = new Map(), hit = new Map();
     q.forEach((w, n) => { const idf = this.idf(w); const p = this.pages(w); for (let j = 0; j < p.length; j += 2) { const i = p[j], f = p[j + 1]; if (this.docs[i].gone) continue; bm.set(i, (bm.get(i) || 0) + idf * f * (K1 + 1) / (f + K1 * (1 - B + B * this.dl[i] / this.avg))); hit.set(i, (hit.get(i) || 0) | (1 << Math.min(n, 30))); } });
     const top = Math.max(1e-9, ...bm.values()), v = this.fold(q), out = [], phrase = words(query).join(' '), ask = q.length > 1 ? clause(query, /[α-ω]/.test(fold(typed))) : null, page = whole ?? this.title(query),
       // "The first president of the united states" does not ask for the page about all of them.
@@ -99,6 +100,8 @@ export class Engine {
     const titled = this.titled ||= new Set(this.docs.flatMap(d => (d.gone ? [] : tokens(`${d.t} ${d.e}`)))); if (!n) return 3; if (isGreek(w)) return this.kin.get(root(w)).some(i => sameNoun(w, this.stemAt(i))) ? 0 : 0.5; if (among && n < 3 && !titled.has(s)) return 0.99;
     if (s === w || n > 40) return 0; const p = this.pages(s), as = new RegExp(`(?<![\\p{L}\\p{N}])${w}(?![\\p{L}\\p{N}])`, 'iu'); for (let j = 0; j < p.length; j += 2) { const d = this.docs[p[j]]; if (as.test(fold(d.t + ' ' + d.e)) || as.test(d.b)) return 0; } return 0.99;
   }
+  /** Does no page have this word? A small word, a number and the name of a page in another form do not count. */
+  absent(w) { return w.length > 2 && !/^\d+\D{0,2}$/.test(w) && tokens(w).length > 0 && !this.pages(stem(w)).length && this.names.get(w) == null && !(isGreek(w) && this.noun(w)); }
   /** The stem of a number. */
   stemAt(i) { if (this.byNumber?.length !== this.stemIds.size) this.byNumber = [...this.stemIds.keys()]; return this.byNumber[i]; }
   /** The names of all pages, to compare a slip with. */

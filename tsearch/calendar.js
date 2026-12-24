@@ -1,7 +1,7 @@
 // Questions about days: how many until or since one, between two, which day of the week, the feasts that move, name days, and when the clocks change. No DOM.
 import { pascha } from '../greek-events/feasts.js';
 import { amount, fold, greek } from './figures.js';
-import { nameDays } from './namedays.js';
+import { nameDays, whoHas } from './namedays.js'; import { bell } from './bell.js';
 import { MOONS } from './moons.js';
 
 const DAY = 864e5, utc = s => Date.parse(s + 'T00:00Z'), iso = ms => new Date(ms).toISOString().slice(0, 10), plus = (d, n) => iso(utc(d) + n * DAY), gap = (a, b) => Math.round((utc(b) - utc(a)) / DAY), at = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`, real = d => (!Number.isNaN(utc(d)) && iso(utc(d)) === d ? d : null);
@@ -53,7 +53,7 @@ function clocks(y, today) {
 }
 
 /**
- * The answer to a question about days, or null. Kinds: `days` (how far a day is), `on` (which day it is), `span` (between two days), `easter` (a feast in both churches), `names` (name days) and `clocks`.
+ * The answer to a question about days, or null. Kinds: `days` (how far a day is), `on` (which day it is), `span` (between two days), `easter` (a feast in both churches), `names` (the name days of a name), `nameday` (the names of a day), `bell` (the hours of the stock market) and `clocks`.
  */
 export function dates(text, today) {
   const s = fold(text).replace(/’/g, "'").replace(/[\s?;!]+$/, ''), el = greek(s), day = (words, past, from = today) => named(words, { today: from, el, past }), old = d => (d < '1923-03-01' ? { note: OLD } : {}); let m, d;
@@ -78,8 +78,10 @@ export function dates(text, today) {
   if ((m = /^(?:when (?:do|will|does) (?:the )?(?:clocks?|time) (?:change|go (?:back|forward))|(?:when (?:does|is) )?(?:daylight savings?(?: time)?|dst|(?:summer|winter) time(?= (?:start|end|begin|\d)))(?: (?:starts?|ends?|begins?|change))?|ποτε (?:αλλαζει|θα αλλαξει|αλλαζουμε) (?:η )?ωρα|αλλαγη ωρασ)(?: (\d{4}))?$/.exec(s))) return clocks(+m[1] || 0, today);
   // Name days
   if ((m = /^ποτε (?:γιορταζ(?:ει|ουν)|εχ(?:ει|ουν) (?:ονομαστικη )?(?:γιορτη|εορτη)) (?:φετοσ )?(?:(ο|η|οι|το|τα) )?([α-ω]+)(?: φετοσ)?$/.exec(s)) || (m = /^(?:ποτε ειναι )?(?:η )?(?:ονομαστικη )?(?:γιορτη|εορτη) (του|τησ) ([α-ω]+)$/.exec(s)) || (m = /^(?:when is )?()([a-z]+?)(?:'?s|s')? name ?day$/.exec(s)) || (m = /^(?:when is )?(?:the )?name ?day (?:of|for) ()([a-z]+)$/.exec(s))) {
-    const l = nameDays(m[2], m[1], today); if (l.length) return { kind: 'names', name: m[2], days: l.map(f => ({ date: f.date, days: gap(today, f.date), title: f.title.en })) };
+    const l = nameDays(m[2], m[1], today); if (l.length) return { kind: 'names', name: m[2], days: l.map(f => ({ date: f.date, days: gap(today, f.date), title: f.title?.en || 'Name day' })) };
   }
+  // Everybody with a name day on a day, and the hours of the stock market
+  if ((d = whoHas(s, today, day) || bell(s, today, day))) return d;
   // "clean monday 2027", for this year and the next ones: "halloween 2018" is a film.
   if ((m = /^(.+) (?:το )?(\d{4})$/.exec(s)) && +m[2] >= +today.slice(0, 4) && +m[2] <= +today.slice(0, 4) + 10 && !/easter|(?<!εβραικο )πασχα|^(?:spring|summer|autumn|fall|winter|ανοιξη|καλοκαιρι|φθινοπωρο|χειμωνασ) (?:το )?\d/.test(s) && (d = day(s)) && d.name) return far(d);
   // "when does Ramadan start", "πότε μπαίνει το καλοκαίρι"
