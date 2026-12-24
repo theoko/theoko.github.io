@@ -76,8 +76,8 @@ export function pick(query, kind, pages, most = 4, spare = 4) {
   // Runs of sentences within one paragraph. A run is as good as its sentences are on average, and two or three together tell more than one.
   const list = []; all.forEach((x, i) => { for (let m = 1; m < 4; m++) { const l = all.slice(i, i + m), y = l.at(-1); if (l.length < m || y.k !== x.k || y.p !== x.p) break; if (l.reduce((a, z) => a + z.s.length, 0) > 620 && m > 1) break; const lost = /^(?:He|She|It|They|This|These|That|Those|His|Her|Its|Their|However|But|And|Also|Such|Another|The (?:latter|former))\b|^(?:Η τελευταία|Ο τελευταίος|Το τελευταίο|Οι τελευταί\p{L}+|Αυτ\p{L}+|(?:Ο|Η|Το|Οι|Τα) \p{L}+ αυτ\p{L}+|Έτσι|Όμως|Ωστόσο|Επίσης|Τότε|Εκεί|Επιπλέον|Επομένως)(?!\p{L})/u.test(x.s) ? 0.5 : 0; list.push({ i, m, k: x.k, p: x.p, near: Math.max(...l.map(z => z.near)), v: l.reduce((a, z) => a + z.v, 0) / m + 0.18 * (m - 1) - lost }); } });
   const out = []; for (const r of list.filter(r => r.near > 0.6).sort((a, b) => b.v - a.v)) { if (out.length >= most + spare) break; if (!out.some(o => o.k === r.k && o.p === r.p)) out.push(r); } if (!out.length || out[0].v < 3.1) return [];
-  const main = out.slice(0, most).filter(r => r.v > out[0].v - 0.75).length;
-  return out.filter((r, j) => j < main || (r.v > out[0].v - 1.3 && (!all[r.i].part || head.test(all[r.i].part)))).map((r, j) => { const l = all.slice(r.i, r.i + r.m), s = l.map(x => x.s).join(' '); return { s, part: l[0].part, page: l[0].page, v: r.v, told: l.some(x => claim(x.s)), ...(j >= main && { more: true }) }; });
+  const top = out[0].v - (kind === 'what' && whole ? 1.2 : 0), main = out.slice(0, most).filter(r => r.v > top - 0.75).length; // what follows an event's first sentence is weighed without its head start
+  return out.filter((r, j) => j < main || (r.v > top - 1.3 && (!all[r.i].part || head.test(all[r.i].part)))).map((r, j) => { const l = all.slice(r.i, r.i + r.m), s = l.map(x => x.s).join(' '); return { s, part: l[0].part, page: l[0].page, v: r.v, told: l.some(x => claim(x.s)), ...(j >= main && { more: true }) }; });
 }
 
 /** What a model in the browser is asked. It sees the sentences and nothing else. */

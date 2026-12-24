@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 3.61.2 (2026-12-24)
+
+- tSearch, "what happened": more than the first sentence of the page about the event is shown.
+- Greek sentences are no longer cut after abbreviations such as "αρ. 4", "κ." or "δηλ.".
+
 ## 3.61.1 (2026-12-24)
 
 - tSearch, "what happened": the answer begins with the first sentence of the page about the event, which says what it was. In Greek it began with a sentence that hung on the one before it.
