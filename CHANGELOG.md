@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.109.0 (2026-12-24)
+
+- tSearch: who won which prize. "Nobel Prize in Physics 1921", "best picture 2020", "how many Oscars does Meryl Streep have", "did Einstein win the Nobel Prize", "Greek Nobel Prize winners", "who has won the most Ballon d'Ors", and in Greek "ποιος πήρε το Νόμπελ Λογοτεχνίας το 1963", "πόσες χρυσές μπάλες έχει ο Μέσι", "Έλληνες νομπελίστες". The six Nobel Prizes come from the prize's own service with the reason of the committee; eight Oscars, the Palme d'Or, the Golden Lion, the Ballon d'Or, the NBA's most valuable player, the Fields Medal, the Turing Award, the Abel, Pritzker and Booker prizes come from Wikidata, with corrections made by hand and written down with their sources. The card says when a prize was declined, why a year has none, and which Oscars are not on the list.
+- The list is collected every six days (`data/prizes`), and "Refresh data" can be started by hand for one folder.
+- Ask from Claude has a tool for them, `prize_winners`.
+
 ## 3.108.0 (2026-12-24)
 
 - tSearch: questions about the planets, the Sun and the Moon have an answer. "How far is Mars" gives the distance of this moment, how long the light takes and the day of the next closest approach, worked out from the orbits that JPL publishes and tested against published oppositions. Also moons, size, a day, a year, temperature, "80 kg on the moon", "biggest planet", "closest planet to Earth", "is Pluto a planet", and the same in Greek: "πόσο απέχει ο Άρης", "πόσα φεγγάρια έχει ο Κρόνος", "μεγαλύτερος πλανήτης".
