@@ -54,6 +54,8 @@ on:
       - "assets/lib/deribit.js"
       - "0dte/history.js"
       - "greek-events/cities.js"
+      - "greece-news-sites/logic.js"
+      - "greece-news-sites/seed.js"
       - "greek-events/food.js"
       - "dev-env-ai/doctor.js"
       - "dev-env-ai/files.js"
@@ -113,6 +115,7 @@ jobs:
           - { name: Tool versions, folder: versions, run: "node scripts/versions.mjs" }
           - { name: Market value, folder: valuation, run: "node scripts/valuation.mjs" }
           - { name: Interest rates, folder: rates, run: "node scripts/rates.mjs" }
+          - { name: Greek news sites, folder: greek-news, run: "node scripts/greek-news.mjs" }
           - { name: Fund holdings, folder: funds, run: "node --max-old-space-size=8192 scripts/funds.mjs && node --max-old-space-size=8192 scripts/funds-past.mjs" }
     steps:
       - uses: actions/checkout@v5

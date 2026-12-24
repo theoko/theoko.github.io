@@ -1,6 +1,6 @@
 # theoko.github.io
 
-My home page and eight projects that run in the browser. There is no server: GitHub Pages serves the files, and each app does its work on the visitor's device.
+My home page and nine projects that run in the browser. There is no server: GitHub Pages serves the files, and each app does its work on the visitor's device.
 
 | Address | What it does | Where its data comes from |
 |---|---|---|
@@ -12,6 +12,7 @@ My home page and eight projects that run in the browser. There is no server: Git
 | [/getmycoat/](https://theoko.github.io/getmycoat/) | Coat check with QR tickets, works offline, in Greek and English for the desk and thirteen languages for guests, with a practice night to try it on; prints the poster, table cards and hanger numbers; a photo of each coat for the desk; one ticket for all the coats of a guest; a list of what to bring when a line is waiting; a picture of the rail with every free and taken hanger; two devices can share one list over the venue's Wi-Fi; peak hours, stay and takings over all nights; how the rest of tonight usually goes and when the hangers run out; how many people a night needs at the desk, half hour by half hour | Stays on the device |
 | [/dev-env-ai/](https://theoko.github.io/dev-env-ai/) | Turns a stack that you type or pick from a list, a project folder, the address of a public GitHub project or a pasted setup guide into an install script for macOS, Windows, Ubuntu, Fedora or Arch and into tasks that VS Code runs step by step, with a second script that takes it all away again, gives the commands that make a new project with any of 29 frameworks and start it, checks what a computer has already, writes a dev container, a Compose file and a CI workflow with matching versions, says which packages of a project have known security holes and which version closes them, and explains a pasted error | Built-in package list; security holes from OSV.dev, only when asked; end-of-support dates daily from endoflife.date, image versions from Docker Hub and the Microsoft registry; optional Ollama or in-browser model |
 | [/filing-search/](https://theoko.github.io/filing-search/) | Finds the sentences of a quarterly report (10-Q) that name a phrase and state an amount. Shows what the filter left out and why, the same words in another order, what each limit would keep, and several companies side by side | A filing that you save from SEC EDGAR and open on the page. The example at the start is made up |
+| [/greece-news-sites/](https://theoko.github.io/greece-news-sites/) | The news sites of Greece in the order of how many people in Greece open them, with the local papers of every region, two years of history, what went up or down in a year, and a look at any other site | The Chrome UX Report by Google (CC BY 4.0) from the monthly files of the Internet Health Report, Wikidata, and a list made by hand; collected when a new month is out |
 
 ## Work on it
 

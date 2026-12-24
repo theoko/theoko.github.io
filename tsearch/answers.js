@@ -10,12 +10,12 @@ export const PROJECTS = [
   { id: 'getmycoat', name: 'GetMyCoat', about: 'A coat check for venues that runs on a phone, with QR codes in place of paper tickets.', keys: 'getmycoat coat check cloakroom qr ticket venue nightclub γκαρνταρομπα' },
   { id: 'dev-env-ai', name: 'Dev Env AI', about: 'Describe your stack and get the install commands for your computer, with an AI model that runs in the page.', keys: 'dev env ai development environment install setup vscode ollama' },
   { id: 'filing-search', name: 'Filing search', about: 'Opens a company’s quarterly report and finds the sentences that name a phrase and state an amount, with the ones that the filter lost.', keys: 'filing search 10-q sec edgar tariff refund quarterly report sentences python' },
+  { id: 'greece-news-sites', name: 'Greece news sites', about: 'The news sites of Greece in the order of how many people in Greece open them, with the local papers of every region and what went up or down in a year.', keys: 'greek news media newspapers local list ranking python εφημεριδεσ ειδησεισ τοπικα νεα' },
 ];
 /** Work that is public on GitHub and has no page here. `old`: finished and archived. Its name is a common word in most cases, so it is found on the projects tab only. */
 export const CODE = [
   { repo: 'os', name: 'teddyOS', about: 'A Linux desktop for every day: Debian with its own search, dock and apps, started in a virtual machine or from a live image.', keys: 'os operating system linux debian desktop gnome utm virtual machine iso' },
   { repo: 'llm-app-build', name: 'supportbot', about: 'An assistant that answers from the documentation of FastAPI and cites it, built from an empty folder one episode at a time.', keys: 'support bot llm app build claude rag bm25 fastapi documentation episodes python' },
-  { repo: 'greece-news-sites', name: 'Greece news sites', about: 'Builds a list of the news sites of Greece from free public sources, ordered by how much they are visited.', keys: 'greek news media newspapers list ranking tranco python εφημεριδεσ ειδησεισ' },
   { repo: 'Kallendr', name: 'Kallendr', about: 'A calendar app for teams.', keys: 'calendar teams android', old: 1 },
   { repo: 'socket-radar-web', name: 'socket-radar', about: 'Reads and steers a radar built on an Arduino Uno from the browser.', keys: 'arduino uno radar socket.io', old: 1 },
   { repo: 'GameEngine', name: 'GameEngine', about: 'A game engine in Java on OpenGL.', keys: 'java opengl game engine', old: 1 },

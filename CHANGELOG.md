@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.63.0 (2026-12-24)
+
+- New: [Greece news sites](https://theoko.github.io/greece-news-sites/), which was public as a Python script only. The news sites of Greece in the order of how many people in Greece open them, by place and by subject, with two years of history, what went up or down in a year, and a spreadsheet to save.
+- The order comes from the Chrome UX Report, which has an open license and a list for Greece alone. The script took it from pages of Similarweb and Ahrefs and from a world list. The report has groups such as "top 1,000" and no order inside them, so sites with the same numbers share a rank and the page says so.
+- To the 117 sites put together by hand come those of Wikidata, and sites among the top 10,000 whose address looks like a news site, which are mostly local papers. The last ones are marked, because nobody has checked them.
+- Any other address can be looked up in the report of the month.
+
 ## 3.62.0 (2026-12-24)
 
 - New: [Filing search](https://theoko.github.io/filing-search/), which was public as a Python script only. Open a company's quarterly report, write a phrase such as "tariff refund", and read the sentences that state an amount. At a limit of 300 characters the script lost the sentence that mattered most, which has 315, so the page shows what was left out and why, the limit to try next, sentences whose amount stands in the sentence after them, and the same words in another order.
