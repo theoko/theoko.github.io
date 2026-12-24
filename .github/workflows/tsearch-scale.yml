@@ -1,0 +1,45 @@
+name: tSearch scale trial
+
+# Builds a search index of many real pages and measures what one search would read from it. Nothing is published or committed: the numbers are in the log.
+# The pages come from the search-index dumps that Wikimedia makes for this purpose, a few files at a time.
+on:
+  push:
+    branches: ["claude/project-thread-q4kt2p"]
+    paths: ["lab/tsearch-scale/**", ".github/workflows/tsearch-scale.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tsearch-scale
+  cancel-in-progress: true
+
+env:
+  DUMP: https://dumps.wikimedia.org/other/cirrus_search_index/20261220
+
+jobs:
+  small:
+    name: Simple English and Greek
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: sudo apt-get install -y -qq lbzip2 > /dev/null; nproc; free -g | head -2; df -h / /mnt
+      - name: Does GitHub Pages answer with a part of a file
+        run: |
+          curl -sS -o /dev/null -D - -H 'Range: bytes=1000000-1004095' https://theoko.github.io/data/tsearch/docs.json | tr -d '\r' | grep -i -E '^(HTTP|content-(range|length|encoding|type)|accept-ranges|access-control|cache-control)'
+          for i in 1 2 3 4 5; do curl -sS -o /dev/null -w '%{time_connect} %{time_starttransfer} %{time_total}\n' -H "Range: bytes=$((i * 70000))-$((i * 70000 + 16383))" https://theoko.github.io/data/tsearch/docs.json; done
+      - name: Read the dumps
+        run: |
+          mkdir -p "$RUNNER_TEMP/pages" && cd lab/tsearch-scale
+          for w in simplewiki elwiki; do
+            for f in $(curl -sSf -A static-index-trial/1.0 "$DUMP/index_name=${w}_content/" | grep -o 'href="[^"]*\.bz2"' | cut -d'"' -f2 | sort -u); do
+              case "$f" in http*) u=$f ;; /*) u=https://dumps.wikimedia.org$f ;; *) u=$DUMP/index_name=${w}_content/$f ;; esac
+              echo "$w ${f##*/}"; curl -sSf -A static-index-trial/1.0 --retry 3 "$u" | lbzip2 -dc | node extract.mjs | gzip -1 >> "$RUNNER_TEMP/pages/$w.gz"
+            done
+          done; ls -la "$RUNNER_TEMP/pages"
+      - run: node --max-old-space-size=12000 lab/tsearch-scale/trial.mjs "$RUNNER_TEMP/far" "$RUNNER_TEMP/pages/simplewiki.gz" "$RUNNER_TEMP/pages/elwiki.gz"
