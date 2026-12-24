@@ -2,7 +2,7 @@
 
 Newest first.
 
-## 3.148.0 (2026-12-24)
+## 3.150.0 (2026-12-24)
 
 - tSearch says what fuel costs: "τιμή βενζίνης", "diesel price in Germany", "τιμή πετρελαίου θέρμανσης", "lpg price greece". The answer has the average price of the week, the one of a week and a year before, the place among the countries of the European Union, the highest price since the list began and a line of three years. "Cheapest petrol in Europe" puts all countries in order, "petrol price Italy vs Greece" two next to each other
 - tSearch counts the fuel of a drive ("fuel cost 500 km") with the average price in Greece of that week, for petrol and diesel, instead of a guess
@@ -31,6 +31,12 @@ Newest first.
 - "Γιατί χασμουριόμαστε", "γιατί γαβγίζουν οι σκύλοι" and "γιατί βρέχει": when the Greek Wikipedia does not say, tSearch asks the English one. The words are translated with Wiktionary, and the card says which question it asked. A word that the dictionary does not have means no answer
 - The page of one named thing no longer answers for all of them: the Dead Sea for "why is the sea salty", the Bronze Age for "why do we age", the Chihuahua for "why do dogs bark"
 - "Where do penguins live", "πού ζουν οι πιγκουίνοι", "when did the dinosaurs go extinct", "ποιος έχτισε τον Παρθενώνα" and "which country has the most lakes" are answered with the sentences of whole Wikipedia pages when Wikidata has no answer. "Where" needs a sentence with a place, "when" one with a date, "who" one with a name that the question does not have, and "which" one that has everything the question asks for. When no sentence has it, nothing is shown
+
+## 3.149.0 (2026-12-24)
+
+- tSearch can search a third index with all other pages of the English Wikipedia, about 6.8 million, as soon as that is published. It stands on Cloudflare R2 at index.teddysearch.com and is made from Wikimedia's weekly files. The page says of which day the less known pages are. When that host does not answer, the 500,060 best known pages answer alone and the page says so. The map still shows only those.
+- tSearch understands long questions better, by general rules. The name of a page inside a question asks for that page: "who sang take me to church" is about Take Me to Church. A word is corrected in a longer question only when the corrected words find a page that fits better, so "gonna" stays "gonna". The best of the pages that come with the site counts by how much of the question it has.
+- Measured on 1,656 questions that people typed into Google (MKQA by Apple): the answer stands in the title or the opening of the first page for 25%, up from 18%, among the first three for 39%, up from 36%, and among the first ten for 50%, up from 48%. The 258 searches that the order was made with stay as good as they were, with 218 first.
 
 ## 3.147.0 (2026-12-24)
 
