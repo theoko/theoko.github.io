@@ -2,6 +2,8 @@ import { $, h, fill, toast, download, safeUrl } from '../assets/lib/dom.js';
 import { toCsv } from '../assets/lib/csv.js';
 import { BEFORE, SAMPLE } from './sample.js';
 import { before, changeTable, changes, differ } from './changes.js';
+import { textOf } from './open.js';
+import { subjectsBox } from './subjects-box.js';
 import { limits, marked, near, next, phrases, read, search, table } from './search.js';
 
 const out = $('#out'), form = $('#form'), nf = n => n.toLocaleString('en-US'), many = (n, one, more = one + 's') => `${nf(n)} ${n === 1 ? one : more}`;
@@ -10,12 +12,12 @@ let files = [], at = 0;
 const options = () => ({ phrases: phrases($('#phrase').value), max: +$('#max').value, need: $('#need').value });
 
 function put(name, source, own = true) {
-  const doc = read(source), label = doc.company || name.replace(/\.(html?|txt|xml)$/i, ''); if (!doc.blocks.length) return `${name}: no text in it.`; if (own) files = files.filter(f => f.own); const old = files.findIndex(f => f.name === label && f.period === doc.period), f = { name: label, period: doc.period, doc, own }; if (old >= 0) files[old] = f; else files.push(f); at = old >= 0 ? old : files.length - 1;
+  const doc = read(source), label = doc.company || name.replace(/\.(html?|txt|xml|pdf|docx)$/i, ''); if (!doc.blocks.length) return `${name}: no text in it.`; if (own) files = files.filter(f => f.own); const old = files.findIndex(f => f.name === label && f.period === doc.period), f = { name: label, period: doc.period, doc, own }; if (old >= 0) files[old] = f; else files.push(f); at = old >= 0 ? old : files.length - 1;
 }
 /** Two made-up quarters of one company, so that the page can show both the filter and the comparison. */
 const example = () => { put('example', BEFORE, false); put('example', SAMPLE, false); };
 async function open(list) {
-  const bad = []; for (const f of list) { if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') bad.push(`${f.name}: a PDF cannot be read here. Save the page of the filing as HTML or as text.`); else if (f.size > 40e6) bad.push(`${f.name}: larger than 40 MB.`); else { const e = put(f.name, await f.text()); if (e) bad.push(e); } }
+  const bad = []; for (const f of list) { if (f.size > 40e6) { bad.push(`${f.name}: larger than 40 MB.`); continue; } try { const e = put(f.name, await textOf(f.name, new Uint8Array(await f.arrayBuffer()))); if (e) bad.push(e); } catch (e) { bad.push(`${f.name}: ${e.message}`); } }
   draw(); if (bad.length) toast(bad.join(' '), 7000); else if (list.length) out.scrollIntoView({ block: 'start' });
 }
 
@@ -37,14 +39,15 @@ const metric = (k, v) => h('div', {}, h('dt', {}, k), h('dd', {}, nf(v)));
 
 function draw() {
   const o = options(), l = o.phrases, all = files.map(f => ({ ...f, hits: search(f.doc, o) })), f = all[at]; if (!f) return fill(out, h('div', { class: 'panel empty' }, 'Open a filing to search it.'));
-  if (!l.length) return fill(out, h('div', { class: 'panel empty' }, 'Write a phrase to look for.'));
-  const kept = f.hits.filter(x => !x.why), left = f.hits.filter(x => x.why), more = next(f.hits), other = near(f.doc, l), count = w => f.hits.filter(x => x.why === w).length, old = before(files, f);
+  const older = before(files, files[at]); if (!l.length) return fill(out, h('div', { class: 'panel empty' }, 'Write a phrase to look for.'), h('h2', {}, f.name), subjectsBox(f.doc, older));
+  const kept = f.hits.filter(x => !x.why), left = f.hits.filter(x => x.why), more = next(f.hits), other = near(f.doc, l), count = w => f.hits.filter(x => x.why === w).length, old = older;
   fill(out,
     !f.own && h('div', { class: 'note warn' }, 'This filing is made up, and so is every number in it. It shows what the page does. Open a real one to search it.'),
     all.length > 1 && h('div', { class: 'tw' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Company'), h('th', {}, 'Period ended'), h('th', { class: 'r' }, 'Sentences'), h('th', { class: 'r' }, 'Kept'), h('th', { 'aria-label': 'Remove' }))), h('tbody', {}, all.map((x, i) => h('tr', {}, h('td', {}, i === at ? h('b', {}, x.name) : h('button', { class: 'th', style: 'text-decoration:underline', onclick: () => { at = i; draw(); } }, x.name)), h('td', {}, x.period || '—'), h('td', { class: 'r' }, nf(x.hits.length)), h('td', { class: 'r' }, nf(x.hits.filter(y => !y.why).length)), h('td', { class: 'r' }, h('button', { class: 'th', 'aria-label': `Remove ${x.name}`, onclick: () => { files.splice(i, 1); at = Math.max(0, Math.min(at, files.length - 1)); if (!files.length) example(); draw(); } }, '✕'))))))),
     h('div', { class: 'row between' }, h('div', {}, h('h2', {}, f.name), f.period && h('p', { class: 'muted small', style: 'margin-top:6px' }, `Period ended ${f.period}`)), f.hits.length > 0 && h('button', { class: 'btn sm', onclick: () => download('filing-search.csv', toCsv(table(all)), 'text/csv') }, 'Save as a spreadsheet')),
     h('dl', { class: 'metrics', style: 'margin:0' }, metric('Different sentences', f.hits.length), metric('Kept', kept.length), metric('Without an amount', count('bare')), metric('Too long', count('long'))),
     old ? since(f, old, l) : f.own && f.period && h('p', { class: 'muted small' }, 'Open the report of the quarter before as well, and the page shows which sentences are new, gone or reworded.'),
+    subjectsBox(f.doc, old),
     more && h('div', { class: 'note' }, `The limit of ${nf(o.max)} characters drops ${many(count('long'), 'sentence')} with an amount. ${count('long') === 1 ? 'It' : 'The shortest'} has ${nf(more.length)}. `, h('button', { class: 'th', style: 'text-decoration:underline;color:var(--fg)', onclick: () => { const s = $('#max'); s.value = [...s.options].map(x => +x.value).find(v => v > more.length) || 0; draw(); } }, 'Raise the limit')),
     kept.length ? kept.map(x => passage(x, l)) : h('div', { class: 'panel empty' }, f.hits.length ? 'The phrase is there, and no sentence passes the filter. Look at what was left out.' : 'The phrase is nowhere in this filing.'),
     kept.length > 0 && h('p', { class: 'muted small' }, 'Read each sentence before you use its number. A sentence with several amounts often names a total and its parts, and the same event can be told for a quarter in one place and for the year so far in another.'),
