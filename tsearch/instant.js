@@ -4,7 +4,7 @@
 import { amount, fold, greek } from './figures.js';
 import { sum } from './sums.js';
 import { convert } from './units.js';
-import { dates } from './calendar.js'; import { cityTime, zones } from './zones.js'; import { handy } from './handy.js'; import { lexicon } from './lexicon.js';
+import { dates } from './calendar.js'; import { cityTime, zones } from './zones.js'; import { handy } from './handy.js'; import { lexicon } from './lexicon.js'; import { coins as coinOf } from './coins.js'; import { quakes } from './quakes.js'; import { paint } from './paint.js';
 export { show } from './figures.js'; export { calc } from './sums.js'; export { convert } from './units.js'; export { dates, western } from './calendar.js';
 
 // ---------- money ----------
@@ -38,7 +38,7 @@ const AT = '(?:στην |στη |στον |στο |στισ |στα |στουσ 
 /** The question behind a search, or null. `today` is the visitor's own date, YYYY-MM-DD. */
 export function instant(text, today) {
   const q = text.trim().replace(/\s+/g, ' ').replace(/\s*[;\u037e]+$/, ''); if (!q || q.length > 90) return null; let v, m;
-  if ((v = sum(q))) { const { text: shown, ...x } = v; return { kind: 'sum', ...x, shown, text: q.replace(/\s*=?\s*\??$/, '') }; } if ((v = convert(q))) return { kind: 'unit', ...v }; if ((v = money(q))) return (m = fixed(v)) ? { kind: 'unit', ...m } : v.from in GONE || v.to in GONE ? null : { kind: 'money', ...v }; if ((v = dates(q, today))) return v; if ((v = zones(q))) return v; if ((v = handy(q, today))) return v;
+  if ((v = sum(q))) { const { text: shown, ...x } = v; return { kind: 'sum', ...x, shown, text: q.replace(/\s*=?\s*\??$/, '') }; } if ((v = coinOf(q))) return { kind: 'coin', ...v }; if ((v = paint(q))) return { kind: 'paint', ...v }; if ((v = quakes(q))) return { kind: 'quake', ...v }; if ((v = convert(q))) return { kind: 'unit', ...v }; if ((v = money(q))) return (m = fixed(v)) ? { kind: 'unit', ...m } : v.from in GONE || v.to in GONE ? null : { kind: 'money', ...v }; if ((v = dates(q, today))) return v; if ((v = zones(q))) return v; if ((v = handy(q, today))) return v;
   // The words of a place keep their accents and capitals, so match on a folded copy and cut the original at the same spot.
   const f = [...q].map(c => fold(c) || c).join(''), tail = part => { const i = f.lastIndexOf(part); return clean(f.length === q.length && i >= 0 ? q.slice(i, i + part.length) : part); };
   if ((m = /^(?:what(?:'s| is) the )?(?:current |local )?time(?: is it)?(?: now| right now)? (?:in|at) (.+)$/.exec(f)) || (m = /^what time is it (?:now )?in (.+)$/.exec(f)) || (m = new RegExp(`^(?:τι )?ωρα (?:ειναι )?(?:τωρα )?${AT}(.+)$`).exec(f))) { const p = tail(m[1]); if (p.length > 1 && !/^(ειναι|τωρα)$/.test(fold(p))) return { kind: 'time', place: p }; }
