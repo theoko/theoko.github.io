@@ -1,4 +1,4 @@
-// The two tools about days: Greek name days and the hours of the stock market in New York.
+// The three tools about days: Greek name days, the hours of the stock market in New York and public holidays.
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import { AskError, TOOLS, asker } from '../tsearch/ask.js';
 const at = iso => { const a = asker(async () => { throw new Error('these tools need no data'); }, () => Date.parse(iso)); return (name, args = {}) => a.run(name, args); };
 
@@ -15,4 +15,8 @@ test('the market: open, closed after a half day, before the opening, and one day
   const ask = at('2026-12-24T16:00Z'); assert.equal(await ask('market_hours', { date: '2027-01-01' }), 'Friday 2027-01-01: closed, New Year’s Day.'); assert.match(await ask('market_hours', { date: '2027-03-15' }), /15:30 to 22:00 in Athens/, 'New York changes its clocks two weeks before Athens');
 });
 test('the page for Claude has an example for every tool', () => { const text = fs.readFileSync(new URL('../tsearch/claude.js', import.meta.url), 'utf8'); for (const t of TOOLS) assert.match(text, new RegExp(`[{ ]${t.name}: \\{`), t.name); });
-test('both stand in the list that an assistant reads', () => { for (const n of ['greek_name_days', 'market_hours']) assert.ok(TOOLS.some(t => t.name === n)); });
+test('public holidays: the year, the day off for a weekend, long weekends, and a country without rules', async () => {
+  const ask = at('2026-12-24T10:00Z'), gr = await ask('public_holidays', { country: 'Greece', year: 2027 }); for (const x of ['Public holidays in Greece, 2027:', '- Monday 2027-03-15: Clean Monday, in private firms only by custom', '- Friday 2027-04-30 to Monday 2027-05-03: 4 days', 'The ministry of labour can move May Day 2027']) assert.ok(gr.includes(x), x);
+  assert.match(await ask('public_holidays', { country: 'UK', year: 2027 }), /England and Wales, 2027:[\s\S]*Monday 2027-12-27: Christmas Day, the day off for Saturday 2027-12-25/); assert.match(await ask('public_holidays', { country: 'cy' }), /in Cyprus, 2026:/); await assert.rejects(ask('public_holidays', { country: 'Spain' }), AskError);
+});
+test('all three stand in the list that an assistant reads', () => { for (const n of ['greek_name_days', 'market_hours', 'public_holidays']) assert.ok(TOOLS.some(t => t.name === n)); });

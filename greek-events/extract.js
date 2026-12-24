@@ -1,6 +1,6 @@
 // Finds events in web pages (schema.org JSON-LD) and calendar feeds (iCalendar), and writes them back out as one calendar.
 // An event: { title, start, end, allDay, place, url, about, kind, source }. start and end are local wall time in the city, "2026-12-25T09:00" or "2026-12-25".
-import { BUSINESS, CHURCH, GROUPS, OUTING, WEEKLY, atItsHour, bookings, isSaintsDay, unglued, withoutHelpers, VIGIL } from './kinds.js';
+import { BUSINESS, CHURCH, GROUPS, OUTING, WEEKLY, atItsHour, bookings, isSaintsDay, unglued, withoutHelpers, VIGIL } from './kinds.js'; import { CLUBS, EMPTY, GOSPEL, NAME_DAY, OWN, forGuests } from './routine.js';
 const pad = n => String(n).padStart(2, '0');
 const fmts = new Map();
 const fmt = tz => { if (!fmts.has(tz)) fmts.set(tz, new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })); return fmts.get(tz); };
@@ -62,9 +62,9 @@ const WORSHIP = /^\W*(divine lit|orthros|((solemn|great|festal|festive|hierarch\
 const isOuting = t => SPECIAL.test(t) || OUTING.test(t), known = w => { const t = plain(w); return isOuting(t) || [SERVICE, CHURCH, REGULAR, WEEKLY, FEAST, ROUTINE].some(r => r.test(t)) || GROUP.test(w); };
 export function kindOf(title) {
   // "Fundraiser Glendi (no classes)" is the glendi. What a bracket calls off is something else.
-  const t = plain(title), own = t.replace(/\((?:no|regular) [^)]*\)/g, ' '), busy = x => (ROUTINE.test(x) || BUSINESS.test(x)) && !HELD.test(x);
+  const t = plain(title), own = t.replace(/\((?:no|regular) [^)]*\)/g, ' '), busy = x => (ROUTINE.test(x) || BUSINESS.test(x) || OWN.test(x)) && !HELD.test(x);
   if (VIGIL.test(t) || (WORSHIP.test(t) && !MEAL.test(t))) return 'service'; if (PUPILS.test(t)) return 'regular'; if (busy(own !== t && isOuting(own) ? own : t)) return 'regular'; if (isOuting(t)) return 'event';
-  return /\b(labor|memorial) day\b/.test(t) || GROUPS.test(t) ? 'regular' : SERVICE.test(t) || CHURCH.test(t) ? 'service' : REGULAR.test(t) || WEEKLY.test(t) ? 'regular' : FEAST.test(t) ? 'service' : 'event';
+  return /\b(labor|memorial) day\b/.test(t) || GROUPS.test(t) ? 'regular' : SERVICE.test(t) || CHURCH.test(t) || GOSPEL.test(t) ? 'service' : REGULAR.test(t) || WEEKLY.test(t) || CLUBS.test(t) ? 'regular' : FEAST.test(t) ? 'service' : 'event';
 }
 /** Phone numbers, meeting codes and e-mail addresses in a description belong to volunteers. The link leads to the organizer's own page. */
 // A filled-in booking form pasted into a calendar says who booked the hall, so its text is left out.
@@ -96,7 +96,7 @@ export function classify(list) {
   const names = new Map(), isName = e => e.allDay && !e.place && NAMES.test(e.title); for (const e of list) if (isName(e)) names.set(e.source, (names.get(e.source) || 0) + 1); const taken = bookings(list, known);
   // Where a calendar has the saint of nearly every day, “Brigid of Ireland” on a whole day is one of them.
   const saints = new Map(); for (const e of list) if (e.allDay && !e.place && (e.kind === 'service' || isDayOf(e))) saints.set(e.source, (saints.get(e.source) || 0) + 1); const oneMore = e => e.allDay && !e.place && saints.get(e.source) > 19 && SAINTLY.test(e.title) && !isOuting(plain(e.title)) && ![REGULAR, WEEKLY, ROUTINE, BUSINESS, GROUPS].some(r => r.test(plain(e.title)));
-  const clear = list.filter(e => !taken.has(e)).map(e => ({ ...e, title: withoutHelpers(withoutNames(e.title)) })).filter(e => { const t = plain(e.title); return t && !NOTHING.test(t) && !RENTED.test(t) && !ROSTER.test(t) && !departed(e) && !isPerson(e) && !CANCELLED.test(t) && !FAMILY.test(t) && !(isName(e) && names.get(e.source) > 9); }).map(e => ({ ...e, title: calm(plainly(unglued(withoutContacts(e.title) || e.title))), about: FORM.test(e.about) ? '' : withoutHelpers(withoutNames(withoutContacts(e.about.replace(DIAL_IN, '')), true)), place: isMeeting(e.place) ? 'Online' : e.place, kind: e.kind === 'event' && (isDayOf(e) || oneMore(e)) ? 'service' : e.kind === 'event' && often(e) ? 'regular' : e.kind, was: e.title }))
+  const clear = list.filter(e => !taken.has(e)).map(e => ({ ...e, title: withoutHelpers(withoutNames(e.title)) })).filter(e => { const t = plain(e.title); return t && !NOTHING.test(t) && !EMPTY.test(t) && !NAME_DAY.test(t) && !RENTED.test(t) && !ROSTER.test(t) && !departed(e) && !isPerson(e) && !CANCELLED.test(t) && !FAMILY.test(t) && !(isName(e) && names.get(e.source) > 9); }).map(e => ({ ...e, title: calm(plainly(unglued(withoutContacts(e.title) || e.title))), about: FORM.test(e.about) ? '' : withoutHelpers(withoutNames(withoutContacts(e.about.replace(DIAL_IN, '')), true)), place: isMeeting(e.place) ? 'Online' : forGuests(e.place), kind: e.kind === 'event' && (isDayOf(e) || oneMore(e)) ? 'service' : e.kind === 'event' && often(e) ? 'regular' : e.kind, was: e.title }))
     // "The Descent from the Cross3:00 p.m." is known as a service only when its title is clean.
     .map(({ was, ...e }) => atItsHour(e.kind === 'event' && was !== e.title && kindOf(e.title) === 'service' ? { ...e, kind: 'service' } : e));
   // Titles that a name had kept apart, "Sample group, Ann" and "Sample group, Ben", are one and the same now.

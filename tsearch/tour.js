@@ -5,7 +5,7 @@ import { fold } from './text.js';
 export const TOUR = {
   en: [
     ['Numbers', ['15% of 80', '5 miles in km', '100 dollars in euros', 'bitcoin price', 'prime factors of 360']],
-    ['Days and times', ['days until Easter', 'when does winter end', 'days in February 2028', 'time in Tokyo', 'full moon January 2027', 'sunset in Athens', 'name day Maria', 'timer 5 minutes']],
+    ['Days and times', ['days until Easter', 'when does winter end', 'days in February 2028', 'next public holiday in Greece', 'long weekends 2027 UK', 'time in Tokyo', 'full moon January 2027', 'sunset in Athens', 'name day Maria', 'timer 5 minutes']],
     ['One fact', ['capital of Australia', 'how old is Barack Obama', 'population of Greece', 'country code Greece', 'who painted Guernica']],
     ['Yes, no, or how much', ['calories in a banana', 'how fast is a cheetah', 'is Greece in the European Union']],
     ['Lists', ['islands of Greece', 'countries that use the euro', 'what country is +30']],
@@ -18,7 +18,7 @@ export const TOUR = {
   ],
   el: [
     ['Αριθμοί', ['5 μίλια σε χιλιόμετρα', '100 δολάρια σε ευρώ', 'τιμή bitcoin', '50000 δραχμές σε ευρώ']],
-    ['Ημέρες και ώρες', ['πότε είναι το Πάσχα', 'ώρα Τόκιο', 'πανσέληνος Αυγούστου', 'πότε γιορτάζει η Μαρία', 'ποιος γιορτάζει σήμερα']],
+    ['Ημέρες και ώρες', ['πότε είναι το Πάσχα', 'ώρα Τόκιο', 'πανσέληνος Αυγούστου', 'επόμενη αργία', 'τριήμερα 2027', 'πότε γιορτάζει η Μαρία', 'ποιος γιορτάζει σήμερα']],
     ['Ένα στοιχείο', ['πρωτεύουσα της Αυστραλίας', 'πληθυσμός της Ελλάδας', 'ποιος ζωγράφισε την Γκερνίκα']],
     ['Φαγητό', ['πόσες θερμίδες έχει μια μπανάνα', 'πόση πρωτεΐνη έχει το αυγό']],
     ['Κατάλογοι', ['νησιά της Ελλάδας', 'χώρες που έχουν ευρώ', 'ποια χώρα έχει κωδικό +30']],

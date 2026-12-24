@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.107.0 (2026-12-24)
+
+- tSearch: public holidays have an answer. "Public holidays in Greece 2027", "next bank holiday UK", "is Monday a holiday in Greece", "long weekends 2027", and in Greek "αργίες 2027", "επόμενη αργία", "είναι αργία αύριο", "τριήμερα 2027". Thirteen lists, from Greece and Cyprus to the United States and the parts of the United Kingdom, worked out from the rules of each country and tested against the lists published for 2027. The card says which day off stands for a weekend, which ones private firms in Greece keep only by custom, and when the ministry can move May Day.
+- Ask from Claude has a tool for them too, `public_holidays`.
+- Greek Events: groups that meet, matters of the clergy, last days for an order and Sundays known by their Gospel no longer stand among the outings, titles such as "Church event" and the name day of a priest are left out, and a note for the staff no longer stands in the place.
+
 ## 3.106.0 (2026-12-24)
 
 - Dev Env AI: seven more projects, each with the commands that make it, start it and its address: SolidJS, Preact, Three.js with a first scene, a browser extension (with WXT), Docusaurus, MkDocs and Dash. Three.js, MkDocs and Dash also in the version that a request names.
