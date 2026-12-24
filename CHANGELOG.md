@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.63.1 (2026-12-24)
+
+- Greece news sites: 69 sites more, picked by reading the names of the most opened sites of Greece, such as ANT1, Esos, Fos ton Spor, Koini Gnomi of Syros and Sto Nisi of Lesbos. Most of their addresses do not say that they are news sites, so no rule found them.
+- Five addresses of the list made by hand were not opened by anybody in two years. The same titles stand there with the address they have now, such as Open TV at tvopen.gr.
+- New subjects: celebrities, education and local government.
+
 ## 3.63.0 (2026-12-24)
 
 - New: [Greece news sites](https://theoko.github.io/greece-news-sites/), which was public as a Python script only. The news sites of Greece in the order of how often they are opened in Greece, by place and by subject, with two years of history, what went up or down in a year, and a spreadsheet to save.
