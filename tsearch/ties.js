@@ -1,5 +1,5 @@
 // "How does the Gaza war link to World War II?": what Wikipedia's pages say about each other, and which page joins two that say nothing. No DOM, and nothing is asked here: ties-card.js brings the pages.
-import { between, named, relation } from './answers.js';
+import { between, relation } from './answers.js';
 import { sentences } from './engine.js';
 import { fold, tidy, words } from './text.js';
 
@@ -22,10 +22,16 @@ export function asked(query) {
   const plain = [...q].map(c => { const f = fold(c); return f.length === 1 ? f : c; }).join('').replace(/ς/g, 'σ'); for (const r of GREEK) { const m = new RegExp(r.source, 'id').exec(plain); if (m) { const l = [1, 2].map(i => { const s = plain.slice(...m.indices[i]), b = bareGreek(s), at = m.indices[i][0] + s.length - s.trimStart().length + (s.trim().length - b.length); return q.slice(at, at + b.length); }); return l.every(x => x.length > 1 && !NOBODY.test(fold(x))) ? l : null; } } return null;
 }
 
+const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix'];
+/** The page of the index that a whole name stands for, or null. A number at the end may be written the Roman way there. */
+export function whole(engine, name) {
+  const w = words(name), n = w.at(-1), f = engine.names?.find(name)?.find(x => x.from === 0 && x.to === w.length); return engine.titles.get(w.join(' ')) ?? f?.i ?? (/^[1-9]$/.test(n) && w.length > 1 ? engine.titles.get([...w.slice(0, -1), ROMAN[n - 1]].join(' ')) : null) ?? null;
+}
 /** What the card needs for a question, or null: x and y, each with the name that was typed or the title of its page here, and `rel`, how the index joins the two when it has both. */
 export function tied(engine, query) {
-  if (engine.titles.get(words(query).join(' ')) != null) return null; const l = asked(query), own = i => engine.docs[i], one = n => { const f = named(engine, n); return f.length === 1 ? f[0] : null; };
-  let rel = relation(engine, query, sentences); if (!rel && l) { const [a, b] = l.map(one); if (a != null && b != null && a !== b) rel = between(engine, a, b, sentences); } if (!rel && !l) return null;
+  if (engine.titles.get(words(query).join(' ')) != null) return null; const l = asked(query), own = i => engine.docs[i]; let rel = null;
+  // The names of a question have to be the page's whole name: "world war 2" is not the page War.
+  if (l) { const [a, b] = l.map(n => whole(engine, n)); if (a != null && b != null && a !== b) rel = between(engine, a, b, sentences); } else rel = relation(engine, query, sentences); if (!rel && !l) return null;
   const [x, y] = [0, 1].map(k => { const d = rel && own(rel[k ? 'b' : 'a']); return { ...(l && { name: l[k] }), ...(d && !d.note && !d.own && { title: d.t }), ...(d && !l && { name: d.t }) }; }); return { x, y, rel };
 }
 
