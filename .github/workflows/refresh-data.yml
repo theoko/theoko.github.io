@@ -8,6 +8,11 @@ on:
     - cron: "52 16 * * *"
     - cron: "37 20 * * *"
   workflow_dispatch:
+    inputs:
+      only:
+        description: One folder of data/ to collect, such as prizes. Empty for all of them.
+        type: string
+        default: ""
   push:
     paths:
       - ".github/workflows/refresh-data.yml"
@@ -76,6 +81,7 @@ on:
       - "tsearch/seeds.js"
       - "tsearch/names.js"
       - "tsearch/notes.json"
+      - "tsearch/prizes.js"
 
 permissions:
   contents: read
@@ -124,6 +130,7 @@ jobs:
           - { name: Market value, folder: valuation, run: "node scripts/valuation.mjs" }
           - { name: Interest rates, folder: rates, run: "node scripts/rates.mjs" }
           - { name: Greek news sites, folder: greek-news, run: "node scripts/greek-news.mjs" }
+          - { name: Prizes, folder: prizes, run: "node scripts/prizes.mjs" }
           - { name: Fund holdings, folder: funds, run: "node --max-old-space-size=8192 scripts/funds.mjs && node --max-old-space-size=8192 scripts/funds-past.mjs" }
     steps:
       - uses: actions/checkout@v5
@@ -134,10 +141,11 @@ jobs:
         with:
           node-version: 22
       - name: Install PDF tools
-        if: matrix.folder == 'stock-trends' || matrix.folder == 'house'
+        if: (!inputs.only || inputs.only == matrix.folder) && (matrix.folder == 'stock-trends' || matrix.folder == 'house')
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils unzip
       - name: Collect
         id: collect
+        if: ${{ !inputs.only || inputs.only == matrix.folder }}
         continue-on-error: true
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
@@ -145,10 +153,11 @@ jobs:
       - name: Open every page with it
         # GitHub Pages publishes every push at once, so a page that the new data breaks has to be found before.
         id: open
+        if: steps.collect.outcome != 'skipped'
         continue-on-error: true
         run: node scripts/open-pages.mjs
       - name: Save what changed
-        if: steps.open.outputs.broken != 'true'
+        if: steps.collect.outcome != 'skipped' && steps.open.outputs.broken != 'true'
         env:
           FOLDER: ${{ matrix.folder }}
           NAME: ${{ matrix.name }}
@@ -171,7 +180,7 @@ jobs:
     # The lines on the home page come from what the jobs above wrote.
     name: Home page
     needs: [due, collect]
-    if: always() && needs.due.outputs.go == 'true'
+    if: always() && needs.due.outputs.go == 'true' && !inputs.only
     runs-on: ubuntu-latest
     permissions:
       contents: write
