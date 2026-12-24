@@ -1,27 +1,39 @@
 // The place where your files are read: a frame that the browser has cut off from the network and from the rest of the page. In teddyOS the system does this with a namespace that has no network.
 // The frame gets the files and the question through one channel, and gives back titles, the beginning of the text, and scores.
 const INSIDE = `
-let files = []; const port = await new Promise(ok => addEventListener('message', e => ok(e.ports[0]), { once: true }));
+let files = [], round = 0; const port = await new Promise(ok => addEventListener('message', e => ok(e.ports[0]), { once: true }));
 const jobs = {
-  async take(list, told) { files = []; let bad = 0; for (let i = 0; i < list.length; i += 40) { files.push(...(await Promise.all(list.slice(i, i + 40).map(async f => { try { return { name: f.name, path: f.path, file: f.file, head: (await f.file.slice(0, 16000).text()).slice(0, 4000) }; } catch { bad++; return null; } }))).filter(Boolean)); told(Math.min(i + 40, list.length)); } return { read: files.length, bad }; },
+  async take(list, told) { files = []; round++; let bad = 0; for (let i = 0; i < list.length; i += 40) { files.push(...(await Promise.all(list.slice(i, i + 40).map(async f => { if (paper(f.name, 0)) return { name: f.name, path: f.path, file: f.file, head: '', paper: true }; try { return { name: f.name, path: f.path, file: f.file, head: (await f.file.slice(0, 16000).text()).slice(0, 4000) }; } catch { bad++; return null; } }))).filter(Boolean)); told(Math.min(i + 40, list.length)); } return { read: files.length, bad, papers: files.filter(f => f.paper).length }; },
+  // Documents such as PDF and Word take longer, so they are read after the folder is open, the small ones first. Another folder stops it.
+  async papers(told) {
+    const mine = ++round, l = files.filter(f => f.paper && f.text === undefined).sort((a, b) => a.file.size - b.file.size), bad = []; let done = 0;
+    for (const f of l) { let text = '', pages = [], why = ''; try { ({ text, pages } = written((await readFile(f.path, new Uint8Array(await f.file.arrayBuffer()))).docs)); } catch (e) { why = e.message || 'it cannot be read'; } if (mine !== round) return null; Object.assign(f, { text, pages, why, head: text.slice(0, 4000) }); if (why) bad.push({ path: f.path, why }); told(++done); await new Promise(r => setTimeout(r)); }
+    return { read: l.length - bad.length, bad };
+  },
   search: (question, limit) => searchFiles(question, files, limit),
   // The search above knows the beginning of each file. This one reads the rest too, for as long as it is given.
   async deep(question, limit, seen, most) {
-    const want = terms(question), out = [], known = new Set(seen), l = want.length ? files.filter(f => f.file.size > 4000 && !known.has(f.path)) : [], end = Date.now() + most; let done = 0;
-    for (; done < l.length && Date.now() < end; done += 20) await Promise.all(l.slice(done, done + 20).map(async f => { try { const x = within(want, await f.file.text()); if (x) out.push({ title: f.name, url: f.path, source: 'your files', ...x }); } catch { /* it is gone or cannot be read */ } }));
+    const want = terms(question), out = [], known = new Set(seen), l = want.length ? files.filter(f => (f.paper ? (f.text || '').length : f.file.size) > 4000 && !known.has(f.path)) : [], end = Date.now() + most; let done = 0;
+    for (; done < l.length && Date.now() < end; done += 20) await Promise.all(l.slice(done, done + 20).map(async f => { try { const x = within(want, f.paper ? f.text : await f.file.text()); if (x) out.push({ title: f.name, url: f.path, source: 'your files', page: pageAt(f.pages, x.line), ...x }); } catch { /* it is gone or cannot be read */ } }));
     return { results: out.sort((a, b) => b.words - a.words || b.times - a.times).slice(0, limit), read: Math.min(done, l.length), of: l.length };
   },
-  async open(path, line = 0) { const f = files.find(x => x.path === path); if (!f) throw new Error('it is not there any more'); if (line > 30) { const l = (await f.file.text()).split('\\n'), from = line - 15, text = l.slice(from - 1).join('\\n'); return { text: text.slice(0, 200000), more: text.length > 200000, from }; } const text = await f.file.slice(0, 400000).text(); return { text: text.slice(0, 200000), more: f.file.size > 400000 || text.length > 200000 }; },
+  async open(path, line = 0) {
+    const f = files.find(x => x.path === path); if (!f) throw new Error('it is not there any more'); if (f.paper && f.text === undefined) throw new Error('it is still being read, try again in a moment'); if (f.why) throw new Error(f.why);
+    if (line > 30) { const l = (f.paper ? f.text : await f.file.text()).split('\\n'), from = line - 15, text = l.slice(from - 1).join('\\n'); return { text: text.slice(0, 200000), more: text.length > 200000, from, page: pageAt(f.pages, from) }; } const text = f.paper ? f.text : await f.file.slice(0, 400000).text(); return { text: text.slice(0, 200000), more: f.file.size > 400000 && !f.paper || text.length > 200000, paper: f.paper };
+  },
   async out(address) { try { await fetch(address, { mode: 'no-cors', cache: 'no-store' }); return 'open'; } catch { return 'closed'; } },
 };
 port.onmessage = async ({ data: { id, job, args } }) => { try { port.postMessage({ id, value: await jobs[job](...args, n => port.postMessage({ id, told: n })) }); } catch (e) { port.postMessage({ id, error: e.message }); } }; port.postMessage({ ready: true });`;
-/** The page inside the frame. `engine` is the text of engine.js, without anything that it would have to load. */
-export const page = engine => `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'"><script type="module">${(engine.replace(/^export /gm, '') + INSIDE).replace(/<\/(?=script)/gi, '<\\/')}</script>`;
+const bare = s => s.replace(/^import [^;\n]*;[ \t]*$/gm, '').replace(/^export /gm, '');
+/** The readers of documents from the texts of tsearch/pdf.js and tsearch/files.js. Each stands in a room of its own, because two files may use one name for different things. */
+export const reading = (pdf, files) => `const { readFile } = (() => { const { readPdf } = (() => {\n${bare(pdf)}\nreturn { readPdf }; })();\n${bare(files)}\nreturn { readFile }; })();\n`;
+/** The page inside the frame. `code` is the text of engine.js and of the readers, without anything that they would have to load. */
+export const page = code => `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'"><script type="module">${(bare(code) + INSIDE).replace(/<\/(?=script)/gi, '<\\/')}</script>`;
 
-export async function box(engine) {
-  const frame = document.createElement('iframe'); frame.setAttribute('sandbox', 'allow-scripts'); frame.hidden = true; frame.title = 'The part of teddyOS that reads your files'; frame.srcdoc = page(engine); const { port1, port2 } = new MessageChannel(), wait = new Map(); let n = 0;
+export async function box(code) {
+  const frame = document.createElement('iframe'); frame.setAttribute('sandbox', 'allow-scripts'); frame.hidden = true; frame.title = 'The part of teddyOS that reads your files'; frame.srcdoc = page(code); const { port1, port2 } = new MessageChannel(), wait = new Map(); let n = 0;
   await new Promise((ok, no) => { const late = setTimeout(() => no(new Error('the part that reads files did not start')), 10000); port1.onmessage = () => { clearTimeout(late); ok(); }; frame.onload = () => frame.contentWindow.postMessage('start', '*', [port2]); document.body.append(frame); });
   port1.onmessage = ({ data: { id, told, value, error } }) => { const w = wait.get(id); if (!w) return; if (told !== undefined) return w.said?.(told); wait.delete(id); error ? w.no(new Error(error)) : w.ok(value); };
   const ask = (job, args, said) => new Promise((ok, no) => { wait.set(++n, { ok, no, said }); port1.postMessage({ id: n, job, args }); });
-  return { take: (list, said) => ask('take', [list], said), search: (question, limit = 10) => ask('search', [question, limit]), deep: (question, seen, limit = 10, most = 8000) => ask('deep', [question, limit, seen, most]), open: (path, line = 0) => ask('open', [path, line]), out: address => ask('out', [address]) };
+  return { take: (list, said) => ask('take', [list], said), papers: said => ask('papers', [], said), search: (question, limit = 10) => ask('search', [question, limit]), deep: (question, seen, limit = 10, most = 8000) => ask('deep', [question, limit, seen, most]), open: (path, line = 0) => ask('open', [path, line]), out: address => ask('out', [address]) };
 }

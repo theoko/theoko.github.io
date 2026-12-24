@@ -1,4 +1,4 @@
-// The visitor's own files as pages for the search: text, Markdown, web pages, PDF, Word, OpenDocument, EPUB, bookmarks and lists of pages in JSON. No DOM here.
+// The visitor's own files as pages for the search: text, Markdown, web pages, PDF, Word, PowerPoint, Excel, OpenDocument, EPUB, bookmarks and lists of pages in JSON. No DOM here.
 // Every file is read in the page. What comes out is text only, so nothing inside a file can run.
 import { readPdf } from './pdf.js';
 
@@ -37,7 +37,37 @@ async function fromWord(b) {
   const z = unzip(b), x = await z.text('word/document.xml'), core = await z.text('docProps/core.xml'); if (!x) throw new FileError('This is no Word document.');
   const text = [...x.matchAll(/<w:p[ >][\s\S]*?<\/w:p>/g)].map(([p]) => { const t = flat([...p.matchAll(/<w:t(?: [^>]*)?>([^<]*)<\/w:t>|<w:(tab|br)\b[^>]*>/g)].map(m => (m[2] ? ' ' : letters(m[1]))).join('')), h = /<w:pStyle w:val="(?:Heading|heading|Title|Überschrift|Titre|berschrift)(\d?)/.exec(p); return t && (h ? `${'#'.repeat(+h[1] || 1)} ${t}` : t); }).filter(Boolean).join('\n\n'); return { title: flat(letters(/<dc:title>([^<]*)</.exec(core)?.[1] || '')), text };
 }
-async function fromOpen(b) { const z = unzip(b), x = await z.text('content.xml'); if (!x) throw new FileError('This is no OpenDocument text.'); return { title: '', text: [...x.matchAll(/<text:(h|p)\b[^>]*>([\s\S]*?)<\/text:\1>/g)].map(m => { const t = flat(inner(m[2], 'text')); return t && (m[1] === 'h' ? `# ${t}` : t); }).filter(Boolean).join('\n\n') }; }
+/** OpenDocument: a text as it is, a table row by row under the name of its sheet, a presentation slide by slide. */
+async function fromOpen(b, kind) {
+  const z = unzip(b), x = await z.text('content.xml'); if (!x) throw new FileError('This is no OpenDocument file.'); const lines = s => [...s.matchAll(/<text:(h|p)\b[^>]*?(?:\/>|>([\s\S]*?)<\/text:\1>)/g)].map(m => [m[1], flat(inner(m[2] || '', 'text'))]).filter(l => l[1]);
+  if (kind === 'ods') { const out = []; let n = 0; for (const [, tag, sheet] of x.matchAll(/<table:table\b([^>]*)>([\s\S]*?)<\/table:table>/g)) { out.push(`# ${letters(/\btable:name="([^"]*)"/.exec(tag)?.[1] || '')}`); for (const [row] of sheet.matchAll(/<table:table-row\b[^>]*[^/]>[\s\S]*?<\/table:table-row>/g)) { if (++n > MOST) break; const l = lines(row).map(c => c[1]); if (l.length) out.push(l.join(', ')); } } return { text: out.join('\n\n') }; }
+  if (kind === 'odp') return { slides: [...x.matchAll(/<draw:page\b[^>]*>([\s\S]*?)<\/draw:page>/g)].map(([, s]) => { const own = s.replace(/<presentation:notes\b[\s\S]*?<\/presentation:notes>/g, ''), head = /<draw:frame\b[^>]*\bpresentation:class="title"[^>]*>([\s\S]*?)<\/draw:frame>/.exec(own); return { head: head ? lines(head[1]).map(l => l[1]).join(' ') : '', lines: lines(head ? own.replace(head[0], '') : own).map(l => l[1]) }; }) };
+  return { text: lines(x).map(([h, t]) => (h === 'h' ? `# ${t}` : t)).join('\n\n') };
+}
+/** What the relations of an Office file point to: id => path inside the zip. */
+async function wires(z, path) { const dir = path.replace(/[^/]*$/, ''), x = await z.text(`${dir}_rels/${base(path)}.rels`), at = (t, k) => letters(new RegExp(`\\b${k}="([^"]*)"`).exec(t)?.[1] || ''); return new Map([...x.matchAll(/<Relationship\b[^>]*>/g)].map(([t]) => { const to = at(t, 'Target'); let p = to.startsWith('/') ? to.slice(1) : dir + to; while (/[^/]+\/\.\.\//.test(p)) p = p.replace(/[^/]+\/\.\.\//, ''); return [at(t, 'Id'), p]; })); }
+/** A presentation: one entry for each slide, in the order they are shown, with its title as heading. */
+async function fromSlides(b) {
+  const z = unzip(b), main = await z.text('ppt/presentation.xml'); if (!main) throw new FileError('This is no PowerPoint presentation.'); const to = await wires(z, 'ppt/presentation.xml'), out = [];
+  for (const [, id] of main.matchAll(/<p:sldId\b[^>]*?\br:id="([^"]+)"/g)) {
+    const x = await z.text(to.get(id) || ''), lines = []; let head = '';
+    for (const [shape] of x.matchAll(/<p:sp[ >][\s\S]*?<\/p:sp>|<a:tbl[ >][\s\S]*?<\/a:tbl>/g)) { const title = /<p:ph\b[^>]*\btype="(?:title|ctrTitle)"/.test(shape), l = [...shape.matchAll(/<a:p[ >][\s\S]*?<\/a:p>/g)].map(([p]) => flat([...p.matchAll(/<a:t(?: [^>]*)?>([^<]*)<\/a:t>|<a:br\b[^>]*>/g)].map(m => (m[1] == null ? ' ' : letters(m[1]))).join(''))).filter(Boolean); if (title && !head) head = l.join(' '); else lines.push(...l); }
+    out.push({ head, lines });
+  } return out;
+}
+/** Which styles of a workbook show a number as a day: Excel keeps a day as the count of days since 1900, and only the style tells. */
+function dayStyles(x) {
+  const own = new Map([...x.matchAll(/<numFmt\b[^>]*>/g)].map(([t]) => [/\bnumFmtId="(\d+)"/.exec(t)?.[1], letters(/\bformatCode="([^"]*)"/.exec(t)?.[1] || '').replace(/"[^"]*"|\[[^\]]*\]|\\./g, '')]));
+  return [...(/<cellXfs\b[^>]*>([\s\S]*?)<\/cellXfs>/.exec(x)?.[1] || '').matchAll(/<xf\b[^>]*>/g)].map(([t]) => { const id = /\bnumFmtId="(\d+)"/.exec(t)?.[1]; return own.has(id) ? /[dy]/i.test(own.get(id)) : (+id >= 14 && +id <= 17) || id === '22'; });
+}
+/** A workbook as text: the name of each sheet as a heading and each row as a line. Days are written 2026-03-14. */
+async function fromSheets(b) {
+  const z = unzip(b), main = await z.text('xl/workbook.xml'); if (!main) throw new FileError('This is no Excel workbook.'); const to = await wires(z, 'xl/workbook.xml'), days = dayStyles(await z.text('xl/styles.xml')), zero = Date.UTC(1899, 11, 30) + (/\bdate1904="(?:1|true)"/.test(main) ? 1462 * 864e5 : 0), day = v => (v >= 1 && v < 2958466 ? new Date(zero + Math.floor(v) * 864e5).toISOString().slice(0, 10) : v), said = x => letters([...x.matchAll(/<t(?: [^>]*)?>([^<]*)<\/t>/g)].map(m => m[1]).join('')), shared = [...(await z.text('xl/sharedStrings.xml')).matchAll(/<si>([\s\S]*?)<\/si>|<si\/>/g)].map(m => said((m[1] || '').replace(/<rPh\b[\s\S]*?<\/rPh>/g, ''))), out = []; let n = 0;
+  for (const [tag] of main.matchAll(/<sheet\b[^>]*>/g)) {
+    const name = letters(/\bname="([^"]*)"/.exec(tag)?.[1] || ''), x = await z.text(to.get(/\br:id="([^"]+)"/.exec(tag)?.[1]) || ''); out.push(`# ${name}`);
+    for (const [, row] of x.matchAll(/<row\b[^>]*[^/]>([\s\S]*?)<\/row>/g)) { if (++n > MOST) break; const cells = [...row.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)].map(([, a, c = '']) => { const v = /<v>([^<]*)<\/v>/.exec(c)?.[1]; return flat(/\bt="s"/.test(a) ? shared[+v] || '' : /\bt="inlineStr"/.test(a) ? said(c) : !/\bt="(?!n")/.test(a) && days[/\bs="(\d+)"/.exec(a)?.[1]] ? day(v) : letters(v || '')); }).filter(Boolean); if (cells.length) out.push(cells.join(', ')); }
+  } return out.join('\n\n');
+}
 async function fromEpub(b) {
   const z = unzip(b), root = /full-path="([^"]+)"/.exec(await z.text('META-INF/container.xml'))?.[1]; if (!root) throw new FileError('This is no EPUB book.'); const opf = await z.text(root), dir = root.includes('/') ? root.replace(/[^/]*$/, '') : '', at = (t, k) => letters(new RegExp(`\\b${k}="([^"]*)"`).exec(t)?.[1] || ''), items = new Map([...opf.matchAll(/<(?:\w+:)?item\b[^>]*>/g)].map(([t]) => [at(t, 'id'), at(t, 'href')])), out = [];
   for (const [t] of opf.matchAll(/<(?:\w+:)?itemref\b[^>]*>/g)) { const href = items.get(at(t, 'idref')); if (!href) continue; let path = dir + href; try { path = decodeURIComponent(path); } catch { /* as written */ } while (/[^/]+\/\.\.\//.test(path)) path = path.replace(/[^/]+\/\.\.\//, ''); out.push(fromHtml(await z.text(path)).text); } return { title: flat(letters(/<dc:title[^>]*>([^<]*)</.exec(opf)?.[1] || '')), text: out.join('\n\n') };
@@ -54,8 +84,8 @@ export function listOf(j) {
 }
 
 const TEXT = /^(txt|text|md|markdown|mdx|rst|org|tex|log|csv|tsv|json|jsonl|ndjson|html?|xhtml|xml|ya?ml|toml|ini|cfg|conf|css|scss|jsx?|mjs|cjs|tsx?|py|ipynb|rb|php|java|kt|swift|go|rs|c|h|cpp|hpp|cs|sh|bash|zsh|sql|r|jl|lua|pl|srt|vtt|ics|eml|vcf|bib)$/;
-export const ACCEPT = '.pdf,.docx,.odt,.epub,.md,.markdown,.txt,.html,.htm,.json,.jsonl,.csv,.tsv,.tex,.org,.rst,.log,.xml,.yml,.yaml,.toml,.ipynb,.srt,.vtt,.eml,.py,.js,.ts,.java,.php,.css,.sql,.sh,text/*,application/pdf,application/epub+zip';
-export const known = path => TEXT.test(ending(path)) || /^(pdf|docx|odt|epub)$/.test(ending(path));
+export const ACCEPT = '.pdf,.docx,.pptx,.xlsx,.odt,.odp,.ods,.epub,.md,.markdown,.txt,.html,.htm,.json,.jsonl,.csv,.tsv,.tex,.org,.rst,.log,.xml,.yml,.yaml,.toml,.ipynb,.srt,.vtt,.eml,.py,.js,.ts,.java,.php,.css,.sql,.sh,text/*,application/pdf,application/epub+zip';
+export const known = path => TEXT.test(ending(path)) || /^(pdf|docx|pptx|xlsx|od[tps]|epub)$/.test(ending(path));
 const whole = (path, title, text, links = []) => ({ title: title || stem(path), docs: pieces(text).map(p => ({ t: p.h, b: p.t })), links });
 /**
  * One file: { title, kind, docs: [{ t: heading, b: text, p: page, u: address, k: kind }], links: names of other notes, list }.
@@ -64,7 +94,7 @@ const whole = (path, title, text, links = []) => ({ title: title || stem(path), 
 export async function readFile(path, bytes) {
   const kind = ending(path); if (bytes.length > LIMIT) throw new FileError(`It is larger than ${LIMIT / 1e6} MB.`); if (!bytes.length) throw new FileError('It is empty.'); let r;
   if (kind === 'pdf' || latinHead(bytes) === '%PDF-') { const p = await readPdf(bytes), title = p.title.length > 3 && !/^(untitled|\(anonymous\)|microsoft (word|powerpoint|excel)|document\d*$|about:|https?:|file:)|\.(docx?|pdf|indd|tex|dvi|pptx?|xlsx?|html?)$/i.test(p.title) ? p.title : stem(path); let head = ''; const docs = []; p.pages.forEach((l, i) => { for (const x of pieces([head && `# ${head}`, ...l.map(q => (q.head ? `# ${q.text}` : q.text))].filter(Boolean).join('\n\n'))) docs.push({ t: x.h, b: x.t, p: i + 1 }); head = l.findLast(q => q.head)?.text || head; }); r = { title, docs, links: [] }; }
-  else if (kind === 'docx') { const w = await fromWord(bytes); r = whole(path, w.title, w.text); } else if (kind === 'odt') { const w = await fromOpen(bytes); r = whole(path, w.title, w.text); } else if (kind === 'epub') { const w = await fromEpub(bytes); r = whole(path, w.title, w.text); }
+  else if (kind === 'docx') { const w = await fromWord(bytes); r = whole(path, w.title, w.text); } else if (kind === 'pptx' || kind === 'odp') { const l = kind === 'pptx' ? await fromSlides(bytes) : (await fromOpen(bytes, kind)).slides; r = { title: stem(path), docs: l.flatMap((s, i) => pieces([s.head && `# ${s.head}`, ...(s.lines.length ? s.lines : [s.head])].filter(Boolean).join('\n\n')).map(x => ({ t: x.h, b: x.t, p: i + 1 }))), links: [] }; } else if (kind === 'xlsx') r = whole(path, '', await fromSheets(bytes)); else if (kind === 'odt' || kind === 'ods') r = whole(path, '', (await fromOpen(bytes, kind)).text); else if (kind === 'epub') { const w = await fromEpub(bytes); r = whole(path, w.title, w.text); }
   else {
     if (bytes.subarray(0, 4000).includes(0) && !(bytes[0] === 0xff && bytes[1] === 0xfe) && !(bytes[0] === 0xfe && bytes[1] === 0xff)) throw new FileError('It is not a kind of file that can be read here.'); const s = (bytes[0] === 0xff ? new TextDecoder('utf-16le') : bytes[0] === 0xfe ? new TextDecoder('utf-16be') : utf8).decode(bytes), json = () => { try { return JSON.parse(s); } catch { return null; } };
     if (/^html?$|^xhtml$/.test(kind)) { if (/NETSCAPE-Bookmark-file/i.test(s.slice(0, 400))) r = { title: stem(path), docs: bookmarks(s), links: [], list: true }; else { const w = fromHtml(s); r = whole(path, w.title, w.text); } }
