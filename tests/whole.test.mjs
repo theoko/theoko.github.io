@@ -23,7 +23,10 @@ test('the tasks of VS Code look for the parts too, and no condition has a sign t
   const { tasks } = JSON.parse(editorFiles({ tools: ['node'] })[0].text), t = tasks.find(x => /^Install Node/.test(x.label)); assert.match(JSON.stringify(t.linux || t), /command -v npm/);
   for (const id of ['python', 'node', 'java', 'cpp', 'perl', 'php', 'ruby', 'haskell', 'lua']) for (const s of ['mac', 'linux', 'fedora', 'arch']) { const c = whole(id, s); assert.doesNotMatch(c.replace(/'[^']*'/g, ''), /["$|`]/, `${id} ${s}`); if (c) assert.equal(spawnSync('/bin/bash', ['-n', '-c', `if ${c}; then :; fi`]).status, 0); } assert.equal(whole('python', 'win'), ''); assert.equal(whole('git', 'linux'), '');
 });
-test('a named Java counts only with its compiler', () => { const [s] = plan({ tools: ['java'], asks: new Map([['java', { range: '21', from: 'pom.xml' }]]) }, 'linux').steps; assert.match(s.here, /21.*java -version.* && command -v javac /); });
+test('a named Java counts only with its compiler, and a PHP of any version only with its extensions', () => {
+  const of = (id, range, from) => plan({ tools: [id], asks: new Map([[id, { range, from }]]) }, 'linux').steps[0], s = of('java', '21', 'pom.xml'), php = of('php', '^8.2', 'Laravel 11'); assert.ok(php.loose); assert.equal(php.here, whole('php', 'linux')); assert.ok(php.parts); assert.equal(of('node', '22', '.nvmrc').parts, undefined);
+  assert.match(s.here, /21.*java -version.* && command -v javac /);
+});
 test('the message of Python about its missing part is known', () => {
   const [x] = explain('The virtual environment was not created successfully because ensurepip is not\navailable.  On Debian/Ubuntu systems, you need to install the python3-venv\npackage using the following command.\n\n    apt install python3.12-venv\n', 'linux'); assert.equal(x.title, 'This Python cannot make an environment'); assert.deepEqual(x.steps.map(s => s.cmd), ['sudo apt-get install -y python3-venv python3-pip', 'python3 -m venv --clear .venv\nsource .venv/bin/activate']);
 });

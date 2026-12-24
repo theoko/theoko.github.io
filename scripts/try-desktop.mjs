@@ -2,7 +2,7 @@
 // Runs a plan of Dev Env AI for real on a Mac or on Windows, asks every tool for its version the way the page does, and then runs the way back. try-plan.mjs does the same on Linux.
 // Usage: node scripts/try-desktop.mjs mac|win [tool ...]   A tool can name its line, such as java@17. The tools can also stand in TOOLS, with spaces between them. It first removes programs to have an empty computer, so it starts only on a machine of GitHub Actions, which is thrown away afterwards.
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawnSync } from 'node:child_process';
-import { TOOLS } from '../dev-env-ai/registry.js'; import { plan, script } from '../dev-env-ai/planner.js'; import { NOTES, undo, undoScript } from '../dev-env-ai/undo.js'; import { probe, readProbe } from '../dev-env-ai/doctor.js'; import { WHOLE } from '../dev-env-ai/move.js';
+import { TOOLS } from '../dev-env-ai/registry.js'; import { plan, script } from '../dev-env-ai/planner.js'; import { NOTES, undo, undoScript } from '../dev-env-ai/undo.js'; import { probe, readProbe } from '../dev-env-ai/doctor.js'; import { WHOLE } from '../dev-env-ai/move.js'; import { EMPTY, FRESH as NEW, QUIET, own } from './lib/mac.mjs';
 const [system, ...rest] = process.argv.slice(2), args = [...rest, ...(process.env.TOOLS || '').split(/\s+/).filter(Boolean)], ids = args.map(a => a.split('@')[0]), asks = new Map(args.filter(a => a.includes('@')).map(a => [a.split('@')[0], { range: a.split('@')[1], from: 'your request' }])), win = system === 'win'; if (!['mac', 'win'].includes(system) || ids.some(id => !TOOLS.some(t => t.id === id))) { console.error('Usage: node scripts/try-desktop.mjs mac|win [tool ...]'); process.exit(2); }
 if (!process.env.GITHUB_ACTIONS || process.platform !== (win ? 'win32' : 'darwin')) { console.error('This removes and installs programs. It runs only on a Mac or a Windows of GitHub Actions.'); process.exit(2); }
 
@@ -10,11 +10,9 @@ const LIMIT = 15 * 60e3, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'plan-')), 
 // The output goes to a file. A program that an installer leaves running would keep a pipe open, and the wait would last until the limit.
 const run = (bin, args, { input, ...o } = {}) => { const said = path.join(dir, `said-${++calls}.txt`), fd = fs.openSync(said, 'w'); let r; try { r = spawnSync(bin, args, { timeout: LIMIT, killSignal: 'SIGKILL', ...o, input, stdio: [input == null ? 'ignore' : 'pipe', fd, fd] }); } finally { fs.closeSync(fd); } return { code: r.error?.code === 'ETIMEDOUT' ? 'late' : r.status, text: fs.readFileSync(said, 'utf8') }; };
 const ps = (text, o) => run('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', text], o), sh = (text, o) => run('bash', ['-c', text], o);
-// What a new terminal would have as its path (the last folder comes from a file that LaTeX puts into /etc/paths.d), without the Node.js that runs this file.
-const FRESH = win ? null : '/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Library/TeX/texbin';
-// GitHub sends the global packages of npm to a folder of its own and names a Java of its own, which no empty computer does.
-for (const k of Object.keys(process.env)) if (/^npm_config_prefix$|^JAVA_HOME/i.test(k)) delete process.env[k];
-const env = () => { const e = { ...process.env, HOMEBREW_NO_AUTO_UPDATE: '1', HOMEBREW_NO_INSTALL_CLEANUP: '1', HOMEBREW_NO_ENV_HINTS: '1' }; if (!win) return { ...e, PATH: FRESH }; for (const k of Object.keys(e)) if (/^path$/i.test(k)) delete e[k]; return { ...e, Path: ps('[Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")', { env: process.env }).text.trim() }; };
+// What a new terminal would have as its path, without the Node.js that runs this file.
+const FRESH = win ? null : NEW; own();
+const env = () => { const e = { ...process.env, ...QUIET }; if (!win) return { ...e, PATH: FRESH }; for (const k of Object.keys(e)) if (/^path$/i.test(k)) delete e[k]; return { ...e, Path: ps('[Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")', { env: process.env }).text.trim() }; };
 const start = (file, args = [], o = {}) => (win ? run('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', file, ...args], { env: env(), ...o }) : run('bash', [file, ...args], { env: env(), ...o }));
 const have = () => readProbe((win ? ps(probe(system), { env: env() }) : run('sh', ['-c', probe(system)], { env: env() })).text), end = (t, n = 14) => t.split(/\r?\n/).filter(l => /[\p{L}\p{N}]/u.test(l) && !/^\s*[█▒\d.\s/MKGB%|\\-]+$/u.test(l)).slice(-n).join('\n');
 
@@ -25,7 +23,7 @@ if (win) {
   // The PostgreSQL of GitHub says that it goes, and stays.
   if (l.includes('PostgreSQL.PostgreSQL.17')) console.log(ps("$f = $env:ProgramFiles + '\\PostgreSQL\\17'; if (Test-Path ($f + '\\uninstall-postgresql.exe')) { Start-Process -Wait ($f + '\\uninstall-postgresql.exe') -ArgumentList '--mode', 'unattended'; foreach ($i in 1..60) { if (-not (Test-Path ($f + '\\bin\\psql.exe'))) { break }; Start-Sleep 2 }; 'PostgreSQL is still there after its own uninstaller: ' + (Test-Path ($f + '\\bin\\psql.exe')) }", { timeout: 3e5 }).text.trim());
   const root = process.env.SystemRoot, keep = [`${root}\\system32`, root, `${root}\\System32\\Wbem`, `${root}\\System32\\WindowsPowerShell\\v1.0\\`, `${root}\\System32\\OpenSSH\\`].join(';'), apps = `${process.env.LOCALAPPDATA}\\Microsoft\\WindowsApps`; console.log(ps(`[Environment]::SetEnvironmentVariable('Path', '${keep}', 'Machine'); [Environment]::SetEnvironmentVariable('Path', '${apps}', 'User')`).text);
-} else console.log(end(sh('brew uninstall --cask --force $(brew list --cask) 2>&1; brew uninstall --formula --force --ignore-dependencies $(brew list --formula) 2>&1; sudo mkdir -p /usr/local/before && sudo mv /usr/local/bin/* /usr/local/before/; sudo mv /Library/Java/JavaVirtualMachines/* /usr/local/before/; ls /opt/homebrew/bin /usr/local/bin; df -h / | tail -n 1').text, 8));
+} else console.log(end(sh(EMPTY).text, 8));
 const before = have(); console.log(`Here before: ${[...before.have].map(([id, x]) => `${id} ${x.version}`).join(', ') || 'nothing'}`);
 
 // One tool at a time, so that one that fails does not hide the others. The needs of a tool come before it in the plan.
