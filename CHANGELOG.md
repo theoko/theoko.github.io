@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.118.0 (2026-12-24)
+
+- tSearch knows the 118 chemical elements, in English and Greek: "symbol of gold", "melting point of iron", "electron configuration of sodium", "ατομικός αριθμός άνθρακα". Also about 75 compounds, the molar mass of any formula, and moles: "molar mass of Ca(OH)2", "how many moles in 36 g of water".
+- Telephone codes: "+44", "country code of France", "how to call Greece from the US", and 242 Greek area codes: "2310", "κωδικός Χανίων". For a whole number it names the country or the area and says that it cannot tell whose it is. The number is not sent anywhere. Also the endings of web addresses, such as ".io".
+- Records of the world and of Greece, each with its source: "smallest country", "deepest lake", "fastest animal", "ψηλότερο βουνό της Ελλάδας". A narrower question, such as the largest country in Africa, still goes to the pages.
+- "τι ώρα κλείνουν οι τράπεζες" and "are banks open today in Greece", with the public holidays.
+
 ## 3.117.0 (2026-12-24)
 
 - supportbot answers from your own documents, not only from Markdown: PDF, Word, PowerPoint, Excel, OpenDocument, EPUB and web pages, one by one or a whole folder. The answer names the page, and a PDF opens there. In a long document each chapter counts for itself, so that one does not answer for another. Nothing is uploaded.
