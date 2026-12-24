@@ -17,6 +17,7 @@ export const TOUR = {
     ['Words', ['synonyms of happy', 'opposite of hot', 'how do you say hello in Greek', 'define entropy']],
     ['Right now', ['weather Athens', 'earthquake today', 'what time is it']],
     ['Greeks abroad', ['Greek events in Boston this weekend', 'Greek food in Astoria']],
+    ['News sites of Greece', ['most visited news sites in Greece', 'local news Crete', 'how popular is kathimerini.gr']],
     ['Markets', ['who owns Nvidia', 'Apple insiders', 'fear and greed', 'when is the next Fed meeting', 'ECB meetings 2027', 'next CPI report']],
     ['Tools', ['password generator', 'QR code for https://theoko.github.io', 'SOS in Morse code', 'word counter', '#ff8800', 'flip a coin']],
   ],
@@ -33,6 +34,7 @@ export const TOUR = {
     ['Λέξεις', ['συνώνυμα του ωραίος', 'πώς λέγεται η πεταλούδα στα αγγλικά', 'τι σημαίνει εντροπία']],
     ['Τώρα', ['καιρός Αθήνα', 'σεισμός τώρα', 'τι ώρα είναι']],
     ['Έλληνες στο εξωτερικό', ['ελληνικές εκδηλώσεις στη Βοστώνη', 'ελληνικό φαγητό στην Αστόρια']],
+    ['Ειδησεογραφικά sites', ['τα πιο δημοφιλή ειδησεογραφικά site', 'τοπικά νέα Χανιά', 'αθλητικά site']],
     ['Εργαλεία', ['ισχυρός κωδικός', 'καλημέρα σε μορς', 'πόσα γράμματα έχει η λέξη θάλασσα', 'κορώνα γράμματα']],
   ],
 };
