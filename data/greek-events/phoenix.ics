@@ -207,6 +207,15 @@ DESCRIPTION:Weekly Sermons - http://assumptionaz.org/sermons/ www.assumpti
 URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:a5kg39-1dq8hrv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T180000Z
+DTEND:20261227T190000Z
+SUMMARY:Memorial
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/events/memorial-17/
+END:VEVENT
+BEGIN:VEVENT
 UID:1vcsn6h-1g9fa4t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261230T143000Z

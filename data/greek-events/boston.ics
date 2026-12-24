@@ -431,6 +431,15 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1javpyw-qqptcs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T133000Z
+DTEND:20270101T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationbrockton.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ci4qas-ddbf55@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T133000Z
@@ -645,6 +654,15 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1vcr2mu-1fhuxpe@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T233000Z
+DTEND:20270106T020000Z
+SUMMARY:Vesperal Divine Liturgy- Forefeast of Epiphany
+DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
+URL:https://www.bostoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:gmninv-uhry9x@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270106
@@ -674,6 +692,16 @@ DTEND:20270106T153000Z
 SUMMARY:Orthros & Divine Liturgy for Epiphany with Blessing of the Water
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:6o27bb-diwey8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T133000Z
+DTEND:20270106T163000Z
+SUMMARY:Orthros & Divine Liturgy: Epiphany of our Lord\, Blessing of Holy 
+ Water
+DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
+URL:https://www.bostoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:9ayfzz-mo9p3r@greek-community-events

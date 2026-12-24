@@ -157,6 +157,16 @@ DESCRIPTION:Resurrection Greek Orthodox Church
 URL:https://www.resurrectiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1fh2ewz-bijwxk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T163000Z
+DTEND:20261225T173000Z
+SUMMARY:Holy Nativity - Merry Christmas!
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://www.stbasil.com/new-events/2026/12/25/holy-nativity-merry-chri
+ stmas
+END:VEVENT
+BEGIN:VEVENT
 UID:13263o1-zzpmf5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T163000Z
@@ -849,16 +859,6 @@ DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1lu2b0x-6vsnvo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T163000Z
-DTEND:20270106T174500Z
-SUMMARY:Orthros
-LOCATION:Annunciation Cathedral
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:https://www.annunciation.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1lu2b0x-vta0r2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T163000Z
@@ -905,6 +905,16 @@ DTEND:20270106T180000Z
 SUMMARY:Matins
 DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:9ayfzz-e6hp8a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T170000Z
+DTEND:20270106T181500Z
+SUMMARY:Orthros
+LOCATION:Annunciation Cathedral
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1w7o7ld-4ga5ib@greek-community-events

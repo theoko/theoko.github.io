@@ -920,10 +920,10 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1mserpv-4owa2x@greek-community-events
+UID:3j94lh-179ypen@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261230T220000Z
-DTEND:20261231T030000Z
+DTSTART:20261230T160000Z
+DTEND:20261230T200000Z
 SUMMARY:Prosphoro Workshop
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
@@ -1198,6 +1198,15 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionorthodoxchurch.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1mgd3nv-guaqj9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T180000Z
+DTEND:20270101T200000Z
+SUMMARY:Feed My Neighbor
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnthebaptistgoc.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:lcyp1z-jn4i6v@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270102
@@ -1449,16 +1458,6 @@ LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
  go\, IL 60614\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:16wbu7l-2zzzec@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T153000Z
-DTEND:20270103T163000Z
-SUMMARY:Divine Liturgy in GAC
-DESCRIPTION:After Holy Communion\, Sunday School students are dismissed to
-  their classrooms.\nSaint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1fsbjr3-1xnrift@greek-community-events
