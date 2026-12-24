@@ -1,6 +1,6 @@
 // The card above the results that answers the question itself. See instant.js for what counts as a question.
 import { h, fill, getJson } from '../assets/lib/dom.js';
-import { instant, sky, fahrenheit } from './instant.js'; import { ahead, byLetters, citiesOf, inFull, unbent } from './zones.js'; import { clockCards, manyTimes } from './clock-card.js'; import { handyCards } from './handy-card.js'; import { bellCard } from './bell-card.js';
+import { instant, sky, fahrenheit } from './instant.js'; import { ahead, byLetters, citiesOf, inFull, unbent } from './zones.js'; import { clockCards, manyTimes } from './clock-card.js'; import { handyCards } from './handy-card.js'; import { bellCard } from './bell-card.js'; import { lexiconCard } from './lexicon-card.js';
 
 const ext = { target: '_blank', rel: 'noopener' }, long = s => new Date(s + 'T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }), greek = s => /\p{Script=Greek}/u.test(s), fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const short = s => long(s).replace(/^\w+, /, ''), first = s => (s ? s[0].toUpperCase() + s.slice(1) : ''), count = (n, one) => `${n.toLocaleString('en-US')} ${one}${n === 1 ? '' : 's'}`, away = n => (n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : `${count(Math.abs(n), 'day')} ${n < 0 ? 'ago' : 'from today'}`);
@@ -62,9 +62,9 @@ const CARDS = {
     }).catch(() => gone(box)); return ['MEANING', body];
   },
   ...clockCards({ find, gone, called, say, big, note, source: ['Places from ', link('https://open-meteo.com/', 'Open-Meteo'), ', clocks from your device.'] }),
-  ...handyCards({ find, gone, called, say, big, note, link }), ...bellCard({ say, big, note, link }),
+  ...handyCards({ find, gone, called, say, big, note, link }), ...bellCard({ say, big, note, link }), ...lexiconCard({ gone, say, big, note, link }),
 };
 /** { settled, el } for a search that has an answer of its own, else null. Settled means that the answer is certain at once, so the page adds no overview of its own. */
 export function card(query, go, live) {
-  const q = instant(query, today()); if (!q) return null; const el = h('div', { class: 'overview instant', role: 'region', 'aria-label': 'Answer' }), [label, ...body] = CARDS[q.kind](q, el, go, live); fill(el, h('div', { class: 'ov-label' }, '✦ ' + label), body); return { settled: /^(sum|unit|money|days|on|span|names|nameday|bell|clocks|easter|handy|chance|timer|moon)$/.test(q.kind), el };
+  const q = instant(query, today()); if (!q) return null; const el = h('div', { class: 'overview instant', role: 'region', 'aria-label': 'Answer' }), [label, ...body] = CARDS[q.kind](q, el, go, live); fill(el, h('div', { class: 'ov-label' }, '✦ ' + label), body); return { settled: (q.kind === 'lexicon' && q.sure) || /^(sum|unit|money|days|on|span|names|nameday|bell|clocks|easter|handy|chance|timer|moon)$/.test(q.kind), el };
 }

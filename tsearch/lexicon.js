@@ -1,0 +1,59 @@
+// "Synonyms of happy", "the opposite of hot", "hello in Greek", «πώς λέγεται η θάλασσα στα γαλλικά»: which question it is, and what the pages of Wiktionary say to it. No DOM and no network here, so tests can import it.
+import { fold, words } from './text.js';
+
+/** Languages by the code that Wiktionary uses, with their names in English and the beginning of the Greek one. */
+const LANGS = { el: ['Greek', 'ελληνικ', 'modern greek'], grc: ['Ancient Greek', 'αρχαια ελληνικ'], en: ['English', 'αγγλικ'], fr: ['French', 'γαλλικ'], es: ['Spanish', 'ισπανικ'], de: ['German', 'γερμανικ'], it: ['Italian', 'ιταλικ'], pt: ['Portuguese', 'πορτογαλικ'], nl: ['Dutch', 'ολλανδικ'], tr: ['Turkish', 'τουρκικ'], sq: ['Albanian', 'αλβανικ'], bg: ['Bulgarian', 'βουλγαρικ'], ro: ['Romanian', 'ρουμανικ'], ru: ['Russian', 'ρωσικ'], uk: ['Ukrainian', 'ουκρανικ'], pl: ['Polish', 'πολωνικ'], cs: ['Czech', 'τσεχικ'], hu: ['Hungarian', 'ουγγρικ'], sh: ['Serbo-Croatian', 'σερβικ', 'serbian', 'croatian', 'bosnian'],
+  sv: ['Swedish', 'σουηδικ'], nb: ['Norwegian', 'νορβηγικ'], da: ['Danish', 'δανικ', 'δανεζικ'], fi: ['Finnish', 'φινλανδικ'], ar: ['Arabic', 'αραβικ'], he: ['Hebrew', 'εβραικ'], hy: ['Armenian', 'αρμενικ'], ka: ['Georgian', 'γεωργιανικ'], fa: ['Persian', 'περσικ', 'farsi'], hi: ['Hindi', 'ινδικ', 'χιντι'], cmn: ['Chinese', 'κινεζικ', 'κινεζ', 'mandarin'], ja: ['Japanese', 'ιαπωνικ', 'γιαπωνεζικ'], ko: ['Korean', 'κορεατικ'], la: ['Latin', 'λατινικ'], eo: ['Esperanto', 'εσπεραντο'] };
+const names = Object.entries(LANGS).flatMap(([code, l]) => l.map(n => [code, n.toLowerCase()])).sort((a, b) => b[1].length - a[1].length), LANG = `(${names.map(([, n]) => (/[α-ω]/.test(n) ? `${n}(?:α|η)?` : n)).join('|')})`;
+const codeOf = s => names.find(([, n]) => (/[α-ω]/.test(n) ? s.startsWith(n) : s === n))?.[0];
+/** The name of a language for the card. */
+export const langName = code => LANGS[code]?.[0] || code;
+
+const A = '(?:the |an? |some )?', IS = '(?:(?:what|which) (?:is|are) |what[\'’]?s |give me |find |tell me )?', X = '(.{1,40}?)', THE = '(?:ο |η |το |οι |τα |τη |την |τον |του |τησ |μια |ενασ |ενα |τησ λεξησ |τη λεξη |η λεξη )?', IN = '(?:στα |στη |στην |σε )', SAY = '(?:λεγεται|λεγονται|λενε|λεμε|λεω|να πω|θα πω|θα ελεγα|γραφεται|γραφουν|γραφω|ειναι)';
+const RULES = [
+  ['synonyms', `${IS}${A}(?:synonyms?|(?:an)?other words?|similar words?|different words?|words? (?:similar to|like|that means?)) (?:for |of |to |with )?${X}`], ['synonyms', `${IS}${A}${X} synonyms?`], ['synonyms', `(?:what is |what[\'’]?s )?another way (?:to say|of saying) ${X}`], ['synonyms', `(?:ποιο ειναι |βρεσ |δωσε μου )?(?:το |τα |ενα )?συνωνυμ(?:α|ο) (?:για |με |τησ λεξησ )?${THE}${X}`],
+  ['opposite', `${IS}${A}(?:(?:opposites?|antonyms?) (?:word )?(?:of |for |to )|antonyms? )${A}${X}`], ['opposite', `${IS}${A}${X} (?:antonyms?|opposite)`], ['opposite', `(?:ποιο ειναι |βρεσ )?(?:το |τα )?(?:αντιθετ(?:α|ο)|αντωνυμ(?:α|ο)) (?:για |με |τησ λεξησ )?${THE}${X}`],
+  ['say', `(?:please )?(?:translate|translation (?:of|for)) ${X} (?:to|into|in) ${LANG}`], ['say', `(?:how (?:do|would|can|could|should) (?:you|i|we|they|one) (?:say|write|call|translate)|how to (?:say|write)|how is) ${X} (?:said |written |called )?in ${LANG}`], ['say', `(?:what[\'’]?s|what is|what does) (?:the word (?:for )?|the )?${X} (?:mean )?(?:called )?in ${LANG}`], ['yas', `(?:what is |what[\'’]?s )?(?:the )?${LANG} (?:word|name|translation|term) (?:for|of) ${A}${X}`], ['say', `${X} in ${LANG}(?: language)?`], ['say', `${X} (?:translation )?${LANG} translation`],
+  ['say', `(?:και )?πωσ ${SAY} ${THE}${X} ${IN}${LANG}`], ['say', `(?:μεταφρασε(?: μου)?|μεταφραση) ${THE}${X} ${IN}${LANG}`], ['say', `(?:τι ειναι |τι σημαινει |τι θα πει )?${THE}${X} ${IN}${LANG}`],
+].map(([kind, s]) => [kind, new RegExp(`^${s}$`, 'd')]);
+const quoted = s => s.replace(/^["“”«'‘]+|["“”»'’]+$/g, '').trim();
+
+/** { ask, word, code, sure } for a search about a word, or null. `ask` is synonyms, opposite, or say for a translation into the language `code`. A Greek or foreign word that is asked for in English gets { ask: 'means' }. Not sure is “X in Greek”, which can also be about something else. */
+export function lexicon(query) {
+  const q = String(query).normalize('NFC').trim().replace(/\s+/g, ' ').replace(/[?;!.\s]+$/u, ''), f = fold(q); if (q.length > 90 || f.length !== q.length) return null;
+  for (const [kind, re] of RULES) {
+    const m = re.exec(f); if (!m) continue; const say = kind === 'say' || kind === 'yas', at = m.indices[kind === 'yas' ? 2 : 1], word = quoted(q.slice(...at)), code = say ? codeOf(m[kind === 'yas' ? 1 : 2]) : ''; if (!/\p{L}/u.test(word) || word.split(' ').length > (say ? 5 : 3) || /^(?:it|this|that|these|a|an|the|my|its|his|her|no|exact|word|words|the word|list|αυτο|λεξη)$/i.test(fold(word)) || (say && !code)) return null;
+    const plain = say && re.source.startsWith(`^${X} in `), greek = /\p{Script=Greek}/u.test(word); if (plain && (/\d/.test(word) || word.split(' ').length > 3 || /^(?:how|what|who|where|when|why|is|are|was|do|does|can|best|top|learn|speak|write|read|songs?|movies?|films?|books?|news|lyrics|subtitles|numbers|alphabet|made|born|live|living|things|places|life|used|believe|interested)\b/i.test(word))) return null;
+    if (say && code === 'en') return { ask: 'means', word, code, sure: !plain }; if (say && greek) return null; return { ask: kind === 'yas' ? 'say' : kind, word, code, sure: !plain };
+  }
+  return null;
+}
+
+/** The pages of Wiktionary to read, in one question: the word, its translations when they have a page of their own, and its thesaurus. */
+export const pagesFor = (word, ask) => { const l = [...new Set([word, word.toLowerCase()])]; return l.flatMap(w => [w, ask === 'say' ? `${w}/translations` : `Thesaurus:${w}`]); };
+
+const plain = s => s.replace(/<!--[\s\S]*?-->/g, '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/'{2,}/g, '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+const bare = s => { let t = s, u; do { u = t; t = t.replace(/\{\{[^{}]*\}\}/g, ''); } while (t !== u); return plain(t).replace(/^[\s:;,–-]+|[\s:;,–-]+$/g, ''); };
+/** The part of a page about one language: from “==English==” to the next heading of that size. */
+export function part(text, lang) { const m = new RegExp(`^==\\s*${lang}\\s*==\\s*$`, 'm').exec(text || ''); if (!m) return ''; const rest = text.slice(m.index + m[0].length), end = /^==[^=].*==\s*$/m.exec(rest); return end ? rest.slice(0, end.index) : rest; }
+/** What a page has in the language `code`, by meaning: [{ gloss, words: [{ w, tr }] }]. A translation that Wiktionary itself marks as unchecked is left out. */
+export function translations(text, code) {
+  const out = []; let now = null; for (const line of String(text || '').split('\n')) {
+    const top = /\{\{(?:trans-top(?:-also)?|checktrans-top)(?:\|(.*))?\}\}\s*$/.exec(line.trim()); if (top) { now = /checktrans/.test(line) ? null : { gloss: bare(top[1] || '').split('|').filter(x => !/^(?:id|column-width|\d)=/.test(x)).pop()?.trim() || '', words: [] }; if (now) out.push(now); continue; } if (/\{\{trans-bottom/.test(line)) { now = null; continue; } if (!now || !/^\*/.test(line)) continue;
+    for (const m of line.matchAll(/\{\{(?:t|t\+|tt|tt\+)\|([a-z-]+)\|((?:[^{}]|\{\{[^{}]*\}\})*)\}\}/g)) { if (m[1] !== code) continue; const l = m[2].split('|'), w = plain(l.find(x => !/^[\w-]+=/.test(x)) || ''), tr = plain((l.find(x => /^tr=/.test(x)) || '').slice(3)); if (w && !now.words.some(x => x.w === w)) now.words.push({ w, tr: tr === '-' ? '' : tr }); }
+  } return out.filter(x => x.words.length);
+}
+/** The words that a page and its thesaurus name as synonyms, or as opposites: those next to a meaning first, then those under a heading. */
+export function related(text, more, ask, lang = 'English') {
+  const code = lang === 'Greek' ? 'el' : 'en', own = part(text, lang), out = [], add = s => { const w = plain(s.replace(/<[^>]*>/g, '')).replace(/^Thesaurus:.*/i, ''); if (w && w.length < 40 && !/[{}|=]/.test(w) && !out.includes(w)) out.push(w); }, [names, head] = ask === 'opposite' ? ['ant|antonyms', 'Antonyms'] : ['syn|synonyms', 'Synonyms'];
+  for (const m of own.matchAll(new RegExp(`\\{\\{(?:${names})\\|${code}\\|((?:[^{}]|\\{\\{[^{}]*\\}\\})*)\\}\\}`, 'g'))) for (const x of m[1].split('|')) if (!/^[\w-]+=/.test(x) && x !== ';') x.split(/,(?=\S)/).forEach(add);
+  const under = (t, re) => { for (const h of t.matchAll(new RegExp(`^(=+)\\s*${head}\\s*\\1\\s*$`, 'gm'))) { const rest = t.slice(h.index + h[0].length), end = /^=+[^=].*=+\s*$/m.exec(rest); for (const m of (end ? rest.slice(0, end.index) : rest).matchAll(re)) add(m[1]); } };
+  under(own, new RegExp(`\\{\\{(?:l|link|m|mention)\\|${code}\\|([^|{}]+)`, 'g')); under(part(more, lang) || String(more || ''), new RegExp(`\\{\\{ws\\|(?:${code}\\|)?([^|{}]+)`, 'g')); return out;
+}
+/** The answer from the pages by their names, or null: { word, meanings } for a translation, { word, list } for the others. */
+export function found(q, pages) {
+  const greek = /\p{Script=Greek}/u.test(q.word), lang = greek ? 'Greek' : 'English'; for (const word of [...new Set([q.word, q.word.toLowerCase()])]) {
+    if (q.ask === 'say') { const meanings = [...translations(pages.get(word), q.code), ...translations(pages.get(`${word}/translations`), q.code)]; if (meanings.length) return { word, meanings }; continue; }
+    const same = words(word).join(' '), list = related(pages.get(word), pages.get(`Thesaurus:${word}`), q.ask, lang).filter(w => words(w).join(' ') !== same); if (list.length) return { word, list };
+  } return null;
+}

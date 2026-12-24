@@ -4,7 +4,7 @@
 import { amount, fold, greek } from './figures.js';
 import { sum } from './sums.js';
 import { convert } from './units.js';
-import { dates } from './calendar.js'; import { cityTime, zones } from './zones.js'; import { handy } from './handy.js';
+import { dates } from './calendar.js'; import { cityTime, zones } from './zones.js'; import { handy } from './handy.js'; import { lexicon } from './lexicon.js';
 export { show } from './figures.js'; export { calc } from './sums.js'; export { convert } from './units.js'; export { dates, western } from './calendar.js';
 
 // ---------- money ----------
@@ -46,6 +46,7 @@ export function instant(text, today) {
   if (/^(weather|weather forecast|the weather|καιροσ|ο καιροσ)( today| tomorrow| now| σημερα| αυριο)?$/.test(f)) return { kind: 'weather', place: '' };
   if ((m = /^(?:what(?:'s| is) the |how is the )?(?:weather|weather forecast|forecast|temperature)(?: like)?(?: today| tomorrow| now)?(?: in| for| at)? (.+)$/.exec(f)) || (m = new RegExp(`^(?:ο |τι )?(?:καιρ(?:οσ|ο)|θερμοκρασια)(?: κανει| εχει)?(?: σημερα| αυριο)? ${AT}(.+)$`).exec(f))) { const p = tail(m[1]); if (p.length > 1 && !/^(forecast\w*|reports?|maps?|radar|satellites?|stations?|balloons?|vanes?|apps?|lore|derivatives?|fronts?|warnings?|patterns?|control|modification|channel|is|of|and|or|today|tomorrow)\b/.test(fold(p))) return { kind: 'weather', place: p }; }
   if ((m = /^(.+?) weather(?: forecast)?(?: today| tomorrow| now)?$/.exec(f))) { const p = tail(m[1]); if (p.length > 2) return { kind: 'weather', place: p, loose: true }; }
+  if ((v = lexicon(q))) return v.ask === 'means' ? { kind: 'word', word: v.word } : { kind: 'lexicon', ...v };
   if ((m = /^(?:define|definition of|meaning of|what is the meaning of|τι σημαινει|τι θα πει|ορισμοσ) (?:the word |η λεξη )?(.+)$/.exec(f)) || (m = /^what does (.+?) mean$/.exec(f.replace(/\?$/, ''))) || (m = /^(.+?) (?:definition|meaning)$/.exec(f))) { const w = tail(m[1]).replace(/^["“«]|["”»]$/g, ''); if (w && w.split(' ').length < 4) return { kind: 'word', word: w }; }
   return null;
 }
