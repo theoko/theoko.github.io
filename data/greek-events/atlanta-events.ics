@@ -16,16 +16,6 @@ DESCRIPTION:c\nHoly Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:om0swz-1jvbg3z@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T210000Z
-DTEND:20261225T003000Z
-SUMMARY:Feast of the Nativity Celebrated on Christmas Eve (Cathedral)
-DESCRIPTION:4:00 pm Orthros 5:30 pm Divine Liturgy of St. John Chrysostom\
- nGreek Orthodox Cathedral of the Annunciation
-URL:https://teamup.com/kskenssvvxzgy73wzk/events/1883929036
-END:VEVENT
-BEGIN:VEVENT
 UID:1gzd40c-ia1rxf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T003000Z
@@ -34,16 +24,6 @@ SUMMARY:Christmas Eve Reception
 LOCATION:Parish Hall
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:tm4ao9-p2gtx5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T130000Z
-DTEND:20261225T150000Z
-SUMMARY:Feast of the Nativity Celebrated on Christmas Day (Cathedral)
-DESCRIPTION:8:00 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
- al of the Annunciation
-URL:https://teamup.com/kskenssvvxzgy73wzk/events/1883928866
 END:VEVENT
 BEGIN:VEVENT
 UID:y9kr43-yeu9u9@greek-community-events
@@ -185,16 +165,6 @@ DTEND;VALUE=DATE:20270126
 SUMMARY:ADS Championship girls' & boys'
 DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2223512341
-END:VEVENT
-BEGIN:VEVENT
-UID:r6zt4e-pk14su@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270127T131500Z
-DTEND:20270127T150000Z
-SUMMARY:Removal of the Relic of St. John Chrysostom (Metrpolis Chapel)
-DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
- al of the Annunciation
-URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644598
 END:VEVENT
 BEGIN:VEVENT
 UID:1uj4o8u-f2r9xh@greek-community-events
