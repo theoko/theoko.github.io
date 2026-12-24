@@ -54,7 +54,7 @@ export const TOOLS = [
   P('terraform', 'Terraform', ['terraform'], { brew: 'hashicorp/tap/terraform', winget: 'Hashicorp.Terraform', snap: 'terraform --classic', pac: 'terraform', link: 'https://developer.hashicorp.com/terraform/install', check: 'terraform version', code: ['HashiCorp.terraform'] }),
   P('awscli', 'AWS CLI', ['aws', 'awscli', 'amazon web services'], { brew: 'awscli', winget: 'Amazon.AWSCLI', snap: 'aws-cli --classic', dnf: 'awscli2', pac: 'aws-cli-v2', check: 'aws --version' }),
   P('gcloud', 'Google Cloud CLI', ['gcloud', 'google cloud', 'gcp'], { brew: 'cask:gcloud-cli', winget: 'Google.CloudSDK', snap: 'google-cloud-cli --classic', link: 'https://docs.cloud.google.com/sdk/docs/install-sdk', check: 'gcloud --version' }),
-  P('azurecli', 'Azure CLI', ['azure', 'azure cli'], { brew: 'azure-cli', winget: 'Microsoft.AzureCLI', dnf: 'azure-cli', pac: 'azure-cli', pipx: 'azure-cli', check: 'az --version' }),
+  P('azurecli', 'Azure CLI', ['azure', 'azure cli'], { brew: 'cask:azure-cli', winget: 'Microsoft.AzureCLI', dnf: 'azure-cli', pac: 'azure-cli', pipx: 'azure-cli', check: 'az --version' }),
   P('firebase', 'Firebase CLI', ['firebase', 'firestore'], { needs: ['node'], brew: 'firebase-cli', npm: 'firebase-tools', check: 'firebase --version' }),
   P('ansible', 'Ansible', ['ansible'], { brew: 'ansible', apt: 'ansible', dnf: 'ansible', pac: 'ansible', link: 'https://docs.ansible.com/projects/ansible/latest/os_guide/intro_windows.html', check: 'ansible --version', code: ['redhat.ansible'] }),
   P('gh', 'GitHub CLI', ['github cli', 'gh'], { needs: ['git'], brew: 'gh', winget: 'GitHub.cli', apt: 'gh', dnf: 'gh', pac: 'github-cli', check: 'gh --version' }),
