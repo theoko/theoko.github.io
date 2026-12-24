@@ -2,6 +2,7 @@
 import { getJson } from '../assets/lib/dom.js';
 import { beyond, langOf } from './beyond.js';
 import { business, written } from './firm.js';
+import { sentences } from './engine.js';
 import { fold, tokens, words } from './text.js';
 
 /** Can these words be the name of a thing? Up to four words without a number, and at least one that says something. */
@@ -16,9 +17,11 @@ export function namedIn(json) {
   return many || b ? { t: p.title, b, url: p.fullurl, many } : null;
 }
 const bare = t => t.replace(/\s*\([^)]*\)$/, ''), plain = t => words(fold(bare(t))).join(' ');
+/** Of what the search of Wikipedia finds, the pages that are called so but for their brackets: "Mole (animal)" and "Mole (unit)". One sentence of each. */
+export const meanings = (found, q, most = 5) => found.filter(p => p.b && plain(p.t) === plain(q) && !/\((?:disambiguation|αποσαφήνιση)\)$/.test(p.t) && !/(?:may|can|could) (?:also )?refer to|μπορεί να (?:αναφέρεται|σημαίνει)/.test(p.b.slice(0, 160))).slice(0, most).map(p => ({ t: p.t, b: sentences(p.b)[0] || p.b, url: p.url }));
 const asked = new Map();
 /** What Wikipedia has under this name, or null. Greek is often typed without accents, and then only the search of Wikipedia finds the name. */
 export function named(q) {
-  const key = q.trim().toLowerCase(); if (!asked.has(key)) asked.set(key, (async () => { const x = namedIn(await getJson(askNamed(q), { timeout: 9000 })); return x || langOf(q) !== 'el' ? x : (await beyond(q)).find(p => p.b && plain(p.t) === plain(q)) || null; })().catch(e => { asked.delete(key); throw e; }));
+  const key = q.trim().toLowerCase(); if (!asked.has(key)) asked.set(key, (async () => { const x = namedIn(await getJson(askNamed(q), { timeout: 9000 })); if (x?.many) { const all = meanings(await beyond(q).catch(() => []), q); x.means = all.length > 1 ? all : []; } return x || langOf(q) !== 'el' ? x : (await beyond(q)).find(p => p.b && plain(p.t) === plain(q)) || null; })().catch(e => { asked.delete(key); throw e; }));
   return asked.get(key);
 }
