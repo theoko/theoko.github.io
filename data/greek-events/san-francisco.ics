@@ -6,63 +6,6 @@ X-WR-CALNAME:Greek events: San Francisco Bay Area
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:5svkkr-i4ic1i@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T160000Z
-DTEND:20261223T170000Z
-SUMMARY:Royal Hours
-LOCATION:20104 Center Street\, Castro Valley
-DESCRIPTION:Resurrection Greek Orthodox Church
-URL:https://www.resurrectiongoc.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:192xqce-ewlh9n@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T163000Z
-DTEND:20261223T183000Z
-SUMMARY:10 martyrs of Crete Orthros & Liturgy
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.holytrinitysf.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ynpcaw-asscfu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T203000Z
-DTEND:20261223T213000Z
-SUMMARY:Akathist for the Nativity of Christ
-DESCRIPTION:Greek Orthodox Church of the Ascension
-URL:https://www.ascensioncathedral.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:ff371r-1acmghu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T010000Z
-DTEND:20261224T020000Z
-SUMMARY:Vesperal Liturgy
-LOCATION:20104 Center Street\, Castro Valley
-DESCRIPTION:Resurrection Greek Orthodox Church
-URL:https://www.resurrectiongoc.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:18ob84x-1gsvoua@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T010000Z
-DTEND:20261224T020000Z
-SUMMARY:Vespers
-DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
-URL:https://www.stscah.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:11pagf-y8m10y@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T020000Z
-DTEND:20261224T040000Z
-SUMMARY:Vesperal Liturgy to Commemorate the Saints of the Week.
-DESCRIPTION:Saint Basil Greek Orthodox Church
-URL:https://www.stbasil.com/new-events/2026/11/21/entrance-of-the-theotoko
- s-into-the-temple-34zmn-awsff-zg5mz-m5ech-fzn23-89jmz-mw5s9
-END:VEVENT
-BEGIN:VEVENT
 UID:gkg5n8-1sjsu4t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T153000Z
@@ -2399,6 +2342,90 @@ SUMMARY:Choir Crabaret
 LOCATION:Oakland Room
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:o4nu46-19rau9y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T160000Z
+DTEND:20270207T173000Z
+SUMMARY:Orthros
+LOCATION:Ascension Cathedral\, 4700 Lincoln Ave\, Oakland\, CA 94602\, USA
+DESCRIPTION:Greek Orthodox Church of the Ascension
+URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1pweksb-i6slnc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T161500Z
+DTEND:20270207T180000Z
+SUMMARY:Matins
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:39fswj-atcjqf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T161500Z
+DTEND:20270207T193000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1l6rmzq-1uugth7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T163000Z
+DTEND:20270207T173000Z
+SUMMARY:Matins
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uut9u5-ch8p44@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T163000Z
+DTEND:20270207T174500Z
+SUMMARY:Orthros
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1drfdvc-12glsxc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T173000Z
+DTEND:20270207T190000Z
+SUMMARY:Divine Liturgy
+LOCATION:Ascension Cathedral\, 4700 Lincoln Ave\, Oakland\, CA 94602\, USA
+DESCRIPTION:Greek Orthodox Church of the Ascension
+URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f61ofs-1igwo65@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T174500Z
+DTEND:20270207T194500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:https://www.annunciation.org/live-stream\nAnnunciation Greek O
+ rthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1emog0p-7mcxh7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T180000Z
+DTEND:20270207T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:rjp8p0-bh9v95@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T180000Z
+DTEND:20270207T193000Z
+SUMMARY:Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:jqxacv-1ga9q4b@greek-community-events

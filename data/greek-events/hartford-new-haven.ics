@@ -131,24 +131,6 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitywaterbury.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:bwfhs9-1u4jmum@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T140000Z
-DTEND:20261227T153000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.sjoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1nghwim-cw6w9k@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T140000Z
-DTEND:20261227T150000Z
-SUMMARY:Reader's Service
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1g4kvhx-lxz4r6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T143000Z
@@ -176,30 +158,6 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitywaterbury.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1dp6i7u-sazz9l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T150000Z
-DTEND:20270101T153000Z
-SUMMARY:+ Sedlak
-LOCATION:Church
-DESCRIPTION:Anna & Stephen Sedlak\; Catherine\, Peter\, Catherine\, Andrew
- \, John\, Peter\, Helen\, Alexander\nSt. John the Baptist Carpatho-Russia
- n Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1l51o3h-sazz9l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T150000Z
-DTEND:20270101T153000Z
-SUMMARY:+ Sedlak - Sepelak/Datzenko
-LOCATION:Church
-DESCRIPTION:Anna & Stephen Sedlak\; Catherine\, Peter\, Catherine\, Andrew
- \, John\, Peter\, Helen\, Alexander\nSt. John the Baptist Carpatho-Russia
- n Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:7rpd6o-ni4jq8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T150000Z
@@ -217,25 +175,6 @@ SUMMARY:Orthros and Divine Liturgy - Circumcision of Our Lord and St Basil
   the Great
 DESCRIPTION:Saint George Greek Orthodox Cathedral
 URL:https://stgeorgecathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:pz646c-7gsopq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270102T140000Z
-DTEND:20270102T150000Z
-SUMMARY:+ Michael Kudravy
-DESCRIPTION:By Michele Kudravy\nSt. John the Baptist Carpatho-Russian Orth
- odox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1wdpcg9-1pkxzjn@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270102T220000Z
-DTEND:20270102T230000Z
-SUMMARY:Vesper Service
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:11h9rem-1ptk3x2@greek-community-events
@@ -256,24 +195,6 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitywaterbury.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:ljxoqs-1vd0lcj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T140000Z
-DTEND:20270103T153000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.sjoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ljxoqs-kix2el@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T140000Z
-DTEND:20270103T150000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1fsbjr3-1o5uf27@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T144500Z
@@ -281,16 +202,6 @@ DTEND:20270103T164500Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint George Greek Orthodox Cathedral
 URL:https://stgeorgecathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ilyyco-ba6vqo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T153000Z
-DTEND:20270103T163000Z
-SUMMARY:+ 40th day Mary Lesko
-DESCRIPTION:By Church officers and board or directors\nSt. John the Baptis
- t Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:ppkky5-1m6bw36@greek-community-events
@@ -339,15 +250,6 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitywaterbury.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1a4ln52-1ccftuy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T140000Z
-DTEND:20270106T150000Z
-SUMMARY:Royal Hours Confessions after
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:v3l3o0-1dolh0c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T143000Z
@@ -376,24 +278,6 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitywaterbury.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:zyaqpc-1g3lwt9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T010000Z
-DTEND:20270107T020000Z
-SUMMARY:Nativity Eve Service
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1v82zls-pujuyx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T140000Z
-DTEND:20270107T150000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:qe3h74-19358pn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T143000Z
@@ -401,33 +285,6 @@ DTEND:20270107T163000Z
 SUMMARY:Orthros and Divine Liturgy - Synaxis of St John the Baptist
 DESCRIPTION:Saint George Greek Orthodox Cathedral
 URL:https://stgeorgecathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:lvofbx-1jpp904@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270108T140000Z
-DTEND:20270108T150000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1xy1y0b-1i25ycb@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270109T140000Z
-DTEND:20270109T150000Z
-SUMMARY:St. Stephen
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:47aicc-ax534y@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270109T220000Z
-DTEND:20270109T230000Z
-SUMMARY:Vesper Service
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1rsoy2e-1l4q303@greek-community-events
@@ -457,24 +314,6 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitywaterbury.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:ov5oco-1pt6ow3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T140000Z
-DTEND:20270110T153000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.sjoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ov5oco-c1znp5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T140000Z
-DTEND:20270110T150000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1lc7sib-1tpqntf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T144500Z
@@ -484,15 +323,6 @@ DESCRIPTION:Saint George Greek Orthodox Cathedral
 URL:https://stgeorgecathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:6ukqy-9nz7a8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270112
-DTEND;VALUE=DATE:20270113
-SUMMARY:+ Tvardzik (closest Sunday)
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:mjyavj-n90agv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270113T230000Z
@@ -500,24 +330,6 @@ DTEND:20270114T000000Z
 SUMMARY:Paraklesis
 DESCRIPTION:Saint George Greek Orthodox Cathedral
 URL:https://stgeorgecathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1f98mal-xf4y8t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270114T140000Z
-DTEND:20270114T150000Z
-SUMMARY:St. Basil/Circumcision Divine Liturgy
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:942r68-p8ve5m@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270116T220000Z
-DTEND:20270116T230000Z
-SUMMARY:Vesper Service
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:11wel1t-1mio3gy@greek-community-events
@@ -545,24 +357,6 @@ DTEND:20270117T163000Z
 SUMMARY:Orthros & Divine Liturgy
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitywaterbury.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1xbdojh-rj1dsa@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T140000Z
-DTEND:20270117T153000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.sjoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1xbdojh-ik1mp8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T140000Z
-DTEND:20270117T150000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1c309xa-1yha1ba@greek-community-events
@@ -601,33 +395,6 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitywaterbury.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:15d1r6v-1bi3clu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270119T000000Z
-DTEND:20270119T010000Z
-SUMMARY:Theophany Eve Service and Blessing of Water
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:17fzpx-yaan4i@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270119T140000Z
-DTEND:20270119T150000Z
-SUMMARY:Theophany Divine Liturgy
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:5cbpjc-6kc6km@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270120T140000Z
-DTEND:20270120T150000Z
-SUMMARY:Synaxis of St. John
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1rhusr9-19kq4sl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270120T230000Z
@@ -635,15 +402,6 @@ DTEND:20270121T000000Z
 SUMMARY:Paraklesis
 DESCRIPTION:Saint George Greek Orthodox Cathedral
 URL:https://stgeorgecathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:184hfwc-haouia@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270123T220000Z
-DTEND:20270123T230000Z
-SUMMARY:Vesper Service
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:4741ap-ib0tk9@greek-community-events
@@ -662,24 +420,6 @@ DTEND:20270124T163000Z
 SUMMARY:Orthros & Divine Liturgy
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitywaterbury.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:69c10r-1mj8icg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270124T140000Z
-DTEND:20270124T153000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.sjoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:69c10r-1x8tw36@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270124T140000Z
-DTEND:20270124T150000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:2nw0ls-b1evww@greek-community-events
@@ -709,15 +449,6 @@ DESCRIPTION:Saint George Greek Orthodox Cathedral
 URL:https://stgeorgecathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:awyvow-1kkdkde@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270130T220000Z
-DTEND:20270130T230000Z
-SUMMARY:Vesper Service
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:17kea0j-1h0thm7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T233000Z
@@ -743,24 +474,6 @@ DTEND:20270131T163000Z
 SUMMARY:Orthros & Divine Liturgy
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitywaterbury.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:sv21c1-jvo8wy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270131T140000Z
-DTEND:20270131T153000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.sjoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:sv21c1-ubto9g@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270131T140000Z
-DTEND:20270131T150000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1os4y3q-1x5nteu@greek-community-events
@@ -791,15 +504,6 @@ DESCRIPTION:Saint George Greek Orthodox Cathedral
 URL:https://stgeorgecathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1oa92u-1r4kwgk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270206T220000Z
-DTEND:20270206T230000Z
-SUMMARY:Vesper Service
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:8gdi8u-fwpnfw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270207
@@ -827,24 +531,6 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitywaterbury.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:adbhgz-1263py4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270207T140000Z
-DTEND:20270207T153000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.sjoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:adbhgz-1t2j7my@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270207T140000Z
-DTEND:20270207T150000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1f61ofs-1njkjqw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270207T144500Z
@@ -863,15 +549,6 @@ DESCRIPTION:Saint George Greek Orthodox Cathedral
 URL:https://stgeorgecathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1qkexi1-1ue97wg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270320T130000Z
-DTEND:20270320T140000Z
-SUMMARY:+ Butchko
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:nhkieh-6wkofb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270320T220000Z
@@ -879,24 +556,6 @@ DTEND:20270321T010000Z
 SUMMARY:GOYA Faith and Fun Night (Stamford)
 DESCRIPTION:Saint George Greek Orthodox Cathedral
 URL:https://stgeorgecathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:13tzu1b-eom1yb@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270326T223000Z
-DTEND:20270326T233000Z
-SUMMARY:+ Peter Symochko
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1uqeljc-6d1cug@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270327T143000Z
-DTEND:20270327T150000Z
-SUMMARY:+ Guman (Sunday)
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:136t9pv-bx5h1l@greek-community-events
@@ -926,15 +585,6 @@ DESCRIPTION:Saint George Greek Orthodox Cathedral
 URL:https://stgeorgecathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:scx7ms-1wt44ux@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270425T143000Z
-DTEND:20270425T150000Z
-SUMMARY:+ Suchyak
-DESCRIPTION:St. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:13jmr00-1akbt09@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270425T160000Z
@@ -953,18 +603,6 @@ DESCRIPTION:Saint George Greek Orthodox Cathedral
 URL:https://stgeorgecathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:fg6903-1h4umcm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270502T141500Z
-DTEND:20270502T143000Z
-SUMMARY:+ Skirkanich Children
-LOCATION:Church
-DESCRIPTION:Parents: Michael\, Susan\; Brothers: John\, Michael\, Joseph\,
-  Peter\; Sister: Anne\, Joyce\, Peter\, Josephine Skirkanich\; Suzanne\, 
- J. Peter\, Eric\nSt. John the Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:ng2cy6-dvlaxy@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270507T220000Z
@@ -974,18 +612,6 @@ DESCRIPTION:Saint George Greek Orthodox Cathedral
 URL:https://stgeorgecathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:ur4mk8-6j5ckz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270509T141500Z
-DTEND:20270509T143000Z
-SUMMARY:+ Semanchik Hritz
-LOCATION:Church
-DESCRIPTION:Anna & Andrew Semnachik\, John\, Andrew & Mary\, George & Ann\
- , Edward Wyskiel\, William & Alek Gilbert\, Joseph Malyszka\nSt. John the
-  Baptist Carpatho-Russian Orthodox Church
-URL:https://www.stjohnsmillhill.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:15t25l6-1jjnw21@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270516
@@ -993,16 +619,5 @@ DTEND;VALUE=DATE:20270517
 SUMMARY:Final Day of Religious Education
 DESCRIPTION:Saint George Greek Orthodox Cathedral
 URL:https://stgeorgecathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1r5w97u-1dmcc0f@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270516T130000Z
-DTEND:20270516T140000Z
-SUMMARY:+ Robert Louis by Ann Louis
-LOCATION:Church
-DESCRIPTION:Husband: Robert Louis\nSt. John the Baptist Carpatho-Russian O
- rthodox Church
-URL:https://www.stjohnsmillhill.com/
 END:VEVENT
 END:VCALENDAR

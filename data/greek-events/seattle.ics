@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Seattle
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:xtf12b-1wk279w@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T020000Z
-DTEND:20261224T030000Z
-SUMMARY:Paraklesis
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://stnicholastacoma.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:p8ypb3-1v2nz7a@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T160000Z
@@ -367,6 +358,15 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1qvh0fl-1aiujdz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T193000Z
+DTEND:20270117T194500Z
+SUMMARY:Cutting of the Vasilopita!
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:bd4w8-53v5uu@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270120T020000Z
@@ -552,6 +552,33 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270207T020000Z
 DTEND:20270207T033000Z
 SUMMARY:9th Hr\, Vespers & Small Compline (w/ PreCommunion Canon)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12dqnan-190iy2q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Godparent Sunday
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uut9u5-1ca17dm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T163000Z
+DTEND:20270207T180000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1emog0p-1n6hiye@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T180000Z
+DTEND:20270207T193000Z
+SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
 END:VEVENT

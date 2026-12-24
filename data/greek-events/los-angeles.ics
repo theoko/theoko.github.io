@@ -6,19 +6,6 @@ X-WR-CALNAME:Greek events: Los Angeles
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1z132j2-1xa2s68@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:Eve of the Nativity of Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/24/2026Saints and Feasts
- : Eve of the Nativity of Christ\; Martyr Eugenia and those with herStrict
-  FastEpistle Reading: Hebrews 1:1-12 IN MANY AND VARIOUS WAYS God spoke o
- f old to our fathers by the prophets\; but in these last\nSaint Sophia Gr
- eek Orthodox Cathedral
-URL:https://saintsophia.org/event/eve-of-the-nativity-of-christ-3/
-END:VEVENT
-BEGIN:VEVENT
 UID:1eg7fzq-1vrppcm@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T000000Z
@@ -44,6 +31,15 @@ DTEND:20261225T030000Z
 SUMMARY:+Christmas Eve Orthros & Liturgy
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ohm58r-8g575q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T010000Z
+DTEND:20261225T020000Z
+SUMMARY:Vesperal Divine Liturgy
+DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
+URL:https://saintsophia.org/event/vesperal-divine-liturgy/
 END:VEVENT
 BEGIN:VEVENT
 UID:ph8jk7-kjnb3a@greek-community-events
@@ -88,6 +84,20 @@ DTEND;VALUE=DATE:20261226
 SUMMARY:CHRISTMAS
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tvnapm-1xk2dv7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:The Nativity of Our Lord and Savior\, Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/25/2026Saints and Feasts
+ : The Nativity of Our Lord and Savior\, Jesus Christ\; The Adoration of t
+ he Magi\; The Commemoration of the ShepherdsFast FreeMatins Gospel Readin
+ g: Matthew 1:18-25The birth of Jesus Christ took place in\nSaint Sophia G
+ reek Orthodox Cathedral
+URL:https://saintsophia.org/event/the-nativity-of-our-lord-and-savior-jesu
+ s-christ-3/
 END:VEVENT
 BEGIN:VEVENT
 UID:1gvmlyu-1ow8b99@greek-community-events
@@ -1659,6 +1669,139 @@ DTSTART:20270207T023000Z
 DTEND:20270207T043000Z
 SUMMARY:Potluck following Vespers
 LOCATION:Parish Hall
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t7t93-676clv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:MAYBE - Philoptochos Souper Sunday after Church
+DESCRIPTION:Saint Anthony Greek Orthodox Church
+URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r1bi5b-o278pz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T163000Z
+DTEND:20270207T173000Z
+SUMMARY:Orthros (Morning Prayer)
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:h46eb-1icy2u2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T164500Z
+DTEND:20270207T190000Z
+SUMMARY:Church Services (Orthros 8:45am\, Divine Liturgy 10:00am\,
+LOCATION:Saint Anthony's Greek Orthodox Church\, 778 S Rosemead Blvd\, Pas
+ adena\, CA 91107\, USA
+DESCRIPTION:Our live streaming services are now available on THREE differe
+ nt platforms: saint-anthonys.org/livestream facebook.com/stanthonyspasade
+ na youtube.com/channel/UCXSG4uJFWmElsOEIjx96pCA\nSaint Anthony Greek Orth
+ odox Church
+URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18bhbgq-18yy7mq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T164500Z
+DTEND:20270207T193000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1myd1ib-1dw5ev5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T170000Z
+DTEND:20270207T193000Z
+SUMMARY:+ Orthros & Divine Liturgy
+DESCRIPTION:Join with Google Hangouts: https://hangouts.google.com/hangout
+ s/_/calendar/YXNzdW1wdGlvbmxiY2FsZW5kYXJAZ21haWwuY29t.e7o1vufn8jf566d45i8
+ lmaeflk?hs=121\nAssumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lcm8jf-1x7cn90@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T170000Z
+DTEND:20270207T180000Z
+SUMMARY:Orthros
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lcm8jf-1ii1375@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T170000Z
+DTEND:20270207T180000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1drfdvc-1gm9mqq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T173000Z
+DTEND:20270207T190000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1emog0p-h738zq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T180000Z
+DTEND:20270207T190000Z
+SUMMARY:Divine Liturgy
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1emog0p-1buaui7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T180000Z
+DTEND:20270207T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:rjp8p0-1crudp4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T180000Z
+DTEND:20270207T190000Z
+SUMMARY:Liturgy
+LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
+  Capistrano\, CA\, 92675\, United States
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/liturgy-3/2027-02-07/
+END:VEVENT
+BEGIN:VEVENT
+UID:bdsjed-12xn9jl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270208T000000Z
+DTEND:20270208T010000Z
+SUMMARY:Greek School - Greek of the Liturgy for Beginners
+LOCATION:Fireside Room
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zaozk2-6m1tt0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270208T010000Z
+DTEND:20270208T020000Z
+SUMMARY:Greek School - Greek of the Liturgy - Fast-paced for Greek Speaker
+ s
+LOCATION:Fireside Room
 DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
 END:VEVENT
