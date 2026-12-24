@@ -68,3 +68,8 @@ test('sheet: a guide with its own order, and nothing risky among the commands', 
 test('sheet: a project from GitHub is fetched before its packages', () => {
   const l = of({ tools: ['git', 'node'], project: ['npm install'], why: new Map(), real: true, repo: { clone: ['git clone https://github.com/example-team/shop.git', 'cd shop'], guides: [] } }, 'win'); assert.deepEqual(l.map(x => x.title), ['Install', 'Get the project', 'In its folder']); assert.equal(TOOLS.length > 40, true);
 });
+test('sheet: Tailwind CSS goes into the project that is named with it, with each file to save', () => {
+  const l = of(wish('React with Tailwind'), 'mac'); assert.deepEqual(l.map(x => x.title), ['Install', 'Make the project, in an empty folder', 'Save this as my-app/vite.config.ts, in the same folder', 'Save this as my-app/src/index.css, in the same folder', 'Start it']);
+  assert.ok(runs(l).includes('npm install tailwindcss @tailwindcss/vite')); assert.equal(runs(l).filter(c => /npm (?:create|init)/.test(c)).length, 1, 'one project and not two'); assert.ok(notes(of(wish('Next.js and tailwind'), 'mac')).includes('A new project of Next.js has Tailwind CSS in it already.'));
+});
+test('sheet: a tool alone makes no project, and what one should know about it stands under a title of its own', () => { const l = of(wish('install claude code'), 'mac'); assert.deepEqual(l.map(x => x.title), ['Install', 'Good to know']); assert.match(notes(l).at(-1), /The free plan does not include it/); });

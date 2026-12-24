@@ -1,6 +1,6 @@
 // The one field of the first page: what a visitor may put into it, and how a name that is pressed gets into the sentence and out of it again. No DOM.
-import { NO, detect, plan } from './planner.js'; import { address } from './github.js'; import { TOOLS, STACKS } from './registry.js'; import { ASKED, short } from './catalog.js'; import { begin } from './start.js'; import { FRAMEWORKS, settle } from './frameworks.js';
-import { isError } from './errors.js'; import { hasHeadings, isGuide } from './guide.js'; import { agree, namedStacks, spaced, versionsIn, wish } from './wish.js'; import { GOALS, goalsIn, inEnglish } from './goals.js'; import { plain as bareLetters } from '../assets/lib/alike.js';
+import { NO, detect, plan } from './planner.js'; import { address } from './github.js'; import { TOOLS, STACKS } from './registry.js'; import { ASKED, short } from './catalog.js'; import { begin } from './start.js'; import { inside } from './tailwind.js'; import { FRAMEWORKS, settle } from './frameworks.js';
+import { isError } from './errors.js'; import { hasHeadings, isGuide } from './guide.js'; import { agree, claudeIn, namedStacks, spaced, versionsIn, wish } from './wish.js'; import { GOALS, goalsIn, inEnglish } from './goals.js'; import { plain as bareLetters } from '../assets/lib/alike.js';
 
 /** The end of a name together with the version that stands right behind it: “17”, “>= 3.10”, “v18.x”. */
 const past = (s, b) => b + (/^[ @:=_-]*(?:>=|~=|[\^~])?\s*(?:version |ver\.? ?|v)?\d+(?:\.\d+){0,3}(?:\.[x*])?(?:\s*\+)?/i.exec(s.slice(b))?.[0].length || 0);
@@ -9,7 +9,7 @@ const past = (s, b) => b + (/^[ @:=_-]*(?:>=|~=|[\^~])?\s*(?:version |ver\.? ?|v
  * What the sentence says no to counts neither as a version nor among the others.
  */
 export function understand(text) {
-  const said = inEnglish(text), s = spaced(said), d = wish(said), place = places(text, s); if (d.not.length) { const t = d.not.reduce((t, [a, b]) => t.slice(0, a) + ' '.repeat(past(t, b) - a) + t.slice(past(t, b)), s); d.asks = new Map([...versionsIn(t)].filter(([id]) => d.tools.includes(id))); d.named = namedStacks(t, d.stacks); }
+  const said = inEnglish(text), s = claudeIn(spaced(said)), d = wish(said), place = places(text, s); if (d.not.length) { const t = d.not.reduce((t, [a, b]) => t.slice(0, a) + ' '.repeat(past(t, b) - a) + t.slice(past(t, b)), s); d.asks = new Map([...versionsIn(t)].filter(([id]) => d.tools.includes(id))); d.named = namedStacks(t, d.stacks); }
   const known = id => d.asks.has(id) || d.named.some(n => n.name === id), where = l => l.map(([a, b, id]) => [...place(a, known(id) ? past(s, b) : b), id]);
   return { ...d, at: where(d.at), not: where(d.not), others: d.others.filter(o => !o.words.every(w => refused(s, new RegExp(`(?<![\\w.+#-])${w.replace(/\+/g, '\\+')}(?![\\w+#-]|\\.\\w)`, 'gi')))), said };
 }
@@ -17,7 +17,7 @@ export function understand(text) {
 const refused = (s, re) => [...s.matchAll(re)].every(m => NO.test(s.slice(0, m.index)));
 /** Where a part of the English sentence stands in the typed one. Most words are the same in both. What stands between two of those goes word by word when it is as many words, and as one place when it is not. */
 function places(typed, read) {
-  if (typed === read) return (a, b) => [a, b]; const words = t => [...t.matchAll(/\p{L}+|\p{N}+/gu)].map(m => ({ w: m[0], a: m.index, b: m.index + m[0].length })), A = words(typed), B = words(read), n = A.length, m = B.length; if (n * m > 1e6) return () => [0, 0]; // shortcut: no lines under the words of a very long text
+  if (typed === read) return (a, b) => [a, b]; const words = t => [...t.matchAll(/\p{L}+|\p{N}+/gu)].map(m => ({ w: m[0].toLowerCase(), a: m.index, b: m.index + m[0].length })), A = words(typed), B = words(read), n = A.length, m = B.length; if (n * m > 1e6) return () => [0, 0]; // shortcut: no lines under the words of a very long text
   const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
   for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i].w === B[j].w ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
   const pairs = []; let p = -1, q = -1; const meet = (i, j) => { if (i - p === j - q) while (++p < i) pairs.push([A[p], B[++q]]); if (i < n) pairs.push([A[i], B[j]]); p = i; q = j; };
@@ -29,7 +29,7 @@ function places(typed, read) {
 }
 /** What a sentence leaves open, as [the goals of goals.js], without those that it says no to. d: what understand() found. */
 export function undecided(d) {
-  let s = bareLetters(d.said); for (const g of GOALS) s = s.replace(new RegExp(g.words, 'g'), (m, ...a) => (NO.test(s.slice(0, a.find(Number.isInteger))) ? ' '.repeat(m.length) : m)); return goalsIn(s, d.tools, d.others.length);
+  let s = bareLetters(d.said); for (const g of GOALS) s = s.replace(new RegExp(g.words, 'g'), (m, ...a) => (NO.test(s.slice(0, a.find(Number.isInteger))) ? ' '.repeat(m.length) : m)); return goalsIn(s, d.tools, d.others.length, d.stacks.length);
 }
 /** What the text is: "empty", "repo" for an address on GitHub, "error", "guide", "wish" when it names something of the list, or "unknown". */
 export function kind(text) {
@@ -69,7 +69,7 @@ export function meant(text) {
  * What a sentence wants, as plan() and parts() take it. ends: the daily list of versions, or null while it is on its way. waits says that the sentence names a version for which that list is needed. skip: tools that somebody has taken out, which stay out until the sentence names them.
  */
 export function wanted(text, os, { ends = null, today = '', skip = new Set() } = {}) {
-  const d = understand(text), set = settle(d.stacks, d.named, ends?.frameworks, today), fresh = begin(set.stacks, d.tools), { asks, notes } = agree(d.asks, new Map([...fresh.asks, ...set.need])), newest = set.left.map(n => `${n.name} ${n.version}`).join(' and '), other = instead(text, d, os);
-  notes.push(...set.notes.filter(n => ends || !n.endsWith('because it did not load.'))); if (newest) notes.push(`Your request names ${newest}. The commands take the newest version, so change them if you need ${set.left.length > 1 ? 'those' : 'that one'}.`);
-  return { tools: d.tools.filter(id => !skip.has(id) || d.why.get(id) === ASKED), project: plain(d, fresh.project), begin: fresh.starts, asks, why: new Map([...d.why].map(([k, v]) => [k, other.get(k) || (v === ASKED ? v : `For ${v}`)])), notes, others: d.others, said: d.said, waits: !ends && d.named.some(n => FRAMEWORKS[n.name]?.slug) };
+  const d = understand(text), set = settle(d.stacks, d.named, ends?.frameworks, today), all = inside({ ...d, stacks: set.stacks }), fresh = begin(all.stacks, all.tools), { asks, notes } = agree(d.asks, new Map([...fresh.asks, ...set.need])), newest = set.left.map(n => `${n.name} ${n.version}`).join(' and '), other = instead(text, d, os);
+  notes.push(...set.notes.filter(n => ends || !n.endsWith('because it did not load.')), ...all.notes, ...TOOLS.filter(t => t.note && all.tools.includes(t.id)).map(t => t.note)); if (newest) notes.push(`Your request names ${newest}. The commands take the newest version, so change them if you need ${set.left.length > 1 ? 'those' : 'that one'}.`);
+  return { tools: all.tools.filter(id => !skip.has(id) || all.why.get(id) === ASKED), project: plain(d, fresh.project), begin: fresh.starts, asks, why: new Map([...all.why].map(([k, v]) => [k, other.get(k) || (v === ASKED ? v : `For ${v}`)])), notes, others: d.others, said: d.said, waits: !ends && d.named.some(n => FRAMEWORKS[n.name]?.slug) };
 }

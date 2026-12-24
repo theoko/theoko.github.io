@@ -17,10 +17,12 @@ on:
       - dev-env-ai/undo.js
       - dev-env-ai/whole.js
       - dev-env-ai/start.js
+      - dev-env-ai/tailwind.js
       - dev-env-ai/frameworks.js
       - scripts/try-start.mjs
       - scripts/try-start-win.mjs
       - scripts/lib/mac.mjs
+      - scripts/lib/pairs.mjs
       - scripts/try-desktop.mjs
       - .github/workflows/installs-desktop.yml
   workflow_dispatch:
@@ -34,7 +36,7 @@ on:
         description: Only these tools, with spaces between them, such as "mongodb redis". Empty for all.
         type: string
       start:
-        description: Only make and start these frameworks, such as "Django Rails", or node, python or other.
+        description: Only make and start these frameworks, such as "Django Rails React+Tailwind", or node, python, other or pairs.
         type: string
 
 permissions:
@@ -71,7 +73,7 @@ jobs:
       fail-fast: false
       matrix:
         system: ${{ fromJSON((inputs.system == 'mac' && '["mac"]') || (inputs.system == 'win' && '["win"]') || '["mac","win"]') }}
-        group: ${{ inputs.start && fromJSON('["some"]') || fromJSON('["node", "python", "other"]') }}
+        group: ${{ inputs.start && fromJSON('["some"]') || fromJSON('["node", "python", "other", "pairs"]') }}
     steps:
       - uses: actions/checkout@v5
         with:

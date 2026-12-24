@@ -14,6 +14,7 @@ on:
       - dev-env-ai/doctor.js
       - dev-env-ai/move.js
       - dev-env-ai/start.js
+      - dev-env-ai/tailwind.js
       - dev-env-ai/frameworks.js
       - dev-env-ai/undo.js
       - dev-env-ai/whole.js
@@ -21,6 +22,7 @@ on:
       - scripts/try-start.mjs
       - scripts/check-registry.mjs
       - scripts/lib/pins.mjs
+      - scripts/lib/pairs.mjs
       - .github/workflows/installs.yml
   workflow_dispatch:
 
@@ -63,7 +65,7 @@ jobs:
       fail-fast: false
       matrix:
         system: [linux, fedora, arch]
-        group: [node, python, other]
+        group: [node, python, other, pairs]
         include:
           - { system: linux, image: "ubuntu:24.04", options: "--init", ready: "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq sudo git tzdata curl" }
           # This one begins as a used Ubuntu does: with a Python that cannot make an environment, a Node.js without npm, a PHP without its extensions and a Java that only runs programs.

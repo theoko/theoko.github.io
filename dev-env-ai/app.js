@@ -265,7 +265,7 @@ function goBack(c = cur) {
     runs(name), folded('undo-text', '', 'Read it first', h('pre', {}, way.trimEnd()))));
 }
 /** The last step of a new project: what to save first, what starts it, and where it answers. */
-const starting = (s, more) => row(more ? `Start ${s.name}${s.part ? `, ${s.part}` : ''}` : 'Then start it', 'The terminal is busy while it runs. Ctrl+C stops it.', s.file && [h('p', {}, 'Save this in the project folder as ', h('span', { class: 'mono' }, s.file.path), ':'), code(s.file.text.trimEnd())], cmd(typing(s, os).join('\n')), h('p', {}, s.at ? ['When it runs, open ', away(s.at, s.at.replace('http://', '')), '. '] : '', s.says));
+const starting = (s, more) => row(more ? `Start ${s.name}${s.part ? `, ${s.part}` : ''}` : 'Then start it', 'The terminal is busy while it runs. Ctrl+C stops it.', s.files.map(f => [h('p', {}, 'Save this in the project folder as ', h('span', { class: 'mono' }, f.path), ':'), code(f.text.trimEnd())]), cmd(typing(s, os).join('\n')), h('p', {}, s.at ? ['When it runs, open ', away(s.at, s.at.replace('http://', '')), '. '] : '', s.says));
 /** What has to be there before the first command. */
 function before(p, run, auto, todo) {
   const hand = p.steps.filter(s => !s.commands && s.state !== 'ok' && s.state !== 'other').length;

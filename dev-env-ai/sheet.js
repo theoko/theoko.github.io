@@ -45,14 +45,14 @@ export function parts(p, cur, have = null) {
     p.steps.flatMap(s => (here(s) ? note(`${short(s.name)} ${s.version} is already here${s.state === 'other' ? `, ${s.from} asks for ${s.want}` : ''}`) : !s.commands ? note(`${s.name} has no package for ${OS[os]}. Install it by hand${s.link ? ':' : '.'}`, s.link) : (l => [note(`${s.name}${because(s)}${s.state === 'old' ? `. ${s.version} is too old` : ''}${l.length ? '' : '. The lines above bring it'}`), wants(s)[1] ? note(wants(s).join(' ')) : [], ...l, s.deb ? note(...debian(s)) : []].flat())(lines(s, os, given)))),
     lasting(todo, os) ? note(lasting(todo, os)) : [], tail); if (out[0]) out[0].ours = true;
   if (cur.repo) add('Get the project', cur.repo.clone.flatMap(run));
-  if (!g) add(cur.repo ? 'In its folder' : cur.real ? 'In the project folder' : 'Make the project, in an empty folder', p.project.length && !cur.repo && !cur.real ? note('To make one: mkdir my-project, then cd my-project') : [], cur.said != null ? cur.notes.map(n => note(n)) : [], p.project.flatMap(run));
+  if (!g) add(!p.project.length ? 'Good to know' : cur.repo ? 'In its folder' : cur.real ? 'In the project folder' : 'Make the project, in an empty folder', p.project.length && !cur.repo && !cur.real ? note('To make one: mkdir my-project, then cd my-project') : [], cur.said != null ? cur.notes.map(n => note(n)) : [], p.project.flatMap(run));
   else {
     if (g.extra.length) { add('Also installed by the guide', note('Not on the checked list of this page'), extras(g, os).flatMap(run)); out.at(-1).ours = true; }
     for (const s of g.sections) add(s.title || 'Commands', s.commands.flatMap(c => (c.risk ? [note(`Held back: ${c.cmd}`), note(c.risk)] : run(forOs(c.cmd, os)))));
     if (g.env.length) add('Settings to fill in, in a file named .env', text(envFile(g.env))); add('When it runs', g.ports.map(x => note('Open', `http://localhost:${x.port}${x.path}`)));
   }
   for (const s of p.begin) {
-    if (s.file) add(`Save this as ${s.file.path}, in the same folder`, text(s.file.text));
+    for (const f of s.files) add(`Save this as ${f.path}, in the same folder`, text(f.text));
     add(p.begin.length > 1 ? `Start ${s.name}${s.part ? `, ${s.part}` : ''}` : 'Start it', typing(s, os).flatMap(run), s.at ? note('Then open', s.at) : [], s.says ? note(s.says) : []);
   }
   // On Windows a window does not find what was installed in it, unless it reads the Path again. So the visitor opens a new one before the first command that needs something new, and “Copy” ends there too.

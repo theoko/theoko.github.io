@@ -38,7 +38,7 @@ export const FRAMEWORKS = {
   NestJS: { slug: 'nestjs', only: 9, from: '@nestjs/cli@latest new my-app --package-manager npm --no-interactive --no-observe --skip-skills', to: v => `${npm('@nestjs/cli', v)} new my-app --package-manager npm${/^(?:9|10)\./.test(v) ? '' : ' --no-interactive --no-observe --skip-skills'}` },
   // “~> 7.2.0” is the newest 7.2 for RubyGems. On Ubuntu the usual command starts the newest Rails that is there, so this one names it.
   'Ruby on Rails': { slug: 'rails', only: 7, from: 'rails', with: (c, v) => { const only = `"~> ${v.replace('.*', '.0')}"`; return c.replace('gem exec rails', () => `gem exec -v ${only} rails`).replace(/( rails)$/, `$1 -v ${only}`).replace('"$HOME/.local/share/gem/bin/rails"', () => `ruby -e 'load Gem.activate_bin_path("railties", "rails", ${only})'`); } },
-  'Next.js': { slug: 'nextjs', from: 'create-next-app@latest', to: v => npm('create-next-app', v) },
+  'Next.js': { slug: 'nextjs', from: 'create-next-app@latest my-app --yes --no-agent-feedback', to: v => `${npm('create-next-app', v)} my-app --yes${parseInt(v, 10) < 16 ? '' : ' --no-agent-feedback'}` },
 };
 const TITLE = { python: 'Python', php: 'PHP', node: 'Node.js' }, order = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); return x[0] - y[0] || (x[1] || 0) - (y[1] || 0); };
 /** “3.8 - 3.12 (added in 4.2.8)” as “>=3.8,<3.13”. Of several parts the last one counts, because the first of “2.7, 3.4 - 3.5” is another Python. Empty for anything else. */
