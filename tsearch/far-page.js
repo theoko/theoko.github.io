@@ -10,7 +10,7 @@ export const clock = (t, now = new Date()) => (now.toDateString() === t.toDateSt
 /** How long ago a page was edited, for the last two days. Older than that it is no news. */
 export const edited = (seconds, now = Date.now()) => { const n = Math.floor((now - seconds * 1000) / HOUR); return !seconds || n < 0 || n >= 48 ? '' : n < 1 ? 'edited in the last hour' : n === 1 ? 'edited an hour ago' : n < 24 ? `edited ${n} hours ago` : 'edited yesterday'; };
 /** Who asks in Greek gets the page of the Greek Wikipedia, when it has one about the same thing. The English name stays with it, for pictures and for the map. */
-export const inGreek = (d, el) => (el && d.g && d.e ? { ...d, t: d.e, e: 0, b: d.g, g: '', en: d.t, el: true, url: address('el', d.e) } : d);
+export const inGreek = (d, el) => (el && d.g && d.e ? { ...d, t: d.e, e: '', b: d.g, g: '', en: d.t, el: true, url: address('el', d.e) } : d);
 export class Large {
   constructor(E, wide = new Wide(E)) { this.E = E; this.wide = wide; }
   start() { return this.wide.start(); }

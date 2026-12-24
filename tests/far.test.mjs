@@ -28,7 +28,7 @@ test('how long ago a page was edited is said for two days', () => { const now = 
 test('the large index: a question in Greek is told in Greek, with a link to the Greek page', async () => {
   const w = wide(), l = new Large(w.core, w), of = async q => { const r = await l.search(q); return { r, said: r.engine.overview({ ...r, hits: r.raw }, 3) || [] }; };
   const mill = pages[53], old = mill.g; mill.g = 'Ο μύλος είναι μια μηχανή που αλέθει το σιτάρι.';
-  try { const el = await of('μύλος'), en = await of('mill'); assert.deepEqual([el.r.hits[0].d.t, el.r.hits[0].d.b, el.r.hits[0].d.en], ['Μύλος', mill.g, 'Mill']); assert.equal(decodeURIComponent(el.r.hits[0].d.url), 'https://el.wikipedia.org/wiki/Μύλος'); assert.deepEqual([el.said[0].s, el.said[0].d.url], [mill.g, el.r.hits[0].d.url]); assert.equal(en.r.hits[0].d.t, 'Mill'); assert.notEqual(en.said[0].s, mill.g); } finally { mill.g = old; }
+  try { const el = await of('μύλος'), en = await of('mill'); assert.deepEqual([el.r.hits[0].d.t, el.r.hits[0].d.e, el.r.hits[0].d.b, el.r.hits[0].d.en], ['Μύλος', '', mill.g, 'Mill']); assert.equal(decodeURIComponent(el.r.hits[0].d.url), 'https://el.wikipedia.org/wiki/Μύλος'); assert.deepEqual([el.said[0].s, el.said[0].d.url], [mill.g, el.r.hits[0].d.url]); assert.equal(en.r.hits[0].d.t, 'Mill'); assert.notEqual(en.said[0].s, mill.g); } finally { mill.g = old; }
   assert.deepEqual(inGreek({ t: 'Mill', e: 'Μύλος', b: 'A mill.' }, true).t, 'Mill');
 });
 test('the pages that lead to the large map exist', () => { for (const f of ['graph.html', 'money.html', 'all.html']) assert.match(fs.readFileSync(new URL(`../tsearch/${f}`, import.meta.url), 'utf8'), /href="all\.html"/); });
