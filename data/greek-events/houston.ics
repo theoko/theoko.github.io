@@ -413,6 +413,33 @@ DESCRIPTION:Saint Basil the Great Greek Orthodox Church
 URL:https://www.stbasilstx.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1mzwi67-7w06pf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T141500Z
+DTEND:20270207T153000Z
+SUMMARY:Orthros Service
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:f0slsf-fjq3lj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T144500Z
+DTEND:20270207T174500Z
+SUMMARY:Orthros followed by Divine Liturgy
+DESCRIPTION:Saint John the Theologian Greek Orthodox Church
+URL:https://www.stjohnclearlake.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mqxgam-npxhlf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T153000Z
+DTEND:20270207T163000Z
+SUMMARY:Divine Liturgy: 16th Sunday of Matthew
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1gd2wns-76ag51@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270227

@@ -6,26 +6,6 @@ X-WR-CALNAME:Greek events: Chicago
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1fsnsou-inwuue@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T230000Z
-DTEND:20261224T000000Z
-SUMMARY:Ifest Dancing
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:15zvdbo-t3rxvj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T235000Z
-DTEND:20261224T005000Z
-SUMMARY:Family Ice Skating: Holiday Escapade
-DESCRIPTION:FAMILY ICE SKATING: HOLIDAY ESCAPADE 5:50 p.m. – 6:50 p.m. (
- 9340 Weber Park Place\, Skokie\, IL)\nSaint Demetrios Greek Orthodox Chur
- ch
-URL:https://www.stdemetrioschicago.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1h4w83q-15ixwz3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T173000Z
@@ -85,10 +65,10 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1mserpv-4owa2x@greek-community-events
+UID:3j94lh-179ypen@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261230T220000Z
-DTEND:20261231T030000Z
+DTSTART:20261230T160000Z
+DTEND:20261230T200000Z
 SUMMARY:Prosphoro Workshop
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
