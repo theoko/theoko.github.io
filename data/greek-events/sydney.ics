@@ -752,9 +752,8 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270106T080000Z
 DTEND:20270106T093000Z
 SUMMARY:Great Hierarchical Vespers
-DESCRIPTION:Great Hierarchical Vespers 7 – 8.30pm\, then dinner in our h
- all for all\, (we would be grateful if you can bring in a plate of food)\
- nGreek Orthodox Parish of St Ioannis
+LOCATION:Parramatta
+DESCRIPTION:Greek Orthodox Parish of St Ioannis
 URL:https://stioannis.org/church-services-english-alt/
 END:VEVENT
 BEGIN:VEVENT
@@ -935,9 +934,7 @@ DTSTART:20270109T203000Z
 DTEND:20270110T000000Z
 SUMMARY:Sunday After Theophany\, Matins\, Divine Liturgy
 LOCATION:Parramatta
-DESCRIPTION:Matins – Divine Liturgy 7.30 – 11am\, then at Carss Park t
- he Blessing of the Waters followed by Festival\, 1 – 9pm\nGreek Orthodo
- x Parish of St Ioannis
+DESCRIPTION:Greek Orthodox Parish of St Ioannis
 URL:https://stioannis.org/church-services-english-alt/
 END:VEVENT
 BEGIN:VEVENT

@@ -22,6 +22,8 @@ test('lines of another year are not of this one', () => {
 test('small words around the hour do not stay in the title', () => assert.deepEqual(short(on('<p>Dec. 24, Thursday - Royal Hours at 9am &amp; Vesperal Liturgy at 6pm</p><p>Dec. 25, Friday - Divine Liturgy at 10am</p>')), ['12-24T09:00 Royal Hours', '12-24T18:00 Vesperal Liturgy', '12-25T10:00 Divine Liturgy']));
 test('lists in which the name stands before its day are not read, because the next name would get the hour', () => {
   assert.deepEqual(on('<p>Orthros and Divine Liturgy</p><p>Sun, Jan 17 – 8:15 am</p><p>Wedding</p><p>Sat, Jan 23 – 2:00 pm</p><p>Orthros and Divine Liturgy</p><p>Sun, Jan 24 – 8:15 am</p>'), []);
+  // Nor is the one day of such a list that has no hour, because the hours of an ordinary Sunday further down would become its own.
+  assert.deepEqual(on('<p>Divine Liturgy</p><p>Thu, Dec 24 – 10:00 pm</p><p>Orthros</p><p>Fri, Dec 25 – 8:30 am</p><p>Office open, Wed, Dec 23</p><p>Every Sunday: Divine Liturgy 9:45 AM</p>'), []);
   // The export of a calendar program, with its hours in front and words of its own.
   assert.deepEqual(on('<h3>Sunday after Nativity</h3><p>Sunday, December 27, 2026 8:15 AM 11:00 AM Google Calendar ICS</p><p>Orthros</p><h3>Bible Study</h3><p>Tuesday, December 29, 2026 7:30 PM 9:30 PM Google Calendar ICS</p>'), []);
   assert.deepEqual(on('<p>Friday, December 25 All day Office closed Orthros 8:15 am</p><p>Sunday, December 27 All day Coffee Hour Orthros 8:15 am</p>'), []);

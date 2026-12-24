@@ -78,6 +78,20 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1vsh7bz-ifx3z2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T230000Z
+DTEND:20261224T000000Z
+SUMMARY:Sacrament of Holy Unction
+LOCATION:Transfiguration of Christ Greek Orthodox Church\, 38-05 98th Stre
+ et\, Corona\, New York\, 11368
+DESCRIPTION:Celebration of the Sacrament of Holy Unction for the healing o
+ f soul and body in preparation for the Nativity of Christ.\nTransfigurati
+ on of Christ Greek Orthodox Church
+URL:https://transfigurationcorona.com/parish-calendar/sacrament-of-holy-un
+ ction-3/
+END:VEVENT
+BEGIN:VEVENT
 UID:vmc5tj-tdmo1m@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T003000Z

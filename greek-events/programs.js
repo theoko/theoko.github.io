@@ -61,7 +61,7 @@ const closed = (t, mo) => t.replace(/[\u200b-\u200f\u2060\ufeff\u00ad]/g, '').re
 function named(w, feast) { const m = feast && feast.match(new RegExp(`^(.*?)[\\s,]*(?<!\\p{L})(${WEEK})$`, 'iu')); return !m ? { w, feast: feast || '' } : { w: m[2], feast: m[1] && `${w} ${m[1]}` }; }
 /**
  * The services in the text of a program for one month ("2026-12"). A line counts only when its day of the week is right for its date, and a program only when most of its lines are, so a text that was read in the wrong order gives nothing.
- * With `named` only lines count that write the month next to the day, for pages that hold more than one month. With `sure` a line needs words between its day and its hour: in "Sat, Jan 23 – 2:00 pm Orthros" nothing tells whether the name stands before the date or behind the hour. Returns events the way the other readers do.
+ * With `named` only lines count that write the month next to the day, for pages that hold more than one month. With `sure` every line needs words between its day and its hour, or the page gives nothing: in "Sat, Jan 23 – 2:00 pm Orthros" nothing tells whether the name stands before the date or behind the hour. Returns events the way the other readers do.
  */
 export function programEvents(text, { month, from, to, source, place = '', page, named: strict, sure }) {
   const [y, mo] = month.split('-').map(Number), t = closed(text.replace(/\u00a0/g, ' '), mo), last = new Date(Date.UTC(y, mo, 0)).getUTCDate(), right = (w, d) => d >= 1 && d <= last && new Date(Date.UTC(y, mo - 1, d)).getUTCDay() === dayOf(w);
@@ -80,7 +80,7 @@ export function programEvents(text, { month, from, to, source, place = '', page,
     // A page that counts to 24 may say "10am" somewhere else.
     const halves = some && (!exact || HALF.test(part)), ahead = !/\p{L}/u.test(part.slice(0, Math.max(0, part.search(/\d{1,2}[:.]\d\d/)))), date = `${month}-${pad(h.d)}`, at = [...part.matchAll(halves ? SPAN : BARE)].map((m, k, l) => ({ i: m.index, end: m.index + m[0].length, ...(halves ? hours(m) : bare(m, ahead ? part.slice(m.index + m[0].length, l[k + 1]?.index) : part.slice(k ? l[k - 1].index : 0, m.index), exact)) })).filter(x => x.start !== undefined), wall = v => `${v < 1440 ? date : new Date(Date.parse(date + 'T00:00Z') + 864e5).toISOString().slice(0, 10)}T${pad(Math.floor(v / 60) % 24)}:${pad(v % 60)}`, sunday = dayOf(h.w) === 0; if (!at.length || date < from || date > to) continue;
     const first = !/\p{L}/u.test(part.slice(0, at[0].i));   // the hour stands before its service
-    if (sure && first) continue;
+    if (sure && first) return [];
     at.forEach((x, k) => {
       let title = titled(`${k ? '' : h.feast} ${first ? part.slice(x.end, at[k + 1]?.i ?? part.length) : part.slice(k ? at[k - 1].end : 0, x.i)}`, sunday), about = ''; const then = title.match(/^(.*?\p{L}{3}.*?)[\s,.;:(–-]+(?:to be |and |will be )?(followed by\b.*)$/iu); if (then) { title = then[1]; about = then[2][0].toUpperCase() + then[2].slice(1); }
       if (title.length < 5 || title.length > 200 || (kindOf(title) !== 'service' && !new RegExp(SERVICE, 'i').test(title))) return;
