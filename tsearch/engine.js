@@ -5,7 +5,7 @@ import { Titles, spoken } from './titles.js';
 import { Speller, close, otherKeys, price, room } from './spell.js';
 import { unpack } from './pack.js';
 import { Cases, isGreek, root, sameNoun } from './greek.js';
-import { NEAR, alike, asksMost, clause, plainer, rank, says, superlative, worldly } from './told.js'; import { mostGreek } from './most.js'; import { seat } from './seat.js'; import { deed, who } from './deeds.js'; import { EVERYDAY } from './everyday.js';
+import { NEAR, alike, asksMost, clause, plainer, rank, says, superlative, worldly } from './told.js'; import { mostGreek } from './most.js'; import { seat } from './seat.js'; import { gist, numbered } from './gist.js'; import { deed, who } from './deeds.js'; import { EVERYDAY } from './everyday.js';
 const K1 = 1.3, B = 0.6, NONE = [], TOLD = 1.4;
 export class Engine {
   /** docs: [[title, text, greekTitle | 0, noteName?, sourceTitles?]], ix: output of build.js, ready: output of pack.js. Without it every page is read here. */
@@ -60,7 +60,7 @@ export class Engine {
   cosTo(v, i) { const k = this.ix.k; let s = 0; for (let c = 0; c < k; c++) s += v[c] * this.vec[i * k + c]; return s / 127; }
   /** The query with other names written out: "ww2 battles" is "World War II battles". `plain` searches for the words as typed. */
   read(query) {
-    query = plainer(query); const greek = mostGreek(query), raw = greek === query ? [] : words(query);
+    const page = t => this.titles.as(t) != null; query = plainer(gist(numbered(query, t => page(t) || this.names.get(words(t).join(' ')) != null), page)); const greek = mostGreek(query), raw = greek === query ? [] : words(query);
     // “Πλίνιος ο Νεότερος” is a name and no question for the youngest one.
     const turned = greek !== query && !this.names.find(query).some(f => { const s = 'ο ' + raw.slice(f.from, f.to).join(' '); return f.to - f.from > 1 && mostGreek(s) !== s; }); if (turned) query = greek;
     const w = words(query), most = turned || w.some(x => superlative(x) !== x), found = this.names.find(query).filter(f => !(w.length > 1 && f.to - f.from === 1 && VERBS.has(w[f.from]))).filter(f => !most || f.to - f.from > 1 || !worldly(w[f.from])); if (!found.length) return { found, text: most ? w.filter(x => !worldly(x)).map(superlative).join(' ') : query, whole: null };

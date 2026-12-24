@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.99.0 (2026-12-24)
+
+- tSearch: a question for a how or a why is about its subject: "how do planes fly" finds the airplane and not the insect, "what causes thunder" is about thunder and not about causality.
+- tSearch: "world war 1" is World War I. A plain number stands for the Roman one when a title has that and not the plain one.
+- tSearch: when Wikidata is silent, the answer to when something began or ended, or when somebody was born or died, is the date that the first sentence of the page gives, with that sentence under it. In a Greek card the date is in Greek.
+- tSearch: next to such a question the overview is about that person or event from the start.
+
 ## 3.98.0 (2026-12-24)
 
 - tSearch: a search that wants a list gets one, in English and Greek: "which countries use the euro", "largest islands in Greece", "movies by Kubrick", "ποιες χώρες είναι στην ΕΕ", "πού μιλάνε ισπανικά". Wikidata is asked at that moment, the best known or the largest come first, and the card links to the question that was asked.

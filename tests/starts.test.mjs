@@ -6,7 +6,7 @@ function uses(file, seen = new Set()) { if (seen.has(file) || !fs.existsSync(fil
 
 test('the collectors are found', () => { assert.ok(collectors.length >= 10, collectors.join()); assert.ok(uses('scripts/greek-events.mjs').has('greek-events/extract.js')); });
 // These change how a page looks or how it searches. The collector of tSearch only tries its searches with them.
-const PAGES = new Set(['assets/lib/dom.js', ...['cases', 'deeds', 'engine', 'everyday', 'greek', 'most', 'seat', 'spell', 'titles', 'told'].map(f => `tsearch/${f}.js`)]);
+const PAGES = new Set(['assets/lib/dom.js', ...['cases', 'deeds', 'engine', 'everyday', 'greek', 'most', 'seat', 'gist', 'spell', 'titles', 'told'].map(f => `tsearch/${f}.js`)]);
 test('a change in any file that a collector uses starts it', () => {
   const quiet = /^(scripts|assets\/vendor)\//, missing = new Set(); for (const c of collectors.filter(c => !/due|open-pages|heads/.test(c))) for (const f of uses(c)) if (!quiet.test(f) && !PAGES.has(f) && !listed.has(f)) missing.add(f); assert.deepEqual([...missing].sort(), []);
 });
