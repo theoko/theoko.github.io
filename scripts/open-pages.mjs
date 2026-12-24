@@ -11,6 +11,8 @@ const TABS = 4, EACH = 60, LONGEST = 15000, STILL = 700, PHONE = 390;
 export function slips(text) { return [...text.matchAll(/\bNaN\b|\bundefined\b|\[object \w+\]|\bInvalid Date\b|\bInfinity\b/g)].map(m => text.slice(Math.max(0, m.index - 40), m.index + 50).replace(/\s+/g, ' ').trim()); }
 /** What is wrong with a page that was opened: `broken` for what should not be published, `odd` for the rest. `wide` is by how many pixels it is wider than a phone. */
 export function faults({ text, errors = [], missing = [], wide = 0, least = 80 }) { const n = text.trim().length; return { broken: [...errors.map(e => `a script threw: ${e}`), ...[...new Set(missing)].map(m => `missing: ${m}`), ...(n < least ? [`only ${n} characters of text`] : [])], odd: [...slips(text).map(s => `it says “${s}”`), ...(wide > 1 ? [`${wide} px wider than a phone of ${PHONE} px`] : [])] }; }
+/** The large index of tSearch stands on the same host and comes from a repository of its own, so its files are not in this folder. */
+export const elsewhere = path => path.startsWith('/tsearch-index/');
 /** The pages inside the same app that a page links to. */
 export const inside = (links, at) => { const a = new URL(at); return [...new Set(links)].filter(l => { try { const u = new URL(l); return u.origin === a.origin && u.pathname === a.pathname && u.hash.length > 1; } catch { return false; } }); };
 
@@ -38,7 +40,7 @@ async function look(b, url, origin) {
   b.hear.set(sessionId, (m, p) => {
     if (m === 'Runtime.exceptionThrown') errors.push((p.exceptionDetails.exception?.description || p.exceptionDetails.text).split('\n').slice(0, 2).join(' ').slice(0, 300));
     else if (m === 'Network.requestWillBeSent') { going.add(p.requestId); last = Date.now(); } else if (m === 'Network.loadingFinished' || m === 'Network.loadingFailed') { going.delete(p.requestId); last = Date.now(); }
-    else if (m === 'Network.responseReceived' && p.response.status >= 400 && p.response.url.startsWith(origin)) missing.push(p.response.url.slice(origin.length));
+    else if (m === 'Network.responseReceived' && p.response.status >= 400 && p.response.url.startsWith(origin) && !elsewhere(p.response.url.slice(origin.length))) missing.push(p.response.url.slice(origin.length));
   });
   try {
     await Promise.all([cdp('Runtime.enable'), cdp('Network.enable'), cdp('Page.enable')]); await cdp('Page.navigate', { url });

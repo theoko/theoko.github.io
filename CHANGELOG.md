@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 3.133.0 (2026-12-24)
+
+- tSearch searches 500,000 pages of Wikipedia in place of 8,000: all of the Greek Wikipedia and the 300,000 English pages that most people read and most pages lead to. The pages that come with the site answer at once, and the best pages of the large index join them a moment later. Above the results stands how many pages were searched and when Wikipedia looked like this.
+- tSearch: the large index is made at [theoko/tsearch-index](https://github.com/theoko/tsearch-index) and stands on GitHub Pages as files. A search reads only the parts of them that it needs. GitHub Actions asks Wikipedia every hour what was edited, made, moved or deleted, and a page that was edited in the last two days says so. When the large index does not answer, the page says that too, and shows its own results.
+- tSearch: the order of the results follows rules that are counted from the index and hold for any number of pages: how rare a word is, whether a page is called like the search, how many people read it and how many pages lead to it. Of 124 new questions, half of them in Greek, the right page is first for 88. The search of Wikipedia itself has it first for 77. Of the 134 older questions it is first for 130.
+- tSearch: a search in Greek brings the Greek text of a page from the large index, without waiting for Wikipedia. What the overview and the panel say goes by the words that were typed also when only half of them were understood.
+- tSearch: [a map of all of them](https://theoko.github.io/tsearch/all.html). It reads only the squares on the screen, and more pages come to light the closer one gets. Areas carry the name of the page that most of the area leads to.
+
 ## 3.132.0 (2026-12-24)
 
 - tSearch: "ECB interest rate", "fed rate", "επιτόκια ΕΚΤ", "επιτόκια" show the rates of the European Central Bank and of the Federal Reserve as they are now, since when, what they were before, and the day of the next decision. The page asks the two banks in the browser of the visitor.
