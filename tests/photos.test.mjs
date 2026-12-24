@@ -13,7 +13,7 @@ test('photo: it goes when its coat leaves the list, not before', () => {
 });
 test('photo: the other device learns that there is one, never the picture itself', () => {
   let a = take(start(1000), { hanger: 1, phone: '2025550143' }, 2000), b = D.merge(start(1000), D.coats(a).items); const id = a.items[0].id; assert.equal(b.items[0].shot, false);
-  const next = shot(a, id, true, 3000), said = D.news(a, next); assert.deepEqual(Object.keys(said[0].items[0]).sort(), ['far', 'hanger', 'id', 'in', 'note', 'out', 'paid', 'pieces', 'price', 'shot', 'status', 'u'].sort()); b = D.hear(b, said[0]); assert.equal(b.items[0].shot, true);
+  const next = shot(a, id, true, 3000), said = D.news(a, next); assert.deepEqual(Object.keys(said[0].items[0]).sort(), ['far', 'hanger', 'id', 'in', 'note', 'out', 'paid', 'pieces', 'price', 'shot', 'status', 'u', 'at'].sort()); b = D.hear(b, said[0]); assert.equal(b.items[0].shot, true);
   a = D.hear(next, D.coats(D.stamp(b, C.giveBack(b, id, 4000).state, 4000))); assert.deepEqual([a.items[0].status, a.items[0].shot], ['collected', true], 'it stays known when the other device gives the coat back');
   assert.equal(D.hear(a, D.coats(shot(b, id, false, 5000))).items[0].shot, false, 'and is forgotten when somebody removes it');
   const { shot: _, ...older } = D.outward({ ...a.items[0], u: 6000 }); assert.equal(D.merge(a, [older]).items[0].shot, true, 'a device with an older version says nothing about photos');

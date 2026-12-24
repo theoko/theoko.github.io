@@ -1,6 +1,6 @@
 // Two devices, one list of coats. They talk to each other over the venue's Wi-Fi, and two scanned codes replace a server.
 // The first half is plain rules without a browser. The class at the end is the connection itself.
-import { active, closeNight, newId } from './store.js';
+import { active, closeNight, done, newId, recount } from './store.js';
 import { kinds } from './drawer.js';
 
 // ---------- what the codes hold ----------
@@ -26,45 +26,77 @@ export function readPair(s) {
 }
 
 // ---------- one list ----------
-/** Marks what a change touched with its time, so the later of two changes wins on both devices. */
-export function stamp(old, next, now = Date.now()) { const was = new Map(old.items.map(i => [i.id, i])); if (next.items.every(i => was.get(i.id) === i)) return next; return { ...next, items: next.items.map(i => (was.get(i.id) === i ? i : { ...i, u: Math.max(now, (was.get(i.id)?.u || 0) + 1) })) }; }
+/**
+ * What can change on a coat, in parts that have nothing to do with each other. While the connection is gone, one device may take the money and the other one hand the coat over.
+ * So the later change of each part counts, not the later copy of the whole coat.
+ */
+const PARTS = [i => [RANK[i.status], i.out ?? 0, i.status === 'collected' && !!i.bare], i => [!!i.paid, (i.paid && i.paidAt) || 0, !!i.paid && i.how === 'card'], i => [i.hanger, i.was || 0], i => [(i.status === 'active' && i.want) || 0], i => [i.note, i.pieces, i.price, i.kind || '', i.party || '', !!i.shot]];
+const RANK = { active: 0, cancelled: 1, collected: 2 }, same = (a, b, k) => JSON.stringify(PARTS[k](a)) === JSON.stringify(PARTS[k](b));
+/** When each part changed last. A device with an older version only knows one moment for the whole coat. */
+const times = i => (Array.isArray(i.at) && i.at.length === PARTS.length && i.at.every(t => num(t, 1, i.u)) ? i.at : PARTS.map(() => i.u || i.in));
+/**
+ * Marks what a change touched with its time. A change always gets a later time than what it changed, also when the clocks of the two devices do not agree.
+ * What happens tonight did not happen before the night began. A clock that says so is behind that of the device which began it, so the beginning of the night stands instead.
+ */
+export function stamp(old, next, now = Date.now()) {
+  const was = new Map(old.items.map(i => [i.id, i])); if (next.items.every(i => was.get(i.id) === i)) return next; const night = next.night?.started, behind = now < night; let n = 0;
+  return { ...next, items: next.items.map(i => {
+    const w = was.get(i.id); if (w === i) return i; if (!w) return { ...i, u: Math.max(now, 1), ...(behind && { in: night + ++n, u: night + n }) }; const at = times(w), t = Math.max(now, (w.u || 0) + 1, ...at.map(x => x + 1)), kept = PARTS.map((_, k) => same(w, i, k));
+    return { ...i, u: t, at: at.map((x, k) => (kept[k] ? x : t)), ...(behind && !kept[0] && i.status !== 'active' && { out: night + 1 }), ...(behind && !kept[1] && i.paid && { paidAt: night + 1 }) };
+  }) };
+}
 /** A coat as the other device gets it. The guest's name and number stay where the coat was taken; `far` says that there is one. `shot` says that there is a photo, which only goes over when somebody there asks to see it. */
-export const outward = i => ({ id: i.id, hanger: i.hanger, note: i.note, pieces: i.pieces, paid: i.paid, price: i.price, in: i.in, out: i.out, status: i.status, u: i.u || i.in, far: !!(i.phone || i.name), shot: !!i.shot, ...(i.party && { party: i.party }), ...(i.paidAt && { paidAt: i.paidAt }), ...(i.paid && { how: i.how || 'cash' }), ...(i.kind && { kind: i.kind }), ...(i.shown && { shown: true }), ...(i.bare && { bare: true }), ...(i.want && { want: i.want }), ...(i.was && { was: i.was }) });
+export const outward = i => ({ id: i.id, hanger: i.hanger, note: i.note, pieces: i.pieces, paid: i.paid, price: i.price, in: i.in, out: i.out, status: i.status, u: i.u || i.in, far: !!(i.phone || i.name), shot: !!i.shot, ...(i.at && { at: i.at }), ...(i.party && { party: i.party }), ...(i.paidAt && { paidAt: i.paidAt }), ...(i.paid && { how: i.how || 'cash' }), ...(i.kind && { kind: i.kind }), ...(i.shown && { shown: true }), ...(i.bare && { bare: true }), ...(i.want && { want: i.want }), ...(i.was && { was: i.was }) });
 const num = (v, lo, hi) => Number.isFinite(v) && v >= lo && v <= hi;
 const sane = i => i && typeof i.id === 'string' && i.id.length < 40 && Number.isInteger(i.hanger) && num(i.hanger, 1, 99999) && ['active', 'collected', 'cancelled'].includes(i.status) && num(i.in, 1, 9e15) && num(i.u, 1, 9e15) && (i.out == null || num(i.out, 1, 9e15));
-const ID = /^[\w-]{1,40}$/, RANK = { active: 0, cancelled: 1, collected: 2 };
-/** What the coat is, when it is not a coat. A device with an older version says nothing about it. */
-const kindOf = (x, mine) => (typeof x.kind === 'string' ? x.kind.trim().slice(0, 24) : mine?.kind || '');
-export function merge(st, list) {
-  const by = new Map(st.items.map(i => [i.id, i])); let n = 0;
-  for (const x of Array.isArray(list) ? list : []) { if (!sane(x)) continue; const mine = by.get(x.id), at = mine && (mine.u || mine.in); if (mine && (at > x.u || (at === x.u && RANK[mine.status] >= RANK[x.status]))) continue; n++;
-    by.set(x.id, { id: x.id, hanger: x.hanger, phone: mine?.phone || '', name: mine?.name || '', note: String(x.note || '').slice(0, 120), pieces: num(x.pieces, 1, 20) ? Math.round(x.pieces) : 1, paid: !!x.paid, price: num(x.price, 0, 1e4) ? x.price : 0, in: x.in, out: x.out ?? null, status: x.status, u: x.u, far: mine ? !!mine.far : !!x.far, shot: typeof x.shot === 'boolean' ? x.shot : !!mine?.shot, ...(Number.isInteger(x.was) && num(x.was, 1, 99999) && { was: x.was }), ...(x.paid && num(x.paidAt, 1, 9e15) && { paidAt: x.paidAt }), ...(x.paid && (typeof x.how === 'string' ? x.how : mine?.how) === 'card' && { how: 'card' }), ...(kindOf(x, mine) && { kind: kindOf(x, mine) }), ...((x.shown === true || mine?.shown) && { shown: true }), ...(x.status === 'collected' && x.bare === true && { bare: true }), ...(mine?.lang && { lang: mine.lang }), ...(ID.test(x.party || mine?.party || '') && { party: x.party || mine.party }), ...(x.status === 'active' && num(x.want, 1, 9e15) && { want: x.want }) }); }
-  return n ? { ...st, items: [...by.values()] } : st;
+const ID = /^[\w-]{1,40}$/;
+/** A coat of the other device with only what can be true. What an older version does not say is taken from the copy that is here. */
+const clean = (x, mine) => ({ id: x.id, hanger: x.hanger, note: String(x.note || '').slice(0, 120), pieces: num(x.pieces, 1, 20) ? Math.round(x.pieces) : 1, paid: !!x.paid, price: num(x.price, 0, 1e4) ? x.price : 0, in: x.in, out: x.out ?? null, status: x.status, u: x.u, at: times(x), far: !!x.far, shot: typeof x.shot === 'boolean' ? x.shot : !!mine?.shot, shown: x.shown === true, bare: x.status === 'collected' && x.bare === true, was: Number.isInteger(x.was) && num(x.was, 1, 99999) ? x.was : 0, paidAt: x.paid && num(x.paidAt, 1, 9e15) ? x.paidAt : 0, how: x.paid && (typeof x.how === 'string' ? x.how : mine?.how) === 'card' ? 'card' : '', kind: typeof x.kind === 'string' ? x.kind.trim().slice(0, 24) : mine?.kind || '', party: typeof x.party === 'string' && ID.test(x.party) ? x.party : mine?.party || '', want: x.status === 'active' && num(x.want, 1, 9e15) ? x.want : 0 });
+/** One coat out of two copies: part by part the later one. When both changed in the same moment, both devices still have to choose the same. Gives back `mine` itself when the other copy says nothing new. */
+function blend(mine, other) {
+  const x = clean(other, mine), a = mine && times(mine), later = k => !mine || x.at[k] > a[k] || (x.at[k] === a[k] && JSON.stringify(PARTS[k](x)) > JSON.stringify(PARTS[k](mine))), [life, money, place, call, rest] = PARTS.map((_, k) => (later(k) ? x : mine)), shown = x.shown || !!mine?.shown;
+  if (mine && [life, money, place, call, rest].every(i => i === mine) && shown === !!mine.shown) return mine; const at = PARTS.map((_, k) => (mine ? Math.max(a[k], x.at[k]) : x.at[k])), u = Math.max(x.u, mine?.u || 0), { status } = life;
+  return { id: x.id, hanger: place.hanger, phone: mine?.phone || '', name: mine?.name || '', note: rest.note, pieces: rest.pieces, paid: money.paid, price: rest.price, in: mine?.in ?? x.in, out: life.out ?? null, status, u, ...(at.some(t => t !== u) && { at }), far: mine ? !!mine.far : x.far, shot: !!rest.shot, ...(place.was && { was: place.was }), ...(money.paidAt && { paidAt: money.paidAt }), ...(money.how === 'card' && { how: 'card' }), ...(rest.kind && { kind: rest.kind }), ...(shown && { shown }), ...(status === 'collected' && life.bare && { bare: true }), ...(mine?.lang && { lang: mine.lang }), ...(rest.party && { party: rest.party }), ...(status === 'active' && call.want && { want: call.want }) };
 }
-/** From a night that is closed here, only the coats that carried over still matter. */
-const still = (st, list) => { const have = new Set(st.items.map(i => i.id)); return Array.isArray(list) ? list.filter(x => have.has(x?.id)) : []; };
+/** Puts the coats of the other device into the list. A coat that left before this night began goes to the closed night in which it left. With `first` the closed nights stay as they are, because the two devices did not share them. */
+export function merge(st, list, first = false) {
+  const here = new Map(st.items.map(i => [i.id, i])), before = new Map(), after = new Map(); for (const p of st.past) for (const i of p.items || []) if (!before.has(i.id)) before.set(i.id, i);
+  for (const x of Array.isArray(list) ? list : []) { if (!sane(x)) continue; const was = after.get(x.id) || here.get(x.id) || before.get(x.id), now = blend(was, x); if (now !== was) after.set(x.id, now); }
+  if (!after.size) return st; let past = st.past; const put = new Map();
+  for (const [id, now] of after) {
+    const was = here.get(id) || before.get(id), out = now.out ?? now.in, home = done(now, st.night.started) ? past.findIndex(p => !p.sums && out > p.from && out <= p.to) : -1; if (!first) past = past.map(p => recount(p, was, now));
+    if (home >= 0) { here.delete(id); put.set(id, home); } else if (was || !done(now, st.night.started)) here.set(id, now);
+  }
+  if (past !== st.past) past = past.map((p, k) => { const l = p.items || [], in_ = [...after.values()].filter(i => put.get(i.id) === k); return in_.length || l.some(i => after.has(i.id)) ? { ...p, items: [...l.filter(i => !after.has(i.id)), ...in_] } : p; });
+  return { ...st, items: [...here.values()], past };
+}
 /** Hangers that hold two coats, which can happen when both devices worked alone for a while. */
 export function clashes(st) { const n = new Map(); for (const i of active(st)) n.set(i.hanger, (n.get(i.hanger) || 0) + 1); return [...n].filter(x => x[1] > 1).map(x => x[0]).sort((a, b) => a - b); }
 const SHARED = ['venue', 'hangers', 'price', 'currency', 'country', 'pickup', 'kinds', 'cards'];
 export const settingsOf = st => Object.fromEntries(SHARED.map(k => [k, st.settings[k]]));
 function dress(st, s) { if (!s || typeof s !== 'object') return st; const ok = { venue: v => typeof v === 'string' && v.length <= 40, pickup: v => typeof v === 'string' && v.length <= 30, hangers: v => Number.isInteger(v) && num(v, 1, 99999), price: v => num(v, 0, 9999.99), currency: v => /^[A-Z]{3}$/.test(v), country: v => /^\d{1,3}$/.test(v), kinds: Array.isArray, cards: v => typeof v === 'boolean' }; return { ...st, settings: { ...st.settings, ...Object.fromEntries(SHARED.filter(k => ok[k](s[k])).map(k => [k, k === 'kinds' ? kinds(s[k]) : s[k]])) } }; }
+/** The night closes at the moment the other device says. */
+const shut = (st, at) => stamp(st, closeNight(st, at), at);
 /**
  * What the first words of the other device mean for this one. `id` names the pair, and `me` is 0 on the device that showed the first code and 1 on the other.
  * Returns the new state and what to send back: the coats, or a new hello when the other one is a night behind. On a first meeting the second device takes the night and the
- * settings of the first. Later the newer night wins, because one of them closed it.
+ * settings of the first. Later the newer night wins, because one of them closed it. `late` holds the coats of the nights that were closed here while the other one was away:
+ * without them it would believe that a coat still hangs which left long ago.
  */
 export function greet(st, x, id, me) {
-  const known = st.pair?.id === id && x.met === true; let s = { ...st, pair: { id, me } }; if (!num(x.night, 1, 9e15)) return { state: st };
-  if (!known) { if (me === 1) s = dress({ ...s, night: { started: x.night } }, x.settings); return { state: merge(s, x.items), reply: 'items' }; }
-  if (x.night < st.night.started) return { state: merge(s, still(st, x.items)), reply: 'hello' }; const behind = x.night > st.night.started; if (behind) s = closeNight(s, x.night);
-  return { state: merge(me === 1 ? dress(s, x.settings) : s, x.items), reply: behind && 'items' };
+  const known = st.pair?.id === id && x.met === true; if (!num(x.night, 1, 9e15)) return { state: st }; let s = { ...st, pair: { id, me, night: known ? st.pair.night ?? st.night.started : me === 1 ? x.night : st.night.started } };
+  if (!known) { if (me === 1) s = dress({ ...s, night: { started: x.night } }, x.settings); return { state: merge(s, x.items, true), reply: 'items' }; }
+  const behind = x.night > st.night.started, since = num(x.since, 1, 9e15) ? x.since : x.night; if (behind) s = shut(s, x.night); s = merge(me === 1 && x.night >= st.night.started ? dress(s, x.settings) : s, x.items);
+  const nights = s.past.filter(p => p.to > since), old = nights.length ? [...s.items.filter(i => i.status !== 'active'), ...nights.flatMap(p => p.items || [])] : [], late = old.length ? { t: 'items', night: s.night.started, items: old.map(outward), upto: s.night.started } : null;
+  return { state: s, reply: behind ? 'items' : x.night < st.night.started && 'hello', ...(late && { late }) };
 }
 /** Any later message. */
 export function hear(st, x) {
-  if (x.t === 'items') return merge(st, x.night === st.night.started ? x.items : still(st, x.items)); if (x.t === 'settings') return dress(st, x.settings); if (x.t === 'close' && num(x.at, 1, 9e15) && x.at > st.night.started) return closeNight(st, x.at); return st;
+  if (x.t === 'items') { const s = merge(st, x.items); return s.pair && num(x.upto, 1, 9e15) && x.upto !== s.pair.night ? { ...s, pair: { ...s.pair, night: x.upto } } : s; } if (x.t === 'settings') return dress(st, x.settings); if (x.t === 'close' && num(x.at, 1, 9e15) && x.at > st.night.started) return shut(st, x.at); return st;
 }
 export const coats = st => ({ t: 'items', night: st.night.started, items: st.items.map(outward) });
-export const hello = (st, id) => ({ t: 'hello', met: st.pair?.id === id, night: st.night.started, settings: settingsOf(st), items: st.items.map(outward) });
+/** `since` is the last night of which this device knows everything. */
+export const hello = (st, id) => ({ t: 'hello', met: st.pair?.id === id, night: st.night.started, since: st.pair?.night ?? st.night.started, settings: settingsOf(st), items: st.items.map(outward) });
 /** What to send after a change on this device. */
 export function news(old, next) {
   const out = []; if (next.night.started !== old.night.started) out.push({ t: 'close', at: next.night.started }); const was = new Map(old.items.map(i => [i.id, i])), l = next.items.filter(i => was.get(i.id) !== i && (i.u || 0) !== (was.get(i.id)?.u || 0)); if (l.length) out.push({ t: 'items', night: next.night.started, items: l.map(outward) });

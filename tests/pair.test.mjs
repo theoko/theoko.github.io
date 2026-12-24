@@ -8,7 +8,7 @@ const sdp = (cands, o = {}) => ['v=0', 'm=application 9 UDP/DTLS/SCTP webrtc-dat
 const take = (st, o, at) => { const r = C.checkIn(st, o, at); assert.ok(r.ok, r.error); return D.stamp(st, r.state, at); }, back = (st, id, at) => D.stamp(st, C.giveBack(st, id, at).state, at);
 const start = (night, settings = {}) => ({ ...C.fresh(), night: { started: night }, settings: { ...C.DEFAULTS, ...settings } });
 /** Two devices without a network: what one sends, the other hears, until both are quiet. */
-function talk(a, b, say) { const st = [a, b], q = say.map(([to, m]) => [to, JSON.parse(JSON.stringify(m))]); let n = 0; while (q.length) { assert.ok(++n < 20, 'they never stop talking'); const [to, m] = q.shift(); if (m.t === 'hello') { const r = D.greet(st[to], m, 'pair-1', to); st[to] = r.state; if (r.reply) q.push([1 - to, JSON.parse(JSON.stringify(r.reply === 'hello' ? D.hello(st[to], 'pair-1') : D.coats(st[to])))]); } else st[to] = D.hear(st[to], m); } return st; }
+function talk(a, b, say) { const st = [a, b], q = say.map(([to, m]) => [to, JSON.parse(JSON.stringify(m))]); let n = 0; while (q.length) { assert.ok(++n < 20, 'they never stop talking'); const [to, m] = q.shift(); if (m.t === 'hello') { const r = D.greet(st[to], m, 'pair-1', to); st[to] = r.state; if (r.late) q.push([1 - to, JSON.parse(JSON.stringify(r.late))]); if (r.reply) q.push([1 - to, JSON.parse(JSON.stringify(r.reply === 'hello' ? D.hello(st[to], 'pair-1') : D.coats(st[to])))]); } else st[to] = D.hear(st[to], m); } return st; }
 const meet = (a, b) => talk(a, b, [[1, D.hello(a, 'pair-1')], [0, D.hello(b, 'pair-1')]]);
 const list = st => st.items.map(i => `${i.hanger} ${i.status}`).sort();
 
@@ -42,7 +42,8 @@ test('pair: one device closes the night, also when the other one was away', () =
   let [x, y] = meet(take(take(start(1000), { hanger: 1, paid: true }, 2000), { hanger: 2 }, 2100), start(1500)); const one = x.items.find(i => i.hanger === 1).id; x = back(x, one, 2500); y = D.hear(y, D.coats(x));
   const closed = C.closeNight(x, 5000), near = D.news(x, closed).reduce(D.hear, y); assert.deepEqual(list(near), ['2 active']); assert.deepEqual([near.night.started, near.past[0].total, near.past[0].paid], [5000, 2, closed.past[0].paid]);
   const away = take(y, { hanger: 9 }, 5200), [p, q] = meet(closed, away); assert.deepEqual(list(p), ['2 active', '9 active']); assert.deepEqual(list(q), list(p)); assert.deepEqual([p.night.started, q.night.started, q.past.length], [5000, 5000, 1]);
-  const [g, w] = meet(closed, back(y, y.items.find(i => i.hanger === 2).id, 4000)); assert.deepEqual([list(g), list(w)], [['2 collected'], ['2 collected']], 'a coat given back before the other one closed is not inside again');
+  const [g, w] = meet(closed, back(y, y.items.find(i => i.hanger === 2).id, 4000)); assert.deepEqual([list(g), list(w)], [[], []], 'a coat given back before the other one closed is not inside again');
+  for (const s of [g, w]) assert.deepEqual([s.past.length, list({ items: s.past[0].items }), s.past[0].total, s.past[0].returned, s.past[0].left], [1, ['1 collected', '2 collected'], 2, 2, 0], 'both count it in the night in which it left');
   const [r, s] = meet(y, closed); assert.deepEqual([list(r), r.night.started, r.past.length], [list(s), 5000, 1], 'the same when the first device was the one away');
 });
 test('pair: settings travel, and nonsense from outside is dropped', () => {

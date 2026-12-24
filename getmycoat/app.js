@@ -245,7 +245,7 @@ function connect(me, onLost) {
   const l = new D.Link({
     open() { link = l; pending = null; try { localStorage.removeItem(INVITING); } catch { /* it was never kept */ } l.send(D.hello(st, l.id)); awake(true); navigator.vibrate?.(60); toast(t('pairUp'), 4000); if (location.hash === '#desk') { view = 'desk'; draw(); } else location.replace('#desk'); },
     message(x) {
-      if (x.t === 'hello') { const r = D.greet(st, x, l.id, me); if (keep(r.state)) { if (r.reply) l.send(r.reply === 'hello' ? D.hello(st, l.id) : D.coats(st)); if (r.reply === 'items' && x.met) toast(t('farClosed'), 5000); arrived(); } return; }
+      if (x.t === 'hello') { const r = D.greet(st, x, l.id, me); if (keep(r.state)) { if (r.late) l.send(r.late); if (r.reply) l.send(r.reply === 'hello' ? D.hello(st, l.id) : D.coats(st)); if (r.reply === 'items' && x.met) toast(t('farClosed'), 5000); arrived(); } return; }
       if (x.t === 'find' && typeof x.q === 'string') return l.send({ t: 'found', n: x.n, ids: C.search(st, x.q.slice(0, 40)).slice(0, 8).map(i => i.id) });
       if (x.t === 'found') { if (x.n === asked && Array.isArray(x.ids)) { theirs = new Set(x.ids); arrived(); } return; }
       if (x.t === 'photo?' && typeof x.id === 'string') { photos().get(x.id).then(async b => l.send({ t: 'photo', id: x.id, data: b && !practice ? await Pix.writePhoto(b) : null })).catch(() => l.send({ t: 'photo', id: x.id, data: null })); return; }
