@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 3.66.0 (2026-12-24)
+
+- supportbot finds more. 125 new questions were written before the ranking was changed, single words and "What is …?" among them. On the 45 that stayed aside and have an answer in the documentation, the right page comes first 30 times and is among the first three 37 times. The ranking of 3.64.0 managed 28 and 35, the first version 21 and 34. The gain on unseen questions is small. They gave 30 and 36 at the first count; three small changes came after it.
+- "What is a dependency?" opens the page that says what a dependency is, not the one that uses the word most. A heading that is the question, and words that stand together as in the question, count more.
+- Corrected: "cookies" and "cookie" counted as two different words; "fast" was found in every mention of FastAPI; a link in a text counted as a word about HTTPS; and Python 3.8 was read as a 3 and an 8.
+- It says "I don't know" less often when the page exists: a verb such as "add" that is not on the page no longer counts against it.
+- The page runs all 179 questions.
+
 ## 3.65.0 (2026-12-24)
 
 - New: [teddyOS](https://theoko.github.io/teddyos/), a Linux desktop that was public as code only. Its Search now runs in the browser: write what you want to do, such as "work on lantern", "reply to my messages" or a question. It decides with the same rules and ranks with the same formula as the original, which a test compares on 132 questions.

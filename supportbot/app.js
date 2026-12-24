@@ -2,7 +2,7 @@ import { $, h, fill, toast } from '../assets/lib/dom.js';
 import { NO_ANSWER, SMALL_RULES, cut, passages, promptFor, smallPrompt, sums, trial } from './answer.js';
 import { sections, urlOf } from './docs.js';
 import * as find from './find.js';
-import { HELD, PROJECT, TUNED } from './questions.js';
+import { COUNTED, HELD, PROJECT, TUNED } from './questions.js';
 import { load, repoOf } from './repo.js';
 
 const out = $('#out'), box = $('#question'), nf = n => n.toLocaleString('en-US'), many = (n, one, more = one + 's') => `${nf(n)} ${n === 1 ? one : more}`, away = { rel: 'noopener' }, FASTAPI = 'FastAPI', START = PROJECT[3][0];
@@ -18,7 +18,7 @@ const where = s => (s.heading === s.title ? s.title : `${s.title} › ${s.headin
 const shown = (s, numbers) => { const { first, rest } = cut(s.blocks); return [draw(first, numbers), rest.length > 0 && h('details', {}, h('summary', {}, 'The rest of this section'), h('div', { class: 'stack doc' }, draw(rest)))]; };
 
 /** The words of a question as they were written, for the stems that the ranking works with. */
-const written = (question, stems) => [...new Set((question.match(/[\p{L}\p{N}_]+(?:\+\+|#)?/gu) || []).filter(w => stems.includes(find.asks(w)[0])))];
+const written = (question, stems) => [...new Set((question.match(find.WORD) || []).filter(w => stems.includes(find.asks(w)[0])))];
 const quoted = l => l.map(w => `“${w}”`).join(l.length === 2 ? ' and ' : ', ');
 
 function answer() {
@@ -47,7 +47,7 @@ async function test() {
   const page = path => h('a', { href: urlOf({ path }, d.raw), ...away }, path.replace(/\.md$/, ''));
   fill(out, h('h2', {}, 'How often it finds the right page'), h('p', { class: 'muted' }, `${all.asked + all.none} questions in a user’s words, each with the page of FastAPI’s documentation that holds the answer, chosen by hand. The first version is the keyword search of episode 1. Both were run just now in your browser.`),
     h('dl', { class: 'metrics', style: 'margin:0' }, metric('Right page first, first version', `${held.firstTop} of ${held.asked}`), metric('Right page first, now', `${held.nowTop} of ${held.asked}`), metric('Among the first three, first version', `${held.firstThree} of ${held.asked}`), metric('Among the first three, now', `${held.nowThree} of ${held.asked}`)),
-    h('p', { class: 'small muted' }, `These four count only the ${held.asked} questions that were kept aside until the ranking was done. Of them ${held.silent} got “${NO_ANSWER}” although the page exists; for ${held.near} of them it is the nearest page, which is shown below that line. Of the ${held.none} questions there that the documentation cannot answer, ${held.talked === 0 ? 'none got' : many(held.talked, 'got', 'got')} an answer all the same.`),
+    h('p', { class: 'small muted' }, `These four count only the ${held.asked} questions that were kept aside until the ranking was done. Of them ${held.silent} got “${NO_ANSWER}” although the page exists; for ${held.near} of them it is the nearest page, which is shown below that line. Of the ${held.none} questions there that the documentation cannot answer, ${held.talked === 0 ? 'none got' : many(held.talked, 'got', 'got')} an answer all the same. Three things were changed after the first count, which gave ${COUNTED[0]} and ${COUNTED[1]}: links no longer count as words, “two” also means several, and a heading “What is …” answers such a question.`),
     sets.map(({ name, l }) => [h('h3', {}, name), h('div', { class: 'tw' }, h('table', {}, h('thead', {}, h('tr', {}, ['Question', 'Now', 'Answered', 'First version', 'Right page'].map(t => h('th', {}, t)))), h('tbody', {}, l.map(x => h('tr', {}, h('td', {}, h('button', { class: 'linkish', type: 'button', onclick: () => ask(x.question) }, x.question)), h('td', {}, x.want ? h('span', { class: `tag ${x.now === 1 ? 'good' : x.now ? 'warn' : 'bad'}` }, place(x.now)) : ''), h('td', {}, x.sure === Boolean(x.want) ? (x.sure ? 'yes' : 'no, rightly') : h('span', { class: 'tag bad' }, x.sure ? 'yes, wrongly' : 'no')), h('td', {}, place(x.first)), h('td', { class: 'small' }, x.want ? page(x.want[0]) : 'the docs have none'))))))]),
     h('p', { class: 'small muted' }, 'In episode 1 Claude wrote the answers from the five sections that the first version found. Read by hand, of the eight answers two were full, three partial, two missing although the documentation has them, and one rightly said that it did not know. ', h('a', { href: 'https://github.com/theoko/llm-app-build/tree/main/runs', ...away }, 'The recorded run'), '. The present page has not been graded that way: it shows the documentation itself.'));
 }
