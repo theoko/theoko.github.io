@@ -9,14 +9,15 @@ const NAMES = [
 ];
 const NUMBER = '[ @:=_-]*(>=|~=|[\\^~])?\\s*(?:version |ver\\.? ?|v)?(\\d+(?:\\.\\d+){0,3})(?![\\w]*\\d|\\.\\d)(?:\\.[x*])?(\\s*\\+|\\s+(?:or|and)\\s+(?:newer|later|higher|above|up)\\b)?(?!\\s*(?:%|gb|mb|(?:[a-z]+ )?(?:apps|projects|servers|services|files|scripts|people|users|developers|databases|hours|days|weeks|months|times)\\b|(?<=[^.\\d]1)\\s*(?:[a-z]+ )?(?:app|project|server|service|file|script|user|developer|database|hour|day|week|month)\\b))';
 /** “python3.12”, “jdk17” and “net8.0” with a space in front of the number, the way the list of tools expects a name. */
-export const spaced = text => String(text).replace(/(?<![\w.])(python(?=3\.)|python|py|node(?:js)?|(?:open)?jdk|java|php|postgres(?:ql)?|dotnet|ruby|mysql|redis|mongo(?:db)?)(?=\d)/gi, '$1 ').replace(/(?<![\w.])\.?net(?=\d)/gi, '.net ');
+// “Next 15” and “nest js” are names with a small slip. “The next 10 days” is not.
+export const spaced = text => String(text).replace(/(?<![\w.-])(next|nest)(?: js(?!\w)|(?= ?v?(?:9|1\d)(?:\.\d+)*(?![\w.])(?! (?:seconds?|minutes?|hours?|days?|weeks?|months?|years?|people|times)\b)))/gi, '$1.js').replace(/(?<![\w.])(python(?=3\.)|python|py|node(?:js)?|(?:open)?jdk|java|php|postgres(?:ql)?|dotnet|ruby|mysql|redis|mongo(?:db)?)(?=\d)/gi, '$1 ').replace(/(?<![\w.])\.?net(?=\d)/gi, '.net ');
 /** The versions that a request names, as plan() takes them: id → { range, from }. */
 export function versionsIn(text) {
   const out = new Map(); for (const [id, names, ok] of NAMES) for (const m of text.matchAll(new RegExp(`(?<![\\w.+#/-])(?:${names})${NUMBER}`, 'gi'))) { const v = ok(m[2]); if (v) { out.set(id, { range: (m[1] || (m[3] ? '>=' : '')) + v, from: 'your request' }); break; } }
   return out;
 }
 // “Keras 3” is no version of TensorFlow.
-const OWN = { TensorFlow: ['tensorflow'], PyTorch: ['pytorch', 'torch'] };
+const OWN = { TensorFlow: ['tensorflow', 'tensor flow'], PyTorch: ['pytorch', 'torch'] };
 /** Frameworks with a version of their own, as [{ name, version }]. frameworks.js says what each of them changes. */
 export function namedStacks(text, stacks) { return stacks.map(s => { const words = (OWN[s.name] || STACKS.find(x => x.name === s.name).words).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), v = new RegExp(`(?<![\\w.+#/-])(?:${words})${NUMBER}`, 'i').exec(text)?.[2]; return v && s.name !== 'ASP.NET' ? { name: s.name, version: v } : null; }).filter(Boolean); }
 

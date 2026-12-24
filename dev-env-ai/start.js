@@ -9,6 +9,40 @@ app.get('/', (req, res) => res.send('It works.'));
 
 app.listen(3000, () => console.log('Open http://localhost:3000'));
 `;
+const FASTIFY = `const app = require('fastify')({ logger: true });
+
+app.get('/', async () => ({ message: 'It works.' }));
+
+app.listen({ port: 3000 });
+`;
+const GRADIO = `import gradio as gr
+
+
+def greet(name):
+    return f"Hello {name or 'there'}"
+
+
+gr.Interface(fn=greet, inputs="text", outputs="text").launch()
+`;
+const GIN = `package main
+
+import "github.com/gin-gonic/gin"
+
+func main() {
+	app := gin.Default()
+	app.GET("/", func(c *gin.Context) { c.String(200, "It works.") })
+	app.Run("127.0.0.1:8080")
+}
+`;
+const AXUM = `use axum::{routing::get, Router};
+
+#[tokio::main]
+async fn main() {
+    let app = Router::new().route("/", get(|| async { "It works." }));
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:3000").await.unwrap();
+    axum::serve(listener, app).await.unwrap();
+}
+`;
 const MERN = `const express = require('express');
 const mongoose = require('mongoose');
 
@@ -65,6 +99,9 @@ export const START = {
   Angular: [npm('npm start', 4200, { asks: 'Angular asks once whether it may collect how you use it. Both answers are fine.' })],
   'React Native': [npm('npm run web', 8081, { says: 'That is the app in the browser. For a phone run “npm start” and scan the code with the Expo Go app.' })],
   Express: [{ file: { path: 'index.js', text: EXPRESS }, run: 'node index.js', at: web(3000) }],
+  'React Router': [npm('npm run dev', 5173)],
+  Fastify: [{ file: { path: 'app.js', text: FASTIFY }, run: 'node app.js', at: web(3000) }],
+  Hono: [npm('npm run dev', 3000)],
   NestJS: [npm('npm run start:dev', 3000)],
   Electron: [{ in: 'my-app', run: 'npm start', says: 'The app opens in a window of its own.' }],
   'MERN stack': [{ part: 'the page', in: 'client', first: ['npm install'], run: 'npm run dev', at: web(5173) }, { part: 'the server', file: { path: 'server.js', text: MERN }, run: 'node server.js', at: web(3000) + '/api/notes', says: 'It needs MongoDB to be running, and a terminal of its own next to the one of the page.' }],
@@ -75,6 +112,9 @@ export const START = {
   PyTorch: [jupyter],
   TensorFlow: [jupyter],
   Streamlit: [{ file: { path: 'streamlit_app.py', text: STREAMLIT }, run: 'streamlit run streamlit_app.py --server.headless true', at: web(8501) }],
+  Gradio: [{ file: { path: 'gradio_app.py', text: GRADIO }, run: 'python gradio_app.py', at: web(7860) }],
+  Gin: [{ file: { path: 'main.go', text: GIN }, first: ['go mod tidy'], run: 'go run .', at: web(8080) }],
+  Axum: [{ file: { path: 'src/main.rs', text: AXUM }, run: 'cargo run', at: web(3000), says: 'The first start compiles for a minute or two.' }],
   Laravel: [{ in: 'my-app', run: 'php artisan serve', at: web(8000), data: 'the DB_ lines in .env' }],
   Symfony: [{ in: 'my-app', run: 'php -S localhost:8000 -t public', at: web(8000), says: 'Symfony greets you with its welcome page until you write a first page of your own.' }],
   WordPress: [{ run: 'php -S localhost:8000 -t wordpress', at: web(8000), says: 'WordPress asks there for the name, user and password of an empty database in MySQL.' }],

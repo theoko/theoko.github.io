@@ -7,11 +7,17 @@ const LIST = [
   [new RegExp(`^(?:how|why) ${DO} ${THE}(.+?) (${Object.keys(NOUN).join('|')})$`), m => `${m[1].replace(/^(?:air)?planes?$/, 'airplane')} ${NOUN[m[2]]}`],
   [new RegExp(`^how (?:is|are|was|were) ${THE}(.+?) (?:made|formed|created|produced|built|manufactured|invented)$`), m => m[1]],
   [new RegExp(`^(?:what|which things?) (?:is |are |was |were )?(?:causes?|caused|causing|leads? to|led to|the causes? of|the reasons? for) ${THE}(.+)$`), m => m[1]],
+  [new RegExp(`^how long (?:does|do|did|would|will) it take (?:me |you |us |to |for \\S+ )*(?:get to|travel to|go to|fly to|reach|arrive (?:at|on|in)) ${THE}(.+)$`), m => m[1]], [new RegExp(`^what colou?rs? (?:is|are|was|were) ${THE}(.+)$`), m => m[1]], [new RegExp(`^what(?: is|['’]?s) (?:inside|at the cent(?:er|re) of|in the middle of) ${THE}(.+)$`), m => m[1]],
+  // “Is coffee bad for you” is about coffee, and for dogs about both.
+  [new RegExp(`^(?:is|are) ${THE}(.+?) (?:really |actually |that )?(?:good|bad|healthy|unhealthy|safe|dangerous|harmful|toxic|poisonous)(?: (?:for|to) (?:eat|drink|use|(.+?)))?$`), m => (/^(?:you|me|us|your|my|one|the|human|people|humans)\b/.test(m[2] || 'you') ? m[1] : `${m[1]} ${m[2]}`)],
+  [new RegExp(`^when (?:was|were) the (?:very )?first (.+?) (?:invented|built|made|created|sold|developed)$`), m => m[1]],
 ];
+/** Things whose page has another name. */
+const CALLED = { thunder: 'lightning thunder' };
 /** The search with only its subject, or as it was. titled(text) tells whether a page is called that: “causes of World War I” may have one of its own. */
 export function gist(query, titled = () => false) {
   const q = String(query).toLowerCase().replace(/\s+/g, ' ').replace(/[?.!\s]+$/, '').trim(); if (/[^\x20-\x7e’]/.test(q)) return query;
-  for (const [re, of] of LIST) { const m = re.exec(q); if (!m) continue; const x = of(m).trim(); if (x.length < 3 || /^(?:it|this|that|they|you|we|i|he|she|people)$/.test(x)) return query; if (/cause|reason/.test(q)) for (const t of [`causes of ${x}`, `causes of the ${x}`, `cause of ${x}`]) if (titled(t)) return t; return x; } return query;
+  for (const [re, of] of LIST) { const m = re.exec(q); if (!m) continue; const x = of(m).trim(); if (x.length < 3 || /^(?:it|this|that|they|you|we|i|he|she|people)$/.test(x)) return query; if (/cause|reason/.test(q)) for (const t of [`causes of ${x}`, `causes of the ${x}`, `cause of ${x}`]) if (titled(t)) return t; return CALLED[x] || x; } return query;
 }
 const roman = n => { let s = ''; for (const [v, r] of [[10, 'x'], [9, 'ix'], [5, 'v'], [4, 'iv'], [1, 'i']]) while (n >= v) { s += r; n -= v; } return s; };
 /** “World war 1” is World War I. known(text) tells whether that is a page or another name of one; the number stays when it is. */

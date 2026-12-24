@@ -2,9 +2,9 @@
 import { TOOLS, STACKS } from './registry.js';
 
 const GROUPS = [
-  ['Pages and apps', ['React', 'Next.js', 'Vue', 'Nuxt', 'Astro', 'Svelte', 'Angular', 'Ember', 'React Native', 'flutter', 'Electron', 'Tauri']],
-  ['Servers and sites', ['Express', 'NestJS', 'Django', 'Flask', 'FastAPI', 'Laravel', 'Symfony', 'WordPress', 'Ruby on Rails', 'Spring Boot', 'ASP.NET', 'Phoenix', 'MERN stack', 'LAMP stack']],
-  ['Data and AI', ['Data science', 'jupyter', 'Streamlit', 'PyTorch', 'TensorFlow', 'ollama', 'conda', 'r', 'rstudio', 'julia']],
+  ['Pages and apps', ['React', 'Next.js', 'React Router', 'Vue', 'Nuxt', 'Astro', 'Svelte', 'Angular', 'Ember', 'React Native', 'flutter', 'Electron', 'Tauri']],
+  ['Servers and sites', ['Express', 'Fastify', 'Hono', 'NestJS', 'Django', 'Flask', 'FastAPI', 'Laravel', 'Symfony', 'WordPress', 'Ruby on Rails', 'Spring Boot', 'ASP.NET', 'Phoenix', 'Gin', 'Axum', 'MERN stack', 'LAMP stack']],
+  ['Data and AI', ['Data science', 'jupyter', 'Streamlit', 'Gradio', 'PyTorch', 'TensorFlow', 'ollama', 'conda', 'r', 'rstudio', 'julia']],
   ['Languages', ['node', 'typescript', 'python', 'java', 'kotlin', 'scala', 'go', 'rust', 'cpp', 'dotnet', 'php', 'ruby', 'perl', 'elixir', 'deno', 'bun', 'haskell', 'lua', 'zig']],
   ['Databases and queues', ['postgres', 'mysql', 'mongodb', 'redis', 'sqlite', 'rabbitmq']],
   ['Packages and builds', ['pnpm', 'yarn', 'uv', 'poetry', 'pipenv', 'composer', 'maven', 'gradle', 'sbt', 'cmake']],

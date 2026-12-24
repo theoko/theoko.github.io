@@ -2,6 +2,24 @@
 
 Newest first.
 
+## 3.102.0 (2026-12-24)
+
+- tSearch: other words, opposites and translations, in English and Greek: "synonyms of happy", "the opposite of hot", "how do you say hello in Greek", "πώς λένε το butterfly στα ελληνικά", "πώς λέγεται η πεταλούδα στα αγγλικά". Wiktionary is asked at that moment and only the word goes there. A translation that Wiktionary itself marks as unchecked is left out.
+- Dev Env AI: a new React Router project is made without a Git repository of its own. In a trial on Windows its maker stopped at that step.
+
+## 3.101.0 (2026-12-24)
+
+- tSearch: "how many states are in the USA" and "πολιτείες της Αμερικής" get the list of the states.
+- tSearch: the overview next to a list is about the place or person of the list. When no page here is about it, there is none.
+- tSearch: "why is the ocean blue" is about the colour and not about the blues, and "μιλάνε" is no longer Milan in a longer question.
+
+## 3.100.0 (2026-12-24)
+
+- Dev Env AI: six more projects, each with its first file, the commands that start it and its address: React Router (Remix), Fastify, Hono, Gradio, Gin and Axum. Fastify and Gradio also in the version that a request names.
+- Dev Env AI understands "next 15", "nest js", "ror" and "tensor flow".
+- Dev Env AI: Rails 7.0 was made and started on Ubuntu, so the warning about it is gone.
+- tSearch: more everyday questions are about their subject: "is coffee bad for you", "what color is the sun", "how long does it take to get to Mars", "when was the first computer invented".
+
 ## 3.99.0 (2026-12-24)
 
 - tSearch: a question for a how or a why is about its subject: "how do planes fly" finds the airplane and not the insect, "what causes thunder" is about thunder and not about causality.
