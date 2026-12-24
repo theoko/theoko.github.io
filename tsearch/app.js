@@ -147,9 +147,9 @@ function linked({ a, b, path, shared, quote }) {
     note: h('div', { class: 'ov-note' }, 'The chain comes from the links between the pages of this index. ', path && h('a', { href: `graph.html?path=${encodeURIComponent(E.docs[a].t)}|${encodeURIComponent(E.docs[b].t)}`, style: 'text-decoration:underline' }, 'See the path on the map')) };
 }
 function panel(d, live) {
-  const nb = E.nb[d.i].slice().sort((x, y) => E.ix.pr[y] - E.ix.pr[x]).slice(0, 8), about = h('span', {}, d.note ? 'from the teddy library' : 'en.wikipedia.org'), box = h('aside', { class: 'kpanel' }, h('h2', { class: 'h5' }, bare(d.t)), h('div', { class: 'src' }, about, ` · rank #${nf(E.rank(d.i))} · ${E.nb[d.i].length} links`), h('div', { class: 'lead' }, short(sentences(d.b)[0] || d.b, 330)), h('div', { class: 'acts' }, h('a', open(d), 'read it'), h('a', { href: 'graph.html?focus=' + encodeURIComponent(d.t) }, 'see it on the map')),
+  const nb = E.nb[d.i].slice().sort((x, y) => E.ix.pr[y] - E.ix.pr[x]).slice(0, 8), en = d.en || d.t, about = h('span', {}, d.note ? 'from the teddy library' : d.el ? 'el.wikipedia.org' : 'en.wikipedia.org'), box = h('aside', { class: 'kpanel' }, h('h2', { class: 'h5' }, bare(d.t)), h('div', { class: 'src' }, about, ` · rank #${nf(E.rank(d.i))} · ${E.nb[d.i].length} links`), h('div', { class: 'lead' }, short(sentences(d.b)[0] || d.b, 330)), h('div', { class: 'acts' }, h('a', open(d), 'read it'), h('a', { href: 'graph.html?focus=' + encodeURIComponent(en) }, 'see it on the map')),
     nb.length > 0 && h('div', { class: 'rel' }, h('div', { class: 'rel-h' }, 'RELATED IN GRAPH'), nb.map(chip)), h('div', { class: 'ov-note' }, 'Pages this one links to, or that link to it, among the pages teddy has read.'));
-  if (!d.note) pictures([d.t]).then(m => { const p = m.get(d.t); if (!live()) return; if (p.src) box.prepend(h('img', { src: p.src, alt: '', referrerpolicy: 'no-referrer', onerror: e => e.target.remove() })); if (p.about) fill(about, p.about); }, () => {}); return box;
+  if (!d.note) pictures([en]).then(m => { const p = m.get(en); if (!live()) return; if (p.src) box.prepend(h('img', { src: p.src, alt: '', referrerpolicy: 'no-referrer', onerror: e => e.target.remove() })); if (p.about && !d.el) fill(about, p.about); }, () => {}); return box;
 }
 
 // ---------- AI: a conversation made of the pages ----------
