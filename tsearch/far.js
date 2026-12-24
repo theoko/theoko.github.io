@@ -2,7 +2,7 @@
 // The index stands on this host under /tsearch-index/, with a file that says what is current and the code that opens it. How it is made: github.com/theoko/tsearch-index. No DOM here.
 import { Engine } from './engine.js'; import { words, tokens } from './text.js'; import { root } from './greek.js'; import { superlative } from './told.js'; import { written } from './titles.js';
 /** What counts beside the words, fitted on 258 questions and tried on those that were left out: github.com/theoko/tsearch-index, src/judge.mjs. */
-const SURE = { told: 1.5, top: 0.6, list: 1.3, note: 0.8, own: 0.1 }, LIST = /^(?:lists? of|κατάλογος|κατάλογοι|λίστα)(?![\p{L}])/iu, scarce = (df, of) => Math.log(1 + (of - (df || 0.5) + 0.5) / ((df || 0.5) + 0.5));
+const SURE = { told: 1.5, top: 0.6, list: 1.3, note: 0.8, own: 0.1, whole: 0.7 }, LIST = /^(?:lists? of|κατάλογος|κατάλογοι|λίστα)(?![\p{L}])/iu, scarce = (df, of) => Math.log(1 + (of - (df || 0.5) + 0.5) / ((df || 0.5) + 0.5));
 const TAKE = 24, HOME = new URL('../tsearch-index/', import.meta.url).href;
 const address = (wiki, t) => `https://${wiki}.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g, '_'))}`;
 export class Wide {
@@ -44,13 +44,14 @@ export class Wide {
     if (!docs.length) return { asked, hits: [], engine: null, marks: tokens(query) }; const n = docs.length, E = new Engine(docs, { k: 1, sigma: [1], len: Array(n).fill(1), vec: btoa('\0'.repeat(n)), pr, com: Array(n).fill(0), names: [], edges: [], also });
     // How rare a word is comes from all pages and not from the few that are here.
     const own = E.idf.bind(E); E.idf = w => rare.get(root(w)) ?? own(w); E.avg = index.avg;
-    const r = E.search(read.found.length ? read.text : asked, { limit: 60, plain }), by = new Set(); for (const [l, of] of [[near.by, d => at.get(key(d.t))], [r.by, d => d.i]]) for (const x of l || []) { const i = of(x.d); if (i !== undefined) by.add(i); }
+    // Of “λίμνη Πλαστήρα” the reading knows only the lake. What is said about the question then goes by the words that were typed, and not by the half that was read.
+    const r = E.search(read.found.length ? read.text : asked, { limit: 60, plain }), whole = r.ask || !read.found.length || kept >= SURE.whole ? r : E.search(asked, { limit: 60, plain }), by = new Set(); for (const [l, of] of [[near.by, d => at.get(key(d.t))], [r.by, d => d.i]]) for (const x of l || []) { const i = of(x.d); if (i !== undefined) by.add(i); }
     // A page that says it is what was asked for, or whose subject did what was asked, comes before one that only has the words. A list is no answer to a question for one thing.
     // The page that is called like the rest of the question is about all of them: "first Roman emperor" is not the page Roman emperor.
     const q = new Set(tokens(asked)), all = d => r.ask?.most && tokens(d.t.replace(/\s*\([^)]*\)$/, '')).every(w => q.has(w)), told = d => (!r.ask || LIST.test(d.t) || all(d) ? 0 : E.told(d, r.ask)), few = !LIST.test(asked);
     const hits = docs.map((_, i) => { const x = from[i], c = x.core, d = E.docs[i], score = base[i] + kept * (SURE.told * told(d) + (x.top ? SURE.top : 0)) - (few && LIST.test(d.t) ? SURE.list : 0) - (d.note ? SURE.note : 0); Object.assign(d, x.t ? { b: x.b, g: x.g, page: x.page, time: x.time, el: x.el, url: address(x.el ? 'el' : 'en', x.t) } : { url: c.url }, c && { note: c.note, src: c.src }); d.core = c || null; return { d, score, parts: { words: 1, meaning: 0, rank: pr[i] } }; }), lead = Math.max(...hits.map(h => h.score));
     [...by].forEach((i, n) => { hits[i].score = Math.max(hits[i].score, lead + 0.5 - 0.1 * n); }); hits.sort((a, b) => b.score - a.score || a.d.i - b.d.i).splice(limit);
-    return { asked, hits, engine: E, marks: r.marks, exact: r.exact, about: r.about, ask: r.ask, q: r.q, called: list.some(h => h.first), typed: undone || (texts.length > 1 && list.some((h, n) => h.first && h.by === texts.length - 1 && !read.found.some(f => core.docs[f.i].t === pages[n].t))) };
+    return { asked, hits, engine: E, marks: whole.marks, exact: whole.exact, about: whole === r ? r.about : null, ask: r.ask, q: whole.q, called: list.some(h => h.first), typed: undone || (texts.length > 1 && list.some((h, n) => h.first && h.by === texts.length - 1 && !read.found.some(f => core.docs[f.i].t === pages[n].t))) };
   }
   /** The pages that a page is tied to, with their titles. */
   async near(page) { const i = await this.start(); return (await i.near([page]))[0].near; }
