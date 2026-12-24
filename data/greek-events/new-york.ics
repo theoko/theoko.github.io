@@ -986,6 +986,20 @@ DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
 URL:https://www.thecathedralnyc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1t63xkr-desnjr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Circumcision of Our Lord and Feast of St. Basil — No Divine Litu
+ rgy at Saint Spyridon
+LOCATION:Saints Anargyroi Greek Orthodox Church
+DESCRIPTION:No Divine Liturgy will be celebrated at Saint Spyridon. Parish
+ ioners wishing to attend the Divine Liturgy are warmly welcome to worship
+  at Saints Anargyroi Greek Orthodox Church. Please confirm the service ti
+ mes with Saints Anargyroi.\nSaint Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:i127x4-11ilj7u@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270101
@@ -1316,6 +1330,19 @@ URL:https://transfigurationcorona.com/parish-calendar/sunday-orthros-divin
  e-liturgy-14/
 END:VEVENT
 BEGIN:VEVENT
+UID:f50map-pg5yme@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T140000Z
+DTEND:20270103T150000Z
+SUMMARY:Sunday before Epiphany — Orthros
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Orthros for Sunday before Epiphany. Scheduled start: 9:00 AM. 
+ The next service begins at 10:00 AM.\nSaint Spyridon Greek Orthodox Churc
+ h
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1h6xubj-1ehha1r@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T143000Z
@@ -1379,6 +1406,19 @@ DTEND:20270103T163000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
 URL:https://www.thecathedralnyc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1n81c41-1hggbs0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T163000Z
+SUMMARY:Sunday before Epiphany — Divine Liturgy
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Divine Liturgy for Sunday before Epiphany. Calendar end time i
+ s approximate\; the source schedule specifies only the starting time.\nSa
+ int Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:1bg1alp-1q0f5nk@greek-community-events
@@ -1550,6 +1590,33 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:nq887d-1giouwk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T210000Z
+DTEND:20270105T220000Z
+SUMMARY:Eve of Epiphany — Great Hours of Epiphany
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Great Hours of Epiphany for Eve of Epiphany. Scheduled start: 
+ 4:00 PM. The next service begins at 5:00 PM.\nSaint Spyridon Greek Orthod
+ ox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1g6jp6n-1gu32e9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T220000Z
+DTEND:20270106T000000Z
+SUMMARY:Eve of Epiphany — Divine Liturgy of St. Basil the Great
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Divine Liturgy of St. Basil the Great for Eve of Epiphany. Gre
+ at Blessing of Waters follows the Divine Liturgy. Calendar end time is ap
+ proximate\; the source schedule specifies only the starting time.\nSaint 
+ Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1a26xa9-j530bz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T220000Z
@@ -1712,6 +1779,18 @@ DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
 URL:https://www.thecathedralnyc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:yxjjpb-1y8v0s1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T140000Z
+DTEND:20270106T150000Z
+SUMMARY:Holy Epiphany — Orthros
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Orthros for Holy Epiphany. Scheduled start: 9:00 AM. The next 
+ service begins at 10:00 AM.\nSaint Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:b62eod-msoq78@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T141500Z
@@ -1746,6 +1825,20 @@ DTEND:20270106T153000Z
 SUMMARY:Great Blessing of the Waters
 DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
 URL:https://www.thecathedralnyc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xmapjx-1rl4s33@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T150000Z
+DTEND:20270106T170000Z
+SUMMARY:Holy Epiphany — Divine Liturgy
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Divine Liturgy for Holy Epiphany. Great Blessing of Waters fol
+ lows the Divine Liturgy. Calendar end time is approximate\; the source sc
+ hedule specifies only the starting time.\nSaint Spyridon Greek Orthodox C
+ hurch
+URL:https://www.saintspyridon.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:1plyhdv-c8vwkf@greek-community-events
@@ -2064,6 +2157,18 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:http://holytrinityhicksville.ny.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:66xcvg-1ok2cra@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T140000Z
+DTEND:20270110T150000Z
+SUMMARY:Sunday after Epiphany — Orthros
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Orthros for Sunday after Epiphany. Scheduled start: 9:00 AM. T
+ he next service begins at 10:00 AM.\nSaint Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ki5txf-12x94ir@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T143000Z
@@ -2120,6 +2225,18 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:fmpzna-1djfw6o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T150000Z
+DTEND:20270110T163000Z
+SUMMARY:Sunday after Epiphany — Divine Liturgy
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Divine Liturgy for Sunday after Epiphany.\nSaint Spyridon Gree
+ k Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1x3b2jl-clfb8c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T153000Z
@@ -2138,6 +2255,16 @@ DTEND:20270110T173000Z
 SUMMARY:Maids of Athena – Bake Sale
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dgvqy-18xgave@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T170000Z
+DTEND:20270110T180000Z
+SUMMARY:Great Blessing of Waters at the Little Red Lighthouse near the Geo
+ rge Washington Bridge follows the Divine Liturgy.
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:scgomp-1aihghq@greek-community-events
@@ -2494,6 +2621,18 @@ DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1rvvvm4-n6qqp3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T140000Z
+DTEND:20270117T150000Z
+SUMMARY:12th Sunday of Luke — Orthros
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Orthros for 12th Sunday of Luke. Scheduled start: 9:00 AM. The
+  next service begins at 10:00 AM.\nSaint Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1q3r606-1enlkhy@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T143000Z
@@ -2546,6 +2685,19 @@ DTEND:20270117T163000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1698wa8-1rg3p8t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T150000Z
+DTEND:20270117T163000Z
+SUMMARY:12th Sunday of Luke — Divine Liturgy
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Divine Liturgy for 12th Sunday of Luke. Calendar end time is a
+ pproximate\; the source schedule specifies only the starting time.\nSaint
+  Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:xq7w34-1tol8nv@greek-community-events
@@ -2939,6 +3091,18 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:http://holytrinityhicksville.ny.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:hthasg-1r9gnfx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T140000Z
+DTEND:20270124T150000Z
+SUMMARY:14th Sunday of Luke — Orthros
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Orthros for 14th Sunday of Luke. Scheduled start: 9:00 AM. The
+  next service begins at 10:00 AM.\nSaint Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:199q1c-1amtfg0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T143000Z
@@ -2982,6 +3146,20 @@ DTEND:20270124T163000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9jx73g-ni9ukr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T150000Z
+DTEND:20270124T163000Z
+SUMMARY:14th Sunday of Luke — Divine Liturgy & Vasilopita Celebration
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Divine Liturgy for 14th Sunday of Luke. Vasilopita celebration
+  follows the Divine Liturgy. The exact time of the celebration is not spe
+ cified. Calendar end time is approximate\; the source schedule specifies 
+ only the starting time.\nSaint Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:1w0n3s3-1kdhioe@greek-community-events
@@ -3487,6 +3665,18 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:http://holytrinityhicksville.ny.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1fxyhmz-15h4qlv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T140000Z
+DTEND:20270131T150000Z
+SUMMARY:15th Sunday of Luke — Orthros
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Orthros for 15th Sunday of Luke. Scheduled start: 9:00 AM. The
+  next service begins at 10:00 AM.\nSaint Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:uj2szu-ono46i@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T143000Z
@@ -3530,6 +3720,19 @@ DTEND:20270131T163000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xmqf8h-apdn6h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T150000Z
+DTEND:20270131T163000Z
+SUMMARY:15th Sunday of Luke — Divine Liturgy
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Divine Liturgy for 15th Sunday of Luke. Calendar end time is a
+ pproximate\; the source schedule specifies only the starting time.\nSaint
+  Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:sh1bqm-qg1la0@greek-community-events

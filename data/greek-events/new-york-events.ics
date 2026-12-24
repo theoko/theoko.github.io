@@ -159,6 +159,20 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:9jx73g-ni9ukr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T150000Z
+DTEND:20270124T163000Z
+SUMMARY:14th Sunday of Luke — Divine Liturgy & Vasilopita Celebration
+LOCATION:Saint Spyridon Greek Orthodox Church\, Washington Heights\, Manha
+ ttan\, New York
+DESCRIPTION:Divine Liturgy for 14th Sunday of Luke. Vasilopita celebration
+  follows the Divine Liturgy. The exact time of the celebration is not spe
+ cified. Calendar end time is approximate\; the source schedule specifies 
+ only the starting time.\nSaint Spyridon Greek Orthodox Church
+URL:https://www.saintspyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1w0n3s3-1kdhioe@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T170000Z
