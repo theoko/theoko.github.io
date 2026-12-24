@@ -17,3 +17,20 @@ export const SAMPLE = `<html><body>
 <div>Item 1A. Risk Factors</div>
 <p>We may not receive the full tariff refund that we have claimed, and rules on import duties may change again. A delay of the tariff refund would leave us with less cash than we plan for.</p>
 </body></html>`;
+/** The made-up report of the quarter before, to compare with. */
+export const BEFORE = `<html><body>
+<div>UNITED STATES SECURITIES AND EXCHANGE COMMISSION</div><div>FORM 10-Q</div>
+<div>For the quarterly period ended July 31, 2026</div>
+<div>Paper Lantern Stores, Inc. (made-up)</div><div>(Exact name of registrant as specified in its charter)</div>
+<div>Item 1. Financial Statements</div>
+<div>(Unaudited, in millions)</div>
+<table><tr><td>Tariff refund receivable</td><td>$</td><td>—</td><td></td><td>$</td><td>—</td></tr><tr><td>Merchandise inventories</td><td></td><td>801.7</td><td></td><td></td><td>790.3</td></tr></table>
+<div>Note 7. Import Duties</div>
+<p>During the quarter the Company began to prepare claims for a tariff refund with U.S. Customs and Border Protection for duties that it had paid since April 2025.</p>
+<p>The Company has not recognized any benefit from a tariff refund, because it cannot yet estimate the amount or the time of a payment.</p>
+<div>Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations</div>
+<div>Gross Profit</div>
+<p>Gross margin rose to 36.2% in the second quarter of fiscal 2026 from 35.4% a year earlier. We do not expect a tariff refund in this fiscal year.</p>
+<div>Item 1A. Risk Factors</div>
+<p>We may not receive a tariff refund at all, and rules on import duties may change again. A delay of the tariff refund would leave us with less cash than we plan for.</p>
+</body></html>`;

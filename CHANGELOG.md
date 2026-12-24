@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 3.114.0 (2026-12-24)
+
+- Filing search: with two quarters of one company open, the page shows what changed in the text: sentences that are new, gone or reworded, with the words marked, and those that kept their words and changed only their numbers or dates. All of it, or only the sentences with the phrase, also as a spreadsheet. Tables are not compared. The example at the start has a second made-up quarter for it.
+
 ## 3.113.0 (2026-12-24)
 
 - 0DTE: the page knows the days of the Fed's decisions, of the CPI and of the jobs report from February 2021 to the end of 2027, read by hand from the calendars of the Federal Reserve and the Bureau of Labor Statistics. The backtest has a tab "News days" that puts those sessions next to the others, with the 95% range of the difference, the 3:30 spread and Expected Move compare them too, and the trade log can be narrowed to them.
