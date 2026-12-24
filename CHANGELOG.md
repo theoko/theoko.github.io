@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.135.0 (2026-12-24)
+
+- tSearch: pay in Greece. "1500 μικτά σε καθαρά", "1000 καθαρά πόσα μικτά", "κατώτατος μισθός καθαρά", "net salary greece 1500", also with children and by age. The rates are those of 2026, and the tests hold them against published tables.
+- tSearch: the tax scale and the tax on an income ("φορολογική κλίμακα 2026", "φόρος για εισόδημα 20000"), the Christmas and Easter bonus with the day they are due, the holiday allowance, days of leave by years of work, severance pay, overtime, Sundays, nights, the minimum daily and hourly wage, and the unemployment benefit by days of insurance.
+- tSearch: the official page for the heating allowance, the housing allowance, a solemn declaration or an authorization, certificates of the municipality, the land registry, the transfer of a car, the programme of ERT and COVID-19, and the timetables of a ticket shop for ferries.
+
 ## 3.134.0 (2026-12-24)
 
 - tSearch answers "πότε να πάω στην Κρήτη", "weather in Rome in May" and "does it snow in Athens": the usual weather of a place by month, from ten years of Open-Meteo's archive.
