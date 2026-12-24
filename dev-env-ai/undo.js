@@ -26,7 +26,8 @@ const BACK = [
   // winget starts the uninstaller of rustup, which waits for a yes that nobody sees. Asked directly it asks in the same window.
   [/^winget install --source winget --exact --id Rustlang\.Rustup$/, () => ({ off: ['& $HOME\\.cargo\\bin\\rustup.exe self uninstall'], here: "There 'Rustlang.Rustup'" })],
   [/^winget install --source winget --exact --id (\S+)(?: --custom '[^']+')?$/, m => ({ off: [`winget uninstall --source winget --exact --id ${m[1]}`], here: `There '${m[1]}'` })],
-  [/^\$env:Path = /, () => ({ off: [] })],
+  [/^\$env:Path = |^foreach \(\$p in @\(Get-Command php /, () => ({ off: [] })],
+  [/^\$c = \$env:LOCALAPPDATA \+ '\\Programs\\Composer'; /, () => ({ off: ["Remove-Item -Recurse -Force ($env:LOCALAPPDATA + '\\Programs\\Composer')"], here: "Test-Path ($env:LOCALAPPDATA + '\\Programs\\Composer\\composer.phar')" })],
   [/^\$d = \(Get-Item (\S+(?:, \S+)*) -ErrorAction /, m => ({ off: [`$u = [Environment]::GetEnvironmentVariable('Path', 'User') -split ';' | Where-Object { $_${m[1].split(', ').map(f => { const [root, ...rest] = f.split('\\'); return ` -and $_ -notlike (${root} + '\\${rest.join('\\')}')`; }).join('')} }; [Environment]::SetEnvironmentVariable('Path', ($u -join ';'), 'User')`] })],
   [/^brew services start (\S+)$/, m => ({ off: [`brew services stop ${m[1]}`] })],
   [/^sudo systemctl enable --now (\S+)$/, m => ({ off: [`sudo systemctl disable --now ${m[1]}`] })],
@@ -59,7 +60,9 @@ const TELL = ['It asks before each tool. With --yes it asks nothing, and takes a
 const BUILD_TOOLS = "$vs = ${env:ProgramFiles(x86)} + '\\Microsoft Visual Studio\\Installer'; $at = & ($vs + '\\vswhere.exe') -latest -products Microsoft.VisualStudio.Product.BuildTools -version '[17,18)' -property installationPath; if ($at) { Start-Process -Wait -Verb RunAs -FilePath ($vs + '\\setup.exe') -ArgumentList ('uninstall --installPath \"' + $at + '\" --passive --norestart') }";
 /** The uninstaller of PostgreSQL opens a window too, and only this makes it work without one. */
 const POSTGRES = v => "$at = $env:ProgramFiles + '\\PostgreSQL\\" + v + "\\uninstall-postgresql.exe'; if (Test-Path $at) { Start-Process -Wait -Verb RunAs -FilePath $at -ArgumentList '--mode', 'unattended' }";
-const alone = id => (id === 'Microsoft.VisualStudio.2022.BuildTools' ? BUILD_TOOLS : id.startsWith('PostgreSQL.PostgreSQL.') ? POSTGRES(id.split('.')[2]) : '');
+/** The uninstaller of MiKTeX waits in a window as well. Its own setup program removes it without one: https://docs.miktex.org/manual/miktexsetup.html */
+const MIKTEX = "$at = $env:LOCALAPPDATA + '\\Programs\\MiKTeX\\miktex\\bin\\x64\\miktexsetup.exe'; if (Test-Path $at) { & $at --verbose --shared=no uninstall } else { Away 'MiKTeX.MiKTeX' }";
+const alone = id => (id === 'Microsoft.VisualStudio.2022.BuildTools' ? BUILD_TOOLS : id === 'MiKTeX.MiKTeX' ? MIKTEX : id.startsWith('PostgreSQL.PostgreSQL.') ? POSTGRES(id.split('.')[2]) : '');
 const surely = c => { const id = /^winget uninstall .*--id (\S+)$/.exec(c)?.[1]; return id ? (alone(id) ? `if ($Sure) { ${alone(id)} } else { Away '${id}' }` : `Away '${id}'`) : c.endsWith('rustup.exe self uninstall') ? c + ' @Yes' : c; };
 /** The way back as a script for bash or PowerShell. */
 export function undoScript(p) {

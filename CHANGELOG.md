@@ -2,6 +2,32 @@
 
 Newest first.
 
+## 3.91.0 (2026-12-24)
+
+- Stock Trends: a word that several companies share, such as "united", "general" or "bank of", opens the one that most funds hold, and the page names the others with a link to each. Before, the shortest name won, which was often a small company that nobody meant.
+- Stock Trends: the list under the box offers the companies in the same order while you type. When nothing fits, the page names the closest tickers, and BRK alone finds Berkshire Hathaway.
+- Following and Filing Search look a company up in the same way, and so do the tools that tSearch gives to Claude. They name the others too, so that Claude can ask which one is meant.
+- Stock Trends and tSearch write the names of companies as people do: JPMorgan Chase, AT&T, 3M, Bank of America and United Therapeutics, no longer "Jpmorgan", "At&T", "3m", "Bank Of America Corp /De/" and "UNITED THERAPEUTICS". What a company writes in capitals itself, such as NIKE, Inc., stays.
+- Greek Events: report cards, assemblies by grade, days without a uniform and class trips of a parish's day school no longer stand among the events. They count as its regular programme.
+- Dev Env AI on Windows: Julia answers in the next window. Its installer leaves it off the Path, so the plan puts its folder there. The way back with --yes removes MiKTeX without a window that waits for a click.
+- Dev Env AI on a Mac: after Rust was installed, the terminal did not find cargo, because Homebrew leaves it out of the Path. The plan links it now, and a Mac where that is still missing gets it with the same plan. The trial with Tauri on a real Mac found it.
+- Dev Env AI on Windows: Elixir and Erlang are put into the Path, which their installers do not do. Without that the plan for Phoenix stopped at mix.
+- Dev Env AI: the plans for Ruby on Rails and Phoenix bring git, because both ask for it while the project is made.
+- Dev Env AI takes the version that you name for Vue, Nuxt and NestJS too: "vue 2", "nuxt 3" and "nestjs 10" get the command that makes such a project, and the page says when an old version gets no more fixes.
+- Argus: "greek church near me" and "closest pharmacy" ask for a map, which Argus does not have. It searches for the rest of the words and names the page that has one, Greek events or Places.
+
+## 3.90.0 (2026-12-24)
+
+- Dev Env AI on Windows: Laravel, Symfony, Spring Boot and Phoenix no longer need a step by hand. The plan installs Composer the way that its makers describe, turns on the parts of PHP that Composer and Laravel need (PHP for Windows comes with all of them off), and takes Erlang and Elixir from winget.
+- Dev Env AI: a new Spring Boot project runs with the Maven that it brings along, so nobody has to install one.
+- Dev Env AI: a task of VS Code on Windows stopped when winget said that a tool is there already. It goes on now.
+- A new project with every framework is now made and started on a real Windows too, as before on Linux and on a Mac.
+
+## 3.89.0 (2026-12-24)
+
+- Dev Env AI takes the version that you name for five more: TensorFlow, PyTorch, Streamlit, Express and React ("tensorflow 2.15", "react 18", "express 4"). For TensorFlow and PyTorch it also takes a Python that their packages on PyPI are made for, because with a newer one pip finds nothing to install. A PyTorch before 2.3 gets the NumPy that it was built for. Where a version cannot work, the page still says that it takes the newest.
+- Dev Env AI on Ubuntu and Debian: when a project asks for a range of Python that leaves out the one of the system, such as "below 3.12", the plan now brings a fitting one with uv. Before, it took the one of the system.
+
 ## 3.88.0 (2026-12-24)
 
 - Dev Env AI on Arch: since 3.85.0 Perl counted as missing right after it was installed, because Arch keeps its cpanm in a folder that an open terminal does not look into. The trial on a real Arch found it, and the script looks there now.

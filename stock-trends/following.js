@@ -10,10 +10,10 @@ const day = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { month: 's
 const span = (a, b, filed) => { const far = [a, b].some(d => d.slice(0, 4) !== String(filed || d).slice(0, 4)), one = d => day(d) + (far ? `, ${d.slice(0, 4)}` : ''); return a === b ? one(a) : `${one(a)} to ${one(b)}`; };
 
 export { findCompany };
-/** Several companies typed at once: tickers with spaces or commas between them, or names with commas. */
-export function readList(all, text) {
+/** Several companies typed at once: tickers with spaces or commas between them, or names with commas. `one` finds the company of a name. */
+export function readList(all, text, one = findCompany) {
   const parts = String(text || '').split(/[,;\n]+/).map(s => s.trim()).filter(Boolean), found = new Map(), missing = [], put = x => found.set(x[1], { k: x[1], t: x[0], c: x[2] }), tickers = new Set(all.map(x => x[0]));
-  for (const p of parts) { const words = p.split(/\s+/); if (words.length > 1 && words.every(w => tickers.has(dash(w)))) { for (const w of words) put(findCompany(all, w)); continue; } const x = findCompany(all, p); x ? put(x) : missing.push(p); }
+  for (const p of parts) { const words = p.split(/\s+/); if (words.length > 1 && words.every(w => tickers.has(dash(w)))) { for (const w of words) put(findCompany(all, w)); continue; } const x = one(all, p); x ? put(x) : missing.push(p); }
   return { found: [...found.values()], missing };
 }
 /** What was kept in the browser, without anything that does not belong there. */

@@ -79,7 +79,7 @@ export const START = {
   WordPress: [{ run: 'php -S localhost:8000 -t wordpress', at: web(8000), says: 'WordPress asks there for the name, user and password of an empty database in MySQL.' }],
   'LAMP stack': [{ file: { path: 'index.php', text: PHP }, run: 'php -S localhost:8000', at: web(8000), says: 'PHP serves the page itself here. Apache is only needed on a real server.' }],
   'Ruby on Rails': [{ in: 'my-app', first: ['ruby bin/rails db:prepare'], run: 'ruby bin/rails server', at: web(3000), data: 'config/database.yml' }],
-  'Spring Boot': [{ in: 'my-app', run: 'mvn spring-boot:run', at: web(8080) + '/actuator/health' }],
+  'Spring Boot': [{ in: 'my-app', run: 'sh ./mvnw spring-boot:run', at: web(8080) + '/actuator/health' }],
   Phoenix: [{ in: 'my_app', first: ['mix ecto.create'], run: 'mix phx.server', at: web(4000), data: 'config/dev.exs' }],
   Tauri: [{ in: 'my-app', first: ['npm install'], run: 'npm run tauri dev', says: 'The first start compiles for some minutes. Then the app opens in a window of its own.' }],
   'ASP.NET': [{ run: 'dotnet run --project my-app --urls http://localhost:5080', at: web(5080) }],
@@ -109,7 +109,9 @@ export function begin(stacks, tools = []) {
 /** The command of one system, from one that is the same everywhere or from { linux, fedora, arch }. Empty when that system needs none. */
 export const forSystem = (c, os) => (typeof c === 'string' ? c : c[os] || '');
 /** One start as the lines to type, one after the other. */
-export const typing = (s, os) => [...(s.in ? [`cd ${s.in}`] : []), ...s.first, s.run].map(c => (os === 'win' ? c.replace(/ -- /g, " '--' ") : c));
+/** The programs that a project of Gradle or Maven brings along, by their names on Windows. */
+export const wrapped = c => c.replace(/^sh \.\/gradlew/, '.\\gradlew.bat').replace(/^sh \.\/mvnw/, '.\\mvnw.cmd');
+export const typing = (s, os) => [...(s.in ? [`cd ${s.in}`] : []), ...s.first, s.run].map(c => (os === 'win' ? wrapped(c).replace(/ -- /g, " '--' ") : c));
 /** Two of them on one port cannot run side by side. Returns the names that share one, like [['Flask', 'Laravel', '8000']]. */
 export function clashes(starts) {
   const seen = new Map(), out = []; for (const s of starts) { const port = s.at?.match(/:(\d+)/)?.[1]; if (!port) continue; if (seen.has(port)) out.push([seen.get(port), s.name, port]); else seen.set(port, s.name); }

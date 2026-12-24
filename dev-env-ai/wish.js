@@ -15,8 +15,10 @@ export function versionsIn(text) {
   const out = new Map(); for (const [id, names, ok] of NAMES) for (const m of text.matchAll(new RegExp(`(?<![\\w.+#/-])(?:${names})${NUMBER}`, 'gi'))) { const v = ok(m[2]); if (v) { out.set(id, { range: (m[1] || (m[3] ? '>=' : '')) + v, from: 'your request' }); break; } }
   return out;
 }
+// “Keras 3” is no version of TensorFlow.
+const OWN = { TensorFlow: ['tensorflow'], PyTorch: ['pytorch', 'torch'] };
 /** Frameworks with a version of their own, as [{ name, version }]. frameworks.js says what each of them changes. */
-export function namedStacks(text, stacks) { return stacks.map(s => { const words = STACKS.find(x => x.name === s.name).words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), v = new RegExp(`(?<![\\w.+#/-])(?:${words})${NUMBER}`, 'i').exec(text)?.[2]; return v && s.name !== 'ASP.NET' ? { name: s.name, version: v } : null; }).filter(Boolean); }
+export function namedStacks(text, stacks) { return stacks.map(s => { const words = (OWN[s.name] || STACKS.find(x => x.name === s.name).words).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), v = new RegExp(`(?<![\\w.+#/-])(?:${words})${NUMBER}`, 'i').exec(text)?.[2]; return v && s.name !== 'ASP.NET' ? { name: s.name, version: v } : null; }).filter(Boolean); }
 
 /** Names that people ask for and that this page has no checked commands for: [name, the words, where its own instructions are]. */
 export const OTHERS = [

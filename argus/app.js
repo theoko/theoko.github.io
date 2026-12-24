@@ -5,7 +5,7 @@ import { checkUrl } from './guard.js';
 import { ERRORS, SOURCES, keyOf, run, score, shorten } from './engine.js';
 import { groups } from './groups.js';
 import { ADVICE, again, hints, mark, tally, view, worth } from './learn.js';
-import { AGES, fromForm, read, readingList, save, saved, toToml } from './manifest.js'; import { heard, understood } from './sentence.js';
+import { AGES, fromForm, read, readingList, save, saved, toToml } from './manifest.js'; import { heard, understood } from './sentence.js'; import { nearby } from './nearby.js';
 import { PRESETS } from './presets.js';
 import { trendBox } from './trend-box.js';
 import { rootsBox } from './roots-box.js';
@@ -50,7 +50,7 @@ function lay(m) {
 /** Opening a subject searches it when nothing is there from the last half day. A draft waits for the button. */
 function wake(m) { if (!m || busy || data.asleep || navigator.onLine === false || ![...mine(), ...PRESETS].some(p => p[1] === box.value)) return; const r = seen.get(m.name); if (!r || stale(r.last.at)) search(m, true); }
 let took = null;   // what was made of a sentence, and for which phrases
-function parse() { const r = read(box.value); fill($('#problems'), !r.ok ? h('div', { class: 'note bad' }, r.problems.map(p => h('div', {}, p))) : took?.of === r.manifest.phrases.join('|') && h('div', { class: 'note' }, took.text)); return r.ok ? r.manifest : null; }
+function parse() { const r = read(box.value); fill($('#problems'), !r.ok ? h('div', { class: 'note bad' }, r.problems.map(p => h('div', {}, p))) : took?.of === r.manifest.phrases.join('|') && h('div', { class: 'note' }, took.text, took.near && [took.text && ' ', 'Argus reads what people write and has no map. ', h('a', { href: took.near.href }, took.near.name), ` ${took.near.what}.`])); return r.ok ? r.manifest : null; }
 let t; box.addEventListener('input', () => { clearTimeout(t); t = setTimeout(keep, 350); });
 $('#save').onclick = () => download('manifest.toml', box.value, 'application/toml');
 
@@ -69,7 +69,7 @@ function write(over = {}) {
 function blank() { fold(false); if (![...mine(), ...PRESETS].some(p => p[1] === box.value) && box.value) data.mine = box.value; box.value = ''; last = null; pills(); fill($('#problems')); fill($('#results'), h('div', { class: 'empty' }, 'Write what to look for, then press “Open the eyes”.')); rest(); form({ name: 'Untitled', language: 'en', phrases: [], prefer: [], require: [], exclude: [], sources: Object.keys(SOURCES), pages: [], perSource: 25, days: 365, minScore: 1 }); F.phrases.focus(); }
 for (const i of Object.values(F)) i.addEventListener('input', () => { clearTimeout(t); t = setTimeout(write, 350); }); days.onchange = () => write();
 /** A whole sentence in the box becomes the subject it is about, before anything is asked. */
-F.phrases.addEventListener('change', () => { const got = understood(F.phrases.value); if (!got) return; clearTimeout(t); F.phrases.value = got.phrases.join(', '); if (got.prefer.length && !F.prefer.value.trim()) F.prefer.value = got.prefer.join(', '); took = { of: got.phrases.join('|'), text: heard(got) }; write(got); });
+F.phrases.addEventListener('change', () => { const near = nearby(F.phrases.value), said = understood(near ? near.phrase : F.phrases.value), got = said || (near && { phrases: [near.phrase], prefer: [], days: null, sources: null }); if (!got) return; clearTimeout(t); F.phrases.value = got.phrases.join(', '); if (got.prefer.length && !F.prefer.value.trim()) F.prefer.value = got.prefer.join(', '); took = { of: got.phrases.join('|'), text: heard(got), near }; write(got); });
 
 /** Searches one subject and remembers what it found. */
 async function look(m, text, onLane) {
