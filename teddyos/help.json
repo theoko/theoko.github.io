@@ -1,0 +1,166 @@
+{
+  "source": "hand-curated documents about teddyOS (Linux daily driver)",
+  "docs": [
+    {
+      "t": "What is teddyOS",
+      "u": "os://Agents.md",
+      "c": "docs",
+      "b": "teddyOS is a Linux daily driver: Debian plus Search, dock apps, and plain-language help. Open with make desktop (UTM on Apple Silicon). There is no freestanding Rust kernel in this product. Capability model: tools denied until granted. Messaging opens and drafts only — never auto-sends. No secrets in the tree.",
+      "pr": 1.0
+    },
+    {
+      "t": "Search",
+      "u": "os://linux/teddyos-search",
+      "c": "apps",
+      "b": "Search is the main window: ask anything. It looks in your files (if allowed), online Guide from teddysearch, and this built-in help. Web escape hatch opens a browser when something is not on this computer. Stock tickers and guide pages come from the Guide crawl, not live trading advice.",
+      "pr": 0.95
+    },
+    {
+      "t": "Built-in help",
+      "u": "os://search/seed.json",
+      "c": "docs",
+      "b": "Built-in help is a small offline corpus that ships with the image at /usr/share/teddyos/corpus.json. Turn it on or off in Setup. Missing file is quiet; a damaged file is explained in plain language.",
+      "pr": 0.85
+    },
+    {
+      "t": "Permissions and capabilities",
+      "u": "os://linux/teddyos-search/caps.py",
+      "c": "docs",
+      "b": "Setup lets you grant Built-in help, Your files, and Search the web. Your files is enforced: only folders you pick are searchable. Search the web is enforced when the network sandbox is available. Built-in help is on/off only — the files sit on the machine either way.",
+      "pr": 0.9
+    },
+    {
+      "t": "Messages Email WhatsApp LinkedIn",
+      "u": "os://linux/teddyos-agent",
+      "c": "apps",
+      "b": "Email, WhatsApp, and LinkedIn help open the app or site and draft with AI. You always paste and send. teddyOS never auto-sends mail or chats. Phone QR can open the real sign-in site on your phone.",
+      "pr": 0.9
+    },
+    {
+      "t": "Desktop UTM daily driver",
+      "u": "os://scripts/teddyos-utm.sh",
+      "c": "docs",
+      "b": "Daily driver path: make linux-init, make linux-provision, make linux-product, then make desktop. Product install puts Search, dock tiles, theme, and this help corpus into the guest. Live ISO is make linux-iso.",
+      "pr": 0.8
+    },
+    {
+      "t": "Get help and Answers",
+      "u": "os://linux/teddyos-agent/teddyos-ask-all",
+      "c": "apps",
+      "b": "Get help and Answers use AI in plain language. Ultracode mode appears when you ask coding questions. Multi-AI tools (Claude, Perplexity, Devin, Replit) open when connected. Never claim a message was sent for you.",
+      "pr": 0.85
+    },
+    {
+      "t": "Software updates",
+      "u": "os://linux/teddyos-update",
+      "c": "docs",
+      "b": "teddyos-update applies a small software payload without reinstalling the whole machine. Auto-update stays off until Setup grants Keep teddyOS up to date.",
+      "pr": 0.7
+    },
+    {
+      "t": "Dock apps",
+      "u": "os://scripts/teddyos-look.sh",
+      "c": "apps",
+      "b": "Product dock order: Search, Web, WhatsApp, Email, Files. Web is Chromium. Look and brand scripts set wallpaper and theme so the guest does not look like plain Debian.",
+      "pr": 0.75
+    },
+    {
+      "t": "Privacy",
+      "u": "os://linux/teddyos-search/search.py",
+      "c": "docs",
+      "b": "Online Guide ranking happens on this computer over a cached index. teddyOS asks teddysearch for the index; it does not send your typed query to fetch results. Workspace search stays local to folders you allow.",
+      "pr": 0.8
+    },
+    {
+      "t": "Recipes delivery and near me",
+      "u": "os://search/web-first",
+      "c": "food",
+      "b": "Recipes, food delivery, and places near you are better on the open web. Type pizza recipe, sushi near me, or order coffee — Search puts Search the web first. The Guide crawl is not a restaurant app.",
+      "pr": 0.95
+    },
+    {
+      "t": "Sushi",
+      "u": "os://food/sushi",
+      "c": "food",
+      "b": "Sushi is vinegared rice with seafood or vegetables. For recipes, restaurants near you, or delivery, use Search the web. This help card is offline only — not live menus or prices.",
+      "pr": 0.7
+    },
+    {
+      "t": "Pizza",
+      "u": "os://food/pizza",
+      "c": "food",
+      "b": "Pizza is flatbread with tomato, cheese, and toppings. For recipes, delivery, or pizza near me, use Search the web — local menus change too fast for this computer’s guide.",
+      "pr": 0.7
+    },
+    {
+      "t": "Coffee",
+      "u": "os://food/coffee",
+      "c": "food",
+      "b": "Coffee is a brewed drink from roasted beans — espresso, drip, cold brew. For how to make coffee at home or cafes near you, use Search the web.",
+      "pr": 0.65
+    },
+    {
+      "t": "Beer",
+      "u": "os://food/beer",
+      "c": "food",
+      "b": "Beer is an alcoholic drink from fermented grain. Styles include lager, ale, IPA. For shops near you or food pairings, use Search the web. Drink responsibly.",
+      "pr": 0.6
+    },
+    {
+      "t": "Banana bread",
+      "u": "os://food/banana-bread",
+      "c": "food",
+      "b": "Banana bread is a sweet quick bread made with ripe bananas. For a full recipe (oven time, flour amounts), use Search the web — this is only a short offline note.",
+      "pr": 0.65
+    },
+    {
+      "t": "Kimchi",
+      "u": "os://food/kimchi",
+      "c": "food",
+      "b": "Kimchi is a Korean fermented vegetable side dish, often napa cabbage and chili. For recipes and how to make kimchi safely, use Search the web.",
+      "pr": 0.65
+    },
+    {
+      "t": "Taco",
+      "u": "os://food/taco",
+      "c": "food",
+      "b": "Tacos are filled tortillas — street style, soft or hard shell. For taco recipes or order tacos near me, use Search the web.",
+      "pr": 0.6
+    },
+    {
+      "t": "Chocolate cake",
+      "u": "os://food/chocolate-cake",
+      "c": "food",
+      "b": "Chocolate cake is a cocoa-based dessert. For baking recipes and frostings, use Search the web — measurements matter more than this short note.",
+      "pr": 0.6
+    },
+    {
+      "t": "Couscous",
+      "u": "os://food/couscous",
+      "c": "food",
+      "b": "Couscous is small steamed granules of semolina, common in North African cooking. For couscous recipes and how to make fluffy couscous, use Search the web.",
+      "pr": 0.6
+    },
+    {
+      "t": "Pasta spaghetti",
+      "u": "os://food/pasta",
+      "c": "food",
+      "b": "Pasta and spaghetti are wheat noodles served with sauce. For recipes and cooking times, use Search the web.",
+      "pr": 0.55
+    },
+    {
+      "t": "Ramen",
+      "u": "os://food/ramen",
+      "c": "food",
+      "b": "Ramen is a Japanese noodle soup with broth, noodles, and toppings. For recipes or ramen near me, use Search the web.",
+      "pr": 0.6
+    },
+    {
+      "t": "Frozen yogurt",
+      "u": "os://food/frozen-yogurt",
+      "c": "food",
+      "b": "Frozen yogurt is a frozen dessert made with yogurt cultures. For shops near you or how to make it at home, use Search the web.",
+      "pr": 0.55
+    }
+  ]
+}
