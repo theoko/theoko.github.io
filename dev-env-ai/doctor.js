@@ -6,8 +6,10 @@ const byId = new Map(TOOLS.map(t => [t.id, t]));
 const OUT = ' outside the Path';
 const ASK_WIN = String.raw`function t($n, $c, $a, $f) { $x = Get-Command $c -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1; $p = if ($x -and ($n -eq 'winget' -or $x.Source -notlike '*\WindowsApps\*')) { $x.Source }; $w = ''; if (-not $p -and $f) { $p = (Get-Item ($f | ForEach-Object { "$_\$c.exe"; "$_\$c.bat" }) -ErrorAction SilentlyContinue | Sort-Object { $_.FullName.Length }, FullName | Select-Object -Last 1).FullName; $w = '${OUT}' }; if ($p) { $o = (& $p $a 2>&1 | ForEach-Object { "$_" } | Where-Object { $_ -notmatch '^Picked up|could not|error' }) -join ' '; "$($n): " + [regex]::Match($o, '\d+\.\d+(\.\d+)*').Value + $w } }`;
 // On a Mac without the developer tools, git, cc and python3 are stand-ins in /usr/bin that open an installer window, and java is one without Java. Those are asked only when the real thing is there.
-const STAND_IN = 'case "$(command -v "$1")" in /usr/bin/git|/usr/bin/cc|/usr/bin/python3) xcode-select -p >/dev/null 2>&1 || return 0;; /usr/bin/java) /usr/libexec/java_home >/dev/null 2>&1 || return 0;; esac; ';
-const askSh = mac => `t() { n=$1; shift; command -v "$1" >/dev/null 2>&1 || return 0; ${mac ? STAND_IN : ''}echo "$n: $("$@" 2>&1 </dev/null | grep -viE '^picked up|could not|error' | grep -oE '[0-9]+[.][0-9]+([.][0-9]+)*' | head -n 1)"; }`;
+const STAND_IN = 'case "$(command -v "$1")" in /usr/bin/git|/usr/bin/cc|/usr/bin/python3) xcode-select -p >/dev/null 2>&1 || return 0;; /usr/bin/java) [ -x "${JAVA_HOME:-}/bin/java" ] || /usr/libexec/java_home >/dev/null 2>&1 || return 0;; esac; ';
+// macOS keeps an old Python and an old Ruby for itself. They answer, but nobody should build on them, so the line says where they come from.
+const OWN = ' from macOS', WHOSE = `w=''; case "$(command -v "$1")" in /usr/bin/python3|/usr/bin/ruby) w='${OWN}';; esac; `;
+const askSh = mac => `t() { n=$1; shift; command -v "$1" >/dev/null 2>&1 || return 0; ${mac ? STAND_IN + WHOSE : ''}echo "$n: $("$@" 2>&1 </dev/null | grep -viE '^picked up|could not|error' | grep -oE '[0-9]+[.][0-9]+([.][0-9]+)*' | head -n 1)${mac ? '$w' : ''}"; }`;
 /** One command for the terminal. It prints "tool: version" for each tool it finds and changes nothing. */
 export function probe(os, ids = TOOLS.map(t => t.id)) {
   const list = ids.map(id => byId.get(id)).map(t => [t.id, checkOf(t, os)]).filter(x => x[1]);
@@ -20,7 +22,7 @@ export function versionOf(line) { const v = String(line).match(/\d+(?:\.\d+)+/)?
 /** The answer of the command, or null when it is something else. Tools that are not in it are not on the computer. */
 export function readProbe(text) {
   const have = new Map(); let system = null;
-  for (const raw of String(text).split(/\r?\n/)) { const m = raw.trim().match(/^([a-z]+): ?(.*)$/); if (!m) continue; if (m[1] === 'devenv') { system = /windows/i.test(m[2]) ? 'win' : /darwin/i.test(m[2]) ? 'mac' : familyOf(m[2]); continue; } if (!byId.has(m[1]) && m[1] !== 'brew' && m[1] !== 'winget') continue; const v = versionOf(m[2]); if (v) have.set(m[1], { version: v, line: m[2].slice(0, 160), ...(system === 'win' && m[2].endsWith(OUT) && { out: true }) }); }
+  for (const raw of String(text).split(/\r?\n/)) { const m = raw.trim().match(/^([a-z]+): ?(.*)$/); if (!m) continue; if (m[1] === 'devenv') { system = /windows/i.test(m[2]) ? 'win' : /darwin/i.test(m[2]) ? 'mac' : familyOf(m[2]); continue; } if (!byId.has(m[1]) && m[1] !== 'brew' && m[1] !== 'winget') continue; const v = versionOf(m[2]); if (v) have.set(m[1], { version: v, line: m[2].slice(0, 160), ...(system === 'win' && m[2].endsWith(OUT) && { out: true }), ...(system === 'mac' && m[2].endsWith(OWN) && { own: true }) }); }
   return system ? { os: system, have } : null;
 }
 
@@ -42,8 +44,8 @@ export function fits(version, range) { const parts = String(range || '').split('
 /** The lowest version that a range allows, as far as it says one. */
 export const lowest = range => String(range || '').split('||').flatMap(p => rules(p).map(r => r[1]).filter(Boolean).sort(cmp).slice(-1)).sort(cmp)[0] || '';
 
-/** "ok", "out" when it fits and the terminal does not find it because its folder is not in the Path of Windows, "old" when it is below what the project asks, "other" when it is another line than the one asked for, "missing" when it is not there. */
-export function state(id, have, want) { const h = have.get(id); if (!h) return 'missing'; if (!want || fits(h.version, want)) return h.out ? 'out' : 'ok'; const low = lowest(want); return low && cmp(h.version, low) < 0 ? 'old' : 'other'; }
+/** "ok", "out" when it fits and the terminal does not find it because its folder is not in the Path of Windows, "old" when it is below what the project asks, "other" when it is another line than the one asked for, "missing" when macOS keeps it for itself or it is not there. */
+export function state(id, have, want) { const h = have.get(id); if (!h || h.own) return 'missing'; if (!want || fits(h.version, want)) return h.out ? 'out' : 'ok'; const low = lowest(want); return low && cmp(h.version, low) < 0 ? 'old' : 'other'; }
 
 /** The install command of a tool as the command that brings it up to date. brew, winget, apt-get and npm do that when asked to install again, also when the old copy came from elsewhere. */
 export const upgrade = c => c.replace(/^(sudo )?npm install -g (.+)$/, '$1npm install -g $2@latest').replace(/^sudo snap install (\S+).*$/, 'sudo snap refresh $1').replace(/^sudo dnf install -y /, 'sudo dnf upgrade -y ').replace(/^sudo pacman -S --needed /, 'sudo pacman -Syu ').replace(/^pipx install /, 'pipx upgrade ').replace(/^pip install (?!--upgrade)/, 'pip install --upgrade ');
@@ -51,10 +53,16 @@ export const upgrade = c => c.replace(/^(sudo )?npm install -g (.+)$/, '$1npm in
 export const bounded = range => !fits('9999.0.0', range);
 /** The newest line of Python under the end of a range, 3.14 for “>=3.10,<3.15”, or its lowest one when it has no such end. */
 const line = want => { const top = Math.max(...[...String(want).matchAll(/<\s*3\.(\d+)/g)].map(m => +m[1] - 1)), v = `3.${top}`; return top > 0 && fits(`${v}.0`, want) ? v : lowest(want); };
-/** One exact line of Node or Python next to the one that is there. For other tools there is no one way that fits every system. */
+/** Every April brings a new line of Node.js, which carries the number of the year since 26. Before that only the even ones got long support. */
+export const newestNode = (d = new Date()) => d.getFullYear() - 2000 - (d.getMonth() < 4 ? 1 : 0);
+/** The newest line of Node.js that a range allows, one with long support where there is one. */
+export const major = want => { const l = Array.from({ length: newestNode() - 5 }, (_, i) => newestNode() - i).filter(v => fits(`${v}.999.999`, want)); return String(l.find(v => v % 2 === 0 || v > 26) ?? l[0] ?? lowest(want).split('.')[0]); };
+/** Homebrew keeps the lines of Node.js that still get fixes, and calls the newest one by its number too. An older one comes with “n”, which puts it where Homebrew's programs are, so npm needs no administrator either. */
+export const NODE_MAC = v => (+v > 20 && (v % 2 === 0 || v > 26) ? [`brew install node@${v}`, `brew link --overwrite --force node@${v}`] : ['brew install n', `N_PREFIX="$(brew --prefix)" n ${v}`]);
+/** One exact line of Node or Python next to the one that is there. lines.js has the packages of other tools. */
 export function beside(id, want, os) {
-  const v = nums(id === 'python' ? line(want) : lowest(want)); if (!v.length) return null;
-  if (id === 'node') return os === 'win' ? ['winget install --source winget --exact --id Schniz.fnm', `fnm install ${v[0]}`, `fnm exec --using=${v[0]} node --version`] : [`${isLinux(os) ? 'sudo ' : ''}npm install -g n`, `sudo n ${v[0]}`];
+  const v = nums(id === 'python' ? line(want) : id === 'node' && bounded(want) ? major(want) : lowest(want)); if (!v.length) return null;
+  if (id === 'node') return os === 'mac' ? ['if brew list node >/dev/null 2>&1; then brew unlink node; fi', ...NODE_MAC(String(v[0]))] : os === 'win' ? ['winget install --source winget --exact --id Schniz.fnm', `fnm install ${v[0]}`, `fnm exec --using=${v[0]} node --version`] : ['sudo npm install -g n', `sudo n ${v[0]}`];
   if (id === 'python') return [...(os === 'mac' ? ['brew install uv'] : os === 'win' ? ['winget install --source winget --exact --id astral-sh.uv'] : os === 'linux' ? ['sudo apt-get install -y pipx', 'pipx install uv'] : [install[os]('uv')]), `uv python install ${v.slice(0, 2).join('.')}`]; return null;
 }
 

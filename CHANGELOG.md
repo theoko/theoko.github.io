@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.76.0 (2026-12-24)
+
+- Dev Env AI on a Mac: the setup script no longer takes the old Python and Ruby of macOS, or the empty `java` that only offers a download, for installed tools. In the last trial on a real Mac it said that Python and Ruby were already there, and they were 3.9 and 2.6. "Check this computer" names them as those of macOS.
+- A version in a request is the version that is installed: "Python 3.12 with node 22 and java 17" gives these three, for Node.js, Python, Java, .NET, PostgreSQL, PHP and Ruby. The same holds for a version that a project names. The script looks for that version and not only for any, and where two cannot stand next to each other it says so and changes nothing. Where no package brings a version the page says that the newest one comes.
+- The page names the frameworks whose version the commands do not follow, and 35 technologies that it has no commands for, each with a link to its own instructions. A request for "a web API with SQL Server" had left out the database without a word.
+
 ## 3.75.0 (2026-12-24)
 
 - Stock Trends, Holders: a report of less than 5% says "under 5% now" and has a choice of its own. Such a report means that the holder fell below the line, and 187 of the 2,043 here are of that kind. Following says the same, and the company rankings of tSearch no longer count these holders as large ones.

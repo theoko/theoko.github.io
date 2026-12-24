@@ -31,7 +31,7 @@ test('start: a framework without packages for the newest Python gets one that it
   for (const os of ['mac', 'linux']) { assert.equal(on(os).project[0], 'python3 -m venv .venv'); assert.ok(!py(on(os)).commands.join().includes('uv')); }
   const is = v => new Map([['python', { version: v }]]); assert.equal(on('mac', is('3.15.1')).project[0], 'uv venv --seed --python 3.14 .venv'); assert.equal(on('fedora', is('3.14.2')).project[0], 'python3 -m venv .venv');
   // A computer that has some Python already still needs uv for the other one.
-  assert.match(script(on('fedora')), /^if has uv; then .*\n(  .*\n)*  sudo dnf install -y uv$/m); assert.match(script(on('linux')), /^if has python3; then/m); const make = JSON.parse(editorFiles({ tools: w.tools, asks: w.asks, project: w.project, begin: w.starts })[0].text).tasks.find(t => t.label === 'Install Python 3'); assert.match(JSON.stringify(make), /command -v uv/);
+  assert.match(script(on('fedora')), /^if command -v uv >\/dev\/null 2>&1 && uv python find 3\.14 >\/dev\/null 2>&1; then .*\n(  .*\n)*  sudo dnf install -y uv$/m); assert.match(script(on('linux')), /^if has python3; then/m); const make = JSON.parse(editorFiles({ tools: w.tools, asks: w.asks, project: w.project, begin: w.starts })[0].text).tasks.find(t => t.label === 'Install Python 3'); assert.match(JSON.stringify(make), /command -v uv/);
   assert.equal(wish('PyTorch').asks.size, 0); const guide = new Map([['python', { range: '3.12', from: 'the guide' }]]); assert.ok(!py(plan({ tools: ['python'], asks: guide }, 'fedora')).commands.join().includes('uv'), 'a guide has its own commands');
 });
 test('start: PowerShell gets its two dashes in quotes', () => {
