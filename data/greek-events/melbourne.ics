@@ -6,28 +6,6 @@ X-WR-CALNAME:Greek events: Melbourne
 X-WR-TIMEZONE:Australia/Melbourne
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:8r1t7p-sehx5t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T200000Z
-DTEND:20261223T230000Z
-SUMMARY:Christmas Eve\, St Evgenia the Venerable Martyr\, Vesperal Divine 
- Liturgy of St Basil the Great
-LOCATION:22 Marsden Crescent\, St Albans
-DESCRIPTION:Greek Orthodox Parish of St Paraskevi
-URL:https://www.stparaskevi.org.au/holy-services-events-programme/
-END:VEVENT
-BEGIN:VEVENT
-UID:6hsuee-1p958yq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T103000Z
-DTEND:20261224T133000Z
-SUMMARY:The Nativity in the Flesh of Our Lord\, God and Saviour Jesus Chri
- st\, Matins and Divine Liturgy
-LOCATION:22 Marsden Crescent\, St Albans
-DESCRIPTION:Greek Orthodox Parish of St Paraskevi
-URL:https://www.stparaskevi.org.au/holy-services-events-programme/
-END:VEVENT
-BEGIN:VEVENT
 UID:q00lqy-1gcaqzi@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T201500Z

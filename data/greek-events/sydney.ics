@@ -6,64 +6,6 @@ X-WR-CALNAME:Greek events: Sydney
 X-WR-TIMEZONE:Australia/Sydney
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:127jwgr-1hy9zyv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T190000Z
-DTEND:20261223T223000Z
-SUMMARY:Christmas Eve St Evgenia the Martyr\, Royal Hours\, Vespers and Di
- vine Liturgy of St Basil
-LOCATION:Belmore
-DESCRIPTION:Parish of All Saints
-URL:https://www.allsaints.com.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:cuwbom-v2sxir@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T190000Z
-DTEND:20261223T220000Z
-SUMMARY:Day Before Christmas Matins\, Royal Hours\, and Vesperal Divine Li
- turgy of St Basil
-LOCATION:St Spyridon Parish\, 72 Gardeners Road Kingsford\, NSW\, 2032 Aus
- tralia
-DESCRIPTION:Parish of Saint Spyridon
-URL:https://stspyridon.org.au/events/day-before-christmas-matins-royal-hou
- rs-and-vesperal-divine-liturgy-of-st-basil
-END:VEVENT
-BEGIN:VEVENT
-UID:1w0p3fb-1kc5ruj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T193000Z
-DTEND:20261223T203000Z
-SUMMARY:Great Royal Hours\, Vespers and Divine Liturgy of St Basil the Gre
- at
-LOCATION:Wicks Lane\, Kogarah
-DESCRIPTION:Greek Orthodox Parish and Community of Kogarah
-URL:https://kogarahgreekorthodox.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:d7p1xw-27vsp5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T200000Z
-DTEND:20261223T223000Z
-SUMMARY:Great Royal Hours of Christmas\, Vespers and Divine Liturgy of St 
- Basil the Great
-DESCRIPTION:Bilingual Service Booklet https://drive.google.com/file/d/1N62
- hDbpLqI4YQHWjZy9_z0D55LvNvPKE/view?usp=sharing\nGreek Orthodox Christian 
- Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:14kq0xk-l8hr86@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T100000Z
-DTEND:20261224T133000Z
-SUMMARY:The Nativity of Our Lord and Saviour Jesus Christ Holy Vigil\, Mat
- ins and Divine Liturgy
-LOCATION:Belmore
-DESCRIPTION:Parish of All Saints
-URL:https://www.allsaints.com.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:1v7057o-1lfxco@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T180000Z
