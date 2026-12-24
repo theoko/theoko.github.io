@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.93.0 (2026-12-24)
+
+- tSearch answers questions with yes or no: "is Sydney the capital of Australia", "did Shakespeare write Hamlet", "is Cyprus in the EU", "was Einstein born in Germany", "is Bob Dylan still alive". The answer comes from Wikidata, with what it says instead when the answer is no. The same works in Greek: "είναι η Αθήνα πρωτεύουσα της Ελλάδας;", "ζει ο Μπομπ Ντίλαν;".
+- tSearch says neither yes nor no where Wikidata cannot tell: a mountain on a border is shown with both countries, a place whose country is disputed is not judged, and the head of a state is not called a king.
+- Any other question of that kind, such as "is a tomato a fruit" or "can dogs eat chocolate", gets the sentences of Wikipedia that have all its words, word for word. When no page says it, the usual results stay.
+- In the AI tab "is he still alive" is read with the person that was just spoken of.
+
 ## 3.92.0 (2026-12-24)
 
 - tSearch answers a question about two things in one sentence: "which is bigger, Crete or Cyprus", "is Plato older than Aristotle", "who lived longer", "which river is longer". The figures come from Wikidata, and the page says so when Wikidata has nothing for both, or when its dates are too rough to tell. The same works in Greek, with the answer in Greek.
