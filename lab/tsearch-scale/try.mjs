@@ -1,4 +1,0 @@
-import fs from 'node:fs'; import { buildIndex } from './build.mjs'; import { Far } from './far.js'; import { ofSite, made } from './source.mjs';
-const N = +process.argv[2] || 9470, dir = process.argv[3] || '/tmp/claude-0/far-' + N; const r = await buildIndex(N > 9470 ? made(N) : ofSite(), dir, { say: console.log }); console.log(JSON.stringify({ ...r.head, seconds: r.seconds }));
-const get = async (f, a, b) => { const fd = fs.openSync(dir + '/' + f), x = Buffer.alloc(b - a); fs.readSync(fd, x, 0, b - a, a); fs.closeSync(fd); return new Uint8Array(x); };
-for (const q of ['black hole', 'world war 2', 'capital of france', 'history of music', 'μαύρη τρύπα']) { const F = new Far(r.head, get), x = await F.search(q); console.log(q, '→', x.hits.slice(0, 4).map(h => h.t).join(' | '), F.files.requests, 'requests', F.files.bytes, 'bytes', F.rounds, 'rounds'); }

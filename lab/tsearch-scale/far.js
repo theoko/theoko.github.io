@@ -5,7 +5,7 @@ import { tokens as plain, words } from '../../tsearch/text.js'; import { root } 
 /** Words as they are searched: a Greek one by what stays of it in every case and number. */
 export const terms = s => plain(s).map(w => root(w)); const tokens = terms;
 
-export const TOP = 15, LIST = 24 << 10, CHUNKS = 8;
+export const TOP = 15, LIST = 24 << 10, CHUNKS = 8, DEEP = 384 << 10, WHOLE = 256 << 10;
 /** Reads bytes [from, to) of a file that is stored in parts of the same size, and counts what it cost. */
 export class Files {
   constructor(get, part) { this.get = get; this.part = part; this.bytes = 0; this.requests = 0; this.kept = new Map(); }
@@ -47,9 +47,11 @@ export class Far {
   /** The best pages for a query: [{ page, score }], from the beginnings of the lists. `whole` reads every list to its end, to compare with. */
   async rank(query, { limit = 10, whole = false } = {}) {
     const q = [...new Set(tokens(query))], name = words(query).join(' '), bare = words(query).filter(w => tokens(w).length).join(' '), titles = [...new Set([name, bare])].filter(Boolean), found = await this.find([...q.map(w => 'w' + w), ...titles.map(t => '=' + t)]);
-    const exact = found.slice(q.length).find(Boolean)?.page ?? null, l = q.map((w, n) => ({ w, n, ...found[n] })).filter(t => t.df), sum = q.reduce((s, w, n) => s + this.idf(found[n]?.df || 0.5), 0) || 1; if (l.length) this.rounds++;
-    await Promise.all(l.map(async t => { t.idf = this.idf(t.df) / sum; const end = whole ? t.bytes : Math.min(t.bytes, Math.max(LIST, t.best + t.skip)); t.b = await this.files.read('post', t.from, t.from + end); this.open(t, end); }));
-    const at = new Map(), bit = n => 1 << Math.min(n, 30); for (const t of l) for (let j = 0; j < t.pages.length; j++) { const i = t.pages[j]; let c = at.get(i); if (!c) at.set(i, c = { i, s: 0, has: 0 }); c.s += t.idf * t.weights[j] / TOP; c.has |= bit(t.n); }
+    const exact = found.slice(q.length).find(Boolean)?.page ?? null, l = q.map((w, n) => ({ w, n, ...found[n] })).filter(t => t.df), sum = q.reduce((s, w, n) => s + this.idf(found[n]?.df || 0.5), 0) || 1; if (l.length) this.rounds++; whole ||= l.reduce((s, t) => s + t.bytes, 0) <= WHOLE;
+    await Promise.all(l.map(async t => { t.idf = this.idf(t.df) / sum; const end = whole ? t.bytes : Math.min(t.bytes, t.best + t.skip + LIST); t.b = await this.files.read('post', t.from, t.from + end); this.open(t, end); }));
+    const at = new Map(), bit = n => 1 << Math.min(n, 30), count = (t, from) => { for (let j = from; j < t.pages.length; j++) { const i = t.pages[j]; let c = at.get(i); if (!c) at.set(i, c = { i, s: 0, has: 0 }); c.s += t.idf * t.weights[j] / TOP; c.has |= bit(t.n); } }; for (const t of l) count(t, 0);
+    // Few pages with all the words: there may be more behind the beginnings that were read. All lists are read on, down to the same standing, as far as DEEP allows.
+    const ends = l.filter(t => t.horizon < Infinity), every = l.reduce((x, t) => x | bit(t.n), 0); this.deep = false; if (l.length > 1 && ends.length) { let both = 0; for (const c of at.values()) if (c.has === every) both++; if (both < 10) { this.deep = true; this.rounds++; let a = Math.min(...ends.map(t => t.horizon)), b = this.h.pages; const cost = i => ends.reduce((x, t) => x + t.reach(i)[1], 0); if (cost(b) > DEEP) while (b - a > 256) { const m = Math.floor((a + b) / 2); if (cost(m) > DEEP) b = m; else a = m; } else a = b; await Promise.all(ends.map(async t => { const [k, n] = t.reach(a), was = t.pages.length; if (n) { t.more(await this.files.read('post', t.from + t.seen, t.from + t.seen + n), k); count(t, was); } })); } }
     if (exact != null && !at.has(exact)) at.set(exact, { i: exact, s: 0, has: 0 });
     const cnt = x => { let c = 0; for (; x; x &= x - 1) c++; return c; }, score = (s, n, i) => s * (0.55 + 0.45 * n / q.length) + 0.14 * this.prior(i) + (i === exact ? 1 : 0);
     // What a page may still gain from the part of a list that was not read: no more than the least of the list's best pages.
@@ -66,7 +68,9 @@ export class Far {
     t.pages = []; t.weights = []; const add = (i, w) => { t.pages.push(i); t.weights.push(w); }; run(t.b, 0, Math.min(t.best, end), -1, add); t.horizon = Infinity; if (!t.skip) return;
     const r = new In(t.b, t.best), n = r.num(), first = [], from = [t.best + t.skip]; let p = -1; for (let i = 0; i < n; i++) { first.push(p); p += r.num(); from.push(from[i] + r.num()); }
     // first[n]: the page before the piece. The last piece that is there in full says how far the list is known.
-    let k = 0; while (k < n && from[k + 1] <= end) { run(t.b, from[k], from[k + 1], first[k], add); k++; } if (k < n) t.horizon = k ? first[k] : -1;
+    let k = 0; while (k < n && from[k + 1] <= end) { run(t.b, from[k], from[k + 1], first[k], add); k++; } const known = () => { t.seen = from[k]; t.horizon = k < n ? first[k] : Infinity; }; known();
+    // reach(i): which piece ends the list for pages up to i, and how many bytes lie between here and there.
+    t.reach = i => { let a = k, b = n; while (a < b) { const m = (a + b) >> 1; if (first[m] < i) a = m + 1; else b = m; } return [a, from[a] - from[k]]; }; t.more = (b, to) => { const base = from[k]; for (; k < to; k++) run(b, from[k] - base, from[k + 1] - base, first[k], add); known(); };
     t.chunk = i => { let a = k, b = n - 1; if (i > p) return -1; while (a < b) { const m = (a + b + 1) >> 1; if (first[m] < i) a = m; else b = m - 1; } return a; }; t.where = i => [from[i], from[i + 1], first[i]];
   }
   /** The records of pages from a file of packed blocks: "docs" has title, Greek title, text and Greek text, "near" has the neighbours on the map. */

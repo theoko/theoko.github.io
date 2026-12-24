@@ -1,0 +1,11 @@
+// node --test lab/tsearch-scale/scale.test.mjs
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+import { buildIndex } from './build.mjs'; import { ofSite } from './source.mjs'; import { Far } from './far.js'; import { fromDisk, judge, cases } from './judge.mjs'; import { map } from './tiles.mjs'; import { Tiles } from './tiles-read.js';
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scale-')), extra = [{ t: 'Olive (test)', e: 'Ελιά δοκιμής', b: 'A tree grown for its fruit.', g: 'Δέντρο που δίνει το ελαιόλαδο της δοκιμής.', to: ['Tree'], pop: 0.9 }];
+const { head, order } = await buildIndex((function* () { yield* extra; yield* ofSite(); })(), dir, { part: 1 << 20 }), far = () => new Far(head, fromDisk(dir)); test.after(() => fs.rmSync(dir, { recursive: true }));
+test('every page of the site is in the index', () => assert.ok(head.pages > 9000));
+test('a page is found by its Greek text, its Greek title and its English title', async () => { for (const q of ['ελαιόλαδο', 'Ελιά δοκιμής', 'olive (test)']) assert.equal((await far().search(q)).hits[0].t, 'Olive (test)', q); });
+test('a word that no page has finds nothing', async () => assert.deepEqual((await far().search('zzqxv')).hits, []));
+test('reading the beginnings of the lists gives the same ten as reading them whole', async () => { const { sum } = await judge(dir, ['black hole', 'history of greece', 'war in the pacific', 'theory of music']); assert.equal(sum.sameTop10, 1); assert.ok(sum.kB < 150); });
+test('with the core, the self-test of the site keeps at least 133 of 134', async () => { const c = await cases(dir); assert.ok(c.right >= c.of - 1, c.missed.join('; ')); });
+test('every page stands in exactly one square of the map', async () => { const m = await map(order, dir), root = JSON.parse(fs.readFileSync(`${dir}/head.json`)).map, b = fs.readFileSync(`${dir}/tiles.0`), T = new Tiles(async (a, z) => b.subarray(a, z)), seen = new Set(); let count = 0; const go = async at => { const t = await T.open(at); for (const p of t.pages) { seen.add(p); count++; } for (const k of t.kids) if (k) await go(k); }; await go(root); assert.equal(count, head.pages); assert.equal(seen.size, head.pages); assert.ok(m.linkLengthAgainstLuck < 0.4); });
