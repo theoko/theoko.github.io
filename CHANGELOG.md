@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.61.1 (2026-12-24)
+
+- tSearch, "what happened": the answer begins with the first sentence of the page about the event, which says what it was. In Greek it began with a sentence that hung on the one before it.
+- Accidents, explosions, shipwrecks and uprisings count as events, so "τι έγινε στο Τσερνόμπιλ" is answered from the page about the accident and not about the town. Of two events the one that the question names more plainly comes first.
+- Greek sentences are no longer cut after an initial, such as "Γ." before a surname.
+
 ## 3.61.0 (2026-12-24)
 
 - tSearch answers questions that begin with why, how, what happened and effects of, such as "why did the Roman Empire fall", "how do bees make honey" or "τι έγινε στη Σμύρνη το 1922". It asks Wikipedia for the pages, reads up to three of them in full and shows the sentences that say it, word for word and with a link to the place. The overview from the index stands there until then, and stays when the pages have no answer. Greek questions are answered from the Greek Wikipedia.
