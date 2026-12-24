@@ -1,6 +1,6 @@
 // "Which is bigger, Crete or Cyprus?", "is Plato older than Aristotle?", "how far is Athens from Sparta?": reads which two subjects a question names and what it wants to know about them, and answers from what Wikidata says about both. No DOM and no network here, so tests can import it.
 import { fact, sides, valid } from './compare.js';
-import { greekNumber } from './facts.js';
+import { greekNumber } from './facts.js'; import { oneDot } from './tongue.js';
 
 const G = s => `${s}(?:οσ|η|ο|οι|εσ|α)`, ANY = l => l.join('|');
 /** What can be asked: the words for more and for less, and the facts that settle it, the first one that both subjects have. `also` is said too, because "bigger" can mean the area or the people. A fact is [property, label, kind, measure], as in compare.js. */
@@ -112,7 +112,7 @@ const EL = {
 export function settle(w, a, b, A, B, greek = false) {
   const l = weigh(w, a, b, greek); if (!l.length) return ''; const { by, less, ask } = w, V = greek ? EL : EN, gone = fact(a, DIED) || fact(b, DIED);
   const out = l.map((r, i) => { const says = i ? by.also[l[0].p][1] : by.says; return verbOf(r.p) ? V.date(r, A, B, r.p === 'P569' && by.el ? by.el[1] : says, less, r.p === 'P570' || (r.p === 'P569' && gone)) : V.number(r, A, B, says, less, i ? '' : by.by?.[r.p]); });
-  if (!greek && out[1] && l[1].won && l[1].won === l[0].won) out[1] = out[1].replace(' has ', ' also has '); return (ask === 'is' ? (l[0].won === 'a' ? (greek ? 'Ναι. ' : 'Yes. ') : greek ? 'Όχι. ' : 'No. ') : '') + out.join(' ');
+  if (!greek && out[1] && l[1].won && l[1].won === l[0].won) out[1] = out[1].replace(' has ', ' also has '); return (ask === 'is' ? (l[0].won === 'a' ? (greek ? 'Ναι. ' : 'Yes. ') : greek ? 'Όχι. ' : 'No. ') : '') + (greek ? oneDot(out.join(' ')) : out.join(' '));
 }
 
 const EARTH = /Q2$/, rad = d => d * Math.PI / 180;
