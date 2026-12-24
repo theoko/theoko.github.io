@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict';
+import { has } from '../stock-trends/names.js'; import test from 'node:test'; import assert from 'node:assert/strict';
 import { byDay, clean, events, filingsOf, findCompany, itemWords, lastClose, looked, readList, unseen, nextResults, quarters } from '../stock-trends/following.js';
 
 // Made-up companies and people.
@@ -54,3 +54,7 @@ test('results: the day of each quarter is the last news about results before the
 test('results: next is the same quarter a year ago plus 52 weeks, on the same day of the week', () => { const r = nextResults(filed(YEAR), '2026-12-22'); assert.deepEqual(r, { day: '2027-01-28', was: '2026-01-29', said: true }); assert.equal(new Date(r.day).getUTCDay(), new Date(r.was).getUTCDay()); assert.equal(nextResults(filed(YEAR), '2027-02-20'), null, 'long past and nothing came'); });
 test('results: once they are out the quarter after them is next, also before the report itself is filed', () => assert.equal(nextResults(filed([['8-K', '2027-01-28', '2.02,9.01'], ...YEAR]), '2027-01-30').day, '2027-04-29'));
 test('results: a company that only files the report is told from its report, one without a year of quarters is not guessed', () => { const only = YEAR.filter(r => r[0] !== '8-K'); assert.deepEqual(nextResults(filed(only), '2026-12-22'), { day: '2027-02-19', was: '2026-02-20', said: false }); assert.equal(nextResults(filed(YEAR.slice(0, 5)), '2026-12-22'), null); assert.equal(nextResults({}, '2026-12-22'), null); assert.equal(nextResults(filed([['6-K', '2026-11-03']]), '2026-12-22'), null); });
+test('the search boxes over the tables: all the words, the names that people use, and the states of members', () => {
+  const sale = ['GOOGL', 'Alphabet Inc.', 'Sample Person'], trade = ['Ann Example', 'GOOG', 'Alphabet Inc. - Class C', 'TX12'], note = ['MSFT', 'Microsoft Corp', 'José Sample'];
+  assert.ok(has('google', ...sale)); assert.ok(has('Google', ...trade)); assert.ok(has('alphabet', ...sale)); assert.ok(has('sample alphabet', ...sale)); assert.ok(!has('google', ...note)); assert.ok(has('jose', ...note)); assert.ok(has('', ...note)); assert.ok(has(' ', ...note)); assert.ok(has('texas', ...trade)); assert.ok(has('tx12', ...trade)); assert.ok(!has('ohio', ...trade)); assert.ok(!has('texas', ...sale)); assert.ok(!has('constructor', ...sale)); assert.ok(has('msft', 'MSFT', null, undefined));
+});

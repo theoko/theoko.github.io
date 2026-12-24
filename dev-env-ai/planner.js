@@ -6,7 +6,7 @@ export const OS = { mac: 'macOS', win: 'Windows', linux: 'Ubuntu or Debian', fed
 const byId = new Map(TOOLS.map(t => [t.id, t])), esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const SHORT = { go: 'go', r: 'r', c: 'cpp' };
 /** Languages whose name is a plain word or a single letter. In a wish they count where an item of the list is nothing else: "install Go", "Docker, R and C". */
-const shortNames = text => text.toLowerCase().replace(/^\s*(?:please\s+)?(?:(?:i|we)\s+(?:want|need)\s+(?:to\s+)?)?(?:(?:install|learn|use|try|get|need|want|set ?up)\s+)?/, '').split(/[,;\n&+]|\b(?:and|with|plus)\b/).map(x => SHORT[x.trim().replace(/[.!?]+$/, '')]).filter(Boolean);
+const shortNames = text => text.toLowerCase().replace(/^\s*(?:please\s+)?(?:(?:i|we)\s+(?:want|need)\s+(?:to\s+)?)?(?:(?:install|learn|use|try|get|need|want|set ?up)\s+)?/, '').split(/[,;\n&+]|\b(?:and|with|plus)\b/).map(x => { const s = x.trim().replace(/[.!?]+$/, ''); return SHORT[s] || SHORT[/ (?:in|using) (r|c)$/.exec(s)?.[1]]; }).filter(Boolean);
 /** Whole words only: "django" is not "go", "display" is not "play". Longer names win, so "react native" is not also "react". `wish` says that the text is what somebody typed as a request, not a guide. */
 export function detect(text, wish = false) {
   let s = ' ' + text.toLowerCase().replace(/\s+/g, ' ') + ' '; const tools = new Set(), stacks = new Set(), why = new Map();
