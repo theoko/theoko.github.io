@@ -5,7 +5,7 @@ import { fold } from './text.js';
 export const TOUR = {
   en: [
     ['Numbers', ['15% of 80', '5 miles in km', '100 dollars in euros', 'bitcoin price', 'prime factors of 360']],
-    ['Days and times', ['days until Easter', 'time in Tokyo', 'full moon January 2027', 'sunset in Athens', 'name day Maria', 'timer 5 minutes']],
+    ['Days and times', ['days until Easter', 'when does winter end', 'days in February 2028', 'time in Tokyo', 'full moon January 2027', 'sunset in Athens', 'name day Maria', 'timer 5 minutes']],
     ['One fact', ['capital of Australia', 'how old is Barack Obama', 'population of Greece', 'country code Greece', 'who painted Guernica']],
     ['Yes, no, or how much', ['calories in a banana', 'how fast is a cheetah', 'is Greece in the European Union']],
     ['Lists', ['islands of Greece', 'countries that use the euro', 'what country is +30']],
