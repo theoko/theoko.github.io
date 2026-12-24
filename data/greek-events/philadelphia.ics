@@ -1942,4 +1942,14 @@ SUMMARY:GOYA Mini Golf
 DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT
+BEGIN:VEVENT
+UID:17cono4-7bso4a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270523T153000Z
+DTEND:20270523T163000Z
+SUMMARY:Coffee hour: YFM (PTO) hosts the coffee fellowship hour - graduate
+ s' buffet
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.anngoc.org/
+END:VEVENT
 END:VCALENDAR

@@ -457,4 +457,14 @@ SUMMARY:End of Ministry Year Celebration
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT
+BEGIN:VEVENT
+UID:1cgwbe4-maneei@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:Hope and Joy - End of Year Gradution and Luncheon after Divine Lit
+ urgy
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
 END:VCALENDAR

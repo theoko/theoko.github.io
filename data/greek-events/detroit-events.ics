@@ -895,4 +895,22 @@ SUMMARY:HOPE/JOY end of yr celebration
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnickaa.org/
 END:VEVENT
+BEGIN:VEVENT
+UID:1jqxhl7-1ybldf3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:Greek School and Sunday School Graduation Luncheon
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.goassumption.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bp01vv-q21ukm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:Sunday School Graduation and Luncheon
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
 END:VCALENDAR

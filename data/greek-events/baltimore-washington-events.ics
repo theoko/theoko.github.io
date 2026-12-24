@@ -997,6 +997,15 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:bg05ic-od1ssr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:Mission Team Carwash??
+DESCRIPTION:Greek Orthodox Church of Saint George
+URL:https://stgeorge.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1d3l6nk-us68es@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270917
