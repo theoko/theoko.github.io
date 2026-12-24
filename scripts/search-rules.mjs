@@ -2,6 +2,7 @@
 // Checks the rules of the search on everything that the index has, so that nobody has to try words by hand and the rules hold while the index grows.
 // 1. Who types the title of a page, in either language and with or without its brackets, gets that page first.
 // 2. A word that the pages write in small letters is a thing: "coffee" is the drink. No company goes above it, and only a well-known one comes below it.
+// The rule for the cards that read a question is in question-rules.mjs, so that a change of a card does not start a new index.
 // Usage: node scripts/search-rules.mjs [part of parts, such as 1/4]     Exit code 1 when a rule does not hold.
 import fs from 'node:fs'; import { fileURLToPath } from 'node:url';
 import { Engine } from '../tsearch/engine.js'; import { words } from '../tsearch/text.js'; import { KNOWN, business, firmFor, lone, maybe, shareOf, written } from '../tsearch/firm.js'; import { flat } from '../stock-trends/names.js';

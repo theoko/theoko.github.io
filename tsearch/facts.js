@@ -2,6 +2,7 @@
 import { fold, tokens, words } from './text.js';
 import { dateText, fact, pagesOf, valid } from './compare.js';
 import { isGreek, sameNoun } from './greek.js';
+import { phrase } from './phrase.js';
 import { OVER, TRAITS, TRAIT_ASKS } from './traits.js';
 
 /** What can be asked: the kind of the value (i: names, d: a date, n: a number with its measure, s: a text) and how it is called in English and Greek. */
@@ -54,8 +55,13 @@ export function asked(query) {
 export const stays = a => !!a && !a.loose && !a.earth && (/^(?:P1082|P2046|age|P5(?:69|70|71|76|80|82|85))$/.test(a.p[0]) || (a.p[0] in TRAITS && WORKS[a.p[0]] == null));
 /** Facts that only a film, a book or a game has, and the word that finds one of that name: the actors of “Titanic” are those of the film, not of the ship. */
 export const WORKS = { P161: 'film', P57: 'film', P58: 'film', P400: 'video game', P144: '', P50: '', P86: '', P577: '', P175: '' };
-/** The pages of the index that the name can mean, at most three. A loose one has to be a page, and the search must not be a page itself: "venture capital" is no capital. */
-export function subjects(engine, a, query) { const l = pagesOf(engine, a.name); if (a.loose && (!l.length || pagesOf(engine, query).length)) return null; return l.slice(0, 3); }
+/** Who holds an office now is asked also when the office has a page: "President of the United States". "Βασίλισσα Βικτωρία" is a person and no office. */
+const OFFICES = new Set(['P35', 'P6', 'P488', 'P169']), OF = / (?:of|in|του|τησ|των) /, ASKS = /^(?:(?:what|who|which)(?:['’]s| is| was| are| were) |(?:τι|ποι(?:α|ο|οσ|οι|εσ)) (?:ειναι|ηταν) )?(?:the |an? |ο |η |το |οι |τα )?/;
+/** The pages of the index that the name can mean, at most three. A loose one has to be a page. A search that is the name of a page itself asks for that page: "venture capital" is no capital, the "Age of Enlightenment" has no birthday and "Mother Teresa" is not the mother of a Teresa. "Jazz age" is no age either, because pages write it so. */
+export function subjects(engine, a, query) {
+  const l = pagesOf(engine, a.name), q = query.trim().replace(/[?;.!\s]+$/u, ''), rest = q.slice(ASKS.exec(fold(q).slice(0, q.length))[0].length); if (a.loose && !l.length) return null;
+  if ((a.loose || !OFFICES.has(a.p[0]) || !OF.test(fold(q))) && [q, rest].some(x => pagesOf(engine, x).length)) return null; if (a.loose && a.p[0] === 'age' && phrase(q, engine.search(q, { limit: 60 }).hits.map(x => `${x.d.t}. ${x.d.b}`))) return null; return l.slice(0, 3);
+}
 /** The page whose title has the name and a word or two more, for when nothing is called just that: “Messi” is Lionel Messi and “pandas” are the giant ones. A word that stands in many titles, such as war, names none of them. */
 export function nearly(engine, a) {
   const n = tokens(a.name), has = t => { const l = tokens(String(t || '').replace(/\s*\([^)]*\)$/, '')); return l.length > n.length && l.length <= n.length + 2 && n.every(w => l.some(x => x === w || (isGreek(w) && sameNoun(w, x)))); };
