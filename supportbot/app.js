@@ -2,6 +2,7 @@ import { $, h, fill, toast } from '../assets/lib/dom.js';
 import { NO_ANSWER, SMALL_RULES, cut, passages, promptFor, smallPrompt, sums, trial } from './answer.js';
 import { sections, urlOf } from './docs.js';
 import * as find from './find.js';
+import { inEnglish, inGreek } from './greek.js';
 import { COUNTED, HELD, PROJECT, TUNED } from './questions.js';
 import { load, repoOf } from './repo.js';
 
@@ -22,14 +23,14 @@ const written = (question, stems) => [...new Set((question.match(find.WORD) || [
 const quoted = l => l.map(w => `“${w}”`).join(l.length === 2 ? ' and ' : ', ');
 
 function answer() {
-  const question = box.value.trim().slice(0, 300), mine = ++turn; if (!docs || !question) return; const hits = docs.finder.search(question, 4), c = docs.finder.covers(question, hits), lost = written(question, c.missing);
+  const question = box.value.trim().slice(0, 300), mine = ++turn; if (!docs || !question) return; const english = inGreek(docs.finder.df) ? null : inEnglish(question), asked = english ?? question, hits = docs.finder.search(asked, 4), c = docs.finder.covers(asked, hits), lost = written(asked, c.missing);
   const q = new URLSearchParams(docs.repo ? { repo: docs.repo, q: question } : { q: question }); if (!docs.local) history.replaceState(null, '', '?' + q);
   if (!hits.length) return fill(out, h('div', { class: 'panel stack' }, h('h2', {}, question), h('p', {}, NO_ANSWER), h('p', { class: 'muted small' }, /[a-z]/i.test(question) ? 'No page has a word of this question.' : 'The documentation is in English. Ask in English as well.')));
   const [best, ...others] = hits, list = passages(hits.slice(0, 3), docs.link), numbers = new Map(list.map(x => [x.block, x.n])), s = best.section, also = best.more.filter(x => x !== best.code);
   // Chrome keeps a language model on some devices. Only there does the part that writes with it have to be loaded.
-  const own = h('div', { hidden: true }); if (c.sure && 'LanguageModel' in globalThis) import('../tsearch/writer.js').then(({ writer }) => { if (mine === turn) { own.hidden = false; own.append(writer({ rules: SMALL_RULES, prompt: smallPrompt(question, list), list, more: question, live: () => mine === turn })); } }).catch(() => {});
+  const own = h('div', { hidden: true }); if (c.sure && 'LanguageModel' in globalThis) import('../tsearch/writer.js').then(({ writer }) => { if (mine === turn) { own.hidden = false; own.append(writer({ rules: SMALL_RULES, prompt: smallPrompt(asked, list), list, more: question, live: () => mine === turn })); } }).catch(() => {});
   fill(out,
-    h('article', { class: 'panel stack doc' }, h('h2', {}, question),
+    h('article', { class: 'panel stack doc' }, h('h2', {}, question), english && h('p', { class: 'muted small' }, `This documentation is in English, so these words were searched: ${english}.`),
       !c.sure && h('div', { class: 'note' }, h('b', {}, NO_ANSWER), lost.length ? ` The nearest page does not speak of ${quoted(lost)}. It is below, in case it helps.` : ' The nearest page is below, in case it helps.'),
       own,
       h('h3', {}, link(s, where(s))), shown(s, numbers),

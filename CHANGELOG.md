@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.79.0 (2026-12-24)
+
+- Argus takes a whole sentence. "What do people say about Claude Code this month?" was searched word for word and found nothing. It now looks for "Claude Code" in the last month, "papers on sleep" asks the two sources of papers, and "Claude Code vs Cursor" looks for both. The page says what it made of the sentence, and quotes keep one as it is. It works in Greek too.
+- Argus looks up a Greek subject in the Greek Wikipedia. A new subject always went to the English one.
+- Filing Search finds the reports of a company by its name. "Target" went to the SEC as a ticker and came back with nothing.
+- supportbot answers questions in Greek about a documentation in English, and says which English words it searched. Of 16 questions that were written after its list of words, it put the right page first for 11 and among the first three for 14. Before, a question in Greek found a page only when it had an English word in it.
+
 ## 3.78.0 (2026-12-24)
 
 - Greek Events: the search finds a church, a feast or a kind of event in both alphabets and however a calendar writes it. "Άγιος Δημήτριος", "agios dimitrios" and "St Demetrios" bring the same events, and so do "χορός" and "dance". Until now a search in Greek found nothing in most cities, because the calendars are in English.
