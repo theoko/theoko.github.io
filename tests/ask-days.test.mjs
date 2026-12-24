@@ -1,4 +1,4 @@
-// The three tools about days: Greek name days, the hours of the stock market in New York and public holidays.
+// The tools that need no data: Greek name days, the hours of the stock market in New York, public holidays and the planets today.
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import { AskError, TOOLS, asker } from '../tsearch/ask.js';
 const at = iso => { const a = asker(async () => { throw new Error('these tools need no data'); }, () => Date.parse(iso)); return (name, args = {}) => a.run(name, args); };
 
@@ -20,3 +20,8 @@ test('public holidays: the year, the day off for a weekend, long weekends, and a
   assert.match(await ask('public_holidays', { country: 'UK', year: 2027 }), /England and Wales, 2027:[\s\S]*Monday 2027-12-27: Christmas Day, the day off for Saturday 2027-12-25/); assert.match(await ask('public_holidays', { country: 'cy' }), /in Cyprus, 2026:/); await assert.rejects(ask('public_holidays', { country: 'Spain' }), AskError);
 });
 test('all three stand in the list that an assistant reads', () => { for (const n of ['greek_name_days', 'market_hours', 'public_holidays']) assert.ok(TOOLS.some(t => t.name === n)); });
+test('the planets today: all of them by distance, one by its name in both languages, and an error for a name that is none', async () => {
+  const ask = at('2026-12-24T10:00Z'), all = await ask('planet_now'); assert.deepEqual([...all.matchAll(/^- (\w+): /gm)].map(m => m[1]), ['Venus', 'Mars', 'Mercury', 'Jupiter', 'Saturn', 'Uranus', 'Neptune']);
+  for (const name of ['Mars', 'mars', 'Άρης', 'ο Άρης']) { const l = await ask('planet_now', { name }); for (const x of ['Mars, 2026-12-24 10:00 UTC:', 'From the Earth: 146,000,000 km, light takes 8 min 7 s', 'Nearest to the Earth next: 2027-02-20, at about 101,000,000 km', 'Known moons: 2']) assert.ok(l.includes(x), name + ': ' + x); }
+  assert.match(await ask('planet_now', { name: 'the Moon' }), /From the Earth: 357,000 km, light takes 1\.2 seconds/); assert.match(await ask('planet_now', { name: 'Pluto' }), /not worked out here/); await assert.rejects(ask('planet_now', { name: 'Endor' }), AskError);
+});

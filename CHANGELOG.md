@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 3.108.0 (2026-12-24)
+
+- tSearch: questions about the planets, the Sun and the Moon have an answer. "How far is Mars" gives the distance of this moment, how long the light takes and the day of the next closest approach, worked out from the orbits that JPL publishes and tested against published oppositions. Also moons, size, a day, a year, temperature, "80 kg on the moon", "biggest planet", "closest planet to Earth", "is Pluto a planet", and the same in Greek: "πόσο απέχει ο Άρης", "πόσα φεγγάρια έχει ο Κρόνος", "μεγαλύτερος πλανήτης".
+- Ask from Claude has a tool for them, `planet_now`.
+
 ## 3.107.0 (2026-12-24)
 
 - tSearch: public holidays have an answer. "Public holidays in Greece 2027", "next bank holiday UK", "is Monday a holiday in Greece", "long weekends 2027", and in Greek "αργίες 2027", "επόμενη αργία", "είναι αργία αύριο", "τριήμερα 2027". Thirteen lists, from Greece and Cyprus to the United States and the parts of the United Kingdom, worked out from the rules of each country and tested against the lists published for 2027. The card says which day off stands for a weekend, which ones private firms in Greece keep only by custom, and when the ministry can move May Day.
