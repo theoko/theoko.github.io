@@ -47,6 +47,8 @@ export function asked(query) {
   const q = String(query).normalize('NFC').trim().replace(/\s+/g, ' ').replace(/[?;.!\s]+$/u, '').replace(/\s+(?:today|now|currently|please|σήμερα|σημερα|τώρα|τωρα)$/iu, ''), f = fold(q); if (q.length > 110 || f.length !== q.length) return null;
   for (const r of RULES) { const m = r.re.exec(f); if (!m) continue; if (r.earth) return { p: r.p, name: 'Earth', earth: true, loose: false }; const [a, b] = m.indices[1]; if (/^(?:when|where)$/.test(r.p[0]) && /^(?:my|your|our|his|her|their|nearest|closest|it|this|that|here|there|everyone|everybody|last time|εδω|εκει|αυτ\p{L}+|κοντινοτερ\p{L}+|πιο κοντιν\p{L}+|τελευταια φορα)(?!\p{L})/u.test(f.slice(a, b))) return null; return { p: r.p, name: q.slice(a, b), loose: !!r.loose, earth: false }; } return null;
 }
+/** Is the answer a number about the subject itself? Then the page of the subject is the one to read. A capital or a founder has a page of its own. */
+export const stays = a => !!a && !a.loose && !a.earth && /^(?:P1082|P2046|age)$/.test(a.p[0]);
 /** The pages of the index that the name can mean, at most three. A loose one has to be a page, and the search must not be a page itself: "venture capital" is no capital. */
 export function subjects(engine, a, query) { const l = pagesOf(engine, a.name); if (a.loose && (!l.length || pagesOf(engine, query).length)) return null; return l.slice(0, 3); }
 

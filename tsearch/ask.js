@@ -1,7 +1,7 @@
 // The questions an assistant can ask this site, as tools with typed inputs and plain text answers. No DOM and no network: `get(path)` brings a file of /data.
 import { Engine, sentences } from './engine.js';
 import { chain } from './answers.js';
-import { words } from './text.js';
+import { words } from './text.js'; import { mostGreek } from './most.js';
 import { counted, symbolOf } from '../stock-trends/market.js';
 import { events } from '../stock-trends/following.js'; import { byTicker } from '../stock-trends/names.js'; import { companyOf, placeOf, sharing } from '../stock-trends/same.js'; import { unpackFunds } from '../stock-trends/funds.js';
 import { title as proper } from '../stock-trends/title.js';
@@ -53,7 +53,7 @@ export function asker(get, clock = Date.now) {
     ...dayTools(clock, todayIn),
     async search({ query, limit }) {
       const E = await engine(), fix = E.suggest(query), r = E.search(fix || query, { limit }); if (!r.hits.length) return `Nothing in tSearch fits "${query}". It holds ${many(E.base, 'page')}, so this says nothing about the rest of the web.`;
-      const lost = fix || r.exact || r.found.length ? [] : words(query).filter(w => E.absent(w)), said = [fix && `"${query}" was read as "${fix}".`, lost.length && `No page has ${lost.map(w => `"${w}"`).join(' or ')}, so these pages are about the other words only.`, ...r.found.map(f => `"${f.name}" was read as ${E.docs[f.i].t}.`)].filter(Boolean), sum = lost.length ? null : E.overview(r);
+      const lost = fix || r.exact || r.found.length ? [] : words(mostGreek(query)).filter(w => E.absent(w)), said = [fix && `"${query}" was read as "${fix}".`, lost.length && `No page has ${lost.map(w => `"${w}"`).join(' or ')}, so these pages are about the other words only.`, ...r.found.map(f => `"${f.name}" was read as ${E.docs[f.i].t}.`)].filter(Boolean), sum = lost.length ? null : E.overview(r);
       return [`${many(r.total, 'page')} for "${fix || query}", the best ${r.hits.length}. ${said.join(' ')}`.trim(), ...(sum ? ['', 'The sentences that fit best, word for word from the pages:', ...sum.map(x => `- ${x.s} [${x.d.t}]`)] : []), '', ...r.hits.map((x, n) => `${n + 1}. ${x.d.t} (${kind(x.d)}, ${link(x.d)})\n   ${E.snippet(x.d, r.marks, 260)}`)].join('\n');
     },
     async get_node({ name }) {

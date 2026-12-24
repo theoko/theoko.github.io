@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.96.0 (2026-12-24)
+
+- tSearch reads more questions for the most of something: "which planet is the smallest", "which country has the most people", "ποιος είναι ο μεγαλύτερος πλανήτης", "ποιο βουνό είναι το ψηλότερο". In Greek also with πιο and with the words in -ότερος: "ο πιο ψηλός", "η πλουσιότερη", "το πιο δημοφιλές". It knows that the largest "in the Solar System" is a planet when the sentence or the title says so, and that "among the 50 largest" is not the largest.
+- tSearch: when no page answers such a question, there is no overview made of other rivers or other cities.
+- tSearch: the overview next to a question for a population, a size or an age is about that place or person from the start. "The population of Greece" was about the exchange of populations of 1923.
+- tSearch: "what happens when you die" is about death and not about dice.
+
 ## 3.95.0 (2026-12-24)
 
 - Greek Events has twelve cities more: Cleveland, Pittsburgh, Hartford and New Haven, Charlotte, Miami and Fort Lauderdale, St. Louis, Dallas and Fort Worth, Denver, Salt Lake City, Phoenix, San Diego and Seattle. They have the calendar of every night and the map of places to eat, as the seventeen before them, and tSearch knows them too: "greek events in seattle".

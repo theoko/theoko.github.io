@@ -6,6 +6,7 @@ import { between, findProjects, followUp } from './answers.js';
 import { tied, whole } from './ties.js';
 import { tieCard } from './ties-card.js';
 import { asks, meant, unread } from './deep.js';
+import { mostGreek } from './most.js';
 import { deepCard } from './deep-card.js';
 import { compareCard } from './compare-card.js';
 import { factCard, whoCard } from './fact-card.js';
@@ -64,7 +65,7 @@ function web(live, only, plain = false) {
     asked && h('div', { class: 'corrected' }, 'Showing results for ', h('b', {}, better), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(asked, only) }, `Search instead for “${asked}”`)),
     !vs && !r.by && r.found.length > 0 && h('div', { class: 'corrected' }, r.found.map((f, i) => [i ? ', ' : '', `“${f.name}” read as `, h('b', {}, bare(E.docs[f.i].t))]), '. ', h('button', { class: 'linkish', type: 'button', onclick: () => exact(query, only) }, 'Search for the words as typed')),
     own.el, site?.el, cards, fact || who, settled || mood ? null : vs ? vs : said, found.length > 0 && inFiles(found, q), hits.length ? [list, more] : !settled && !vs && !found.length && (none.append(nothing(`Nothing in here matches “${now}”.`, ['Try other words, ask ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'news' }) }, 'the news'), ', ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'forums' }) }, 'the forums'), ' or ', h('button', { class: 'linkish', type: 'button', onclick: () => go({ q: query, cat: 'maps' }) }, 'the map of the world'), '.']), !only && further(now, live)), none));
-  const how = !only && !settled && !mood && !vs && !tie && !fact && !who && asks(now), deeper = how && !(r.exact && how.kind === 'is') && how, lost = only || plain || vs || mood || tie || fact || who || better || r.exact || r.found.length ? [] : deeper ? unread(query, w => E.absent(w)) : words(query).filter(w => E.absent(w));
+  const how = !only && !settled && !mood && !vs && !tie && !fact && !who && asks(now), deeper = how && !(r.exact && how.kind === 'is') && how, lost = only || plain || vs || mood || tie || fact || who || better || r.exact || r.found.length ? [] : deeper ? unread(mostGreek(query), w => E.absent(w)) : words(mostGreek(query)).filter(w => E.absent(w));
   if (!settled && !mood && !vs) { const seen = !tie && all.length > 1 && overview(alone(E.overview({ ...r, hits: all }, 8)), q); fill(said, tie ? relationCard(tie, now, live) : deeper ? deepCard(now, deeper, pagesOf(hits, deeper).filter(t => !lost.length || tokens(t).some(w => q.includes(w))), lost.length ? hits.length > 0 && further(now, live, lost) : seen, { live, wait: typed() }) : lost.length && hits.length ? further(now, live, lost) : seen); }
   fill(out, h('div', { class: 'split' }, left, !only && !settled && !vs && !mood && !lost.length && sure && panel(hits[0].d, live)));
   if (!only) { const p = findProjects(now); if (p.length) cards.append(...p.map(projectCard)); if (/^[A-Za-z.]{1,6}$/.test(query) || /\b(stock|shares?|insiders?|ticker|fear|greed)\b/i.test(query)) filings().then(f => { if (!live()) return; const c = companyCard(f, query) || (mood && moodCard()); if (c) cards.append(c); const firm = !only && company(f, query), d = firm && pageOf(firm.name); if (d) instead(d); }, () => {}); }
