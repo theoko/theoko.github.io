@@ -11,6 +11,8 @@ if (mac) { own(); console.log((spawnSync('bash', ['-c', EMPTY], { encoding: 'utf
 const LEAVE = ['androidstudio', 'mongodb', 'mysql', 'postgres'];
 // What stands in for the start where a window would open or a server is missing.
 const PROOF = { Electron: 'npm run package', Tauri: 'npm run tauri build -- --no-bundle', 'MERN stack, the server': 'node --check server.js' };
+// What says that the thing itself works and which version came, for those whose start only shows a notebook, and for a version that somebody named.
+const SAYS = { TensorFlow: 'python -c "import tensorflow as t; print(t.__version__, t.constant([1]).numpy())"', PyTorch: 'python -c "import torch, torchvision; print(torch.__version__, torch.ones(2).numpy())"', React: 'node -p "require(\'./my-app/node_modules/react/package.json\').version"', Express: 'node -p "require(\'express/package.json\').version"' };
 const home = os.homedir(), PATH = [...(mac ? FRESH : process.env.PATH).split(':').filter(d => d !== path.dirname(process.execPath)), `${home}/.local/bin`, `${home}/.cargo/bin`].join(':'), env = { ...process.env, PATH, DEBIAN_FRONTEND: 'noninteractive', npm_config_yes: 'true', NG_CLI_ANALYTICS: 'false', ...(mac && QUIET) };
 const dir = fs.mkdtempSync(path.join(home, 'start-')), tail = (s, n = 25) => s.replace(/\x1b\[[\d;?]*[A-Za-z]/g, '').split(/[\r\n]+/).filter(x => x.trim()).slice(-n).join('\n'), sleep = ms => new Promise(ok => setTimeout(ok, ms)); let failed = 0;
 const file = (name, text) => { const f = path.join(dir, name.replace(/\W/g, '-') + '.sh'); fs.writeFileSync(f, text); return f; };
@@ -32,11 +34,14 @@ async function answers(f, cwd, at, minutes) {
 }
 for (const one of stacks) {
   const slug = named.some(n => n.name === one.name) && FRAMEWORKS[one.name]?.slug, known = slug ? { [one.name]: linesOf(await fetch(`https://endoflife.date/api/v1/products/${slug}/`).then(r => r.json()).catch(() => null), FRAMEWORKS[one.name].field) } : null, set = settle([one], named, known, new Date().toISOString().slice(0, 10)), s = set.stacks[0]; for (const n of set.notes) console.log(`${one.name}: ${n}`);
-  const began = Date.now(), tools = s.tools.filter(t => !LEAVE.includes(t)), { project, starts, asks: own } = begin([s], tools), asks = new Map([...set.need, ...own]), p = plan({ tools, project, begin: starts, asks }, system), cwd = path.join(dir, s.name.replace(/\W/g, '-')); fs.mkdirSync(cwd);
+  const began = Date.now(), tools = s.tools.filter(t => !LEAVE.includes(t)), { project, starts, asks: own } = begin([s], tools), asks = new Map([...own, ...set.need]), p = plan({ tools, project, begin: starts, asks }, system), cwd = path.join(dir, s.name.replace(/\W/g, '-')); fs.mkdirSync(cwd);
   const say = (good, what, out) => { console.log(`${good ? 'ok  ' : 'FAIL'} ${what} (${Math.round((Date.now() - began) / 1000)} s)`); if (good) return; failed++; console.log(tail(out)); if (process.env.GITHUB_ACTIONS) console.log(`::error title=${s.name} on ${system}::${what}. ${tail(out, 6).replace(/\n/g, ' | ').slice(0, 900)}`); };
   const tool = typed(file(s.name + ' tools', script({ ...p, project: [], begin: [] })), cwd, 12); if (!tool.good) { say(false, `${s.name}: the tools did not install`, tool.out); continue; }
   const made = typed(file(s.name + ' make', ['set -e', ...p.project].join('\n') + '\n'), cwd, 15); if (!made.good) { say(false, `${s.name}: ${made.late ? 'nothing happened any more while it was made' : 'the project was not made'}`, made.out); continue; }
   const venv = project.includes('VENV') ? ['source .venv/bin/activate'] : [];
+  if (SAYS[s.name] && (venv.length || named.some(n => n.name === s.name))) {
+    const r = typed(file(s.name + ' says', ['set -e', ...(s.name === 'React' ? ['(cd my-app && npm install)'] : []), ...venv, SAYS[s.name]].join('\n') + '\n'), cwd, 10), v = named.find(n => n.name === s.name)?.version, last = tail(r.out, 1).trim(); say(r.good && (!v || last.startsWith(v + '.')), `${s.name} says ${last.slice(0, 80)}${v ? `, asked for ${v}` : ''}`, r.out);
+  }
   for (const x of p.begin) {
     const name = s.name + (x.part ? `, ${x.part}` : ''), l = typing(x, system); if (x.file) fs.writeFileSync(path.join(cwd, x.file.path), x.file.text);
     if (PROOF[name]) { const r = typed(file(name + ' proof', ['set -e', ...venv, ...l.slice(0, -1), PROOF[name]].join('\n') + '\n'), cwd, 15); say(r.good, `${name}: ${PROOF[name]}`, r.out); continue; }

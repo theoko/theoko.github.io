@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 3.89.0 (2026-12-24)
+
+- Dev Env AI takes the version that you name for five more: TensorFlow, PyTorch, Streamlit, Express and React ("tensorflow 2.15", "react 18", "express 4"). For TensorFlow and PyTorch it also takes a Python that their packages on PyPI are made for, because with a newer one pip finds nothing to install. A PyTorch before 2.3 gets the NumPy that it was built for. Where a version cannot work, the page still says that it takes the newest.
+- Dev Env AI on Ubuntu and Debian: when a project asks for a range of Python that leaves out the one of the system, such as "below 3.12", the plan now brings a fitting one with uv. Before, it took the one of the system.
+
 ## 3.88.0 (2026-12-24)
 
 - Dev Env AI on Arch: since 3.85.0 Perl counted as missing right after it was installed, because Arch keeps its cpanm in a folder that an open terminal does not look into. The trial on a real Arch found it, and the script looks there now.

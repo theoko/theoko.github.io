@@ -23,6 +23,8 @@ const next = v => v.replace(/\d+$/, x => +x + 1), cut = (v, parts) => v.split('.
 export const exact = want => /^\d+(\.\d+)*$/.exec(String(want || '').trim().replace(/^[=v\s]+/i, '').replace(/(\.[x*])+$/i, ''))?.[0] || '';
 /** The line that the usual package of a tool brings, where its name says so: 3.14 for “python@3.14”. */
 export function brings(t, os) { const first = { mac: t.brew, win: t.winget, linux: t.apt, fedora: t.dnf, arch: t.pac }[os]?.split(' ')[0] || '', v = /(?:@|\.|-|jdk)(\d+(?:\.\d+)?)(?:\.JDK|-jdk|-openjdk(?:-devel)?)?$/.exec(first)?.[1] || '', l = LINES[t.id]; return v && l ? cut(v, l.parts) : ''; }
+/** The Python of Ubuntu 24.04, Debian 13 and Ubuntu 26.04. A range that leaves one of them out needs a Python of its own, or pip finds nothing to install there. */
+const APT = ['3.12', '3.13', '3.14'];
 /**
  * What a tool needs so that the line that somebody names comes: null when the usual package will do, { loose: true } when no package here is sure to bring it, or
  * { line, name, commands?, near?, uv?, run?, check?, here, alone? }. Without commands the usual package brings that line. near: the text names one version of that line, and the newest one comes. here: the condition with which a script sees that this line is there already.
@@ -30,7 +32,7 @@ export function brings(t, os) { const first = { mac: t.brew, win: t.winget, linu
 export function pick(t, want, os) {
   const l = LINES[t.id], one = exact(want), sys = l?.[os], own = brings(t, os), fit = v => (one ? cut(one, l.parts) === v || (one.split('.').length < l.parts && v.startsWith(one + '.')) : fits(`${v}.999.999`, want));
   const short = one && one.split('.').length < l?.parts, seen = (v, check) => ({ here: sys?.here?.(v) || (l.list ? listed(l.list, v, os) : says(check || (t.checkOn?.[os] ?? t.check), t.id === 'java' && v === '8' ? '1.8' : v, os)), ...(l.alone && { alone: true }) });
-  if (!l) return one || bounded(want) ? { loose: true } : null; if (own && fit(own)) return one && !short ? { line: own, name: l.name(own), ...seen(own) } : null; if (!own && !one && (!bounded(want) || (t.id === 'python' && os === 'linux'))) return null;
+  if (!l) return one || bounded(want) ? { loose: true } : null; if (own && fit(own)) return one && !short ? { line: own, name: l.name(own), ...seen(own) } : null; if (!own && !one && (!bounded(want) || (t.id === 'python' && os === 'linux' && APT.every(fit)))) return null;
   if (!sys) return { loose: true }; if (short && !own && (sys.uv || fit(sys.have?.at(-1) || ''))) return null;
   // A range that goes on past the last of these lines is one that the newest package fits.
   if (!one && !own && fit(sys.have ? next(sys.have.at(-1)) : String(newestNode()))) return null;
