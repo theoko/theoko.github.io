@@ -32,15 +32,15 @@ function gex(cfg) { const g = new E.Gex(cfg); if (S.gexText) g.load(S.gexText); 
 const STALE = new Error('Another source was picked.');
 async function loadBars(status) {
   const src = $('#source').value, file = $('#csv').files[0];
-  const key = src === 'csv' ? `csv:${file?.name}:${file?.size}:${file?.lastModified}` : src === 'sim' ? 'sim:' + $('#seed').value : `${src}:${$('#span').value}`;
+  const key = src === 'csv' ? `csv:${file?.name}:${file?.size}:${file?.lastModified}:${$('#zone').value}` : src === 'sim' ? 'sim:' + $('#seed').value : `${src}:${$('#span').value}`;
   S.want = key; if (S.key === key && S.bars && !S.kept) return; if (S.load?.key !== key) { const p = readBars(key, src, file, status).finally(() => { if (S.load?.p === p) S.load = null; }); S.load = { key, p }; } return S.load.p; // two pages that ask for the same prices share one download
 }
 async function readBars(key, src, file, status) {
   let bars, label, kept = null;
   if (src === 'csv') {
     if (!file) throw new Error('Choose a CSV file first.');
-    const got = E.parseBars(await file.text()), bad = got.bad;
-    bars = got.bars; label = `${file.name}${bad ? `, ${bad} unreadable rows skipped` : ''}`;
+    const zone = $('#zone').value, F = await import('./files.js'), got = F.readBars(await F.textOf(file), { zone });
+    bars = got.bars; label = [file.name, ...got.notes].join(', ');
   } else if (src === 'sim') { bars = simulate({ sessions: 500, seed: num('#seed') || 1 }); label = 'Simulated sessions, random by construction'; }
   else {
     const keep = await recall(src), had = keep.size, days = +$('#span').value; let r, last = Date.now();
@@ -292,15 +292,15 @@ $('#gammaForm').onsubmit = e => { e.preventDefault(); loadGamma(); }; $('#gCur')
 
 // ---------- form ----------
 const live = () => !!MARKETS[$('#source').value];
-const srcUi = () => { const v = $('#source').value; $('#csvBox').hidden = v !== 'csv'; $('#simBox').hidden = v !== 'sim'; $('#spanBox').hidden = !live(); };
+const srcUi = () => { const v = $('#source').value; $('#csvBox').hidden = $('#zoneBox').hidden = v !== 'csv'; $('#simBox').hidden = v !== 'sim'; $('#spanBox').hidden = !live(); };
 /** Bitcoin and Ether have moved too far for points: the size is money and the cap a share of the price. An index keeps the units of the live engine. */
 const units = () => { $('#mult').value = live() ? 10000 : 5; $('#sizeUnit').value = live() ? 'cash' : 'point'; $('#orbUnit').value = live() ? 'pct' : 'pts'; };
 $('#source').onchange = () => { const was = $('#sizeUnit').value; srcUi(); if ((was === 'cash') !== live()) { units(); $('#maxOrb').value = ''; } livePage.restart(); if ($('#source').value !== 'csv' || $('#csv').files[0]) run(); };
 $('#span').onchange = run; $('#forget').onclick = async () => { if (await forget()) { $('#forget').hidden = true; toast('The saved candles are deleted.'); } };
-$('#csv').onchange = run; $('#seed').onchange = run;
+$('#csv').onchange = run; $('#zone').onchange = () => { if ($('#csv').files[0]) run(); }; $('#seed').onchange = run;
 $('#gex').onchange = async e => {
   const f = e.target.files[0]; if (!f) { S.gexText = null; return; }
-  try { const t = await f.text(), n = new E.Gex().load(t); S.gexText = t; if ($('#chop').value === '') $('#chop').value = 1; toast(`${n} day${n === 1 ? '' : 's'} of gamma exposure loaded.`); } catch (x) { S.gexText = null; e.target.value = ''; toast(x.message); }
+  try { const F = await import('./files.js'), t = F.plainGex(await F.textOf(f)), n = new E.Gex().load(t); S.gexText = t; if ($('#chop').value === '') $('#chop').value = 1; toast(`${n} day${n === 1 ? '' : 's'} of gamma exposure loaded.`); } catch (x) { S.gexText = null; e.target.value = ''; toast(x.message); }
 };
 $('#preset').onclick = () => { $('#direction').value = 'SHORT'; $('#stop').value = 0.5; $('#target').value = 1; units(); $('#maxOrb').value = live() ? 0.5 : 30; $('#chop').value = S.gexText ? 1 : ''; $('#dirgex').checked = false; if (!S.gexText) toast('The GEX limit stays off until you load a gamma file. The estimate calls gamma low only after a wide opening range, and the cap allows only narrow ones.', 9000); run(); };
 $('#form').onsubmit = e => { e.preventDefault(); run(); };

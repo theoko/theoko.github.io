@@ -1,4 +1,4 @@
-import { $, $$, h, fill, toast, download, getJson } from '../../assets/lib/dom.js';
+import { $, $$, h, fill, toast, download, getJson } from '../../assets/lib/dom.js'; import { fits } from '../../assets/lib/alike.js';
 import { CATS, VIBES, openAt, parseHours, fromMap, recheck, mapLink, ideas, ASK, mixed, cleanSpot, cleanCity, packList, unpackList, meters, addSpots, START } from './logic.js'; import { quiet } from './holidays.js';
 
 const T = {
@@ -59,8 +59,8 @@ function card(s, i) {
       : [btn(t(s.status === 'been' ? 'markWant' : 'markBeen'), () => put({ status: s.status === 'been' ? 'want' : 'been' })), btn(t('edit'), () => { draft = { step: 'form', spot: { ...s }, old: s }; editor(); $('#editor').scrollIntoView({ block: 'start', behavior: 'smooth' }); }), s.osm && btn(t('check'), e => again(s, e.target)), btn(t('archive'), () => put({ status: 'archived' }))]));
 }
 function list() {
-  const host = $('#spots'); if (!city) return fill(host, h('div', { class: 'empty' }, t('none'))); const l = here(), d = day === 'today' ? today() : day, q = words.trim().toLowerCase();
-  let show = l.filter(s => (view === 'all' ? s.status !== 'archived' : s.status === view) && (!vibe || s.vibes.includes(vibe)) && (!q || [s.name, s.about, s.notes, s.address, t(s.cat), ...s.vibes.map(t)].join(' ').toLowerCase().includes(q))).sort((a, b) => (a.status === 'been') - (b.status === 'been') || b.added.localeCompare(a.added));
+  const host = $('#spots'); if (!city) return fill(host, h('div', { class: 'empty' }, t('none'))); const l = here(), d = day === 'today' ? today() : day, q = words.trim();
+  let show = l.filter(s => (view === 'all' ? s.status !== 'archived' : s.status === view) && (!vibe || s.vibes.includes(vibe)) && (!q || fits([s.name, s.about, s.notes, s.address, ...[s.cat, ...s.vibes].flatMap(k => [T.en[k], T.el[k]])].join(' '), q))).sort((a, b) => (a.status === 'been') - (b.status === 'been') || b.added.localeCompare(a.added));
   if (!l.length) { fill(host, h('div', { class: 'empty' }, t('empty'))); return chart([]); } if (!show.length) { fill(host, h('div', { class: 'empty' }, t('noMatch'))); return chart([]); }
   if (d == null) { fill(host, h('div', { class: 'spots' }, show.map(card))); return chart(show); }
   const now = new Date(), date = day === 'today' ? [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-') : '', hol = date && quiet(date), is = s => openAt(s.hours, d, minute(), date), yes = show.filter(is), maybe = show.filter(s => is(s) === null); show = [...yes, ...maybe];

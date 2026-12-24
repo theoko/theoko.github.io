@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 3.78.0 (2026-12-24)
+
+- Greek Events: the search finds a church, a feast or a kind of event in both alphabets and however a calendar writes it. "Άγιος Δημήτριος", "agios dimitrios" and "St Demetrios" bring the same events, and so do "χορός" and "dance". Until now a search in Greek found nothing in most cities, because the calendars are in English.
+- GetMyCoat: a coat is found by the name as it sounds. A guest who typed "Giorgos" on the phone was not found when the desk typed "Γιώργος", and "γιωργος" without the accent did not find "Γιώργος" either.
+- Places finds a spot the same way ("ταβέρνα" and "taverna"), and by its kind in both languages. The box that searches in the results of Argus takes several words in any order and no longer minds accents.
+- GetMyCoat refuses a Greek, Cypriot or North American phone number with a digit too many or too few. "69712345678" became a ticket for a phone that does not exist. The desk of a venue in Spain, Cyprus or Norway can type the numbers of its country, which have fewer than ten digits, and digits in Arabic or Persian are read. The search finds a phone also by its first digits.
+- 0DTE opens price files as other programs write them. Of the 17 ways of writing that were tried it read 4. Now it reads files with semicolons or tabs, dates like 20261222, 12/22/2026 or 22.12.2026, a date and a time in two columns, decimal commas, AM and PM, no names at all, and Greek names. A file that names no time zone was always read as New York time, so one in UTC gave wrong opening ranges without a word. The page now finds the zone from the hours of the days, and also whether a time is the start or the end of its bar, and says what it took. Bars outside 9:30 to 16:00 are left out. A file with one price a day says why it cannot be tested. A gamma file may be written in any of these ways too.
+
 ## 3.77.0 (2026-12-24)
 
 - Dev Env AI has fifteen more tools: Google Cloud CLI, Azure CLI, Firebase CLI, Ansible, Julia, Haskell, Lua, Zig, RStudio, RabbitMQ, LaTeX, Neovim, Postman, Godot and the Arduino IDE. Until now it only linked to their own instructions.

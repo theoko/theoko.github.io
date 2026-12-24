@@ -48,39 +48,7 @@ export const hhmm = m => m == null ? '' : `${String(Math.floor(m / 60)).padStart
 const dayNo = iso => Date.parse(iso + 'T00:00:00Z') / 864e5;
 
 // ---------- bars ----------
-const pick = (o, names) => { for (const k of Object.keys(o)) if (names.includes(k.toLowerCase().trim())) return k; };
-
-/** Parse an intraday OHLC CSV. Timestamps with an offset are exact; without one they are read as New York time. */
-export function parseBars(text) {
-  const rows = csvObjects(text);
-  if (!rows.length) throw new Error('The file has no data rows.');
-  const s = rows[0];
-  const kt = pick(s, ['datetime', 'timestamp', 'time', 'date', 'ts']), ko = pick(s, ['open', 'o']), kh = pick(s, ['high', 'h']), kl = pick(s, ['low', 'l']), kc = pick(s, ['close', 'c', 'last']);
-  if (!kt || !ko || !kh || !kl || !kc) throw new Error('Expected columns: Datetime, Open, High, Low, Close.');
-  const bars = []; let bad = 0;
-  for (const r of rows) {
-    const ms = parseTime(r[kt]), o = +r[ko], h = +r[kh], l = +r[kl], c = +r[kc];
-    if (!Number.isFinite(ms) || r[ko] === '' || ![o, h, l, c].every(Number.isFinite)) { bad++; continue; }
-    bars.push(makeBar(ms, o, h, l, c));
-  }
-  if (!bars.length) throw new Error('No row had a readable timestamp and prices.');
-  bars.sort((a, b) => a.ms - b.ms);
-  return { bars, bad };
-}
 export function makeBar(ms, o, h, l, c) { const p = nyParts(ms); return { ms, date: p.date, min: p.min, o, h, l, c }; }
-
-export function parseTime(v) {
-  const s = String(v).trim();
-  if (/^\d{10}$/.test(s)) return +s * 1000;
-  if (/^\d{13}$/.test(s)) return +s;
-  const m = s.match(/^(\d{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d)(?::(\d\d)(?:\.\d+)?)?\s*(Z|[+-]\d\d:?\d\d)?$/);
-  if (!m) return NaN;
-  const utc = Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0));
-  if (m[7] === 'Z') return utc;
-  if (m[7]) { const sg = m[7][0] === '-' ? -1 : 1, d = m[7].replace(/\D/g, ''); return utc - sg * (+d.slice(0, 2) * 60 + +d.slice(2)) * 6e4; }
-  let ms = utc - nyOffset(utc) * 6e4;          // naive: New York wall clock
-  return utc - nyOffset(ms) * 6e4;
-}
 
 export function groupDays(bars) {
   const m = new Map();
@@ -89,6 +57,7 @@ export function groupDays(bars) {
 }
 
 // ---------- GEX ----------
+const pick = (o, names) => { for (const k of Object.keys(o)) if (names.includes(k.toLowerCase().trim())) return k; };
 /** Gamma exposure per day: real rows where a file has them, otherwise a price-action proxy. */
 export class Gex {
   constructor(cfg = DEFAULTS) { this.cfg = cfg; this.rows = null; this.dates = []; this.avgRange = new Map(); }
