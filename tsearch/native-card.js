@@ -20,7 +20,7 @@ export function native(query, { live = () => true, wait = 0 } = {}) {
         if (!p) return; const a = el.querySelector('h2 a'), snip = el.querySelector('.snip'), at = el.querySelector('.url'); fill(at, 'Βικιπαίδεια', h('a', { lang: 'en', href: d.url, ...ext }, d.t)); a.href = safeUrl(p.url); a.lang = snip.lang = 'el'; fill(a, pieces(p.t)); fill(snip, pieces(passage(p.text, asked)));
       });
     },
-    panel(box, d) { if (inWiki(d)) of(d).then(p => { if (!p) return; const name = box.querySelector('h2'), lead = box.querySelector('.lead'), a = box.querySelector('.acts a'); name.lang = lead.lang = 'el'; box.dataset.el = '1'; fill(box.querySelector('.src span'), p.about || 'Από τη Βικιπαίδεια'); fill(name, p.t); fill(lead, passage(p.text, [], 330)); a.href = safeUrl(p.url); }); return box; },
+    panel(box, d) { if (inWiki(d)) of(d).then(p => { if (!p) return; const name = box.querySelector('h2'), lead = box.querySelector('.lead'), a = box.querySelector('.acts a'), about = box.querySelector('.src span'); name.lang = lead.lang = about.lang = 'el'; box.dataset.el = '1'; fill(about, p.about || 'Από τη Βικιπαίδεια'); fill(name, p.t); fill(lead, passage(p.text, [], 330)); a.href = safeUrl(p.url); }); return box; },
     /** picked: what the overview in English is made of. It stays when it begins with a note or has something from the files of the visitor. The notes are in English and stand among the results. */
     overview(el, picked, title) {
       const docs = [...new Set(picked.map(x => x.d))]; if (!inWiki(docs[0]) || docs.some(d => d.own)) return el; const box = h('div', {}, el), show = () => { el.style.visibility = ''; }; el.style.visibility = 'hidden'; setTimeout(show, wait + 1500);

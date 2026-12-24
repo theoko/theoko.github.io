@@ -1,6 +1,6 @@
 /* Greek Events: a light page, deep Aegean ink, one warm accent. The title carries the city, the poster carries the next date. */
 :root{--bg:#f5f9fd;--sheet:#ffffff;--raise:#e4eef8;--fg:#0c2c4e;--muted:#45607c;--soft:#506983;--line:rgba(12,44,78,.14);--line2:rgba(12,44,78,.3);--accent:#a8430f;--accent-ink:#fff;--sun:#ffc861;--good:#0b7048;--bad:#b3261e;--warn:#865300;--bar:65px}
-html{color-scheme:light}input,textarea{background:var(--sheet)}::selection{background:var(--sun)}
+html{color-scheme:light}main :is(a,button,summary,input,select,textarea){scroll-margin-top:calc(var(--bar) + 12px)}input,textarea{background:var(--sheet)}::selection{background:var(--sun)}
 .wrap{padding-top:0;padding-bottom:96px}.foot>div{align-items:center}.foot .links{display:flex;flex-wrap:wrap;gap:0 22px}.foot a{display:inline-flex;align-items:center;min-height:32px}
 :lang(el) .site-mark i{font-style:normal}
 .btn{background:var(--sheet)}.btn.primary{background:var(--fg);border-color:var(--fg);color:#fff}.btn.primary:hover,.poster:hover .btn.primary{background:#1b4a7d}.btn .icon{margin-left:-4px}#lang{background:none;border-color:transparent;padding:0 9px;margin-right:-9px}#lang:hover{background:var(--raise)}

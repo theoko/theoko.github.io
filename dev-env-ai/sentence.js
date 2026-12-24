@@ -1,5 +1,5 @@
 // The one field of the first page: what a visitor may put into it, and how a name that is pressed gets into the sentence and out of it again. No DOM.
-import { NO, detect, plan } from './planner.js'; import { address } from './github.js'; import { TOOLS, STACKS } from './registry.js'; import { ASKED, short } from './catalog.js'; import { begin } from './start.js'; import { inside } from './tailwind.js'; import { FRAMEWORKS, settle } from './frameworks.js';
+import { NO, detect, plan } from './planner.js'; import { address } from './github.js'; import { TOOLS, STACKS } from './registry.js'; import { ASKED, short } from './catalog.js'; import { begin } from './start.js'; import { inside, stays, without as noTailwind } from './tailwind.js'; import { FRAMEWORKS, settle } from './frameworks.js';
 import { isError } from './errors.js'; import { hasHeadings, isGuide } from './guide.js'; import { agree, claudeIn, namedStacks, spaced, versionsIn, wish } from './wish.js'; import { GOALS, goalsIn, inEnglish } from './goals.js'; import { plain as bareLetters } from '../assets/lib/alike.js';
 
 /** The end of a name together with the version that stands right behind it: “17”, “>= 3.10”, “v18.x”. */
@@ -45,8 +45,10 @@ export function without(text, owner) {
   } return s.trim();
 }
 
-/** The names that a sentence says no to, for the line under the field. d: what detect() found. Kotlin cannot do without Java, so what the plan still needs is not among them. */
-export function leftOut(text, d) { const on = new Set([...plan({ tools: d.tools }, 'mac').steps, ...d.stacks].map(x => x.id || x.name)), name = ([a, b, id]) => NAMES.find(x => x[0] === text.slice(a, b).toLowerCase())?.[1] || short(TOOLS.find(t => t.id === id)?.name || id); return [...new Set(d.not.filter(x => !on.has(x[2])).map(name))]; }
+/** Frameworks whose new project is written in TypeScript whatever a sentence says. The commands for the others that begin with it are in plain(). */
+const TYPED = new Set(['Angular', 'NestJS', 'React Router', 'React Native', 'Hono', 'Browser extension']), typed = d => (d.not.some(x => x[2] === 'typescript') && !d.tools.includes('typescript') ? d.stacks.map(s => s.name).filter(n => TYPED.has(n)) : []);
+/** The names that a sentence says no to, for the line over the names. d: what detect() found. Kotlin cannot do without Java, and a new project of Laravel brings Tailwind CSS, so what comes all the same is not among them. */
+export function leftOut(text, d) { const on = new Set([...plan({ tools: d.tools }, 'mac').steps, ...d.stacks].map(x => x.id || x.name).concat(stays(d).length ? 'Tailwind CSS' : [], typed(d).length ? 'typescript' : [])), name = ([a, b, id]) => NAMES.find(x => x[0] === text.slice(a, b).toLowerCase())?.[1] || short(TOOLS.find(t => t.id === id)?.name || id); return [...new Set(d.not.filter(x => !on.has(x[2])).map(name))]; }
 /** What makes the projects, in plain JavaScript where a sentence says no to TypeScript. The other frameworks stay as they are. */
 export const plain = (d, project) => (d.tools.includes('typescript') || !d.not.some(x => x[2] === 'typescript') ? project : project.map(c => (typeof c === 'string' ? c.replace(/(--template (?:react|vanilla|solid|preact))-ts\b/, '$1').replace(/(create-docusaurus.*) --typescript/, '$1 --javascript').replace(' --typescript', '').replace(/ @types\/\S+/g, '').replace('--types ts', '--no-types').replace('--extensionType ts', '--extensionType js').replace(/^npx create-next-app\S* \S+/, '$& --js') : c)));
 /** The files of a project without TypeScript: its settings file of Vite is a .js one, and a .ts file beside it would not be read. */
@@ -68,10 +70,11 @@ export function meant(text) {
   } return null;
 }
 /**
- * What a sentence wants, as plan() and parts() take it. ends: the daily list of versions, or null while it is on its way. waits says that the sentence names a version for which that list is needed. skip: tools that somebody has taken out, which stay out until the sentence names them.
+ * What a sentence wants, as plan() and parts() take it. ends: the daily list of versions, or null while it is on its way. waits says that the sentence names a version for which that list is needed. skip: tools that somebody has taken out, which stay out until the sentence names them. out: the names of those that the plan would have.
  */
 export function wanted(text, os, { ends = null, today = '', skip = new Set() } = {}) {
   const d = understand(text), set = settle(d.stacks, d.named, ends?.frameworks, today), all = inside({ ...d, stacks: set.stacks }), fresh = begin(all.stacks, all.tools), { asks, notes } = agree(d.asks, new Map([...fresh.asks, ...set.need])), newest = set.left.map(n => `${n.name} ${n.version}`).join(' and '), other = instead(text, d, os);
-  notes.push(...set.notes.filter(n => ends || !n.endsWith('because it did not load.')), ...all.notes, ...TOOLS.filter(t => t.note && all.tools.includes(t.id)).map(t => t.note)); if (newest) notes.push(`Your request names ${newest}. The commands take the newest version, so change them if you need ${set.left.length > 1 ? 'those' : 'that one'}.`);
-  return { tools: all.tools.filter(id => !skip.has(id) || all.why.get(id) === ASKED), project: plain(d, fresh.project), begin: plainFiles(d, fresh.starts), asks, why: new Map([...all.why].map(([k, v]) => [k, other.get(k) || (v === ASKED ? v : `For ${v}`)])), notes, stacks: d.stacks, others: d.others, said: d.said, waits: !ends && d.named.some(n => FRAMEWORKS[n.name]?.slug) };
+  notes.push(...set.notes.filter(n => ends || !n.endsWith('because it did not load.')), ...all.notes, ...stays(d).map(n => `A new project of ${n} has Tailwind CSS in it already, and its command has no switch that leaves it out.`), ...typed(d).map(n => `A new project of ${n} is written in TypeScript.`), ...TOOLS.filter(t => t.note && all.tools.includes(t.id)).map(t => t.note)); if (newest) notes.push(`Your request names ${newest}. The commands take the newest version, so change them if you need ${set.left.length > 1 ? 'those' : 'that one'}.`);
+  const goes = id => skip.has(id) && all.why.get(id) !== ASKED;
+  return { tools: all.tools.filter(id => !goes(id)), out: all.tools.filter(goes).map(id => short(TOOLS.find(t => t.id === id).name)), project: noTailwind(d, plain(d, fresh.project)), begin: plainFiles(d, fresh.starts), asks, why: new Map([...all.why].map(([k, v]) => [k, other.get(k) || (v === ASKED ? v : `For ${v}`)])), notes, stacks: d.stacks, others: d.others, said: d.said, waits: !ends && d.named.some(n => FRAMEWORKS[n.name]?.slug) };
 }

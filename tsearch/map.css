@@ -27,4 +27,4 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
   body:has(#sheet:not([hidden])) :is(#legend,#zoom,#hud h1,#stats){display:none}#side:has(#legend[open])~#zoom{display:none}#sheet .btn{min-height:44px}.x{width:44px;height:44px;right:8px;top:8px}body:has(#sheet:not([hidden])) #hud #stats+.field{margin-top:0}
 }
 /* A phone on its side: the panel on the left, what was chosen on the right. */
-@media (max-height:540px){#side{right:auto;width:290px}#stats{display:none}#sheet{left:auto;top:calc(var(--bar) + 10px);width:320px;max-height:none}}
+@media (max-height:540px){#side{right:auto;width:290px}#stats{min-height:0}body:has(#leg-items>*) #stats{display:none}#sheet{left:auto;top:calc(var(--bar) + 10px);width:320px;max-height:none}}

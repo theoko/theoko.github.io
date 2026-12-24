@@ -41,7 +41,7 @@ A new design for the home page and all eleven projects. They share one frame: th
 - Services of two churches with one name stand under the right one. When a parish holds a service in another church, the hours of the feast say where.
 - The search finds English titles by Greek words, forgives accents, apostrophes and the order of words, and says how many services and classes it also finds.
 - Days written one by one ("June 4, 5 & 6") are read as first and last day. When the organizer gave no end, the calendar entry says that its two hours are a guess.
-- A great feast of today or tomorrow, such as Christmas, stands large under the title when it comes before the next celebration. A page that stays open changes its day at midnight.
+- A great feast of today or tomorrow, such as Christmas, stands large under the title when it comes before the next celebration. A page that stays open changes its day at midnight, also on a phone that was only looked at for a moment the evening before.
 - A shared event of another city shows that city again when the page is loaded again, and your own city stays as it was. Back also brings back the city that the address names.
 
 ### Dev Env AI
@@ -50,6 +50,7 @@ A new design for the home page and all eleven projects. They share one frame: th
 - The page says what a terminal is, how to open it, how to get to the folder of the saved script and how to start it. On Windows it says when a new window is needed, and "Copy" ends there. On a Mac copied lines wait for each other.
 - "Take it all away again" also stands under the list of what is on this computer. It now says what goes with Docker, Rust, Conda and Ollama, and that MySQL on Windows may take its databases along. Before, it said that the volumes of Docker stay on Windows, and they do not. What was there before the script is left alone.
 - "Without TypeScript" gives a project in JavaScript, with its settings file for Tailwind under the name that Vite reads. Before, these words were ignored.
+- "Without Tailwind" gives a project of Next.js or Phoenix without it. Where a new project brings Tailwind or TypeScript all the same, as Laravel and NestJS do, the page says so and does not count it as left out. A tool that you leave out comes back when you ask for something else.
 
 ### tSearch
 - The search box stands inside its own map, where every page is a dot, on a phone the best linked third of them. Every answer from a page or a service still shows its source.
@@ -60,6 +61,7 @@ A new design for the home page and all eleven projects. They share one frame: th
 - Back returns to the same place, also after "Show more" and when an answer over the list comes later. A dropped file opens your files at once. A symbol such as NVDA is no longer called unknown while the filings still load.
 - An answer hardly ever begins with "it" or "she" any more when the sentence before it comes from another page.
 - A timer goes on and rings while you look at the pictures. Before, it stopped without a word.
+- "define run" lists pages about running and not about Linux, which "run" alone still means.
 
 ### 0DTE Research Lab
 - Opens with one real trading day: the first fifteen minutes, what the rule did next, and what it made or lost, in plain words. The many buttons became six, and Back goes from page to page.
@@ -79,6 +81,7 @@ A new design for the home page and all eleven projects. They share one frame: th
 - A ticket link that lost its end says so in the guest's language and shows no other ticket. Another language keeps what a guest has typed.
 - Repaired: going Back in Safari could bring up an old list, and the next coat then erased the newer ones. The count of the drawer stays with its evening when the last guest leaves after 7 in the morning.
 - When a night is closed, the coats that still hang count as left behind at once. On a small phone the whole form with its button stands above the menu.
+- "Erase everything" also erases the name and phone of a guest who was typed and not saved yet. Lists, tickets and the night print dark on white paper, also when the page is dark.
 - A comma in a price counts as a decimal point in every number field, typed or pasted. This holds for the other projects too.
 
 ### Filing search
@@ -101,6 +104,7 @@ A new design for the home page and all eleven projects. They share one frame: th
 
 ### Every project
 - A page that the browser kept from before a new version fetches everything again by itself when its files no longer fit. Without this it could stay empty for up to ten minutes after this version came out.
+- Whoever goes through a page with the keyboard always sees where they are, also going backwards under a bar that stays on top and in the high-contrast colours of Windows. Screen readers get the Greek parts of a search in a Greek voice.
 
 ## 3.151.0 (2026-12-25)
 

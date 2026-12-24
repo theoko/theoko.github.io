@@ -86,7 +86,7 @@ function draw() {
   fold('limits', 'What each limit would keep', f.hits.some(x => x.why !== 'bare') && h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Longest sentence'), h('th', { class: 'r' }, 'Kept'))), h('tbody', {}, limits(f.hits).map(x => h('tr', {}, h('td', {}, x.max ? `under ${nf(x.max)} characters` : 'no limit', x.max === o.max && ' (now)'), h('td', { class: 'r' }, nf(x.kept)))))));
   $('#rest').hidden = !$$('#rest>details').some(d => !d.hidden);
   const figures = figuresBox(f.doc, old), ways = [['#subjects', 'what else it says'], figures && ['#figures', 'what changed in the numbers'], old && ['#since', 'what changed in the text']].filter(Boolean); fill($('#more'), subjectsBox(f.doc, old), figures, old ? since(f, old, l) : alone(files[at]));
-  $('#ways').hidden = !f.own; fill($('#ways'), 'Further down: ', ways.map(([href, text], i) => [i && (i === ways.length - 1 ? ' and ' : ', '), h('a', { href }, text)]), '.');
+  $('#ways').hidden = !f.own; fill($('#ways'), 'Further down: ', ways.map(([href, text], i) => [i > 0 && (i === ways.length - 1 ? ' and ' : ', '), h('a', { href }, text)]), '.');
 }
 const drop = i => again($('#mine'), () => { files.splice(i, 1); at = Math.max(0, Math.min(i < at ? at - 1 : at, files.length - 1)); draw(); });
 

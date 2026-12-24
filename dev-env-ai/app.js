@@ -74,9 +74,11 @@ function tell(said, ...kids) { forgetSheet(); $('#count').setAttribute('aria-liv
 const save = () => { download(file(), text, 'text/plain'); log(`Downloaded ${file()}`); }; $('#save').onclick = () => { if (wait) land(); save(); }; $('#peek button').onclick = toSheet;
 
 // ---------- the sentence ----------
-const EXAMPLES = ['A Django site with PostgreSQL', 'React front end with a Go API and Redis', 'Install Node.js and npm', 'I want to install Docker'], field = $('#what'), skip = new Set(), chips = []; let rest = 0, wait = 0, shown = false; // skip: tools that the visitor took out of the plan. shown: the example has run
+const EXAMPLES = ['A Django site with PostgreSQL', 'React front end with a Go API and Redis', 'Install Node.js and npm', 'I want to install Docker'], field = $('#what'), skip = new Set(), chips = []; let rest = 0, wait = 0, shown = false, about = []; // skip: tools that the visitor took out of the plan. about: the names that stood in the sentence then. shown: the example has run
 /** The plan for a sentence. When it needs the daily list of versions, the page asks for that, and draws the plan once more when it is there. */
 const planned = q => { const c = wanted(q, os, { ends, today: dayOf(), skip }); if (c.waits) dates(); return c; };
+/** The names that stand in a sentence. One with none of those from before is about something else, so what was taken out of the old plan is in the new one. */
+const namesIn = d => d.at.map(x => x[2]);
 /** Draws the line under the words that the page knows. */
 function mark(q, places, caret) { const out = []; let i = 0; for (const [a, b] of places) { out.push(q.slice(i, a), h('mark', {}, q.slice(a, b))); i = b; } fill($('#ghost'), out, q.slice(i), caret && h('i'), '\u200b'); }
 /** The line over the names. It says what a “without” has left out, and asks about a word that looks like a slip, once the typing rests. */
@@ -96,8 +98,8 @@ const OTHER = {
 const brought = () => (new URLSearchParams(location.search).get('ask') || '').trim().slice(0, 300);
 /** The sentence on the left, the commands on the right, at every key. The long version below follows when the typing rests. */
 function type() {
-  clearTimeout(rest); shown = true; if (brought() && brought() !== field.value.trim()) history.replaceState(null, '', location.pathname + location.hash); try { sessionStorage.setItem(SAID, field.value.trim()); } catch { /* without storage a reload empties the field */ } const q = field.value, k = kind(q), d = understand(/wish|unknown/.test(k) ? q : ''); $('#form').classList.toggle('eg', !q); $('#eg').hidden = !!q; $('#clear').hidden = !q; hint(leftOut(q, d)); mark(q, d.at); for (const [b, n] of chips) b.setAttribute('aria-pressed', asked(n, d));
-  if (k === 'empty') { skip.clear(); delete got.setup; later(draw); return; } const c = k === 'wish' && planned(q); got.setup = c || (() => other(k)); if (stood === true) { fill($('#said')); forgetSheet(); foot('This page runs no command.'); } if (!c) fill($('#more'));
+  clearTimeout(rest); shown = true; if (brought() && brought() !== field.value.trim()) history.replaceState(null, '', location.pathname + location.hash); try { sessionStorage.setItem(SAID, field.value.trim()); } catch { /* without storage a reload empties the field */ } const q = field.value, k = kind(q), d = understand(/wish|unknown/.test(k) ? q : ''); $('#form').classList.toggle('eg', !q); $('#eg').hidden = !!q; $('#clear').hidden = !q; mark(q, d.at); for (const [b, n] of chips) b.setAttribute('aria-pressed', asked(n, d));
+  if (k === 'empty') { skip.clear(); hint([]); delete got.setup; later(draw); return; } if (k === 'wish' && skip.size && !namesIn(d).some(n => about.includes(n))) skip.clear(); const c = k === 'wish' && planned(q); hint([...leftOut(q, d), ...(c.out || [])]); got.setup = c || (() => other(k)); if (stood === true) { fill($('#said')); forgetSheet(); foot('This page runs no command.'); } if (!c) fill($('#more'));
   // A half typed word waits for a moment, so that nothing comes and goes: "R" on the way to "React", or "postgres" on the way to "PostgreSQL", which would take its commands away.
   later(() => (c ? sheet(c) : other(k)), c ? (/(^|[\s,;&+])[rc]$/i.test(q) || ids.some(id => !c.tools.includes(id)) ? 260 : 0) : k === 'unknown' ? 700 : 0); rest = setTimeout(land, 700);
 }
@@ -109,10 +111,10 @@ function other(k) {
   tell('This page runs no command.', left.map(g => h('article', {}, choices(g))), h('article', {}, h('h2', {}, left.length ? 'Something else in mind?' : names.length ? 'Not on the list of this page' : title), names.length > 0 && unknown(names), h('p', { class: 'muted' }, said), h('div', {}, btn(label, () => act(field.value.trim()), lost ? '' : ' primary')), lost && !left.length && [h('p', { class: 'muted small' }, 'Or start with one of these:'), h('div', {}, EXAMPLES.map(x => h('div', {}, btn(x, () => say(x), ' link'))))])); $('#said > .words').dataset.shows = shows;
 }
 const hush = () => { clearTimeout(rest); clearTimeout(wait); wait = 0; };
-function land() { hush(); if (at !== 'setup' || !got.setup) return; if (/wish|unknown/.test(kind(field.value))) hint(leftOut(field.value, understand(field.value)), meant(field.value)); draw(); }
+function land() { hush(); if (at !== 'setup' || !got.setup) return; if (/wish|unknown/.test(kind(field.value))) hint([...leftOut(field.value, understand(field.value)), ...(got.setup.out || [])], meant(field.value)); draw(); }
 /** Enter: a wish is complete already, so the next step is to copy, unless a word looks like a slip. Everything else goes to its own page. */
 function enter() { const q = field.value.trim(), k = kind(q); if (k === 'empty') return toast('Say first what you want to build.'); if (k !== 'wish' && k !== 'unknown') return OTHER[k][3](q); land(); const slip = $('#orPick button'); if (small.matches) { field.blur(); if (!slip) toSheet(); } else (slip || $('#said .primary, #said .btn'))?.focus(); }
-const say = q => { visit('setup'); field.value = q; type(); };
+const say = q => { visit('setup'); skip.clear(); field.value = q; type(); };
 field.oninput = type; field.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); enter(); } }; $('#form').onsubmit = e => { e.preventDefault(); enter(); }; $('#clear').onclick = () => { field.value = ''; type(); field.focus(); };
 /** A name that is pressed goes into the sentence, and out of it when it is pressed again. So there is only one place that says what gets installed. */
 const chip = n => { const b = h('button', { class: 'chip', type: 'button', title: short(n) === n ? null : n, 'aria-pressed': 'false', onclick: () => { const q = /wish|unknown/.test(kind(field.value)) ? field.value : '', id = owner(n); skip.delete(id); field.value = asked(n, understand(q)) ? without(q, id) : adding(q, short(n)); type(); } }, short(n)); chips.push([b, n]); return b; };
@@ -222,7 +224,7 @@ const again = id => { show(); $(`#${id} summary`)?.focus({ preventScroll: true }
 /** Takes a tool out, and with it everything that needs it. On the first page it also leaves the sentence. */
 function drop(id) {
   const gone = new Set([id]); let n; do { n = gone.size; for (const t of TOOLS) if (t.needs.some(x => gone.has(x))) gone.add(t.id); } while (gone.size > n);
-  if (at === 'setup') { for (const x of gone) { skip.add(x); field.value = without(field.value, x); } type(); land(); } else cur.tools = cur.tools.filter(x => !gone.has(x)); if (cur) again('steps'); else field.focus();
+  if (at === 'setup') { for (const x of gone) { skip.add(x); field.value = without(field.value, x); } about = namesIn(understand(field.value)); type(); land(); } else cur.tools = cur.tools.filter(x => !gone.has(x)); if (cur) again('steps'); else field.focus();
 }
 /** One tool of the plan that still needs something. */
 function step(s) {

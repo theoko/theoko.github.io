@@ -330,9 +330,9 @@ function drawCalendar() {
     const f = e.target.files[0]; if (!f) return; const today = toLocal(Date.now(), cur.tz).slice(0, 10); let l = []; try { l = icsEvents(await f.text(), { tz: cur.tz, from: today, to: toLocal(Date.now() + 200 * 864e5, cur.tz).slice(0, 10), source: f.name.replace(/\.ics$/i, ''), page: '' }).slice(0, 500); } catch { /* reported below */ } e.target.value = ''; if (!l.length) return toast(t('ownBad'));
     mem.set('own', dedupe([...own().filter(x => x.city !== cur.id), ...own().filter(x => x.city === cur.id), ...l.map(x => ({ ...x, city: cur.id }))])); toast(t('ownOk')(l.length)); draw(); } }), own().some(e => !e.added) && h('div', {}, h('button', { class: 'btn sm', type: 'button', onclick: () => { mem.set('own', own().filter(e => e.added)); draw(); } }, t('remove'))))));
 }
-const draw = () => ({ events: drawEvents, feasts: drawFeasts, food: drawFood, places: drawPlaces, calendar: drawCalendar })[tab]();
+let turned = ''; const draw = () => { turned = today(); return { events: drawEvents, feasts: drawFeasts, food: drawFood, places: drawPlaces, calendar: drawCalendar }[tab](); };
 /** A page that stays open past midnight in its city moves on to the new day. Whoever is correcting an event is left alone until that is done. */
-let turned = ''; const midnight = () => { if (!cur || cur.loading || editing || document.hidden) return; const now = today(); if (turned && turned !== now) draw(); turned = now; };
+const midnight = () => { if (cur && !cur.loading && !editing && !document.hidden && turned && turned !== today()) draw(); };
 setInterval(midnight, 30000); document.addEventListener('visibilitychange', midnight);
 /** The pages stand behind a # in the address, so that each has a link of its own and Back goes to the one before. */
 function show(id) {

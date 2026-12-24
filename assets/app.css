@@ -65,7 +65,8 @@ details>summary::before{content:"";flex:none;width:7px;height:7px;margin:0 2px 0
 .spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--accent);animation:spin .8s linear infinite;flex:none}@keyframes spin{to{transform:rotate(1turn)}}
 .bar-p{height:6px;border-radius:9px;background:var(--raise);overflow:hidden}.bar-p>i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
-@media print{.top,.foot,.tabs,.noprint{display:none!important}}
+/* Paper shows how a page ends up, also where the narrower sheet has it drawn again. */
+@media print{.top,.foot,.tabs,.noprint{display:none!important}*,::before,::after{animation:none!important;transition:none!important}}
 button.th{appearance:none;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;min-height:28px;white-space:nowrap}button.th:hover{color:var(--fg)}
 @media (max-width:440px){.top .home i{display:none}}
 
@@ -93,5 +94,5 @@ button.th{appearance:none;background:none;border:0;padding:0;margin:0;color:inhe
 @media (max-width:860px){.site-bar>div{flex-wrap:wrap;gap:0 6px;min-height:56px}.site-nav{order:9;flex:1 0 100%;margin:0 calc(var(--gut)*-1);padding:0 60px 6px calc(var(--gut) - 13px);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent)}.site-mark{font-size:22px}}
 @media (max-width:1020px){:lang(el) .site-bar>div{flex-wrap:wrap;gap:0 6px}:lang(el) .site-nav{order:9;flex:1 0 100%;margin:0 calc(var(--gut)*-1);padding:0 34px 6px calc(var(--gut) - 13px)}}
 /* Windows contrast mode takes the grounds away, and with them the mark of the open page. */
-@media (forced-colors:active){[aria-current]:not([aria-current=false]),[aria-selected=true],[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}}
+@media (forced-colors:active){[aria-current]:not([aria-current=false]),[aria-selected=true],[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}:is([aria-current],[aria-selected],[aria-pressed]):focus-visible{outline-width:5px}:is(input,select,textarea):focus-visible{outline:2px solid Highlight!important;outline-offset:-2px}}
 @media (pointer:coarse) { button.th { min-height:44px; } }

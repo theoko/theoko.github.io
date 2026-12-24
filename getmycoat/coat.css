@@ -2,8 +2,8 @@
    Brass means "press this" or "this is chosen", orange "somebody has to act now", red "wrong" or "erases", green "done". How long a coat hangs is a shade, never a colour. */
 :root{--bg:#f1e8d8;--sheet:#fbf5e9;--raise:#e7dbc6;--fg:#2c1a20;--muted:#6b5350;--soft:#6b5350;--line:#dfd1ba;--line2:#978069;--accent:#c8902f;--accent-ink:#231216;--link:#7d4f08;--good:#2c6a3b;--bad:#a62b1f;--warn:#9c3d06;
 --paper:#fffaf0;--shade:rgba(60,30,20,.2);--digits:"Instrument Serif",Georgia,serif;--s1:#7d4f08;--s2:#9f8672;--chart-up:#7d4f08;--chart-grid:#dfd1ba;--chart-ink:#6b5350}
-html[data-theme=dark]{--bg:#1c1116;--sheet:#281a20;--raise:#35242b;--fg:#f5ead9;--muted:#c2ac9f;--soft:#c2ac9f;--line:#3f2c34;--line2:#82656f;--accent:#dcab52;--link:#e8bf74;--good:#8fd39c;--bad:#f79c8b;--warn:#ff9a66;
---paper:#f7eedd;--shade:rgba(10,3,6,.5);--s1:#dcab52;--s2:#92788a;--chart-up:#dcab52;--chart-grid:#3f2c34;--chart-ink:#c2ac9f;color-scheme:dark}
+@media screen{html[data-theme=dark]{--bg:#1c1116;--sheet:#281a20;--raise:#35242b;--fg:#f5ead9;--muted:#c2ac9f;--soft:#c2ac9f;--line:#3f2c34;--line2:#82656f;--accent:#dcab52;--link:#e8bf74;--good:#8fd39c;--bad:#f79c8b;--warn:#ff9a66;
+--paper:#f7eedd;--shade:rgba(10,3,6,.5);--s1:#dcab52;--s2:#92788a;--chart-up:#dcab52;--chart-grid:#3f2c34;--chart-ink:#c2ac9f;color-scheme:dark}} /* paper is always light */
 html{color-scheme:light;scroll-padding-top:84px}
 /* The serif has Latin letters and digits only, and a guest may read any of thirteen languages. */
 body[data-guest]{--serif:var(--sans)}
@@ -92,7 +92,7 @@ html:not([data-theme=dark]) .closet{--c0:#a08a78;--c1:#c9ae93;--c2:#a47f6c;--c3:
 
 /* The rail as a picture. A darker number (on dark, a brighter one) has been hanging for longer. */
 .rack{--a1:#ead9c0;--a1i:#4a2f22;--a2:#c49f78;--a2i:#26140f;--a3:#5a2f35;--a3i:#fff6e6;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:15px 5px;padding-top:8px}.legend{--a1:#ead9c0;--a2:#c49f78;--a3:#5a2f35}
-html[data-theme=dark] :is(.rack,.legend){--a1:#4b343c;--a1i:#f3e2cf;--a2:#8d6a5e;--a2i:#fff8ec;--a3:#ecd6b4;--a3i:#2a181d}
+@media screen{html[data-theme=dark] :is(.rack,.legend){--a1:#4b343c;--a1i:#f3e2cf;--a2:#8d6a5e;--a2i:#fff8ec;--a3:#ecd6b4;--a3i:#2a181d}}
 .rack button{font:600 14px/1 var(--sans);font-variant-numeric:tabular-nums;position:relative;min-width:0;height:44px;padding:0;border:1px solid var(--line2);border-radius:4px 4px 10px 10px;background:none;color:var(--muted);cursor:pointer}.rack button::before{content:"";position:absolute;left:-4px;right:-4px;top:-9px;height:2px;background:var(--accent)}.rack button::after{content:"";position:absolute;left:calc(50% - 1px);top:-8px;width:2px;height:7px;background:var(--line2)}
 .rack .a1{background:var(--a1);border-color:var(--a1);color:var(--a1i)}.rack .a2{background:var(--a2);border-color:var(--a2);color:var(--a2i)}.rack .a3{background:var(--a3);border-color:var(--a3);color:var(--a3i)}.rack button:hover{border-color:var(--fg)}.rack button:focus-visible{outline-offset:3px;z-index:1}.rack .sel{box-shadow:0 0 0 2px var(--sheet),0 0 0 4px var(--link);z-index:1}.rack .same{box-shadow:0 0 0 2px var(--sheet),0 0 0 4px var(--muted)}.rack .two{border:2px solid var(--bad)}.rack .dim{opacity:.32}
 .rack button i,.legend .mark{position:absolute;top:-5px;right:-4px;width:13px;height:13px;border-radius:50%;background:var(--warn);border:2px solid var(--sheet)}.legend .mark{position:static}.rack.moving button:not(.a0){opacity:.4}.rack.moving .a0{border:2px dashed var(--link);color:var(--link)}

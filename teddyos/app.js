@@ -155,4 +155,5 @@ ask.addEventListener('focus', () => { if (eg) run(ask.value = ''); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && view === 'search' && ask.value) { ask.value = ''; run(''); ask.focus(); } });
 const KEEP = 'teddyos:theme', html = document.documentElement, system = matchMedia('(prefers-color-scheme:light)'), look = t => { html.dataset.theme = t; $('#theme').setAttribute('aria-label', `Switch to the ${t === 'light' ? 'dark' : 'light'} theme`); $('meta[name=theme-color]').content = getComputedStyle(html).getPropertyValue('--bg').trim(); };
 look(html.dataset.theme); $('#theme').addEventListener('click', () => { const t = html.dataset.theme === 'light' ? 'dark' : 'light'; look(t); try { localStorage.setItem(KEEP, t); } catch { /* a private window */ } }); system.addEventListener('change', () => { try { if (localStorage.getItem(KEEP)) return; } catch { /* no storage, no choice */ } look(system.matches ? 'light' : 'dark'); });
-if (here() === 'search') { mark(); example(); } else draw(here());
+// Whoever was quicker than this page keeps the words.
+if (here() !== 'search') draw(here()); else if (ask.value || document.activeElement === ask) run(ask.value); else { mark(); example(); }

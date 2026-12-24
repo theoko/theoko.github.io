@@ -14,7 +14,7 @@ Home page and eleven browser apps, served by GitHub Pages from `master`. Merging
 
 ## The design, since 4.0.0
 
-The owner wants the site to be less confusing. Every page was rebuilt for that on 2026-12-24. New features go into this design, not next to it.
+Every page was rebuilt on 2026-12-24 so that the site is easier to understand. New features go into this design, not next to it.
 
 - One idea and one main button on a first screen. The bar has six links at most. Something new goes to the page where a visitor needs it, behind a `<details>` when it is for few, and not into the menu.
 - Use what is there: `.site-bar`, `.hello`, `.sub`, `.btn`, `.btn.primary`, `.panel`, `.stack`, `.row`, `.tabs`, `.note`, `details`, tables with `dataTable()`. A project's stylesheet holds its colours at the top and what only it has. No `style="…"`, no second frame, no colour that is not a variable.
