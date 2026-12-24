@@ -6,6 +6,7 @@ export const TOUR = {
   en: [
     ['Numbers', ['15% of 80', '5 miles in km', '100 dollars in euros', 'bitcoin price', 'prime factors of 360']],
     ['Days and times', ['days until Easter', 'when does winter end', 'days in February 2028', 'next public holiday in Greece', 'long weekends 2027 UK', 'time in Tokyo', 'full moon January 2027', 'sunset in Athens', 'name day Maria', 'timer 5 minutes']],
+    ['The year', ['how many days are left in the year', 'working days in March 2027 in Greece', 'what percentage of the year has passed', 'how many Fridays are in 2027', 'what time is New Year in Tokyo', 'which country celebrates New Year first', 'New Year around the world']],
     ['One fact', ['capital of Australia', 'how old is Barack Obama', 'population of Greece', 'country code Greece', 'who painted Guernica']],
     ['Prizes', ['Nobel Prize in Physics 1921', 'best picture 2020', 'how many Oscars does Meryl Streep have', 'Greek Nobel Prize winners', 'who has won the most Ballon d’Ors']],
     ['Planets', ['how far is Mars', 'how many moons does Saturn have', '80 kg on the moon', 'biggest planet', 'how long is a day on Venus']],
@@ -21,12 +22,13 @@ export const TOUR = {
     ['Right now', ['weather Athens', 'earthquake today', 'what time is it']],
     ['Greeks abroad', ['Greek events in Boston this weekend', 'Greek food in Astoria']],
     ['News sites of Greece', ['most visited news sites in Greece', 'local news Crete', 'how popular is kathimerini.gr', 'which is more popular, protothema.gr or skai.gr']],
-    ['Markets', ['who owns Nvidia', 'Apple insiders', 'fear and greed', 'when is the next Fed meeting', 'ECB meetings 2027', 'next CPI report']],
+    ['Markets', ['who owns Nvidia', 'Apple insiders', 'fear and greed', 'when is the next Fed meeting', 'when was the last Fed meeting', 'ECB meetings 2027', 'next CPI report']],
     ['Tools', ['password generator', 'QR code for https://theoko.github.io', 'SOS in Morse code', 'word counter', '#ff8800', 'flip a coin']],
   ],
   el: [
     ['Αριθμοί', ['5 μίλια σε χιλιόμετρα', '100 δολάρια σε ευρώ', 'τιμή bitcoin', '50000 δραχμές σε ευρώ']],
     ['Ημέρες και ώρες', ['πότε είναι το Πάσχα', 'ώρα Τόκιο', 'πανσέληνος Αυγούστου', 'επόμενη αργία', 'τριήμερα 2027', 'πότε γιορτάζει η Μαρία', 'ποιος γιορτάζει σήμερα']],
+    ['Η χρονιά', ['πόσες μέρες έμειναν μέχρι το τέλος του χρόνου', 'πόσες εργάσιμες έχει ο Μάρτιος', 'τι ώρα αλλάζει ο χρόνος στη Νέα Υόρκη', 'ποια χώρα μπαίνει πρώτη στο 2027']],
     ['Ένα στοιχείο', ['πρωτεύουσα της Αυστραλίας', 'πληθυσμός της Ελλάδας', 'ποιος ζωγράφισε την Γκερνίκα']],
     ['Βραβεία', ['Νόμπελ Λογοτεχνίας 1963', 'Έλληνες νομπελίστες', 'πόσες χρυσές μπάλες έχει ο Μέσι', 'Όσκαρ καλύτερης ταινίας 2020']],
     ['Πλανήτες', ['πόσο απέχει ο Άρης', 'πόσα φεγγάρια έχει ο Κρόνος', '80 κιλά στη Σελήνη', 'μεγαλύτερος πλανήτης']],
