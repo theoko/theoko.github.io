@@ -69,6 +69,8 @@ jellyfish(?:es)?|Jellyfish|Planula, then polyp|-|-|Bloom or smack|- || μεδο�
 spiders?|Spider|Spiderling|-|-|Cluster or clutter|- || αραχν(?:η|ησ|εσ|ων)|Αράχνη|Αραχνάκι|-|-|-|-`;
 const side = s => { if (!s || s.trim() === '-') return null; const p = s.trim().split('|'), words = p.splice(-6); return { re: new RegExp(`^(?:${p.join('|')})$`), words }; };
 const ALL = LIST.trim().split('\n').map(l => l.split('||').map(side));
+/** The animal behind a folded name, for the other cards: { en, name }, the English name in small letters and the one in the language of the name; null when it is not in the list. */
+export const animalOf = name => { const el = /[α-ω]/.test(name) ? 1 : 0, hit = ALL.find(a => a[el]?.re.test(name)); return hit ? { en: hit[0].words[0].toLowerCase(), name: hit[el].words[0] } : null; };
 const PART = { young: 1, female: 2, male: 3, group: 4, voice: 5 };
 
 const A = '(?:an? |the )?', X = '(?<x>[a-z ]{2,24}?)', OF = '(?:του |τησ |των |απο |ο |η |το |οι |τα )?', G = '(?<x>[α-ω]{3,20})';

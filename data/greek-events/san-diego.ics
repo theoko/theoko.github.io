@@ -6,19 +6,6 @@ X-WR-CALNAME:Greek events: San Diego
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:kndn50-13ol4oy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T170000Z
-DTEND:20261224T180000Z
-SUMMARY:Royal Hours of Christmas
-LOCATION:3459 Manchester Ave\, 3459 Manchester Ave\, Cardiff\, CA 92007\, 
- USA
-DESCRIPTION:The Great (or Royal) Hours are celebrated only three times a y
- ear: on the Eve of the Nativity\, the Eve of Theophany\, and Great Friday
- .\nSaints Constantine and Helen Greek Orthodox Church
-URL:https://www.stsconstantinehelen.com/events/royal-hours-of-christmas-3
-END:VEVENT
-BEGIN:VEVENT
 UID:1gvogfy-s8bk74@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T180000Z

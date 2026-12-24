@@ -94,11 +94,11 @@ DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
 URL:https://www.greekcommunity.org/st-irene-chrisovalantou
 END:VEVENT
 BEGIN:VEVENT
-UID:19ecn0x-fwdnvl@greek-community-events
+UID:14fsk76-fwdnvl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T133000Z
 DTEND:20261227T164500Z
-SUMMARY:Orthros & D. Liturgy
+SUMMARY:Orthros & D. Liturgy - St. Stephen Liturgy
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
@@ -143,11 +143,67 @@ DESCRIPTION:Greek Community Of Toronto
 URL:https://www.greekcommunity.org/blog/2027-nye-party
 END:VEVENT
 BEGIN:VEVENT
+UID:182fmyy-16d2v4k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T140000Z
+DTEND:20270101T161500Z
+SUMMARY:Circumcision of Our Lord and St. Basil the Great
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintstoronto.ca/services-events/stbasil-zsgxz-bpt2a-n4
+ k2z-7pdpk-53yeh-a4lx6
+END:VEVENT
+BEGIN:VEVENT
+UID:lgt2ov-1u1eqts@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T140000Z
+DTEND:20270101T161500Z
+SUMMARY:Orthros & D. Liturgy - St. Basil
+DESCRIPTION:Greek Orthodox Church of Prophet Elias
+URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
 UID:b18dek-1fxoq5o@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T133000Z
 DTEND:20270103T164500Z
 SUMMARY:Orthros & D. Liturgy
+DESCRIPTION:Greek Orthodox Church of Prophet Elias
+URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vtkpew-1u6u67q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T140000Z
+DTEND:20270103T170000Z
+SUMMARY:Before Theophany
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintstoronto.ca/services-events/theophany-w6srt-y6gmp-
+ e2jdy-xhhf5-daa2g-7h47j
+END:VEVENT
+BEGIN:VEVENT
+UID:g3ql7p-e0t9as@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T140000Z
+DTEND:20270105T170000Z
+SUMMARY:Orthros & D. Liturgy - Pre-Theophany & Water Blessing
+DESCRIPTION:Greek Orthodox Church of Prophet Elias
+URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:g56qdw-1x9jrmt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T140000Z
+DTEND:20270106T170000Z
+SUMMARY:Orthros & D. Liturgy - Holy Theophany & Water Blessing
+DESCRIPTION:Greek Orthodox Church of Prophet Elias
+URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:ey52h7-1ppaddi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T140000Z
+DTEND:20270107T161500Z
+SUMMARY:Orthros & D. Liturgy - St. John the Baptist
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
@@ -161,11 +217,20 @@ DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
-UID:1f19pt9-9mif7h@greek-community-events
+UID:12eguzu-9mif7h@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T133000Z
 DTEND:20270117T164500Z
-SUMMARY:Orthros & D. Liturgy
+SUMMARY:Orthros & D. Liturgy - St. Anthony the Great
+DESCRIPTION:Greek Orthodox Church of Prophet Elias
+URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:don8xh-3pxdm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T140000Z
+DTEND:20270118T161500Z
+SUMMARY:Orthros & D. Liturgy - Sts. Athanasius & Cyril
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
@@ -179,10 +244,55 @@ DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
+UID:1nnr4lw-1mo6b2a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T140000Z
+DTEND:20270125T161500Z
+SUMMARY:Orthros & D. Liturgy - St. Gregory the Theologian
+DESCRIPTION:Greek Orthodox Church of Prophet Elias
+URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:171c29l-ddxzy0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T140000Z
+DTEND:20270130T161500Z
+SUMMARY:Orthros & D. Liturgy - The Three Heirarchs
+DESCRIPTION:Greek Orthodox Church of Prophet Elias
+URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
 UID:i94z69-6ead41@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T133000Z
 DTEND:20270131T164500Z
+SUMMARY:Orthros & D. Liturgy
+DESCRIPTION:Greek Orthodox Church of Prophet Elias
+URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cfkuk6-6yns2v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270201T140000Z
+DTEND:20270201T161500Z
+SUMMARY:Orthros & D. Liturgy - St. Tryphona Liturgy
+DESCRIPTION:Greek Orthodox Church of Prophet Elias
+URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kf9668-ugjagy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T140000Z
+DTEND:20270202T163000Z
+SUMMARY:Orthros & Divine Liturgy - Presentation of the Lord in the Temple
+DESCRIPTION:Greek Orthodox Church of Prophet Elias
+URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gcjwr7-1ltre8z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T133000Z
+DTEND:20270207T164500Z
 SUMMARY:Orthros & D. Liturgy
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
@@ -196,5 +306,32 @@ SUMMARY:13th Annual APOKRIES Dinner Dance Fundraiser
 DESCRIPTION:Greek Community Of Toronto
 URL:https://www.greekcommunity.org/blog/13th-annual-apokries-dinner-dance-
  fundraiser
+END:VEVENT
+BEGIN:VEVENT
+UID:cn3tfa-iohayo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270321T154500Z
+DTEND:20270321T160000Z
+SUMMARY:Procession of the Icons
+DESCRIPTION:Greek Orthodox Church of Prophet Elias
+URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:1u9xybw-1sr0q46@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T020000Z
+DTEND:20270430T035500Z
+SUMMARY:Decorating Epitafio
+DESCRIPTION:Greek Orthodox Church of Prophet Elias
+URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jczfmk-1gtii2a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270501T110000Z
+DTEND:20270501T123000Z
+SUMMARY:Extended Holy Communion for those who work
+DESCRIPTION:Greek Orthodox Church of Prophet Elias
+URL:https://prophetelias.ca/
 END:VEVENT
 END:VCALENDAR

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { cycleOf } from '../tsearch/cycle.js';
 import { health, pressures } from '../tsearch/health.js';
 import { blood, childOf, givesTo, suits, takesFrom } from '../tsearch/blood.js';
 import { asPerson, due, stages } from '../tsearch/stages.js';
@@ -35,4 +36,13 @@ test('weeks of a pregnancy and the years of pets', () => {
   assert.match(stages('due date last period 1 november 2026', DAY).lines[0], /7 weeks and 4 days/); assert.match(stages('due date calculator', DAY).answer, /40 weeks/); assert.equal(asPerson(1), 15); assert.equal(asPerson(10, true), 56);
   for (const q of ['due date', 'due date for taxes', 'due date 1 november', 'pregnancy test', 'dog food', 'dog 5', 'period', 'dog years 50']) is(q, null);
   for (const q of ['normal blood pressure', 'universal donor', 'dog years', 'due date calculator', 'how much water should i drink']) assert.equal(instant(q, DAY).kind, 'basic', q);
+});
+test('the days of a cycle, from the first day of the last period', () => {
+  const is = (q, want) => assert.equal(stages(q, DAY)?.answer ?? null, want, q), all = q => { const v = stages(q, DAY); return [v.ask, ...v.lines].filter(Boolean).join(' '); };
+  // Thursday, 24 December 2026. A cycle of 28 days from 10 December ends on 7 January, 16 days before that is 22 December and 10 days before it 28 December.
+  is('ovulation last period 10 December', 'Ovulation: December 22 to December 28'); is('ovulation calculator last period 10 december cycle 30', 'Ovulation: December 24 to December 30'); is('ωορρηξία τελευταία περίοδος 10 Δεκεμβρίου κύκλος 30', 'Ωορρηξία: 24 Δεκεμβρίου έως 30 Δεκεμβρίου'); is('when is my next period last period 5 december', 'Around Saturday, January 2'); is('επόμενη περίοδος τελευταία περίοδος 4 Δεκεμβρίου', 'Γύρω στην 1 Ιανουαρίου');
+  assert.match(all('ovulation last period 10 December'), /cycle of 28 days.*from December 15 on.*around Thursday, January 7.*does not protect/); assert.match(all('fertile days last period 1 November'), /so this is the next cycle/); assert.deepEqual(cycleOf('2026-12-10'), { next: '2027-01-07', from: '2026-12-22', to: '2026-12-28', fertile: '2026-12-15' });
+  is('ovulation calculator', '10 to 16 days before the next period'); is('γόνιμες μέρες', '10 έως 16 ημέρες πριν από την επόμενη περίοδο'); assert.match(all('next period calculator'), /28 days|estimate/);
+  for (const q of ['ovulation', 'ωορρηξία', 'ovulation test', 'ovulation symptoms', 'ovulation last period 10 December cycle 50', 'ovulation last period 10 June', 'ελληνιστική περίοδος', 'next period of history', 'fertile soil']) is(q, null);
+  assert.equal(instant('ovulation calculator', DAY).kind, 'basic');
 });

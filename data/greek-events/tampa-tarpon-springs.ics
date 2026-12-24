@@ -641,16 +641,6 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:lc5kak-1jokjti@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T230000Z
-DTEND:20270107T000000Z
-SUMMARY:Parakleisis Prayer Service
-LOCATION:3600 76th St North St Petersburg FL 33710 United States
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:m81s6l-fox47s@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T000000Z

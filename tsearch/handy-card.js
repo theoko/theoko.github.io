@@ -1,6 +1,6 @@
 // The cards for everyday sums, a coin, dice, a timer, the moon and the sun. handy.js reads the question, almanac.js knows the sky.
 import { h, fill } from '../assets/lib/dom.js';
-import { draw } from './handy.js'; import { oneDot, tongue } from './tongue.js';
+import { atThePump } from './fuel-card.js'; import { draw } from './handy.js'; import { oneDot, tongue } from './tongue.js';
 import { moonNow, moonsAfter, nextMoon, sunDay } from './almanac.js';
 
 const DAY = 864e5, many = (n, one) => `${n.toLocaleString('en-US')} ${one}${n === 1 ? '' : 's'}`, PHASES = { new: ['New moon', 'Νέα σελήνη'], first: ['First quarter', 'Πρώτο τέταρτο'], full: ['Full moon', 'Πανσέληνος'], last: ['Last quarter', 'Τελευταίο τέταρτο'] };
@@ -16,7 +16,7 @@ function ring() { try { const c = new AudioContext(); for (let i = 0; i < 3; i++
 export function handyCards({ find, gone, lost, called, which, say, big, note, link }) {
   const button = (text, onclick) => h('button', { class: 'btn sm', type: 'button', onclick }, text), acts = (...l) => h('div', { class: 'acts' }, l);
   return {
-    handy: q => [q.label, say(q.ask), big(q.answer), q.lines.map(l => say(l)), q.note && note(q.note)],
+    handy: q => { const lines = q.lines.map(l => say(l)); if (q.litres) atThePump(lines.at(-2), q.litres, q.el); return [q.label, say(q.ask), big(q.answer), lines, q.note && note(q.note)]; },
     chance: q => {
       const { t, n: num } = tongue(q.el), out = big(), more = say(), seen = new Map(); let n = 0;
       const go = () => {

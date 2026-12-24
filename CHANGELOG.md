@@ -4,7 +4,7 @@ Newest first.
 
 ## 4.0.0 (2026-12-24)
 
-A new design for the home page and all eleven projects. They share one frame: the same bar, titles, fonts, buttons and tables. Every project keeps its own colours, and every address that worked before still works. Everything up to 3.147.0 is in it. Where the entries below name a page or a button, it can have a plainer name now.
+A new design for the home page and all eleven projects. They share one frame: the same bar, titles, fonts, buttons and tables. Every project keeps its own colours, and every address that worked before still works. Everything up to 3.150.0 is in it. Where the entries below name a page or a button, it can have a plainer name now.
 
 ### Home
 - Seven projects have a picture and one or two plain sentences each, the four younger ones stand below them as cards, and the private ones are a list of names. How the first version was built stands behind a line that opens.
@@ -96,6 +96,42 @@ A new design for the home page and all eleven projects. They share one frame: th
 ### teddyOS
 - An empty desktop with the search as its only window, light and dark. Beside the answer stand the five things it understands, each with an example to press, and one line says what the real desktop would open.
 - Your files, Permissions and Install have addresses of their own, and what is found in your own files comes before the web.
+
+## 3.150.0 (2026-12-24)
+
+- tSearch says what fuel costs: "τιμή βενζίνης", "diesel price in Germany", "τιμή πετρελαίου θέρμανσης", "lpg price greece". The answer has the average price of the week, the one of a week and a year before, the place among the countries of the European Union, the highest price since the list began and a line of three years. "Cheapest petrol in Europe" puts all countries in order, "petrol price Italy vs Greece" two next to each other
+- tSearch counts the fuel of a drive ("fuel cost 500 km") with the average price in Greece of that week, for petrol and diesel, instead of a guess
+- A new collector, `scripts/fuel.mjs`, reads the prices once a week from the Weekly Oil Bulletin of the European Commission (CC BY 4.0). `scripts/lib/sheet.mjs` reads the Excel file without a library
+- tSearch knows nine more things that people ask about their health, with the pages of the NHS and the Irish HSE as the source: high and low blood pressure, constipation, a hangover, vertigo, irritable bowel, back pain, strep A, trouble sleeping and shingles. "How to fall asleep" and "πονάει η μέση μου τι κάνω" get steps, and the signs with which an ambulance is due stand below
+- tSearch counts the days of a cycle: "ovulation last period 10 December cycle 30", "πότε έχω ωορρηξία", "next period calculator". It is worked out in the browser
+- tSearch answers what whoever lives with an animal asks: "can dogs eat chocolate", "έφαγε ο σκύλος μου σταφύλια τι κάνω", "how long do cats live", "how long is an elephant pregnant". Four animal charities, the Royal Veterinary College and the Merck Veterinary Manual are the sources. For something dangerous the first line says to call a vet at once, and a food that they do not name gets no answer
+- tSearch knows the Greek school year: "πότε ανοίγουν τα σχολεία", "έχει σχολείο αύριο", "σχολικές αργίες", and the days of the Panhellenic exams of 2027, whole or for one subject
+- tSearch tells the steps beside the road, for a wheel and for jump leads: "πώς αλλάζω λάστιχο", "how to jump start a car"
+- "Next meteor shower", "πότε πέφτουν οι Περσείδες": the showers of 2027 with their best night, how many to expect and how much the moon disturbs
+- "ΕΝΦΙΑ" and "πότε λήγουν τα τέλη κυκλοφορίας" lead to the page of the tax office, with what being late costs a car. "Paper sizes", "bed sizes", "percentage of 45 out of 60", "length of a marathon", "distance of the penalty spot" and "rio carnival 2027" have an answer too
+- tSearch says when the big events of 2027 are: "next f1 race", "μαραθώνιος Αθήνας 2027", "Coachella 2027", "Φεστιβάλ Καννών 2027", "ΔΕΘ 2027", "when is the Met Gala", "world athletics championships 2027". Fifty events and the 24 races of Formula 1, each with its source. After the last day an event has no answer until the next date is known
+- "Πότε είναι οι εκλογές", "French election 2027", "next UK general election": the day where one is set, and that none is set where none is
+- World days: "world book day", "ημέρα της γυναίκας", "what world day is it today", "παγκόσμιες ημέρες Μαρτίου"
+- "ΦΠΑ", "ΦΠΑ στα βιβλία", "ΦΠΑ στα νησιά", "VAT in Germany" and "υψηλότερος ΦΠΑ στην Ευρώπη": the rates of the 27 countries of the European Union and of the United Kingdom, and what belongs to which rate in Greece
+- "Ευχές για το νέο έτος", "τι λέμε σε βάφτιση", "birthday wishes", "what do Greeks say at a wedding": the saying, when it is said and what it means, and a message to send, for thirteen occasions
+- "Λεκές από κόκκινο κρασί", "how to get blood out of a shirt", "σύμβολα πλυσίματος" and "how to tie a tie" have an answer
+- "Instagram post size", "YouTube thumbnail size", "business card size", "how deep is the ocean", "age of the Earth" and "how old is the universe" have one too
+- "Calories in a banana", "πόσες θερμίδες έχει ένα αυγό", "calories in a slice of bread", "θερμίδες σε 2 ποτήρια κρασί", "protein in 200 g of chicken breast", "foods high in iron" and "διατροφική αξία μπανάνας": what is in 123 foods, from FoodData Central of the United States Department of Agriculture
+- "Can you freeze milk", "μπορώ να βάλω το γάλα στην κατάψυξη", "how long does butter last", "fridge temperature" and "oven temperature conversion" have an answer
+- "pH scale", "pH λεμονιού", "offside rule", "roman numerals", "IBAN format Greece", "braille alphabet" and "Άννα σε μπράιγ" have an answer. An IBAN that somebody types is not looked at
+- "Why is the ocean salty", "how does wifi work", "why do onions make you cry", "why did the Challenger explode", "γιατί ο ουρανός είναι μπλε" and "πώς φτιάχνεται το γυαλί" get the sentence that answers. Before, about half of such questions got the wrong page or the wrong sentence: a product or a band of the same name, or what the thing causes instead of what causes it. tSearch now also tells "why is it called", "what is it for" and "how is it made" apart
+- "How to make tzatziki", "pancake recipe" and "συνταγή για μουσακά" show what you need and what to do, from the Wikibooks Cookbook, with grams, millilitres and Celsius behind the American measures
+- teddyOS answers questions itself: "15% of 80", "days until Easter", "who won Euro 2004", "πότε γιορτάζει η Μαρία", first aid, name days, public holidays and the other lists of tSearch. It asks no service for them, and says so when a question needs one, such as the weather
+- "What time is it" in tSearch counts the seconds again. The clock stood still
+- "Γιατί χασμουριόμαστε", "γιατί γαβγίζουν οι σκύλοι" and "γιατί βρέχει": when the Greek Wikipedia does not say, tSearch asks the English one. The words are translated with Wiktionary, and the card says which question it asked. A word that the dictionary does not have means no answer
+- The page of one named thing no longer answers for all of them: the Dead Sea for "why is the sea salty", the Bronze Age for "why do we age", the Chihuahua for "why do dogs bark"
+- "Where do penguins live", "πού ζουν οι πιγκουίνοι", "when did the dinosaurs go extinct", "ποιος έχτισε τον Παρθενώνα" and "which country has the most lakes" are answered with the sentences of whole Wikipedia pages when Wikidata has no answer. "Where" needs a sentence with a place, "when" one with a date, "who" one with a name that the question does not have, and "which" one that has everything the question asks for. When no sentence has it, nothing is shown
+
+## 3.149.0 (2026-12-24)
+
+- tSearch can search a third index with all other pages of the English Wikipedia, about 6.8 million, as soon as that is published. It stands on Cloudflare R2 at index.teddysearch.com and is made from Wikimedia's weekly files. The page says of which day the less known pages are. When that host does not answer, the 500,060 best known pages answer alone and the page says so. The map still shows only those.
+- tSearch understands long questions better, by general rules. The name of a page inside a question asks for that page: "who sang take me to church" is about Take Me to Church. A word is corrected in a longer question only when the corrected words find a page that fits better, so "gonna" stays "gonna". The best of the pages that come with the site counts by how much of the question it has.
+- Measured on 1,656 questions that people typed into Google (MKQA by Apple): the answer stands in the title or the opening of the first page for 25%, up from 18%, among the first three for 39%, up from 36%, and among the first ten for 50%, up from 48%. The 258 searches that the order was made with stay as good as they were, with 218 first.
 
 ## 3.147.0 (2026-12-24)
 

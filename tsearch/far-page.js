@@ -2,8 +2,8 @@
 import { h, fill } from '../assets/lib/dom.js';
 import { nf, pictures } from './chrome.js';
 import { sentences } from './engine.js';
-import { Wide, address } from './far.js';
-export { standing } from './far.js';
+import { Wide, address, basis } from './far.js';
+export { standing, basis } from './far.js';
 const HOUR = 36e5, short = (t, n) => (t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t);
 /** "3:00 PM", with the day when it is not today. In Greek "15:00". */
 export const clock = (t, now = new Date(), el = false) => (now.toDateString() === t.toDateString() ? '' : t.toLocaleDateString(el ? 'el-GR' : 'en-US', { month: 'long', day: 'numeric' }) + ', ') + t.toLocaleTimeString(el ? 'el-GR' : 'en-US', el ? { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' } : { hour: 'numeric', minute: '2-digit' });
@@ -16,24 +16,29 @@ const HAT = /^(?:(?:Για [^.]{2,120}?, δείτε[^.]*\.|Αυτό το λήμ�
 export const opening = t => (t || '').replace(HAT, '') || t || '';
 /** A page that only lists what its name can mean has no sentence that could be quoted. */
 export const meanings = t => /^[^.]{0,120}(?:(?:may|can|could) (?:also )?refer to|most (?:commonly|often) refers to|μπορεί να (?:αναφέρεται|σημαίνει))/.test(t);
-/** The line over the results. */
-const told = ({ pages, at }, s, el) => (el ? `Οι καλύτερες από ${pages.toLocaleString('el-GR')} σελίδες, από τη Βικιπαίδεια όπως ήταν στις ${clock(at, undefined, true)}, σε ${s.toLocaleString('el-GR', { maximumFractionDigits: 2 })} δευτερόλεπτα` : `The best of ${nf(pages)} pages, from Wikipedia as it was at ${clock(at)}, found in ${s.toFixed(2)} s`);
+/** "December 20", in Greek "20 Δεκεμβρίου". */
+export const day = (t, el = false) => t.toLocaleDateString(el ? 'el-GR' : 'en-US', { month: 'long', day: 'numeric' });
+/** What a number of pages is based on. The best known pages are at most some hours old, the others come from Wikimedia's weekly files. */
+export const asOf = ({ at, others }, el = false) => (el ? `από τη Βικιπαίδεια όπως ήταν στις ${clock(at, undefined, true)}${others?.at ? `, οι λιγότερο γνωστές όπως ήταν στις ${day(others.at, true)}` : ''}` : `from Wikipedia as it was at ${clock(at)}${others?.at ? `, the less known ones as of ${day(others.at)}` : ''}`);
 export class Large {
   constructor(E, wide = new Wide(E)) { this.E = E; this.wide = wide; }
   start() { return this.wide.start(); }
-  /** How many pages there are and when Wikipedia looked like this, from the small file that says so. */
-  async about() { const w = await this.wide.start(); return { pages: w.pagesNow, at: new Date(w.at) }; }
   /** { hits, marks, engine, raw, told }: the results of a search, as the page lists them. A page that this site has itself keeps its place in the map and its links there, with the newer text. What answers a question for the most of something is said in English, because only there the sentences are understood. */
   async search(q, o) {
     const t = performance.now(), r = await this.wide.search(q, o), hits = r.hits.map(x => { const { core, ...d } = clean(x.d); return { ...x, d: inGreek(core ? { ...core, b: d.b, g: d.g, time: d.time, page: d.page } : { ...d, i: -1, far: true }, r.el) }; });
-    return { ...r, hits, raw: r.ask ? r.hits : r.hits.map(x => ({ ...x, d: inGreek(clean(x.d), r.el) })).filter(x => !meanings(x.d.b)), told: told(this.wide, Math.max(0.01, (performance.now() - t) / 1000), r.el) };
+    return { ...r, hits, raw: r.ask ? r.hits : r.hits.map(x => ({ ...x, d: inGreek(clean(x.d), r.el) })).filter(x => !meanings(x.d.b)), told: this.told(r, Math.max(0.01, (performance.now() - t) / 1000)) };
+  }
+  /** The line over the results: what they were chosen from. When the host of the less known pages did not answer, they were not among it. */
+  told({ index, silent, el }, s) {
+    const { pages, at, others } = basis(index.now), none = silent && others, n = none ? pages - others.pages : pages, of = asOf({ at, others: none ? null : others }, el);
+    return el ? `Οι καλύτερες από ${n.toLocaleString('el-GR')} σελίδες, ${of}, σε ${s.toLocaleString('el-GR', { maximumFractionDigits: 2 })} δευτερόλεπτα${none ? `. Το ευρετήριο με τις ${others.pages.toLocaleString('el-GR')} λιγότερο γνωστές σελίδες δεν απάντησε.` : ''}` : `The best of ${nf(n)} pages, ${of}, found in ${s.toFixed(2)} s${none ? `. The index of ${nf(others.pages)} less known pages did not answer.` : ''}`;
   }
   /** Does a page among the results have each of these words? */
   has(r, words) { return r.hits.length > 0 && words.every(w => r.engine.pages(r.engine.stem(w)).length > 0); }
   /** The panel about a page that only the large index has, built like the one of the other pages. `el`: the search was in Greek. */
   panel(d, { live, go, open, index, el = false }) {
     const say = (en, gr) => (el ? gr : en), num = n => n.toLocaleString(el ? 'el-GR' : 'en-US'), about = h('span', {}, d.el ? say('From Wikipedia in Greek', 'Από τη Βικιπαίδεια') : say('From Wikipedia', 'Από τη Βικιπαίδεια στα αγγλικά')), en = d.en || (!d.el && d.t), pic = en && h('div', { class: 'pic' }), rel = h('div', { class: 'rel', hidden: true }), lang = d.el ? 'el' : null;
-    const box = h('aside', { class: 'kpanel' }, pic, h('h2', { lang }, d.t), h('div', { class: 'src' }, about), h('div', { class: 'lead', lang }, short(sentences(d.b)[0] || d.b, 330)), h('div', { class: 'acts' }, h('a', { class: 'btn sm', ...open(d) }, say('Wikipedia', 'Βικιπαίδεια')), h('a', { class: 'btn sm', href: 'all.html?focus=' + encodeURIComponent(d.t) }, say('On the map', 'Στον χάρτη'))), rel, h('div', { class: 'ov-note' }, say(`It is number ${num(this.wide.rank(d.page, index))} of ${num(this.wide.pages)}, the best known first.`, `Είναι στη θέση ${num(this.wide.rank(d.page, index))} από ${num(this.wide.pages)}, με πρώτες τις πιο γνωστές σελίδες.`)));
+    const box = h('aside', { class: 'kpanel' }, pic, h('h2', { lang }, d.t), h('div', { class: 'src' }, about), h('div', { class: 'lead', lang }, short(sentences(d.b)[0] || d.b, 330)), h('div', { class: 'acts' }, h('a', { class: 'btn sm', ...open(d) }, say('Wikipedia', 'Βικιπαίδεια')), this.wide.mapped(d.page, index) && h('a', { class: 'btn sm', href: 'all.html?focus=' + encodeURIComponent(d.t) }, say('On the map', 'Στον χάρτη'))), rel, h('div', { class: 'ov-note' }, say(`It is number ${num(this.wide.rank(d.page, index))} of ${num(this.wide.pages)}, the best known first.`, `Είναι στη θέση ${num(this.wide.rank(d.page, index))} από ${num(this.wide.pages)}, με πρώτες τις πιο γνωστές σελίδες.`)));
     this.wide.near(d.page, index).then(l => { if (!l.length) return; rel.hidden = false; fill(rel, h('div', { class: 'rel-h', lang: el ? 'el' : null }, say('Linked with', 'Συνδέεται με')), l.slice(0, 8).map(([, t]) => h('button', { class: 'kg-chip', type: 'button', onclick: () => go(t) }, short(t, 34)))); }, () => {});
     if (en) pictures([en]).then(m => { const p = m.get(en); if (!live()) return; if (p?.src) fill(pic, h('img', { src: p.src, alt: '', referrerpolicy: 'no-referrer', onerror: () => pic.remove() })); else pic.remove(); if (p?.about && !d.el) fill(about, p.about); }, () => pic.remove()); return box;
   }

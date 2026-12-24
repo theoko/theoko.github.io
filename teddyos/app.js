@@ -41,7 +41,7 @@ $('#folder').addEventListener('change', e => { const l = [...e.target.files], na
 // ---------- Search ----------
 const icon = d => h('svg', { class: 'icon', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d })), HERE = 'M5 12h13.5m-5.5-5.5 5.5 5.5-5.5 5.5', OUT = 'M8 16 16 8M9.5 8H16v6.5';
 const row = (title, sub, act, tag) => { const out = typeof act === 'string' && !/^\.\.|^#/.test(act), inside = [h('span', { class: 'grow' }, h('b', {}, title), tag && [' ', h('span', { class: 'tag' }, tag)], sub && h('small', {}, sub)), icon(out ? OUT : HERE)]; return typeof act === 'string' ? h('a', { class: 'line', href: act, ...(out ? away : {}) }, inside) : h('button', { class: 'line', type: 'button', onclick: act }, inside); };
-const SOURCE = { portal: 'Guide', 'your files': 'Your files', 'built-in': 'Help' }, web = (q, first) => row(`Search the web for “${q.length > 48 ? q.slice(0, 48).trimEnd() + '…' : q}”`, first ? 'Best for recipes, delivery, and places near you' : 'Opens tSearch, for what is not on this computer', `../tsearch/?q=${encodeURIComponent(q)}`);
+const SOURCE = { portal: 'Guide', 'your files': 'Your files', 'built-in': 'Help' }, web = (q, first, live) => row(`Search the web for “${q.length > 48 ? q.slice(0, 48).trimEnd() + '…' : q}”`, live ? 'tSearch answers this one itself and asks a service for it' : first ? 'Best for recipes, delivery, and places near you' : 'Opens tSearch, for what is not on this computer', `../tsearch/?q=${encodeURIComponent(q)}`);
 const found = r => row(r.title, r.snippet.replace(/\s+/g, ' ').slice(0, 160), () => reader(r), SOURCE[r.source]);
 async function copy(text, then) { try { await navigator.clipboard.writeText(text); toast(then); } catch { body.append(h('label', { class: 'f pad' }, 'The browser did not allow copying. Take it from here:', h('textarea', { rows: 8, readonly: true, value: text }))); } }
 
@@ -67,7 +67,7 @@ function goal(i) {
 }
 function idle() {
   lit(''); const on = [grants.files && `“${root}”`, grants.web && 'the guide', grants.help && 'built-in help'].filter(Boolean), off = [!grants.files && 'your files', !grants.web && 'search the web', !grants.help && 'built-in help'].filter(Boolean);
-  fill(body, h('p', { class: 'say' }, on.length ? 'Write what you want to do, in English or in Greek, or press one of the examples.' : 'Everything is turned off. Open Permissions to turn on what teddyOS may search.', on.length > 0 && ` Looking in: ${on.join(', ')}.`), h('div', { class: 'tries' }, [...(grants.files ? ['biggest files', 'how many files do I have', 'τι άλλαξα χθες'] : ['reply to my WhatsApp messages', 'πίτσα κοντά μου']), 'privacy'].map(q => h('button', { class: 'btn', type: 'button', lang: /[α-ω]/.test(q) ? 'el' : null, onclick: () => say(q) }, q))), off.length > 0 && h('div', { class: 'off' }, h('span', {}, `Turned off: ${off.join(', ')}`), h('a', { href: '#permissions' }, 'Change permissions')));
+  fill(body, h('p', { class: 'say' }, on.length ? 'Write what you want to do, in English or in Greek, or press one of the examples.' : 'Everything is turned off. Open Permissions to turn on what teddyOS may search.', on.length > 0 && ` Looking in: ${on.join(', ')}.`), h('div', { class: 'tries' }, [...(grants.files ? ['biggest files', 'how many files do I have', 'τι άλλαξα χθες'] : ['reply to my WhatsApp messages', 'πίτσα κοντά μου']), 'days until easter', 'privacy'].map(q => h('button', { class: 'btn', type: 'button', lang: /[α-ω]/.test(q) ? 'el' : null, onclick: () => say(q) }, q))), off.length > 0 && h('div', { class: 'off' }, h('span', {}, `Turned off: ${off.join(', ')}`), h('a', { href: '#permissions' }, 'Change permissions')));
 }
 /** Which of the five lines the words were taken for, and what the desktop does with such a request. Both stand on the page already. */
 function lit(kind) { const all = $$('#kinds button'), on = all.find(b => b.dataset.kind === kind); for (const b of all) b.setAttribute('aria-current', String(b === on)); if (on) $('#kinds').style.setProperty('--at', all.indexOf(on)); $('#there').hidden = !on; $('#there b + span').textContent = on?.dataset.there || ''; }
@@ -89,6 +89,8 @@ function stock(want, most = 30) {
 }
 /** A Greek request is understood by its English, and stays as it was typed. */
 const own = (i, query) => ({ ...i, query, options: i.options.map(o => ({ ...o, query })) });
+/** The answer itself, when the question has one that needs no service. The part of tSearch that knows them comes with the first question. */
+let knows = null; const theAnswers = () => (knows ||= import('./answers.js').catch(() => { knows = null; return null; })), day = () => new Date().toLocaleDateString('sv');
 /** Words that stand further inside a file than the search above looks. */
 async function deeper(q, seen, mine, none) {
   const spot = h('div', { 'aria-live': 'polite' }, wait('Reading the files to the end')); body.append(spot); let o; try { o = await (await theFrame()).deep(q, seen); } catch (e) { if (mine === turn) fill(spot, note(`The files were not read to the end: ${e.message}.`, true)); return; }
@@ -101,7 +103,9 @@ async function run(text) {
   if (help === null && grants.help) bad ||= 'The built-in help did not load.';
   const said = [bad && note(bad, true), still(), o.notes.map(t => note(t))], hits = o.results.map(found), also = name => hits.length > 0 && (o.results.some(r => r.source === 'your files') ? [head(name), hits] : h('details', { class: 'also' }, h('summary', {}, `${name}: ${many(hits.length, 'page')}`), hits)); const whole = grants.files && !bad && terms(q).length > 0, more = none => { if (whole) deeper(q, o.results.filter(r => r.source === 'your files').map(r => r.url), mine, none); }, none = !hits.length && !bad && note(terms(q).length ? ['Nothing found in what is turned on.', o.denied.length > 0 && [` Turned off: ${o.denied.join(', ').toLowerCase()}. `, h('a', { href: '#permissions' }, 'Change permissions')]] : 'Type a word to look for.');
   if (first) { fill(body, first, also('Also found'), said); return i.kind === 'project' ? undefined : more(); }
-  if (o.webFirst) { fill(body, web(q, true), said, also('Also on this computer')); return more(); } fill(body, hits, said, !whole && none); more(none); body.append(web(q));
+  const a = forced ? null : await theAnswers(), kind = a?.known(q, day()) || ''; if (mine !== turn) return; const told = kind === 'here' && a.answer(q, x => { ask.value = x; run(x); }, () => mine === turn);
+  if (told) { fill(body, told, said, also('Also found')); body.append(web(q)); return more(); }
+  if (o.webFirst || kind) { fill(body, web(q, true, kind), said, also('Also on this computer')); return more(); } fill(body, hits, said, !whole && none); more(none); body.append(web(q));
 }
 /** One result, whole. */
 async function reader(r) {
@@ -144,7 +148,7 @@ function show(v) { if (v === here()) draw(v); else location.hash = v; }
 addEventListener('hashchange', () => { draw(here()); scrollTo(0, 0); });
 for (const a of $$('.site-mark, #pages a')) a.addEventListener('click', () => { filter = ''; if (a.hash.slice(1) === here()) draw(here()); });
 for (const b of $$('.kinds button')) b.addEventListener('click', () => say($('q', b).textContent));
-let typing = 0; ask.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => run(ask.value), 160); }); $('#top').addEventListener('submit', e => { e.preventDefault(); clearTimeout(typing); run(ask.value); });
+let typing = 0; ask.addEventListener('input', () => { theAnswers(); clearTimeout(typing); typing = setTimeout(() => run(ask.value), 160); }); $('#top').addEventListener('submit', e => { e.preventDefault(); clearTimeout(typing); run(ask.value); });
 // The example makes room for whoever wants to write.
 ask.addEventListener('focus', () => { if (eg) run(ask.value = ''); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && view === 'search' && ask.value) { ask.value = ''; run(''); ask.focus(); } });
