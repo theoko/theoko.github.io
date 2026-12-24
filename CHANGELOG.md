@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.122.0 (2026-12-24)
+
+- Filing search shows what else stands in a quarterly report, for when you do not know which phrase to look for: 24 subjects, from doubt that the company can go on, impairments, lawsuits and loan conditions to buybacks, dividends and what it expects. Each sentence is told as a fact, as "there is none", or as something that could happen, and with the quarter before open it says what is new. It goes by words, so it misses what is told in other words. A spreadsheet has all of it.
+- Filing search opens PDF and Word files. Rows of tables stay rows, a paragraph that goes over the end of a page is one again, and a row label of two lines too. Tried with invented reports only.
+- The made-up example has an impairment, a buyback, a loan condition and a lawsuit, so that the new part has something to show.
+
 ## 3.121.0 (2026-12-24)
 
 - The home page and tSearch name five private projects, each with one line: Ergon, Agentic Fleet Sim, Downtime Watcher, Temporal Learning and Deisolate. There is no link and none of their code is here.

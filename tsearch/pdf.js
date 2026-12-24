@@ -101,19 +101,22 @@ const LATIN = 'ABEZHIKMNOPTYXovuɩµóí∆Ω', GREEK = 'ΑΒΕΖΗΙΚΜΝΟΡ�
 export const oneScript = t => (/[\u0370-\u03ff\u0269\u00b5\u2206\u2126]/.test(t) ? t.replace(/\p{L}+/gu, w => { let g = 0, l = 0; for (const c of w) { if (/[\u0370-\u03ff]/.test(c)) { if (!toLatin.has(c)) g++; } else if (!toGreek.has(c)) l++; } return g > l || (!l && /[\u0370-\u03ff]/.test(w)) ? Array.from(w, c => toGreek.get(c) || c).join('') : l && !g ? Array.from(w, c => toLatin.get(c) || c).join('') : w; }) : t);
 
 /** The lines of one page: { text, size, y }. */
-async function lines(d, page, fonts) {
+/** A number that stands alone in a column. */
+const FIGURE = /^\(?[$€£]?\s*\(?\s*(?:\d[\d,]*(?:\.\d+)?|[—–])\s*\)?\s*%?$/;
+/** With `cells` the columns of a table stay apart: a wide gap or a row of dots is a tab, when a number stands alone after it. Else it is a space, as after a bullet. */
+async function lines(d, page, fonts, cells) {
   const out = []; let line = null, unread = 0;
   // The pieces of one line can come in any order, and some programs draw a piece twice to make it bold.
-  const put = (text, size, x, y, end) => { if (!line || Math.abs(y - line.y) >= 0.45 * Math.max(size, line.size)) out.push((line = { bits: [], size: 0, y })); if (line.bits.some(b => b.text === text && Math.abs(b.x - x) < 0.1 * size)) return; line.bits.push({ text, size, x, end }); if (text.trim()) line.size = Math.max(line.size, size); };
-  const joined = l => { let t = '', at = 0; for (const b of l.bits.sort((p, q) => p.x - q.x)) { if (t && b.x - at > 0.17 * b.size && !/\s$/.test(t) && !/^\s/.test(b.text)) t += ' '; t += b.text; at = b.end; } return oneScript(t.replace(/\s+/g, ' ').trim()); };
+  const put = (text, size, x, y, end, bold) => { if (!line || Math.abs(y - line.y) >= 0.45 * Math.max(size, line.size)) out.push((line = { bits: [], size: 0, y })); if (line.bits.some(b => b.text === text && Math.abs(b.x - x) < 0.1 * size)) return; line.bits.push({ text, size, x, end, bold }); if (text.trim()) line.size = Math.max(line.size, size); };
+  const joined = l => { let t = '', at = 0; for (const b of l.bits.sort((p, q) => p.x - q.x)) { if (t && b.x - at > 0.17 * b.size && !/\s$/.test(t) && !/^\s/.test(b.text)) t += ' '; if (cells && t && b.x - at > 1.2 * b.size && b.text.trim()) t += '\t'; t += b.text; at = b.end; } const c = cells ? t.replace(/(?:\s?\.){5,}/g, '\t').split('\t').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean) : []; return c.slice(1).some(x => FIGURE.test(x)) ? oneScript(c.join('\t')) : oneScript(t.replace(/\s+/g, ' ').trim()); };
   const run = async (text, res, ctm, deep) => {
     const R = d.get(res) || {}, F = d.get(R.Font) || {}, X = d.get(R.XObject) || {}, r = new Reader(text), stack = []; let args = [], tm = ONE, lm = ONE, g = { ctm, size: 0, font: null, tc: 0, tw: 0, tz: 1, tl: 0, rise: 0 };
-    const move = (x, y) => { lm = tm = mul([1, 0, 0, 1, x, y], lm); }, show = s => { if (!g.font || typeof s !== 'string') return; let buf = ''; const a = mul(tm, g.ctm), size = g.size * Math.hypot(a[2], a[3]) || g.size; let adv = 0; for (const [t, w] of g.font(s)) { if (t == null) unread++; else buf += t; adv += ((w / 1000) * g.size + g.tc + (t === ' ' ? g.tw : 0)) * g.tz; } tm = mul([1, 0, 0, 1, adv, 0], tm); const b = mul(tm, g.ctm); if (buf) { const flat = Math.abs(a[1]) < Math.abs(a[0]) * 0.5; flat ? put(buf, size, a[4], a[5], b[4]) : put(buf, size, a[5], -a[4], b[5]); } };
+    const move = (x, y) => { lm = tm = mul([1, 0, 0, 1, x, y], lm); }, show = s => { if (!g.font || typeof s !== 'string') return; let buf = ''; const a = mul(tm, g.ctm), size = g.size * Math.hypot(a[2], a[3]) || g.size; let adv = 0; for (const [t, w] of g.font(s)) { if (t == null) unread++; else buf += t; adv += ((w / 1000) * g.size + g.tc + (t === ' ' ? g.tw : 0)) * g.tz; } tm = mul([1, 0, 0, 1, adv, 0], tm); const b = mul(tm, g.ctm); if (buf) { const flat = Math.abs(a[1]) < Math.abs(a[0]) * 0.5; flat ? put(buf, size, a[4], a[5], b[4], g.bold) : put(buf, size, a[5], -a[4], b[5], g.bold); } };
     for (let v; (v = r.next(false)) !== EOF;) {
       if (!(v instanceof Op)) { if (v !== CLOSE) args.push(v); if (args.length > 64) args.shift(); continue; } const [a, b] = args;
       switch (v.o) {
         case 'q': stack.push({ ...g }); break; case 'Q': g = stack.pop() || g; break; case 'cm': if (args.length >= 6) g.ctm = mul(args.slice(-6), g.ctm); break; case 'BT': tm = lm = ONE; break;
-        case 'Tf': { const ref = F[a?.n]; if (ref !== undefined) { const k = ref instanceof Ref ? ref.n : ref; if (!fonts.has(k)) fonts.set(k, await font(d, d.get(ref))); g.font = fonts.get(k); } g.size = Number(b) || 0; break; }
+        case 'Tf': { const ref = F[a?.n]; if (ref !== undefined) { const k = ref instanceof Ref ? ref.n : ref; if (!fonts.has(k)) fonts.set(k, await font(d, d.get(ref))); g.font = fonts.get(k); g.bold = cells && /bold|black|heavy/i.test(d.get(ref)?.BaseFont?.n || ''); } g.size = Number(b) || 0; break; }
         case 'Td': move(+a || 0, +b || 0); break; case 'TD': g.tl = -b || 0; move(+a || 0, +b || 0); break; case 'Tm': if (args.length >= 6) lm = tm = args.slice(-6); break; case 'T*': move(0, -g.tl); break; case 'TL': g.tl = +a || 0; break; case 'Tc': g.tc = +a || 0; break; case 'Tw': g.tw = +a || 0; break; case 'Tz': g.tz = (+a || 100) / 100; break;
         case 'Tj': show(a); break; case "'": move(0, -g.tl); show(a); break; case '"': g.tw = +a || 0; g.tc = +b || 0; move(0, -g.tl); show(args[2]); break;
         case 'TJ': for (const x of listed(a)) { if (typeof x === 'number') tm = mul([1, 0, 0, 1, (-x / 1000) * g.size * g.tz, 0], tm); else show(x); } break;
@@ -122,18 +125,20 @@ async function lines(d, page, fonts) {
       } args = [];
     }
   };
-  let all = ''; const c = d.get(page.Contents); for (const x of Array.isArray(c) ? c : [page.Contents]) all += latin(await d.data(x)) + '\n'; await run(all, page.Resources, ONE, 0); return { list: out.map(l => ({ text: joined(l), size: l.size, y: l.y })).filter(l => l.text), unread };
+  let all = ''; const c = d.get(page.Contents); for (const x of Array.isArray(c) ? c : [page.Contents]) all += latin(await d.data(x)) + '\n'; await run(all, page.Resources, ONE, 0); const list = out.map(l => ({ text: joined(l), size: l.size, y: l.y, ...(cells ? { from: Math.min(...l.bits.map(b => b.x)), to: Math.max(...l.bits.filter(b => b.text.trim()).map(b => b.end)), bold: l.bits.every(b => b.bold || !b.text.trim()) } : {}) })).filter(l => l.text);
+  // A line that ends long before the margin is the last one of its paragraph.
+  if (cells && list.length) { const left = Math.min(...list.map(l => l.from)), right = Math.max(...list.map(l => l.to)); for (const l of list) if (l.to < left + 0.7 * (right - left)) l.short = true; } return { list, unread };
 }
 
 const same = s => s.replace(/\d+/g, '#').toLowerCase();
 /** Lines to paragraphs: what stands at the top or the foot of most pages is left out, broken words are joined, and larger short lines are headings. */
 export function paragraphs(pages) {
   const often = new Map(); for (const l of pages) for (const t of new Set([...l.slice(0, 2), ...l.slice(-2)].map(x => same(x.text)))) often.set(t, (often.get(t) || 0) + 1); const repeats = (t, l) => pages.length > 3 && l.length > 6 && often.get(same(t)) > pages.length * 0.5, weight = new Map(); for (const l of pages) for (const x of l) { const k = Math.round(x.size * 2) / 2; weight.set(k, (weight.get(k) || 0) + x.text.length); } const body = [...weight].sort((a, b) => b[1] - a[1])[0]?.[0] || 0;
-  return pages.map(l => { const out = []; let last = null; l.forEach((x, i) => { const edge = i < 2 || i >= l.length - 2; if (edge && (repeats(x.text, l) || (l.length > 6 && /^(page |σελ(ίδα|\.) )?\d{1,4}( ?(\/|of|από) ?\d{1,4})?$/i.test(x.text) && pages.length > 1))) return; const head = x.size > body * 1.14 && x.text.length < 140, p = out.at(-1), gap = last ? last.y - x.y : 0, join = p && p.head === head && (!head || Math.abs(last.size - x.size) < 0.6) && gap > -0.5 * x.size && gap < 1.75 * Math.max(x.size, last.size); if (!join) out.push({ head, text: x.text }); else if (/\p{Ll}[-\u00ad]$/u.test(p.text) && /^\p{Ll}/u.test(x.text)) p.text = p.text.slice(0, -1) + x.text; else p.text += ' ' + x.text; last = x; }); return out; });
+  return pages.map(l => { const out = []; let last = null; l.forEach((x, i) => { const edge = i < 2 || i >= l.length - 2; if (edge && (repeats(x.text, l) || (l.length > 6 && /^(page |σελ(ίδα|\.) )?\d{1,4}( ?(\/|of|από) ?\d{1,4})?$/i.test(x.text) && pages.length > 1))) return; const head = x.size > body * 1.14 && x.text.length < 140, p = out.at(-1), gap = last ? last.y - x.y : 0, join = p && p.head === head && (!head || Math.abs(last.size - x.size) < 0.6) && gap > -0.5 * x.size && gap < 1.75 * Math.max(x.size, last.size) && !last.short && !last.bold === !x.bold && !x.text.includes('\t') && !last.text.includes('\t'); if (!join) out.push({ head, text: x.text, ...(x.bold ? { bold: true } : {}) }); else if (/\p{Ll}[-\u00ad]$/u.test(p.text) && /^\p{Ll}/u.test(x.text)) p.text = p.text.slice(0, -1) + x.text; else p.text += ' ' + x.text; last = x; }); return out; });
 }
-/** The text of a PDF: { pages: [[{ head, text }]], title }. Fails with a PdfError that says why when there is no text to read. */
-export async function readPdf(bytes, { most = 2000 } = {}) {
+/** The text of a PDF: { pages: [[{ head, text }]], title }. With `cells` the rows of tables are lines of their own with tabs between the columns, and `bold` marks what is bold from end to end. Fails with a PdfError that says why when there is no text to read. */
+export async function readPdf(bytes, { most = 2000, cells = false } = {}) {
   const d = await Doc.open(bytes), fonts = new Map(), got = []; let unread = 0; const pages = d.pages().slice(0, most); if (!pages.length) throw new PdfError('No page was found in this PDF.');
-  for (const p of pages) { const r = await lines(d, p, fonts); got.push(r.list); unread += r.unread; } const n = got.flat().reduce((s, l) => s + l.text.length, 0); if (!n) throw new PdfError(unread ? 'The letters of this PDF have no table, so its text cannot be read.' : 'This PDF has no text, only pictures.');
+  for (const p of pages) { const r = await lines(d, p, fonts, cells); got.push(r.list); unread += r.unread; } const n = got.flat().reduce((s, l) => s + l.text.length, 0); if (!n) throw new PdfError(unread ? 'The letters of this PDF have no table, so its text cannot be read.' : 'This PDF has no text, only pictures.');
   const t = d.get(d.get(d.trailer.Info)?.Title), title = typeof t === 'string' ? (t.startsWith('\xfe\xff') ? utf16(t.slice(2)) : ansi.decode(raw(t))).trim() : ''; return { pages: paragraphs(got), title, unread };
 }
