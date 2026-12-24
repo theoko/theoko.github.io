@@ -32,5 +32,5 @@ test('weather codes have words, and night has its own sky', () => { assert.equal
 test('instant: a year in words or in the middle of a question about a day', () => {
   const on = q => { const r = instant(q, '2026-12-24'); return r && (r.date || r.orthodox); };
   for (const [q, day] of [['τι μέρα πέφτει φέτος η 25η Μαρτίου', '2026-03-25'], ['τι μέρα πέφτει η 28η Οκτωβρίου του χρόνου;', '2027-10-28'], ['τι μέρα πέφτει το 2027 η 25η Μαρτίου', '2027-03-25'], ['what day does christmas fall on this year?', '2026-12-25'], ['what day does christmas fall on in 2028', '2028-12-25'], ['when is thanksgiving next year', '2027-11-25'], ['πότε πέφτει φέτος το Πάσχα', '2026-04-12'], ['πότε ήταν πέρσι το Πάσχα', '2025-04-20'], ['when is easter next year', '2027-05-02'], ['when is easter', '2027-05-02'], ['πότε είναι φέτος τα Χριστούγεννα', '2026-12-25']]) assert.equal(on(q), day, q);
-  for (const q of ['best movies this year', 'who won the world cup in 2022', 'σεισμός το 1999', 'next year', 'φέτος']) assert.equal(instant(q, '2026-12-24'), null, q); assert.equal(instant('2026 στα λατινικά', '2026-12-24').answer, 'MMXXVI');
+  for (const q of ['best movies this year', 'who won the chess olympiad in 2022', 'σεισμός το 1999', 'next year', 'φέτος']) assert.equal(instant(q, '2026-12-24'), null, q); assert.equal(instant('2026 στα λατινικά', '2026-12-24').answer, 'MMXXVI');
 });

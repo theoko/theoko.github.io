@@ -76,4 +76,4 @@ export function basics(text) {
   return null;
 }
 /** The card. */
-export const basicCard = ({ say, big, note, link }) => ({ basic: (q, box) => { box.lang = q.el ? 'el' : 'en'; return [q.label, say(q.ask), big(q.answer), q.lines.map(l => say(l)), note(q.el ? 'Από: ' : 'From ', link(q.source[1], q.source[0]), '.')]; } });
+export const basicCard = ({ say, big, note, link }) => ({ basic: (q, box) => { box.lang = q.el ? 'el' : 'en'; return [q.label, say(q.ask), big(q.answer), q.lines.map(l => say(l)), note(q.el ? 'Από: ' : 'From ', ...[q.source, ...(q.also || [])].flatMap(([name, url], i) => [i ? ', ' : '', link(url, name)]), '.')]; } });

@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 3.134.0 (2026-12-24)
+
+- tSearch answers "πότε να πάω στην Κρήτη", "weather in Rome in May" and "does it snow in Athens": the usual weather of a place by month, from ten years of Open-Meteo's archive.
+- tSearch knows the champions of fifteen competitions and the Olympic Games: who won in a year, how often, and what comes next. The list was read on 24 December 2026, and the card says so once a newer winner may be missing.
+- tSearch answers "flag of Japan" with the flag from Wikipedia, and "what is a baby kangaroo called", "group of lions" and "τι φωνή κάνει ο γάιδαρος" from a list of words for animals.
+- tSearch answers "είναι ανοιχτά τα μαγαζιά την Κυριακή", "ποιες Κυριακές είναι ανοιχτά τα καταστήματα", "πότε αρχίζουν οι εκπτώσεις" and "ώρες κοινής ησυχίας" by the rules of the law, and gives the festive hours that the traders of Athens propose while they apply. Banks can be asked for one day.
+- tSearch names the official page for road tax, pensions, child benefit, Athens tickets, identity cards, criminal records, power cuts and trains in Greece. A pharmacy search with the name of a town no longer shows the list of Attica.
+- In "αποτελέσματα εκλογών" the word is a result and not an effect, and question words are no longer taken for places on a map.
+- tSearch answers "παγκόσμιο ρεκόρ μαραθωνίου" and "fastest man in the world" for 24 events of athletics, and "tallest man in the world", "πλουσιότερη χώρα του κόσμου", "highest grossing movie" and "ρεκόρ θερμοκρασίας Ελλάδα", each with the page it was read on.
+
 ## 3.133.0 (2026-12-24)
 
 - tSearch searches 500,000 pages of Wikipedia in place of 8,000: all of the Greek Wikipedia and the 300,000 English pages that most people read and most pages lead to. The pages that come with the site answer at once, and the best pages of the large index join them a moment later. Above the results stands how many pages were searched and when Wikipedia looked like this.
