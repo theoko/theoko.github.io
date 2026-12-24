@@ -8,10 +8,11 @@ export const place = (s, text) => h('a', { href: safeUrl(s.page.url + (s.part ? 
 /** A sentence with its number on the list. */
 export const quoted = (s, list) => h('p', { style: 'margin:6px 0 0' }, s.s, ' ', h('sup', {}, place(s, `[${list.findIndex(e => e.s === s.s) + 1}]`)));
 /** 'available', 'downloadable', 'downloading' or '' where there is none. */
-const model = async () => { try { const a = await globalThis.LanguageModel?.availability(EN); return a && a !== 'unavailable' ? a : ''; } catch { return ''; } };
-async function write(rules, prompt, down) {
+export const model = async () => { try { const a = await globalThis.LanguageModel?.availability(EN); return a && a !== 'unavailable' ? a : ''; } catch { return ''; } };
+/** Lets the model write. `down` hears how much of it is downloaded, 0 to 1, and `most` is where it is stopped. */
+export async function write(rules, prompt, down = () => {}, most = 1600) {
   const s = await LanguageModel.create({ initialPrompts: [{ role: 'system', content: rules }], ...EN, monitor: m => m.addEventListener('downloadprogress', e => down(e.loaded)) });
-  try { let text = ''; for await (const x of s.promptStreaming(prompt)) { text = x.startsWith(text) && text ? x : text + x; if (text.length > 1600) break; } return text.trim(); } finally { s.destroy(); }
+  try { let text = ''; for await (const x of s.promptStreaming(prompt)) { text = x.startsWith(text) && text ? x : text + x; if (text.length > most) break; } return text.trim(); } finally { s.destroy(); }
 }
 /** A place that stays empty until there is an answer. list: the numbered sentences, where `told` marks the ones that pass on a claim. more: words that the answer may use without a source, such as the question. */
 export function writer({ rules, prompt, list, more = '', live = () => true }) {

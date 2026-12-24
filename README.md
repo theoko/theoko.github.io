@@ -1,6 +1,6 @@
 # theoko.github.io
 
-My home page and ten projects that run in the browser. There is no server: GitHub Pages serves the files, and each app does its work on the visitor's device.
+My home page and eleven projects that run in the browser. There is no server: GitHub Pages serves the files, and each app does its work on the visitor's device.
 
 | Address | What it does | Where its data comes from |
 |---|---|---|
@@ -14,6 +14,7 @@ My home page and ten projects that run in the browser. There is no server: GitHu
 | [/filing-search/](https://theoko.github.io/filing-search/) | Finds the sentences of a quarterly report (10-Q) that name a phrase and state an amount. Shows what the filter left out and why, the same words in another order, what each limit would keep, and several companies side by side | A filing that you save from SEC EDGAR and open on the page. The example at the start is made up |
 | [/greece-news-sites/](https://theoko.github.io/greece-news-sites/) | The news sites of Greece in the order of how often they are opened in Greece, with the local papers of every region, two years of history, what went up or down in a year, and a look at any other site | The Chrome UX Report by Google (CC BY 4.0) from the monthly files of the Internet Health Report, Wikidata, and a list made by hand; collected when a new month is out |
 | [/supportbot/](https://theoko.github.io/supportbot/) | Answers questions about FastAPI with the part of its documentation that says it, the code and a link, and admits it when the docs have no answer; runs 54 questions with known answers to show how often it finds the right page; reads the Markdown docs of any public repository or your own files | The documentation of FastAPI (MIT) at the commit that the project uses, kept in `assets/vendor/fastapi-docs` and written there by `scripts/docs.mjs`; other docs come from GitHub when you ask for them |
+| [/teddyos/](https://theoko.github.io/teddyos/) | The Search of teddyOS, a Linux desktop: understands goals such as "work on lantern" or "reply to my messages", searches a folder that you choose in a frame without a network, its own help and the pages of tSearch, and has a switch for each of them; drafts replies and never sends one; says how to run the real system | The rules, the ranking and the help of [teddyOS](https://github.com/theoko/os); your own folder, which stays on your device; the pages that tSearch has read |
 
 ## Work on it
 

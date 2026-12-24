@@ -12,10 +12,10 @@ export const PROJECTS = [
   { id: 'filing-search', name: 'Filing search', about: 'Opens a company’s quarterly report and finds the sentences that name a phrase and state an amount, with the ones that the filter lost.', keys: 'filing search 10-q sec edgar tariff refund quarterly report sentences python' },
   { id: 'greece-news-sites', name: 'Greece news sites', about: 'The news sites of Greece in the order of how often they are opened in Greece, with the local papers of every region and what went up or down in a year.', keys: 'greek news media newspapers local list ranking python εφημεριδεσ ειδησεισ τοπικα νεα' },
   { id: 'supportbot', name: 'supportbot', about: 'Answers questions about FastAPI, or about the docs of any public repository, with the part of the documentation that says it, and admits it when there is none.', keys: 'support bot llm app build claude rag bm25 fastapi documentation docs questions episodes python' },
+  { id: 'teddyos', name: 'teddyOS', about: 'A Linux desktop that starts with a question. Its Search runs in the browser, over your own folder, its help and what tSearch has read.', keys: 'os operating system linux debian desktop gnome utm virtual machine iso intent permissions' },
 ];
 /** Work that is public on GitHub and has no page here. `old`: finished and archived. Its name is a common word in most cases, so it is found on the projects tab only. */
 export const CODE = [
-  { repo: 'os', name: 'teddyOS', about: 'A Linux desktop for every day: Debian with its own search, dock and apps, started in a virtual machine or from a live image.', keys: 'os operating system linux debian desktop gnome utm virtual machine iso' },
   { repo: 'Kallendr', name: 'Kallendr', about: 'A calendar app for teams.', keys: 'calendar teams android', old: 1 },
   { repo: 'socket-radar-web', name: 'socket-radar', about: 'Reads and steers a radar built on an Arduino Uno from the browser.', keys: 'arduino uno radar socket.io', old: 1 },
   { repo: 'GameEngine', name: 'GameEngine', about: 'A game engine in Java on OpenGL.', keys: 'java opengl game engine', old: 1 },

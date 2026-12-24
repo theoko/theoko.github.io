@@ -1,6 +1,6 @@
 # theoko.github.io
 
-Home page and ten browser apps, served by GitHub Pages from `master`. Merging to `master` publishes.
+Home page and eleven browser apps, served by GitHub Pages from `master`. Merging to `master` publishes.
 
 ## Rules
 

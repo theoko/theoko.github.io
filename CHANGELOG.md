@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 3.65.0 (2026-12-24)
+
+- New: [teddyOS](https://theoko.github.io/teddyos/), a Linux desktop that was public as code only. Its Search now runs in the browser: write what you want to do, such as "work on lantern", "reply to my messages" or a question. It decides with the same rules and ranks with the same formula as the original, which a test compares on 132 questions.
+- Your files: choose a folder and search its text files. They are read in a frame whose requests the browser refuses, and a button tries that lock in front of you. Nothing is changed in the folder, and the page forgets it when it is closed.
+- Permissions work as in the original: built-in help, your files and the web each have a switch, and the page says which of them is a lock and which is only a switch. The web is the pages that tSearch has read, searched on your device.
+- Help with replies on WhatsApp, LinkedIn and email: paste a message and take the request to the assistant that you use, or let Chrome's own model draft two replies on the device. It never sends anything.
+- With this every project that the home page names, coursework aside, can be opened and used.
+
 ## 3.64.0 (2026-12-24)
 
 - New: [supportbot](https://theoko.github.io/supportbot/), which was public as code only. Ask about FastAPI in your own words and read the part of the documentation that answers, with its code and a link. The first version needs a key and Claude for every answer; this page needs neither, and hands the question with its sources over to Claude on request.
