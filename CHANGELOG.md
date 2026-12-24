@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.94.0 (2026-12-24)
+
+- tSearch answers where, when and how long: "where is Ithaca" with a link to the map, "when was the battle of Marathon", "when did the war end", "how long did the Peloponnesian War last". Also "who won Euro 2004", "who owns YouTube" and "who killed Julius Caesar". The answers come from Wikidata, and the same works in Greek: "πού βρίσκεται η Ιθάκη;", "πόσο διήρκεσε ο πόλεμος".
+- tSearch answers questions for a number, such as "how many islands does Greece have", "how deep is the ocean" and "πόσα οστά έχει το ανθρώπινο σώμα", with the sentence of Wikipedia that has the number and names what is counted. A year does not count as a number, and a question about depth or heat wants the measure beside it.
+- When Wikidata has no answer to a question, tSearch reads the pages of Wikipedia for it before it gives up.
+
 ## 3.93.0 (2026-12-24)
 
 - tSearch answers questions with yes or no: "is Sydney the capital of Australia", "did Shakespeare write Hamlet", "is Cyprus in the EU", "was Einstein born in Germany", "is Bob Dylan still alive". The answer comes from Wikidata, with what it says instead when the answer is no. The same works in Greek: "είναι η Αθήνα πρωτεύουσα της Ελλάδας;", "ζει ο Μπομπ Ντίλαν;".
