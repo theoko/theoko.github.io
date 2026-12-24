@@ -15,6 +15,16 @@ DESCRIPTION:Greek Community Of Toronto
 URL:https://www.greekcommunity.org/blog/2027-nye-party
 END:VEVENT
 BEGIN:VEVENT
+UID:1vtkpew-1u6u67q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T140000Z
+DTEND:20270103T170000Z
+SUMMARY:Before Theophany
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintstoronto.ca/services-events/theophany-w6srt-y6gmp-
+ e2jdy-xhhf5-daa2g-7h47j
+END:VEVENT
+BEGIN:VEVENT
 UID:1rdcyno-1159ne8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270306
@@ -23,5 +33,32 @@ SUMMARY:13th Annual APOKRIES Dinner Dance Fundraiser
 DESCRIPTION:Greek Community Of Toronto
 URL:https://www.greekcommunity.org/blog/13th-annual-apokries-dinner-dance-
  fundraiser
+END:VEVENT
+BEGIN:VEVENT
+UID:cn3tfa-iohayo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270321T154500Z
+DTEND:20270321T160000Z
+SUMMARY:Procession of the Icons
+DESCRIPTION:Greek Orthodox Church of Prophet Elias
+URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:1u9xybw-1sr0q46@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T020000Z
+DTEND:20270430T035500Z
+SUMMARY:Decorating Epitafio
+DESCRIPTION:Greek Orthodox Church of Prophet Elias
+URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jczfmk-1gtii2a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270501T110000Z
+DTEND:20270501T123000Z
+SUMMARY:Extended Holy Communion for those who work
+DESCRIPTION:Greek Orthodox Church of Prophet Elias
+URL:https://prophetelias.ca/
 END:VEVENT
 END:VCALENDAR

@@ -48,6 +48,27 @@ URL:https://www.holyapostlesgo.org/events-1/vasilopita-celebration-in-hono
  r-of-st-basil
 END:VEVENT
 BEGIN:VEVENT
+UID:1enhs9l-aqxhv2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T193000Z
+DTEND:20270107T200000Z
+SUMMARY:Yiayia's Luncheon
+LOCATION:BAY CAFE\, 1900 W Nickerson St\, Seattle\, WA 98119
+DESCRIPTION:Thursday\, January 7th\, 11:30am BAY CAFE\, 1900 W Nickerson S
+ t\, Seattle\, WA …\nSaint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ta6x48-aqxhv2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T193000Z
+DTEND:20270107T203000Z
+SUMMARY:Yiayias & Friends Luncheon @ Bay Cafe
+LOCATION:1900 W Nickerson St\, Seattle WA 98119\, United States
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:4gspbd-qsh1ee@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T200000Z
@@ -68,6 +89,17 @@ DTSTART:20270117T193000Z
 DTEND:20270117T194500Z
 SUMMARY:Cutting of the Vasilopita!
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1esao2h-ghz3ia@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T200000Z
+DTEND:20270121T210000Z
+SUMMARY:Papouthes & Friends Luncheon
+LOCATION:14 Carrot Cafe\, 2305 Eastlake Ave E\, Seattle WA 98102\, United 
+ States
+DESCRIPTION:14 Carrrot\nSaint Demetrios Greek Orthodox Church
 URL:https://www.saintdemetrios.com/
 END:VEVENT
 BEGIN:VEVENT

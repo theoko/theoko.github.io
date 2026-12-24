@@ -405,17 +405,6 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:14f5tsw-1baq4qj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270104T230000Z
-DTEND:20270105T000000Z
-SUMMARY:Annual Metropolis Vasilopita Blessing
-LOCATION:Greek Orthodox Church of St. George (Piscataway\, New Jersey) 110
- 1 River Rd\, Piscataway\, NJ 08854\, United States
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1wgu35s-1hv3a78@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270104T230000Z

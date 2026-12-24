@@ -15,19 +15,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:ufx11t-2fy7ru@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T170000Z
-DTEND:20261224T181500Z
-SUMMARY:Royal Hours of the Nativity
-LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
- eline\, WA 98133\, USA
-DESCRIPTION:On Christmas Eve morning\, hear the prophecies and Gospel read
- ings of the Royal Hours as the Church keeps watch for Christ's birth.\nHo
- ly Apostles Orthodox Church
-URL:https://www.holyapostlesgo.org/events-1/royal-hours-2026-12-24
-END:VEVENT
-BEGIN:VEVENT
 UID:1k8z0ey-1nryxuo@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T173000Z
@@ -346,6 +333,27 @@ DESCRIPTION:The day after Theophany\, honor St. John the Forerunner\, last
 URL:https://www.holyapostlesgo.org/events-1/synaxis-of-st-john-the-baptist
 END:VEVENT
 BEGIN:VEVENT
+UID:1enhs9l-aqxhv2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T193000Z
+DTEND:20270107T200000Z
+SUMMARY:Yiayia's Luncheon
+LOCATION:BAY CAFE\, 1900 W Nickerson St\, Seattle\, WA 98119
+DESCRIPTION:Thursday\, January 7th\, 11:30am BAY CAFE\, 1900 W Nickerson S
+ t\, Seattle\, WA …\nSaint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ta6x48-aqxhv2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T193000Z
+DTEND:20270107T203000Z
+SUMMARY:Yiayias & Friends Luncheon @ Bay Cafe
+LOCATION:1900 W Nickerson St\, Seattle WA 98119\, United States
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:10qndi8-1l9m8hs@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270109T020000Z
@@ -441,6 +449,19 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1bzxype-1b4e431@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T163000Z
+DTEND:20270117T190000Z
+SUMMARY:Feast of St. Anthony the Great
+LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
+ eline\, WA 98133\, USA
+DESCRIPTION:Honor St. Anthony the Great\, the Father of monasticism\, who 
+ gave away everything to follow Christ into the Egyptian desert.\nHoly Apo
+ stles Orthodox Church
+URL:https://www.holyapostlesgo.org/events-1/feast-of-st-anthony-the-great
+END:VEVENT
+BEGIN:VEVENT
 UID:1r5oc03-il22bg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T163000Z
@@ -484,6 +505,17 @@ DTEND:20270121T030000Z
 SUMMARY:Paraklesis
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1esao2h-ghz3ia@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T200000Z
+DTEND:20270121T210000Z
+SUMMARY:Papouthes & Friends Luncheon
+LOCATION:14 Carrot Cafe\, 2305 Eastlake Ave E\, Seattle WA 98102\, United 
+ States
+DESCRIPTION:14 Carrrot\nSaint Demetrios Greek Orthodox Church
+URL:https://www.saintdemetrios.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1wbzamo-6w9dc@greek-community-events
