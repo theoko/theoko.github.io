@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 3.83.0 (2026-12-24)
+
+- tSearch says who has a name day: «ποιος γιορτάζει σήμερα», «εορτολόγιο αύριο», «τι γιορτάζουμε στις 28 Οκτωβρίου», "whose name day is it today", for a day or for a week. A new list has the saints with a fixed date that Greek Events does not have, so «πότε γιορτάζει η Ευγενία» has an answer too.
+- tSearch knows the hours of the New York stock market: "is the stock market open on Christmas Eve", "what time does Wall Street close today", "stock market holidays 2027". The times are also shown on the visitor's own clock. They are worked out from the rules of the exchange, and a test compares three years with the calendar that the exchange published.
+- tSearch says so when no page has the thing that a question is about. «Γιατί κόβουμε βασιλόπιτα» showed the page about Sun Yat-sen, and "how is halloumi made" the one about butter.
+- tSearch no longer takes new words for slips of others. "How does wifi work" was read as "how does wife work", and matcha, paella, Kindle, Patreon and almost thirty more had the same fault.
+
 ## 3.82.0 (2026-12-24)
 
 - tSearch answers the questions of the season. "Christmas liturgy in Astoria", "Greek Orthodox church Christmas Eve Boston" and "Epiphany Tarpon Springs" had no answer. It knows the days of the great feasts, from Christmas and Theophany to Clean Monday, Easter and Ohi Day, in both languages.

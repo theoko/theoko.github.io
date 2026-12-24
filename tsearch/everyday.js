@@ -113,4 +113,8 @@ welder whale wheelbarrow wheelchair wheeze wheezing whine whip whiplash whipped 
 windmill windowsill windpipe windscreen windshield windy wink wipe wise wish wishbone witch witty wizard wobbly wolf wolverine wombat wonder wonderful woodchuck woodpecker woodpile woodworker
 wool work workbench workbook workout workshop worm worried worry worthless wrap wreath wreck wren wrench wrestle wriggle wring wrinkle wrinkled wrist wristband wristwatch write writer
 xylophone yacht yank yardstick yarn yawn yawning yearbook yeast yell yelp yodel yoga yogurt yolk yummy zany zebra zest zipline zipper zookeeper zoom zucchini
+
+advil airbnb airtag asana barre bibimbap bluetooth boba bourbon brie brunch bumble burrata chai chatbot chatgpt churros creatine crossfit discord doner duolingo emoji espresso falafel fitbit framer gluten gnocchi
+grindr gyros halloumi harissa hashtag hummus instagram keto kettlebell kimchi kindle klarna kombucha latte llama macaron martini matcha monzo mozzarella naan netflix ozempic padel paella patreon peloton pickleball
+pilates podcast ramen revolut risotto robinhood samosa selfie shawarma shein siri skyscanner smartphone smartwatch spotify strava sushi tamale temu tequila tiktok tiramisu tofu treadmill twitch vegan venmo vimeo wifi
 `.trim().split(/\s+/).map(stem));

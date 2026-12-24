@@ -29,6 +29,10 @@ const term = w => (isGreek(w) ? root(w) : stem(w));
 /** What the question is about, without the words that only ask. */
 export const terms = query => [...new Set((/\p{Script=Greek}/u.test(query) ? words(query).filter(w => !ASKING.has(w)).map(term) : tokens(query).filter(w => !ASKING.has(w))))];
 
+const VERB = /(?:ει|εισ|ου[νμ]ε?|[αοεω]με|α?νε|[αε]ται|νται|μαστε|ηκ(?:ε|αν)|[σξψ](?:ε|αν))$/;
+/** The things in a question that no page has: "βασιλόπιτα" of "γιατί κόβουμε βασιλόπιτα". `odd` tells of a word whether no page has it. A Greek verb that no page has in this form ("πεθαίνουν") does not count as long as a page has another word of the question. */
+export function unread(query, odd) { const l = words(query).filter(w => terms(w).length), out = l.filter(odd), things = out.filter(w => !isGreek(w) || !VERB.test(w)); return out.length === l.length ? things.length ? things : out : things; }
+
 /** Pages say it with other words than a question does: Rome fell, and its page speaks of a collapse. */
 const ALSO = Object.fromEntries([['fall', 'fell', 'collapse', 'decline', 'downfall', 'dissolution', 'breakup'], ['leave', 'left', 'withdrawal', 'withdraw', 'exit', 'brexit'], ['begin', 'began', 'start', 'origin', 'outbreak'], ['die', 'died', 'death', 'extinct', 'extinction'], ['sink', 'sank', 'sunk', 'sinking'], ['win', 'won', 'victory'], ['lose', 'lost', 'defeat'], ['build', 'built', 'construction', 'constructed'], ['kill', 'killed', 'assassination', 'murder'], ['britain', 'uk', 'british', 'kingdom'], ['america', 'us', 'american'], ['eat', 'feed', 'diet', 'food'],
   ['επεσε', 'πτωση', 'αλωση', 'καταρρευση'], ['πεθανε', 'θανατοσ', 'πεθαναν', 'πεθαινουν', 'πεθαινει', 'θνησιμοτητα'], ['αρχισε', 'ξεκινησε', 'εναρξη'], ['χτιστηκε', 'κατασκευαστηκε', 'οικοδομηθηκε', 'ανεγερση', 'κατασκευη'], ['καταστραφηκε', 'καταστροφη'], ['μπλε', 'γαλαζιο', 'γαλανοσ', 'γαλαζιοσ']].flatMap(l => l.map(w => [term(w), l])));

@@ -1,6 +1,6 @@
 // The card above the results that answers the question itself. See instant.js for what counts as a question.
 import { h, fill, getJson } from '../assets/lib/dom.js';
-import { instant, sky, fahrenheit } from './instant.js'; import { ahead, byLetters, citiesOf, inFull, unbent } from './zones.js'; import { clockCards, manyTimes } from './clock-card.js'; import { handyCards } from './handy-card.js';
+import { instant, sky, fahrenheit } from './instant.js'; import { ahead, byLetters, citiesOf, inFull, unbent } from './zones.js'; import { clockCards, manyTimes } from './clock-card.js'; import { handyCards } from './handy-card.js'; import { bellCard } from './bell-card.js';
 
 const ext = { target: '_blank', rel: 'noopener' }, long = s => new Date(s + 'T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }), greek = s => /\p{Script=Greek}/u.test(s), fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const short = s => long(s).replace(/^\w+, /, ''), first = s => (s ? s[0].toUpperCase() + s.slice(1) : ''), count = (n, one) => `${n.toLocaleString('en-US')} ${one}${n === 1 ? '' : 's'}`, away = n => (n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : `${count(Math.abs(n), 'day')} ${n < 0 ? 'ago' : 'from today'}`);
@@ -31,6 +31,9 @@ const CARDS = {
   on: q => ['DATE', say(first(q.said) || short(q.date), ':'), big(long(q.date)), q.days && !/ (from today|ago)$/.test(q.said) ? say(away(q.days)) : '', q.note && note(q.note)],
   span: q => ['DATE', say(`${long(q.from)}, to ${long(q.to)}:`), big(`${count(q.days, 'day')}`), q.days > 6 && say('That is ', weeks(q.days), '.'), note('The last day is not counted.', q.note ? ` ${q.note}` : '')],
   names: q => ['NAME DAY', q.days.map(d => [say(d.title, ':'), big(long(d.date)), say(away(d.days))]), note('From the feasts in ', h('a', { href: '../greek-events/' }, 'Greek Events'), '. Some names have other days too.')],
+  // Everybody with a name day on a day or in a week, in the letters of the question
+  nameday: q => ['NAME DAYS', q.from !== q.to ? q.list.map(f => say(h('b', {}, long(f.date).replace(/, \d{4}$/, '')), ': ', [f.names[q.lang], f.title?.[q.lang]].filter(Boolean).join('. '))) : [say(long(q.from), ':'), q.list.length ? q.list.map(f => [big(f.names[q.lang] || f.title[q.lang]), f.names[q.lang] && f.title && say(f.title[q.lang])]) : big('No name in this list')],
+    !q.list.length && q.next && say('The next one is on ', h('b', {}, long(q.next.date)), ': ', q.next.names[q.lang], '.'), note('From the feasts in ', h('a', { href: '../greek-events/' }, 'Greek Events'), ' and a list of saints with a fixed date. A day can have more names, and some names have another day too.')],
   clocks: q => ['CLOCKS', [[q.eu, 'Greece, with the rest of the European Union', 'In Greece 3:00 becomes 4:00', 'In Greece 4:00 becomes 3:00'], [q.us, 'Most of the United States', '2:00 becomes 3:00', '2:00 becomes 1:00']].map(([l, where, forward, back]) => [say(where, ':'), l.map(x => [big(long(x.date)), say(x.way === 'forward' ? forward : back, '.')])])],
   easter: q => [`${(q.name || 'Easter').toUpperCase()} ${q.year}`, big(long(q.orthodox).replace(/, \d{4}$/, '')), say(q.orthodox === q.western ? 'Orthodox and Western churches celebrate together.' : [q.name ? `${q.name} in the Orthodox Church.` : 'Orthodox Easter.', ' The Western churches celebrate on ', h('b', {}, long(q.western).replace(/, \d{4}$/, '')), '.'])],
   money: (q, box) => {
@@ -59,9 +62,9 @@ const CARDS = {
     }).catch(() => gone(box)); return ['MEANING', body];
   },
   ...clockCards({ find, gone, called, say, big, note, source: ['Places from ', link('https://open-meteo.com/', 'Open-Meteo'), ', clocks from your device.'] }),
-  ...handyCards({ find, gone, called, say, big, note, link }),
+  ...handyCards({ find, gone, called, say, big, note, link }), ...bellCard({ say, big, note, link }),
 };
 /** { settled, el } for a search that has an answer of its own, else null. Settled means that the answer is certain at once, so the page adds no overview of its own. */
 export function card(query, go, live) {
-  const q = instant(query, today()); if (!q) return null; const el = h('div', { class: 'overview instant', role: 'region', 'aria-label': 'Answer' }), [label, ...body] = CARDS[q.kind](q, el, go, live); fill(el, h('div', { class: 'ov-label' }, '✦ ' + label), body); return { settled: /^(sum|unit|money|days|on|span|names|clocks|easter|handy|chance|timer|moon)$/.test(q.kind), el };
+  const q = instant(query, today()); if (!q) return null; const el = h('div', { class: 'overview instant', role: 'region', 'aria-label': 'Answer' }), [label, ...body] = CARDS[q.kind](q, el, go, live); fill(el, h('div', { class: 'ov-label' }, '✦ ' + label), body); return { settled: /^(sum|unit|money|days|on|span|names|nameday|bell|clocks|easter|handy|chance|timer|moon)$/.test(q.kind), el };
 }
