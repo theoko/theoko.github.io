@@ -181,6 +181,16 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:vt1xjq-c54kl3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T003000Z
+DTEND:20261225T013000Z
+SUMMARY:Christmas Eve Service
+LOCATION:518-530 Ponca Street\, Baltimore
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:agvrja-1osgeri@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261225
@@ -227,6 +237,17 @@ DESCRIPTION:Parish Council Support\nCathedral of the Annunciation Greek Or
 URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:13v833a-bligtm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T133000Z
+DTEND:20261225T143000Z
+SUMMARY:The Holy Nativity The birth of our Lord and Savior Jesus Christ\, 
+ ORTHROS
+LOCATION:518-530 Ponca Street\, Baltimore
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:dey4py-17nkem@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T133000Z
@@ -244,6 +265,16 @@ DTEND:20261225T153000Z
 SUMMARY:Orthros
 DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://www.saint-katherines.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:34i578-1593n8v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T143000Z
+DTEND:20261225T153000Z
+SUMMARY:Divine Liturgy
+LOCATION:518-530 Ponca Street\, Baltimore
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:lv09ut-1l1vbov@greek-community-events
@@ -1545,10 +1576,10 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://www.saint-katherines.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:p0ks5i-mph01f@greek-community-events
+UID:51hl28-1cqto0l@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270119T133000Z
-DTEND:20270119T160000Z
+DTSTART:20270119T140000Z
+DTEND:20270119T163000Z
 SUMMARY:Orthros & Divine Liturgy for St. Makarios and St. Mark of Ephesus
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
@@ -1563,10 +1594,10 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:10msgoq-2ikv6@greek-community-events
+UID:tc3fc4-ov4prg@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270121T140000Z
-DTEND:20270121T163000Z
+DTSTART:20270121T133000Z
+DTEND:20270121T160000Z
 SUMMARY:Orthros & Divine Liturgy for St. Maximus the Confessor
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
@@ -1789,9 +1820,9 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:e7vfzj-ymqcza@greek-community-events
+UID:nq2ha9-rc1bmo@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270125T140000Z
+DTSTART:20270125T133000Z
 DTEND:20270125T160000Z
 SUMMARY:Orthros & Divine Liturgy for St. Gregory the Theologian
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
@@ -1907,6 +1938,15 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:q0jtbm-8v7sbe@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T133000Z
+DTEND:20270130T160000Z
+SUMMARY:Orthros & Divine Liturgy for the Three Hierarchs
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterpaul.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:12dodf0-1ifcue6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T133000Z
@@ -1914,15 +1954,6 @@ DTEND:20270130T143000Z
 SUMMARY:Orthros: Feast of the Three Hierarchs
 DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:o48s64-ae4i3o@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270130T140000Z
-DTEND:20270130T160000Z
-SUMMARY:Orthros & Divine Liturgy for the Three Hierarchs
-DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
-URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:15mo598-jmsxqy@greek-community-events

@@ -93,6 +93,16 @@ DESCRIPTION:Θεία Λειτουργία 9:30 π.μ.\nSaint Demetrios Gre
 URL:https://www.stdemetrioschicago.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1o3x5tu-1fhrj2f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261223T154500Z
+DTEND:20261223T164500Z
+SUMMARY:Divine Liturgy
+LOCATION:1017 North LaSalle Drive\, Chicago
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciationcathedralchicago.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1fsnsou-inwuue@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261223T230000Z
@@ -1188,6 +1198,16 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:1ikfx1x-17055sw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T141500Z
+DTEND:20261227T164500Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Orthros begins at 8:15 am followed by the Divine Liturgy.\nAll
+  Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ikfx1x-w1417y@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T141500Z
@@ -1488,10 +1508,10 @@ DESCRIPTION:https://www.oca.org/saints/lives/2023/12/30\nHoly Taxiarhai an
 URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:3j94lh-179ypen@greek-community-events
+UID:1mserpv-4owa2x@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261230T160000Z
-DTEND:20261230T200000Z
+DTSTART:20261230T220000Z
+DTEND:20261231T030000Z
 SUMMARY:Prosphoro Workshop
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
@@ -2127,15 +2147,6 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
-UID:1vfkv7z-1pe7v3t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T141500Z
-DTEND:20270103T153000Z
-SUMMARY:Orthros
-DESCRIPTION:All Saints Greek Orthodox Church
-URL:https://www.allsaintsjoliet.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1vfkv7z-156hvh1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T141500Z
@@ -2154,6 +2165,16 @@ LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
  go\, IL 60614\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:q3cot0-1pe7v3t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T141500Z
+DTEND:20270103T164500Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Orthros begins at 8:15 am followed by the Divine Liturgy.\nAll
+  Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:q3cot0-8yo6mn@greek-community-events
@@ -3523,15 +3544,6 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
-UID:174tr0r-1dbk749@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T141500Z
-DTEND:20270110T153000Z
-SUMMARY:Orthros
-DESCRIPTION:All Saints Greek Orthodox Church
-URL:https://www.allsaintsjoliet.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:174tr0r-1rsswth@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T141500Z
@@ -3550,6 +3562,16 @@ LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
  go\, IL 60614\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1km4cp0-1dbk749@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T141500Z
+DTEND:20270110T164500Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Orthros begins at 8:15 am followed by the Divine Liturgy.\nAll
+  Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1km4cp0-1jp14ej@greek-community-events
@@ -4233,15 +4255,6 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
-UID:y0nr62-1etwth0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T141500Z
-DTEND:20270117T153000Z
-SUMMARY:Orthros
-DESCRIPTION:All Saints Greek Orthodox Church
-URL:https://www.allsaintsjoliet.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:y0nr62-1tfk9bc@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T141500Z
@@ -4260,6 +4273,16 @@ LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
  go\, IL 60614\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:9xvjmh-1etwth0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T141500Z
+DTEND:20270117T164500Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Orthros begins at 8:15 am followed by the Divine Liturgy.\nAll
+  Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:9xvjmh-1akv4ju@greek-community-events
@@ -5080,15 +5103,6 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
-UID:33nlmg-1ka950i@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270124T141500Z
-DTEND:20270124T153000Z
-SUMMARY:Orthros
-DESCRIPTION:All Saints Greek Orthodox Church
-URL:https://www.allsaintsjoliet.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:33nlmg-8w7r7a@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T141500Z
@@ -5107,6 +5121,16 @@ LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
  go\, IL 60614\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:dz7im7-1ka950i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T141500Z
+DTEND:20270124T164500Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Orthros begins at 8:15 am followed by the Divine Liturgy.\nAll
+  Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:dz7im7-fnuz08@greek-community-events
@@ -6021,15 +6045,6 @@ DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
-UID:1dowfnq-f1koa0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270131T141500Z
-DTEND:20270131T153000Z
-SUMMARY:Orthros
-DESCRIPTION:All Saints Greek Orthodox Church
-URL:https://www.allsaintsjoliet.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1dowfnq-psfmf8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T141500Z
@@ -6048,6 +6063,16 @@ LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
  go\, IL 60614\, USA
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q4sy2h-f1koa0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T141500Z
+DTEND:20270131T164500Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Orthros begins at 8:15 am followed by the Divine Liturgy.\nAll
+  Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1q4sy2h-1q93t1i@greek-community-events

@@ -6,34 +6,6 @@ X-WR-CALNAME:Greek events: London
 X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:2n3sxs-1tvrxxe@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T053000Z
-DTEND:20261223T073000Z
-SUMMARY:Orthros and Divine Liturgy
-DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
-URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
-END:VEVENT
-BEGIN:VEVENT
-UID:ufii7h-1fykxpv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T090000Z
-DTEND:20261223T103000Z
-SUMMARY:Divine Liturgy
-LOCATION:The Riding\, Golders Green
-DESCRIPTION:The Greek Orthodox Cathedral of the Holy Cross and St Michael
-URL:https://holycrossgreekchurch.org.uk/programme/
-END:VEVENT
-BEGIN:VEVENT
-UID:owexmc-15mjb6o@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261223T183000Z
-DTEND:20261223T193000Z
-SUMMARY:Paraklisis
-DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
-URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
-END:VEVENT
-BEGIN:VEVENT
 UID:ylzqzs-1l3rx2c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T080000Z
@@ -746,6 +718,15 @@ DESCRIPTION:The Hellenic Centre
 URL:https://helleniccentre.org/event/annual-vasilopita-performance/
 END:VEVENT
 BEGIN:VEVENT
+UID:1byfe9b-aixknu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T090000Z
+DTEND:20270123T113000Z
+SUMMARY:Orthros and Divine Liturgy in English
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
 UID:1fw8i6n-5csits@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270123T150000Z
@@ -755,6 +736,24 @@ LOCATION:1 Sussex Way\, Holloway
 DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the 
  Baptist
 URL:https://stanthony.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:16kqvhz-10c3z2t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T164500Z
+DTEND:20270123T170000Z
+SUMMARY:9th Hour
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ywhfih-1y4cql3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T170000Z
+DTEND:20270123T180000Z
+SUMMARY:Vespers (Evening prayers)
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
 UID:a785nb-y28fr3@greek-community-events
