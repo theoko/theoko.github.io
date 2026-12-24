@@ -63,9 +63,9 @@ export function plan({ tools, project = [], begin = [], why = new Map(), asks = 
 /** The program whose presence says that a step is done. A Python beside the system's own is there once uv is, which fetches the right one when the environment is made. */
 export const sign = s => (s.past ? 'uv' : s.check?.split(' ')[0]);
 /** What /usr/bin holds for these belongs to macOS: an old Python, an old Ruby, and a stand-in for Java that only says where to get it. None of them counts as the tool of a plan. */
-export const MAC_HAS = `has() { case "$(command -v "$1")" in ''|/usr/bin/python3|/usr/bin/ruby) return 1;; /usr/bin/java) /usr/libexec/java_home >/dev/null 2>&1;; esac; }`;
+export const MAC_HAS = `has() { case "$(command -v "$1")" in ''|/usr/bin/python3|/usr/bin/ruby) return 1;; /usr/bin/java) [ -x "\${JAVA_HOME:-}/bin/java" ] || /usr/libexec/java_home >/dev/null 2>&1;; esac; }`;
 /** Is there any version of a tool on a Mac that is not the one of macOS? One condition, for a task that has no functions. */
-export const onMac = bin => (bin === 'java' ? '/usr/libexec/java_home >/dev/null 2>&1' : /^(python3|ruby)$/.test(bin) ? `[ "$(command -v ${bin} || echo /usr/bin/${bin})" != /usr/bin/${bin} ]` : `command -v ${bin} >/dev/null 2>&1`);
+export const onMac = bin => (bin === 'java' ? '{ [ -x "$JAVA_HOME/bin/java" ] || /usr/libexec/java_home >/dev/null 2>&1; }' : /^(python3|ruby)$/.test(bin) ? `[ "$(command -v ${bin} || echo /usr/bin/${bin})" != /usr/bin/${bin} ]` : `command -v ${bin} >/dev/null 2>&1`);
 /** What winget answers when a package is there already and there is nothing newer. That is no failure. */
 export const ALREADY = '-1978335189, -1978335135';
 /** The plan as a script that can be run twice: anything already installed is skipped. */
