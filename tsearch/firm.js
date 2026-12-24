@@ -5,7 +5,9 @@ import { sentences } from './engine.js';
 import { words } from './text.js';
 
 /** Words that ask for a share. With one of them any company will do. */
-export const MONEY = /\b(stock|stocks|shares?|insiders?|ticker|fear|greed)\b/i;
+/** The mood of the market, in both languages. */
+export const MOOD = /\bfear\W+(and\W+)?greed\b|φ[όο]βο[υς]?\s+(?:και|κι|&)\s+(?:η\s+|της\s+)?απληστ[ίι]α/i;
+export const MONEY = new RegExp(`\\b(stock|stocks|shares?|insiders?|ticker|fear|greed)\\b|${MOOD.source}`, 'i');
 /** Companies that at least this part of the investors that report to the SEC own are known by their name alone: Target and Visa are among them, Coffee Holding and Gold.com are not. A part and not a number, so that it holds when more of them report. */
 export const KNOWN = 0.11;
 /** What may follow a name without changing it: "Target Corp" is Target, "Lion Group Holding" is no lion and "General Motors" not a general. */

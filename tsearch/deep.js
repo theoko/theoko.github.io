@@ -31,7 +31,7 @@ export const meant = (query, topic) => { const q = String(query).trim().replace(
 const ASKING = new Set('why how what explain cause caused reason lead led trigger work happen happened effect consequence impact result aftermath significance importance benefit danger risk symptom advantage disadvantage main many much often ποσοσ ποση ποσο ποσοι ποσεσ ποσα ποσουσ ποσων καθε συχνα εχει εχουν υπαρχουν come make made get become form γιατι πωσ τι ποια ποιοσ ποιεσ ποιοι ποιο ειναι ηταν αιτια αιτιο αιτιεσ λογοσ λογοι συνεπεια συνεπειεσ επιπτωση επιπτωσεισ αποτελεσμα αποτελεσματα συμπτωμα συμπτωματα οφελη κινδυνοι προκαλει προκαλεσε οδηγησε εγινε συνεβη λειτουργει ο η το οι τα του τησ των τον την τη τουσ τισ στον στην στη στο στα στισ στουσ σε με και για απο ενα ενασ μια μιασ ενοσ να θα δεν'.split(' ').flatMap(w => [w, stem(w)]));
 /** The words of a question, without the verb that only opens a Greek one: "υπάρχει ζωή στον Άρη". */
 const wordsOf = query => { const l = words(query); return /^(?:μπορ(?:ει|ουν)|υπαρχ(?:ει|ουν)|καν(?:ει|ουν)|εχ(?:ει|ουν))$/.test(l[0]) ? l.slice(1) : l; };
-const term = w => (isGreek(w) ? root(w) : stem(w));
+export const term = w => (isGreek(w) ? root(w) : stem(w));
 /** What the question is about, without the words that only ask. */
 export const terms = query => [...new Set((/\p{Script=Greek}/u.test(query) ? wordsOf(query).filter(w => !ASKING.has(w)).map(term) : tokens(query).filter(w => !ASKING.has(w))))];
 

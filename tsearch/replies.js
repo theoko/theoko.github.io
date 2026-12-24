@@ -5,6 +5,7 @@ export { compareCard } from './compare-card.js';
 export { deepCard } from './deep-card.js';
 export { factCard, whoCard } from './fact-card.js';
 export { listCard } from './list-card.js';
+export { native } from './native-card.js';
 export { nutritionCard } from './nutrition-card.js';
 export { tieCard } from './ties-card.js';
 export { whetherCard } from './whether-card.js';

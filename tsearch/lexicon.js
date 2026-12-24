@@ -19,13 +19,13 @@ const RULES = [
 ].map(([kind, s]) => [kind, new RegExp(`^${s}$`, 'd')]);
 const quoted = s => s.replace(/^["“”«'‘]+|["“”»'’]+$/g, '').trim();
 
-/** { ask, word, code, sure } for a search about a word, or null. `ask` is synonyms, opposite, or say for a translation into the language `code`. A Greek or foreign word that is asked for in English gets { ask: 'means' }. Not sure is “X in Greek”, which can also be about something else. */
+/** { ask, word, code, sure } for a search about a word, or null. `ask` is synonyms, opposite, or say for a translation into the language `code`. A Greek or foreign word that is asked for in English gets { ask: 'means' }, and a Greek one that is asked for in another language { ask: 'over' }: it goes over English. Not sure is “X in Greek”, which can also be about something else. */
 export function lexicon(query) {
   const q = String(query).normalize('NFC').trim().replace(/\s+/g, ' ').replace(/[?;!.\s]+$/u, ''), f = fold(q); if (q.length > 90 || f.length !== q.length) return null;
   for (const [kind, re] of RULES) {
     const m = re.exec(f); if (!m) continue; const say = kind === 'say' || kind === 'yas', at = m.indices[kind === 'yas' ? 2 : 1], word = quoted(q.slice(...at)), code = say ? codeOf(m[kind === 'yas' ? 1 : 2]) : ''; if (!/\p{L}/u.test(word) || word.split(' ').length > (say ? 5 : 3) || /^(?:it|this|that|these|a|an|the|my|its|his|her|no|exact|word|words|the word|list|αυτο|λεξη)$/i.test(fold(word)) || (say && !code)) return null;
     const plain = say && re.source.startsWith(`^${X} in `), greek = /\p{Script=Greek}/u.test(word); if (plain && (/\d/.test(word) || word.split(' ').length > 3 || /^(?:how|what|who|where|when|why|is|are|was|do|does|can|best|top|learn|speak|write|read|songs?|movies?|films?|books?|news|lyrics|subtitles|numbers|alphabet|made|born|live|living|things|places|life|used|believe|interested)\b/i.test(word))) return null;
-    if (say && code === 'en') return { ask: 'means', word, code, sure: !plain }; if (say && greek) return null; return { ask: kind === 'yas' ? 'say' : kind, word, code, sure: !plain };
+    if (say && code === 'en') return { ask: 'means', word, code, sure: !plain }; if (say && greek) return code === 'el' ? null : { ask: 'over', word, code, sure: /^τι /.test(f) || !re.source.startsWith('^(?:τι ειναι ') }; return { ask: kind === 'yas' ? 'say' : kind, word, code, sure: !plain };
   }
   return null;
 }
@@ -37,12 +37,27 @@ const plain = s => s.replace(/<!--[\s\S]*?-->/g, '').replace(/\[\[(?:[^\]|]*\|)?
 const bare = s => { let t = s, u; do { u = t; t = t.replace(/\{\{[^{}]*\}\}/g, ''); } while (t !== u); return plain(t).replace(/^[\s:;,–-]+|[\s:;,–-]+$/g, ''); };
 /** The part of a page about one language: from “==English==” to the next heading of that size. */
 export function part(text, lang) { const m = new RegExp(`^==\\s*${lang}\\s*==\\s*$`, 'm').exec(text || ''); if (!m) return ''; const rest = text.slice(m.index + m[0].length), end = /^==[^=].*==\s*$/m.exec(rest); return end ? rest.slice(0, end.index) : rest; }
-/** What a page has in the language `code`, by meaning: [{ gloss, words: [{ w, tr }] }]. A translation that Wiktionary itself marks as unchecked is left out. */
-export function translations(text, code) {
+/** What a page has in the language `code`, by meaning: [{ gloss, words: [{ w, tr }] }]. A translation that Wiktionary itself marks as unchecked is left out. With `all` the meanings without one stay, so that two languages can be laid side by side. */
+export function translations(text, code, all = false) {
   const out = []; let now = null; for (const line of String(text || '').split('\n')) {
-    const top = /\{\{(?:trans-top(?:-also)?|checktrans-top)(?:\|(.*))?\}\}\s*$/.exec(line.trim()); if (top) { now = /checktrans/.test(line) ? null : { gloss: bare(top[1] || '').split('|').filter(x => !/^(?:id|column-width|\d)=/.test(x)).pop()?.trim() || '', words: [] }; if (now) out.push(now); continue; } if (/\{\{trans-bottom/.test(line)) { now = null; continue; } if (!now || !/^\*/.test(line)) continue;
+    const top = /\{\{(?:trans-top(?:-also|-see)?|checktrans-top)(?:\|(.*))?\}\}(?:\{\{multitrans\|data=)?\s*$/.exec(line.trim()); if (top) { now = /checktrans/.test(line) ? null : { gloss: bare(top[1] || '').split('|').filter(x => !/^(?:id|column-width|\d)=/.test(x)).at(/trans-top-see/.test(line) ? 0 : -1)?.trim() || '', words: [] }; if (now) out.push(now); continue; } if (/\{\{trans-bottom/.test(line)) { now = null; continue; } if (!now || !/^\*/.test(line)) continue;
     for (const m of line.matchAll(/\{\{(?:t|t\+|tt|tt\+)\|([a-z-]+)\|((?:[^{}]|\{\{[^{}]*\}\})*)\}\}/g)) { if (m[1] !== code) continue; const l = m[2].split('|'), w = plain(l.find(x => !/^[\w-]+=/.test(x)) || ''), tr = plain((l.find(x => /^tr=/.test(x)) || '').slice(3)); if (w && !now.words.some(x => x.w === w)) now.words.push({ w, tr: tr === '-' ? '' : tr }); }
-  } return out.filter(x => x.words.length);
+  } return all ? out : out.filter(x => x.words.length);
+}
+/** A Greek word in another language. The pages of Wiktionary have the translations of English words only, by meaning, and the Greek word stands among them: so it is the English words that the Greek page names, and in their tables the lines that have this Greek word. */
+export const forms = word => { const l = [word, word.toLowerCase(), word[0].toUpperCase() + word.slice(1)]; return [...new Set([...l, ...(/[οόαάηήιίεέ]$/.test(word) ? [l[1] + 'ς'] : [])])]; };
+/** { word, english } from the pages by their names, or { more } with the word that a page says it is a form of. */
+export function overEnglish(names, pages) {
+  let more = ''; for (const word of names) {
+    const own = part(pages.get(word), 'Greek'), english = []; if (!own) continue; for (const line of own.split('\n')) { if (!/^#+ /.test(line)) continue; const form = /\{\{(?:[a-z -]+ of)\|el\|([^|{}]+)/.exec(line); if (form) { more ||= plain(form[1]); continue; } for (const m of line.replace(/\{\{(?:gloss|gl|qf|q|qualifier|lb|taxfmt|ngd|n-g|non-gloss)\|(?:[^{}]|\{\{[^{}]*\}\})*\}\}/g, '').matchAll(/\[\[([^\]|#:]+)[^\]]*\]\]|\{\{(?:l|link|m)\|en\|([^|{}]+)/g)) { const w = (m[1] || m[2]).trim(); if (!/^(?:to|of|the|an?|or|and|in|on|for|with|be|one|something|someone)$/i.test(w) && !english.includes(w)) english.push(w); } }
+    if (english.length) return { word, english: english.slice(0, 8) };
+  } return more ? { more } : null;
+}
+export const englishPages = l => l.flatMap(w => [w, `${w}/translations`]);
+/** { word, meanings } with the lines of the tables that have the Greek word, each with the English word in front, or null. */
+export function acrossEnglish({ word, english }, pages, code) {
+  const same = fold(word), meanings = []; for (const w of english) for (const name of [w, `${w}/translations`]) { const text = pages.get(name), greek = translations(text, 'el', true), to = translations(text, code, true); greek.forEach((g, i) => { if (to[i]?.words.length && g.words.some(x => fold(x.w) === same) && !meanings.some(m => m.words.map(x => x.w).join() === to[i].words.map(x => x.w).join())) meanings.push({ gloss: g.gloss && fold(g.gloss) !== fold(w) ? `${w}: ${g.gloss}` : w, words: to[i].words }); }); }
+  return meanings.length ? { word, meanings } : null;
 }
 /** The words that a page and its thesaurus name as synonyms, or as opposites: those next to a meaning first, then those under a heading. */
 export function related(text, more, ask, lang = 'English') {

@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 3.131.0 (2026-12-24)
+
+- tSearch: a search in Greek shows its results in Greek. The title, the text and the link of a result, the overview and the panel beside it come from the same page in the Greek Wikipedia, with the words of the search in bold. A page without a Greek one stays in English, and all of them do when Wikipedia does not answer.
+- tSearch: "απόσταση Αθήνα Λονδίνο", "distance Athens London", "πόσα χιλιόμετρα Αθήνα Πάτρα" need no "from" and "to" any more, and "διάρκεια πτήσης Αθήνα Νέα Υόρκη", "how long is the flight from Athens to London" have an answer: worked out from the distance, and the card says so.
+- tSearch: "θάλασσα στα γαλλικά", "πώς λέγεται το νερό στα γερμανικά": a Greek word in 32 other languages, over its English words in Wiktionary, each with its meaning. Translations of common words such as "thank you" and "dog" were missing, because Wiktionary writes their tables in a newer way.
+- tSearch: two subjects side by side are in Greek when both names are.
+- tSearch: "φέτος", "του χρόνου", "πέρσι", "this year" and "next year" work in questions about days. "Πότε πέφτει φέτος το Πάσχα" gave the Easter of next year. "2026 στα λατινικά" and "φόβος και απληστία" have an answer.
+
 ## 3.130.0 (2026-12-24)
 
 - tSearch: a question in Greek gets its answer in Greek. Units, old drachmas, sums, dates, feasts, loans, savings, VAT, ages, shapes, weeks, clocks, sunrise and sunset, the moon, timers, coins and dice, the price of bitcoin, colours, synonyms and the hours of the New York exchange answered in English before. Numbers are written the Greek way too: "8,04672 χιλιόμετρα".
