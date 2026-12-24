@@ -12,7 +12,7 @@ import { ABOUT, asker } from './ask.js';
 import { READS, documents, read } from './own.js';
 import { choose } from './repo.js';
 
-const INFO = { name: 'supportbot', title: 'supportbot', version: '3.135.0', websiteUrl: 'https://theoko.github.io/supportbot/' };
+const INFO = { name: 'supportbot', title: 'supportbot', version: '3.136.0', websiteUrl: 'https://theoko.github.io/supportbot/' };
 export const first = async () => JSON.parse(await readFile(new URL('../assets/vendor/fastapi-docs/docs.json', import.meta.url), 'utf8'));
 /** The documents of a folder: { pages: its Markdown files, more: the sections of PDF, Word and other documents, left, bad: [{ path, why }] }. Links to other places, hidden folders and installed packages are not followed. `kept` keeps what was read until the file changes. */
 export async function pagesOf(folder, kept = new Map()) {

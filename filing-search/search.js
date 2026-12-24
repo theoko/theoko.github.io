@@ -8,17 +8,17 @@ const FIGURE = /^\(?[$€£]?\s*\(?\s*(?:\d[\d,]*(?:\.\d+)?|[—–-])\s*\)?\s*%
 
 /** The cells of a table row as one line. Filings keep "$", "(" and "%" in cells of their own. Null when nothing is left. */
 function rowOf(cells) {
-  const out = []; for (const c of cells.map(x => tidy(x).replace(/^([$€£(]+) (?=[\d(])/, '$1')).filter(Boolean)) { const last = out.length - 1; if (out.length && /^[)%]+$/.test(c)) out[last] += c; else if (out.length && /^[$€£(]+$/.test(out[last])) out[last] += c; else out.push(c); }
-  if (!out.length) return null; const table = out.length > 1 && out.some(c => FIGURE.test(c)) && !out.some(c => c.length > 220); return { s: out.join(table ? ' | ' : ' '), row: table };
+  const out = []; for (const c of cells.map(x => tidy(x).replace(/^([$€£(]+) (?=[\d(])/, '$1')).filter(Boolean)) { const last = out.length - 1; if (out.length && /^[)%]+$/.test(c) && /[\d—–-]\)?$/.test(out[last])) out[last] += c; else if (out.length && /^[$€£(]+$/.test(out[last]) && !/^%/.test(c)) out[last] += c; else out.push(c); }
+  if (!out.length) return null; const table = out.length > 1 && out.some(c => FIGURE.test(c)) && !out.some(c => c.length > 220); return { s: out.join(table ? ' | ' : ' '), row: table, cells: out };
 }
 /** The lines of a saved web page: a paragraph is one line and a table row is one line, so that a table does not turn into one endless sentence. */
 function lines(html) {
-  const out = [], clean = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(head|script|style|ix:header)\b[\s\S]*?<\/\1\s*>/gi, ' '); let text = '', cells = null, cell = null; const tables = [];
+  const out = [], clean = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(head|script|style|ix:header)\b[\s\S]*?<\/\1\s*>/gi, ' '); let text = '', cells = null, cell = null, id = 0, made = 0; const tables = [];
   const end = () => { const s = tidy(decode(text)); text = ''; if (s) out.push({ s, row: false }); };
   for (const [t, tag] of clean.matchAll(/<\/?([a-z][\w:-]*)[^>]*>|<|[^<]+/gi)) {
     if (!tag) { if (cell == null) text += t; else cell += t; continue; } const name = tag.toLowerCase(), shut = t[1] === '/';
-    if (name === 'table') { if (shut) { [cells, cell] = tables.pop() || [null, null]; } else { if (cell == null) end(); else if (tidy(cell)) { cells.push(decode(cell)); cell = ''; } tables.push([cells, cell]); cells = null; cell = null; } }
-    else if (name === 'tr') { if (cells) { if (cell != null) cells.push(decode(cell)); const r = rowOf(cells); if (r) out.push(r); } cells = shut ? null : []; cell = null; }
+    if (name === 'table') { if (shut) { [cells, cell, id] = tables.pop() || [null, null, 0]; } else { if (cell == null) end(); else if (tidy(cell)) { cells.push(decode(cell)); cell = ''; } tables.push([cells, cell, id]); cells = null; cell = null; id = ++made; } }
+    else if (name === 'tr') { if (cells) { if (cell != null) cells.push(decode(cell)); const r = rowOf(cells); if (r) out.push({ ...r, table: id }); } cells = shut ? null : []; cell = null; }
     else if (name === 'td' || name === 'th') { if (cell != null) { cells?.push(decode(cell)); cell = null; } if (!shut) { cells ??= []; cell = ''; } }
     else if (/^(?:p|div|br|li|ul|ol|h[1-6]|hr|section|article|blockquote|pre)$/.test(name)) { if (cell == null) end(); else cell += ' '; }
   }
@@ -26,9 +26,15 @@ function lines(html) {
 }
 /** The paragraphs of plain text. Lines that were wrapped at a width are put together again, and a line made of columns is a table row. */
 function paragraphs(text) {
-  const l = text.replace(/\r\n?/g, '\n').split('\n'), full = l.filter(x => x.trim()), wrapped = l.length - full.length > 2 && full.reduce((a, x) => a + x.length, 0) / Math.max(1, full.length) < 130, out = []; let p = '';
+  let run = 0, made = 0, near = []; const l = text.replace(/\r\n?/g, '\n').split('\n'), full = l.filter(x => x.trim()), wrapped = l.length - full.length > 2 && full.reduce((a, x) => a + x.length, 0) / Math.max(1, full.length) < 130, out = []; let p = '';
   const end = () => { const s = tidy(p); p = ''; if (s) out.push({ s, row: false }); };
-  for (const x of l) { const c = x.trim().split(/\t+| {3,}| \| /); if (!x.trim()) { end(); continue; } const r = c.length > 1 && rowOf(c); if (r && r.row) { end(); out.push(r); } else if (wrapped) p += ' ' + x; else { p = x; end(); } }
+  // A table of plain text goes on until a long line or the end of a sentence. Short lines above a row can be its heads: they start another table when they name a year or a period.
+  for (const x of l) {
+    const c = x.trim().split(/\t+| {3,}| \| /); if (!x.trim()) { end(); continue; } const r = c.length > 1 && rowOf(c);
+    if (r && r.row) { end(); if (!run || near.some(n => /\bended\b|\b20\d\d\b/i.test(n.join(' ')))) run = ++made; out.push({ ...r, table: run, above: near }); near = []; continue; }
+    if (x.trim().length > 120 || /[.;]$/.test(x.trim())) { run = 0; near = []; } else near = [...near, c.map(tidy).filter(Boolean)].slice(-4);
+    if (wrapped) p += ' ' + x; else { p = x; end(); }
+  }
   end(); return out;
 }
 
@@ -42,17 +48,18 @@ const HEAD = /^(?:part\s+[iv]+\b|item\s+\d+[a-z]?\b|note\s+\d+\b|\(?\d{1,2}[.)]\
 const heading = s => s.length < 110 && !/[.;:,]$/.test(s.replace(/\b(?:Inc|Corp|Co)\.$/, '')) && !/[$]/.test(s) && (HEAD.test(s) || (/\p{L}{3}/u.test(s) && s.split(' ').length < 13 && s.split(' ').every(w => !/^\p{Ll}/u.test(w) || SMALL.has(w))));
 const UNIT = /\b(?:amounts?|dollars|\$)?[^.]{0,30}\bin (thousands|millions|billions)\b/i;
 /**
- * A filing as text: { company, period, blocks: [{ s, row, head, unit }] }. `head` is the last heading above, `unit` what the table says that its numbers are in.
+ * A filing as text: { company, period, blocks: [{ s, row, head, unit }], tables: [{ head, unit, rows }] }. `head` is the last heading above, `unit` what the table says that its numbers are in, and a row is its cells.
  * It takes the page as SEC EDGAR has it (HTML), or its text.
  */
 export function read(source) {
-  const html = /<(?:html|body|div|p|table|span|font|document)\b/i.test(source.slice(0, 20000)), all = html ? lines(source) : paragraphs(source), blocks = []; let head = '', unit = '', item = '';
-  for (const b of all) {
-    const m = UNIT.exec(b.s); if (m && b.s.length < 260) unit = m[1].toLowerCase(); if (!b.row && heading(b.s)) { if (/^(?:part|item|note)\b/i.test(b.s) || HEAD.test(b.s)) item = b.s; head = b.s === item || !item ? b.s : `${item} › ${b.s}`; if (!m) unit = ''; continue; }
+  const html = /<(?:html|body|div|p|table|span|font|document)\b/i.test(source.slice(0, 20000)), all = html ? lines(source) : paragraphs(source), blocks = [], tables = new Map(); let head = '', unit = '', item = '';
+  for (const { cells, table, above, ...b } of all) {
+    const m = UNIT.exec(b.s); if (m && b.s.length < 260) unit = m[1].toLowerCase(); if (table) { const t = tables.get(table) || { head, unit, rows: [...(above || [])] }; tables.set(table, t); t.rows.push(cells); if (m) t.unit = unit; } if (!b.row && heading(b.s)) { if (/^(?:part|item|note)\b/i.test(b.s) || HEAD.test(b.s)) item = b.s; head = b.s === item || !item ? b.s : `${item} › ${b.s}`; // A line such as "Three Months Ended" or "Operating Expenses" inside a table does not end what the table is in.
+      if (!m && (HEAD.test(b.s) || !(table || /\b(?:ended|as of)\b/i.test(b.s)))) unit = ''; continue; }
     blocks.push({ ...b, head, unit: b.row ? unit : '' });
   }
   const at = all.findIndex(b => /exact name of (?:the )?registrant/i.test(b.s)), company = at > 0 ? tidy(/^\(?exact/i.test(all[at].s) ? all[at - 1].s : all[at].s.replace(/\(?\s*exact name of[\s\S]*/i, '')).slice(0, 80) : '';
-  const period = /(?:quarterly|annual|fiscal year|fiscal quarter|transition)[^.]{0,30}? ended:?\s+(\p{L}+ \d{1,2}, ?\d{4})/iu.exec(all.slice(0, 200).map(b => b.s).join(' '))?.[1] || ''; return { company, period, blocks };
+  const period = /(?:quarterly|annual|fiscal year|fiscal quarter|transition)[^.]{0,30}? ended:?\s+(\p{L}+ \d{1,2}, ?\d{4})/iu.exec(all.slice(0, 200).map(b => b.s).join(' '))?.[1] || ''; return { company, period, blocks, tables: [...tables.values()] };
 }
 
 const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), DOLLARS = /(?:US)?[$€£]\s?\(?\d[\d,]*(?:\.\d+)?\)?(?:[\s-]?(?:thousand|million|billion|trillion)\b)?/gi;
