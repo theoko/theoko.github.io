@@ -41,6 +41,12 @@ function draw() {
 form.addEventListener('submit', e => { e.preventDefault(); draw(); }); for (const id of ['need', 'max']) $('#' + id).addEventListener('change', draw); let typing = 0; $('#phrase').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(draw, 250); });
 $('#files').addEventListener('change', e => { open([...e.target.files]); e.target.value = ''; });
 $('#pasted').addEventListener('submit', e => { e.preventDefault(); const t = $('#text'); if (!t.value.trim()) return toast('Paste the text of a filing first.'); const bad = put('Pasted text', t.value); if (bad) return toast(bad); t.value = ''; draw(); out.scrollIntoView({ block: 'start' }); });
-$('#edgar').addEventListener('submit', e => { e.preventDefault(); const t = $('#ticker').value.trim().toUpperCase(); if (!/^[A-Z0-9.-]{1,10}$/.test(t)) return toast('Write a ticker, such as TGT, or a CIK number.'); window.open(safeUrl(`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(t)}&type=10-Q&dateb=&owner=include&count=40`), '_blank', 'noopener'); });
+/** The list of the SEC with [ticker, number, name] of every listed company, and the finder that Stock Trends uses. It loads when somebody goes to the box. */
+let firms = null; const list = () => (firms ||= Promise.all([import('../assets/lib/data.js').then(m => m.loadData('stock-trends/tickers.json')), import('../stock-trends/names.js')]).catch(() => { firms = null; return null; })); $('#ticker').addEventListener('focus', list);
+$('#edgar').addEventListener('submit', async e => {
+  e.preventDefault(); const typed = $('#ticker').value.trim(); if (!typed) return toast('Write a company, a ticker such as TGT, or a CIK number.'); const known = /^\d{1,10}$/.test(typed) ? null : await list(), hit = known && known[1].findCompany(known[0], typed), t = hit ? String(hit[1]) : typed.toUpperCase();
+  if (!hit && !/^[A-Z0-9.-]{1,10}$/.test(t)) return toast(known ? `No listed company is called “${typed}”. Write its ticker or its CIK number.` : 'The list of companies did not load. Write a ticker, such as TGT, or a CIK number.'); if (hit) toast(`${hit[2]}, ${hit[0]}`);
+  window.open(safeUrl(`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(t)}&type=10-Q&dateb=&owner=include&count=40`), '_blank', 'noopener');
+});
 addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); }); addEventListener('drop', e => { if (e.dataTransfer?.files.length) { e.preventDefault(); open([...e.dataTransfer.files]); } });
 put('example', SAMPLE, false); draw();

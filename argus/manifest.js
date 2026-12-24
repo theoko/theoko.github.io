@@ -14,7 +14,9 @@ export const read = text => { try { return readManifest(parseToml(text)); } catc
 /** What the form holds, over the manifest it came from. A subject whose phrases changed takes its name from the first of them, so it does not mix with the old results. */
 export function fromForm(base, f) {
   const phrases = words(f.phrases), same = base.phrases.join('|') === phrases.join('|');
-  return { ...base, name: same ? base.name : phrases[0] || 'Untitled', phrases, prefer: words(f.prefer), exclude: words(f.exclude), sources: Object.keys(SOURCES).filter(s => f.sources.includes(s)), days: +f.days };
+  // The Greek Wikipedia knows Greek words. A subject goes back to English with the last of them.
+  const greek = l => l.some(p => /\p{Script=Greek}/u.test(p)), language = same ? base.language : greek(phrases) && base.language === 'en' ? 'el' : !greek(phrases) && greek(base.phrases) && base.language === 'el' ? 'en' : base.language;
+  return { ...base, name: same ? base.name : phrases[0] || 'Untitled', language, phrases, prefer: words(f.prefer), exclude: words(f.exclude), sources: Object.keys(SOURCES).filter(s => f.sources.includes(s)), days: +f.days };
 }
 export const AGES = [[7, 'Last week'], [30, 'Last month'], [90, 'Last 3 months'], [365, 'Last year'], [1095, 'Last 3 years'], [3650, 'Last 10 years']];
 
