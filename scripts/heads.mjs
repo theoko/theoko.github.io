@@ -5,7 +5,7 @@
 // Usage: node scripts/heads.mjs   (after a script or a stylesheet changed; tests/heads.test.mjs says when that is needed)
 import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto'; import { fileURLToPath } from 'node:url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const PAGES = ['', '0dte/', 'argus/', 'argus/places/', 'dev-env-ai/', 'filing-search/', 'getmycoat/', 'greece-news-sites/', 'greek-events/', 'stock-trends/', 'supportbot/', 'teddyos/'].map(d => d + 'index.html').concat(['index', 'claude', 'graph', 'money', 'rankings', 'selftest'].map(n => `tsearch/${n}.html`));
+export const PAGES = ['', '0dte/', 'argus/', 'argus/places/', 'dev-env-ai/', 'filing-search/', 'getmycoat/', 'greece-news-sites/', 'greek-events/', 'stock-trends/', 'supportbot/', 'teddyos/'].map(d => d + 'index.html').concat(['index', 'claude', 'graph', 'all', 'money', 'rankings', 'selftest'].map(n => `tsearch/${n}.html`));
 const NOW = /(?:^|;)\s*(?:import\s*|(?:import|export)\b[^;'"=()]*?\bfrom\s*)['"](\.\.?\/[^'"]+)['"]/gm, LATER = /\bimport(?:\.meta\.resolve)?\(\s*['"](\.\.?\/[^'"]+)['"]\s*\)/g;
 /** The files that a module imports, and those that they import, in the order they are met. With `later` also those that it fetches only when they are needed. */
 export function modules(file, seen = new Set(), later = false) { if (seen.has(file)) return seen; seen.add(file); const s = fs.readFileSync(file, 'utf8'); for (const [, to] of [...s.matchAll(NOW), ...(later ? s.matchAll(LATER) : [])]) modules(path.resolve(path.dirname(file), to), seen, later); return seen; }

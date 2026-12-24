@@ -1,8 +1,0 @@
-// Reads the squares of the map that lie on the screen. No DOM here.
-import { In } from './bytes.js';
-/** Reads squares: `open(from, length)` gives { kids, pages, x, y, group, names }. */
-export class Tiles { constructor(read) { this.read = read; this.bytes = 0; this.requests = 0; this.kept = new Map(); }
-  async open([at, len]) { if (this.kept.has(at)) return this.kept.get(at); this.bytes += len; this.requests++; const r = new In(new Uint8Array(await new Response(new Blob([await this.read(at, at + len)]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())), kids = [0, 1, 2, 3].map(() => { const l = r.num(); return l ? [r.num(), l] : null; }), c = r.num(), pages = []; let p = -1; for (let i = 0; i < c; i++) pages.push(p += r.num() + 1); const xy = r.raw(c * 3), x = [], y = []; for (let i = 0; i < c; i++) { x.push(xy[3 * i] | ((xy[3 * i + 1] & 15) << 8)); y.push((xy[3 * i + 1] >> 4) | (xy[3 * i + 2] << 4)); } const group = r.raw(c), names = []; for (let m = r.num(); m; m--) names.push(r.text()); const t = { kids, pages, x, y, group, names }; this.kept.set(at, t); return t; }
-  /** All squares that a window [x0, y0, x1, y1] needs down to a depth; gives how many pages it shows. */
-  async view(root, w, depth, z = 0, x = 0, y = 0) { const s = 2 ** -z; if (x * s > w[2] || (x + 1) * s < w[0] || y * s > w[3] || (y + 1) * s < w[1]) return 0; const t = await this.open(root); let c = 0; for (let i = 0; i < t.pages.length; i++) { const a = (x + t.x[i] / 4096) * s, b = (y + t.y[i] / 4096) * s; if (a >= w[0] && a <= w[2] && b >= w[1] && b <= w[3]) c++; } if (z < depth) for (const n of await Promise.all(t.kids.map((k, i) => (k ? this.view(k, w, depth, z + 1, x * 2 + i % 2, y * 2 + (i >> 1)) : 0)))) c += n; return c; }
-}
