@@ -7,6 +7,11 @@ const net = new Net({ defaultPerSec: 5, retries: 2 }), jobs = [], has = async (u
 const gh = process.env.GH_TOKEN && { authorization: 'Bearer ' + process.env.GH_TOKEN, accept: 'application/vnd.github+json' };
 /** Extensions that VS Code itself calls deprecated. They still answer, so they have to be looked up in its list. */
 let list; const retired = () => (list ||= net.get('https://main.vscode-cdn.net/extensions/marketplace.json').then(r => { try { return new Set(Object.keys(JSON.parse(r.body).deprecated).map(x => x.toLowerCase())); } catch { console.log(`The list of deprecated extensions did not load (${r.error || 'not JSON'})`); return new Set(); } }));
+/**
+ * While a new version of an extension is being published, the address of its latest files can answer 404 for a while. So the page of the extension is asked too.
+ * The page counts only as long as it also says no to a name that nobody has.
+ */
+const page = x => has('https://marketplace.visualstudio.com/items?itemName=' + x); let nobody; const listed = async x => { nobody ||= page('theoko.no-such-extension'); if ((await nobody) !== false || (await page(x)) !== true) return false; console.log(`vscode ${x}: the files of its latest version do not answer now, its page does`); return true; };
 /** Fedora and Arch answer for themselves, also when a package goes by another name now. */
 const own = { fedora: ['dnf', 'dnf', p => ['-q', 'repoquery', '--whatprovides', p], p => ['-q', 'repoquery', '--qf', '%{name}\\n', p.replace(/[\d.]+/g, '*')]], arch: ['pacman', 'pac', p => ['-Sp', '--print-format', '%n', p], p => ['-Ssq', `^${p.replace(/[\d.]+/g, '[0-9.]*')}`]] }[process.argv[2]];
 /** The names that differ from a missing one only in their numbers, so that the log says what to write instead. */
@@ -18,7 +23,7 @@ for (const t of own ? [] : TOOLS) {
   else for (const name of t.brew?.split(' ') || []) { const [o, r, f] = name.split('/'); jobs.push(['brew tap', name, async () => { for (const d of ['Formula/', '']) { const x = await has(`https://raw.githubusercontent.com/${o}/homebrew-${r}/HEAD/${d}${f}.rb`); if (x === true) return true; } return false; }]); }
   if (t.winget && gh) jobs.push(['winget', t.winget, () => has(`https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/${t.winget[0].toLowerCase()}/${t.winget.replace(/\./g, '/')}`, gh)]);
   for (const n of [t.npm, t.pipx].filter(Boolean)) jobs.push([t.npm === n ? 'npm' : 'pypi', n, () => has(t.npm === n ? `https://registry.npmjs.org/${n}` : `https://pypi.org/pypi/${n}/json`)]);
-  for (const x of t.code || []) { const [p, n] = x.split('.'); jobs.push(['vscode', x, async () => ((await retired()).has(x.toLowerCase()) ? false : has(`https://${p}.gallery.vsassets.io/_apis/public/gallery/publisher/${p}/extension/${n}/latest/assetbyname/Microsoft.VisualStudio.Code.Manifest`))]); }
+  for (const x of t.code || []) { const [p, n] = x.split('.'); jobs.push(['vscode', x, async () => { if ((await retired()).has(x.toLowerCase())) return false; const r = await has(`https://${p}.gallery.vsassets.io/_apis/public/gallery/publisher/${p}/extension/${n}/latest/assetbyname/Microsoft.VisualStudio.Code.Manifest`); return r === false ? listed(x) : r; }]); }
   if (t.snap) jobs.push(['snap', t.snap.split(' ')[0], () => has(`https://api.snapcraft.io/v2/snaps/info/${t.snap.split(' ')[0]}`, { 'snap-device-series': '16' })]);
   for (const p of (t.apt || '').split(' ').filter(Boolean)) jobs.push(['apt', p, async () => { try { return /^Package: /m.test(execFileSync('apt-cache', ['show', p], { stdio: ['ignore', 'pipe', 'ignore'] }).toString()); } catch (e) { return e.code === 'ENOENT' ? 'could not check (no apt here)' : false; } }]);
 }
