@@ -10,6 +10,7 @@ import { follow, gather } from './following-page.js';
 import { fearOf } from './gauge-page.js';
 import { leapsFile } from './results-live.js'; import { record } from './results.js';
 import { leanings } from './agree-page.js';
+import { togetherBox } from './together-box.js';
 import { title } from './daily.js';
 
 const KEY = 'stock-trends:account', MOST = 60; let kept = null, example = false, turn = 0; try { kept = cleaned(JSON.parse(localStorage.getItem(KEY))); } catch { /* private window */ }
@@ -51,6 +52,7 @@ export async function holdings(host, tools) {
   fill(watch, gone.length > 0 && h('div', { class: 'note bad' }, `Not loaded now: ${gone.join(', ')}. What is missing is not on this page. Try again in a few minutes.`),
     h('div', { class: 'block' }, h('h2', { class: 'sect' }, 'What deserves a look'), look.length ? h('ul', { class: 'lines' }, look.slice(0, 12).map(x => h('li', { class: 'ev-line' }, h('div', {}, x.t && [link(x.t), ' '], x.url ? h('a', { href: x.url, target: '_blank', rel: 'noopener' }, x.text) : x.text), (x.bad || x.good) && h('span', { class: 'tag ' + (x.bad ? 'bad' : 'good') }, x.bad ? 'Careful' : 'Bought')))) : h('p', { class: 'muted' }, 'Nothing special in the last two months.'), look.length > 12 && h('p', { class: 'muted small' }, `and ${look.length - 12} more`)));
   const follows = () => { const n = follow(list); toast(n ? `You follow ${many(n, 'more company', 'more companies')}. From your next visit on, what they file is marked as new.` : 'You already follow all of them.'); };
+  const same = h('div'); togetherBox(a.shares, a.main).then(x => { if (x && mine === turn) fill(same, x); }, () => {});
   fill(body, h('div', { class: 'row between' }, h('h2', { class: 'h3' }, 'Your shares'), list.length > 0 && !example && h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: follows }, 'Follow all of them'))),
     dataTable([
       { h: 'Share', v: x => x.t, c: x => h('span', { class: 'wide', style: 'display:inline-block' }, x.k ? link(x.t) : h('b', {}, x.t), ' ', title(x.c), !x.k && h('small', { class: 'muted', style: 'display:block' }, 'Not found at the SEC, so nothing is known here about it')) },
@@ -64,7 +66,7 @@ export async function holdings(host, tools) {
       { h: 'Fear and greed', v: x => x.mood?.score ?? null, c: x => (x.mood ? h('span', { class: 'nowrap', title: `Prices of ${x.mood.day}` }, `${x.mood.score}, ${x.mood.band.toLowerCase()}`) : '—') },
     ], rows, { sort: 2, limit: 30, empty: 'The file lists no shares, only options.' }),
     h('p', { class: 'muted small' }, `Insiders cover the last ${d.days?.length || 0} trading days and House reports 120 days. “Five filings” counts how many of the five kinds on the page `, h('a', { href: '#agreement' }, 'Agreement'), ' speak for a share and how many against it. The day of the results is an estimate. Under it stands how far the share usually goes on that day, up or down: the middle one of the last two to four results, by the closing prices that the SEC prints.', a.shares.filter(x => x.k).length > MOST ? ` The filings are read for the ${MOST} largest positions.` : ''),
-    a.options.length > 0 && [h('h2', { class: 'h3', style: 'margin-top:12px' }, 'Your options'), dataTable([
+    same, a.options.length > 0 && [h('h2', { class: 'h3', style: 'margin-top:12px' }, 'Your options'), dataTable([
       { h: 'Option', v: o => o.t, c: o => h('span', { class: 'wide', style: 'display:inline-block' }, o.k ? link(o.t) : h('b', {}, o.t), ` ${o.put ? 'put' : 'call'} at ${amount(o.K, o.cur, Number.isInteger(o.K) ? 0 : 2)}`, h('small', { class: 'muted', style: 'display:block' }, `${o.q < 0 ? 'Sold' : 'Bought'} ${many(Math.abs(o.q), 'contract')}`)) },
       { h: 'What it means', v: o => o.needs ?? 0, c: o => h('span', { class: 'wide small', style: 'display:inline-block' }, meaning(o)) },
       { h: 'Ends', v: o => o.exp, c: o => h('span', { class: 'nowrap' }, `${near(o.exp)}, ${o.exp.slice(0, 4)}`, h('small', { class: 'muted', style: 'display:block' }, o.days < 0 ? 'over' : o.days === 0 ? 'today' : `in ${many(o.days, 'day')}`)) },

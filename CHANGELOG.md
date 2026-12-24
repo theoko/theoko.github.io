@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 3.142.0 (2026-12-24)
+
+- Stock Trends says how much the shares of your account move together: the swing of the whole account in a usual week, how many separate shares it really behaves like, what a move of 1% in the S&P 500 did to it, which shares went up and down together and which did not, and how much of the moves comes from each share next to how much of the money sits in it. It is worked out in your browser from one closing price a week for a year. The daily collector now also writes down on which day each of these prices was made, because two funds on the same index looked different when one was read on a Thursday and the other on a Friday.
+- Stock Trends: the comparison of companies has a column that says how closely each one moved with the first.
+- tSearch answers what programmers look up: status codes of HTTP ("http 502"), ports by number or by service ("port 443", "mysql port"), rights of files both ways ("chmod 755", "rwxr-xr-x"), lines of cron in words with the next three runs and the other way round ("cron every day at 9"), Unix time, the codes of characters ("ascii code for A", "html code for euro sign"), and how long a download takes ("50 GB at 100 Mbps"), with bits and bytes told apart. "html color red" gives the colour.
+
 ## 3.141.0 (2026-12-24)
 
 - 0DTE has a new page, Option Spreads. It prices ten structures, from a single call to an iron condor, on Bitcoin or Ether with the bid and the ask that Deribit shows at that moment, in your own browser: what comes in or goes out after fees, the most that it can make and lose, the chance to end with a profit that the prices themselves imply, and the drawing of the result at every price. For an index you write your own price, volatility and hours, and the page says that these are calculated prices.
