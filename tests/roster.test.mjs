@@ -28,3 +28,6 @@ test('roster: a cross before a name is a memorial and stays out, a cross before 
 test('roster: a church of another people that follows the Greek rite is no Greek community', () => {
   for (const n of ['Saint Sample Carpatho-Russian Orthodox Church', 'Saint Sample Melkite Greek Catholic Church', 'Saint Sample Greek Catholic Church', 'Saint Sample Ukrainian Greek Catholic Church', 'Greek Theatre']) assert.ok(byNameOnly(n), n); for (const n of ['Saint Sample Greek Orthodox Church', 'Hellenic Center', 'Byzantine Museum', 'Greek Community of Sampleton']) assert.ok(!byNameOnly(n), n);
 });
+test('roster: a vigil, the royal hours and the infants of Bethlehem are no outings', () => {
+  for (const t of ['Vigil', 'Festal Vigil / Holy Ascension', 'Artoklasia', 'Royals Hours of the Nativity 9–10 AM']) assert.equal(kindOf(t), 'service', t); assert.notEqual(kindOf('14,000 Infants Slain by Herod'), 'event'); for (const t of ['Greek Festival', 'Vasilopita Luncheon', 'Christmas Concert']) assert.equal(kindOf(t), 'event', t);
+});

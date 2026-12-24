@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 3.98.0 (2026-12-24)
+
+- tSearch: a search that wants a list gets one, in English and Greek: "which countries use the euro", "largest islands in Greece", "movies by Kubrick", "ποιες χώρες είναι στην ΕΕ", "πού μιλάνε ισπανικά". Wikidata is asked at that moment, the best known or the largest come first, and the card links to the question that was asked.
+- Greek Events: a vigil, an artoklasia and the royal hours count as services.
+
 ## 3.97.0 (2026-12-24)
 
 - tSearch: the answer card knows more questions, in English and Greek: how long an animal lives and what it eats, how fast it is, what something is made of or named after, where it comes from, what somebody does for a living, where they studied, which team they play for, who plays in a film, what a program is written in, where a river ends, how many floors a tower has and how many died in a war. When the best known page of a name is no film, the actors are looked up in the film of that name.

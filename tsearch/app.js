@@ -10,6 +10,7 @@ import { mostGreek } from './most.js';
 import { deepCard } from './deep-card.js';
 import { compareCard } from './compare-card.js';
 import { factCard, whoCard } from './fact-card.js';
+import { listCard } from './list-card.js';
 import { whetherCard } from './whether-card.js';
 import { pairIn } from './which.js';
 import { theme, icon, nf, pictures, filings } from './chrome.js';
@@ -50,7 +51,7 @@ let quick = null;
 /** The card that answers the search itself. It is kept while the index loads, so nothing is asked twice. */
 function answer() { if (quick?.q !== query || !quick.el?.childNodes.length) { const q = query; quick = { q, ...(card(q, x => go({ q: x, cat: 'web' }), () => query === q && !!quick?.el?.isConnected) || {}) }; } return quick; }
 function web(live, only, plain = false) {
-  const own = only ? {} : answer(), site = !only && !own.settled && !plain ? bySite(query) : null, settled = !!own.settled || !!site?.sure, vs = !only && !settled && !plain && compareCard(E, query, beside), whole = () => { const how = live() && asks(query); return how && deepCard(query, how, pagesOf(hits, how), null, { live }); }, fact = !only && !settled && !plain && !vs && (whetherCard(E, query, { open, live, wait: typed(), other: whole }) || factCard(E, query, { open, follow: d => follow(d), found: () => r.by, other: whole })), mood = !only && !settled && !plain && /\bfear\W+(and\W+)?greed\b/i.test(query); plain ||= settled;
+  const own = only ? {} : answer(), site = !only && !own.settled && !plain ? bySite(query) : null, settled = !!own.settled || !!site?.sure, vs = !only && !settled && !plain && compareCard(E, query, beside), whole = () => { const how = live() && asks(query); return how && deepCard(query, how, pagesOf(hits, how), null, { live }); }, fact = !only && !settled && !plain && !vs && (whetherCard(E, query, { open, live, wait: typed(), other: whole }) || listCard(E, query, { open, other: whole }) || factCard(E, query, { open, follow: d => follow(d), found: () => r.by, other: whole })), mood = !only && !settled && !plain && /\bfear\W+(and\W+)?greed\b/i.test(query); plain ||= settled;
   const t0 = performance.now(), two = vs && pairIn(query); let r = E.search(two ? two.a + ' ' + two.b : query, { limit: 400, plain }), asked = ''; const better = plain || vs || mood ? null : E.suggest(query);
   if (better && better !== words(query).join(' ')) { const r2 = E.search(better, { limit: 400 }); if (r2.hits.length && r2.hits[0].score > (r.hits[0]?.score || 0) * 0.8) { asked = query; r = r2; } }
   const now = asked ? better : query, all = r.hits.filter(x => (only ? only(x.d) : mine || !x.d.own)), found = only ? [] : all.filter(x => x.d.own && x.parts.words > 0.25), ms = performance.now() - t0, tie = !only && !vs && !settled && !mood && tied(E, now), rel = tie?.rel; let hits = all.filter(x => !x.d.own), q = r.marks; const sure = hits[0] && !(all[0].d.own && !r.exact) && (r.exact || r.by || hits[0].parts.words > 0.3);
