@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { lastClose } from '../stock-trends/following.js';
 import { fresh } from '../stock-trends/watch.js';
 import { preferGauge, preferMoves, preferYear, yahooNames, chartCloses } from '../stock-trends/prices.js';
-import { closedBy, collect, scaleOf } from '../scripts/closes.mjs';
+import { closedBy, collect, fitOf, newWeeks, scaleOf } from '../scripts/closes.mjs';
 import { loadData } from '../assets/lib/data.js';
 
 // 260 weekdays that end on 2026-12-24
@@ -143,6 +143,15 @@ test('closes: the weeks after the SEC files are written, a split is scaled and a
 test('scaleOf: a split is told from another company', () => {
   assert.equal(scaleOf([[10, 10.1], [11, 11], [12, 12.1]]), 1); assert.equal(scaleOf([[10, 40], [11, 44], [12, 48]]), 0.25);
   assert.equal(scaleOf([[10, 40], [11, 5], [12, 90]]), null); assert.equal(scaleOf([[10, 10]]), null); assert.equal(scaleOf([[0, 10], [undefined, 9]]), null);
+});
+test('fitOf: a split that only the newest SEC weeks have right scales only the weeks before it', () => {
+  assert.deepEqual(fitOf([[50, 40], [55, 44], [60, 48], [85.4, 85.36]]), [1.25, 1]); assert.deepEqual(fitOf([[50, 40], [55, 44], [60, 48], [61, 61], [0, 9], [62, 62]]), [1.25, 3]);
+  assert.equal(fitOf([[10, 40], [11, 44], [12, 48]]), 0.25, 'one factor for every week stays one number'); assert.equal(fitOf([[10, 10], [11, 11], [12, 12]]), 1);
+  assert.equal(fitOf([[10, 40], [11, 5], [12, 90], [13, 13]]), null, 'another company'); assert.equal(fitOf([]), null);
+  const ends = DAYS.slice(-26, -5).filter((_, i) => i % 5 === 0), file = { weeks: ends, v: { AAA: [40, 44, 48, 60, 61] }, b: {} }, m = new Map(ends.map((d, i) => [d, [50, 55, 60, 60, 61][i]])); m.set(DAYS.at(-1), 63);
+  const w = newWeeks([file], DAYS, new Map([['AAA', m]]));
+  assert.deepEqual(w.k, { AAA: [1.25, 2] });
+  assert.deepEqual(preferYear({ ...file, i: {}, s: {} }, { source: 'Yahoo Finance', weeks: w }).v.AAA, [55, 60, 60, 61, 63]);
 });
 test('closes: the largest steps are written once a day, and never with a day that is still trading', async () => {
   const w = world(['AAA']), f = join(w.data, 'backtest/steps-live.json'), a = wave(100), ask = server({ SPY: wave(700), AAA: a }), run = now => collect({ data: w.data, fetch: ask, minutes: 1, now: Date.parse(now) }), last = () => JSON.parse(readFileSync(f, 'utf8'));

@@ -64,16 +64,16 @@ const HOLDER = /^(SC|SCHEDULE) 13(D(\/A)?|G)$/;   // An amended 13G is left out,
 const holderOf = async f => { const x = await net.get(ARCHIVE + f.path, { maxBytes: 20e6 }), p = x.ok ? parseHolder(x.body) : null; return p && { ...p, form: f.form.replace(/^(SC|SCHEDULE) /, ''), u: f.path.replace(/^edgar\/data\//, '') }; };
 /** Today's reports of holders above 5% from the same feed. The day's index replaces them later, so what does not answer is asked again by the next run. */
 async function holdersNow(d) {
-  const old = read(`holders/${d}.json`) || [], have = new Set(old.map(r => accOf(r.u)).filter(Boolean)), want = []; let seen = 0;
+  const old = read(`holders/${d}.json`) || [], have = new Set(old.map(r => accOf(r.u)).filter(Boolean)), want = []; let seen = 0, newest = '';
   for (const type of ['SCHEDULE 13D', 'SCHEDULE 13G']) for (let start = 0; start < 1000; start += 100) {
     if (Date.now() > until) break;
     const r = await net.get(`https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=${encodeURIComponent(type)}&owner=include&count=100&start=${start}&output=atom`);
     if (!r.ok) { report.push(`holders ${d}: feed ${r.error}`); break; }
-    const page = parseCurrent(r.body, /^(SC|SCHEDULE) 13[DG](\/A)?$/); seen += page.length; for (const f of page) if (f.date === d && HOLDER.test(f.form) && !have.has(f.acc)) { have.add(f.acc); want.push(f); }
+    const page = parseCurrent(r.body, /^(SC|SCHEDULE) 13[DG](\/A)?$/); seen += page.length; for (const f of page) if (f.date > newest) newest = f.date; for (const f of page) if (f.date === d && HOLDER.test(f.form) && !have.has(f.acc)) { have.add(f.acc); want.push(f); }
     if (page.some(f => f.date && f.date < d) || (r.body.match(/<entry[\s>]/g) || []).length < 100) break;
   }
   const got = (await pool(want, 6, holderOf, until)).results.filter(Boolean); if (got.length) { write(`holders/${d}.json`, [...old, ...got]); partial.add(d); }
-  report.push(`holders ${d}: ${seen} in the feed, ${want.length} of them new, ${got.length} read, ${old.length + got.length} kept`); log(report.at(-1));
+  report.push(`holders ${d}: ${seen} in the feed, the newest of ${newest || 'no day'}, ${want.length} of them new, ${got.length} read, ${old.length + got.length} kept`); log(report.at(-1));
 }
 /** Today's Form 4s from the latest-filings feed, merged into the file already on disk. */
 async function fromFeed(d) {

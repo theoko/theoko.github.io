@@ -30,6 +30,18 @@ export function scaleOf(pairs) {
 }
 
 /** The weeks after the last one of the SEC's yearly files, five trading days each, for preferYear() in prices.js. Null when there are none. */
+// The SEC file can price its newest weeks after a split differently from the older ones. Then only the older ones are scaled:
+// [factor, how many of the newest weeks are right already].
+export function fitOf(pairs) {
+  const known = pairs.map(([y, s], w) => [w, y / s]).filter(([, x]) => x > 0 && Number.isFinite(x));
+  let at = known.length;
+  while (at && Math.abs(known[at - 1][1] - 1) <= 0.12) at--;
+  if (at && at < known.length) {
+    const old = scaleOf(pairs.slice(0, known[at][0]));
+    if (old && old !== 1) return [old, pairs.length - known[at][0]];
+  }
+  return scaleOf(pairs);
+}
 export function newWeeks(files, days, found) {
   const after = files[0]?.weeks.at(-1), from = days.indexOf(after);
   if (from < 0 || from === days.length - 1) return null;
@@ -38,11 +50,11 @@ export function newWeeks(files, days, found) {
   for (const f of files) for (const t of Object.keys(f.v)) {
     const m = found.get(t);
     if (!m || f.weeks.at(-1) !== after) continue;
-    const scale = scaleOf(f.v[t].map((p, w) => [m.get(days[days.indexOf(f.weeks[w]) - (+f.b?.[t]?.[w] || 0)]), p]));
+    const scale = fitOf(f.v[t].map((p, w) => [m.get(days[days.indexOf(f.weeks[w]) - (+f.b?.[t]?.[w] || 0)]), p]));
     const own = scale && ends.map(e => r4(m.get(days[e]) || 0));
     if (!own || !own.some(Boolean)) continue;
     v[t] = own;
-    if (scale !== 1) k[t] = r5(scale);
+    if (scale !== 1) k[t] = Array.isArray(scale) ? [r5(scale[0]), scale[1]] : r5(scale);
   }
   return { after, ends: ends.map(e => days[e]), back: n * 5 - left, v, k };
 }
