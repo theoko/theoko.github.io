@@ -484,6 +484,17 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:np6fr-1axwvmk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T150000Z
+DTEND:20270101T170000Z
+SUMMARY:Divine Liturgy of the Circumcision of Our Lord and St. Basil the G
+ reat
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
+URL:https://www.annunciationbrockton.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1vpnmex-1rxy8om@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T130000Z

@@ -6,6 +6,19 @@ X-WR-CALNAME:Greek events: Los Angeles
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
+UID:1z132j2-1xa2s68@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Eve of the Nativity of Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 12/24/2026Saints and Feasts
+ : Eve of the Nativity of Christ\; Martyr Eugenia and those with herStrict
+  FastEpistle Reading: Hebrews 1:1-12 IN MANY AND VARIOUS WAYS God spoke o
+ f old to our fathers by the prophets\; but in these last\nSaint Sophia Gr
+ eek Orthodox Cathedral
+URL:https://saintsophia.org/event/eve-of-the-nativity-of-christ-3/
+END:VEVENT
+BEGIN:VEVENT
 UID:1eg7fzq-1vrppcm@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T000000Z
@@ -31,15 +44,6 @@ DTEND:20261225T030000Z
 SUMMARY:+Christmas Eve Orthros & Liturgy
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ohm58r-8g575q@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T010000Z
-DTEND:20261225T020000Z
-SUMMARY:Vesperal Divine Liturgy
-DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
-URL:https://saintsophia.org/event/vesperal-divine-liturgy/
 END:VEVENT
 BEGIN:VEVENT
 UID:ph8jk7-kjnb3a@greek-community-events
@@ -1117,6 +1121,16 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:g3efwr-1bbtv4n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T190000Z
+DTEND:20270123T220000Z
+SUMMARY:Stewardship Luncheon w/Andy Galeris
+LOCATION:Event Center Ballroom
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:vwpb9o-prph6h@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T010000Z
@@ -1307,6 +1321,16 @@ DTEND:20270128T030000Z
 SUMMARY:Paraklesis (Supplication to the Theotokos)
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:e2gyft-c54num@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T020000Z
+DTEND:20270128T030000Z
+SUMMARY:Small Paraklesis - Church
+LOCATION:Church
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:137g6ww-15ttx0i@greek-community-events
@@ -1508,6 +1532,16 @@ LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
   Capistrano\, CA\, 92675\, United States
 DESCRIPTION:Saint Basil Greek Orthodox Church
 URL:https://stbasiloc.org/event/liturgy-3/2027-01-31/
+END:VEVENT
+BEGIN:VEVENT
+UID:94zpr3-19fddof@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T193000Z
+DTEND:20270131T233000Z
+SUMMARY:OCMC Proclaiming Christ - EC BR/GymKitchen/HW
+LOCATION:Event Center Ballroom/Hallway/Kitchen/Gym
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:2oo2df-1cu4ll3@greek-community-events

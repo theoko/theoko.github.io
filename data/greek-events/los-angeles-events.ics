@@ -115,6 +115,16 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:g3efwr-1bbtv4n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T190000Z
+DTEND:20270123T220000Z
+SUMMARY:Stewardship Luncheon w/Andy Galeris
+LOCATION:Event Center Ballroom
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:vwpb9o-prph6h@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T010000Z
@@ -171,6 +181,16 @@ LOCATION:The Huffington at Saint Sophia\, 1324 Normandie Ave\, Los Angeles
  \, CA 90006\, USA
 DESCRIPTION:RSVP Here\nSaint Sophia Greek Orthodox Cathedral
 URL:https://saintsophia.org/event/greek-glendi-dining-dancing-fellowship/
+END:VEVENT
+BEGIN:VEVENT
+UID:94zpr3-19fddof@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T193000Z
+DTEND:20270131T233000Z
+SUMMARY:OCMC Proclaiming Christ - EC BR/GymKitchen/HW
+LOCATION:Event Center Ballroom/Hallway/Kitchen/Gym
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1dxpr1p-smuwnv@greek-community-events
