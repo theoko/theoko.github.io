@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 // Collects public filings into data/stock-trends. A finished day is read once, so a run only fetches what is missing.
-// Usage: node scripts/stock-trends.mjs [--days 30] [--minutes 45] [--only insiders,congress,lobbying,tickers,news] [--out data/stock-trends]
+// --live reads today's Form 4s from EDGAR's latest-filings feed until the day's index is out, then replaces that partial file.
+// Usage: node scripts/stock-trends.mjs [--days 30] [--minutes 45] [--live] [--only insiders,congress,lobbying,tickers,news] [--out data/stock-trends]
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { parseArgs } from 'node:util';
 import { Net, pool } from './lib/net.mjs'; import { lobbyYears, mayLack } from './lib/years.mjs';
 import { daysOf as briefs, feedXml, feedJson } from '../stock-trends/daily.js';
 import { limits } from '../stock-trends/market.js';
 import { BLOCK, BUYS_VERSION, offered, samePrice, silent } from '../stock-trends/deals.js'; import { SALES_VERSION, proceeds } from '../stock-trends/sales.js'; import { press as fitting } from '../stock-trends/press.js';
-import { parseFormIndex, parseForm4, parseHolder, parseHouseIndex, parsePtr, PTR_VERSION, parseLobby, parseFeed, isAd, headline } from '../stock-trends/parse.js';
-const { values: a } = parseArgs({ options: { days: { type: 'string', default: '30' }, minutes: { type: 'string', default: '45' }, only: { type: 'string', default: 'insiders,congress,lobbying,tickers,news' }, out: { type: 'string', default: 'data/stock-trends' }, keep: { type: 'string', default: '45' } } });
+import { parseFormIndex, parseForm4, parseHolder, parseHouseIndex, parsePtr, PTR_VERSION, parseLobby, parseFeed, parseCurrent, isAd, headline } from '../stock-trends/parse.js';
+import { marketDay } from '../assets/lib/day.js';
+const { values: a } = parseArgs({ options: { days: { type: 'string', default: '30' }, minutes: { type: 'string', default: '45' }, live: { type: 'boolean', default: false }, only: { type: 'string', default: 'insiders,congress,lobbying,tickers,news' }, out: { type: 'string', default: 'data/stock-trends' }, keep: { type: 'string', default: '45' } } });
+if (a.live && !process.argv.some(x => x === '--only' || x.startsWith('--only='))) a.only = 'insiders,congress';
 const OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, only = new Set(a.only.split(','));
 // SEC asks automated clients to name a contact. Set the repository variable SEC_CONTACT to do that; nothing personal is sent otherwise.
 const net = new Net({ ua: ['static-site-data-refresh/1.0', process.env.SEC_CONTACT].filter(Boolean).join(' '), perSec: { 'www.sec.gov': 7, 'disclosures-clerk.house.gov': 3, 'api.gdeltproject.org': 0.12, 'lda.gov': 0.24, 'lda.senate.gov': 0.24 } });
@@ -55,24 +58,54 @@ async function reread() {
   if (!late && failed <= read1 * 0.02) { salesRead = SALES_VERSION; buysRead = BUYS_VERSION; }
 }
 
-/** Insider trades and 5% holders, both read from EDGAR's daily form index. */
+const partial = new Set(read('index.json')?.partial || []), todayET = marketDay();
+const accOf = u => (String(u || '').match(/(\d{10}-\d\d-\d{6})/) || [])[1];
+/** Today's Form 4s from the latest-filings feed, merged into the file already on disk. */
+async function fromFeed(d) {
+  const old = read(`insiders/${d}.json`) || [], have = new Set(old.map(r => accOf(r.u)).filter(Boolean)), want = [];
+  for (let start = 0, n = 0; n < 40; n++, start += 100) {
+    if (Date.now() > until) { report.push(`edgar ${d}: feed out of time, next run continues`); break; }
+    const r = await net.get(`https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=4&owner=include&count=100&start=${start}&output=atom`);
+    if (!r.ok) { report.push(`edgar ${d}: feed ${r.error}`); return; }
+    const page = parseCurrent(r.body), entries = (r.body.match(/<entry[\s>]/g) || []).length; let older = false;
+    for (const f of page) { if (f.date && f.date < d) older = true; else if ((!f.date || f.date === d) && !have.has(f.acc)) { have.add(f.acc); want.push(f); } }
+    if (older || entries < 100) break;
+  }
+  if (!want.length) { if (old.length) partial.add(d); report.push(`edgar ${d}: live nothing new`); log(report.at(-1)); return; }
+  const got = await pool(want, 6, async f => { const x = await net.get(ARCHIVE + f.path); const p = x.ok ? parseForm4(x.body) : null; return x.ok ? { f, p } : null; }, until);
+  const rows = [...old], misses = got.results.filter(x => !x).length;
+  for (const x of got.results) if (x?.p) rows.push(...rowsOf(x.p, x.f.path.replace(/^edgar\/data\//, '')));
+  if (misses > want.length * 0.05) { report.push(`edgar ${d}: feed incomplete (${got.results.length}/${want.length}, ${misses} failed), kept what was on file`); return; }
+  const offers = await offerings(d, rows); rows.sort((x, y) => y.v - x.v); write(`insiders/${d}.json`, rows); partial.add(d);
+  report.push(`edgar ${d}: live ${want.length} new Form 4, ${rows.length} trades kept, ${offers} trades at the price of an offering`); log(report.at(-1));
+}
+/** One finished day from EDGAR's daily form index. */
+async function fromIndex(d, r) {
+  const uniq = new Map(); for (const f of r.list) if (!uniq.has(f.acc)) uniq.set(f.acc, f);
+  const all = [...uniq.values()], f4 = all.filter(f => f.form === '4'), h = all.filter(f => /^(SC|SCHEDULE) 13[DG](\/A)?$/.test(f.form) && !(/13G\/A/.test(f.form)));
+  const got = await pool(f4, 6, async f => { const x = await net.get(ARCHIVE + f.path); const p = x.ok ? parseForm4(x.body) : null; return x.ok ? { f, p } : null; }, until);
+  const rows = [], misses = got.results.filter(x => !x).length;
+  for (const x of got.results) if (x?.p) rows.push(...rowsOf(x.p, x.f.path.replace(/^edgar\/data\//, '')));
+  if (!got.complete || misses > f4.length * 0.05) { report.push(`edgar ${d}: incomplete (${got.results.length}/${f4.length}, ${misses} failed), not saved`); return false; }
+  const offers = await offerings(d, rows); rows.sort((x, y) => y.v - x.v); write(`insiders/${d}.json`, rows);
+  const hg = await pool(h, 6, async f => { const x = await net.get(ARCHIVE + f.path, { maxBytes: 20e6 }); const p = x.ok ? parseHolder(x.body) : null; return p && { ...p, form: f.form.replace(/^(SC|SCHEDULE) /, ''), u: f.path.replace(/^edgar\/data\//, '') }; }, until + 60000);
+  write(`holders/${d}.json`, hg.results.filter(Boolean)); partial.delete(d);
+  report.push(`edgar ${d}: ${f4.length} Form 4, ${rows.length} trades kept, ${offers} trades at the price of an offering, ${hg.results.filter(Boolean).length}/${h.length} holder filings`); log(report.at(-1));
+  return true;
+}
+/** Insider trades and 5% holders, both read from EDGAR's daily form index. Today is read from the latest-filings feed until that index is out. */
 async function edgar() {
   const days = []; for (let i = 1; days.length < +a.days && i < 70; i++) { const d = day(i), w = new Date(d + 'T12:00Z').getUTCDay(); if (w && w < 6) days.push(d); }
-  for (const d of days) {
-    if (read(`insiders/${d}.json`) && read(`holders/${d}.json`)) continue;
+  if (a.live || partial.has(todayET) || (await formIndex(todayET)).ok) days.unshift(todayET);
+  for (const d of [...new Set(days)]) {
+    const have = read(`insiders/${d}.json`) && read(`holders/${d}.json`);
+    if (have && !partial.has(d)) continue;
     if (Date.now() > until) { report.push(`edgar ${d}: out of time, next run continues`); break; }
     const r = await formIndex(d);
-    if (!r.ok) { report.push(`edgar ${d}: index ${r.error}`); if (r.status === 404 || r.status === 403) continue; break; } // holidays have no index
-    const uniq = new Map(); for (const f of r.list) if (!uniq.has(f.acc)) uniq.set(f.acc, f);
-    const all = [...uniq.values()], f4 = all.filter(f => f.form === '4'), h = all.filter(f => /^(SC|SCHEDULE) 13[DG](\/A)?$/.test(f.form) && !(/13G\/A/.test(f.form)));
-    const got = await pool(f4, 6, async f => { const x = await net.get(ARCHIVE + f.path); const p = x.ok ? parseForm4(x.body) : null; return x.ok ? { f, p } : null; }, until);
-    const rows = [], misses = got.results.filter(x => !x).length;
-    for (const x of got.results) if (x?.p) rows.push(...rowsOf(x.p, x.f.path.replace(/^edgar\/data\//, '')));
-    if (!got.complete || misses > f4.length * 0.05) { report.push(`edgar ${d}: incomplete (${got.results.length}/${f4.length}, ${misses} failed), not saved`); break; }
-    const offers = await offerings(d, rows); rows.sort((x, y) => y.v - x.v); write(`insiders/${d}.json`, rows);
-    const hg = await pool(h, 6, async f => { const x = await net.get(ARCHIVE + f.path, { maxBytes: 20e6 }); const p = x.ok ? parseHolder(x.body) : null; return p && { ...p, form: f.form.replace(/^(SC|SCHEDULE) /, ''), u: f.path.replace(/^edgar\/data\//, '') }; }, until + 60000);
-    write(`holders/${d}.json`, hg.results.filter(Boolean));
-    report.push(`edgar ${d}: ${f4.length} Form 4, ${rows.length} trades kept, ${offers} trades at the price of an offering, ${hg.results.filter(Boolean).length}/${h.length} holder filings`); log(report.at(-1));
+    if (r.ok) { if (!await fromIndex(d, r)) break; continue; }
+    report.push(`edgar ${d}: index ${r.error}`);
+    if (r.status === 404 || r.status === 403) { if (a.live && d === todayET) await fromFeed(d); continue; } // holidays have no index
+    break;
   }
   await reread();
   for (const dir of ['insiders', 'holders']) { const p = path.join(OUT, dir); if (fs.existsSync(p)) for (const f of fs.readdirSync(p)) if (/^\d{4}-\d\d-\d\d\.json$/.test(f) && f.slice(0, 10) < day(+a.keep)) fs.unlinkSync(path.join(p, f)); }
@@ -141,7 +174,7 @@ async function news() {
 const jobs = []; if (only.has('news')) jobs.push(news()); if (only.has('insiders')) jobs.push(edgar()); if (only.has('congress')) jobs.push(congress()); if (only.has('lobbying')) jobs.push(lobbying()); if (only.has('tickers')) jobs.push(tickers());
 for (const r of await Promise.allSettled(jobs)) if (r.status === 'rejected') report.push('failed: ' + r.reason?.stack?.split('\n').slice(0, 2).join(' '));
 const daysOf = d => { try { return fs.readdirSync(path.join(OUT, d)).filter(f => /^\d{4}.*\.json$/.test(f)).map(f => f.slice(0, 10)).sort().reverse(); } catch { return []; } };
-const have = { insiders: daysOf('insiders'), holders: daysOf('holders') }; write('index.json', { updated: new Date().toISOString().slice(0, 16) + 'Z', ...have, sales: salesRead, buys: buysRead });
+const have = { insiders: daysOf('insiders'), holders: daysOf('holders') }, stamp = new Date().toISOString().slice(0, 16) + 'Z', prev = read('index.json') || {}; write('index.json', { updated: stamp, daily: a.live ? (prev.daily || prev.updated) : stamp, partial: [...partial].filter(d => have.insiders.includes(d)).sort().reverse(), ...have, sales: salesRead, buys: buysRead });
 /** Every trading day on file in words: one file for the page, two for feed readers. */
 if (have.insiders.length) {
   const files = k => Object.fromEntries(have[k].map(d => [d, read(`${k}/${d}.json`) || []])), insiders = files('insiders'); let known = null, highs = {}; try { known = JSON.parse(fs.readFileSync(path.join(OUT, '../backtest/moves.json'), 'utf8')); } catch { report.push('highs: no prices to compare with'); }

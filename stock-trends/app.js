@@ -10,7 +10,7 @@ import { puts } from './puts-page.js'; import { offers } from './puts.js'; impor
 import { past } from './past-page.js';
 import { funds, loadFunds, ownersOf } from './funds-page.js';
 import { alone, edgar, even, title } from './daily.js'; import { lag, oldWords, timely } from './late.js'; import { shown } from './house.js'; import { adds, press } from './press.js'; import { current, filingName, inHouse, short } from './lobby.js';
-import { dayList, dayPage } from './day-page.js';
+import { dayList, dayPage, dropDays } from './day-page.js'; import { EVERY, changed } from './watch.js';
 import { agree, voicesOf } from './agree-page.js'; import { MAP, gaugePage, gauges, moves, priceOf, row, weeksOf, withToday } from './gauge-page.js'; import { freshest } from './fresh.js';
 import { finder, instrument, known, pill, scale, shareMap, tell, ticker } from './dial-page.js'; import { CALLED, age, called, deeds, feels, issued, jump, matches, placed, reasons, reported, roughly, shown as points, since, spoken, suggest, toneOf, wordOf } from './dial.js';
 import { worth, worthBlock, worthCards, worthSentence } from './value-page.js';
@@ -21,7 +21,7 @@ import { itemWords, lastClose, nextResults } from './following.js'; import { byT
 import { agents, verdict, counted, buysByCompany, fromAverage, leaning, holding, together, indexReturn } from './market.js';
 import { WAYS, outside } from './deals.js'; import { SOLD, chosen } from './sales.js';
 
-const once = f => { let p; return () => (p ||= f().catch(e => { p = null; throw e; })); };
+const kept = [], once = f => { let p; const g = () => (p ||= f().catch(e => { p = null; throw e; })); g.drop = () => { p = null; }; kept.push(g); return g; }, forget = () => { for (const g of kept) g.drop(); dropDays(); };
 const index = once(() => loadData('stock-trends/index.json'));
 const spin = (host, t) => fill(host, h('div', { class: 'panel row' }, h('span', { class: 'spin' }), t));
 const fail = (host, t) => fill(host, h('div', { class: 'note bad' }, t));
@@ -420,5 +420,11 @@ addEventListener('hashchange', route);
 addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented || !/^[a-z0-9/]$/i.test(e.key) || (e.target !== document.body && e.target !== $('#main'))) return; const box = $$('.finder input').find(x => x.offsetParent); if (box) { if (e.key === '/') e.preventDefault(); box.focus({ preventScroll: Boolean(box.closest('#barFind')) }); box.select(); } });
 $('.skip').onclick = e => { e.preventDefault(); $('#main').focus(); };
 const theme = on => { document.documentElement.dataset.theme = on ? 'light' : 'dark'; $('#theme').setAttribute('aria-label', on ? 'Switch to the dark theme' : 'Switch to the light theme'); }; theme(document.documentElement.dataset.theme === 'light'); $('#theme').onclick = () => { const on = document.documentElement.dataset.theme !== 'light'; theme(on); try { localStorage.setItem('super-theme', on ? 'light' : 'dark'); } catch { /* private window: lasts for this page */ } };
-index().then(i => { $('#fresh').textContent = `Filings collected ${new Date(i.updated).toLocaleString('en-US', { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })}. Contracts, company filings and market readings are live. Share prices are two to five weeks old.`; }, () => {});
+const showFresh = i => { $('#fresh').textContent = `Filings collected ${new Date(i.updated).toLocaleString('en-US', { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })}. Contracts, company filings and market readings are live. Share prices are two to five weeks old.`; };
+let seenAt = null; index().then(i => { seenAt = i.updated; showFresh(i); }, () => {});
+async function lookAgain() {
+  if (document.hidden) return;
+  try { const now = await loadData('stock-trends/index.json'); if (!changed(seenAt, now)) return; seenAt = now.updated; forget(); showFresh(now); route(); } catch { /* the page keeps the filings it already has */ }
+}
+setInterval(lookAgain, EVERY); document.addEventListener('visibilitychange', () => { if (!document.hidden) lookAgain(); });
 route();

@@ -9,6 +9,19 @@ const num = s => { const n = parseFloat(String(s ?? '').replace(/[,$%]/g, '')); 
 const truthy = s => /^(1|true|y)/i.test(s || '');
 const iso = s => { const t = String(s || ''); let m = t.match(/^(\d{4})-?(\d\d)-?(\d\d)/); if (m) return `${m[1]}-${m[2]}-${m[3]}`; m = t.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})/); return m ? `${m[3]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}` : null; };
 
+/** EDGAR latest-filings Atom: Form 4 only, one row per accession. type=4 is a prefix match, each filing is listed once per filer, and the summary is escaped HTML. The issuer's path is kept when both rows are there. */
+export function parseCurrent(xml) {
+  const seen = new Map();
+  for (const raw of blocks(String(xml || ''), 'entry')) {
+    const b = unescapeXml(raw), form = (b.match(/<category\b[^>]*\bterm="([^"]+)"/) || [])[1]; if (form !== '4') continue;
+    const href = (b.match(/<link\b[^>]*\bhref="([^"]+)"/) || [])[1] || '', acc = (b.match(/accession-number=(\d{10}-\d\d-\d{6})/) || href.match(/(\d{10}-\d\d-\d{6})/) || [])[1], cik = +((href.match(/\/(?:Archives\/)?edgar\/data\/(\d+)\//) || [])[1] || 0);
+    const filed = iso((b.match(/Filed:<\/b>\s*(\d{4}-\d\d-\d\d)/i) || [])[1] || (b.match(/<updated>([^<]+)/) || [])[1]), issuer = /\(Issuer\)/.test(b);
+    if (!acc || !cik) continue; const prev = seen.get(acc); if (prev && !(issuer && !prev.issuer)) continue;
+    seen.set(acc, { form, cik, acc, date: filed, path: `edgar/data/${cik}/${acc}.txt`, issuer });
+  }
+  return [...seen.values()].map(({ issuer, ...x }) => x);
+}
+
 /** EDGAR daily form index: one line per form and entity. */
 export function parseFormIndex(text) {
   const out = [];
