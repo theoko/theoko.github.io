@@ -43,7 +43,11 @@ jobs:
         continue-on-error: true
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
-        run: node scripts/stock-trends.mjs --live --days 5 --minutes 20 --only insiders,congress
+        run: node scripts/stock-trends.mjs --live --days 5 --minutes 20 --only insiders,congress,lobbying,news
+      - name: Treasury yields of a day that is over
+        id: rates
+        continue-on-error: true
+        run: node scripts/rates.mjs --live
       - name: Open every page with it
         id: open
         continue-on-error: true
@@ -53,7 +57,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p data/stock-trends && git add data/stock-trends
+          mkdir -p data/stock-trends && git add data/stock-trends data/rates
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git commit -q -m "chore(data): refresh public filings"
           for i in 1 2 3 4 5; do
@@ -62,7 +66,7 @@ jobs:
           done
           echo "::error::The collected data could not be pushed"; exit 1
       - name: Report a failed collector or a broken page
-        if: steps.collect.outcome == 'failure' || steps.open.outcome == 'failure'
+        if: steps.collect.outcome == 'failure' || steps.rates.outcome == 'failure' || steps.open.outcome == 'failure'
         run: exit 1
 
   prices:
@@ -96,6 +100,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -f data/backtest/live.json ]; then git add data/backtest/live.json; fi
+          if [ -f data/backtest/steps-live.json ]; then git add data/backtest/steps-live.json; fi
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git commit -q -m "chore(data): refresh share prices"
           for i in 1 2 3 4 5; do

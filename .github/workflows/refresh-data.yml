@@ -224,6 +224,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -f data/backtest/live.json ]; then git add data/backtest/live.json; fi
+          if [ -f data/backtest/steps-live.json ]; then git add data/backtest/steps-live.json; fi
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git commit -q -m "chore(data): refresh share prices"
           for i in 1 2 3 4 5; do

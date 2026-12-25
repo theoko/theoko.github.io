@@ -6,8 +6,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { lastClose } from '../stock-trends/following.js';
 import { fresh } from '../stock-trends/watch.js';
-import { preferGauge, preferMoves, yahooNames, chartCloses } from '../stock-trends/prices.js';
-import { collect } from '../scripts/closes.mjs';
+import { preferGauge, preferMoves, preferYear, yahooNames, chartCloses } from '../stock-trends/prices.js';
+import { closedBy, collect, scaleOf } from '../scripts/closes.mjs';
 import { loadData } from '../assets/lib/data.js';
 
 // 260 weekdays that end on 2026-12-24
@@ -100,6 +100,59 @@ test('prices: the newer file wins, the look-back study keeps its own day', () =>
   assert.equal(g.day, '2026-12-24'); assert.equal(g.studyDay, '2026-11-27'); assert.equal(g.past, sec.past); assert.deepEqual(g.v, { AAA: [9] });
   assert.equal(preferMoves(moves, live).v.AAA[1], 3);
   for (const none of [null, { ...live, day: '2026-11-27' }]) { assert.equal(preferGauge(sec, none).day, '2026-11-27'); assert.equal(preferGauge(sec, none).studyDay, '2026-11-27'); assert.equal(preferMoves(moves, none), moves); }
+});
+
+const secYear = () => ({ till: '2026-09-30', weeks: ['2026-11-12', '2026-11-19', '2026-11-27'], v: { AAA: [10, 11, 12], BBB: [100, 110, 120], CCC: [5, 5, 5] }, b: { AAA: '000', BBB: '010', CCC: '000' }, i: { AAA: [[0, 1, 9, 0, 0], [2, 0, 0, 1, 7]], CCC: [[1, 1, 9, 0, 0]] }, s: {} });
+const newer = over => ({ day: '2026-12-09', source: 'Yahoo Finance', weeks: { after: '2026-11-27', ends: ['2026-12-04', '2026-12-09'], back: 2, v: { AAA: [13, 14], BBB: [61, 62] }, k: { BBB: 0.5 }, ...over } });
+test('preferYear: the newer weeks follow the SEC weeks, the year stays one year, and a split scales the older prices', () => {
+  const sec = secYear(), y = preferYear(sec, newer());
+  assert.deepEqual(y.weeks, ['2026-11-27', '2026-12-04', '2026-12-09']);
+  assert.deepEqual(y.v, { AAA: [12, 13, 14], BBB: [60, 61, 62], CCC: [5, 0, 0] });
+  assert.deepEqual(y.b, { AAA: '002', BBB: '002', CCC: '0--' }, 'a week that has not ended stands on its real trading day');
+  assert.deepEqual(y.i, { AAA: [[0, 0, 0, 1, 7]] }, 'trades move with their weeks and leave with them');
+  assert.equal(y.secTo, '2026-11-27'); assert.equal(y.till, '2026-09-30');
+  assert.deepEqual(sec, secYear(), 'the file that came in is not changed');
+});
+test('preferYear: the SEC file stays as it is when the newer weeks do not follow it', () => {
+  const s = secYear();
+  for (const l of [null, { day: '2026-12-09' }, newer({ after: '2026-11-19' }), newer({ ends: [] })]) assert.equal(preferYear(s, l), s);
+});
+
+test('closes: the weeks after the SEC files are written, a split is scaled and another company under the same name is left out', async () => {
+  const w = world(['AAA', 'BBB', 'CCC']), at = d => DAYS.indexOf(d), ends = ['2026-10-30', '2026-11-06', '2026-11-13', '2026-11-20', '2026-11-27'], a = wave(100), b = wave(60), c = wave(300);
+  try {
+    mkdirSync(join(w.data, 'backtest/year'), { recursive: true });
+    const sec = (l, k) => ends.map(d => l[at(d)] * k);
+    for (const [t, v] of [['AAA', sec(a, 1.001)], ['BBB', sec(b, 2)], ['CCC', [9, 30, 4, 80, 11]]]) writeFileSync(join(w.data, `backtest/year/${t[0]}.json`), JSON.stringify({ weeks: ends, v: { [t]: v }, b: { [t]: '00000' }, i: {}, s: {} }));
+    const r = await collect({ data: w.data, fetch: server({ SPY: wave(700), AAA: a, BBB: b, CCC: c }), minutes: 1 });
+    assert.equal(r.ok, true, r.reason);
+    const l = JSON.parse(readFileSync(w.live, 'utf8')).weeks, p4 = x => +x.toPrecision(4);
+    assert.equal(l.after, '2026-11-27');
+    assert.deepEqual(l.ends, ['2026-12-04', '2026-12-11', '2026-12-18', '2026-12-24']);
+    assert.equal(l.back, 1);
+    assert.deepEqual(l.v.AAA, l.ends.map(d => p4(a[at(d)])));
+    assert.deepEqual(Object.keys(l.v), ['AAA', 'BBB']);
+    assert.deepEqual(l.k, { BBB: 0.5 });
+    // A new SEC file moves the start, also on a day when no price moved.
+    for (const t of 'ABC') { const f = join(w.data, `backtest/year/${t}.json`), j = JSON.parse(readFileSync(f, 'utf8')); j.weeks = j.weeks.map(d => DAYS[at(d) + 5]); writeFileSync(f, JSON.stringify(j)); }
+    await collect({ data: w.data, fetch: server({ SPY: wave(700), AAA: a, BBB: b, CCC: c }), minutes: 1, now: Date.now() + 2 * 36e5 });
+    assert.equal(JSON.parse(readFileSync(w.live, 'utf8')).weeks.after, '2026-12-04');
+  } finally { w.drop(); }
+});
+
+test('scaleOf: a split is told from another company', () => {
+  assert.equal(scaleOf([[10, 10.1], [11, 11], [12, 12.1]]), 1); assert.equal(scaleOf([[10, 40], [11, 44], [12, 48]]), 0.25);
+  assert.equal(scaleOf([[10, 40], [11, 5], [12, 90]]), null); assert.equal(scaleOf([[10, 10]]), null); assert.equal(scaleOf([[0, 10], [undefined, 9]]), null);
+});
+test('closes: the largest steps are written once a day, and never with a day that is still trading', async () => {
+  const w = world(['AAA']), f = join(w.data, 'backtest/steps-live.json'), a = wave(100), ask = server({ SPY: wave(700), AAA: a }), run = now => collect({ data: w.data, fetch: ask, minutes: 1, now: Date.parse(now) }), last = () => JSON.parse(readFileSync(f, 'utf8'));
+  assert.equal(closedBy(Date.parse('2026-12-24T18:00Z')), '2026-12-23'); assert.equal(closedBy(Date.parse('2026-12-24T21:21Z')), '2026-12-24');
+  try {
+    assert.equal((await run('2026-12-24T18:00Z')).ok, true); assert.equal(last().dates.at(-1), '2026-12-23'); assert.equal(last().gaps, true); assert.equal(last().dates.length, 257); assert.equal(last().v.AAA.length % 3, 0); assert.equal(last().source, 'Yahoo Finance');
+    const was = last().updated; await run('2026-12-24T19:30Z'); assert.equal(last().updated, was);
+    await run('2026-12-24T22:00Z'); assert.equal(JSON.parse(readFileSync(w.live, 'utf8')).steps, '2026-12-24'); assert.equal(last().dates.at(-1), '2026-12-24', 'also when no price moved since the last run');
+    assert.equal((await run('2026-12-25T02:00Z')).reason, 'nothing moved');
+  } finally { w.drop(); }
 });
 
 test('lastClose: a price day newer than the newest insider day still has its date', () => {

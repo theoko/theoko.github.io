@@ -1,12 +1,10 @@
 // The panel "Do your shares move together?" for the shares of an account: first whether they are one bet or many, then the numbers. together.js does the counting, this file loads the weekly prices of each letter and writes it down.
 import { h } from '../assets/lib/dom.js';
-import { loadData } from '../assets/lib/data.js';
 import { dataTable } from '../assets/lib/table.js';
 import { amount } from './holdings.js';
 import { NEED, degree, together } from './together.js';
-import { letterOf } from './year.js';
+import { letterOf } from './year.js'; import { yearFile } from './year-page.js';
 
-const kept = new Map(), once = p => { if (!kept.has(p)) kept.set(p, loadData(p).catch(e => { kept.delete(p); throw e; })); return kept.get(p); };
 const day = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }), part = (x, d = 0) => `${(x * 100).toFixed(d).replace('-', '−')}%`, one = x => (Math.abs(x) < 0.05 ? '0' : x.toFixed(1).replace('-', '−')), names = l => (l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0]);
 const MOST = 60, gone = l => l.length > 0 && h('div', { class: 'note bad' }, `The weekly prices of ${names(l)} did not load, so they are not counted here. Reload the page to try again.`);
 const frame = (...l) => h('div', { class: 'stack together' }, h('h2', { class: 'h3' }, 'Do your shares move together?'), l), link = t => h('a', { class: 't', href: '#company=' + encodeURIComponent(t) }, t), metric = (k, v, small, c) => h('div', {}, h('div', { class: 'k' }, k), h('div', { class: 'v ' + (c || '') }, v), small && h('small', { class: 'muted' }, small));
@@ -25,7 +23,7 @@ export function draw(a, { worth, cur = 'USD', of = a?.shares.length, bare = [], 
       { h: 'With the others', v: x => x.rest, c: x => (x.rest == null ? '—' : h('span', { class: 'nowrap', title: degree(x.rest) }, one(x.rest))), r: true }, { h: 'Swing without it', v: x => x.without, c: x => `±${part(x.without, 1)}`, r: true },
     ], a.shares, { sort: 2, limit: 15 }),
     h('p', { class: 'muted small' }, `From one closing price a week, ${day(a.from)} to ${day(a.to)}, as if you had held all year what you hold now. Cash and options are not counted.${of > MOST ? ` Of the shares, only the ${MOST} largest positions are.` : ''}`,
-      a.out.length > 0 && ` Left out, because the SEC prints fewer than ${NEED} prices a year of them or none: ${names(a.out)}.`, bare.length > 0 && ` Left out for want of a price or a rate to ${cur}: ${names(bare)}.`, a.split.length > 0 && ` ${names([...new Set(a.split.map(x => x.t))])} fell to a clean fraction of the price in one week, which is taken for a share split and not for a loss: ${a.split.map(x => `${x.from} to ${x.to} by ${day(x.day)}`).join(', ')}.`, ' What moved together last year need not do so in the next. This is no advice.'),
+      a.out.length > 0 && ` Left out, because there are fewer than ${NEED} weekly prices of them here or none: ${names(a.out)}.`, bare.length > 0 && ` Left out for want of a price or a rate to ${cur}: ${names(bare)}.`, a.split.length > 0 && ` ${names([...new Set(a.split.map(x => x.t))])} fell to a clean fraction of the price in one week, which is taken for a share split and not for a loss: ${a.split.map(x => `${x.from} to ${x.to} by ${day(x.day)}`).join(', ')}.`, ' What moved together last year need not do so in the next. This is no advice.'),
     h('details', { class: 'panel' }, h('summary', {}, 'What these numbers mean, and how exact they are'), h('div', { class: 'stack' },
       h('p', {}, 'The number next to two shares, or under “With the others”, says how alike they moved: 1 is always together, 0 is nothing to do with each other, −1 is against each other. With one year of prices it can be off by 0.2 either way.'),
       h('p', {}, 'In about two of three weeks the shares together stay inside their swing. A bad week can be several times as large.'),
@@ -33,7 +31,7 @@ export function draw(a, { worth, cur = 'USD', of = a?.shares.length, bare = [], 
 }
 /** The panel for the shares of holdings.js, or null when fewer than two of them have enough prices. A share without a page here has no prices either. */
 export async function togetherBox(shares, cur) {
-  const called = l => [...new Set(l.map(x => x.t || x.c))], list = shares.filter(x => x.page && x.w).slice(0, MOST).map(x => ({ t: x.t, w: x.w })); if (list.length < 2) return null; const by = new Map(await Promise.all([...new Set([...list.map(x => letterOf(x.t)), 'S'])].map(async l => [l, await once(`backtest/year/${l}.json`).catch(() => null)])));
+  const called = l => [...new Set(l.map(x => x.t || x.c))], list = shares.filter(x => x.page && x.w).slice(0, MOST).map(x => ({ t: x.t, w: x.w })); if (list.length < 2) return null; const by = new Map(await Promise.all([...new Set([...list.map(x => letterOf(x.t)), 'S'])].map(async l => [l, await yearFile(l).catch(() => null)])));
   const a = together(list, t => by.get(letterOf(t))), lost = called(list).filter(t => !by.get(letterOf(t))); if (!a) return lost.length ? frame(gone(lost)) : null; a.out = [...a.out.filter(t => !lost.includes(t)), ...called(shares.filter(x => !x.page && x.w))];
   return draw(a, { worth: list.filter(x => a.shares.some(s => s.t === x.t)).reduce((s, x) => s + Math.abs(x.w), 0), cur, of: called(shares).length, bare: called(shares.filter(x => !x.w)), lost: by.get('S') ? lost : [...lost, 'the S&P 500'] });
 }

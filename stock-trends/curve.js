@@ -35,3 +35,10 @@ export function twoYears(shares, m) { const i = shares.findIndex(([q]) => q === 
 export function usual(gaps, jobs, shares) {
   const mean = l => (l.length ? l.reduce((s, x) => s + x, 0) / l.length : null), c = gaps.map(([m]) => climb(jobs, m)).filter(x => x?.whole), g = gaps.map(([m]) => twoYears(shares, m)).filter(x => x != null); return { climb: mean(c.map(x => x.high - x.now)), shares: mean(g) };
 }
+/** The last weekday whose yields the Treasury should have printed: it does so from about half past three in New York. */
+export function expected(now = Date.now()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now).map(x => [x.type, x.value]));
+  let t = Date.parse(`${p.year}-${p.month}-${p.day}T12:00Z`) - (`${p.hour}:${p.minute}` < '15:30' ? 864e5 : 0);
+  while (new Date(t).getUTCDay() % 6 === 0) t -= 864e5;
+  return new Date(t).toISOString().slice(0, 10);
+}

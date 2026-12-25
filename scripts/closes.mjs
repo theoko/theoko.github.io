@@ -1,19 +1,51 @@
 // Daily closes of every share the page knows, newer than the SEC's lists.
-// Writes data/backtest/live.json and nothing else. Too few answers: it writes nothing and says so.
+// Writes data/backtest/live.json, and once a day after the close steps-live.json with the largest moves. Too few answers: it writes nothing and says so.
 //   node scripts/closes.mjs [--minutes 30]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PARTS, gauge } from '../stock-trends/gauge.js';
 import { movement } from '../stock-trends/puts.js';
-import { symbolOf } from '../stock-trends/market.js';
+import { symbolOf } from '../stock-trends/market.js'; import { leaps } from '../stock-trends/results.js';
 import { chartCloses, yahooNames } from '../stock-trends/prices.js';
 import { pool } from './lib/net.mjs';
 
 const DATA = fileURLToPath(new URL('../data', import.meta.url));
 const YEAR = 253, SHARE = 0.8, LOT = 20, REST = 50 * 60e3;
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const r5 = x => +x.toPrecision(5), pc = x => Math.round(x * 1000) / 10;
+const r5 = x => +x.toPrecision(5), r4 = x => +x.toPrecision(4), pc = x => Math.round(x * 1000) / 10;
+
+/** The last day whose trading in New York is over, twenty minutes after the close. */
+export function closedBy(now) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now).map(x => [x.type, x.value])), d = `${p.year}-${p.month}-${p.day}`;
+  return `${p.hour}:${p.minute}` >= '16:20' ? d : new Date(Date.parse(d + 'T12:00Z') - 864e5).toISOString().slice(0, 10);
+}
+
+/** The middle of the last prices of a share, Yahoo's over the SEC's, or null when they do not agree: then it is another company. */
+export function scaleOf(pairs) {
+  const l = pairs.filter(([y, s]) => y > 0 && s > 0).slice(-3).map(([y, s]) => y / s).sort((a, b) => a - b);
+  if (l.length < 2) return null;
+  const mid = l[l.length >> 1];
+  return l.filter(x => Math.abs(x / mid - 1) <= 0.12).length < 2 ? null : Math.abs(mid - 1) <= 0.12 ? 1 : mid;
+}
+
+/** The weeks after the last one of the SEC's yearly files, five trading days each, for preferYear() in prices.js. Null when there are none. */
+export function newWeeks(files, days, found) {
+  const after = files[0]?.weeks.at(-1), from = days.indexOf(after);
+  if (from < 0 || from === days.length - 1) return null;
+  const left = days.length - 1 - from, n = Math.ceil(left / 5), v = {}, k = {};
+  const ends = Array.from({ length: n }, (_, i) => Math.min(from + 5 * (i + 1), days.length - 1));
+  for (const f of files) for (const t of Object.keys(f.v)) {
+    const m = found.get(t);
+    if (!m || f.weeks.at(-1) !== after) continue;
+    const scale = scaleOf(f.v[t].map((p, w) => [m.get(days[days.indexOf(f.weeks[w]) - (+f.b?.[t]?.[w] || 0)]), p]));
+    const own = scale && ends.map(e => r4(m.get(days[e]) || 0));
+    if (!own || !own.some(Boolean)) continue;
+    v[t] = own;
+    if (scale !== 1) k[t] = r5(scale);
+  }
+  return { after, ends: ends.map(e => days[e]), back: n * 5 - left, v, k };
+}
 
 export async function collect({ data = DATA, fetch: given, minutes = 30, now = Date.now() } = {}) {
   const ask = given || globalThis.fetch;
@@ -41,7 +73,11 @@ export async function collect({ data = DATA, fetch: given, minutes = 30, now = D
   const spy = (await get(['SPY']))?.get('SPY');
   if (!spy || spy.size < YEAR) return { ok: false, reason: 'no market calendar' };
   const days = [...spy.keys()].sort().slice(-YEAR), day = days.at(-1), close = r5(spy.get(day));
-  if (old?.day === day && old.spy === close) return { ok: true, reason: 'nothing moved' };
+  const years = (fs.existsSync(at('backtest/year')) ? fs.readdirSync(at('backtest/year')) : []).filter(f => /^[A-Z]\.json$/.test(f)).sort().map(f => read(`backtest/year/${f}`)).filter(f => f?.weeks?.length && f.v);
+  // The largest steps only from days that are over: a price of the middle of the day would change them every hour.
+  const over = [...spy.keys()].sort().filter(d => d <= closedBy(now)).slice(-257), stepped = read('backtest/steps-live.json')?.dates?.at(-1) === over.at(-1);
+  const start = years[0]?.weeks.at(-1), follows = old?.after === start;
+  if (old?.day === day && old.spy === close && follows && stepped) return { ok: true, reason: 'nothing moved' };
 
   const listed = new Map((read('stock-trends/tickers.json') || []).map(x => [symbolOf(x[0]), x[0]]));
   const keys = [...new Set([...Object.keys(sec.v), ...Object.keys(was.v)])], v = {}, g = {}, found = new Map([['SPY', spy]]);
@@ -69,13 +105,20 @@ export async function collect({ data = DATA, fetch: given, minutes = 30, now = D
   const a = part(g, sec.v), b = part(v, was.v);
   const said = `${Object.keys(g).length} numbers (${Math.round(a * 100)}%), ${Object.keys(v).length} prices (${Math.round(b * 100)}%), ${silent} names without an answer, to ${day}`;
   if (!(a >= SHARE && b >= SHARE)) return { ok: false, reason: `too few answers: ${said}` };
+  const weeks = newWeeks(years, days, found);
   const sort = o => Object.fromEntries(Object.entries(o).sort((x, y) => (x[0] < y[0] ? -1 : 1))), f = at('backtest/live.json');
+  if (!stepped) {
+    const l = {}, to = at('backtest/steps-live.json');
+    for (const t of Object.keys(v)) { const x = leaps(over.map(d => found.get(t).get(d) || 0)); if (x) l[t] = x; }
+    fs.writeFileSync(to + '.tmp', JSON.stringify({ updated: new Date(now).toISOString().slice(0, 16) + 'Z', source: 'Yahoo Finance', gaps: true, dates: over, v: sort(l) }));
+    fs.renameSync(to + '.tmp', to);
+  }
   fs.writeFileSync(f + '.tmp', JSON.stringify({
     updated: new Date(now).toISOString().slice(0, 16) + 'Z', day, source: 'Yahoo Finance', spy: close,
-    gauge: { v: sort(g) }, moves: { days, v: sort(v) },
+    ...(start && { after: start }), steps: over.at(-1), gauge: { v: sort(g) }, moves: { days, v: sort(v) }, ...(weeks && { weeks: { ...weeks, v: sort(weeks.v), k: sort(weeks.k) } }),
   }));
   fs.renameSync(f + '.tmp', f);
-  return { ok: true, reason: said };
+  return { ok: true, reason: `${said}${weeks ? `, ${Object.keys(weeks.v).length} shares with ${weeks.ends.length} newer weeks` : ''}` };
 }
 
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {

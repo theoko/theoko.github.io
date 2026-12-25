@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Collects public filings into data/stock-trends. A finished day is read once, so a run only fetches what is missing.
-// --live reads today's Form 4s from EDGAR's latest-filings feed until the day's index is out, then replaces that partial file.
+// --live reads today's Form 4s and reports of large holders from EDGAR's latest-filings feed until the day's index is out, then replaces that partial file.
 // Usage: node scripts/stock-trends.mjs [--days 30] [--minutes 45] [--live] [--only insiders,congress,lobbying,tickers,news] [--out data/stock-trends]
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { parseArgs } from 'node:util';
 import { Net, pool } from './lib/net.mjs'; import { lobbyYears, mayLack } from './lib/years.mjs';
@@ -10,7 +10,7 @@ import { BLOCK, BUYS_VERSION, offered, samePrice, silent } from '../stock-trends
 import { parseFormIndex, parseForm4, parseHolder, parseHouseIndex, parsePtr, PTR_VERSION, parseLobby, parseFeed, parseCurrent, isAd, headline } from '../stock-trends/parse.js';
 import { marketDay } from '../assets/lib/day.js'; import { preferMoves } from '../stock-trends/prices.js';
 const { values: a } = parseArgs({ options: { days: { type: 'string', default: '30' }, minutes: { type: 'string', default: '45' }, live: { type: 'boolean', default: false }, only: { type: 'string', default: 'insiders,congress,lobbying,tickers,news' }, out: { type: 'string', default: 'data/stock-trends' }, keep: { type: 'string', default: '45' } } });
-if (a.live && !process.argv.some(x => x === '--only' || x.startsWith('--only='))) a.only = 'insiders,congress';
+if (a.live && !process.argv.some(x => x === '--only' || x.startsWith('--only='))) a.only = 'insiders,congress,lobbying,news';
 const OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, only = new Set(a.only.split(','));
 // SEC asks automated clients to name a contact. Set the repository variable SEC_CONTACT to do that; nothing personal is sent otherwise.
 const net = new Net({ ua: ['static-site-data-refresh/1.0', process.env.SEC_CONTACT].filter(Boolean).join(' '), perSec: { 'www.sec.gov': 7, 'disclosures-clerk.house.gov': 3, 'api.gdeltproject.org': 0.12, 'lda.gov': 0.24, 'lda.senate.gov': 0.24 } });
@@ -60,6 +60,21 @@ async function reread() {
 
 const partial = new Set(read('index.json')?.partial || []), todayET = marketDay();
 const accOf = u => (String(u || '').match(/(\d{10}-\d\d-\d{6})/) || [])[1];
+const HOLDER = /^(SC|SCHEDULE) 13(D(\/A)?|G)$/;   // An amended 13G is left out, as in fromIndex().
+const holderOf = async f => { const x = await net.get(ARCHIVE + f.path, { maxBytes: 20e6 }), p = x.ok ? parseHolder(x.body) : null; return p && { ...p, form: f.form.replace(/^(SC|SCHEDULE) /, ''), u: f.path.replace(/^edgar\/data\//, '') }; };
+/** Today's reports of holders above 5% from the same feed. The day's index replaces them later, so what does not answer is asked again by the next run. */
+async function holdersNow(d) {
+  const old = read(`holders/${d}.json`) || [], have = new Set(old.map(r => accOf(r.u)).filter(Boolean)), want = [];
+  for (const type of ['SCHEDULE 13D', 'SCHEDULE 13G']) for (let start = 0; start < 1000; start += 100) {
+    if (Date.now() > until) break;
+    const r = await net.get(`https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=${encodeURIComponent(type)}&owner=include&count=100&start=${start}&output=atom`);
+    if (!r.ok) { report.push(`holders ${d}: feed ${r.error}`); break; }
+    const page = parseCurrent(r.body, /^(SC|SCHEDULE) 13[DG](\/A)?$/); for (const f of page) if (f.date === d && HOLDER.test(f.form) && !have.has(f.acc)) { have.add(f.acc); want.push(f); }
+    if (page.some(f => f.date && f.date < d) || (r.body.match(/<entry[\s>]/g) || []).length < 100) break;
+  }
+  const got = (await pool(want, 6, holderOf, until)).results.filter(Boolean); if (got.length) { write(`holders/${d}.json`, [...old, ...got]); partial.add(d); }
+  report.push(`holders ${d}: ${want.length} new in the feed, ${got.length} read, ${old.length + got.length} kept`); log(report.at(-1));
+}
 /** Today's Form 4s from the latest-filings feed, merged into the file already on disk. */
 async function fromFeed(d) {
   const old = read(`insiders/${d}.json`) || [], have = new Set(old.map(r => accOf(r.u)).filter(Boolean)), want = [];
@@ -88,7 +103,7 @@ async function fromIndex(d, r) {
   for (const x of got.results) if (x?.p) rows.push(...rowsOf(x.p, x.f.path.replace(/^edgar\/data\//, '')));
   if (!got.complete || misses > f4.length * 0.05) { report.push(`edgar ${d}: incomplete (${got.results.length}/${f4.length}, ${misses} failed), not saved`); return false; }
   const offers = await offerings(d, rows); rows.sort((x, y) => y.v - x.v); write(`insiders/${d}.json`, rows);
-  const hg = await pool(h, 6, async f => { const x = await net.get(ARCHIVE + f.path, { maxBytes: 20e6 }); const p = x.ok ? parseHolder(x.body) : null; return p && { ...p, form: f.form.replace(/^(SC|SCHEDULE) /, ''), u: f.path.replace(/^edgar\/data\//, '') }; }, until + 60000);
+  const hg = await pool(h, 6, holderOf, until + 60000);
   write(`holders/${d}.json`, hg.results.filter(Boolean)); partial.delete(d);
   report.push(`edgar ${d}: ${f4.length} Form 4, ${rows.length} trades kept, ${offers} trades at the price of an offering, ${hg.results.filter(Boolean).length}/${h.length} holder filings`); log(report.at(-1));
   return true;
@@ -104,7 +119,7 @@ async function edgar() {
     const r = await formIndex(d);
     if (r.ok) { if (!await fromIndex(d, r)) break; continue; }
     report.push(`edgar ${d}: index ${r.error}`);
-    if (r.status === 404 || r.status === 403) { if (a.live && d <= todayET) await fromFeed(d); continue; } // holidays have no index
+    if (r.status === 404 || r.status === 403) { if (a.live && d <= todayET) { await fromFeed(d); await holdersNow(d); } continue; } // holidays have no index
     break;
   }
   await reread();
@@ -135,14 +150,15 @@ async function congress() {
 }
 
 async function lobbying() {
-  const rows = new Map(), years = lobbyYears(day(0)), first = y => `${base}?filing_year=${y}&ordering=-dt_posted&page_size=25`; let base = 'https://lda.gov/api/v1/filings/', url = first(years[0]), pages = 0;
+  const rows = new Map(), years = lobbyYears(day(0)), first = y => `${base}?filing_year=${y}&ordering=-dt_posted&page_size=25`; const known = new Set(a.live ? (read('lobbying.json')?.filings || []).map(f => f.id) : []); let base = 'https://lda.gov/api/v1/filings/', url = first(years[0]), pages = 0;
   const stop = Math.min(until + 4 * 60000, Date.now() + 5 * 60000);
   while (url && pages < 30 && Date.now() < stop) {
     const r = await net.get(url, { headers: { accept: 'application/json' } });
     if (!r.ok && !pages && base.includes('lda.gov')) { base = 'https://lda.senate.gov/api/v1/filings/'; url = first(years[0]); pages = 0.5; continue; }
     if (!r.ok) { report.push(`lobbying: ${r.error} after ${Math.floor(pages)} pages`); break; }
     let j; try { j = JSON.parse(r.body); } catch { report.push('lobbying: not JSON'); break; }
-    for (const f of parseLobby(j)) rows.set(f.id, f); url = j.next; pages++;
+    const page = parseLobby(j); for (const f of page) rows.set(f.id, f); url = j.next; pages++;
+    if (page.length && page.every(f => known.has(f.id))) url = null;   // The newest come first, so everything behind this page is on file.
     if (years.length > 1 && (!url || pages >= 20)) { years.shift(); url = first(years[0]); }   // two thirds of the pages for the year before, the rest for the new one
   }
   const old = read('lobbying.json'); for (const f of old?.filings || []) if (!rows.has(f.id) && f.posted >= day(60)) rows.set(f.id, f);
@@ -174,7 +190,7 @@ async function news() {
 const jobs = []; if (only.has('news')) jobs.push(news()); if (only.has('insiders')) jobs.push(edgar()); if (only.has('congress')) jobs.push(congress()); if (only.has('lobbying')) jobs.push(lobbying()); if (only.has('tickers')) jobs.push(tickers());
 for (const r of await Promise.allSettled(jobs)) if (r.status === 'rejected') report.push('failed: ' + r.reason?.stack?.split('\n').slice(0, 2).join(' '));
 const daysOf = d => { try { return fs.readdirSync(path.join(OUT, d)).filter(f => /^\d{4}.*\.json$/.test(f)).map(f => f.slice(0, 10)).sort().reverse(); } catch { return []; } };
-const have = { insiders: daysOf('insiders'), holders: daysOf('holders') }, stamp = new Date().toISOString().slice(0, 16) + 'Z', prev = read('index.json') || {}; write('index.json', { updated: stamp, daily: a.live ? (prev.daily || prev.updated) : stamp, partial: [...partial].filter(d => have.insiders.includes(d)).sort().reverse(), ...have, sales: salesRead, buys: buysRead });
+const have = { insiders: daysOf('insiders'), holders: daysOf('holders') }, stamp = new Date().toISOString().slice(0, 16) + 'Z', prev = read('index.json') || {}; write('index.json', { updated: stamp, daily: a.live ? (prev.daily || prev.updated) : stamp, partial: [...partial].filter(d => have.insiders.includes(d) || have.holders.includes(d)).sort().reverse(), ...have, sales: salesRead, buys: buysRead });
 /** Every trading day on file in words: one file for the page, two for feed readers. */
 if (have.insiders.length) {
   const files = k => Object.fromEntries(have[k].map(d => [d, read(`${k}/${d}.json`) || []])), insiders = files('insiders'); let known = null, highs = {}; try { known = preferMoves(JSON.parse(fs.readFileSync(path.join(OUT, '../backtest/moves.json'), 'utf8')), read('../backtest/live.json')); } catch { report.push('highs: no prices to compare with'); }
