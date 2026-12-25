@@ -392,6 +392,16 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:16teboj-1phu180@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T141500Z
+DTEND:20261225T161500Z
+SUMMARY:Nativity of our Lord Orthros & Divine Liturgy
+DESCRIPTION:Saint Nectarios Greek Orthodox Church\nThe organizer gave no e
+ nd time. The two hours are a guess.
+URL:https://stnectariosgoc.ccbchurch.com/w_calendar.php
+END:VEVENT
+BEGIN:VEVENT
 UID:6lgxmc-15zoc0u@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T141500Z

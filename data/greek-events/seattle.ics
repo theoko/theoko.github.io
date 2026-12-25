@@ -15,6 +15,19 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:ufx11t-2fy7ru@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T170000Z
+DTEND:20261224T181500Z
+SUMMARY:Royal Hours of the Nativity
+LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
+ eline\, WA 98133\, USA
+DESCRIPTION:On Christmas Eve morning\, hear the prophecies and Gospel read
+ ings of the Royal Hours as the Church keeps watch for Christ's birth.\nHo
+ ly Apostles Orthodox Church
+URL:https://www.holyapostlesgo.org/events-1/royal-hours-2026-12-24
+END:VEVENT
+BEGIN:VEVENT
 UID:1k8z0ey-1nryxuo@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T173000Z
@@ -436,19 +449,6 @@ DTEND:20270117T033000Z
 SUMMARY:9th Hr\, Vespers & Small Compline (w/ PreCommunion Canon)
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1bzxype-1b4e431@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T163000Z
-DTEND:20270117T190000Z
-SUMMARY:Feast of St. Anthony the Great
-LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
- eline\, WA 98133\, USA
-DESCRIPTION:Honor St. Anthony the Great\, the Father of monasticism\, who 
- gave away everything to follow Christ into the Egyptian desert.\nHoly Apo
- stles Orthodox Church
-URL:https://www.holyapostlesgo.org/events-1/feast-of-st-anthony-the-great
 END:VEVENT
 BEGIN:VEVENT
 UID:1r5oc03-il22bg@greek-community-events
