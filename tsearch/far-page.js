@@ -26,13 +26,15 @@ export class Large {
   /** { hits, marks, engine, raw, told }: the results of a search, as the page lists them. A page that this site has itself keeps its place in the map and its links there, with the newer text. What answers a question for the most of something is said in English, because only there the sentences are understood. */
   async search(q, o) {
     const t = performance.now(), r = await this.wide.search(q, o), hits = r.hits.map(x => { const { core, ...d } = clean(x.d); return { ...x, d: inGreek(core ? { ...core, b: d.b, g: d.g, time: d.time, page: d.page } : { ...d, i: -1, far: true }, r.el) }; });
-    return { ...r, hits, raw: r.ask ? r.hits : r.hits.map(x => ({ ...x, d: inGreek(clean(x.d), r.el) })).filter(x => !meanings(x.d.b)), told: this.told(r, Math.max(0.01, (performance.now() - t) / 1000)) };
+    return { ...r, hits, raw: r.ask ? r.hits : r.hits.map(x => ({ ...x, d: inGreek(clean(x.d), r.el) })).filter(x => !meanings(x.d.b)), told: this.told(r, Math.max(0.01, (performance.now() - t) / 1000)), lost: this.lost(r) };
   }
   /** The line over the results: what they were chosen from. When the host of the less known pages did not answer, they were not among it. */
   told({ index, silent, el }, s) {
     const { pages, at, others } = basis(index.now), none = silent && others, n = none ? pages - others.pages : pages, of = asOf({ at, others: none ? null : others }, el);
-    return el ? `Οι καλύτερες από ${n.toLocaleString('el-GR')} σελίδες, ${of}, σε ${s.toLocaleString('el-GR', { maximumFractionDigits: 2 })} δευτερόλεπτα${none ? `. Το ευρετήριο με τις ${others.pages.toLocaleString('el-GR')} λιγότερο γνωστές σελίδες δεν απάντησε.` : ''}` : `The best of ${nf(n)} pages, ${of}, found in ${s.toFixed(2)} s${none ? `. The index of ${nf(others.pages)} less known pages did not answer.` : ''}`;
+    return el ? `Οι καλύτερες από ${n.toLocaleString('el-GR')} σελίδες, ${of}, σε ${s.toLocaleString('el-GR', { maximumFractionDigits: 2 })} δευτερόλεπτα${this.lost({ index, silent, el })}` : `The best of ${nf(n)} pages, ${of}, found in ${s.toFixed(2)} s${this.lost({ index, silent, el })}`;
   }
+  /** What was not searched, for the end of that line. It is said over an empty list too. */
+  lost({ index, silent, el }) { const { others } = basis(index.now) || {}; return !silent || !others ? '' : el ? `. Το ευρετήριο με τις ${others.pages.toLocaleString('el-GR')} λιγότερο γνωστές σελίδες δεν απάντησε.` : `. The index of ${nf(others.pages)} less known pages did not answer.`; }
   /** Does a page among the results have each of these words? */
   has(r, words) { return r.hits.length > 0 && words.every(w => r.engine.pages(r.engine.stem(w)).length > 0); }
   /** The panel about a page that only the large index has, built like the one of the other pages. `el`: the search was in Greek. */

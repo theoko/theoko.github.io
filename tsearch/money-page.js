@@ -21,7 +21,7 @@ class OwnerMap extends StarMap {
 }
 let G, E, M, from = -1, funds = [], members = [], names = {}, when = {}, who = new URLSearchParams(location.search).get('who') || 'all'; const WHO = { all: 'All', funds: 'Funds', house: 'House members' };
 const address = p => history.replaceState(null, '', location.pathname + (Object.keys(p).length ? '?' + new URLSearchParams(p) : '')), here = i => ({ ...(who !== 'all' && { who }), ...(i >= 0 && { focus: G.nodes[i].id }) });
-const others = n => many(n, 'owner'), moved = t => (t.change === 'new' ? 'new this quarter' : typeof t.change === 'number' && Math.abs(t.change) >= 0.005 ? `${Math.abs(t.change * 100).toFixed(0)}% ${t.change > 0 ? 'more' : 'fewer'} shares` : '');
+const others = n => many(n, 'owner'), moved = t => (t.change === 'new' ? `new since ${date(when.before)}` : typeof t.change === 'number' && Math.abs(t.change) >= 0.005 ? `${Math.abs(t.change * 100).toFixed(0)}% ${t.change > 0 ? 'more' : 'fewer'} shares` : '');
 /** What an owner has in a company, in the words of its filing. */
 const says = t => (t.part != null ? [pct(t.part), moved(t) && h('div', { class: 'sm' }, moved(t))] : [`${money(t.value, 0)}+`, h('div', { class: 'sm' }, date(t.d))]), size = t => (t.part != null ? t.part * 1e12 : t.value);
 
@@ -67,6 +67,6 @@ $('#zin').onclick = () => M?.zoom(1.6, undefined, undefined, 260); $('#zout').on
 
 // One of the two sources is enough for a map.
 Promise.all([loadData('funds/index.json').catch(() => null), loadData('house/past.json').catch(() => null), document.fonts?.load('500 14px Inter').catch(() => {})]).then(([f, b]) => {
-  if (!f && !b) throw Error('no data'); if (f) { const d = unpackFunds(f); funds = d.known.map(x => ({ ...x, hold: x.hold.map(y => ({ ...y, fund: d.by.get(y.k)?.fund || /^(ishares|spdr|vanguard|invesco)\b/i.test(y.name) })) })); when.funds = d.quarters[1]; } if (b) { when.house = b.filed[1]; const y = new Date(Date.parse(b.filed[1] + 'T00:00Z') - 365 * 864e5).toISOString().slice(0, 10); when.from = y; names = b.names; members = lately(b.buys.map(x => unpack(x, b.people)), b.filed[1]); }
+  if (!f && !b) throw Error('no data'); if (f) { const d = unpackFunds(f); funds = d.known.map(x => ({ ...x, hold: x.hold.map(y => ({ ...y, fund: d.by.get(y.k)?.fund || /^(ishares|spdr|vanguard|invesco)\b/i.test(y.name) })) })); [when.before, when.funds] = d.quarters; } if (b) { when.house = b.filed[1]; const y = new Date(Date.parse(b.filed[1] + 'T00:00Z') - 365 * 864e5).toISOString().slice(0, 10); when.from = y; names = b.names; members = lately(b.buys.map(x => unpack(x, b.people)), b.filed[1]); }
   if (!Object.hasOwn(WHO, who) || (who === 'funds' && !f) || (who === 'house' && !b)) who = 'all'; { const q = new URLSearchParams(location.search); build(q.get('focus'), q.get('path')); } if ((!f || !b) && !$('#note').textContent) note(`The ${f ? 'reports of the House' : 'fund holdings'} did not load, so this map holds only the other half.`);
 }).catch(e => { console.error(e); fill($('#stats'), 'The filings did not load. Check your connection and open this page again.'); });

@@ -58,7 +58,7 @@ A new design for the home page and all eleven projects. They share one frame: th
 - The map of all 500,000 pages looks like the other map and has a place in the bar, as The large map.
 - Around a search in Greek the words of the page are Greek too, and an answer begins with the page itself and not with Wikipedia's remarks about other meanings.
 - While a source is asked an answer keeps its place, and when the source is silent the card says so. Numbers to call, such as 112, are large buttons, also on the cards with the emergency numbers of a country and with first aid for choking.
-- Back returns to the same place, also after "Show more" and when an answer over the list comes later. A dropped file opens your files at once. A symbol such as NVDA is no longer called unknown while the filings still load.
+- Back returns to the same place, also after "Show more" and when an answer over the list comes later. The search box then shows the search of that place, and not what was typed since. When a search finds nothing, the line over the empty list also says which pages were not searched because their index did not answer. A dropped file opens your files at once. A symbol such as NVDA is no longer called unknown while the filings still load.
 - An answer hardly ever begins with "it" or "she" any more when the sentence before it comes from another page.
 - A timer goes on and rings while you look at the pictures. Before, it stopped without a word.
 - "define run" lists pages about running and not about Linux, which "run" alone still means. It stays that way when the large index has answered.
