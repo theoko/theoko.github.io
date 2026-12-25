@@ -97,6 +97,8 @@ async function font(d, f) {
 const mul = (a, b) => [a[0] * b[0] + a[1] * b[2], a[0] * b[1] + a[1] * b[3], a[2] * b[0] + a[3] * b[2], a[2] * b[1] + a[3] * b[3], a[4] * b[0] + a[5] * b[2] + b[4], a[4] * b[1] + a[5] * b[3] + b[5]], ONE = [1, 0, 0, 1, 0, 0];
 // Fonts share one drawing between letters that look alike, and the PDF then names the wrong one: a Latin o inside a Greek word.
 const LATIN = 'ABEZHIKMNOPTYXovuɩµóí∆Ω', GREEK = 'ΑΒΕΖΗΙΚΜΝΟΡΤΥΧονυιμόίΔΩ', toGreek = new Map(Array.from(LATIN, (c, i) => [c, GREEK[i]])), toLatin = new Map(Array.from(GREEK, (c, i) => [c, LATIN[i]]));
+/** Many books print “fi”, “fl” and “ff” as one letter. A search types two. */
+export const apart = t => t.replace(/[\ufb00-\ufb06]/g, c => c.normalize('NFKC'));
 /** Puts every word into one alphabet, that of its letters that only one alphabet has. */
 export const oneScript = t => (/[\u0370-\u03ff\u0269\u00b5\u2206\u2126]/.test(t) ? t.replace(/\p{L}+/gu, w => { let g = 0, l = 0; for (const c of w) { if (/[\u0370-\u03ff]/.test(c)) { if (!toLatin.has(c)) g++; } else if (!toGreek.has(c)) l++; } return g > l || (!l && /[\u0370-\u03ff]/.test(w)) ? Array.from(w, c => toGreek.get(c) || c).join('') : l && !g ? Array.from(w, c => toLatin.get(c) || c).join('') : w; }) : t);
 
@@ -125,7 +127,7 @@ async function lines(d, page, fonts, cells) {
       } args = [];
     }
   };
-  let all = ''; const c = d.get(page.Contents); for (const x of Array.isArray(c) ? c : [page.Contents]) all += latin(await d.data(x)) + '\n'; await run(all, page.Resources, ONE, 0); const list = out.map(l => ({ text: joined(l), size: l.size, y: l.y, ...(cells ? { from: Math.min(...l.bits.map(b => b.x)), to: Math.max(...l.bits.filter(b => b.text.trim()).map(b => b.end)), bold: l.bits.every(b => b.bold || !b.text.trim()) } : {}) })).filter(l => l.text);
+  let all = ''; const c = d.get(page.Contents); for (const x of Array.isArray(c) ? c : [page.Contents]) all += latin(await d.data(x)) + '\n'; await run(all, page.Resources, ONE, 0); const list = out.map(l => ({ text: apart(joined(l)), size: l.size, y: l.y, ...(cells ? { from: Math.min(...l.bits.map(b => b.x)), to: Math.max(...l.bits.filter(b => b.text.trim()).map(b => b.end)), bold: l.bits.every(b => b.bold || !b.text.trim()) } : {}) })).filter(l => l.text);
   // A line that ends long before the margin is the last one of its paragraph.
   if (cells && list.length) { const left = Math.min(...list.map(l => l.from)), right = Math.max(...list.map(l => l.to)); for (const l of list) if (l.to < left + 0.7 * (right - left)) l.short = true; } return { list, unread };
 }

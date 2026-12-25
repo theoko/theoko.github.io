@@ -21,6 +21,11 @@ test('small facts in Greek', () => each(basics, [
 test('a question about something else is not answered with a small fact', () => {
   for (const q of ['how many bones does a shark have', 'how many states does Greece have', 'speed light bulb', 'city of light', 'marathon', 'athens marathon', 'water', 'greek gods', 'piano', 'body', 'how many players has Olympiacos signed', 'rainbow', 'the wonders', 'how many', 'how many teeth does a dog have', 'boiling eggs', 'νερό', 'ωκεανός', 'μαραθώνιος Αθήνας', 'πόσα', 'how many regions does Italy have', 'temperature in Athens', 'human body']) assert.equal(basics(q), null, q);
 });
+test('a number on its own, or with a question around it', () => {
+  const ask = q => { const v = emergency(q); return v && answerEmergency(v); };
+  for (const [q, re] of [['what is 911', /United States/], ['τι είναι το 166', /ασθενοφόρ|ΕΚΑΒ/i], ['ποιος απαντά στο 112', /ευρωπαϊκός/]]) { const a = ask(q); assert.equal(a.text, true, q); assert.match(a.answer, re, q); }
+  assert.equal(emergency('112').code, 'EU'); for (const q of ['166', '100', 'psalm 112', '911 porsche', 'what is 100', '9/11']) assert.equal(emergency(q), null, q);
+});
 test('emergency numbers', () => {
   const ask = q => { const v = emergency(q); return v && answerEmergency(v); }; each(ask, [
     ['emergency number in Greece', '112', /Police 100, Ambulance 166, Fire brigade 199, Coast guard 108/], ['police number in Germany', '110', /112/], ['ambulance number in France', '15'], ['ambulance number France', '15'], ['911 in Greece', '112'], ['emergency number UK', '999 or 112'], ['emergency number in the US', '911'], ['what number do I call for an ambulance in Greece', '166'], ['emergency number', '112', /911.*000/], ['European emergency number', '112'], ['emergency number Japan', 'Police 110, Ambulance 119, Fire brigade 119'],

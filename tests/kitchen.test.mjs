@@ -45,3 +45,9 @@ test('what the freezer is good for, how long milk and cheese keep, and how cold 
   assert.match(kitchen('can you freeze eggs').lines.join(' '), /Out of the shell.*12 months/); assert.match(kitchen('can you freeze milk').source[1], /uconn\.edu/, 'the dairy numbers name their own source');
   for (const q of ['can you freeze time', 'freezer', 'milk', 'room temperature', 'fridge price', 'can i freeze my credit']) assert.equal(kitchen(q), null, q);
 });
+test('what may be eaten raw', () => {
+  const ask = q => { const a = kitchen(q); return a && [a.ask, a.answer]; };
+  for (const [q, name, answer] of [['can you eat raw chicken', /^Raw chicken/, /^No$/], ['Is raw milk safe to drink?', /^Raw milk/, /^No$/], ['can you eat steak rare', /^Raw beef/, /^Pink in the middle/], ['is raw salmon safe', /^Raw fish/, /risk/], ['can I eat raw cookie dough', /^Raw dough/, /^No$/], ['τρώγεται ο κιμάς ωμός', /^Ωμός κιμάς/, /^Όχι$/], ['κάνει να φάω ωμά αυγά;', /^Ωμά αυγά/, /^Καλύτερα όχι$/], ['μπορώ να πιω ωμό γάλα', /^Ωμό γάλα/, /^Όχι$/], ['τρώγεται ωμός ο σολομός', /^Ωμό ψάρι/, /ρίσκο/]]) { const a = ask(q); assert.ok(a, q); assert.match(a[0], name, q); assert.match(a[1], answer, q); }
+  for (const q of ['can you eat raw potatoes', 'raw honey benefits', 'raw milk', 'ωμό', 'raw data safe', 'can dogs eat raw chicken']) assert.equal(kitchen(q), null, q); // no source that was read, or another question
+  assert.match(kitchen('how long does raw chicken last in the fridge').ask, /fridge/);
+});

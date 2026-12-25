@@ -69,7 +69,7 @@ function unhide(e, all) { if (all) mine.src = mine.src.filter(s => s !== e.sourc
 async function share(e) { const u = new URL('./', location.href); u.hash = e.added ? 'add=' + toLink(e, home(e).id) : `e=${home(e).id}.${idOf(keyOf(e))}`; try { if (navigator.share && matchMedia('(pointer:coarse)').matches) return await navigator.share({ title: e.title, url: u.href }); } catch (x) { if (x.name === 'AbortError') return; } try { await navigator.clipboard.writeText(u.href); toast(t('copied')); } catch { toast(`${t('noCopy')} ${u.href}`, 12000); } }
 
 // What the visitor adds, and what is new since they last looked at this city. Both stay in this browser.
-let adding = false, given = null, fresh = new Set(), since = null, onlyNew = false;
+let adding = false, given = null, drawnFor = null, byHand = null, fresh = new Set(), since = null, onlyNew = false;
 { const past = new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10), l = own(), left = l.filter(e => typeof e?.start === 'string' && lastDay(e) >= past); if (left.length < l.length) mem.set('own', left); }
 function remove(e) { const k = keyOf(e); mem.set('own', own().filter(x => keyOf(x) !== k || x.city !== home(e).id)); delete mine.fix[k]; mem.set('mine', mine); if (plan[k]) { delete plan[k]; mem.set('plan', plan); } open = null; drawEvents(); toast(t('gone2')); }
 function keep(e) { mem.set('own', [...own().filter(x => keyOf(x) !== keyOf(e) || x.city !== e.city), e]); adding = false; given = null; clear(); drawAdd(); reveal(keyOf(e)); toast(addWords(lang).done); }
@@ -79,9 +79,9 @@ function clear(k = 'event') { only = when = type = $('#when').value = $('#q').va
 function reveal(key) { open = key; editing = null; closed.clear(); shown = Math.max(shown, 40 + apply(upcoming(), mine).list.findIndex(x => x.key === key)); drawEvents(); setTimeout(() => { const at = tab === 'events' && $('#eventsOut .draw')?.closest('.ev'); if (!at) return; at.scrollIntoView({ block: 'center' }); $('.more', at).focus({ preventScroll: true }); }, 60); }
 const seeAdd = () => $('.addbox')?.scrollIntoView({ block: 'start' });
 function drawAdd() {
-  const host = $('#add'), typed = $('textarea', host)?.value || ''; if (!cur || cur.custom || cur.every || cur.loading) return fill(host); const shut = () => { adding = false; given = null; drawAdd(); $('#add button')?.focus(); };
+  const host = $('#add'), typed = $('textarea', host)?.value || '', was = adding && drawnFor === given ? byHand?.() : null; drawnFor = given; byHand = null; if (!cur || cur.custom || cur.every || cur.loading) return fill(host); const shut = () => { adding = false; given = null; drawAdd(); $('#add button')?.focus(); };
   if (!adding) return fill(host, h('button', { class: 'btn', type: 'button', onclick: () => { adding = true; drawAdd(); seeAdd(); } }, icon(PLUS), addWords(lang).open));
-  addPanel(host, { lang, city: cur, today: today(), list: apply(upcoming(), mine).list, save: keep, close: shut, day: d => fmt(day(d), { day: 'numeric', month: 'short' }), given, draft: typed });
+  byHand = addPanel(host, { lang, city: cur, today: today(), list: apply(upcoming(), mine).list, save: keep, close: shut, day: d => fmt(day(d), { day: 'numeric', month: 'short' }), given, draft: typed, was });
 }
 /** Compares the events of a city with those of the last visit. */
 function look() { if (cur.failed || cur.custom) { fresh = new Set(); return; } const seen = mem.get('seen') || {}, v = visit(seen[cur.id], upcoming().filter(e => e.kind === 'event' && !e.added).map(e => idOf(keyOf(e)))); fresh = new Set(v.fresh); since = v.since; mem.set('seen', { ...seen, [cur.id]: v.save }); }

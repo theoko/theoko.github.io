@@ -8,6 +8,9 @@ const closed = (from, to, items, left = 0) => ({ from, to, total: items.length +
 test('a night runs from 7 to 7', () => {
   assert.equal(N.nightOf(at(18, 23)), '2026-12-18'); assert.equal(N.nightOf(+new Date(2027, 0, 1, 4)), '2026-12-31'); assert.equal(N.nightOf(at(19, 2)), '2026-12-18'); assert.equal(N.nightOf(at(19, 6, 59)), '2026-12-18'); assert.equal(N.nightOf(at(19, 7)), '2026-12-19'); assert.equal(N.weekday('2026-12-18'), 5); assert.deepEqual([22, 0, 6, 7].map(N.place), [15, 17, 23, 0]); assert.equal(N.nightOf(+new Date(2027, 0, 1, 3)), '2026-12-31');
 });
+test('the list of tonight is named after the evening of the coats, not after the minute the last night was closed', () => {
+  const night = started => ({ night: { started }, items: [] }), st = night(at(19, 3)); assert.equal(N.eveningOf(st), '2026-12-18', 'no coats yet'); st.items.push(coat(at(19, 22)), coat(at(20, 1))); assert.equal(N.eveningOf(st), '2026-12-19'); st.items.reverse(); assert.equal(N.eveningOf(st), '2026-12-19');
+});
 test('one night: hours, stay, what was left, and the most that hung at the same time', () => {
   const [n, ...rest] = N.sums([coat(at(18, 22, 0), at(19, 1, 0)), coat(at(18, 22, 10), at(18, 23, 10), { pieces: 2, paid: false }), coat(at(18, 23, 10), at(19, 2, 10)), coat(at(19, 0, 30), at(20, 12)), coat(at(18, 21), at(18, 21, 5), { status: 'cancelled' })], at(21, 12));
   assert.deepEqual(rest, []); assert.deepEqual([n.day, n.coats, n.pieces, n.paid, n.unpaid, n.back, n.left], ['2026-12-18', 4, 5, 9, 1, 3, 1]); assert.deepEqual(n.hours, { 22: 2, 23: 1, 0: 1 }); assert.deepEqual([...n.stays].sort((a, b) => a - b), [60, 180, 180]); assert.equal(n.first, at(18, 22)); assert.equal(n.last, at(19, 0, 30));

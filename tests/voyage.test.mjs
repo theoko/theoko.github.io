@@ -8,6 +8,7 @@ test('what is asked, and about which place', () => {
   assert.equal(voyage('what to see in japan').sure, true); assert.equal(voyage('is ibuprofen safe').sure, undefined, 'the card stays hidden until the guide has such a place'); assert.equal(instant('is ibuprofen safe', day).loose, true);
 });
 test('what is not about a journey', () => {
+  for (const q of ['is salmon safe', 'is sushi safe', 'is raw fish safe', 'is milk safe']) assert.equal(voyage(q), null, q);
   for (const q of ['what to do in athens today', 'τι να κάνω απόψε', 'what to do in case of fire', 'things to do when bored', 'how to get to sleep', 'where to stay', 'best time to go to bed', 'tip calculator', 'πόσο φιλοδώρημα αφήνουμε', 'what to eat in pregnancy', 'things to do this weekend', 'how to get to 1500 elo', 'what language do they speak in brazil', 'see', '']) assert.equal(voyage(q), null, q);
 });
 test('every search that the card offers is read again as its own topic', () => {
