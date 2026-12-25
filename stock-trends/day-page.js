@@ -5,7 +5,7 @@ import { daysOf, dayText, longDay } from './daily.js';
 
 const SEEN = 'stock-trends:day', FEED = 'https://theoko.github.io/data/stock-trends/feed.xml';
 /** The collector writes the days down once. Without that file they are made here from the filings, which takes many requests. */
-let all; const days = () => (all ||= (async () => {
+let all; export const dropDays = () => { all = null; }; const days = () => (all ||= (async () => {
   const made = await loadData('stock-trends/days.json').catch(() => null); if (made?.length) return made; const index = await loadData('stock-trends/index.json'), get = f => loadData('stock-trends/' + f), files = async k => Object.fromEntries((await Promise.all(index[k].slice(0, 34).map(d => get(`${k}/${d}.json`).then(l => [d, l], () => null)))).filter(Boolean));
   const [insiders, holders, congress, news, highs] = await Promise.all([files('insiders'), files('holders'), get('congress.json').then(d => d.filings, () => ({})), get('news.json').then(d => d.official, () => []), get('highs.json').catch(() => ({}))]); const l = daysOf({ insiders, holders, congress, news, highs }); if (!l.length) throw new Error('none'); return l;
 })().catch(e => { all = null; throw e; }));

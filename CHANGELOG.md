@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 4.5.0 (2026-12-25)
+
+- Stock Trends takes in insider filings through the trading day, not only the next morning. Every quarter hour from 6:07 a.m. to 9:52 p.m. New York time on weekdays, and again after the day's index is due, it reads today's Form 4s from EDGAR and the House reports. When the day's index is out, that full day replaces the partial one
+- A Stock Trends tab that stays open looks every five minutes for a newer collect and redraws the filing tables when one is there, without a full reload
+- The daily collect still waits 14 hours from the last full run. A filings run in the evening does not skip the next morning's other collectors
+
 ## 4.4.0 (2026-12-25)
 
 - "Excel vlookup", "how to calculate percentage in excel", "ημέρες μεταξύ δύο ημερομηνιών excel": tSearch shows the formula, ready to copy, for 31 everyday tasks in Excel, Google Sheets and LibreOffice. A question in Greek gets the semicolons that Greek settings use. A test works the formulas out in LibreOffice where it is installed; XLOOKUP and UNIQUE do not exist there and were not run

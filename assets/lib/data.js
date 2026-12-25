@@ -1,4 +1,4 @@
-// Collected data lives in /data and is refreshed by .github/workflows/refresh-data.yml.
+// Collected data lives in /data and is refreshed by .github/workflows/refresh-data.yml and refresh-filings.yml.
 // The copy on GitHub's raw host is minutes old, the copy on this site changes when Pages rebuilds, so ask for the first and fall back to the second.
 import { getJson } from './dom.js';
 const RAW = 'https://raw.githubusercontent.com/theoko/theoko.github.io/master/data/';
