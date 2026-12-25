@@ -9,9 +9,10 @@ BEGIN:VEVENT
 UID:1aeu8lp-1f3w6cv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T130000Z
-DTEND:20261226T140000Z
+DTEND:20261226T150000Z
 SUMMARY:GOYA Trip to NYC - depart Church at 8:00am
-DESCRIPTION:Holy Trinity Greek Orthodox Church
+DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.holytrinitywaterbury.org/
 END:VEVENT
 BEGIN:VEVENT

@@ -9,9 +9,10 @@ BEGIN:VEVENT
 UID:1nf588-mby9ie@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T150000Z
-DTEND:20261231T160000Z
+DTEND:20261231T170000Z
 SUMMARY:HOPE & JOY New Year’s Eve Celebration
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
+DESCRIPTION:Saint Demetrios Greek Orthodox Church\nThe organizer gave no e
+ nd time. The two hours are a guess.
 URL:https://saint-demetrios.com/
 END:VEVENT
 BEGIN:VEVENT

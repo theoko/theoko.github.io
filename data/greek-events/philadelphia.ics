@@ -140,9 +140,10 @@ BEGIN:VEVENT
 UID:1nlwga4-1gnpydn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T133000Z
-DTEND:20261227T143000Z
+DTEND:20261227T153000Z
 SUMMARY:MATINS
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -205,9 +206,10 @@ BEGIN:VEVENT
 UID:dkg9g2-3yhg6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T143000Z
-DTEND:20261227T153000Z
+DTEND:20261227T163000Z
 SUMMARY:Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -232,9 +234,10 @@ BEGIN:VEVENT
 UID:kljbxc-1818d8b@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T220000Z
-DTEND:20261231T230000Z
+DTEND:20270101T000000Z
 SUMMARY:EVENING MATINS & D LITURGY for St Basil the Great & New Year
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -324,9 +327,10 @@ BEGIN:VEVENT
 UID:1z0i8ap-16jpxye@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T133000Z
-DTEND:20270103T143000Z
+DTEND:20270103T153000Z
 SUMMARY:Hierarchical Matins presided by HE Metropolitan Athenagoras
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -389,10 +393,11 @@ BEGIN:VEVENT
 UID:8fj83-o2dcwr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T143000Z
-DTEND:20270103T153000Z
+DTEND:20270103T163000Z
 SUMMARY:Hierarchical Divine Liturgy presided by HE Metropolitan Athenagora
  s
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -473,9 +478,10 @@ BEGIN:VEVENT
 UID:1udeww2-ekjfvh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T133000Z
-DTEND:20270106T143000Z
+DTEND:20270106T153000Z
 SUMMARY:MATINS
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -521,18 +527,20 @@ BEGIN:VEVENT
 UID:blgt1v-zkt0s0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T143000Z
-DTEND:20270106T153000Z
+DTEND:20270106T163000Z
 SUMMARY:Divine Liturgy with Agiasmos/the Blessing of the Waters
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:toc3s5-yefvzu@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T133000Z
-DTEND:20270107T143000Z
+DTEND:20270107T153000Z
 SUMMARY:MATINS
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -577,9 +585,10 @@ BEGIN:VEVENT
 UID:10pmdej-1seemtb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T143000Z
-DTEND:20270107T153000Z
+DTEND:20270107T163000Z
 SUMMARY:Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -613,9 +622,10 @@ BEGIN:VEVENT
 UID:1oleh6p-1l0qxca@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T133000Z
-DTEND:20270110T143000Z
+DTEND:20270110T153000Z
 SUMMARY:MATINS
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -667,28 +677,31 @@ BEGIN:VEVENT
 UID:1ki5txf-fzlm6n@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T143000Z
-DTEND:20270110T153000Z
+DTEND:20270110T163000Z
 SUMMARY:Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:gs39zf-1q8uxu@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T154000Z
-DTEND:20270110T164000Z
+DTEND:20270110T174000Z
 SUMMARY:Youth Epiphany Agiasmo
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:obx486-1tr8lux@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T161500Z
-DTEND:20270110T171500Z
+DTEND:20270110T181500Z
 SUMMARY:Annual Vasilopita Blessing
 DESCRIPTION:https://www.anngoc.org/ministry-life/council-of-ministries\nAn
- nunciation Greek Orthodox Church
+ nunciation Greek Orthodox Church\nThe organizer gave no end time. The two
+  hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -763,9 +776,10 @@ BEGIN:VEVENT
 UID:wjdl9k-1798vxr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T133000Z
-DTEND:20270117T143000Z
+DTEND:20270117T153000Z
 SUMMARY:MATINS
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -817,9 +831,10 @@ BEGIN:VEVENT
 UID:1q3r606-dlnpii@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T143000Z
-DTEND:20270117T153000Z
+DTEND:20270117T163000Z
 SUMMARY:Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -899,9 +914,10 @@ BEGIN:VEVENT
 UID:1s6f3oa-lcyzqp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T133000Z
-DTEND:20270124T143000Z
+DTEND:20270124T153000Z
 SUMMARY:MATINS
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -953,9 +969,10 @@ BEGIN:VEVENT
 UID:199q1c-fqaq1w@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T143000Z
-DTEND:20270124T153000Z
+DTEND:20270124T163000Z
 SUMMARY:Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -972,11 +989,12 @@ BEGIN:VEVENT
 UID:1pavvy3-1sdxhhz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T170000Z
-DTEND:20270124T180000Z
+DTEND:20270124T190000Z
 SUMMARY:Greek School Three Hierarchs Program
 LOCATION:Church hall
 DESCRIPTION:https://www.anngoc.org/ministry-life/greek_school\nAnnunciatio
- n Greek Orthodox Church
+ n Greek Orthodox Church\nThe organizer gave no end time. The two hours ar
+ e a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1021,9 +1039,10 @@ BEGIN:VEVENT
 UID:58f32j-lswqlk@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T133000Z
-DTEND:20270130T143000Z
+DTEND:20270130T153000Z
 SUMMARY:MATINS
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1057,9 +1076,10 @@ BEGIN:VEVENT
 UID:1r566ih-1qy3xh1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T143000Z
-DTEND:20270130T153000Z
+DTEND:20270130T163000Z
 SUMMARY:Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1102,9 +1122,10 @@ BEGIN:VEVENT
 UID:akkrm0-srthd7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T133000Z
-DTEND:20270131T143000Z
+DTEND:20270131T153000Z
 SUMMARY:MATINS
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1156,18 +1177,20 @@ BEGIN:VEVENT
 UID:uj2szu-c30pme@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T143000Z
-DTEND:20270131T153000Z
+DTEND:20270131T163000Z
 SUMMARY:Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:mka5us-c30pme@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T143000Z
-DTEND:20270131T153000Z
+DTEND:20270131T163000Z
 SUMMARY:Godparents Sunday
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1229,18 +1252,20 @@ BEGIN:VEVENT
 UID:pg7n2o-1dg4u4v@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270202T143000Z
-DTEND:20270202T153000Z
+DTEND:20270202T163000Z
 SUMMARY:MATINS
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:viq8ip-4obgot@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270202T153000Z
-DTEND:20270202T163000Z
+DTEND:20270202T173000Z
 SUMMARY:Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1320,9 +1345,10 @@ BEGIN:VEVENT
 UID:9k1mrq-vtqbtl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270207T133000Z
-DTEND:20270207T143000Z
+DTEND:20270207T153000Z
 SUMMARY:MATINS
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1374,9 +1400,10 @@ BEGIN:VEVENT
 UID:1drfdvc-1mad8do@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270207T143000Z
-DTEND:20270207T153000Z
+DTEND:20270207T163000Z
 SUMMARY:Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1474,10 +1501,11 @@ BEGIN:VEVENT
 UID:kfcx6b-4g9r9j@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270227T150000Z
-DTEND:20270227T160000Z
+DTEND:20270227T170000Z
 SUMMARY:HOPE/JOY Bible Bowl
 LOCATION:Media\, PA
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1502,9 +1530,10 @@ BEGIN:VEVENT
 UID:8uyeoj-3aszos@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270228T170000Z
-DTEND:20270228T180000Z
+DTEND:20270228T190000Z
 SUMMARY:Oratorical Festival - Parish Level
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1538,10 +1567,11 @@ BEGIN:VEVENT
 UID:r0g70e-nxs5l5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270306T170000Z
-DTEND:20270306T180000Z
+DTEND:20270306T190000Z
 SUMMARY:HOPE/JOY Lenten Journey retreat
 LOCATION:Church hall
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1734,10 +1764,11 @@ BEGIN:VEVENT
 UID:ztary5-bqla4m@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270403T230000Z
-DTEND:20270404T000000Z
+DTEND:20270404T010000Z
 SUMMARY:Federation Greek Independence Day Gala
 LOCATION:Adelphia Restaurant
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1763,10 +1794,11 @@ BEGIN:VEVENT
 UID:3314jf-6zcrus@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270417T130000Z
-DTEND:20270417T140000Z
+DTEND:20270417T150000Z
 SUMMARY:DVYC S&S Festival
 LOCATION:tbd
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1845,18 +1877,20 @@ BEGIN:VEVENT
 UID:1rdldsg-kmpadx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270425T160000Z
-DTEND:20270425T170000Z
+DTEND:20270425T180000Z
 SUMMARY:YFM (PTO) Easter Egg Hunt
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:y1uzsd-136nyvi@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270429T150000Z
-DTEND:20270429T160000Z
+DTEND:20270429T170000Z
 SUMMARY:Philoptochos: Pascha egg dying
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT

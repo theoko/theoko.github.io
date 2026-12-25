@@ -91,9 +91,10 @@ BEGIN:VEVENT
 UID:af76ju-h01y2z@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T150000Z
-DTEND:20261225T160000Z
+DTEND:20261225T170000Z
 SUMMARY:Divine Liturgy
-DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
+ nd time. The two hours are a guess.
 URL:https://holytrinityphx.org/events/divine-liturgy-45/
 END:VEVENT
 BEGIN:VEVENT
@@ -158,9 +159,10 @@ BEGIN:VEVENT
 UID:jgwnu6-136963r@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T151500Z
-DTEND:20261227T161500Z
+DTEND:20261227T171500Z
 SUMMARY:Orthros
-DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
+ nd time. The two hours are a guess.
 URL:https://holytrinityphx.org/events/orthros-2/2026-12-27/
 END:VEVENT
 BEGIN:VEVENT
@@ -178,9 +180,10 @@ BEGIN:VEVENT
 UID:dkg9g2-12rqn4v@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T163000Z
-DTEND:20261227T173000Z
+DTEND:20261227T183000Z
 SUMMARY:Divine Liturgy
-DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
+ nd time. The two hours are a guess.
 URL:https://holytrinityphx.org/events/divine-liturgy-3/2026-12-27/
 END:VEVENT
 BEGIN:VEVENT
@@ -210,9 +213,10 @@ BEGIN:VEVENT
 UID:a5kg39-1dq8hrv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T180000Z
-DTEND:20261227T190000Z
+DTEND:20261227T200000Z
 SUMMARY:Memorial
-DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
+ nd time. The two hours are a guess.
 URL:https://holytrinityphx.org/events/memorial-17/
 END:VEVENT
 BEGIN:VEVENT

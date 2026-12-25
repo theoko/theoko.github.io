@@ -81,10 +81,11 @@ BEGIN:VEVENT
 UID:obx486-1tr8lux@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T161500Z
-DTEND:20270110T171500Z
+DTEND:20270110T181500Z
 SUMMARY:Annual Vasilopita Blessing
 DESCRIPTION:https://www.anngoc.org/ministry-life/council-of-ministries\nAn
- nunciation Greek Orthodox Church
+ nunciation Greek Orthodox Church\nThe organizer gave no end time. The two
+  hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -179,11 +180,12 @@ BEGIN:VEVENT
 UID:1pavvy3-1sdxhhz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T170000Z
-DTEND:20270124T180000Z
+DTEND:20270124T190000Z
 SUMMARY:Greek School Three Hierarchs Program
 LOCATION:Church hall
 DESCRIPTION:https://www.anngoc.org/ministry-life/greek_school\nAnnunciatio
- n Greek Orthodox Church
+ n Greek Orthodox Church\nThe organizer gave no end time. The two hours ar
+ e a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -228,9 +230,10 @@ BEGIN:VEVENT
 UID:mka5us-c30pme@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T143000Z
-DTEND:20270131T153000Z
+DTEND:20270131T163000Z
 SUMMARY:Godparents Sunday
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -393,10 +396,11 @@ BEGIN:VEVENT
 UID:kfcx6b-4g9r9j@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270227T150000Z
-DTEND:20270227T160000Z
+DTEND:20270227T170000Z
 SUMMARY:HOPE/JOY Bible Bowl
 LOCATION:Media\, PA
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -421,9 +425,10 @@ BEGIN:VEVENT
 UID:8uyeoj-3aszos@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270228T170000Z
-DTEND:20270228T180000Z
+DTEND:20270228T190000Z
 SUMMARY:Oratorical Festival - Parish Level
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -457,10 +462,11 @@ BEGIN:VEVENT
 UID:r0g70e-nxs5l5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270306T170000Z
-DTEND:20270306T180000Z
+DTEND:20270306T190000Z
 SUMMARY:HOPE/JOY Lenten Journey retreat
 LOCATION:Church hall
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -653,10 +659,11 @@ BEGIN:VEVENT
 UID:ztary5-bqla4m@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270403T230000Z
-DTEND:20270404T000000Z
+DTEND:20270404T010000Z
 SUMMARY:Federation Greek Independence Day Gala
 LOCATION:Adelphia Restaurant
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -682,10 +689,11 @@ BEGIN:VEVENT
 UID:3314jf-6zcrus@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270417T130000Z
-DTEND:20270417T140000Z
+DTEND:20270417T150000Z
 SUMMARY:DVYC S&S Festival
 LOCATION:tbd
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -764,18 +772,20 @@ BEGIN:VEVENT
 UID:1rdldsg-kmpadx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270425T160000Z
-DTEND:20270425T170000Z
+DTEND:20270425T180000Z
 SUMMARY:YFM (PTO) Easter Egg Hunt
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:y1uzsd-136nyvi@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270429T150000Z
-DTEND:20270429T160000Z
+DTEND:20270429T170000Z
 SUMMARY:Philoptochos: Pascha egg dying
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT

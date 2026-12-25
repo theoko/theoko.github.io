@@ -18,10 +18,11 @@ BEGIN:VEVENT
 UID:n0p411-1j93q54@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T150000Z
-DTEND:20261224T160000Z
+DTEND:20261224T170000Z
 SUMMARY:Matins of the Nativity (S)
 LOCATION:13555 Hillcrest Road\, Dallas
-DESCRIPTION:Holy Trinity Greek Orthodox Church
+DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.holytrinitydallas.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -37,10 +38,11 @@ BEGIN:VEVENT
 UID:afrse-fveix5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T230000Z
-DTEND:20261225T000000Z
+DTEND:20261225T010000Z
 SUMMARY:Royal Hours (S)
 LOCATION:13555 Hillcrest Road\, Dallas
-DESCRIPTION:Holy Trinity Greek Orthodox Church
+DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.holytrinitydallas.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -84,30 +86,33 @@ BEGIN:VEVENT
 UID:16p4284-1tvmhis@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T153000Z
-DTEND:20261225T163000Z
+DTEND:20261225T173000Z
 SUMMARY:Orthros (S)
 LOCATION:13555 Hillcrest Road\, Dallas
-DESCRIPTION:Holy Trinity Greek Orthodox Church
+DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.holytrinitydallas.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:194jpwh-1om37nl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T153000Z
-DTEND:20261226T163000Z
+DTEND:20261226T173000Z
 SUMMARY:Orthros (C)
 LOCATION:13555 Hillcrest Road\, Dallas
-DESCRIPTION:Holy Trinity Greek Orthodox Church
+DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.holytrinitydallas.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1jc4ab3-lt93gn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T230000Z
-DTEND:20261227T000000Z
+DTEND:20261227T010000Z
 SUMMARY:Divine Liturgy (C)
 LOCATION:13555 Hillcrest Road\, Dallas
-DESCRIPTION:Holy Trinity Greek Orthodox Church
+DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.holytrinitydallas.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -135,21 +140,23 @@ BEGIN:VEVENT
 UID:bc5nf9-uvrv24@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T134500Z
-DTEND:20261227T144500Z
+DTEND:20261227T154500Z
 SUMMARY:Sunday after Nativity\; Feast day of Stephen\, Archdeacon & Proto-
  Martyr First Liturgy
 LOCATION:13555 Hillcrest Road\, Dallas
-DESCRIPTION:Holy Trinity Greek Orthodox Church
+DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.holytrinitydallas.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:g9zqpn-1lbe9p8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T140000Z
-DTEND:20261227T150000Z
+DTEND:20261227T160000Z
 SUMMARY:Doxology & Divine Liturgy (C) Second Liturgy
 LOCATION:13555 Hillcrest Road\, Dallas
-DESCRIPTION:Holy Trinity Greek Orthodox Church
+DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.holytrinitydallas.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -186,10 +193,11 @@ BEGIN:VEVENT
 UID:1ipacjz-1l9lrzz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T151500Z
-DTEND:20261227T161500Z
+DTEND:20261227T171500Z
 SUMMARY:Orthros (S)
 LOCATION:13555 Hillcrest Road\, Dallas
-DESCRIPTION:Holy Trinity Greek Orthodox Church
+DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.holytrinitydallas.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1235,8 +1243,8 @@ DTSTART:20270502T180000Z
 DTEND:20270502T193000Z
 SUMMARY:Agape Dinner
 DESCRIPTION:Pre-Pay Reservations.Tickets: $25/person\, children age 10 and
-  under: $10/person. Call …\nSaint John the Baptist Greek Orthodox Churc
- h
+  under: $10/person. Call … …\nSaint John the Baptist Greek Orthodox C
+ hurch
 URL:https://stjohndfw.info/
 END:VEVENT
 BEGIN:VEVENT

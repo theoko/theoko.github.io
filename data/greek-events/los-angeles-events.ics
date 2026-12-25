@@ -371,12 +371,12 @@ BEGIN:VEVENT
 UID:e52dky-1od91yx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270424T160000Z
-DTEND:20270424T170000Z
+DTEND:20270424T180000Z
 SUMMARY:Saturday Of Lazarus - 9 am Orthros\, 10 am Divine Liturgy - Breakf
  ast Palm Crosses
 DESCRIPTION:SATURDAY OFLAZARUS – April 4 Orthros 9:00 a.m. DivineLiturgy
   10:00 a.m. Breakfastand making palm crosses.\nSaint Anthony Greek Orthod
- ox Church
+ ox Church\nThe organizer gave no end time. The two hours are a guess.
 URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT

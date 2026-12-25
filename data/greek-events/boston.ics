@@ -121,9 +121,10 @@ BEGIN:VEVENT
 UID:11xzieh-1yjt2b9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T133000Z
-DTEND:20261225T143000Z
+DTEND:20261225T153000Z
 SUMMARY:Orthros
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.annunciationbrockton.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -215,9 +216,10 @@ BEGIN:VEVENT
 UID:4ktsgi-1qa25u1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T150000Z
-DTEND:20261225T160000Z
+DTEND:20261225T170000Z
 SUMMARY:The Nativity of Our Lord Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.annunciationbrockton.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -242,9 +244,10 @@ BEGIN:VEVENT
 UID:1etu27z-1gnpydn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T133000Z
-DTEND:20261227T143000Z
+DTEND:20261227T153000Z
 SUMMARY:Orthros
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.annunciationbrockton.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -316,9 +319,10 @@ BEGIN:VEVENT
 UID:19rdu9k-139higr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T140000Z
-DTEND:20261227T150000Z
+DTEND:20261227T160000Z
 SUMMARY:Orthros 9am Divine Liturgy 10am
-DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church
+DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church\nThe orga
+ nizer gave no end time. The two hours are a guess.
 URL:https://www.stphilipnashua.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -352,9 +356,10 @@ BEGIN:VEVENT
 UID:10u2so4-12li93f@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T150000Z
-DTEND:20261227T160000Z
+DTEND:20261227T170000Z
 SUMMARY:Sunday After the Nativity of Christ Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.annunciationbrockton.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -398,9 +403,10 @@ BEGIN:VEVENT
 UID:13yl8an-3ikxgg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T223000Z
-DTEND:20261231T233000Z
+DTEND:20270101T003000Z
 SUMMARY:Great Vespers of St. Basil the Great
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.annunciationbrockton.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -425,9 +431,10 @@ BEGIN:VEVENT
 UID:1javpyw-qqptcs@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T133000Z
-DTEND:20270101T143000Z
+DTEND:20270101T153000Z
 SUMMARY:Orthros
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.annunciationbrockton.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -554,9 +561,10 @@ BEGIN:VEVENT
 UID:1h1znv1-tiavna@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T140000Z
-DTEND:20270103T150000Z
+DTEND:20270103T160000Z
 SUMMARY:Orthros 9am Divine Liturgy 10am
-DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church
+DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church\nThe orga
+ nizer gave no end time. The two hours are a guess.
 URL:https://www.stphilipnashua.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -871,9 +879,10 @@ BEGIN:VEVENT
 UID:yoehnd-t3gbuu@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T140000Z
-DTEND:20270110T150000Z
+DTEND:20270110T160000Z
 SUMMARY:Orthros 9am Divine Liturgy 10am
-DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church
+DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church\nThe orga
+ nizer gave no end time. The two hours are a guess.
 URL:https://www.stphilipnashua.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -1026,9 +1035,10 @@ BEGIN:VEVENT
 UID:1kb9bd8-1k9vudz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T140000Z
-DTEND:20270117T150000Z
+DTEND:20270117T160000Z
 SUMMARY:Orthros 9am Divine Liturgy 10am
-DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church
+DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church\nThe orga
+ nizer gave no end time. The two hours are a guess.
 URL:https://www.stphilipnashua.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -1200,9 +1210,10 @@ BEGIN:VEVENT
 UID:6t8uhe-1jy93j1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T140000Z
-DTEND:20270124T150000Z
+DTEND:20270124T160000Z
 SUMMARY:Orthros 9am Divine Liturgy 10am
-DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church
+DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church\nThe orga
+ nizer gave no end time. The two hours are a guess.
 URL:https://www.stphilipnashua.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -1382,9 +1393,10 @@ BEGIN:VEVENT
 UID:1n070dw-1dlnzqb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T140000Z
-DTEND:20270131T150000Z
+DTEND:20270131T160000Z
 SUMMARY:Orthros 9am Divine Liturgy 10am
-DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church
+DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church\nThe orga
+ nizer gave no end time. The two hours are a guess.
 URL:https://www.stphilipnashua.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -1584,9 +1596,10 @@ BEGIN:VEVENT
 UID:17osubu-14ufk81@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270207T140000Z
-DTEND:20270207T150000Z
+DTEND:20270207T160000Z
 SUMMARY:Orthros 9am Divine Liturgy 10am
-DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church
+DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church\nThe orga
+ nizer gave no end time. The two hours are a guess.
 URL:https://www.stphilipnashua.com/
 END:VEVENT
 BEGIN:VEVENT

@@ -16,13 +16,28 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://stjohndfw.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:1u4cfyr-1bbzal@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T230000Z
+DTEND:20261228T040000Z
+SUMMARY:Tampa and Tarpon Springs: Greek Year-End Event\, A Festive Night o
+ f Greek Music\, Dancing and Giving
+LOCATION:The Athenian Academy Charter School\, 2289 N Hercules Ave\, Clear
+ water\, FL 33763\, USA
+DESCRIPTION:A fundraising Event Benefitting Saints Raphael\, Nicholas & Ir
+ ene with proceeds going toward paying off the church's floor.\nSaints Rap
+ hael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:13jwkl1-18ye0kp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T190000Z
-DTEND:20261227T200000Z
+DTEND:20261227T210000Z
 SUMMARY:London: The Hellenic Engineers Society of Great Britain: 32nd Anni
  versary Dinner Dance
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/the-hellenic-engineers-society-of-gre
  at-britain-32nd-anniversary-dinner-dance/
 END:VEVENT
@@ -46,6 +61,15 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholaslex.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:mvydh7-1itzdag@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:San Diego: New Year’s Eve
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:4lwjfc-17g0xxn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261231
@@ -53,6 +77,15 @@ DTEND;VALUE=DATE:20270101
 SUMMARY:Toronto: 2027 NYE PARTY
 DESCRIPTION:Greek Community Of Toronto
 URL:https://www.greekcommunity.org/blog/2027-nye-party
+END:VEVENT
+BEGIN:VEVENT
+UID:1hgy46i-1ptj9fh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T003000Z
+DTEND:20270101T050000Z
+SUMMARY:Tampa and Tarpon Springs: New Year's Party
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:20ad41-1l863nw@greek-community-events
@@ -121,6 +154,17 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
 URL:https://stnicholastarpon.org/calendar/event/6580517
 END:VEVENT
 BEGIN:VEVENT
+UID:1xnqudl-avglnu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T180000Z
+DTEND:20270105T200000Z
+SUMMARY:Tampa and Tarpon Springs: Blessing of the Fleet
+LOCATION:Historic Sponge Docks\, Dodecanese Blvd\, Tarpon Springs\, FL 346
+ 89\, USA
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:n2tbv5-13tuoy0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270106
@@ -128,6 +172,27 @@ DTEND;VALUE=DATE:20270107
 SUMMARY:Tampa and Tarpon Springs: Epiphany Glendi-Festival
 DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
 URL:https://stnicholastarpon.org/calendar/event/4143723/date/2027-01-06
+END:VEVENT
+BEGIN:VEVENT
+UID:1ucb3ay-1urxn3o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T170000Z
+DTEND:20270106T180000Z
+SUMMARY:Tampa and Tarpon Springs: OFFSITE Blessing of Spring Bayou (Tarpon
+  Springs)
+LOCATION:Spring Bayou\, Tarpon Springs\, FL 34689\, USA
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3thsoc-2en73v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T180000Z
+DTEND:20270106T190000Z
+SUMMARY:Tampa and Tarpon Springs: Blessing of Spring Bayou
+LOCATION:Spring Bayou\, Tarpon Springs\, FL 34689\, USA\, Cathedral
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:12ly27d-fox47s@greek-community-events
@@ -223,10 +288,20 @@ BEGIN:VEVENT
 UID:ltlvdn-vs2zgt@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270116T193000Z
-DTEND:20270116T203000Z
+DTEND:20270116T213000Z
 SUMMARY:London: A New Year Celebration: Back to the Greek 60s & 70s
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/a-new-year-back-to-the-greek-60s-70s/
+END:VEVENT
+BEGIN:VEVENT
+UID:fs904q-1vj61tx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Chicago: Blessing of the Des Plaines River
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1to6qw9-b4s393@greek-community-events
@@ -360,9 +435,10 @@ BEGIN:VEVENT
 UID:1tdsuyk-yunevb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270218T190000Z
-DTEND:20270218T200000Z
+DTEND:20270218T210000Z
 SUMMARY:London: The Three Graces: Talk\, Film Screening and Q&A
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/the-three-graces-talk-film-screening-
  and-qa/
 END:VEVENT
@@ -507,9 +583,10 @@ BEGIN:VEVENT
 UID:1q4jed8-1qrijyl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270227T190000Z
-DTEND:20270227T200000Z
+DTEND:20270227T210000Z
 SUMMARY:London: The Athena Scholarship Annual Concert: Shades in the Sun
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/the-athena-scholarship-annual-concert
  -shades-in-the-sun/
 END:VEVENT
@@ -528,9 +605,10 @@ BEGIN:VEVENT
 UID:1sjt921-172qc6d@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270228T180000Z
-DTEND:20270228T190000Z
+DTEND:20270228T200000Z
 SUMMARY:London: Greekscapes: The Rebetiko of the Diaspora
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/greekscapes-the-rebetiko-of-the-diasp
  ora/
 END:VEVENT
@@ -585,9 +663,10 @@ BEGIN:VEVENT
 UID:37tywq-1qgukrz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270304T190000Z
-DTEND:20270304T200000Z
+DTEND:20270304T210000Z
 SUMMARY:London: Tsiknopempti
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/tsiknopempti-3/
 END:VEVENT
 BEGIN:VEVENT
@@ -688,9 +767,10 @@ BEGIN:VEVENT
 UID:1ejaoz3-1rfpk4f@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270313T190000Z
-DTEND:20270313T200000Z
+DTEND:20270313T210000Z
 SUMMARY:London: Greek Carnival
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/greek-carnival/
 END:VEVENT
 BEGIN:VEVENT
@@ -784,10 +864,11 @@ BEGIN:VEVENT
 UID:1yjskqk-bqla4m@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270403T230000Z
-DTEND:20270404T000000Z
+DTEND:20270404T010000Z
 SUMMARY:Philadelphia: Federation Greek Independence Day Gala
 LOCATION:Adelphia Restaurant
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -854,10 +935,11 @@ BEGIN:VEVENT
 UID:200xb4-6zcrus@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270417T130000Z
-DTEND:20270417T140000Z
+DTEND:20270417T150000Z
 SUMMARY:Philadelphia: DVYC S&S Festival
 LOCATION:tbd
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT

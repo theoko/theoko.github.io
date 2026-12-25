@@ -110,9 +110,10 @@ BEGIN:VEVENT
 UID:5brfgl-1n5vvvq@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T170000Z
-DTEND:20261224T180000Z
+DTEND:20261224T190000Z
 SUMMARY:Great Hours
-DESCRIPTION:Great Hours\, 12 noon.\nSaint Demetrios Greek Orthodox Church
+DESCRIPTION:Great Hours\, 12 noon.\nSaint Demetrios Greek Orthodox Church\
+ nThe organizer gave no end time. The two hours are a guess.
 URL:https://saint-demetrios.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -184,9 +185,10 @@ BEGIN:VEVENT
 UID:1pok9ic-12lfbb8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T230000Z
-DTEND:20261225T000000Z
+DTEND:20261225T010000Z
 SUMMARY:Great Vespers and Divine Liturgy
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
+DESCRIPTION:Saint Demetrios Greek Orthodox Church\nThe organizer gave no e
+ nd time. The two hours are a guess.
 URL:https://saint-demetrios.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -302,9 +304,10 @@ BEGIN:VEVENT
 UID:1nzft7d-1rplkdt@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T140000Z
-DTEND:20261225T150000Z
+DTEND:20261225T160000Z
 SUMMARY:Incarnation of Jesus Christ\, Orthros & Liturgy
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
+DESCRIPTION:Saint Demetrios Greek Orthodox Church\nThe organizer gave no e
+ nd time. The two hours are a guess.
 URL:https://saint-demetrios.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -329,13 +332,14 @@ BEGIN:VEVENT
 UID:i3b3bk-1rplkdt@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T140000Z
-DTEND:20261225T150000Z
+DTEND:20261225T160000Z
 SUMMARY:Η ΚΑΤΑ ΣΑΡΚΑ ΓΕΝΝΗΣΙΣ ΤΟΥ ΚΥΡΙΟΥ ΗΜΩ
  Ν ΙΗΣΟΥ ΧΡΙΣΤΟΥ\, Όρθρος κ’ Θεία Λειτουρ
  γία
 DESCRIPTION:Η ΚΑΤΑ ΣΑΡΚΑ ΓΕΝΝΗΣΙΣ ΤΟΥ ΚΥΡΙΟΥ Η
  ΜΩΝ ΙΗΣΟΥ ΧΡΙΣΤΟΥ\, Όρθρος κ’ Θεία Λειτο
- υργία\, 9:00 π.μ.\nSaint Demetrios Greek Orthodox Church
+ υργία\, 9:00 π.μ.\nSaint Demetrios Greek Orthodox Church\nThe orga
+ nizer gave no end time. The two hours are a guess.
 URL:https://saint-demetrios.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -528,22 +532,24 @@ BEGIN:VEVENT
 UID:11etd3u-1a3c0rb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T140000Z
-DTEND:20261227T150000Z
+DTEND:20261227T160000Z
 SUMMARY:Sunday after the Incarnation of the Lord\, Orthros & Divine Liturg
  y
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
+DESCRIPTION:Saint Demetrios Greek Orthodox Church\nThe organizer gave no e
+ nd time. The two hours are a guess.
 URL:https://saint-demetrios.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1sqc36t-1a3c0rb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T140000Z
-DTEND:20261227T150000Z
+DTEND:20261227T160000Z
 SUMMARY:Κυριακή μετά των Χριστουγέννων\, Όρθ
  ρος κ’ Θεία Λειτουργία
 DESCRIPTION:Κυριακή μετά των Χριστουγέννων\, Ό
  ρθρος κ’ Θεία Λειτουργία\, 9:00 π.μ.\nSaint Demet
- rios Greek Orthodox Church
+ rios Greek Orthodox Church\nThe organizer gave no end time. The two hours
+  are a guess.
 URL:https://saint-demetrios.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -662,9 +668,10 @@ BEGIN:VEVENT
 UID:1nf588-mby9ie@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T150000Z
-DTEND:20261231T160000Z
+DTEND:20261231T170000Z
 SUMMARY:HOPE & JOY New Year’s Eve Celebration
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
+DESCRIPTION:Saint Demetrios Greek Orthodox Church\nThe organizer gave no e
+ nd time. The two hours are a guess.
 URL:https://saint-demetrios.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -797,9 +804,10 @@ BEGIN:VEVENT
 UID:13i6u54-1496njs@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T140000Z
-DTEND:20270101T150000Z
+DTEND:20270101T160000Z
 SUMMARY:Peritome of the Lord & Saint Basil the Great\, Orthros & Liturgy
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
+DESCRIPTION:Saint Demetrios Greek Orthodox Church\nThe organizer gave no e
+ nd time. The two hours are a guess.
 URL:https://saint-demetrios.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -820,12 +828,13 @@ BEGIN:VEVENT
 UID:1y2gimn-1496njs@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T140000Z
-DTEND:20270101T150000Z
+DTEND:20270101T160000Z
 SUMMARY:Περιτομή Κυρίου & Αγ.Βασιλείου\, Όρθρ
  ος κ’ Λειτουργία
 DESCRIPTION:Περιτομή Κυρίου & Αγ.Βασιλείου\, Όρ
  θρος κ’ Λειτουργία\, 9:00 π.μ.\nSaint Demetrios Greek 
- Orthodox Church
+ Orthodox Church\nThe organizer gave no end time. The two hours are a gues
+ s.
 URL:https://saint-demetrios.com/
 END:VEVENT
 BEGIN:VEVENT
