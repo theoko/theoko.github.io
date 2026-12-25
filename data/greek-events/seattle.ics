@@ -446,6 +446,20 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.saintdemetrios.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1q1z1wu-1w9s9ec@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T163000Z
+DTEND:20270118T190000Z
+SUMMARY:Feast of Sts. Athanasios and Cyril
+LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
+ eline\, WA 98133\, USA
+DESCRIPTION:Honor two great Archbishops of Alexandria: St. Athanasios\, ex
+ iled five times for defending the faith\, and St. Cyril\, defender of the
+  title Theotokos.\nHoly Apostles Orthodox Church
+URL:https://www.holyapostlesgo.org/events-1/feast-of-sts-athanasios-and-cy
+ ril
+END:VEVENT
+BEGIN:VEVENT
 UID:bd4w8-53v5uu@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270120T020000Z

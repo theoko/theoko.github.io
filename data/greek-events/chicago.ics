@@ -401,6 +401,17 @@ DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
 URL:https://www.saintdemetrioselmhurst.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:owwej3-9b1ut6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T141500Z
+DTEND:20261227T161500Z
+SUMMARY:Sunday After Nativity - St. Stefanos the First-Martyr Orthros & Di
+ vine Liturgy
+DESCRIPTION:Saint Nectarios Greek Orthodox Church\nThe organizer gave no e
+ nd time. The two hours are a guess.
+URL:https://stnectariosgoc.ccbchurch.com/w_calendar.php
+END:VEVENT
+BEGIN:VEVENT
 UID:1etu27z-ef3sct@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T143000Z
