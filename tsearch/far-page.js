@@ -3,6 +3,7 @@ import { h, fill } from '../assets/lib/dom.js';
 import { nf, pictures } from './chrome.js';
 import { sentences } from './engine.js';
 import { Wide, address, basis } from './far.js';
+import { greek } from './figures.js';
 export { standing, basis } from './far.js';
 const HOUR = 36e5, short = (t, n) => (t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t);
 /** "3:00 PM", with the day when it is not today. In Greek "15:00". */
@@ -23,6 +24,10 @@ export const asOf = ({ at, others }, el = false) => (el ? `από τη Βικι�
 export class Large {
   constructor(E, wide = new Wide(E)) { this.E = E; this.wide = wide; }
   start() { return this.wide.start(); }
+  /** The pages of this site come later than the large index may be asked. */
+  mind(E) { this.E = this.wide.core = E; return this; }
+  /** The first pages of a search, as the page lists them, while the pages of this site still load. */
+  async early(q) { const el = greek(q), { hits } = await this.wide.early(q); return hits.map(d => inGreek({ ...clean(d), i: -1, far: true }, el)); }
   /** { hits, marks, engine, raw, told }: the results of a search, as the page lists them. A page that this site has itself keeps its place in the map and its links there, with the newer text. What answers a question for the most of something is said in English, because only there the sentences are understood. */
   async search(q, o) {
     const t = performance.now(), r = await this.wide.search(q, o), hits = r.hits.map(x => { const { core, ...d } = clean(x.d); return { ...x, d: inGreek(core ? { ...core, b: d.b, g: d.g, time: d.time, page: d.page } : { ...d, i: -1, far: true }, r.el) }; });

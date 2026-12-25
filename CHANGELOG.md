@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 4.2.0 (2026-12-25)
+
+- On a slow line tSearch shows the first ten pages of a search while the rest of the site still loads. For somebody who searches right after opening the page on a slow phone that is after about 5 seconds and not after 10, measured in a simulation. The whole answer then takes their place in one step
+- The home page says how many pages tSearch searches now: 7.3 million
+
 ## 4.1.0 (2026-12-25)
 
 - tSearch knows what goods cost on the world market in every month since 1960: "gold price in 2011", "oil price", "highest silver price ever", "τιμή πετρελαίου", "gold silver ratio", and coffee, cocoa, wheat, copper, natural gas and more than twenty others, with a line of the years
