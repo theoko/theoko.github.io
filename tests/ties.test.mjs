@@ -1,6 +1,6 @@
 // "How does X link to Y": the question, the sentences, the pages between the two and the check of what a model writes. The pages are made up.
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { asked, cited, cut, evidence, namer, promptFor, sound, tie, tied, whole, worth } from '../tsearch/ties.js';
+import { asked, cited, claim, cut, evidence, namer, promptFor, sound, surer, tie, tied, whole, worth } from '../tsearch/ties.js';
 import { gather } from '../tsearch/ties-card.js';
 
 test('questions about how two things are related are read, in English and in Greek', () => {
@@ -84,4 +84,21 @@ test('both pages are read, then the ones between them that lead to the other sid
   const t = await gather({ name: 'tide' }, { name: 'salt' }, { ask, early: e => { early = e; } }); assert.equal(early.direct.length, 0); assert.deepEqual(t.through.map(m => m.page.title), ['Harbour office']); assert.ok(calls.every(([h]) => h === 'en.wikipedia.org')); assert.ok(calls.length < 9);
   assert.equal((await gather({ title: 'Gone', name: 'white stuff' }, { name: 'Tide' }, { ask })).a.title, 'Salt', 'a name without a page is searched'); assert.equal((await gather({ name: 'αλάτι' }, { name: 'Tide' }, { ask })).a.title, 'Salt', 'a Greek name goes through the Greek Wikipedia'); assert.equal(await gather({ name: 'Salt' }, { name: 'white stuff' }, { ask }), null, 'both names are one page');
   await assert.rejects(gather({ name: 'Tide' }, { name: 'Salt' }, { ask: async () => { throw new Error('offline'); } })); const half = wiki(pages), only = await gather({ name: 'Tide' }, { name: 'Salt' }, { ask: async (h, o) => { if (o.action === 'parse') throw new Error('busy'); return half.ask(h, o); } }); assert.deepEqual([only.direct, only.through], [[], []]);
+});
+// What a connection is, by rules and not by names: "how is the Vault theorem connected with Zed" once ended with the customers of Zed.
+const direct1 = 'The Vault theorem was announced false in May by a baker who had it checked by Acme\'s calculating machine Zed.';
+const theorem = P('Vault theorem', `The Vault theorem is about round roofs. ${direct1}\n\n== History ==\nThe baker lives near the sea.`), zed = P('Zed', 'Zed is a calculating machine built by Acme.'), acme = P('Acme', 'Acme makes machines in a small town. Since June the navy has used Zed for its maps.');
+test('a page between joins two only when it is a step of the way', () => {
+  assert.deepEqual(tie(theorem, zed, [{ ...acme, own: acme.names, from: 'a' }]).through, [], 'the maker is a word about Zed there, not a step');
+  const loose = P('Vault theorem', theorem.text + ' The baker once wrote a long letter to Acme about it.'), t = tie(loose, zed, [{ ...acme, own: acme.names, from: 'a' }]); assert.equal(t.direct.length, 1); assert.deepEqual(t.through, [], 'news of Zed alone says nothing about the theorem');
+  const joined = tie(loose, zed, [{ ...P('Acme', 'Acme makes machines in a small town. Acme built Zed in order to test theorems.'), from: 'a' }]); assert.deepEqual(joined.through.map(m => m.then.s), ['Acme built Zed in order to test theorems.']);
+  const both = P('Zed', zed.text + ' Zed was used to check the Vault theorem in May.'); assert.equal(tie(loose, both, [{ ...P('Acme', 'Acme built Zed in order to test theorems.'), from: 'a' }]).through.length, 0, 'two pages that speak of each other need no way round');
+});
+test('the pages between are not even read when the two speak of each other', async () => {
+  const pages = { Moon: { ...moon, links: ['Harbour office'] }, Tide: { ...tide, links: ['Harbour office'] }, 'Harbour office': { ...harbour, links: ['Moon', 'Tide'] } }, { ask, calls } = wiki(pages), t = await gather({ name: 'Moon' }, { name: 'Tide' }, { ask }); assert.equal(t.direct.length, 2); assert.equal(calls.length, 2);
+});
+test('what somebody announced stays an announcement, and a model may not be surer than its source', () => {
+  for (const s of [direct1, 'The baker credited Zed with checking the sums.', 'In a preprint the two propose another roof.', 'It is reportedly the oldest.', 'The result is disputed.']) assert.ok(claim(s), s); for (const s of ['Zed is a calculating machine built by Acme.', 'The gravity of the Moon causes the tides of the sea.', 'After the war the town was rebuilt.']) assert.ok(!claim(s), s);
+  const l = [{ s: 'The roof may have been built by sailors of the harbour.', page: { title: 'Roof' } }, { s: 'Sailors of the harbour built the roof in 1900.', page: { title: 'Harbour' } }];
+  assert.ok(surer('The roof was built by sailors of the harbour [1].', l)); assert.ok(!surer('The roof was perhaps built by sailors of the harbour [1].', l)); assert.ok(!surer('The roof was built by sailors of the harbour [1, 2].', l)); assert.ok(!sound('The roof was built by sailors of the harbour, and it stands there [1].', l)); assert.ok(sound('The roof was built by sailors of the harbour in 1900, and it stands there [2].', l));
 });

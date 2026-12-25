@@ -3,6 +3,7 @@
 import { pascha } from '../greek-events/feasts.js';
 import { named } from './calendar.js';
 import { at, nth, plus } from './days.js';
+import { here as country } from './dayoff.js';
 import { townOf } from './dial.js';
 import { fold } from './figures.js';
 import { LANDS, holidays, weekday } from './lands.js';
@@ -51,11 +52,11 @@ function oneDay(d, el, market) {
   const late = weekday(d) === 6 ? '20:00' : '21:00'; return made(el, ask, t(`Open, until ${late} at the latest`, `Ανοιχτά, έως τις ${late} το αργότερο`), [eve, own, t(`${late} is the limit of the law on ${weekday(d) === 6 ? 'Saturdays' : 'weekdays'}.`, `Οι ${late} είναι το όριο του νόμου για ${weekday(d) === 6 ? 'το Σάββατο' : 'τις καθημερινές'}.`)], [HOURS]);
 }
 
-/** "είναι ανοιχτά τα μαγαζιά σήμερα", "τι ώρα κλείνουν τα σούπερ μάρκετ", "ποιες Κυριακές είναι ανοιχτά τα μαγαζιά", "εορταστικό ωράριο", in the shape of basics.js, or null. In English only when the question names Greece or a town of it. */
-export function shops(text, today) {
+/** "είναι ανοιχτά τα μαγαζιά σήμερα", "τι ώρα κλείνουν τα σούπερ μάρκετ", "ποιες Κυριακές είναι ανοιχτά τα μαγαζιά", "εορταστικό ωράριο", in the shape of basics.js, or null. In English only when the question names Greece or a town of it, or comes from there. */
+export function shops(text, today, home = country()) {
   const s = clean(text); if (!s || s.length > 100) return null; const el = /[α-ω]/.test(s), festive = /εορταστικο ωραριο|γιορτινο ωραριο/.test(s);
   if (!festive && !(new RegExp(WHAT.source, 'u').test(s) && new RegExp(WHEN.source, 'u').test(s))) return null;
-  const market = new RegExp(MARKET).test(s), list = /(?<![\p{L}])(?:κυριακεσ|sundays)(?![\p{L}])/u.test(s); let here = el || /greece|greek/.test(s), year = 0, t = (en, gr) => (el ? gr : en);
+  const market = new RegExp(MARKET).test(s), list = /(?<![\p{L}])(?:κυριακεσ|sundays)(?![\p{L}])/u.test(s); let here = el || home === 'GR' || /greece|greek/.test(s), year = 0, t = (en, gr) => (el ? gr : en);
   let rest = s.replace(WHAT, ' ').replace(WHEN, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(w => w && !townOf(w) ? true : (here ||= Boolean(w), false));
   if (!here) return null;
   // The day is what is left: first as it stands, because "των Βαΐων" belongs to its Sunday, then without the small words.

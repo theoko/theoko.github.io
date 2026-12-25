@@ -1,15 +1,16 @@
 // The card that answers "how does X link to Y": it asks Wikipedia for both pages and for the ones between them, and shows what they say. ties.js has the rules.
 import { h, fill } from '../assets/lib/dom.js';
 import { api } from './compare-card.js';
-import { RULES, cut, evidence, namer, promptFor, tie } from './ties.js';
+import { tongueOf } from './beyond.js';
+import { RULES, claim, cut, evidence, namer, promptFor, tie } from './ties.js';
 import { quoted, writer } from './writer.js';
 
 const EN = 'en.wikipedia.org', bare = t => t.replace(/\s*\([^)]*\)$/, ''), greek = s => /\p{Script=Greek}/u.test(s);
 const person = about => /\(\s*(?:born|c\.|\d{3,4}\s*[–-])|\(\d{3,4}[–-]\d{2,4}\)/.test(about || '');
 /** One page with its whole text and the other names that lead to it, or null. */
 async function page(title, ask) {
-  const j = await ask(EN, { action: 'query', titles: title, redirects: '1', prop: 'extracts|redirects|info|description|pageprops', explaintext: '1', inprop: 'url', rdprop: 'title|fragment', rdnamespace: '0', rdlimit: 'max', ppprop: 'disambiguation' }), p = j.query?.pages?.[0]; if (!p || p.missing || !p.extract || p.pageprops?.disambiguation !== undefined) return null;
-  const others = (p.redirects || []).filter(r => !r.fragment).map(r => r.title); return { title: p.title, url: p.fullurl, text: p.extract, others, names: namer(p.title, others, person(p.description)) };
+  const j = await ask(EN, { action: 'query', titles: title, redirects: '1', prop: 'extracts|redirects|info|description|pageprops|langlinks', lllang: 'el', explaintext: '1', inprop: 'url', rdprop: 'title|fragment', rdnamespace: '0', rdlimit: 'max', ppprop: 'disambiguation' }), p = j.query?.pages?.[0]; if (!p || p.missing || !p.extract || p.pageprops?.disambiguation !== undefined) return null;
+  const others = (p.redirects || []).filter(r => !r.fragment).map(r => r.title); return { title: p.title, greek: p.langlinks?.[0]?.title, url: p.fullurl, text: p.extract, others, names: namer(p.title, others, person(p.description)) };
 }
 /** The English page that a name in the question means. Greek names go through the Greek Wikipedia. */
 async function meant(name, ask) {
@@ -26,20 +27,24 @@ async function between(near, far, from, ask, most) {
 }
 /** Everything the card knows, in two steps: `early` gets what the two pages say of each other, the end has the pages between them too. null when one of the two has no page. */
 export async function gather(x, y, { ask = api, early = () => {} } = {}) {
-  const [a, b] = await Promise.all([x, y].map(n => (n.title ? page(n.title, ask).then(p => p || meant(bare(n.title), ask)) : meant(n.name, ask)))); if (!a || !b || a.title === b.title) return null; early(tie(a, b));
+  const [a, b] = await Promise.all([x, y].map(n => (n.title ? page(n.title, ask).then(p => p || meant(bare(n.title), ask)) : meant(n.name, ask)))); if (!a || !b || a.title === b.title) return null; const own = tie(a, b); early(own); if (own.direct.length > 1) return own; // the pages between are read only when the two say little of each other
   const mid = (await Promise.all([between(a, b, 'a', ask, 4), between(b, a, 'b', ask, 3)].map(p => p.catch(() => [])))).flat(); return tie(a, b, mid.filter((c, i) => mid.findIndex(d => d.title === c.title) === i));
 }
 
-/** A place that fills itself. question: what was typed. x, y: { title } for a page that is known, { name } for one to look up. live(): whether the visitor is still on this answer. found(answer): once, when the pages say something. */
+const W = {
+  en: { reading: 'Reading both pages on Wikipedia…', says: (p, o) => ['What the page ', p, ' says about ', o], through: 'Through ', told: 'Where a sentence says that somebody announced or wrote something, that is their word and not a settled fact.', from: 'Word for word from Wikipedia, read just now. CC BY-SA 4.0. The numbers lead to the place of each sentence.', down: 'Wikipedia did not answer. Search again in a moment.', none: 'Neither page says anything about the other, and no page that they name joins them.', gone: 'Wikipedia has no page that is clearly one of the two.' },
+  el: { reading: 'Διαβάζω και τις δύο σελίδες στη Βικιπαίδεια…', says: (p, o) => ['Τι λέει η σελίδα ', p, ' για το θέμα ', o], through: 'Μέσα από τη σελίδα ', told: 'Όπου μια πρόταση λέει ότι κάποιος ανακοίνωσε ή έγραψε κάτι, είναι ο δικός του λόγος και όχι βέβαιο γεγονός.', from: 'Λέξη προς λέξη από την αγγλική Βικιπαίδεια, όπως είναι τώρα. CC BY-SA 4.0. Οι αριθμοί οδηγούν στο σημείο της σελίδας όπου είναι η κάθε πρόταση.', down: 'Η Βικιπαίδεια δεν απάντησε. Δοκίμασε ξανά σε λίγο.', none: 'Καμία από τις δύο σελίδες δεν λέει κάτι για την άλλη, και καμία σελίδα που αναφέρουν δεν τις ενώνει.', gone: 'Η Βικιπαίδεια δεν έχει σελίδα που να είναι σίγουρα ένα από τα δύο.' },
+};
+/** A place that fills itself, with its own words in the language of the question. question: what was typed. x, y: { title } for a page that is known, { name } for one to look up. live(): whether the visitor is still on this answer. found(answer): once, when the pages say something. */
 export function tieCard(question, x, y, { live = () => true, found = () => {}, wait = 0 } = {}) {
-  const answer = h('div', {}), said = h('div', {}, h('p', { class: 'ov-note', role: 'status' }, 'Reading both pages on Wikipedia…')), name = p => h('b', {}, bare(p.title)), part = (head, ...l) => h('div', { class: 'ov-part' }, h('div', { class: 'ov-note' }, head), l);
+  const el = tongueOf(question) === 'el', say = W[el ? 'el' : 'en'], lang = el ? 'el' : null, answer = h('div', {}), said = h('div', {}, h('p', { class: 'ov-note', role: 'status', lang }, say.reading)), name = p => h('b', {}, bare((el && p.greek) || p.title)), part = (head, ...l) => h('div', { class: 'ov-part' }, h('div', { class: 'ov-note', lang }, head), l);
   const draw = (t, list) => { const quote = s => quoted(s, list), about = p => t.direct.filter(s => s.page.title === p.title);
-    fill(said, [[t.a, t.b], [t.b, t.a]].map(([p, o]) => about(p).length > 0 && part(['What the page ', name(p), ' says about ', name(o)], about(p).map(quote))), t.through.map(m => part(['Through ', name(m.page)], !t.direct.some(s => s.s === m.first.s) && quote(m.first), quote(m.then))), h('p', { class: 'ov-note' }, 'Word for word from Wikipedia, read just now. CC BY-SA 4.0. The numbers lead to the place of each sentence.')); };
+    fill(said, [[t.a, t.b], [t.b, t.a]].map(([p, o]) => about(p).length > 0 && part(say.says(name(p), name(o)), about(p).map(quote))), t.through.map(m => part([say.through, name(m.page)], !t.direct.some(s => s.s === m.first.s) && quote(m.first), quote(m.then))), [...t.direct, ...t.through.flatMap(m => [m.first, m.then])].some(x => claim(x.s)) && h('p', { class: 'ov-note', lang }, say.told), h('p', { class: 'ov-note', lang }, say.from)); };
   (async () => {
     if (wait) { await new Promise(r => setTimeout(r, wait)); if (!live()) return; }
-    let t; try { t = await gather(x, y, { early: e => { if (live() && e.direct.length) draw(e, evidence(e)); } }); } catch { if (live()) fill(said, h('p', { class: 'ov-note' }, 'Wikipedia did not answer. Search again in a moment.')); return; }
-    if (!live()) return; if (!t || (!t.direct.length && !t.through.length)) return fill(said, h('p', { class: 'ov-note' }, t ? 'Neither page says anything about the other, and no page that they name joins them.' : 'Wikipedia has no page that is clearly one of the two.')); const list = evidence(t); draw(t, list); found(t);
+    let t; try { t = await gather(x, y, { early: e => { if (live() && e.direct.length) draw(e, evidence(e)); } }); } catch { if (live()) fill(said, h('p', { class: 'ov-note', lang }, say.down)); return; }
+    if (!live()) return; if (!t || (!t.direct.length && !t.through.length)) return fill(said, h('p', { class: 'ov-note', lang }, t ? say.none : say.gone)); const list = evidence(t); draw(t, list); found(t);
     if (![...t.direct, ...t.through.map(m => m.then)].some(s => !list.find(e => e.s === s.s).told)) return; // nothing but claims: the quotes stand alone
-    fill(answer, writer({ rules: RULES, prompt: promptFor(question, bare(t.a.title), bare(t.b.title), list, t.direct.length > 0), list, more: question, live }));
+    fill(answer, writer({ rules: RULES, prompt: promptFor(question, bare(t.a.title), bare(t.b.title), list, t.direct.length > 0), list, more: question, live, el }));
   })(); return h('div', { class: 'ties' }, answer, said);
 }

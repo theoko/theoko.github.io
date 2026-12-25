@@ -4,3 +4,6 @@ test('tour: every example has an answer of its own', () => {
   const reads = [q => instant(q, '2026-12-24'), siteAsk, nutrition, wanted, asked, whether, sides, related, q => /\bfear and greed\b/i.test(q)], all = Object.values(TOUR).flat().flatMap(([, l]) => l); assert.ok(all.length > 60); assert.ok(!reads.some(f => f('rebetiko music'))); assert.equal(new Set(all).size, all.length); for (const q of all) assert.ok(reads.some(f => f(q)), q);
   for (const [name, l] of TOUR.el) for (const q of l) assert.match(q, /[α-ωά-ώ]/i, `${name}: ${q}`);
 });
+test('tour: an answer that says where it is from has a name and an address for each source, in both languages', () => {
+  let n = 0; for (const q of Object.values(TOUR).flat().flatMap(([, l]) => l)) { const v = instant(q, '2026-12-24'); if (v?.kind !== 'basic' || !v.source) continue; for (const [name, url] of [v.source, ...(v.also || [])]) { n++; assert.ok(typeof name === 'string' && name.length > 1, `${q}: a source without a name`); assert.match(url, /^https:\/\//, q); } } assert.ok(n > 100, `${n} sources`);
+});

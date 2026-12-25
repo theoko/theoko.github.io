@@ -37,7 +37,7 @@ const pick = (v, l) => l[[25, 45, 55, 75].filter(x => v >= x).length];
  * How calm the last month was is part of the number, but with a price on every second day it is too rough to say by itself. r.since: the day of the last printed price, in words, for a number of today.
  */
 export function reasons(r) {
-  const [trend, range, rsi, calm] = r.parts, W = Object.values(PARTS).map(p => p[0]), all = W.reduce((s, w, i) => s + (r.parts[i] == null ? 0 : w), 0), weight = i => Math.round(100 * W[i] / all), [cost, stood] = r.now ? ['costs', 'stands'] : ['cost', 'stood'], off = pc(r.off), half = r.now ? 'over the last half year' : 'over the half year before';
+  const [trend, range, rsi, calm] = r.parts, W = Object.values(PARTS).map(p => p[0]), all = W.reduce((s, w, i) => s + (r.parts[i] == null ? 0 : w), 0), weight = i => Math.round(100 * W[i] / all), [cost, stood] = r.now && !r.of ? ['costs', 'stands'] : ['cost', 'stood'], off = pc(r.off), half = r.now && !r.of ? 'over the last half year' : 'over the half year before';
   const place = r.below > -0.005 ? `It ${stood} at the highest price of the year that is known here.` : r.above != null && r.above < 0.005 ? `It ${stood} at the lowest price of the year that is known here, ${pc(r.below)} under the highest.` : `It ${stood} ${pc(r.below)} under its highest price of the year${r.above == null ? '' : ` and ${pc(r.above)} above its lowest`}.`;
   return [
     trend != null && { name: 'Against its average', value: trend, weight: weight(0), says: off === '0%' ? `It ${cost} what it did on average ${half}.` : `It ${cost} ${off} ${r.off < 0 ? 'less' : 'more'} than on average ${half}.` },

@@ -1,15 +1,16 @@
 // Questions about days: how many until or since one, between two, which day of the week, the feasts that move, name days, and when the clocks change. No DOM.
 import { pascha } from '../greek-events/feasts.js';
 import { amount, fold, greek } from './figures.js';
-import { nameDays, whoHas } from './namedays.js'; import { bell } from './bell.js';
+import { nameDays, whoHas } from './namedays.js'; import { bell } from './bell.js'; import { exchanges } from './exchanges.js';
 import { MOONS } from './moons.js';
+import { MORE, saint } from './more-days.js';
 import { DAY, at, iso, nth, plus, utc, western } from './days.js'; import { dayName, tongue } from './tongue.js';
 
 const gap = (a, b) => Math.round((utc(b) - utc(a)) / DAY), real = d => (!Number.isNaN(utc(d)) && iso(utc(d)) === d ? d : null);
 /** The same day some months later, or the last one of a shorter month. */
 const months = (d, n) => { const [y, m, day] = d.split('-').map(Number), k = y * 12 + m - 1 + n, yy = Math.floor(k / 12), mm = k - yy * 12 + 1; return at(yy, mm, Math.min(day, new Date(Date.UTC(yy, mm, 0)).getUTCDate())); };
 
-const MONTHS = ['jan|january|ιανουαριοσ?|ιανουαριου|γεναρησ?', 'feb|february|φεβρουαριοσ?|φεβρουαριου|φλεβαρησ?', 'mar|march|μαρτιοσ?|μαρτιου|μαρτησ?', 'apr|april|απριλιοσ?|απριλιου|απριλησ?', 'may|μαιοσ?|μαιου|μαησ?', 'jun|june|ιουνιοσ?|ιουνιου|ιουνησ?', 'jul|july|ιουλιοσ?|ιουλιου|ιουλησ?', 'aug|august|αυγουστοσ?|αυγουστου', 'sep|sept|september|σεπτεμβριοσ?|σεπτεμβριου|σεπτεμβρησ?', 'oct|october|οκτωβριοσ?|οκτωβριου|οκτωβρησ?', 'nov|november|νοεμβριοσ?|νοεμβριου|νοεμβρησ?', 'dec|december|δεκεμβριοσ?|δεκεμβριου|δεκεμβρησ?'].map(re => new RegExp(`^(?:${re})$`));
+export const MONTHS = ['jan|january|ιανουαριοσ?|ιανουαριου|γεναρησ?', 'feb|february|φεβρουαριοσ?|φεβρουαριου|φλεβαρησ?', 'mar|march|μαρτιοσ?|μαρτιου|μαρτησ?', 'apr|april|απριλιοσ?|απριλιου|απριλησ?', 'may|μαιοσ?|μαιου|μαησ?', 'jun|june|ιουνιοσ?|ιουνιου|ιουνησ?', 'jul|july|ιουλιοσ?|ιουλιου|ιουλησ?', 'aug|august|αυγουστοσ?|αυγουστου', 'sep|sept|september|σεπτεμβριοσ?|σεπτεμβριου|σεπτεμβρησ?', 'oct|october|οκτωβριοσ?|οκτωβριου|οκτωβρησ?', 'nov|november|νοεμβριοσ?|νοεμβριου|νοεμβρησ?', 'dec|december|δεκεμβριοσ?|δεκεμβριου|δεκεμβρησ?'].map(re => new RegExp(`^(?:${re})$`));
 const WEEK = ['sunday|κυριακη', 'monday|δευτερα', 'tuesday|τριτη', 'wednesday|τεταρτη', 'thursday|πεμπτη', 'friday|παρασκευη', 'saturday|σαββατο'].map(re => new RegExp(`^(?:${re})$`));
 // Feasts that both churches keep, as days from Easter.
 const MOVES = [['easter(?: sunday)?|πασχα|pascha', 0, 'Easter'], ['palm sunday|κυριακη των βαιων', -7, 'Palm Sunday'], ['(?:holy|maundy|great) thursday|μεγαλη πεμπτη', -3, 'Holy Thursday'], ['(?:good|holy|great) friday|μεγαλη παρασκευη', -2, 'Good Friday'], ['(?:holy|great) saturday|μεγαλο σαββατο', -1, 'Holy Saturday'], ['easter monday|δευτερα του πασχα', 1, 'Easter Monday'], ['ascension(?: day)?|(?:τησ )?αναληψ(?:η|εωσ)', 39, 'Ascension'], ['pentecost(?: sunday)?|whitsun|(?:τησ )?πεντηκοστη(?:σ)?', 49, 'Pentecost'], ['whit monday|(?:monday of )?(?:the )?holy spirit(?: monday)?|(?:δευτερα )?(?:του )?αγιου πνευματοσ', 50, 'Monday of the Holy Spirit']].map(([re, n, name]) => [new RegExp(`^(?:${re})$`), n, name]);
@@ -36,7 +37,8 @@ export function named(words, { today, el, past = false }) {
   const pick = (f, name = '', note) => { const said = (date, set) => ({ date, name, set, ...(note ? { note: typeof note === 'function' ? note(date, el) : note[el ? 1 : 0] } : {}) }), days = y => [f(y) || []].flat(); if (y !== null) return days(y).length ? said(days(y)[0], true) : null; for (let k = 0; k < 9; k++) { const l = days(+today.slice(0, 4) + (past ? -k : k)).filter(d => (past ? d <= today : d >= today)); if (l.length) return said(past ? l.at(-1) : l[0], false); } return null; };
   const west = /^(?:western|catholic) |^καθολικο /.test(s) || / των καθολικων$/.test(s), east = !west && (el || /^(?:greek|orthodox) |^ορθοδοξο /.test(s)), bare = s.replace(/^(?:(?:greek|orthodox|western|catholic|ορθοδοξο|καθολικο) )+| των καθολικων$/g, ''), move = MOVES.find(([re]) => re.test(bare));
   if (move) { if (y !== null && !(y >= 1583 && y <= 4099)) return null; const [, n, name] = move, o = east || bare === 'pascha'; return pick(o ? orthodox(n) : catholic(n), n ? `${name} in the ${o ? 'Orthodox Church' : 'Western churches'}` : o ? 'Orthodox Easter' : 'Easter in the Western churches'); }
-  for (const [re, f, name, note] of [...FIXED, ...MOONS]) if (re.test(s)) return pick(f, name, note);
+  for (const [re, f, name, note] of [...FIXED, ...MOONS, ...MORE]) if (re.test(s)) return pick(f, name, note);
+  const feast = el && saint(s), found = feast && pick(feast[0]); if (found) return { ...found, name: feast[1](found.date).el };
   if ((m = /^(\d{1,2})(?:st|nd|rd|th|η|οσ)?\s+(?:of\s+)?([a-zα-ω]+)\.?$/.exec(s)) || ((m = /^([a-z]+)\.?\s+(\d{1,2})(?:st|nd|rd|th)?$/.exec(s)) && (m = [0, m[2], m[1]])) || ((m = /^(?:first of|πρωτη) ([a-zα-ω]+)$/.exec(s)) && (m = [0, 1, m[1]]))) { const k = MONTHS.findIndex(re => re.test(m[2])); return k < 0 ? null : pick(y => real(at(y, k + 1, +m[1]))); }
   return null;
 }
@@ -73,7 +75,7 @@ function asked(text, today) {
     if (!a.set && b.set) a = day(m[1], true, b.date); if (!a) return null; const [from, to] = [a.date, b.date].sort(); return { kind: 'span', from, to, days: gap(from, to), ...old(from) };
   }
   // How far a day is
-  if ((m = /^(?:how many )?(days|weeks) (?:until|till|to|before|(since)) (.+)$/.exec(s)) || (m = /^(?:how long|countdown)() (?:until|till|to|(since)) (.+)$/.exec(s)) || (m = /^()()(.+) countdown$/.exec(s))) return far(day(m[3], !!m[2]), m[1] === 'weeks' ? 'weeks' : '');
+  if ((m = /^(?:how many )?(days|weeks) (?:until|till|to|before|(since)) (.+)$/.exec(s)) || (m = /^(?:how long|countdown)() (?:until|till|to|(since)) (.+)$/.exec(s)) || (m = /^()()(.+) countdown$/.exec(s)) || (m = /^αντιστροφη μετρηση()() (?:(?:για|μεχρι|ωσ|εωσ) )?(.+)$/.exec(s))) return far(day(m[3], !!m[2]), m[1] === 'weeks' ? 'weeks' : '');
   if ((m = /^ποσ(?:εσ|οσ) (η?μερεσ|εβδομαδεσ|καιροσ) (?:ειναι |εμειναν |μενουν |μενει |περασαν |εχουν περασει )?(?:μεχρι|ωσ|εωσ|για|(απο)) (.+)$/.exec(s))) return far(day(m[3], !!m[2]), m[1] === 'εβδομαδεσ' ? 'weeks' : '');
   // "σε πόσες μέρες είναι Χριστούγεννα", "πόσες μέρες θέλουμε για το Πάσχα", "how far away is Easter", "in how many days is Christmas"
   if ((m = /^(?:σε )?ποσ(?:εσ|ο|η) (η?μερεσ|εβδομαδεσ|καιρο|ωρα) (?:ειναι|εχουμε|ερχ(?:εται|ονται)|πεφτ(?:ει|ουν)|θελουμε(?: για| μεχρι)?|θελει(?: για| μεχρι)?|απομενουν(?: για| μεχρι)?) (.+)$/.exec(s)) || (m = /^in how many (days|weeks) (?:is|will it be|does) (.+?)(?: (?:come|start|begin))?$/.exec(s)) || (m = /^how far() (?:away |off )?is (.+?)(?: away)?$/.exec(s)) || (m = /^how many (days|weeks) (?:away|off) is (.+)$/.exec(s)) || (m = /^how many (days|weeks) is (.+?) away$/.exec(s))) { d = far(day(m[2]), /^(?:εβδομαδεσ|weeks)$/.test(m[1]) ? 'weeks' : ''); if (d) return d; }
@@ -90,14 +92,16 @@ function asked(text, today) {
   if ((m = /^(.+?) (?:ago|πριν)$/.exec(rest)) || (m = /^πριν (?:απο )?(.+)$/.exec(rest))) if ((d = step(m[1], today, -1, count))) return { ...on(d.date, since(-1, d.said)), counted: true };
   if ((m = /^(.+?) (?:after|from|μετα(?: απο)?|(before|πριν(?: απο)?)) (.+)$/.exec(rest))) { const from = day(m[3]); if (from && (d = step(m[1], from.date, m[2] ? -1 : 1, count))) return on(d.date, el ? `${d.said} ${m[2] ? 'πριν' : 'μετά'}: ${dayName(from.name) || short(from.date)}` : `${d.said} ${m[2] ? 'before' : 'after'} ${from.name || long(from.date)}`); }
   // Which day of the week a date is
-  if ((m = /^what (?:day|weekday|day of the week|date) (?:is|(was|did)|will|does)(?: it)?(?: be| on)? (.+?)(?: (?:be|fall|fall on|on))?$/.exec(s)) || (m = /^τι (?:μερα|ημερα) (?:ειναι|πεφτ(?:ει|ουν)|θα ειναι|(ηταν|επεσ(?:ε|αν)|επεφτ(?:ε|αν))) (.+)$/.exec(s))) { d = day(m[2], !!m[1]); return d && on(d.date, d.name, d.note); }
+  if ((m = /^(?:what|which) (?:day|weekday|day of the week|date) (?:is|(was|did)|will|does)(?: it)?(?: be| on)? (.+?)(?: (?:be|fall|fall on|on))?$/.exec(s)) || (m = /^τι (?:μερα|ημερα) (?:ειναι|πεφτ(?:ει|ουν)|θα ειναι|(ηταν|επεσ(?:ε|αν)|επεφτ(?:ε|αν))) (.+)$/.exec(s))) { d = day(m[2], !!m[1]); return d && on(d.date, d.name, d.note); }
   if ((m = /^(?:when (?:do|will|does) (?:the )?(?:clocks?|time) (?:change|go (?:back|forward))|(?:when (?:does|is) )?(?:daylight savings?(?: time)?|dst|(?:summer|winter) time(?= (?:start|end|begin|\d)))(?: (?:starts?|ends?|begins?|change))?|ποτε (?:αλλαζει|θα αλλαξει|αλλαζουμε) (?:η )?ωρα|αλλαγη ωρασ)(?: (\d{4}))?$/.exec(s))) return clocks(+m[1] || 0, today);
+  // "πότε γιορτάζει ο Άγιος Βασίλης" is the feast, "πότε γιορτάζει ο Βασίλης" the name day
+  if ((m = /^ποτε (?:γιορταζ(?:ει|ουν|εται|ουμε|ονται)|τιμαται|εορταζ(?:ει|εται)) (?:η εκκλησια )?((?:ο|η|οι|τον|τη|την|τουσ|τισ) (?:αγι|τρεισ|προφητ|ταξιαρχ|παναγι).+)$/.exec(s)) && (d = day(m[1]))?.name) return far(d);
   // Name days
   if ((m = /^ποτε (?:γιορταζ(?:ει|ουν)|εχ(?:ει|ουν) (?:ονομαστικη )?(?:γιορτη|εορτη)) (?:φετοσ )?(?:(ο|η|οι|το|τα) )?([α-ω]+)(?: φετοσ)?$/.exec(s)) || (m = /^(?:ποτε ειναι )?(?:η )?(?:ονομαστικη )?(?:γιορτη|εορτη) (του|τησ) ([α-ω]+)$/.exec(s)) || (m = /^(?:when is )?()([a-z]+?)(?:'?s|s')? name ?day$/.exec(s)) || (m = /^(?:when is )?(?:the )?name ?day (?:of |for )?()([a-z]+)$/.exec(s)) || (m = /^(?:ονομαστικη )?(?:γιορτη|εορτη) ()([α-ω]+)$/.exec(s))) {
     const l = nameDays(m[2], m[1], today); if (l.length) return { kind: 'names', name: m[2], days: l.map(f => ({ date: f.date, days: gap(today, f.date), title: f.title?.en || 'Name day', titleEl: f.title?.el || 'Ονομαστική εορτή' })) };
   }
   // Everybody with a name day on a day, and the hours of the stock market
-  if ((d = whoHas(s, today, day) || bell(s, today, day))) return d;
+  if ((d = whoHas(s, today, day) || bell(s, today, day) || ((d = exchanges(s, today, day)) && { kind: 'basic', ...d }))) return d;
   // "clean monday 2027", for this year and the next ones: "halloween 2018" is a film.
   if ((m = /^(.+) (?:το )?(\d{4})$/.exec(s)) && +m[2] >= +today.slice(0, 4) && +m[2] <= +today.slice(0, 4) + 10 && !/easter|(?<!εβραικο )πασχα|^(?:spring|summer|autumn|fall|winter|ανοιξη|καλοκαιρι|φθινοπωρο|χειμωνασ) (?:το )?\d/.test(s) && (d = day(s)) && d.name) return far(d);
   // "when does Ramadan start", "πότε μπαίνει το καλοκαίρι"

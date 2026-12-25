@@ -26,7 +26,7 @@ test('time, weather and words keep the place as typed', () => {
   assert.deepEqual(instant('τι σημαίνει μεράκι', T), { kind: 'word', word: 'μεράκι' }); assert.deepEqual(instant('what does serendipity mean?', T), { kind: 'word', word: 'serendipity' });
 });
 test('ordinary searches stay searches', () => {
-  for (const q of ['machine learning', 'NVDA', 'how are Plato and Aristotle connected', 'world war 2', 'the meaning of life', 'time', 'prime time', 'weather balloon', 'iphone 15', 'catch 22', 'gone in 60 seconds', 'when is the best time to visit greece', 'cities in france', 'days of heaven', 'ρεμπέτικο']) assert.equal(instant(q, T), null, q);
+  for (const q of ['machine learning', 'NVDA', 'how are Plato and Aristotle connected', 'world war 2', 'the meaning of life', 'time', 'prime time', 'weather balloon', 'iphone 15', 'catch 22', 'gone in 60 seconds', 'when is the best time to buy a car', 'cities in france', 'days of heaven', 'ρεμπέτικο']) assert.equal(instant(q, T), null, q); assert.equal(instant('when is the best time to visit greece', T).kind, 'voyage');
 });
 test('weather codes have words, and night has its own sky', () => { assert.equal(sky(0, 0).icon, 'moon'); assert.equal(sky(63).text, 'Rain'); assert.deepEqual(sky(1234), { text: '', icon: '' }); assert.equal(fahrenheit(-40), -40); });
 test('instant: a year in words or in the middle of a question about a day', () => {

@@ -33,7 +33,7 @@ const SERVICES = [
 const FILL = /(?:^| )(?:σημερα|τωρα|αποψε|αυριο|στην? ελλαδα|ελλαδα|ελλαδασ|today|now|tonight|near me|κοντα μου|online)(?= |$)/g;
 /** { name, links, more, el, place } for a search that such a site answers, or null. place: a town at the end of the search. */
 export function services(query) {
-  const f = fold(String(query)).replace(/[?;!.,]+/g, ' ').replace(/\s+/g, ' ').trim(); if (!f || f.length > 70) return null; const s = f.replace(FILL, ' ').replace(/\s+/g, ' ').trim(), el = /\p{Script=Greek}|^(?:taxis ?net|my ?aade|aade|amka|e-?rantevou|finddoctors)(?= |$)/u.test(f);
+  const f = fold(String(query)).replace(/[?;!.,]+/g, ' ').replace(/(?<=[α-ω]{3})ουμε(?= |$)/g, 'ω').replace(/\s+/g, ' ').trim(); if (!f || f.length > 70) return null; const s = f.replace(FILL, ' ').replace(/\s+/g, ' ').trim(), el = /\p{Script=Greek}|^(?:taxis ?net|my ?aade|aade|amka|e-?rantevou|finddoctors)(?= |$)/u.test(f);
   const of = (x, place) => { const r = SERVICES.find(y => y[0].test(x)); return r && { name: r[1], links: (place && r[1][0].startsWith('Pharm') && !/αθην|αττικ|πειραι|ath|attica|pir/.test(place) ? [r[3]] : [r[2], r[3]]).filter(Boolean), more: r[4] || null, el, place }; }; const whole = of(s, '') || of(f, ''); if (whole) return whole;
   // "εφημερεύοντα φαρμακεία Πάτρα": only the lists by place are asked for with a town.
   const w = s.split(' '); for (let i = w.length - 1; i > 0 && i >= w.length - 4; i--) { const head = w.slice(0, i).join(' '), r = /φαρμακ|pharmac|νοσοκομ|hospital|βενζιν|καυσιμ|αμολυβδ|ντιζελ/.test(head) && of(head, w.slice(i).join(' ').replace(/^(?:στην?|στον?|στα|στισ|σε|in|the) /, '')); if (r) return r; } return null;

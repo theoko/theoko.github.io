@@ -9,9 +9,11 @@ const MARKET = word('(?:us |u\\.s\\. |american |new york )?stock (?:markets?|exc
 const HOURS = word('open(?:s|ing|ed)?|close[sd]?|closing|closures?|hours?|trading|trades?|holidays?|half[ -]days?|early|schedule|bell|ανοιχτ(?:ο|α)|ανοιγ(?:ει|ουν)|κλειν(?:ει|ουν)|κλειστ(?:ο|α)|ωρεσ|ωραριο|αργιεσ|αργια|λειτουργ(?:ει|ουν)|συνεδρια(?:σ(?:η|εισ))?');
 // "Nasdaq trading" alone is a subject, not a question about hours.
 const TALK = /^(?:trad(?:ing|es?)|bell|schedule)$/;
-const LISTS = word('holidays?|half[ -]days?|schedule|closures?|αργιεσ|αργια');
+const LISTS = word('holidays?|half[ -]days?|early clos(?:e|es|ing|ings|ures?)|schedule|closures?|αργιεσ|αργια');
 const SMALL = word('is|are|will|the|be|it|does|do|what|when|time|times|at|on|for|of|in|to|and|or|an?|now|right|still|which|days?|list|if|can|i|has|have|there|τι|ωρα|ποτε|ειναι|το|τα|η|ο|οι|στισ|στην?|στο|στα|την?|τησ|του|ποιεσ|ποια|για|αυτη|στιγμη|τωρα|θα|μερεσ|και|αν');
 const LEAD = /^(?:(?:is|are|will|does|do|when|what|time|the|be|it|on|at|for|τι|ωρα|ποτε|ειναι|το|στισ|στην?|στο|στα|θα)\s+)+/, tidy = s => s.replace(/\s+/g, ' ').trim();
+/** "Market hours" and "is the market open" without the word stock. The word before it must be a small one, so that a farmers market or a Christmas market is not the exchange. */
+const PLAIN = /^(?:(?:is|are|when|what|time|does|do|the|will|us|today|todays) )*(markets?)(?= (?:hours|holidays?|open|opens|opening|closed?|closes|closing|early|be)(?![a-z]))/;
 /** Other exchanges, and questions about the past or about why, are not for this card. */
 const ELSE = /^(?:why|how|who|did|was|were|γιατι|πωσ|ποιοσ)(?![a-zα-ω])|(?<![a-zα-ω])(?:did|crash\w*|crypto\w*|athens|athex|london|tokyo|hong kong|shanghai|toronto|india\w*|canad\w*|german\w*|european|αθηνων|αθηνασ|λονδινου)(?![a-zα-ω])/;
 
@@ -24,7 +26,7 @@ export function closures(from, to) { const l = []; for (let d = from; d <= to; d
 
 /** What a question about the hours of the market asks: { kind: 'bell' } for now, with a `date` for one day, or with `from` and `to` for the days it is closed. `day` reads a day in words and gives { date }. null when it is about anything else, such as "why did the stock market close in 1929". */
 export function bell(text, today, day) {
-  const s = fold(text).replace(/[’']s(?![a-z])/g, '').replace(/[\s?;!.]+$/, ''), m = s.match(MARKET), hours = s.match(HOURS); if (!m || !hours || ELSE.test(s)) return null;
+  const s = fold(text).replace(/[’']s(?![a-z])/g, '').replace(/[\s?;!.]+$/, ''), m = s.match(MARKET) || PLAIN.exec(s)?.slice(1), hours = s.match(HOURS); if (!m || !hours || ELSE.test(s)) return null;
   const q = { kind: 'bell', ...(/^(?:το )?χρηματιστηρι/.test(m[0]) && !/υορκ|αμερικ/.test(m[0]) && { athens: true }) }, clean = tidy(s.replace(m[0], ' ').replace(HOURS, ' ')), rest = tidy(clean.replace(SMALL, ' ')), y = +today.slice(0, 4);
   if (s.match(LISTS)) {
     if (!rest || rest === 'next') return { ...q, from: today, to: `${y + 1}-12-31` };

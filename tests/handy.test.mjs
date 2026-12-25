@@ -9,6 +9,7 @@ test('a loan is paid back in equal parts, and the parts clear it', () => {
   says('δάνειο 200.000 ευρώ με 3,5% για 30 χρόνια', '898,09 € τον μήνα'); says('$350,000 mortgage at 6.5% for 15 years', '$3,048.88 a month'); says('loan 10000 0% 12 months', '833.33 a month');
   // The other way round: month by month, the interest of what is still owed comes on top and the payment goes off.
   let owed = 200000; const p = payment(owed, 3.5, 360); for (let i = 0; i < 360; i++) owed = owed * (1 + 3.5 / 1200) - p; assert.ok(Math.abs(owed) < 1e-4);
+  says('κόστος δανείου 200000 για 30 χρόνια με 3,5%', '898,09 τον μήνα'); says('mortgage cost 200k 3.5% 30 years', '898.09 a month');
   assert.equal(ask('loan'), null); assert.equal(ask('loan 200000'), null); assert.equal(ask('student loan forgiveness for 10 years'), null);
 });
 test('savings grow with interest on the interest', () => {
@@ -20,7 +21,7 @@ test('the tax on a price comes on and goes off again, with the Greek rate when n
   assert.match(ask('100 συν φπα').note, /στην Ελλάδα/); assert.ok(!ask('100 plus vat 24%').note); assert.equal(ask('100 without vat'), null); assert.equal(ask('vat'), null); assert.equal(ask('φπα'), null);
 });
 test('a tip, a shared bill, pay by the hour and the fuel of a trip', () => {
-  says('20% tip on 45', '54.00', 'TIP'); says('tip 20% on $45 for 3 people', '$18.00 each'); says('split 90 by 4', '22.50 each', 'BILL');
+  says('20% tip on 45', '54.00', 'TIP'); says('tip 20% on $45 for 3 people', '$18.00 each'); says('split 90 by 4', '22.50 each', 'BILL'); says('tip 15% on $64.50 split 4', '$18.54 each', 'TIP'); says('split 120 by 4 with 15% tip', '34.50 each', 'TIP'); says('split $120 between 4 people with a 20% tip', '$36.00 each', 'TIP');
   says('45000 a year per hour', '21.63 an hour', 'PAY'); says('25 an hour to yearly', '52,000.00 a year'); says('€2000 a month hourly', '€11.54 an hour');
   says('fuel 500 km 7 l/100km 1.80', '63.00', 'FUEL'); says('βενζίνη 500 χλμ 7 λίτρα 1,80', '63,00', 'ΚΑΥΣΙΜΑ');
 });
