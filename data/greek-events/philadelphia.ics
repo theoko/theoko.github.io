@@ -6,6 +6,15 @@ X-WR-CALNAME:Greek events: Philadelphia
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
+UID:1txzlup-k5n4gn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Christmas Day
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1x4o16t-104ld24@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T130000Z
@@ -13,17 +22,6 @@ DTEND:20261225T160000Z
 SUMMARY:Orthros & Divine Liturgy of St. John Chrysostom
 DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:103npxx-isou84@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T140000Z
-DTEND:20261225T163000Z
-SUMMARY:Christmas - Holy Nativity
-LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
- 63\, USA
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://oramadesign.wixstudio.com/st-george
 END:VEVENT
 BEGIN:VEVENT
 UID:1ir4p35-1p1m10j@greek-community-events

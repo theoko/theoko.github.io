@@ -113,16 +113,6 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.saintspyridon.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:1fxqppc-h7t10v@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T153000Z
-DTEND:20261225T163000Z
-SUMMARY:The Nativity of our Lord (Divine Liturgy of St. John Chrysostom)
-DESCRIPTION:St. Nicholas Greek Orthodox Church
-URL:https://stnicholaswtc.org/event/the-nativity-of-our-lord-divine-liturg
- y/
-END:VEVENT
-BEGIN:VEVENT
 UID:yebgoa-ziv9h1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T140000Z
