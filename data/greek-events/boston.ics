@@ -502,6 +502,16 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:g7dz11-15ffewi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T150000Z
+DTEND:20270103T170000Z
+SUMMARY:Sunday Before Epiphany Divine Liturgy
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
+URL:https://www.annunciationbrockton.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1u65dvl-1wn7ogb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270104T204500Z
