@@ -36,6 +36,9 @@ test('weekly things leave the events, cancelled and family dates are dropped, co
   assert.deepEqual(l.map(x => [x.title, x.kind]), [['Kefi 04', 'regular'], ['Kefi 11', 'regular'], ['Kefi 18', 'regular'], ['Kefi 25', 'regular'], ['Kali Parea', 'event'], ['Lunch', 'event'], ['Dinner', 'event'], ['Talk', 'event'], ['Book Fair', 'event']]); const about = Object.fromEntries(l.map(x => [x.title, x.about]));
   assert.ok(!/@|555|3456|abc/.test(about.Lunch), about.Lunch); assert.equal(about.Dinner, ''); assert.equal(about.Talk, 'Join: … at noon'); assert.equal(l.at(-2).place, 'Online'); assert.equal(about['Book Fair'], 'Bring a book.'); assert.equal(withoutContacts('Doors at 6:30 PM, $25, 2027-01-09'), 'Doors at 6:30 PM, $25, 2027-01-09');
   assert.equal(classify([e('Divine Liturgy w/ 2 Chrismations', '13')]).length, 1, 'a service that anybody can come to stays');
+  const says = about => classify([e('Divine Liturgy', '14', { about })])[0].about;
+  assert.equal(says('Chrismation of Ann & Ben'), ''); assert.equal(says('Coffee follows. Baptism of baby Ann Sample! Bring a dish.'), 'Coffee follows. Bring a dish.');
+  for (const s of ['Celebrate Christ’s baptism in the Jordan.', 'The Baptism of our Lord Jesus Christ.', 'Community engagement for all. The hall is free for weddings and baptisms.', 'Happy birthday to the parish!']) assert.equal(says(s), s);
 });
 
 test('a meeting link never becomes the link of an event', () => {
