@@ -6,51 +6,6 @@ X-WR-CALNAME:Greek events: Sydney
 X-WR-TIMEZONE:Australia/Sydney
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1v7057o-1lfxco@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T180000Z
-DTEND:20261224T213000Z
-SUMMARY:Nativity of Our Lord and Saviour Jesus Christ Officiated by His Gr
- ace Bishop CHRISTODOULOS of Magnesia\, Matins & Divine Liturgy
-LOCATION:Wicks Lane\, Kogarah
-DESCRIPTION:Greek Orthodox Parish and Community of Kogarah
-URL:https://kogarahgreekorthodox.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:ixr2ci-svo0b0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T190000Z
-DTEND:20261224T220000Z
-SUMMARY:Christmas Day (The Nativity of Our Lord Jesus Christ) Matins and H
- ierarchical Divine Liturgy of St Basil
-LOCATION:St Spyridon Parish\, 72 Gardeners Road Kingsford\, NSW\, 2032 Aus
- tralia
-DESCRIPTION:Parish of Saint Spyridon
-URL:https://stspyridon.org.au/events/christmas-day-the-nativity-of-our-lor
- d-jesus-christ-matins-and-hierarchical-divine-liturgy-of-st-basil-1
-END:VEVENT
-BEGIN:VEVENT
-UID:16rwab9-1ohc07q@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T190000Z
-DTEND:20261224T223000Z
-SUMMARY:Nativity of Our Lord and Saviour Jesus Christ\, Matins\, Divine Li
- turgy
-LOCATION:Parramatta
-DESCRIPTION:Greek Orthodox Parish of St Ioannis
-URL:https://stioannis.org/church-services-english/
-END:VEVENT
-BEGIN:VEVENT
-UID:nnt5yk-1g9vw72@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T200000Z
-DTEND:20261224T230000Z
-SUMMARY:Matins and Divine Liturgy | The Nativity of our Lord and Saviour J
- esus Christ.
-DESCRIPTION:Greek Orthodox Christian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:39vh41-1utyd47@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T203000Z
@@ -282,8 +237,8 @@ DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις -
  εοφάνης ο Έγκλειστος Κατάλυσις Πάντων 
  Ἀνάγνωσις Εὐαγγελίου Ὄρθρου: Κατὰ Μᾶ
  ρκον 1:9-11 Τῷ καιρῷ ἐκείνῳ\, ἦλθεν ὁ ᾿Ι
- ησοῦς ἀπὸ Ναζαρὲτ τῆς Γαλιλαίας καὶ\
- nGreek Orthodox Christian Church of Saint George
+ ησοῦς ἀπὸ Ναζαρὲτ τῆς Γαλιλαίας καὶ 
+ \nGreek Orthodox Christian Church of Saint George
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
@@ -643,6 +598,15 @@ DESCRIPTION:Bilingual Booklets here: https://dcs.goarch.org/goa/dcs/servic
   View 4. Sometimes there are various versions... norma\nGreek Orthodox Ch
  ristian Church of Saint George
 URL:https://www.stgeorgerosebay.org.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lad432-1opmdm2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270209T073000Z
+DTEND:20270209T080000Z
+SUMMARY:Small Compline (English)
+DESCRIPTION:St. Gerasimos Greek Orthodox Church
+URL:https://stgerasimos.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1fv6i7u-iqm42s@greek-community-events

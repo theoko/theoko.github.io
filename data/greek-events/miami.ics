@@ -69,6 +69,15 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehollywood.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1wplvq8-4offnk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T144500Z
+SUMMARY:Orthros (Morning Prayers)
+DESCRIPTION:Saint Mark Greek Orthodox Church
+URL:https://saintmarkboca.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1df7rnj-1r3tibg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T134500Z
