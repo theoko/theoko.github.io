@@ -26,7 +26,7 @@ const LONG = /^(?:(?:when|what) are |list of )?(?:the |all )*(?:long|three.day|3
 const IS = [new RegExp(`^(?:is|was) (.+?) (?:an? )?(?:${KIND} )?(?:holiday|day off)$`), new RegExp(`^is it an? (?:${KIND} )?holiday (?:on )?(.+)$`), /^(?:(?:ειναι|εχουμε|εχει) )?(?:(?:επισημη|εθνικη|δημοσια) )?αργια (?:(?:ειναι|εχουμε|εχει) )?(.+)$/, /^(?:ειναι )?(.+?) (?:ειναι |εχουμε |εχει )?(?:(?:επισημη|εθνικη|δημοσια) )?αργια$/];
 const plain = s => fold(s).replace(/[’']/g, '').replace(/labour/g, 'labor').replace(/^(?:the|η|το|τα|την|τησ|του) /, '').replace(/^saint /, 'st ').replace(/ day$/, '');
 /** The country of a visitor, from the clock of the browser. */
-const here = () => { let zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { /* an old browser */ } return Object.keys(LANDS).find(k => LANDS[k].zone?.test(zone)) || ''; };
+export const here = () => { let zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { /* an old browser */ } return Object.keys(LANDS).find(k => LANDS[k].zone?.test(zone)) || ''; };
 
 /**
  * The question behind a search, or null: { ask, land, year, el } with ask = `list`, `next`, `long` or `is`, which has the day in `date`. `home` is the country to take when none is named.

@@ -5,7 +5,7 @@ import { instant } from '../tsearch/instant.js'; import { TOOLS, asker } from '.
 
 const NOW = '2026-12-24', ask = (q, today = NOW, zone = 'Europe/Athens') => { const v = releases(q, today); return v && answerRelease(v, today, zone); }, all = a => [a.answer, ...a.lines].join(' ');
 test('the lists: weekdays, in order, and each year whole', () => {
-  for (const [who, R] of Object.entries(RELEASES)) { assert.deepEqual([...R.days].sort(), R.days, who); assert.ok(R.days.every(d => new Date(d).getUTCDay() % 6), who); for (let y = R.years[0]; y <= R.years[1]; y++) { const n = R.days.filter(d => d.startsWith(y)).length; assert.equal(n, who === 'cpi' || who === 'jobs' ? (y === 2025 ? 11 : 12) : who === 'fed' && y === 2027 ? 7 : 8, `${who} ${y}`); } }
+  for (const [who, R] of Object.entries(RELEASES)) { assert.deepEqual([...R.days].sort(), R.days, who); assert.ok(R.days.every(d => new Date(d).getUTCDay() % 6), who); for (let y = R.years[0]; y <= R.years[1]; y++) { const n = R.days.filter(d => d.startsWith(y)).length; assert.equal(n, R.data ? (y === 2025 ? 11 : 12) : who === 'fed' && y === 2027 ? 7 : 8, `${who} ${y}`); } }
   for (const who of ['ecb', 'boe']) assert.ok(RELEASES[who].days.every(d => new Date(d).getUTCDay() === 4), `${who} decides on a Thursday`);
 });
 test('the next one, in both languages and in many words', () => {
@@ -18,6 +18,15 @@ test('a year, a day, and the end of a list', () => {
   assert.equal(ask('συνεδριάσεις ΕΚΤ 2028').rows[6].text, 'Πέμπτη 12 Οκτωβρίου'); assert.match(ask('cpi dates 2025').lines.join(' '), /never came out/); assert.equal(ask('fed meetings next year').label, 'Federal Reserve, 2027');
   assert.equal(ask('is there a fed meeting today').answer, 'No'); assert.equal(ask('is there a fed meeting today', '2027-01-27').answer, 'Yes'); assert.equal(ask('fed meeting tomorrow', '2027-01-26').answer, 'Yes'); assert.match(ask('next fed meeting', '2027-01-27').lines[0], /, today\.$/);
   assert.equal(ask('fed meetings 2030'), null); assert.equal(ask('next cpi report', '2027-12-11'), null); assert.equal(ask('next fed meeting', '2027-11-18'), null);
+});
+test('a month: what comes out in it, and when its own numbers come out', () => {
+  const c = ask('cpi january 2027'); assert.equal(c.answer, 'Wednesday, January 13, 2027'); assert.match(all(c), /the numbers of December 2026.*numbers of January 2027 themselves come out on Thursday, February 11/); assert.equal(ask('december cpi').answer, 'Wednesday, January 13, 2027'); assert.equal(ask('nfp january 2027').answer, 'Friday, January 8, 2027');
+  assert.equal(ask('fomc january 2027').answer, 'Wednesday, January 27, 2027'); assert.equal(ask('fomc february 2027').answer, 'No decision in that month'); assert.match(ask('fomc february 2027').lines[0], /March 17/); assert.match(all(ask('jolts march 2027')), /March 9, 2027 .*January 2027.*Again on Tuesday, March 30, 2027, with the numbers of February 2027.*May 4/);
+  assert.match(all(ask('cpi ιανουαρίου 2027')), /τα στοιχεία για τον Δεκέμβριο 2026.*Τα στοιχεία για τον ίδιο τον Ιανουάριο 2027 βγαίνουν Πέμπτη 11 Φεβρουαρίου/); for (const q of ['cpi november 2026', 'fed may cut rates', 'us gdp 2027', 'us gdp january 2027', 'last cpi january']) assert.equal(ask(q), null, q);
+});
+test('producer prices, PCE, GDP, retail sales and job openings', () => {
+  for (const [q, answer] of [['next ppi', 'Thursday, January 14, 2027'], ['pce release date', 'Thursday, January 28, 2027'], ['next gdp report', 'Thursday, January 28, 2027'], ['retail sales release date', 'Friday, January 15, 2027'], ['next jolts', 'Tuesday, January 5, 2027'], ['πότε βγαίνει το αεπ των ΗΠΑ', 'Πέμπτη 28 Ιανουαρίου 2027']]) assert.equal(ask(q)?.answer, answer, q);
+  assert.match(all(ask('next gdp report')), /first count of the fourth quarter of 2026/); assert.match(all(ask('gdp report june 2027')), /third count of the first quarter of 2027/); for (const q of ['uk gdp release date', 'gdp per capita', 'retail sales', 'ppi', 'job openings near me']) assert.equal(releases(q, NOW), null, q);
 });
 test('the last one, in both languages', () => {
   const was = (q, at = '2026-12-24T12:00Z') => { const v = releases(q, at.slice(0, 10)); return v && answerRelease(v, at.slice(0, 10), 'Europe/Athens', Date.parse(at)); };

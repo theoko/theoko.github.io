@@ -28,6 +28,13 @@ function oneShare(l, at) { l.sort((a, b) => (a.at(-1)[0] < b.at(-1)[0] ? 1 : -1)
 export const LEVELS = { low: ['Lower, about 1 in 10', 0.1, -1.2816], mid: ['Middle, about 1 in 5', 0.2, -0.8416], high: ['Higher, about 1 in 3', 1 / 3, -0.4307] };
 /** The strike with the chosen risk, rounded down to the steps of an exchange, so the real risk is the same or a little lower. */
 export function strike({ S, vol, days, risk, rate = 0.04 }) { const T = days / 365, sd = vol * Math.sqrt(T), x = S * Math.exp(LEVELS[risk][2] * sd - (sd * sd) / 2 + rate * T), step = S >= 200 ? 5 : S >= 25 ? 1 : 0.5; return Math.floor(Math.min(x, S * 0.995) / step + 1e-9) * step; }
+/** Exchanges list options only on shares that cost $3 or more (Nasdaq ISE, options 4, section 3). */
+export const FLOOR = 3;
+/** Up to three strikes under a price, in the steps that exchanges use, for a card: [{ K, name, tone, under }]. None for a share under $3, which has no options as a rule, and fewer when the steps are too wide for three. */
+export function offers(S) {
+  if (!(S >= FLOOR)) return []; const step = S < 5 ? 0.5 : S < 50 ? 1 : S < 200 ? 5 : 10, l = [...new Set([0.98, 0.95, 0.9].map(k => Math.floor(S * k / step + 1e-9) * step))], names = l.length === 3 ? [['Closer', 'warn'], ['Middle', ''], ['Safer', 'good']] : l.length === 2 ? [['Closer', 'warn'], ['Safer', 'good']] : [['', '']];
+  return l.map((K, i) => ({ K, name: names[i][0], tone: names[i][1], under: 1 - K / S }));
+}
 /** One put sold for cash. S: price today, K: strike, vol: yearly movement as a fraction, days: until it ends, bid: what a broker shows, if known. */
 export function put({ S, K, vol, days, bid = null, rate = 0.04 }) {
   const T = days / 365, sd = vol * Math.sqrt(T), model = price({ type: 'put', S, K, T, iv: vol, r: rate }), get = bid ?? model, odds = cdf((Math.log(K / S) + (sd * sd) / 2 - rate * T) / sd);
@@ -37,6 +44,6 @@ export function put({ S, K, vol, days, bid = null, rate = 0.04 }) {
 export function implied({ S, K, T, bid, rate = 0.04 }) { const f = iv => price({ type: 'put', S, K, T, iv, r: rate }); let lo = 0.01, hi = 5; if (bid <= f(lo) || bid >= f(hi)) return null; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; f(m) < bid ? lo = m : hi = m; } return (lo + hi) / 2; }
 /** One row for each company that insiders bought and whose movement is known. A price far from the last one the SEC printed means another share or a split, so that company is left out. */
 export function finder(groups, moves, { days = 30, risk = 'mid' } = {}) {
-  const out = []; for (const g of groups) { const m = g.t && moves.v[g.t.replace(/[.-]/g, '')]; if (!m || !(g.p > 0)) continue; const far = Math.abs(Math.log(g.p / m[1])); if (far > Math.max(0.7, 2.5 * m[0] / 100)) continue; const vol = m[0] / 100, K = strike({ S: g.p, vol, days, risk }); if (!(K > 0)) continue; const x = put({ S: g.p, K, vol, days }); if (x.model < 0.05) continue; out.push({ g, m, ...x }); }
+  const out = []; for (const g of groups) { const m = g.t && moves.v[g.t.replace(/[.-]/g, '')]; if (!m || !(g.p >= FLOOR)) continue; const far = Math.abs(Math.log(g.p / m[1])); if (far > Math.max(0.7, 2.5 * m[0] / 100)) continue; const vol = m[0] / 100, K = strike({ S: g.p, vol, days, risk }); if (!(K > 0)) continue; const x = put({ S: g.p, K, vol, days }); if (x.model < 0.05) continue; out.push({ g, m, ...x }); }
   return out.sort((a, b) => b.g.who.length - a.g.who.length || b.g.v - a.g.v);
 }

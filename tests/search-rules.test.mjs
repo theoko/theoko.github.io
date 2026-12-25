@@ -13,7 +13,7 @@ test('no company stands above a common word', () => {
 });
 test('the name of a page is no question', () => {
   const r = questions(E, { from: 11, step: 40, today: '2026-12-24' }); assert.ok(r.asked > 200, String(r.asked)); assert.ok(r.taken.length <= Math.max(3, r.asked * MOST), JSON.stringify(r.taken));
-  const l = E.docs.filter(d => !d.note && !d.gone && !d.own); for (const name of ['Age of Enlightenment', 'Mother Teresa', 'Operating system', 'Programming language', 'Greek dances']) { const from = l.findIndex(d => d.t === name); assert.ok(from >= 0, name); assert.deepEqual(questions(E, { from, step: l.length, today: '2026-12-24' }).taken, [], name); }
+  const l = E.docs.filter(d => !d.note && !d.gone && !d.own); for (const name of ['Age of Enlightenment', 'Mother Teresa', 'Operating system', 'Programming language', 'Greek dances', 'Customs union', 'Oscar Wilde', 'Oort cloud', 'Marine pollution', 'NPR']) { const from = l.findIndex(d => d.t === name); assert.ok(from >= 0, name); assert.deepEqual(questions(E, { from, step: l.length, today: '2026-12-24' }).taken, [], name); }
 });
 test('a title counts without its brackets, and the page that is called just so goes first', () => {
   const pages = [['Cell (biology)', 'The cell is the smallest unit of life. Every cell has a membrane.'], ['T cell', 'A T cell is a cell of the immune system. T cells kill other cells, and a cell that a T cell meets is a cell in danger.'], ['Seal', 'A seal is an animal that lives in the sea.'], ['Seal (emblem)', 'A seal is a stamp in wax. A seal closes a letter, and a seal shows who sent it.']], S = new Engine(pages.map(([t, b]) => [t, b, 0]), build(pages.map(([t, b]) => ({ t, b, e: 0, links: [] })), { k: 2 }));

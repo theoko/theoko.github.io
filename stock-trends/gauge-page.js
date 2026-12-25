@@ -33,8 +33,8 @@ const cut = r => {
   if (r.below > -0.47 && r.off < 0.45) return null; const box = h('small', { class: 'gday warn' });
   yearFile(r.t).then(f => { const w = weeksOf(f, r.t), x = w && jump(w, f.weeks); if (x) box.textContent = `Split by ${day(x.day)}?`; }, () => { /* its own page says it too */ }); return box;
 };
-/** The number of a share with its price of today. Null when it has too few prices. */
-export const withToday = (f, ticker, known, price) => { const w = weeksOf(f, ticker); return w && placed(roughly(w, known, { price, after: weekdays(f.weeks.at(-1), today()) }), known); };
+/** The number of a share with its price of today, or of the day that is given. Null when it has too few prices. */
+export const withToday = (f, ticker, known, price, day = today()) => { const w = weeksOf(f, ticker); return w && placed(roughly(w, known, { price, after: weekdays(f.weeks.at(-1), day) }), known); };
 /** The number of a share for a list of somebody's own companies: with the price typed today, or its own one, or else an estimate. */
 export const moodOf = async ticker => {
   const [d, m] = await Promise.all([file().catch(() => null), moves().catch(() => null)]), { r, known } = row(d || { v: {}, good: {} }, m, [], ticker), price = priceOf(ticker); if (r && !price) return r;

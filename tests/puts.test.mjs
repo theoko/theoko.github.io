@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { movement, Moves, strike, put, implied, finder, LEVELS } from '../stock-trends/puts.js';
+import { movement, Moves, strike, put, implied, finder, LEVELS, offers } from '../stock-trends/puts.js';
 import { price } from '../stock-trends/options.js';
 const near = (a, b, e = 1e-3) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
 /** A share that goes up and down by the same factor every day. */
@@ -39,4 +39,11 @@ test('finder: needs a year of prices, a price that fits it and a put worth 5 cen
   const moves = { v: { AAA: [60, 40, 0, 30, 50], CALM: [6, 40, 0, 39, 41], SPLIT: [40, 200, 0, 150, 210], BBB: [70, 20, 0, 10, 30] } }, l = finder([g('AAA', 41), g('CALM', 40), g('SPLIT', 20), g('BBB', 21, 3), g('NOPE', 10), g('', 10), g('AAA', 0)], moves, { days: 30, risk: 'mid' });
   assert.deepEqual(l.map(x => x.g.t), ['BBB', 'AAA']); assert.ok(l.every(x => x.K < x.g.p && x.model >= 0.05 && x.odds <= 0.201)); assert.ok(finder([g('AAA', 41)], moves, { risk: 'high' })[0].K > l[1].K);
   assert.deepEqual(finder([g('AA.A', 41), g('AA-A', 41)], moves, {}).map(x => x.g.t), ['AA.A', 'AA-A'], 'share classes are written with a dot, a dash or nothing');
+});
+
+test('the strikes on a card are ones that an exchange can list', () => {
+  const says = S => offers(S).map(x => `${x.name} ${x.K} -${Math.round(100 * x.under)}%`.trim()).join(' | ');
+  assert.equal(says(14.75), 'Closer 14 -5% | Safer 13 -12%'); assert.equal(says(100), 'Closer 95 -5% | Safer 90 -10%'); assert.equal(says(3.89), '3.5 -10%'); assert.equal(says(33), 'Closer 32 -3% | Middle 31 -6% | Safer 29 -12%'); assert.equal(says(452), 'Closer 440 -3% | Middle 420 -7% | Safer 400 -12%');
+  assert.deepEqual(offers(0.38), []); assert.deepEqual(offers(2.99), []); assert.deepEqual(offers(NaN), []);
+  for (let S = 3; S < 900; S += 0.37) for (const x of offers(S)) assert.ok(x.K > 0 && x.K < S && x.under < 0.35, `${S} ${x.K}`);
 });

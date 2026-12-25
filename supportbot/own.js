@@ -1,11 +1,12 @@
-// Documents of the visitor as a documentation that supportbot can ask: Markdown and web pages with their code, PDF, Word, PowerPoint, Excel, OpenDocument and EPUB. No DOM and no network.
+// Documents of the visitor as a documentation that supportbot can ask: Markdown, reStructuredText, AsciiDoc, Jupyter and web pages with their code, PDF, Word, PowerPoint, Excel, OpenDocument and EPUB. No DOM and no network.
 import { FileError, LIMIT, letters, readFile } from '../tsearch/files.js';
 import { chapters, sections } from './docs.js';
+import { MARKUP, asMarkdown } from './markup.js';
 
 /** Some PDFs write fi, fl and ff as one sign. Nobody types it, so it becomes letters again. */
 const clean = s => s.normalize('NFC').replace(/[\ufb00-\ufb06]/g, c => c.normalize('NFKC'));
 const ending = path => (/\.([a-z0-9]{1,8})$/i.exec(path)?.[1] || '').toLowerCase(), base = path => path.split('/').pop(), flat = s => s.replace(/\s+/g, ' ').trim();
-export const READS = /\.(?:md|mdx|markdown|txt|rst|html?|xhtml|pdf|docx|pptx|xlsx|od[tps]|epub)$/i;
+export const READS = /\.(?:md|mdx|markdown|txt|rst|adoc|asciidoc|ipynb|html?|xhtml|pdf|docx|pptx|xlsx|od[tps]|epub)$/i;
 /** The longest section, in characters, and how many files and bytes are read at once. */
 const LONG = 2400, FILES = 400, BYTES = 150e6;
 const AWAY = /(?:^|\/)(?:\.[^/]+|node_modules|vendor|third[_-]party|__MACOSX)(?:\/|$)|(?:^|\/)(?:~\$|(?:requirements[^/]*|robots|cmakelists)\.txt$)/i;
@@ -40,7 +41,7 @@ export function parts(path, r) {
 /** One file as sections. Fails with an error whose words can be shown. */
 export async function read(path, bytes) {
   const kind = ending(path), text = () => new TextDecoder().decode(bytes).normalize('NFC'); if (bytes.length > LIMIT) throw new FileError(`It is larger than ${LIMIT / 1e6} MB.`); let l = null;
-  if (/^(?:md|mdx|markdown)$/.test(kind) || (kind === 'txt' && /^#{1,3} +\S/m.test(text()))) l = sections([[path, text()]]);
+  if (/^(?:md|mdx|markdown)$/.test(kind) || (kind === 'txt' && /^#{1,3} +\S/m.test(text()))) l = sections([[path, text()]]); else if (MARKUP.test(path) || (kind === 'txt' && /^\.\. [\w:-]+::/m.test(text()))) l = sections([[path, asMarkdown(path.replace(/\.txt$/i, '.rst'), text())]]);
   else if (/^x?html?$/.test(kind)) { const m = markdownOf(text()); l = sections([[path, m.text]]); if (l.length && m.title && !/^# /m.test(m.text)) l = l.map(s => ({ ...s, title: m.title, heading: s.id ? s.heading : m.title })); }
   if (l) { if (!l.length) throw new FileError('No text was found in it.'); return chapters(l); }
   const r = await readFile(base(path), bytes); return parts(path, { ...r, docs: r.docs.map(d => ({ ...d, t: clean(d.t || ''), b: clean(d.b) })) });

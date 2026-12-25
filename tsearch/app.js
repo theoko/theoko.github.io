@@ -4,13 +4,13 @@ import { loadData } from '../assets/lib/data.js';
 import { Engine, mark, sentences } from './engine.js';
 import { tokens, words } from './text.js';
 import { FIRST, KINDS, between, findProjects, followUp, pageOf as companyPage } from './answers.js';
-import { tied, whole } from './ties.js';
+import { asked as endsOf, tied, whole } from './ties.js';
 import { asks, meant, unread } from './deep.js';
 import { mostGreek } from './most.js';
 import { pairIn } from './which.js';
 import { theme, icon, many, nf, date, pictures, filings } from './chrome.js';
 import { howMade } from '../stock-trends/sales.js';
-import { beyond, langOf } from './beyond.js';
+import { beyond, langOf, tongueOf } from './beyond.js';
 import { meantBy, named, nameLike } from './namesake.js';
 import { phrase } from './phrase.js';
 import { hue, onPaper } from './palette.js';
@@ -52,7 +52,7 @@ const widen = (q, plain, live, told, count, hits) => { told.textContent = `${cou
 function go({ q = '', cat: c = cat, note = '', file = '', at = 0 }, push = true) {
   const now = ++turn, live = () => now === turn; waiting = null; gr = false; if (push) { closeLists(); fresh = true; } // what was still loading has been left
   const p = new URLSearchParams(); if (note) p.set('note', note); else if (file) { p.set('file', file); if (at) p.set('at', at); if (q) p.set('q', q); } else { if (q) p.set('q', q); if ((q && c !== 'web') || c === 'files') p.set('cat', c); } const url = location.pathname + (p.size ? '?' + p : ''); if (push && url !== location.pathname + location.search) history.pushState(null, '', url);
-  cat = KINDS.some(x => x[0] === c) ? c : 'web'; query = q.trim(); if (file) cat = 'files'; const home = !query && !note && !file && cat !== 'files'; $('#home').hidden = !home; $('#results-view').hidden = home; $('#kinds').hidden = !query; qRes.placeholder = cat === 'files' ? 'Search your files' : qHome.placeholder; if (document.activeElement !== qRes) qRes.value = query; const greek = !note && langOf(query) === 'el'; $('#what').lang = greek ? 'el' : 'en'; $('#what').textContent = note ? 'Note' : query ? `${greek ? 'Αποτελέσματα για' : 'Results for'} ${query}` : 'Your files';
+  cat = KINDS.some(x => x[0] === c) ? c : 'web'; query = q.trim(); if (file) cat = 'files'; const home = !query && !note && !file && cat !== 'files'; $('#home').hidden = !home; $('#results-view').hidden = home; $('#kinds').hidden = !query; qRes.placeholder = cat === 'files' ? 'Search your files' : qHome.placeholder; if (document.activeElement !== qRes) qRes.value = query; const greek = !note && tongueOf(query) === 'el'; $('#what').lang = greek ? 'el' : 'en'; $('#what').textContent = note ? 'Note' : query ? `${greek ? 'Αποτελέσματα για' : 'Results for'} ${query}` : 'Your files';
   for (const b of $$('#res-tabs [role=tab]')) { const on = b.dataset.cat === cat && !note; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && !home) b.scrollIntoView({ block: 'nearest', inline: 'center' }); }
   for (const a of $$('.site-nav a')) { const row = a.parentNode; if (a.getAttribute('href') !== (cat === 'files' ? './?cat=files' : './')) a.removeAttribute('aria-current'); else if (!a.hasAttribute('aria-current')) { a.setAttribute('aria-current', 'page'); row.scrollLeft = a.offsetLeft - row.offsetLeft - (row.clientWidth - a.offsetWidth) / 2; } }
   if (home) { document.title = NAME; qHome.value = ''; if (push) qHome.focus({ preventScroll: true }); ring(); scrollTo(0, 0); return; } mini?.stop(); document.title = (note ? 'Note' : query || 'Your files') + ' · tSearch'; if (push) { scrollTo(0, 0); queueMicrotask(land); }
@@ -85,12 +85,13 @@ const itself = (r, w) => r.found.length > 0 && langOf(w) !== 'el' && E.title(w) 
 /** Capitals that no page has are a stock symbol, until the list of companies says that there is none: AVGO is Broadcom and not a slip for "αβγό". `slip` allows the correction. */
 function web(live, only, plain = false, slip = plain || !!only || !/^[A-Z]{2,5}$/.test(query)) {
   const own = only ? {} : answer(); if (own.alone) return fill(out, own.el); const text = own.word || (SHARES.test(query) ? '' : query), site = !only && !own.settled && !plain ? bySite(query) : null, settled = !!own.settled || !!site?.sure, vs = !only && !settled && !plain && compareCard(E, query, beside), whole = () => { const how = live() && asks(query); return how ? deepCard(query, how, pagesOf(hits, how), null, { live }) : live() && gap.length > 0 && hits.length > 0 && further(now, live, gap, () => wide); }, fact = !only && !settled && !plain && !vs && (whetherCard(E, query, { open, live, wait: typed(), other: whole }) || nutritionCard(E, query, { open, follow: d => follow(d), other: whole }) || listCard(E, query, { open, follow: d => follow(d), other: whole }) || factCard(E, query, { open, follow: d => follow(d), found: () => r.by, other: whole })), mood = !only && !settled && !plain && MOOD.test(query); plain ||= settled;
-  const t0 = performance.now(), two = vs && pairIn(query); let r = E.search(two ? two.a + ' ' + two.b : text, { limit: 400, plain }), asked = ''; const asIs = !!own.word && itself(r, text); if (asIs) r = E.search(text, { limit: 400, plain: true }); const better = plain || vs || mood || !slip ? null : E.suggest(text);
-  if (better && better !== words(text).join(' ')) { const r2 = E.search(better, { limit: 400 }); if (r2.hits.length && r2.hits[0].score > (r.hits[0]?.score || 0) * 0.8) { asked = text; r = r2; } }
+  const t0 = performance.now(), two = vs && pairIn(query), ends = t => (only || settled || plain || vs ? null : endsOf(t))?.join(' ') || t; // of "how is X connected with Y" the pages about X and Y are wanted, not those about connections
+  let r = E.search(two ? two.a + ' ' + two.b : ends(text), { limit: 400, plain }), asked = ''; const asIs = !!own.word && itself(r, text); if (asIs) r = E.search(text, { limit: 400, plain: true }); const better = plain || vs || mood || !slip ? null : E.suggest(text);
+  if (better && better !== words(text).join(' ')) { const r2 = E.search(ends(better), { limit: 400 }); if (r2.hits.length && r2.hits[0].score > (r.hits[0]?.score || 0) * 0.8) { asked = text; r = r2; } }
   const lone = !!own.word && !r.exact; // no page is about this word, and one that only uses it does not answer
-  const now = asked ? better : text; gr = langOf(now) === 'el'; const all = r.hits.filter(x => (only ? only(x.d) : mine || !x.d.own)), found = only ? [] : all.filter(x => x.d.own && x.parts.words > 0.25), ms = performance.now() - t0, tie = !only && !vs && !settled && !mood && tied(E, now); let hits = all.filter(x => !x.d.own), q = r.marks; const sure = hits[0] && !(all[0].d.own && !r.exact) && (r.exact || r.by || hits[0].parts.words > 0.3);
+  const now = asked ? better : text; gr = tongueOf(now) === 'el'; const all = r.hits.filter(x => (only ? only(x.d) : mine || !x.d.own)), found = only ? [] : all.filter(x => x.d.own && x.parts.words > 0.25), ms = performance.now() - t0, tie = !only && !vs && !settled && !mood && tied(E, now); let hits = all.filter(x => !x.d.own), q = r.marks; const sure = hits[0] && !(all[0].d.own && !r.exact) && (r.exact || r.by || hits[0].parts.words > 0.3);
   const el = gr ? native(now, { live, wait: typed() }) : null, view = (picked, title) => { const box = overview(picked, q, title); return box && el ? el.overview(box, picked, title) : box; }, side = d => (el ? el.panel(panel(d, live, true), d) : panel(d, live)); // a search in Greek gets its pages in Greek
-  const guess = own.guess && phrase(now, texts(hits)); // a card that took one thing that pages write about for a question is left out
+  const guess = own.guess && (E.titles.as(now) != null || phrase(now, texts(hits))); // a card that took one thing that pages write about for a question is left out, and so is one that took the name of a page
   const list = h('div', {}), more = h('button', { class: 'btn more', type: 'button', lang: tongue(), onclick: () => rows(true) }, tr('Show more', 'Περισσότερα αποτελέσματα')); let n = 0, grown = false; const rows = pressed => { const l = hits.slice(n, n + 15).map(x => [x.d, row(x.d, q)]); list.append(...l.map(x => x[1])); el?.rows(l); n += 15; more.hidden = n >= hits.length; if (pressed) { grown = true; keep(n); $('h2 a', l[0][1]).focus({ preventScroll: true }); } }, first = () => { fill(list); n = 0; do rows(); while (n < kept() && !more.hidden); }; first(); const said = h('div', { class: 'said' });
   /** The page that a fact leads to comes first, and the overview and the panel beside it are about that page. */
   let led = null, stood = false, solved = false; const isIt = (x, d) => x.d === d || (x.d.i === d.i && d.i >= 0), follow = d => { led = d; if (!live() || (hits[0] && isIt(hits[0], d)) || grown) return; const hit = hits.find(x => isIt(x, d)) || { d, score: hits[0]?.score || 1, parts: { words: 1 } }; hits = [hit, ...hits.filter(x => x !== hit)]; first(); if (!tie && !deeper) fill(said, view(E.overview({ ...r, about: d.i, hits: hits.filter(x => !x.d.far) }, 8), name)); left.parentNode?.querySelector('.kpanel')?.replaceWith(side(d)); };
@@ -108,7 +109,7 @@ function web(live, only, plain = false, slip = plain || !!only || !/^[A-Z]{2,5}$
   const how = !only && !settled && !mood && !vs && !lone && !tie && !fact && !who && asks(now), deeper = how && !(r.exact && how.kind === 'is') && how, gap = only || plain || vs || mood || tie || who || better || r.exact || r.found.length ? [] : deeper || fact ? unread(mostGreek(query), w => E.absent(w)) : words(mostGreek(query)).filter(w => E.absent(w)), lost = fact ? [] : gap;
   /** No page here is called so. One word of a page is not what the page is about, so nothing beside the results says it is. */
   const orphan = !only && !plain && !(own.el && !guess) && !vs && !mood && !tie && !fact && !who && !how && !asked && !r.exact && !r.found.length && !lost.length && hits.length > 0 && nameLike(now) && !meantBy(now, hits[0].d, texts(hits));
-  const need = lost.length ? lost : hits.length ? [] : words(mostGreek(query)).filter(w => E.absent(w)), ours = all[0]?.d.own && !r.exact, key = d => (d.note ? 'note:' : '') + d.t, wide = only || settled || mood || vs ? null : widen((!gr && text) || query, plain || asIs, live, told, count, () => hits.length); if (!hits.length && !sign) empty();
+  const need = lost.length ? lost : hits.length ? [] : words(mostGreek(query)).filter(w => E.absent(w)), ours = all[0]?.d.own && !r.exact, key = d => (d.note ? 'note:' : '') + d.t, wide = only || settled || mood || vs ? null : widen(ends((!gr && text) || query), plain || asIs, live, told, count, () => hits.length); if (!hits.length && !sign) empty();
   // The pages of the large index go in where they belong. A row that says the same as before stays the element that it was, and the page that a fact led to stays first.
   wide?.then(x => {
     if (!x) return; const { l, w } = x, other = !!asked && w.typed; if (!w.hits.length || (stood && !w.called)) { told.lost = w.lost; told.textContent = count() + told.lost; return; }
@@ -179,7 +180,10 @@ const beside = { open: d => ({ href: '?q=' + encodeURIComponent(bare(d.t)) }), b
 function relationCard({ x, y, rel }, question, live) {
   const chain = h('div', {}), note = h('div', {}), show = (r, quote) => { const l = linked(r); l.quote.hidden ||= !quote; fill(chain, l.text); fill(note, l.note); }; if (rel) show(rel, true);
   // A name that is no page here may be one after all, once Wikipedia has said which page it is.
-  const said = tieCard(question, x, y, { live, wait: typed(), found: t => { const [a, b] = [t.a, t.b].map(p => whole(E, p.title)); if (rel) show(rel, !t.direct.length); else if (a != null && b != null && a !== b) show(between(E, a, b, sentences), !t.direct.length); } });
+  const said = tieCard(question, x, y, { live, wait: typed(), found: t => {
+    const [a, b] = [t.a, t.b].map(p => whole(E, p.title)), r = rel || (a != null && b != null && a !== b ? between(E, a, b, sentences) : null);
+    if (r && (t.direct.length < 2 || r.path?.length < 4)) show(r, !t.direct.length); else { fill(chain); fill(note); } // pages that speak of each other need no long way round
+  } });
   return h('div', { class: 'overview' }, label(tr('How they connect', 'Πώς συνδέονται')), h('div', { class: 'ov-text' }, said, chain), note);
 }
 function linked({ a, b, path, shared, quote }) {

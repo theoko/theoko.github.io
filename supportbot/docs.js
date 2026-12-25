@@ -39,7 +39,7 @@ export function blocks(text, code = {}) {
 }
 /** The pages of a documentation as sections that can be searched. `pages` is a list of [path, Markdown]. */
 export function sections(pages, code = {}) {
-  const all = []; for (const [path, md] of pages) { const l = split(md), title = l.find(s => s.level === 1)?.heading || l.find(s => s.heading)?.heading || path.split('/').pop().replace(/\.mdx?$/, ''); for (const s of l) { const b = blocks(s.text, code); if (b.length) all.push({ path, title, heading: s.heading || title, id: s.id, level: s.level, blocks: b, n: all.length }); } } return all;
+  const all = []; for (const [path, md] of pages) { const l = split(md), title = l.find(s => s.level === 1)?.heading || l.find(s => s.heading)?.heading || path.split('/').pop().replace(/\.(?:mdx?|rst|txt|adoc|asciidoc|ipynb)$/i, ''); for (const s of l) { const b = blocks(s.text, code); if (b.length) all.push({ path, title, heading: s.heading || title, id: s.id, level: s.level, blocks: b, n: all.length }); } } return all;
 }
 /** A long file is not one page: what stands in its tenth chapter does not answer for the first. From 25 sections on every chapter counts for itself. */
 export function chapters(l, most = 24) {

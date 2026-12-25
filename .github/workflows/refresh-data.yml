@@ -143,6 +143,7 @@ jobs:
           - { name: Greek news sites, folder: greek-news, run: "node scripts/greek-news.mjs" }
           - { name: Prizes, folder: prizes, run: "node scripts/prizes.mjs" }
           - { name: Fuel prices, folder: fuel, run: "node scripts/fuel.mjs" }
+          - { name: World prices, folder: goods, run: "node scripts/goods.mjs" }
           - { name: Foods, folder: foods, run: "node scripts/foods.mjs" }
           - { name: Fund holdings, folder: funds, run: "node --max-old-space-size=8192 scripts/funds.mjs && node --max-old-space-size=8192 scripts/funds-past.mjs" }
     steps:

@@ -47,7 +47,7 @@ export function session({ date, bars, forming = null, min = CLOSE, cfg = DEFAULT
   const locked = min >= cfg.breakoutStart && (bars.at(-1)?.min ?? 0) + BAR >= cfg.breakoutStart, orb = out.orb = buildOrb(locked ? bars : all, cfg), open = all[0].o;
   say(cfg.orbStart, `Session open at ${price(open)}. Building the opening range.`);
   if (news.length) say(cfg.orbStart, `News today: ${newsText(news)}.`);
-  if (gamma) say(cfg.orbStart, `Gamma before the open: ${big(gamma.net)} for a 1% move, call wall ${price(gamma.callWall)}, put wall ${price(gamma.putWall)}.`);
+  if (gamma) say(cfg.orbStart, `Gamma before the open: ${big(gamma.net)} for a 1% move, ${gamma.callWall === gamma.putWall ? `both walls at ${price(gamma.callWall)}` : `call wall ${price(gamma.callWall)}, put wall ${price(gamma.putWall)}`}.`);
   for (const b of bars.filter(b => b.min >= cfg.orbStart && b.min + BAR < cfg.breakoutStart)) { const so = buildOrb(bars.filter(x => x.min <= b.min), cfg); say(b.min + BAR, `Range so far ${price(so.low)} to ${price(so.high)}.`); }
   if (!locked || !orb) {
     Object.assign(out, orb ? { state: 'building', title: 'Building the opening range', next: { min: cfg.breakoutStart, text: 'The range locks' } } : { state: 'done', title: 'No opening range', why: 'There are no prices for the first 15 minutes of this session.', next: null });

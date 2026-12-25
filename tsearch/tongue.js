@@ -1,5 +1,5 @@
 // The words that several cards share, in English and in Greek: a question in Greek gets its answer in Greek. No DOM.
-import { greek } from './figures.js';
+import { greek } from './figures.js'; import { NAMES } from './more-days.js';
 
 export { greek };
 const up = s => s && s[0].toUpperCase() + s.slice(1);
@@ -13,7 +13,7 @@ const DAYS = {
 };
 const CHURCH = [[/^(.+) in the Orthodox Church$/, ' των Ορθοδόξων'], [/^(.+) in the Western churches$/, ' των Δυτικών']];
 /** "Good Friday in the Orthodox Church" -> "Μεγάλη Παρασκευή των Ορθοδόξων"; a name without a Greek one stays as it is. */
-export function dayName(name) { if (DAYS[name]) return DAYS[name]; for (const [re, end] of CHURCH) { const m = re.exec(name); if (m && DAYS[m[1]]) return DAYS[m[1]] + end; } return name; }
+export function dayName(name) { if (DAYS[name] || NAMES[name]) return DAYS[name] || NAMES[name]; for (const [re, end] of CHURCH) { const m = re.exec(name); if (m && DAYS[m[1]]) return DAYS[m[1]] + end; } return name; }
 
 /** Words for counting: [one, several] in Greek, by the English word. */
 const COUNT = { day: ['ημέρα', 'ημέρες'], week: ['εβδομάδα', 'εβδομάδες'], month: ['μήνας', 'μήνες'], year: ['χρόνος', 'χρόνια'], hour: ['ώρα', 'ώρες'], minute: ['λεπτό', 'λεπτά'], second: ['δευτερόλεπτο', 'δευτερόλεπτα'] };
