@@ -60,6 +60,48 @@ jobs:
         if: steps.collect.outcome == 'failure' || steps.open.outcome == 'failure'
         run: exit 1
 
+  prices:
+    # Its own job: a source that does not answer holds up nothing else.
+    name: Share prices
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    concurrency:
+      group: refresh-live-prices
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Collect
+        id: closes
+        continue-on-error: true
+        run: node scripts/closes.mjs --minutes 30
+      - name: Open every page with it
+        id: open
+        continue-on-error: true
+        run: node scripts/open-pages.mjs
+      - name: Save what changed
+        if: steps.closes.outcome == 'success' && steps.open.outputs.broken != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f data/backtest/live.json ]; then git add data/backtest/live.json; fi
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -q -m "chore(data): refresh share prices"
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            git rebase --abort 2>/dev/null || true; sleep $((i * 4))
+          done
+          echo "::error::The collected prices could not be pushed"; exit 1
+      - name: Report a failed collector or a broken page
+        if: steps.closes.outcome == 'failure' || steps.open.outcome == 'failure'
+        run: exit 1
+
   home:
     name: Home page
     needs: collect
@@ -92,7 +134,7 @@ jobs:
         run: exit 1
 
   publish:
-    needs: [collect, home]
+    needs: [collect, prices, home]
     if: always() && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     permissions:
