@@ -333,17 +333,6 @@ DESCRIPTION:The day after Theophany\, honor St. John the Forerunner\, last
 URL:https://www.holyapostlesgo.org/events-1/synaxis-of-st-john-the-baptist
 END:VEVENT
 BEGIN:VEVENT
-UID:1enhs9l-aqxhv2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T193000Z
-DTEND:20270107T200000Z
-SUMMARY:Yiayia's Luncheon
-LOCATION:BAY CAFE\, 1900 W Nickerson St\, Seattle\, WA 98119
-DESCRIPTION:Thursday\, January 7th\, 11:30am BAY CAFE\, 1900 W Nickerson S
- t\, Seattle\, WA …\nSaint Demetrios Greek Orthodox Church
-URL:https://www.saintdemetrios.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:ta6x48-aqxhv2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T193000Z
@@ -626,11 +615,11 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:b2gu3f-1aosb22@greek-community-events
+UID:1ispy1a-1aosb22@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T210000Z
 DTEND:20270131T230000Z
-SUMMARY:FDF Performances & Coffee Hour by Dance Group
+SUMMARY:FDF Performances
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.saintdemetrios.com/
 END:VEVENT

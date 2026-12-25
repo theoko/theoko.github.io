@@ -9,9 +9,10 @@ BEGIN:VEVENT
 UID:14s3evz-74gd8p@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T000000Z
-DTEND:20261227T010000Z
+DTEND:20261227T020000Z
 SUMMARY:** Hospitality Hour “Open Table” Sunday
-DESCRIPTION:Holy Trinity Greek Orthodox Church
+DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.holytrinitypgh.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -82,6 +83,15 @@ DTEND:20270106T001500Z
 SUMMARY:Family Night: Today - Attending Liturgy
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rfkzlo-xvqupe@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T233000Z
+DTEND:20270108T010000Z
+SUMMARY:Adult Fellowship & Fitness Pickleball
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/adult-fellowship-fitness-pickleball-16
 END:VEVENT
 BEGIN:VEVENT
 UID:4d42z0-spkoft@greek-community-events

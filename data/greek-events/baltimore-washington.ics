@@ -147,10 +147,11 @@ BEGIN:VEVENT
 UID:vt1xjq-c54kl3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T003000Z
-DTEND:20261225T013000Z
+DTEND:20261225T023000Z
 SUMMARY:Christmas Eve Service
 LOCATION:518-530 Ponca Street\, Baltimore
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\nThe organizer gave no en
+ d time. The two hours are a guess.
 URL:https://stnicholasmd.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -185,11 +186,12 @@ BEGIN:VEVENT
 UID:13v833a-bligtm@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T133000Z
-DTEND:20261225T143000Z
+DTEND:20261225T153000Z
 SUMMARY:The Holy Nativity The birth of our Lord and Savior Jesus Christ\, 
  ORTHROS
 LOCATION:518-530 Ponca Street\, Baltimore
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\nThe organizer gave no en
+ d time. The two hours are a guess.
 URL:https://stnicholasmd.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -215,10 +217,11 @@ BEGIN:VEVENT
 UID:34i578-1593n8v@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T143000Z
-DTEND:20261225T153000Z
+DTEND:20261225T163000Z
 SUMMARY:Divine Liturgy
 LOCATION:518-530 Ponca Street\, Baltimore
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\nThe organizer gave no en
+ d time. The two hours are a guess.
 URL:https://stnicholasmd.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -889,15 +892,6 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://www.saint-katherines.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1uwy12v-zxrt6c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T133000Z
-DTEND:20270107T160000Z
-SUMMARY:Orthros & Divine Liturgy for St. John the Forerunner
-DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
-URL:https://www.stspeterpaul.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:kibuuk-103ml9c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T133000Z
@@ -914,6 +908,15 @@ DTEND:20270107T163000Z
 SUMMARY:The Honorable Glorious Prophet and Forerunner John the Baptist.
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q55zl5-7pvpqi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T140000Z
+DTEND:20270107T163000Z
+SUMMARY:Orthros & Divine Liturgy for St. John the Forerunner
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:1n8mi3-8ffjeg@greek-community-events
@@ -1357,10 +1360,10 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://www.saint-katherines.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1run7rg-fngb9s@greek-community-events
+UID:zjpdxe-1mgo9t2@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270118T133000Z
-DTEND:20270118T160000Z
+DTSTART:20270118T140000Z
+DTEND:20270118T161500Z
 SUMMARY:Orthros & Divine Liturgy for Sts. Athanasios & Cyril
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
@@ -1412,10 +1415,10 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:tc3fc4-ov4prg@greek-community-events
+UID:10msgoq-2ikv6@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270121T133000Z
-DTEND:20270121T160000Z
+DTSTART:20270121T140000Z
+DTEND:20270121T163000Z
 SUMMARY:Orthros & Divine Liturgy for St. Maximus the Confessor
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/

@@ -25,6 +25,15 @@ DESCRIPTION:If you are unable to attend service you can watch online here
 URL:https://www.goholycross.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:r8xf1i-12rpcy5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261224T163000Z
+DTEND:20261224T190000Z
+SUMMARY:Vesperal Liturgy of Eve of the Nativity
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.saintnicholas.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ygzg69-17z7ywj@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T170000Z
@@ -53,15 +62,6 @@ DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1jokg3z-1gklvik@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T003000Z
-DTEND:20261225T023000Z
-SUMMARY:Vesperal Liturgy of Eve of the Nativity
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.saintnicholas.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1xjwmn7-1dhnxv3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T010000Z
@@ -83,10 +83,11 @@ BEGIN:VEVENT
 UID:jvfrpp-171epin@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T010000Z
-DTEND:20261225T020000Z
+DTEND:20261225T030000Z
 SUMMARY:Great Vespers
 LOCATION:20104 Center Street\, Castro Valley
-DESCRIPTION:Resurrection Greek Orthodox Church
+DESCRIPTION:Resurrection Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.resurrectiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -150,10 +151,11 @@ BEGIN:VEVENT
 UID:13m0a2a-wtp9lg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T160000Z
-DTEND:20261225T170000Z
+DTEND:20261225T180000Z
 SUMMARY:Orthros
 LOCATION:20104 Center Street\, Castro Valley
-DESCRIPTION:Resurrection Greek Orthodox Church
+DESCRIPTION:Resurrection Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.resurrectiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -206,10 +208,11 @@ BEGIN:VEVENT
 UID:yriarz-wspwox@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T170000Z
-DTEND:20261225T180000Z
+DTEND:20261225T190000Z
 SUMMARY:Divine Liturgy
 LOCATION:20104 Center Street\, Castro Valley
-DESCRIPTION:Resurrection Greek Orthodox Church
+DESCRIPTION:Resurrection Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.resurrectiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -1129,9 +1132,10 @@ BEGIN:VEVENT
 UID:1p2uqph-ohvvvu@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T020000Z
-DTEND:20270110T030000Z
+DTEND:20270110T040000Z
 SUMMARY:Holy Unction
-DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church\nThe organi
+ zer gave no end time. The two hours are a guess.
 URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -1261,9 +1265,10 @@ BEGIN:VEVENT
 UID:ah66qn-k9jdqm@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T200000Z
-DTEND:20270110T210000Z
+DTEND:20270110T220000Z
 SUMMARY:Vasilopita Family Luncheon
-DESCRIPTION:Resurrection Greek Orthodox Church
+DESCRIPTION:Resurrection Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.resurrectiongoc.com/post/vasilopita-family-luncheon-januar
  y-10-2027
 END:VEVENT

@@ -105,19 +105,6 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.htgoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:kduu3n-ym0ys9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T233000Z
-DTEND:20261225T010000Z
-SUMMARY:Vesperal Liturgy of the Nativity of our Lord (HT)
-DESCRIPTION:This service “opens the liturgical day” and begins the cel
- ebration of the Nativity. Also\, the Holy Trinity Choir will be offering 
- a selection of beautiful Christmas carols following the service. (Note: T
- his is a Divine Liturgy. Those wishing to receive Holy Co\nHoly Trinity G
- reek Orthodox Church
-URL:https://www.holytrinitypgh.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:6lgxmc-3gcddf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T131500Z
@@ -225,9 +212,10 @@ BEGIN:VEVENT
 UID:14s3evz-74gd8p@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T000000Z
-DTEND:20261227T010000Z
+DTEND:20261227T020000Z
 SUMMARY:** Hospitality Hour “Open Table” Sunday
-DESCRIPTION:Holy Trinity Greek Orthodox Church
+DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.holytrinitypgh.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -287,6 +275,17 @@ DESCRIPTION:Holy Cross Greek Orthodox Church
 URL:https://holycrosspgh.org/event/divine-liturgy-50/
 END:VEVENT
 BEGIN:VEVENT
+UID:dkg9g2-1n7pauq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T143000Z
+DTEND:20261227T160000Z
+SUMMARY:Divine Liturgy
+LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
+  15003\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitypgh.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:dkg9g2-nnxwb1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T143000Z
@@ -303,17 +302,6 @@ DTEND:20261227T150000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:St Nicholas Greek Orthodox Cathedral
 URL:https://www.stnickspgh.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tqslkj-1n7pauq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T163000Z
-SUMMARY:Liturgy
-LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
-  15003\, United States
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.htgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1vi4izb-opwla5@greek-community-events
@@ -433,7 +421,7 @@ DTSTART:20270102T220000Z
 DTEND:20270102T230000Z
 SUMMARY:Great Vespers
 DESCRIPTION:Holy Cross Greek Orthodox Church
-URL:https://holycrosspgh.org/event/great-vespers-40
+URL:https://holycrosspgh.org/event/great-vespers-40/
 END:VEVENT
 BEGIN:VEVENT
 UID:1hmr5e8-cmg5pr@greek-community-events
@@ -749,6 +737,15 @@ DTEND:20270107T160000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Holy Cross Greek Orthodox Church
 URL:https://holycrosspgh.org/event/divine-liturgy-161
+END:VEVENT
+BEGIN:VEVENT
+UID:1rfkzlo-xvqupe@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T233000Z
+DTEND:20270108T010000Z
+SUMMARY:Adult Fellowship & Fitness Pickleball
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/adult-fellowship-fitness-pickleball-16
 END:VEVENT
 BEGIN:VEVENT
 UID:1jfsybj-171i9mt@greek-community-events

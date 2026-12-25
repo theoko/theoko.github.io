@@ -37,9 +37,10 @@ BEGIN:VEVENT
 UID:1bh585u-17iyxsn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T140000Z
-DTEND:20261224T150000Z
+DTEND:20261224T160000Z
 SUMMARY:Royal Hours
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
+DESCRIPTION:Saint Demetrios Greek Orthodox Church\nThe organizer gave no e
+ nd time. The two hours are a guess.
 URL:https://www.stdemetrioschicago.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -171,21 +172,22 @@ BEGIN:VEVENT
 UID:2naqg2-8w9e3t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T153000Z
-DTEND:20261224T163000Z
+DTEND:20261224T173000Z
 SUMMARY:Vesperal Divine Liturgy of St. Basil the Great
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
+DESCRIPTION:Saint Demetrios Greek Orthodox Church\nThe organizer gave no e
+ nd time. The two hours are a guess.
 URL:https://www.stdemetrioschicago.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1n9668-8w9e3t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T153000Z
-DTEND:20261224T163000Z
+DTEND:20261224T173000Z
 SUMMARY:Μέγας Εσπερινός & Θεία Λειτουργία Με
  γάλου Βασιλείου
 DESCRIPTION:Μέγας Εσπερινός & Θεία Λειτουργία 
  Μεγάλου Βασιλείου 9:30 π.μ.\nSaint Demetrios Greek Orth
- odox Church
+ odox Church\nThe organizer gave no end time. The two hours are a guess.
 URL:https://www.stdemetrioschicago.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -354,10 +356,11 @@ BEGIN:VEVENT
 UID:18y7uth-1rqkxac@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T140000Z
-DTEND:20261225T150000Z
+DTEND:20261225T160000Z
 SUMMARY:Orthros & Divine Liturgy
 DESCRIPTION:ORTHROS 8 a.m. & DIVINE LITURGY 9:30 a.m.\nSaint Demetrios Gre
- ek Orthodox Church
+ ek Orthodox Church\nThe organizer gave no end time. The two hours are a g
+ uess.
 URL:https://www.stdemetrioschicago.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -552,12 +555,13 @@ BEGIN:VEVENT
 UID:e3lpmw-1tdmc1m@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T153000Z
-DTEND:20261225T163000Z
+DTEND:20261225T173000Z
 SUMMARY:ΓΕΝΝΗΣΙΣ ΤΟΥ ΙΗΣΟΥ ΧΡΙΣΤΟΥ – Όρθρος
   8 π.μ. & Θεία Λειτουργία
 DESCRIPTION:ΓΕΝΝΗΣΙΣ ΤΟΥ ΙΗΣΟΥ ΧΡΙΣΤΟΥ – Όρθρ
  ος 8 π.μ. & Θεία Λειτουργία 9:30 π.μ.\nSaint Demetrio
- s Greek Orthodox Church
+ s Greek Orthodox Church\nThe organizer gave no end time. The two hours ar
+ e a guess.
 URL:https://www.stdemetrioschicago.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -619,11 +623,12 @@ BEGIN:VEVENT
 UID:j6twn8-172kyvv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T140000Z
-DTEND:20261227T150000Z
+DTEND:20261227T160000Z
 SUMMARY:Orthros
 LOCATION:St Nicholas Greek Orthodox Church\, 10301 Kolmar Ave\, Oak Lawn\,
   IL 60453\, USA
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\nThe organizer gave no en
+ d time. The two hours are a guess.
 URL:https://www.stnicholasil.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1269,11 +1274,12 @@ BEGIN:VEVENT
 UID:1vpnmex-1rxy8om@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T140000Z
-DTEND:20270103T150000Z
+DTEND:20270103T160000Z
 SUMMARY:Orthros
 LOCATION:St Nicholas Greek Orthodox Church\, 10301 Kolmar Ave\, Oak Lawn\,
   IL 60453\, USA
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\nThe organizer gave no en
+ d time. The two hours are a guess.
 URL:https://www.stnicholasil.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -2234,11 +2240,12 @@ BEGIN:VEVENT
 UID:19mtbrh-msheli@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T140000Z
-DTEND:20270110T150000Z
+DTEND:20270110T160000Z
 SUMMARY:Orthros
 LOCATION:St Nicholas Greek Orthodox Church\, 10301 Kolmar Ave\, Oak Lawn\,
   IL 60453\, USA
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\nThe organizer gave no en
+ d time. The two hours are a guess.
 URL:https://www.stnicholasil.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -2699,11 +2706,12 @@ BEGIN:VEVENT
 UID:vio6fc-1n3pi3b@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T140000Z
-DTEND:20270117T150000Z
+DTEND:20270117T160000Z
 SUMMARY:Orthros
 LOCATION:St Nicholas Greek Orthodox Church\, 10301 Kolmar Ave\, Oak Lawn\,
   IL 60453\, USA
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\nThe organizer gave no en
+ d time. The two hours are a guess.
 URL:https://www.stnicholasil.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -3248,11 +3256,12 @@ BEGIN:VEVENT
 UID:2tkufi-1ox4nj9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T140000Z
-DTEND:20270124T150000Z
+DTEND:20270124T160000Z
 SUMMARY:Orthros
 LOCATION:St Nicholas Greek Orthodox Church\, 10301 Kolmar Ave\, Oak Lawn\,
   IL 60453\, USA
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\nThe organizer gave no en
+ d time. The two hours are a guess.
 URL:https://www.stnicholasil.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -3861,11 +3870,12 @@ BEGIN:VEVENT
 UID:1detogs-5q7z2n@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T140000Z
-DTEND:20270131T150000Z
+DTEND:20270131T160000Z
 SUMMARY:Orthros
 LOCATION:St Nicholas Greek Orthodox Church\, 10301 Kolmar Ave\, Oak Lawn\,
   IL 60453\, USA
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\nThe organizer gave no en
+ d time. The two hours are a guess.
 URL:https://www.stnicholasil.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -4415,11 +4425,12 @@ BEGIN:VEVENT
 UID:o4nu46-b3faxd@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270207T140000Z
-DTEND:20270207T150000Z
+DTEND:20270207T160000Z
 SUMMARY:Orthros
 LOCATION:St Nicholas Greek Orthodox Church\, 10301 Kolmar Ave\, Oak Lawn\,
   IL 60453\, USA
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\nThe organizer gave no en
+ d time. The two hours are a guess.
 URL:https://www.stnicholasil.org/
 END:VEVENT
 BEGIN:VEVENT

@@ -6,94 +6,6 @@ X-WR-CALNAME:Greek events: London
 X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:ylzqzs-1l3rx2c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T080000Z
-DTEND:20261224T123000Z
-SUMMARY:Forefeast of the Nativity of Christ. Eugenia Virgin Martyr\, Matin
- s\, Royal Hours of Christmas\, Great Vespers & Divine Liturgy of Basil th
- e Great
-LOCATION:1 Sussex Way\, Holloway
-DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the 
- Baptist
-URL:https://stanthony.uk/
-END:VEVENT
-BEGIN:VEVENT
-UID:1x5fnac-dkp0ql@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T080000Z
-DTEND:20261224T090000Z
-SUMMARY:Royal Hours of the Nativity
-DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
-URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
-END:VEVENT
-BEGIN:VEVENT
-UID:17v3y4t-nzhn96@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T090000Z
-DTEND:20261224T120000Z
-SUMMARY:Christmas Eve: Royal Hours and Vesperal Liturgy of St Basil
-LOCATION:The Riding\, Golders Green
-DESCRIPTION:The Greek Orthodox Cathedral of the Holy Cross and St Michael
-URL:https://holycrossgreekchurch.org.uk/programme/
-END:VEVENT
-BEGIN:VEVENT
-UID:df4nax-1nf8occ@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T090000Z
-DTEND:20261224T100000Z
-SUMMARY:Royal Hours\, Great Vespers of the Nativity with the Divine Liturg
- y of St Basil the Great
-LOCATION:Moscow Road\, Bayswater
-DESCRIPTION:Greek Orthodox Cathedral of St Sophia
-URL:https://www.stsophia.org.uk/
-END:VEVENT
-BEGIN:VEVENT
-UID:1150dfr-1qoba28@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T093000Z
-DTEND:20261224T103000Z
-SUMMARY:Eugenia the Martyr Great Hours of Christmas & Vesperal Liturgy of 
- Basil the Great
-DESCRIPTION:Eugenia the Martyr Great Hours of Christmas & Vesperal Liturgy
-  of Basil the Great. Ευγενίας Οσιοµάρτυρος Μεγάλ
- ες Ώρες & Μέγας Εσπερινός Χριστουγέννων 
- µετά της Θείας Λειτουργίας του Μεγάλου 
- Βασιλείου.\nGreek Orthodox Church of St Panteleimon
-URL:https://st-panteleimon.org/event/eugenia-the-martyr-great-hours-of-chr
- istmas-vesperal-liturgy-of-basil-the-great/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jfahtp-58rz5e@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T100000Z
-DTEND:20261224T120000Z
-SUMMARY:Vesperal Divine Liturgy of St Basil the Great
-DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
-URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ohdia0-19suczv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T180000Z
-DTEND:20261224T200000Z
-SUMMARY:Eve of the Nativity of Christ\, Matins & Divine Liturgy
-LOCATION:60 Godolphin Road\, Shepherd’s Bush
-DESCRIPTION:Greek Orthodox Cathedral of St Nicholas
-URL:https://stnicholaslondon.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:f09v1a-17d9s3d@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T190000Z
-DTEND:20261224T220000Z
-SUMMARY:Christmas Vigil: Nighttime Liturgy for the Nativity of Our Lord an
- d Savior Jesus Christ
-LOCATION:The Riding\, Golders Green
-DESCRIPTION:The Greek Orthodox Cathedral of the Holy Cross and St Michael
-URL:https://holycrossgreekchurch.org.uk/programme/
-END:VEVENT
-BEGIN:VEVENT
 UID:1el4217-1d5wegn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T080000Z
@@ -129,10 +41,11 @@ BEGIN:VEVENT
 UID:1qo5vju-xe2y8z@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T090000Z
-DTEND:20261225T100000Z
+DTEND:20261225T110000Z
 SUMMARY:The Nativity of Christ\, Matins\, Divine Liturgy
 LOCATION:Moscow Road\, Bayswater
-DESCRIPTION:Greek Orthodox Cathedral of St Sophia
+DESCRIPTION:Greek Orthodox Cathedral of St Sophia\nThe organizer gave no e
+ nd time. The two hours are a guess.
 URL:https://www.stsophia.org.uk/
 END:VEVENT
 BEGIN:VEVENT
@@ -161,12 +74,13 @@ BEGIN:VEVENT
 UID:1nmi40l-kgsu4f@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T093000Z
-DTEND:20261225T103000Z
+DTEND:20261225T113000Z
 SUMMARY:The Nativity of our Lord and Saviour Jesus Christ
 DESCRIPTION:After the Nativity of Christ\, Stephen the Protomartyr – Mat
  ins & Divine Liturgy. Μετά την Χριστού Γέννηση\, Σ
  τεφάνου Πρωτοµάρτυρος – Όρθρος & Θεία Λ
- ειτουργία.\nGreek Orthodox Church of St Panteleimon
+ ειτουργία.\nGreek Orthodox Church of St Panteleimon\nThe organiz
+ er gave no end time. The two hours are a guess.
 URL:https://st-panteleimon.org/event/the-nativity-of-our-lord-and-saviour-
  jesus-christ/
 END:VEVENT
@@ -202,20 +116,22 @@ BEGIN:VEVENT
 UID:l22obi-e2ejpk@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T091500Z
-DTEND:20261226T101500Z
+DTEND:20261226T111500Z
 SUMMARY:Matins\, Divine Liturgy
 LOCATION:Moscow Road\, Bayswater
-DESCRIPTION:Greek Orthodox Cathedral of St Sophia
+DESCRIPTION:Greek Orthodox Cathedral of St Sophia\nThe organizer gave no e
+ nd time. The two hours are a guess.
 URL:https://www.stsophia.org.uk/
 END:VEVENT
 BEGIN:VEVENT
 UID:1esuux8-19egwed@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T163000Z
-DTEND:20261226T173000Z
+DTEND:20261226T183000Z
 SUMMARY:Vespers
 LOCATION:Moscow Road\, Bayswater
-DESCRIPTION:Greek Orthodox Cathedral of St Sophia
+DESCRIPTION:Greek Orthodox Cathedral of St Sophia\nThe organizer gave no e
+ nd time. The two hours are a guess.
 URL:https://www.stsophia.org.uk/
 END:VEVENT
 BEGIN:VEVENT
@@ -292,22 +208,24 @@ BEGIN:VEVENT
 UID:17ntw6w-1nuzinf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T091500Z
-DTEND:20261227T101500Z
+DTEND:20261227T111500Z
 SUMMARY:Sunday after the Nativity\, Matins\, Divine Liturgy
 LOCATION:Moscow Road\, Bayswater
-DESCRIPTION:Greek Orthodox Cathedral of St Sophia
+DESCRIPTION:Greek Orthodox Cathedral of St Sophia\nThe organizer gave no e
+ nd time. The two hours are a guess.
 URL:https://www.stsophia.org.uk/
 END:VEVENT
 BEGIN:VEVENT
 UID:1pudqr5-j517ct@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T093000Z
-DTEND:20261227T103000Z
+DTEND:20261227T113000Z
 SUMMARY:After the Nativity of Christ\, Stephen the Protomartyr
 DESCRIPTION:After the Nativity of Christ\, Stephen the Protomartyr – Mat
  ins & Divine Liturgy. Μετά την Χριστού Γέννηση\, Σ
  τεφάνου Πρωτοµάρτυρος – Όρθρος & Θεία Λ
- ειτουργία.\nGreek Orthodox Church of St Panteleimon
+ ειτουργία.\nGreek Orthodox Church of St Panteleimon\nThe organiz
+ er gave no end time. The two hours are a guess.
 URL:https://st-panteleimon.org/event/after-the-nativity-of-christ-stephen-
  the-protomartyr/
 END:VEVENT
@@ -334,10 +252,11 @@ BEGIN:VEVENT
 UID:ie2bv1-18ye0kp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T190000Z
-DTEND:20261227T200000Z
+DTEND:20261227T210000Z
 SUMMARY:The Hellenic Engineers Society of Great Britain: 32nd Anniversary 
  Dinner Dance
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/the-hellenic-engineers-society-of-gre
  at-britain-32nd-anniversary-dinner-dance/
 END:VEVENT
@@ -601,10 +520,11 @@ BEGIN:VEVENT
 UID:vknj6a-19zz8lu@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270112T190000Z
-DTEND:20270112T200000Z
+DTEND:20270112T210000Z
 SUMMARY:Restoration! The Past\, Present and Future of London’s Anglo-Hel
  lenic Monuments
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/restoration-the-past-present-and-futu
  re-of-londons-anglo-hellenic-monuments/
 END:VEVENT
@@ -624,9 +544,10 @@ BEGIN:VEVENT
 UID:f50lv1-mt6uy4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270114T190000Z
-DTEND:20270114T200000Z
+DTEND:20270114T210000Z
 SUMMARY:Aphrodite at the Ashmolean: The Making of a Goddess
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/aphrodite-at-the-ashmolean-the-making
  -of-a-goddess/
 END:VEVENT
@@ -673,9 +594,10 @@ BEGIN:VEVENT
 UID:11m84k3-vs2zgt@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270116T193000Z
-DTEND:20270116T203000Z
+DTEND:20270116T213000Z
 SUMMARY:A New Year Celebration: Back to the Greek 60s & 70s
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/a-new-year-back-to-the-greek-60s-70s/
 END:VEVENT
 BEGIN:VEVENT
@@ -712,9 +634,10 @@ BEGIN:VEVENT
 UID:on2hux-184i7ww@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270121T190000Z
-DTEND:20270121T200000Z
+DTEND:20270121T210000Z
 SUMMARY:Annual Vasilopita & Performance
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/annual-vasilopita-performance/
 END:VEVENT
 BEGIN:VEVENT
@@ -767,6 +690,24 @@ DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the
 URL:https://stanthony.uk/
 END:VEVENT
 BEGIN:VEVENT
+UID:1rgnlm3-1nxksx1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T083000Z
+DTEND:20270124T100000Z
+SUMMARY:Orthros (Morning Prayer)
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:gewz0w-1j65ldl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T100000Z
+DTEND:20270124T120000Z
+SUMMARY:Divine Liturgy (Eucharist)
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
 UID:1dhcuf-50kzmh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270125T113000Z
@@ -816,9 +757,10 @@ BEGIN:VEVENT
 UID:1ps6kia-2spx13@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T140000Z
-DTEND:20270130T150000Z
+DTEND:20270130T160000Z
 SUMMARY:Save the Dates: An Audiovisual Archive for Contemporary Art
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/save-the-dates-an-audiovisual-archive
  -for-contemporary-art/
 END:VEVENT
@@ -848,10 +790,11 @@ BEGIN:VEVENT
 UID:1es4fo1-s9ooe0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270211T190000Z
-DTEND:20270211T200000Z
+DTEND:20270211T210000Z
 SUMMARY:Athens as a Project: A Conversation about Architecture\, Photograp
  hy and the City
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/athens-as-a-project-a-conversation-ab
  out-architecture-photography-and-the-city/
 END:VEVENT
@@ -859,9 +802,10 @@ BEGIN:VEVENT
 UID:1b45r6c-yunevb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270218T190000Z
-DTEND:20270218T200000Z
+DTEND:20270218T210000Z
 SUMMARY:The Three Graces: Talk\, Film Screening and Q&A
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/the-three-graces-talk-film-screening-
  and-qa/
 END:VEVENT
@@ -879,10 +823,11 @@ BEGIN:VEVENT
 UID:1hgl6q1-1cevs23@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270225T190000Z
-DTEND:20270225T200000Z
+DTEND:20270225T210000Z
 SUMMARY:Greek Myths in a Post-Truth World: Fountains of Meaning and Solace
   in Uncertain Times
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/greek-myths-in-a-post-truth-world-fou
  ntains-of-meaning-and-solace-in-uncertain-times/
 END:VEVENT
@@ -890,9 +835,10 @@ BEGIN:VEVENT
 UID:1pvhkck-1qrijyl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270227T190000Z
-DTEND:20270227T200000Z
+DTEND:20270227T210000Z
 SUMMARY:The Athena Scholarship Annual Concert: Shades in the Sun
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/the-athena-scholarship-annual-concert
  -shades-in-the-sun/
 END:VEVENT
@@ -900,9 +846,10 @@ BEGIN:VEVENT
 UID:4i93sh-172qc6d@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270228T180000Z
-DTEND:20270228T190000Z
+DTEND:20270228T200000Z
 SUMMARY:Greekscapes: The Rebetiko of the Diaspora
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/greekscapes-the-rebetiko-of-the-diasp
  ora/
 END:VEVENT
@@ -910,27 +857,30 @@ BEGIN:VEVENT
 UID:19f5gfm-1qgukrz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270304T190000Z
-DTEND:20270304T200000Z
+DTEND:20270304T210000Z
 SUMMARY:Tsiknopempti
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/tsiknopempti-3/
 END:VEVENT
 BEGIN:VEVENT
 UID:o41xkx-1mhfz4h@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270306T190000Z
-DTEND:20270306T200000Z
+DTEND:20270306T210000Z
 SUMMARY:Laskarina
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/laskarina/
 END:VEVENT
 BEGIN:VEVENT
 UID:1wa1erl-2ozxa9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270311T190000Z
-DTEND:20270311T200000Z
+DTEND:20270311T210000Z
 SUMMARY:All Illuminated: A Performative Exploration of Language
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/all-illuminated-a-performative-explor
  ation-of-language/
 END:VEVENT
@@ -938,9 +888,10 @@ BEGIN:VEVENT
 UID:1rlru13-1rfpk4f@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270313T190000Z
-DTEND:20270313T200000Z
+DTEND:20270313T210000Z
 SUMMARY:Greek Carnival
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/greek-carnival/
 END:VEVENT
 BEGIN:VEVENT
@@ -956,10 +907,11 @@ BEGIN:VEVENT
 UID:14jm0wh-1fq40dm@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270318T190000Z
-DTEND:20270318T200000Z
+DTEND:20270318T210000Z
 SUMMARY:The Hermit Has a Visit: Alexandros Georgiou’s Drawings from Arou
  nd the World
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/the-hermit-has-a-visit-alexandros-geo
  rgious-drawings-from-around-the-world/
 END:VEVENT
@@ -967,9 +919,10 @@ BEGIN:VEVENT
 UID:1dg1l4z-12ececa@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270325T190000Z
-DTEND:20270325T200000Z
+DTEND:20270325T210000Z
 SUMMARY:Into the Light: Barbara Hepworth and Greece
-DESCRIPTION:The Hellenic Centre
+DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
+ ours are a guess.
 URL:https://helleniccentre.org/event/into-the-light-barbara-hepworth-and-g
  reece/
 END:VEVENT

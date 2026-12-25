@@ -47,9 +47,10 @@ BEGIN:VEVENT
 UID:ah66qn-k9jdqm@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T200000Z
-DTEND:20270110T210000Z
+DTEND:20270110T220000Z
 SUMMARY:Vasilopita Family Luncheon
-DESCRIPTION:Resurrection Greek Orthodox Church
+DESCRIPTION:Resurrection Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
 URL:https://www.resurrectiongoc.com/post/vasilopita-family-luncheon-januar
  y-10-2027
 END:VEVENT

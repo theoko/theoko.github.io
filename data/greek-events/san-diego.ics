@@ -37,7 +37,7 @@ BEGIN:VEVENT
 UID:1p2bcxd-1dhnxv3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T010000Z
-DTEND:20261225T020000Z
+DTEND:20261225T030000Z
 SUMMARY:Christmas Eve - Vesperal Liturgy
 LOCATION:3459 Manchester Ave\, 3459 Manchester Ave\, Cardiff\, CA 92007\, 
  USA
@@ -45,7 +45,8 @@ DESCRIPTION:Join us for this joyous Christmas Eve Vesperal Liturgy as we p
  repare our hearts for the birth of Christ. Celebrate this holy night with
   prayer\, reflection\, and the beautiful traditions of our Greek Orthodox
   faith. All are welcome to experience the peace and jo\nSaints Constantin
- e and Helen Greek Orthodox Church
+ e and Helen Greek Orthodox Church\nThe organizer gave no end time. The tw
+ o hours are a guess.
 URL:https://www.stsconstantinehelen.com/events/christmas-eve-vesperal-litu
  rgy-2
 END:VEVENT
@@ -72,13 +73,14 @@ BEGIN:VEVENT
 UID:1t5pz62-14wzwp6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T173000Z
-DTEND:20261225T183000Z
+DTEND:20261225T193000Z
 SUMMARY:Christmas Day - Nativity of Christ Divine Liturgy Service
 LOCATION:3459 Manchester Ave\, 3459 Manchester Ave\, Cardiff\, CA 92007\, 
  USA
 DESCRIPTION:We commemorate the birth of Jesus\, the adoration of the sheph
  erds\, and the arrival of the wise men!\nSaints Constantine and Helen Gre
- ek Orthodox Church
+ ek Orthodox Church\nThe organizer gave no end time. The two hours are a g
+ uess.
 URL:https://www.stsconstantinehelen.com/events/christmas-day-nativity-of-c
  hrist-divine-liturgy-service-3
 END:VEVENT
@@ -132,15 +134,6 @@ SUMMARY:Orthros
 LOCATION:Church Temple
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.stspyridon.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:mr6g9-18827pm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T180000Z
-DTEND:20261227T193000Z
-SUMMARY:Chrismations (Kawa & Goga)
-DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
-URL:https://www.saintgregoryofnyssa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1vi4izb-18827pm@greek-community-events
@@ -201,14 +194,15 @@ BEGIN:VEVENT
 UID:17zniz-8v0fib@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T173000Z
-DTEND:20270101T183000Z
+DTEND:20270101T193000Z
 SUMMARY:New Year’s Day - Saint Basil Divine Liturgy
 LOCATION:3459 Manchester Ave\, 3459 Manchester Ave\, Cardiff\, CA 92007\, 
  USA
 DESCRIPTION:The Divine Liturgy of Saint Basil the Great is a celebration o
  f the Eucharist (Divine Liturgy) that is held in Greek Orthodox churches 
  on January 1\, the feast day of Saint Basil. All are welcome to attend.\n
- Saints Constantine and Helen Greek Orthodox Church
+ Saints Constantine and Helen Greek Orthodox Church\nThe organizer gave no
+  end time. The two hours are a guess.
 URL:https://www.stsconstantinehelen.com/events/new-years-day-saint-basil-d
  ivine-liturgy-3
 END:VEVENT
@@ -350,7 +344,7 @@ BEGIN:VEVENT
 UID:bz98ac-1ilo16g@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T053000Z
-DTEND:20270107T063000Z
+DTEND:20270107T073000Z
 SUMMARY:Feast of Holy Theophany (Epiphany) of our Lord God and Savior Jesu
  s Christ
 LOCATION:3459 Manchester Ave\, 3459 Manchester Ave\, Cardiff\, CA 92007\, 
@@ -359,7 +353,8 @@ DESCRIPTION:Join us to celebrate this Feast day of the church. All are wel
  come! When Jesus came up from the water\, the heavens opened suddenly\, a
  nd the Holy Spirit descended upon Him. The Bible records that the Spirit 
  descended like a dove and alighted on him.\nSaints Constantine and Helen 
- Greek Orthodox Church
+ Greek Orthodox Church\nThe organizer gave no end time. The two hours are 
+ a guess.
 URL:https://www.stsconstantinehelen.com/events/feast-of-holy-theophany-epi
  phany-of-our-lord-god-and-savior-jesus-christ
 END:VEVENT
@@ -376,11 +371,12 @@ BEGIN:VEVENT
 UID:1ls36jo-1c1kzdx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T173000Z
-DTEND:20270107T183000Z
+DTEND:20270107T193000Z
 SUMMARY:Snynaxis Service — St. John the Baptist
 LOCATION:Encinitas\, 3459 Manchester Ave\, Cardiff\, CA 92007\, USA
 DESCRIPTION:Join us for service at 9:30am.\nSaints Constantine and Helen G
- reek Orthodox Church
+ reek Orthodox Church\nThe organizer gave no end time. The two hours are a
+  guess.
 URL:https://www.stsconstantinehelen.com/events/snynaxis-service-st-john-th
  e-baptist
 END:VEVENT
