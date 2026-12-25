@@ -390,6 +390,16 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholaslex.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:xv5gw2-16jpxye@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T133000Z
+DTEND:20270103T153000Z
+SUMMARY:Orthros
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
+URL:https://www.annunciationbrockton.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:xv5gw2-12ciwiv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T133000Z

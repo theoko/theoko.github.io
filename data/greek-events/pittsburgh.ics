@@ -15,20 +15,6 @@ DESCRIPTION:Holy Cross Greek Orthodox Church
 URL:https://holycrosspgh.org/event/orthros-98/
 END:VEVENT
 BEGIN:VEVENT
-UID:ai95az-1usntf0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T131500Z
-DTEND:20261225T160000Z
-SUMMARY:Orthros/9:30 Liturgy: The Nativity of our Lord and Savior Jesus Ch
- rist (HT)
-DESCRIPTION:This is the main service of the Birth of our Lord and Savior J
- esus Christ. Open the best gift first by attending Liturgy with your fami
- ly and receiving the Holy Mysteries together! Make it a family tradition 
- to keep the most important thing about Christmas the\nHoly Trinity Greek 
- Orthodox Church
-URL:https://www.holytrinitypgh.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:zukc00-18xs121@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T133000Z
@@ -248,6 +234,15 @@ DTEND:20270101T000000Z
 SUMMARY:Vespers for St. Basil
 DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:e91a5b-rqlqtj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T233000Z
+DTEND:20270101T013000Z
+SUMMARY:EVENING Orthros/Liturgy: St. Basil the Great (SG)
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitypgh.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:17ere0h-1r4e5md@greek-community-events
@@ -656,6 +651,15 @@ DTEND:20270109T190000Z
 SUMMARY:Memorial & Bereavement Group
 DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q6njbz-ckn3p0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T220000Z
+DTEND:20270109T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/great-vespers-41
 END:VEVENT
 BEGIN:VEVENT
 UID:1c1nj5l-5c8w9m@greek-community-events

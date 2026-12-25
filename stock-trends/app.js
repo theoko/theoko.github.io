@@ -14,14 +14,14 @@ import { dayList, dayPage, dropDays } from './day-page.js'; import { EVERY, fres
 import { agree, voicesOf } from './agree-page.js'; import { MAP, gaugePage, gauges, moves, priceOf, row, weeksOf, withToday, livePrices, dropPrices } from './gauge-page.js'; import { freshest } from './fresh.js';
 import { finder, instrument, known, pill, scale, shareMap, tell, ticker } from './dial-page.js'; import { CALLED, age, called, deeds, feels, issued, jump, matches, placed, reasons, reported, roughly, shown as points, since, spoken, suggest, toneOf, wordOf } from './dial.js';
 import { worth, worthBlock, worthCards, worthSentence } from './value-page.js';
-import { curveBlock, rates } from './curve-page.js'; import { yearBox, yearFile } from './year-page.js'; import { listOf } from './compare.js';
+import { curveBlock, rates } from './curve-page.js'; import { dropYears, yearBox, yearFile } from './year-page.js'; import { listOf } from './compare.js';
 import { ACCURACY, followingPage, newsSays, setup, star, whatIsNew } from './following-page.js';
 import { heldTickers, holdings } from './holdings-page.js';
 import { itemWords, lastClose, nextResults } from './following.js'; import { byTicker } from './names.js'; import { placeOf, sharing } from './same.js'; import { symbolOf } from './market.js';
 import { agents, verdict, counted, buysByCompany, fromAverage, leaning, holding, together, indexReturn } from './market.js';
 import { WAYS, outside } from './deals.js'; import { SOLD, chosen } from './sales.js';
 
-const kept = [], once = f => { let p; const g = () => (p ||= f().catch(e => { p = null; throw e; })); g.drop = () => { p = null; }; kept.push(g); return g; }, forget = () => { for (const g of kept) g.drop(); dropDays(); dropPrices(); };
+const kept = [], once = f => { let p; const g = () => (p ||= f().catch(e => { p = null; throw e; })); g.drop = () => { p = null; }; kept.push(g); return g; }, forget = () => { for (const g of kept) g.drop(); dropDays(); dropPrices(); dropYears(); };
 const index = once(() => loadData('stock-trends/index.json'));
 const spin = (host, t) => fill(host, h('div', { class: 'panel row' }, h('span', { class: 'spin' }), t));
 const fail = (host, t) => fill(host, h('div', { class: 'note bad' }, t));
@@ -159,7 +159,7 @@ let asked = 0; const got = p => p.then(v => ({ v }), () => ({ lost: true })), GO
 /** Why there is no number, in a sentence. weeks: its prices of the year or null, ends: the last day of each week. Only the last 51 weeks count for a number. */
 function without(weeks, ends) {
   if (!weeks) return 'There are too few prices of it here to say how fearful or greedy it was. New listings and shares under $2 have none.'; const last = weeks.findLastIndex(p => p > 0), n = weeks.slice(-51).filter(p => p > 0).length;
-  return last < weeks.length - 2 ? `The SEC has printed no price of it since the week to ${about(ends[last])}, so it has no number.` : `It has a price in only ${n} weeks of the year, and a number needs 26.`;
+  return last < weeks.length - 2 ? `There is no price of it here since the week to ${about(ends[last])}, so it has no number.` : `It has a price in only ${n} weeks of the year, and a number needs 26.`;
 }
 /** What CNN says about the market, with the day of its reading. */
 const cnnDay = c => `The market on ${new Date(c.read).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' })}, by CNN`;
@@ -421,7 +421,7 @@ addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || e.d
 $('.skip').onclick = e => { e.preventDefault(); $('#main').focus(); };
 const theme = on => { document.documentElement.dataset.theme = on ? 'light' : 'dark'; $('#theme').setAttribute('aria-label', on ? 'Switch to the dark theme' : 'Switch to the light theme'); }; theme(document.documentElement.dataset.theme === 'light'); $('#theme').onclick = () => { const on = document.documentElement.dataset.theme !== 'light'; theme(on); try { localStorage.setItem('super-theme', on ? 'light' : 'dark'); } catch { /* private window: lasts for this page */ } };
 const when = t => new Date(t).toLocaleString('en-US', { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }), dayText = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
-const showFresh = (i, l) => { $('#fresh').textContent = `Filings collected ${when(i.updated)}. Contracts, company filings and market readings are live. ` + (l?.day ? `Share prices are from Yahoo Finance up to ${dayText(l.day)}, collected ${when(l.updated)}. While the market is open the last one is the price at that time.` : 'Share prices are two to five weeks old.'); };
+const showFresh = (i, l) => { $('#fresh').textContent = `Filings, lobbying and news collected ${when(i.updated)}. Contracts, company filings and market readings are live. ` + (l?.day ? `Share prices are from Yahoo Finance up to ${dayText(l.day)}, collected ${when(l.updated)}. While the market is open the last one is the price at that time.` : 'Share prices are two to five weeks old.'); };
 let seenAt = null, seenPrices = null; index().then(i => { seenAt = i.updated; livePrices().then(l => { seenPrices = l?.updated ?? null; showFresh(i, l); }); }, () => {});
 async function lookAgain() {
   if (document.hidden) return;

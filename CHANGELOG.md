@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.7.0 (2026-12-25)
+
+- The rest of Stock Trends is kept fresh by GitHub Actions too. The yearly chart of a company, the comparison of shares and "Do your shares move together?" go on from the SEC's last week with daily closes from Yahoo Finance up to the last trading day. A split since then scales the older prices, and a share whose prices do not fit those of the SEC keeps only the SEC's. When the SEC file already has the newest weeks right and only the older ones still need the split, only those older weeks are scaled
+- The moves on past results come from daily closes instead of a price about every second day. `data/backtest/steps-live.json` is written once a day, after the close
+- News, lobbying filings and new holders above 5% are collected with every filings run, about every 15 minutes on weekdays. Before, once a day. The yearly chart shows a House report as soon as that run has read it
+- Treasury yields are collected in the afternoon they are published. Unemployment stays with the daily run
+- Quarterly fund reports, the value of the market and the look-back studies stay as they are: their sources publish nothing newer
+
 ## 4.6.1 (2026-12-25)
 
 - The filings and price runs start one another: about every 15 minutes from 6 a.m. to 10 p.m. New York time on weekdays, then more slowly overnight. GitHub had not started a single one of the timed runs since 4.5.0. The chain stops for the weekend, and the next timed run or finished daily collect starts it again

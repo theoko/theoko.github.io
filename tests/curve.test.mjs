@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
-import { TERMS, climb, curveOf, daysOf, dips, plus, read, twoYears, usual } from '../stock-trends/curve.js';
+import { TERMS, climb, curveOf, daysOf, dips, expected, plus, read, twoYears, usual } from '../stock-trends/curve.js';
 // Made-up yields. The columns stand in another order than in TERMS, and one of them is not drawn.
 const HEAD = 'Date,"3 Mo","1.5 Month","10 Yr","2 Yr"', day = (m, i) => `${m.slice(5)}/${String(i + 1).padStart(2, '0')}/${m.slice(0, 4)}`, table = l => [HEAD, ...l.flatMap(([m, two, ten, n = 12]) => Array.from({ length: n }, (_, i) => `${day(m, i)},1,9,${ten},${two}`)).reverse()].join('\r\n');
 
@@ -25,4 +25,9 @@ test('curve: shares two years after the quarter of a month, and what is usual', 
 });
 test('curve: the collected file has what the page needs', () => {
   const d = JSON.parse(readFileSync(new URL('../data/rates/index.json', import.meta.url), 'utf8')), r = read(d.now); assert.ok(r.two > 0 && r.ten > 0 && r.bill > 0); assert.equal(d.gaps[0][0], '1990-01'); assert.ok(d.gaps.length > 400 && d.jobs.length > 400); assert.equal(d.now[1].length, TERMS.length); assert.ok(dips(d.gaps).length > 0);
+});
+
+test('the yields of a day are expected from half past three in New York, and never of a weekend', () => {
+  const at = s => expected(Date.parse(s));
+  assert.equal(at('2026-12-23T20:00Z'), '2026-12-22'); assert.equal(at('2026-12-23T20:31Z'), '2026-12-23'); assert.equal(at('2026-12-27T22:00Z'), '2026-12-25'); assert.equal(at('2026-12-28T14:00Z'), '2026-12-25');
 });

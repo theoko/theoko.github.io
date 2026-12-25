@@ -12,6 +12,24 @@ export function preferMoves(sec, live) {
   return live?.moves?.v && live.day > sec.days.at(-1) ? { ...sec, ...live.moves, source: live.source } : sec;
 }
 
+/**
+ * The same for a file of weekly prices: the weeks after the SEC's last one follow it, and as many leave at the front, so it stays one year.
+ * live.weeks: { after: the SEC's last week, ends, back: trading days that the last week still has to go, v: { TICKER: [price, …] }, k: { TICKER: what the older prices are multiplied with after a split, or [that factor, how many of the newest SEC weeks are already right] } }.
+ */
+export function preferYear(sec, live) {
+  const l = live?.weeks, n = l?.ends?.length;
+  if (!n || l.after !== sec.weeks.at(-1)) return sec;
+  const own = (o, t) => (o && Object.hasOwn(o, t) ? o[t] : null), v = {}, b = {}, i = {};
+  for (const t of Object.keys(sec.v)) {
+    const more = own(l.v, t) || Array(n).fill(0), [k, right = 0] = [own(l.k, t) || 1].flat(), old = sec.v[t].length - right;
+    v[t] = [...sec.v[t].map((p, w) => (k === 1 || w >= old ? p : +(p * k).toPrecision(4))), ...more].slice(n);
+    // A week that has not ended yet stands on its real trading day.
+    if (own(sec.b, t)) b[t] = (sec.b[t] + more.map((p, w) => (!p ? '-' : w === n - 1 ? l.back || 0 : 0)).join('')).slice(n);
+  }
+  for (const t of Object.keys(sec.i || {})) { const r = sec.i[t].filter(x => x[0] >= n).map(([w, ...x]) => [w - n, ...x]); if (r.length) i[t] = r; }
+  return { ...sec, weeks: [...sec.weeks, ...l.ends].slice(n), v, b, i, secTo: l.after, short: l.back || 0, source: live.source };
+}
+
 /** What Yahoo may call a share whose symbol here has only letters: BRKB is BRK-B there. */
 export function yahooNames(key, listed) {
   const l = listed ? [listed.replace(/\./g, '-')] : [];

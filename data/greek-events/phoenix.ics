@@ -33,6 +33,24 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1t1uvmc-4k8hc1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T150000Z
+DTEND:20261226T160000Z
+SUMMARY:Matins
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:t9qw27-4l7u8k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T160000Z
+DTEND:20261226T170000Z
+SUMMARY:Liturgy
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1nj85mz-xl2hi5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T000000Z
