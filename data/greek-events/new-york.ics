@@ -35,20 +35,6 @@ DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1nq44ya-t80dz0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T133000Z
-DTEND:20261225T160000Z
-SUMMARY:Nativity of Our Lord Jesus Christ – Orthros & Divine Liturgy
-LOCATION:Transfiguration of Christ Greek Orthodox Church\, 38-05 98th Stre
- et\, Corona\, New York\, 11368
-DESCRIPTION:Orthros and Divine Liturgy celebrating the Nativity of Our Lor
- d and Savior Jesus Christ.\nTransfiguration of Christ Greek Orthodox Chur
- ch
-URL:https://transfigurationcorona.com/parish-calendar/nativity-of-our-lord
- -jesus-christ-orthros-divine-liturgy/
-END:VEVENT
-BEGIN:VEVENT
 UID:12sgal1-1o4utfa@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T134500Z
@@ -107,15 +93,6 @@ DTEND:20261225T190000Z
 SUMMARY:Christmas Day Opening Hours 9:30am-2pm
 DESCRIPTION:St. Nicholas Greek Orthodox Church
 URL:https://stnicholaswtc.org/event/christmas-opening-hours-930am-2pm/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ogf51c-1nrrxip@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T153000Z
-SUMMARY:The Nativity of our Lord (Orthros)
-DESCRIPTION:St. Nicholas Greek Orthodox Church
-URL:https://stnicholaswtc.org/event/the-nativity-of-our-lord-matins/
 END:VEVENT
 BEGIN:VEVENT
 UID:2ag6mc-1pn393z@greek-community-events
@@ -3391,9 +3368,8 @@ DTSTART:20270411T160000Z
 DTEND:20270411T190000Z
 SUMMARY:Greek Independence Day Parade-NYC
 DESCRIPTION:Other calendars say 13:00 (Saint Paraskevi Greek Orthodox Shri
- ne Church)\, 14:00 (Church of the Holy Resurrection). Other calendars say
-  13:00 (Saint Paraskevi Greek Orthodox Shrine Church)\, 14:00 (Church of 
- the Holy Resurrection).\nSaint John the Theologian Cathedral
+ ne Church)\, 14:00 (Church of the Holy Resurrection).\nSaint John the The
+ ologian Cathedral
 URL:https://stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT
