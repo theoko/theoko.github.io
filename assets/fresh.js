@@ -2,7 +2,7 @@
 // The other way round, an old page with new files, each page's own script looks for the bar on top first, and stops with an error that starts with "module script" when it is not there.
 // When that happens this fetches the files of the page again and opens the page once more. When that does not help, for example without a connection, it says so instead of leaving the page half empty. A classic script, because it has to run before the modules.
 (() => {
-  const KEY = 'fresh ' + location.pathname, AGAIN = 5 * 60e3, MISFIT = /provide an export|importing binding name|module script|dynamically imported module/i, IMPORT = /(?:\bfrom|\bimport)\s*\(?\s*['"](\.[^'"]+)['"]/g; let busy = false;
+  const KEY = 'fresh ' + location.pathname, AGAIN = 5 * 60e3, SOON = 20e3, MOST = 4, MISFIT = /provide an export|importing binding name|module script|dynamically imported module/i, IMPORT = /(?:\bfrom|\bimport)\s*\(?\s*['"](\.[^'"]+)['"]/g; let busy = false;
   const own = u => u.origin === location.origin && !u.pathname.includes('/vendor/');
   async function renew() {
     const seen = new Set(), get = async u => { if (seen.has(u.href) || !own(u)) return; seen.add(u.href); const r = await fetch(u.href, { cache: 'reload' }); if (!r.ok) throw new Error(String(r.status)); if (u.pathname.endsWith('.js')) await Promise.all([...(await r.text()).matchAll(IMPORT)].map(m => get(new URL(m[1], u)))); };
@@ -25,7 +25,7 @@
   }
   addEventListener('error', async e => {
     const lost = e.target?.type === 'module' && !!e.target.src; if (busy || !(lost || MISFIT.test(e.message || ''))) return; busy = true;
-    // Once is enough. If the files still do not fit together, the reason is another one.
-    try { if (Date.now() - (Number(sessionStorage.getItem(KEY)) || 0) < AGAIN) return tell(); await renew(); sessionStorage.setItem(KEY, String(Date.now())); location.reload(); } catch { tell(); /* no connection, or a private window without storage */ }
+    // Once is enough. If the files still do not fit together right after that, the reason is another one. A later visit gets its own try, because a browser can keep one copy of a page for links and another one for the address bar.
+    try { const now = Date.now(), tries = (sessionStorage.getItem(KEY) || '').split(' ').map(Number).filter(t => t && now - t < AGAIN); if (tries.length >= MOST || now - (tries.at(-1) || 0) < SOON) return tell(); await renew(); sessionStorage.setItem(KEY, [...tries, Date.now()].join(' ')); location.reload(); } catch { tell(); /* no connection, or a private window without storage */ }
   }, true);
 })();

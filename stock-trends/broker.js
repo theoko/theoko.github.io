@@ -10,7 +10,7 @@ const COLUMNS = {
   p: ['last price', 'close price', 'share price', 'current price', 'market price', 'mark price', 'closing price', 'closing', 'last', 'price'],
   v: ['current value', 'market value', 'mkt val', 'total value', 'position value', 'value', 'local value'],
   each: ['average cost basis', 'average cost', 'avg cost', 'cost price', 'average price', 'avg price', 'avg. price', 'price paid', 'cost per share', 'cost/share', 'unit cost', 'purchase price', 'buy price', 'open price'],
-  all: ['cost basis total', 'cost basis', 'total cost'],
+  all: ['cost basis total', 'cost basis', 'total cost', 'cost'],
   cur: ['currency', 'ccy', 'currencyprimary', 'currency primary'],
   type: ['security type', 'asset category', 'asset class', 'asset type', 'type'],
   mult: ['mult', 'multiplier'],

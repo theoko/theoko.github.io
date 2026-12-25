@@ -113,7 +113,7 @@ function web(live, only, plain = false, slip = plain || !!only || !/^[A-Z]{2,5}$
   const how = !only && !settled && !mood && !vs && !lone && !tie && !fact && !who && asks(now), deeper = how && !(r.exact && how.kind === 'is') && how, gap = only || plain || vs || mood || tie || who || better || r.exact || r.found.length ? [] : deeper || fact ? unread(mostGreek(query), w => E.absent(w)) : words(mostGreek(query)).filter(w => E.absent(w)), lost = fact ? [] : gap;
   /** No page here is called so. One word of a page is not what the page is about, so nothing beside the results says it is. */
   const orphan = !only && !plain && !(own.el && !guess) && !vs && !mood && !tie && !fact && !who && !how && !asked && !r.exact && !r.found.length && !lost.length && hits.length > 0 && nameLike(now) && !meantBy(now, hits[0].d, texts(hits));
-  const need = lost.length ? lost : hits.length ? [] : words(mostGreek(query)).filter(w => E.absent(w)), ours = all[0]?.d.own && !r.exact, key = d => (d.note ? 'note:' : '') + d.t, wide = only || settled || mood || vs ? null : widen(to ? query : ends((!gr && text) || query), plain || asIs, live, told, count, () => hits.length, to?.name); if (!hits.length && !sign) empty();
+  const need = lost.length ? lost : hits.length ? [] : words(mostGreek(query)).filter(w => E.absent(w)), ours = all[0]?.d.own && !r.exact, key = d => (d.note ? 'note:' : '') + d.t, wide = only || settled || mood || vs ? null : widen(to ? query : ends(text || query), plain || asIs, live, told, count, () => hits.length, to?.name); if (!hits.length && !sign) empty();
   // The pages of the large index go in where they belong. A row that says the same as before stays the element that it was, and the page that a fact led to stays first.
   wide?.then(x => {
     if (!x) return; const { l, w } = x, other = !!asked && w.typed; if (!w.hits.length || (stood && !w.called)) { told.lost = w.lost; told.textContent = count() + told.lost; return; }
@@ -186,7 +186,7 @@ function relationCard({ x, y, rel }, question, live) {
   const chain = h('div', {}), note = h('div', {}), show = (r, quote) => { const l = linked(r); l.quote.hidden ||= !quote; fill(chain, l.text); fill(note, l.note); }; if (rel) show(rel, true);
   // A name that is no page here may be one after all, once Wikipedia has said which page it is.
   const said = tieCard(question, x, y, { live, wait: typed(), found: t => {
-    const [a, b] = [t.a, t.b].map(p => whole(E, p.title)), r = rel || (a != null && b != null && a !== b ? between(E, a, b, sentences) : null);
+    const [a, b] = [t.a, t.b].map(p => whole(E, p.en || p.title)), r = rel || (a != null && b != null && a !== b ? between(E, a, b, sentences) : null);
     if (r && (t.direct.length < 2 || r.path?.length < 4)) show(r, !t.direct.length); else { fill(chain); fill(note); } // pages that speak of each other need no long way round
   } });
   return h('div', { class: 'overview' }, label(tr('How they connect', 'Πώς συνδέονται')), h('div', { class: 'ov-text' }, said, chain), note);
@@ -348,7 +348,9 @@ addEventListener('keydown', e => { const typingNow = /^(INPUT|TEXTAREA)$/.test(d
 const ready = loadData('tsearch/words.json').catch(() => null), index = loadData('tsearch/index.json'); let drawing = null;
 /** The ring behind the search box, made when the start screen is seen for the first time. It needs only the places of the pages, so it does not wait for their texts, and the search does not wait for the ring. */
 function ring() { if (mini) return mini.start(); drawing ||= Promise.all([import('./mini.js').then(m => (m.warm(), m)), index]).then(([m, ix]) => { mini = new m.MiniMap($('#sky'), ix, $('#words')); if (E) mini.tell(i => bare(E.docs[i].t)); if (!$('#home').hidden) mini.start(); }).catch(e => { drawing = null; console.warn(e); }); }
-index.then(ix => fill($('#many'), nf(ix.pr.length)), () => {}); theme(() => mini?.ink()); show(location.search, false);
+index.then(ix => fill($('#many'), nf(ix.pr.length)), () => {}); theme(() => mini?.ink());
+// Whoever was quicker than this page keeps the words.
+const quicker = qHome.value; show(location.search, false); if (quicker && !$('#home').hidden) qHome.value = quicker;
 const loaded = Promise.all([loadData('tsearch/docs.json'), index]).then(async ([d, ix]) => {
   E = await Engine.build(d.docs, ix, { ready }); mini?.tell(i => bare(E.docs[i].t)); const notes = d.docs.filter(x => x[3]).length, when = new Date(d.updated).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   fill($('#mapline'), `${nf(d.docs.length)} pages as dots, ${nf(ix.edges.length / 2)} links as lines. Find a page on it, or the way from one page to another.`);

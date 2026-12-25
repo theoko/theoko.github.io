@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { BASKETS, GIANTS, against, baskets, carry, copies, due, families, follow, openPast, periodOf, student, unitOf, verdict } from '../stock-trends/funds-past.js'; import { Quarter } from '../stock-trends/funds.js'; import { Prices } from '../stock-trends/backtest.js';
+import { BASKETS, GIANTS, against, around, baskets, carry, copies, due, families, fell, follow, openPast, periodOf, student, unitOf, verdict } from '../stock-trends/funds-past.js'; import { Quarter, whole } from '../stock-trends/funds.js'; import { Prices, parts } from '../stock-trends/backtest.js'; import { Moves } from '../stock-trends/puts.js';
 const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
 /** A made-up quarter: who owns how much of what, in dollars at $10 a share. */
 function quarter(own, { unit = 1, names = {} } = {}) {
@@ -56,4 +56,19 @@ test('the range is the one of Student’s t, and grows with the number of accoun
 test('the saved file opens as accounts, and each purchase knows its quarter', () => {
   const days = Array.from({ length: 40 }, (_, i) => new Date(Date.UTC(2026, 7, 10) + i * 864e5).toISOString().slice(0, 10)), at = due('2026-06-30', days), n = 40 - at.buy, value = Array.from({ length: n }, (_, i) => 1 + i / 100), d = openPast({ days, index: { SPY: days.map(() => 5) }, baskets: { held: { from: at.buy, value, quarters: [[at.buy, 39, 0.3, 20, 0.5]], bought: [['x']] }, [GIANTS]: { from: at.buy, value, quarters: [], bought: [] } }, funds: { Sample: { from: at.buy, week: value.filter((_, i) => i % 5 === 0 || i === n - 1), quarters: [[at.buy, 39, 0.3, 10, 0.5]] } }, picks: { '2026-06-30': {}, '2026-09-30': {} } });
   assert.equal(periodOf(d, at.buy), '2026-06-30'); assert.equal(periodOf(d, 0), null); assert.deepEqual(d.baskets.held.quarters[0], { i: at.buy, to: 39, r: 0.3, n: 20, turn: 0.5 }); assert.equal(d.funds[0].label, 'Sample'); assert.equal(d.funds[0].value.length, n); assert.equal(d.funds[0].value.at(-1), value.at(-1)); assert.equal(d.funds[0].value[5], value[5]); assert.equal(d.index.BIG.length, 40); assert.equal(d.index.BIG[at.buy - 1], 1); assert.equal(d.index.BIG.at(-1), value.at(-1));
+});
+test('a fall by half is a split when the managers hold twice as many shares after it, and a real fall when they hold as many as before', () => {
+  assert.deepEqual([parts(100, 50.9), parts(100, 33), parts(100, 70), parts(30, 15), parts(100, 101)], [2, 3, 0, 0, 0]);
+  const hold = (n, x) => quarter(Object.fromEntries(Array.from({ length: n }, (_, i) => [i + 1, { S: x(i) * M, C: 50 * M }]))), was = hold(12, i => 10 + i);
+  assert.equal(whole(was, hold(12, i => 10 + i), key('S'), 2), true, 'nobody has more'); assert.equal(whole(was, hold(12, i => 2 * (10 + i)), key('S'), 2), false, 'a split'); assert.equal(whole(was, hold(12, i => (i < 9 ? 1 : 0.3) * (10 + i)), key('S'), 2), true, 'some sold');
+  assert.equal(whole(was, hold(12, i => (i < 8 ? 1 : 2) * (10 + i)), key('S'), 2), false, 'the reports do not agree'); assert.equal(whole(hold(6, () => 10), hold(6, () => 10), key('S'), 2), false, 'too few can tell'); assert.equal(whole(was, was, key('N'), 2), false, 'nobody owned it');
+});
+test('at the turn of a quarter both quarters have to say that a fall was no split', () => {
+  assert.deepEqual(around('2026-02-20'), ['2026-03-31']); assert.deepEqual(around('2025-12-31'), ['2025-12-31', '2026-03-31']); assert.deepEqual(around('2026-04-03'), ['2026-03-31', '2026-06-30']);
+  const a = ['111111111', '2026-02-20'], b = ['222222222', '2025-12-31'], c = ['333333333', '2026-04-03']; assert.deepEqual([...fell({ '2025-12-31': { whole: [b] }, '2026-03-31': { whole: [a, b, c] }, '2026-06-30': {} })], ['222222222 2025-12-31', '111111111 2026-02-20']); assert.equal(fell({ '2026-03-31': {} }).size, 0, 'a file from before this check');
+});
+test('a real fall stays in the prices, for the backtests and for the year of a share', () => {
+  const days = Array.from({ length: 200 }, (_, i) => new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10)), text = days.map((d, i) => `${d.replace(/-/g, '')}|111111111|SMPL|1|SAMPLE INC|${(i <= 30 ? 100 : 50) + (i % 7) / 10}`).join('\n'), day = days[30], real = new Set([`111111111 ${day}`]);
+  const path = f => { const p = new Prices(new Set(['SMPL']), f); p.add(text); return Math.round(p.done().index('SMPL')[6]); }; assert.deepEqual([path(), path(real), path(new Set(['111111111 2026-01-05']))], [50, 100, 50]);
+  const splits = f => { const m = new Moves(f); m.add(text); return m.done().year.splits.SMPL; }; assert.deepEqual(splits(), [[day, 2]]); assert.equal(splits(real), undefined);
 });

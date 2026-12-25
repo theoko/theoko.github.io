@@ -6,6 +6,13 @@ export function due(period, days) { const d = shift(period, 45), i = days.findIn
 /** Before 2023 managers wrote values in thousands of dollars. */
 export const unitOf = period => (period < '2022-12-31' ? 1000 : 1);
 
+/** The quarters that can say something about a day: its own, and at the turn of a quarter both, because some reports of that day count the old shares. */
+export const around = day => [...new Set([-5, 0, 5].map(n => { const d = shift(day, n); return new Date(Date.UTC(+d.slice(0, 4), Math.ceil(+d.slice(5, 7) / 3) * 3, 0)).toISOString().slice(0, 10); }))];
+/** The days on which a price really fell to a half, a third and so on, as a Set of "number day". `picks` is that of data/funds/past.json: each quarter lists the falls that were no split, and every quarter that can say something has to say so. */
+export function fell(picks) {
+  const says = (q, c, d) => !!picks[q]?.whole?.some(x => x[0] === c && x[1] === d); return new Set(Object.values(picks).flatMap(p => p.whole || []).filter(([c, d]) => around(d).every(q => says(q, c, d))).map(([c, d]) => `${c} ${d}`));
+}
+
 const word = n => (n || '').toUpperCase().replace(/^THE /, '').split(/[^A-Z0-9]+/)[0];
 /**
  * A company gets a new number when it moves, merges or splits in reverse, and the SEC's files then write the old one as XOMXXXX or HONZZZZ. Without this, everyone would seem to sell the old number and to buy the new one.

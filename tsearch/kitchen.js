@@ -1,5 +1,6 @@
 // "Gas mark 4 in celsius", "how long to cook a 5 kg turkey", "εσωτερική θερμοκρασία κοτόπουλο", "πόσες μέρες κρατάει το κοτόπουλο στο ψυγείο", "caffeine in coffee": what an oven dial, a roast and a fridge need. No DOM and no network here.
 // Roasting, thawing, safe temperatures and storage: the charts of FoodSafety.gov of the United States. Oven dials: Which?. Caffeine: EFSA. All read on 24 December 2026.
+import { raw } from './raw.js';
 import { fold, plain } from './figures.js';
 
 const SAFE = ['FoodSafety.gov, safe temperatures', 'https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures'], COLD = ['FoodSafety.gov, cold storage', 'https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts'], ROASTING = ['FoodSafety.gov, roasting charts', 'https://www.foodsafety.gov/print/pdf/node/13?id=turkey-roasting'];
@@ -119,6 +120,6 @@ function caffeine(s, el, t) {
 
 /** The answer in the shape of basics.js, or null. */
 export function kitchen(text) {
-  const s = plain(fold(String(text)).replace(/['’]s(?![a-z])/g, 's').replace(/[?;!:()"“”«»]+|[.,](?!\d)/g, ' ')).replace(/\s+/g, ' ').trim(); if (s.length < 5 || s.length > 100) return null; const el = /[α-ω]/.test(s), t = (en, gr) => (el ? gr : en), a = oven(s, el, t) || inside(s, el, t) || keep(s, el, t) || roast(s, el, t) || caffeine(s, el, t);
+  const s = plain(fold(String(text)).replace(/['’]s(?![a-z])/g, 's').replace(/[?;!:()"“”«»]+|[.,](?!\d)/g, ' ')).replace(/\s+/g, ' ').trim(); if (s.length < 5 || s.length > 100) return null; const el = /[α-ω]/.test(s), t = (en, gr) => (el ? gr : en), a = raw(s, el, t) || oven(s, el, t) || inside(s, el, t) || keep(s, el, t) || roast(s, el, t) || caffeine(s, el, t);
   return a && { el, label: t('KITCHEN', 'ΚΟΥΖΙΝΑ'), ...a, lines: a.lines.filter(Boolean) };
 }

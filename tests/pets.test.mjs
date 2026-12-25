@@ -10,6 +10,7 @@ test('what a dog or a cat may eat, in both languages', () => {
   is([['Μπορεί ο σκύλος να φάει σοκολάτα;', 'Σοκολάτα, για σκύλο', 'Όχι, είναι επικίνδυνο'], ['τρώνε οι σκύλοι καρπούζι', 'Καρπούζι και πεπόνι, για σκύλο', 'Ναι'], ['οι γάτες πίνουν γάλα', 'Γάλα, για γάτα', 'Καλύτερα όχι'], ['κάνει να τρώει ο σκύλος κόκαλα από κοτόπουλο', 'Κόκαλα, για σκύλο', 'Όχι, είναι επικίνδυνο']]);
 });
 
+test('in Greek the animal and a dangerous food are enough', () => { is([['σκύλος σοκολάτα', 'Σοκολάτα, για σκύλο', 'Όχι, είναι επικίνδυνο'], ['γάτα κρεμμύδι', 'Κρεμμύδι, σκόρδο και πράσο, για γάτα']]); none(['σκύλος καρπούζι', 'σκύλος', 'κέικ σοκολάτα']); });
 test('for something dangerous the vet is named, for a treat not', () => {
   for (const q of ['dog ate grapes', 'my dog ate chocolate what do i do']) assert.ok(pets(q).lines.some(l => /call a vet at once/.test(l)), q);
   assert.ok(pets('έφαγε ο σκύλος μου σταφύλια τι κάνω').lines.some(l => /κτηνίατρο/.test(l)));

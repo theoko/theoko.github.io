@@ -6,7 +6,7 @@ import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'
 import { Net } from './lib/net.mjs';
 import { tsv, purchases, Prices, outcomes, pick, curve, filled, pack, COMPANY, PRESETS, HOLDS, COST } from '../stock-trends/backtest.js'; import { NOTED, tellWays } from '../stock-trends/deals.js'; import { tellSold } from '../stock-trends/sales.js';
 import { Moves } from '../stock-trends/puts.js';
-import { past } from '../stock-trends/puts-past.js'; import { files as byLetter, insiderWeeks, quarterEnd } from '../stock-trends/year.js'; import * as fear from '../stock-trends/gauge.js';
+import { past } from '../stock-trends/puts-past.js'; import { files as byLetter, insiderWeeks, quarterEnd } from '../stock-trends/year.js'; import * as fear from '../stock-trends/gauge.js'; import { fell } from '../stock-trends/funds-past.js';
 const { values: a } = parseArgs({ options: { quarters: { type: 'string', default: '20' }, out: { type: 'string', default: 'data/backtest' }, force: { type: 'boolean', default: false } } });
 const net = new Net({ ua: ['static-site-data-refresh/1.0', process.env.SEC_CONTACT].filter(Boolean).join(' '), perSec: { 'www.sec.gov': 3 }, timeout: 120000 }), OUT = path.resolve(a.out), file = path.join(OUT, 'insiders.json');
 const PAGES = { insiders: 'https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets', fails: 'https://www.sec.gov/data/foiadocsfailsdatahtm' };
@@ -14,7 +14,7 @@ const links = async (page, re) => { const r = await net.get(page); if (!r.ok) th
 const quarter = await links(PAGES.insiders, /(\d{4}q[1-4])_form345/i), half = await links(PAGES.fails, /cnsfails(\d{6}[ab])/i);
 const qs = [...quarter.keys()].sort().slice(-a.quarters), start = qs[0] && `${qs[0].slice(0, 4)}${String((qs[0].slice(5) - 1) * 3 + 1).padStart(2, '0')}a`, hs = [...half.keys()].sort().filter(k => k >= start);
 console.log(`insider quarters ${qs.join(' ')}\nprice files ${hs[0]} to ${hs.at(-1)}, ${hs.length}`); if (qs.length < 4 || hs.length < 12) throw Error('too few files listed');
-const inputs = [...qs, hs.at(-1), 'v19'].join(' '), old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null; if (old?.inputs === inputs && !a.force) { console.log('Nothing new.'); process.exit(0); }
+const real = fell(JSON.parse(fs.readFileSync('data/funds/past.json', 'utf8')).picks), inputs = [...qs, hs.at(-1), real.size, 'v19'].join(' '), old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null; if (old?.inputs === inputs && !a.force) { console.log('Nothing new.'); process.exit(0); }
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'backtest-'));
 const zip = async (url, name) => { const r = await net.get(url, { binary: true, maxBytes: 80e6 }); if (!r.ok || !r.body.length) throw Error(`${name}: ${r.error || 'too large'}`); const p = path.join(tmp, name + '.zip'); fs.writeFileSync(p, r.body); return p; };
@@ -29,7 +29,7 @@ try {
   }
   // The companies that known funds and many stock pickers owned, quarter by quarter, as the job for the funds kept them.
   const funds = JSON.parse(fs.readFileSync('data/funds/past.json', 'utf8')), theirs = [...new Set(Object.values(funds.picks).flatMap(p => [...fear.owned(p).keys()]))], letters = c => (funds.names[c]?.[0] || '').replace(/[^A-Z]/g, '');
-  const prices = new Prices(new Set([...all, ...apart].map(e => e.t).concat('SPY', 'IWM', ...theirs, ...theirs.map(letters).filter(Boolean)))), moves = new Moves(), year = new Set(hs.slice(-25));
+  const prices = new Prices(new Set([...all, ...apart].map(e => e.t).concat('SPY', 'IWM', ...theirs, ...theirs.map(letters).filter(Boolean))), real), moves = new Moves(real), year = new Set(hs.slice(-25));
   for (const k of hs) { const p = await zip(half.get(k), k), before = prices.dates.size, text = member(p); prices.add(text); if (year.has(k)) moves.add(text); fs.unlinkSync(p); if (prices.dates.size === before) throw Error(`${k}: no rows read`); }
   prices.done(); const index = {}, seen = {}; for (const t of ['SPY', 'IWM']) { const l = prices.index(t); seen[t] = l.filter(x => x).length; index[t] = [...filled(l)].map(x => Math.round(x * 100) / 100); }
   const { list, lost } = outcomes(all, prices); console.log(`${prices.days.length} trading days ${prices.days[0]} to ${prices.days.at(-1)}, SPY has ${seen.SPY}, IWM ${seen.IWM}. ${prices.symbols.size} symbols priced, ${prices.splits} splits put right, ${prices.odd} misprints dropped.\n${all.length} purchases, ${list.length} priced. Left out: ${lost.price} without a price, ${lost.mismatch} whose ticker is another company, ${lost.penny} under $1.`);

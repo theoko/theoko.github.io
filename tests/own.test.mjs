@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { deflateRawSync, deflateSync } from 'node:zlib';
 import { bookmarks, fromHtml, fromMarkdown, linked, listOf, pieces, readFile, unzip } from '../tsearch/files.js';
-import { cmap, oneScript, paragraphs, readPdf } from '../tsearch/pdf.js';
+import { apart, cmap, oneScript, paragraphs, readPdf } from '../tsearch/pdf.js';
 import { Engine } from '../tsearch/engine.js'; import { build } from '../tsearch/build.js';
 
 const bytes = s => new TextEncoder().encode(s), bin = s => Uint8Array.from(s, c => c.charCodeAt(0)), read = (path, s) => readFile(path, typeof s === 'string' ? bytes(s) : s);
@@ -15,6 +15,7 @@ test('pdf: lines, spaces between moved words, paragraphs, headings and broken wo
 test('pdf: a font with its own table of letters, and Greek words that borrow Latin letters', async () => {
   const table = '1 begincodespacerange <0000> <FFFF> endcodespacerange 2 beginbfchar <0001> <0066006C> <0002> <0269> endbfchar 2 beginbfrange <0010> <0012> <03BA> <0020> <0021> [ <006F> <0041> ] endbfrange', c = cmap(table); assert.deepEqual([c.map.get(1), c.map.get(2), c.map.get(0x11), c.map.get(0x21), c.sizes], ['fl', 'ɩ', 'λ', 'A', [2]]);
   const r = await readPdf(pdf([...tree(), page(10, 20), [6, '<< /Type /Font /Subtype /Type0 /Encoding /Identity-H /ToUnicode 7 0 R /DescendantFonts [ << /DW 500 /W [ 16 [ 500 500 500 ] ] >> ] >>'], [7, '/Filter /FlateDecode', z(table)], [20, '', 'BT /F2 10 Tf 50 700 Td <00100020001100020021> Tj ET']])); assert.equal(r.pages[0][0].text, 'κολιΑ'); assert.equal(oneScript('ΤΕDDY oάση cat'), 'TEDDY οάση cat');
+  assert.equal(apart('the \ufb01rst \ufb02oor of the o\ufb03ce, sta\ufb00 only, x² ½'), 'the first floor of the office, staff only, x² ½', 'joined letters become two, and nothing else changes');
 });
 test('pdf: compressed objects without a trailer, letters by name, and pieces in the wrong order', async () => {
   const inside = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [ 10 0 R ] /Count 1 >>', '<< /Type /Page /Contents [ 20 0 R ] /Resources << /Font << /F1 5 0 R >> >> >>', '<< /Type /Font /Subtype /Type1 /Encoding << /Differences [ 65 /alpha /uni03B2 /fi /eacute ] >> /FirstChar 65 /Widths [ 500 500 500 500 ] >>'], ids = [1, 2, 10, 5]; let at = 0; const head = inside.map((x, i) => { const s = `${ids[i]} ${at}`; at += x.length + 1; return s; }).join(' ') + ' ';

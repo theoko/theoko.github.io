@@ -20,7 +20,7 @@ test('gadgets: counting letters and words', () => {
   for (const q of ['how many letters in the alphabet', 'how many letters are in the greek alphabet', 'how many words in the english language', 'πόσα γράμματα έχει το αλφάβητο', 'what is a palindrome', 'how many a in a row']) assert.equal(gadget(q, DAY), null, q);
 });
 test('gadgets: leap years, the clock, and other cards stay', () => {
-  assert.deepEqual([1900, 2000, 2024, 2026, 2100].map(leap), [false, true, true, false, false]); is('is 2028 a leap year', 'leap', { leap: true, next: 2032 }); is('is it a leap year', 'leap', { year: 2026, leap: false, next: 2028 }); is('επόμενο δίσεκτο έτος', 'leap', { next: 2028 }); is('is 1896 a leap year', 'leap', { next: 1904 }); is('what time is it', 'clock'); is('Τι ώρα είναι;', 'clock');
+  assert.deepEqual([1900, 2000, 2024, 2026, 2100].map(leap), [false, true, true, false, false]); is('is 2028 a leap year', 'leap', { leap: true, next: 2032 }); is('is it a leap year', 'leap', { year: 2026, leap: false, next: 2028 }); is('leap year 2028', 'leap', { leap: true }); is('is this a leap year', 'leap', { year: 2026 }); is('επόμενο δίσεκτο έτος', 'leap', { next: 2028 }); is('is 1896 a leap year', 'leap', { next: 1904 }); is('what time is it', 'clock'); is('Τι ώρα είναι;', 'clock');
   for (const [q, kind] of [['what time is it in tokyo', 'time'], ['50 euros in dollars', 'money'], ['255 in binary', 'handy'], ['5 miles in km', 'unit'], ['hello in greek', 'lexicon']]) assert.equal(instant(q, DAY)?.kind, kind, q); assert.equal(gadget('time', DAY), null);
 });
 test('the moon of a month or a year', () => {

@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict';
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import { before, account, amount, brief, cleaned, matcher, meaning, stands, usually } from '../stock-trends/holdings.js';
 import { readPositions } from '../stock-trends/broker.js';
 
@@ -82,5 +82,9 @@ test('what deserves a look: a sold option that ends after the results, also with
 test('what is kept survives the way through the browser, and strange things do not', () => {
   const r = readPositions('Symbol,Quantity,Price,Cost Basis\nAAPL,2,10,15\nAAPL 01/15/2027 150.00 P,-1,3,\n'), k = cleaned(JSON.parse(JSON.stringify({ ...r, account: 'U123', shares: [...r.shares, { t: 'X', q: 'many' }, null] }))); assert.deepEqual(k.shares.map(x => [x.t, x.q, x.v, x.cost]), [['AAPL', 2, 20, 15]]); assert.equal(k.options[0].K, 150); assert.ok(!JSON.stringify(k).includes('U123'));
   for (const x of [null, {}, [], { shares: [], options: [] }, { shares: 'a', options: [] }]) assert.equal(cleaned(x), null);
+});
+test('the file that the page writes can be opened again, with the cost, also one of an older version', () => {
+  const page = fs.readFileSync(new URL('../stock-trends/holdings-page.js', import.meta.url), 'utf8'), heads = page.match(/toCsv\(\[\[('ticker'[^\]]+)\]/)[1].replace(/'/g, '').split(', '); assert.equal(heads.length, 8);
+  for (const cost of [heads[6], 'cost']) { const r = readPositions(`${heads.with(6, cost).join(',')}\nAAPL,Apple Inc.,10,USD,300,3000,1500,0.75\nKO,Coca-Cola Co,20,USD,50,1000,,0.25\n`); assert.equal(r.error, undefined); assert.deepEqual(r.shares.map(x => [x.t, x.q, x.p, x.v, x.cost ?? null, x.cur]), [['AAPL', 10, 300, 3000, 1500, 'USD'], ['KO', 20, 50, 1000, null, 'USD']], cost); }
 });
 test('money in other currencies', () => { assert.equal(amount(-1234.5, 'EUR', 2), '−€1,234.50'); assert.equal(brief(21000), '$21K'); assert.equal(amount(5, ''), '$5'); });
