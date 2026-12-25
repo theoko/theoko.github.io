@@ -8,7 +8,7 @@ import { daysOf as briefs, feedXml, feedJson } from '../stock-trends/daily.js';
 import { limits } from '../stock-trends/market.js';
 import { BLOCK, BUYS_VERSION, offered, samePrice, silent } from '../stock-trends/deals.js'; import { SALES_VERSION, proceeds } from '../stock-trends/sales.js'; import { press as fitting } from '../stock-trends/press.js';
 import { parseFormIndex, parseForm4, parseHolder, parseHouseIndex, parsePtr, PTR_VERSION, parseLobby, parseFeed, parseCurrent, isAd, headline } from '../stock-trends/parse.js';
-import { marketDay } from '../assets/lib/day.js';
+import { marketDay } from '../assets/lib/day.js'; import { preferMoves } from '../stock-trends/prices.js';
 const { values: a } = parseArgs({ options: { days: { type: 'string', default: '30' }, minutes: { type: 'string', default: '45' }, live: { type: 'boolean', default: false }, only: { type: 'string', default: 'insiders,congress,lobbying,tickers,news' }, out: { type: 'string', default: 'data/stock-trends' }, keep: { type: 'string', default: '45' } } });
 if (a.live && !process.argv.some(x => x === '--only' || x.startsWith('--only='))) a.only = 'insiders,congress';
 const OUT = path.resolve(a.out), until = Date.now() + a.minutes * 60000, only = new Set(a.only.split(','));
@@ -104,7 +104,7 @@ async function edgar() {
     const r = await formIndex(d);
     if (r.ok) { if (!await fromIndex(d, r)) break; continue; }
     report.push(`edgar ${d}: index ${r.error}`);
-    if (r.status === 404 || r.status === 403) { if (a.live && d === todayET) await fromFeed(d); continue; } // holidays have no index
+    if (r.status === 404 || r.status === 403) { if (a.live && d <= todayET) await fromFeed(d); continue; } // holidays have no index
     break;
   }
   await reread();
@@ -177,7 +177,7 @@ const daysOf = d => { try { return fs.readdirSync(path.join(OUT, d)).filter(f =>
 const have = { insiders: daysOf('insiders'), holders: daysOf('holders') }, stamp = new Date().toISOString().slice(0, 16) + 'Z', prev = read('index.json') || {}; write('index.json', { updated: stamp, daily: a.live ? (prev.daily || prev.updated) : stamp, partial: [...partial].filter(d => have.insiders.includes(d)).sort().reverse(), ...have, sales: salesRead, buys: buysRead });
 /** Every trading day on file in words: one file for the page, two for feed readers. */
 if (have.insiders.length) {
-  const files = k => Object.fromEntries(have[k].map(d => [d, read(`${k}/${d}.json`) || []])), insiders = files('insiders'); let known = null, highs = {}; try { known = JSON.parse(fs.readFileSync(path.join(OUT, '../backtest/moves.json'), 'utf8')); } catch { report.push('highs: no prices to compare with'); }
+  const files = k => Object.fromEntries(have[k].map(d => [d, read(`${k}/${d}.json`) || []])), insiders = files('insiders'); let known = null, highs = {}; try { known = preferMoves(JSON.parse(fs.readFileSync(path.join(OUT, '../backtest/moves.json'), 'utf8')), read('../backtest/live.json')); } catch { report.push('highs: no prices to compare with'); }
   // The highest price of the last year, only for the shares whose filings name a price far above it.
   if (known) { highs = limits(Object.values(insiders).flat(), t => known.v[t]?.[4] ?? known.top?.[t]); write('highs.json', highs); report.push(`highs: ${Object.keys(highs).length} shares filed at a price they did not have`); }
   const days = briefs({ highs, insiders, holders: files('holders'), congress: read('congress.json')?.filings, news: read('news.json')?.official }), site = 'https://theoko.github.io';

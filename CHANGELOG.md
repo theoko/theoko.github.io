@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.6.0 (2026-12-25)
+
+- Stock Trends shows share prices up to the last trading day, and about once an hour while the market is open. Before, they came only from files of the SEC that end two to five weeks back. The new ones come from Yahoo Finance and stand in `data/backtest/live.json`. Fear and greed, puts, the portfolio, the companies you follow and tSearch use them. What came of buying at a level is still worked out from the prices of the SEC
+- When Yahoo answers for fewer than 80 of 100 shares, nothing is written and the last good file stays. Without that file the page shows the SEC's prices as before
+- A tab that stays open also notices newer prices, and no data file comes out of the browser's cache without a check
+- An earlier weekday without an EDGAR index, such as the day before a holiday, is read from the latest filings instead of being left out
+- The portfolio list opens again. It stopped with an error as soon as it needed a price
+
 ## 4.5.0 (2026-12-25)
 
 - Stock Trends takes in insider filings through the trading day, not only the next morning. Every quarter hour from 6:07 a.m. to 9:52 p.m. New York time on weekdays, and again after the day's index is due, it reads today's Form 4s from EDGAR and the House reports. When the day's index is out, that full day replaces the partial one

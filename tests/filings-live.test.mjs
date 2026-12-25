@@ -31,6 +31,15 @@ test('a live collect writes today from the feed, a later live run adds a new For
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out, 'insiders', today + '.json'), 'utf8')).map(r => r.t).sort(), ['ONE', 'THREE', 'TWO'], b.s); assert.deepEqual(after.partial || [], [], b.s); assert.ok(after.daily, b.s); assert.ok(fs.existsSync(path.join(out, 'holders', today + '.json')), b.s);
 });
 
+test('a live collect takes an earlier weekday from the feed while that day has no index', async t => {
+  const today = marketDay(), root = fs.mkdtempSync(path.join(os.tmpdir(), 'live-')), out = path.join(root, 'out'), hook = path.join(root, 'net.mjs'); t.after(() => fs.rmSync(root, { recursive: true, force: true })); fs.mkdirSync(out, { recursive: true });
+  let at = Date.parse(today + 'T12:00Z') - 864e5; while ([0, 6].includes(new Date(at).getUTCDay())) at -= 864e5; const before = new Date(at).toISOString().slice(0, 10);
+  fs.writeFileSync(hook, `const A=${JSON.stringify(feed(entry('4', 11, 1, before, 'Issuer')))},D=${JSON.stringify(form4('ONE', 11, before))};globalThis.fetch=async u=>{const s=String(u); if (s.includes('getcurrent')) return new Response(A,{status:200}); if (s.endsWith('.txt')) return new Response(D,{status:200}); return new Response('',{status:403});};`);
+  const r = await new Promise((ok, no) => { const p = spawn(process.execPath, ['--import', hook, 'scripts/stock-trends.mjs', '--live', '--days', '5', '--minutes', '1', '--only', 'insiders', '--out', out], { env: { ...process.env, HOME: root } }); let s = ''; p.stdout.on('data', x => (s += x)); p.stderr.on('data', x => (s += x)); p.on('error', no); p.on('close', c => ok({ c, s })); });
+  assert.equal(r.c, 0, r.s); assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out, 'insiders', before + '.json'), 'utf8')).map(x => x.t), ['ONE'], r.s);
+  assert.ok(JSON.parse(fs.readFileSync(path.join(out, 'index.json'), 'utf8')).partial.includes(before), 'the index of that day still replaces it later');
+});
+
 test('the daily gate uses the full collect, not a live filings stamp', () => {
   const at = s => Date.parse(s);
   assert.equal(stampOf({ daily: '2026-12-24T10:23Z', updated: '2026-12-24T21:07Z' }), '2026-12-24T10:23Z');
