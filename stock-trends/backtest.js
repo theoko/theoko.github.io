@@ -82,9 +82,9 @@ const CLEAN = [2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 35, 40, 50, 60, 75, 
 export function misprints(a) {
   let n = 0, p = -1, q = -1; for (let i = 0; i < a.length; i++) { if (!a[i]) continue; if (p >= 0) { const out = a[q] / a[p], back = a[i] / a[p]; if ((out > 3 || out < 1 / 3) && back > 0.6 && back < 1.6) { a[q] = 0; q = p; n++; } } p = q; q = i; } return n;
 }
-/** Puts the prices before a normal share split on the new scale. The share keeps its number then, so a split is told from a crash by a clean fraction of a high price. */
-export function unsplit(a) {
-  let last = -1, n = 0; for (let i = 0; i < a.length; i++) { if (!a[i]) continue; if (last >= 0 && a[last] >= 40 && i - last <= 3) { const k = CLEAN.find(c => Math.abs(a[i] / a[last] * c - 1) < 0.06); if (k) { for (let j = 0; j < i; j++) a[j] /= k; n++; } } last = i; } return n;
+/** Puts the prices before a normal share split on the new scale. The share keeps its number then, so a split is told from a crash by a clean fraction of a high price. note(i, k) hears about each one, because a real fall by half looks the same. */
+export function unsplit(a, note = () => {}) {
+  let last = -1, n = 0; for (let i = 0; i < a.length; i++) { if (!a[i]) continue; if (last >= 0 && a[last] >= 40 && i - last <= 3) { const k = CLEAN.find(c => Math.abs(a[i] / a[last] * c - 1) < 0.06); if (k) { for (let j = 0; j < i; j++) a[j] /= k; n++; note(i, k); } } last = i; } return n;
 }
 
 export const HOLDS = [21, 63, 126, 252], COST = 0.002;

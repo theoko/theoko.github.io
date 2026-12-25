@@ -21,6 +21,7 @@ export const DEFAULTS = Object.freeze({
                                          // a price that was no longer available and shows a profit even on random data.
   slipEntry: 0.25,                       // points of slippage added to the fill
   wallOffset: 1.0,                       // exit this far before a wall
+  pointsFrom: 2500,                      // both are points of an index. Below this price they shrink with it, or they would be larger than the stop of a $40 share
   contracts: 1, multiplier: 5,           // MES: $5 a point
   cash: null,                            // dollars put into every trade; replaces contracts and multiplier when set
   costPerTrade: 0,                       // round trip, dollars
@@ -47,6 +48,11 @@ export function nyParts(ms) {
 }
 export const hhmm = m => m == null ? '' : `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 const dayNo = iso => Date.parse(iso + 'T00:00:00Z') / 864e5;
+const words = o => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', ...o }), FULL = words({ day: 'numeric', year: 'numeric' }), MONTH = words({ year: 'numeric' }), SHORT = words({ day: 'numeric' });
+/** 2026-12-22 is "Dec 22, 2026" and 2026-12 is "Dec 2026", in one piece on every line. A year or a quarter stays as it is. */
+export const when = d => (d.length === 10 ? FULL.format(Date.parse(d)) : /^\d{4}-\d\d$/.test(d) ? MONTH.format(Date.parse(d)) : d).replaceAll(' ', '\u00a0');
+/** The days under a chart, where there is little room: "Dec 22", or "Dec 2026" when they go over most of a year. */
+export const axis = l => { const f = l.length && Date.parse(l.at(-1)) - Date.parse(l[0]) > 300 * 864e5 ? MONTH : SHORT; return l.map(d => f.format(Date.parse(d))); };
 
 // ---------- bars ----------
 export function makeBar(ms, o, h, l, c) { const p = nyParts(ms); return { ms, date: p.date, min: p.min, o, h, l, c }; }
@@ -56,6 +62,9 @@ export function groupDays(bars) {
   for (const b of bars) { let d = m.get(b.date); if (!d) m.set(b.date, d = []); d.push(b); }
   return new Map([...m].sort((a, b) => a[0] < b[0] ? -1 : 1));
 }
+
+/** All sessions but the one that still runs at `now`: it has no close yet, so nothing may be counted from it. Later days can only come from a file, and they count. */
+export function closed(days, now) { const t = nyParts(now); return new Map([...days].filter(([d]) => d !== t.date || t.min >= 960)); }
 
 // ---------- GEX ----------
 const pick = (o, names) => { for (const k of Object.keys(o)) if (names.includes(k.toLowerCase().trim())) return k; };
@@ -92,7 +101,7 @@ export class Gex {
   prepare(days) {
     const list = [];
     for (const [date, bars] of days) {
-      if (bars.length < 5) continue;
+      if (bars.length < 4) continue;
       const o = bars[0].o, hi = Math.max(...bars.map(b => b.h)), lo = Math.min(...bars.map(b => b.l));
       const back = list.slice(Math.max(0, list.length - this.cfg.proxyLookback));
       this.avgRange.set(date, back.length < 5 ? 1 : back.reduce((s, x) => s + x, 0) / back.length);
@@ -126,6 +135,9 @@ export function buildOrb(bars, cfg = DEFAULTS) {
   return w.length ? { high: Math.max(...w.map(b => b.h)), low: Math.min(...w.map(b => b.l)) } : null;
 }
 
+const points = (n, price, cfg) => n * Math.min(1, price / (cfg.pointsFrom || 0));   // settings from before pointsFrom have the same points at every price
+/** The price that an order gets: worse than the one on the screen, by 0.25 points or by 0.01% of the price where that is less. `sg` is 1 for buying and -1 for selling short. */
+export const filled = (price, sg, cfg = DEFAULTS) => price + sg * points(cfg.slipEntry, price, cfg);
 const round2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
 
 export function simulateDay(bars, orb, gex, date, cfg = DEFAULTS) {
@@ -138,8 +150,8 @@ export function simulateDay(bars, orb, gex, date, cfg = DEFAULTS) {
   let trig = null;
   for (const b of later) {
     if (b.min > cfg.noEntryAfter) break;
-    if (b.c > orb.high) { trig = b; out.direction = 'LONG'; out.entry = (cfg.fill === 'level' ? orb.high : b.c) + cfg.slipEntry; break; }
-    if (b.c < orb.low) { trig = b; out.direction = 'SHORT'; out.entry = (cfg.fill === 'level' ? orb.low : b.c) - cfg.slipEntry; break; }
+    if (b.c > orb.high) { trig = b; out.direction = 'LONG'; out.entry = filled(cfg.fill === 'level' ? orb.high : b.c, 1, cfg); break; }
+    if (b.c < orb.low) { trig = b; out.direction = 'SHORT'; out.entry = filled(cfg.fill === 'level' ? orb.low : b.c, -1, cfg); break; }
   }
   if (!trig) return { ...out, result: 'NO_BREAKOUT' };
   out.entryMin = trig.min;
@@ -158,7 +170,7 @@ export function simulateDay(bars, orb, gex, date, cfg = DEFAULTS) {
 /** Where a trade { entry, direction, callWall, putWall } gets out: the stop, and the target or the gamma wall before it. */
 export function aims({ entry: e, direction, callWall, putWall }, cfg = DEFAULTS) {
   const long = direction === 'LONG', sg = long ? 1 : -1, sl = e * (1 - sg * cfg.stopPct), far = e * (1 + sg * cfg.targetPct), wall = long ? callWall : putWall;
-  const atWall = long ? e < wall && wall <= far : e > wall && wall >= far; return { sl, tp: atWall ? wall - sg * cfg.wallOffset : far, tpWhy: atWall ? (long ? 'Target at call wall' : 'Target at put wall') : 'Target' };
+  const atWall = long ? e < wall && wall <= far : e > wall && wall >= far; return { sl, tp: atWall ? wall - sg * points(cfg.wallOffset, wall, cfg) : far, tpWhy: atWall ? (long ? 'Target at call wall' : 'Target at put wall') : 'Target' };
 }
 /** How a position that opened at the close of the bar `min` ends, and what it makes. */
 export function leave(bars, min, { e, long, tp, sl, tpWhy = 'Target' }, cfg = DEFAULTS) {
@@ -177,7 +189,7 @@ export function runBacktest(days, gex, cfg = DEFAULTS) {
   gex.cfg = cfg; gex.prepare(days);
   const out = [];
   for (const [date, bars] of days) {
-    if (bars.length < 5) continue;
+    if (bars.length < 4) continue;   // three bars of range and one that can break it, so that a session counts from 9:50 on
     const orb = buildOrb(bars, cfg);
     if (!orb || orb.high <= orb.low) continue;
     const r = simulateDay(bars, orb, gex, date, cfg);
@@ -186,7 +198,7 @@ export function runBacktest(days, gex, cfg = DEFAULTS) {
   return out;
 }
 
-/** Sharpe is a year's worth over all sessions, and a day without a trade counts as zero. The original takes the days with a trade alone and calls 252 of them a year, which flatters rules that trade seldom. */
+/** What the trades of a run add up to. The deepest fall counts from the money at the start, so it is never smaller than the loss in total. Sharpe is a year's worth over all sessions, and a day without a trade counts as zero. The original takes the days with a trade alone and calls 252 of them a year, which flatters rules that trade seldom. */
 export function summarize(results) {
   const t = results.filter(r => r.result === 'TRADED'), pnl = t.map(r => r.dollars), n = pnl.length;
   const count = k => results.filter(r => r.result === k).length;
@@ -197,10 +209,11 @@ export function summarize(results) {
   const each = total / results.length, swing = Math.sqrt((sum(pnl.map(p => (p - each) ** 2)) + (results.length - n) * each ** 2) / (results.length - 1));
   let c = 0, peak = 0, dd = 0; const equity = pnl.map(p => { c += p; peak = Math.max(peak, c); dd = Math.min(dd, c - peak); return c; });
   return { ...s, total, avg, winRate: wins.length / n, avgWin: wins.length ? sum(wins) / wins.length : 0, avgLoss: losses.length ? sum(losses) / losses.length : 0,
-    profitFactor: sum(losses) !== 0 ? Math.abs(sum(wins) / sum(losses)) : null, sharpe: swing > 0 ? each / swing * Math.sqrt(252) : null, maxDrawdown: dd,   // the fall counts from zero on, so a loss on the first day is one
+    profitFactor: sum(losses) !== 0 ? Math.abs(sum(wins) / sum(losses)) : null, sharpe: swing > 0 ? each / swing * Math.sqrt(252) : null, maxDrawdown: dd,
     ci: sd > 0 ? range(avg, sd, n) : null, equity };
 }
 
+/** The settings with one of them changed at a time. A change that changes nothing, such as no cap where there is none, is left out. */
 export function sweepGrid(base) {
   const v = (label, o) => ({ label, cfg: { ...base, ...o } }), rng = base.maxOrbRange;
   const g = [v('Your settings', {})];
@@ -210,8 +223,8 @@ export function sweepGrid(base) {
   if (base.maxOrbPct) { const p = x => (base.maxOrbPct * x * 100).toFixed(2); g.push(v(`Opening range ≤ ${p(.8)}%`, { maxOrbPct: base.maxOrbPct * .8 }), v(`Opening range ≤ ${p(1.2)}%`, { maxOrbPct: base.maxOrbPct * 1.2 }), v('No opening-range cap', { maxOrbPct: null })); }
   for (const d of ['SHORT', 'LONG', null]) if (d !== base.direction) g.push(v(d ? `${d[0]}${d.slice(1).toLowerCase()} only` : 'Both directions', { direction: d }));
   g.push(base.skipNews ? v('News days too', { skipNews: false }) : v('Skip news days', { skipNews: true }));
-  g.push(v('Direction follows gamma sign', { direction: null, directionalGex: true }), v('No GEX filter', { chopThreshold: Infinity }), v('No filters at all', { chopThreshold: Infinity, direction: null, directionalGex: false, maxOrbRange: null, maxOrbPct: null, skipNews: false }));
-  return g;
+  g.push(v('Only with the sign of gamma', { direction: null, directionalGex: true }), v('No gamma limit', { chopThreshold: Infinity }), v('No filters at all', { chopThreshold: Infinity, direction: null, directionalGex: false, maxOrbRange: null, maxOrbPct: null, skipNews: false }));
+  const all = c => JSON.stringify({ skipNews: false, ...c }); return g.filter((x, i) => !i || all(x.cfg) !== all(base));   // settings without the key take the days with news too
 }
 
 // ---------- 3:30 bull put spread ----------
@@ -257,3 +270,5 @@ const of = (k, r) => [TRAIT[k](r)].flat().filter(Boolean);   // a day can have t
 export const logFilters = all => [['result', 'Result'], ['side', 'Side'], ['reason', 'Exit'], ['day', 'Day'], ['news', 'News']].map(([k, label]) => { const m = new Map(); for (const r of all) for (const v of of(k, r)) m.set(v, (m.get(v) || 0) + 1); const l = [...m]; return [k, label, k === 'day' ? l.sort((a, b) => DAY.indexOf(a[0]) - DAY.indexOf(b[0])) : l.sort((a, b) => b[1] - a[1])]; }).filter(x => x[2].length);
 /** Choices of one kind add up, and different kinds narrow each other. A kind with nothing chosen does not count. */
 export const pickLog = (all, on) => all.filter(r => Object.entries(on).every(([k, s]) => !s?.size || of(k, r).some(v => s.has(v))));
+/** How many sessions each choice of one kind has under what is chosen of the other kinds: a Map from choice to number. With only the traded days shown, “Monday” counts the traded Mondays. */
+export const logCounts = (all, on, key) => new Map(logFilters(pickLog(all, { ...on, [key]: null })).find(x => x[0] === key)?.[2]);

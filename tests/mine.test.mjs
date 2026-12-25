@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { keyOf, idOf, lastDay, read, apply, toForm, fromForm, span, within, nextDays, EMPTY } from '../greek-events/mine.js';
+import { keyOf, idOf, lastDay, read, apply, toForm, fromForm, span, within, nextDays, ended, still, EMPTY } from '../greek-events/mine.js';
 import { toIcs, icsEvents } from '../greek-events/extract.js';
 const ev = (title, start, end = null, x = {}) => ({ title, start, end, allDay: start.length === 10, place: '', about: '', url: '', source: 'Sample Parish', kind: 'event', ...x });
 
@@ -36,4 +36,9 @@ test('mine: one day can be chosen, and the strip counts what is on each of the n
   const l = [ev('A', '2026-12-22T19:00'), ev('B', '2026-12-31T21:00', '2027-01-01T03:00'), ev('C', '2026-12-30', '2027-01-02'), ev('D', '2027-01-20T10:00')], d = nextDays(l, '2026-12-22', [{ date: '2026-12-25', id: 'x' }, { date: '2027-03-25', id: 'y' }]);
   assert.equal(d.length, 14); assert.deepEqual(d.map(x => x.n), [1, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 0, 0, 0], 'a festival counts on each of its days, a dance after midnight on one'); assert.equal(d.at(-1).day, '2027-01-04');
   assert.deepEqual(d.filter(x => x.feasts.length).map(x => [x.day, x.feasts[0].id]), [['2026-12-25', 'x']]);
+});
+test('an event goes from the list when it is over, and what was on today stays until midnight', () => {
+  const dance = ev('Dance', '2026-12-31T21:00', '2027-01-01T03:00'), concert = ev('Concert', '2027-01-01T10:00', '2027-01-01T11:30'), fair = ev('Fair', '2026-12-30', '2027-01-02'), talk = ev('Talk', '2026-12-31T19:00'), at = now => [dance, concert, fair, talk].filter(e => still(e, now)).map(e => e.title).join(' ');
+  assert.equal(at('2026-12-31T23:30'), 'Dance Concert Fair Talk'); assert.equal(at('2027-01-01T01:30'), 'Dance Concert Fair', 'the dance goes on after midnight'); assert.equal(at('2027-01-01T12:00'), 'Concert Fair', 'and is over at noon'); assert.equal(at('2027-01-02T00:10'), '');
+  assert.deepEqual([concert, fair, talk].map(e => ended(e, '2027-01-01T12:00')), [true, false, true]); assert.equal(ended(ev('Tonight', '2027-01-01T09:00'), '2027-01-01T23:00'), false, 'without an end it lasts for the day');
 });

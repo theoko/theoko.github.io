@@ -47,8 +47,8 @@ export function insiderWeeks(ends, sets, v = {}) {
 
 /** The last day of a quarter such as 2026q3. The SEC's sets hold what was filed until then. */
 export const quarterEnd = q => shift(`${+q.slice(0, 4) + (q[5] === '4' ? 1 : 0)}-${String(q[5] % 4 * 3 + 1).padStart(2, '0')}-01`, -1);
-/** The files by letter: { A: { till, weeks, v: { TICKER: [price, …] }, i: { TICKER: [[week, …], …] }, b: { TICKER: '0010-…' } } }, b from daysBack(). Trades are kept only where there is a price to put them on. `till` is the last day that the trades cover. */
-export function files(ends, v, i, till, back = {}) { const out = {}; for (const t of Object.keys(v).sort()) { const f = out[letterOf(t)] ||= { till, weeks: ends, v: {}, i: {}, b: {} }; f.v[t] = v[t]; if (Object.hasOwn(back, t)) f.b[t] = back[t]; if (Object.hasOwn(i, t)) f.i[t] = i[t]; } return out; }
+/** The files by letter: { A: { till, weeks, v: { TICKER: [price, …] }, i: { TICKER: [[week, …], …] }, s: { TICKER: [[day, parts], …] }, b: { TICKER: '0010-…' } } }, b from daysBack(). Trades are kept only where there is a price to put them on. `till` is the last day that the trades cover, `s` holds the steps that were taken out as share splits. */
+export function files(ends, v, i, till, back = {}, splits = {}) { const out = {}; for (const t of Object.keys(v).sort()) { const f = out[letterOf(t)] ||= { till, weeks: ends, v: {}, i: {}, s: {}, b: {} }; f.v[t] = v[t]; if (Object.hasOwn(back, t)) f.b[t] = back[t]; if (Object.hasOwn(i, t)) f.i[t] = i[t]; if (Object.hasOwn(splits, t)) f.s[t] = splits[t]; } return out; }
 
 /**
  * What the page draws for one share, or null when it has fewer than ten weeks with a price. House trades are { t, b, d, who }.

@@ -72,6 +72,8 @@ const isA = text => { const s = text.slice(0, 600).replace(/\([^)]*\)/g, ' '); r
 export const thing = text => THING.test(isA(text)) && !PERSON.test(isA(text));
 export const somebody = text => !thing(text) && (/^[^(]{2,90}\([^)]*(?:\d{3,4}|\bBC\b|\bborn\b|century)[^)]*\)[^.]{0,60}?\b(?:was|is|were)\b/.test(text.slice(0, 600)) || PERSON.test(isA(text)));
 export const divine = (text, kin) => { const s = text.slice(0, 700); return new RegExp(`\\b${kin}\\b`, 'i').test(s) || (kin === 'god' && /\bOlympians\b/.test(s) && !/\bgoddess\b/i.test(s)); };
+/** "By her husband Zeus" on the page of Hephaestus is about his mother. So a wife, a mother, a daughter or a sister is somebody whose page says "she" more often than "he", or first, and the other way round. */
+export const suits = (text, kin) => { const hers = /^(?:wife|mother|daughter|sister)$/.test(kin), n = r => (text.match(r) || []).length, she = n(/\b(?:she|her|hers)\b/gi), he = n(/\b(?:he|his|him)\b/gi), first = /(?:^|[.!?]["”]?\s)(He|She)\b/.exec(text)?.[1]; return hers ? she >= he || first === 'She' : !/^(?:husband|father|son|brother)$/.test(kin) || he >= she || first === 'He'; };
 
 /** What the question is about, by its English title when it was asked in Greek: "την Αμερική" is the Americas. */
 const inEnglish = (engine, of) => { const s = of.join(' '); if (!/[α-ω]/.test(s)) return s; const at = engine.title(s) ?? engine.read(s).whole; return at == null ? engine.read(s).text : engine.docs[at].t.replace(/\s*\([^)]*\)$/, ''); };
@@ -86,7 +88,7 @@ export function who(engine, q, sentences) {
   const title = d => tokens(d.t.replace(/\s*\([^)]*\)$/, '').replace(/,? (?:Inc\.?|Corporation|Company|LLC|Ltd\.?)$/, '')).join(' '), key = of.join(' '), god = q.kin?.startsWith('god');
   for (const i of have || []) {
     const d = engine.docs[i]; if (!d || d.own || d.gone || d.note) continue; const l = sentences(d.b.slice(0, 2200)).slice(0, 12), same = title(d) === key;
-    if (!same && (god ? divine(d.b, q.kin) : q.kin ? !thing(d.b) : somebody(d.b))) l.forEach((s, n) => {
+    if (!same && (god ? divine(d.b, q.kin) : q.kin ? !thing(d.b) && suits(d.b, q.kin) : somebody(d.b))) l.forEach((s, n) => {
       let v = claims(s, q, of, n ? tokens(d.t) : null, tokens(d.t)); if (god && v < 0.7 && n < 2 && spots(words(s).map(stem), of).length && (!n || tokens(d.t).some(x => tokens(s).includes(x)) || /^(?:He|She|It)\b/.test(s)) && /\b(?:associated with|presid\w+ over|personif\w+)\b/i.test(s)) v = 0.7;
       if (v) put(d, v * (1 - 0.03 * n), s);
     });

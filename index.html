@@ -9,7 +9,7 @@
 <meta property="og:description" content="Systems for markets, search, and the tooling around them.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a0b0d">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230071e3'/><path d='M8 22 L14 14 L18 18 L24 9' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <style data-fonts="Instrument Serif, Inter, IBM Plex Mono">@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(assets/vendor/fonts/instrument-serif-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(assets/vendor/fonts/instrument-serif-latin-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/vendor/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/vendor/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/vendor/fonts/inter-greek.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(assets/vendor/fonts/ibm-plex-mono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
 html,body{background:#0a0b0d;color:#ecebe6}
@@ -29,7 +29,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
 .nav{display:flex;align-items:center;gap:8px}
 .nav .lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font:400 14px/1 var(--sans);color:var(--muted);text-decoration:none;transition:color .2s}
 .nav .lnk:hover{color:var(--fg)}
-.gh{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--fg);color:var(--bg);font:500 14px/1 var(--sans);text-decoration:none;transition:transform .2s var(--ease)}
+.gh{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--fg);color:var(--bg);font:500 14px/1 var(--sans);text-decoration:none;transition:transform .2s var(--ease)}
 .gh:hover{transform:scale(1.03)}.gh:active{transform:scale(.97)}
 
 .hero{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--gut) calc(clamp(48px,8vh,96px) + 40px)}
@@ -47,32 +47,35 @@ h1 i{color:var(--muted)}
 main{position:relative;z-index:3;margin-top:-40px;background:var(--sheet);border-radius:40px 40px 0 0;padding:clamp(56px,8vw,112px) var(--gut) 0}
 .head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:20px;border-bottom:1px solid rgba(236,235,230,.5)}
 .list{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:72px minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);padding:clamp(32px,4.5vw,56px) 0;border-bottom:1px solid var(--line);transition:opacity .45s var(--ease);scroll-margin-top:24px}
-@media (hover:hover){.list:hover .row:not(:hover){opacity:.4}}
+.row{display:grid;grid-template-columns:72px minmax(0,.9fr) minmax(0,1.15fr);gap:clamp(20px,3vw,48px);padding:clamp(32px,4.5vw,56px) 0;border-bottom:1px solid var(--line);transition:opacity .45s var(--ease);scroll-margin-top:24px}
+@media (hover:hover){.list:hover>:not(:hover){opacity:.4}}
 .num{font:500 12px/2.6 var(--mono);letter-spacing:.14em;color:var(--accent)}
 .name h2{margin:0;font:400 clamp(40px,5.2vw,80px)/.95 var(--serif);letter-spacing:-.03em}
 .name h2 span{display:inline-block;transition:transform .6s var(--ease)}
-@media (hover:hover){.row:hover .name h2 span{transform:translateX(10px)}}
+@media (hover:hover){:is(.row,.card):hover .name h2 span{transform:translateX(10px)}}
 .name h2 a{text-decoration:none}
 /* the whole row opens the project; the slide on hover sits on the span so it cannot shrink this area */
-.row{position:relative}.row .open::after{content:"";position:absolute;inset:0}.links,.body a{position:relative;z-index:1}
+.row{position:relative}:is(.row,.card) .open::after{content:"";position:absolute;inset:0}.links a,.now a,.body a,.body details{position:relative;z-index:1}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font:500 13px/1 var(--sans);text-decoration:none;transition:border-color .2s,transform .2s var(--ease)}
 .links a:hover{border-color:rgba(236,235,230,.4)}.links a:active{transform:scale(.97)}
 .links a.live{background:var(--accent);border-color:var(--accent);color:#0a0b0d}
 .links a.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#0a0b0d;margin-right:8px;opacity:.7}
 .body p{margin:0;color:var(--muted)}
-.body p:first-child{font-size:16.5px;line-height:1.65}
-.body .stack{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:20px;font:500 11.5px/1.6 var(--mono);letter-spacing:.04em;color:var(--soft)}
+.shot{display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#17181c;transition:border-color .3s}.shot img{display:block;width:100%;height:auto;transition:transform .8s var(--ease)}
+@media (hover:hover){:is(.row,.card):hover .shot{border-color:rgba(236,235,230,.34)}:is(.row,.card):hover .shot img{transform:scale(1.025)}}
+.name .lead2{margin:18px 0 0;max-width:26rem;font-size:clamp(17px,1.35vw,20px);line-height:1.5;color:var(--fg);text-wrap:pretty}
+.body summary::-webkit-details-marker{display:none}.body summary::before{content:"";width:7px;height:7px;margin:0 12px 0 3px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);transition:transform .2s}.body details[open] summary::before{transform:translateY(-2px) rotate(45deg)}.body summary{list-style:none;display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font:500 14px/1 var(--sans);color:var(--muted);cursor:pointer}.body summary:hover{color:var(--fg)}.body details p{font-size:15.5px;line-height:1.65}
+.body .stack{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:16px;font:500 11.5px/1.6 var(--mono);letter-spacing:.04em;color:var(--soft)}
 .stack span+span::before{content:"·";margin-right:14px;color:rgba(236,235,230,.2)}
 .stack .hub{color:var(--accent)}
-.body .now{margin-top:18px;font-size:14px;line-height:1.55;color:var(--muted)}
+.name .now{margin:14px 0 0;max-width:26rem;font-size:14px;line-height:1.55;color:var(--muted)}
 .now a{display:inline-block;padding:4px 0;text-decoration-color:rgba(236,235,230,.28);text-underline-offset:4px;transition:color .2s}.now a:hover{color:var(--fg)}
 .now a::before{content:"";display:inline-block;width:7px;height:7px;margin:0 10px 1px 0;border-radius:50%;background:var(--accent)}
 
 footer{padding:clamp(64px,10vh,112px) 0 max(56px,env(safe-area-inset-bottom))}
 footer p{max-width:40rem;margin:0;font:400 clamp(22px,2.2vw,30px)/1.3 var(--serif);letter-spacing:-.01em}
-footer p a{text-decoration-thickness:1px;text-underline-offset:4px}
+.shut{margin-top:44px;max-width:44rem}.shut h2{margin:0 0 6px}.shut ul{list-style:none;margin:0;padding:0;font-size:15.5px;line-height:1.55;color:var(--muted)}.shut li{padding:11px 0;border-bottom:1px solid var(--line)}footer p a{text-decoration-thickness:1px;text-underline-offset:4px}
 footer p.label{margin-top:40px;font:500 11px/1.2 var(--mono)}
 
 .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -80,11 +83,14 @@ footer p.label{margin-top:40px;font:500 11px/1.2 var(--mono)}
 .js .rise{opacity:0;transform:translateY(24px);filter:blur(8px);animation:rise .9s var(--ease) forwards}
 @keyframes rise{to{opacity:1;transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){.js .reveal,.js .rise{opacity:1;transform:none;filter:none;animation:none;transition:none}.row,.name h2 span,.js #map{transition:none}}
+@media print{:root{--bg:#fff;--fg:#111;--muted:#444;--soft:#555;--line:#bbb;--sheet:#fff;--accent:#2c6b3d}html,body{background:#fff;color:#111}.js .reveal,.js .rise{opacity:1;transform:none;filter:none;animation:none}#map,.grain,.legend,.nav{display:none}.hero{min-height:0;padding-top:96px}.row,.card{break-inside:avoid}h1,.lead{text-shadow:none}}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,5vw,72px) clamp(24px,3.4vw,56px);padding:clamp(32px,4.5vw,56px) 0;border-bottom:1px solid var(--line)}
+.card{position:relative;transition:opacity .45s var(--ease);scroll-margin-top:24px}.card .shot{margin-bottom:14px}.card .name h2{font-size:clamp(34px,3.4vw,52px)}.card .name .lead2{margin-top:12px}.card .links{margin-top:16px}
 @media (max-width:900px){.row{grid-template-columns:44px minmax(0,1fr)}.body{grid-column:2}.legend{display:none}.nav .lnk{display:none}}
-@media (max-width:560px){body{font-size:16px}.eyebrow{letter-spacing:.12em;font-size:10px}.row{grid-template-columns:1fr;gap:14px}.body{grid-column:auto}.num{line-height:1}}
+@media (max-width:560px){body{font-size:16px}.eyebrow{letter-spacing:.12em;font-size:10px}.row{grid-template-columns:1fr;gap:14px}.more{grid-template-columns:minmax(0,1fr)}.body{grid-column:auto}.num{line-height:1}}
 </style>
-<script type="importmap">{"imports":{"./assets/now.js":"./assets/now.js?v=a5ae05d8","./assets/lib/dom.js":"./assets/lib/dom.js?v=2e84a5d5","./assets/lib/data.js":"./assets/lib/data.js?v=58d0b26c"}}</script>
-<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin><link rel="modulepreload" href="assets/now.js?v=a5ae05d8"><link rel="modulepreload" href="assets/lib/dom.js?v=2e84a5d5"><link rel="modulepreload" href="assets/lib/data.js?v=58d0b26c">
+<script type="importmap">{"imports":{"./assets/now.js":"./assets/now.js?v=5920d02a","./assets/lib/dom.js":"./assets/lib/dom.js?v=9a4fb560","./assets/lib/data.js":"./assets/lib/data.js?v=58d0b26c"}}</script>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin><link rel="modulepreload" href="assets/now.js?v=5920d02a"><link rel="modulepreload" href="assets/lib/dom.js?v=9a4fb560"><link rel="modulepreload" href="assets/lib/data.js?v=58d0b26c">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -95,61 +101,86 @@ footer p.label{margin-top:40px;font:500 11px/1.2 var(--mono)}
 <section class="hero" aria-labelledby="h1">
   <canvas id="map" aria-hidden="true"></canvas>
   <div class="copy">
-    <p class="eyebrow label rise" style="animation-delay:.15s">Selected work · 07 projects · 28 parts</p>
+    <p class="eyebrow label rise" style="animation-delay:.15s">Selected work · 11 projects</p>
     <h1 id="h1" class="rise" style="animation-delay:.3s">Things I’ve<br> <i>built.</i></h1>
     <p class="lead rise" style="animation-delay:.45s">A few systems I’ve built — markets, search, and the tooling around them.</p>
   </div>
-  <p class="legend label rise" style="animation-delay:.6s" aria-hidden="true"><b>●</b> shared — Python ×4 · Laravel ×2<br>hover a project · click to open</p>
+  <p class="legend label rise" style="animation-delay:.6s" aria-hidden="true"><b>●</b> shared — Python ×8 · Laravel ×2<br>hover a project · click to open</p>
 </section>
 <main id="work">
-  <div class="head"><span class="label">Index</span><span class="label">07</span></div>
+  <div class="head"><span class="label">Index</span><span class="label">11</span></div>
   <ol class="list">
 <li class="row reveal" id="tsearch">
   <span class="num">01</span>
-  <div class="name"><h2><a class="open" href="tsearch/"><span>tSearch</span></a></h2><p class="links"><a class="live" href="tsearch/" aria-label="Open app: tSearch">Open app</a><a class="src" href="https://gitlab.com/theoko/tsearch_jcrawler_public" rel="noopener">2018 crawler ↗</a></p></div>
-  <div class="body"><p>My WPI capstone search engine, revived. The original was a multi-threaded Java crawler (crawler4j) feeding Elasticsearch behind a Laravel front end; the live revival is a static-first rebuild — a polite, robots-respecting crawler, hybrid tf-idf + LSA ranking with PageRank, an extractive RAG overview with citations, and an interactive knowledge graph with Louvain communities, zoom / pan, and fly-to-a-node search. You can query the in-browser index right now.</p><p class="stack"><span class="hub">Java / Laravel</span><span class="hub">Python</span><span>tf-idf + LSA + PageRank</span><span>knowledge graph</span><span>RAG</span></p></div>
+  <div class="name"><h2><a class="open" href="tsearch/"><span>tSearch</span></a></h2><p class="lead2">Searches half a million pages of Wikipedia in your browser, in English and Greek, with a map of how pages connect.</p><p class="links"><a class="live" href="tsearch/" aria-label="Open app: tSearch">Open app</a><a class="src" href="https://gitlab.com/theoko/tsearch_jcrawler_public" rel="noopener">2018 crawler ↗</a></p></div>
+  <div class="body"><a class="shot" href="tsearch/" tabindex="-1" aria-hidden="true"><img src="images/apps/tsearch.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></a><details><summary>How the first version was built</summary><p>My WPI capstone search engine, revived. The original was a multi-threaded Java crawler (crawler4j) feeding Elasticsearch behind a Laravel front end; the live revival is a static-first rebuild — a polite, robots-respecting crawler, hybrid tf-idf + LSA ranking with PageRank, an extractive RAG overview with citations, and an interactive knowledge graph with Louvain communities, zoom / pan, and fly-to-a-node search. You can query the in-browser index right now.</p><p class="stack"><span class="hub">Java / Laravel</span><span class="hub">Python</span><span>tf-idf + LSA + PageRank</span><span>knowledge graph</span><span>RAG</span></p></details></div>
 </li>
 <li class="row reveal" id="argus">
   <span class="num">02</span>
-  <div class="name"><h2><a class="open" href="argus/"><span>Argus</span></a></h2><p class="links"><a class="live" href="argus/" aria-label="Open app: Argus">Open app</a></p></div>
-  <div class="body"><p>A manifest-driven reconnaissance engine — swap a TOML manifest, change the domain. Dependency-free Python built around a strict contract: every fetch is total (a 404 or timeout becomes a structured result, never a crash) and firewall-safe (a closed error vocabulary, nothing internal leaks). The open-web lane is SSRF-hardened — it refuses non-HTTP schemes and internal / loopback hosts on the initial URL and on every redirect, including alternate-encoded IPs — and a hard data firewall keeps every result host-local.</p><p class="stack"><span class="hub">Python (stdlib-only)</span><span>manifest-driven</span><span>SSRF-hardened</span><span>data firewall</span><span>TDD</span></p></div>
+  <div class="name"><h2><a class="open" href="argus/"><span>Argus</span></a></h2><p class="lead2">Describe a subject in a few words. Argus searches eight open sources for it and shows what is new since last time.</p><p class="links"><a class="live" href="argus/" aria-label="Open app: Argus">Open app</a></p></div>
+  <div class="body"><a class="shot" href="argus/" tabindex="-1" aria-hidden="true"><img src="images/apps/argus.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></a><details><summary>How the first version was built</summary><p>A manifest-driven reconnaissance engine — swap a TOML manifest, change the domain. Dependency-free Python built around a strict contract: every fetch is total (a 404 or timeout becomes a structured result, never a crash) and firewall-safe (a closed error vocabulary, nothing internal leaks). The open-web lane is SSRF-hardened — it refuses non-HTTP schemes and internal / loopback hosts on the initial URL and on every redirect, including alternate-encoded IPs — and a hard data firewall keeps every result host-local.</p><p class="stack"><span class="hub">Python (stdlib-only)</span><span>manifest-driven</span><span>SSRF-hardened</span><span>data firewall</span><span>TDD</span></p></details></div>
 </li>
 <li class="row reveal" id="greek-community-events">
   <span class="num">03</span>
-  <div class="name"><h2><a class="open" href="greek-events/"><span>Greek Community Events</span></a></h2><p class="links"><a class="live" href="greek-events/" aria-label="Open app: Greek Community Events">Open app</a></p></div>
-  <div class="body"><p>A dedicated search engine for community events, per city. A directory layer discovers and keeps up to date every community source — churches, associations, cultural orgs, venues, social accounts — for a given city; an aggregator then crawls them, extracting events from schema.org JSON-LD and iCalendar feeds into a re-runnable, bilingual calendar with a subscribable .ics. Social platforms sit behind a pluggable connector interface for the official APIs.</p><p class="stack"><span class="hub">Python</span><span>BeautifulSoup</span><span>schema.org JSON-LD / iCalendar</span><span>ICS export</span><span>bilingual</span></p></div>
+  <div class="name"><h2><a class="open" href="greek-events/"><span>Greek Events</span></a></h2><p class="lead2">Festivals, feast days, dances and food of the Greek community, from New York to Sydney, collected every day.</p><p class="links"><a class="live" href="greek-events/" aria-label="Open app: Greek Events">Open app</a></p></div>
+  <div class="body"><a class="shot" href="greek-events/" tabindex="-1" aria-hidden="true"><img src="images/apps/greek-community-events.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></a><details><summary>How the first version was built</summary><p>A dedicated search engine for community events, per city. A directory layer discovers and keeps up to date every community source — churches, associations, cultural orgs, venues, social accounts — for a given city; an aggregator then crawls them, extracting events from schema.org JSON-LD and iCalendar feeds into a re-runnable, bilingual calendar with a subscribable .ics. Social platforms sit behind a pluggable connector interface for the official APIs.</p><p class="stack"><span class="hub">Python</span><span>BeautifulSoup</span><span>schema.org JSON-LD / iCalendar</span><span>ICS export</span><span>bilingual</span></p></details></div>
 </li>
 <li class="row reveal" id="stock-trends">
   <span class="num">04</span>
-  <div class="name"><h2><a class="open" href="stock-trends/"><span>Stock Trends</span></a></h2><p class="links"><a class="live" href="stock-trends/" aria-label="Open app: Stock Trends">Open app</a></p></div>
-  <div class="body"><p>A market-intelligence platform: a fleet of Dockerized collectors — insider trades, U.S. congressional trades, lobbying, government contracts, whale activity, and options data — feeding MongoDB behind a Next.js dashboard that computes probability-of-profit for options strategies.</p><p class="stack"><span>Docker Compose</span><span>MongoDB</span><span>Next.js</span><span>options analytics</span></p></div>
+  <div class="name"><h2><a class="open" href="stock-trends/"><span>Stock Trends</span></a></h2><p class="lead2">How fearful or greedy the market is today, and more than 3,500 single stocks. And who is buying: insiders, Congress and big funds.</p><p class="links"><a class="live" href="stock-trends/" aria-label="Open app: Stock Trends">Open app</a></p></div>
+  <div class="body"><a class="shot" href="stock-trends/" tabindex="-1" aria-hidden="true"><img src="images/apps/stock-trends.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></a><details><summary>How the first version was built</summary><p>A market-intelligence platform: a fleet of Dockerized collectors — insider trades, U.S. congressional trades, lobbying, government contracts, whale activity, and options data — feeding MongoDB behind a Next.js dashboard that computes probability-of-profit for options strategies.</p><p class="stack"><span>Docker Compose</span><span>MongoDB</span><span>Next.js</span><span>options analytics</span></p></details></div>
 </li>
 <li class="row reveal" id="0dte-research-lab">
   <span class="num">05</span>
-  <div class="name"><h2><a class="open" href="0dte/"><span>0DTE Research Lab</span></a></h2><p class="links"><a class="live" href="0dte/" aria-label="Open app: 0DTE Research Lab">Open app</a></p></div>
-  <div class="body"><p>A quantitative toolkit for same-day-expiration S&amp;P 500 options: intraday data pipelines (ThetaData, Interactive Brokers), event-driven backtesters sweeping parameters across 5+ years of 1-minute data, expectancy modeling, and a live signal engine with Telegram alerts.</p><p class="stack"><span class="hub">Python</span><span>ThetaData</span><span>Interactive Brokers</span><span>backtesting</span></p></div>
+  <div class="name"><h2><a class="open" href="0dte/"><span>0DTE Research Lab</span></a></h2><p class="lead2">Tests simple rules for trading options that end the same day, and lets you trade past sessions yourself.</p><p class="links"><a class="live" href="0dte/" aria-label="Open app: 0DTE Research Lab">Open app</a></p></div>
+  <div class="body"><a class="shot" href="0dte/" tabindex="-1" aria-hidden="true"><img src="images/apps/0dte-research-lab.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></a><details><summary>How the first version was built</summary><p>A quantitative toolkit for same-day-expiration S&amp;P 500 options: intraday data pipelines (ThetaData, Interactive Brokers), event-driven backtesters sweeping parameters across 5+ years of 1-minute data, expectancy modeling, and a live signal engine with Telegram alerts.</p><p class="stack"><span class="hub">Python</span><span>ThetaData</span><span>Interactive Brokers</span><span>backtesting</span></p></details></div>
 </li>
 <li class="row reveal" id="getmycoat">
   <span class="num">06</span>
-  <div class="name"><h2><a class="open" href="getmycoat/"><span>GetMyCoat</span></a></h2><p class="links"><a class="live" href="getmycoat/" aria-label="Open app: GetMyCoat">Open app</a></p></div>
-  <div class="body"><p>Digital coat-check for nightlife and events — a Laravel platform plus React Native apps (US and Greece editions) for QR-based cloakroom management: drop off, track, and retrieve items without paper tickets.</p><p class="stack"><span class="hub">Laravel</span><span>React Native</span><span>QR</span></p></div>
+  <div class="name"><h2><a class="open" href="getmycoat/"><span>GetMyCoat</span></a></h2><p class="lead2">A coat check for clubs and events that runs on one phone, with QR tickets instead of paper ones.</p><p class="links"><a class="live" href="getmycoat/" aria-label="Open app: GetMyCoat">Open app</a></p></div>
+  <div class="body"><a class="shot" href="getmycoat/" tabindex="-1" aria-hidden="true"><img src="images/apps/getmycoat.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></a><details><summary>How the first version was built</summary><p>Digital coat-check for nightlife and events — a Laravel platform plus React Native apps (US and Greece editions) for QR-based cloakroom management: drop off, track, and retrieve items without paper tickets.</p><p class="stack"><span class="hub">Laravel</span><span>React Native</span><span>QR</span></p></details></div>
 </li>
 <li class="row reveal" id="dev-env-ai">
   <span class="num">07</span>
-  <div class="name"><h2><a class="open" href="dev-env-ai/"><span>Dev Env AI</span></a></h2><p class="links"><a class="live" href="dev-env-ai/" aria-label="Open app: Dev Env AI">Open app</a></p></div>
-  <div class="body"><p>A VS Code extension that sets up development environments by generating the right install commands for your stack — powered by a local LLM (Ollama + DeepSeek Coder), so it runs fully offline with nothing leaving your machine.</p><p class="stack"><span>VS Code</span><span>Ollama</span><span>DeepSeek Coder</span><span>offline</span></p></div>
+  <div class="name"><h2><a class="open" href="dev-env-ai/"><span>Dev Env AI</span></a></h2><p class="lead2">Say what you want to build, and get the install script for your computer.</p><p class="links"><a class="live" href="dev-env-ai/" aria-label="Open app: Dev Env AI">Open app</a></p></div>
+  <div class="body"><a class="shot" href="dev-env-ai/" tabindex="-1" aria-hidden="true"><img src="images/apps/dev-env-ai.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></a><details><summary>How the first version was built</summary><p>A VS Code extension that sets up development environments by generating the right install commands for your stack — powered by a local LLM (Ollama + DeepSeek Coder), so it runs fully offline with nothing leaving your machine.</p><p class="stack"><span>VS Code</span><span>Ollama</span><span>DeepSeek Coder</span><span>offline</span></p></details></div>
+</li>
+  </ol>
+  <ol class="list more" start="8">
+<li class="card reveal" id="filing-search">
+  <a class="shot" href="filing-search/" tabindex="-1" aria-hidden="true"><img src="images/apps/filing-search.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></a>
+  <span class="num">08</span>
+  <div class="name"><h2><a class="open" href="filing-search/"><span>Filing search</span></a></h2><p class="lead2">Finds the sentences with the numbers in a company’s quarterly report, and shows what a filter like this loses.</p><p class="links"><a class="live" href="filing-search/" aria-label="Open app: Filing search">Open app</a><a class="src" href="https://github.com/theoko/filing-search" rel="noopener">Code ↗</a></p></div>
+  <div class="body"><details><summary>How the first version was built</summary><p>A Python script with nothing but the standard library. It split a report into sentences and kept those with the phrase and a dollar sign, up to 300 characters. The sentence that mattered most had 315.</p></details></div>
+</li>
+<li class="card reveal" id="greece-news-sites">
+  <a class="shot" href="greece-news-sites/" tabindex="-1" aria-hidden="true"><img src="images/apps/greece-news-sites.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></a>
+  <span class="num">09</span>
+  <div class="name"><h2><a class="open" href="greece-news-sites/"><span>Greece news sites</span></a></h2><p class="lead2">The news sites of Greece in the order of how often they are opened, by place and by subject.</p><p class="links"><a class="live" href="greece-news-sites/" aria-label="Open app: Greece news sites">Open app</a><a class="src" href="https://github.com/theoko/greece-news-sites" rel="noopener">Code ↗</a></p></div>
+  <div class="body"><details><summary>How the first version was built</summary><p>A Python script that builds the list from free public sources.</p></details></div>
+</li>
+<li class="card reveal" id="supportbot">
+  <a class="shot" href="supportbot/" tabindex="-1" aria-hidden="true"><img src="images/apps/supportbot.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></a>
+  <span class="num">10</span>
+  <div class="name"><h2><a class="open" href="supportbot/"><span>supportbot</span></a></h2><p class="lead2">Ask in your own words, and read the part of the documentation, or of your own document, that answers.</p><p class="links"><a class="live" href="supportbot/" aria-label="Open app: supportbot">Open app</a><a class="src" href="https://github.com/theoko/llm-app-build" rel="noopener">Code ↗</a></p></div>
+  <div class="body"><details><summary>How the first version was built</summary><p>Built from an empty folder, one piece per episode: one part for each heading of the documentation, a keyword search (BM25) over them, and the best five sent to Claude, which may answer only from those and has to cite them.</p></details></div>
+</li>
+<li class="card reveal" id="teddyos">
+  <a class="shot" href="teddyos/" tabindex="-1" aria-hidden="true"><img src="images/apps/teddyos.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></a>
+  <span class="num">11</span>
+  <div class="name"><h2><a class="open" href="teddyos/"><span>teddyOS</span></a></h2><p class="lead2">The search of a Linux desktop, to try in the browser. Write what you want to do.</p><p class="links"><a class="live" href="teddyos/" aria-label="Open app: teddyOS">Open app</a><a class="src" href="https://github.com/theoko/os" rel="noopener">Code ↗</a></p></div>
+  <div class="body"><details><summary>How the first version was built</summary><p>A desktop on Debian with its own search, dock and apps, started in a virtual machine or from a live image. Its search runs here with the same rules.</p></details></div>
 </li>
   </ol>
   <footer>
-    <p style="margin-bottom:1em">Also here: <a href="filing-search/">Filing search</a>, which finds the sentences with the numbers in a quarterly report, <a href="greece-news-sites/">Greece news sites</a>, ordered by how often they are opened, <a href="supportbot/">supportbot</a>, which answers from documentation and cites it, and <a href="teddyos/">teddyOS</a>, a computer that starts with a question.</p>
-    <p style="margin-bottom:1em">Private, so there is no link: Ergon, a work graph of an engineering organization, built from its real work signals; Agentic Fleet Sim, a simulated factory floor, run by agents through MCP; Downtime Watcher, a camera that notices when a machine stops; Temporal Learning, a learning pack for Temporal and Playwright on Kubernetes; and Deisolate, a catalogue of ways back into a room, and one move a day.</p>
     <p>Earlier coursework — a P2P botnet for a network-security course, an HTTP server in Python, and a PDO query builder — lives <a href="https://github.com/theoko" rel="noopener">on GitHub ↗</a>.</p>
+    <div class="shut"><h2 class="label">Private, so there is no link</h2><ul><li>Ergon, a work graph of an engineering organization, built from its real work signals</li><li>Agentic Fleet Sim, a simulated factory floor, run by agents through MCP</li><li>Downtime Watcher, a camera that notices when a machine stops</li><li>Temporal Learning, a learning pack for Temporal and Playwright on Kubernetes</li><li>Deisolate, a catalogue of ways back into a room, and one move a day</li></ul></div>
     <p class="label">Theodore Konstantopoulos</p>
   </footer>
 </main>
-<script src="assets/fresh.js?v=487fe770"></script>
-<script type="module" src="assets/now.js?v=a5ae05d8"></script>
-<script type="application/json" id="graph-data">{"projects": [{"name": "tSearch", "id": "tsearch", "terms": ["Java", "Laravel", "Python", "tf-idf + LSA + PageRank", "knowledge graph", "RAG"]}, {"name": "Argus", "id": "argus", "terms": ["Python", "manifest-driven", "SSRF-hardened", "data firewall", "TDD"]}, {"name": "Greek Community Events", "id": "greek-community-events", "terms": ["Python", "BeautifulSoup", "schema.org JSON-LD", "iCalendar", "ICS export", "bilingual"]}, {"name": "Stock Trends", "id": "stock-trends", "terms": ["Docker Compose", "MongoDB", "Next.js", "options analytics"]}, {"name": "0DTE Research Lab", "id": "0dte-research-lab", "terms": ["Python", "ThetaData", "Interactive Brokers", "backtesting"]}, {"name": "GetMyCoat", "id": "getmycoat", "terms": ["Laravel", "React Native", "QR"]}, {"name": "Dev Env AI", "id": "dev-env-ai", "terms": ["VS Code", "Ollama", "DeepSeek Coder", "offline"]}], "hubs": ["Python", "Laravel"]}</script>
+<script src="assets/fresh.js?v=3e458e18"></script>
+<script type="module" src="assets/now.js?v=5920d02a"></script>
+<script type="application/json" id="graph-data">{"projects": [{"name": "tSearch", "id": "tsearch", "terms": ["Java", "Laravel", "Python", "tf-idf + LSA + PageRank", "knowledge graph", "RAG"]}, {"name": "Argus", "id": "argus", "terms": ["Python", "manifest-driven", "SSRF-hardened", "data firewall", "TDD"]}, {"name": "Greek Events", "id": "greek-community-events", "terms": ["Python", "BeautifulSoup", "schema.org JSON-LD", "iCalendar", "ICS export", "bilingual"]}, {"name": "Stock Trends", "id": "stock-trends", "terms": ["Docker Compose", "MongoDB", "Next.js", "options analytics"]}, {"name": "0DTE Research Lab", "id": "0dte-research-lab", "terms": ["Python", "ThetaData", "Interactive Brokers", "backtesting"]}, {"name": "GetMyCoat", "id": "getmycoat", "terms": ["Laravel", "React Native", "QR"]}, {"name": "Dev Env AI", "id": "dev-env-ai", "terms": ["VS Code", "Ollama", "DeepSeek Coder", "offline"]}, {"name": "Filing search", "id": "filing-search", "more": 1, "terms": ["Python", "SEC EDGAR"]}, {"name": "Greece news sites", "id": "greece-news-sites", "more": 1, "terms": ["Python", "Chrome UX Report"]}, {"name": "supportbot", "id": "supportbot", "more": 1, "terms": ["Python", "Claude", "BM25"]}, {"name": "teddyOS", "id": "teddyos", "more": 1, "terms": ["Python", "Debian", "QML"]}], "hubs": ["Python", "Laravel"]}</script>
 <script>
 (()=>{
   const root=document.documentElement;root.classList.add('js');
@@ -161,15 +192,15 @@ footer p.label{margin-top:40px;font:500 11px/1.2 var(--mono)}
   const cv=document.getElementById('map'),hero=cv.parentElement;
   const cx=cv.getContext&&cv.getContext('2d');if(!cx)return;
   const D=JSON.parse(document.getElementById('graph-data').textContent);
-  const NP=D.projects.length,HUB=new Set(D.hubs);
+  const HUB=new Set(D.hubs);let NP=0; // how many projects are on the map
   let W=0,H=0,nodes=[],edges=[],hot=-1,mx=0,my=0,px=0,py=0,visible=true,raf=0;const t0=performance.now();
   const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   function layout(){
-    const r=rng(7),wide=W>=900;
+    const r=rng(7),wide=W>=900,shown=D.projects.filter(p=>wide&&H>=680||!p.more);NP=shown.length;
     const ox=wide?W*.66:W*.5,oy=wide?H*.44:H*.32,R=wide?Math.min(W*.30,H*.36):Math.min(W*.44,H*.24);
     nodes=[];edges=[];const idx={};
-    D.projects.forEach((p,i)=>{const a=i/NP*6.283;nodes.push({k:'p',label:p.name,id:p.id,x:ox+Math.cos(a)*R*.6,y:oy+Math.sin(a)*R*.6})});
-    D.projects.forEach((p,i)=>p.terms.forEach(t=>{
+    shown.forEach((p,i)=>{const a=i/NP*6.283;nodes.push({k:'p',label:p.name,id:p.id,x:ox+Math.cos(a)*R*.6,y:oy+Math.sin(a)*R*.6})});
+    shown.forEach((p,i)=>p.terms.forEach(t=>{
       if(!(t in idx)){idx[t]=nodes.length;const a=r()*6.283;nodes.push({k:HUB.has(t)?'h':'t',label:t,x:nodes[i].x+Math.cos(a)*30,y:nodes[i].y+Math.sin(a)*30})}
       edges.push([i,idx[t]])}));
     nodes.forEach(n=>{n.vx=0;n.vy=0;n.ph=r()*6.283;n.per=9+r()*6;n.a=1});
@@ -181,18 +212,23 @@ footer p.label{margin-top:40px;font:500 11px/1.2 var(--mono)}
     }
     // Fit the cloud into its box so no label leaves the canvas.
     let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const n of nodes){x0=Math.min(x0,n.x);x1=Math.max(x1,n.x);y0=Math.min(y0,n.y);y1=Math.max(y1,n.y)}
-    // Target rect keeps clear of the nav (top), the legend (bottom) and the copy (left on desktop).
-    const L=wide?W*.45:28,Rt=wide?W-Math.max(72,W*.05)-150:W-110,T=wide?120:104,B=wide?H-190:H*.5;
+    // Target rect keeps clear of the nav (top), the legend (bottom) and the copy (left on desktop, below on a phone).
+    const L=wide?W*.45:28,Rt=wide?W-Math.max(72,W*.05)-150:W-110,T=wide?120:104,B=wide?H-190:hero.querySelector('.copy').offsetTop-20;
     const s=Math.min((Rt-L)/(x1-x0||1),(B-T)/(y1-y0||1),1.6),mxc=(x0+x1)/2,myc=(y0+y1)/2,cxr=(L+Rt)/2,cyr=(T+B)/2;
     for(const n of nodes){n.bx=cxr+(n.x-mxc)*s;n.by=cyr+(n.y-myc)*s;n.x=n.bx;n.y=n.by}
     // Label boxes (estimated widths) must not overlap each other or another node: push apart vertically.
     for(const n of nodes){n.show=wide||n.k!=='t';n.w=!n.show?0:n.k==='p'?n.label.length*8.6+22:n.label.length*6.4+12;n.left=n.bx+n.w>W-16}
     const box=n=>{const h=n.k==='p'?13:9;return n.left?[n.bx-n.w,n.by-h,n.bx+8,n.by+h]:[n.bx-8,n.by-h,n.bx+n.w,n.by+h]};
     for(let it=0;it<160;it++){let moved=false;
-      for(let a=0;a<nodes.length;a++)for(let b=a+1;b<nodes.length;b++){const A=box(nodes[a]),B=box(nodes[b]);
+      for(let a=0;a<nodes.length;a++)for(let b=a+1;b<nodes.length;b++){if(!nodes[a].show||!nodes[b].show)continue;const A=box(nodes[a]),B=box(nodes[b]);
         if(A[0]<B[2]&&B[0]<A[2]&&A[1]<B[3]&&B[1]<A[3]){const dy=Math.min(A[3]-B[1],B[3]-A[1])/2+.5,up=nodes[a].by<nodes[b].by?-1:1;
           nodes[a].by+=up*dy;nodes[b].by-=up*dy;moved=true}}
       if(!moved)break}
+    // Where the names do not fit above the text, the page does without the map.
+    if(!wide){const y=nodes.filter(n=>n.show).map(n=>n.by),lo=Math.min(...y),hi=Math.max(...y);if(hi-lo>B-T)nodes=edges=[];else for(const n of nodes)n.by+=Math.max(T-lo,0)+Math.min(B-hi,0)}
+    // A dot without a name of its own keeps clear of the names, and of the few pixels by which everything drifts.
+    const names=nodes.filter(n=>n.show).map(box),clear=n=>!names.some(([a,b,c,d])=>n.bx>a-7&&n.bx<c+7&&n.by>b-7&&n.by<d+7);
+    for(const n of nodes)if(!n.show&&!clear(n)){const y=n.by;for(let d=2;d<90;d+=2){n.by=y-d;if(clear(n))break;n.by=y+d;if(clear(n))break}}
     for(const n of nodes){n.x=n.bx;n.y=n.by}
   }
   function size(){
@@ -220,14 +256,15 @@ footer p.label{margin-top:40px;font:500 11px/1.2 var(--mono)}
       cx.font=P?F.p:F.t;const left=n.left;
       cx.textAlign=left?'right':'left';cx.textBaseline='middle';
       cx.fillStyle=P?'#ecebe6':hub?'rgba(156,201,168,.9)':'rgba(236,235,230,.58)';
-      const lx=left?n.x-(P?16:9):n.x+(P?16:9);cx.lineWidth=5;cx.lineJoin='round';cx.strokeStyle='#0a0b0d';cx.strokeText(n.label,lx,n.y);cx.fillText(n.label,lx,n.y)}
+      const lx=left?n.x-(P?16:9):n.x+(P?16:9);cx.lineWidth=5;cx.lineJoin='round';cx.strokeStyle='#0a0b0d';cx.strokeText(n.label,lx,n.y);cx.fillText(n.label,lx,n.y);if(P)n.end=lx+(left?-1:1)*cx.measureText(n.label).width}
     cx.globalAlpha=1;
     // Reduced motion: draw only while the hover dimming settles.
     if(visible&&!document.hidden&&(!RM||settling))raf=requestAnimationFrame(draw);
   }
   const kick=()=>{if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(draw)};
-  function pick(e){const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=-1,bd=28*28;
-    for(let i=0;i<NP;i++){const n=nodes[i],d=(n.x-x)**2+(n.y-y)**2;if(d<bd){bd=d;best=i}}return best}
+  // The dot counts, and the name beside it.
+  function pick(e){const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=-1,bd=22*22;
+    for(let i=0;i<NP&&i<nodes.length;i++){const n=nodes[i],z=n.end??n.x,at=Math.min(Math.max(x,Math.min(n.x,z)),Math.max(n.x,z)),d=(at-x)**2+(n.y-y)**2;if(d<bd){bd=d;best=i}}return best}
   hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();mx=(e.clientX-b.left)/b.width-.5;my=(e.clientY-b.top)/b.height-.5;
     const h=e.target.closest('a')?-1:pick(e);if(h!==hot){hot=h;hero.style.cursor=h>=0?'pointer':''}kick()});
   hero.addEventListener('pointerleave',()=>{hot=-1;mx=my=0;hero.style.cursor='';kick()});

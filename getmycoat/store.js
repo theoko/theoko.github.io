@@ -25,6 +25,8 @@ export const active = st => st.items.filter(i => i.status === 'active');
 export const nextHanger = nextFree;
 /** The ticket of a coat as the guest gets it: the first hanger, the others next to it, and the pieces of all of them. */
 export function ticketOf(st, i) { const l = together(st, i), a = l[0] || i; return l.length < 2 ? a : { ...a, pieces: l.reduce((s, x) => s + x.pieces, 0), also: l.slice(1).map(x => x.hanger) }; }
+/** What the form holds once a guest has shown his own code. After "one more coat" it still holds the guest before, and a coat of somebody with another number must not go on that ticket. */
+export function asked(draft, { phone: p, name, lang }, country) { const { party, paid, how, ...rest } = draft, other = party && draft.phone && phone(draft.phone, country) !== p; return { ...(other ? rest : draft), phone: p, name, lang }; }
 /** Every change returns { ok, state, item } or { ok: false, error } and leaves the old state untouched. */
 export function checkIn(st, { hanger, phone: p, name = '', note = '', pieces = 1, paid = false, lang = '', party = '', kind = '', how = '' }, now = Date.now()) {
   const n = Number(hanger), tel = p ? phone(p, st.settings.country) : ''; if (!Number.isInteger(n) || n < 1 || n > 99999) return { ok: false, error: 'badHanger' }; if (p && !tel) return { ok: false, error: 'badPhone' };
@@ -50,6 +52,8 @@ export const giveAll = (st, ids, now = Date.now()) => each(st, ids, i => (i.stat
 const pay = ({ paidAt, how: _, ...i }, paid, now, how) => ({ ...i, paid, ...(paid && { paidAt: now }), ...(paid && how === 'card' && { how }) });
 /** Marks a list of coats. What is paid already keeps its moment, and only cash or card can still change. */
 export const payAll = (st, ids, paid, now = Date.now(), how = '') => each(st, ids, i => (i.paid !== paid ? pay(i, paid, now, how) : !paid || !i.price || (i.how || '') === how ? i : pay(i, true, i.paidAt ?? i.in, how)));
+/** What a scanned code stands for here. `coats` still hang: all that are on the ticket, or whatever hangs on the number. `gone` is the scanned coat itself when it has left before them. Null when the ticket is not from here. */
+export function opened(st, x) { if (x.kind === 'hanger') return { coats: active(st).filter(i => i.hanger === x.hanger) }; const i = st.items.find(y => y.id === x.id); return i ? { coats: together(st, i).filter(y => y.status === 'active'), gone: i.status === 'active' ? null : i } : null; }
 /** Puts coats on the list of what somebody has to bring. One that is on it already keeps its place in the line. */
 export const want = (st, ids, now = Date.now()) => each(st, ids, i => (i.status === 'active' && !i.want ? { ...i, want: now } : i));
 export const unwant = (st, ids) => each(st, ids, i => (i.want ? calm(i) : i));
@@ -73,11 +77,14 @@ export function undo(st, id) {
   const it = st.items.find(i => i.id === id); if (it && it.status !== 'active' && active(st).some(i => i.hanger === it.hanger)) return { ok: false, error: 'hangerBusy' }; const r = change(st, id, null, ({ bare, ...i }) => ({ ...i, status: 'active', out: null }), true);
   return r.ok && it.out <= st.night.started ? { ...r, state: { ...r.state, past: st.past.map(p => recount(p, it, r.item)) } } : r;
 }
+/** "obrien" is O'Brien, and "jeanluc" is Jean-Luc. */
+const unsigned = s => s.replace(/[^\p{L}\p{M}\p{N}\s]+/gu, '');
 /** Finds by hanger number, by the end or the beginning of the phone number, or by the name as it sounds, in Greek or Latin letters. */
-export function search(st, q) { q = q.trim(); if (!q) return []; const d = q.replace(/\D/g, ''); return st.items.filter(i => (/^\d+$/.test(q) && (i.hanger === +q || i.was === +q)) || (d.length >= 4 && (i.phone.endsWith(d) || /^\+\d{0,3}$/.test(i.phone.split(d)[0]))) || (d.length >= 10 && i.phone.includes(d.slice(-10))) || (!/^[\d\s+]+$/.test(q) && fits(i.name + ' ' + i.note, q))).sort((a, b) => (a.status === 'active' ? 0 : 1) - (b.status === 'active' ? 0 : 1) || b.in - a.in); }
-/** The numbers of this night. A coat that stayed from an earlier one is inside, but it was neither taken nor paid tonight: that night has counted it. */
+export function search(st, q) { q = q.trim(); if (!q) return []; const d = q.replace(/\D/g, ''); return st.items.filter(i => (/^\d+$/.test(q) && (i.hanger === +q || i.was === +q)) || (d.length >= 4 && (i.phone.endsWith(d) || /^\+\d{0,3}$/.test(i.phone.split(d)[0]))) || (d.length >= 10 && i.phone.includes(d.slice(-10))) || (!/^[\d\s+]+$/.test(q) && [s => s, unsigned].some(f => fits(f(i.name + ' ' + i.note), f(q))))).sort((a, b) => (a.status === 'active' ? 0 : 1) - (b.status === 'active' ? 0 : 1) || b.in - a.in); }
+/** The numbers of this night. A coat that stayed from an earlier one is inside, but it was neither taken nor paid tonight: that night has counted it.
+ * `series` is the coats of each hour since the last long pause, because a night that nobody closed goes on until somebody does. */
 export function stats(st, now = Date.now()) {
-  const l = st.items.filter(i => i.status !== 'cancelled'), here = t => t >= st.night.started, took = l.filter(i => i.paid && here(i.paidAt ?? i.in)), sum = x => cents(x.reduce((s, i) => s + i.price, 0)), card = sum(took.filter(i => i.how === 'card')), came = l.filter(i => here(i.in)), hours = new Map(), k = t => { const d = new Date(t); d.setMinutes(0, 0, 0); return +d; }; for (const i of came) { hours.set(k(i.in), (hours.get(k(i.in)) || 0) + 1); } const ks = [...hours.keys()].sort((a, b) => a - b), series = []; if (ks.length) for (let t = ks[0]; t <= Math.min(k(now), ks[0] + 48 * 36e5); t += 36e5) series.push([t, hours.get(t) || 0]);
+  const l = st.items.filter(i => i.status !== 'cancelled'), here = t => t >= st.night.started, took = l.filter(i => i.paid && here(i.paidAt ?? i.in)), sum = x => cents(x.reduce((s, i) => s + i.price, 0)), card = sum(took.filter(i => i.how === 'card')), came = l.filter(i => here(i.in)), hours = new Map(), k = t => { const d = new Date(t); d.setMinutes(0, 0, 0); return +d; }; for (const i of came) { hours.set(k(i.in), (hours.get(k(i.in)) || 0) + 1); } const ks = [...hours.keys()].sort((a, b) => a - b), from = ks.filter((t, n) => !n || t - ks[n - 1] > 12 * 36e5).at(-1), series = []; for (let t = from; t <= Math.min(k(now), from + 48 * 36e5); t += 36e5) series.push([t, hours.get(t) || 0]);
   return { inside: l.filter(i => i.status === 'active').length, total: came.length, returned: l.filter(i => i.status === 'collected' && !(i.out <= st.night.started)).length, paid: sum(took), card, cash: cents(sum(took) - card), unpaid: l.filter(owes).length, free: room(st)[0].free, series };
 }
 /** The till of tonight. */
@@ -96,9 +103,10 @@ export function recount(p, was, now) { if (p.sums) return p; const a = worth(p, 
 export const done = (i, t) => i.status !== 'active' && Math.max(i.in, i.out || 0, (i.paid && i.paidAt) || 0) <= t;
 /** A coat as it was at a moment: what left or was paid later was still there and still open. */
 const asOf = (i, t) => { const x = i.status !== 'active' && i.out > t ? { ...i, status: 'active', out: null } : i; return x.paid && x.paidAt > t ? { ...x, paid: false } : x; };
-/** Closes the night at a moment, which can be earlier than the present. Phone numbers and names go unless the venue chose to keep them. Coats still inside carry over, and so does every coat that came or left after that moment. */
+/** Closes the night at a moment, which can be earlier than the present. Phone numbers and names go unless the venue chose to keep them. Coats still inside carry over, and so does every coat that came or left after that moment.
+ * The count of the drawer goes to the evening on which the last coat came: at a club the last one can leave after 7 in the morning, when the next night of nights.js has begun. */
 export function closeNight(st, now = Date.now()) {
-  const gone = i => done(i, now), here = { ...st, items: st.items.filter(i => i.in <= now).map(i => asOf(i, now)) }, s = stats(here, now), left = active(here).length, last = Math.max(...here.items.flatMap(i => [i.in, i.out || 0]).filter(t => t >= st.night.started && t <= now), 0), money = shut(st.night, st.settings, s, nightOf(last || now)), scrub = i => (st.settings.keepPhones ? i : { ...i, phone: '', name: '' });
+  const gone = i => done(i, now), here = { ...st, items: st.items.filter(i => i.in <= now).map(i => asOf(i, now)) }, s = stats(here, now), left = active(here).length, last = of => Math.max(...here.items.map(of).filter(t => t >= st.night.started && t <= now), 0), money = shut(st.night, st.settings, s, nightOf(last(i => i.in) || last(i => i.out) || now)), scrub = i => (st.settings.keepPhones ? i : { ...i, phone: '', name: '' });
   return { ...st, night: { started: now }, items: st.items.filter(i => !gone(i)).map(i => (i.want && i.want <= now ? calm(i) : i)), past: trim([{ from: st.night.started, to: now, total: s.total, returned: s.returned, left, paid: s.paid, ...(money && { till: money }), items: st.items.filter(gone).map(scrub) }, ...st.past]) };
 }
 
@@ -114,5 +122,7 @@ export function readLink(s) {
   const tag = String(s).match(/#h=(\d{1,5})$/); if (tag) return +tag[1] ? { kind: 'hanger', hanger: +tag[1] } : null; const m = String(s).match(/#([tdr])=([\w-]+)$/); if (!m) return null; try { const a = dec(m[2]); if (!Array.isArray(a)) return null;
     if (m[1] === 't' && typeof a[0] === 'string' && Number.isInteger(a[1])) return { kind: 'ticket', id: a[0], hanger: a[1], venue: String(a[2] || ''), at: a[3] * 1000, pieces: a[4] || 1, ...(Array.isArray(a[5]) && a[5].some(Number.isInteger) && { also: a[5].filter(Number.isInteger).slice(0, 19) }) }; if (m[1] === 'd') return { kind: 'drop', venue: String(a[0] || ''), country: String(a[1] || '').replace(/\D/g, '') }; if (m[1] === 'r' && typeof a[0] === 'string') return { kind: 'request', phone: a[0], name: String(a[1] || ''), ...(known(a[2]) && { lang: a[2] }) }; } catch { /* not ours */ } return null;
 }
+/** What the page was opened with. A link of ours that lost its end on the way, or got something hung on it, is { kind: 'cut' }: it does not say any more whose coat it was. */
+export const openLink = s => readLink(s) || (/^#[tdr]=/.test(s) ? { kind: 'cut' } : null);
 /** Accepts a backup only if it has the right shape. */
 export function readBackup(text) { const s = JSON.parse(text); if (s?.v !== 1 || !Array.isArray(s.items) || !Array.isArray(s.past) || !s.items.every(i => typeof i.id === 'string' && Number.isInteger(i.hanger) && ['active', 'collected', 'cancelled'].includes(i.status) && Number.isFinite(i.in))) throw new Error('shape'); return { ...fresh(), ...s, night: { started: Number.isFinite(s.night?.started) ? s.night.started : Math.min(Date.now(), ...s.items.map(i => i.in)), ...(s.night?.till && { till: entries(s.night.till) }) }, settings: { ...DEFAULTS, ...s.settings, kinds: kinds(s.settings?.kinds) }, items: s.items.map(i => ({ note: '', pieces: 1, price: 0, out: null, ...i, name: String(i.name || ''), phone: String(i.phone || '') })) }; }

@@ -1,6 +1,6 @@
 // 0DTE over years: which sessions are asked for, what is kept, and that the past alone chooses the settings.
 import test from 'node:test'; import assert from 'node:assert/strict';
-import * as E from '../0dte/engine.js'; import { sessionDays, candles, saved, volatility, several, simulate } from '../0dte/data.js'; import { fair, parts, stepFor, walk } from '../0dte/years.js';
+import * as E from '../0dte/engine.js'; import { sessionDays, candles, newest, saved, volatility, several, simulate } from '../0dte/data.js'; import { fair, parts, stepFor, walk } from '../0dte/years.js';
 const near = (a, b, d = 1e-9) => assert.ok(Math.abs(a - b) <= d, `${a} is not near ${b}`), NOW = Date.parse('2026-12-22T17:02Z');   // a Tuesday, 12:02 in New York
 const rows = (_, day) => { const a = Date.parse(day + 'T13:30Z'); return Array.from({ length: 90 }, (_, i) => [a + i * 3e5, 100, 101, 99, 100 + i / 100]); };
 
@@ -8,6 +8,19 @@ test('sessionDays: full New York sessions, without weekends, holidays and half d
   assert.deepEqual(sessionDays(Date.parse('2026-12-17T20:00Z'), NOW), ['2026-12-22', '2026-12-21', '2026-12-18', '2026-12-17']);
   assert.equal(sessionDays(NOW, Date.parse('2026-12-23T03:00Z'))[0], '2026-12-22');   // still Tuesday evening in New York
   assert.deepEqual(sessionDays(Date.parse('2026-12-22T20:00Z'), Date.parse('2026-12-29T20:00Z')), ['2026-12-29', '2026-12-28', '2026-12-23', '2026-12-22']);
+});
+test('newest: the last bar of a session that must have closed by now', () => {
+  const at = s => newest(Date.parse(s)); assert.deepEqual(at('2026-12-22T17:02Z'), ['2026-12-22', 715]); assert.deepEqual(at('2026-12-22T14:35Z'), ['2026-12-22', 570]); assert.deepEqual(at('2026-12-22T14:34Z'), ['2026-12-21', 955], 'the first bar is still open');
+  assert.deepEqual(at('2026-12-22T21:00Z'), ['2026-12-22', 955]); assert.deepEqual(at('2026-12-21T13:00Z'), ['2026-12-18', 955], 'Monday before the open'); assert.deepEqual(at('2026-12-20T18:00Z'), ['2026-12-18', 955], 'a Sunday');
+  for (const s of ['2026-12-24T16:00Z', '2026-12-25T16:00Z', '2026-12-26T16:00Z', '2026-12-28T14:34Z']) assert.deepEqual(at(s), ['2026-12-23', 955], `${s}: a short day, a holiday and a weekend bring no bar`); assert.deepEqual(at('2026-12-28T14:35Z'), ['2026-12-28', 570]);
+  for (let t = Date.parse('2016-01-10T13:00Z'); t < Date.parse('2036-01-01'); t += 864e5) assert.ok(newest(t), new Date(t).toISOString());
+});
+test('candles: a session that is being watched keeps its exchange, and an exchange that stops is not replaced', async t => {
+  const asked = [], real = globalThis.fetch; t.after(() => { globalThis.fetch = real; }); globalThis.fetch = async url => { asked.push(new URL(url).hostname); if (/binance/.test(url)) return { ok: false, status: 503 }; const a = Date.parse(new URL(url).searchParams.get('start')); return { ok: true, json: async () => [[a / 1000 + 3600, 99, 101, 100, 100]] }; };
+  await assert.rejects(candles({ days: 1, now: NOW, only: 'Binance' }), /Binance: HTTP 503/); assert.ok(asked.length && asked.every(h => /binance/.test(h))); assert.match((await candles({ days: 1, now: NOW })).source, /^Coinbase/);
+});
+test('nobody is asked for a session that has not begun, because Coinbase answers that with an error', async () => {
+  const early = Date.parse('2026-12-22T12:00Z'), r = await candles({ days: 5, now: early, get: async (m, d) => { if (Date.parse(d + 'T13:30Z') > early) throw new Error('HTTP 400'); return rows(m, d); } }); assert.equal(r.bars.at(-1).date, '2026-12-21');
 });
 test('candles: one request a session, the session hours only, and no candle that is still open', async () => {
   const asked = [], keep = new Map(), r = await candles({ days: 5, now: NOW, keep, get: async (m, d) => { asked.push([m.binance, d]); return rows(m, d); } });

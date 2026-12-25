@@ -1,6 +1,6 @@
 // The three sets of rules that came before the live engine, on the same days as it, and the test that the idea behind the filters has to pass. No DOM.
 // tests/rules.test.mjs checks them trade by trade against output of the Python originals on the same made-up bars.
-import { DEFAULTS, leave, quantile, runBacktest, summarize } from './engine.js';
+import { DEFAULTS, filled, leave, quantile, runBacktest, summarize } from './engine.js';
 import { rng } from './data.js';
 
 /**
@@ -13,8 +13,8 @@ export const EARLIER = Object.freeze([
   { id: 'hour', name: 'First hour', orb: 60, candle: 60, again: false, stopPct: 0.01, targetPct: 0.005 },
 ]);
 
-/** Minutes from one bar to the next, taken from a whole day. */
-export function spacing(bars) { let m = Infinity; for (let i = 1; i < bars.length; i++) m = Math.min(m, bars[i].min - bars[i - 1].min); return m; }
+/** Minutes from one bar to the next, taken from a whole day. At least one, since the times here have no seconds. */
+export function spacing(bars) { let m = Infinity; for (let i = 1; i < bars.length; i++) m = Math.min(m, bars[i].min - bars[i - 1].min); return m || 1; }
 /** Joins bars into candles of `size` minutes, counted from the opening. `end` is the last bar inside, so an exit is never looked for in a bar that made the signal. */
 export function bunch(bars, size, start = DEFAULTS.orbStart) {
   const out = []; let key = null;
@@ -39,7 +39,7 @@ export function runRule(days, rule, cfg = DEFAULTS) {
     const bars = all.filter(b => b.min >= c.orbStart), range = bars.filter(b => b.min < end), later = bars.filter(b => b.min >= end); if (!range.length || !later.length) continue;
     const orbHigh = Math.max(...range.map(b => b.h)), orbLow = Math.min(...range.map(b => b.l)), row = { date, result: 'NO_BREAKOUT', direction: null, orbHigh, orbLow, dollars: 0 }, s = signal(bunch(later, rule.candle, end), orbHigh, orbLow, rule.again);
     if (!s || s.c.end >= later.at(-1).min) { out.push(row); continue; } // a signal in the last candle leaves no time for a trade
-    const sg = s.long ? 1 : -1, e = s.c.c + sg * c.slipEntry, sl = e * (1 - sg * c.stopPct), tp = e * (1 + sg * c.targetPct);
+    const sg = s.long ? 1 : -1, e = filled(s.c.c, sg, c), sl = e * (1 - sg * c.stopPct), tp = e * (1 + sg * c.targetPct);
     out.push({ ...row, result: 'TRADED', direction: s.long ? 'LONG' : 'SHORT', entry: e, entryMin: s.c.end, sl, tp, ...leave(bars, s.c.end, { e, long: s.long, tp, sl }, c) });
   }
   return out;
@@ -57,7 +57,7 @@ export function compare(days, live, cfg = DEFAULTS) {
  * `p` says how often the same number of trades, picked blindly from all breakouts, did at least as well. Fewer than `least` trades decide nothing.
  */
 export function verdict(days, gexOf, cfg = DEFAULTS, { least = 40, runs = 4000, seed = 1 } = {}) {
-  const open = { ...cfg, direction: null, directionalGex: false, chopThreshold: Infinity, maxOrbRange: null, maxOrbPct: null }, mine = summarize(runBacktest(days, gexOf(cfg), cfg)), rows = runBacktest(days, gexOf(open), open), all = summarize(rows), filtered = mine.trades < all.trades;
+  const open = { ...cfg, direction: null, directionalGex: false, chopThreshold: Infinity, maxOrbRange: null, maxOrbPct: null, skipNews: false }, mine = summarize(runBacktest(days, gexOf(cfg), cfg)), rows = runBacktest(days, gexOf(open), open), all = summarize(rows), filtered = mine.trades < all.trades;
   let p = null, mid = null; const pnl = rows.filter(r => r.result === 'TRADED').map(r => r.dollars), n = mine.trades;
   if (filtered && n >= 5) { const rnd = rng(seed), avgs = []; for (let k = 0; k < runs; k++) { let s = 0; for (let i = 0; i < n; i++) { const j = i + Math.floor(rnd() * (pnl.length - i)), x = pnl[j]; pnl[j] = pnl[i]; pnl[i] = x; s += x; } avgs.push(s / n); } p = avgs.filter(a => a >= mine.avg - 1e-9).length / runs; mid = quantile(avgs, 0.5); }
   const enough = n >= least, pays = mine.avg > 0, helps = !filtered ? null : mine.avg > all.avg;

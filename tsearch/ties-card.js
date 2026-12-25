@@ -32,12 +32,12 @@ export async function gather(x, y, { ask = api, early = () => {} } = {}) {
 
 /** A place that fills itself. question: what was typed. x, y: { title } for a page that is known, { name } for one to look up. live(): whether the visitor is still on this answer. found(answer): once, when the pages say something. */
 export function tieCard(question, x, y, { live = () => true, found = () => {}, wait = 0 } = {}) {
-  const answer = h('div', {}), said = h('div', {}, h('p', { class: 'ov-note', role: 'status' }, 'Reading both pages on Wikipedia…')), name = p => h('b', {}, bare(p.title)), part = (head, ...l) => h('div', { style: 'margin-top:12px' }, h('div', { class: 'ov-note' }, head), l);
+  const answer = h('div', {}), said = h('div', {}, h('p', { class: 'ov-note', role: 'status' }, 'Reading both pages on Wikipedia…')), name = p => h('b', {}, bare(p.title)), part = (head, ...l) => h('div', { class: 'ov-part' }, h('div', { class: 'ov-note' }, head), l);
   const draw = (t, list) => { const quote = s => quoted(s, list), about = p => t.direct.filter(s => s.page.title === p.title);
     fill(said, [[t.a, t.b], [t.b, t.a]].map(([p, o]) => about(p).length > 0 && part(['What the page ', name(p), ' says about ', name(o)], about(p).map(quote))), t.through.map(m => part(['Through ', name(m.page)], !t.direct.some(s => s.s === m.first.s) && quote(m.first), quote(m.then))), h('p', { class: 'ov-note' }, 'Word for word from Wikipedia, read just now. CC BY-SA 4.0. The numbers lead to the place of each sentence.')); };
   (async () => {
     if (wait) { await new Promise(r => setTimeout(r, wait)); if (!live()) return; }
-    let t; try { t = await gather(x, y, { early: e => { if (live() && e.direct.length) draw(e, evidence(e)); } }); } catch { if (live()) fill(said, h('p', { class: 'ov-note' }, 'Wikipedia did not answer, so there is only what the links say.')); return; }
+    let t; try { t = await gather(x, y, { early: e => { if (live() && e.direct.length) draw(e, evidence(e)); } }); } catch { if (live()) fill(said, h('p', { class: 'ov-note' }, 'Wikipedia did not answer. Search again in a moment.')); return; }
     if (!live()) return; if (!t || (!t.direct.length && !t.through.length)) return fill(said, h('p', { class: 'ov-note' }, t ? 'Neither page says anything about the other, and no page that they name joins them.' : 'Wikipedia has no page that is clearly one of the two.')); const list = evidence(t); draw(t, list); found(t);
     if (![...t.direct, ...t.through.map(m => m.then)].some(s => !list.find(e => e.s === s.s).told)) return; // nothing but claims: the quotes stand alone
     fill(answer, writer({ rules: RULES, prompt: promptFor(question, bare(t.a.title), bare(t.b.title), list, t.direct.length > 0), list, more: question, live }));

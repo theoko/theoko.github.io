@@ -9,6 +9,7 @@ on:
     branches: ["**"]
     paths:
       - dev-env-ai/registry.js
+      - dev-env-ai/linux.js
       - dev-env-ai/lines.js
       - dev-env-ai/planner.js
       - dev-env-ai/doctor.js

@@ -1,6 +1,6 @@
 // teddyOS: the rules and the ranking against what the original program answered, the folder, and the frame without a network. The folder and the guide are made up.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { Guide, enter, focus, locate, projects, prune, readable, rest, search, searchFiles, terms, tokenize } from '../teddyos/engine.js'; import { classify, draftPrompt, label, pick, replyPrompt, under } from '../teddyos/intent.js'; import { page } from '../teddyos/box.js';
+import { Guide, enter, focus, locate, projects, prune, readable, rest, search, searchFiles, terms, tokenize, webFirst } from '../teddyos/engine.js'; import { classify, draftPrompt, label, pick, replyPrompt, under } from '../teddyos/intent.js'; import { page } from '../teddyos/box.js'; import { kindOf } from '../teddyos/kind.js'; import { inEnglish } from '../teddyos/greek.js'; import { wantsFiles } from '../teddyos/shelf.js';
 
 const read = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8'), ORIGINAL = JSON.parse(read('fixtures/teddyos.json')), HELP = JSON.parse(read('../teddyos/help.json')).docs, near = (a, b, why) => { assert.equal(a.length, b.length, why); a.forEach((x, i) => (typeof x === 'number' ? assert.ok(Math.abs(x - b[i]) < 2e-4, `${why}: ${x} ${b[i]}`) : Array.isArray(x) ? near(x, b[i], why) : assert.equal(x, b[i], why))); };
 test('what somebody wants: the same as the original program for every question', () => {
@@ -25,6 +25,10 @@ test('projects: a folder by its name, with the folder above it, and with a task 
   assert.ok(enter('src') && !enter('node_modules') && !enter('.git')); assert.ok(readable('a.MD', 10) && readable('a.yml', 0) && !readable('a.png', 10) && !readable('a.txt', 5e6));
 });
 test('an option that is picked is certain, and every option says what it does', () => { const i = classify('reply to my messages'); assert.equal(i.kind, 'choose'); for (const o of i.options) { assert.ok(under(o)); assert.equal(pick(o).sure, 1); } });
+test('the five lines beside the answer: every sentence that stands on the page is understood as the line it stands in', () => {
+  const html = read('../teddyos/index.html'), line = q => { const en = inEnglish(q) || q; return kindOf(classify(en), wantsFiles(q), webFirst(en)); }, l = [...html.matchAll(/data-kind="(\w+)" data-there="[^"]+">.*?<q>([^<]+)<\/q>/g)]; assert.equal(l.length, 5); for (const [, kind, q] of l) assert.equal(line(q), kind, q); assert.equal(line(/lang="el"><q>([^<]+)</.exec(html)[1]), 'messages');
+  assert.deepEqual(['open the old green box', 'help with my calendar meetings', 'rent contract', 'πίτσα κοντά μου', 'τι άλλαξα χθες', 'biggest files'].map(line), ['projects', 'questions', 'questions', 'web', 'files', 'files']); assert.equal(kindOf(pick(classify('reply to my messages').options.at(-1))), 'questions', 'an option that somebody picked');
+});
 test('nothing is ever sent for somebody, and the prompts say so', () => {
   for (const c of ['whatsapp', 'linkedin', 'email']) { assert.match(replyPrompt(c, 'reply to my messages'), /Never claim you sent anything[\s\S]*Their words: reply to my messages$/); assert.match(draftPrompt(c, 'Are you coming on Friday?'), /two options[\s\S]*Are you coming on Friday\?$/); } const app = read('../teddyos/app.js'); assert.doesNotMatch(app, /sendBeacon|method:\s*'POST'|XMLHttpRequest|WebSocket/); assert.equal((app.match(/fetch\(/g) || []).length, 2, 'the help and the part that goes into the frame'); assert.match(app, /mode: 'read'/); assert.doesNotMatch(app, /readwrite|createWritable/);
 });

@@ -1,5 +1,5 @@
 // Sites that publish neither schema.org data nor a calendar feed still mark their dates up in a few common ways. These readers turn that markup into events. No DOM.
-import { clean, isFamily, isSpecial, kindOf, toLocal } from './extract.js'; import { clock, onlyDays, spanOf } from './clock.js';
+import { clean, hasStreet, isFamily, isSpecial, kindOf, toLocal } from './extract.js'; import { clock, onlyDays, spanOf } from './clock.js';
 const DAY = 864e5, pad = n => String(n).padStart(2, '0'), next = (d, n = 1) => new Date(Date.parse(d.slice(0, 10) + 'T00:00Z') + n * DAY).toISOString().slice(0, 10);
 const attr = (tag, name) => (tag.match(new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i')) || []).slice(1).find(x => x != null) || '';
 const link = (href, page) => { try { const u = new URL(href.replace(/&amp;/g, '&'), page); return /^https?:$/.test(u.protocol) ? u.href : page; } catch { return page; } };
@@ -199,8 +199,8 @@ export function festivalDays(html, { from, to, source, page, place = '', own = t
   const said = [...[...bare.matchAll(/<h[1-3]\b[^>]*>([\s\S]*?)<\/h[1-3]>/gi)].map(m => m[1]), ...[...html.matchAll(/<meta\b[^>]*property=["']og:(?:title|site_name)["'][^>]*>/gi)].map(m => attr(m[0], 'content')), html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || ''];
   // The longest name that still reads like one: “Marietta Greek Festival” rather than “Festival”.
   const names = said.flatMap(t => clean(t, 160).split(/\s+[|•·–—-]\s+|[!?:]/)).map(t => t.replace(/[\u200b-\u200f\ufeff]/g, '').replace(/^.*\b(?:to|at|for|of) (?:the|our) |^about (?:the |our )?/i, '').replace(/\b20\d\d\b/g, ' ').replace(/\b\d+\s?(?:st|nd|rd|th)\b|\b(?:our|the|annual|yearly)\b/gi, ' ').replace(/\s+/g, ' ').trim()).filter(t => /^(?:[\p{Lu}][\p{L}'’.&-]*\s){1,5}Fest(?:ival)?$/u.test(t));
-  const title = names.sort((a, b) => b.split(' ').length - a.split(' ').length)[0] || 'Greek Festival', [, number, street] = place.match(/^\s*(\d+)\S*\s+(?:[NSEW]\.?\s+|North |South |East |West )?([\p{L}\d]+)/iu) || [];
+  const title = names.sort((a, b) => b.split(' ').length - a.split(' ').length)[0] || 'Greek Festival';
   // The festival of a parish is on its grounds, the one of a community may fill a street elsewhere: the address counts when the page names it too.
-  const here = number && new RegExp(`\\b${number}\\b[^<]{0,12}\\b${street}`, 'i').test(text) ? place : '';
+  const here = hasStreet(text, place) ? place : '';
   return [...found.values()].slice(0, 3).map(([a, b, near]) => ({ title: found.size > 1 && near && !/annual|the /i.test(near) ? near : title, start: a, end: next(b), allDay: true, place: here, url: page, about: '', kind: 'event', source, fair: 1 }));
 }

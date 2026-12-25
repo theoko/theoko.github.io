@@ -97,7 +97,7 @@ export function readBars(text, { zone = '' } = {}) {
     let t = times[i]; if (t && 'a' in t) t = clocked(t.y, first ? t.b : t.a, first ? t.a : t.b, t.rest); const [o, h, l, c] = prices.map(x => price(r[x]));
     if (t?.day) { daily++; continue; } if (!t || !(o > 0 && h > 0 && l > 0 && c > 0 && h >= l)) { if (list.length) bad++; else late = true; continue; } list.push({ ...t, o, h, l, c });
   }
-  if (!list.length) throw new Error(daily ? 'The file has one row for each day. A test of the opening range needs bars of 5 minutes, or at most 15.' : 'No row had a readable time and prices.');
+  if (!list.length) throw new Error(daily ? 'The file has one row for each day. A test of the opening range needs bars of 5 minutes, or at most 15.' : 'No row had a readable time and prices. A row needs a time like 2026-12-23 09:30 and prices like 6869.66.');
   if (late && list.length < body.length / 2) bad = body.length - list.length;
   // How long is a bar? The step that most neighbors have.
   const stamp = x => x.ms ?? x.wall; list.sort((a, b) => stamp(a) - stamp(b)); const steps = new Map(); for (let i = 1; i < list.length; i++) { const d = (stamp(list[i]) - stamp(list[i - 1])) / 6e4; if (d > 0) steps.set(d, (steps.get(d) || 0) + 1); } const size = [...steps].sort((a, b) => b[1] - a[1])[0]?.[0] || 0;

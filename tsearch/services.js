@@ -40,5 +40,5 @@ export function services(query) {
 }
 /** The card. */
 export const serviceCard = ({ say, note, link, h }) => ({
-  service: (q, box) => { box.classList.add('sure'); const t = (en, gr) => (q.el ? gr : en), i = q.el ? 1 : 0; return [t('WHERE TO LOOK', 'ΠΟΥ ΘΑ ΤΟ ΒΡΕΙΣ'), say(h('b', {}, q.name[i])), q.links.map(([href, said]) => say(link(href, new URL(href).hostname.replace(/^www\./, '')), h('br'), said[i], '.')), q.more && say(q.more[i]), note(t('This changes, so the page there is the one to trust. The addresses were checked on 24 December 2026.', 'Αυτά αλλάζουν, γι’ αυτό εμπιστέψου τη σελίδα εκεί. Οι διευθύνσεις ελέγχθηκαν στις 24 Δεκεμβρίου 2026.'))]; },
+  service: (q, box) => { box.classList.add('sure'); const t = (en, gr) => (q.el ? gr : en), i = q.el ? 1 : 0; return [t('WHERE TO LOOK', 'ΠΟΥ ΘΑ ΤΟ ΒΡΕΙΣ'), h('div', { class: 'in-big' }, q.name[i]), q.links.map(([href, said]) => say(link(href, new URL(href).hostname.replace(/^www\./, '')), h('br'), said[i], '.')), q.more && say(q.more[i]), note(t('This changes, so the page there is the one to trust. The addresses were checked on 24 December 2026.', 'Αυτά αλλάζουν, γι’ αυτό εμπιστέψου τη σελίδα εκεί. Οι διευθύνσεις ελέγχθηκαν στις 24 Δεκεμβρίου 2026.'))]; },
 });

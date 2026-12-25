@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawnSync } from 'node:child_process';
-import { START } from '../dev-env-ai/start.js'; import { TOOLS } from '../dev-env-ai/registry.js'; import { claudeIn, wish } from '../dev-env-ai/wish.js'; import { goalsIn, inEnglish } from '../dev-env-ai/goals.js'; import { gather } from '../dev-env-ai/catalog.js';
+import { START } from '../dev-env-ai/start.js'; import { TOOLS } from '../dev-env-ai/registry.js'; import { claudeIn, wish } from '../dev-env-ai/wish.js'; import { goalsIn, inEnglish } from '../dev-env-ai/goals.js'; import { asked } from '../dev-env-ai/catalog.js'; import { understand, without } from '../dev-env-ai/sentence.js';
 const PY = START['Claude API with Python'][0], JS = START['Claude API with Node.js'][0], of = t => { const d = wish(inEnglish(t)); return [...d.stacks.map(s => s.name), ...d.others.map(o => o.name)].join(); };
 
 test('claude: a request gets the program in its own language, and the library where there is none here', () => {
@@ -8,7 +8,7 @@ test('claude: a request gets the program in its own language, and the library wh
   assert.ok(wish('claude api in java').tools.includes('java')); assert.ok(!wish('claude api in java').tools.includes('python')); assert.deepEqual(wish('install claude code').tools, ['claudecode']); assert.equal(claudeIn('react and git'), 'react and git');
 });
 test('claude: Claude Code is a tool with a note about the account that it needs', () => {
-  const t = TOOLS.find(x => x.id === 'claudecode'); assert.match(t.note, /paid plan/); assert.match(t.link, /^https:\/\/code\.claude\.com\//); assert.deepEqual(gather(['Claude Code']).tools, ['claudecode']);
+  const t = TOOLS.find(x => x.id === 'claudecode'); assert.match(t.note, /paid plan/); assert.match(t.link, /^https:\/\/code\.claude\.com\//); const d = understand('Claude Code'); assert.deepEqual(d.tools, ['claudecode']); assert.ok(asked('Claude Code', d));
 });
 test('claude: the programs take the key from .env and never have one in the code, and somebody is told what it costs', () => {
   for (const s of [PY, JS]) { assert.ok(s.run.endsWith(' ' + s.file.path)); assert.doesNotMatch(s.file.text, /sk-ant|api_?key/i); assert.match(s.says, /\.env, as one line: ANTHROPIC_API_KEY=.*show it to nobody.*\.gitignore/); assert.match(s.says, /pay by use/); assert.match(s.file.text, /claude-opus-5-6/); assert.match(s.file.text, /refusal/); }
@@ -27,4 +27,11 @@ test('goals: a game, a blog, documentation and AI offer the new ways', () => {
   const ways = t => { const e = inEnglish(t), d = wish(e); return goalsIn(e, d.tools, d.others.length).flatMap(g => g.ways.map(w => w.way)).join(); };
   assert.match(ways('a game'), /Godot,Pygame/); assert.match(ways('a blog'), /Hugo,Jekyll,Eleventy/); assert.match(ways('θέλω ένα ιστολόγιο'), /Hugo/); assert.match(ways('a static site'), /Hugo/); assert.match(ways('documentation'), /VitePress/); assert.match(ways('something with ai'), /Ollama,Claude API/); assert.match(ways('a website'), /WordPress,Astro/); assert.doesNotMatch(ways('a website'), /Hugo/);
   assert.equal(of('επέκταση για το VS Code'), 'VS Code extension'); assert.equal(of('scraping with scrapy'), 'Scrapy');
+});
+test('claude: a name that is pressed stays the one that was meant, and goes out of the sentence whole', () => {
+  const at = q => understand(q).at.map(([a, b, id]) => `${id}: ${q.slice(a, b)}`), stacks = q => understand(q).stacks.map(s => s.name);
+  assert.deepEqual(stacks('Claude API with Node.js, Python'), ['Claude API with Node.js']); assert.deepEqual(stacks('Claude API with Python, React').sort(), ['Claude API with Python', 'React']); assert.deepEqual(stacks('Claude API with Python, Claude API with Node.js').length, 2);
+  assert.deepEqual(at('Claude API, Docker'), ['Claude API with Python: Claude API', 'docker: Docker']); assert.deepEqual(at('an app with claude in typescript'), ['Claude API with Node.js: claude', 'typescript: typescript']);
+  assert.equal(without('Claude API, Docker', 'Claude API with Python'), 'Docker'); assert.equal(without('Ollama, Claude API with Python, Claude API with Node.js, Conda', 'Claude API with Node.js'), 'Ollama, Claude API with Python, Conda');
+  assert.deepEqual(understand('claude api in Java').others.map(o => o.name), ['the Claude API']);
 });

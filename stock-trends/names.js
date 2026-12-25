@@ -2,7 +2,7 @@
 import { plain } from '../assets/lib/alike.js';
 
 /** Names that people use and the SEC does not. */
-const CALLED = {
+export const CALLED = {
   google: 'GOOGL', alphabet: 'GOOGL', facebook: 'META', disney: 'DIS', chase: 'JPM', jpmorgan: 'JPM', 'jp morgan': 'JPM', 'jp morgan chase': 'JPM', 'jpmorgan chase': 'JPM', tsmc: 'TSM', 'taiwan semiconductor': 'TSM', kfc: 'YUM', 'mcdonald': 'MCD', exxon: 'XOM', 'exxon mobil': 'XOM', att: 'T', 'p g': 'PG', 'procter gamble': 'PG', 'procter and gamble': 'PG',
   'j j': 'JNJ', 'johnson and johnson': 'JNJ', 'eli lilly and company': 'LLY', raytheon: 'RTX', snapchat: 'SNAP', square: 'XYZ', delta: 'DAL', supermicro: 'SMCI', 'super micro': 'SMCI', hims: 'HIMS', 'united health': 'UNH', 'ford motor': 'F', amd: 'AMD', ibm: 'IBM', gm: 'GM', ge: 'GE', ups: 'UPS', arm: 'ARM', hp: 'HPQ', 'hewlett packard': 'HPQ', 'coca cola': 'KO', citi: 'C', spacex: 'SPCX', vertex: 'VRTX', emerson: 'EMR', hartford: 'HIG', prudential: 'PRU', apollo: 'APO', rockwell: 'ROK', xcel: 'XEL',
 };

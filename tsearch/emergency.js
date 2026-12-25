@@ -26,7 +26,7 @@ export function answerEmergency({ kind, code, el }) {
   const [all, ...own] = NUMBERS[code], rest = own.map((n, i) => n && `${names[i + 1]} ${n}`).filter(Boolean); if (code === 'GR') rest.push(`${names[4]} 108`); const mine = kind === 4 ? (code === 'GR' ? '108' : '') : kind ? own[kind - 1] : '', one = or(all);
   return { ask: `${mine ? names[kind] : names[0]}, ${nameOf(code, el)}`, answer: mine || one || rest.join(', '), lines: [mine && all && t(`Or ${one} for every emergency.`, `Ή ${one} για κάθε ανάγκη.`), (mine ? rest.filter(x => !x.endsWith(' ' + mine) || !x.startsWith(names[kind])) : one ? rest : []).join(', ')].filter(Boolean).map(l => l.replace(/([^.])$/, '$1.')), source: code === 'GR' ? [UNHCR] : EUROPE.has(code) || code === 'CH' ? [EU, WIKI] : [WIKI] };
 }
-/** The card. */
-export const emergencyCard = ({ say, big, note, link }) => ({ emergency: (q, box) => {
-  const a = answerEmergency({ ...q, kind: q.service }), el = q.el; box.lang = el ? 'el' : 'en'; return [el ? 'ΕΚΤΑΚΤΗ ΑΝΑΓΚΗ' : 'EMERGENCY', say(a.ask), big(a.answer), a.lines.map(l => say(l)), note(el ? 'Από ' : 'From ', a.source.map(([en, url, gr], i) => [i > 0 && (el ? ' και ' : ' and '), link(url, el ? gr : en)]), el ? ', όπως ήταν στις 24 Δεκεμβρίου 2026.' : ', as of December 24, 2026.')];
+/** The card. Every number on it is one that a tap calls. */
+export const emergencyCard = ({ say, big, note, link, dial }) => ({ emergency: (q, box) => {
+  const a = answerEmergency({ ...q, kind: q.service }), el = q.el, calls = l => l.split(/(\d{2,5})/).map((x, i) => (i % 2 ? dial(x) : x)); box.lang = el ? 'el' : 'en'; return [el ? 'ΕΚΤΑΚΤΗ ΑΝΑΓΚΗ' : 'EMERGENCY', say(a.ask), big(calls(a.answer)), a.lines.map(l => say(calls(l))), note(el ? 'Από ' : 'From ', a.source.map(([en, url, gr], i) => [i > 0 && (el ? ' και ' : ' and '), link(url, el ? gr : en)]), el ? ', όπως ήταν στις 24 Δεκεμβρίου 2026.' : ', as of December 24, 2026.')];
 } });

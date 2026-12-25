@@ -1,63 +1,92 @@
-import { $, h, fill, toast } from '../assets/lib/dom.js';
+if (!document.querySelector('.site-bar')) throw new Error('module script: this page is older than its files');
+import { $, $$, h, fill, toast } from '../assets/lib/dom.js';
 import { NO_ANSWER, SMALL_RULES, cut, passages, promptFor, smallPrompt, sums, trial } from './answer.js';
 import { chapters, sections, urlOf } from './docs.js';
 import { EVERYDAY } from './everyday.js';
 import * as find from './find.js';
 import { inEnglish, inGreek } from './greek.js';
 import { COUNTED, HELD, PROJECT, TUNED } from './questions.js';
-import { load, repoOf } from './repo.js';
+import { asksFor, load, repoOf } from './repo.js';
+import { stage } from './stage.js';
 
-const out = $('#out'), box = $('#question'), nf = n => n.toLocaleString('en-US'), many = (n, one, more = one + 's') => `${nf(n)} ${n === 1 ? one : more}`, away = { rel: 'noopener' }, FASTAPI = 'FastAPI', START = PROJECT[3][0];
-let docs = null, fastapi = null, turn = 0;
-const wait = text => fill(out, h('div', { class: 'row muted' }, h('span', { class: 'spin' }), ' ', text)), bad = text => fill(out, h('div', { class: 'note bad' }, text)), breath = () => new Promise(r => setTimeout(r, 20));
+const out = $('#out'), box = $('#question'), form = $('#form'), show = $('#show'), told = $('#told'), pages = stage($('#stage')), nf = n => n.toLocaleString('en-US'), many = (n, one, more = one + 's') => `${nf(n)} ${n === 1 ? one : more}`, away = { rel: 'noopener' }, START = box.defaultValue;
+let docs = null, fastapi = null, loading = null, kept = false, turn = 0, at = location.search;
+/** Writes the question and its project into the address. `at` is what stands there, which tells Back from a link to another part of this page. */
+const put = said => { const s = new URLSearchParams(said).toString(); history.replaceState(null, '', location.pathname + (s && '?' + s) + (PAGES[location.hash.slice(1)] ? location.hash : '')); at = location.search; };
+const busy = text => h('div', { class: 'answer row muted' }, h('span', { class: 'spin' }), ' ', text), breath = () => new Promise(r => setTimeout(r, 20));
+/** The light over the answer: 'on' when a page answers, 'dim' for the nearest one, 'off' without any. */
+const light = (kind, hits = []) => { show.dataset.light = kind; pages.light(hits); };
+const wait = text => { light('off'); told.textContent = ''; fill(out, busy(text)); }, bad = text => { light('off'); told.textContent = ''; fill(out, h('div', { class: 'answer bad', role: 'alert' }, text)); };
 
+/** The words of the question that a section speaks of, each with what stands there for it: the word itself, or others that mean the same. */
+const heard = (asked, s) => { const has = new Set(s.blocks.filter(b => b.kind !== 'code').flatMap(b => find.words(b.text, docs.finder.whole))); return find.asks(asked).map(w => [w, has.has(w) ? [w] : docs.finder.same(w).filter(o => has.has(o))]).filter(x => x[1].length); };
+const marked = (t, on) => { const l = []; let at = 0; for (const m of t.matchAll(find.WORD)) if (find.words(m[0], docs.finder.whole).some(w => on.has(w))) { l.push(t.slice(at, m.index), h('mark', {}, m[0])); at = m.index + m[0].length; } return [...l, t.slice(at)]; };
+/** The layer behind the field has the same text, gives the field its height, and marks the words that the answer has. */
+const echo = on => fill($('#ghost'), on ? marked(box.value, on) : box.value, '\u200b');
 /** A line of text in which the names of code stand between backticks. */
-const text = s => s.split(/(`[^`]+`)/).map((t, i) => (i % 2 ? h('code', {}, t.slice(1, -1)) : t));
-const draw = (blocks, numbers) => blocks.map(b => { if (b.kind === 'code') return h('pre', {}, b.text); const n = numbers?.get(b); return h('p', { class: b.kind === 'li' ? 'li' : null }, text(b.text), n && h('sup', { class: 'muted' }, ` [${n}]`)); });
-const link = (s, words = s.heading) => { const u = docs.link(s); return u ? h('a', { href: u, ...away, target: docs.local ? '_blank' : null }, text(words)) : text(words); };
-const where = s => `${s.heading === s.title ? s.title : `${s.title} › ${s.heading}`}${s.page && !s.heading.startsWith(s.named) ? `, ${s.named.toLowerCase()} ${s.page}` : ''}`;
-/** One section: its text up to a point, the rest on request. */
-const shown = (s, numbers) => { const { first, rest } = cut(s.blocks); return [draw(first, numbers), rest.length > 0 && h('details', {}, h('summary', {}, 'The rest of this section'), h('div', { class: 'stack doc' }, draw(rest)))]; };
+const text = (s, on) => s.split(/(`[^`]+`)/).map((t, i) => (i % 2 ? h('code', {}, t.slice(1, -1)) : on ? marked(t, on) : t));
+const draw = (blocks, on, numbers) => blocks.map(b => { if (b.kind === 'code') return h('pre', {}, b.text); const n = numbers?.get(b); return h('p', { class: b.kind === 'li' ? 'li' : null }, text(b.text, on), n && h('sup', {}, ` [${n}]`)); });
+const link = (s, words = s.heading, more) => { const u = docs.link(s); return u ? h('a', { href: u, ...away, target: docs.local ? '_blank' : null }, text(words), more) : text(words); };
+const leaf = s => s.page && !s.heading.startsWith(s.named) && `${s.named.toLowerCase()} ${s.page}`, where = s => [s.heading === s.title ? s.title : `${s.title} › ${s.heading}`, leaf(s)].filter(Boolean).join(', ');
+/** One section: its text up to a point, the rest on request. A short one stands there large. */
+const shown = (s, asked, numbers) => { const { first, rest } = cut(s.blocks), on = new Set(heard(asked, s).flatMap(x => x[1])); return [h('div', { class: 'doc part', style: `--n:${first.reduce((n, b) => n + b.text.length, 0)}` }, draw(first, on, numbers)), rest.length > 0 && h('details', {}, h('summary', {}, 'The rest of this section'), h('div', { class: 'doc' }, draw(rest, on)))]; };
+const leads = () => h('svg', { class: 'icon', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d: 'M8 16 16 8M9.5 8H16v6.5' }));
 
 /** The words of a question as they were written, for the stems that the ranking works with. */
 const written = (question, stems) => [...new Set((question.match(find.WORD) || []).filter(w => stems.includes(find.asks(w)[0])))];
 const quoted = l => l.map(w => `“${w}”`).join(l.length === 2 ? ' and ' : ', ');
+/** How much there is to look through, in words. A single file is told by its parts. */
+const amount = d => (d.count > 1 ? many(d.count, d.local ? 'file' : 'page') : many(d.n, 'part'));
+/** The line over the sheets. A screen reader hears the heading of the answer with it. */
+const tell = (line, s) => fill(told, line, s && h('span', { class: 'vh' }, ` ${s.heading.replace(/`/g, '')}`));
 
-function answer() {
+/** `example` is the first question, which nobody asked: it leaves the address alone and says what FastAPI is. */
+function answer(example = false) {
   const question = box.value.trim().slice(0, 300), mine = ++turn; if (!docs || !question) return; const english = inGreek(docs.finder.df) ? null : inEnglish(question), asked = english ?? question, hits = docs.finder.search(asked, 4), c = docs.finder.covers(asked, hits), lost = written(asked, c.missing);
-  const q = new URLSearchParams(docs.repo ? { repo: docs.repo, q: question } : { q: question }); if (!docs.local) history.replaceState(null, '', '?' + q);
-  if (!hits.length) return fill(out, h('div', { class: 'panel stack' }, h('h2', {}, question), h('p', {}, NO_ANSWER), h('p', { class: 'muted small' }, /[a-z]/i.test(question) ? 'No page has a word of this question.' : 'The documentation is in English. Ask in English as well.')));
-  const [best, ...others] = hits, list = passages(hits.slice(0, 3), docs.link), numbers = new Map(list.map(x => [x.block, x.n])), s = best.section, also = best.more.filter(x => x !== best.code);
+  if (!docs.local && !example) put(docs.repo ? { repo: docs.repo, q: question } : { q: question });
+  echo(new Set([hits[0]?.section, hits[0]?.code].filter(Boolean).flatMap(x => heard(asked, x).map(w => w[0])))); light(!hits.length ? 'off' : c.sure ? 'on' : 'dim', hits); if (!hits.length) { tell(`None of the ${amount(docs)} has a word of this question.`); return fill(out, h('article', { class: 'answer' }, h('h2', {}, NO_ANSWER), h('p', { class: 'muted' }, /[a-z]/i.test(question) || inGreek(docs.finder.df) ? 'Try other words, or ask another document.' : 'The documentation is in English. Ask in English as well.'))); }
+  tell(docs.n < 2 ? '' : !c.sure ? `Nothing fits well. This is the nearest of ${amount(docs)}.` : example ? `FastAPI is a toolkit for programmers. Of its ${amount(docs)}, this one fits best.` : `Of ${amount(docs)}, this one fits best.`, hits[0].section);
+  const [best, ...others] = hits, list = passages(hits.slice(0, 3), docs.link), numbers = new Map(list.map(x => [x.block, x.n])), s = best.section, also = best.more.filter(x => x !== best.code), over = [s.heading !== s.title && s.title, docs.local && s.path !== s.title && s.path, leaf(s)].filter(Boolean).join(', ');
   // Chrome keeps a language model on some devices. Only there does the part that writes with it have to be loaded.
-  const own = h('div', { hidden: true }); if (c.sure && 'LanguageModel' in globalThis) import('../tsearch/writer.js').then(({ writer }) => { if (mine === turn) { own.hidden = false; own.append(writer({ rules: SMALL_RULES, prompt: smallPrompt(asked, list), list, more: question, live: () => mine === turn })); } }).catch(() => {});
+  const own = h('div', { class: 'written', hidden: true }); if (c.sure && 'LanguageModel' in globalThis) import('../tsearch/writer.js').then(({ writer }) => { if (mine === turn) { own.hidden = false; own.append(writer({ rules: SMALL_RULES, prompt: smallPrompt(asked, list), list, more: question, live: () => mine === turn })); } }).catch(() => {});
   fill(out,
-    h('article', { class: 'panel stack doc' }, h('h2', {}, question), english && h('p', { class: 'muted small' }, `This documentation is in English, so these words were searched: ${english}.`),
-      !c.sure && h('div', { class: 'note' }, h('b', {}, NO_ANSWER), lost.length ? ` The nearest page does not speak of ${quoted(lost)}. It is below, in case it helps.` : ' The nearest page is below, in case it helps.'),
-      own,
-      h('h3', {}, link(s, where(s))), shown(s, numbers),
-      best.code && [h('h3', {}, link(best.code, where(best.code))), shown(best.code, numbers)],
-      also.length > 0 && h('p', { class: 'small muted' }, 'On the same page: ', also.map((x, i) => [i > 0 && ', ', link(x)])),
-      h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: () => copy(promptFor(docs.name, question, hits.slice(0, 3), docs.link)) }, 'Copy the question with its sources'), h('span', { class: 'muted small' }, 'to paste into Claude, with the rules of the first version'))),
-    others.length > 0 && [h('h3', {}, 'Other pages that may help'), others.map(x => h('details', { class: 'panel' }, h('summary', {}, h('span', {}, text(where(x.section)))), h('div', { class: 'stack doc', style: 'margin-top:10px' }, h('p', { class: 'small' }, link(x.section, 'Open the page')), shown(x.section, numbers), x.code && [h('h3', {}, link(x.code)), shown(x.code, numbers)])))],
-    h('p', { class: 'muted small' }, `Word for word from ${docs.about}. Which section is shown is decided by the words of the question, in this browser. The question is not sent anywhere.`));
+    h('article', { class: 'answer', lang: inGreek(docs.finder.df) ? 'el' : null }, !c.sure && h('p', { class: 'unsure' }, h('b', {}, NO_ANSWER), lost.length ? ` The nearest page does not speak of ${quoted(lost)}. It is below, in case it helps.` : ' The nearest page is below, in case it helps.'), english && h('p', { class: 'muted small' }, `This documentation is in English, so these words were searched: ${english}.`), own,
+      over && h('p', { class: 'over' }, text(over)), h('h2', {}, link(s, s.heading, leads())), shown(s, asked, numbers),
+      best.code && [h('h3', {}, link(best.code)), shown(best.code, asked, numbers)],
+      also.length > 0 && h('p', { class: 'small muted' }, 'On the same page: ', also.map((x, i) => [i > 0 && ', ', link(x)]))),
+    h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: () => copy(promptFor(docs.name, question, hits.slice(0, 3), docs.link)) }, 'Copy it for Claude'), h('span', { class: 'muted small' }, 'with these passages and the rule to use nothing else')),
+    others.length > 0 && h('section', { class: 'others' }, h('h3', {}, 'Other pages that may help'), others.map(x => h('details', {}, h('summary', {}, h('span', {}, text(where(x.section)))), h('div', {}, docs.link(x.section) && h('p', { class: 'small' }, link(x.section, 'Open the page')), shown(x.section, asked, numbers), x.code && [h('h4', {}, link(x.code)), shown(x.code, asked, numbers)])))),
+    h('p', { class: 'muted small' }, `Word for word from ${docs.about}${docs === fastapi ? `, ${amount(docs)} in ${many(docs.n, 'section')}` : ''}. The words of the question decide which part is shown. That happens in this browser, and the question is not sent anywhere.`));
 }
 async function copy(t) { try { await navigator.clipboard.writeText(t); toast('Copied. Paste it into Claude.'); } catch { fill($('#copied') || out.appendChild(h('div', { id: 'copied' })), h('label', { class: 'f' }, 'The browser did not allow copying. Take it from here:', h('textarea', { rows: 10, readonly: true, value: t }))); } }
 
-const place = n => (n === null ? '' : n === 1 ? 'first' : n ? `${n}${n === 2 ? 'nd' : 'rd'}` : 'not in three'), metric = (k, v) => h('div', {}, h('dt', {}, k), h('dd', {}, v));
-async function test() {
-  turn++; wait('Asking the questions'); await breath(); const d = await first(), one = new find.First(d.raw.pages), sets = [['Never looked at while the ranking was made', HELD], ['The project’s own eight', PROJECT], ['Used to make the ranking', TUNED]].map(([name, l]) => ({ name, l: trial(l, d.finder, one, find) })), held = sums(sets[0].l), all = sums(sets.flatMap(x => x.l)); history.replaceState(null, '', location.pathname + '#results');
-  const page = path => h('a', { href: urlOf({ path }, d.raw), ...away }, path.replace(/\.md$/, ''));
-  fill(out, h('h2', {}, 'How often it finds the right page'), h('p', { class: 'muted' }, `${all.asked + all.none} questions in a user’s words, each with the page of FastAPI’s documentation that holds the answer, chosen by hand. The first version is the keyword search of episode 1. Both were run just now in your browser.`),
-    h('dl', { class: 'metrics', style: 'margin:0' }, metric('Right page first, first version', `${held.firstTop} of ${held.asked}`), metric('Right page first, now', `${held.nowTop} of ${held.asked}`), metric('Among the first three, first version', `${held.firstThree} of ${held.asked}`), metric('Among the first three, now', `${held.nowThree} of ${held.asked}`)),
-    h('p', { class: 'small muted' }, `These four count only the ${held.asked} questions that were kept aside until the ranking was done. Of them ${held.silent} got “${NO_ANSWER}” although the page exists; for ${held.near} of them it is the nearest page, which is shown below that line. Of the ${held.none} questions there that the documentation cannot answer, ${held.talked === 0 ? 'none got' : many(held.talked, 'got', 'got')} an answer all the same. Some things were changed after the first count, which gave ${COUNTED[0]} and ${COUNTED[1]}: links no longer count as words, “two” also means several, a heading “What is …” answers such a question, a page about testing comes later unless the question is about tests, and a few more words are known to mean the same.`),
-    sets.map(({ name, l }) => [h('h3', {}, name), h('div', { class: 'tw' }, h('table', {}, h('thead', {}, h('tr', {}, ['Question', 'Now', 'Answered', 'First version', 'Right page'].map(t => h('th', {}, t)))), h('tbody', {}, l.map(x => h('tr', {}, h('td', {}, h('button', { class: 'linkish', type: 'button', onclick: () => ask(x.question) }, x.question)), h('td', {}, x.want ? h('span', { class: `tag ${x.now === 1 ? 'good' : x.now ? 'warn' : 'bad'}` }, place(x.now)) : ''), h('td', {}, x.sure === Boolean(x.want) ? (x.sure ? 'yes' : 'no, rightly') : h('span', { class: 'tag bad' }, x.sure ? 'yes, wrongly' : 'no')), h('td', {}, place(x.first)), h('td', { class: 'small' }, x.want ? page(x.want[0]) : 'the docs have none'))))))]),
-    h('p', { class: 'small muted' }, 'In episode 1 Claude wrote the answers from the five sections that the first version found. Read by hand, of the eight answers two were full, three partial, two missing although the documentation has them, and one rightly said that it did not know. ', h('a', { href: 'https://github.com/theoko/llm-app-build/tree/main/runs', ...away }, 'The recorded run'), '. The present page has not been graded that way: it shows the documentation itself.'));
+// ---------- how good is it ----------
+const place = n => (n === null ? '' : n === 1 ? 'first' : n ? `${n}${n === 2 ? 'nd' : 'rd'}` : 'not in three');
+/** One sheet for each question, the good ones first: pink for the right page in first place, a line around it for the second and third, grey for none. */
+const tally = (name, l) => { const top = l.filter(n => n === 1).length, three = l.filter(Boolean).length; return h('div', { class: 'tally' }, h('h3', {}, name), h('div', { 'aria-hidden': 'true' }, l.map((_, i) => h('i', { class: i < top ? 'hit' : i < three ? 'near' : null }))), h('p', {}, h('b', {}, `${top} of ${l.length}`), ` in first place, ${three} among the first three`)); };
+let tested = false;
+async function test(page) {
+  if (tested) return; const top = h('header', { class: 'hello' }, h('h1', { tabindex: -1 }, 'How good ', h('i', {}, 'is it?')), h('p', { class: 'sub' }, `${PROJECT.length + TUNED.length + HELD.length} questions in a user’s words, each with the page of FastAPI’s documentation that holds the answer, chosen by hand. They run in your browser each time this page opens.`)); fill(page, top, busy('Asking the questions')); await breath();
+  const d = await first(), one = new find.First(d.raw.pages), sets = [['Never looked at while the ranking was made', HELD], ['The eight that the project began with', PROJECT], ['Used to make the ranking', TUNED]].map(([name, l]) => ({ name, l: trial(l, d.finder, one, find) })), held = sums(sets[0].l), kept = sets[0].l.filter(x => x.want);
+  const at = path => h('a', { href: urlOf({ path }, d.raw), ...away }, path.replace(/\.md$/, ''));
+  fill(page, top, h('section', { class: 'band' }, h('div', {}, h('h2', {}, 'Is the right page first?'), h('p', {}, `Only the ${held.asked} questions that were kept aside until the ranking was done count here.`)), h('div', { class: 'stack' }, tally('A plain keyword search, the first version', kept.map(x => x.first)), tally('Now', kept.map(x => x.now)))),
+    h('section', { class: 'band' }, h('div', {}, h('h2', {}, 'Does it know when it does not know?')), h('div', { class: 'stack' }, h('p', {}, `Of these ${held.asked}, ${held.silent} got “${NO_ANSWER}” although the page exists. For ${held.near} of them it is the nearest page, which is shown below that line. Of the ${held.none} questions there that the documentation cannot answer, ${held.talked === 0 ? 'none got' : many(held.talked, 'got', 'got')} an answer all the same.`), h('p', { class: 'muted small' }, `Some things were changed after the first count, which gave ${COUNTED[0]} and ${COUNTED[1]}: links no longer count as words, “two” also means several, a heading “What is …” answers such a question, a page about testing comes later unless the question is about tests, and a few more words are known to mean the same.`))),
+    h('section', { class: 'band' }, h('div', {}, h('h2', {}, 'Every question'), h('p', {}, 'Press one to see its answer.')), h('div', { class: 'folds' }, sets.map(({ name, l }) => h('details', {}, h('summary', {}, h('span', {}, name, h('small', {}, many(l.length, 'question')))), h('div', { class: 'tw' }, h('table', {}, h('thead', {}, h('tr', {}, ['Question', 'Now', 'Answered', 'First version', 'Right page'].map(t => h('th', {}, t)))), h('tbody', {}, l.map(x => h('tr', {}, h('td', {}, h('button', { class: 'linkish', type: 'button', onclick: () => ask(x.question) }, x.question)), h('td', {}, x.want ? h('span', { class: `tag ${x.now === 1 ? 'good' : x.now ? 'warn' : 'bad'}` }, place(x.now)) : ''), h('td', {}, x.sure === Boolean(x.want) ? (x.sure ? 'yes' : 'no, rightly') : h('span', { class: 'tag bad' }, x.sure ? 'yes, wrongly' : 'no')), h('td', {}, place(x.first)), h('td', { class: 'small' }, x.want ? at(x.want[0]) : 'the docs have none')))))))))),
+    h('section', { class: 'band' }, h('div', {}, h('h2', {}, 'The first version')), h('p', { class: 'muted' }, 'It was a Python program, and Claude wrote the answers from the five sections that it found. Read by hand, of its eight answers two were full, three partial, two missing although the documentation has them, and one rightly said that it did not know. ', h('a', { href: 'https://github.com/theoko/llm-app-build/tree/main/runs', ...away }, 'The recorded run'), '. This page has not been graded that way: it shows the documentation itself.'))); tested = true;
 }
 
-function ask(q) { box.value = q; (async () => { if (docs !== fastapi) use(await first()); answer(); scrollTo({ top: 0 }); })(); }
+// ---------- which document ----------
+/** The top of the answer in sight: beside the question, or on a phone under it. */
+const up = () => { if (matchMedia('(max-width:999px)').matches) { box.blur(); form.scrollIntoView(); } else scrollTo(0, 0); };
+const failed = e => bad(`The documentation did not load: ${e.message}. Try again in a while.`);
+function ask(q) { box.value = q; (async () => { if (docs !== fastapi || !docs) use(await first()); if (PAGES[location.hash.slice(1)]) { history.pushState(null, '', location.pathname); here(true); } answer(); up(); })().catch(failed); }
 const made = (raw, more, all = sections(raw.pages, raw.code)) => ({ raw, all, count: raw.pages?.length, finder: new find.Finder(all, more.local ? EVERYDAY : []), n: all.length, ...more });
-async function first() { if (fastapi) return fastapi; const r = await fetch(new URL('../assets/vendor/fastapi-docs/docs.json', import.meta.url), { signal: AbortSignal.timeout(60000) }); if (!r.ok) throw new Error(`the server answered ${r.status}`); const raw = await r.json(); return (fastapi = made(raw, { name: FASTAPI, link: s => urlOf(s, raw), about: `the documentation of FastAPI, version ${raw.commit.slice(0, 7)}, MIT License`, licence: { note: 'Written by Sebastián Ramírez and contributors, MIT License.', file: new URL('../assets/vendor/fastapi-docs/LICENSE', import.meta.url) } })); }
-function use(d) { docs = d; fill($('#which'), h('b', {}, d.name), h('span', { class: 'muted' }, `, ${many(d.count, d.local ? 'file' : 'page')} in ${many(d.n, 'section')}`), d.note && h('span', { class: 'muted' }, `. ${d.note}`)); $('#back').hidden = d === fastapi; $('#examples').hidden = d !== fastapi; }
+/** The documentation of FastAPI, fetched once. After a failure the next question tries it again. */
+const first = () => (loading ||= (async () => { const r = await fetch(new URL('../assets/vendor/fastapi-docs/docs.json', import.meta.url), { signal: AbortSignal.timeout(60000) }); if (!r.ok) throw new Error(`the server answered ${r.status}`); const raw = await r.json(); return (fastapi = made(raw, { name: 'FastAPI', link: s => urlOf(s, raw), about: `the documentation of FastAPI, version ${raw.commit.slice(0, 7)}, MIT License`, licence: { note: 'Written by Sebastián Ramírez and contributors, MIT License.', file: new URL('../assets/vendor/fastapi-docs/LICENSE', import.meta.url) } })); })().catch(e => { loading = null; throw e; }));
+function use(d) {
+  docs = d; pages.show(d.all); const own = d !== fastapi; $('#examples').hidden = $('#more').hidden = own; $('#which').hidden = !own; fill($('#which')); if (own) fill($('#which'), h('b', {}, d.name), `, ${many(d.count, d.local ? 'file' : 'page')} in ${many(d.n, 'section')}`, d.note && `. ${d.note}`);
+  $('#back').setAttribute('aria-pressed', !own); for (const [id, on] of [['#files', d.local && !d.folder], ['#dir', d.folder]]) $(id).parentNode.classList.toggle('on', Boolean(on)); $('#project').classList.toggle('on', Boolean(d.repo));
+}
 async function repository(input, folder = '') {
   const r = repoOf(input); if (!r) return toast('Write owner/name, such as pallets/flask, or paste its address on GitHub.'); if (folder) r.folder = folder.replace(/^\/+|\/+$/g, ''); const name = `${r.owner}/${r.repo}`, mine = ++turn;
   try {
@@ -65,28 +94,48 @@ async function repository(input, folder = '') {
     use(made(raw, { name, repo: [name, r.ref !== 'HEAD' ? `tree/${r.ref}` : '', r.folder].filter(Boolean).join('/'), link: s => urlOf(s, raw), about: `the Markdown files of ${name} on GitHub, read just now`, note: [got.left && `${nf(got.left)} more files were left out, so give a folder to narrow it down`, got.failed && `${many(got.failed, 'file')} did not load`, got.partial && 'GitHub gave only a part of the list of files'].filter(Boolean).join('. ') }, chapters(sections(raw.pages)))); return true;
   } catch (e) { if (mine === turn) bad(`${name} was not read: ${e.name === 'TimeoutError' ? 'it took too long' : e.message}.`); }
 }
-const ready = () => { if (box.value.trim()) return answer(); fill(out, h('div', { class: 'empty' }, docs.count === 1 || !docs.local ? `${docs.name} is read. Ask something about it.` : `${nf(docs.count)} files are read. Ask something about them.`)); box.focus(); };
+/** `fresh` is a document that somebody has just chosen: the old question goes, unless it was asked while the document was still being read. */
+const ready = fresh => { if (fresh) put(docs.repo ? { repo: docs.repo } : {}); if (fresh && !kept) box.value = ''; kept = false; if (box.value.trim()) return answer(); light('off'); echo(); tell(docs.n < 2 ? '' : `These are the ${amount(docs)}.`); fill(out, h('div', { class: 'answer' }, h('h2', {}, docs.count === 1 || !docs.local ? `${docs.name} is read.` : `${nf(docs.count)} files are read.`), h('p', { class: 'muted' }, `Ask something about ${docs.count === 1 || !docs.local ? 'it' : 'them'}.`))); box.focus(); };
 
-$('#form').addEventListener('submit', e => { e.preventDefault(); if (!docs) return toast('The documentation is still loading.'); if (!box.value.trim()) return toast('Write a question.'); answer(); });
-$('#examples').append(...PROJECT.map(([q]) => h('button', { class: 'linkish', type: 'button', onclick: () => ask(q) }, q)));
-$('#test').addEventListener('click', () => test().then(() => out.scrollIntoView({ block: 'start' })).catch(e => bad(`The test did not run: ${e.message}.`)));
-const connect = async () => { turn++; const { claudePage } = await import('./claude-page.js'); claudePage(out, async () => (await first()).raw, () => box.value.trim().slice(0, 300) || START); history.replaceState(null, '', location.pathname + '#connect'); };
-$('#claude').addEventListener('click', () => connect().then(() => out.scrollIntoView({ block: 'start' })).catch(e => bad(`This part did not load: ${e.message}.`)));
-$('#github').addEventListener('submit', async e => { e.preventDefault(); if (await repository($('#repo').value, $('#folder').value)) { box.value = ''; ready(); } });
+form.addEventListener('submit', e => { e.preventDefault(); if (!box.value.trim()) return toast('Write a question.'); if ($('.spin', out)) { kept = true; return toast('Still reading. Your question is answered as soon as that is done.'); } if (!docs) return ask(box.value); answer(); up(); });
+box.addEventListener('input', () => echo()); box.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
+// Whoever comes into the field wants to ask something else: what stands there is chosen, so that typing replaces it.
+box.addEventListener('focus', () => setTimeout(() => box.select()));
+$('#eight').append(...PROJECT.map(([q]) => h('button', { class: 'linkish', type: 'button', onclick: () => ask(q) }, q))); for (const b of $$('[data-q]')) b.addEventListener('click', () => ask(b.textContent));
+$('#project').addEventListener('click', e => { const f = $('#github'); f.hidden = !f.hidden; e.currentTarget.setAttribute('aria-expanded', !f.hidden); if (!f.hidden) $('#repo').focus(); });
+$('#github').addEventListener('submit', async e => { e.preventDefault(); if (await repository($('#repo').value, $('#folder').value)) { $('#github').hidden = true; $('#project').setAttribute('aria-expanded', false); ready(true); } });
 let opened = new Map();
 /** A PDF of the visitor can be opened at the page that answers. Other files are only shown as text: a web page of theirs must not run as a part of this site. */
 const sheet = s => { const f = opened.get(s.path); if (!f || !s.page || !/\.pdf$/i.test(s.path)) return ''; f.url ||= URL.createObjectURL(new Blob([f.file], { type: 'application/pdf' })); return `${f.url}#page=${s.page}`; };
 async function mine(e) {
-  const l = [...e.target.files].map(file => ({ file, path: file.webkitRelativePath || file.name, size: file.size, bytes: async () => new Uint8Array(await file.arrayBuffer()) })), folder = l[0]?.path.includes('/') ? l[0].path.split('/')[0] : ''; e.target.value = ''; if (!l.length) return; const now = ++turn; wait('Reading your files');
+  const l = [...e.target.files].map(file => ({ file, path: file.webkitRelativePath || file.name, size: file.size, bytes: async () => new Uint8Array(await file.arrayBuffer()) })), folder = l[0]?.path.includes('/') ? l[0].path.split('/')[0] : ''; e.target.value = ''; if (!l.length) return; const now = ++turn; wait('Reading your files'); up();
   try {
     const { readAll } = await import('./own.js'), got = await readAll(l, { said: (n, of) => now === turn && wait(`Reading your files: ${nf(n)} of ${nf(of)}`) }); if (now !== turn) return; const why = got.bad.map(x => `${x.path}: ${x.why}`); if (!got.all.length) return bad(why.length ? `No text could be read. ${why.slice(0, 3).join(' ')}` : 'There is no document among these files.');
-    for (const f of opened.values()) if (f.url) URL.revokeObjectURL(f.url); opened = new Map(l.map(f => [f.path, f])); history.replaceState(null, '', location.pathname);
-    use(made({}, { name: got.count === 1 ? got.all[0].title : folder || 'Your files', count: got.count, local: true, link: sheet, about: 'your files, which stay on this device', saved: got.count === 1 ? got.all[0].title : folder || 'the files', note: [got.left && `${many(got.left, 'more file')} left out, because there are too many`, why.length > 0 && `Not read: ${why.slice(0, 5).join(' ')}${why.length > 5 ? ` And ${why.length - 5} more.` : ''}`].filter(Boolean).join('. ') }, got.all)); box.value = ''; ready();
+    for (const f of opened.values()) if (f.url) URL.revokeObjectURL(f.url); opened = new Map(l.map(f => [f.path, f]));
+    use(made({}, { name: got.count === 1 ? got.all[0].title : folder || 'Your files', count: got.count, local: true, folder, link: sheet, about: 'your files, which stay on this device', saved: got.count === 1 ? got.all[0].title : folder || 'the files', note: [got.left && `${many(got.left, 'more file')} left out, because there are too many`, why.length > 0 && `Not read: ${why.slice(0, 5).join(' ')}${why.length > 5 ? ` And ${why.length - 5} more.` : ''}`].filter(Boolean).join('. ') }, got.all)); ready(true);
   } catch (x) { if (now === turn) bad(`Your files were not read: ${x.message}.`); }
 }
-for (const id of ['files', 'dir']) $('#' + id).addEventListener('change', mine);
-const take = async () => { if (!docs) return toast('The documentation is still loading.'); turn++; const d = docs, { takePage } = await import('./take-page.js'); takePage(out, { name: d.name, about: d.saved || d.about.replace(', read just now', ''), all: d.all, link: d.link, greek: inGreek(d.finder.df), everyday: Boolean(d.local), repo: d.repo, licence: d.licence, questions: d === fastapi ? PROJECT.slice(0, 3).map(x => x[0]) : [] }); };
-$('#take').addEventListener('click', () => take().then(() => out.scrollIntoView({ block: 'start' })).catch(e => bad(`This part did not load: ${e.message}.`)));
-$('#back').addEventListener('click', async () => { use(await first()); box.value = START; answer(); });
-const q = new URLSearchParams(location.search); box.value = (q.get('q') || '').slice(0, 300);
-try { if (q.get('repo')) { if (await repository(q.get('repo').slice(0, 200))) ready(); } else { wait('Loading the documentation'); use(await first()); if (location.hash === '#results') await test(); else if (location.hash === '#connect') await connect(); else { box.value ||= START; answer(); } } } catch (e) { bad(`The documentation did not load: ${e.message}. Try again in a while.`); }
+for (const id of ['files', 'dir']) $('#' + id).addEventListener('change', mine); $('#open').addEventListener('click', () => $('#files').click());
+$('#back').addEventListener('click', () => first().then(d => { use(d); box.value = START; put({}); answer(true); }, failed));
+
+// ---------- pages, light and dark ----------
+const connect = async page => { const { claudePage } = await import('./claude-page.js'); claudePage(page, async () => (await first()).raw, () => box.value.trim().slice(0, 300) || START); };
+const take = async page => { if (docs && page.of === docs) return; if (!docs) { fill(page, busy('Loading the documentation')); await began; if (!docs) use(await first()); } const d = docs, { takePage } = await import('./take-page.js'); takePage(page, { name: d.name, about: d.saved || d.about.replace(', read just now', ''), all: d.all, link: d.link, greek: inGreek(d.finder.df), everyday: Boolean(d.local), repo: d.repo, licence: d.licence, questions: d === fastapi ? PROJECT.slice(0, 3).map(x => x[0]) : [] }); page.of = d; };
+const PAGES = { __proto__: null, take, connect, results: test };
+let open = '';
+/** Shows the page that the address names. What stands on the others stays there. */
+async function here(moved = false) {
+  const name = location.hash.slice(1), at = PAGES[name] ? name : 'ask', page = $(`[data-page=${at}]`); if (at === open) return; open = at; for (const s of $$('[data-page]')) s.hidden = s !== page; for (const a of $$('#links a')) if (a.hash === `#${at}`) { a.setAttribute('aria-current', 'page'); a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 40; } else a.removeAttribute('aria-current');
+  if (moved) scrollTo(0, 0); try { await PAGES[at]?.(page); } catch (e) { fill(page, h('p', { class: 'note bad', role: 'alert' }, `This part did not load: ${e.message}. Try again in a while.`)); } if (moved) $('h1', page)?.focus({ preventScroll: true });
+}
+const root = document.documentElement, system = matchMedia('(prefers-color-scheme:light)'), look = t => { root.dataset.theme = t; $('#theme').setAttribute('aria-label', `Switch to the ${t === 'light' ? 'dark' : 'light'} theme`); $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim(); pages.draw(); };
+look(root.dataset.theme); $('#theme').addEventListener('click', () => { const t = root.dataset.theme === 'light' ? 'dark' : 'light'; look(t); try { localStorage.setItem('supportbot:theme', t); } catch { /* private window: lasts for this page */ } }); system.addEventListener('change', () => { try { if (localStorage.getItem('supportbot:theme')) return; } catch { /* no storage, no choice */ } look(system.matches ? 'light' : 'dark'); });
+
+const q = new URLSearchParams(location.search); box.value = (q.get('q') || '').slice(0, 300) || (q.get('repo') ? '' : START); echo();
+const began = (async () => { try { if (q.get('repo') && await repository(q.get('repo').slice(0, 200))) return ready(); use(await first()); if ($('.answer.bad')) return; box.value ||= START; answer(!q.get('q') && !kept); kept = false; } catch (e) { failed(e); } })();
+for (const e of ['hashchange', 'popstate']) addEventListener(e, () => here(true)); here();
+// Back and Forward bring the question that the address names, and its document. What the visitor's own files answer is in no address.
+addEventListener('popstate', () => {
+  const to = docs && !docs.local && asksFor(location.search, at, docs.repo, START); at = location.search; if (to?.load) return location.reload();
+  if (to && to.q !== box.value.trim()) { box.value = to.q; answer(to.example); }
+});

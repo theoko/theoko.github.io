@@ -26,7 +26,5 @@ export function role(r) {
 }
 /** A point of a half circle around 0, 0 that starts at the left with 0 and ends at the right with 100. */
 export function onDial(v, r) { const a = Math.PI * (1 - Math.max(0, Math.min(100, v)) / 100); return [+(r * Math.cos(a)).toFixed(2), +(-r * Math.sin(a)).toFixed(2)]; }
-/** The piece of that half circle from a to b, as an SVG path. */
-export const arc = (a, b, r) => `M${onDial(a, r).join(' ')}A${r} ${r} 0 0 1 ${onDial(b, r).join(' ')}`;
 /** How far the last value of [[day, value], …] is from the first, as a share. */
 export const change = l => (l?.length > 1 && l[0][1] ? l.at(-1)[1] / l[0][1] - 1 : null);

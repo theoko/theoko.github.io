@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { pair, pairHeadline, pairSays, pairs, side } from '../argus/pair.js';
+import { pair, pairHeadline, pairSays, pairs, same, side } from '../argus/pair.js';
 import { change, forgetAll, headline, papers, says, show, span, trend, views } from '../argus/trend.js';
 
 const now = new Date('2026-12-22T10:00:00Z'), rows = o => Object.entries(o).map(([y, n]) => ({ y: +y, n, v: n }));
@@ -15,7 +15,7 @@ test('the last full year is compared with five years before, and chance is not c
 test('the sentences say what was counted', () => {
   const c = (a, b, counted) => change(rows({ 2020: a, 2025: b }), counted, now); assert.equal(says(c(100, 440, true)), '440 in 2025, 100 in 2020. 4.4 times as many.'); assert.equal(says(c(4000, 1000)), '1,000 in 2025, 4,000 in 2020. Down by 75%.'); assert.equal(says(c(0, 102, true)), '102 in 2025, 0 in 2020.'); assert.match(says(c(1000, 1001)), /About the same\.$/); assert.match(says(c(1, 2, true)), /^Too few/); assert.match(says(change([], false, now)), /no number for 2020/);
   assert.equal(show(0.1313), '0.13'); assert.equal(show(5.79), '5.8'); assert.equal(show(12345.6), '12,346'); assert.equal(show(0), '0');
-  const w = (p, s, v) => headline({ papers: { way: p }, stories: { way: s }, views: { way: v } }); assert.equal(w('up', 'up', 'up'), 'More than five years ago: papers, Hacker News and Wikipedia views.'); assert.equal(w('up', 'few', 'down'), 'Up in papers, down in Wikipedia views, compared with five years ago.'); assert.equal(w('few', 'few', 'none'), 'Too little is written about it to say.'); assert.equal(w('same', 'few', 'few'), 'About the same as five years ago: papers.'); assert.equal(w('down', 'few', 'few'), 'Less than five years ago: papers.');
+  const w = (p, s, v) => headline({ papers: { way: p }, stories: { way: s }, views: { way: v } }); assert.equal(w('up', 'up', 'up'), 'Up in papers, Hacker News and Wikipedia views, compared with five years ago.'); assert.equal(w('up', 'few', 'down'), 'Up in papers, down in Wikipedia views, compared with five years ago.'); assert.equal(w('few', 'few', 'none'), 'Too little is written about it to say.'); assert.equal(w('same', 'few', 'few'), 'About the same as five years ago: papers.'); assert.equal(w('down', 'few', 'few'), 'Down in papers, compared with five years ago.');
 });
 test('of two phrases the last full year says which one leads, since when, and chance is no lead', () => {
   const l = a => a.map((n, i) => ({ y: 2026 - a.length + 1 + i, n, v: n })), says = (a, b, id = 'stories') => pairSays(id, pair(l(a), l(b), id !== 'views', now), ['tea', 'coffee']); let c = pair(l([10, 40, 500, 900, 1]), l([200, 220, 230, 240, 9999]), true, now); assert.deepEqual([c.way, c.times, c.since, c.y, c.always], ['a', 3.75, 2024, 2025, false]);
@@ -24,6 +24,7 @@ test('of two phrases the last full year says which one leads, since when, and ch
   const w = (p, s, v) => pairHeadline({ papers: { way: p }, stories: { way: s }, views: { way: v } }, ['tea', 'coffee']); assert.equal(w('a', 'b', 'even'), '“tea” leads in papers, “coffee” in Hacker News. Level in Wikipedia views.'); assert.equal(w('b', 'few', 'b'), '“coffee” is ahead of “tea” in papers and Wikipedia views.'); assert.equal(w('few', 'even', 'none'), 'Both are about level: Hacker News.'); assert.match(w('few', 'few', 'none'), /^Too little/);
   assert.deepEqual(side(l([1, 2, 3]), l([8, 9])), { years: [2024, 2025, 2026], a: [1, 2, 3], b: [null, 8, 9] }); assert.deepEqual(Object.keys(pairs({ papers: { rows: l([50, 60]) }, stories: { error: 'x' }, views: { none: 'n' } }, { papers: { rows: l([5, 6]) }, stories: { rows: l([1]) }, views: { rows: l([1]) } }, now)), ['papers']);
 });
+test('a phrase is not compared with itself, however it is written', () => { assert.ok(same('Murphy’s law', " murphy's Law ")); assert.ok(!same('café', 'cafe')); assert.ok(!same('tea', 'teas')); });
 test('each place is asked for the exact phrase, and one that fails does not stop the others', async () => {
   forgetAll(); const asked = [], json = (o, status = 200) => ({ ok: status < 400, status, url: '', json: async () => o }); let hn = 200, page = { title: 'Made-up thing' };
   const fetcher = async u => { asked.push(decodeURIComponent(u)); if (/openalex/.test(u)) return json({ group_by: /filter/.test(u) ? [{ key: '2020', count: 100 }, { key: '2025', count: 900 }] : [{ key: '2020', count: 1e6 }, { key: '2025', count: 1e6 }] }); if (/algolia/.test(u)) return json({ nbHits: 30 }, hn); if (/api\.php/.test(u)) return json({ query: { pages: [page] } }); return json({ items: [2020, 2025].map(y => ({ timestamp: y + '010100', views: 500 })) }); };

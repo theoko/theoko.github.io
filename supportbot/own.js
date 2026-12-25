@@ -2,6 +2,8 @@
 import { FileError, LIMIT, letters, readFile } from '../tsearch/files.js';
 import { chapters, sections } from './docs.js';
 
+/** Some PDFs write fi, fl and ff as one sign. Nobody types it, so it becomes letters again. */
+const clean = s => s.normalize('NFC').replace(/[\ufb00-\ufb06]/g, c => c.normalize('NFKC'));
 const ending = path => (/\.([a-z0-9]{1,8})$/i.exec(path)?.[1] || '').toLowerCase(), base = path => path.split('/').pop(), flat = s => s.replace(/\s+/g, ' ').trim();
 export const READS = /\.(?:md|mdx|markdown|txt|rst|html?|xhtml|pdf|docx|pptx|xlsx|od[tps]|epub)$/i;
 /** The longest section, in characters, and how many files and bytes are read at once. */
@@ -41,7 +43,7 @@ export async function read(path, bytes) {
   if (/^(?:md|mdx|markdown)$/.test(kind) || (kind === 'txt' && /^#{1,3} +\S/m.test(text()))) l = sections([[path, text()]]);
   else if (/^x?html?$/.test(kind)) { const m = markdownOf(text()); l = sections([[path, m.text]]); if (l.length && m.title && !/^# /m.test(m.text)) l = l.map(s => ({ ...s, title: m.title, heading: s.id ? s.heading : m.title })); }
   if (l) { if (!l.length) throw new FileError('No text was found in it.'); return chapters(l); }
-  const r = await readFile(base(path), bytes); return parts(path, { ...r, docs: r.docs.map(d => ({ ...d, t: (d.t || '').normalize('NFC'), b: d.b.normalize('NFC') })) });
+  const r = await readFile(base(path), bytes); return parts(path, { ...r, docs: r.docs.map(d => ({ ...d, t: clean(d.t || ''), b: clean(d.b) })) });
 }
 /**
  * Many files. `list` has { path, size, bytes() }. Gives { all: sections with their numbers, count: files that were read, left, bad: [{ path, why }] }.

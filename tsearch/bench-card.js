@@ -2,7 +2,7 @@
 import { h, fill } from '../assets/lib/dom.js';
 import { FASTEST, SLOWEST, colour, noteOf, pace, readJson, tapped, tempoOf, writeJson } from './bench.js';
 
-const FIELD = 'color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:6px 9px', AREA = `${FIELD};width:100%;min-height:150px;font:400 13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical`, HERE = ['It works in your browser. Nothing you type here is sent or kept.', 'Γίνεται στον browser σου. Ό,τι γράφεις εδώ δεν στέλνεται και δεν κρατιέται πουθενά.'];
+const FIELD = 'border:1px solid var(--line);border-radius:8px;padding:6px 9px', AREA = `${FIELD};width:100%;min-height:150px;font:400 13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical`, HERE = ['It works in your browser. Nothing you type here is sent or kept.', 'Γίνεται στον browser σου. Ό,τι γράφεις εδώ δεν στέλνεται και δεν κρατιέται πουθενά.'];
 /** What is wrong with a JSON, by the codes of readJson(). */
 export const WHY = {
   end: ['The text ends too early: a bracket, a value or a name is missing.', 'Το κείμενο τελειώνει νωρίς: λείπει μια αγκύλη, μια τιμή ή ένα όνομα.'], more: ['There is something after the end.', 'Υπάρχει κάτι ακόμα μετά το τέλος.'],
@@ -16,7 +16,7 @@ export const WHY = {
 function sound(c, when, hz, long, loud) { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = hz; g.gain.setValueAtTime(0.0001, when); g.gain.exponentialRampToValueAtTime(loud, when + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, when + long); o.connect(g).connect(c.destination); o.start(when); o.stop(when + long + 0.02); }
 export const benchCard = ({ say, big, note, link }) => ({
   bench: (q, box) => {
-    const row = (...l) => h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0' }, l), t = (en, gr) => (q.el ? gr : en), here = t(...HERE), button = (text, onclick) => h('button', { class: 'linkish', type: 'button', onclick }, text), num = v => v.toLocaleString(q.el ? 'el-GR' : 'en-US'); box.lang = q.el ? 'el' : 'en';
+    const row = (...l) => h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0' }, l), t = (en, gr) => (q.el ? gr : en), here = t(...HERE), button = (text, onclick) => h('button', { class: 'btn sm', type: 'button', onclick }, text), num = v => v.toLocaleString(q.el ? 'el-GR' : 'en-US'); box.lang = q.el ? 'el' : 'en';
     const copy = text => { const b = button(t('Copy', 'Αντιγραφή'), () => navigator.clipboard.writeText(text()).then(() => fill(b, t('Copied', 'Αντιγράφηκε')), () => fill(b, t('The browser did not allow it', 'Δεν το επέτρεψε ο browser')))); return b; };
     const quiet = t('No sound can be made in this browser.', 'Αυτός ο browser δεν βγάζει ήχο.'), gone = c => { let seen = false; return () => { seen ||= box.isConnected; if (!seen || box.isConnected) return false; c.close(); return true; }; };
     if (q.tool === 'json') {

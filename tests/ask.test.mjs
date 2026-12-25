@@ -48,7 +48,7 @@ test('ask: today is the day of the city, long events count, regular items only w
   assert.match(await A.run('greek_events', { city: 'boston', regular: true }), /Office hours/); const xmas = await A.run('greek_events', { city: 'boston', regular: true, from: '2026-12-18', days: 8 }); assert.equal(xmas.match(/Choir practice/g).length, 2); assert.equal(xmas.match(/falls on Christmas Day, so it may not take place/g).length, 1); await refuses('greek_events', { city: 'Atlantis' }, /Cities: New York/);
 });
 test('ask: a collection that does not load is named and hides nothing else', async () => {
-  const l = await freshness(get), by = Object.fromEntries(l.map(x => [x.name, x])); assert.equal(by.tSearch.what, '4 articles, 1 note and 3 links'); assert.ok(by['Fund holdings'].error); assert.match(await A.run('status', {}), /Public filings: 2 trading days.*read 2026-03-05 22:00 UTC[\s\S]*Fund holdings: did not load/);
+  const l = await freshness(get), by = Object.fromEntries(l.map(x => [x.name, x])); assert.ok(by['Options gamma'] && !/bitcoin/i.test(l.map(x => x.name).join())); assert.equal(by.tSearch.what, '4 articles, 1 note and 3 links'); assert.ok(by['Fund holdings'].error); assert.match(await A.run('status', {}), /Public filings: 2 trading days.*read 2026-03-05 22:00 UTC[\s\S]*Fund holdings: did not load/);
 });
 
 const V = 'io.modelcontextprotocol/protocolVersion', seen = [], reply = responder(A, e => seen.push(e)), ask = (method, params, id = 1) => reply({ jsonrpc: '2.0', id, method, params }), now = { _meta: { [V]: MODERN[0] } };

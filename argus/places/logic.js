@@ -17,9 +17,10 @@ function datesOf(text) {
  * Opening hours in the OpenStreetMap notation: { week, dates, holiday }. week is seven lists of [from, to] in minutes, Monday first. "To" passes 1440 when a place closes after midnight, and is null when nobody wrote it down.
  * dates holds the days with hours of their own, by "12-25", and holiday the hours of public holidays, or null when nothing is said about them.
  * Seasons, sunsets and other rules this does not know give null, because a wrong "open" is worse than "unknown".
+ * The days are read in any letters: a phone makes only the first one large and writes "Mo-fr" and "ph off".
  */
 export function readHours(text) {
-  const s = String(text || '').trim(), week = DAYS.map(() => []), dates = new Map(); let holiday = null; if (/^24\/7$/.test(s)) return { week: DAYS.map(() => [[0, 1440]]), dates, holiday: [[0, 1440]] };
+  const s = String(text || '').trim().replace(/\b(?:mo|tu|we|th|fr|sa|su)\b/gi, x => x[0].toUpperCase() + x[1].toLowerCase()).replace(/\b[ps]h\b/gi, x => x.toUpperCase()), week = DAYS.map(() => []), dates = new Map(); let holiday = null; if (/^24\/7$/.test(s)) return { week: DAYS.map(() => [[0, 1440]]), dates, holiday: [[0, 1440]] };
   for (const group of s.split(';').map(x => x.trim()).filter(Boolean)) {
     const own = group.match(DATED); if (own) { const on = datesOf(own[1]), slots = slotsOf(own[2]); if (!on || !slots) return null; for (const d of on) dates.set(d, slots); continue; }
     // "Mo,We 10:00-12:00" is one rule, "Mo 10:00-12:00, We 14:00-16:00" is two. A new group replaces the days it names, a rule inside it adds.

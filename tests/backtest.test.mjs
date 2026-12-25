@@ -15,7 +15,7 @@ test('backtest: only open-market purchases of officers and directors count, and 
 });
 test('backtest: a split is not a loss, a crash is not a split, a one-day misprint is dropped', () => {
   const F = Float64Array.from.bind(Float64Array), a = F([100, 101, 50.6, 51]); assert.equal(unsplit(a), 1); near(a[0], 50); near(a[1], 50.5);
-  assert.equal(unsplit(F([100, 101, 58, 57])), 0); assert.equal(unsplit(F([8, 8, 4, 4])), 0, 'a cheap share that halves has crashed'); assert.equal(unsplit(F([1, 1, 10, 10])), 0, 'the same share rose tenfold');
+  const told = []; unsplit(F([100, 101, 50.6, 51]), (i, k) => told.push([i, k])); assert.deepEqual(told, [[2, 2]], 'each step that is taken out is told'); assert.equal(unsplit(F([100, 101, 58, 57])), 0); assert.equal(unsplit(F([8, 8, 4, 4])), 0, 'a cheap share that halves has crashed'); assert.equal(unsplit(F([1, 1, 10, 10])), 0, 'the same share rose tenfold');
   const b = F([10, 1, 10.2, 0, 90, 11]); assert.equal(misprints(b), 2); assert.deepEqual([...b], [10, 0, 10.2, 0, 0, 11]); assert.equal(misprints(F([10, 2, 2.1, 2])), 0);
 });
 const rows = (...l) => { const p = new Prices(new Set(['OLD', 'SI'])); p.add(l.map(([d, id, t, v, n = 'MADE UP INC']) => `202501${d}|${id}|${t}|1|${n}|${v}`).join('\n')); return p.done(); };

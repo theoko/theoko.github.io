@@ -32,15 +32,15 @@ p{margin:0}.muted{color:var(--muted)}.small{font-size:13.5px}.mono{font-family:v
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
 
 .btn,button.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--fg);font:500 14px/1 var(--sans);cursor:pointer;text-decoration:none;transition:border-color .2s,background .2s,transform .2s var(--ease)}
-.btn:hover{border-color:rgba(236,235,230,.55)}.btn:active{transform:scale(.98)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.btn.primary:hover{background:#b0d8bb}
-.btn.danger{border-color:rgba(240,149,138,.5);color:var(--bad)}.btn[disabled]{opacity:.45;cursor:not-allowed}.btn.sm{min-height:36px;padding:0 13px;font-size:13px}
+.btn:hover{border-color:color-mix(in srgb,var(--fg) 55%,transparent)}.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.btn.primary:hover{background:color-mix(in srgb,var(--accent) 86%,var(--fg))}
+.btn.danger{border-color:color-mix(in srgb,var(--bad) 50%,transparent);color:var(--bad)}.btn[disabled]{opacity:.45;cursor:not-allowed}.btn.sm{min-height:36px;padding:0 13px;font-size:13px}
 
 label.f{display:grid;gap:6px;font-size:13.5px;color:var(--muted)}
-input,select,textarea{font:400 16px/1.4 var(--sans);color:var(--fg);background:var(--raise);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input,select,textarea{font:400 16px/1.4 var(--sans);color:var(--fg);background:var(--raise);border:1px solid color-mix(in srgb,var(--fg) 46%,transparent);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}select{height:44px}/* Safari reads no min-height on a select */
 textarea{font:400 13.5px/1.55 var(--mono);resize:vertical}input[type=checkbox],input[type=radio]{width:20px;min-height:20px;height:20px;accent-color:var(--accent);padding:0;flex:none}
 input[type=file]{padding:8px;font-size:14px}label.check{display:flex;gap:10px;align-items:center;font-size:14.5px;min-height:36px}
-::placeholder{color:rgba(236,235,230,.5)}
+::placeholder{color:var(--soft);opacity:1}
 .fields{display:grid;gap:14px}.fields.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--sheet);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -51,18 +51,48 @@ table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:ta
 th{font:500 12px/1.3 var(--sans);color:var(--muted);text-align:left;white-space:nowrap}th,td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 tbody tr:last-child td{border-bottom:0}td.r,th.r{text-align:right}tr.click{cursor:pointer}tr.click:hover{background:var(--raise)}
 .tag{display:inline-block;padding:2px 9px;border-radius:999px;border:1px solid var(--line2);font-size:12.5px;line-height:1.5;color:var(--muted);white-space:nowrap}
-.tag.good{border-color:rgba(143,208,160,.5);color:var(--good)}.tag.bad{border-color:rgba(240,149,138,.5);color:var(--bad)}.tag.warn{border-color:rgba(232,195,122,.5);color:var(--warn)}
-.note{border:1px solid var(--line2);border-radius:12px;padding:12px 16px;font-size:14px;color:var(--muted)}.note.bad{border-color:rgba(240,149,138,.5);color:var(--bad)}.note.warn{border-color:rgba(232,195,122,.45)}
+.tag.good{border-color:color-mix(in srgb,var(--good) 50%,transparent);color:var(--good)}.tag.bad{border-color:color-mix(in srgb,var(--bad) 50%,transparent);color:var(--bad)}.tag.warn{border-color:color-mix(in srgb,var(--warn) 50%,transparent);color:var(--warn)}
+.note{border:1px solid var(--line2);border-radius:12px;padding:12px 16px;font-size:14px;color:var(--muted)}.note.bad{border-color:color-mix(in srgb,var(--bad) 50%,transparent);color:var(--bad)}.note.warn{border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
 .empty{padding:36px 16px;text-align:center;color:var(--muted)}
 svg.chart{display:block;width:100%;height:auto;font:400 11px var(--sans)}
 pre{margin:0;overflow-x:auto;font:400 13px/1.6 var(--mono);background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-details>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;color:var(--muted)}
+details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:12px;color:var(--muted);list-style:none}details>summary::-webkit-details-marker{display:none}details>summary:hover{color:var(--fg)}
+/* The small arrow that says that a line opens. */
+details>summary::before{content:"";flex:none;width:7px;height:7px;margin:0 2px 0 3px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);transition:transform .2s}details[open]>summary::before{transform:translateY(-2px) rotate(45deg)}
 .foot{border-top:1px solid var(--line);padding:22px var(--gut) max(28px,env(safe-area-inset-bottom));color:var(--soft);font-size:13.5px}
-.foot>div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:14.5px;z-index:60;max-width:calc(100vw - 32px)}
+.foot>div{max-width:calc(1240px - 2*var(--gut));margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.toast{position:fixed;width:max-content;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:14.5px;z-index:60;max-width:calc(100vw - 32px)}
 .spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--accent);animation:spin .8s linear infinite;flex:none}@keyframes spin{to{transform:rotate(1turn)}}
 .bar-p{height:6px;border-radius:9px;background:var(--raise);overflow:hidden}.bar-p>i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{.top,.foot,.tabs,.noprint{display:none!important}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+/* Paper shows how a page ends up, also where the narrower sheet has it drawn again. */
+@media print{.top,.foot,.tabs,.noprint{display:none!important}*,::before,::after{animation:none!important;transition:none!important}}
 button.th{appearance:none;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;min-height:28px;white-space:nowrap}button.th:hover{color:var(--fg)}
 @media (max-width:440px){.top .home i{display:none}}
+
+/* ---------- The frame that all projects share: one bar, large serif titles, pills, one short entrance. Each project adds an accent and one picture of its own. ---------- */
+/* The serif has no Greek letters. A Greek page takes the sans for its titles, so that no word mixes two typefaces. */
+:lang(el){--serif:Inter,system-ui,sans-serif}
+.site-bar{position:sticky;top:0;z-index:70;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.site-bar>div{display:flex;align-items:center;gap:clamp(6px,1.4vw,22px);min-height:64px;padding:0 var(--gut);max-width:1240px;margin:0 auto}
+.site-up{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-left:-13px;border-radius:50%;color:var(--muted);text-decoration:none;transition:color .2s}.site-up:hover{color:var(--fg)}
+.site-mark{flex:none;display:inline-flex;align-items:center;min-height:44px;font:400 24px/1 var(--serif);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}.site-mark i{color:var(--muted);margin-left:.24em}:lang(el) .site-mark{font-weight:600;font-size:19px}
+.site-nav{display:flex;align-items:center;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}.site-nav::-webkit-scrollbar{display:none}
+.site-nav a,.site-nav button{flex:none;appearance:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border:0;border-radius:999px;background:none;color:var(--muted);font:500 14px/1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;transition:color .2s,background .2s}
+.site-nav :focus-visible{outline-offset:-3px}.site-nav a:hover,.site-nav button:hover{color:var(--fg)}.site-nav [aria-current]:not([aria-current=false]),.site-nav [aria-selected=true]{color:var(--fg);background:var(--raise)}
+.site-end{margin-left:auto;display:flex;align-items:center;gap:6px;flex:none}
+.icon-btn{appearance:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;text-decoration:none;font:500 13px/1 var(--sans);transition:color .2s,background .2s}.icon-btn:hover{color:var(--fg);background:var(--raise)}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hello{padding:clamp(36px,6vw,88px) 0 clamp(28px,4vw,56px)}
+.display,.hello h1{font:400 clamp(44px,7.2vw,104px)/.94 var(--serif);letter-spacing:-.035em;margin:0;text-wrap:balance}.display i,.hello h1 i{color:var(--muted)}:lang(el) .display,:lang(el) .hello h1,:lang(el).hello h1{font-weight:600;font-size:clamp(36px,5.6vw,80px);line-height:1.02;letter-spacing:-.045em}
+.sub{max-width:38rem;margin:22px 0 0;font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:var(--muted);text-wrap:pretty}
+.eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 20px;font:500 11.5px/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}.eyebrow::before{content:"";flex:none;width:28px;height:1px;background:currentColor}
+/* Give the parts of the first screen --i:0, 1, 2 … and they come in one after the other. Nothing depends on it: without the animation everything stands where it belongs. */
+.rise{animation:rise .8s var(--ease) both;animation-delay:calc(var(--i,0)*80ms + 60ms)}@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+/* On a phone the pages stand in a row of their own under the name, which can be pushed sideways. No menu to open, and nothing hidden behind it. */
+/* The right edge fades, so that nobody takes the last name in sight for the last page. Greek names are longer and get the row earlier. */
+@media (max-width:860px){.site-bar>div{flex-wrap:wrap;gap:0 6px;min-height:56px}.site-nav{order:9;flex:1 0 100%;margin:0 calc(var(--gut)*-1);padding:0 60px 6px calc(var(--gut) - 13px);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent)}.site-mark{font-size:22px}}
+@media (max-width:1020px){:lang(el) .site-bar>div{flex-wrap:wrap;gap:0 6px}:lang(el) .site-nav{order:9;flex:1 0 100%;margin:0 calc(var(--gut)*-1);padding:0 34px 6px calc(var(--gut) - 13px)}}
+/* Windows contrast mode takes the grounds away, and with them the mark of the open page. */
+@media (forced-colors:active){[aria-current]:not([aria-current=false]),[aria-selected=true],[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}:is([aria-current],[aria-selected],[aria-pressed]):focus-visible{outline-width:5px}:is(input,select,textarea):focus-visible{outline:2px solid Highlight!important;outline-offset:-2px}}
+@media (pointer:coarse) { button.th { min-height:44px; } }

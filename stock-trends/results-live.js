@@ -7,8 +7,8 @@ import { nextResults, quarters } from './following.js';
 const KEY = 'stock-trends:results', FRESH = 20 * 36e5, MOST = 300;
 const kept = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
 const running = new Map();
-/** What the filings of a company say: { next, days } with the estimate of nextResults() and the days of its last results, newest first. */
-export const answerOf = a => ({ next: nextResults(a, marketDay()), days: quarters(a).list.slice(0, 6).map(q => q.day) });
+/** What the filings of a company say: { next, days } with the estimate of nextResults() and the days of its last results, newest first. A quarter that was told on two days is left out. */
+export const answerOf = a => ({ next: nextResults(a, marketDay()), days: quarters(a).list.filter(q => !q.twice).slice(0, 6).map(q => q.day) });
 function keep(k, a) {
   const x = { at: Date.now(), ...answerOf(a) }, all = Object.entries({ ...kept(), [k]: x }).sort((p, q) => q[1].at - p[1].at).slice(0, MOST);
   try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(all))); } catch { /* asked again next time */ } return x;
@@ -26,4 +26,4 @@ export async function ask(ks, each = () => {}) {
   return { answers, failed };
 }
 /** How far the shares went in their largest steps of the last year, from the closing prices of the SEC. */
-export const leapsFile = () => loadData('backtest/leaps.json').catch(() => null);
+export const leapsFile = () => loadData('backtest/steps.json').catch(() => null);

@@ -1,5 +1,5 @@
 // What a venue prints: the poster, four cards for tables, and the numbers for the hangers. Every page is an A4 sheet drawn to scale on the screen.
-import { h, fill } from '../assets/lib/dom.js';
+import { h, fill, again } from '../assets/lib/dom.js';
 import { G, LANGS } from './guest.js';
 import { dropLink, hangerLink } from './store.js'; import { shelves } from './shelves.js';
 
@@ -41,6 +41,6 @@ export function numbers(lang, base) {
     const l = sheets(...r, tags.size); fill(say, t('tSheets').replace('{n}', r[1] - r[0] + 1).replace('{p}', l.length), l.length > 1 ? ' ' + t('tFirst') : '');
     fill(show, l.map((ns, i) => h('section', { class: `a4 tags ${tags.size}${i ? ' later' : ''}` }, ns.map(one))));
   };
-  const num = (k, label) => h('label', { class: 'f' }, t(label), h('input', { type: 'number', inputmode: 'numeric', min: 1, max: 99999, value: tags[k], oninput: e => { tags[k] = e.target.value; clearTimeout(numbers.wait); numbers.wait = setTimeout(paint, 250); } })), parts = shelves(S).length > 0 && h('div', { class: 'picks', role: 'group', 'aria-label': t('tagsH') }, [{ n: t('coatK'), from: 1, to: S.hangers }, ...shelves(S)].map(k => h('button', { type: 'button', class: 'pick', onclick: () => { Object.assign(tags, { from: k.from, to: Math.min(k.to, k.from + MOST - 1) }); numbers(lang, base); } }, `${k.n} ${k.from}–${k.to}`))), half = h('input', { type: 'checkbox', checked: tags.half, disabled: tags.size === 's', onchange: e => { tags.half = e.target.checked; paint(); } });
+  const num = (k, label) => h('label', { class: 'f' }, t(label), h('input', { type: 'number', inputmode: 'numeric', min: 1, max: 99999, value: tags[k], oninput: e => { tags[k] = e.target.value; clearTimeout(numbers.wait); numbers.wait = setTimeout(paint, 250); } })), parts = shelves(S).length > 0 && h('div', { class: 'picks', role: 'group', 'aria-label': t('tagsH') }, [{ n: t('coatK'), from: 1, to: S.hangers }, ...shelves(S)].map(k => h('button', { type: 'button', class: 'pick', onclick: () => { Object.assign(tags, { from: k.from, to: Math.min(k.to, k.from + MOST - 1) }); again(app, () => numbers(lang, base)); } }, `${k.n} ${k.from}–${k.to}`))), half = h('input', { type: 'checkbox', checked: tags.half, disabled: tags.size === 's', onchange: e => { tags.half = e.target.checked; paint(); } });
   fill(app, paper(), head(t('tagsH')), tab(), h('div', { class: 'printing' }, h('div', { class: 'panel stack noprint' }, h('p', { class: 'muted' }, t('tagsS')), parts, h('div', { class: 'fields two' }, num('from', 'tFrom'), num('to', 'tTo')), h('label', { class: 'f' }, t('tSize'), h('select', { onchange: e => { tags.size = e.target.value; half.disabled = tags.size === 's'; paint(); } }, Object.entries(SIZES).map(([k, v]) => h('option', { value: k, selected: tags.size === k }, t('tSizes')[k].replace('{n}', v.across * v.down))))), h('label', { class: 'check' }, half, t('tHalf')), say, h('div', { class: 'row' }, go)), show)); paint();
 }

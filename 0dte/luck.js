@@ -1,12 +1,12 @@
 // Two questions for every backtest: would a coin have done as well, and does the best setting stay best on days it has not seen? No DOM.
-import { DEFAULTS, aims, leave, runBacktest, summarize, sweepGrid, quantile } from './engine.js';
+import { DEFAULTS, aims, filled, leave, runBacktest, summarize, sweepGrid, quantile } from './engine.js';
 import { rng } from './data.js';
 
 /** The same trades, entered at the same bars, with the side chosen by a coin. p is the share of coin runs that made at least as much as the real one. */
 export function coin(days, results, cfg = DEFAULTS, { runs = 5000, seed = 1 } = {}) {
   const trades = results.filter(r => r.result === 'TRADED'); if (trades.length < 5) return null;
   const pairs = trades.map(t => {
-    const long = t.direction !== 'LONG', slip = cfg.slipEntry, raw = t.entry - (long ? -slip : slip), e = raw + (long ? slip : -slip);
+    const long = t.direction !== 'LONG', worse = x => filled(x, long ? 1 : -1, cfg), e = worse(worse(t.entry));   // once to undo the points that the real side paid, once to pay them itself
     return [t.dollars, leave(days.get(t.date), t.entryMin, { e, long, ...aims({ ...t, entry: e, direction: long ? 'LONG' : 'SHORT' }, cfg) }, cfg).dollars];
   });
   const rnd = rng(seed), real = pairs.reduce((s, p) => s + p[0], 0), totals = []; for (let i = 0; i < runs; i++) { let s = 0; for (const p of pairs) s += p[rnd() < 0.5 ? 0 : 1]; totals.push(s); }
@@ -14,7 +14,8 @@ export function coin(days, results, cfg = DEFAULTS, { runs = 5000, seed = 1 } = 
 }
 /** Choose on the first half of the days, then look at the second. Settings with fewer than `least` trades in the first half cannot win it. */
 export function halves(days, gexOf, cfg = DEFAULTS, { least = 10 } = {}) {
-  const dates = [...days.keys()], cut = Math.floor(dates.length / 2); if (cut < 20) return null; const part = l => new Map(l.map(d => [d, days.get(d)])), a = part(dates.slice(0, cut)), b = part(dates.slice(cut));
-  const run = (d, c) => summarize(runBacktest(d, gexOf(c), c)), rows = sweepGrid(cfg).map(v => ({ label: v.label, first: run(a, v.cfg), second: run(b, v.cfg) })), able = rows.filter(r => r.first.trades >= least).sort((x, y) => y.first.avg - x.first.avg); if (!able.length) return null;
-  const best = able[0], rank = 1 + rows.filter(r => r.second.trades && r.second.avg > best.second.avg).length; return { cut: dates[cut], best, rank, of: rows.filter(r => r.second.trades).length, rows };
+  const dates = [...days.keys()], cut = Math.floor(dates.length / 2); if (cut < 20) return null; const from = dates[cut];
+  // One run over all days, parted afterwards. The second half on its own would have forgotten the days before it, from which gamma is estimated, and would tell of trades that nobody had.
+  const rows = sweepGrid(cfg).map(v => { const all = runBacktest(days, gexOf(v.cfg), v.cfg); return { label: v.label, first: summarize(all.filter(r => r.date < from)), second: summarize(all.filter(r => r.date >= from)) }; }), able = rows.filter(r => r.first.trades >= least).sort((x, y) => y.first.avg - x.first.avg); if (!able.length) return null;
+  const best = able[0], rank = 1 + rows.filter(r => r.second.trades && r.second.avg > best.second.avg).length; return { cut: from, best, rank, of: rows.filter(r => r.second.trades).length, rows };
 }

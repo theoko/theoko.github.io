@@ -18,6 +18,11 @@ test('no kind that is answered here has a card that asks a service about the que
   for (const f of fs.readdirSync(dir).filter(f => /^(?:.*-card|cards)\.js$/.test(f))) for (const part of read('../tsearch/' + f).split(/\n(?=  [a-z]\w*: )/).slice(1)) { const kind = /^  ([a-z]\w*): /.exec(part)[1]; if (HERE.has(kind) && asks.test(part.split(/\n  (?:\.\.\.|\/\/)|\n\S/)[0].replace(/\.find\(/g, ''))) found.push(`${f}: ${kind}`); }
   assert.deepEqual(found, []);
 });
+test('an answer that tSearch draws for this page has its looks here too', () => {
+  const css = read('../teddyos/os.css'), dress = /DRESS = \{([^}]*)\}/.exec(read('../teddyos/answers.js'))[1], bare = new Set();
+  for (const f of fs.readdirSync(new URL('../tsearch/', import.meta.url)).filter(f => /^(?:.*-card|cards)\.js$/.test(f))) for (const part of read('../tsearch/' + f).split(/\n(?=  [a-z]\w*: )/).slice(1)) if (HERE.has(/^  ([a-z]\w*): /.exec(part)[1])) for (const [, l] of part.matchAll(/class: '([^']+)'/g)) for (const c of l.split(' ')) if (c.startsWith('in-') && !css.includes('.' + c) && !dress.includes(`'${c}'`)) bare.add(`${f}: ${c}`);
+  assert.deepEqual([...bare], []);
+});
 test('a clock counts without writing on the number that the browser gave its timer', () => {
   for (const d of ['tsearch', 'teddyos', 'assets/lib', '0dte', 'argus', 'getmycoat', 'stock-trends', 'greek-events', 'dev-env-ai', 'supportbot']) for (const f of fs.readdirSync(new URL(`../${d}/`, import.meta.url)).filter(f => f.endsWith('.js'))) {
     const s = read(`../${d}/${f}`); for (const [, id] of s.matchAll(/\b(\w+) = setInterval\(/g)) assert.doesNotMatch(s, new RegExp(`\\b${id}\\.\\w+ ?(?:\\|\\||\\?\\?)?=[^=>]`), `${d}/${f}: ${id}`);

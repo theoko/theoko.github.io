@@ -21,7 +21,7 @@ test('a stop is an order, not a price: a bar that opens past it fills at its ope
   assert.deepEqual(out(bar(590, 105, 106, 104, 105), true, 98.5, 103), [103, 'Target', 3], 'a target that is jumped over is not paid more');
 });
 test('the coin takes the other side with the same way out, its wall included', () => {
-  const day = [[570, 100, 101, 99, 100], [585, 100, 102, 100, 102], [590, 102, 102, 97, 97], [955, 97, 97, 97, 97]].map(([min, o, h, l, c]) => ({ min, o, h, l, c })), cfg = { ...E.DEFAULTS, slipEntry: 0, stopPct: 0.2, targetPct: 0.1, wallOffset: 1, multiplier: 1 };
+  const day = [[570, 100, 101, 99, 100], [585, 100, 102, 100, 102], [590, 102, 102, 97, 97], [955, 97, 97, 97, 97]].map(([min, o, h, l, c]) => ({ min, o, h, l, c })), cfg = { ...E.DEFAULTS, slipEntry: 0, stopPct: 0.2, targetPct: 0.1, wallOffset: 1, pointsFrom: 0, multiplier: 1 };
   const t = { date: 'd', result: 'TRADED', direction: 'LONG', entry: 102, entryMin: 585, dollars: -5, callWall: 110, putWall: 97 }, k = coin(new Map([['d', day]]), Array(5).fill(t), cfg, { runs: 10 }); near(k.other, 5 * 4);
 });
 test('a narrower spread needs a larger share of its width', () => {

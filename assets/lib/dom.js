@@ -1,5 +1,7 @@
 // Tiny DOM helpers shared by the apps. Text always goes in through textContent, never innerHTML,
 // so data from feeds and APIs cannot inject markup.
+// For the first hours of 4.0.0: a page of 3.x that the browser still has in its memory can get this file new. Then it gets the new stylesheets too and has no looks in them, so assets/fresh.js opens it anew. GetMyCoat looks right all the same and has to open on a bad line too, so it is left alone. The number is that of the pages before 4.0.0.
+if (globalThis.document?.querySelector?.('script[src*="fresh.js?v=487fe770"]') && !location.pathname.includes('/getmycoat/')) throw new Error('module script: this page is older than its files');
 export const $ = (s, root = document) => root.querySelector(s);
 export const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 
@@ -33,6 +35,30 @@ export function safeUrl(u) {
   if (/^(https?:|mailto:|tel:|sms:|webcal:|viber:|blob:)/i.test(s)) return s;
   return /^[a-z][a-z0-9+.-]*:/i.test(s) ? '' : s;
 }
+
+/** Draws a part of the page anew after a press and gives the focus to what now stands where the pressed button was. Without that a keyboard starts at the top of the page again. */
+export function again(box, draw) {
+  const all = () => [...box.querySelectorAll('button, a, select, input, textarea')], i = all().indexOf(document.activeElement); draw(); if (i < 0) return; const l = all(); (l[i] || l.at(-1))?.focus({ preventScroll: true });
+}
+
+/**
+ * Chrome in English throws the comma of a field for numbers away, so that "2,50" becomes 250. Where the comma was lost, a point takes its place. A browser that reads the comma itself is left alone,
+ * and so is one that keeps it and says that the field is wrong. Fields for whole numbers have no step="any" and no point.
+ * With three digits behind it the comma was one for thousands, and its point goes again: "50,000" is fifty thousand.
+ */
+let asks = false, pointed = null;
+function comma(e) {
+  const i = e.target, said = e.data ?? ''; if (i?.type !== 'number' || i.step !== 'any') return; if (said.includes('.')) pointed = null; if (!said.includes(',')) return; const was = i.value, lost = () => !i.validity.badInput;
+  if (said === ',') return void setTimeout(() => { if (i === document.activeElement && i.value === was && lost() && !was.includes('.')) { asks = true; document.execCommand('insertText', false, '.'); asks = false; } });
+  const m = /^[^\d,.]*(\d+),(\d{1,2})\D*$/.exec(said); if (m) setTimeout(() => { if (i.value === m[1] + m[2] && lost()) put(i, `${m[1]}.${m[2]}`); });
+}
+/** As if it had been typed. A value that a script sets is no change for the browser, and a field that is saved when somebody leaves it would not be saved. */
+const put = (i, v) => { i.focus(); i.select(); document.execCommand('insertText', false, v); };
+function thousands(e) {
+  const i = e.target; if (asks) { pointed = i; return; } // a browser that has kept its comma takes no point and tells nothing here
+  if (i === pointed && /^\d$/.test(e.data) && /^-?[1-9]\d*\.\d{3}$/.test(i.value)) { pointed = null; put(i, i.value.replace('.', '')); }
+}
+if (typeof document !== 'undefined') { document.addEventListener?.('beforeinput', comma); document.addEventListener?.('input', thousands); document.addEventListener?.('focusout', () => { pointed = null; }); }
 
 export function toast(msg, ms = 3200) {
   $('.toast')?.remove();

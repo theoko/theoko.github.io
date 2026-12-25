@@ -4,11 +4,11 @@ import { net } from './funds.js'; import { HOLDS, pick, stats } from './backtest
 
 /** In what order they are shown, and what counts as a yes or a no. */
 export const VOICES = {
-  insiders: ['Insiders', 'Yes: officers and directors bought $100,000 or more on the open market, and more than they sold where neither a fixed plan nor taxes made them. No: they only sold, $1 million or more.'],
+  insiders: ['Insiders', 'Yes: officers and directors bought $100,000 or more on the open market, and more than they sold where neither a fixed plan nor taxes made them. No: they only sold, $1 million or more by choice.'],
   house: ['House members', 'Yes: more members bought than sold. No: more sold than bought.'],
   pickers: ['Stock pickers', 'Yes: among managers with few shares, those who started or added outnumber those who left or cut by a tenth of the owners. No: the other way round.'],
   known: ['Well-known funds', 'Yes: more of them bought it or added to it than sold or cut it, among their largest holdings. No: the other way round.'],
-  five: ['Over 5%', 'Yes: somebody reported for the first time that they own more than 5%. Whoever reported this for more than two companies does not count, because index funds, banks and large managers end up there without choosing the company. Neither does somebody who is already heard as an insider or a well-known fund.'],
+  five: ['New owners of over 5%', 'Yes: somebody reported for the first time that they own more than 5%. Whoever reported this for more than two companies does not count, because index funds, banks and large managers end up there without choosing the company. Neither does somebody who is already heard as an insider or a well-known fund.'],
 };
 /** Managers whose size makes them cross 5% of almost any company, however few they report in the days at hand. */
 export const INDEXERS = /\b(vanguard|blackrock|state street|ssga|geode|dimensional fund|charles schwab|northern trust|invesco|nuveen|legal & general|norges)\b/i;

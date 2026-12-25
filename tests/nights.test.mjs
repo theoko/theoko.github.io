@@ -14,6 +14,10 @@ test('one night: hours, stay, what was left, and the most that hung at the same 
   assert.equal(n.peak, 3); assert.equal(n.peakAt, at(19, 0, 30)); assert.equal(n.rush, 2); assert.equal(n.rushAt, at(18, 22));   // at 23:10 one leaves before the next one comes
 });
 test('coats of an earlier night still take up a hanger', () => { const l = N.sums([coat(at(18, 22)), coat(at(19, 22), at(19, 23)), coat(at(19, 22, 5), at(19, 23))], at(20, 12)); assert.deepEqual(l.map(n => [n.day, n.peak, n.left]), [['2026-12-18', 1, 1], ['2026-12-19', 3, 0]]); });
+test('a night that was closed says at once what was left, and a night that runs does not', () => {
+  const l = [coat(at(18, 22), at(19, 1)), coat(at(18, 23)), coat(at(18, 23, 5))], open = { ...C.fresh(), night: { started: at(18, 20) }, items: l }, shut = C.closeNight(open, at(19, 4)); const see = (st, now) => N.nights(st, now).map(n => [n.day, n.coats, n.left, n.over]);
+  assert.deepEqual(see(open, at(19, 4)), [['2026-12-18', 3, 0, false]]); assert.deepEqual(see(shut, at(19, 4, 1)), [['2026-12-18', 3, 2, true]]); assert.equal(N.overview(N.nights(shut, at(19, 4, 1))).left, 2); assert.deepEqual(see(shut, at(19, 12)), [['2026-12-18', 3, 2, true]], 'and the same at noon');
+});
 test('nights: a coat that carried over counts once, a forgotten closing does not join two evenings, and tonight waits', () => {
   const kept = coat(at(18, 23), at(19, 20)), st = { ...C.fresh(), night: { started: at(20, 5) }, items: [coat(at(20, 22))], past: [closed(at(19, 4), at(20, 5), [kept, coat(at(19, 22), at(20, 1))]), closed(at(11, 4), at(19, 4), [coat(at(12, 22), at(12, 23)), coat(at(18, 22), at(19, 1))], 1)] };
   const l = N.nights(st, at(20, 23)); assert.deepEqual(l.map(n => [n.day, n.coats, n.left, n.over]), [['2026-12-20', 1, 0, false], ['2026-12-19', 1, 0, true], ['2026-12-18', 2, 1, true], ['2026-12-12', 1, 0, true]]);

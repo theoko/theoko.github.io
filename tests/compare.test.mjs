@@ -20,6 +20,10 @@ test('of two pages with one name, the one that belongs to the other side is comp
   assert.deepEqual(pagesOf(e, 'jade').map(d => d.t), ['Jade (programming language)', 'Jade']); assert.deepEqual(of('jade vs opal'), ['Jade (programming language)', 'Opal (programming language)']); assert.deepEqual(of('jade vs quartz'), ['Jade', 'Quartz']);
   assert.deepEqual(of('garden vs nowhere'), ['Garden', null]); assert.deepEqual(of('nowhere vs nothing'), [null, null]);
 });
+test('the accent tells two Greek names apart, and without one the first in line is meant, not the one that is nearer to the other side', () => {
+  const town = ' city streets harbour people city', god = ' goddess myth temple war goddess', l = [['Harbour town', town, 'Πόλη'], ['Athens', town, 'Αθήνα'], ['Athena', god, 'Αθηνά'], ['Sparta', god, 'Σπάρτη'], ['Temple', god, 'Ναός'], ['Street', town, 'Δρόμος']].map(([t, b, e]) => ({ t, b: `${t}.${b}.`, e, links: t === 'Street' || t === 'Harbour town' ? ['Athens'] : [] })), e = new Engine(l.map(d => [d.t, d.b, d.e]), build(l, { k: 4 })), of = q => pairOf(e, sides(q)).map(d => d?.t ?? null);
+  for (const q of ['Αθήνα vs Σπάρτη', 'αθηνα vs σπαρτη']) assert.deepEqual(of(q), ['Athens', 'Sparta'], q); assert.deepEqual(of('Αθηνά vs Σπάρτη'), ['Athena', 'Sparta']);
+});
 
 const num = (amount, unit, o = {}) => ({ mainsnak: { snaktype: 'value', datavalue: { value: { amount: (amount < 0 ? '' : '+') + amount, unit: unit ? 'http://www.wikidata.org/entity/Q' + unit : '1' } } }, rank: 'normal', ...o }), item = (id, o = {}) => ({ mainsnak: { snaktype: 'value', datavalue: { value: { id } } }, rank: 'normal', ...o }), date = (time, precision, o = {}) => ({ mainsnak: { snaktype: 'value', datavalue: { value: { time, precision } } }, rank: 'normal', ...o }), at = y => ({ qualifiers: { P585: [{ datavalue: { value: { time: `+${y}-01-01T00:00:00Z` } } }] } });
 const F = p => FACTS.find(f => f[0] === p), one = (p, ...l) => fact({ [p]: l }, F(p));

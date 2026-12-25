@@ -15,7 +15,7 @@ test('left-out results leave the list, and kept ones stay after the source forge
 });
 test('the ledger tells a silent source from an empty one', () => {
   const run = (found, errors) => ({ at: '2026-12-22T08:00:00Z', lanes: [{ id: 'wikipedia', found, errors }, { id: 'hackernews', found: 1, errors: [] }] }); let l = tally({}, run(5, [])); assert.deepEqual(l.wikipedia, { runs: 1, found: 5, silent: 0, empty: 0, last: '2026-12-22' });
-  for (let i = 0; i < 3; i++) l = tally(l, run(0, ['timeout'])); assert.equal(l.wikipedia.silent, 3); assert.equal(worth(l, {}, ['wikipedia'])[0].advice, 'silent'); assert.match(ADVICE.silent(l.wikipedia), /3 runs/);
+  for (let i = 0; i < 3; i++) l = tally(l, run(0, ['timeout'])); assert.equal(l.wikipedia.silent, 3); assert.equal(worth(l, {}, ['wikipedia'])[0].advice, 'silent'); assert.match(ADVICE.silent(l.wikipedia), /3 searches/);
   l = tally(l, run(0, [])); assert.equal(l.wikipedia.silent, 0); l = tally(tally(l, run(0, [])), run(0, [])); assert.equal(worth(l, {}, ['wikipedia'])[0].advice, 'empty'); l = tally(l, run(2, ['timeout'])); assert.equal(worth(l, {}, ['wikipedia'])[0].advice, '');
 });
 test('a run in which no source answered counts against none of them', () => {

@@ -1,9 +1,9 @@
 // Who writes about a phrase: people, institutions and journals of its papers from OpenAlex, and the sites whose stories Hacker News read. No DOM here, so tests can import it.
-import { get } from './engine.js';
+import { get, straight } from './engine.js';
 
 const E = encodeURIComponent, YEARS = 5, MOST = 6, failed = r => { throw new Error(r.error); };
 /** Quotes end a phrase, and commas and bars part the filters of OpenAlex, so a phrase holds none of them. */
-export const clean = q => q.replace(/["\\,|]/g, ' ').replace(/\s+/g, ' ').trim();
+export const clean = q => straight(q).replace(/["\\,|]/g, ' ').replace(/\s+/g, ' ').trim();
 /** The first day that counts: five calendar years, the running one included. */
 export const since = (now = new Date()) => `${now.getUTCFullYear() - YEARS + 1}-01-01`;
 const about = (q, day) => `title_and_abstract.search:"${q}",from_publication_date:${day}`;

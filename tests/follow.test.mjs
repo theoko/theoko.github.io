@@ -28,6 +28,10 @@ test('prose is no command, and a README that quotes an error is still a guide', 
   const text = '# Shop\n> Want to know more?\n> Click below to see it.\n\nUse at your own risk. This is a test version.\n## Run\n' + sh('docker compose up -d\nmake server\nyarn db-seed\ndocker volume prune\nnpm run deploy\nrm old.db') + 'Error: Cannot find module x\n', s = steps(text); assert.ok(isGuide(text) && hasHeadings(text)); assert.equal(hasHeadings('Error: x\n    at y (z.js:1:2)\n'), false);
   assert.deepEqual(s.steps.map(x => [x.title, x.parts.map(p => p.run || p.hand)]), [['Run', ['docker compose up -d', 'yarn db-seed', ['npm run deploy'], ['rm old.db']]]]); assert.deepEqual(s.starts.map(x => x.cmd), ['make server']); assert.deepEqual(s.left.map(x => x.cmd), ['docker volume prune']);
 });
+test('an address with another beginning than http, or at the port of a database, is no page to open', () => {
+  const ports = t => readGuide(t).ports.map(p => p.port + p.path); assert.deepEqual(ports('Set DATABASE_URL=postgres://user:pass@localhost:5432/shop in .env\nThe queue is amqp://127.0.0.1:5672 and Redis has port 6379.\nMySQL answers at localhost:3306.'), []);
+  assert.deepEqual(ports('Open http://localhost:3000/admin or https://127.0.0.1:8443.\nThe docs are at localhost:8000/docs, and port 9000 is the console.'), ['3000/admin', '8443', '8000/docs', '9000']);
+});
 test('settings that the guide types are there in every step, and a secret never is', () => {
   const t = tasks('## Run\n' + sh('export FLASK_APP=shop.py\nexport API_TOKEN=ghp_abcdefghijklmnop1234\nexport PATH="$HOME/bin:$PATH"\nflask db upgrade\nflask run')); assert.match(task(t, 'Start: flask run').osx.command, /^export FLASK_APP='shop\.py'; /); assert.match(task(t, 'Start: flask run').windows.command, /\$env:FLASK_APP = 'shop\.py'; /); assert.ok(!t.text.includes('ghp_')); assert.ok(!t.text.includes('API_TOKEN')); assert.ok(!t.text.includes('$HOME/bin'));
 });

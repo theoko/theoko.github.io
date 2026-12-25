@@ -1,42 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Filing search — the sentences with the numbers in a quarterly report</title>
-<meta name="description" content="Open a 10-Q, write a phrase such as tariff refund, and read the sentences that state an amount, together with the ones that the filter lost. Everything stays in your browser.">
-<meta name="theme-color" content="#0a0b0d">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Filing search: the sentences with the numbers in a quarterly report</title>
+<meta name="description" content="Open a 10-Q, the quarterly report of a listed US company, name a subject such as a tariff refund, and read the sentences that put an amount on it. The page also shows what it left out and why, what else the report says, and what changed in its numbers and since the quarter before. The report stays in your browser.">
+<meta name="theme-color" content="#0c0d09">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <style data-fonts="Instrument Serif, Inter, IBM Plex Mono">@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/vendor/fonts/instrument-serif-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(../assets/vendor/fonts/instrument-serif-latin-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/vendor/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/vendor/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/vendor/fonts/inter-greek.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(../assets/vendor/fonts/ibm-plex-mono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-<script src="../assets/fresh.js?v=487fe770"></script>
-<link rel="stylesheet" href="../assets/app.css?v=37663864">
-<style>mark{background:rgba(156,201,168,.24);color:inherit;border-radius:3px;padding:0 1px}</style>
-<script type="importmap">{"imports":{"./app.js":"./app.js?v=37a1b50a","../assets/lib/dom.js":"../assets/lib/dom.js?v=2e84a5d5","../assets/lib/csv.js":"../assets/lib/csv.js?v=7bd01d99","./sample.js":"./sample.js?v=4018aa4e","./changes.js":"./changes.js?v=56a6e22c","./search.js":"./search.js?v=2ea59aee","./open.js":"./open.js?v=ca4c72a7","../tsearch/pdf.js":"../tsearch/pdf.js?v=40b60142","../tsearch/files.js":"../tsearch/files.js?v=abde8717","./subjects-box.js":"./subjects-box.js?v=e8a7ffd3","./subjects.js":"./subjects.js?v=c7194c79","./figures-box.js":"./figures-box.js?v=7063c864","./figures.js":"./figures.js?v=18775ac1","../assets/lib/data.js":"../assets/lib/data.js?v=58d0b26c","../stock-trends/funds.js":"../stock-trends/funds.js?v=97bb88ad","../stock-trends/backtest.js":"../stock-trends/backtest.js?v=84b86636","../stock-trends/market.js":"../stock-trends/market.js?v=6778dc1f","../stock-trends/deals.js":"../stock-trends/deals.js?v=c78d5db1","../stock-trends/sales.js":"../stock-trends/sales.js?v=717f6d68","../stock-trends/late.js":"../stock-trends/late.js?v=d4698cc3","../stock-trends/same.js":"../stock-trends/same.js?v=cef7f072","../stock-trends/names.js":"../stock-trends/names.js?v=e8ffb319","../assets/lib/alike.js":"../assets/lib/alike.js?v=7fa7ed7c"}}</script>
-<link rel="modulepreload" href="app.js?v=37a1b50a"><link rel="modulepreload" href="../assets/lib/dom.js?v=2e84a5d5"><link rel="modulepreload" href="../assets/lib/csv.js?v=7bd01d99"><link rel="modulepreload" href="sample.js?v=4018aa4e"><link rel="modulepreload" href="changes.js?v=56a6e22c"><link rel="modulepreload" href="search.js?v=2ea59aee"><link rel="modulepreload" href="open.js?v=ca4c72a7"><link rel="modulepreload" href="subjects-box.js?v=e8a7ffd3"><link rel="modulepreload" href="subjects.js?v=c7194c79"><link rel="modulepreload" href="figures-box.js?v=7063c864"><link rel="modulepreload" href="figures.js?v=18775ac1">
+<script>{let t;try{t=localStorage.getItem("filing-search:theme")}catch{}if(t==="light"||t!=="dark"&&matchMedia("(prefers-color-scheme:light)").matches){document.documentElement.dataset.theme="light";document.querySelector("meta[name=theme-color]").content="#eff0e6"}}</script>
+<script src="../assets/fresh.js?v=3e458e18"></script>
+<link rel="stylesheet" href="../assets/app.css?v=28dd7d1c"><link rel="stylesheet" href="filing.css?v=80f65903">
+<script type="importmap">{"imports":{"./app.js":"./app.js?v=56a06221","../assets/lib/dom.js":"../assets/lib/dom.js?v=9a4fb560","../assets/lib/csv.js":"../assets/lib/csv.js?v=7bd01d99","./sample.js":"./sample.js?v=4018aa4e","./changes.js":"./changes.js?v=56a6e22c","./search.js":"./search.js?v=2ea59aee","./open.js":"./open.js?v=50195119","../tsearch/pdf.js":"../tsearch/pdf.js?v=40b60142","../tsearch/files.js":"../tsearch/files.js?v=abde8717","./subjects-box.js":"./subjects-box.js?v=da014da6","./subjects.js":"./subjects.js?v=c7194c79","./figures-box.js":"./figures-box.js?v=2601adcb","./figures.js":"./figures.js?v=18775ac1","./view.js":"./view.js?v=1b1ce970","../assets/lib/data.js":"../assets/lib/data.js?v=58d0b26c","../stock-trends/funds.js":"../stock-trends/funds.js?v=97bb88ad","../stock-trends/backtest.js":"../stock-trends/backtest.js?v=d301b3f6","../stock-trends/market.js":"../stock-trends/market.js?v=6bd49606","../stock-trends/deals.js":"../stock-trends/deals.js?v=9ea92270","../stock-trends/sales.js":"../stock-trends/sales.js?v=998fcd03","../stock-trends/late.js":"../stock-trends/late.js?v=d4698cc3","../stock-trends/same.js":"../stock-trends/same.js?v=cef7f072","../stock-trends/names.js":"../stock-trends/names.js?v=90505eac","../assets/lib/alike.js":"../assets/lib/alike.js?v=7fa7ed7c"}}</script>
+<link rel="modulepreload" href="app.js?v=56a06221"><link rel="modulepreload" href="../assets/lib/dom.js?v=9a4fb560"><link rel="modulepreload" href="../assets/lib/csv.js?v=7bd01d99"><link rel="modulepreload" href="sample.js?v=4018aa4e"><link rel="modulepreload" href="changes.js?v=56a6e22c"><link rel="modulepreload" href="search.js?v=2ea59aee"><link rel="modulepreload" href="open.js?v=50195119"><link rel="modulepreload" href="subjects-box.js?v=da014da6"><link rel="modulepreload" href="subjects.js?v=c7194c79"><link rel="modulepreload" href="figures-box.js?v=2601adcb"><link rel="modulepreload" href="figures.js?v=18775ac1"><link rel="modulepreload" href="view.js?v=1b1ce970">
 </head>
 <body>
-<header class="top"><a class="home" href="../">Theodore <i>Konstantopoulos</i></a><nav aria-label="Site"><a href="https://github.com/theoko/filing-search" rel="noopener">Code</a><a href="../">All projects</a></nav></header>
-<main class="wrap">
-  <div class="intro"><h1>Filing search</h1><p>Open a company’s quarterly report, write a phrase, and read the sentences that state an amount. A filter like this loses sentences without a word, so the page also shows what it left out and why.</p></div>
-  <div class="cols">
-    <div class="stack">
-      <form class="panel fields" id="form">
-        <label class="f">Phrase, or several with commas between them<input id="phrase" value="tariff refund" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-        <label class="f">The sentence has to state<select id="need"><option value="dollars">an amount of money</option><option value="any">any amount, also % and basis points</option><option value="">nothing, show every mention</option></select></label>
-        <label class="f">Longest sentence<select id="max"><option value="200">under 200 characters</option><option value="300">under 300 characters</option><option value="400" selected>under 400 characters</option><option value="600">under 600 characters</option><option value="1000">under 1,000 characters</option><option value="0">no limit</option></select></label>
-      </form>
-      <div class="panel fields">
-        <h3 aria-level="2">Your filings</h3>
-        <p class="muted small">Save the main document of a 10-Q as a web page, or take its PDF or Word file, and open it here or drop it on this page. A web page keeps the tables best. Several at once can be compared, and with two quarters of one company the page shows what changed in the text and in the numbers of the tables. Nothing is uploaded.</p>
-        <label class="btn primary">Open files<input type="file" id="files" accept=".htm,.html,.txt,.xml,.pdf,.docx,text/html,text/plain,application/pdf" multiple hidden></label>
-        <form id="edgar"><label class="f">Find a company’s 10-Qs on SEC EDGAR<span class="row" style="flex-wrap:nowrap"><input id="ticker" placeholder="Company or ticker, such as TGT" autocomplete="off" spellcheck="false"><button class="btn">Go</button></span></label></form>
-        <details><summary>Paste the text instead</summary><form id="pasted" class="fields"><label class="f">Text of the filing<textarea id="text" rows="7"></textarea></label><button class="btn">Search this text</button></form></details>
-      </div>
+<header class="site-bar"><div>
+  <a class="site-up" href="../" aria-label="All projects" title="All projects"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h5v5h-5zM14.5 4.5h5v5h-5zM4.5 14.5h5v5h-5zM14.5 14.5h5v5h-5z"/></svg></a>
+  <a class="site-mark" href="./">Filing <i>search</i></a>
+  <div class="site-end"><button class="icon-btn" id="theme" type="button" aria-label="Switch to the light theme"><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM12 2.5v2m0 15v2M2.5 12h2m15 0h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
+</div></header>
+<main class="wrap"><div class="pair">
+  <div class="ask">
+    <div id="hello">
+      <h1 class="display rise">Find the sentence<br><i>with the number.</i></h1>
+      <p class="sub rise" style="--i:1">A 10-Q is a filing: the long quarterly report that a listed US company hands in to its regulator, the SEC. Name a subject, and this page lifts out the sentences that put an amount on it.</p>
     </div>
-    <div class="stack" id="out" aria-live="polite"></div>
+    <div id="mine" hidden></div>
+    <noscript><p class="bad">This page reads filings inside your browser, so it needs JavaScript.</p></noscript>
+    <div class="acts rise" style="--i:2">
+      <details id="begin"><summary class="btn primary">Open a filing</summary>
+        <ol class="steps">
+          <li><b>Find it.</b> EDGAR is the SEC’s free archive of filings. Write a company’s name, or its ticker, such as TGT.
+            <form id="edgar"><input id="ticker" aria-label="Company or ticker" placeholder="Such as Target" autocomplete="off" spellcheck="false" enterkeyhint="go"><button class="btn">See its 10-Qs<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg></button></form><p id="firm" role="status"></p></li>
+          <li><b>Save it.</b> In the list press Documents, then the first file. The SEC’s viewer opens. Choose Menu there, then Open as HTML, and save that page with your browser.</li>
+          <li><b>Open it here.</b> Choose the file, or drop it on this page. PDF and Word work too, but a web page keeps the tables best. Open several to compare them, or two quarters of one company to see what changed in the text and in the numbers. Nothing is uploaded.
+            <p><label class="btn primary">Choose files<input class="vh" type="file" id="files" accept=".htm,.html,.txt,.xml,.pdf,.docx,text/html,text/plain,application/pdf" multiple></label></p>
+            <details><summary>Paste the text instead</summary><form id="pasted"><textarea id="text" rows="6" aria-label="Text of the filing"></textarea><button class="btn">Search this text</button></form></details></li>
+        </ol></details>
+    </div>
+    <p id="wrong" class="bad" role="alert"></p>
+    <form id="form" class="rise" style="--i:3">
+      <div class="field"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20l-4.4-4.4M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg><label for="phrase">Look for</label><input id="phrase" value="tariff refund" placeholder="a phrase, or several with commas" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
+      <p class="rule"><span>Keep sentences with</span> <select id="need" aria-label="What a sentence has to state"><option value="dollars">an amount of money</option><option value="any">any amount, also % and basis points</option><option value="">an amount or none</option></select> <select id="max" aria-label="Longest sentence"><option value="200">under 200 characters</option><option value="300">under 300 characters</option><option value="400" selected>under 400 characters</option><option value="600">under 600 characters</option><option value="1000">under 1,000 characters</option><option value="0">of any length</option></select></p>
+    </form>
+    <p id="told" class="rise" style="--i:4" role="status"></p><p id="limit" hidden></p><p id="ways" hidden></p>
   </div>
-</main>
-<footer class="foot"><div><span>A filter finds sentences. It does not know what a number means. Not advice.</span><span>Began as <a href="https://github.com/theoko/filing-search" rel="noopener">refund_search.py</a></span></div></footer>
-<script type="module" src="app.js?v=37a1b50a"></script>
+  <div class="out rise" style="--i:1">
+    <section id="sheet" class="first" aria-label="The report" tabindex="-1"></section>
+    <div id="after"></div>
+    <section id="rest" class="folds" hidden><h2>What the filter left out</h2><p>A filter drops sentences without a word, sometimes the one that matters most. Here they are, each with its reason.</p>
+      <details id="left"><summary></summary><div></div></details><details id="near"><summary></summary><div></div></details><details id="limits"><summary></summary><div></div></details></section>
+  </div>
+</div><div id="more"></div></main>
+<footer class="foot"><div><p>A filter finds sentences. It does not know what a number means. Not advice.</p><nav aria-label="Elsewhere"><a href="../">All projects</a><a href="https://github.com/theoko/filing-search" rel="noopener">The first version, a Python script</a></nav></div></footer>
+<script type="module" src="app.js?v=56a06221"></script>
 </body>
 </html>

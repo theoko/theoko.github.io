@@ -35,11 +35,11 @@ export function filingsOf(answer, k, since) {
 }
 
 const DAY = 864e5, ms = d => Date.parse(d + 'T00:00Z'), shift = (d, n) => new Date(ms(d) + n * DAY).toISOString().slice(0, 10), RESULTS = /(^|,)\s*2\.02\s*(,|$)/;
-/** When a company published the results of each quarter, newest first: { end: last day of the quarter, day: results out, said: told in an 8-K before the report itself }. */
+/** When a company published the results of each quarter, newest first: { end: last day of the quarter, day: results out, said: told in an 8-K before the report itself, twice: another 8-K told of results earlier, so nobody can say which day moved the share }. */
 export function quarters(answer, until = '9999') {
   const R = answer?.filings?.recent, news = [], out = new Map(); if (!R?.form) return { list: [], news };
   R.form.forEach((form, i) => { if (form === '8-K' && RESULTS.test(R.items?.[i] || '') && R.filingDate[i] <= until) news.push(R.filingDate[i]); });
-  R.form.forEach((form, i) => { const end = R.reportDate?.[i], f = R.filingDate[i]; if (!/^10-[QK]$/.test(form) || !end || f > until || ms(f) - ms(end) > 150 * DAY) return; const said = news.filter(d => d > end && d <= shift(f, 1)).sort().at(-1), day = said || f, old = out.get(end); if (!old || day < old.day) out.set(end, { end, day, said: Boolean(said) }); });
+  R.form.forEach((form, i) => { const end = R.reportDate?.[i], f = R.filingDate[i]; if (!/^10-[QK]$/.test(form) || !end || f > until || ms(f) - ms(end) > 150 * DAY) return; const told = news.filter(d => d > end && d <= shift(f, 1)).sort(), said = told.at(-1), day = said || f, old = out.get(end); if (!old || day < old.day) out.set(end, { end, day, said: Boolean(said), twice: told.some(d => d < shift(said, -1)) }); });
   return { list: [...out.values()].sort((a, b) => (a.end < b.end ? 1 : -1)), news };
 }
 /**
@@ -65,7 +65,7 @@ export function events(list, { all = [], insiders = [], holders = [], house = {}
   for (const x of holders) if (on.has(x.cik)) out.push({ id: `${x.u}|${x.holder}`, k: x.cik, f: x.f, kind: 'holders', up: 0, text: `${title(x.holder) || 'A large holder'} reported ${x.pct == null ? 'a stake' : x.pct.toFixed(1) + '%'}`, note: x.pct != null && x.pct < 5 ? 'Under 5% now' : /A$/.test(x.form) ? 'A change to an earlier report' : x.form === '13D' ? 'May seek influence' : 'Says that it seeks no influence', url: edgar(x.u) });
   for (const [id, f] of Object.entries(house)) { const by = new Map(); for (const t of f.trades) { const k = t.ticker && tickers.get(symbolOf(t.ticker)); if (!k) continue; const up = t.side === 'Buy' ? 1 : /sale/i.test(t.side) ? -1 : 0, key = `${id}|${k}|${up}${timely({ date: t.date, filed: f.filed }) ? '' : '|old'}`; by.set(key, [...(by.get(key) || []), { ...t, k, up }]); }
     for (const [key, l] of by) { const days = l.map(t => t.date).filter(Boolean).sort(), late = key.endsWith('|old');   // old trades have a line of their own, so that their dollars do not look like today's
-      out.push({ id: key, k: l[0].k, f: f.filed, kind: 'house', up: l[0].up, text: `${shown(f.name)}${f.district ? ` (${f.district})` : ''} ${l[0].up > 0 ? 'bought' : l[0].up < 0 ? 'sold' : 'exchanged'} ${amount(l)}`, note: [l.length > 1 && many(l.length, 'trade'), days.length && `traded ${span(days[0], days.at(-1), f.filed)}`, late && `more than ${OLD} days before the report`].filter(Boolean).join(', '), url: `https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/${f.year}/${id}.pdf` }); } }
+      out.push({ id: key, k: l[0].k, f: f.filed, kind: 'house', who: f.name, late, up: l[0].up, text: `${shown(f.name)}${f.district ? ` (${f.district})` : ''} ${l[0].up > 0 ? 'bought' : l[0].up < 0 ? 'sold' : 'exchanged'} ${amount(l)}`, note: [l.length > 1 && many(l.length, 'trade'), days.length && `traded ${span(days[0], days.at(-1), f.filed)}`, late && `more than ${OLD} days before the report`].filter(Boolean).join(', '), url: `https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/${f.year}/${id}.pdf` }); } }
   for (const [k, l] of Object.entries(filings)) if (on.has(+k)) for (const x of l) { const words = itemWords(x.items); out.push({ id: x.id, k: +k, f: x.f, kind: 'filings', up: 0, text: words.length ? `${x.what}: ${words.join(', ')}` : x.what, note: x.n > 1 ? `${x.form}, ${x.n} of them` : x.form, url: x.url }); }
   const order = { insiders: 0, house: 1, holders: 2, filings: 3 }; return out.sort((a, b) => (a.f < b.f ? 1 : a.f > b.f ? -1 : order[a.kind] - order[b.kind]));
 }
@@ -75,7 +75,11 @@ export function unseen(list, seen, found) { const fresh = new Set(list.filter(x 
 export function looked({ list, seen }, found, loaded) { return { list: list.map(({ n, ...x }) => (n && !loaded.has(x.k) ? { ...x, n } : x)), seen: [...new Set([...seen, ...found.map(e => e.id)])].slice(-6000) }; }
 export const byDay = found => { const m = new Map(); for (const e of found) m.set(e.f, [...(m.get(e.f) || []), e]); return [...m]; };
 
+/** On Columbus Day and Veterans Day the exchange trades while the SEC and the banks rest. Neither list of days has them, so the price that counts for the day before is really from them. next: the day after it in the list. */
+export function closedOn(day, next) {
+  if (!next) return day; let t = ms(next) - DAY; while (new Date(t).getUTCDay() % 6 === 0) t -= DAY; const d = new Date(t), n = d.getUTCDate(), w = d.getUTCDay(); return (d.getUTCMonth() === 9 && w === 1 && n > 7 && n < 15) || (d.getUTCMonth() === 10 && (n === 11 || (n === 10 && w === 5) || (n === 12 && w === 1))) ? d.toISOString().slice(0, 10) : day;
+}
 /** The last closing price of a share that the SEC has published, with its day: { price, day, lo, hi }. Null when the day cannot be told from the list of trading days. */
 export function lastClose(moves, ticker, days) {
-  const m = moves?.v?.[symbolOf(ticker)]; if (!m) return null; const l = [...days].sort(), at = l.indexOf(moves.days[1]) - m[2]; return at >= 0 && l[at] ? { price: m[1], day: l[at], lo: m[3], hi: m[4] } : null;
+  const m = moves?.v?.[symbolOf(ticker)]; if (!m) return null; const l = [...days].sort(), at = l.indexOf(moves.days[1]) - m[2]; return at >= 0 && l[at] ? { price: m[1], day: closedOn(l[at], l[at + 1]), lo: m[3], hi: m[4] } : null;
 }

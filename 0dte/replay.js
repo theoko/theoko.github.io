@@ -1,5 +1,5 @@
 // "Your Turn": past sessions one candle at a time, with the date and the price hidden. This file has the rules and no page, so tests can import it.
-import { buildOrb, leave } from './engine.js';
+import { buildOrb, filled, leave } from './engine.js';
 import { range } from './range.js';
 
 /** Sessions that can be played: whole ones, from 9:30 to the close, with an opening range. */
@@ -12,9 +12,9 @@ export const hide = bars => { const o = bars[0].o, p = v => (v / o - 1) * 100; r
 export const dealt = (bars, cfg) => { const i = bars.findIndex(b => b.min >= cfg.breakoutStart); return i < 1 ? bars.length : i; };
 
 /** A position opened at the close of the last candle shown, at the price, with the stop and the target that the rules would use. */
-export function enter(bars, shown, side, cfg) { const b = bars[shown - 1], long = side === 'LONG', s = long ? 1 : -1, e = b.c + s * cfg.slipEntry; return { side, long, min: b.min, e, tp: e * (1 + s * cfg.targetPct), sl: e * (1 - s * cfg.stopPct) }; }
+export function enter(bars, shown, side, cfg) { const b = bars[shown - 1], long = side === 'LONG', s = long ? 1 : -1, e = filled(b.c, s, cfg); return { side, long, min: b.min, e, tp: e * (1 + s * cfg.targetPct), sl: e * (1 - s * cfg.stopPct) }; }
 /** Where it stands once `shown` candles are known. open is false when it hit its stop, its target or the end of the day. */
-export function mark(bars, shown, p, cfg) { const last = bars[shown - 1]; if (last.min <= p.min) return { open: true, ...part(p.long ? p.e - cfg.slipEntry : p.e + cfg.slipEntry, p, cfg), exitMin: last.min, reason: '' }; const r = leave(bars.slice(0, shown), p.min, p, cfg), open = r.reason === 'Last bar' && shown < bars.length; return { open, ...part(r.exit, p, cfg), exitMin: r.exitMin, reason: open ? '' : r.reason }; }
+export function mark(bars, shown, p, cfg) { const last = bars[shown - 1]; if (last.min <= p.min) return { open: true, ...part(last.c, p, cfg), exitMin: last.min, reason: '' }; const r = leave(bars.slice(0, shown), p.min, p, cfg), open = r.reason === 'Last bar' && shown < bars.length; return { open, ...part(r.exit, p, cfg), exitMin: r.exitMin, reason: open ? '' : r.reason }; }
 /** What a trade made as a share of the money in it, after costs. */
 function part(exit, p, cfg) { return { exit, made: ((p.long ? 1 : -1) * (exit - p.e)) / p.e - costs(p.e, cfg) }; }
 export const costs = (e, cfg) => cfg.costPerTrade / (cfg.cash || e * cfg.multiplier * cfg.contracts);

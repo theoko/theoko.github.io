@@ -2,6 +2,112 @@
 
 Newest first.
 
+## 4.0.0 (2026-12-25)
+
+A new design for the home page and all eleven projects. They share one frame: the same bar, titles, fonts, buttons and tables. Every project keeps its own colours, and every address that worked before still works. Everything up to 3.151.0 is in it. Where the entries below name a page or a button, it can have a plainer name now.
+
+### Home
+- Seven projects have a picture and one or two plain sentences each, the four younger ones stand below them as cards, and the private ones are a list of names. How the first version was built stands behind a line that opens.
+- On the map the names of the projects can be pressed, not only the dots beside them. On small phones the names no longer lie across the headline.
+- Printed or saved as a PDF, the page shows all projects. Before, they were missing until somebody had scrolled to them.
+- Greek places to eat and shop are counted without those that Greek Events leaves out because they are not Greek.
+- The dots without a name keep clear of the names on a small screen, so that a name can be read and pressed.
+
+### Stock Trends
+- Fear and greed for every stock with enough prices. The first page shows CNN's index for the market on a dial and a field for one stock. A stock's page says whether it was in fear or in greed, on which day, and why, in three short sentences. Funds such as VOO, VTI and ARKK have a page too.
+- The SEC publishes prices two to five weeks late, so each number carries its day. Type what the share costs today and the number is worked out again. It counts until midnight, also on My stocks. Tried on 3,334 shares in December 2026: half were within 5 points of the exact number, 85% within 10.
+- A map puts the best-known shares on one line from fear to greed. The full list can be searched and filtered.
+- My stocks says first whether your shares are one bet or many, then how much they swing and which one moves them most.
+- Six groups in the menu instead of eighteen pages in a row. Some pages have plainer names: Sentiment is now Buyers against sellers, and Agreement is Where they agree. The search in the bar finds a company by ticker, by name and by what people call it ("google", "facebook"). After a typing mistake it asks and does not open something else. Start typing on any page to use it. This replaces the single-letter shortcuts.
+- How a purchase or a sale came about stands next to each trade of insiders, and the page of a stock says it in a sentence.
+- Repaired: the day and the price beside it did not belong together on many pages. A large fall on the day of results could be told as "less than 5%" when no price was known or when two days added up. Preferred shares, warrants and notes of a bank showed the number of another company or of the bank. A possible share split is named with both of its weeks. A reading of CNN shows its day and hour, and one of more than four days ago is told in the past and names its own day.
+- The calculator, the page of puts and the readings on the page about the market are about stocks only. Live options of other markets are in the 0DTE Research Lab.
+- In the list of fear and greed a share whose price about halved within a week is marked as a possible split, with the week, because its fear can come from that alone.
+- A word in Greek letters finds nothing in the filters by ticker or name. Before, it was passed over and the whole list stood there. "Did you mean one of these?" stands above the names in the bar and no longer under them.
+
+### Argus
+- Opens with one question, one field and a hundred eyes instead of 222 results that nobody asked for. Whoever keeps subjects still gets the one that was open last.
+- "Ask from Claude" is a page of its own in the bar, and "Compare with" stands under "Is it growing?".
+- A slow source holds up nobody: the results stand after five seconds, and a late answer offers itself.
+- Under the name of a subject stands what Argus made of your question. A question asked over an open subject starts clean.
+- Words in Hebrew, Japanese and Korean ask the Wikipedia of that language, as Greek ones do since 3.79.0. Apostrophes and hyphens of any kind are the same.
+- A retracted paper counts less also when people discuss it. "Is this everything?" writes only into its own subject.
+- Places can be used on a phone, shows most opening hours in words, reads hours typed as "Mo-fr", and says when a shared link is cut off or the map does not load.
+- A quick press of Search takes the words that stand in the field, also when the last change is a moment old. After a deep search the row of sources counts what was read in each of them since.
+
+### Greek Events
+- The title is a sentence, "What's on in New York", and the city in it is the control that changes it. The next celebration stands large under it, above the row with the next 14 days. On a phone a feast of today or tomorrow stands over it, with the way to the hours of the services.
+- What is over leaves the list at midnight, and a dance that goes on past midnight leaves it when it ends. When the events do not load, the page says so and not that there are none.
+- Services of two churches with one name stand under the right one. When a parish holds a service in another church, the hours of the feast say where.
+- The search finds English titles by Greek words, forgives accents, apostrophes and the order of words, and says how many services and classes it also finds.
+- Days written one by one ("June 4, 5 & 6") are read as first and last day. When the organizer gave no end, the calendar entry says that its two hours are a guess.
+- A great feast of today or tomorrow, such as Christmas, stands large under the title when it comes before the next celebration. A page that stays open changes its day at midnight, also on a phone that was only looked at for a moment the evening before.
+- A shared event of another city shows that city again when the page is loaded again, and your own city stays as it was. Back also brings back the city that the address names. A city chosen in another tab does not change this one.
+
+### Dev Env AI
+- One sentence goes in and the commands come out while you type, for macOS, Windows, Ubuntu or Debian, Fedora and Arch. The imitation of an editor window is gone.
+- Words are understood as people write them ("next js", "fast api", "python3.12"), and a typing mistake gets the question "Did you mean Django?". A name behind "without", "not", "no" or "neither" is left out.
+- The page says what a terminal is, how to open it, how to get to the folder of the saved script and how to start it. On Windows it says when a new window is needed, and "Copy" ends there. On a Mac copied lines wait for each other.
+- "Take it all away again" also stands under the list of what is on this computer. It now says what goes with Docker, Rust, Conda and Ollama, and that MySQL on Windows may take its databases along. Before, it said that the volumes of Docker stay on Windows, and they do not. What was there before the script is left alone.
+- "Without TypeScript" gives a project in JavaScript, with its settings file for Tailwind under the name that Vite reads. Before, these words were ignored.
+- "Without Tailwind" gives a project of Next.js or Phoenix without it. Where a new project brings Tailwind or TypeScript all the same, as Laravel and NestJS do, the page says so and does not count it as left out. A tool that you leave out comes back when you ask for something else.
+
+### tSearch
+- The search box stands inside its own map, where every page is a dot, on a phone the best linked third of them. Every answer from a page or a service still shows its source.
+- One box and nothing to choose before a search. Pages, chat, images, videos and news come with the results, the other kinds are under More. "What can I ask?" on the first screen opens everything that has an answer of its own.
+- The map of all 500,000 pages looks like the other map and has a place in the bar, as The large map.
+- Around a search in Greek the words of the page are Greek too, and an answer begins with the page itself and not with Wikipedia's remarks about other meanings.
+- While a source is asked an answer keeps its place, and when the source is silent the card says so. Numbers to call, such as 112, are large buttons, also on the cards with the emergency numbers of a country and with first aid for choking.
+- Back returns to the same place, also after "Show more" and when an answer over the list comes later. The search box then shows the search of that place, and not what was typed since. When a search finds nothing, the line over the empty list also says which pages were not searched because their index did not answer. A dropped file opens your files at once. A symbol such as NVDA is no longer called unknown while the filings still load.
+- An answer hardly ever begins with "it" or "she" any more when the sentence before it comes from another page.
+- A timer goes on and rings while you look at the pictures. Before, it stopped without a word.
+- "define run" lists pages about running and not about Linux, which "run" alone still means. It stays that way when the large index has answered.
+
+### 0DTE Research Lab
+- Opens with one real trading day: the first fifteen minutes, what the rule did next, and what it made or lost, in plain words. The many buttons became six, and Back goes from page to page.
+- The first page also says why there is no session today. "Bad runs" is called "How bad it can get".
+- The live session ends with the last price of the day and keeps to one exchange. When that one has not answered for five minutes, the page goes on with the other and says so.
+- When you open a price file of your own, the window says at once how it was read, in which time zone and what was left out.
+- Option Spreads is now called Price a trade and stands beside the 3:30 spread. You pick what you expect of the price, and one sentence says what the trade can make and lose.
+- Results count only sessions that are over. When Binance does not answer, Coinbase now fills in on weekday mornings too.
+- Every entry is 0.25 points worse than the close. Below a price of 2,500 these points now shrink with the price, because on a share of $40 they were more than the whole stop. Results for Ether change a little, and forward tests that already run keep their numbers.
+- The numbers on the buttons over the list of trades say how many each one shows together with the other choices.
+
+### GetMyCoat
+- The first page shows the whole idea: press the button, the ticket tears, one half stays on the hanger and the other goes to the guest's phone. The same night goes on as practice, one step at a time.
+- At the desk the two things people do come first, taking a coat and giving one back, and on a phone both stand much higher on the page than before. The till stands beside the button that closes the night.
+- The paper ticket is printed from the page of a coat, under "Send it or print it".
+- A give-back can be undone from its message, and a double tap gives back only one coat. Cash that was card, or the other way round, is put right with one button and stays with the night it was paid on.
+- A ticket link that lost its end says so in the guest's language and shows no other ticket. Another language keeps what a guest has typed.
+- Repaired: going Back in Safari could bring up an old list, and the next coat then erased the newer ones. The count of the drawer stays with its evening when the last guest leaves after 7 in the morning.
+- When a night is closed, the coats that still hang count as left behind at once. On a small phone the whole form with its button stands above the menu.
+- "Erase everything" also erases the name and phone of a guest who was typed and not saved yet, in every open tab. Lists, tickets and the night print dark on white paper, also when the page is dark.
+- A comma in a price counts as a decimal point in every number field, typed or pasted, when one or two digits stand behind it. "50,000" is fifty thousand. This holds for the other projects too.
+- When the line drops while this version arrives on a phone that still has one from before 3.151.0, the page can wait for the connection. The coats that hang are then listed on it, so that none has to stay.
+- Long surnames and phone numbers stay in one piece on small phones.
+
+### Filing search
+- Opens with a made-up report from which the sentences with an amount are lifted out. Beside every sentence that was left out stands why.
+- What else a report says, what changed in its numbers and what changed in its text stand below it as parts of their own. One button leads through three steps to your own report: find the company by name or ticker, save the page, open it.
+
+### Greece news sites
+- The names hang on lines as at a kiosk, the most opened sites largest. Sites with the same numbers share a line and a rank, because the public report gives no visitor counts.
+- One rule for all links: a name opens its page here, an address with an arrow opens the site itself. Search, place and subject change the names while you type.
+
+### supportbot
+- Every page of a document lies there as a small sheet. Your question lights one of them, and its light falls on the part that answers. Without an answer the light stays off.
+- The first example needs no knowledge of programming, and your own file, a folder or a GitHub project is one press away. Making a bot, asking from Claude and the test of its answers are pages of their own.
+- Repaired: words with fi, fl or ff in some PDFs were not found, and "Ask" in the preview of the bot did nothing.
+- Back and Forward bring the question that the address names, with its answer. A project from GitHub stands in the address as soon as it is read, so that loading the page again opens it again.
+
+### teddyOS
+- An empty desktop with the search as its only window, light and dark. Beside the answer stand the five things it understands, each with an example to press, and one line says what the real desktop would open.
+- Your files, Permissions and Install have addresses of their own, and what is found in your own files comes before the web.
+
+### Every project
+- A page that the browser kept from before a new version fetches everything again by itself when its files no longer fit. Without this it could stay empty for up to ten minutes after this version came out.
+- Whoever goes through a page with the keyboard always sees where they are, also going backwards under a bar that stays on top and in the high-contrast colours of Windows. Screen readers get the Greek parts of a search in a Greek voice.
+
 ## 3.151.0 (2026-12-25)
 
 - GetMyCoat takes over a new version as a whole. The offline copy used to replace its files one by one. When the line dropped in the middle of that, or every file took longer than 3.5 seconds, the desk got half of each version and stayed empty until there was a good line. Now it goes on with the version it has until every file of the new one is there. A file that is here already no longer waits for the network either

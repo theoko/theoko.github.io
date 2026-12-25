@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { champions, answerChampions, score, wins } from '../tsearch/champions.js'; import { COMPS, GAMES, NAMES, READ } from '../tsearch/champion-list.js'; import { nameOf } from '../tsearch/clubs.js'; import { animals } from '../tsearch/animals.js'; import { instant } from '../tsearch/instant.js'; import { asks } from '../tsearch/deep.js'; import { flag, flagIn, flagUrl } from '../tsearch/flag.js';
+import { champions, answerChampions, score, wins } from '../tsearch/champions.js'; import { COMPS, GAMES, NAMES, READ } from '../tsearch/champion-list.js'; import { nameOf } from '../tsearch/clubs.js'; import { animals } from '../tsearch/animals.js'; import { instant } from '../tsearch/instant.js'; import { asks } from '../tsearch/deep.js'; import { flag, flagIn, flagUrl, flagCard } from '../tsearch/flag.js';
 
 const day = '2026-12-24', read = q => { const v = champions(q, day); return v && [v.comp, v.ask, v.year || v.name || ''].join('|'); }, tell = (q, on = day) => { const v = champions(q, on); return v && answerChampions(v, on); };
 test('champions: the lists are whole', () => {
@@ -36,5 +36,12 @@ test('flags: which country, and the picture of its page', () => {
   for (const q of ['red flag', 'flag', 'pirate flag', 'flag football', 'capture the flag', 'κόκκινη σημαία', 'σημαία', 'scottish flag', 'flag of England']) assert.equal(flag(q), null, q); assert.equal(instant('flag of Japan', day).kind, 'flag'); assert.match(flagUrl('US'), /titles=Flag\+of\+United\+States%7CFlag\+of\+the\+United\+States/);
   const page = { title: 'Flag of Testland', pageimage: 'Flag_of_Testland.svg', thumbnail: { source: 'https://upload.wikimedia.org/x.png', width: 480, height: 320 }, extract: ' It is blue. ', langlinks: [{ lang: 'el', title: 'Σημαία' }] }; assert.deepEqual(flagIn({ query: { pages: [{ title: 'Flag of the Testland', missing: true }, page] } }), { title: 'Flag of Testland', src: 'https://upload.wikimedia.org/x.png', wide: 480, high: 320, file: 'Flag_of_Testland.svg', about: 'It is blue.', greek: 'Σημαία' });
   assert.equal(flagIn({ query: { pages: [{ ...page, pageimage: 'Map.png' }] } }), null, 'a picture of something else is no flag'); assert.equal(flagIn({}), null);
+});
+test('the card of a flag keeps room while Wikipedia is asked, and goes away when it has no flag or does not answer', async () => {
+  const part = name => (...kids) => ({ name, kids }), names = new Set(), box = { classList: { add: x => names.add(x) } }, h = (tag, a, ...kids) => ({ tag, ...a, kids }), page = { title: 'Flag of Japan', pageimage: 'Flag_of_Japan.svg', thumbnail: { source: 'https://upload.wikimedia.org/x.png', width: 480, height: 320 }, extract: 'White, with a red disc.' };
+  for (const [answer, stays] of [[async () => ({ query: { pages: [page] } }), true], [async () => ({}), false], [async () => { throw new Error('down'); }, false]]) {
+    let body, left = 0; const draw = flagCard({ gone: () => left++, say: part('say'), big: part('big'), note: part('note'), link: part('link'), h, fill: (el, ...kids) => { body = kids; }, getJson: answer }).flag({ code: 'JP' }, box);
+    assert.equal(draw[1].kids[0].class, 'in-say asks'); assert.ok(names.has('sure') && !box.hidden); await new Promise(r => setTimeout(r, 5)); assert.equal(left, stays ? 0 : 1); if (stays) assert.deepEqual(body.map(x => x.name || x.class), ['big', 'in-flag', 'in-say', 'note']);
+  }
 });
 test('results of a competition are no effects', () => { assert.equal(asks('αποτελέσματα champions league'), null); assert.equal(asks('αποτελέσματα των εκλογών'), null); assert.equal(asks('αποτελέσματα του πολέμου').kind, 'effect'); });

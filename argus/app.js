@@ -1,183 +1,248 @@
-import { $, h, fill, tabs, download, toast } from '../assets/lib/dom.js';
+if (!document.querySelector('.site-bar')) throw new Error('module script: this page is older than its files');
+import { $, $$, h, fill, download, toast } from '../assets/lib/dom.js';
 import { TONE, warning } from './notes.js';
 import { toCsv } from '../assets/lib/csv.js'; import { has } from '../assets/lib/alike.js';
 import { checkUrl } from './guard.js';
-import { ERRORS, SOURCES, keyOf, run, score, shorten } from './engine.js';
+import { ERRORS, SOURCES, fold as plain, keyOf, run, score, shorten } from './engine.js';
 import { groups } from './groups.js';
 import { ADVICE, again, hints, mark, tally, view, worth } from './learn.js';
-import { AGES, fromForm, read, readingList, save, saved, toToml } from './manifest.js'; import { heard, understood } from './sentence.js'; import { nearby } from './nearby.js';
+import { AGES, EMPTY, clean, cleared, fromForm, letters, narrowed, read, readingList, save, saved, still, toToml } from './manifest.js'; import { heard, understood } from './sentence.js'; import { nearby } from './nearby.js';
 import { PRESETS } from './presets.js';
+import { eye, fly, watch } from './eyes.js';
+import { hold } from './hold.js';
 import { trendBox } from './trend-box.js';
 import { rootsBox } from './roots-box.js';
-import { deepBox } from './deep-box.js';
+import { deepBox } from './deep-box.js'; import { reached } from './deep.js';
 import { turn } from './deep.js';
 import { whoBox } from './who-box.js';
 import { takenBox } from './taken-box.js';
 import { missedBox } from './missed-box.js';
 import { mend } from './missed.js';
 import { joined as rejoined, moved } from './address.js';
-import { ago, dated, deaf, forget, recall, remember, stale } from './past.js';
+import { ago, bare, brought, cut, dated, day, deaf, forget, listed, noted, recall, remember, silent, since, stale, when } from './past.js';
 
 const KEY = 'argus:v1', store = { get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch { return false; } } };
-let data = store.get(), last = null, lastOf = null, busy = false, doing = null; data.known ||= {}; data.saved = saved(data.saved);
+let data = store.get(), last = null, lastOf = null, page, sweep = false, redraw = null; data.known ||= {}; data.saved = saved(data.saved);
+// The version before opened its first example for everybody. Whoever kept nothing of it did not ask for it, and begins at the start screen.
+if (!data.v) { if (data.manifest === PRESETS[0][1] && !Object.keys(data.marks?.[PRESETS[0][0]] || {}).length) data.manifest = ''; data.v = 2; }
+// page: the subject whose results are on the screen, ALL for all of them, null on the start screen. going: the searches that run now, by the name of their subject. Several can, and each one shows what it brings only on its own page.
+const ALL = Symbol('all'), going = new Map(), SOON = 5000;
 // By subject: what the visitor kept or left out, what each source brought, and when it last ran.
 for (const k of ['marks', 'ledger', 'ran']) if (!data[k] || typeof data[k] !== 'object' || Array.isArray(data[k])) data[k] = {};
 if (data.keys !== 2) Object.assign(data, moved(data), { keys: 2 });
-const marksOf = n => data.marks[n] || {}, keptIn = n => Object.values(marksOf(n)).filter(x => x.v === 'keep').length, results = n => `${n} ${n === 1 ? 'result' : 'results'}`;
-const box = $('#manifest'), seen = new Map(), mine = () => Object.entries(data.saved);
-box.value = data.manifest || PRESETS[0][1];
-/** Examples and saved subjects as pills. A text that is neither is the visitor's draft. */
+const marksOf = n => data.marks[n] || {}, keptIn = n => Object.values(marksOf(n)).filter(x => x.v === 'keep').length, nf = n => n.toLocaleString('en-US'), results = n => `${nf(n)} ${n === 1 ? 'result' : 'results'}`;
+const box = $('#manifest'), seen = new Map(), mine = () => Object.entries(data.saved), known = text => [...mine(), ...PRESETS].some(p => p[1] === text), icon = d => h('svg', { class: 'icon', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d }));
+const root = document.documentElement, first = () => root.dataset.at === 'start', tongue = (name, m) => letters(name) || m?.language, glide = () => (matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth');
+box.value = data.manifest || '';
+
+// ---------- the start screen, the subject, and the two pages that explain ----------
+const field = watch($('#watch'), [...$$('.hail > *'), $('.ask'), $('#presets')], $('#fPhrases')); const HOME = document.title; let leaving = false, place = 0;
+const title = () => { const at = root.dataset.at, n = $('#name').textContent; document.title = at === 'how' ? 'How Argus works' : at === 'claude' ? 'Ask from Claude · Argus' : at === 'work' && n ? `${n} · Argus` : HOME; };
+const aside = at => at === 'how' || at === 'claude';
+function face(at) { root.dataset.at = at; for (const a of $$('.site-nav a')) if (a.hash) a.setAttribute('aria-current', a.hash === (aside(at) ? '#' + at : '#run') ? 'page' : 'false'); title(); }
+/** From the start screen to a subject. The eyes close, and one for each source comes along. The way back leads to the start screen. */
+async function leave(then) {
+  if (!first()) return then(); if (leaving) return; leaving = true; const from = await field.close(); leaving = false; if (!first()) return;
+  history.replaceState(null, '', '#new'); history.pushState(null, '', '#run'); face('work'); scrollTo(0, place = 0); then(); if (from) fly($$('#lanes .eye'), from);
+}
+const aim = q => $(q).focus({ preventScroll: true }), desk = matchMedia('(hover:hover) and (pointer:fine)'); // on a phone the field would open the keyboard
+/** What Claude can ask is for few, so its script comes when somebody opens that page. It is tried with the subject that is open, or else with the first example. */
+const claude = () => import('./claude-page.js').then(x => x.claudePage($('#connect'), [box.value, data.manifest, PRESETS[0][1]].find(x => x && read(x).ok)), () => fill($('#connect'), h('div', { class: 'note bad' }, 'This part did not load. Check your connection and open it again.')));
+/** #new is the start screen, #how, #guard and #claude explain, and everything else is the subject that was open last. `moved` says that the address changed: then the keyboard goes along to the new page. */
+function route(moved) {
+  const to = location.hash.slice(1), from = root.dataset.at, at = to === 'guard' ? 'how' : to; if (at === 'claude' || from === 'claude') $('.site-nav').scrollLeft = at === 'claude' ? 999 : 0; // The last link stands under the fading edge of a phone.
+  if (aside(at)) { face(at); scrollTo(0, 0); if (to === 'claude') claude(); if (to === 'guard') $('#guard').scrollIntoView(); if (moved) aim(to === 'guard' ? '#guard h2' : `#${at} h1`); return; }
+  // Whoever only read one of these pages finds everything as it was: the list, its place, and words that wait in the field.
+  if (moved && aside(from) && page !== undefined && (page === null || to !== 'new')) { face(page === null ? 'start' : 'work'); scrollTo(0, page === null ? 0 : place); return aim(page !== null ? '#name' : desk.matches ? '#fPhrases' : '#ask'); }
+  if (to !== 'new') box.value ||= data.manifest || ''; if (to === 'new' || !box.value) return blank(moved); face('work');
+  if (moved) F.phrases.blur(); keep(true); // The start screen left the cursor in the field, and there the form would not fill it.
+  if (moved) { if (from === 'start') scrollTo(0, place); aim('#name'); } // The start screen is too short for the place in the list, so the browser cannot go back to it by itself.
+}
+addEventListener('scroll', () => { if (root.dataset.at === 'work' && location.hash !== '#new') place = scrollY; }, { passive: true }); // On the way back Chrome scrolls up before the page has changed.
+function blank(moved) {
+  fold(false); if (moved) F.phrases.value = ''; if (box.value && !known(box.value)) { data.mine = box.value; store.set(data); } box.value = ''; last = lastOf = page = null; fill($('#problems')); fill($('#results')); fill($('#lanes')); face('start'); field.open(); pills(); form(EMPTY); scrollTo(0, 0);
+  if (F.phrases.value) write(); if (desk.matches) aim('#fPhrases'); else if (moved) aim('#ask');
+}
+/** Opens a subject. Words that were typed and never searched are searched now, because that is what they wait for. */
+const pick = text => leave(() => { if (box.value && !known(box.value)) data.mine = box.value; typed = false; box.value = text; keep(true); const m = !known(text) && parse(); if (m && !seen.has(m.name) && !going.has(m.name)) search(m); aim('#name'); });
+/** The subjects as buttons. The start screen has the visitor's own and the examples. Over the results stand only the own ones that are not open. */
 function pills() {
-  const now = box.value, known = !now || [...mine(), ...PRESETS].some(p => p[1] === now), go = text => { if (!known) data.mine = box.value; box.value = text; keep(true); };
-  const pill = ([n, text], own) => h('button', { class: 'pill-b', type: 'button', 'aria-pressed': text === now, onclick: () => go(text) }, n, own && seen.get(n)?.fresh > 0 && !seen.get(n).read && h('i', {}, `${seen.get(n).fresh} new`));
-  fill($('#presets'), h('button', { class: 'pill-b', type: 'button', 'aria-pressed': !now, onclick: blank }, '+ New'), mine().map(p => pill(p, true)), PRESETS.filter(p => !mine().some(([, x]) => x === p[1])).map(p => pill(p)), (!known || (data.mine && ![...mine(), ...PRESETS].some(p => p[1] === data.mine))) && h('button', { class: 'pill-b', type: 'button', 'aria-pressed': !known, onclick: () => { if (known) go(data.mine); } }, 'My draft'));
-  fill($('#saved'), mine().length > 0 && h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', disabled: busy, onclick: all }, mine().length > 1 ? `Search all ${mine().length} saved subjects` : 'Search the saved subject'), mine().some(p => p[1] === now) && h('button', { class: 'btn sm', type: 'button', onclick: () => { const n = mine().find(p => p[1] === now)[0]; for (const k of ['saved', 'known', 'marks', 'ledger', 'ran']) delete data[k][n]; seen.delete(n); forget(n); keep(true); toast(`“${n}” is no longer saved.`); } }, (k => k ? `Forget this one and the ${results(k)} you kept` : 'Forget this one')(keptIn(mine().find(p => p[1] === now)[0])))));
+  const now = box.value, name = now && read(now).manifest?.name, own = mine(), start = first(), draft = data.mine && !known(data.mine) && data.mine !== now && (read(data.mine).manifest?.name || 'My draft');
+  const pill = ([n, text], said = n) => { const r = seen.get(n), fresh = own.some(p => p[0] === n) && r && !r.read ? r.fresh : 0; return h('button', { class: 'pill', type: 'button', lang: tongue(n), onclick: () => pick(text) }, said, fresh > 0 && h('b', {}, `${fresh} new`)); }, others = own.filter(p => p[0] !== name), row = (label, said, l, ...kids) => h('div', { class: 'row', role: 'group', 'aria-label': label }, h('span', { class: 'small muted' }, said), l.map(p => pill(p)), kids);
+  const every = own.length > 1 && h('button', { class: 'quiet', type: 'button', disabled: sweep, onclick: () => leave(all) }, icon('M20 11a8 8 0 1 0-2.3 6.7M20 4v7h-7'), `Search all ${own.length}`), wrote = draft && row('Your words', 'You typed', [], pill([draft, data.mine], own.some(p => p[0] === draft) ? `${draft}, changed` : draft));
+  hold($('#presets'), start ? [own.length > 0 && row('Your subjects', 'You watch', own, every), wrote, row('Examples', own.length ? 'Examples' : 'Or try', PRESETS.filter(p => !own.some(([, x]) => x === p[1])))] : [others.length > 0 && row('Your other subjects', name ? 'You also watch' : 'You watch', others.slice(0, 5), others.length > 5 && h('a', { class: 'quiet', href: '#new' }, `${others.length - 5} more`), every), wrote]);
+  const n = keptIn(name), b = $('#forget'); b.hidden = !data.saved[name]; b.textContent = n ? `Forget this subject and the ${results(n)} you kept` : 'Forget this subject'; b.onclick = () => { for (const k of ['saved', 'known', 'marks', 'ledger', 'ran']) delete data[k][name]; seen.delete(name); going.delete(name); forget(name); data.manifest = box.value = ''; store.set(data); toast(`“${name}” is forgotten.`); if (first()) blank(true); else location.hash = '#new'; };
 }
+/** Takes over what the text says now. The next visit opens the subject that was open last, and not words that were only typed. */
 function keep(open) {
-  data.manifest = box.value; store.set(data); const m = parse(); if (open) { show = 'all'; most = 100; asking = null; lay(m); } pills(); form(m); if (open) wake(m);
+  const m = parse(); if (open || (!first() && (!m || m.name === page))) data.manifest = box.value; store.set(data); if (open) { show = 'all'; most = 100; find = ''; asking = null; lay(m); } pills(); form(m); if (open) wake(m);
 }
-/** On a phone the form is over the results, so it folds to one line once there is something to read. */
-const left = $('#form').parentElement;
-function fold(on) { left.classList.toggle('folded', on); $('#fold').setAttribute('aria-expanded', !on); }
+function fold(on) { $('#narrow').hidden = !on; $('#fold').setAttribute('aria-expanded', on); }
+$('#fold').onclick = () => { fold($('#narrow').hidden); if (!$('#narrow').hidden) $('#narrow').scrollIntoView({ block: 'nearest', behavior: glide() }); };
+/** The name of what is on the screen, and a sentence or two about it. */
+function say(name, m, ...what) { const n = $('#name'); n.textContent = name; n.lang = tongue(name, m) || 'en'; fill($('#told'), what); title(); made(m); }
+const waiting = () => h('div', { class: 'duo', 'aria-hidden': 'true' }, h('div', { class: 'list' }, Array.from({ length: 6 }, () => h('div', { class: 'blank' }))));
 /** Puts on the screen what is known about a subject: its last run, or only what was kept, or nothing yet. */
 function lay(m) {
-  fold(Boolean(m && (seen.has(m.name) || keptIn(m.name) || !data.asleep)));
-  const r = m && seen.get(m.name); if (doing && doing.name === m?.name) fill($('#lanes'), doing.eyes); else if (r) looked(r.last); else rest();
-  if (r) { r.read = true; last = r.text === box.value ? r.last : { ...r.last, results: again(r.last.results, m) }; lastOf = r.also ? { ...m, also: r.also } : m; render(); }
-  else if (m && keptIn(m.name)) { last = { name: m.name, at: data.ran[m.name], lanes: [], results: [], seen: 0 }; lastOf = m; show = 'kept'; render(); }
-  else { last = null; fill($('#results'), doing ? h('div', { class: 'panel row' }, h('span', { class: 'spin' }), doing.name === m?.name ? 'Searching' : `Still searching for ${doing.name}`) : h('div', { class: 'empty' }, 'Press “Open the eyes” to search. Results stay in this browser.')); }
+  page = m ? m.name : ''; if (!m) { last = null; fill($('#lanes')); fill($('#results')); return say('This subject', null, 'Its text has a mistake, so Argus cannot search for it. The reason stands over the text.'); }
+  const r = seen.get(m.name), now = going.get(m.name); if (now) fill($('#lanes'), now.eyes); else looked(r ? r.last : { lanes: m.sources.map(id => ({ id, name: SOURCES[id].name, idle: 'at rest' })) });
+  if (now?.part) { last = now.part; lastOf = m; render(); }
+  else if (r) { r.read = true; last = r.text === box.value ? r.last : { ...r.last, results: again(r.last.results, m) }; lastOf = r.also ? { ...m, also: r.also } : m; render(); }
+  else if (keptIn(m.name)) { last = { name: m.name, at: data.ran[m.name], lanes: [], results: [], seen: 0 }; lastOf = m; show = 'kept'; render(); }
+  else { last = null; lastOf = m; say(m.name, m, now ? asked(m) : navigator.onLine === false ? 'There is no connection. Press Search when it is back.' : 'Not searched yet. Press Search.'); fill($('#results'), now && waiting()); }
 }
 /** Opening a subject searches it when nothing is there from the last half day. A draft waits for the button. */
-function wake(m) { if (!m || busy || data.asleep || navigator.onLine === false || ![...mine(), ...PRESETS].some(p => p[1] === box.value)) return; const r = seen.get(m.name); if (!r || stale(r.last.at)) search(m, true); }
-let took = null;   // what was made of a sentence, and for which phrases
-function parse() { const r = read(box.value); fill($('#problems'), !r.ok ? h('div', { class: 'note bad' }, r.problems.map(p => h('div', {}, p))) : took?.of === r.manifest.phrases.join('|') && h('div', { class: 'note' }, took.text, took.near && [took.text && ' ', 'Argus reads what people write and has no map. ', h('a', { href: took.near.href }, took.near.name), ` ${took.near.what}.`])); return r.ok ? r.manifest : null; }
-let t; box.addEventListener('input', () => { clearTimeout(t); t = setTimeout(keep, 350); });
+function wake(m) { if (!m || going.has(m.name) || data.asleep || navigator.onLine === false || !known(box.value)) return; const r = seen.get(m.name); if (!r || stale(r.last.at)) search(m, true); }
+let took = null, stands = null;   // what was made of a sentence, and what of it stands on the page
+/** What was made of a sentence stands under the name of the subject, for as long as it is true of it. It is written once, because every change is read aloud. */
+function made(m) { const now = took && m && still(took, m) ? took : null; if (now === stands) return; stands = now; fill($('#took'), now && [now.near && h('div', { class: 'note row between' }, h('span', {}, `Argus reads what people write and has no map. ${now.near.name} ${now.near.what}.`), h('a', { class: 'btn sm', href: now.near.href }, `Open ${now.near.name}`)), h('p', { class: 'small muted' }, now.text)]); }
+function parse() { const r = read(box.value); fill($('#problems'), !r.ok && h('div', { class: 'note bad' }, r.problems.map(p => h('div', {}, p)))); if (!r.ok) fold(true); return r.ok ? r.manifest : null; }
+let t, typed = false, owed = false; /* owed: what stands in the form is not in the manifest yet */ box.addEventListener('input', () => { typed = owed = false; clearTimeout(t); t = setTimeout(keep, 350); });
 $('#save').onclick = () => download('manifest.toml', box.value, 'application/toml');
 
 // The form writes the manifest and the manifest fills the form. The field that has the cursor is left alone.
 const F = { phrases: $('#fPhrases'), prefer: $('#fPrefer'), exclude: $('#fExclude') }, days = $('#fDays'); let base = null;
+fill($('#fSources'), Object.entries(SOURCES).map(([id, s]) => h('button', { class: 'pill look', type: 'button', 'data-id': id, onclick: e => { e.currentTarget.setAttribute('aria-pressed', e.currentTarget.getAttribute('aria-pressed') !== 'true'); write(); } }, eye(), s.name)));
 function form(m) {
-  $('#form').classList.toggle('off', !m); if (!m) return; base = m; for (const [k, i] of Object.entries(F)) if (i !== document.activeElement || !m.phrases.length) i.value = m[k].join(', ');
-  const ages = AGES.some(a => a[0] === m.days) ? AGES : [...AGES, [m.days, `Last ${m.days} days`]].sort((a, b) => a[0] - b[0]); fill(days, ages.map(([d, n]) => h('option', { value: d }, n))); days.value = m.days;
-  fill($('#fSources'), Object.entries(SOURCES).map(([id, s]) => h('button', { class: 'pill-b', type: 'button', 'aria-pressed': m.sources.includes(id), onclick: e => { e.currentTarget.setAttribute('aria-pressed', e.currentTarget.getAttribute('aria-pressed') !== 'true'); write(); } }, s.name)));
+  $('#form').classList.toggle('off', !m); if (!m) return; base = m; for (const [k, i] of Object.entries(F)) if (i !== document.activeElement) i.value = m[k].join(', ');
+  const ages = AGES.some(a => a[0] === m.days) ? AGES : [...AGES, [m.days, m.days === 1 ? 'Last day' : `Last ${m.days} days`]].sort((a, b) => a[0] - b[0]); fill(days, ages.map(([d, n]) => h('option', { value: d }, n))); days.value = m.days;
+  for (const b of $('#fSources').children) b.setAttribute('aria-pressed', m.sources.includes(b.dataset.id)); $('#fold b').textContent = narrowed(m) || '';
 }
-/** Returns false, and says what is missing, while the form cannot make a manifest. */
+/** Returns false while the form cannot make a manifest. */
 function write(over = {}) {
-  const on = [...$('#fSources').children], next = fromForm(base, { phrases: F.phrases.value, prefer: F.prefer.value, exclude: F.exclude.value, days: over.days || days.value, sources: over.sources || Object.keys(SOURCES).filter((_, i) => on[i].getAttribute('aria-pressed') === 'true') }), missing = !next.phrases.length ? 'Write what to look for.' : !next.sources.length ? 'Choose at least one source.' : '';
-  if (missing) { fill($('#problems'), h('div', { class: 'note' }, missing)); return false; } box.value = toToml(next); keep(); return true;
+  const next = fromForm(base, { phrases: F.phrases.value, prefer: F.prefer.value, exclude: F.exclude.value, days: over.days || days.value, sources: over.sources || [...$('#fSources').children].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.id) }, data.saved);
+  if (!next.sources.length) fill($('#problems'), h('div', { class: 'note bad' }, 'Choose at least one source.')); if (!next.phrases.length) { base = next; if (first()) box.value = ''; } if (!next.phrases.length || !next.sources.length) return false; owed = false; box.value = toToml(next); keep(); return true;
 }
-function blank() { fold(false); if (![...mine(), ...PRESETS].some(p => p[1] === box.value) && box.value) data.mine = box.value; box.value = ''; last = null; pills(); fill($('#problems')); fill($('#results'), h('div', { class: 'empty' }, 'Write what to look for, then press “Open the eyes”.')); rest(); form({ name: 'Untitled', language: 'en', phrases: [], prefer: [], require: [], exclude: [], sources: Object.keys(SOURCES), pages: [], perSource: 25, days: 365, minScore: 1 }); F.phrases.focus(); }
-for (const i of Object.values(F)) i.addEventListener('input', () => { clearTimeout(t); t = setTimeout(write, 350); }); days.onchange = () => write();
-/** A whole sentence in the box becomes the subject it is about, before anything is asked. */
-F.phrases.addEventListener('change', () => { const near = nearby(F.phrases.value), said = understood(near ? near.phrase : F.phrases.value), got = said || (near && { phrases: [near.phrase], prefer: [], days: null, sources: null }); if (!got) return; clearTimeout(t); F.phrases.value = got.phrases.join(', '); if (got.prefer.length && !F.prefer.value.trim()) F.prefer.value = got.prefer.join(', '); took = { of: got.phrases.join('|'), text: heard(got), near }; write(got); });
+F.phrases.addEventListener('input', () => { typed = true; }); for (const i of Object.values(F)) i.addEventListener('input', () => { owed = true; F.phrases.setCustomValidity(''); clearTimeout(t); t = setTimeout(write, 350); }); days.onchange = () => write();
+/** A whole sentence in the box becomes the subject it is about, before anything is asked. What narrowed an open subject down does not follow it to another one, as with a phrase that is typed over it. The start screen has no name to put the note under, so there it stands in “Narrow it down”. */
+F.phrases.addEventListener('change', () => { const near = nearby(F.phrases.value), said = understood(near ? near.phrase : F.phrases.value), got = said || (near && { phrases: [near.phrase], prefer: [], days: null, sources: null }); if (!got) return void (took = null); clearTimeout(t); if (typed && !first() && write()) form(cleared(base, got.phrases, lastOf)); typed = false; F.phrases.value = got.phrases.join(', '); if (got.prefer.length && !F.prefer.value.trim()) F.prefer.value = got.prefer.join(', '); took = { ...got, text: heard(got), near }; write(got); if (first()) fill($('#problems'), h('p', { class: 'small muted', role: 'status' }, took.text)); });
 
-/** Searches one subject and remembers what it found. */
-async function look(m, text, onLane) {
-  const known = new Set(data.known[m.name] || []), before = seen.get(m.name), r = dated(await run(m, { known, onLane }), before?.last);
-  if (deaf(r)) return r;
-  data.known = { ...data.known, [m.name]: [...new Set([...r.results.map(x => x.key), ...known])].slice(0, 3000) }; const names = Object.keys(data.known); if (names.length > 20) { const n = names.find(n => !data.saved[n]) ?? names[0]; delete data.known[n]; delete data.ledger[n]; }
-  data.ledger = { ...data.ledger, [m.name]: tally(data.ledger[m.name], r) }; data.ran = { ...data.ran, [m.name]: r.at };
-  seen.set(m.name, { text, last: r, fresh: r.results.filter(x => x.fresh).length }); stay(m.name); return r;
-}
 const stay = n => { const { text, last, fresh, also, read } = seen.get(n); remember(n, { text, last, fresh, also, read }); };
-const kept = () => { if (!store.set(data)) toast('This browser is not saving results, so the next run cannot show what is new.'); };
-$('#form').onsubmit = async e => {
-  e.preventDefault(); clearTimeout(t); if (busy) return; if ((!box.value || Object.values(F).includes(document.activeElement)) && !write()) return void F.phrases.focus(); const m = parse(); if (m) await search(m);
+let mute = false; const kept = () => { if (!store.set(data) && !mute) { mute = true; toast('This browser is not saving results, so the next run cannot show what is new.'); } };
+$('#form').onsubmit = e => {
+  e.preventDefault(); clearTimeout(t); if (leaving) return; const before = first() || !typed ? null : lastOf;
+  if ((!box.value || owed || Object.values(F).includes(document.activeElement)) && !write()) { if (F.phrases.value.trim()) return fold(true); F.phrases.setCustomValidity('Write what to look for.'); return void F.phrases.reportValidity(); }
+  let m = parse(); if (!m) return; const own = clean(m, before); typed = false; if (own !== m) { box.value = toToml(m = own); keep(); }
+  leave(() => { if (going.get(m.name)?.text === box.value) lay(m); else search(m); aim('#name'); });
 };
-/** Searches a subject. `own` says that Argus started by itself: then an earlier run stays on the screen until the new one is in. */
-async function search(m, own = false) {
-  busy = true; $('#go').disabled = true; const text = box.value, before = seen.get(m.name), here = () => read(box.value).manifest?.name === m.name;
-  const cells = new Map(), names = [...m.sources.map(s => [s, SOURCES[s].name]), ...(m.pages.length ? [['web', 'Web pages']] : [])];
-  fold(true); doing = { name: m.name, eyes: h('div', { class: 'eyes' }, names.map(([id, n]) => { const note = h('span', {}, 'looking'), c = eye(n, note, 'look'); cells.set(id, [c, note]); return c; })) }; fill($('#lanes'), doing.eyes);
-  if (!own || !last) fill($('#results'), h('div', { class: 'panel row' }, h('span', { class: 'spin' }), 'Searching')); if (!own) below();
-  if (!PRESETS.some(p => p[1] === box.value)) { data.saved = save(data.saved, m.name, box.value); if (data.mine === box.value) delete data.mine; }
-  let r; try { r = await look(m, text, l => { const [c, note] = cells.get(l.id); note.textContent = saw(l); c.title = l.errors.map(e => ERRORS[e]).join('. '); c.className = `eye ${saws(l)}`; }); kept(); }
-  finally { busy = false; doing = null; $('#go').disabled = false; pills(); }
-  if (!here()) { const other = parse(); if (other && !last) lay(other); return wake(other); }
-  const put = () => { show = show === 'fresh' ? show : 'all'; most = 100; lastOf = m; if (deaf(r) && before) { last = before.last; toast(`No source answered. These are the results from ${ago(last.at)}.`); } else { last = r; if (seen.has(m.name)) { seen.get(m.name).read = true; stay(m.name); } } render(); pills(); };
-  // Someone who is already reading the earlier results is asked first, so that the list does not change under their eyes.
-  const reading = own && before && !deaf(r) && ($('#results').contains(document.activeElement) || $('#results').getBoundingClientRect().top < 0), fresh = r.results.filter(x => x.fresh).length;
-  if (reading) $('#results').prepend(h('div', { class: 'note row between arrived', role: 'status' }, fresh ? `Argus searched again and found ${fresh} new ${fresh === 1 ? 'result' : 'results'}.` : 'Argus searched again and found nothing new.', h('button', { class: 'btn sm', type: 'button', onclick: () => { put(); $('#results').scrollIntoView({ block: 'start' }); } }, 'Show the new list'))); else put();
+const asked = m => { const n = m.sources.length + (m.pages.length ? 1 : 0); return `Asking ${n} ${n === 1 ? 'source' : 'sources'}`; };
+/** Searches the subject in the box. `own` says that Argus started by itself: then an earlier run stays on the screen until the new one is in. */
+function search(m, own = false) {
+  const text = box.value, me = look(m, text); if (page !== m.name) { show = 'all'; find = ''; asking = null; } page = m.name; data.manifest = text; if (!PRESETS.some(p => p[1] === text)) data.saved = save(data.saved, m.name, text); if (data.mine === text) delete data.mine; store.set(data);
+  fold(false); fill($('#lanes'), me.eyes); if (!own || !last) { last = null; lastOf = m; say(m.name, m, asked(m)); fill($('#results'), waiting()); } if (!own) scrollTo({ top: 0, behavior: glide() }); pills();
 }
-/** Every saved subject, one after the other, so that no source gets many requests at once. */
+/** Asks the sources for one subject and remembers what they bring. A search of the same subject that was changed since takes the place of this one. */
+function look(m, text) {
+  const known = new Set(data.known[m.name] || []), before = seen.get(m.name), me = live(m), from = Date.now(); let so = null; me.text = text; going.set(m.name, me);
+  // One slow source does not keep the others waiting: after a moment the page shows what is there.
+  const early = () => { if (!so || me.part || last || page !== m.name || going.get(m.name) !== me) return; const r = dated(so(), before?.last); if (!r.results.length) return; me.part = last = r; me.at = Date.now(); lastOf = m; render(); }, timer = setTimeout(early, SOON);
+  me.done = (async () => {
+    let r, mine; try { r = dated(await run(m, { known, onLane: (l, f) => { me.on(l); so = f; if (Date.now() - from >= SOON) early(); } }), before?.last); } finally { clearTimeout(timer); mine = going.get(m.name) === me; if (mine) going.delete(m.name); }
+    if (!mine) return null;
+    if (!deaf(r)) {
+      data.known = { ...data.known, [m.name]: noted(r.results.map(x => x.key), known) }; const names = Object.keys(data.known); if (names.length > 20) { const n = names.find(n => !data.saved[n]) ?? names[0]; delete data.known[n]; delete data.ledger[n]; }
+      data.ledger = { ...data.ledger, [m.name]: tally(data.ledger[m.name], r) }; data.ran = { ...data.ran, [m.name]: r.at }; seen.set(m.name, { text, last: r, fresh: r.results.filter(x => x.fresh).length }); stay(m.name); kept();
+    }
+    if (page === m.name) arrive(m, text, r, me, before); pills(); return r;
+  })();
+  return me;
+}
+/** The end of a search on its page. Someone who is already reading is asked first, so that the list does not change under their eyes. */
+function arrive(m, text, r, me, before) {
+  const put = () => {
+    const now = read(box.value).manifest, as = box.value !== text && now?.name === m.name ? now : m; show = show === 'fresh' ? show : 'all'; most = 100; lastOf = as;
+    if (deaf(r) && before) { last = before.last; looked(last); toast(`No source answered. These are the results from ${ago(last.at)}.`); } else { last = as === m ? r : { ...r, results: again(r.results, as) }; if (seen.has(m.name)) { seen.get(m.name).read = true; stay(m.name); } } render(); pills();
+  };
+  const host = $('#results'), part = me.part, reading = last && !deaf(r) && (host.contains(document.activeElement) || host.getBoundingClientRect().top < 0 || (part && Date.now() - me.at > 1500)); if (!reading) return put();
+  const had = new Set(part?.results.map(x => x.key)), n = r.results.filter(x => (part ? !had.has(x.key) : x.fresh)).length; if (part) { last = { ...(n ? last : r), part: n ? [] : undefined }; if (!n) return host.contains(document.activeElement) ? redraw() : render(); redraw(); }
+  if (!n) return toast('Argus searched again and found nothing new.');
+  const said = part ? `${listed(r.lanes.filter(l => l.found && part.part.includes(l.name)).map(bare))} answered too, with ${nf(n)} more ${n === 1 ? 'result' : 'results'}.` : `Argus searched again and found ${nf(n)} new ${n === 1 ? 'result' : 'results'}.`;
+  $('.arrived')?.remove(); $('.list')?.prepend(h('div', { class: 'note row between arrived', role: 'status' }, said, h('button', { class: 'btn sm', type: 'button', onclick: () => { put(); host.scrollIntoView({ block: 'start' }); aim('#name'); } }, part ? 'Show them' : 'Show the new list')));
+}
+/** Every saved subject, one after the other, so that no source gets many requests at once. It goes on when someone opens another page meanwhile. */
 async function all() {
-  if (busy) return; busy = true; $('#go').disabled = true; pills(); below(); const rows = [];
-  try { for (const [n, text] of mine()) { const r = read(text); const say = text => fill($('#results'), h('div', { class: 'panel row' }, h('span', { class: 'spin' }), text)); for (let ms; r.ok && (ms = turn(r.manifest)) > 0;) { say(`Next is ${n}. GitHub takes ten searches a minute, so it waits ${Math.ceil(ms / 1000)} seconds.`); await new Promise(ok => setTimeout(ok, Math.min(ms, 1000))); }
-    say(`Searching for ${n}`); if (r.ok) rows.push([n, text, await look(r.manifest, text)]); } kept(); } finally { busy = false; $('#go').disabled = false; pills(); }
-  const total = rows.reduce((s, [, , r]) => s + r.results.filter(x => x.fresh).length, 0); last = null; rest();
-  fill($('#results'), h('div', { class: 'stack' }, h('p', { class: 'muted' }, total ? `${total} new ${total === 1 ? 'result' : 'results'} since your last run.` : 'Nothing new since your last run.'), rows.map(([n, text, r]) => { const fresh = r.results.filter(x => x.fresh); return h('div', { class: 'panel stack' }, h('div', { class: 'row between' }, h('h3', {}, n), h('button', { class: 'btn sm', type: 'button', onclick: () => { box.value = text; keep(true); } }, `Open all ${r.results.length}`)), fresh.length ? h('ul', { class: 'news' }, fresh.slice(0, 5).map(x => h('li', {}, h('a', { href: x.url, target: '_blank', rel: 'noopener noreferrer' }, x.title), h('span', { class: 'small muted' }, ` ${SOURCES[x.sources[0]]?.name || 'Web page'}`)))) : h('p', { class: 'small muted' }, 'Nothing new.')); })));
+  if (sweep) return; sweep = true; page = ALL; last = lastOf = null; fold(false); say('What is new', null, 'Searching'); fill($('#results'), waiting()); pills(); aim('#name'); const rows = [], l = mine();
+  try { for (const [i, [n, text]] of l.entries()) {
+    const m = read(text).manifest, at = `${n}, ${i + 1} of ${l.length}`; if (!m) continue;
+    // Only the first sentence is read aloud. The number in it counts down without a voice.
+    for (let ms, left; !going.has(n) && (ms = turn(m)) > 0; await new Promise(ok => setTimeout(ok, Math.min(ms, 1000)))) { const s = Math.ceil(ms / 1000); if (page !== ALL) continue; if (!left?.isConnected) say('What is new', null, `Next is ${at}. GitHub takes ten searches a minute, so this waits `, left = h('b', { 'aria-live': 'off' }), '.'); left.textContent = `${s} ${s === 1 ? 'second' : 'seconds'}`; }
+    if (!data.saved[n]) continue; const me = going.get(n) || look(m, text); if (page === ALL) { fill($('#lanes'), me.eyes); say('What is new', null, `Searching for ${at}`); } const r = await me.done; if (r) rows.push([n, text, r]);
+  } } finally { sweep = false; pills(); }
+  if (page !== ALL) return; const total = rows.reduce((s, [, , r]) => s + r.results.filter(x => x.fresh).length, 0); fill($('#lanes')); if (rows.every(([, , r]) => deaf(r))) say('What is new', null, 'No source answered, so this is not known yet.'); else say('What is new', null, total ? h('b', {}, `${nf(total)} new ${total === 1 ? 'result' : 'results'}`) : 'Nothing new', ` in ${l.length} subjects since you last searched them.`);
+  fill($('#results'), h('div', { class: 'grid2' }, rows.map(([n, text, r]) => { const fresh = r.results.filter(x => x.fresh); return h('section', { class: 'panel stack' }, h('div', { class: 'row between' }, h('h2', { lang: tongue(n) }, n), h('button', { class: 'btn sm', type: 'button', onclick: () => pick(text) }, `Open all ${((deaf(r) && seen.get(n)?.last) || r).results.length}`)), deaf(r) ? h('p', { class: 'small bad' }, cut(r) ? 'No source answered.' : silent(r)) : fresh.length ? h('ul', { class: 'news' }, fresh.slice(0, 5).map(x => h('li', {}, h('a', { href: x.url, target: '_blank', rel: 'noopener noreferrer' }, x.title), h('span', { class: 'small muted' }, ` ${nameOf(x.source || x.sources[0])}`)))) : h('p', { class: 'small muted' }, 'Nothing new.')); })));
 }
-/** On a phone the results are under the form. */
-const below = () => { if (matchMedia('(max-width:900px)').matches) $('#lanes').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
-const rest = () => fill($('#lanes'), h('div', { class: 'eyes' }, Object.values(SOURCES).map(x => eye(x.name, h('span', {}, 'at rest')))));
-const words = errors => errors.map(e => (ERRORS[e] || e).toLowerCase()).join(', ');
-const saw = l => (l.found || !l.errors.length ? `${l.found} found${l.errors.length ? `, ${words(l.errors)}` : ''}` : words(l.errors)), saws = l => (l.errors.length && !l.found ? 'err' : 'found');
-/** The eyes as they were at the end of a run. */
-const looked = run => fill($('#lanes'), h('div', { class: 'eyes' }, run.lanes.map(l => { const c = eye(l.name, h('span', {}, saw(l)), saws(l)); c.title = l.errors.map(e => ERRORS[e]).join('. '); return c; })));
+
+// ---------- one eye for each source: closed until it answers ----------
+const paint = (c, l) => { const no = l.errors?.length > 0 && !l.found; c.className = `lane ${l.idle ? 'idle' : no ? 'no' : 'open'}`; c.title = (l.errors || []).map(e => ERRORS[e]).join('. '); c.lastChild.textContent = l.idle || (no ? 'no answer' : nf(l.found)); return c; };
+const lane = l => paint(h('div', { class: 'lane' }, eye(), h('span', {}, l.name.replace(/ papers$/, '')), h('b', {})), l), looked = r => fill($('#lanes'), r.lanes.length > 0 && h('div', { class: 'lanes' }, r.lanes.map(lane)));
+function live(m) { const cells = new Map([...m.sources.map(id => [id, SOURCES[id].name]), ...(m.pages.length ? [['web', 'Web pages']] : [])].map(([id, name]) => [id, lane({ name, idle: 'asking' })])); return { name: m.name, eyes: h('div', { class: 'lanes' }, [...cells.values()]), on: l => paint(cells.get(l.id), l) }; }
+
 async function forClaude() { const only = lined(), text = readingList(last, lastOf, { only }); try { await navigator.clipboard.writeText(text); toast('The reading list is copied. Paste it into Claude.'); } catch { download('argus-reading-list.md', text, 'text/markdown'); } }
-/** One eye per source: closed at rest, open while it looks, gold when it found something. */
-const eye = (name, note, state = '') => h('div', { class: `eye ${state}` }, h('svg', { viewBox: '0 0 46 30', 'aria-hidden': 'true' }, h('path', { class: 'shut', d: 'M3 13Q23 27 43 13M9 18l-3 5M17 21l-1.5 5.5M29 21l1.5 5.5M37 18l3 5', fill: 'none', stroke: 'currentColor', 'stroke-width': 2.2, 'stroke-linecap': 'round' }), h('g', { class: 'lid' }, h('path', { d: 'M2 15Q23-9 44 15 23 39 2 15Z', fill: 'none', stroke: 'currentColor', 'stroke-width': 2.4, 'stroke-linejoin': 'round' }), h('g', { class: 'iris' }, h('circle', { cx: 23, cy: 15, r: 7, fill: 'currentColor' }), h('circle', { cx: 25.4, cy: 12.6, r: 1.9, fill: '#fff' })))), h('strong', {}, name), note);
 let show = 'all', find = '', most = 100, asking = null;
-const VIEWS = [['all', 'All'], ['fresh', 'New'], ['kept', 'Kept'], ['out', 'Left out']], NONE = { all: 'Nothing scored high enough. Add phrases, or lower min_score under [limits].', fresh: 'Nothing new since your last run.', kept: 'You have not kept anything yet.', out: 'You have not left anything out.' };
+const VIEWS = [['all', 'All'], ['fresh', 'New'], ['kept', 'Kept'], ['out', 'Left out']], NONE = { all: 'Nothing fits well enough. Try other words, or go further back under “Narrow it down”.', fresh: 'Nothing new since the search before.', kept: 'You have not kept anything yet.', out: 'You have not left anything out.' };
 /** The rows on the screen: the chosen view, through the filter. */
-function shown() { const w = find.trim(), rows = view(last.results, marksOf(last.name))[show]; return w ? rows.filter(r => has([r.title, r.about, ...(r.notes || []).map(n => n.text)].join(' '), w)) : rows; }
+function shown() { const w = plain(find).trim(), rows = view(last.results, marksOf(last.name))[show]; return w ? rows.filter(r => has(plain([r.title, r.about, where(r), ...(r.notes || []).map(n => n.text)].join(' ')), w)) : rows; }
 /** The rows on the screen, each group in the place of its best result, or every result by itself. */
 const joined = () => (data.apart ? shown().map(r => ({ head: r, more: [] })) : groups(shown(), lastOf));
 const lined = () => joined().flatMap(g => [g.head, ...g.more.map(x => ({ ...x.r, with: g.head.url }))]);
-const unfolded = new Set(), nameOf = s => SOURCES[s]?.name || 'Web page', where = r => `${r.sources.map(nameOf).join(' + ')}${r.date ? ' · ' + r.date : ''}`, listed = l => (l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0]);
+const unfolded = new Set(), nameOf = s => SOURCES[s]?.name || 'Web page', where = r => `${r.sources.map(nameOf).join(' + ')}${r.date ? ', ' + when(r) : ''}`;
 function render() {
-  const list = h('div'), caution = h('div'), brings = h('div', { class: 'panel source' }), asks = h('div', { class: 'asks' }), seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Show' }), side = h('div', { class: 'stack' }), tie = h('label', { class: 'check small' }), ran = last.lanes.length > 0;
+  const list = h('div'), caution = h('p', { class: 'caution' }), brings = h('div', { class: 'panel stack' }), answer = h('div', { class: 'asked', role: 'group', tabindex: '-1' }), seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Show' }), side = h('div', { class: 'stack hints' }), tie = h('label', { class: 'check small' }), sift = h('input', { type: 'search', placeholder: 'Filter, such as “free to read”', 'aria-label': 'Filter these results', value: find, oninput: e => { find = e.target.value; draw(); } }), sifted = h('span', { class: 'small', role: 'status' }), fit = h('p', { class: 'fit' }, h('span', { class: 'label', title: 'How well a result fits your words, out of 100' }, 'Fit'), sifted), takes = h('div'), too = h('span', { class: 'too' }, ', or take the list with you'), ran = last.lanes.length > 0;
   const choose = (r, v, at) => {
     data.marks = { ...data.marks, [last.name]: mark(marksOf(last.name), r, v) }; if (!Object.keys(data.marks[last.name]).length) delete data.marks[last.name]; if (!store.set(data)) toast('This browser is not saving, so this choice is lost when you leave.'); draw(); learned(); pills();
-    const rows = [...list.children], row = [...list.querySelectorAll('[data-key]')].find(x => x.dataset.key === r.key) || rows[Math.min(at, rows.length - 1)]; (row?.querySelector(`[data-v=${v}]`) || seg.querySelector('[aria-pressed=true]')).focus({ preventScroll: true });
+    const rows = [...list.children], row = [...list.querySelectorAll('[data-key]')].find(x => x.dataset.key === r.key) || rows[Math.min(at, rows.length - 1)]; (row?.querySelector(`:scope > .marks [data-v=${v}]`) || seg.querySelector('[aria-pressed=true]') || $('#name')).focus({ preventScroll: true });
   };
   const button = (r, v, name, at) => h('button', { type: 'button', 'data-v': v, 'aria-pressed': marksOf(last.name)[r.key]?.v === v, onclick: () => choose(r, v, at) }, name);
-  const marks = (r, at) => h('div', { class: 'marks', role: 'group', 'aria-label': r.title }, button(r, 'keep', 'Keep', at), button(r, 'drop', 'Leave out', at)), link = r => h('a', { href: r.url, target: '_blank', rel: 'noopener noreferrer' }, r.title), known = r => r.notes?.length > 0 && h('p', { class: 'notes' }, r.notes.map(n => { const c = n.url && checkUrl(n.url), tag = `tag ${TONE[n.k] || ''}`; return c?.ok ? h('a', { class: tag, href: c.url, target: '_blank', rel: 'noopener noreferrer' }, n.text) : h('span', { class: tag }, n.text); }));
+  const marks = (r, at) => h('div', { class: 'marks', role: 'group', 'aria-label': r.title }, button(r, 'keep', 'Keep', at), button(r, 'drop', 'Leave out', at)), link = r => h('a', { href: r.url, target: '_blank', rel: 'noopener noreferrer' }, r.title), notes = r => r.notes?.length > 0 && h('span', { class: 'notes' }, r.notes.map(n => { const c = n.url && checkUrl(n.url), tag = `tag ${TONE[n.k] || ''}`; return c?.ok ? h('a', { class: tag, href: c.url, target: '_blank', rel: 'noopener noreferrer' }, n.text) : h('span', { class: tag }, n.text); }));
   const open = g => [g.head, ...g.more.map(x => x.r)].filter(r => !marksOf(last.name)[r.key]), none = (g, at) => { const l = open(g); for (const r of l.slice(1)) data.marks = { ...data.marks, [last.name]: mark(marksOf(last.name), r, 'drop') }; choose(l[0], 'drop', at); toast(`${results(l.length)} left out. You find them under “Left out”.`); };
   /** The other results about the same thing, folded under the best one. */
   const also = (g, at) => g.more.length > 0 && h('details', { class: 'also', open: unfolded.has(g.head.key), ontoggle: e => unfolded[e.currentTarget.open ? 'add' : 'delete'](g.head.key) }, h('summary', {}, `${g.more.length} more about this, from ${listed([...new Set(g.more.flatMap(x => x.r.sources.map(nameOf)))])}`),
-    g.more.map(({ r, why }) => h('div', { class: 'one', 'data-key': r.key }, h('div', { class: 'row between' }, h('span', { class: 'label' }, where(r)), marks(r, at)), link(r), known(r), h('p', { class: 'small muted' }, `Score ${r.score}. ${why[0].toUpperCase()}${why.slice(1)}.`))), show !== 'out' && open(g).length > 1 && h('button', { class: 'btn sm', type: 'button', onclick: () => none(g, at) }, `Leave out ${open(g).length > g.more.length ? 'all' : 'the other'} ${open(g).length}`));
+    g.more.map(({ r, why }) => h('div', { class: 'one', 'data-key': r.key }, link(r), h('p', { class: 'meta' }, h('span', {}, where(r)), notes(r)), h('p', { class: 'why' }, `Fits ${r.score} of 100. ${why[0].toUpperCase()}${why.slice(1)}.`), marks(r, at))), show !== 'out' && open(g).length > 1 && h('button', { class: 'btn sm', type: 'button', onclick: () => none(g, at) }, `Leave out ${open(g).length > g.more.length ? 'all' : 'the other'} ${open(g).length}`));
   const draw = () => {
-    const v = view(last.results, marksOf(last.name)), rows = shown(), count = Object.fromEntries(Object.entries(v).map(([k, l]) => [k, l.length]));
-    fill(seg, VIEWS.filter(([k]) => ran || k === 'kept' || k === 'out').map(([k, n]) => h('button', { type: 'button', 'aria-pressed': k === show, onclick: () => { show = k; draw(); seg.querySelector('[aria-pressed=true]').focus(); } }, n, h('b', {}, count[k]))));
-    const all = joined(), under = rows.length - all.length; fill(tie, h('input', { type: 'checkbox', checked: !data.apart, onchange: e => { data.apart = !e.target.checked; store.set(data); draw(); } }), `Put results about the same thing together${under ? ` (${under})` : ''}`); tie.hidden = rows.length < 2;
-    const rest = all.length - most, alarm = warning(rows); fill(caution, alarm && h('div', { class: 'note warn' }, alarm)); fill(list, rows.length ? all.slice(0, most).map((g, i) => { const r = g.head; return h('div', { class: 'hit', 'data-key': r.key }, h('span', { class: 'score', title: 'Score out of 100' }, r.score || '–'), h('div', { class: 'row between' }, h('div', { class: 'row', style: 'gap:8px' }, h('span', { class: 'label' }, where(r)), r.fresh ? h('span', { class: 'tag good' }, 'New') : r.first && h('span', { class: 'small muted' }, `first seen on ${r.first}`)), marks(r, i)), link(r), h('div', {}, known(r), h('p', { class: 'small muted' }, shorten(r.about, 260)), h('p', { class: 'small', style: 'color:var(--accent)' }, r.why.join(', '))), also(g, i)); }).concat(rest > 0 ? h('button', { class: 'btn', type: 'button', style: 'margin-top:14px', onclick: () => { const at = most; most += 100; draw(); list.children[at]?.querySelector('a')?.focus(); } }, `Show ${Math.min(100, rest)} more of ${rest}`) : []) : h('div', { class: 'empty' }, v[show].length ? 'Nothing matches this filter.' : show === 'all' && last.results.length ? 'You left out everything this run found.' : ran && deaf(last) ? 'No source answered. Check your connection, then open the eyes again.' : NONE[show]));
+    const v = view(last.results, marksOf(last.name)), rows = shown(), count = Object.fromEntries(Object.entries(v).map(([k, l]) => [k, l.length])), views = VIEWS.filter(([k]) => (k === 'all' ? ran : count[k] > 0 || k === show));
+    seg.hidden = views.length < 2; fill(seg, views.map(([k, n]) => h('button', { type: 'button', 'aria-pressed': k === show, onclick: () => { show = k; draw(); seg.querySelector('[aria-pressed=true]').focus(); } }, n, h('b', {}, nf(count[k])))));
+    const all = joined(), under = rows.length - all.length; fill(tie, h('input', { type: 'checkbox', checked: !data.apart, onchange: e => { data.apart = !e.target.checked; store.set(data); draw(); } }), `Put the same thing together${under ? ` (${under})` : ''}`); tie.hidden = rows.length < 2; sift.hidden = takes.hidden = too.hidden = !v.all.length && !v.kept.length && !v.out.length; sifted.textContent = find.trim() ? `${nf(rows.length)} of ${results(v[show].length)}` : ''; fit.hidden = !rows.length && !find.trim(); fit.firstChild.hidden = !rows.length;
+    const rest = all.length - most, alarm = warning(rows); fill(caution, alarm && [icon('M12 4 2.5 20h19zM12 10v4.5M12 17.2v.1'), alarm]); fill(list, rows.length ? all.slice(0, most).map((g, i) => { const r = g.head; return h('article', { class: 'hit', 'data-key': r.key }, h('span', { class: 'score', title: 'How well it fits your words, out of 100' }, r.score || '–'), h('div', {}, h('h3', {}, link(r)), h('p', { class: 'meta' }, r.fresh && h('span', { class: 'new' }, 'New'), h('span', {}, where(r)), !r.fresh && r.first && h('span', {}, `first seen on ${day(r.first)}`), notes(r)), r.about && h('p', { class: 'about' }, shorten(r.about, 260)), h('p', { class: 'why' }, r.why.join(', ')), also(g, i)), marks(r, i)); }).concat(rest > 0 ? h('button', { class: 'btn', type: 'button', style: 'margin-top:18px', onclick: () => { const at = most; most += 100; draw(); list.children[at]?.querySelector('a')?.focus(); } }, `Show ${Math.min(100, rest)} more of ${nf(rest)}`) : []) : h('div', { class: 'empty' }, v[show].length ? 'Nothing matches this filter.' : show === 'all' && last.results.length ? 'You left out everything this search found.' : ran && deaf(last) ? (cut(last) ? 'Check your connection, then search again.' : 'Nothing came back. Search again later.') : NONE[show]));
   };
   /** Writes a change of the subject into the form and the manifest, and scores what is there again. */
-  const change = (more, said) => { const from = base?.name === lastOf.name ? base : lastOf; if (from === lastOf && box.value && ![...mine(), ...PRESETS].some(p => p[1] === box.value)) data.mine = box.value; const m = { ...from, ...more(from), ...(lastOf.also && { also: lastOf.also }) }; box.value = toToml(m); if (data.saved[m.name]) data.saved = save(data.saved, m.name, box.value); lastOf = m; last = { ...last, results: again(last.results, m) }; if (seen.has(m.name)) seen.get(m.name).last = last; keep(); render(); toast(said); };
+  const change = (more, said) => { const from = base?.name === lastOf.name ? base : lastOf; if (from === lastOf && box.value && !known(box.value)) data.mine = box.value; const m = { ...from, ...more(from), ...(lastOf.also && { also: lastOf.also }) }; box.value = toToml(m); if (data.saved[m.name]) data.saved = save(data.saved, m.name, box.value); lastOf = m; last = { ...last, results: again(last.results, m) }; if (seen.has(m.name)) seen.get(m.name).last = last; keep(); render(); $('#name').focus({ preventScroll: true }); toast(said); };
   /** What the choices and the past runs say, with one button for each change. Nothing changes by itself. */
   const learned = () => {
     const marks = marksOf(last.name), ids = [...lastOf.sources, ...(lastOf.pages.length ? ['web'] : [])], rows = worth(data.ledger[last.name], marks, ids), w = hints(marks, lastOf), bad = rows.filter(r => r.advice), runs = Math.max(0, ...rows.map(r => r.runs));
-    const add = (k, word, sign) => h('button', { class: 'pill-b', type: 'button', onclick: () => change(m => ({ [k]: [...m[k], word] }), k === 'prefer' ? `Results that mention “${word}” now score higher.` : `Results that mention “${word}” are now left out.`) }, `${sign} ${word}`);
-    const drop = r => r.id !== 'web' && lastOf.sources.length > 1 && h('button', { class: 'btn sm', type: 'button', onclick: () => change(m => ({ sources: m.sources.filter(x => x !== r.id) }), `${r.name} is off for this subject. Turn it on again in the form.`) }, 'Stop asking it');
-    fill(side, (w.prefer.length > 0 || w.exclude.length > 0) && h('div', { class: 'panel stack learned' }, h('h3', {}, 'From what you chose'), w.prefer.length > 0 && h('div', { class: 'row' }, h('span', { class: 'small muted' }, 'You keep results that mention'), w.prefer.map(x => add('prefer', x, '+'))), w.exclude.length > 0 && h('div', { class: 'row' }, h('span', { class: 'small muted' }, 'You leave out results that mention'), w.exclude.map(x => add('exclude', x, '−'))), h('p', { class: 'small muted' }, 'Press a word to score it higher or leave it out. It goes into the form, where you can take it away.')),
+    const add = (k, word, sign) => h('button', { class: 'pill', type: 'button', onclick: () => change(m => ({ [k]: [...m[k], word] }), k === 'prefer' ? `Results that mention “${word}” now fit better.` : `Results that mention “${word}” are now left out.`) }, `${sign} ${word}`);
+    const drop = r => r.id !== 'web' && lastOf.sources.length > 1 && h('button', { class: 'btn sm', type: 'button', onclick: () => change(m => ({ sources: m.sources.filter(x => x !== r.id) }), `${r.name} is off for this subject. Turn it on again under “Narrow it down”.`) }, 'Stop asking it');
+    fill(side, (w.prefer.length > 0 || w.exclude.length > 0) && h('div', { class: 'panel stack' }, h('h2', {}, 'From what you chose'), w.prefer.length > 0 && h('div', { class: 'row' }, h('span', { class: 'small muted' }, 'You keep results that mention'), w.prefer.map(x => add('prefer', x, '+'))), w.exclude.length > 0 && h('div', { class: 'row' }, h('span', { class: 'small muted' }, 'You leave out results that mention'), w.exclude.map(x => add('exclude', x, '−'))), h('p', { class: 'small muted' }, 'Press a word to prefer it or to leave it out. You find it under “Narrow it down”, where you can take it away again.')),
       bad.length > 0 && h('div', { class: 'note warn stack' }, bad.map(r => h('div', { class: 'row between' }, h('span', {}, h('b', {}, r.name), `. ${ADVICE[r.advice](r)}.`), drop(r)))));
-    fill(brings, h('h3', {}, `What each source brings, after ${runs} ${runs === 1 ? 'run' : 'runs'}`), h('div', { class: 'tw' }, h('table', {}, h('thead', {}, h('tr', {}, ['Source', 'Found', 'Kept', 'Only here', 'Left out', 'Last found something'].map((x, i) => h('th', { class: i > 0 && i < 5 && 'num' }, x)))), h('tbody', {}, rows.map(r => h('tr', {}, h('td', {}, r.name), [r.found, r.kept, r.only, r.dropped].map(n => h('td', { class: 'num' }, n)), h('td', {}, r.last || 'Never')))))), h('p', { class: 'small muted' }, 'Found counts everything a source returned in all runs, before scoring. Only here counts the kept results that no other source had.'));
+    fill(brings, h('h3', {}, `What each source brings, after ${runs} ${runs === 1 ? 'search' : 'searches'}`), h('div', { class: 'tw' }, h('table', {}, h('thead', {}, h('tr', {}, ['Source', 'Found', 'Kept', 'Only here', 'Left out', 'Last found something'].map((x, i) => h('th', { class: i > 0 && i < 5 && 'r' }, x)))), h('tbody', {}, rows.map(r => h('tr', {}, h('td', {}, r.name), [r.found, r.kept, r.only, r.dropped].map(n => h('td', { class: 'r' }, nf(n))), h('td', {}, r.last ? day(r.last) : 'Never')))))), h('p', { class: 'small muted' }, 'Found counts everything a source returned in all searches, before it is sorted by how well it fits. Only here counts the kept results that no other source had.'));
   };
   /** A work from the panel joins the kept results, as one that the search itself found would. */
-  const found = x => { const item = { key: keyOf(x.url), url: x.url, title: x.title, about: `${x.year ? x.year + ', ' : ''}cited ${x.cited.toLocaleString('en-US')} ${x.cited === 1 ? 'time' : 'times'}`, date: null, weight: x.cited, source: 'openalex', sources: ['openalex'] }; data.marks = { ...data.marks, [last.name]: mark(marksOf(last.name), last.results.find(r => r.key === item.key) || { ...item, ...score(item, lastOf), why: ['shares its references with your subject'] }, 'keep') }; if (!store.set(data)) toast('This browser is not saving, so this choice is lost when you leave.'); draw(); learned(); pills(); };
-  const head = h('p', { class: 'muted' }), told = () => { const fresh = last.results.filter(r => r.fresh).length; fill(head, ran ? `${last.results.length.toLocaleString('en-US')} ${last.results.length === 1 ? 'result' : 'results'} from ${last.seen.toLocaleString('en-US')} found${fresh ? `, ${fresh.toLocaleString('en-US')} new since the run before` : ''}. Searched ${ago(last.at)}.` : `The results you kept${last.at ? `. You last searched this on ${last.at.slice(0, 10)}` : ''}. Open the eyes to see what is new.`); };
+  const found = x => { const item = { key: keyOf(x.url), url: x.url, title: x.title, about: `${x.year ? x.year + ', ' : ''}cited ${nf(x.cited)} ${x.cited === 1 ? 'time' : 'times'}`, date: null, weight: x.cited, source: 'openalex', sources: ['openalex'] }; data.marks = { ...data.marks, [last.name]: mark(marksOf(last.name), last.results.find(r => r.key === item.key) || { ...item, ...score(item, lastOf), why: ['shares its references with your subject'] }, 'keep') }; if (!store.set(data)) toast('This browser is not saving, so this choice is lost when you leave.'); draw(); learned(); pills(); };
+  const told = () => { const runs = Math.max(0, ...Object.values(data.ledger[last.name] || {}).map(l => l.runs)); say(last.name, lastOf, ran && deaf(last) ? (cut(last) ? 'No source answered.' : silent(last)) : ran ? [brought(last, runs).map(([main, rest]) => [main && h('b', {}, main), rest]), since(last), silent(last)] : `What you kept${last.at ? `. You last searched for this on ${day(last.at.slice(0, 10))}` : ''}. Search again to see what is new.`); };
   /** The panel that reads on: it changes the results in place, so that nothing jumps while someone reads. */
-  const deep = ran && deepBox(lastOf, { at: last.at, results: () => last.results, set: (results, also, more) => { lastOf = { ...lastOf, also }; last = { ...last, results, seen: last.seen + more }; if (seen.has(last.name)) { Object.assign(seen.get(last.name), { last, also }); stay(last.name); } told(); draw(); learned(); },
-    known: keys => { data.known = { ...data.known, [last.name]: [...new Set([...(data.known[last.name] || []), ...keys])].slice(0, 1500) }; store.set(data); },
-adopt: names => { const { also, ...from } = base?.name === lastOf.name ? base : lastOf, m = { ...from, phrases: [...new Set([...from.phrases, ...names])].slice(0, 6) }; box.value = toToml(m); if (data.saved[m.name]) data.saved = save(data.saved, m.name, box.value); keep(true); toast('From now on every search of this subject uses these names too. You find them in the form.'); } });
+  const name = last.name, own = () => (last?.name === name ? last : seen.get(name)?.last); // it reads on while another subject is open, and must not write into that one
+  const deep = ran && !last.part && deepBox(lastOf, { at: last.at, results: () => own()?.results || [], set: (results, also, more, rows) => { const was = own(), r = was && { ...was, results, seen: Math.max(was.seen, more), lanes: reached(was.lanes, rows) }; if (!r) return; if (seen.has(name)) { Object.assign(seen.get(name), { last: r, also }); stay(name); } if (was !== last) return; last = r; lastOf = { ...lastOf, also }; looked(r); redraw(true); },
+    known: keys => { data.known = { ...data.known, [name]: noted(keys, data.known[name]) }; store.set(data); },
+    adopt: names => { const { also, ...from } = base?.name === lastOf.name ? base : lastOf, m = { ...from, phrases: [...new Set([...from.phrases, ...names])].slice(0, 6) }; box.value = toToml(m); if (data.saved[m.name]) data.saved = save(data.saved, m.name, box.value); keep(true); toast('From now on every search of this subject uses these names too. You find them in the field on top.'); } });
   /** A link that the visitor brought. It is kept like a result, and a change of the subject counts from the next search on. */
-  const missed = missedBox(lastOf, { at: last.at, results: () => last.results, marks: () => marksOf(last.name), change: fix => change(m => mend(m, fix), 'Your subject is changed. Open the eyes to search again.'), keep: r => { if (marksOf(last.name)[r.key]?.v !== 'keep') data.marks = { ...data.marks, [last.name]: mark(marksOf(last.name), last.results.find(x => x.key === r.key) || r, 'keep') }; if (!store.set(data)) toast('This browser is not saving, so this choice is lost when you leave.'); draw(); learned(); pills(); } });
-  const file = () => lined().map(({ full, ...r }) => ({ ...r, kept: marksOf(last.name)[r.key]?.v === 'keep' }));
-  fill($('#results'), h('div', { class: 'stack' }, h('div', { class: 'row between' }, head, h('div', { class: 'row' }, h('button', { class: 'btn sm', onclick: forClaude, title: 'A reading list of the results on the screen, with a question for Claude' }, 'Copy for Claude'), h('button', { class: 'btn sm', onclick: () => download('argus-results.json', JSON.stringify({ ...last, results: file() }, null, 2), 'application/json') }, 'JSON'), h('button', { class: 'btn sm', onclick: () => download('argus-results.csv', toCsv([['score', 'date', 'title', 'url', 'sources', 'why', 'new', 'kept', 'about the same as', 'to know'], ...file().map(r => [r.score, r.date, r.title, r.url, r.sources.join(' '), r.why.join('; '), r.fresh ? 'yes' : 'no', r.kept ? 'yes' : 'no', r.with || '', (r.notes || []).map(n => n.text).join('; ')])]), 'text/csv') }, 'CSV'))), side, asks, h('div', { class: 'row' }, seg, h('input', { type: 'search', placeholder: 'Filter, such as “free to read”', 'aria-label': 'Filter results', value: find, style: 'max-width:240px', oninput: e => { find = e.target.value; draw(); } }), tie), caution, list)); told(); draw(); learned();
-  /** What else can be asked about the subject: one question at a time opens above the list. A question that needs no more words is asked at once. */
+  const missed = missedBox(lastOf, { at: last.at, results: () => last.results, marks: () => marksOf(last.name), change: fix => change(m => mend(m, fix), 'Your subject is changed. Press Search to see what it brings now.'), keep: r => { if (marksOf(last.name)[r.key]?.v !== 'keep') data.marks = { ...data.marks, [last.name]: mark(marksOf(last.name), last.results.find(x => x.key === r.key) || r, 'keep') }; if (!store.set(data)) toast('This browser is not saving, so this choice is lost when you leave.'); draw(); learned(); pills(); } });
+  const file = () => lined().map(({ full, ...r }) => ({ ...r, kept: marksOf(last.name)[r.key]?.v === 'keep' })), take = (name, onclick, title) => h('button', { class: 'ask-it', type: 'button', title, onclick }, name);
+  /** What else can be asked about the subject: one question at a time opens over the list. A question that needs no more words is asked at once. */
   const roots = rootsBox(lastOf, { state: u => (marksOf(last.name)[keyOf(u)]?.v === 'keep' ? 'kept' : last.results.some(x => x.key === keyOf(u)) ? 'found' : ''), keep: found }), more = [['trend', 'Is it growing?', trendBox(lastOf), true], ['who', 'Who is behind it?', whoBox(lastOf), true], ['roots', 'What is it built on?', roots, true], ['taken', 'Was anything retracted?', takenBox(lastOf), true], ['deep', 'Is this everything?', deep], ['missed', 'Something missing?', missed], ['brings', 'What does each source bring?', data.ledger[last.name] && brings]].filter(x => x[2]);
-  const ask = at => { asking = at; for (const b of asks.firstChild.children) b.setAttribute('aria-expanded', b.dataset.ask === at); const x = more.find(x => x[0] === at); fill(asks.lastChild, x?.[2]); if (x?.[3]) x[2].querySelector(':scope > .row.between > button')?.click(); };
-  fill(asks, h('div', { class: 'ask-row', role: 'group', 'aria-label': 'Ask about this subject' }, more.map(([id, name]) => h('button', { class: 'pill-b', type: 'button', 'data-ask': id, 'aria-expanded': 'false', onclick: () => ask(asking === id ? null : id) }, name))), h('div', { class: 'asked' })); ask(more.some(x => x[0] === asking) ? asking : null);
+  const ask = (at, near) => { asking = at; for (const b of asks.querySelectorAll('[data-ask]')) b.setAttribute('aria-expanded', b.dataset.ask === at); const x = more.find(x => x[0] === at); fill(answer, x && [x[2], h('button', { class: 'quiet', type: 'button', onclick: () => { ask(null); (wide.matches ? asks.querySelector(`[data-ask=${at}]`) : asks.firstChild).focus({ preventScroll: true }); } }, 'Close this answer')]); if (x?.[3]) x[2].querySelector(':scope > .row.between > button')?.click(); answer.setAttribute('aria-label', x ? x[1] : ''); if (x && near) { if (!wide.matches) asks.open = false; answer.scrollIntoView({ block: 'nearest', behavior: glide() }); answer.focus({ preventScroll: true }); } };
+  const asks = h('details', { class: 'side', open: wide.matches }, h('summary', {}, h('span', {}, 'Ask about it', too)), h('div', {}, more.map(([id, name]) => h('button', { class: 'ask-it', type: 'button', 'data-ask': id, 'aria-expanded': 'false', onclick: () => ask(asking === id ? null : id, true) }, name)),
+    takes));
+  fill(takes, h('p', {}, 'Take the list with you'), take('Copy for Claude', forClaude, 'A reading list of the results on the screen, with a question for Claude'), take('Spreadsheet (CSV)', () => download('argus-results.csv', toCsv([['score', 'date', 'title', 'url', 'sources', 'why', 'new', 'kept', 'about the same as', 'to know'], ...file().map(r => [r.score, r.date, r.title, r.url, r.sources.join(' '), r.why.join('; '), r.fresh ? 'yes' : 'no', r.kept ? 'yes' : 'no', r.with || '', (r.notes || []).map(n => n.text).join('; ')])]), 'text/csv')), take('Data file (JSON)', () => download('argus-results.json', JSON.stringify({ ...last, results: file() }, null, 2), 'application/json')), tie);
+  fill($('#results'), h('div', { class: 'duo' }, h('aside', { class: 'rail', 'aria-label': 'About this subject' }, side, asks), h('div', { class: 'list' }, h('h2', { class: 'vh' }, 'Results'), h('div', { class: 'tools' }, seg, caution, sift), answer, fit, list))); redraw = whole => { told(); if (whole) { draw(); learned(); } }; redraw(true); ask(more.some(x => x[0] === asking) ? asking : null);
 }
+const wide = matchMedia('(min-width:1001px)'); wide.onchange = () => { const s = $('.side'); if (s) s.open = wide.matches; };
 
-const verdict = u => { const c = checkUrl(u); return c.ok ? [h('span', { class: 'tag good' }, 'Allowed'), ' ', h('span', { class: 'mono small' }, c.url)] : [h('span', { class: 'tag bad' }, c.error), ' ', c.why]; };
-const g = () => fill($('#gout'), h('p', {}, verdict($('#gurl').value))); $('#gurl').oninput = g; g();
+const verdict = u => { const c = checkUrl(u); return c.ok ? [h('span', { class: 'tag good' }, 'Allowed'), ' ', h('span', { class: 'mono small' }, c.url)] : [h('span', { class: 'tag bad' }, 'Refused'), ' ', c.why]; };
+const g = () => fill($('#gout'), verdict($('#gurl').value)); $('#gurl').oninput = g; g();
 fill($('#gtable'), ['https://example.org/', 'http://2130706433/', 'http://0177.0.0.1/', 'http://[::ffff:10.0.0.1]/', 'http://169.254.169.254/latest/meta-data/', 'http://127.0.0.1.nip.io/', 'file:///etc/passwd', 'http://printer/'].map(u => h('tr', {}, h('td', { class: 'mono small' }, u), h('td', {}, verdict(u)))));
 fill($('#etable'), Object.entries(ERRORS).map(([k, v]) => h('tr', {}, h('td', { class: 'mono small' }, k), h('td', {}, v))));
-$('#fold').onclick = () => fold(!left.classList.contains('folded'));
-const wakes = $('#fWake'); wakes.checked = !data.asleep; wakes.onchange = () => { data.asleep = !wakes.checked; store.set(data); if (wakes.checked) wake(parse()); };
-rest(); pills(); form(parse());
-let connected = false; tabs($('.tabs'), id => { if (id !== 'claude' || connected) return; connected = true; const at = $('[data-panel=claude]'); import('./claude-page.js').then(x => x.claudePage(at, () => box.value), () => { connected = false; fill(at, h('div', { class: 'note bad' }, 'This part did not load. Check your connection and open it again.')); }); });
+const wakes = $('#fWake'); wakes.checked = !data.asleep; wakes.onchange = () => { data.asleep = !wakes.checked; store.set(data); if (wakes.checked && !first()) wake(parse()); };
+pills(); if (first()) form(EMPTY); else if (box.value) { const m = parse(); form(m); if (m) say(m.name, m); }
 for (const [n, x] of await recall()) seen.set(n, { ...x, last: { ...x.last, results: rejoined(x.last.results) } });
-keep(true);
+addEventListener('hashchange', () => route(true)); route();
+// Words that were typed and not searched wait on the start screen. Only they are written, because another tab may have stored newer results.
+addEventListener('pagehide', () => { if (box.value && !known(box.value)) store.set({ ...store.get(), mine: box.value }); });

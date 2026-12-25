@@ -1,39 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>teddy: company rankings</title>
+<title>Most reported companies · tSearch</title>
 <meta name="description" content="Which companies come up most in recent public filings: insiders, members of the House and large holders.">
-<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10151a" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Most reported companies · tSearch">
+<meta property="og:description" content="Which companies come up most in recent public filings: insiders, members of the House and large holders.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#090b10">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<script>try{var t=localStorage.getItem("teddy-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<script src="../assets/fresh.js?v=487fe770"></script>
-<style data-fonts="Roboto">@font-face{font-family:Roboto;font-weight:300;font-display:swap;src:url(../assets/vendor/roboto/roboto-greek-300.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:Roboto;font-weight:300;font-display:swap;src:url(../assets/vendor/roboto/roboto-latin-300.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Roboto;font-weight:400;font-display:swap;src:url(../assets/vendor/roboto/roboto-greek-400.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:Roboto;font-weight:400;font-display:swap;src:url(../assets/vendor/roboto/roboto-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Roboto;font-weight:500;font-display:swap;src:url(../assets/vendor/roboto/roboto-greek-500.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:Roboto;font-weight:500;font-display:swap;src:url(../assets/vendor/roboto/roboto-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Roboto;font-weight:700;font-display:swap;src:url(../assets/vendor/roboto/roboto-greek-700.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:Roboto;font-weight:700;font-display:swap;src:url(../assets/vendor/roboto/roboto-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><link rel="stylesheet" href="teddy.css?v=74da4ac9">
-<link rel="stylesheet" href="rankings.css?v=6a91b81f">
-<script type="importmap">{"imports":{"./rankings.js":"./rankings.js?v=27f1811b","../assets/lib/dom.js":"../assets/lib/dom.js?v=2e84a5d5","./chrome.js":"./chrome.js?v=5127e34e","../assets/lib/data.js":"../assets/lib/data.js?v=58d0b26c","../stock-trends/market.js":"../stock-trends/market.js?v=6778dc1f","../stock-trends/deals.js":"../stock-trends/deals.js?v=c78d5db1","../stock-trends/sales.js":"../stock-trends/sales.js?v=717f6d68","../stock-trends/late.js":"../stock-trends/late.js?v=d4698cc3","./answers.js":"./answers.js?v=7bb736d0","./text.js":"./text.js?v=ad822624"}}</script>
-<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin><link rel="modulepreload" href="rankings.js?v=27f1811b"><link rel="modulepreload" href="../assets/lib/dom.js?v=2e84a5d5"><link rel="modulepreload" href="chrome.js?v=5127e34e"><link rel="modulepreload" href="../assets/lib/data.js?v=58d0b26c"><link rel="modulepreload" href="../stock-trends/market.js?v=6778dc1f"><link rel="modulepreload" href="../stock-trends/deals.js?v=c78d5db1"><link rel="modulepreload" href="../stock-trends/sales.js?v=717f6d68"><link rel="modulepreload" href="../stock-trends/late.js?v=d4698cc3"><link rel="modulepreload" href="answers.js?v=7bb736d0"><link rel="modulepreload" href="text.js?v=ad822624">
+<script>{let t;try{t=localStorage.getItem("teddy-theme")}catch{}if(t==="light"||t!=="dark"&&matchMedia("(prefers-color-scheme:light)").matches){document.documentElement.dataset.theme="light";document.querySelector("meta[name=theme-color]").content="#f6f5f1"}}</script>
+<script src="../assets/fresh.js?v=3e458e18"></script>
+<style data-fonts="Instrument Serif, Inter, IBM Plex Mono">@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/vendor/fonts/instrument-serif-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(../assets/vendor/fonts/instrument-serif-latin-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/vendor/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/vendor/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/vendor/fonts/inter-greek.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(../assets/vendor/fonts/ibm-plex-mono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<link rel="stylesheet" href="../assets/app.css?v=28dd7d1c">
+<link rel="stylesheet" href="teddy.css?v=c1a9da0a">
+<script type="importmap">{"imports":{"./rankings.js":"./rankings.js?v=e3a48e87","../assets/lib/dom.js":"../assets/lib/dom.js?v=9a4fb560","./chrome.js":"./chrome.js?v=fe57bc1d","../assets/lib/data.js":"../assets/lib/data.js?v=58d0b26c","../stock-trends/market.js":"../stock-trends/market.js?v=6bd49606","../stock-trends/deals.js":"../stock-trends/deals.js?v=9ea92270","../stock-trends/sales.js":"../stock-trends/sales.js?v=998fcd03","../stock-trends/late.js":"../stock-trends/late.js?v=d4698cc3","./answers.js":"./answers.js?v=8002109b","./text.js":"./text.js?v=ad822624","../stock-trends/daily.js":"../stock-trends/daily.js?v=e0b3ee5d","../stock-trends/house.js":"../stock-trends/house.js?v=c879ff15","../stock-trends/backtest.js":"../stock-trends/backtest.js?v=d301b3f6","../stock-trends/title.js":"../stock-trends/title.js?v=5dbd899d"}}</script>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin><link rel="modulepreload" href="rankings.js?v=e3a48e87"><link rel="modulepreload" href="../assets/lib/dom.js?v=9a4fb560"><link rel="modulepreload" href="chrome.js?v=fe57bc1d"><link rel="modulepreload" href="../assets/lib/data.js?v=58d0b26c"><link rel="modulepreload" href="../stock-trends/market.js?v=6bd49606"><link rel="modulepreload" href="../stock-trends/deals.js?v=9ea92270"><link rel="modulepreload" href="../stock-trends/sales.js?v=998fcd03"><link rel="modulepreload" href="../stock-trends/late.js?v=d4698cc3"><link rel="modulepreload" href="answers.js?v=8002109b"><link rel="modulepreload" href="text.js?v=ad822624"><link rel="modulepreload" href="../stock-trends/daily.js?v=e0b3ee5d"><link rel="modulepreload" href="../stock-trends/house.js?v=c879ff15"><link rel="modulepreload" href="../stock-trends/backtest.js?v=d301b3f6"><link rel="modulepreload" href="../stock-trends/title.js?v=5dbd899d">
 </head>
 <body>
-<main id="wrap">
-  <div id="topbar">
-    <a class="mini-logo" href="./" aria-label="teddy, home"><span class="t">t</span><span class="rest">eddy</span></a>
-    <a class="back" href="graph.html">✦ knowledge graph</a>
-    <button class="theme-toggle" type="button"></button>
-  </div>
-  <h1 class="title">Most reported companies</h1>
-  <p class="sub" id="sub">reading the filings…</p>
-  <p class="warn"><b>Not a tip.</b> The order shows how many separate people and firms filed something about a company. It does not say that the price will move, and a filing can be weeks old.</p>
-  <div id="hero" hidden></div>
-  <div class="controls" id="controls" role="group" aria-label="Sort by"></div>
-  <div class="filters" id="filters" hidden>
-    <input id="q" type="search" placeholder="Filter by ticker or company" aria-label="Filter by ticker or company" autocomplete="off" spellcheck="false">
-    <span id="count"></span>
-  </div>
-  <div id="board"></div>
-  <p class="note" id="note"></p>
+<header class="site-bar"><div>
+  <a class="site-up" href="../" aria-label="All projects" title="All projects"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h5v5h-5zM14.5 4.5h5v5h-5zM4.5 14.5h5v5h-5zM14.5 14.5h5v5h-5z"/></svg></a>
+  <a class="site-mark" href="./">tSearch</a>
+  <nav class="site-nav" aria-label="Pages of tSearch"><a href="./">Search</a><a href="graph.html">The map</a><a href="all.html">The large map</a><a href="money.html">Who owns what</a><a href="rankings.html" aria-current="page">Rankings</a><a href="./?cat=files">Your files</a></nav>
+  <div class="site-end"><button class="icon-btn theme-toggle" type="button" aria-label="Switch to the light theme"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM12 2.5v2m0 15v2M2.5 12h2m15 0h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button></div>
+</div></header>
+<main class="wrap">
+  <header class="hello duo"><div><h1 class="rise">Most reported <i>companies</i></h1>
+    <p class="sub rise" style="--i:1">The companies that insiders, members of the U.S. House and large owners reported the most about in the last weeks. That is no tip: a filing can be weeks old, and it does not say where the price goes.</p></div>
+    <div id="hero" class="panel rise" style="--i:2"></div></header>
+  <div class="picks" id="controls" role="group" aria-label="Order by"></div>
+  <div class="filters" id="filters"><input id="q" type="search" placeholder="Ticker or company" aria-label="Filter by ticker or company" autocomplete="off" spellcheck="false"><span id="count"></span></div>
+  <p class="fine" id="note"></p>
+  <div id="board"><p class="wait">Reading the filings…</p></div>
+  <p class="fine" id="sub"></p>
 </main>
-<script type="module" src="rankings.js?v=27f1811b"></script>
+<footer class="foot"><div><p id="corpus">The pages are the opening sections of Wikipedia articles (CC BY-SA) and short notes, read once a week. Your browser does the searching.</p><p><a href="claude.html">Ask from Claude</a><a href="selftest.html">Self-test</a><a href="https://gitlab.com/theoko/tsearch_public" rel="noopener">First version, 2018</a><a href="../">All projects</a></p></div></footer>
+<script type="module" src="rankings.js?v=e3a48e87"></script>
 </body>
 </html>

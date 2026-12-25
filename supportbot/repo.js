@@ -5,6 +5,11 @@ export function repoOf(text) {
   const t = String(text).trim().replace(/^(?:https?:\/\/)?(?:www\.)?github\.com\//i, '').replace(/[?#].*$/, '').replace(/^\/+|\/+$/g, ''), [owner, name, kind, ...rest] = t.split('/'), repo = name?.replace(/\.git$/, ''); if (!owner || !repo || !NAME.test(owner) || !NAME.test(repo) || /^\.+$/.test(repo)) return null;
   if (kind === 'tree' || kind === 'blob') { const [ref = 'HEAD', ...dir] = rest; return { owner, repo, ref, folder: dir.join('/') }; } return { owner, repo, ref: 'HEAD', folder: [kind, ...rest].filter(Boolean).join('/') };
 }
+/** What the address asks for after Back or Forward, on a page that stands at `at` and answers from `repo`: { q } to answer, { load } for another document, null when there is nothing new. A link to another part of the page changes nothing before the #, so it asks for nothing. */
+export function asksFor(search, at, repo = '', start = '') {
+  if (search === at) return null; const s = new URLSearchParams(search), q = (s.get('q') || '').slice(0, 300).trim();
+  return (s.get('repo') || '') !== repo ? { load: true } : q ? { q } : repo ? null : { q: start, example: true };
+}
 const SKIP = /(?:^|\/)(?:\.[^/]+|node_modules|vendor|third[_-]party|tests?|__tests__|fixtures|translations|i18n|locales?|archived?|versioned_docs)\//i, NOT = /(?:^|\/)(?:change-?log|license|licence|code[_-]of[_-]conduct|security|history|releases?|release[_-]notes|pull_request_template|issue_template|maintainers|authors)[^/]*$/i, LANG = /^(?:[a-z]{2}|[a-z]{2}[-_][a-z]{2,4})$/i;
 /** Which files of a repository are its documentation: Markdown, without change logs, tests and translations; of several languages only English. */
 export function choose(tree, folder = '') {

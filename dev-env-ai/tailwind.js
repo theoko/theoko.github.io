@@ -6,7 +6,9 @@ const NAME = 'Tailwind CSS', ADD = 'npm install tailwindcss @tailwindcss/vite', 
 /** Frameworks whose new project has Tailwind in it already. */
 export const BRINGS = ['Next.js', 'React Router', 'Laravel', 'Phoenix'];
 /** The first version of a framework that this is true for, where somebody may ask for an older one. */
-const SINCE = { 'Next.js': 14, Laravel: 12, Angular: 21, Vue: 3 };
+const SINCE = { 'Next.js': 14, Laravel: 12, Angular: 21, Vue: 3 }, fits = (s, named) => !(parseInt(named?.find(n => n.name === s.name)?.version, 10) < SINCE[s.name]);
+/** The commands among them that can leave it out, when a sentence says no to it. */
+const SWITCH = { 'Next.js': /^npx create-next-app\S* \S+/, Phoenix: /^mix phx\.new \S+/ };
 const PLAIN = START[NAME][0].files[0].text, config = (own, from) => `import { defineConfig } from 'vite';
 import ${own} from '${from}';
 import tailwindcss from '@tailwindcss/vite';
@@ -57,10 +59,16 @@ export const WITH = {
  * Returns { stacks, tools, why, notes }. Alone, or next to frameworks that it has no way into here, it stays a project of its own.
  */
 export function inside({ stacks, tools = [], why = new Map(), named = [] }) {
-  const fits = s => !(parseInt(named?.find(n => n.name === s.name)?.version, 10) < SINCE[s.name]), own = stacks.find(s => s.name === NAME), rest = stacks.filter(s => s !== own), has = rest.filter(s => BRINGS.includes(s.name) && fits(s)), goes = rest.filter(s => WITH[s.name] && fits(s)); if (!own || !rest.length) return { stacks, tools, why, notes: [] };
+  const own = stacks.find(s => s.name === NAME), rest = stacks.filter(s => s !== own), has = rest.filter(s => BRINGS.includes(s.name) && fits(s, named)), goes = rest.filter(s => WITH[s.name] && fits(s, named)); if (!own || !rest.length) return { stacks, tools, why, notes: [] };
   if (!has.length && !goes.length) return { stacks, tools, why, notes: [`${NAME} gets a project of its own here. How it goes into ${rest.map(s => s.name).join(' or ')} may be in its guides, at tailwindcss.com/docs/installation/framework-guides.`] };
   const left = rest.map(s => { const w = goes.includes(s) && WITH[s.name]; return w ? { ...s, project: w.project ? s.project.map(c => (typeof c === 'string' ? w.project(c) : c)) : s.project, starts: START[s.name].map(x => (w.part && w.part !== x.part ? x : { ...x, first: w.first || x.first, ...(w.files && { files: w.files(x) }), says: [x.says, w.says].filter(Boolean).join(' ') })) } : s; });
   const kept = tools.filter(id => !own.tools.includes(id) || why.get(id) !== NAME || left.some(s => s.tools.includes(id)));
   const reasons = new Map([...why].map(([id, w]) => [id, w === NAME ? left.find(s => s.tools.includes(id))?.name || w : w]));
   return { stacks: left, tools: kept, why: reasons, notes: has.map(s => `A new project of ${s.name} has ${NAME} in it already.${s.name === 'Laravel' ? ' “npm install” and “npm run dev” in its folder, in a second terminal, build the styles.' : ''}`) };
 }
+
+const refused = d => d.not.some(x => x[2] === NAME) && !d.stacks.some(s => s.name === NAME);
+/** Names of frameworks that have Tailwind CSS in a new project although the sentence says no to it, because their command has no switch for that. d: { stacks, not, named }. */
+export const stays = d => (refused(d) ? d.stacks.filter(s => BRINGS.includes(s.name) && !SWITCH[s.name] && fits(s, d.named)).map(s => s.name) : []);
+/** The commands of a project without Tailwind CSS, where the sentence says no to it and a command can leave it out. */
+export const without = (d, project) => { const off = refused(d) ? d.stacks.filter(s => SWITCH[s.name] && fits(s, d.named)).map(s => SWITCH[s.name]) : []; return project.map(c => (typeof c === 'string' ? off.reduce((c, re) => c.replace(re, '$& --no-tailwind'), c) : c)); };

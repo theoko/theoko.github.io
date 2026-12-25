@@ -39,12 +39,13 @@ export function othersIn(text) { let s = ' ' + text.toLowerCase().replace(/\s+/g
 const BOTS = [['discord', 'python', 'discord.py'], ['discord', 'node', 'discord.js'], ['telegram', 'python', 'python-telegram-bot'], ['telegram', 'node', 'grammY']];
 /**
  * A program that talks to Claude, by the names of its two first programs: “a chatbot with Claude in JavaScript” is “Claude API with Node.js”. Claude Code is a tool of its own, and Claude alone says too little.
+ * One that names its own language, as the names on the page do, stays with it, whatever else the request asks for.
  * A language that has no first program here gets the way to its library, which othersIn() knows by the words “claude library”.
  */
 const CLAUDE = /(?<![\w.@/-])(?:the )?(?:anthropic|claude)(?!(?:'s)? (?:code|desktop)\b)(?:'s)?(?: (?:ai|opus|sonnet|haiku))?(?: (?:api|sdk|client|library))?(?:'s)?(?: with (?:python|node\.js))?(?![\w/-])/gi;
 export function claudeIn(text) {
   const all = [...text.matchAll(CLAUDE)].map(m => m[0]); if (!all.length || !(all.some(m => /anthropic|api|sdk|client|library/i.test(m)) || /\b(?:api|sdk|bots?|chat ?bots?|agents?|assistants?|apps?|programs?|scripts?|ai)\b/i.test(text.replace(CLAUDE, ' ')))) return text;
-  const node = /\b(?:javascript|typescript|js|ts|node(?:\.?js)?|react|next(?:\.js)?|express)\b/i.test(text), python = /\b(?:python|django|flask|fastapi|streamlit)\b/i.test(text), other = /\b(?:java|kotlin|go|golang|ruby|rails|php|laravel|rust)\b|(?<!\w)(?:c#|\.net)/i.test(text);
+  const own = all.map(m => / with (python|node\.js)$/i.exec(m)?.[1].toLowerCase()).filter(Boolean), says = (name, words) => (own.length ? own.includes(name) : words.test(text)), node = says('node.js', /\b(?:javascript|typescript|js|ts|node(?:\.?js)?|react|next(?:\.js)?|express)\b/i), python = says('python', /\b(?:python|django|flask|fastapi|streamlit)\b/i), other = /\b(?:java|kotlin|go|golang|ruby|rails|php|laravel|rust)\b|(?<!\w)(?:c#|\.net)/i.test(text);
   const to = node && python ? 'claude api with python and claude api with node.js' : node ? 'claude api with node.js' : python || !other ? 'claude api with python' : 'claude library'; let done = false; return text.replace(CLAUDE, () => (done ? '' : ((done = true), to)));
 }
 function botsIn(s, d) { const t = s.toLowerCase(); return /\bbots?\b/.test(t) ? BOTS.filter(([site, id]) => t.includes(site) && d.why.get(id) === 'You asked for it').map(b => b[2]) : []; }

@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { claims, deed, maker, somebody, who } from '../tsearch/deeds.js'; import { tokens } from '../tsearch/text.js'; import { Engine, sentences } from '../tsearch/engine.js'; import { build } from '../tsearch/build.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { claims, deed, maker, somebody, suits, who } from '../tsearch/deeds.js'; import { tokens } from '../tsearch/text.js'; import { Engine, sentences } from '../tsearch/engine.js'; import { build } from '../tsearch/build.js';
 const v = (q, s, page = null) => { const d = deed(q); return claims(s, d, tokens(d.of.join(' ')), page && tokens(page), page ? tokens(page) : []); };
 test('deeds: which questions ask for somebody, in English and in Greek', () => {
   assert.deepEqual(deed('founder of Apple'), { act: 'found', of: ['apple'] }); assert.deepEqual(deed('Who is the co-founder of the Apple?'), { act: 'found', of: ['apple'] }); assert.deepEqual(deed('who painted the Mona Lisa'), { act: 'paint', of: ['mona', 'lisa'] }); assert.deepEqual(deed('goddess of wisdom'), { kin: 'goddess', of: ['wisdom'] });
@@ -22,4 +22,9 @@ test('deeds: the one who did it comes first, also when only the page of the thin
   const e = new Engine(docs, build(docs.map(([t, b, g]) => ({ t, b, e: g || 0, links: [] })), { k: 4 })), first = q => e.search(q).hits[0].d.t;
   assert.deepEqual(who(e, deed('founder of pear'), sentences).map(x => [x.d.t, x.from.t]), [['Ann Sample', 'Pear Inc.'], ['Bob Example', 'Pear Inc.']]); assert.equal(first('founder of pear'), 'Ann Sample'); assert.equal(first('who founded Pear?'), 'Ann Sample'); assert.equal(first('goddess of wisdom'), 'Wise One'); assert.equal(first('θεά της σοφίας'), 'Wise One');
   const r = e.search('founder of pear'); assert.ok(e.overview(r).some(c => c.d.t === 'Pear Inc.' && /founded in 1976 by Ann Sample/.test(c.s)), 'the sentence that says so is shown'); assert.equal(e.search('pear').by, undefined); assert.deepEqual(who(e, deed('author of the book'), sentences), []);
+});
+test('deeds: somebody else’s husband on a page does not make him a wife', () => {
+  const smith = 'The smith was the son of Hera, by her husband Zeus. He made the weapons of the gods and his forge was hot.', hera = 'Hera is the sister and wife of Zeus. She is the queen of the gods.', rhea = 'She was the wife of Cronus. He ate his children, and he hid them, so his son fought him.';
+  assert.deepEqual([suits(smith, 'wife'), suits(hera, 'wife'), suits(rhea, 'wife'), suits(smith, 'son'), suits(hera, 'son'), suits('No word of it.', 'mother'), suits(hera, 'teacher')], [false, true, true, true, false, true, true]);
+  const docs = [['Zeus', 'Zeus is the king of the gods. He throws thunder.', 0], ['Hera', hera, 0], ['Smith', smith, 0]], e = new Engine(docs, build(docs.map(([t, b]) => ({ t, b, e: 0, links: [] })), { k: 2 })); assert.deepEqual(who(e, deed('wife of Zeus'), sentences).map(x => x.d.t), ['Hera']);
 });

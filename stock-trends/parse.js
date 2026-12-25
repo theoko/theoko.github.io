@@ -1,6 +1,6 @@
 // Parsers for the public filings behind Stock Trends. Pure functions, shared by the collector and the tests.
 import { blockOr, wayOf } from './deals.js'; import { justReceived, soldBy, withPlan } from './sales.js';
-const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', reg: '®', trade: '™', hellip: '…', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
 export const unescapeXml = s => String(s).replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => { try { return e[0] === '#' ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)) : ENT[e.toLowerCase()] ?? m; } catch { return m; } });
 const blocks = (x, tag) => [...x.matchAll(new RegExp(`<(?:\\w+:)?${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</(?:\\w+:)?${tag}>`, 'g'))].map(m => m[1]);
 /** Text of the first <tag>; EDGAR wraps most ownership fields in <value>. */
@@ -90,15 +90,16 @@ export function parseLobby(json) {
   return (json.results || []).map(f => ({ id: f.filing_uuid, posted: iso(f.dt_posted), type: f.filing_type_display, period: f.filing_period_display, year: f.filing_year, client: f.client?.name ? unescapeXml(f.client.name) : null, firm: f.registrant?.name ? unescapeXml(f.registrant.name) : null, amount: num(f.income) ?? num(f.expenses), issues: [...new Set((f.lobbying_activities || []).map(a => a.general_issue_code_display).filter(Boolean))], about: told((f.lobbying_activities || []).map(a => a.description)).slice(0, 280), url: f.filing_document_url || null }));
 }
 
+const cut = (t, n = 260) => (t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '') + ' …');
 /** RSS 2.0 or Atom into { title, url, at, text }. Items without a title, a web link or a date are left out. */
 export function parseFeed(xml) {
   const clean = s => unescapeXml(unescapeXml(String(s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')).replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
-  return [...blocks(xml, 'item'), ...blocks(xml, 'entry')].map(b => { const at = Date.parse(clean(blocks(b, 'pubDate')[0] || blocks(b, 'date')[0] || blocks(b, 'updated')[0] || blocks(b, 'published')[0])), url = clean(blocks(b, 'link')[0]) || (b.match(/<link\b[^>]*href="([^"]+)"/) || [])[1] || ''; return { title: clean(blocks(b, 'title')[0]), url: unescapeXml(url), at: Number.isFinite(at) ? new Date(at).toISOString().slice(0, 16) + 'Z' : null, text: clean(blocks(b, 'description')[0] || blocks(b, 'summary')[0]).slice(0, 260) }; }).filter(x => x.title && x.at && /^https?:\/\//.test(x.url));
+  return [...blocks(xml, 'item'), ...blocks(xml, 'entry')].map(b => { const at = Date.parse(clean(blocks(b, 'pubDate')[0] || blocks(b, 'date')[0] || blocks(b, 'updated')[0] || blocks(b, 'published')[0])), url = clean(blocks(b, 'link')[0]) || (b.match(/<link\b[^>]*href="([^"]+)"/) || [])[1] || ''; return { title: clean(blocks(b, 'title')[0]), url: unescapeXml(url), at: Number.isFinite(at) ? new Date(at).toISOString().slice(0, 16) + 'Z' : null, text: cut(clean(blocks(b, 'description')[0] || blocks(b, 'summary')[0])) }; }).filter(x => x.title && x.at && /^https?:\/\//.test(x.url));
 }
 /** Law firms looking for plaintiffs fill the press wires. That is advertising, not news. */
 export const isAd = title => /class action|lead plaintiff|shareholder alert|deadline alert|investors? (?:with|who) (?:losses|lost)|investor suit|law (?:firm|offices)|\b(?:pomerantz|levi & korsinsky|rosen law|bragar|faruqi|hagens berman|robbins geller|kessler topaz|glancy prongay)\b/i.test(title);
-/** GDELT puts spaces around punctuation: "Trip. com ( OI ) $1, 000 Long - Term". */
-export const headline = t => t.replace(/\s+/g, ' ').replace(/\s+([,.:;!?'’%)])/g, '$1').replace(/\(\s+/g, '(').replace(/(\d), (?=\d{3}\b)/g, '$1,').replace(/\. (?=(?:com|org|net|io|ai)\b)/g, '.').replace(/\b(long|short|mid|near|high|low|year|multi|non|pre|post|self|full|part|first|second|third|fourth|all|re|co|anti|ex|cyber|semi) - (?=\p{L})/giu, '$1-')
+/** GDELT puts spaces around punctuation, "Trip. com ( OI ) $1, 000 Long - Term", and loses the end of "Here’s What". */
+export const headline = t => t.replace(/\s+/g, ' ').replace(/\bHere (?=(?:what|why|how|where|when)\b)/gi, m => m.trim() + '’s ').replace(/\s+([,.:;!?'’%)])/g, '$1').replace(/\(\s+/g, '(').replace(/(\d), (?=\d{3}\b)/g, '$1,').replace(/\. (?=(?:com|org|net|io|ai)\b)/g, '.').replace(/\b(long|short|mid|near|high|low|year|multi|non|pre|post|self|full|part|first|second|third|fourth|all|re|co|anti|ex|cyber|semi) - (?=\p{L})/giu, '$1-')
   .replace(/(?<=\p{L}) - (of|to|in|and|by|on|the|for|up|a) - (?=\p{L})/giu, '-$1-').replace(/(?<=[\p{L}\d]) - (?=(?:led|based|backed|related|driven|linked|owned|free|wide|high|low|year|month|week|day|term|time|style|like|old|size|scale|made|run|focused|listed|traded|rated)\b)/gu, '-').replace(/(?<=\d) - (?=\d)/g, '-').replace(/(?<=\b(?:NASDAQ|Nasdaq|Russell|COVID|Covid|Form)) - (?=\d)/g, '-')
   .replace(/\bU\. S\./g, 'U.S.').replace(/\bS & P\b/g, 'S&P').replace(/(?<=\b\d{1,3}) - (?=(?:year|month|week|day|point)\b)/gi, '-').replace(/ \| [^|]{2,40}$/, '')
   .replace(/(?<=\d)\. (?=\d+ ?(?:%|[BMKT]\b|bn\b|percent\b|(?:m|b|tr)illion\b))/g, '.').trim();

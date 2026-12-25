@@ -13,7 +13,7 @@ const askSh = mac => `t() { n=$1; shift; command -v "$1" >/dev/null 2>&1 || retu
 /** One command for the terminal. It prints "tool: version" for each tool it finds and changes nothing. */
 export function probe(os, ids = TOOLS.map(t => t.id)) {
   const list = ids.map(id => byId.get(id)).map(t => [t.id, checkOf(t, os)]).filter(x => x[1]);
-  if (os === 'win') return `& { 'devenv: Windows'; ${[ASK_WIN, "t winget winget @('--version')", ...list.map(([id, c]) => { const [bin, ...a] = c.split(' '); const f = byId.get(id).folder; return `t ${id} ${bin} @(${a.map(x => `'${x}'`).join(', ')})${f ? ` @(${f.map(x => `"${x}"`).join(', ')})` : ''}`; })].join('; ')} }`;
+  if (os === 'win') return `& { 'devenv: Windows'; ${[ASK_WIN, "t winget winget @('--version')", ...list.map(([id, c]) => { const [bin, ...a] = c.split(' '); const f = byId.get(id).folder, t = `t ${id} ${bin} @(${a.map(x => `'${x}'`).join(', ')})${f ? ` @(${f.map(x => `"${x}"`).join(', ')})` : ''}`; return whole(id, os) ? `if ${whole(id, os)} { ${t} }` : t; })].join('; ')} }`;
   return `( echo "devenv: $(uname -sm)${isLinux(os) ? ` $(grep -E '^ID(_LIKE)?=' /etc/os-release 2>/dev/null | tr '\\n' ' ')` : ''}"; ${[askSh(os === 'mac'), ...(os === 'mac' ? ['t brew brew --version'] : []), ...list.map(([id, c]) => (whole(id, os) ? `if ${whole(id, os)}; then t ${id} ${c}; fi` : `t ${id} ${c}`))].join('; ')} )`;
 }
 

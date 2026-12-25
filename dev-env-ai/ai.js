@@ -7,7 +7,7 @@ export async function ollamaModels(base = OLLAMA) {
 export const ollamaChat = (model, base = OLLAMA) => async messages => { const r = await fetch(base + '/api/chat', { method: 'POST', body: JSON.stringify({ model, messages, stream: false, format: 'json', options: { temperature: 0.1 } }), signal: AbortSignal.timeout(180000) }); if (!r.ok) throw new Error(`Ollama answered ${r.status}`); return (await r.json()).message?.content || ''; };
 
 const LIB = 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/+esm';
-export const MODELS = [['Qwen2.5-Coder-0.5B-Instruct-q4f16_1-MLC', 'Small, needs about 1 GB of graphics memory'], ['Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC', 'Better, needs about 1.6 GB of graphics memory']];
+export const MODELS = [['Qwen2.5-Coder-0.5B-Instruct-q4f16_1-MLC', 'Small, about 1 GB'], ['Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC', 'Better, about 1.6 GB']];
 let engine, loaded;
 /** Downloads the model once, then keeps it in the browser's cache. */
 export async function browserChat(id, onProgress) {

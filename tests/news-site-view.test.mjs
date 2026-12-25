@@ -2,6 +2,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { ranked } from '../greece-news-sites/logic.js';
 import { MOST, byMonth, find, flat, higher, near, picksOf, spread, standing, stretches, versus } from '../greece-news-sites/site.js';
+import { shares, span, steps, yearly } from '../greece-news-sites/view.js';
 import { answerPress, press } from '../tsearch/press.js'; import { pressTools } from '../tsearch/ask-press.js';
 
 const months = ['2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'], site = (domain, name, codes, world = 0) => [domain, name, 0, 's', codes, world];
@@ -24,6 +25,15 @@ test('where a site stands: among all, in its region, its place and its subject',
 });
 test('two sites, month by month, and a month that was not read does not count', () => {
   assert.deepEqual(versus(at('chaniamade.gr'), at('chanialast.gr')), { over: 4, under: 1, same: 0, read: 5 }); assert.equal(higher(at('gammamade.gr'), at('alphamade.gr')).domain, 'alphamade.gr'); assert.equal(higher(at('gammamade.gr'), at('betamade.gr')), null);
+});
+test('the names on their lines: one step for the same numbers, with its ranks in the whole list, and smaller from step to step', () => {
+  const share = shares(rows), l = steps(rows, share), some = steps(rows.filter(r => r.region === 'Crete'), share); assert.deepEqual(l.slice(0, 3).map(s => [s.at, s.sites.map(r => r.domain)]), [['1', ['alphamade.gr']], ['2 to 3', ['betamade.gr', 'gammamade.gr']], ['4', ['deltatv.gr']]]); assert.deepEqual(l.flatMap(s => s.sites), rows, 'nobody is left out');
+  assert.ok(l.every((s, i) => !i || s.size < l[i - 1].size)); assert.equal(l[0].size, 1); assert.deepEqual(some.map(s => s.at), ['5', '7', '8'], 'the rank among all'); assert.equal(some[0].size, 1, 'the first of those that are shown is the largest'); assert.deepEqual(steps([], share), []);
+  const many = ranked({ month: '2026-11', months: ['2026-11'], sites: Array.from({ length: 200 }, (_, i) => site(`made${i}.gr`, `Made ${i}`, i < 50 ? '1' : i < 90 ? '2' : '3')) }), big = steps(many, shares(many)); assert.deepEqual(big.map(s => [s.at, s.sites.length]), [['1 to 50', 50], ['51 to 90', 40]], 'a step is never cut'); assert.ok(big[0].size < 0.6, 'fifty names do not stand in the largest letters'); const down = steps(many, new Map(), 999), odd = steps(ranked({ month: '2026-11', months: ['2026-11'], sites: [[2, 1], [28, 2], [29, 3], [5, 4]].flatMap(([n, g]) => Array.from({ length: n }, (_, i) => site(`odd${g}n${i}.gr`, `Odd ${i}`, String(g)))) }), new Map()); assert.deepEqual(odd.map(s => s.sites.length), [2, 28, 29, 5]); for (const x of [down, odd]) assert.ok(x.every((s, i) => !i || s.size < x[i - 1].size), 'a step is never larger than the one before it'); assert.deepEqual([span(3, 12), span(1200, 1), span(1, 1500)], ['3 to 14', '1,200', '1 to 1,500']);
+});
+test('what a year did to one site, in words', () => {
+  const say = codes => yearly({ codes, rank: 1 }); assert.equal(say('444' + '3'.repeat(9) + '222'), 'Up 2 groups in a year.'); assert.equal(say('111' + '1'.repeat(9) + '222'), 'Down 1 group in a year.'); assert.equal(say('111' + '3'.repeat(9) + '112'), 'About the same as a year ago.'); assert.equal(say('000' + '0'.repeat(9) + '333'), 'It was not in the report a year ago.');
+  for (const c of ['1', '1'.repeat(14), '1?1' + '1'.repeat(12), '1'.repeat(14) + '?', '0'.repeat(15), '000' + '0'.repeat(9) + '030']) assert.equal(say(c), '', c);
 });
 test('tSearch: which of two is opened more, and one site by its name', () => {
   const ask = q => { const v = press(q); assert.ok(v, q); return answerPress(v, DATA); };

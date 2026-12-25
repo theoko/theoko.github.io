@@ -15,6 +15,7 @@ for (const [id, days] of [['scalp', day1], ['hour', hours]]) test(`earlier rules
 test('earlier rules: an hour read from one-minute bars gives the same trades as hourly bars, with finer exits', () => {
   const a = traded(R.runRule(day1, rule('hour'), bare)), b = traded(R.runRule(hours, rule('hour'), bare)); assert.deepEqual(a.map(r => [r.date, r.direction, r.entry]), b.map(r => [r.date, r.direction, r.entry])); assert.ok(a.every(r => (r.entryMin + 1 - 570) % 60 === 0 && r.exitMin > r.entryMin));
 });
+test('bars shorter than a minute count as one minute long, so that no time stands still', () => { assert.deepEqual([[570, 570, 571], [570, 575, 580], [570, 585]].map(l => R.spacing(l.map(min => ({ min })))), [1, 5, 15]); });
 test('earlier rules: bars longer than the opening range cannot answer', () => {
   assert.equal(R.runRule(hours, rule('scalp')), null); const c = R.compare(hours, [], E.DEFAULTS); assert.deepEqual(c.rows.map(r => r.id), ['live', 'hour']); assert.equal(c.rows[0].need, null);
 });
@@ -33,6 +34,7 @@ test('verdict: a market without an edge is not declared one, and a planted edge 
   const flat = E.groupDays(simulate({ sessions: 160, seed: 4, end: Date.UTC(2026, 10, 30) })), built = new Map([...flat].map(([d, l]) => { const o = E.buildOrb(l), narrow = o.high - o.low < 0.006 * l[0].o, px = o.low * 0.999; return [d, l.map(b => { if (b.min < 585) return b; const k = b.min - 585, c = px * (1 + (narrow ? -1 : 1) * k * 5e-5); return { ...b, o: c, h: c, l: c, c }; })]; }));
   const v = R.verdict(built, gexOf, { ...cfg, chopThreshold: Infinity }, { runs: 300 }); assert.ok(v.enough && v.stands && v.sure && v.helps, JSON.stringify({ ...v, mine: v.mine.avg, all: v.all.avg })); assert.ok(v.p < 0.01);
   const none = R.verdict(built, gexOf, { ...cfg, direction: null, maxOrbPct: null, chopThreshold: Infinity }, { runs: 50 }); assert.equal(none.helps, null); assert.equal(none.p, null);
+  const quiet = R.verdict(built, gexOf, { ...cfg, direction: null, maxOrbPct: null, chopThreshold: Infinity, skipNews: true }, { runs: 50 }); assert.ok(quiet.mine.trades < quiet.all.trades && quiet.helps !== null, 'a day skipped for its news is a breakout like any other when there is no filter');
 });
 test('3:30 by volatility: three equal groups from calm to wild, and too few days say nothing', () => {
   const rows = Array.from({ length: 31 }, (_, i) => ({ date: `d${i}`, ret: i < 20 ? 0 : -0.01 })), vols = new Map(rows.map((r, i) => [r.date, 30 + i])), g = R.byCalm(rows, vols, 0.0025, l => l.length); assert.deepEqual(g.map(x => [x.name, x.n, x.rate]), [['Calm', 10, 1], ['Middle', 11, 10 / 11], ['Wild', 10, 0]]); assert.deepEqual([g[0].from, g[2].to], [30, 60]); assert.equal(R.byCalm(rows.slice(0, 29), vols, 0, () => 0), null);

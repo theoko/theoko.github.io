@@ -5,7 +5,7 @@ import { finder, put, LEVELS } from './puts.js';
 import { ask, leapsFile } from './results-live.js'; import { record, warn } from './results.js';
 
 const usd = (v, d = 2) => v.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: d, maximumFractionDigits: d }), pc = (x, d = 0) => `${(100 * x).toFixed(d)}%`, short = v => (v >= 1e6 ? `$${(v / 1e6).toFixed(1)}M` : `$${Math.round(v / 1e3)}K`);
-const day = s => new Date(s + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const day = s => new Date(s + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const FILTERS = [
   ['days', 'Ends in', [[7, '1 week'], [14, '2 weeks'], [30, '30 days'], [45, '45 days'], [90, '90 days']]],
   ['risk', 'Risk to end under it', Object.entries(LEVELS).map(([k, l]) => [k, l[0]])],
@@ -31,7 +31,7 @@ function card({ g, m, K }, { title }) {
     const b = +bid.value > 0 ? +bid.value : null, x = put({ S, K, vol: m[0] / 100, days: set.days, bid: b });
     const figures = [[`Strike, ${pc(x.under)} lower`, usd(K, K % 1 ? 2 : 0)], [b ? 'You get' : 'Worth about', usd(x.get)], ['Return a week', pc(x.week, 2)], ['Ends under it', pc(x.odds)]];
     fill(box, h('div', { class: 'putfig' }, figures.map(([k, v]) => h('div', {}, h('small', {}, k), h('b', {}, v)))),
-      h('p', { class: 'muted small' }, `For one contract you set aside ${usd(x.cash, 0)} and lose money under ${usd(x.even)}. The share moved ${m[0]}% in a year.`), b && h('p', { class: 'small' }, verdict(x, m)));
+      h('p', { class: 'muted small' }, `For one contract you set aside ${usd(x.cash, 0)} and lose money under ${usd(x.even)}. Its price swings by about ${m[0]}% in a year, up and down.`), b && h('p', { class: 'small' }, verdict(x, m)));
   };
   bid.addEventListener('input', draw); draw();
   const due = h('p', { class: 'due small muted' }, 'Asking the SEC when its next results are due'), S0 = 1 - K / S;

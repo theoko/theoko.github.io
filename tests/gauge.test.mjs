@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { BANDS, bandOf, gauge, owned, past, readings, verdict } from '../stock-trends/gauge.js'; import { Moves } from '../stock-trends/puts.js';
+import { BANDS, bandOf, gauge, owned, past, readings, verdict } from '../stock-trends/gauge.js'; import { Moves } from '../stock-trends/puts.js'; import { symbolOf } from '../stock-trends/market.js';
 // Made-up prices.
 const days = (n, from = '2024-01-01') => { const l = []; for (let t = Date.parse(from); l.length < n; t += 864e5) { const d = new Date(t); if (d.getUTCDay() % 6) l.push(d.toISOString().slice(0, 10)); } return l; }, wave = (n, step, amp = 0) => Array.from({ length: n }, (_, i) => 100 * (1 + step) ** i * (1 + amp * Math.sin(i)));
 test('gauge: a share that rises every day is greedy, one that falls every day is fearful', () => {
@@ -20,6 +20,7 @@ test('gauge: with a price on every second day it stays close and does not lean t
 test('gauge: too few prices or an old last one give no number, and what comes later changes nothing', () => {
   const a = wave(300, 0.001, 0.002); assert.equal(gauge(a.map((x, i) => (i % 4 ? 0 : x))), null, 'a price every fourth day'); assert.ok(gauge(a.map((x, i) => (i % 2 ? x : 0)))); const d = a.map((x, i) => (i > 290 ? 0 : x)); assert.equal(gauge(d), null); assert.equal(gauge(d.slice(0, 295)).back, 4); assert.equal(gauge(wave(200, 0)), null, 'less than a year'); assert.equal(gauge(a, 280).score, gauge(a.slice(0, 281)).score);
 });
+test('a preferred share does not get the price of another company with the same letters', () => { assert.deepEqual(['T-PC', 'TPC', 'BRK-B', 'BRK.B', 'NE-WT', 'NEWT', 'f'].map(symbolOf), ['TPRC', 'TPC', 'BRKB', 'BRKB', 'NEWS', 'NEWT', 'F']); });
 test('gauge: every number has one band', () => { assert.deepEqual([0, 24, 25, 44, 45, 54, 55, 74, 75, 100].map(x => BANDS[bandOf(x)][0]), ['Extreme fear', 'Extreme fear', 'Fear', 'Fear', 'Neutral', 'Neutral', 'Greed', 'Greed', 'Extreme greed', 'Extreme greed']); });
 const pick = (by, keys) => ({ by, copy: { A: keys.slice(0, 2).map(k => [k, 0.5]), B: [[keys[0], 1]] }, held: [[keys[1], 700]], best: [[keys[2], 9]], giants: [[keys[2], 50]] });
 test('gauge: the companies of a quarter are those that funds own or the most money is in', () => { assert.deepEqual([...owned(pick('2024-02-14', ['x', 'y', 'z']))], [['x', [2, null]], ['y', [1, 700]], ['z', [0, null]]]); });

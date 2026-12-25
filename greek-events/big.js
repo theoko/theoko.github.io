@@ -2,14 +2,14 @@
 import { lastDay } from './mine.js'; import { meters } from '../argus/places/logic.js';
 const NOT = /oratorical|bak(e|ing)\b|cook(ing)? (for|day)|workshop|meeting|volunteer|appreciation|committee|prepar|\bprep\b|set[- ]?up|clean[- ]?up|tear[- ]?down|practi[cs]e|rehearsal|fest danc(e|ing)$|planning|registration|deadline|tickets? (on|go)|\bsell(ing)?\b|\bsales?\b|vas+ilop[ie]?t|βασιλόπιτ|visit to|preview|retreat|nursery|kindergarten|cancel|no (greek )?(school|dance|class)|class(es)?\b|lesson|group\b|seminar|conference|camp\b|due\b|debrief|follow[- ]?up|^post\b|πρόβα|ακύρωσ|συνεδρ|συνάντηση/i;
 /** Children, pupils and youth groups have dances of their own. */
-const YOUNG = /\bgoya\b|\bhope\b|\bjoy\b|\bh\s?&\s?j\b|\byah\b|\byouth\b|school|elementary|children|\bkids\b|gymnasium|σχολ|παιδ/i;
+const YOUNG = /field trip|\bgoya\b|\bhope\b|\bjoy\b|\bh\s?&\s?j\b|\byah\b|\byouth\b|school|elementary|children|\bkids\b|gymnasium|σχολ|παιδ/i;
 /** In this order: the first that fits names the event. */
 const KINDS = [
   ['march', /\bparade\b|παρέλαση|independence day (celebration|dinner|gala|dance|luncheon)|25η? μαρτίου/i],
-  ['cross', /cross dive|div(e|ing) for the cross|(epiphany|theophany) (celebration|dive)|κατάδυση/i],
+  ['cross', /cross dive|div(e|ing) for the cross|(epiphany|theophany) (celebration|dive)|blessing of (the )?(fleet|waters|spring bayou|[\w ]+ river)|κατάδυση/i],
   ['festival', /\bfest(ival)?\b|\b\w+fest\b|panigh?[iy]ri|πανηγ[υύ]ρι|taste of (greece|the danforth)|φεστιβάλ|greek (food )?fair\b|\bbaza?ar\b/i],
-  ['dance', /glend[iy]|γλέντι|apokri|αποκρι|dinner[- ]?dance|dance (night|social|party)|\bgala\b|\bball\b|χοροεσπερίδα|horoesperida|greek night|taverna|masquerade|carnival|t[sz]iknopempti|τσικνοπέμπτη|new year'?s eve|\bnye\b|new year celebration|koulouma|κούλουμα/i],
-  ['music', /concert|συναυλία|live (greek )?music|r[ea]mpetik|r[ea]betik|ρεμπέτικ|bouzouki|μπουζούκι|\bopera\b|recital|symphon|\bcarols?\b|κάλαντα|musical evening|μουσική βραδιά/i],
+  ['dance', /glend[iy]|γλέντι|apokri|αποκρι|dinner[- ]?dance|dance (night|social|party)|\bgala\b|\bball\b|χοροεσπερίδα|horoesperida|greek night|taverna|masquerade|carnival|t[sz]iknopempti|τσικνοπέμπτη|new year['’]?s (eve|party)|\bnye\b|new year celebration|koulouma|κούλουμα/i],
+  ['music', /concert|συναυλία|(live|greek) music|r[ea]mpetik|r[ea]betik|ρεμπέτικ|bouzouki|μπουζούκι|\bopera\b|recital|symphon|\bcarols?\b|κάλαντα|musical evening|μουσική βραδιά/i],
   ['stage', /theat(re|er)|θέατρ|θεατρικ|παράσταση|\bfilm\b|cinema|κινηματογράφ|screening|προβολή|exhibition|έκθεση|book (launch|presentation)|παρουσίαση βιβλίου|comedy/i],
 ];
 export const TYPES = KINDS.map(k => k[0]);
@@ -38,11 +38,11 @@ export function withoutTwins(list) {
 export const count = l => Object.fromEntries(TYPES.map(k => [k, l.filter(e => e.type === k).length]));
 /** How many dates a city has under each choice of the list: events, big events, services and weekly activities. */
 export const tally = l => ({ event: 0, service: 0, regular: 0, ...l.reduce((n, e) => ({ ...n, [e.kind]: (n[e.kind] || 0) + 1 }), {}), big: l.filter(e => (e.fixed ? typeOf(e) || e.type : e.type || typeOf(e))).length });
-/** The next big events of a city, soonest first. What the visitor corrected is judged by its new title. */
-export const ahead = (list, today) => list.map(e => ({ ...e, type: e.fixed ? typeOf(e) || e.type : e.type || typeOf(e) })).filter(e => e.type && lastDay(e) >= today).sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));
+/** The next big events of a city, soonest first. What the visitor corrected is judged by its new title. Without `today` the list has already let go of what is over, by the clock of each city. */
+export const ahead = (list, today = '') => list.map(e => ({ ...e, type: e.fixed ? typeOf(e) || e.type : e.type || typeOf(e) })).filter(e => e.type && lastDay(e) >= today).sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));
 const NEAR = 450e3, FAR = 750e3;
-/** The next big events of the cities around: those within 450 km, or only the nearest one within 750 km when there is none. No more than two from each city, so that one of them doesn't fill the list. */
+/** The next big events of the cities around: those within 450 km, or only the nearest one within 750 km when there is none. No more than two from each city, so that one of them doesn't fill the list. On one day the nearest comes first. */
 export function around(city, cities, list, today, n = 3) {
   const l = cities.filter(c => c.id !== city.id).map(c => ({ city: c, meters: meters(city, c) })).filter(x => x.meters <= FAR && list.some(e => e.city === x.city.id)).sort((a, b) => a.meters - b.meters), near = l.filter(x => x.meters <= NEAR), used = near.length ? near : l.slice(0, 1), from = new Map(used.map(x => [x.city.id, x])), out = [];
-  for (const e of ahead(list.filter(e => from.has(e.city)), today)) { const x = from.get(e.city); if (out.filter(o => o.city === x.city).length < 2) out.push({ ...x, event: e }); if (out.length === n) break; } return out;
+  for (const e of ahead(list.filter(e => from.has(e.city)), today).sort((a, b) => a.start.slice(0, 10).localeCompare(b.start.slice(0, 10)) || from.get(a.city).meters - from.get(b.city).meters)) { const x = from.get(e.city); if (out.filter(o => o.city === x.city).length < 2) out.push({ ...x, event: e }); if (out.length === n) break; } return out;
 }

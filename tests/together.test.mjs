@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { NEED, alike, degree, level, likeness, points, size, together } from '../stock-trends/together.js';
 import { daysBack, files, weekly, weeks } from '../stock-trends/year.js';
+import { oneOrMany, togetherBox } from '../stock-trends/together-box.js';
 
 const near = (a, b, d, say) => assert.ok(Math.abs(a - b) <= d, `${say || ''} ${a} is not ${b} ± ${d}`), DAYS = 260, W = weeks(DAYS).map(i => `d${i}`);
 /** Made-up chance that is the same in every run. */
@@ -45,4 +46,17 @@ test('a price that falls to a clean fraction in one week is a split, and the pag
 
 test('the words follow the number that is shown', () => {
   assert.equal(degree(0.29), degree(0.3)); assert.equal(degree(0.96), 'almost always together'); assert.equal(degree(0.04), 'each on its own'); assert.equal(degree(-0.3), 'rather against each other'); assert.equal(degree(-0.1), 'each on its own');
+});
+
+test('the panel says first whether the shares are one bet or many', () => {
+  const says = (n, bets) => oneOrMany(`Your ${n} shares`, n, bets).slice(`Your ${n} shares `.length); assert.equal(says(10, 1.1), 'are almost a single bet.'); assert.equal(says(2, 1.5), 'are between one and two bets.'); assert.equal(says(10, 1.8), 'are about 2 separate bets.'); assert.equal(says(10, 4.3), 'are about 4 separate bets.'); assert.equal(says(3, 2.8), 'are 3 separate bets.'); assert.equal(says(2, 2.4), 'are 2 separate bets.'); assert.equal(says(2, 16), 'partly cancel each other out.');
+});
+
+test('the panel counts funds without a number at the SEC, and gives a reason for every share that it leaves out', async t => {
+  class El { constructor(s) { Object.assign(this, { s, nodeType: 1, l: [] }); } append(x) { this.l.push(x); } replaceChildren() { this.l = []; } setAttribute() {} addEventListener() {} get textContent() { return this.s ?? this.l.map(x => x.textContent).join(''); } }
+  const had = [globalThis.document, globalThis.fetch]; t.after(() => { [globalThis.document, globalThis.fetch] = had; }); globalThis.document = { createElement: () => new El(), createElementNS: () => new El(), createTextNode: s => new El(s) };
+  const c = chance(21), some = () => path(Array.from({ length: DAYS }, () => 0.02 * c.g())), all = file({ AAA: some(), VOO: some(), SPY: some() }); globalThis.fetch = async u => { if (/X.json$/.test(u)) throw new Error('no answer'); return { ok: true, json: async () => all }; };
+  const of = async l => (await togetherBox(l.map(([t, w, page = true]) => ({ t, w, page, k: t === 'VOO' ? null : 7 })), 'USD'))?.textContent, says = await of([['AAA', 600], ['VOO', 400], ['XXX', 100], ['AAB', 100], ['HERE', 100, false], ['NONE', null]]);
+  assert.match(says, /^Do your shares move together\?The weekly prices of XXX did not load.*2 of your 6 shares are .*VOO.*none: AAB and HERE\. Left out for want of a price or a rate to USD: NONE\./); assert.match(await of([['XXX', 1], ['XXY', 1]]), /prices of XXX and XXY did not load/); assert.equal(await of([['AAA', 1]]), undefined);
+  const { b, ...old } = all; assert.ok(b.AAA); globalThis.fetch = async () => ({ ok: true, json: async () => old }); assert.equal(await of([['BBB', 1], ['CCC', 1]]), undefined, 'files from before the days were kept');
 });

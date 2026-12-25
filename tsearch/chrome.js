@@ -1,15 +1,30 @@
-// Parts that every teddy page shares: the light and dark switch, icons, live pictures from Wikipedia and the filings data.
-import { $$, h, fill, getJson } from '../assets/lib/dom.js';
+// Parts that every page of tSearch shares: the light and dark switch, icons, live pictures from Wikipedia and the filings data.
+import { $, h, fill, getJson } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
 import { counted } from '../stock-trends/market.js';
-const ICON = { search: 'M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14', dark: 'M9 2c-1.05 0-2.05.16-3 .46 4.06 1.27 7 5.06 7 9.54s-2.94 8.27-7 9.54c.95.3 1.95.46 3 .46 5.52 0 10-4.48 10-10S14.520 2 9 2', light: 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M11 1h2v3h-2zm0 19h2v3h-2zM1 11h3v2H1zm19 0h3v2h-3zM4.2 5.600l1.400-1.400 2.100 2.100-1.400 1.400zm12.100 12.100 1.400-1.400 2.100 2.100-1.400 1.400zM5.600 19.800l-1.400-1.400 2.100-2.100 1.400 1.400zM17.700 7.700l-1.400-1.400 2.100-2.100 1.400 1.400z' };
-export const icon = name => h('svg', { class: 'ic', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d: ICON[name] }));
-export const nf = n => n.toLocaleString('en-US');
-export function theme() {
-  const root = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)'), on = () => (root.getAttribute('data-theme') || (dark.matches ? 'dark' : 'light')) === 'dark';
-  const paint = () => { for (const b of $$('.theme-toggle')) { fill(b, icon(on() ? 'light' : 'dark'), h('span', {}, on() ? 'light' : 'dark')); b.setAttribute('aria-label', on() ? 'Switch to light theme' : 'Switch to dark theme'); } };
-  for (const b of $$('.theme-toggle')) b.addEventListener('click', () => { const t = on() ? 'light' : 'dark'; root.setAttribute('data-theme', t); try { localStorage.setItem('teddy-theme', t); } catch { /* private window: the choice lasts for this page */ } paint(); }); dark.addEventListener('change', paint); paint();
+const ICON = { sun: 'M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM12 2.5v2m0 15v2M2.5 12h2m15 0h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4', moon: 'M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z', close: 'M6 6l12 12M18 6 6 18' };
+export const icon = (name, more = ICON) => h('svg', { class: 'icon', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d: more[name] }));
+export const nf = n => n.toLocaleString('en-US'), many = (n, one, more = one + 's') => `${nf(n)} ${n === 1 ? one : more}`;
+/** A day as people write it: Dec 9, 2026. */
+export const date = d => new Date(d.slice(0, 10) + 'T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+/** Light or dark as the system has it, until somebody chooses. `then` runs after every change. */
+export function theme(then) {
+  let own = false; try { own = !!localStorage.getItem('teddy-theme'); } catch { /* storage is blocked */ }
+  const root = document.documentElement, b = $('.theme-toggle'), system = matchMedia('(prefers-color-scheme:light)'), paint = () => { const dark = root.dataset.theme !== 'light'; fill(b, icon(dark ? 'sun' : 'moon')); b.setAttribute('aria-label', dark ? 'Switch to the light theme' : 'Switch to the dark theme'); $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim(); then?.(); };
+  const set = t => { root.dataset.theme = t; paint(); }; system.addEventListener('change', () => { if (!own) set(system.matches ? 'light' : 'dark'); });
+  b.addEventListener('click', () => { own = true; set(root.dataset.theme === 'light' ? 'dark' : 'light'); try { localStorage.setItem('teddy-theme', root.dataset.theme); } catch { /* private window: the choice lasts for this page */ } }); paint();
 }
+/** A field on a map that offers names while somebody types. offers(text) gives [{ id, name, color }], done(id) runs for the one that was pressed or entered. */
+export function finder(input, list, offers, done) {
+  let items = [], sel = 0; const close = () => { list.hidden = true; items = []; input.setAttribute('aria-expanded', false); input.removeAttribute('aria-activedescendant'); };
+  const paint = () => [...list.children].forEach((x, n) => { x.setAttribute('aria-selected', n === sel); if (n === sel) { x.scrollIntoView({ block: 'nearest' }); input.setAttribute('aria-activedescendant', x.id); } });
+  const take = x => { input.value = x.name.split(' — ')[0]; close(); input.blur(); done(x.id); if (document.activeElement === document.body) $('#sheet h2,#note button')?.focus({ preventScroll: true }); };
+  input.addEventListener('input', () => { items = offers(input.value); sel = 0; if (!items.length) return close(); fill(list, items.map((x, n) => h('div', { class: 'gs-item', role: 'option', id: `${list.id}-${n}`, onmousedown: e => e.preventDefault(), onclick: () => take(x) }, h('span', { class: 'dot', style: `background:${x.color}` }), x.name))); list.hidden = false; input.setAttribute('aria-expanded', true); paint(); });
+  input.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); input.blur(); } else if (!items.length) return; else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; paint(); } else if (e.key === 'Enter') { e.preventDefault(); take(items[sel]); } });
+  input.addEventListener('blur', () => setTimeout(close, 150));
+}
+// On a phone the pages stand in a row that can be pushed sideways. The open one should be in sight. (A test reads the filings without a page.)
+if (globalThis.document) $('.site-nav [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 const seen = new Map();
 /** Picture and one-line description for up to 50 article titles, asked from Wikipedia when they are needed. */
 export async function pictures(titles, size = 480) {

@@ -3,12 +3,14 @@ export const WANT = /(^|\/)(package\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?
 /** Folders that hold somebody else's code or small samples, whose needs are not those of the project. */
 export const ASIDE = /(^|\/)(node_modules|vendor|third[-_]party|\.git|examples?|samples?|fixtures?|testdata|test-data|__fixtures__|templates?|e2e|docs?)\//i;
 const GUIDE = /^(docs\/|\.github\/)?(install(ation|ing)?|setup|getting[-_ ]?started|development|developing|hacking|contributing|readme)\.(md|markdown|rst|txt)$/i, BEST = ['development', 'developing', 'setup', 'getting', 'install', 'hacking', 'contributing', 'readme'];
+/** A branch may have a % in its name, which is then no code for another sign. */
+const plain = s => { try { return decodeURI(s); } catch { return s; } };
 const NAME = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/, REPO = /^[A-Za-z0-9._-]{1,100}$/;
 
 /** { owner, repo, ref } from an address or from "owner/repo". Null when the text is something else. */
 export function address(text) {
   const t = String(text).trim().replace(/^git clone\s+/, ''); let m = /^(?:git@github\.com:|ssh:\/\/git@github\.com\/|(?:https?:\/\/)?(?:www\.)?github\.com\/)([^/\s]+)\/([^/\s?#]+)(?:\/(?:tree|blob)\/([^\s?#]+))?(?:[/?#]\S*)?$/i.exec(t) || /^([^/\s:@.]+)\/([^/\s]+)(?:\/tree\/([^\s?#]+))?$/.exec(t); if (!m) return null;
-  const owner = m[1], repo = m[2].replace(/\.git$/, ''), ref = m[3] ? decodeURI(m[3]).split('/')[0] : ''; return NAME.test(owner) && REPO.test(repo) && !/^\.+$/.test(repo) && !/["'`$\\;&|<>]/.test(ref) ? { owner, repo, ref } : null;
+  const owner = m[1], repo = m[2].replace(/\.git$/, ''), ref = m[3] ? plain(m[3]).split('/')[0] : ''; return NAME.test(owner) && REPO.test(repo) && !/^\.+$/.test(repo) && !/["'`$\\;&|<>]/.test(ref) ? { owner, repo, ref } : null;
 }
 /** Which files to read: those that name tools, nearest to the top first, and the page that explains how to set the project up. paths: [{ path, size }]. */
 export function wanted(paths, { most = 40 } = {}) {

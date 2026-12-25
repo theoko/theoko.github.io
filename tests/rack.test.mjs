@@ -22,5 +22,5 @@ test('the other device hears of the move', () => {
 test('the numbers on the rail can be read on every shade, in light and in dark', () => {
   const css = fs.readFileSync(new URL('../getmycoat/coat.css', import.meta.url), 'utf8'), lum = h => { const v = (h.length === 4 ? h.slice(1).split('').map(x => x + x) : h.slice(1).match(/../g)).map(x => parseInt(x, 16) / 255).map(x => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
   for (const start of ['\n.rack{', 'html[data-theme=dark] :is(.rack,.legend){']) { const part = css.slice(css.indexOf(start)).split('}')[0], get = k => part.match(new RegExp(`--${k}:(#[0-9a-f]{3,6})`))[1]; for (const k of ['a1', 'a2', 'a3']) { const [x, y] = [lum(get(k)), lum(get(k + 'i'))].sort((p, q) => q - p); assert.ok((x + 0.05) / (y + 0.05) >= 4.5, `${start} ${k}`); } }
-  for (const l of ['en', 'el']) assert.match(T[l].moved, /\{a\}.*\{b\}.*\{a\}/);
+  for (const l of ['en', 'el']) { assert.match(T[l].moved, /^[^{]*\{a\}[^{]*\{b\}[^{]*$/); assert.match(T[l].movedT, /^[^{]*\{n\}[^{]*$/); }
 });

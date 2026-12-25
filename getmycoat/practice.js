@@ -1,11 +1,15 @@
 // A made-up night to learn the desk on. The page keeps it apart from the venue's real coats and drops it when the tab closes. No DOM here.
-import { fresh, newId, active, partyOf } from './store.js';
+import { fresh, newId, active, partyOf, checkIn, giveBack, nextHanger, shown } from './store.js';
 import { nightOf } from './nights.js';
 
 const NAMES = { en: ['Alex', 'Sam', 'Maria', 'Nick', 'Joan', 'Chris', 'Anna', 'Leo', 'Rita', 'Tom', 'Ivy', 'Max'], el: ['Άλκης', 'Μαρία', 'Νίκος', 'Ελένη', 'Χρήστος', 'Άννα', 'Λεωνίδας', 'Ρίτα', 'Θωμάς', 'Ίρις', 'Μάξιμος', 'Δάφνη'] };
 const NOTES = { en: ['Black, long', 'Grey parka', 'Red scarf inside', 'Denim jacket', 'Coat and umbrella', 'Beige trench', 'Leather jacket', 'Blue, small', 'Helmet and jacket', 'Green, wool'], el: ['Μαύρο, μακρύ', 'Γκρι παρκά', 'Κόκκινο κασκόλ μέσα', 'Τζιν μπουφάν', 'Παλτό και ομπρέλα', 'Μπεζ καπαρντίνα', 'Δερμάτινο', 'Μπλε, μικρό', 'Κράνος και μπουφάν', 'Πράσινο, μάλλινο'] };
 /** What there is to try, in the order of a real night. */
 export const TASKS = ['take', 'scan', 'find', 'fetch', 'remind', 'close'];
+/** What shows each step: a guest who walks up to the desk, or the page where it is done. */
+export const GUIDE = { take: 'new', scan: 'back', find: 'lost', fetch: 'rush', remind: '#night', close: '#night' };
+/** The first step that was not tried yet. Nothing when all were. */
+export const step = st => TASKS.find(k => !st.practice?.done.includes(k));
 /** +999 belongs to no country, so a number from here can never reach anyone. */
 export const fakePhone = rnd => '+999' + String(Math.floor(rnd() * 1e8)).padStart(8, '0');
 const HOUR = 36e5, SHARE = [0.22, 0.4, 0.26, 0.12], pick = (l, rnd) => l[Math.floor(rnd() * l.length)];
@@ -29,3 +33,8 @@ export function guest(st, kind, lang = 'en', rnd = Math.random) {
   const l = active(st).filter(i => kind !== 'lost' || i.phone); if (!l.length) return null; const it = pick(l, rnd); return kind === 'lost' ? { kind, id: it.id, digits: it.phone.slice(-4) } : { kind, id: it.id };
 }
 export const tick = (st, task) => (!st.practice || st.practice.done.includes(task) || !TASKS.includes(task) ? st : { ...st, practice: { ...st.practice, done: [...st.practice.done, task] } });
+/** One press of the button on the front page, on a night that nobody has saved: a ticket is ready, then its coat hangs, then it went home, then the next ticket is ready. */
+export function turn({ at, st, item, hung }, now = Date.now()) {
+  if (at === 'ready') return { at: 'out', st: tick(hung, 'take'), item }; if (at === 'out') return { at: 'home', st: tick(giveBack(shown(st, [item.id]).state, item.id, now).state, 'scan'), item };
+  const r = checkIn(st, { hanger: nextHanger(st), paid: true }, now); return { at: 'ready', st, item: r.item, hung: r.state };
+}

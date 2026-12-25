@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { parseHours, openAt, category, fromMap, recheck, mapLink, ideas, mixed, cleanSpot, cleanCity, packList, unpackList, meters } from '../argus/places/logic.js';
+import { hoursIn } from '../argus/places/words.js'; import { parseHours, readHours, openAt, category, fromMap, recheck, mapLink, ideas, mixed, cleanSpot, cleanCity, packList, unpackList, meters } from '../argus/places/logic.js';
 const at = (h, m = 0) => h * 60 + m;
 test('places: opening hours are understood, and what is not understood is unknown', () => {
   const a = 'Mo-Fr 08:00-18:00; Sa 10:00-14:00; Su off'; assert.equal(openAt(a, 0, at(9)), true); assert.equal(openAt(a, 5, at(15)), false); assert.equal(openAt(a, 6), false); assert.equal(openAt(a, 5), true); assert.equal(openAt(a, 0, at(18)), false);
@@ -23,4 +23,14 @@ test('places: a shared list carries no notes unless asked, and a broken one open
   const city = { name: 'Sampletown', country: 'Nowhere', lat: 1, lon: 2 }, s = { name: 'Ένα μέρος', cat: 'eat', vibes: ['date', 'hacked'], notes: 'my secret', about: 'Good', status: 'been', img: 'javascript:1', lat: 1, lon: 2, hours: 'Mo 10:00-12:00' };
   const t = await packList(city, [s]), back = await unpackList(t); assert.match(t, /^[\w-]+$/); assert.equal(back.city.name, 'Sampletown'); assert.deepEqual([back.spots[0].name, back.spots[0].notes, back.spots[0].status, back.spots[0].img, back.spots[0].vibes], ['Ένα μέρος', '', 'want', '', ['date']]); assert.equal((await unpackList(await packList(city, [s], { notes: true }))).spots[0].notes, 'my secret');
   for (const x of ['', 'zzz', 'AAAA', t.slice(0, 20)]) assert.equal(await unpackList(x), null); assert.equal(cleanSpot({ about: 'no name' }), null); assert.equal(cleanSpot({ name: 'A', lat: null, lon: null }).lat, null); assert.equal(cleanSpot({ name: 'A', lat: 91, lon: 0 }).lat, null); assert.equal(cleanCity({ name: 'A' }), null); assert.ok(Math.abs(meters({ lat: 0, lon: 0 }, { lat: 0, lon: 0.01 }) - 1112) < 2);
+});
+test('places: hours are shown with the days of the reader, and only when they are hours', () => {
+  const days = ['Δευ', 'Τρί', 'Τετ', 'Πέμ', 'Παρ', 'Σάβ', 'Κυρ'], w = { always: 'Όλο το 24ωρο', shut: 'κλειστά', PH: 'αργίες', SH: 'σχολικές διακοπές' }, of = s => hoursIn(s, days, w);
+  assert.equal(of('Mo-Fr 08:00-18:00; Sa 10:00-14:00,16:00-20:00; Su off'), 'Δευ-Παρ 08:00-18:00; Σάβ 10:00-14:00, 16:00-20:00; Κυρ κλειστά'); assert.equal(of('Mo-Fr 09:00-17:00; PH closed'), 'Δευ-Παρ 09:00-17:00; αργίες κλειστά'); assert.equal(of('24/7'), 'Όλο το 24ωρο'); assert.equal(of(''), ''); assert.equal(of('We open at nine'), 'We open at nine', 'a sentence is not a code');
+  const greek = s => hoursIn(s, days, { ...w, from: 'από τις', months: ['Ιαν', 'Φεβ', 'Μαρ', 'Απρ', 'Μαΐ', 'Ιουν', 'Ιουλ', 'Αυγ', 'Σεπ', 'Οκτ', 'Νοε', 'Δεκ'] }), english = s => hoursIn(s, ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], { shut: 'closed', from: 'from' });
+  assert.equal(greek('Mo-Su 10:00-17:00; Dec 24-26, 31 off; Jan 1 11:00-15:00'), 'Δευ-Κυρ 10:00-17:00; 24-26, 31 Δεκ κλειστά; 1 Ιαν 11:00-15:00'); assert.equal(greek('Dec 30 - Jan 02 off'), '30 Δεκ - 02 Ιαν κλειστά'); assert.equal(english('Mo-Su 10:00-17:00; Dec 25 off'), 'Mon-Sun 10:00-17:00; Dec 25 closed');
+  assert.equal(greek('Mo-Sa 17:00+'), 'Δευ-Σάβ από τις 17:00', 'nobody wrote when it closes'); assert.equal(english('Mo 10:00-14:00,17:00+; Fr 18:00-02:00+'), 'Mon 10:00-14:00, from 17:00; Fri 18:00-02:00+');
+  // A phone makes only the first letter large, and a list can also come from a file, a link or the map. So the reader itself takes days in any letters.
+  assert.deepEqual(readHours(' Mo-fr 09:00-18:00; SA 10:00-14:00; ph off; dec 25 off '), readHours('Mo-Fr 09:00-18:00; Sa 10:00-14:00; PH off; Dec 25 off')); assert.equal(openAt('Mo-fr 09:00-18:00; ph off', 1, at(10)), true); assert.equal(openAt('SA 09:00-18:00', 1), false);
+  assert.equal(greek('Mo-fr 09:00-18:00; ph off; dec 25 off'), 'Δευ-Παρ 09:00-18:00; αργίες κλειστά; 25 Δεκ κλειστά'); assert.equal(greek('sunrise-sunset'), 'sunrise-sunset');
 });
