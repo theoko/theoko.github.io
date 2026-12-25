@@ -89,7 +89,9 @@ export async function collect({ data = DATA, fetch: given, minutes = 30, now = D
   // The largest steps only from days that are over: a price of the middle of the day would change them every hour.
   const over = [...spy.keys()].sort().filter(d => d <= closedBy(now)).slice(-257), stepped = read('backtest/steps-live.json')?.dates?.at(-1) === over.at(-1);
   const start = years[0]?.weeks.at(-1), follows = old?.after === start;
-  if (old?.day === day && old.spy === close && follows && stepped) return { ok: true, reason: 'nothing moved' };
+  // A file written before the partial split still scales every SEC week with one factor. Write it again once, even when no price moved.
+  const fitted = !old?.weeks || old.weeks.fit === 2;
+  if (old?.day === day && old.spy === close && follows && stepped && fitted) return { ok: true, reason: 'nothing moved' };
 
   const listed = new Map((read('stock-trends/tickers.json') || []).map(x => [symbolOf(x[0]), x[0]]));
   const keys = [...new Set([...Object.keys(sec.v), ...Object.keys(was.v)])], v = {}, g = {}, found = new Map([['SPY', spy]]);
@@ -127,7 +129,7 @@ export async function collect({ data = DATA, fetch: given, minutes = 30, now = D
   }
   fs.writeFileSync(f + '.tmp', JSON.stringify({
     updated: new Date(now).toISOString().slice(0, 16) + 'Z', day, source: 'Yahoo Finance', spy: close,
-    ...(start && { after: start }), steps: over.at(-1), gauge: { v: sort(g) }, moves: { days, v: sort(v) }, ...(weeks && { weeks: { ...weeks, v: sort(weeks.v), k: sort(weeks.k) } }),
+    ...(start && { after: start }), steps: over.at(-1), gauge: { v: sort(g) }, moves: { days, v: sort(v) }, ...(weeks && { weeks: { ...weeks, fit: 2, v: sort(weeks.v), k: sort(weeks.k) } }),
   }));
   fs.renameSync(f + '.tmp', f);
   return { ok: true, reason: `${said}${weeks ? `, ${Object.keys(weeks.v).length} shares with ${weeks.ends.length} newer weeks` : ''}` };

@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 4.7.1 (2026-12-25)
+
+- A yearly chart whose older weeks still need a split, while the newest SEC weeks are already right, is written again on the next price run. The run before this left that chart on one factor for every week, so the newest SEC week was scaled when it should have stayed as the SEC printed it
+
 ## 4.7.0 (2026-12-25)
 
 - The rest of Stock Trends is kept fresh by GitHub Actions too. The yearly chart of a company, the comparison of shares and "Do your shares move together?" go on from the SEC's last week with daily closes from Yahoo Finance up to the last trading day. A split since then scales the older prices, and a share whose prices do not fit those of the SEC keeps only the SEC's. When the SEC file already has the newest weeks right and only the older ones still need the split, only those older weeks are scaled

@@ -153,6 +153,31 @@ test('fitOf: a split that only the newest SEC weeks have right scales only the w
   assert.deepEqual(w.k, { AAA: [1.25, 2] });
   assert.deepEqual(preferYear({ ...file, i: {}, s: {} }, { source: 'Yahoo Finance', weeks: w }).v.AAA, [55, 60, 60, 61, 63]);
 });
+test('closes: weeks written before the partial split are collected again once', async () => {
+  const w = world(['AAA']), at = d => DAYS.indexOf(d), ends = DAYS.slice(-26, -5).filter((_, i) => i % 5 === 0), a = wave(100);
+  try {
+    mkdirSync(join(w.data, 'backtest/year'), { recursive: true });
+    // Older SEC weeks are a fifth under Yahoo. The two newest already match, as after a split the file has only partly taken.
+    const sec = ends.map((d, i) => a[at(d)] * (i < ends.length - 2 ? 0.8 : 1));
+    writeFileSync(join(w.data, 'backtest/year/A.json'), JSON.stringify({ weeks: ends, v: { AAA: sec }, b: { AAA: '0'.repeat(ends.length) }, i: {}, s: {} }));
+    const ask = server({ SPY: wave(700), AAA: a }), run = now => collect({ data: w.data, fetch: ask, minutes: 1, now: Date.parse(now) });
+    assert.equal((await run('2026-12-24T20:00Z')).ok, true);
+    const wrote = JSON.parse(readFileSync(w.live, 'utf8'));
+    assert.equal(wrote.weeks.fit, 2);
+    assert.deepEqual(wrote.weeks.k.AAA, [1.25, 2]);
+    // A file from before that mark still holds one factor for every week. The next collect has to write it again, even when no price moved.
+    const stale = JSON.parse(readFileSync(w.live, 'utf8')); delete stale.weeks.fit; stale.weeks.k.AAA = 1.25;
+    writeFileSync(w.live, JSON.stringify(stale));
+    const again = await run('2026-12-24T22:00Z');
+    assert.notEqual(again.reason, 'nothing moved', again.reason);
+    const fixed = JSON.parse(readFileSync(w.live, 'utf8'));
+    assert.equal(fixed.weeks.fit, 2);
+    assert.deepEqual(fixed.weeks.k.AAA, [1.25, 2]);
+    const kept = readFileSync(w.live, 'utf8');
+    assert.equal((await run('2026-12-24T23:10Z')).reason, 'nothing moved');
+    assert.equal(readFileSync(w.live, 'utf8'), kept);
+  } finally { w.drop(); }
+});
 test('closes: the largest steps are written once a day, and never with a day that is still trading', async () => {
   const w = world(['AAA']), f = join(w.data, 'backtest/steps-live.json'), a = wave(100), ask = server({ SPY: wave(700), AAA: a }), run = now => collect({ data: w.data, fetch: ask, minutes: 1, now: Date.parse(now) }), last = () => JSON.parse(readFileSync(f, 'utf8'));
   assert.equal(closedBy(Date.parse('2026-12-24T18:00Z')), '2026-12-23'); assert.equal(closedBy(Date.parse('2026-12-24T21:21Z')), '2026-12-24');
