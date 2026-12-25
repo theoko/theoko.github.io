@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 4.4.0 (2026-12-25)
+
+- "Excel vlookup", "how to calculate percentage in excel", "ημέρες μεταξύ δύο ημερομηνιών excel": tSearch shows the formula, ready to copy, for 31 everyday tasks in Excel, Google Sheets and LibreOffice. A question in Greek gets the semicolons that Greek settings use. A test works the formulas out in LibreOffice where it is installed; XLOOKUP and UNIQUE do not exist there and were not run
+- tSearch says step by step how to freeze a row, remove duplicates, add page numbers, turn one page sideways, make a table of contents, change a PDF in Word, join, shrink or sign a PDF, take back or schedule an email, add a printer and make room on an iPhone, each with the page of the maker
+- "Is this email a scam", "μου χάκαραν το instagram", "έχει ιό το κινητό μου", "is public wifi safe": tSearch says what to look for and what to do first
+- Greek Events drops a sentence that names somebody's christening, wedding or memorial from the description of a service. The service itself stays
+
 ## 4.3.0 (2026-12-25)
 
 - tSearch answers in Greek how two people, places or things are connected: "πώς συνδέεται ο Καποδίστριας με την Ελβετία" shows sentences of the Greek Wikipedia, finds a Greek name in every case, and of several people with one name takes the one that most people read about. Where the Greek pages say too little, the English sentences stand apart
