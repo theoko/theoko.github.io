@@ -37,7 +37,9 @@ function commit(r) { if (!r.ok) { toast(t(r.error), 6000); return null; } if (pr
 /** When the device is full, the oldest nights keep their numbers and drop their lists. A coat of tonight is worth more than those. */
 function keep(next) { for (const lists of [60, 24, 8, 0]) try { const s = lists < 60 ? { ...next, past: trim(next.past, lists) } : next; localStorage.setItem(KEY, JSON.stringify(s)); sweep(st, s); st = s; return true; } catch { /* once more with less */ } toast(t('saveFail'), 6000); return false; }
 const tell = (old, next) => { if (link?.up) for (const m of D.news(old, next)) link.send(m); };
-addEventListener('storage', e => { if (e.key === KEY && !practice) { const old = st; st = load(); tell(old, st); arrived(); } });
+const some = s => s.items.length > 0 || s.past.length > 0 || !!s.settings.venue;
+// When another tab has erased everything, a guest who was only typed here goes too.
+addEventListener('storage', e => { if (e.key === KEY && !practice) { const old = st; st = load(); tell(old, st); if (some(old) && !some(st)) { draft = {}; hold(); draw(); } else arrived(); } });
 /** The second tap of a double tap, and one that comes just when the other device moves a list, would land on the next coat. It was not meant for that one and does nothing. */
 let tap = { at: -1e4 }, moved = -1e4;
 addEventListener('click', e => { const now = performance.now(), again = now - tap.at < 500 && !tap.on.isConnected && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 40; if (again) tap.at = now; else tap = { at: now, on: e.target, x: e.clientX, y: e.clientY }; if (again || (now - moved < 400 && e.target.closest('.bringing,.coats,.rack'))) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);

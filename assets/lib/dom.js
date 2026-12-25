@@ -42,13 +42,21 @@ export function again(box, draw) {
 /**
  * Chrome in English throws the comma of a field for numbers away, so that "2,50" becomes 250. Where the comma was lost, a point takes its place. A browser that reads the comma itself is left alone,
  * and so is one that keeps it and says that the field is wrong. Fields for whole numbers have no step="any" and no point.
+ * With three digits behind it the comma was one for thousands, and its point goes again: "50,000" is fifty thousand.
  */
+let asks = false, pointed = null;
 function comma(e) {
-  const i = e.target, said = e.data ?? ''; if (i?.type !== 'number' || i.step !== 'any' || !said.includes(',')) return; const was = i.value, lost = () => !i.validity.badInput;
-  if (said === ',') return void setTimeout(() => { if (i === document.activeElement && i.value === was && lost() && !was.includes('.')) document.execCommand('insertText', false, '.'); });
-  const m = /^[^\d,.]*(\d+),(\d{1,2})\D*$/.exec(said); if (m) setTimeout(() => { if (i.value === m[1] + m[2] && lost()) { i.value = `${m[1]}.${m[2]}`; i.dispatchEvent(new Event('input', { bubbles: true })); } });
+  const i = e.target, said = e.data ?? ''; if (i?.type !== 'number' || i.step !== 'any') return; if (said.includes('.')) pointed = null; if (!said.includes(',')) return; const was = i.value, lost = () => !i.validity.badInput;
+  if (said === ',') return void setTimeout(() => { if (i === document.activeElement && i.value === was && lost() && !was.includes('.')) { asks = true; document.execCommand('insertText', false, '.'); asks = false; } });
+  const m = /^[^\d,.]*(\d+),(\d{1,2})\D*$/.exec(said); if (m) setTimeout(() => { if (i.value === m[1] + m[2] && lost()) put(i, `${m[1]}.${m[2]}`); });
 }
-if (typeof document !== 'undefined') document.addEventListener?.('beforeinput', comma);
+/** As if it had been typed. A value that a script sets is no change for the browser, and a field that is saved when somebody leaves it would not be saved. */
+const put = (i, v) => { i.focus(); i.select(); document.execCommand('insertText', false, v); };
+function thousands(e) {
+  const i = e.target; if (asks) { pointed = i; return; } // a browser that has kept its comma takes no point and tells nothing here
+  if (i === pointed && /^\d$/.test(e.data) && /^-?[1-9]\d*\.\d{3}$/.test(i.value)) { pointed = null; put(i, i.value.replace('.', '')); }
+}
+if (typeof document !== 'undefined') { document.addEventListener?.('beforeinput', comma); document.addEventListener?.('input', thousands); document.addEventListener?.('focusout', () => { pointed = null; }); }
 
 export function toast(msg, ms = 3200) {
   $('.toast')?.remove();

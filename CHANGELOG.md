@@ -42,7 +42,7 @@ A new design for the home page and all eleven projects. They share one frame: th
 - The search finds English titles by Greek words, forgives accents, apostrophes and the order of words, and says how many services and classes it also finds.
 - Days written one by one ("June 4, 5 & 6") are read as first and last day. When the organizer gave no end, the calendar entry says that its two hours are a guess.
 - A great feast of today or tomorrow, such as Christmas, stands large under the title when it comes before the next celebration. A page that stays open changes its day at midnight, also on a phone that was only looked at for a moment the evening before.
-- A shared event of another city shows that city again when the page is loaded again, and your own city stays as it was. Back also brings back the city that the address names.
+- A shared event of another city shows that city again when the page is loaded again, and your own city stays as it was. Back also brings back the city that the address names. A city chosen in another tab does not change this one.
 
 ### Dev Env AI
 - One sentence goes in and the commands come out while you type, for macOS, Windows, Ubuntu or Debian, Fedora and Arch. The imitation of an editor window is gone.
@@ -57,11 +57,11 @@ A new design for the home page and all eleven projects. They share one frame: th
 - One box and nothing to choose before a search. Pages, chat, images, videos and news come with the results, the other kinds are under More. "What can I ask?" on the first screen opens everything that has an answer of its own.
 - The map of all 500,000 pages looks like the other map and has a place in the bar, as The large map.
 - Around a search in Greek the words of the page are Greek too, and an answer begins with the page itself and not with Wikipedia's remarks about other meanings.
-- While a source is asked an answer keeps its place, and when the source is silent the card says so. Numbers to call, such as 112, are large buttons.
+- While a source is asked an answer keeps its place, and when the source is silent the card says so. Numbers to call, such as 112, are large buttons, also on the cards with the emergency numbers of a country and with first aid for choking.
 - Back returns to the same place, also after "Show more" and when an answer over the list comes later. A dropped file opens your files at once. A symbol such as NVDA is no longer called unknown while the filings still load.
 - An answer hardly ever begins with "it" or "she" any more when the sentence before it comes from another page.
 - A timer goes on and rings while you look at the pictures. Before, it stopped without a word.
-- "define run" lists pages about running and not about Linux, which "run" alone still means.
+- "define run" lists pages about running and not about Linux, which "run" alone still means. It stays that way when the large index has answered.
 
 ### 0DTE Research Lab
 - Opens with one real trading day: the first fifteen minutes, what the rule did next, and what it made or lost, in plain words. The many buttons became six, and Back goes from page to page.
@@ -81,8 +81,9 @@ A new design for the home page and all eleven projects. They share one frame: th
 - A ticket link that lost its end says so in the guest's language and shows no other ticket. Another language keeps what a guest has typed.
 - Repaired: going Back in Safari could bring up an old list, and the next coat then erased the newer ones. The count of the drawer stays with its evening when the last guest leaves after 7 in the morning.
 - When a night is closed, the coats that still hang count as left behind at once. On a small phone the whole form with its button stands above the menu.
-- "Erase everything" also erases the name and phone of a guest who was typed and not saved yet. Lists, tickets and the night print dark on white paper, also when the page is dark.
-- A comma in a price counts as a decimal point in every number field, typed or pasted. This holds for the other projects too.
+- "Erase everything" also erases the name and phone of a guest who was typed and not saved yet, in every open tab. Lists, tickets and the night print dark on white paper, also when the page is dark.
+- A comma in a price counts as a decimal point in every number field, typed or pasted, when one or two digits stand behind it. "50,000" is fifty thousand. This holds for the other projects too.
+- When the line drops while this version arrives on a phone that still has one from before 3.151.0, the page can wait for the connection. The coats that hang are then listed on it, so that none has to stay.
 - Long surnames and phone numbers stay in one piece on small phones.
 
 ### Filing search

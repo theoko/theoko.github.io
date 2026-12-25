@@ -50,6 +50,7 @@ body:has(#results-view:not([hidden])) .site-bar{position:relative}
 #results-view{padding-top:0}#results-view .find{position:sticky;top:0;margin:0 calc(var(--gut)*-1);padding:12px var(--gut);background:var(--bg)}#results-view .ac-wrap{max-width:760px;height:52px;padding-right:5px}#results-view .ac-wrap .btn{width:42px;min-height:42px;padding:0}#results-view .btn span{display:none}#results-view .ac-wrap .btn .icon{display:block}
 /* Walking backwards with the keyboard, the chosen link does not stop under the field. */
 #results-view :is(a,button,summary,input,select,textarea):not(.find *,[role=tab]){scroll-margin-top:92px}
+main.wrap:not(#results-view) :is(a,button,summary,input,select,textarea){scroll-margin-top:112px}
 #kinds{margin-bottom:8px}#res-tabs{display:flex;gap:4px;min-height:46px}#kinds .icon{width:18px;height:18px;margin:-3px -4px -5px 2px}#kinds.all .icon{transform:rotate(180deg)}#kinds:not(.all) .rest:not([aria-selected=true]){display:none}
 #results{min-height:100vh;overflow-wrap:break-word}#results>:is(.result,.fin,.project),#results>div>.result{max-width:880px}/* Room for what is still on its way, so that nothing jumps when it comes. */
 .split{display:grid;grid-template-columns:minmax(0,760px) minmax(0,312px);gap:clamp(32px,5vw,72px);justify-content:space-between;align-items:start}.split>.main{min-width:0}

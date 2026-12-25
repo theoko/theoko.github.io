@@ -109,7 +109,7 @@ function kinds(n) {
 
 /** Opens a city. One in the address, ?city=london, counts for this visit. One that the visitor chooses is remembered, and the address stops naming the other. */
 async function choose(id, keep = true) {
-  const c = id === 'all' ? { ...EVERY, tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC' } : CITIES.find(x => x.id === id), no = ++job; if (!c) return; if (keep) { mem.set('city', id); if (location.search) history.replaceState(null, '', location.pathname + location.hash); } cur = { ...c, name: c[lang], loading: true, sources: [], events: [] }; type = ''; shown = 40; open = editing = null; closed.clear(); title(); cities(); if (!given) adding = false; drawAdd(); draw();
+  const c = id === 'all' ? { ...EVERY, tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC' } : CITIES.find(x => x.id === id), no = ++job; if (!c) return; if (keep) { mem.set('city', id); if (location.search) history.replaceState(null, '', location.pathname + location.hash); } inUrl = asked(); cur = { ...c, name: c[lang], loading: true, sources: [], events: [] }; type = ''; shown = 40; open = editing = null; closed.clear(); title(); cities(); if (!given) adding = false; drawAdd(); draw();
   try { const d = await loadData(`greek-events/${c.every ? 'everywhere' : id}.json`); if (no !== job) return; Object.assign(cur, d, { events: sortDays(d.events), loading: false }); cur.doubts = c.every ? null : doubts(cur.events, c.country); } catch { if (no !== job) return; Object.assign(cur, { loading: false, failed: true }); if (!c.every) directory(cur, no); } if (want && cur.failed) want = null; onlyNew = false; look(); land(); drawAdd(); draw(); cities();
 }
 /** Opens the event that a shared link names, in the list of its kind. */
@@ -127,7 +127,7 @@ async function directory(c, no) {
   for (const m of MIRRORS) { try { const j = await getJson(m, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(overpassQuery(c)), timeout: 30000 }); if (stop()) return; if (!Array.isArray(j.elements) || j.remark) continue; found.elements.push(...j.elements); answered = true; break; } catch { if (stop()) return; } }
   c.asking = false; c.dirFailed = !answered; done();
 }
-let asks = 0;
+let asks = 0, inUrl = null;
 $('#other').onsubmit = async e => {
   e.preventDefault(); const q = $('#place').value.trim(), was = cur, no = ++asks, says = k => { $('#found').textContent = k ? t(k) : ''; }; if (!q) return; says('finding');
   // An answer that comes after the visitor went to another page or city, or asked for another town, is let go.
@@ -353,5 +353,5 @@ loadData('greek-events/index.json').then(l => { counts = Object.fromEntries(l.ma
 loadData('greek-events/everywhere.json').then(d => { afar = d.events; if (tab === 'events' && cur && !cur.loading) drawFront(); }).catch(() => { /* this city's own events are enough */ });
 if (!fromLink()) { show(location.hash.slice(1)); choose(wanted(), wanted() !== asked()); }
 // Back can lead to an address with another city in it. The browser tells only this event of that.
-addEventListener('popstate', () => { if (/^#(e|add)=/.test(location.hash)) return; if (!cur?.custom && wanted() !== cur?.id) choose(wanted(), false); show(location.hash.slice(1)); });
+addEventListener('popstate', () => { if (/^#(e|add)=/.test(location.hash)) return; if (!cur?.custom && asked() !== inUrl) { given = null; choose(wanted(), false); } show(location.hash.slice(1)); });
 addEventListener('hashchange', () => { if (fromLink()) return; show(location.hash.slice(1)); $('h1').focus({ preventScroll: true }); });
