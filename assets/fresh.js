@@ -2,7 +2,7 @@
 // The other way round, an old page with new files, each page's own script looks for the bar on top first, and stops with an error that starts with "module script" when it is not there.
 // When that happens this fetches the files of the page again and opens the page once more. When that does not help, for example without a connection, it says so instead of leaving the page half empty. A classic script, because it has to run before the modules.
 (() => {
-  const KEY = 'fresh', AGAIN = 5 * 60e3, MISFIT = /provide an export|importing binding name|module script|dynamically imported module/i, IMPORT = /(?:\bfrom|\bimport)\s*\(?\s*['"](\.[^'"]+)['"]/g; let busy = false;
+  const KEY = 'fresh ' + location.pathname, AGAIN = 5 * 60e3, MISFIT = /provide an export|importing binding name|module script|dynamically imported module/i, IMPORT = /(?:\bfrom|\bimport)\s*\(?\s*['"](\.[^'"]+)['"]/g; let busy = false;
   const own = u => u.origin === location.origin && !u.pathname.includes('/vendor/');
   async function renew() {
     const seen = new Set(), get = async u => { if (seen.has(u.href) || !own(u)) return; seen.add(u.href); const r = await fetch(u.href, { cache: 'reload' }); if (!r.ok) throw new Error(String(r.status)); if (u.pathname.endsWith('.js')) await Promise.all([...(await r.text()).matchAll(IMPORT)].map(m => get(new URL(m[1], u)))); };
@@ -10,10 +10,10 @@
   }
   const coat = location.pathname.includes('/getmycoat/'); // its page says that it is in Greek until its script has seen the language of the device
   const el = () => { let l = ''; try { l = coat && (localStorage.getItem('getmycoat:lang') || navigator.language); } catch { l = navigator.language; } return /^el/i.test(l || document.documentElement.lang); };
-  /** Without its desk a coat check gives no coat back. So GetMyCoat then lists what hangs there, straight from what this device keeps. */
+  /** Without its desk a coat check gives no coat back. So GetMyCoat then lists what hangs there, straight from what this device keeps. An address for a guest shows no other guest. */
   function coats() {
     try {
-      const main = document.querySelector('#app .wait')?.parentNode, l = main && coat ? JSON.parse(localStorage.getItem('getmycoat:v1')).items.filter(i => i.status === 'active').sort((a, b) => a.hanger - b.hanger) : []; if (!l.length) return;
+      const main = document.querySelector('#app .wait')?.parentNode, l = main && coat && !/^#[tdr]=/.test(location.hash) ? JSON.parse(localStorage.getItem('getmycoat:v1')).items.filter(i => i.status === 'active').sort((a, b) => a.hanger - b.hanger) : []; if (!l.length) return;
       const line = (n, ...more) => { const p = document.createElement('p'), b = document.createElement('b'), rest = document.createElement('span'); b.textContent = n; rest.textContent = more.filter(Boolean).map(x => ' · ' + x).join(''); p.append(b, rest); return p; }; main.style.paddingBottom = '130px'; main.replaceChildren(line(`${el() ? 'Μέσα τώρα' : 'Inside now'}: ${l.length}`), ...l.map(i => line(i.hanger, i.name, i.phone, i.kind, i.note)));
     } catch { /* nothing is kept here */ }
   }
