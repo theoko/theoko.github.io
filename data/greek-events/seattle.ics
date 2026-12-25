@@ -15,19 +15,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:ufx11t-2fy7ru@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T170000Z
-DTEND:20261224T181500Z
-SUMMARY:Royal Hours of the Nativity
-LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
- eline\, WA 98133\, USA
-DESCRIPTION:On Christmas Eve morning\, hear the prophecies and Gospel read
- ings of the Royal Hours as the Church keeps watch for Christ's birth.\nHo
- ly Apostles Orthodox Church
-URL:https://www.holyapostlesgo.org/events-1/royal-hours-2026-12-24
-END:VEVENT
-BEGIN:VEVENT
 UID:1k8z0ey-1nryxuo@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T173000Z
@@ -35,20 +22,6 @@ DTEND:20261224T183000Z
 SUMMARY:Vesperal Divine Liturgy of Nativity
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jznipx-t2olo2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T000000Z
-DTEND:20261225T013000Z
-SUMMARY:Christmas Eve Vesperal Liturgy
-LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
- eline\, WA 98133\, USA
-DESCRIPTION:On Christmas Eve afternoon\, the Vesperal Liturgy of St. Basil
-  closes the 40-day Nativity Fast and opens the celebration of Christ's bi
- rth.\nHoly Apostles Orthodox Church
-URL:https://www.holyapostlesgo.org/events-1/christmas-eve-vesperal-liturgy
- -2026-12-24
 END:VEVENT
 BEGIN:VEVENT
 UID:14a49hj-1osgeri@greek-community-events
@@ -451,6 +424,19 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1bzxype-1b4e431@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T163000Z
+DTEND:20270117T190000Z
+SUMMARY:Feast of St. Anthony the Great
+LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
+ eline\, WA 98133\, USA
+DESCRIPTION:Honor St. Anthony the Great\, the Father of monasticism\, who 
+ gave away everything to follow Christ into the Egyptian desert.\nHoly Apo
+ stles Orthodox Church
+URL:https://www.holyapostlesgo.org/events-1/feast-of-st-anthony-the-great
+END:VEVENT
+BEGIN:VEVENT
 UID:1r5oc03-il22bg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T163000Z
@@ -476,6 +462,20 @@ DTEND:20270117T194500Z
 SUMMARY:Cutting of the Vasilopita!
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q1z1wu-1w9s9ec@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T163000Z
+DTEND:20270118T190000Z
+SUMMARY:Feast of Sts. Athanasios and Cyril
+LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
+ eline\, WA 98133\, USA
+DESCRIPTION:Honor two great Archbishops of Alexandria: St. Athanasios\, ex
+ iled five times for defending the faith\, and St. Cyril\, defender of the
+  title Theotokos.\nHoly Apostles Orthodox Church
+URL:https://www.holyapostlesgo.org/events-1/feast-of-sts-athanasios-and-cy
+ ril
 END:VEVENT
 BEGIN:VEVENT
 UID:bd4w8-53v5uu@greek-community-events

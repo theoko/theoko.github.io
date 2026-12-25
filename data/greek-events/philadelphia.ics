@@ -60,17 +60,6 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:n7v0s-y3lnzt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T010000Z
-SUMMARY:Christmas Eve - Vesperal and Divine Liturgy (1)
-LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
- 63\, USA
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://oramadesign.wixstudio.com/st-george
-END:VEVENT
-BEGIN:VEVENT
 UID:2xa24m-10e3518@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261224T230000Z
