@@ -6,33 +6,6 @@ X-WR-CALNAME:Greek events: Houston
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1tfg92k-geqdry@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T150000Z
-DTEND:20261224T180000Z
-SUMMARY:Royal Hours followed by Vesperal Divine Liturgy of St. Basil
-DESCRIPTION:Saint John the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:5l8qoh-lj7ktp@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T000000Z
-DTEND:20261225T013000Z
-SUMMARY:Vesperal Liturgy: Nativity of our Lord
-DESCRIPTION:Saint Basil the Great Greek Orthodox Church
-URL:https://www.stbasilstx.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:j7d2qd-cvhnzx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T010000Z
-DTEND:20261225T040000Z
-SUMMARY:Orthros followed by Divine Liturgy
-DESCRIPTION:Saint John the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1tvnapm-18vmr0i@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261225

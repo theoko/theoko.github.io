@@ -6,16 +6,6 @@ X-WR-CALNAME:Greek events: Dallas and Fort Worth
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:ou9ba3-53th7p@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T000000Z
-DTEND:20261225T020000Z
-SUMMARY:Vesperal Liturgy of Saint Basil followed by Christmas Carols Conce
- rt
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://stjohndfw.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:1kot15-8tszdw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261228T150000Z
@@ -108,10 +98,10 @@ DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:1buz18c-8nohbq@greek-community-events
+UID:1jexoz6-kcey34@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270117T153000Z
-DTEND:20270118T030000Z
+DTSTART:20270117T140000Z
+DTEND:20270118T033000Z
 SUMMARY:GOYA Basketball Tournament - January 15-17\, 2027
 DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/

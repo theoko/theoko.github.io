@@ -6,26 +6,6 @@ X-WR-CALNAME:Greek events: Denver
 X-WR-TIMEZONE:America/Denver
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:expzf6-1vx545i@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T040000Z
-DTEND:20261225T050000Z
-SUMMARY:Holiday Fellowship - Egg Nog and Cookies
-LOCATION:Lobby - Hot Cider
-DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
- l of Denver
-URL:https://www.assumptioncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1kdg3vl-kzb1cu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T060000Z
-DTEND:20261225T070000Z
-SUMMARY:Festive potluck
-DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
-URL:https://www.stspeterandpaulboulder.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1qm70sp-1m0brue@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T010000Z

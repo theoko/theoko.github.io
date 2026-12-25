@@ -6,59 +6,6 @@ X-WR-CALNAME:Greek events: Atlanta
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:vo8b8f-r80oxa@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T130000Z
-DTEND:20261224T160000Z
-SUMMARY:Great and Royal Hours of the Nativity followed by the Vesperal Div
- ine Liturgy of St. Basil the Great (Cathedral)
-DESCRIPTION:8:00 am Great and Royal Hours of the Nativity 9:30 am Vesperal
-  Divine Liturgy of St. Basil the Great\nGreek Orthodox Cathedral of the A
- nnunciation
-URL:https://teamup.com/kskenssvvxzgy73wzk/events/1883928792
-END:VEVENT
-BEGIN:VEVENT
-UID:11vqlls-1ov25h8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T143000Z
-DTEND:20261224T161500Z
-SUMMARY:The Great Hours of Christmas
-LOCATION:Main Church
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:om0swz-1jvbg3z@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T210000Z
-DTEND:20261225T003000Z
-SUMMARY:Feast of the Nativity Celebrated on Christmas Eve (Cathedral)
-DESCRIPTION:4:00 pm Orthros 5:30 pm Divine Liturgy of St. John Chrysostom\
- nGreek Orthodox Cathedral of the Annunciation
-URL:https://teamup.com/kskenssvvxzgy73wzk/events/1883929036
-END:VEVENT
-BEGIN:VEVENT
-UID:82id6x-1yh6h99@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T223000Z
-DTEND:20261225T003000Z
-SUMMARY:Christmas Eve\, The Nativity of Christ-Divine Liturgy of St. Basil
-  the Great
-LOCATION:Main Sanctuary
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gzd40c-ia1rxf@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T003000Z
-DTEND:20261225T020000Z
-SUMMARY:Christmas Eve Reception
-LOCATION:Parish Hall
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:tm4ao9-p2gtx5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T130000Z

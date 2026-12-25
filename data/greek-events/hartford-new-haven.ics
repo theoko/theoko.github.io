@@ -6,64 +6,6 @@ X-WR-CALNAME:Greek events: Hartford and New Haven
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1ataq3y-1q4qtjf@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T160000Z
-SUMMARY:Christmas Eve Day. The Great Hours
-LOCATION:Saint George NB\, 301 West Main Street\, New Britain\, CT\, 06052
- -1753\, United States
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://stgeorgenb.com/event/christmas-eve-day-the-great-hours/
-END:VEVENT
-BEGIN:VEVENT
-UID:199mfsn-o4cx14@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T150000Z
-SUMMARY:Royal Hours
-DESCRIPTION:Saint George Greek Orthodox Cathedral
-URL:https://stgeorgecathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ufx11t-1j93q54@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T150000Z
-SUMMARY:Royal Hours of the Nativity
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.holytrinitywaterbury.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:7ftia3-j5fyd8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T210000Z
-DTEND:20261224T230000Z
-SUMMARY:Vesperal Divine Liturgy of St. Basil
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.holytrinitywaterbury.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1j7o9tw-1pahss2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T223000Z
-DTEND:20261225T003000Z
-SUMMARY:Vesperal Liturgy - Eve of the Nativity of Christ
-DESCRIPTION:Saint George Greek Orthodox Cathedral
-URL:https://stgeorgecathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:k990oi-y3lnzt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T010000Z
-SUMMARY:Vesperal Liturgy of St. Basil
-LOCATION:Saint George NB\, 301 West Main Street\, New Britain\, CT\, 06052
- -1753\, United States
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://stgeorgenb.com/event/vesperal-liturgy-of-st-basil-2/
-END:VEVENT
-BEGIN:VEVENT
 UID:1jl047-qhil4f@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T140000Z

@@ -6,17 +6,6 @@ X-WR-CALNAME:Greek events: Chicago
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1h4w83q-15ixwz3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T173000Z
-DTEND:20261224T183000Z
-SUMMARY:Santa visits St. George
-LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
- go\, IL 60614\, USA
-DESCRIPTION:Santa at St. George\nSaint George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:1fgi06j-1hpdblb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T180000Z
@@ -1636,6 +1625,15 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270523T163000Z
 DTEND:20270523T173000Z
 SUMMARY:Loukoumades Sale By Aristotle Saturday Greek School
+DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
+URL:https://saintharalambosgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7kp028-c4ytj4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270525T000000Z
+DTEND:20270525T013000Z
+SUMMARY:Jr. & Sr. GOYA End of the Year Party
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
 END:VEVENT

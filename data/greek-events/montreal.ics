@@ -6,18 +6,6 @@ X-WR-CALNAME:Greek events: Montreal
 X-WR-TIMEZONE:America/Toronto
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:15mjd6n-10agwke@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T220000Z
-DTEND:20261225T000000Z
-SUMMARY:Nativity – Royal Hours – Nativity Eve – Vespers – Before t
- he Nativity– Matins – Divine Liturgy of St-Basil
-DESCRIPTION:Greek Orthodox Community of West Island of Montreal\nThe organ
- izer gave no end time. The two hours are a guess.
-URL:https://greekwestisland.org/our-church/http-www-greekwestisland-org-wp
- -content-uploads-2020-11-devineliturgies_nov_2020-pdf/
-END:VEVENT
-BEGIN:VEVENT
 UID:kiovyr-1jrrgmm@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T133000Z
