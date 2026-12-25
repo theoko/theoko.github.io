@@ -39,6 +39,7 @@ test('while a service is asked the card keeps room for the answer, in the langua
 });
 test('Wikipedia does not answer: the cards that read whole pages say so and keep what is known', async t => {
   stand(t, () => { throw new Error('down'); }); const first = new El('What the pages here say.'), why = deepCard('why did the Salt Empire fall', { kind: 'why' }, [], first), tie = tieCard('how is salt connected to Quokka', { title: 'Salt' }, { name: 'Quokka' }); await new Promise(r => setTimeout(r, 20));
+  const greek = deepCard('γιατί έπεσε το βασίλειο', { kind: 'why', el: true }, [], new El('')); assert.match(greek.textContent, /Διαβάζω/, 'a question in Greek is told in Greek what happens'); await new Promise(r => setTimeout(r, 20)); assert.match(greek.textContent, /^\s*Η Βικιπαίδεια δεν απάντησε\. Δοκίμασε ξανά σε λίγο\.$/);
   assert.equal(why.textContent, 'What the pages here say. Wikipedia did not answer. Search again in a moment.'); assert.equal(tie.textContent.trim(), 'Wikipedia did not answer. Search again in a moment.');
 });
 test('the average salary and the price of electricity keep room while Eurostat is asked, and give it back when it is silent', async t => {

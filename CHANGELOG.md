@@ -83,6 +83,7 @@ A new design for the home page and all eleven projects. They share one frame: th
 - When a night is closed, the coats that still hang count as left behind at once. On a small phone the whole form with its button stands above the menu.
 - "Erase everything" also erases the name and phone of a guest who was typed and not saved yet. Lists, tickets and the night print dark on white paper, also when the page is dark.
 - A comma in a price counts as a decimal point in every number field, typed or pasted. This holds for the other projects too.
+- Long surnames and phone numbers stay in one piece on small phones.
 
 ### Filing search
 - Opens with a made-up report from which the sentences with an amount are lifted out. Beside every sentence that was left out stands why.
@@ -96,7 +97,7 @@ A new design for the home page and all eleven projects. They share one frame: th
 - Every page of a document lies there as a small sheet. Your question lights one of them, and its light falls on the part that answers. Without an answer the light stays off.
 - The first example needs no knowledge of programming, and your own file, a folder or a GitHub project is one press away. Making a bot, asking from Claude and the test of its answers are pages of their own.
 - Repaired: words with fi, fl or ff in some PDFs were not found, and "Ask" in the preview of the bot did nothing.
-- Every question and every page has its own step, so Back brings the earlier question with its answer.
+- Back and Forward bring the question that the address names, with its answer. A project from GitHub stands in the address as soon as it is read, so that loading the page again opens it again.
 
 ### teddyOS
 - An empty desktop with the search as its only window, light and dark. Beside the answer stand the five things it understands, each with an example to press, and one line says what the real desktop would open.

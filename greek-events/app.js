@@ -348,7 +348,7 @@ $('#when').onchange = $('#q').oninput = () => { if ($('#when').value !== 'day') 
 $('#sift').onclick = () => $('#sift').setAttribute('aria-expanded', $('#filters').classList.toggle('open'));
 $('#lang').onclick = () => { lang = lang === 'el' ? 'en' : 'el'; mem.set('lang', lang); words(); drawAdd(); draw(); };
 // A link can name the city, greek-events/?city=chicago. The visitor's own city is remembered as before.
-const known = id => id === 'all' || CITIES.some(c => c.id === id), asked = () => new URLSearchParams(location.search).get('city'), wanted = () => [asked(), mem.get('city'), 'new-york'].find(known); words();
+const known = id => id === 'all' || CITIES.some(c => c.id === id), asked = () => new URLSearchParams(location.search).get('city'), wanted = () => [asked(), mem.get('city'), cur?.id, 'new-york'].find(known); words();
 loadData('greek-events/index.json').then(l => { counts = Object.fromEntries(l.map(x => [x.id, x])); cities(); }).catch(() => { /* the names work without counts */ });
 loadData('greek-events/everywhere.json').then(d => { afar = d.events; if (tab === 'events' && cur && !cur.loading) drawFront(); }).catch(() => { /* this city's own events are enough */ });
 if (!fromLink()) { show(location.hash.slice(1)); choose(wanted(), wanted() !== asked()); }

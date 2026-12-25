@@ -1,6 +1,6 @@
 // supportbot: reading Markdown, finding the page, saying that there is no answer, and the docs of other repositories. The made-up docs are about a coat rack.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { blocks, inline, lines, sections, slug, split, urlOf } from '../supportbot/docs.js'; import * as find from '../supportbot/find.js'; import { NO_ANSWER, cut, passages, promptFor, sums, trial } from '../supportbot/answer.js'; import { COUNTED, HELD, PROJECT, TUNED } from '../supportbot/questions.js'; import { choose, load, repoOf } from '../supportbot/repo.js'; import { inEnglish } from '../supportbot/greek.js'; import { room, sheets } from '../supportbot/stage.js';
+import { blocks, inline, lines, sections, slug, split, urlOf } from '../supportbot/docs.js'; import * as find from '../supportbot/find.js'; import { NO_ANSWER, cut, passages, promptFor, sums, trial } from '../supportbot/answer.js'; import { COUNTED, HELD, PROJECT, TUNED } from '../supportbot/questions.js'; import { asksFor, choose, load, repoOf } from '../supportbot/repo.js'; import { inEnglish } from '../supportbot/greek.js'; import { room, sheets } from '../supportbot/stage.js';
 
 const DOCS = JSON.parse(fs.readFileSync(new URL('../assets/vendor/fastapi-docs/docs.json', import.meta.url), 'utf8')), ALL = sections(DOCS.pages, DOCS.code), FINDER = new find.Finder(ALL), FIRST = new find.First(DOCS.pages);
 test('Markdown: headings make sections, a "#" in code does not, and the marks go away', () => {
@@ -57,6 +57,12 @@ test('reading a repository: every file is asked for once, one that fails is coun
 });
 test('files of your own: a small documentation answers and does not guess', () => {
   const f = new find.Finder(sections([['notes.md', '# Coat rack\n\n## Opening hours\n\nThe rack opens at 9 in the evening.\n\n## Lost tickets\n\nAsk at the door and show a photo of the coat.\n']])); const h = f.search('I lost my ticket, what now?'); assert.equal(h[0].section.heading, 'Lost tickets'); assert.equal(f.covers('I lost my ticket, what now?', h).sure, true); assert.equal(f.covers('Do you sell umbrellas at the rack?', f.search('Do you sell umbrellas at the rack?')).sure, false); assert.deepEqual(new find.Finder([]).search('ticket'), []);
+});
+test('a link to Make a bot keeps the project and half-written words, and Back asks what the address says', () => {
+  for (const at of ['', '?q=Where+is+my+coat%3F', '?repo=paper%2Flantern', '?repo=paper%2Fnone']) for (const repo of ['', 'paper/lantern']) assert.equal(asksFor(at, at, repo, 'First?'), null, `${at || 'no question'} with ${repo || 'FastAPI'}`);
+  assert.deepEqual(asksFor('?q=+Lost+ticket%3F+', '', '', 'First?'), { q: 'Lost ticket?' }); assert.deepEqual(asksFor('', '?q=x', '', 'First?'), { q: 'First?', example: true }); assert.equal(asksFor('?q=' + 'a'.repeat(900), '', '', 'First?').q.length, 300);
+  assert.deepEqual(asksFor('?repo=paper%2Flantern&q=battery', '?repo=paper%2Flantern', 'paper/lantern', 'First?'), { q: 'battery' }); assert.equal(asksFor('?repo=paper%2Flantern', '?repo=paper%2Flantern&q=battery', 'paper/lantern', 'First?'), null, 'a project without a question keeps the answer that is there');
+  for (const [to, repo] of [['?repo=paper%2Flamp', 'paper/lantern'], ['?q=x', 'paper/lantern'], ['', 'paper/lantern'], ['?repo=paper%2Flamp&q=x', '']]) assert.deepEqual(asksFor(to, '?q=before', repo, 'First?'), { load: true }, `${to} from ${repo || 'FastAPI'}`);
 });
 test('the questions on the first screen do what they are there for: the one in the field has a plain answer, and the weather has none', () => {
   const html = fs.readFileSync(new URL('../supportbot/index.html', import.meta.url), 'utf8'), start = /<textarea id="question"[^>]*>([^<]+)</.exec(html)[1], tries = [...html.matchAll(/<button[^>]* data-q[^>]*>([^<]+)</g)].map(m => m[1]), found = q0 => { const q = inEnglish(q0) ?? q0, hits = FINDER.search(q, 4); return [hits[0]?.section.path, FINDER.covers(q, hits).sure]; };

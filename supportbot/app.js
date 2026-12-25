@@ -6,11 +6,13 @@ import { EVERYDAY } from './everyday.js';
 import * as find from './find.js';
 import { inEnglish, inGreek } from './greek.js';
 import { COUNTED, HELD, PROJECT, TUNED } from './questions.js';
-import { load, repoOf } from './repo.js';
+import { asksFor, load, repoOf } from './repo.js';
 import { stage } from './stage.js';
 
 const out = $('#out'), box = $('#question'), form = $('#form'), show = $('#show'), told = $('#told'), pages = stage($('#stage')), nf = n => n.toLocaleString('en-US'), many = (n, one, more = one + 's') => `${nf(n)} ${n === 1 ? one : more}`, away = { rel: 'noopener' }, START = box.defaultValue;
-let docs = null, fastapi = null, loading = null, kept = false, turn = 0;
+let docs = null, fastapi = null, loading = null, kept = false, turn = 0, at = location.search;
+/** Writes the question and its project into the address. `at` is what stands there, which tells Back from a link to another part of this page. */
+const put = said => { const s = new URLSearchParams(said).toString(); history.replaceState(null, '', location.pathname + (s && '?' + s) + (PAGES[location.hash.slice(1)] ? location.hash : '')); at = location.search; };
 const busy = text => h('div', { class: 'answer row muted' }, h('span', { class: 'spin' }), ' ', text), breath = () => new Promise(r => setTimeout(r, 20));
 /** The light over the answer: 'on' when a page answers, 'dim' for the nearest one, 'off' without any. */
 const light = (kind, hits = []) => { show.dataset.light = kind; pages.light(hits); };
@@ -41,7 +43,7 @@ const tell = (line, s) => fill(told, line, s && h('span', { class: 'vh' }, ` ${s
 /** `example` is the first question, which nobody asked: it leaves the address alone and says what FastAPI is. */
 function answer(example = false) {
   const question = box.value.trim().slice(0, 300), mine = ++turn; if (!docs || !question) return; const english = inGreek(docs.finder.df) ? null : inEnglish(question), asked = english ?? question, hits = docs.finder.search(asked, 4), c = docs.finder.covers(asked, hits), lost = written(asked, c.missing);
-  const q = new URLSearchParams(docs.repo ? { repo: docs.repo, q: question } : { q: question }); if (!docs.local && !example) history.replaceState(null, '', '?' + q + (PAGES[location.hash.slice(1)] ? location.hash : ''));
+  if (!docs.local && !example) put(docs.repo ? { repo: docs.repo, q: question } : { q: question });
   echo(new Set([hits[0]?.section, hits[0]?.code].filter(Boolean).flatMap(x => heard(asked, x).map(w => w[0])))); light(!hits.length ? 'off' : c.sure ? 'on' : 'dim', hits); if (!hits.length) { tell(`None of the ${amount(docs)} has a word of this question.`); return fill(out, h('article', { class: 'answer' }, h('h2', {}, NO_ANSWER), h('p', { class: 'muted' }, /[a-z]/i.test(question) || inGreek(docs.finder.df) ? 'Try other words, or ask another document.' : 'The documentation is in English. Ask in English as well.'))); }
   tell(docs.n < 2 ? '' : !c.sure ? `Nothing fits well. This is the nearest of ${amount(docs)}.` : example ? `FastAPI is a toolkit for programmers. Of its ${amount(docs)}, this one fits best.` : `Of ${amount(docs)}, this one fits best.`, hits[0].section);
   const [best, ...others] = hits, list = passages(hits.slice(0, 3), docs.link), numbers = new Map(list.map(x => [x.block, x.n])), s = best.section, also = best.more.filter(x => x !== best.code), over = [s.heading !== s.title && s.title, docs.local && s.path !== s.title && s.path, leaf(s)].filter(Boolean).join(', ');
@@ -93,7 +95,7 @@ async function repository(input, folder = '') {
   } catch (e) { if (mine === turn) bad(`${name} was not read: ${e.name === 'TimeoutError' ? 'it took too long' : e.message}.`); }
 }
 /** `fresh` is a document that somebody has just chosen: the old question goes, unless it was asked while the document was still being read. */
-const ready = fresh => { if (fresh && !kept) box.value = ''; kept = false; if (box.value.trim()) return answer(); light('off'); echo(); tell(docs.n < 2 ? '' : `These are the ${amount(docs)}.`); fill(out, h('div', { class: 'answer' }, h('h2', {}, docs.count === 1 || !docs.local ? `${docs.name} is read.` : `${nf(docs.count)} files are read.`), h('p', { class: 'muted' }, `Ask something about ${docs.count === 1 || !docs.local ? 'it' : 'them'}.`))); box.focus(); };
+const ready = fresh => { if (fresh) put(docs.repo ? { repo: docs.repo } : {}); if (fresh && !kept) box.value = ''; kept = false; if (box.value.trim()) return answer(); light('off'); echo(); tell(docs.n < 2 ? '' : `These are the ${amount(docs)}.`); fill(out, h('div', { class: 'answer' }, h('h2', {}, docs.count === 1 || !docs.local ? `${docs.name} is read.` : `${nf(docs.count)} files are read.`), h('p', { class: 'muted' }, `Ask something about ${docs.count === 1 || !docs.local ? 'it' : 'them'}.`))); box.focus(); };
 
 form.addEventListener('submit', e => { e.preventDefault(); if (!box.value.trim()) return toast('Write a question.'); if ($('.spin', out)) { kept = true; return toast('Still reading. Your question is answered as soon as that is done.'); } if (!docs) return ask(box.value); answer(); up(); });
 box.addEventListener('input', () => echo()); box.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
@@ -109,12 +111,12 @@ async function mine(e) {
   const l = [...e.target.files].map(file => ({ file, path: file.webkitRelativePath || file.name, size: file.size, bytes: async () => new Uint8Array(await file.arrayBuffer()) })), folder = l[0]?.path.includes('/') ? l[0].path.split('/')[0] : ''; e.target.value = ''; if (!l.length) return; const now = ++turn; wait('Reading your files'); up();
   try {
     const { readAll } = await import('./own.js'), got = await readAll(l, { said: (n, of) => now === turn && wait(`Reading your files: ${nf(n)} of ${nf(of)}`) }); if (now !== turn) return; const why = got.bad.map(x => `${x.path}: ${x.why}`); if (!got.all.length) return bad(why.length ? `No text could be read. ${why.slice(0, 3).join(' ')}` : 'There is no document among these files.');
-    for (const f of opened.values()) if (f.url) URL.revokeObjectURL(f.url); opened = new Map(l.map(f => [f.path, f])); history.replaceState(null, '', location.pathname);
+    for (const f of opened.values()) if (f.url) URL.revokeObjectURL(f.url); opened = new Map(l.map(f => [f.path, f]));
     use(made({}, { name: got.count === 1 ? got.all[0].title : folder || 'Your files', count: got.count, local: true, folder, link: sheet, about: 'your files, which stay on this device', saved: got.count === 1 ? got.all[0].title : folder || 'the files', note: [got.left && `${many(got.left, 'more file')} left out, because there are too many`, why.length > 0 && `Not read: ${why.slice(0, 5).join(' ')}${why.length > 5 ? ` And ${why.length - 5} more.` : ''}`].filter(Boolean).join('. ') }, got.all)); ready(true);
   } catch (x) { if (now === turn) bad(`Your files were not read: ${x.message}.`); }
 }
 for (const id of ['files', 'dir']) $('#' + id).addEventListener('change', mine); $('#open').addEventListener('click', () => $('#files').click());
-$('#back').addEventListener('click', () => first().then(d => { use(d); box.value = START; history.replaceState(null, '', location.pathname); answer(true); }, failed));
+$('#back').addEventListener('click', () => first().then(d => { use(d); box.value = START; put({}); answer(true); }, failed));
 
 // ---------- pages, light and dark ----------
 const connect = async page => { const { claudePage } = await import('./claude-page.js'); claudePage(page, async () => (await first()).raw, () => box.value.trim().slice(0, 300) || START); };
@@ -134,6 +136,6 @@ const began = (async () => { try { if (q.get('repo') && await repository(q.get('
 for (const e of ['hashchange', 'popstate']) addEventListener(e, () => here(true)); here();
 // Back and Forward bring the question that the address names, and its document. What the visitor's own files answer is in no address.
 addEventListener('popstate', () => {
-  if (!docs || docs.local) return; const s = new URLSearchParams(location.search), to = (s.get('q') || '').slice(0, 300).trim(); if ((s.get('repo') || '') !== (docs.repo || '')) return location.reload();
-  const now = to || (docs.repo ? '' : START); if (now && now !== box.value.trim()) { box.value = now; answer(!to); }
+  const to = docs && !docs.local && asksFor(location.search, at, docs.repo, START); at = location.search; if (to?.load) return location.reload();
+  if (to && to.q !== box.value.trim()) { box.value = to.q; answer(to.example); }
 });
