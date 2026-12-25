@@ -6,16 +6,6 @@ X-WR-CALNAME:Greek events: Atlanta
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1gzd40c-ia1rxf@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T003000Z
-DTEND:20261225T020000Z
-SUMMARY:Christmas Eve Reception
-LOCATION:Parish Hall
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:y9kr43-yeu9u9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261227

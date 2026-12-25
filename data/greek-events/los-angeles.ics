@@ -6,81 +6,6 @@ X-WR-CALNAME:Greek events: Los Angeles
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1z132j2-1xa2s68@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:Eve of the Nativity of Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/24/2026Saints and Feasts
- : Eve of the Nativity of Christ\; Martyr Eugenia and those with herStrict
-  FastEpistle Reading: Hebrews 1:1-12 IN MANY AND VARIOUS WAYS God spoke o
- f old to our fathers by the prophets\; but in these last\nSaint Sophia Gr
- eek Orthodox Cathedral
-URL:https://saintsophia.org/event/eve-of-the-nativity-of-christ-3/
-END:VEVENT
-BEGIN:VEVENT
-UID:1eg7fzq-1vrppcm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T000000Z
-DTEND:20261225T020000Z
-SUMMARY:+Christmas Eve Vesperal Liturgy
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.assumptionlb.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:udqld7-6ztd26@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T000000Z
-DTEND:20261225T013000Z
-SUMMARY:Royal Hours
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gckex2-1pyra1n@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T010000Z
-DTEND:20261225T030000Z
-SUMMARY:+Christmas Eve Orthros & Liturgy
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.assumptionlb.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ph8jk7-kjnb3a@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T010000Z
-DTEND:20261225T020000Z
-SUMMARY:Vesperal Liturgy of Christmas Eve
-LOCATION:St. John the Baptist Greek Orthodox Church\, 405 N Dale Ave\, Ana
- heim\, CA 92801\, USA
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnanaheim.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gwyxgy-1yq8doo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T013000Z
-DTEND:20261225T033000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:2159i5-q5fzgl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T030000Z
-DTEND:20261225T040000Z
-SUMMARY:Paraklesis to Saint Spyridon - Eve of the Nativity of Christ (Euge
- nia the Nun-Martyr of Rome)
-LOCATION:Saint Spyridon Greek Orthodox Church\, 1391 Chafee Street\, Uplan
- d\, CA 91786
-DESCRIPTION:Saint Spyridon Greek Orthodox Church Program - November and De
- cember 2026. Start time is from the bulletin. The bulletin generally does
-  not list end times\; assigned durations are for calendar display.\nSaint
-  Spyridon Greek Orthodox Church
-URL:https://saintspyridon.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1lfh947-skyltm@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261225
@@ -88,20 +13,6 @@ DTEND;VALUE=DATE:20261226
 SUMMARY:CHRISTMAS
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionlb.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tvnapm-1xk2dv7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:The Nativity of Our Lord and Savior\, Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/25/2026Saints and Feasts
- : The Nativity of Our Lord and Savior\, Jesus Christ\; The Adoration of t
- he Magi\; The Commemoration of the ShepherdsFast FreeMatins Gospel Readin
- g: Matthew 1:18-25The birth of Jesus Christ took place in\nSaint Sophia G
- reek Orthodox Cathedral
-URL:https://saintsophia.org/event/the-nativity-of-our-lord-and-savior-jesu
- s-christ-3/
 END:VEVENT
 BEGIN:VEVENT
 UID:1gvmlyu-1ow8b99@greek-community-events
@@ -122,6 +33,15 @@ LOCATION:St George Greek Orthodox Church - 10830 Downey Ave\, Downey\, CA\
  , United States
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jl047-d8rlk8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T170000Z
+DTEND:20261225T180000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
+URL:https://saintsophia.org/event/orthros-330/
 END:VEVENT
 BEGIN:VEVENT
 UID:fsh45y-1jeba8l@greek-community-events
@@ -156,6 +76,15 @@ LOCATION:St George Greek Orthodox Church - 10830 Downey Ave\, Downey\, CA\
  , United States
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lv09ut-1kia3d6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261225T180000Z
+DTEND:20261225T190000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
+URL:https://saintsophia.org/event/divine-liturgy-332/
 END:VEVENT
 BEGIN:VEVENT
 UID:1m6l4bs-1nahh4z@greek-community-events

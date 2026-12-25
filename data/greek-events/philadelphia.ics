@@ -6,90 +6,6 @@ X-WR-CALNAME:Greek events: Philadelphia
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1bh585u-swsf46@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T130000Z
-DTEND:20261224T140000Z
-SUMMARY:Royal Hours
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:30ypav-ltsv1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T133000Z
-DTEND:20261224T143000Z
-SUMMARY:Liturgy
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:2xy7vw-13wdi4c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T153000Z
-SUMMARY:Service of the Great Hours
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:17l6fel-lm3drk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T143000Z
-DTEND:20261224T160000Z
-SUMMARY:Vesperal Liturgy of Saint Basil
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:3l2eef-cr32bo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T150000Z
-DTEND:20261224T160000Z
-SUMMARY:Great Hours
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1on43i9-18w2z5h@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T153000Z
-DTEND:20261224T170000Z
-SUMMARY:VESPERAL DIVINE LITURGY of ST. BASIL (Holy Communion offered)
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:n7v0s-y3lnzt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T010000Z
-SUMMARY:Christmas Eve - Vesperal and Divine Liturgy (1)
-LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
- 63\, USA
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://oramadesign.wixstudio.com/st-george
-END:VEVENT
-BEGIN:VEVENT
-UID:2xa24m-10e3518@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T000000Z
-SUMMARY:Vespers Liturgy of St. Basil the Great followed by the singing of 
- the Kalanda/Christmas Carols
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1oyzsh3-kvpfky@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T030000Z
-DTEND:20261225T043000Z
-SUMMARY:CHRISTMAS ORTHROS and DIVINE LITURGY
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1x4o16t-104ld24@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T130000Z
@@ -1421,6 +1337,15 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270207T163000Z
 DTEND:20270207T173000Z
 SUMMARY:Men's Fellowship: Chili Cook Off
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mzcxge-1utu4ne@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270208T134500Z
+DTEND:20270208T164500Z
+SUMMARY:Orthros and Divine Liturgy
 DESCRIPTION:Saint Sophia Greek Orthodox Church
 URL:https://www.saintsophiachurch.org/
 END:VEVENT

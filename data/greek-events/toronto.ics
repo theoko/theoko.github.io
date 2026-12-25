@@ -6,73 +6,6 @@ X-WR-CALNAME:Greek events: Toronto
 X-WR-TIMEZONE:America/Toronto
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:yxqhdt-n6jws@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T124500Z
-DTEND:20261224T134500Z
-SUMMARY:Holy Communion (by dispensation of those working)
-LOCATION:66 Gough Avenue\, Toronto
-DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
-URL:https://www.greekcommunity.org/st-irene-chrisovalantou
-END:VEVENT
-BEGIN:VEVENT
-UID:sjwyyx-rb381l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T160000Z
-SUMMARY:Service of the Great Hours of Christmas
-LOCATION:66 Gough Avenue\, Toronto
-DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
-URL:https://www.greekcommunity.org/st-irene-chrisovalantou
-END:VEVENT
-BEGIN:VEVENT
-UID:nbvpyz-1s2oftw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T150000Z
-DTEND:20261224T163000Z
-SUMMARY:Vesperal Liturgy of St. Basil for Nativity
-DESCRIPTION:Greek Orthodox Church of Prophet Elias
-URL:https://prophetelias.ca/
-END:VEVENT
-BEGIN:VEVENT
-UID:xdrvib-1bknxbw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T233000Z
-DTEND:20261225T013000Z
-SUMMARY:Christmas Eve\, Vesperal Divine Liturgy
-LOCATION:1385 Warden Avenue\, Toronto
-DESCRIPTION:St. John the Baptist Greek Orthodox Church
-URL:https://www.greekcommunity.org/st-john
-END:VEVENT
-BEGIN:VEVENT
-UID:1leuce2-bffsad@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T000000Z
-DTEND:20261225T030000Z
-SUMMARY:Christmas Eve - Evening Orthros and Divine Liturgy
-DESCRIPTION:All Saints Greek Orthodox Church
-URL:https://www.allsaintstoronto.ca/services-events/christmaseve-2026
-END:VEVENT
-BEGIN:VEVENT
-UID:ui14dq-7xb37e@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T000000Z
-DTEND:20261225T033000Z
-SUMMARY:Divine Liturgy of Christmas
-LOCATION:66 Gough Avenue\, Toronto
-DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
-URL:https://www.greekcommunity.org/st-irene-chrisovalantou
-END:VEVENT
-BEGIN:VEVENT
-UID:1jtcymz-dqwlih@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T000000Z
-DTEND:20261225T020000Z
-SUMMARY:Orthros & D. Liturgy of the Nativity
-DESCRIPTION:Greek Orthodox Church of Prophet Elias
-URL:https://prophetelias.ca/
-END:VEVENT
-BEGIN:VEVENT
 UID:1xx5z5k-mfibcs@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T133000Z
@@ -294,6 +227,15 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270207T133000Z
 DTEND:20270207T164500Z
 SUMMARY:Orthros & D. Liturgy
+DESCRIPTION:Greek Orthodox Church of Prophet Elias
+URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bmp8yl-1n2q788@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270208T140000Z
+DTEND:20270208T161500Z
+SUMMARY:Orthros & D. Liturgy - St. Theodore the Commander
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT

@@ -6,87 +6,6 @@ X-WR-CALNAME:Greek events: Cleveland
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:ifhcr9-13wdi4c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T150000Z
-SUMMARY:Royals Hours of the Nativity 9–10 AM
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationakron.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:11gvgim-j7czuc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T150000Z
-SUMMARY:Service of the Royal Hours
-DESCRIPTION:Saint Paul Greek Orthodox Church
-URL:https://www.stpaulgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:149k4t8-anp4c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T143000Z
-DTEND:20261224T161500Z
-SUMMARY:Royal Hours
-DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
-URL:https://www.stsconstantine.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:udqld7-1suz5iw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T210000Z
-DTEND:20261224T223000Z
-SUMMARY:Royal Hours
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationcleveland.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1oysojp-1suz5iw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T210000Z
-DTEND:20261224T230000Z
-SUMMARY:Vesperal Divine Liturgy 4-5:30
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationakron.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:iqay0y-g70ev1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T220000Z
-DTEND:20261225T000000Z
-SUMMARY:Vesperal Liturgy
-DESCRIPTION:Saint Paul Greek Orthodox Church
-URL:https://www.stpaulgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:wn6jk3-3rsnwt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T223000Z
-DTEND:20261225T003000Z
-SUMMARY:Vespers & Liturgy
-DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
-URL:https://www.stsconstantine.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:16z71xd-yxuiqe@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T000000Z
-SUMMARY:Vesperal Liturgy of the Nativity of Christ
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationcleveland.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gzd40c-q43phv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T003000Z
-DTEND:20261225T020000Z
-SUMMARY:Christmas Eve Reception
-DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
-URL:https://www.stsconstantine.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:6lgxmc-trlzkw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T131500Z
@@ -1423,6 +1342,16 @@ DTEND:20270207T173000Z
 SUMMARY:Loukoumades sale
 DESCRIPTION:Saint Paul Greek Orthodox Church
 URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:l2tkvs-xan4w8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270208T133000Z
+DTEND:20270208T153000Z
+SUMMARY:8:30 AM Orthros only Theodore the Commander & Great Martyr
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
+URL:https://www.annunciationcleveland.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:j8uccl-14lc68u@greek-community-events

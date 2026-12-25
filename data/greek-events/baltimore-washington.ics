@@ -6,155 +6,6 @@ X-WR-CALNAME:Greek events: Baltimore and Washington
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1t6eodo-1p2g0gh@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:Christmas Eve ~ Divine Liturgy of Saint Basil
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://www.stdemetriosmd.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:6xjt70-13skqj8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T133000Z
-DTEND:20261224T160000Z
-SUMMARY:Forefeast of the Nativity of Christ
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:cj4hsp-11wyybi@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T153000Z
-SUMMARY:Great Hours
-DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
-URL:https://www.stspeterpaul.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:12axmig-qaredb@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T153000Z
-SUMMARY:Royal Hours and Divine Liturgy of Saint Basil the Great
-DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
-URL:https://www.saintsophiadc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:192bpzg-1emndrk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T160000Z
-SUMMARY:Service of The Great Hours
-LOCATION:Cathedral
-DESCRIPTION:Parish Council Support\nCathedral of the Annunciation Greek Or
- thodox Church
-URL:https://www.annunciationbaltimore.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ai2km5-10fcqhr@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T150000Z
-DTEND:20261224T163000Z
-SUMMARY:Royal Hours
-DESCRIPTION:Saint Katherine Greek Orthodox Church
-URL:https://www.saint-katherines.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:xo5i4m-13t58l8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T224500Z
-DTEND:20261225T000000Z
-SUMMARY:Orthros
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:vj6rg7-1a66cr1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T003000Z
-SUMMARY:Great Vespers of Christmas
-DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
-URL:https://www.saintsophiadc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:10drwmi-12lfbb8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T000000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://www.stdemetriosmd.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:tmelz9-53rhh6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T013000Z
-SUMMARY:Vesperal Divine Liturgy of St. Basil the Great (Holy Communion)
-DESCRIPTION:Parish Council Support\nCathedral of the Annunciation Greek Or
- thodox Church
-URL:https://www.annunciationbaltimore.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tzfft-1377r5s@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T003000Z
-SUMMARY:Vesperal Liturgy
-DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
-URL:https://www.stspeterpaul.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:s2ssiz-q25sgk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T000000Z
-SUMMARY:Vespers
-DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
-URL:https://www.schgochurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1txqw13-12kfyep@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T000000Z
-DTEND:20261225T010000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://www.stdemetriosmd.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1lp5y4-i8xioy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T000000Z
-DTEND:20261225T020000Z
-SUMMARY:Vesperal Liturgy
-DESCRIPTION:Saint Katherine Greek Orthodox Church
-URL:https://www.saint-katherines.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ndk99-1uh1wq1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T000000Z
-DTEND:20261225T020000Z
-SUMMARY:Vigil for the Nativity of Christ
-DESCRIPTION:Greek Orthodox Church of Saint George
-URL:https://stgeorge.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:vt1xjq-c54kl3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T003000Z
-DTEND:20261225T023000Z
-SUMMARY:Christmas Eve Service
-LOCATION:518-530 Ponca Street\, Baltimore
-DESCRIPTION:Saint Nicholas Greek Orthodox Church\nThe organizer gave no en
- d time. The two hours are a guess.
-URL:https://stnicholasmd.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:14a49hj-1hgaza@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261225
@@ -1716,15 +1567,6 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:q0jtbm-8v7sbe@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270130T133000Z
-DTEND:20270130T160000Z
-SUMMARY:Orthros & Divine Liturgy for the Three Hierarchs
-DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
-URL:https://www.stspeterpaul.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:12dodf0-1ifcue6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T133000Z
@@ -1732,6 +1574,15 @@ DTEND:20270130T143000Z
 SUMMARY:Orthros: Feast of the Three Hierarchs
 DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:o48s64-ae4i3o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T140000Z
+DTEND:20270130T160000Z
+SUMMARY:Orthros & Divine Liturgy for the Three Hierarchs
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:15mo598-jmsxqy@greek-community-events
@@ -1990,10 +1841,10 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1cvhhq3-1un4gs4@greek-community-events
+UID:ymsd-12f8dca@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270206T133000Z
-DTEND:20270206T160000Z
+DTSTART:20270206T140000Z
+DTEND:20270206T163000Z
 SUMMARY:Orthros & Divine Liturgy for St. Photios the Great
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
@@ -2199,6 +2050,26 @@ LOCATION:St Theodore Greek Orthodox Church\, 7101 Cipriano Rd\, Lanham\, M
  D 20706\, USA
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1najork-1eekfoq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270208T133000Z
+DTEND:20270208T160000Z
+SUMMARY:Orthros & Divine Liturgy for St. Theodore the Commander
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterpaul.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oi4egt-t9cjve@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270208T140000Z
+DTEND:20270208T163000Z
+SUMMARY:Orthros and Divine Liturgy for St. Theodore the Commander
+LOCATION:St Theodore Greek Orthodox Church\, 7101 Cipriano Rd\, Lanham\, M
+ D 20706\, USA\, Cathedral-2-Church (900)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ujh9e5-x07qz2@greek-community-events

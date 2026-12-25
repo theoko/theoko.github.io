@@ -6,100 +6,6 @@ X-WR-CALNAME:Greek events: Boston
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:199mfsn-c50jsi@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T160000Z
-SUMMARY:Royal Hours
-DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:kndn50-1oq7bhl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T150000Z
-SUMMARY:Royal Hours of Christmas
-DESCRIPTION:Transfiguration Greek Othodox Church
-URL:https://www.transfigurationlowell.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1b18rv0-8dqn1m@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T213000Z
-DTEND:20261224T223000Z
-SUMMARY:Vesperal Liturgy
-DESCRIPTION:Transfiguration Greek Othodox Church
-URL:https://www.transfigurationlowell.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tu7dw2-3eqdyz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T220000Z
-DTEND:20261224T230000Z
-SUMMARY:🙏 Eve of Nativity Vesperal Liturgy
-DESCRIPTION:Follow along the service: https://dcs.goarch.org/goa/dcs/dcs.h
- tml Or find the App: The Digital Chant Stand of the Greek Orthodox Archdi
- ocese of America https://apps.apple.com/us/app/digital-chant-stand/id…\
- nSaint Philip Greek Orthodox Church
-URL:https://www.stphilipnashua.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1eoh1u8-s32py7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T220000Z
-DTEND:20261224T233000Z
-SUMMARY:Vesperal Divine Liturgy for Christmas
-DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1nb7527-1m4677d@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T223000Z
-DTEND:20261224T233000Z
-SUMMARY:Vesperal Divine Liturgy of St. Basil the Great
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnicholaslex.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:pxhdr3-10a1qg2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T000000Z
-SUMMARY:Christmas Eve - Εσπερινη Θεία Λειτουργία Π
- αραμονής τών Χριστουγέννων
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitylowell.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:11h35zf-12lfbb8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T010000Z
-SUMMARY:Christmas Eve Vesperal Liturgy
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://www.stdemetriosweston.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:11h35zf-1uci3j7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T020000Z
-SUMMARY:Christmas Eve Vesperal Liturgy
-DESCRIPTION:Saint John the Baptist Hellenic Orthodox Church
-URL:https://www.saintjohnthebaptist.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:10jgqr2-1v3ugg0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T233000Z
-DTEND:20261225T020000Z
-SUMMARY:Vesperal Divine Liturgy- Christmas Eve
-DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
-URL:https://www.bostoncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:13m0a2a-9xhp5t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T130000Z
@@ -116,16 +22,6 @@ DTEND:20261225T153000Z
 SUMMARY:Christmas Orthros & Liturgy
 DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:11xzieh-1yjt2b9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T133000Z
-DTEND:20261225T153000Z
-SUMMARY:Orthros
-DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
- time. The two hours are a guess.
-URL:https://www.annunciationbrockton.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:11xzieh-1xtt22c@greek-community-events
@@ -211,16 +107,6 @@ SUMMARY:Christmas Liturgy (The Nativity of Jesus Christ)
 DESCRIPTION:Christmas Day Services are Orthros at 9:00am with Divine Litur
  gy at 10:00 am.\nHoly Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:4ktsgi-1qa25u1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T150000Z
-DTEND:20261225T170000Z
-SUMMARY:The Nativity of Our Lord Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
- time. The two hours are a guess.
-URL:https://www.annunciationbrockton.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:fnkl9x-5df4ew@greek-community-events
