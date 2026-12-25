@@ -21,7 +21,7 @@ test('Safari, Firefox and a missing file count, an ordinary error does not', asy
 test('a page older than its files is one of those: each script that starts a page looks for the bar on top first', async () => {
   const p = page(); await p.error({ message: 'Uncaught Error: module script: this page is older than its files' }); assert.equal(p.opened, 1);
   const starts = execFileSync('git', ['ls-files', '*.html'], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').flatMap(f => { const s = fs.readFileSync(new URL(f, ROOT), 'utf8'); return s.includes('class="site-bar') ? [...s.matchAll(/<script type="module" src="([^"?]+)/g)].map(m => new URL(m[1], new URL(f, ROOT))) : []; }); assert.ok(starts.length >= 18);
-  globalThis.document = { querySelector: s => (s === 'script[src*="fresh.js?v=487fe770"]' ? {} : null) }; await assert.rejects(import('../assets/lib/dom.js?older'), /^Error: module script: /, 'also when only the shared file is new'); delete globalThis.document;
+  globalThis.document = { querySelector: s => (s === 'script[src*="fresh.js?v=487fe770"]' ? {} : null) }; globalThis.location = { pathname: '/argus/' }; await assert.rejects(import('../assets/lib/dom.js?older'), /^Error: module script: /, 'also when only the shared file is new'); location.pathname = '/getmycoat/'; assert.ok((await import('../assets/lib/dom.js?coat')).h, 'the coat check opens on a bad line too'); delete globalThis.document; delete globalThis.location;
   for (const f of starts) assert.match(fs.readFileSync(f, 'utf8'), /^(\/\/.*\n)*if \(!document\.querySelector\('\.site-bar'\)\) throw new Error\('module script: /, f.pathname);
 });
 test('without a connection the page says so once, in its language, and a later try is allowed', async () => {

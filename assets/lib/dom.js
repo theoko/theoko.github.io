@@ -1,7 +1,7 @@
 // Tiny DOM helpers shared by the apps. Text always goes in through textContent, never innerHTML,
 // so data from feeds and APIs cannot inject markup.
-// For the first hours of 4.0.0: a page of 3.x that the browser still has in its memory can get this file new. Then it gets the new stylesheets too and has no looks in them, so assets/fresh.js opens it anew. The number is that of the pages before 4.0.0.
-if (globalThis.document?.querySelector?.('script[src*="fresh.js?v=487fe770"]')) throw new Error('module script: this page is older than its files');
+// For the first hours of 4.0.0: a page of 3.x that the browser still has in its memory can get this file new. Then it gets the new stylesheets too and has no looks in them, so assets/fresh.js opens it anew. GetMyCoat looks right all the same and has to open on a bad line too, so it is left alone. The number is that of the pages before 4.0.0.
+if (globalThis.document?.querySelector?.('script[src*="fresh.js?v=487fe770"]') && !location.pathname.includes('/getmycoat/')) throw new Error('module script: this page is older than its files');
 export const $ = (s, root = document) => root.querySelector(s);
 export const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 
