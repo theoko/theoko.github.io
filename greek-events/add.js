@@ -13,9 +13,10 @@ export function alike(to, list) { const w = s => new Set(norm(s).split(' ').filt
 
 /**
  * Draws the panel into `host`. `city` is { id, country, sources }, `today` a date, `list` the events already shown, `save(event)` keeps one, `close()` puts the button back.
- * `given` is an event out of a link, already read by readLink.
+ * `given` is an event out of a link, already read by readLink. `was` is what a visitor had written into the fields when the panel is drawn again, for example in the other language.
+ * Returns a function that gives those fields.
  */
-export function addPanel(host, { lang, city, today, list, save, close, day, given = null, draft = '' }) {
+export function addPanel(host, { lang, city, today, list, save, close, day, given = null, draft = '', was = null }) {
   const w = addWords(lang), us = city.country === 'US', inputs = {}, tags = {}; let read = null, touched = new Set(), job = 0, about = '';
   const status = h('p', { class: 'small', role: 'status' }), notes = h('div', { class: 'stack addnotes' }), text = h('textarea', { rows: 4, placeholder: w.ph, 'aria-label': w.text }), file = h('input', { type: 'file', accept: 'image/*', hidden: true });
   const values = () => Object.fromEntries(Object.entries(inputs).map(([k, i]) => [k, i.value])), put = (k, v) => { if (!touched.has(k)) inputs[k].value = v || ''; };
@@ -45,4 +46,6 @@ export function addPanel(host, { lang, city, today, list, save, close, day, give
   const panel = h('section', { class: 'addbox', 'aria-label': w.h, onpaste: x => { const f = pic(x.clipboardData?.files); if (f) { x.preventDefault(); photo(f); } }, ondragover: x => { x.preventDefault(); panel.classList.add('over'); }, ondragleave: () => panel.classList.remove('over'), ondrop: x => { panel.classList.remove('over'); const f = pic(x.dataTransfer?.files); if (f) { x.preventDefault(); photo(f); } } },
     h('h2', {}, w.h), !given && [h('p', { class: 'small' }, w.p), text, h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: () => file.click() }, w.photo), file, h('span', { class: 'small muted' }, w.first))], status, notes, form);
   fill(host, panel); if (given) { const v = toForm(given); for (const k in v) inputs[k].value = v[k] && !(k === 'last' && v.last === v.first) ? v[k] : ''; inputs.url.value = given.url; hints(); } else { text.focus({ preventScroll: true }); if (draft) { text.value = draft; take(draft); } }
+  for (const k in was) { inputs[k].value = was[k]; touched.add(k); } if (was) { marks(); hints(); }
+  return () => Object.fromEntries([...touched].map(k => [k, inputs[k].value]));
 }

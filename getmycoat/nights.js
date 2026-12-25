@@ -4,6 +4,8 @@ const HOUR = 36e5, MIN = 6e4, DAY = 864e5, SHIFT = 7, QUARTER = 15 * MIN;
 const pad = n => String(n).padStart(2, '0'), ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 /** A night runs from 7 in the morning to 7 the next, so a coat taken at 1 am belongs to the evening before. */
 export function nightOf(ms) { const d = new Date(ms); if (d.getHours() < SHIFT) d.setDate(d.getDate() - 1); return ymd(d); }
+/** The evening that the list of tonight belongs to. A night begins when the last one is closed, which is often after midnight, so the coats say which evening it is. */
+export const eveningOf = st => nightOf(Math.max(st.night.started, ...st.items.map(i => i.in)));
 const endOf = day => { const [y, m, d] = day.split('-').map(Number); return +new Date(y, m - 1, d + 1, SHIFT); };
 export const weekday = day => new Date(day + 'T12:00').getDay();
 /** The hours of a night in their own order: 7 in the morning first, 6 last. */

@@ -63,6 +63,12 @@ export function split(pairs) {
   const f = mid > 1 ? mid : 1 / mid, s = [1.5, ...SPLITS].find(x => Math.abs(f / x - 1) < 0.03); return s ? (mid > 1 ? s : 1 / s) : 1;
 }
 
+/** Whether a fall to one part in k between two quarters was no split: the managers that did nothing hold as many shares as before, and not k times as many. False when too few can tell. */
+export function whole(before, after, key, k) {
+  const place = new Map(before.list.managers.map((m, i) => [m.id, i])), a = after.shares.get(key), b = before.shares.get(key); if (!a || !b) return false;
+  let same = 0, more = 0; for (const [m, n] of a.own) { const o = b.own.get(place.get(after.list.managers[m].id)); if (!o) continue; if (Math.abs(n / o - 1) < 0.03) same++; else if (Math.abs(n / o / k - 1) < 0.03) more++; } return same >= 8 && same > 4 * more;
+}
+
 /** What changed between two quarters. Only managers that reported both times count, so a new filer does not look like a buyer. */
 export function compare(before, after, { least = 25, most = 3000 } = {}) {
   const place = new Map(before.list.managers.map((m, i) => [m.id, i])), A = after.list.managers, was = A.map(m => place.get(m.id) ?? -1), back = new Map(was.map((b, a) => [b, a]).filter(x => x[0] >= 0));

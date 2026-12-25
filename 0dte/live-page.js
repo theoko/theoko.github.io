@@ -33,17 +33,18 @@ async function start(was) {
   readings ||= loadData('gamma/index.json').catch(() => { readings = null; return null; });
   await load(p); if (P !== p) return; if (!p.source) return retry(p, host); return begin(p, host);
 }
-function retry(p, host) { fill(host, h('div', { class: 'note' }, `${p.error}. It will try again in 30 seconds.`)); p.ask = setInterval(async () => { await load(p); if (P !== p || !p.source) return; clearInterval(p.ask); begin(p, host); }, 30000); }
+function retry(p, host) { fill(host, h('div', { class: 'note' }, `${p.error}. It will try again in 30 seconds.`)); p.ask = setInterval(async () => { if (p.busy) return; await load(p); if (P !== p || !p.source) return; clearInterval(p.ask); begin(p, host); }, 30000); }
 function begin(p, host) {
   p.box = Object.fromEntries(['head', 'line', 'terms', 'trade', 'chart', 'far', 'checks', 'log', 'past'].map(k => [k, h('div', { class: { chart: 'candles', head: 'stack' }[k] })])); p.box.said = h('p', { class: 'sr', 'aria-live': 'polite' });
   fill(host, p.was && p.was !== p.source && h('div', { class: 'note', role: 'alert' }, `${p.was} has not answered for five minutes. From here on the prices come from ${p.source}. The range and the trade are worked out again from them, so they can differ from what stood here before.`), h('div', { class: 'panel stack' }, p.box.head, h('div', {}, p.box.line, p.box.terms)), p.box.trade, h('div', { class: 'stack' }, p.box.chart, p.box.far, tools.candleKey()), h('div', { class: 'grid2' }, p.box.checks, p.box.log), p.box.past, p.box.said);
   p.end = stream({ market: p.market, source: p.source, onState: s => { if (P !== p) return; const back = s === 'live' && p.line === 'lost'; p.line = s; if (back) load(p); }, onBar: b => bar(p, b) });
   // While the line is down, and when a candle is missing, the closed candles come the plain way. After five minutes without an answer the page begins again, with whoever answers then, and says so.
-  p.ask = setInterval(() => { if ((p.line !== 'live' && now().on) || lacks(p)) load(p).then(() => { if (P === p && p.error && Date.now() - p.at > 3e5) start(p.source); else step(p, true); }); else p.at = Date.now(); }, 30000); p.clock = setInterval(() => step(p), 1000); distance(p); return step(p, true);
+  p.ask = setInterval(() => { if (p.busy) return; if ((p.line !== 'live' && now().on) || lacks(p)) load(p).then(() => { if (P === p && p.error && Date.now() - p.at > 3e5) start(p.source); else step(p, true); }); else p.at = Date.now(); }, 30000); p.clock = setInterval(() => step(p), 1000); distance(p); return step(p, true);
 }
 /** Closed candles of the last sessions. The exchange that began stays: another one has other prices, and with them the range and an open trade would turn into others in the middle of the day. */
 async function load(p) {
-  try { const r = await candles({ market: p.market, days: 8, keep: p.keep, only: p.source }); p.days = groupDays(r.bars); p.source = r.source.split(' ')[0]; p.error = null; p.at = Date.now(); if (p.forming && p.days.get(p.forming.date)?.at(-1)?.min >= p.forming.min) p.forming = null; } catch (e) { p.error = e.message; }
+  // An exchange that is slow can take longer than the time to the next try. Then nobody asks a second time.
+  p.busy = (p.busy || 0) + 1; try { const r = await candles({ market: p.market, days: 8, keep: p.keep, only: p.source }); p.days = groupDays(r.bars); p.source = r.source.split(' ')[0]; p.error = null; p.at = Date.now(); if (p.forming && p.days.get(p.forming.date)?.at(-1)?.min >= p.forming.min) p.forming = null; } catch (e) { p.error = e.message; } finally { p.busy--; }
 }
 /** A candle has closed and is not here: its message was lost, or the exchange sends none, as Coinbase. */
 const lacks = p => { const [d, m] = newest(Date.now()); return !(p.days.get(d)?.at(-1)?.min >= m); };

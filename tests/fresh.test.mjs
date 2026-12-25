@@ -11,6 +11,7 @@ const MISFIT = { message: "Uncaught SyntaxError: The requested module './a.js' d
 test('files that do not fit together are fetched again, each once, and the page is opened again', async () => {
   const p = page(); await p.error(MISFIT); assert.equal(p.opened, 1); assert.deepEqual(p.asked.map(x => x[0]).sort(), Object.keys(FILES).sort(), 'no other site and no library'); assert.ok(p.asked.every(x => x[1] === 'reload'));
   const again = page({ kept: p.kept }); await again.error(MISFIT); assert.equal(again.opened, 0, 'not in a circle'); assert.equal(again.asked.length, 0);
+  for (const [list, opens] of [[[19], 0], [[40], 1], [[200, 100, 40], 1], [[280, 200, 100, 40], 0], [[400, 350, 310, 40], 1]]) { const x = page({ kept: new Map([...p.kept.keys()].map(k => [k, list.map(s => Date.now() - s * 1000).join(' ')])) }); await x.error(MISFIT); assert.equal(x.opened, opens, `tries ${list.join(', ')} seconds ago`); assert.equal(x.said.length, opens ? 0 : 1); }
   const other = page({ kept: p.kept, path: '/other/' }); await other.error(MISFIT); assert.equal(other.opened, 1, 'the next page of the same visit gets its own try');
   assert.equal(p.said.length, 0, 'nothing to say when it helps'); assert.equal(again.said.length, 1, 'it did not help'); const [text, button] = again.said[0].kids; assert.match(text.textContent, /did not load completely/); button.onclick(); assert.equal(again.opened, 1);
 });

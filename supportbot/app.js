@@ -11,8 +11,8 @@ import { stage } from './stage.js';
 
 const out = $('#out'), box = $('#question'), form = $('#form'), show = $('#show'), told = $('#told'), pages = stage($('#stage')), nf = n => n.toLocaleString('en-US'), many = (n, one, more = one + 's') => `${nf(n)} ${n === 1 ? one : more}`, away = { rel: 'noopener' }, START = box.defaultValue;
 let docs = null, fastapi = null, loading = null, kept = false, turn = 0, at = location.search;
-/** Writes the question and its project into the address. `at` is what stands there, which tells Back from a link to another part of this page. */
-const put = said => { const s = new URLSearchParams(said).toString(); history.replaceState(null, '', location.pathname + (s && '?' + s) + (PAGES[location.hash.slice(1)] ? location.hash : '')); at = location.search; };
+/** Writes the question and its project into the address. `at` is what stands there, which tells Back from a link to another part of this page. A question after another one is a step of its own for Back. */
+const put = said => { const s = new URLSearchParams(said).toString(), had = new URLSearchParams(location.search).get('q'); history[had && said.q && had !== said.q ? 'pushState' : 'replaceState'](null, '', location.pathname + (s && '?' + s) + (PAGES[location.hash.slice(1)] ? location.hash : '')); at = location.search; };
 const busy = text => h('div', { class: 'answer row muted' }, h('span', { class: 'spin' }), ' ', text), breath = () => new Promise(r => setTimeout(r, 20));
 /** The light over the answer: 'on' when a page answers, 'dim' for the nearest one, 'off' without any. */
 const light = (kind, hits = []) => { show.dataset.light = kind; pages.light(hits); };
@@ -131,7 +131,8 @@ async function here(moved = false) {
 const root = document.documentElement, system = matchMedia('(prefers-color-scheme:light)'), look = t => { root.dataset.theme = t; $('#theme').setAttribute('aria-label', `Switch to the ${t === 'light' ? 'dark' : 'light'} theme`); $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim(); pages.draw(); };
 look(root.dataset.theme); $('#theme').addEventListener('click', () => { const t = root.dataset.theme === 'light' ? 'dark' : 'light'; look(t); try { localStorage.setItem('supportbot:theme', t); } catch { /* private window: lasts for this page */ } }); system.addEventListener('change', () => { try { if (localStorage.getItem('supportbot:theme')) return; } catch { /* no storage, no choice */ } look(system.matches ? 'light' : 'dark'); });
 
-const q = new URLSearchParams(location.search); box.value = (q.get('q') || '').slice(0, 300) || (q.get('repo') ? '' : START); echo();
+const q = new URLSearchParams(location.search); // Whoever was quicker than this page keeps the words.
+const early = box.value === START ? '' : box.value; box.value = (q.get('q') || '').slice(0, 300) || early || (q.get('repo') ? '' : START); echo();
 const began = (async () => { try { if (q.get('repo') && await repository(q.get('repo').slice(0, 200))) return ready(); use(await first()); if ($('.answer.bad')) return; box.value ||= START; answer(!q.get('q') && !kept); kept = false; } catch (e) { failed(e); } })();
 for (const e of ['hashchange', 'popstate']) addEventListener(e, () => here(true)); here();
 // Back and Forward bring the question that the address names, and its document. What the visitor's own files answer is in no address.

@@ -43,7 +43,8 @@ export const shift = (d, n) => new Date(Date.parse(d + 'T00:00Z') + n * 864e5).t
  * because a symbol can pass to another company, a company can change its symbol, and a reverse split gives the same company a new number.
  */
 export class Prices {
-  constructor(want) { this.want = want; this.dates = new Set(); this.shares = new Map(); this.symbols = new Map(); }
+  /** want: symbols or numbers. fell: a Set of "number day" where a price really fell, from fell() in funds-past.js. */
+  constructor(want, fell = new Set()) { this.want = want; this.fell = fell; this.dates = new Set(); this.shares = new Map(); this.symbols = new Map(); }
   add(text) {
     for (const line of text.split('\n')) {
       const f = line.split('|'); if (f.length < 6 || !/^\d{8}$/.test(f[0])) continue; this.dates.add(f[0]); const p = +f[5], t = f[2].replace(/[^A-Z]/g, ''), id = /^(?!0+$)[0-9A-Z]{9}$/.test(f[1]) ? f[1] : '~' + t, mine = this.want.has(t) || this.want.has(id); if (!(p > 0)) continue;
@@ -54,7 +55,7 @@ export class Prices {
   /** days: trading days. A share's prices are 0 where the SEC printed none. */
   done() {
     const s = [...this.dates].sort(), at = new Map(s.map((d, i) => [d, i - 1])); this.days = s.slice(0, -1).map(d => `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}`); this.splits = 0; this.odd = 0;
-    for (const x of this.shares.values()) { const a = new Float64Array(this.days.length); for (const [d, p] of x.rows) if (at.get(d) >= 0) a[at.get(d)] = p; x.rows = null; this.odd += misprints(a); x.raw = Float64Array.from(a); this.splits += unsplit(a); x.a = a; x.first = a.findIndex(p => p); x.last = a.findLastIndex(p => p); }
+    for (const x of this.shares.values()) { const a = new Float64Array(this.days.length); for (const [d, p] of x.rows) if (at.get(d) >= 0) a[at.get(d)] = p; x.rows = null; this.odd += misprints(a); x.raw = Float64Array.from(a); this.splits += unsplit(a, undefined, i => this.fell.has(`${x.id} ${this.days[i]}`)); x.a = a; x.first = a.findIndex(p => p); x.last = a.findLastIndex(p => p); }
     for (const [t, m] of this.symbols) { const l = [...m].map(([id, [a, b]]) => ({ x: this.shares.get(id), from: Math.max(0, at.get(a)), to: at.get(b) })).filter(o => o.x.first >= 0).sort((a, b) => a.from - b.from); this.symbols.set(t, l); for (let i = 1; i < l.length; i++) this.link(l[i - 1].x, l[i].x); } return this;
   }
   /** Joins the old and the new number of one company. The prices after a reverse split are divided by it. */
@@ -82,9 +83,11 @@ const CLEAN = [2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 35, 40, 50, 60, 75, 
 export function misprints(a) {
   let n = 0, p = -1, q = -1; for (let i = 0; i < a.length; i++) { if (!a[i]) continue; if (p >= 0) { const out = a[q] / a[p], back = a[i] / a[p]; if ((out > 3 || out < 1 / 3) && back > 0.6 && back < 1.6) { a[q] = 0; q = p; n++; } } p = q; q = i; } return n;
 }
-/** Puts the prices before a normal share split on the new scale. The share keeps its number then, so a split is told from a crash by a clean fraction of a high price. note(i, k) hears about each one, because a real fall by half looks the same. */
-export function unsplit(a, note = () => {}) {
-  let last = -1, n = 0; for (let i = 0; i < a.length; i++) { if (!a[i]) continue; if (last >= 0 && a[last] >= 40 && i - last <= 3) { const k = CLEAN.find(c => Math.abs(a[i] / a[last] * c - 1) < 0.06); if (k) { for (let j = 0; j < i; j++) a[j] /= k; n++; note(i, k); } } last = i; } return n;
+/** By how much a share was split when its price went from `from` to `to`, or 0. A split is told by a clean fraction of a high price. A real fall by half looks the same. */
+export const parts = (from, to) => (from >= 40 && CLEAN.find(c => Math.abs(to / from * c - 1) < 0.06)) || 0;
+/** Puts the prices before a normal share split on the new scale. The share keeps its number then. note(i, k) hears about each one. real(i) says that the fall on day i was no split: funds-past.js knows that for the quarters whose reports are out. */
+export function unsplit(a, note = () => {}, real = () => false) {
+  let last = -1, n = 0; for (let i = 0; i < a.length; i++) { if (!a[i]) continue; if (last >= 0 && i - last <= 3) { const k = parts(a[last], a[i]); if (k && !real(i)) { for (let j = 0; j < i; j++) a[j] /= k; n++; note(i, k); } } last = i; } return n;
 }
 
 export const HOLDS = [21, 63, 126, 252], COST = 0.002;

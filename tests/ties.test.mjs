@@ -102,3 +102,10 @@ test('what somebody announced stays an announcement, and a model may not be sure
   const l = [{ s: 'The roof may have been built by sailors of the harbour.', page: { title: 'Roof' } }, { s: 'Sailors of the harbour built the roof in 1900.', page: { title: 'Harbour' } }];
   assert.ok(surer('The roof was built by sailors of the harbour [1].', l)); assert.ok(!surer('The roof was perhaps built by sailors of the harbour [1].', l)); assert.ok(!surer('The roof was built by sailors of the harbour [1, 2].', l)); assert.ok(!sound('The roof was built by sailors of the harbour, and it stands there [1].', l)); assert.ok(sound('The roof was built by sailors of the harbour in 1900, and it stands there [2].', l));
 });
+test('a film in which both come up is told after what they did, unless a page is about films', () => {
+  const page = (title, text, names) => ({ title, url: `https://en.wikipedia.org/wiki/${title}`, text, names });
+  const film = 'The film Relative Harbour, with Ann Sample as the physicist, is also set in Milltown and was made in 1994.', work = 'Ada Sample taught at the institute of Milltown from 1933 and kept an office there until her last year.';
+  const town = page('Milltown', `Milltown is a town on the river with an old institute.\n== Culture ==\n${film}\n== People ==\n${work}`, /Milltown/u), one = lead => page('Ada Sample', lead, /Sample/u);
+  assert.deepEqual(tie(town, one('Ada Sample was a physicist who was born in 1879 in a small place.')).direct.map(x => x.s), [work, film]);
+  assert.equal(tie(town, one('Ada Sample was an actress who was born in 1879 in a small place.')).direct[0].s, film);
+});

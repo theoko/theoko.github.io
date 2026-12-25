@@ -2,6 +2,25 @@
 
 Newest first.
 
+## 4.3.0 (2026-12-25)
+
+- tSearch answers in Greek how two people, places or things are connected: "πώς συνδέεται ο Καποδίστριας με την Ελβετία" shows sentences of the Greek Wikipedia, finds a Greek name in every case, and of several people with one name takes the one that most people read about. Where the Greek pages say too little, the English sentences stand apart
+- A sentence about a film in which both come up is told after what they did
+- tSearch helps with telephones, computers and accounts, step by step and with the page of the maker: a lost or frozen phone, a forgotten Gmail, Apple or iPhone password, blocking a number, updates, backups, factory settings, moving to a new phone, screen recording, the Wi-Fi password, AirPods, clearing Chrome, cancelling Netflix, Spotify, Disney+ and others, deleting an account. It never asks for a password
+- "git undo last commit", "css center a div", "python read json file", "how to exit vim": tSearch shows the line itself, ready to copy, for fifty everyday tasks in Git, CSS, JavaScript, Python, SQL, the shell, Docker, npm, Vim and regular expressions. The tests run the JavaScript, Python and Git lines
+- "Can you eat raw eggs", "τρώγεται ωμός ο σολομός": tSearch says which foods make people ill when they are not cooked, and what to do instead
+- "112", "τι είναι το 166", "αϋπνία", "σκύλος σοκολάτα", "leap year 2028" are enough to get their answer. "Is salmon safe" is no longer read as a journey
+- "τι σημαίνει αργία" searches the large index for the word that was asked about, not for the whole question
+- tSearch and Support Bot keep what was typed while the page was still loading
+- Support Bot: a typed question gets a step of its own for Back
+- PDFs that print "fi", "fl" and "ff" as one letter are found by a search that types two
+- Stock Trends tells a real fall of a share by half or more from a split, by what happens to the price around it, in the holdings of the funds, the options sold and the look back. A file of holdings that the app wrote is read back with its cost
+- 0DTE does not start a second load while the first one runs, and the page of "Your turn" stays still on Buy, Sell and Close
+- GetMyCoat names the file of a night that was closed after midnight after that night, and the note of the printed plan stays under the chart
+- Greek Events keeps a title that was typed by hand when the language changes
+- The fuel card links to the official prices when they do not load
+- A page that finds old files after a new version tries more than once to get the new ones
+
 ## 4.2.0 (2026-12-25)
 
 - On a slow line tSearch shows the first ten pages of a search while the rest of the site still loads. For somebody who searches right after opening the page on a slow phone that is after about 5 seconds and not after 10, measured in a simulation. The whole answer then takes their place in one step

@@ -3,7 +3,7 @@
 // filings-YYYY.json keeps the trades of every report, so a later run reads only new ones. past.json holds the backtest for the page.
 // Prices come from the SEC's fails-to-deliver files, which appear twice a month. In between there is nothing to do. Usage: node scripts/house.mjs [--years 5] [--minutes 55] [--out data/house] [--force]
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { parseArgs } from 'node:util';
-import { Net, pool } from './lib/net.mjs'; import { secFiles } from './lib/sec.mjs'; import { mayLack } from './lib/years.mjs';
+import { Net, pool } from './lib/net.mjs'; import { secFiles } from './lib/sec.mjs'; import { mayLack } from './lib/years.mjs'; import { fell } from '../stock-trends/funds-past.js';
 import { parseHouseIndex, parsePtr, PTR_VERSION } from '../stock-trends/parse.js';
 import { COST, HOLDS, Prices, curve, filled, outcomes, pick, shift, unpack as insider } from '../stock-trends/backtest.js'; import { PRESETS, consensus, pack, personOf, reported, symbolOf, shown } from '../stock-trends/house.js';
 const { values: a } = parseArgs({ options: { years: { type: 'string', default: '5' }, minutes: { type: 'string', default: '55' }, out: { type: 'string', default: 'data/house' }, force: { type: 'boolean', default: false } } });
@@ -27,7 +27,7 @@ try {
   // A company that changed its name since is still known by the one it had in the year of the report.
   const called = new Map(filings.map(f => [f.filed.slice(0, 4), f.c])); const { buys, sells } = reported(filings), people = new Map(); for (const f of filings) people.set(personOf(f.name, f.district), shown(f.name)); for (const e of [...buys, ...sells]) e.c = called.get(e.d.slice(0, 4))?.[e.t] || names.get(e.t);
   const inside = ins.trades.map(insider).map(e => ({ t: e.t, d: e.d, c: ins.names[e.t], value: e.value, buyers: e.buyers }));
-  const prices = new Prices(new Set([...buys, ...sells, ...inside].map(e => e.t).concat('SPY', 'IWM'))); for (const k of hs) { const p = await sec.zip(fails.get(k), k, 80e6); prices.add(sec.text(p)); fs.unlinkSync(p); } prices.done();
+  const prices = new Prices(new Set([...buys, ...sells, ...inside].map(e => e.t).concat('SPY', 'IWM')), fell(JSON.parse(fs.readFileSync('data/funds/past.json', 'utf8')).picks)); for (const k of hs) { const p = await sec.zip(fails.get(k), k, 80e6); prices.add(sec.text(p)); fs.unlinkSync(p); } prices.done();
   const other = new Map(), note = (e, x) => other.set(e.t, `${e.t}: ${e.c} is not ${x.name}`), index = Object.fromEntries(['SPY', 'IWM'].map(t => [t, [...filled(prices.index(t))].map(x => Math.round(x * 100) / 100)])), B = outcomes(buys, prices, note), S = outcomes(sells, prices, note), I = outcomes(inside, prices); console.log(`other companies: ${[...other.values()].slice(0, 60).join('; ')}`);
   // What the share did against the index from the close of the trading day to the day a reader of the report could buy.
   for (const e of [...B.list, ...S.list]) { let k = prices.after(shift(e.date, -1)); while (k < e.i && !e.a[k]) k++; e.before = k < e.i && e.date >= prices.days[0] ? e.a[e.i] / e.a[k] - index.SPY[e.i] / index.SPY[k] : e.lag <= 1 ? 0 : null; }
