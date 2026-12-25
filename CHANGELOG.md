@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 4.6.1 (2026-12-25)
+
+- The filings and price runs start one another: about every 15 minutes from 6 a.m. to 10 p.m. New York time on weekdays, then more slowly overnight. GitHub had not started a single one of the timed runs since 4.5.0. The chain stops for the weekend, and the next timed run or finished daily collect starts it again
+
 ## 4.6.0 (2026-12-25)
 
 - Stock Trends shows share prices up to the last trading day, and about once an hour while the market is open. Before, they came only from files of the SEC that end two to five weeks back. The new ones come from Yahoo Finance and stand in `data/backtest/live.json`. Fear and greed, puts, the portfolio, the companies you follow and tSearch use them. What came of buying at a level is still worked out from the prices of the SEC
