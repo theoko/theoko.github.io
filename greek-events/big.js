@@ -12,7 +12,12 @@ const KINDS = [
   ['music', /concert|συναυλία|(live|greek) music|r[ea]mpetik|r[ea]betik|ρεμπέτικ|bouzouki|μπουζούκι|\bopera\b|recital|symphon|\bcarols?\b|κάλαντα|musical evening|μουσική βραδιά/i],
   ['stage', /theat(re|er)|θέατρ|θεατρικ|παράσταση|\bfilm\b|cinema|κινηματογράφ|screening|προβολή|exhibition|έκθεση|book (launch|presentation)|παρουσίαση βιβλίου|comedy/i],
 ];
+/** Dates for children and families, by the words of the title: the youth groups of the parishes, Sunday school, an egg hunt. */
+const KIDS = /\bgoya\b|\bhope\b|\bjoy\b|\byah\b|\byouth\b|\bfamil(?:y|ies)\b|\bchild(?:ren)?\b|\bkids?\b|\btoddlers?\b|\blittle (?:angels|lambs|saints)\b|\bplaygroup\b|\bsunday school\b|\begg (?:hunt|dyeing|decorating)|\bsanta\b|\bgingerbread\b|\bpuppet|\bpizza (?:party|night)\b|\bcamp\b|\bpupils?\b|\bstudents?\b|παιδ|νεολαι|οικογεν|κατηχητικ|μαθητ/;
+export const forKids = title => KIDS.test(plain(title));
 export const TYPES = KINDS.map(k => k[0]);
+/** Whether a title is a date for the members of a parish: a meeting, a rehearsal, a bake day. */
+export const forMembers = title => NOT.test(title);
 /** 'festival', 'dance', 'music' and so on, or '' for a date that is mostly for the members. */
 export function typeOf(e) {
   const t = String(e.title || '').trim(); if (/^festival$/i.test(t) && !(e.end && lastDay(e) > e.start.slice(0, 10))) return ''; // a monthly evening called “Festival” is its committee
