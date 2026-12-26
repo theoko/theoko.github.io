@@ -6,9 +6,9 @@ import { PAPERS } from './fixtures/made-up-papers.mjs';
 const finder = text => new Finder(sections([['a.md', text]]), EVERYDAY), ask = (f, q) => reply(q, f, f.search(q, 4)), first = (text, q) => { const [x] = ask(finder(text), q); return x && (x.value || x.text); };
 /** What is not answered yet, or with the wrong sentence. The list may only get shorter. */
 const NOT_YET = [
-  'eidop: Τι γίνεται αν δεν το πάρω;', 'booking: What if I arrive late?', 'syllabus: Can I work with a friend on the homework?', 'syllabus: When does the course start?', 'dryer: How much laundry fits in?', 'carhire: What fuel does the car take?', 'carhire: Can I drive abroad?',
+  'eidop: Τι γίνεται αν δεν το πάρω;', 'booking: What if I arrive late?', 'syllabus: When does the course start?', 'dryer: How much laundry fits in?', 'carhire: What fuel does the car take?', 'carhire: Can I drive abroad?',
   'skylos: Πότε μπορεί να φάει;', 'invite: I am vegetarian, who do I tell?', 'library: Where can I return books at night?', 'trainpass: Can I give the pass to a friend?', 'move: What if it takes longer?',
-  'aggelia: Πότε χτίστηκε;', 'paidikos: Μπορεί να το πάρει η γιαγιά;', 'paidikos: Πότε κλείνει για διακοπές;', 'pool: When does the club train?', 'printer: Which cartridge do I need?', 'gamos: Μέχρι τι ώρα μπορούμε να μείνουμε;', 'gamos: Πότε μπορώ να στολίσω;', 'farmaki: Πόσο κρατάνε οι μπαταρίες;', 'cook: Can I bring my eight-year-old?', 'cook: Can I get my money back?',
+  'aggelia: Πότε χτίστηκε;', 'paidikos: Μπορεί να το πάρει η γιαγιά;', 'paidikos: Πότε κλείνει για διακοπές;', 'pool: When does the club train?', 'printer: Which cartridge do I need?', 'gamos: Μέχρι τι ώρα μπορούμε να μείνουμε;', 'gamos: Πότε μπορώ να στολίσω;', 'cook: Can I get my money back?',
 ];
 
 test('531 questions about 34 papers of everyday life get the right words, and those that a paper does not answer get none', () => {

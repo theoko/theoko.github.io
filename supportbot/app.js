@@ -6,6 +6,7 @@ import { calendar, dayOf, days, orderOf } from './calendar.js';
 import { chapters, sections, urlOf } from './docs.js';
 import { EVERYDAY } from './everyday.js';
 import { KINDS_IN_WORDS, facts, lead } from './facts.js';
+import { NOTES, TITLES, whole } from './whole.js';
 import * as find from './find.js';
 import { inEnglish, inGreek } from './greek.js';
 import { COUNTED, HELD, PROJECT, TUNED } from './questions.js';
@@ -51,9 +52,16 @@ const amount = d => (d.count > 1 ? many(d.count, d.local ? 'file' : 'page') : ma
 /** The line over the sheets. A screen reader hears the heading of the answer with it. */
 const tell = (line, s) => fill(told, line, s && h('span', { class: 'vh' }, ` ${s.heading.replace(/`/g, '')}`));
 
+/** A question about all of a document, such as "what is this about?": a list of its own sentences. */
+function overall(r, asked) {
+  const greek = inGreek(docs.finder.df), place = s => (docs.count > 1 ? where(s) : s.heading !== s.title && s.heading), first = r.of === 'about';
+  echo(new Set()); light(r.total ? 'on' : 'off'); tell(''); const row = x => { const at = x.value ? x.text.indexOf(x.value) : -1, over = place(x.section); return h('li', {}, x.value && at < 0 && [h('b', {}, x.value), '. '], at < 0 ? x.text : [x.text.slice(0, at), h('b', {}, x.value), x.text.slice(at + x.value.length)], over && over !== x.value && over !== x.text && h('span', { class: 'small muted' }, ' ', link(x.section, over))); };
+  fill(out, h('article', { class: 'answer whole' }, h('h2', {}, TITLES.en[r.of]), r.total > 0 ? h('ul', { lang: greek ? 'el' : null }, r.items.map(row)) : h('p', {}, NOTES.en.none), r.total > r.items.length && h('p', { class: 'muted small' }, NOTES.en.more(nf(r.total - r.items.length))), r.of === 'dates' && toCalendar(r.items.map(x => ({ ...x, values: x.value.split(', ') }))), r.total > 0 && h('p', { class: 'muted small' }, first ? NOTES.en.first : NOTES.en.form)),
+    r.total > 0 && h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: () => copy(promptFor(docs.name, asked, r.items.slice(0, 12).map(x => ({ section: x.section, more: [], code: null })).filter((x, i, l) => l.findIndex(y => y.section === x.section) === i), docs.link)) }, 'Copy it for Claude'), h('span', { class: 'muted small' }, 'with these passages and the rule to use nothing else')));
+}
 /** `example` is the first question, which nobody asked: it leaves the address alone and says what FastAPI is. */
 function answer(example = false) {
-  const question = box.value.trim().slice(0, 300), mine = ++turn; if (!docs || !question) return; const english = inGreek(docs.finder.df) ? null : inEnglish(question), asked = english ?? question, found = docs.finder.search(asked, 4), said = docs.local ? reply(question, docs.finder, found, asked) : [], hits = said.length ? lead(found, said[0].section) : found, known = docs.finder.covers(asked, hits), lost = written(asked, said.length ? said[0].missing : known.missing), c = { sure: said.length ? !lost.length : known.sure };
+  const question = box.value.trim().slice(0, 300), mine = ++turn; if (!docs || !question) return; const sum = docs.local && whole(question, docs.all); if (sum) return overall(sum, question); const english = inGreek(docs.finder.df) ? null : inEnglish(question), asked = english ?? question, found = docs.finder.search(asked, 4), said = docs.local ? reply(question, docs.finder, found, asked) : [], hits = said.length ? lead(found, said[0].section) : found, known = docs.finder.covers(asked, hits), lost = written(asked, said.length ? said[0].missing : known.missing), c = { sure: said.length ? !lost.length : known.sure };
   if (!docs.local && !example) put(docs.repo ? { repo: docs.repo, q: question } : { q: question });
   echo(new Set([hits[0]?.section, hits[0]?.code].filter(Boolean).flatMap(x => heard(asked, x).map(w => w[0])))); light(!hits.length ? 'off' : c.sure ? 'on' : 'dim', hits); if (!hits.length) { tell(docs.finder.sections.length === 1 ? 'It has no word of this question.' : `None of the ${amount(docs)} has a word of this question.`); return fill(out, h('article', { class: 'answer' }, h('h2', {}, NO_ANSWER), h('p', { class: 'muted' }, /[a-z]/i.test(question) || inGreek(docs.finder.df) ? 'Try other words, or ask another document.' : 'The documentation is in English. Ask in English as well.'))); }
   tell(docs.n < 2 ? '' : !c.sure ? `Nothing fits well. This is the nearest of ${amount(docs)}.` : example ? `FastAPI is a toolkit for programmers. Of its ${amount(docs)}, this one fits best.` : `Of ${amount(docs)}, this one fits best.`, hits[0].section);
