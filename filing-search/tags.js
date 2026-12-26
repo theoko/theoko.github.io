@@ -41,14 +41,23 @@ export function tagsOf(html, text) {
   return { facts, told: rest, end: first ?? [...days].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0]?.[0] ?? null, form: (rest.DocumentType || '').toUpperCase() };
 }
 
+/**
+ * What the numbers of a table are in, by its marks: 'thousands', 'millions', 'billions', 'ones', or '' when no row of it has one. Against a unit that stands above the table (`said`) one mark is not enough.
+ */
+export function unitOf(tags, rows, said = '') {
+  if (!tags) return ''; const key = (label, s) => `${label}|${s.replace(/[^\d.]/g, '')}`; if (!tags.scales) { tags.scales = new Map(); for (const f of tags.facts) if (f.label && /^[A-Z]{3}$/.test(f.unit) && f.v) tags.scales.set(key(f.label, f.s), f.scale); }
+  const votes = new Map(); for (const [label, ...cells] of rows) for (const c of cells) { const n = /\d/.test(c) ? tags.scales.get(key(label, c)) : undefined; if (n !== undefined) votes.set(n, (votes.get(n) || 0) + 1); }
+  const [scale, n] = [...votes].sort((a, b) => b[1] - a[1])[0] || [], unit = { 0: 'ones', 3: 'thousands', 6: 'millions', 9: 'billions' }[scale] || ''; return !said || unit === said || n > 2 ? unit : '';
+}
+
 const NEAR = 8 * DAY, standard = f => /^(?:us-gaap|ifrs-full|ifrs|dei|srt)$/i.test(f.name.split(':')[0]);
 /** Of several facts for the same days the most exact one, and of those the one in a table. */
 const best = l => { const out = new Map(); for (const f of l) { const k = `${f.start}|${f.end}|${f.pct}`, o = out.get(k); if (!o || f.exact > o.exact || (f.exact === o.exact && !o.label && f.label)) out.set(k, f); } return [...out.values()]; };
 /** A fact as a cell of a table row, the way figures.js has them. */
 export const cell = f => ({ v: f.v, pct: f.pct, s: f.s, col: { months: f.months, year: new Date(f.end).getUTCFullYear(), end: f.end, name: '' } });
 const PLAIN = /^(?:OperatingSegmentsMember|ReportableSegmentsMember|ReportableSegmentAggregationBeforeOtherOperatingSegmentMember)$/;
-/** The parts of a fact without the mark that only says "as the segments count it". */
-const cut = f => f.parts.filter(([a, m]) => !(a === 'ConsolidationItemsAxis' && PLAIN.test(local(m))));
+/** The parts of a fact without the marks that only say "as the segments count it" and "because so much comes from one place". */
+const cut = f => f.parts.filter(([a, m]) => !(a === 'ConsolidationItemsAxis' && PLAIN.test(local(m))) && !(a === 'ConcentrationRiskByTypeAxis' && !f.pct && f.parts.length > 1));
 /** The numbers under the first of these names that has one for the last day of the report: { name, facts, label, scale, unit }, or null. They are those of the whole company, or of one part of it. `late` takes a number of a later day as well, such as the shares on the first page. */
 export function whole(tags, names, { late = false, member = '' } = {}) {
   if (!tags) return null; for (const n of names) {
@@ -63,8 +72,8 @@ export const spoken = name => { const s = split(local(name).replace(/(?<=[a-z])\
 /** What a part of the business is called: a country by its name, and else as a table row of the report has it, or by the words of its mark. */
 export function called(tags, member, language = 'en') {
   if (/^country:/i.test(member)) { try { return new Intl.DisplayNames([language], { type: 'region' }).of(local(member).toUpperCase()); } catch { return local(member); } }
-  const name = local(member).replace(/(?:Segments?)?Member$/, '') || local(member), k = letters(name); tags.names ||= new Map(); if (tags.names.has(member)) return tags.names.get(member);
-  const own = tags.facts.filter(f => f.parts.some(p => p[1] === member) && f.label).map(f => f.label.replace(/\s*\(\d+\)$/, '')).find(s => { const x = letters(s); return x === k || x === letters(local(member).replace(/Member$/, '')) || (x.length > 5 && k.length > 5 && (x.startsWith(k) || k.startsWith(x))); }), said = own || split(name).replace(/ And /g, ' and ').replace(/ Of /g, ' of '); tags.names.set(member, said); return said;
+  const name = local(member).replace(/(?:(?:Operating)?Segments?)?Member$/, '').replace(/^ProductsAndServices(?=[A-Z])/, '') || local(member), k = letters(name); tags.names ||= new Map(); if (tags.names.has(member)) return tags.names.get(member);
+  const own = tags.facts.filter(f => f.parts.some(p => p[1] === member) && f.label).map(f => f.label.replace(/\s*\((?:\d+|[a-z])\)$/, '').replace(/[®™℠]/g, '')).find(s => { const x = letters(s); return x === k || x === letters(local(member).replace(/Member$/, '')) || (x.length > 5 && k.length > 5 && (x.startsWith(k) || k.startsWith(x))); }), said = own || (/^Non-?US$/i.test(name) ? 'Outside the United States' : split(name.replace(/([a-z])and(?=[A-Z])/g, '$1And').replace(/^A(?=(?:19|20)\d\d)/, '')).replace(/ And /g, ' and ').replace(/ Of /g, ' of ')); tags.names.set(member, said); return said;
 }
 /** What cuts a business into parts: what it sells, where, and how it is run. */
 export const AXES = { product: ['ProductOrServiceAxis', 'ProductsAndServicesAxis'], region: ['StatementGeographicalAxis', 'GeographicalAreasAxis'], segment: ['StatementBusinessSegmentsAxis', 'SegmentsAxis', 'SubsegmentsAxis'], customer: ['MajorCustomersAxis'] };
@@ -81,7 +90,9 @@ function pieces(tags, name, axes, all) {
   const total = all?.facts.find(f => f.months === months && Math.abs(f.end - tags.end) < NEAR)?.v ?? null, out = []; for (const member of new Set(now.filter(f => f.months === months).map(f => f.member))) {
     const mine = best(l.filter(f => f.member === member && f.months === months)), a = mine.find(f => Math.abs(f.end - tags.end) < NEAR), b = mine.find(f => Math.abs((a.end - f.end) / (365.25 * DAY) - 1) < 0.08) || (months ? null : mine.filter(f => f.end < a.end - NEAR).sort((x, y) => y.end - x.end)[0]); out.push({ member, now: cell(a), was: b ? cell(b) : null, share: total ? a.v / total : null });
   }
-  const sum = x => x.reduce((a, y) => a + y.now.v, 0), off = x => Math.abs(sum(x) - total) > Math.abs(total) * 0.005; let list = out; if (total && out.length > 2 && out.every(x => x.now.v >= 0) && off(out) && sum(out) > total) {
+  const sum = x => x.reduce((a, y) => a + y.now.v, 0), off = x => Math.abs(sum(x) - total) > Math.abs(total) * 0.005; let list = out; if (total && out.length > 4 && Math.abs(sum(out) - 2 * total) < Math.abs(total) * 0.002) { // Two ways to cut the same whole, such as products and services, and what each of them is. The one with more parts says more.
+    const few = (l, left, n) => (n && Math.abs(left) < Math.abs(total) * 5e-4 ? [] : !l.length || n > 2 ? null : (r => r && [l[0], ...r])(few(l.slice(1), left - l[0].now.v, n + 1)) || few(l.slice(1), left, n)), two = few(out, total, 0); if (two && two.length * 2 < out.length) list = out.filter(x => !two.includes(x));
+  } if (list === out && total && out.length > 2 && out.every(x => x.now.v >= 0) && off(out) && sum(out) > total) {
     const sums = out.filter(x => out.length < 13 && adds(x, out.filter(y => y !== x))); for (let n = 1; n < 2 ** Math.min(sums.length, 6) && off(list); n++) { const rest = out.filter(x => !(n & (1 << sums.indexOf(x)) && sums.includes(x))); if (rest.length > 1 && !off(rest)) list = rest; }
   }
   list.sort((a, b) => b.now.v - a.now.v); list.overlap = Boolean(total) && sum(list) > total * 1.005; list.total = total; list.months = months; list.label = all?.label || ''; list.all = out; return list.length > 1 ? list : [];
