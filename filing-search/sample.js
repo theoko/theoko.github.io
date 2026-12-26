@@ -1,5 +1,10 @@
 // A made-up quarterly report, so that the page can show what it does before somebody opens a real one. The company and every number in it are invented.
-export const SAMPLE = `<html><body>
+const TIMES = [['2026-08-02', '2026-10-31'], ['2025-08-03', '2025-11-01'], ['2026-02-01', '2026-10-31'], ['2025-02-02', '2025-11-01']], PARTS = { all: '', lamps: 'srt:ProductOrServiceAxis pl:LampsMember', kitchen: 'srt:ProductOrServiceAxis pl:KitchenMember', garden: 'srt:ProductOrServiceAxis pl:GardenMember', north: 'srt:StatementGeographicalAxis pl:NortheastMember', south: 'srt:StatementGeographicalAxis pl:SouthMember', west: 'srt:StatementGeographicalAxis pl:WestMember' };
+/** The marks that the SEC asks for, here only on the sales: in all, by goods and by region. tags.js reads them. */
+const marks = `<ix:header><ix:resources>${Object.entries(PARTS).flatMap(([id, p]) => TIMES.map(([a, b], i) => `<xbrli:context id="${id}${i}"><xbrli:entity>${p && `<xbrli:segment><xbrldi:explicitMember dimension="${p.split(' ')[0]}">${p.split(' ')[1]}</xbrldi:explicitMember></xbrli:segment>`}</xbrli:entity><xbrli:period><xbrli:startDate>${a}</xbrli:startDate><xbrli:endDate>${b}</xbrli:endDate></xbrli:period></xbrli:context>`)).join('')}<xbrli:unit id="usd"><xbrli:measure>iso4217:USD</xbrli:measure></xbrli:unit></ix:resources></ix:header>`;
+const sales = (id, label, ...l) => `<tr><td>${label}</td>${l.map((s, i) => `<td>$</td><td><ix:nonFraction name="us-gaap:Revenues" contextRef="${id}${i}" unitRef="usd" scale="6" decimals="-5" format="ixt:num-dot-decimal">${s}</ix:nonFraction></td>`).join('')}</tr>`;
+const HEADS = '<tr><td></td><td colspan="4">Thirteen Weeks Ended</td><td colspan="4">Thirty-Nine Weeks Ended</td></tr>\n<tr><td></td><td></td><td>October 31, 2026</td><td></td><td>November 1, 2025</td><td></td><td>October 31, 2026</td><td></td><td>November 1, 2025</td></tr>';
+export const SAMPLE = `<html><body>${marks}
 <div>UNITED STATES SECURITIES AND EXCHANGE COMMISSION</div><div>FORM 10-Q</div>
 <div>For the quarterly period ended October 31, 2026</div>
 <div>Paper Lantern Stores, Inc. (made-up)</div><div>(Exact name of registrant as specified in its charter)</div>
@@ -15,7 +20,7 @@ export const SAMPLE = `<html><body>
 <div>(Unaudited, in millions)</div>
 <table><tr><td></td><td colspan="4">Thirteen Weeks Ended</td><td colspan="4">Thirty-Nine Weeks Ended</td></tr>
 <tr><td></td><td></td><td>October 31, 2026</td><td></td><td>November 1, 2025</td><td></td><td>October 31, 2026</td><td></td><td>November 1, 2025</td></tr>
-<tr><td>Net sales</td><td>$</td><td>1,204.6</td><td>$</td><td>1,163.2</td><td>$</td><td>3,455.6</td><td>$</td><td>3,372.7</td></tr>
+${sales('all', 'Net sales', '1,204.6', '1,163.2', '3,455.6', '3,372.7')}
 <tr><td>Cost of sales</td><td>$</td><td>742.0</td><td>$</td><td>745.6</td><td>$</td><td>2,180.4</td><td>$</td><td>2,172.9</td></tr>
 <tr><td>Gross profit</td><td>$</td><td>462.6</td><td>$</td><td>417.6</td><td>$</td><td>1,275.2</td><td>$</td><td>1,199.8</td></tr>
 <tr><td>Selling, general and administrative expenses</td><td>$</td><td>355.1</td><td>$</td><td>342.8</td><td>$</td><td>1,040.6</td><td>$</td><td>1,010.0</td></tr>
@@ -23,6 +28,15 @@ export const SAMPLE = `<html><body>
 <tr><td>Operating income</td><td>$</td><td>101.1</td><td>$</td><td>74.8</td><td>$</td><td>228.2</td><td>$</td><td>189.8</td></tr>
 <tr><td>Interest expense, net</td><td></td><td>(8.2)</td><td></td><td>(9.0)</td><td></td><td>(25.1)</td><td></td><td>(27.3)</td></tr>
 <tr><td>Income before income taxes</td><td>$</td><td>92.9</td><td>$</td><td>65.8</td><td>$</td><td>203.1</td><td>$</td><td>162.5</td></tr></table>
+<div>Note 2. Net Sales by Goods and by Region</div>
+<div>(Unaudited, in millions)</div>
+<table>${HEADS}
+${sales('lamps', 'Lamps', '421.6', '389.3', '1,198.3', '1,120.4')}
+${sales('kitchen', 'Kitchen', '398.2', '402.5', '1,140.9', '1,158.6')}
+${sales('garden', 'Garden', '384.8', '371.4', '1,116.4', '1,093.7')}
+${sales('north', 'Northeast', '468.1', '451.0', '1,339.2', '1,306.9')}
+${sales('south', 'South', '402.9', '380.4', '1,158.4', '1,103.5')}
+${sales('west', 'West', '333.6', '331.8', '958.0', '962.3')}</table>
 <div>Note 7. Import Duties</div>
 <p>During the quarter the Company filed claims for a tariff refund with U.S. Customs and Border Protection for duties that it had paid since April 2025.</p>
 <p>In the thirty-nine weeks ended October 31, 2026, the Company recognized a benefit of $52.8 million from the tariff refund, of which $47.1 million reduced cost of goods sold for merchandise that had been sold before the end of the period, $3.9 million reduced the carrying amount of inventories, and the remaining $1.8 million was interest that is shown in other income, net, in the condensed consolidated statements of operations.</p>

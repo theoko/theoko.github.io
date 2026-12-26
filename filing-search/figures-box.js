@@ -1,6 +1,7 @@
 // The part of the page that shows what changed in the numbers of the tables, a line to open for each table.
 import { h, fill, download } from '../assets/lib/dom.js';
 import { toCsv } from '../assets/lib/csv.js';
+import { tagTable } from './tags.js';
 import { across, big, figureTable, groups, inside, said } from './figures.js';
 
 const nf = n => n.toLocaleString('en-US'), LEAST = [[0, 'every line'], [0.1, 'changes of 10% or more'], [0.25, 'changes of 25% or more'], [0.5, 'changes of half or more']], FIRST = 6;
@@ -15,7 +16,7 @@ const lined = (g, open) => { const [item, ...sub] = g.head.split(' › '), d = h
 
 /** The section with the lines of the tables of `doc`. `old` is the report before of the same company, { doc, period }, when that is open too. Null when the report has no tables. */
 export function figuresBox(doc, old = null) {
-  if (!doc.tables?.length) return null; const body = h('div', { class: 'folds some' }), note = h('p', {}), told = h('p', { role: 'status' });
+  if (!doc.tables?.length) return null; const marked = doc.tags?.facts.length || 0, body = h('div', { class: 'folds some' }), note = h('p', {}), told = h('p', { role: 'status' });
   const mine = () => worksOut(doc, old && seen.before ? old.doc : null), named = () => mine().list.filter(x => !seen.word || `${x.label} ${x.head}`.toLowerCase().includes(seen.word.toLowerCase())), chosen = () => named().filter(x => big(x, seen.least));
   const show = () => {
     const l = chosen(), g = groups(l), most = seen.all ? g.length : FIRST, none = mine().unclear || 0, all = mine().list.length, open = g.length ? mine().open ||= new Set([key(g[0])]) : null;
@@ -26,5 +27,6 @@ export function figuresBox(doc, old = null) {
   };
   const word = h('input', { value: seen.word, placeholder: 'such as inventories', 'aria-label': 'Only lines with this word', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', oninput: () => { seen.word = word.value.trim(); show(); } }), least = pick('How much', LEAST, seen.least, v => { seen.least = +v; show(); }), save = h('button', { class: 'btn', type: 'button', onclick: () => download('filing-numbers.csv', toCsv(figureTable(chosen())), 'text/csv') }, 'Save as a spreadsheet', h('span', { class: 'vh' }, ', the numbers')); show();
   return h('section', { class: 'part', id: 'figures' }, h('div', {}, h('h2', {}, 'What changed in the numbers'), h('p', {}, 'Each line of its tables against the same time a year before, as the report itself shows it', old && `, or against the report of ${old.period}`, '.'), note,
-    h('p', { class: 'rule' }, h('span', {}, 'Show ', least), ' ', old && h('span', {}, 'against ', pick('Compare with', [['', 'a year before'], ['1', `the report of ${old.period}`]], seen.before ? '1' : '', v => { seen.before = Boolean(v); show(); }))), h('label', { class: 'field' }, h('span', {}, 'Only lines with'), word), told, save), body);
+    h('p', { class: 'rule' }, h('span', {}, 'Show ', least), ' ', old && h('span', {}, 'against ', pick('Compare with', [['', 'a year before'], ['1', `the report of ${old.period}`]], seen.before ? '1' : '', v => { seen.before = Boolean(v); show(); }))), h('label', { class: 'field' }, h('span', {}, 'Only lines with'), word), told, save,
+    marked > 0 && [h('p', {}, `The company marked ${nf(marked)} numbers of this report itself: what each one is, for which days, and for which part of the business.`), h('button', { class: 'btn', type: 'button', onclick: () => download('filing-marked.csv', toCsv(tagTable(doc.tags)), 'text/csv') }, 'Save the marked numbers')]), body);
 }
