@@ -43,7 +43,7 @@ test('how many come first, with those that share the last place', () => {
   const tied = { ...DATA, sites: [...DATA.sites, site('twinmade.gr', 'Twin Made', same('1'), { world: 1 })] }, all = ranked(tied), f = fits(all, { text: 'top 1' }); assert.equal(f.rows.length, 2); assert.match(say(all, tied, f).lines.join(' '), /the first 1 and 1 more with the same numbers.*Proto Fyllo and Twin Made share the first place/);
 });
 test('what the list does not have, it says', () => {
-  assert.match(told('πόσους επισκέπτες έχει το Ημερολόγιο;'), /στα πρώτα 1\.000 της Ελλάδας.*δεν δίνει αριθμό επισκεπτών/); assert.match(told('who owns Imerologio?'), /^The list does not say who owns a site\./); assert.match(told('most reliable news site'), /does not judge/); assert.match(told('αριστερές εφημερίδες'), /Δεν κρίνει τι γράφει/);
+  assert.match(told('πόσους επισκέπτες έχει το Ημερολόγιο;'), /στα πρώτα 1\.000 της Ελλάδας.*δεν δίνει αριθμό επισκεπτών/); assert.match(told('who owns Imerologio?'), /^Who owns Imerologio is not known here: Wikidata does not name an owner\./); assert.match(told('most reliable news site'), /does not judge/); assert.match(told('αριστερές εφημερίδες'), /Δεν κρίνει τι γράφει/);
   assert.match(told('τι έγινε σήμερα;'), /δεν μαζεύει τις ειδήσεις/); assert.match(told('how is it counted?'), /^Google publishes once a month/); assert.deepEqual(names('ζωγραφική'), []); assert.equal(told('ζωγραφική'), null);
 });
 test('a slip of the finger finds the name', () => {

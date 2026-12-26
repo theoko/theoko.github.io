@@ -3,6 +3,7 @@ import { h, download, sends } from '../assets/lib/dom.js';
 import { toCsv } from '../assets/lib/csv.js';
 import { dataTable } from '../assets/lib/table.js';
 import { GROUPS, SUBJECTS, groupName, moves, since } from './logic.js';
+import { entry, kin, pages } from './facts.js';
 import { MOST, byMonth, find, higher, near, spread, standing, stretches, versus } from './site.js';
 
 export const nf = n => n.toLocaleString('en-US'), many = (n, one) => `${nf(n)} ${n === 1 ? one : one + 's'}`;
@@ -65,12 +66,12 @@ const COLUMNS = (drop, link, data, share) => [
 ].filter(Boolean);
 
 /** Everything about the sites that were picked. `set(list)` shows other ones, `link(row)` is a name that opens its page. */
-export function siteView(rows, data, picks, { set, link, toast }) {
+export function siteView(rows, data, picks, { set, link, toast, isKept, keep }) {
   const one = picks.length === 1 && picks[0], add = r => set([...picks, r]), full = picks.length >= MOST, next = near(rows, one || picks[0]), offer = full ? [] : next.list.filter(r => !picks.includes(r)), months = byMonth(picks, data.months);
   const more = sends(h('input', { id: 'other', type: 'text', placeholder: 'name or address', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'go', list: 'names' }));
   const save = () => download(`${picks.map(r => r.domain).join('-')}.csv`, toCsv([['month', ...picks.map(r => r.domain)], ...months.map(m => [m.month, ...m.groups.map(g => (g === null ? '' : g ? GROUPS[g - 1] : 'not in the report'))])]), 'text/csv');
   return [
-    one ? alone(rows, data, one) : [h('h1', { class: 'vh', tabindex: '-1' }, picks.map((r, i) => [i > 0 && ', ', h('span', { lang: tongue(r.name) }, r.name)])), hung([...picks].sort((a, b) => a.rank - b.rank), shares(rows), link), h('ul', { class: 'told' }, picks.flatMap((a, i) => picks.slice(i + 1).map(b => h('li', {}, told(a, b))))), h('div', { class: 'vs' }, dataTable(COLUMNS(r => set(picks.filter(x => x !== r)), link, data, shares(rows)), picks, { sort: 1, desc: false })),
+    one ? alone(rows, data, one, { link, isKept, keep }) : [h('h1', { class: 'vh', tabindex: '-1' }, picks.map((r, i) => [i > 0 && ', ', h('span', { lang: tongue(r.name) }, r.name)])), hung([...picks].sort((a, b) => a.rank - b.rank), shares(rows), link), h('ul', { class: 'told' }, picks.flatMap((a, i) => picks.slice(i + 1).map(b => h('li', {}, told(a, b))))), h('div', { class: 'vs' }, dataTable(COLUMNS(r => set(picks.filter(x => x !== r)), link, data, shares(rows)), picks, { sort: 1, desc: false })),
       h('details', {}, h('summary', {}, 'Month by month'), dataTable([{ h: 'Month', v: m => m.month, c: m => named(m.month) }, ...picks.map((r, i) => ({ h: r.name, v: m => m.groups[i] || 9, c: m => group(m.groups[i]) }))], months, { limit: 24 }))],
     !full && h('section', { class: 'next' }, h('h2', {}, one ? ['Put another site ', h('i', {}, 'next to it')] : 'Add one more'), offer.length > 0 && h('p', { class: 'small muted' }, next.why ? `Such as a site ${SUBJECTS.has(next.why) ? `about ${next.why.toLowerCase()}` : `of ${place(next.why)}`}:` : 'Such as one that is near in the order:'), offer.length > 0 && h('div', { class: 'row' }, offer.map(r => h('button', { class: 'btn', type: 'button', lang: tongue(r.name), onclick: () => add(r) }, r.name))),
       h('form', { class: 'field', onsubmit: e => { e.preventDefault(); const r = find(rows, more.value); if (!r) return toast(more.value.trim() ? `The list has no site "${more.value.trim().slice(0, 60)}".` : 'Write a name or an address.'); if (picks.includes(r)) return toast(`${r.name} is there already.`); add(r); } }, h('label', { for: 'other' }, 'Site'), more, h('button', { class: 'btn' }, 'Compare'), h('datalist', { id: 'names' }, rows.map(r => h('option', { value: r.domain }, r.name))))),
@@ -78,11 +79,22 @@ export function siteView(rows, data, picks, { set, link, toast }) {
   ];
 }
 
-function alone(rows, data, r) {
+const list = l => l.flatMap((x, i) => [i > 0 && (i < l.length - 1 ? ', ' : ' and '), x]);
+/** What Wikidata says about a site, with the way to check it. Nothing for a site that it does not know. */
+function known(rows, r, link) {
+  const f = r.known, more = kin(rows, r); if (!f) return null;
+  return h('p', { class: 'known' }, f.owners && ['Owner: ', f.owners.map(o => o[0]).join(' and ').replace(/\.$/, ''), '. '], f.seat && `Seat: ${f.seat[0]}. `, more.length > 0 && ['The same owner has ', list(more.slice(0, 8).map(x => link(x))), more.length > 8 && ` and ${nf(more.length - 8)} more`, '. '],
+    pages(r).length > 0 && ['Wikipedia writes about it in ', list(pages(r).map(([name, , at]) => h('a', { href: at, rel: 'noopener' }, name))), '. '], h('span', { class: 'small muted' }, 'From ', h('a', { href: entry(r), rel: 'noopener' }, 'Wikidata'), ', which anybody can edit, so it may be out of date.'));
+}
+/** The button that keeps a site at the top of the list, and lets it go again. */
+function keeper(r, isKept, keep) { const b = h('button', { class: 'btn', type: 'button' }), look = () => { b.textContent = isKept(r) ? 'Remove from the top' : 'Keep at the top'; }; b.addEventListener('click', () => { keep(r); look(); }); look(); return b; }
+
+function alone(rows, data, r, { link, isKept, keep }) {
   const at = standing(rows, r), by = spread(r.codes), best = by[0], read = by.reduce((n, x) => n + x[1], 0), l = stretches(r.codes, data.months), when = x => (x.from === x.to ? named(x.from) : `${named(x.from)} to ${named(x.to)}`), about = [r.place && place(r.place), r.about.toLowerCase()].filter(Boolean).join(' and ');
   const of = s => (!s.of ? 'news sites' : SUBJECTS.has(s.of) ? `about ${s.of.toLowerCase()}` : `in ${place(s.of)}`), fact = (big, small) => h('div', {}, h('dt', {}, small), h('dd', {}, big));
   return [
-    h('div', { class: 'head' }, h('div', {}, h('h1', { class: 'display', tabindex: '-1', lang: tongue(r.name) }, r.name), (about || r.year || r.from === 'n') && h('p', { class: 'sub' }, [about && `Writes about ${about}.`, r.year && `Founded in ${r.year}.`, r.from === 'n' && 'On the list for its address alone, so it may be something else.'].filter(Boolean).join(' '))), outside(r, `Open ${r.domain}`, 'btn primary')),
+    h('div', { class: 'head' }, h('div', {}, h('h1', { class: 'display', tabindex: '-1', lang: tongue(r.name) }, r.name), (about || r.year || r.from === 'n') && h('p', { class: 'sub' }, [about && `Writes about ${about}.`, r.year && `Founded in ${r.year}.`, r.from === 'n' && 'On the list for its address alone, so it may be something else.'].filter(Boolean).join(' '))), h('div', { class: 'row' }, outside(r, `Open ${r.domain}`, 'btn primary'), keeper(r, isKept, keep))),
+    known(rows, r, link),
     h('dl', { class: 'facts' }, at.map(s => fact(span(s.n, s.same + 1), `its rank among ${nf(s.all)} ${of(s)}${s.of ? '' : ', over 12 months'}`)), fact(first(groupName(r.group)), `in Greece, ${named(data.month)}`), data.world && fact(first(groupName(r.world)), 'worldwide')),
     at.some(s => s.same) && h('p', { class: 'small muted' }, 'Sites with the same numbers share a rank. The report gives groups only, so nobody can say who is first among them.'),
     chart(r, data.months, [yearly(r), best?.[0] ? `Best: ${groupName(best[0])}, in ${best[1]} of ${many(read, 'month')}.` : 'It was in the report in none of these months.'].filter(Boolean).join(' ')),
