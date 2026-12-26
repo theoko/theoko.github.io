@@ -1,11 +1,11 @@
 // The page Price a trade (address #legs). The numbers are in legs.js.
-import { $, h, fill, money, pct } from '../assets/lib/dom.js';
+import { $, decimal, h, fill, money, pct, unread } from '../assets/lib/dom.js';
 import { mount, niceTicks } from '../assets/lib/chart.js';
 import { chain } from '../assets/lib/deribit.js';
 import { cause } from './data.js';
 import { FEE, KINDS, curve, first, ladder, made, offers, volAt } from './legs.js';
 
-const P = { cur: 'BTC', kind: 'put-credit', width: 2, size: 1, expiry: null, row: '', own: { F: '', vol: '', hours: 6.5, step: 5, half: 0.05, times: 100, fee: 1 } }, books = new Map(); let tools, box, ends, job = 0;
+const P = { cur: 'BTC', kind: 'put-credit', width: 2, size: 1, expiry: null, row: '', own: { F: '', vol: '', hours: 6.5, step: 5, half: 0.05, times: 100, fee: 1 } }, books = new Map(); let tools, box, ends, odd, job = 0;
 const kind = () => KINDS.find(k => k.id === P.kind), say = n => n.toLocaleString('en-US', { maximumFractionDigits: 2 }), and = l => l.map(say).join(' and ');
 const usd = n => (n === Infinity ? 'No limit' : money(n, n && Math.abs(n) < 100 ? 2 : 0)), chanceOf = x => (x > 0.995 ? 'over 99%' : x < 0.005 ? 'under 1%' : pct(x, 0));
 /** What somebody expects of the price who makes this trade. The list of trades stands in these groups. */
@@ -30,7 +30,7 @@ export function moral(p) {
   const n = -p.min / p.max; return n > 1.05 ? `One full loss takes away ${n < 10 ? n.toFixed(1) : Math.round(n)} full wins.` : n < 0.95 ? `One full win pays for ${1 / n < 10 ? (1 / n).toFixed(1) : Math.round(1 / n)} full losses.` : 'A full win and a full loss are about the same size.';
 }
 const field = (label, node, wide) => h('label', { class: `f${wide ? ' wide' : ''}` }, label, node), option = (v, t, on) => h('option', { value: v, selected: String(v) === String(on) }, t), select = (list, value, on) => h('select', { onchange: e => on(e.target.value) }, list.map(([v, t]) => option(v, t, value))), note = text => h('div', { class: 'note' }, text);
-const number = (o, k, more = {}) => h('input', { type: 'number', step: 'any', min: 0, value: o[k], oninput: e => { o[k] = e.target.value === '' ? '' : +e.target.value; show(); }, ...more });
+const number = (o, k, more = {}) => decimal({ value: o[k], oninput: e => { o[k] = e.target.value === '' ? '' : +e.target.value; show(); }, ...more });
 
 async function load(again = false) {
   const cur = P.cur, my = ++job; if (cur === 'own') return show(); const old = books.get(cur);
@@ -47,7 +47,7 @@ function now() {
   const o = P.own; if (!(o.F > 0) || !(o.vol > 0) || !(o.hours > 0) || !(o.step > 0)) return null; const t = Date.now(), rows = made({ ...o, vol: o.vol / 100, half: o.half || 0 }, t); return { L: ladder(rows, rows[0].expiry, t), unit: P.size * (o.times || 1), fee: { flat: (o.fee || 0) / (o.times || 1) }, own: true };
 }
 function show() {
-  const x = now(), k = kind(); if (!x) return fill(box, P.cur === 'own' && note('Type the price of the index and its volatility. The strikes, the prices and the chances then come from the formula.')); if (!(P.size > 0)) return fill(box, note('Type a size above zero.')); const { L, unit } = x; if (!L?.sigma) return fill(box, note('Nobody quotes options for this day.'));
+  if (odd()) return fill(box, note(odd())); const x = now(), k = kind(); if (!x) return fill(box, P.cur === 'own' && note('Type the price of the index and its volatility. The strikes, the prices and the chances then come from the formula.')); if (!(P.size > 0)) return fill(box, note('Type a size above zero.')); const { L, unit } = x; if (!L?.sigma) return fill(box, note('Nobody quotes options for this day.'));
   const o = offers(L, k, P.width, { fee: x.fee }), credit = r => r.net > 0, got = o.rows.length > 0 && o.rows.every(credit), more = o.rows.length ? ' more' : '', left = [o.dropped && `${o.dropped}${more} ${o.dropped === 1 ? 'has' : 'have'} no bid or no ask`, o.eaten && `${o.eaten}${more} cannot win, because the fees and the distance between bid and ask take everything`].filter(Boolean).join(', and ');
   const basis = h('p', { class: 'muted small' }, x.own ? 'Calculated prices, not quotes. The formula takes one volatility for every strike and shares it out over the 1,638 hours that an index trades in a year. Real puts below the price usually cost more than that.' : [`Based on the bids and asks on Deribit, an options exchange, at ${tidy(new Date(x.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))} your time. `, h('button', { class: 'link', type: 'button', onclick: () => load(true).then(() => box.querySelector('button')?.focus({ preventScroll: true })) }, 'Read them again')]);
   if (!o.rows.length) return fill(box, basis, note(`There is no such trade to show right now.${left ? ` ${left}.` : ''} Try ${[!k.single && 'another gap between the strikes', x.own ? 'other numbers' : 'another day'].filter(Boolean).join(' or ')}.`));
@@ -94,5 +94,5 @@ export function draw(host, t) {
   const sizes = field('Size', number(P, 'size', { min: 0.1 })), trades = h('select', { onchange: e => { P.kind = e.target.value; ui(); show(); } }, [...new Set(KINDS.map(hope))].map(g => h('optgroup', { label: g }, KINDS.filter(k => hope(k) === g).map(k => option(k.id, k.name, P.kind))))), ui = () => { const own = P.cur === 'own'; day.hidden = own; mine.hidden = !own; widths.hidden = !!kind().single; sizes.firstChild.textContent = own ? 'Contracts' : `Size, in ${P.cur}`; };
   const mine = h('div', { class: 'stack' }, h('div', { class: 'asks' }, field('Price of the index', number(o, 'F', { placeholder: 'for example 6000' })), field('Volatility, % a year', number(o, 'vol', { placeholder: 'for example 15' })), field('Hours of trading left', number(o, 'hours'))), h('p', { class: 'muted small' }, 'Volatility is how much the price swings. The VIX is this number for the S&P 500 over the next 30 days.'),
     h('details', {}, h('summary', {}, 'Strikes, bid and ask, contract and fee'), h('div', { class: 'asks' }, field('Points between strikes', number(o, 'step')), field('Bid or ask from the middle, $', number(o, 'half')), field('$ for each point', number(o, 'times')), field('Fee for each option, $', number(o, 'fee')))));
-  const form = h('form', { class: 'stack', onsubmit: e => e.preventDefault() }, h('div', { class: 'asks' }, field('The trade, by what you expect', trades, true), field('Options on', select([['BTC', 'Bitcoin'], ['ETH', 'Ether'], ['own', 'An index']], P.cur, v => { P.cur = v; P.expiry = null; P.size = 1; sizes.lastChild.value = 1; ui(); return load(); })), day, widths, sizes), mine); ui(); fill(host, form, box); return load();
+  const form = h('form', { class: 'stack', onsubmit: e => e.preventDefault() }, h('div', { class: 'asks' }, field('The trade, by what you expect', trades, true), field('Options on', select([['BTC', 'Bitcoin'], ['ETH', 'Ether'], ['own', 'An index']], P.cur, v => { P.cur = v; P.expiry = null; P.size = 1; sizes.lastChild.value = 1; ui(); return load(); })), day, widths, sizes), mine); odd = () => unread(P.cur === 'own' ? form : sizes); ui(); fill(host, form, box); return load();
 }

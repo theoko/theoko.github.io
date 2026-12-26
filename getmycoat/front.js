@@ -1,9 +1,11 @@
 // The page a venue sees first. Its ticket is a real one, from a practice night that stays in memory until somebody goes on with it.
-import { h, fill } from '../assets/lib/dom.js';
+import { decimal, h, fill } from '../assets/lib/dom.js';
 import * as C from './store.js';
 import { G, LANGS } from './guest.js';
 import { sampleNight, turn } from './practice.js';
 
+/** What somebody has typed into the form and not sent, because the page is drawn anew in another language. It goes once the settings under it, `over`, are saved anew. */
+let wrote = {}, over;
 const GAP = 30, path = (d, cls) => h('path', { d, class: cls });
 /** The rail behind the ticket: one shape for each hanger of the night, in the shades of the page "Rail". A free hanger is bare wire. */
 function closet(st) {
@@ -33,8 +35,11 @@ export function front({ st, own, practice, t, lang, app, base, qr, paper, coat, 
   speak(lang === 'el' ? 'en' : 'el');
   const still = (...kids) => h('div', { class: 'piece', inert: true, 'aria-hidden': 'true' }, kids), pieces = [still(h('div', { class: 'ticket blank' }, h('div', { class: 'half stub' }, h('span', {}, t('hanger')), h('div', { class: 'step' }, h('span', { class: 'btn' }, icon('M6 12h12')), h('span', { class: 'big' }, first.hanger), h('span', { class: 'btn' }, icon('M12 6v12M6 12h12')))), h('div', { class: 'half' }, h('span', { class: 'btn primary lg' }, t('save'))))), guestSees, still(h('div', { class: 'coats hits one' }, coat({ ...first, note: t('notePh') })))];
   const part = (id, title, ...kids) => h('section', { class: `part ${id}`, id }, h('div', {}, h('h2', {}, title), kids)), list = (title, l, d, cls) => h('div', {}, h('h3', {}, title), h('ul', { class: cls }, l.map(x => h('li', {}, icon(d), x))));
-  const S = own.settings, venue = h('input', { value: S.venue, maxlength: 40, autocomplete: 'organization' }), hangers = h('input', { type: 'number', inputmode: 'numeric', min: 1, max: 99999, value: S.hangers }), price = h('input', { type: 'number', inputmode: 'decimal', min: 0, max: 9999, step: 'any', value: S.price }), field = (k, el) => h('label', { class: 'f' }, t(k), el);
-  const start = h('form', { onsubmit: e => { e.preventDefault(); const n = Math.round(+hangers.value), p = +price.value; open({ venue: venue.value.trim().slice(0, 40), ...(n >= 1 && n <= 99999 && { hangers: n }), ...(price.value !== '' && p >= 0 && p < 1e4 && { price: Math.round(p * 100) / 100 }) }); } }, paper([field('venue', venue), h('div', { class: 'fields two' }, field('hangers', hangers), field('price', price))], [h('button', { class: 'btn primary lg' }, t('goB'))], 'form'));
+  const saved = JSON.stringify(['venue', 'hangers', 'price'].map(k => own.settings[k])); if (saved !== over) { wrote = {}; over = saved; }
+  // A number stands in the field already. With 2,50 typed in front of a 3 it says 2,503, and that is no price for a coat.
+  const S = { ...own.settings, ...wrote }, says = k => ({ value: S[k], oninput: e => { wrote[k] = e.target.validity.badInput ? own.settings[k] : e.target.value; } }), most = Math.max(999.99, own.settings.price);
+  const venue = h('input', { ...says('venue'), maxlength: 40, autocomplete: 'organization' }), hangers = h('input', { type: 'number', inputmode: 'numeric', min: 1, max: 99999, ...says('hangers') }), price = decimal({ money: true, min: 0, max: most, value: S.price, text: wrote.text, oninput: e => { wrote.price = e.target.value; wrote.text = e.target.unread; } }), field = (k, el) => h('label', { class: 'f' }, t(k), el);
+  const start = h('form', { onsubmit: e => { e.preventDefault(); wrote = {}; const n = Math.round(+hangers.value), p = +price.value; open({ venue: venue.value.trim().slice(0, 40), ...(n >= 1 && n <= 99999 && { hangers: n }), ...(price.value !== '' && p >= 0 && p < 1e4 && { price: Math.round(p * 100) / 100 }) }); } }, paper([field('venue', venue), h('div', { class: 'fields two' }, field('hangers', hangers), field('price', price))], [h('button', { class: 'btn primary lg' }, t('goB'))], 'form'));
   app.className = 'wide'; fill(app,
     h('section', { class: 'hello front' }, h('div', { class: 'copy' }, h('h1', { class: 'rise' }, t('heroT')[0], h('br'), h('i', {}, t('heroT')[1])), h('p', { class: 'sub rise', style: '--i:1' }, t('heroS')), h('div', { class: 'row rise', style: '--i:2' }, h('a', { class: 'btn primary', href: '#desk', onclick: leave }, t('heroA')), quiet)), h('div', { class: 'stage' }, rail, scene, h('div', { class: 'tell' }, tell, on))),
     part('how', t('navH'), h('ol', { class: 'steps' }, ['s1', 's2', 's3'].map((k, i) => h('li', {}, pieces[i], h('h3', {}, h('b', {}, i + 1), t(k)[0]), h('p', {}, t(k)[1]), i === 1 && langs)))),

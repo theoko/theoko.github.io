@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { deflateRawSync, deflateSync } from 'node:zlib';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { deflateRawSync, deflateSync, inflateRawSync, inflateSync } from 'node:zlib';
 import { bookmarks, fromHtml, fromMarkdown, linked, listOf, pieces, readFile, unzip } from '../tsearch/files.js';
 import { apart, cmap, oneScript, paragraphs, readPdf } from '../tsearch/pdf.js';
 import { Engine } from '../tsearch/engine.js'; import { build } from '../tsearch/build.js';
@@ -20,6 +20,13 @@ test('pdf: a font with its own table of letters, and Greek words that borrow Lat
 test('pdf: compressed objects without a trailer, letters by name, and pieces in the wrong order', async () => {
   const inside = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [ 10 0 R ] /Count 1 >>', '<< /Type /Page /Contents [ 20 0 R ] /Resources << /Font << /F1 5 0 R >> >> >>', '<< /Type /Font /Subtype /Type1 /Encoding << /Differences [ 65 /alpha /uni03B2 /fi /eacute ] >> /FirstChar 65 /Widths [ 500 500 500 500 ] >>'], ids = [1, 2, 10, 5]; let at = 0; const head = inside.map((x, i) => { const s = `${ids[i]} ${at}`; at += x.length + 1; return s; }).join(' ') + ' ';
   const r = await readPdf(pdf([[30, `/Type /ObjStm /N 4 /First ${head.length} /Filter /FlateDecode`, z(head + inside.join(' '))], [20, '', 'BT /F1 10 Tf 1 0 0 1 80 700 Tm (CD) Tj 1 0 0 1 50 700 Tm (AB) Tj 1 0 0 1 50 700 Tm (AB) Tj ET'], [31, '/Type /XRef /Root 1 0 R /Size 40', 'x']], '')); assert.equal(r.pages[0][0].text, 'αβ fié');
+});
+test('pdf: a dense page keeps its end when the file counts a line break into the compressed part', async () => {
+  // Firefox stops at the bytes behind the end and throws away what it has not handed over yet. Node hands over everything, so a stand-in does it here.
+  const real = globalThis.DecompressionStream, rows = 900, text = `BT /F1 10 Tf 50 9000 Td ${Array.from({ length: rows }, (_, i) => `0 -${i % 5 ? 12 : 30} Td (Row number ${i} of a long table.) Tj`).join(' ')} ET`, last = r => /Row number (\d+) of a long table\.$/.exec(r.pages[0].at(-1).text)?.[1];
+  globalThis.DecompressionStream = class { constructor(kind) { const all = [], t = new TransformStream({ transform: c => { all.push(c); }, flush: c => { const b = Buffer.concat(all); let got; try { got = (kind === 'deflate' ? inflateSync : inflateRawSync)(b, { info: true }); } catch { return c.error(new TypeError('broken')); } for (let i = 0; i < got.buffer.length; i += 4096) c.enqueue(new Uint8Array(got.buffer.subarray(i, i + 4096))); if (got.engine.bytesWritten < b.length) c.error(new TypeError('bytes behind the end')); } }); this.readable = t.readable; this.writable = t.writable; } };
+  try { for (const end of ['', '\n', '\r\n', '\r']) assert.equal(last(await readPdf(pdf([...tree(), page(10, 20), HELV, [20, '/Filter /FlateDecode', z(text) + end]]))), String(rows - 1), JSON.stringify(end)); } finally { globalThis.DecompressionStream = real; }
+  const cut = z(text).slice(0, -900), r = await readPdf(pdf([...tree(), page(10, 20), HELV, [20, '/Filter /FlateDecode', cut]])); assert.ok(+last(r) > 100 || r.pages[0].length > 20, 'a file that is broken itself still gives its beginning');
 });
 test('pdf: what cannot be read says why', async () => {
   await assert.rejects(readPdf(bin('hello')), /no PDF/); await assert.rejects(readPdf(pdf([...tree(), page(10, 20), HELV, [20, '', 'BT ET']], '/Root 1 0 R /Encrypt 9 0 R')), /locked/); await assert.rejects(readPdf(pdf([...tree(), page(10, 20), HELV, [20, '', 'q Q']])), /only pictures/);

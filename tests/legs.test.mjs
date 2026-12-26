@@ -42,7 +42,7 @@ test('the row that opens first, and the curve that is drawn', () => {
 test('own numbers: the formula makes the quotes, and the fee is a flat one', () => {
   const rows = made({ F: 6000, vol: 0.15, hours: 0.5, step: 5, half: 0.05 }, NOW), L = ladder(rows, rows[0].expiry, NOW); near(L.sigma, 0.15 * Math.sqrt(0.5 / 1638), 1e-9); assert.ok(L.strikes.includes(6000) && L.strikes.every(k => k % 5 === 0)); near(volAt(L, 5993), 0.15);
   const f = { flat: 0.01 }, p = priced(L, [['put', -1, 5995], ['put', 1, 5985]], f); near(p.fee, 0.02); near(p.gap, 0.1, 1e-9); near(p.max - p.min, 10, 1e-9); near(below(L, 6000), 0.5, 0.01);
-  for (const r of made({ F: 3, vol: 2, hours: 24, step: 1 }, NOW)) assert.ok(r.K > 0);
+  for (const r of made({ F: 3, vol: 2, hours: 24, step: 1 }, NOW)) assert.ok(r.K > 0); for (const f of [6e20, 1e300, Number.MAX_VALUE]) assert.ok(made({ F: f, vol: 0.15, hours: 6.5, step: 5 }, NOW).length <= 242, 'a key held down in the field of the price does not stop the page');
 });
 test('the words of the page', () => {
   const leg = (side, K) => ({ side, K }); assert.equal(words([leg(-1, 90000), leg(1, 88000)]), 'sell 90,000, buy 88,000'); assert.equal(words([leg(1, 90000), leg(-1, 92000)]), 'buy 90,000, sell 92,000'); assert.equal(words([leg(-1, 90000), leg(1, 88000), leg(-1, 90000), leg(1, 92000)]), 'sell 90,000, buy 88,000 and 92,000');

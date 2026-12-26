@@ -1,6 +1,6 @@
 // "When is the next Fed meeting", "πότε συνεδριάζει η ΕΚΤ", "CPI dates 2027": the days on which central banks decide and American reports come out. No DOM and no network.
 import { daysOf } from '../0dte/news.js';
-import { fold } from './figures.js';
+import { fold } from './figures.js'; import { capitals } from './gadgets.js';
 import { clock, dayIn, moment } from './zones.js';
 
 export const READ = '2026-12-24';
@@ -99,6 +99,6 @@ export function answerRelease({ who, ask, year, month, date, el }, today, zone =
 /** The card. */
 export const releaseCard = ({ say, big, note, link, h }) => ({ release: (q, box, go) => {
   const a = answerRelease(q, q.today, undefined, Date.now()), el = q.el, t = (en, gr) => (el ? gr : en), R = RELEASES[q.who]; box.lang = el ? 'el' : 'en'; const y = q.ask === 'list' ? q.year + 1 : q.ask === 'month' ? +q.month.slice(0, 4) : +R.days.find(d => d >= q.today)?.slice(0, 4), name = { fed: t('Fed meetings', 'συνεδριάσεις Fed'), ecb: t('ECB meetings', 'συνεδριάσεις ΕΚΤ'), boe: t('Bank of England meetings', 'συνεδριάσεις Τράπεζας της Αγγλίας'), cpi: t('CPI dates', 'ημερομηνίες CPI ΗΠΑ'), jobs: t('jobs report dates', 'jobs report dates'), ppi: t('PPI dates', 'ημερομηνίες PPI ΗΠΑ'), pce: t('PCE dates', 'ημερομηνίες PCE ΗΠΑ'), gdp: t('US GDP dates', 'ημερομηνίες ΑΕΠ ΗΠΑ'), retail: t('retail sales dates', 'retail sales dates'), jolts: t('JOLTS dates', 'JOLTS dates') }[q.who];
-  return [a.label.toLocaleUpperCase(el ? 'el-GR' : 'en-US'), say(a.ask), big(a.answer), a.rows?.map(r => h('div', { class: 'in-say', ...(r.past && { style: 'color:var(--dim)' }) }, r.text)), a.lines.map(l => say(l)), y <= R.years[1] && say(h('button', { class: 'linkish', type: 'button', onclick: () => go(`${name} ${y}`) }, t(`All of ${y}`, `Όλες του ${y}`))),
+  return [capitals(a.label, el), say(a.ask), big(a.answer), a.rows?.map(r => h('div', { class: 'in-say', ...(r.past && { style: 'color:var(--dim)' }) }, r.text)), a.lines.map(l => say(l)), y <= R.years[1] && say(h('button', { class: 'linkish', type: 'button', onclick: () => go(`${name} ${y}`) }, t(`All of ${y}`, `Όλες του ${y}`))),
     note(t('The days were read on 24 December 2026 and can still be moved. Source: ', 'Οι ημερομηνίες διαβάστηκαν στις 24 Δεκεμβρίου 2026 και μπορεί να αλλάξουν. Πηγή: '), link(a.source[1], a.source[0]), '.')];
 } });

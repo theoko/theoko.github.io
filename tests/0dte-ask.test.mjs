@@ -1,5 +1,5 @@
 import { test } from 'node:test'; import assert from 'node:assert/strict';
-import { apart, between, changed, needs, reply, wish } from '../0dte/ask.js'; import * as E from '../0dte/engine.js'; import { simulate } from '../0dte/data.js'; import { newsOn } from '../0dte/news.js';
+import { apart, between, changed, missed, needs, reply, wish } from '../0dte/ask.js'; import * as E from '../0dte/engine.js'; import { simulate } from '../0dte/data.js'; import { newsOn } from '../0dte/news.js';
 
 const TODAY = '2026-12-26', cfg = { ...E.DEFAULTS, direction: null, maxOrbRange: null, chopThreshold: Infinity, cash: 10000, costPerTrade: 5 }, set = (t, now) => wish(t, now)?.set, kind = t => wish(t)?.ask ?? null;
 // Made-up rows: every weekday of a span, with a result that the test chooses.
@@ -13,7 +13,11 @@ test('settings in plain words, in both languages', () => {
     ['what if I had $1000', { size: 1000 }], ['if I had 5k', { size: 5000 }], ['αν έβαζα 5 χιλιάδες', { size: 5000 }], ['what if I trade 500 dollars per trade', { size: 500 }], ['skip news days', { news: true }], ['χωρίς ημέρες ειδήσεων', { news: true }], ['range under 0.4%', { cap: 0.4 }], ['ether', { market: 'ETH' }], ['strict version', { preset: 'strict' }], ['αρχικές ρυθμίσεις', { preset: 'plain' }],
   ]) assert.deepEqual(set(t), want, t);
   assert.deepEqual(set('tighter stop', { stop: 0.5, target: 1 }), { stop: 0.3 }); assert.deepEqual(set('μεγαλύτερος στόχος', { stop: 0.5, target: 2 }), { target: 3 }); assert.deepEqual(set('smaller target 0.5%', { target: 1 }), { target: 0.5 }, 'a number that was named wins'); assert.equal(wish('wider stop', { stop: 99 }), null, 'there is nothing wider than none'); assert.equal(set('stop 1.250%').stop, 1.25, 'three decimals are no thousands');
-  assert.deepEqual(set('2:1', { stop: 0.4 }), { target: 0.8 }, 'a ratio counts from the stop in the form'); assert.deepEqual(set('stop 0.3, 3:1'), { stop: 0.3, target: 0.9 });
+  assert.deepEqual(set('2:1', { stop: 0.4 }), { target: 0.8 }, 'a ratio counts from the stop in the form'); assert.deepEqual(set('stop 0.3, 3:1'), { stop: 0.3, target: 0.9 }); assert.deepEqual(set('0.5:1, stop 0.06%'), { stop: 0.06 }, 'the form takes no target below 0.05%, so none is said to be set');
+  assert.equal(missed(wish('0.3:1 with a stop of 0.1%')), 'The target of 0.03% was not set: the smallest here is 0.05%.'); assert.equal(missed(wish('στοπ 0,1% και 0,3 προς 1')), 'Ο στόχος 0,03% δεν μπήκε: ο μικρότερος εδώ είναι 0,05%.'); assert.equal(missed(wish('0.3:1', { stop: 0.1 })), missed(wish('0.3:1 with a stop of 0.1%')), 'also when the stop stands in the form already'); for (const s of ['2:1 with a stop of 0.3%', 'stop 0.3%', 'does it work', 'no stop', 'smaller target 0.5%']) assert.equal(missed(wish(s, { target: 0.05 })), '', s);
+  assert.equal(missed(wish('stop 0.03% and target 0.02%')), 'The stop of 0.03% was not set: the smallest here is 0.05%. The target of 0.02% was not set: the smallest here is 0.05%.'); assert.equal(missed(wish('πιο στενό στοπ', { stop: 0.05 })), 'Το στοπ 0,03% δεν μπήκε: το μικρότερο εδώ είναι 0,05%.'); assert.deepEqual([wish('stop 0.03%').set, wish('stop 0.03%').ask], [{}, 'total'], 'the results stay, and so does the stop');
+  assert.deepEqual(set('0.05:1 with a stop of 2%', { stop: 0.5 }), { stop: 2, target: 0.1 }, 'the stop of the text counts, not the one in the form'); assert.deepEqual(set('target 1 and a tighter stop', { stop: 0.5, target: 2 }), { stop: 0.3, target: 1 }, 'a target of 1 is no ratio'); assert.deepEqual(set('2000:1, stop 0.5%'), { stop: 0.5 });
+
 });
 test('a thousand is a thousand, whichever sign the language puts in it', () => {
   for (const t of ['what if I had $1,000', 'αν είχα 1.000 ευρώ', 'with 1000 dollars', 'με 1000 δολάρια', 'with 1,000']) assert.equal(set(t).size, 1000, t); assert.equal(set('με 12.500 δολάρια').size, 12500); assert.equal(set('cost $2.50').cost, 2.5); assert.equal(set('προμήθεια 2,50').cost, 2.5);

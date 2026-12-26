@@ -13,6 +13,10 @@ test('owners: a member shows the fifteen largest purchases of the last year, sha
   const l = lately([buy('OLD', '2025-01-02', 9e6, 'a'), { ...buy('LATE', '2026-07-01', 9e6, 'a'), lag: 91 }, buy('ACMA', '2026-06-01', 30000, 'a', 'b'), buy('ACMA', '2026-07-01', 1000, 'a'), ...Array.from({ length: 20 }, (_, i) => buy('T' + i, '2026-08-01', 2000 + i, 'a'))], '2026-12-18');
   const a = l.find(x => x.who === 'a').hold; assert.equal(a.length, 15); assert.deepEqual(a[0], { k: 'ACMA', value: 16000, d: '2026-07-01' }); assert.ok(!a.some(x => x.k === 'OLD')); assert.equal(l.find(x => x.who === 'b').hold[0].value, 15000);
 });
+test('owners: which purchases of the same size stay does not depend on the browser, the newest come first and then the ticker decides', () => {
+  const l = Array.from({ length: 20 }, (_, i) => buy('T' + String(i).padStart(2, '0'), i === 19 ? '2026-08-02' : '2026-08-01', 2000, 'a')), want = ['T19', ...Array.from({ length: 14 }, (_, i) => 'T' + String(i).padStart(2, '0'))];
+  for (const x of [l, [...l].reverse(), [...l.slice(7), ...l.slice(0, 7)]]) assert.deepEqual(lately(x, '2026-12-18')[0].hold.map(h => h.k), want);
+});
 const g = common(owners([fund('One', ['AAA', 'AAA INC', 0.3], ['BBB', 'BBB INC', 0.1]), fund('Two', ['AAA', 'AAA INC', 0.2], ['CCC', 'CCC INC', 0.1]), fund('Alone', ['DDD', 'DDD INC', 0.5])], [{ who: 'Member M', hold: [{ k: 'BBB', value: 1001, d: '2026-08-01' }] }], { BBB: 'BBB Inc. - Common Stock' }));
 test('owners: only what at least two of them have is drawn, and each still says how much it has in all', () => {
   assert.deepEqual(g.nodes.map(x => [x.name, x.all]), [['One', 2], ['AAA', 2], ['BBB', 2], ['Two', 2], ['Member M', 1]]); assert.equal(g.ties.length, 4); assert.equal(g.tie.get('3|1').part, 0.2); assert.deepEqual(g.nb[1].sort(), [0, 3]);

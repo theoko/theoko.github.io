@@ -6,10 +6,10 @@ import { company as plain } from '../stock-trends/house.js'; import { OLD } from
 export const KINDS = [['company', '#4fc3f7', 'Companies'], ['fund', '#ffd54f', 'Funds'], ['member', '#f06292', 'Members of the House']];
 const MOST = 15, day = (d, n) => new Date(Date.parse(d + 'T00:00Z') - n * 864e5).toISOString().slice(0, 10);
 
-/** What each member bought in the last year: the largest amounts first, at most as many as a fund shows. buys: rows of the House backtest. A purchase that was reported more than 90 days late can be years old and is left out. */
+/** What each member bought in the last year: the largest amounts first, then the newest, then by ticker, so that every browser keeps the same ones. At most as many as a fund shows. buys: rows of the House backtest. A purchase that was reported more than 90 days late can be years old and is left out. */
 export function lately(buys, until, days = 365) {
   const from = day(until, days), by = new Map(); for (const e of buys) if (e.d > from && !(e.lag > OLD)) for (const w of e.who) { const m = by.get(w) || by.set(w, new Map()).get(w), o = m.get(e.t) || { k: e.t, value: 0, d: e.d }; o.value += e.value / e.who.length; if (e.d > o.d) o.d = e.d; m.set(e.t, o); }
-  return [...by].map(([who, m]) => ({ who, hold: [...m.values()].sort((a, b) => b.value - a.value || (a.d < b.d ? 1 : -1)).slice(0, MOST) }));
+  return [...by].map(([who, m]) => ({ who, hold: [...m.values()].sort((a, b) => b.value - a.value || (a.d < b.d ? 1 : a.d > b.d ? -1 : a.k < b.k ? -1 : 1)).slice(0, MOST) }));
 }
 const END = /[\s,.]+(inc|incorpor\w*|corp|corporat\w*|co|compa|compan|company|ltd|limit|limite|limited|p\.?l\.?c|com|new|del|the|and|n\.?v|s\.?a|l\.?p|ag|se|spa|ads|adr|s a|n v|(?<=inc|ltd|plc|hldgs) [su]|hldgs?|holdings?|grp|group|class [a-c]|cl [a-c]|common stock.*|ordinary shares?.*|american depositary.*|sponsored.*|shs.*)$/i;
 /** The name people use: “AMAZON COM INC” is Amazon. */

@@ -2,6 +2,28 @@
 
 Newest first.
 
+## 4.27.1 (2026-12-26)
+
+- The site was tried in the engines of Safari and Firefox, and what worked only in Chrome was repaired. A real iPhone has not been tried yet
+- An amount means what you wrote, in every browser. In English, 2,50 became 250 in Safari and 0 in Firefox. Now the page reads the whole of it: 2,50 is two and a half, 50,000 is fifty thousand, and 1.234,50 and 1,234.50 are both 1234.50, typed, corrected or pasted, with the sign of the currency or without. The small arrows inside these fields are gone, and the up and down keys still work
+- When something in such a field is no number, the page names it and asks for one. Stock Trends, 0DTE and GetMyCoat no longer count with zero in its place, and no longer erase the price that was kept. 0DTE and the portfolio of Stock Trends say which number counts until then
+- Stock Trends reads holdings that are pasted with a comma for decimals, such as AAPL 30,5, and tables that have such numbers. Such lines were refused, and a quantity of 0,125 in a table could be read as 125. Where a number can mean two things, such as 1,234 with nothing around it that explains it, the page says how it read it and how to write the other. A line that cannot be read is named, and a comma inside a number that breaks a table is pointed out. A file with trades below the holdings, as Vanguard writes it, is read too, and the page says that the trades are left out
+- Enter in the comparison field of Stock Trends and of Greece News Sites works in Safari, where it only closed the list of suggestions
+- Back and Forward in Stock Trends return to the place on the page where you were, in Safari before 26.2 and Firefox before 147 too
+- tSearch reads a dense page of a PDF to its end in Firefox. Such pages lost their last lines there, and very long ones in Chrome too
+- tSearch in Safari: two fingers on the trackpad of a Mac make the maps larger, the timer rings, and the Chinese zodiac finds its dates. Where the browser wants a press before it may sound, a button asks for it
+- tSearch gives the same answer in every browser for the next marathon, for the companies on the map of owners and for Greek words in capitals. The cards of currencies and coins show "…" and not 0.00 while the amount is no number, or one of another currency
+- GetMyCoat in Safari: the screen stays on from the next tap on when two devices share a night, and photos work in a private window. On an iPhone or iPad the panel for backups says when Safari erases what is saved and how to prevent it. Safari 26 could paint a black box over the top left of the page while the ticket was further down
+- GetMyCoat: Firefox prints no empty second page behind a ticket or a poster. A price or a till that is no number, below zero or too large brings the old one back. The first form keeps what you typed when you change the language
+- Argus copies the link to a list in older versions of Safari too. Safari deletes what a site keeps when it is used for seven days without opening that site: Argus, its lists of places and the files of tSearch now say so
+- A browser that is too old for a page says so, and what to do. Before, parts of the page stayed empty
+- 0DTE says "no answer" in every browser when a source cannot be reached, and not the browser's own words for programmers. With a limit for gamma below zero, the live page lists the sessions before today's too. A stop or a target below 0.05%, asked for in words, is smaller than the form takes, and the page now says that it was not set
+- A message at the bottom of the window lets a press through to the button or the field under it
+- iPhones and iPads: a press on a field or a list no longer enlarges the page, turning the phone no longer enlarges single paragraphs, and a download has a minute for the question that comes before it
+- Phones: a tap on the title in Greek Events opens the event, and in Greece News Sites the name and the address under it each take their own taps. Long names stay clear of the curve, and the names under bars fit again after the phone is turned
+- Lists of choices show whole letters in WebKit on Linux, and a row with a negative number in Filing Search no longer breaks in two in Firefox
+- Dev Env AI names F1 for its commands in Firefox, which keeps Ctrl+Shift+P for a private window. A press into the field of Support Bot chooses the whole question there
+
 ## 4.27.0 (2026-12-26)
 
 - Dev Env AI explains the errors people meet while they write code, and no longer only those of an installation: JavaScript, TypeScript, React, Next.js, Vue, Angular, Python, Django, Flask, FastAPI, pandas, PyTorch, Java, Kotlin, Rust, Go, C, C#, PHP, Laravel, Ruby, phones, git, SSH, Docker, Kubernetes, databases, nginx and the keys of services. Of 148 common messages it explained 7 before, and all of them now

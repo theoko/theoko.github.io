@@ -18,6 +18,11 @@ export function number(s, { greek = false, money = false } = {}) {
   return /^(\d+([.,]\d+)?|[.,]\d+)$/.test(s) ? s.replace(',', '.').replace(/^\./, '0.') : null;
 }
 
+/** What people write beside an amount for a currency when they do not write its code. A sign that several of them use belongs to each: "$" and "dollars", "kr", "λίρες". */
+const DOLLAR = '|dollars?|δολαρι[οα]', MARKS = { USD: `(?:us)?\\$(?:us)?${DOLLAR}`, CAD: `(?:ca?)?\\$(?:ca?)?${DOLLAR}`, AUD: `(?:au?)?\\$${DOLLAR}`, NZD: `(?:nz)?\\$${DOLLAR}`, SGD: `s?\\$${DOLLAR}`, HKD: `(?:hk)?\\$${DOLLAR}`, MXN: '\\$', BRL: 'r?\\$', EUR: '€|euros?|ευρω', GBP: '[£₤]|pounds?|λιρ(?:α|εσ)', TRY: '₺|tl|λιρ(?:α|εσ)', JPY: '[¥￥]', CNY: '[¥￥]', SEK: 'kr\\.?', NOK: 'kr\\.?', DKK: 'kr\\.?', ISK: 'kr\\.?', CZK: 'kc', CHF: 's?fr\\.?', PLN: 'z[lł]', RON: 'lei', HUF: 'ft', INR: '[₹₨]|rs\\.?', ILS: '₪', KRW: '[₩￦]', THB: '฿' };
+/** Whether that, as a folded word, can stand for the currency with this code. */
+export const standsFor = (w, code) => new RegExp(`^(?:${code.toLowerCase()}${MARKS[code] ? `|${MARKS[code]}` : ''})$`).test(w);
+
 export const PARTS = { '½': '1/2', '⅓': '1/3', '⅔': '2/3', '¼': '1/4', '¾': '3/4', '⅛': '1/8', '⅜': '3/8', '⅝': '5/8', '⅞': '7/8' };
 /** "1½" -> "1 1/2", and "12 000" -> "12000". */
 export const plain = s => s.replace(/(\d)?\s*([½⅓⅔¼¾⅛⅜⅝⅞])/g, (_, a, c) => (a ? a + ' ' : '') + PARTS[c]).replace(/(?<![\d.,/])([1-9]\d{0,2})((?:[ \u00a0\u202f]\d{3})+)(?![\d/]|[.,]\d{3}| \d)/g, (_, a, b) => a + b.replace(/\s/g, ''));

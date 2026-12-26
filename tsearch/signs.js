@@ -22,7 +22,7 @@ export const ANIMALS = [['Rat', 'Ποντίκι', 'rat|mouse|ποντικ(?:ι|�
 const STUFF = [['Metal', 'μέταλλο'], ['Water', 'νερό'], ['Wood', 'ξύλο'], ['Fire', 'φωτιά'], ['Earth', 'γη']], animal = y => ((y - 4) % 12 + 12) % 12, stuff = y => STUFF[Math.floor((y % 10) / 2)];
 let moon; const lunar = () => (moon ??= new Intl.DateTimeFormat('en-u-ca-chinese-nu-latn', { timeZone: 'UTC', year: 'numeric', month: 'numeric', day: 'numeric' }));
 /** The first day of the Chinese year that begins in a year of ours, from the published dates or by the calendar of the browser, or '' where it has none. */
-export function newYear(y) { if (LUNAR[y]) return `${y}-${LUNAR[y]}`; try { for (let t = Date.UTC(y, 0, 20); t < Date.UTC(y, 1, 23); t += DAY) { const p = {}; for (const x of lunar().formatToParts(t)) p[x.type] = x.value; if (p.month === '1' && p.day === '1' && +p.relatedYear === y) return new Date(t).toISOString().slice(0, 10); } } catch { /* a browser without that calendar */ } return ''; }
+export function newYear(y) { if (LUNAR[y]) return `${y}-${LUNAR[y]}`; try { for (let t = Date.UTC(y, 0, 20); t < Date.UTC(y, 1, 23); t += DAY) { const p = {}; for (const x of lunar().formatToParts(t)) p[x.type] = x.value; if (+p.month === 1 && +p.day === 1 && +p.relatedYear === y) return new Date(t).toISOString().slice(0, 10); } } catch { /* a browser without that calendar */ } return ''; }
 
 // ---------- the generations ----------
 /** [name, Greek, how people write it, first year of birth, last one]. The last two have no agreed borders. */

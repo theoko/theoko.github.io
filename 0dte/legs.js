@@ -57,5 +57,5 @@ export function first(rows, kind) { if (!rows.length) return null; const miss = 
 export const TRADING = 252 * 6.5;
 export function made({ F, vol, hours, step, half = 0 }, now) {
   const T = hours / TRADING, expiry = now + T * YEAR, reach = Math.min(60, Math.max(8, Math.ceil(4 * vol * Math.sqrt(T) * F / step))), mid = Math.round(F / step), rows = [];
-  for (let i = mid - reach; i <= mid + reach; i++) { const K = +(i * step).toFixed(6); if (K > 0) for (const type of ['put', 'call']) { const mark = price({ type, S: F, K, T, iv: vol }), bid = mark - half; rows.push({ expiry, K, type, iv: vol, F, mark, bid: bid > 0 ? bid : null, ask: mark + half }); } } return rows;
+  for (let i = -reach; i <= reach; i++) { const K = +((mid + i) * step).toFixed(6); if (K > 0) for (const type of ['put', 'call']) { const mark = price({ type, S: F, K, T, iv: vol }), bid = mark - half; rows.push({ expiry, K, type, iv: vol, F, mark, bid: bid > 0 ? bid : null, ask: mark + half }); } } return rows;
 }

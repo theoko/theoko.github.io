@@ -21,7 +21,7 @@ const copy = async (s, el) => { try { await navigator.clipboard.writeText(s); to
 const box = (c, cut) => h('div', { class: 'cmd' }, h('pre', {}, c.split('\n').map((l, i) => [i ? '\n' : '', h('span', {}, cut(l))])), btn('Copy', () => copy(c), ' sm', { 'aria-label': `Copy: ${c.split('\n')[0].slice(0, 60)}` })), cmd = c => box(c, l => (/ /.test(l) ? words(l) : l)), code = c => box(c, l => l);
 const and = l => (l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l.join('')), unrun = n => (n === 1 ? 'This page does not run it.' : 'This page runs none of them.');
 /** For a press that takes a while: a second one does nothing, and the button keeps the focus, which a disabled one would lose. */
-const once = f => async e => { const b = e.currentTarget; if (b.ariaDisabled === 'true') return; b.ariaDisabled = 'true'; try { await f(e); } finally { b.ariaDisabled = null; } };
+const once = f => async e => { const b = e.currentTarget; if (b.getAttribute('aria-disabled') === 'true') return; b.setAttribute('aria-disabled', 'true'); try { await f(e); } finally { b.removeAttribute('aria-disabled'); } };
 /** How somebody starts a script that is saved. Windows runs no script file without being told to. */
 const runs = name => [h('p', {}, 'Run it in the folder where you saved it. The first line goes to Downloads, if your browser saves there:'), cmd(os === 'win' ? `cd $HOME\\Downloads\npowershell -ExecutionPolicy Bypass -File .\\${name}` : `cd ~/Downloads\nbash ${name}`)];
 /** Every step is written down, so nothing happens unseen. */
@@ -157,7 +157,7 @@ function palette() {
   inp.oninput = list; inp.onkeydown = e => { const m = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (m) { e.preventDefault(); on = (on + m + items.length) % items.length; show(); } else if (e.key === 'Enter') { e.preventDefault(); run(on); } };
   d.addEventListener('close', () => d.remove()); d.addEventListener('click', e => { if (e.target === d) d.close(); }); document.body.append(d); d.showModal(); list(); inp.focus();
 }
-$('#keys').textContent = mac ? '⇧⌘P' : 'Ctrl+Shift+P'; $('#find').onclick = palette; addEventListener('keydown', e => { if (e.key === 'F1' || ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'p')) { e.preventDefault(); palette(); } });
+$('#keys').textContent = /firefox/i.test(navigator.userAgent) ? 'F1' : mac ? '⇧⌘P' : 'Ctrl+Shift+P'; /* Firefox keeps the other one for a private window */ $('#find').onclick = palette; addEventListener('keydown', e => { if (e.key === 'F1' || ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'p')) { e.preventDefault(); palette(); } });
 
 // ---------- what the computer already has ----------
 const human = d => new Date(d + 'T12:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });

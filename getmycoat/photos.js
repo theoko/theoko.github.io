@@ -18,7 +18,7 @@ export async function shrink(file) {
 const done = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 let db; const open = () => (db ||= new Promise((ok, no) => { const r = indexedDB.open(NAME, 1); r.onupgradeneeded = () => r.result.createObjectStore(STORE); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }).catch(e => { db = null; throw e; }));
 const on = async (mode, f) => { const tx = (await open()).transaction(STORE, mode), r = f(tx.objectStore(STORE)), end = new Promise((ok, no) => { tx.oncomplete = ok; tx.onabort = tx.onerror = () => no(tx.error); }), v = r && (await done(r)); await end; return v; };
-/** The photos of the venue's own coats. */
-export const kept = { get: id => on('readonly', s => s.get(id)), put: (id, blob) => on('readwrite', s => s.put(blob, id)), drop: ids => (ids.length ? on('readwrite', s => { for (const id of ids) s.delete(id); }) : Promise.resolve()), ids: async () => (await on('readonly', s => s.getAllKeys())) || [] };
+/** The photos of the venue's own coats. They are kept as plain bytes, because a private window of Safari refuses to keep a picture. An older photo was kept as a picture and still opens. */
+export const kept = { get: async id => { const v = await on('readonly', s => s.get(id)); return v instanceof ArrayBuffer ? new Blob([v], { type: 'image/jpeg' }) : v; }, put: async (id, blob) => { const v = await blob.arrayBuffer(); return on('readwrite', s => s.put(v, id)); }, drop: ids => (ids.length ? on('readwrite', s => { for (const id of ids) s.delete(id); }) : Promise.resolve()), ids: async () => (await on('readonly', s => s.getAllKeys())) || [] };
 /** The photos of a practice night, which end with the page. */
 export function loose() { const m = new Map(); return { get: async id => m.get(id), put: async (id, b) => { m.set(id, b); }, drop: async ids => { for (const id of ids) m.delete(id); }, ids: async () => [...m.keys()] }; }

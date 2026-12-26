@@ -4,7 +4,7 @@ import { loadData } from '../assets/lib/data.js';
 import { answerPress } from './press.js';
 
 let list = null; const read = () => { list ??= loadData('greek-news/index.json'); list.catch(() => { list = null; }); return list; };
-const app = (place, about) => { const q = new URLSearchParams(Object.entries({ place, about }).filter(x => x[1])); return `../greece-news-sites/${q.size ? '?' + q : ''}`; };
+const app = (place, about) => { const q = new URLSearchParams(Object.entries({ place, about }).filter(x => x[1])); return `../greece-news-sites/${String(q) && '?' + q}`; };
 
 export const pressCard = ({ gone, say, big, note, link }) => ({
   press: (q, box) => {

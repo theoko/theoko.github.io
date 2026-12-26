@@ -1,5 +1,5 @@
 // The put finder: puts under what insiders paid, with odds from how much each share moved over the last year.
-import { h, fill } from '../assets/lib/dom.js';
+import { decimal, h, fill, unread } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js'; import { moves as loadMoves } from './gauge-page.js'; import { marketDay } from '../assets/lib/day.js';
 import { finder, put, LEVELS } from './puts.js';
 import { ask, leapsFile } from './results-live.js'; import { record, warn } from './results.js';
@@ -26,12 +26,12 @@ function verdict(x, m) {
   return `${says}, about what last year showed.`;
 }
 function card({ g, m, K }, { title }) {
-  const S = g.p, bid = h('input', { type: 'number', step: 'any', min: 0, inputmode: 'decimal', placeholder: 'none', 'aria-label': `Bid at your broker for ${g.t}` }), box = h('div', { class: 'stack' });
+  const S = g.p, bid = decimal({ placeholder: 'none', 'aria-label': `Bid at your broker for ${g.t}` }), box = h('div', { class: 'stack' });
   const draw = () => {
     const b = +bid.value > 0 ? +bid.value : null, x = put({ S, K, vol: m[0] / 100, days: set.days, bid: b });
     const figures = [[`Strike, ${pc(x.under)} lower`, usd(K, K % 1 ? 2 : 0)], [b ? 'You get' : 'Worth about', usd(x.get)], ['Return a week', pc(x.week, 2)], ['Ends under it', pc(x.odds)]];
     fill(box, h('div', { class: 'putfig' }, figures.map(([k, v]) => h('div', {}, h('small', {}, k), h('b', {}, v)))),
-      h('p', { class: 'muted small' }, `For one contract you set aside ${usd(x.cash, 0)} and lose money under ${usd(x.even)}. Its price swings by about ${m[0]}% in a year, up and down.`), b && h('p', { class: 'small' }, verdict(x, m)));
+      h('p', { class: 'muted small' }, `For one contract you set aside ${usd(x.cash, 0)} and lose money under ${usd(x.even)}. Its price swings by about ${m[0]}% in a year, up and down.`), (b || bid.unread) && h('p', { class: 'small' }, unread(bid) || verdict(x, m)));
   };
   bid.addEventListener('input', draw); draw();
   const due = h('p', { class: 'due small muted' }, 'Asking the SEC when its next results are due'), S0 = 1 - K / S;

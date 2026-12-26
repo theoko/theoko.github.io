@@ -1,5 +1,5 @@
 if (!document.querySelector('.site-bar')) throw new Error('module script: this page is older than its files');
-import { $, $$, h, fill, toast, download, pct } from '../assets/lib/dom.js';
+import { $, $$, decimal, h, fill, toast, download, pct, unread } from '../assets/lib/dom.js';
 import { lineChart, barChart, candleChart } from '../assets/lib/chart.js';
 import { toCsv } from '../assets/lib/csv.js';
 import { chain, gammaByStrike, gammaProfile } from '../assets/lib/deribit.js';
@@ -20,7 +20,14 @@ import * as runsPage from './runs-page.js'; import * as askBox from './ask-box.j
 import { byCalm, spacing } from './rules.js'; import { compact, money, price } from './live.js';
 
 const S = { bars: null, days: null, lost: '', label: '', notes: null, gexText: null, results: null, cfg: null, key: '', sub: {} };
-const num = id => { const v = $(id).value.trim(); return v === '' ? null : +v; };
+/** The number in a field of the form. While what stands there is none, the last one that counted does, and never zero in its place. What was typed stays in the field, marked. */
+const FIELDS = ['#stop', '#target', '#mult', '#cost', '#maxOrb', '#chop', '#seed'], fine = id => $(id).validity.valid && !$(id).unread, first = id => (id === '#mult' && $('#sizeUnit').value !== 'cash' ? '5' : $(id).defaultValue);
+let good = {}, warned = null; const num = id => { const v = fine(id) ? $(id).value : good[id] ?? first(id); return v === '' ? null : +v; };
+/** A number counts from when somebody leaves its field or the test runs. The live page reads the form every second, also while a number is typed or deleted, and what stands there then is none to go back to. */
+const hold = () => { for (const id of FIELDS) if (fine(id)) good[id] = $(id).value; };
+for (const id of FIELDS) { $(id).addEventListener('change', hold); $(id).addEventListener('input', () => warned?.remove()); }
+/** The fields that hold no number, and what counts in the place of each. */
+const amiss = () => FIELDS.filter(id => !fine(id) && !$(id).parentNode.hidden).map(id => { const v = num(id); return `“${$(id).closest('label').firstChild.data.split(':')[0]}”: ${$(id).validationMessage} Until then ${v == null ? 'there is no limit' : `${v} counts`}.`; });
 const RESULT = { TRADED: 'Traded', NO_BREAKOUT: 'No breakout', GEX_FILTERED: 'Skipped: gamma', FILTERED: 'Skipped: filter' };
 /** The download keeps the word that it always had, so that sheets which count by it go on working. */
 const FILED = { ...RESULT, GEX_FILTERED: 'Skipped: GEX' };
@@ -30,13 +37,15 @@ function config() {
   return { ...E.DEFAULTS, direction: $('#direction').value || null, stopPct: num('#stop') / 100, targetPct: num('#target') / 100, maxOrbRange: pct ? null : cap, maxOrbPct: pct && cap ? cap / 100 : null,
     chopThreshold: chop == null ? Infinity : chop * 1e9, directionalGex: $('#dirgex').checked, ...($('#skipnews').checked && { skipNews: true }), ...(cash ? { cash: num('#mult') } : { multiplier: num('#mult') }), costPerTrade: num('#cost') || 0, fill: $('#fill').value };
 }
+/** Everything that the form asks for. */
+const asks = () => JSON.stringify([config(), ['#source', '#span', '#seed', '#zone'].map(id => $(id).value)]);
 function gex(cfg) { const g = new E.Gex(cfg); if (S.gexText) g.load(S.gexText); return g; }
 
 /** Reads the picked bars. Throws STALE when another source was picked while these were loading, so an answer that comes late never replaces a newer one. */
 const STALE = new Error('Another source was picked.');
 async function loadBars(status, again = false) {
   const src = $('#source').value, file = $('#csv').files[0];
-  const key = src === 'csv' ? `csv:${file?.name}:${file?.size}:${file?.lastModified}:${$('#zone').value}` : src === 'sim' ? 'sim:' + $('#seed').value : `${src}:${$('#span').value}`;
+  const key = src === 'csv' ? `csv:${file?.name}:${file?.size}:${file?.lastModified}:${$('#zone').value}` : src === 'sim' ? 'sim:' + num('#seed') : `${src}:${$('#span').value}`;
   S.want = key; if (S.key === key && S.bars && !S.kept && !again) return; if (S.load?.key !== key) { const p = readBars(key, src, file, status, again).finally(() => { if (S.load?.p === p) S.load = null; }); S.load = { key, p }; } return S.load.p; // two pages that ask for the same prices share one download
 }
 async function readBars(key, src, file, status, again) {
@@ -109,7 +118,8 @@ function paint(still) {
 /** The rule on every session. `days` and `results` hold those that were over when the prices were read, and all pages count from them: a page that stays open past the close has only a part of that day. A session that still runs stands only in `all` and `rows`, for the first screen. */
 function work() { const over = E.closed(S.all, S.read); S.days = over.size ? over : S.all; S.rows = E.runBacktest(S.all, gex(S.cfg), S.cfg); S.results = S.rows.filter(r => S.days.has(r.date)); }
 async function run() {
-  const say = t => { homePage.wait(t); if (OUT[page]) busy($(OUT[page]), t); }, again = S.results || S.lost; S.lost = ''; $('#ruleNow').textContent = rules(config()); say('Asking for prices'); $('#said').textContent = 'Loading prices';
+  hold(); warned?.remove(); const odd = amiss(), told = [S.tell, ...odd].filter(Boolean).join(' '); S.tell = ''; if (told) toast(told, 9000); warned = odd.length ? $('.toast') : null;
+  const say = t => { homePage.wait(t); if (OUT[page]) busy($(OUT[page]), t); }, again = S.results || S.lost; S.lost = ''; S.asks = asks(); $('#ruleNow').textContent = rules(config()); say('Asking for prices'); $('#said').textContent = 'Loading prices';
   try { await loadBars(say); S.cfg = config(); work(); } catch (e) { if (e === STALE) return; S.lost = live() ? `The exchanges that this page asks do not answer (${e.message.replace('No exchange answered: ', '')}). The rule still works on simulated prices or on your own file.` : e.message; }
   $('#fileSaid').textContent = $('#source').value === 'csv' ? S.lost || taken() : ''; const drawn = !['gamma', 'live', 'legs'].includes(page) && paint();
   // What was pressed may have gone with the old results.
@@ -259,7 +269,7 @@ async function spread() {
     ['exp', 'Break-even', box => fill(box, h('p', { class: 'muted' }, `What you would have to be paid for the wins to cover the losses, from the prices alone. It is counted for a gap between the strikes of ${pct(WIDTH, 2)} of the price.`), h('div', { class: 'grid2' }, [0.0025, 0.005].map(c => { const y = E.spreadExpectancy(r, c, WIDTH), idx = E.spreadExpectancy(r, c, IDX).breakeven; return h('div', { class: 'panel stack' }, h('h3', {}, `${pct(c, 2)} below the price`), h('div', { class: 'stats' }, stat('Ends below the strike', pct(y.pBreach)), stat('Pay needed to break even', pct(y.breakeven), 'of the gap between the strikes')), h('p', { class: 'muted' }, `With 25 points between the strikes, on an S&P 500 at 7,000, it is ${pct(idx)}, or ${money(idx * 2500)} of the $2,500.`)); })), h('p', { class: 'muted' }, `A narrower gap needs a larger share, and 25 points on an S&P 500 at 7,000 are only ${pct(IDX, 2)} of the price. The numbers for them assume that the index moves as these prices did. If you are offered more than the pay needed, the trade was worth more than it cost on these days, before commissions. Under “Your price” you can set a gap of your own.`))],
     S.live && ['priced', 'At option prices', priced(late)],
     ['mine', 'Your price', box => {
-      const res = h('div', { class: 'page' }), inp = (k, label, a) => h('label', { class: 'f' }, label, h('input', { type: 'number', step: 'any', value: ask[k], ...a, oninput: e => { ask[k] = e.target.value === '' ? NaN : +e.target.value; go(); } })), go = () => { const c = ask.cushion / 100, w = ask.width / 100, cr = ask.credit / 100; if (!(w > 0) || !(c >= 0) || !(cr >= 0)) return fill(res, h('div', { class: 'note' }, 'Fill in all three numbers.')); const y = E.spreadExpectancy(r, c, w), ev = y.ev(cr); fill(res, h('div', { class: 'stats' }, stat('Ends below the short strike', pct(y.pBreach)), stat('Full loss', pct(y.pMax)), stat('Pay needed to break even', pct(y.breakeven), 'of the gap'), stat('Average result', `${ev >= 0 ? '+' : '−'}${pct(Math.abs(ev))}`, 'of the gap, at your price', ev > 0 ? 'good' : 'bad'))); };
+      const res = h('div', { class: 'page' }), inp = (k, label, a) => h('label', { class: 'f' }, label, decimal({ value: ask[k], ...a, oninput: e => { ask[k] = e.target.value === '' ? NaN : +e.target.value; go(); } })), go = () => { const c = ask.cushion / 100, w = ask.width / 100, cr = ask.credit / 100, odd = unread(box); if (odd) return fill(res, h('div', { class: 'note' }, odd)); if (!(w > 0) || !(c >= 0) || !(cr >= 0)) return fill(res, h('div', { class: 'note' }, 'Fill in all three numbers.')); const y = E.spreadExpectancy(r, c, w), ev = y.ev(cr); fill(res, h('div', { class: 'stats' }, stat('Ends below the short strike', pct(y.pBreach)), stat('Full loss', pct(y.pMax)), stat('Pay needed to break even', pct(y.breakeven), 'of the gap'), stat('Average result', `${ev >= 0 ? '+' : '−'}${pct(Math.abs(ev))}`, 'of the gap, at your price', ev > 0 ? 'good' : 'bad'))); };
       fill(box, h('div', { class: 'grid2' }, inp('cushion', 'Strike you sell: % below the price', { min: 0 }), inp('width', 'Gap between the strikes, % of the price', { min: 0.05 }), inp('credit', 'What you are paid, % of the gap', { min: 0, max: 100 })), res, h('p', { class: 'muted' }, 'This knows only where the price ended. What you are really paid, the spread and commissions decide whether the trade is worth taking. ', h('a', { href: '#legs' }, 'See what a spread pays right now'))); go();
     }]]);
   const near = E.byCushion(r, [0.0025])[0];
@@ -278,7 +288,7 @@ const priced = late => async box => {
 };
 
 // ---------- forward test ----------
-askBox.setup({ S, config, live: () => live(), run, show: (view, day) => { if (view === 'file') return ownFile(); if (view === 'rules' || view === 'live') { location.hash = view; return; } if (day) openDay(day); else askFor(view); render(); } });
+askBox.setup({ S, config, num, live: () => live(), run, show: (view, day) => { if (view === 'file') return ownFile(); if (view === 'rules' || view === 'live') { location.hash = view; return; } if (day) openDay(day); else askFor(view); render(); } });
 homePage.setup({ config, openDay, drawnFrom, basis, ask: askFor });
 forward.setup({ state: S, stat, grid, busy, rules, change, instead, ask: askFor });
 movesPage.setup({ stat, grid, busy, basis, change, silent });
@@ -340,9 +350,9 @@ $('#span').onchange = run; $('#data').onclose = e => { if (document.activeElemen
 $('#csv').onchange = run; $('#zone').onchange = () => { if ($('#csv').files[0]) run(); }; $('#seed').onchange = run;
 $('#gex').onchange = async e => {
   const f = e.target.files[0]; if (!f) { S.gexText = null; return; }
-  try { const F = await import('./files.js'), t = F.plainGex(await F.textOf(f)), n = new E.Gex().load(t); S.gexText = t; if ($('#chop').value === '') $('#chop').value = 1; toast(`${homePage.many(n, 'day')} of gamma exposure loaded.`); } catch (x) { S.gexText = null; e.target.value = ''; toast(x.message); }
+  try { const F = await import('./files.js'), t = F.plainGex(await F.textOf(f)), n = new E.Gex().load(t); S.gexText = t; if (num('#chop') == null) $('#chop').value = 1; toast(`${homePage.many(n, 'day')} of gamma exposure loaded.`); } catch (x) { S.gexText = null; e.target.value = ''; toast(x.message); }
 };
-$('#preset').onclick = () => { $('#direction').value = 'SHORT'; $('#stop').value = 0.5; $('#target').value = 1; units(); $('#maxOrb').value = live() ? 0.5 : 30; $('#chop').value = S.gexText ? 1 : ''; $('#dirgex').checked = $('#skipnews').checked = false; S.at ||= 'answer'; if (!S.gexText) toast('The gamma limit stays off until you load a gamma file. The estimate calls gamma low only after a wide opening range, and the cap allows only narrow ones.', 9000); run(); };
+$('#preset').onclick = () => { $('#direction').value = 'SHORT'; $('#stop').value = 0.5; $('#target').value = 1; units(); $('#maxOrb').value = live() ? 0.5 : 30; $('#chop').value = S.gexText ? 1 : ''; $('#dirgex').checked = $('#skipnews').checked = false; S.at ||= 'answer'; if (!S.gexText) S.tell = 'The gamma limit stays off until you load a gamma file. The estimate calls gamma low only after a wide opening range, and the cap allows only narrow ones.'; run(); };
 $('#form').onsubmit = e => { e.preventDefault(); askFor('answer'); run(); };
 srcUi();
 
@@ -369,4 +379,5 @@ $('.skip').onclick = e => { e.preventDefault(); scrollTo(0, 0); land($(`[data-pa
 document.addEventListener('visibilitychange', refresh); setInterval(() => (page === 'home' || OF_TODAY.includes(page)) && refresh(), 3e4);
 addEventListener('hashchange', open); $('[data-panel=home]').addEventListener('animationend', e => e.target.classList.remove('rise')); 
 // After Back from another page of the site the browser looks for the old place before the prices are here, so this page keeps it itself.
-const place = performance.getEntriesByType('navigation')[0]?.type === 'back_forward' && history.state?.y, drawn = Promise.all([open(), run()]); if (place) back(drawn, place); addEventListener('pagehide', () => history.replaceState({ y: scrollY }, ''));
+const place = performance.getEntriesByType('navigation')[0]?.type === 'back_forward' && history.state?.y, drawn = Promise.all([open(), run()]); if (place) back(drawn, place); addEventListener('pagehide', () => history.replaceState({ y: scrollY, good }, ''));
+addEventListener('pageshow', e => { if (e.persisted) return; good = { ...history.state?.good }; hold(); if (asks() !== S.asks || amiss().length) { srcUi(); run(); } }); // Chrome puts what was typed before into the form only now, and what counted in the place of an odd text the page has kept itself

@@ -42,23 +42,71 @@ export function again(box, draw) {
 }
 
 /**
- * Chrome in English throws the comma of a field for numbers away, so that "2,50" becomes 250. Where the comma was lost, a point takes its place. A browser that reads the comma itself is left alone,
- * and so is one that keeps it and says that the field is wrong. Fields for whole numbers have no step="any" and no point.
- * With three digits behind it the comma was one for thousands, and its point goes again: "50,000" is fifty thousand.
+ * What a number means that somebody wrote, as plain text: "2,50", "1.234,50", "1,234.50", "€ 1 200", "200,-". Null when it is no number. Of two signs the last one divides, and one that comes twice is for thousands.
+ * A single sign with three digits behind it is for thousands where people write them so: a comma in English, a point in Greek, and both for money, which has no third decimal. tsearch/figures.js reads a
+ * question in the same way. `comma`: the browser itself is in a language that divides with a comma. Of words it knows only names of money, without regard to capitals and accents: "5 M€", "100k", "50¢" and
+ * "250 GBp" (pence) are not what their digits say. `mine` says of such a name or sign whether it belongs into the field. A sign behind the last digit is none of the number, as in "it costs 2.50, or".
  */
-let asks = false, pointed = null;
-function comma(e) {
-  const i = e.target, said = e.data ?? ''; if (i?.type !== 'number' || i.step !== 'any') return; if (said.includes('.')) pointed = null; if (!said.includes(',')) return; const was = i.value, lost = () => !i.validity.badInput;
-  if (said === ',') return void setTimeout(() => { if (i === document.activeElement && i.value === was && lost() && !was.includes('.')) { asks = true; document.execCommand('insertText', false, '.'); asks = false; } });
-  const m = /^[^\d,.]*(\d+),(\d{1,2})\D*$/.exec(said); if (m) setTimeout(() => { if (i.value === m[1] + m[2] && lost()) put(i, `${m[1]}.${m[2]}`); });
+const SOME = '(?:us|can?|au|nz|hk|[acrs])?', NAME = `(${SOME}(?![¢￠])\\p{Sc}${SOME}|a(?:da|ud|vax)|b(?:nb|rl|tc)|c(?:ad|hf|ny|zk)|dkk|doge|dot|eth|eur|gbp|hkd|huf|ils|inr|isk|jpy|krw|link|ltc|mxn|nok|nzd|pln|ron|sek|sgd|sol|thb|trx|try|usd[ct]?|xrp|zar|(?:euro|dollar|pound|bitcoin)s?|ευρω|δολαρι[οα]|λιρ(?:α|εσ)|(?:s?fr|kr|rs)\\.?|ft|kc|lei|tl|z[lł]|%)`;
+const WRITTEN = new RegExp(`^${NAME}?\\s*([-+]?)\\s*${NAME}?\\s*([.,]?\\d(?:[\\d.,]*\\d)?)[.,;]?(?:\\s*${NAME}[.,;]?)?$`, 'u'), UNSEEN = /[\p{Mn}\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/gu, BLANKS = /^(\D*[1-9]\d{0,2})((?:[ \u00a0\u2000-\u200a\u202f'’‘ʼ´`′]\d{3})+)(?!\d)/;
+const grouped = (s, sign) => (sign === '.' ? /^[1-9]\d{0,2}(\.\d{3})+$/ : /^[1-9]\d{0,2}(,\d{3})+$|^[1-9]\d?(,\d\d)+,\d{3}$/).test(s); // the last one is how India writes them: 1,50,000
+export function meant(text, { greek = false, money = false, comma = greek, mine } = {}) {
+  const s = String(text).replace(/GBp/, '¢').normalize('NFD').replace(UNSEEN, '').trim().toLowerCase().replace(/ς/g, 'σ').replace(/[\p{Pd}−]/gu, '-').replace(/([.,])--?(?![\d-])/, (_, d) => d + '00').replace(BLANKS, (_, a, b) => a + b.replace(/\D/g, '')), finite = n => (Number.isFinite(+n) ? n : null); if (/^[-+]?(\d+\.?\d*|\.\d+)e[-+]\d+$/.test(s)) return finite(s); // as a script writes it. In a chat "2e50" is 2 euros 50
+  const [, a, minus, b, x, c] = WRITTEN.exec(s) || []; if (!x || (mine && [a, b, c].some(w => w && !mine(w)))) return null; const less = minus === '-' ? '-' : '', at = Math.max(x.lastIndexOf('.'), x.lastIndexOf(',')); if (at < 0) return finite(less + x);
+  const sign = x[at], whole = x.slice(0, at), part = x.slice(at + 1), digits = whole.replace(/[.,]/g, ''), other = sign === '.' ? ',' : '.';
+  if (whole.includes(sign)) return grouped(x, sign) ? finite(less + digits + part) : null; if (whole.includes(other) && !grouped(whole, other)) return null;
+  if (part.length === 3 && /^[1-9]\d{0,2}$/.test(whole) && (money || (sign === '.' ? greek : !comma || part === '000'))) return less + digits + part;
+  return finite(`${less}${digits || 0}.${part}`);
 }
-/** As if it had been typed. A value that a script sets is no change for the browser, and a field that is saved when somebody leaves it would not be saved. */
-const put = (i, v) => { i.focus(); i.select(); document.execCommand('insertText', false, v); };
-function thousands(e) {
-  const i = e.target; if (asks) { pointed = i; return; } // a browser that has kept its comma takes no point and tells nothing here
-  if (i === pointed && /^\d$/.test(e.data) && /^-?[1-9]\d*\.\d{3}$/.test(i.value)) { pointed = null; put(i, i.value.replace('.', '')); }
+/**
+ * A field for a number that may have a fraction. The browsers' own kind loses a comma: in English, "2,50" becomes 250 in Chrome and Safari and nothing in Firefox, and no page can see what stands in the field.
+ * This is a field for text, read as a whole. Its `value` is the number, with a point, or '' when there is none, and `unread` is the text when that is something else than a number. In a page's HTML it is an
+ * <input inputmode="decimal">, or <input data-signed> when it may be below zero: the keys that an iPhone shows for decimals have no minus. `min` and `max` are for the form that sends it.
+ * Whoever leaves the field with something in it that it does not take is told so, and the field is marked. A page that counts while somebody types asks for `unread`, so that it does not count with nothing.
+ * It hears `change` once for every step of an arrow key, as from the browsers' own fields, and when somebody leaves the field after an edit that the browser says nothing about.
+ * `text` is what somebody had typed already, a number or not, for a page that is drawn anew.
+ */
+export function decimal({ value, text, min, max, signed, money, mine, ...more } = {}) { const i = h('input', { [signed ? 'data-signed' : 'inputmode']: signed ? '' : 'decimal', ...more, value: text }); reads(i, { min, max, signed, money, mine }); if (value != null && !text) i.value = value; return i; }
+/** What is wrong with `box`, or with the first field in it, that holds a text and no number, in the words that the browser shows there too, or ''. A page that counts while somebody types says this in place of the result. */
+export const unread = box => [box, ...$$('input', box)].find(i => i.unread || i.validity?.badInput)?.validationMessage || '';
+const typed = globalThis.HTMLInputElement && Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value'), COMMA = new Intl.NumberFormat().format(1.5).includes(',');
+function reads(i, { min, max, signed, money, mine }) {
+  if (!typed || 'unread' in i) return i; const own = new Map([['', '']]); let last, spoken, cells = false, hand = false, told = null; // own: the texts that a script or an arrow key wrote, and what each one meant, so that it comes back as it was. spoken: the text that the page knows of, from the last change event or because a script wrote it
+  const text = () => typed.get.call(i), greek = () => /^el/.test((i.closest('[lang]') || document.documentElement).lang), as = v => (greek() ? String(v).replace('.', ',') : String(v)), say = (en, el) => (greek() ? el : en), writes = v => { const s = as(v); own.set(s, v); return s; };
+  const value = () => own.get(text()) ?? meant(text(), { money, mine, greek: greek(), comma: greek() || COMMA }) ?? '', odd = () => (value() === '' ? text().trim() : '');
+  const check = () => { const v = value(); const s = odd(), cut = s.length > 40 ? s.slice(0, 40) + '…' : s; i.setCustomValidity(s ? say(`A number is needed in place of “${cut}”, such as 2.50.`, `Στη θέση του «${cut}» χρειάζεται ένας αριθμός, όπως 2,50.`) : i.required && v === '' && text() ? say('A number is needed here, such as 2.50.', 'Εδώ χρειάζεται ένας αριθμός, όπως 2,50.') : v && +v < min ? say(`The smallest number here is ${min}.`, `Ο μικρότερος αριθμός εδώ είναι ${as(min)}.`) : v && +v > max ? say(`The largest number here is ${max}.`, `Ο μεγαλύτερος αριθμός εδώ είναι ${as(max)}.`) : ''); };
+  Object.defineProperties(i, { unread: { get: odd }, value: { get: value, set(v) {
+    const was = text(); typed.set.call(i, writes(v == null || String(v).trim() === '' || !Number.isFinite(+v) ? '' : String(v)));
+    if (text() !== was) { if (hand && globalThis.navigator?.userAgentData) { i.type = 'tel'; i.removeAttribute('type'); } hand = false; } // Ctrl+Z in Chrome would put what somebody had deleted next to this number: 200200. Another kind of field, for a moment, ends that history.
+    last = spoken = text(); check();
+  } } });
+  i.addEventListener('input', () => {
+    hand = true; told?.remove(); told = null; const s = text(), was = own.get(last), rest = was && s && last.startsWith(s) ? was.slice(0, s.length).replace(/\.$/, '') : ''; if (rest && Number.isFinite(+rest)) own.set(s, rest); // 12.3456 from a script, and one digit less: still 12.345
+    if (cells) own.set(s, ''); cells = false; last = s; check();
+  }, true); last = spoken = text(); check();
+  i.addEventListener('paste', e => { cells = /\d\s*[\t\r\n]\s*[-+.,\d]/.test(e.clipboardData?.getData('text/plain') || ''); if (cells) setTimeout(() => { cells = false; }); }); // two cells or two lines are not one number, and the browser puts a blank between them
+  const tell = () => i.dispatchEvent(new Event('change', { bubbles: true }));
+  // The browsers compare with the text that they spoke of last. None of them knows what an arrow key or a script wrote since, so on leaving the field they say again what the page knows, or nothing about what it does not know.
+  // To say it twice would save an old number over a newer one that has come from another device.
+  i.addEventListener('change', e => { const s = text(); if (e.isTrusted && s === spoken) return e.stopImmediatePropagation(); spoken = s; if (i.validationMessage && s.trim()) { toast(i.validationMessage); told = $('.toast'); } }, true);
+  i.addEventListener('blur', () => { if (text() !== spoken && document.activeElement !== i) tell(); }); // while another tab or program is in front, the field stays the active one: the number may be half written
+  if (i.isConnected) { const was = text(); addEventListener('pageshow', () => { if (text() !== was) i.dispatchEvent(new Event('input', { bubbles: true })); }, { once: true }); } // on the way back, Chrome puts what was typed into the fields of the HTML only when the scripts have run
+  i.addEventListener('keydown', e => { // one up or down, as in the browsers' own fields
+    const by = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (!by || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || odd()) return; e.preventDefault();
+    const v = value(), to = +(+v + by).toFixed((v.split('.')[1] || '').length), s = writes(String(Math.min(max ?? Infinity, Math.max(min ?? (signed ? -Infinity : 0), to)))); if (s !== text()) { i.select(); document.execCommand('insertText', false, s); tell(); }
+  });
+  return i;
 }
-if (typeof document !== 'undefined') { document.addEventListener?.('beforeinput', comma); document.addEventListener?.('input', thousands); document.addEventListener?.('focusout', () => { pointed = null; }); }
+if (typed) for (const i of $$('input[inputmode=decimal],input[data-signed]')) reads(i, { min: i.dataset.min, max: i.dataset.max, signed: 'signed' in i.dataset, money: 'money' in i.dataset });
+
+/** For a field with a list of suggestions. Safari takes Enter to close that list and does not send the form, so then it is sent here. */
+export function sends(i) {
+  i.addEventListener('keydown', e => {
+    const { form, value: was } = i; if (e.key !== 'Enter' || e.isComposing || !form || !was) return; let sent = false; const heard = () => { sent = true; };
+    form.addEventListener('submit', heard, { once: true }); setTimeout(() => { form.removeEventListener('submit', heard); if (!sent && i.value === was) form.requestSubmit(); }, 80);
+  });
+  return i;
+}
 
 export function toast(msg, ms = 3200) {
   $('.toast')?.remove();
@@ -71,7 +119,7 @@ export function download(name, text, type = 'text/plain') {
   const url = URL.createObjectURL(new Blob([text], { type }));
   const a = h('a', { href: url, download: name });
   document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  setTimeout(() => URL.revokeObjectURL(url), 60000); // Safari on an iPhone asks first and reads the file after the answer
 }
 
 /** Wire a .tabs bar: buttons carry data-tab, sections carry data-panel. Keeps the tab in the URL hash. */

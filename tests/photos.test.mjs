@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import * as C from '../getmycoat/store.js'; import * as D from '../getmycoat/pair.js'; import { fitted, gone, loose, readPhoto } from '../getmycoat/photos.js';
+import * as C from '../getmycoat/store.js'; import * as D from '../getmycoat/pair.js'; import { fitted, gone, kept, loose, readPhoto } from '../getmycoat/photos.js';
 
 const take = (st, o, at) => { const r = C.checkIn(st, o, at); assert.ok(r.ok, r.error); return D.stamp(st, r.state, at); }, start = night => ({ ...C.fresh(), night: { started: night } }), shot = (st, id, on, at) => D.stamp(st, C.mark(st, id, on).state, at);
 
@@ -23,3 +23,12 @@ test('photo: what the other device sends must be a picture', async () => {
   for (const s of [null, 7, {}, '', 'data:text/html;base64,YWJj', 'data:image/svg+xml;base64,YWJj', 'data:image/jpeg;base64,<script>', 'https://x.example/a.jpg', 'data:image/jpeg;base64,' + 'A'.repeat(600000)]) assert.equal(readPhoto(s), null);
 });
 test('photo: a practice night keeps its photos apart', async () => { const p = loose(); await p.put('a', 1); await p.put('b', 2); await p.drop(['a']); assert.deepEqual(await p.ids(), ['b']); assert.equal(await p.get('a'), undefined); assert.equal(await loose().get('b'), undefined); });
+test('photo: it is kept as plain bytes, because a private window of Safari refuses a picture, and an older photo still opens', async () => {
+  const shelf = new Map(), ask = v => { const r = { result: v }; queueMicrotask(() => r.onsuccess?.()); return r; }, store = { get: k => ask(shelf.get(k)), put: (v, k) => { if (v instanceof Blob) throw new Error('Error preparing Blob/File data to be stored in object store'); shelf.set(k, v); return ask(k); }, delete: k => ask(shelf.delete(k)), getAllKeys: () => ask([...shelf.keys()]) };
+  globalThis.indexedDB = { open: () => ask({ transaction: () => { const tx = { objectStore: () => store }; setTimeout(() => tx.oncomplete?.()); return tx; } }) };
+  try {
+    await kept.put('a', new Blob(['abc'], { type: 'image/jpeg' })); const b = await kept.get('a'); assert.ok(b instanceof Blob); assert.equal(b.type, 'image/jpeg'); assert.equal(await b.text(), 'abc');
+    shelf.set('old', new Blob(['before'], { type: 'image/jpeg' })); assert.equal(await (await kept.get('old')).text(), 'before'); assert.equal(await kept.get('none'), undefined);
+    assert.deepEqual(await kept.ids(), ['a', 'old']); await kept.drop(['a']); assert.deepEqual(await kept.ids(), ['old']);
+  } finally { delete globalThis.indexedDB; }
+});
