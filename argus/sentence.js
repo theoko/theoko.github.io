@@ -1,7 +1,7 @@
 // The sources look for a phrase word for word, so "what do people say about Claude Code?" found nothing. This takes the subject out of a sentence in English or Greek. No DOM.
 import { plain } from '../assets/lib/alike.js';
 import { parts } from './engine.js';
-import { naming, pieces, question, since, without } from './question.js';
+import { naming, pieces, question, since, without } from './question.js'; import { between, byline, institution } from './bounds.js';
 
 const PAPERS = ['openalex', 'crossref'], CODE = ['github'], NEWS = ['hackernews', 'bluesky', 'gdelt'], RULES = ['federalregister'];
 /** Ways to begin before the subject comes. Written without accents. The second entry holds the sources that the word asks for. */
@@ -37,16 +37,19 @@ const EDGE = say(/^(?:(?:the|a|an|ο|η|το|οι|τα|τον|την|τη|του
 /** Small letters without accents, as long as the text itself. */
 export const flatOf = t => { const f = [...t].map(c => plain(c)[0] ?? c).join(''); return f.length === t.length ? f : t.toLowerCase(); };
 /**
- * What a sentence asks for: { phrases, prefer, exclude, days, sources }, or null when it is a plain phrase already. A phrase in quotes is never touched, and neither is one with a plus.
+ * What a sentence asks for: { phrases, prefer, exclude, days, sources }, with the days `start` and `until` when it names them and `by` when it says who wrote it, or null when it is a plain phrase already. A phrase in quotes is never touched, and neither is one with a plus.
  * Works on a copy without accents that has the same length, so that the subject keeps its own letters.
  */
 export function understood(text, now = new Date()) {
   let s = String(text || '').normalize('NFC').replace(/\s+/g, ' ').trim(); const was = s; if (!s || /["“”«»]|\s\+\s/.test(s)) return null;
   const cut = (a, b) => { s = s.slice(a, b).trim(); }, flat = () => flatOf(s), edge = () => { for (let m; (m = flat().match(EDGE)) && m[0].length < s.length;) cut(m[0].length); }, tail = () => { s = s.replace(/[\s?!.;;…]+$/u, ''); for (let m; (m = flat().match(TAIL));) cut(0, m.index); s = s.replace(/[\s?!.;;,…]+$/u, ''); };
-  let days = null, from = null, sources = null, asked = false, exclude = []; const prefer = [], leave = () => { if (exclude.length) return; const l = without(s, flatOf); s = l.rest; exclude = l.exclude; tail(); }; tail(); leave();
-  const start = since(s, flatOf, now); if (start) { ({ days, from } = start); s = start.rest.replace(/,$/, ''); if (start.year) prefer.push(start.year); }
+  let days = null, from = null, who = null, sources = null, asked = false, exclude = []; const prefer = [], leave = () => { if (exclude.length) return; const l = without(s, flatOf); s = l.rest; exclude = l.exclude; tail(); }; tail(); leave();
+  const time = between(s, flatOf, now), start = !time && since(s, flatOf, now); if (time) { days = time.days; s = time.rest.replace(/,$/, ''); } else if (start) { ({ days, from } = start); s = start.rest.replace(/,$/, ''); if (start.year) prefer.push(start.year); }
   else for (const re of WHEN) { const m = flat().match(re); if (!m) continue; const unit = DAYS.find(([u]) => u.test(m.groups.u)), n = +m.groups.n || N[m.groups.n] || 1; if (!unit) continue; const rest = `${s.slice(0, m.index)} ${s.slice(m.index + m[0].length)}`.replace(/\s+/g, ' ').trim(); if (!rest || (m.index + m[0].length < s.length && !LEADS.some(([re]) => re.test(plain(rest))))) break; days = unit[1] * n; s = rest.replace(/^,\s*|\s*,$/g, ''); break; }
   leave(); for (const [re, src] of AT) { const m = flat().match(re); if (m?.index) { sources = src; cut(0, m.index); asked = true; } }
+  who = byline(s, flatOf, /^(?:github|hackernews|bluesky)$/.test(sources) ? sources[0] : ''); const named = { ...(exclude.length && { exclude }), ...(from && { from }), ...(time?.start && { start: time.start }), ...(time?.until && { until: time.until }), ...(time && { said: time.said }), ...(who && { by: who.by }) };
+  // Whoever asks for the work of somebody means all of it, and not that of the last year.
+  if (who) { sources = who.sources; days ||= 20000; asked = true; if (!who.rest) return { phrases: [], prefer, ...named, days, sources }; s = who.rest; }
   for (let i = 0; i < 4; i++) {
     const f = flat(), hit = LEADS.map(([re, src]) => [f.match(re)?.[0].length || 0, src]).sort((a, b) => b[0] - a[0])[0]; if (!hit[0] || hit[0] >= s.length) break; cut(hit[0]); sources ||= hit[1] || null; asked = true;
     if (/ τησ $/.test(f.slice(0, hit[0]))) s = s.replace(/^(\p{L}+[ηήαά])ς$/u, '$1');   // «τα νέα της Κρήτης» are about Κρήτη
@@ -63,9 +66,9 @@ export function understood(text, now = new Date()) {
   // The words of a long phrase seldom stand side by side. So the things in it are looked for one by one as well.
   if (!q && !two && phrases.length === 1) { const [p] = phrases, n = naming(flatOf(p)).length, l = n > 2 || (n > 1 && (asked || days)) ? pieces(p, flatOf) : [], or = l.length > 1 && l[0].match(/^(\S+) (?:or|ή) (\S+)$/u); if (or) phrases = [or[1], or[2]].map(x => [x, ...l.slice(1)].join(' + ')); else if (l.length > 1) phrases = [p, l.join(' + ')]; if (l.length > 1) asked = true; }
   if (!two && !asked && !days && !exclude.length) return null; if (/\bthe usa?\b|\bUSA?\b/.test(was) && !/\busa?\b/i.test(phrases.at(-1))) prefer.push('United States'); // “us” alone is a word of every other text
-  return { phrases, prefer: [...new Set(prefer)], ...(exclude.length && { exclude }), days, ...(from && { from }), sources: /[α-ωά-ώ]/i.test(phrases.join('')) ? null : sources };
+  return { phrases, prefer: [...new Set(prefer)], ...named, days, sources: !who && /[α-ωά-ώ]/i.test(phrases.join('')) ? null : sources };
 }
 const WHERE = { github: ' on GitHub', 'openalex crossref': ' in papers', 'hackernews bluesky gdelt': ' in the news and in public posts', federalregister: ' in the US Federal Register', stackoverflow: ' on Stack Overflow', hackernews: ' on Hacker News', bluesky: ' on Bluesky', wikipedia: ' on Wikipedia', archive: ' in the Internet Archive', openalex: ' in OpenAlex', crossref: ' in Crossref' };
 const long = days => (days === 1 ? 'day' : days % 365 === 0 ? (days === 365 ? 'year' : `${days / 365} years`) : days % 30 === 0 ? (days === 30 ? 'month' : `${days / 30} months`) : days === 7 ? 'week' : `${days} days`);
 /** Says what was made of the sentence. */
-export const heard = ({ phrases, prefer, exclude = [], days, from, sources }) => { const two = phrases.some(p => parts(p).length > 1), all = l => l.map(p => `“${p}”`).join(', '); return `Looks for ${phrases.map(p => parts(p).map(x => `“${x}”`).join(' together with ')).join(two ? ', and for ' : ' and ')}${from ? ` since ${from}` : days ? ` from the last ${long(days)}` : ''}${sources ? WHERE[sources.join(' ')] || '' : ''}${exclude.length ? `, without ${all(exclude)}` : ''}${prefer.length ? `, better if it mentions ${all(prefer)}` : ''}. ${two ? 'With a plus between them, words may stand anywhere in a text.' : 'The sources look for these words side by side.'} Put a sentence in quotes to keep it as it is.`; };
+export const heard = ({ phrases, prefer, exclude = [], days, from, said, by, sources }) => { const two = phrases.some(p => parts(p).length > 1), all = l => l.map(p => `“${p}”`).join(', '); const many = by?.[0] === '@' && sources?.length !== 1; return `Looks for ${!phrases.length ? 'everything' : phrases.map(p => parts(p).map(x => `“${x}”`).join(' together with ')).join(two ? ', and for ' : ' and ')}${by ? ` by ${by}` : ''}${sources ? WHERE[sources.join(' ')] || '' : ''}${said ? ` ${said}` : from ? ` since ${from}` : days >= 20000 ? ' from all years' : days ? ` from the last ${long(days)}` : ''}${exclude.length ? `, without ${all(exclude)}` : ''}${prefer.length ? `, better if it mentions ${all(prefer)}` : ''}. ${by ? (many ? 'The same account name can belong to somebody else in each place. ' : by[0] === '@' ? '' : /\s/.test(by) && !institution(by) ? 'Two people can have the same name. ' : '') : ''}${!phrases.length ? '' : two ? 'With a plus between them, words may stand anywhere in a text. ' : 'The sources look for these words side by side. '}Put a sentence in quotes to keep it as it is.`; };

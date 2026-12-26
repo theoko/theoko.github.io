@@ -1,5 +1,5 @@
 // "Is this everything?" Reads every source on until it has nothing more, or as far as it lets a visitor read, then again under the other names of the subject, and counts how much was new each time. No DOM.
-import { SOURCES, asks, calls, get, itemOf, keyOf, merged, rest, score, straight, tongueFor } from './engine.js';
+import { SOURCES, asks, calls, get, itemOf, keyOf, merged, rest, score, straight, tongueFor, ways } from './engine.js';
 import { COMMON, again } from './learn.js';
 
 /** For each source: results on a page, pages at most for one phrase, the address of page p, how many it says exist, and how many requests it takes in a minute. */
@@ -27,13 +27,16 @@ export const turn = (m, now = Date.now()) => (m.sources.includes('github') ? pau
  * One source, one phrase, page after page. Returns { id, phrase, of, read, end, error, items }.
  * end: 'all' it has nothing more, 'limit' there is more than is read here, 'loose' the rest no longer fits the subject, 'error' it stopped answering.
  */
-export async function readOn(id, phrase, m, { fetcher, wait = sleep, onWait = () => {}, stop = () => false, now = Date.now } = {}) {
+export async function readOn(id, phrase, m, o = {}) {
+  let all = null; for (const w of ways(id, m)) { const r = await readWay(id, phrase, m, w, o); all = all ? { ...r, of: all.of == null || r.of == null ? null : all.of + r.of, read: all.read + r.read, end: ['error', 'limit', 'loose', 'all'].find(e => e === r.end || e === all.end), items: [...all.items, ...r.items] } : r; if (r.error || (r.read && !w.both)) break; } return all;
+}
+async function readWay(id, phrase, m, w, { fetcher, wait = sleep, onWait = () => {}, stop = () => false, now = Date.now } = {}) {
   const D = DEPTH[id], out = { id, phrase, of: null, read: 0, end: 'limit', error: null, items: [] };
   for (let p = 0; p < D.pages && !stop(); p++) {
-    const url = SOURCES[id].url(phrase, D.size, m.days, tongueFor(phrase, m.language)) + D.at(p, D.size), ms = D.minute ? pause(calls.get(new URL(url).hostname), D.minute, now()) : rest(id, now()); if (ms > 0) { onWait(id, ms); await wait(ms, stop); if (stop()) return out; }
+    const url = SOURCES[id].url(phrase, D.size, m.days, tongueFor(phrase, m.language), w) + D.at(p, D.size), ms = D.minute ? pause(calls.get(new URL(url).hostname), D.minute, now()) : rest(id, now()); if (ms > 0) { onWait(id, ms); await wait(ms, stop); if (stop()) return out; }
     const r = await get(url, { timeout: 25000, ...(fetcher && { fetcher }) }); if (!r.ok) return Object.assign(out, { end: 'error', error: r.error });
-    let raw; try { raw = SOURCES[id].read(r.data, tongueFor(phrase, m.language)); } catch { return Object.assign(out, { end: 'error', error: 'bad_response' }); }
-    const l = raw.map(x => itemOf(x, id)).filter(Boolean), n = D.of?.(r.data); if (Number.isFinite(n)) out.of = n; out.read += raw.length; out.items.push(...l); if (r.data.backoff > 0) await wait(r.data.backoff * 1000, stop);
+    let raw; try { raw = SOURCES[id].read(r.data, tongueFor(phrase, m.language), w); } catch { return Object.assign(out, { end: 'error', error: 'bad_response' }); }
+    const l = raw.map(x => itemOf(x, id, m)).filter(Boolean), n = D.of?.(r.data); if (Number.isFinite(n)) out.of = n; out.read += raw.length; out.items.push(...l); if (r.data.backoff > 0) await wait(r.data.backoff * 1000, stop);
     if (D.more ? !D.more(r.data) : raw.length < D.size || (out.of != null && out.read >= out.of)) { out.end = 'all'; if (out.of == null && !D.loose) out.of = out.read; return out; }
     if (D.loose && !l.some(x => score(x, m).score >= Math.max(1, m.minScore))) { out.end = 'loose'; return out; }
   }

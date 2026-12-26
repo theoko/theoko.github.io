@@ -1,8 +1,8 @@
 // What an assistant such as Claude can ask Argus, as tools with typed inputs and plain text answers: Argus finds, Claude reads and judges. No DOM.
-import { AskError, check, text, texts, tool, whole } from '../assets/lib/tools.js';
-import { ERRORS, SOURCES, readManifest, run } from './engine.js';
+import { AskError, check, day, text, texts, tool, whole } from '../assets/lib/tools.js';
+import { ERRORS, IDLE, SOURCES, readManifest, run } from './engine.js';
 import { groups } from './groups.js';
-import { read } from './manifest.js';
+import { read, span, written } from './manifest.js';
 import { find, why } from './missed.js';
 import { namesOf } from './deep.js';
 import { trend, PLACES, says, headline, show } from './trend.js';
@@ -14,18 +14,18 @@ import { taken } from './taken.js';
 const IDS = Object.keys(SOURCES), NAMES = Object.entries(SOURCES).map(([id, s]) => `${id} (${s.name})`).join(', ');
 const language = text('Two-letter code of the Wikipedia to read', { default: 'en', pattern: '^[a-z]{2,3}$', maxLength: 3 }), phrase = text('One phrase, such as “vector database”. It is searched for word by word in this order', { maxLength: 120 });
 const subject = {
-  phrases: texts('What to look for: one phrase, or up to six that mean the same. Each one is searched for word by word in this order, so short ones find more. “coffee + sleep” finds the texts that say both, wherever the words stand', 6, { minItems: 1 }), prefer: texts('Words that make a result better', 20), require: texts('Words that every result must have', 10), exclude: texts('Words that throw a result out', 20),
-  sources: texts(`Which sources to ask. Leave it out for all: ${NAMES}`, IDS.length, { enum: IDS }), days: whole('How far back, in days', 1, 20000, 365), language,
+  phrases: texts('What to look for: one phrase, or up to six that mean the same. Each one is searched for word by word in this order, so short ones find more. “coffee + sleep” finds the texts that say both, wherever the words stand. Leave it out only together with “by”, for everything that somebody wrote', 6, { minItems: 1 }), by: text('Only what this person or institution wrote, by the full name, such as “Marie Curie” or “DeepMind”: OpenAlex, Crossref and the Internet Archive know names. Or an account with an @ before it, such as “@torvalds”: GitHub, Hacker News and Bluesky know accounts. The other sources are not asked then', { maxLength: 80 }), prefer: texts('Words that make a result better', 20), require: texts('Words that every result must have', 10), exclude: texts('Words that throw a result out', 20),
+  sources: texts(`Which sources to ask. Leave it out for all: ${NAMES}`, IDS.length, { enum: IDS }), days: whole('How far back, in days. Left out it is 365, and all years together with “by” or “until”', 1, 20000), since: day('The first day, instead of days'), until: day('The last day. Wikipedia is not asked then, because its pages have no date, and the news goes back only three months'), language,
 }, page = { limit: whole('How many results', 1, 50, 15), from: whole('Start at this place of the list, to read on', 1, 2000, 1) };
 export const TOOLS = [
-  tool('search', 'Search all sources', 'Asks up to ten open sources at the same time for a subject: news, discussions, code, papers, questions, posts, encyclopedia pages, archives and American rules and notices. Puts the same thing from two places together, ranks the results by how well they fit, and says what each source gave. Use it to find out what exists or what is new about a subject.', { ...subject, ...page }, ['phrases'], true),
+  tool('search', 'Search all sources', 'Asks up to ten open sources at the same time for a subject: news, discussions, code, papers, questions, posts, encyclopedia pages, archives and American rules and notices. Puts the same thing from two places together, ranks the results by how well they fit, and says what each source gave. Use it to find out what exists or what is new about a subject.', { ...subject, ...page }, [], true),
   tool('run_manifest', 'Run a saved subject', 'The same search for a subject that was saved on the page of Argus as a manifest, a small TOML text.', { manifest: text('The whole text of the manifest', { maxLength: 8000 }), ...page }, ['manifest'], true),
   tool('is_it_growing', 'Is it growing?', 'How much was written about a phrase in each of the last ten years: its share of all papers, stories on Hacker News, and views of its Wikipedia page. With a second phrase it also says which of the two more is written about, and since when.', { phrase, against: text('A second phrase to compare with. Leave it out for one phrase alone', { maxLength: 120 }), language }, ['phrase'], true),
   tool('who_is_behind_it', 'Who is behind it?', 'The people, institutions and journals with the most papers about a phrase in the last five years, and the sites with the most stories.', { phrase }, ['phrase'], true),
   tool('what_is_it_built_on', 'What is it built on?', 'The works that papers about a phrase cite in common, and newer papers that build on the same works without ever saying the phrase.', { phrase }, ['phrase'], true),
   tool('retracted_papers', 'Was anything retracted?', 'Papers about a phrase that were retracted, and newer papers that still cite one of them.', { phrase }, ['phrase'], true),
   tool('other_names', 'Other names of a subject', 'What else a subject is called, from its Wikipedia article. Use them as more phrases when a search brings little.', { phrase, language }, ['phrase'], true),
-  tool('why_missing', 'Why did a link not come up?', 'Looks up one link where it lives and says what in the search kept it out: a source that was not asked, its age, a word that is left out, or a phrase that it never says.', { link: text('The full address', { maxLength: 1000 }), ...subject }, ['link', 'phrases'], true),
+  tool('why_missing', 'Why did a link not come up?', 'Looks up one link where it lives and says what in the search kept it out: a source that was not asked, its age, a word that is left out, or a phrase that it never says.', { link: text('The full address', { maxLength: 1000 }), ...subject }, ['link'], true),
 ];
 
 const nf = n => Number(n).toLocaleString('en-US'), many = (n, one, more = one + 's') => `${nf(n)} ${n === 1 ? one : more}`, line = s => String(s || '').replace(/\s+/g, ' ').trim(), short = (s, n) => { const t = line(s); return t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…'; };
@@ -39,11 +39,14 @@ export function asker({ fetcher, clock = Date.now, keep = 6e5 } = {}) {
     const k = JSON.stringify(m), old = kept.get(k); if (old && clock() - old.at < keep) return old.value; for (const [x, v] of kept) if (clock() - v.at >= keep) kept.delete(x);
     const value = run(m, o); kept.set(k, { at: clock(), value }); value.then(r => { if (r.lanes.some(l => l.errors.length)) kept.delete(k); }, () => kept.delete(k)); return value;
   }
-  const subjectOf = ({ phrases, prefer = [], require = [], exclude = [], sources, days, language }) => { const r = readManifest({ name: phrases[0], language, search: { phrases, prefer, require, exclude }, ...(sources?.length && { sources: { use: sources } }), limits: { per_source: 25, max_age_days: days } }); if (!r.ok) throw new AskError(r.problems.join('. ') + '.'); return r.manifest; };
+  const subjectOf = ({ phrases = [], by, prefer = [], require = [], exclude = [], sources, days, since: from, until, language }) => {
+    if (!phrases.length && !by) throw new AskError('Give "phrases", or "by" for everything that somebody wrote.'); if (days && (from || until)) throw new AskError('Give either "days", or "since" and "until", not both.'); const r = readManifest({ name: phrases[0] || by, language, search: { phrases, prefer, require, exclude, ...(by && { by }) }, ...(sources?.length && { sources: { use: sources } }), limits: { per_source: 25, max_age_days: days || (by || until ? 20000 : 365), ...(from && { from }), ...(until && { until }) } });
+    if (!r.ok) throw new AskError(r.problems.map(p => p.replace(/\.$/, '').replace('limits.from', '"since"').replace('limits.until', '"until"').replace('limits.max_age_days', '"days"').replace('search.by', '"by"')).join('. ') + '.'); return r.manifest;
+  };
   async function list(m, { limit, from }) {
-    const r = await looked(m), took = r.lanes.filter(l => !l.idle), failed = took.filter(l => l.errors.length && !l.found), said = `Asked ${many(took.length, 'source')} for ${m.phrases.map(p => `“${p}”`).join(', ')}, ${many(m.days, 'day')} back, on ${r.at.slice(0, 10)}.`, lanes = `What each source gave: ${r.lanes.map(l => `${l.name} ${l.idle ? 'not asked, it knows only English' : l.found || !l.errors.length ? l.found : 'nothing'}${l.errors.length ? ` (${l.errors.map(wrong).join(', ')})` : ''}`).join('; ')}.`;
+    const r = await looked(m), took = r.lanes.filter(l => !l.idle), failed = took.filter(l => l.errors.length && !l.found), said = `Asked ${many(took.length, 'source')} for ${[m.phrases.map(p => `“${p}”`).join(', ') || 'everything', written(m.by)].filter(Boolean).join(' ')}, ${span(m) || (m.days >= 20000 ? 'all years' : `${many(m.days, 'day')} back`)}, on ${r.at.slice(0, 10)}.`, lanes = `What each source gave: ${r.lanes.map(l => `${l.name} ${l.idle ? `not asked, ${IDLE[l.idle] || l.idle}` : l.found || !l.errors.length ? l.found : 'nothing'}${l.errors.length ? ` (${l.errors.map(wrong).join(', ')})` : ''}`).join('; ')}.`;
     if (took.length && failed.length === took.length) throw new Error(`No source answered. ${lanes}`);
-    if (!r.results.length) return [`${said} Nothing fits.`, lanes, 'Try shorter phrases, other_names, or more days.'].join('\n');
+    if (!r.results.length) return [`${said} Nothing fits.`, lanes, m.by ? 'Try the name as the papers write it, without a middle name, or more days.' : 'Try shorter phrases, other_names, or more days.'].join('\n');
     const g = groups(r.results, m), part = g.slice(from - 1, from - 1 + limit), end = from - 1 + part.length; if (!part.length) return `${said} The list ends at ${g.length}.`;
     return [`${said} ${many(r.results.length, 'result')}, ${g.length < r.results.length ? `${nf(g.length)} when the same thing is counted once` : 'each about something else'}. Here are ${from} to ${end}, the best first.`, lanes, NOTE, '', ...part.flatMap((x, i) => row(x.head, from + i, x.more)), ...(end < g.length ? ['', `${nf(g.length - end)} more. Ask again with from ${end + 1}.`] : [])].join('\n');
   }
