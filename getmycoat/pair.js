@@ -1,7 +1,7 @@
 // Two devices, one list of coats. They talk to each other over the venue's Wi-Fi, and two scanned codes replace a server.
 // The first half is plain rules without a browser. The class at the end is the connection itself.
 import { active, closeNight, done, newId, recount } from './store.js';
-import { kinds } from './drawer.js';
+import { kinds } from './drawer.js'; import { hour } from './last.js';
 
 // ---------- what the codes hold ----------
 const b64 = s => btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), unb64 = s => atob(s.replace(/-/g, '+').replace(/_/g, '/'));
@@ -56,7 +56,7 @@ const clean = (x, mine) => ({ id: x.id, hanger: x.hanger, note: String(x.note ||
 function blend(mine, other) {
   const x = clean(other, mine), a = mine && times(mine), later = k => !mine || x.at[k] > a[k] || (x.at[k] === a[k] && JSON.stringify(PARTS[k](x)) > JSON.stringify(PARTS[k](mine))), [life, money, place, call, rest] = PARTS.map((_, k) => (later(k) ? x : mine)), shown = x.shown || !!mine?.shown;
   if (mine && [life, money, place, call, rest].every(i => i === mine) && shown === !!mine.shown) return mine; const at = PARTS.map((_, k) => (mine ? Math.max(a[k], x.at[k]) : x.at[k])), u = Math.max(x.u, mine?.u || 0), { status } = life;
-  return { id: x.id, hanger: place.hanger, phone: mine?.phone || '', name: mine?.name || '', note: rest.note, pieces: rest.pieces, paid: money.paid, price: rest.price, in: mine?.in ?? x.in, out: life.out ?? null, status, u, ...(at.some(t => t !== u) && { at }), far: mine ? !!mine.far : x.far, shot: !!rest.shot, ...(place.was && { was: place.was }), ...(money.paidAt && { paidAt: money.paidAt }), ...(money.how === 'card' && { how: 'card' }), ...(rest.kind && { kind: rest.kind }), ...(shown && { shown }), ...(status === 'collected' && life.bare && { bare: true }), ...(mine?.lang && { lang: mine.lang }), ...(rest.party && { party: rest.party }), ...(status === 'active' && call.want && { want: call.want }) };
+  return { id: x.id, hanger: place.hanger, phone: mine?.phone || '', name: mine?.name || '', note: rest.note, pieces: rest.pieces, paid: money.paid, price: rest.price, in: mine?.in ?? x.in, out: life.out ?? null, status, u, ...(at.some(t => t !== u) && { at }), far: mine ? !!mine.far : x.far, shot: !!rest.shot, ...(place.was && { was: place.was }), ...(money.paidAt && { paidAt: money.paidAt }), ...(money.how === 'card' && { how: 'card' }), ...(rest.kind && { kind: rest.kind }), ...(shown && { shown }), ...(status === 'collected' && life.bare && { bare: true }), ...(mine?.lang && { lang: mine.lang }), ...(mine?.told && { told: mine.told }), ...(rest.party && { party: rest.party }), ...(status === 'active' && call.want && { want: call.want }) };
 }
 /** Puts the coats of the other device into the list. A coat that left before this night began goes to the closed night in which it left. With `first` the closed nights stay as they are, because the two devices did not share them. */
 export function merge(st, list, first = false) {
@@ -72,9 +72,9 @@ export function merge(st, list, first = false) {
 }
 /** Hangers that hold two coats, which can happen when both devices worked alone for a while. */
 export function clashes(st) { const n = new Map(); for (const i of active(st)) n.set(i.hanger, (n.get(i.hanger) || 0) + 1); return [...n].filter(x => x[1] > 1).map(x => x[0]).sort((a, b) => a - b); }
-const SHARED = ['venue', 'hangers', 'price', 'currency', 'country', 'pickup', 'kinds', 'cards'];
+const SHARED = ['venue', 'hangers', 'price', 'currency', 'country', 'pickup', 'until', 'kinds', 'cards'];
 export const settingsOf = st => Object.fromEntries(SHARED.map(k => [k, st.settings[k]]));
-function dress(st, s) { if (!s || typeof s !== 'object') return st; const ok = { venue: v => typeof v === 'string' && v.length <= 40, pickup: v => typeof v === 'string' && v.length <= 30, hangers: v => Number.isInteger(v) && num(v, 1, 99999), price: v => num(v, 0, 9999.99), currency: v => /^[A-Z]{3}$/.test(v), country: v => /^\d{1,3}$/.test(v), kinds: Array.isArray, cards: v => typeof v === 'boolean' }; return { ...st, settings: { ...st.settings, ...Object.fromEntries(SHARED.filter(k => ok[k](s[k])).map(k => [k, k === 'kinds' ? kinds(s[k]) : s[k]])) } }; }
+function dress(st, s) { if (!s || typeof s !== 'object') return st; const ok = { venue: v => typeof v === 'string' && v.length <= 40, pickup: v => typeof v === 'string' && v.length <= 30, until: v => v === hour(v), hangers: v => Number.isInteger(v) && num(v, 1, 99999), price: v => num(v, 0, 9999.99), currency: v => /^[A-Z]{3}$/.test(v), country: v => /^\d{1,3}$/.test(v), kinds: Array.isArray, cards: v => typeof v === 'boolean' }; return { ...st, settings: { ...st.settings, ...Object.fromEntries(SHARED.filter(k => ok[k](s[k])).map(k => [k, k === 'kinds' ? kinds(s[k]) : s[k]])) } }; }
 /** The night closes at the moment the other device says. */
 const shut = (st, at) => stamp(st, closeNight(st, at), at);
 /**

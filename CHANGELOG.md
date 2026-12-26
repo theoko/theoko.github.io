@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.30.0 (2026-12-26)
+
+- GetMyCoat has a closing time in its settings. It stands on the ticket, on the paper and in the messages, in all thirteen languages, and the planner starts with it
+- From 45 minutes before closing the desk shows how many coats of tonight are still here, and leads to the last call: every guest with a number on one page, with SMS and WhatsApp buttons that open the message in the guest's language, and whose message was opened already
+- The last call has a text to read out for the coats without a phone number, and says which numbers are on the other device
+- "Remind" lets the desk choose between "Closing soon" and "Forgotten coat". It only had the second one, also when the guest was still dancing
+- What the planner copies is called text and not a link
+
 ## 4.29.0 (2026-12-26)
 
 - Greek Events explains the words of a title in its details: GOYA, HOPE and JOY, AHEPA, Vasilopita, Glendi, Orthros, Artoklasia, 85 in all. In Greek it explains only the names and customs of America

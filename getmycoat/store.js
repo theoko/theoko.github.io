@@ -1,10 +1,10 @@
 // Coat-check rules and state. No DOM in here, so the rules can be tested on their own.
 import { nightOf, trim } from './nights.js'; import { fits } from '../assets/lib/alike.js'; import { recall } from './ask.js';
 import { cents, entries, kinds, owes, priceOf, shut, till } from './drawer.js';
-import { known } from './guest.js'; import { nextFree, room, shelfAt } from './shelves.js';
+import { known } from './guest.js'; import { nextFree, room, shelfAt } from './shelves.js'; import { hour } from './last.js';
 const b64 = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 export const newId = () => b64(crypto.getRandomValues(new Uint8Array(12)));
-export const DEFAULTS = { venue: '', hangers: 300, price: 3, currency: 'EUR', country: '30', keepPhones: false, pickup: '', kinds: [], cards: false, slip: false, float: 0 };
+export const DEFAULTS = { venue: '', hangers: 300, price: 3, currency: 'EUR', country: '30', keepPhones: false, pickup: '', until: '', kinds: [], cards: false, slip: false, float: 0 };
 export const fresh = () => ({ v: 1, settings: { ...DEFAULTS }, night: { started: Date.now() }, items: [], past: [] });
 
 /** How the numbers of a country look after its code, where a digit too many or too few is sure to be a slip: North America, Greece and Cyprus. */
@@ -56,6 +56,8 @@ export const payAll = (st, ids, paid, now = Date.now(), how = '') => each(st, id
 export function opened(st, x) { if (x.kind === 'hanger') return { coats: active(st).filter(i => i.hanger === x.hanger) }; const i = st.items.find(y => y.id === x.id); return i ? { coats: together(st, i).filter(y => y.status === 'active'), gone: i.status === 'active' ? null : i } : null; }
 /** Puts coats on the list of what somebody has to bring. One that is on it already keeps its place in the line. */
 export const want = (st, ids, now = Date.now()) => each(st, ids, i => (i.status === 'active' && !i.want ? { ...i, want: now } : i));
+/** Remembers that a message to these guests was opened. Whether it was sent is known only to the app that sends it. */
+export const tell = (st, ids, now = Date.now()) => each(st, ids, i => (i.status === 'active' ? { ...i, told: now } : i));
 export const unwant = (st, ids) => each(st, ids, i => (i.want ? calm(i) : i));
 /** The list in the order the coats hang, so that one walk along the rail is enough. `first` marks the ticket that has waited longest, when there is a difference. */
 export function wanted(st) { const l = active(st).filter(i => i.want).sort((a, b) => a.hanger - b.hanger), times = l.map(i => i.want), longest = Math.min(...times), told = longest !== Math.max(...times); return l.map(i => ({ ...i, first: told && i.want === longest })); }
@@ -112,8 +114,8 @@ export function closeNight(st, now = Date.now()) {
 }
 
 const enc = o => b64(new TextEncoder().encode(JSON.stringify(o))), dec = s => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
-/** What travels in a customer's link, after the # so it never reaches a server: ticket id, hanger, venue and time, and the other hangers of the same ticket. No phone number. */
-export const ticketLink = (base, it, st) => `${base}#t=${enc([it.id, it.hanger, st.settings.venue.slice(0, 40), Math.round(it.in / 1000), it.pieces, ...(it.also?.length ? [it.also] : [])])}`;
+/** What travels in a customer's link, after the # so it never reaches a server: ticket id, hanger, venue and time, the other hangers of the same ticket, and until when the desk is open. No phone number. */
+export const ticketLink = (base, it, st) => `${base}#t=${enc([it.id, it.hanger, st.settings.venue.slice(0, 40), Math.round(it.in / 1000), it.pieces, ...(it.also?.length || st.settings.until ? [it.also || []] : []), ...(st.settings.until ? [st.settings.until] : [])])}`;
 export const dropLink = (base, st) => `${base}#d=${enc([st.settings.venue.slice(0, 40), st.settings.country])}`;
 export const requestLink = (base, { phone: p, name, lang }) => `${base}#r=${enc([p, name.slice(0, 60), ...(lang ? [lang] : [])])}`;
 /** What stands on a printed number: it opens that hanger on the device of the desk and says nothing about a guest. */
@@ -121,9 +123,9 @@ export const hangerLink = (base, n) => `${base}#h=${n}`;
 /** Reads a scanned code or an opened link. Returns { kind: 'ticket' | 'drop' | 'request' | 'hanger', … } or null. */
 export function readLink(s) {
   const tag = String(s).match(/#h=(\d{1,5})$/); if (tag) return +tag[1] ? { kind: 'hanger', hanger: +tag[1] } : null; const m = String(s).match(/#([tdr])=([\w-]+)$/); if (!m) return null; try { const a = dec(m[2]); if (!Array.isArray(a)) return null;
-    if (m[1] === 't' && typeof a[0] === 'string' && Number.isInteger(a[1])) return { kind: 'ticket', id: a[0], hanger: a[1], venue: String(a[2] || ''), at: a[3] * 1000, pieces: a[4] || 1, ...(Array.isArray(a[5]) && a[5].some(Number.isInteger) && { also: a[5].filter(Number.isInteger).slice(0, 19) }) }; if (m[1] === 'd') return { kind: 'drop', venue: String(a[0] || ''), country: String(a[1] || '').replace(/\D/g, '') }; if (m[1] === 'r' && typeof a[0] === 'string') return { kind: 'request', phone: a[0], name: String(a[1] || ''), ...(known(a[2]) && { lang: a[2] }) }; } catch { /* not ours */ } return null;
+    if (m[1] === 't' && typeof a[0] === 'string' && Number.isInteger(a[1])) return { kind: 'ticket', id: a[0], hanger: a[1], venue: String(a[2] || ''), at: a[3] * 1000, pieces: a[4] || 1, ...(Array.isArray(a[5]) && a[5].some(Number.isInteger) && { also: a[5].filter(Number.isInteger).slice(0, 19) }), ...(hour(a[6]) && { until: a[6] }) }; if (m[1] === 'd') return { kind: 'drop', venue: String(a[0] || ''), country: String(a[1] || '').replace(/\D/g, '') }; if (m[1] === 'r' && typeof a[0] === 'string') return { kind: 'request', phone: a[0], name: String(a[1] || ''), ...(known(a[2]) && { lang: a[2] }) }; } catch { /* not ours */ } return null;
 }
 /** What the page was opened with. A link of ours that lost its end on the way, or got something hung on it, is { kind: 'cut' }: it does not say any more whose coat it was. */
 export const openLink = s => readLink(s) || (/^#[tdr]=/.test(s) ? { kind: 'cut' } : null);
 /** Accepts a backup only if it has the right shape. */
-export function readBackup(text) { const s = JSON.parse(text); if (s?.v !== 1 || !Array.isArray(s.items) || !Array.isArray(s.past) || !s.items.every(i => typeof i.id === 'string' && Number.isInteger(i.hanger) && ['active', 'collected', 'cancelled'].includes(i.status) && Number.isFinite(i.in))) throw new Error('shape'); return { ...fresh(), ...s, night: { started: Number.isFinite(s.night?.started) ? s.night.started : Math.min(Date.now(), ...s.items.map(i => i.in)), ...(s.night?.till && { till: entries(s.night.till) }) }, settings: { ...DEFAULTS, ...s.settings, kinds: kinds(s.settings?.kinds) }, items: s.items.map(i => ({ note: '', pieces: 1, price: 0, out: null, ...i, name: String(i.name || ''), phone: String(i.phone || '') })) }; }
+export function readBackup(text) { const s = JSON.parse(text); if (s?.v !== 1 || !Array.isArray(s.items) || !Array.isArray(s.past) || !s.items.every(i => typeof i.id === 'string' && Number.isInteger(i.hanger) && ['active', 'collected', 'cancelled'].includes(i.status) && Number.isFinite(i.in))) throw new Error('shape'); return { ...fresh(), ...s, night: { started: Number.isFinite(s.night?.started) ? s.night.started : Math.min(Date.now(), ...s.items.map(i => i.in)), ...(s.night?.till && { till: entries(s.night.till) }) }, settings: { ...DEFAULTS, ...s.settings, kinds: kinds(s.settings?.kinds), until: hour(s.settings?.until) }, items: s.items.map(i => ({ note: '', pieces: 1, price: 0, out: null, ...i, name: String(i.name || ''), phone: String(i.phone || '') })) }; }
