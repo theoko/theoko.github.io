@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { TYPES, ahead, around, count, everywhere, tally, typeOf, withoutTwins } from '../greek-events/big.js'; import { feastLine, tripWords, wait } from '../greek-events/trip.js'; import { festivalDays, festivalPages } from '../greek-events/readers.js'; import { toIcs } from '../greek-events/extract.js';
+import { TOPIC, TYPES, ahead, around, count, everywhere, isTopic, tally, topics, typeOf, withoutTwins } from '../greek-events/big.js'; import { feastLine, tripWords, wait } from '../greek-events/trip.js'; import { festivalDays, festivalPages } from '../greek-events/readers.js'; import { toIcs } from '../greek-events/extract.js';
 // The parishes, addresses and events in this file are made up.
 const ev = (title, start = '2027-03-21T13:00', o = {}) => ({ title, start, end: null, allDay: start.length === 10, place: '', url: 'https://parish.example/x', about: '', kind: 'event', source: 'Saint Example', ...o });
 test('all cities: festivals, parades, dances, music and shows are picked, what is for the members is not', () => {
@@ -66,4 +66,11 @@ test('a feast of today or tomorrow has a line of its own, and no other day', () 
 test('worth going out for: how long until then, in both languages', () => {
   const w = (day, l = 'en-US') => wait('2026-12-22', day, l); assert.deepEqual(['2026-12-22', '2026-12-23', '2026-12-31T21:00', '2027-01-10', '2027-04-18'].map(d => w(d)), ['today', 'tomorrow', 'in 9 days', 'in 3 weeks', 'in 4 months']); assert.equal(w('2026-12-23', 'el-GR'), 'αύριο');
   assert.deepEqual(Object.keys(tripWords('el')), Object.keys(tripWords('en')));
+});
+test('one city: the vasilopita and the food sales of a parish have a choice of their own, beside the big events', () => {
+  const kinds = t => TOPIC.filter(k => isTopic(k, ev(t))).join(' ');
+  for (const t of ['Cutting of the Vasilopita', 'Vasiloptia Sunday', 'Vassilopita Luncheon', 'Κοπή βασιλόπιτας', 'Κοπή της Βασιλόπιτας']) assert.equal(kinds(t), 'pita', t); assert.equal(kinds('Philoptochos Vasilopita Sale'), 'pita food'); assert.equal(kinds('Philoptochos Vasilopita Baking'), '', 'the day on which the members bake');
+  for (const t of ['GOYA Bake Sale', 'BAKE SALE', "Mother's Day Bake/Rose Sale", 'Baked Goods Fundraiser', 'Loukoumades', 'Last Fish Fry', 'Spanakopita/Tiropita Sale', "Yiayia's Soup Sale", 'Tsoureki Sale', 'Pancake Breakfast', 'Chili Cook Off', 'Greek to Go', 'Λουκουμάδες']) assert.equal(kinds(t), 'food', t);
+  for (const t of ['Garage Sale', 'Philoptochos Rummage Sale', 'Plant sale', 'Glendi Night', 'Food pantry', 'Young Adults Dinner', 'Epitaphio Decorating', 'Hospitality Hour']) assert.equal(kinds(t), '', t);
+  assert.ok(!isTopic('pita', ev('Greek School Vasilopita', undefined, { kind: 'regular' })), 'a class of the week is in its own list'); assert.ok(!isTopic('march', ev('Parade'))); assert.deepEqual(topics([ev('Vasilopita Sale'), ev('Bake Sale'), ev('Bible study')]), { pita: 1, food: 2 });
 });

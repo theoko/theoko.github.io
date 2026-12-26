@@ -1,12 +1,12 @@
 // What kind of outing an event is, from its title. Most dates on a parish calendar are for its own members: meetings, rehearsals, bake days. This picks the ones that somebody from another town would come for. No DOM.
-import { lastDay } from './mine.js'; import { meters } from '../argus/places/logic.js';
+import { lastDay } from './mine.js'; import { plain } from './find.js'; import { meters } from '../argus/places/logic.js';
 const NOT = /oratorical|bak(e|ing)\b|cook(ing)? (for|day)|workshop|meeting|volunteer|appreciation|committee|prepar|\bprep\b|set[- ]?up|clean[- ]?up|tear[- ]?down|practi[cs]e|rehearsal|fest danc(e|ing)$|planning|registration|deadline|tickets? (on|go)|\bsell(ing)?\b|\bsales?\b|vas+ilop[ie]?t|βασιλόπιτ|visit to|preview|retreat|nursery|kindergarten|cancel|no (greek )?(school|dance|class)|class(es)?\b|lesson|group\b|seminar|conference|camp\b|due\b|debrief|follow[- ]?up|^post\b|πρόβα|ακύρωσ|συνεδρ|συνάντηση/i;
 /** Children, pupils and youth groups have dances of their own. */
 const YOUNG = /field trip|\bgoya\b|\bhope\b|\bjoy\b|\bh\s?&\s?j\b|\byah\b|\byouth\b|school|elementary|children|\bkids\b|gymnasium|σχολ|παιδ/i;
 /** In this order: the first that fits names the event. */
 const KINDS = [
   ['march', /\bparade\b|παρέλαση|independence day (celebration|dinner|gala|dance|luncheon)|25η? μαρτίου/i],
-  ['cross', /cross dive|div(e|ing) for the cross|(epiphany|theophany) (celebration|dive)|blessing of (the )?(fleet|waters|spring bayou|[\w ]+ river)|κατάδυση/i],
+  ['cross', /cross dive|div(e|ing) for the cross|(epiphany|theophany) (celebration|div(e|ing)\b)|blessing of (the )?(fleet|waters|spring bayou|[\w ]+ river)|κατάδυση/i],
   ['festival', /\bfest(ival)?\b|\b\w+fest\b|panigh?[iy]ri|πανηγ[υύ]ρι|taste of (greece|the danforth)|φεστιβάλ|greek (food )?fair\b|\bbaza?ar\b/i],
   ['dance', /glend[iy]|γλέντι|apokri|αποκρι|dinner[- ]?dance|dance (night|social|party)|\bgala\b|\bball\b|χοροεσπερίδα|horoesperida|greek night|taverna|masquerade|carnival|t[sz]iknopempti|τσικνοπέμπτη|new year['’]?s (eve|party)|\bnye\b|new year celebration|koulouma|κούλουμα/i],
   ['music', /concert|συναυλία|(live|greek) music|r[ea]mpetik|r[ea]betik|ρεμπέτικ|bouzouki|μπουζούκι|\bopera\b|recital|symphon|\bcarols?\b|κάλαντα|musical evening|μουσική βραδιά/i],
@@ -18,6 +18,14 @@ export function typeOf(e) {
   const t = String(e.title || '').trim(); if (/^festival$/i.test(t) && !(e.end && lastDay(e) > e.start.slice(0, 10))) return ''; // a monthly evening called “Festival” is its committee
   if ((e.kind && e.kind !== 'event') || NOT.test(t)) return ''; for (const [k, re] of KINDS) if (re.test(t)) return YOUNG.test(t) && !/\bparade\b|παρέλαση/i.test(t) ? '' : k; return '';
 }
+/** Dates of a parish that a guest looks for all the same: the vasilopita of January, and food to eat there or to take home. They are among the events of one city, not among the big ones, and one date can be both. The words are for titles in lower case without accents. */
+const TOPICS = {
+  pita: /^(?!.*\bbaking\b).*(?:\bv[ao]s+il\w{0,3}pi?t|βασιλοπιτ)/,
+  food: /\bbake sales?\b|\bbake\/|\bbaked goods\b|\bfish fry\b|loukoum|λουκουμαδ|\bgyros?\b|\bsouvlaki\b|\bpancakes?\b|\bspaghetti\b|\bpasta (?:night|dinner)|\bcrab feed\b|\bcook.?off\b|\bgreek to go\b|\bpastr(?:y|ies)\b|\b(?:frappe|pizza|soup|diples|baklava|bread|cookies?|koulour\w*|tsourek\w*|spanakopita|tiropita|v[ao]s+il\w{0,3}pi?ta)\b.{0,24}\bsales?\b|^(?!.*(?:garage|rummage|plant)).*\bfood (?:sale|fair)\b/,
+};
+export const TOPIC = Object.keys(TOPICS);
+export const isTopic = (k, e) => (!e.kind || e.kind === 'event') && !!TOPICS[k]?.test(plain(e.title));
+export const topics = l => Object.fromEntries(TOPIC.map(k => [k, l.filter(e => isTopic(k, e)).length]));
 /** One list for all cities. cities: [{ id, tz, events }]. A parade that several parishes announce is one event with the names of the others, and a festival that a parish wrote twice is one too, with the days of both. */
 export function everywhere(cities) {
   const out = [], parade = new Map();

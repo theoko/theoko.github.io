@@ -11,6 +11,10 @@ test('services in the words that parishes use are services', () => {
   for (const t of ['3rd Salutation', '12 Passion Gospels', 'Pre-Sanctified', 'Εvening Prayers - Απόδειπνον', 'Festive Vespers: St Sample | Πανηγυρικός Εσπερινός', 'Festive Liturgy of St Sample | Πανήγυρις', 'Canon of St. Andrew', 'The Canon of Pascha', '9th Hour', 'Hours', 'Lamentations', 'Descent from the Cross', 'Grand Sanctification of the Waters', 'Doxology for Greek Independence', 'Cannon of the Resurrection', 'Come Receive the Light', 'Feastday of the Annunciation', 'Cheese Fare Sunday', 'Renewal Monday', '2nd Friday after Pascha', 'Sunday 14th of Luke', 'Wednesday of the 2nd week of Lent.', 'Great Lent 2027', 'Triodian Begins', 'Orthodox Easter', 'Great Vesper - Annunciation', 'Solemn Vespers (Book Week Celebration)', 'The Meeting (i.e. the Presentation) of our Lord',
     'Μεγάλη Δευτέρα', 'Δευτέρα Α΄ τῶν Νηστειῶν', 'ΙΣΤ΄ Λουκᾶ (Τελώνου καί Φαρισαίου)', "Ἡ 'Υπαπαντή τοῦ Κυρίου", 'Σάββατον τοῦ Λαζάρου', 'Ψυχοσάββατον', 'Κυριακή Γ΄ τῶν Νηστειών']) assert.equal(kindOf(t), 'service', t);
 });
+test('the days after a feast and before it are days of the church year, a dinner on them is not', () => {
+  for (const t of ['Leave of Epiphany', 'Leavetaking of Pascha', 'Apodosis of the Dormition', 'Before Theophany', 'Removal to Relics for St. Sample - Livestream', "1st & 2nd Finding St. Sample's Head"]) assert.equal(kindOf(t), 'service', t);
+  for (const t of ['Before Theophany Dinner', 'Leave of Absence Party', 'Luncheon before Christmas']) assert.equal(kindOf(t), 'event', t);
+});
 test('a dinner, a retreat or a sale on such a day is still an event', () => {
   for (const t of ['Clean Monday (Koulouma) Dinner', 'Lazarus Saturday Youth Retreat', 'Palm Sunday Bake Sale', 'Pascha Picnic', 'Cheesefare Dinner Dance', 'Presanctified Dinner', 'Feastday Luncheon', 'Taste of Greece', 'Blessing of the Fleet', 'Daughters of Penelope Bake Sale', 'Greek Independence Day presentation', '24 Hours of Giving', 'Clean Monday | Excursion & Evening Prayers - Απόδειπνον', 'Δείπνο αγάπης', 'Πανηγύρι του Αγίου Δείγματος']) assert.equal(kindOf(t), 'event', t);
 });
