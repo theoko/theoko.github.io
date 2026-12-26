@@ -33,7 +33,7 @@ function play(seed, { closing = true, skew = 0, moves = 60 } = {}) {
     else if (x < 0.78) { if (one) go(C.want(st, [one.id], at)); }
     else if (x < 0.86) { if (one) go(C.shown(st, [one.id])); }
     else if (x < 0.93) { if (one) go(C.move(st, one.id, 100 + Math.floor(r() * 100))); }
-    else { const i = pick(st.items.filter(y => y.status === 'collected')); if (i && go(C.undo(st, i.id))) truth.get(i.id).here = true; }
+    else { const i = pick(st.items.filter(y => y.status === 'collected')); if (i && go(r() < 0.5 ? C.undo(st, i.id) : C.hangAgain(st, [i.id]))) truth.get(i.id).here = true; }
   }
   wait(t + 10000); wifi(false); wait(t + 1000); wifi(true); wait(t + 20000); return { desks, truth, now };
 }

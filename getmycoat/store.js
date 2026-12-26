@@ -79,6 +79,20 @@ export function undo(st, id) {
   const it = st.items.find(i => i.id === id); if (it && it.status !== 'active' && active(st).some(i => i.hanger === it.hanger)) return { ok: false, error: 'hangerBusy' }; const r = change(st, id, null, ({ bare, ...i }) => ({ ...i, status: 'active', out: null }), true);
   return r.ok && it.out <= st.night.started ? { ...r, state: { ...r.state, past: st.past.map(p => recount(p, it, r.item)) } } : r;
 }
+/**
+ * Hangs coats up again whose guest comes back with the same ticket, for example after a smoke. Nothing is paid twice, and the coat came when it first came.
+ * Each one takes its own hanger when that is still free, and else the next free one: `was` keeps the number that the ticket says.
+ */
+export function hangAgain(st, ids) {
+  let state = st; const items = [], own = id => !active(st).some(i => i.hanger === st.items.find(x => x.id === id)?.hanger);
+  // Those that get their own hanger first, or another one of the ticket would sit on it.
+  for (const id of [...ids.filter(own), ...ids.filter(id => !own(id))]) {
+    const it = state.items.find(i => i.id === id); if (it?.status !== 'collected') continue;
+    const n = active(state).some(i => i.hanger === it.hanger) ? nextFree(state, it.kind) : it.hanger; if (!n) return { ok: false, error: 'full', item: it };
+    const first = it.was || it.hanger, put = change(state, id, 'collected', ({ was, ...i }) => ({ ...i, hanger: n, ...(first !== n && { was: first }) }), true), r = undo(put.state, id); state = r.state; items.push(r.item);
+  }
+  items.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id)); return items.length ? { ok: true, item: items[0], items, state } : { ok: false, error: 'notActive' };
+}
 /** "obrien" is O'Brien, and "jeanluc" is Jean-Luc. */
 const unsigned = s => s.replace(/[^\p{L}\p{M}\p{N}\s]+/gu, '');
 /** Finds by hanger number, by the end or the beginning of the phone number, by the name as it sounds, in Greek or Latin letters, and by what a guest remembers of the coat and the time. */

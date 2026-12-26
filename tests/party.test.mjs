@@ -27,3 +27,12 @@ test('practice night: two tickets hold several coats, and a rush sends different
   let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, s = N.sampleNight(Date.now(), 'en', rnd), size = new Map(); for (const i of C.active(s)) size.set(C.partyOf(i), (size.get(C.partyOf(i)) || 0) + 1); assert.deepEqual([...size.values()].filter(n => n > 1).sort(), [2, 3]);
   const ids = N.rush(s, 4, rnd), l = s.items.filter(i => ids.includes(i.id)); assert.equal(new Set(l.map(C.partyOf)).size, 4); for (const i of l) assert.ok(C.together(s, i).filter(x => x.status === 'active').every(x => ids.includes(x.id)), 'nobody leaves without the coats of the friends'); assert.equal(N.rush(C.want(s, C.active(s).map(i => i.id)).state).length, 0);
 });
+test('a guest who goes out and comes back keeps the ticket: the coat hangs again and nothing is paid twice', () => {
+  const s0 = C.fresh(), into = (st, o, t) => C.checkIn(st, o, t); let a = into(s0, { hanger: 1, paid: true }, 1000), st = a.state; const b = into(st, { hanger: 2, party: a.item.id }, 1100); st = C.giveAll(b.state, [a.item.id, b.item.id], 5000).state;
+  const both = C.hangAgain(st, [a.item.id, b.item.id]); assert.deepEqual(both.items.map(i => [i.hanger, i.status, i.out, i.in, i.paid, i.was]), [[1, 'active', null, 1000, true, undefined], [2, 'active', null, 1100, false, undefined]]); assert.ok(both.items.every(i => !('bare' in i)));
+  const full = C.stats(both.state, 6000), was = C.stats(b.state, 6000); assert.deepEqual([full.total, full.paid, full.inside], [was.total, was.paid, was.inside]);
+  const taken = into(st, { hanger: 1 }, 5500).state, other = C.hangAgain(taken, [a.item.id, b.item.id]); assert.deepEqual(other.items.map(i => [i.hanger, i.was]), [[3, 1], [2, undefined]], 'its own hanger is taken, and the ticket still says 1');
+  const later = C.hangAgain(into(C.giveBack(other.state, a.item.id, 7000).state, { hanger: 3 }, 7100).state, [a.item.id]); assert.deepEqual([later.item.hanger, later.item.was], [4, 1], 'the second time too');
+  assert.equal(C.opened(later.state, { id: a.item.id }).coats.length, 2, 'the same ticket opens them');
+  const small = { ...taken, settings: { ...taken.settings, hangers: 1 } }; assert.equal(C.hangAgain(small, [a.item.id]).error, 'full'); assert.equal(C.hangAgain(taken, [taken.items.at(-1).id]).ok, false, 'what hangs already is left alone'); assert.equal(C.hangAgain(C.cancel(taken, taken.items.at(-1).id).state, [taken.items.at(-1).id]).ok, false);
+});
