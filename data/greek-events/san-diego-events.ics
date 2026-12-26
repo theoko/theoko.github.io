@@ -57,15 +57,6 @@ DESCRIPTION:Paid Reservations only. Please call the church office for more
 URL:https://www.stspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1sotw52-t9uo0y@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270114
-DTEND;VALUE=DATE:20270115
-SUMMARY:Leave of Epiphany
-DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
-URL:https://www.saintgregoryofnyssa.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1mjhilg-1y2ubxn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270116T200000Z
@@ -80,15 +71,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270116T210000Z
 DTEND:20270117T010000Z
 SUMMARY:Afternoon at the La Jolla Cove Bridge Club
-DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
-URL:https://www.saintgregoryofnyssa.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:59hgmu-wvmcjm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270129
-DTEND;VALUE=DATE:20270130
-SUMMARY:Removal to Relics for St. Ignatius - Livestream
 DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
 URL:https://www.saintgregoryofnyssa.org/
 END:VEVENT

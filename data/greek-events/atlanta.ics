@@ -6,36 +6,6 @@ X-WR-CALNAME:Greek events: Atlanta
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:tm4ao9-p2gtx5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T130000Z
-DTEND:20261225T150000Z
-SUMMARY:Feast of the Nativity Celebrated on Christmas Day (Cathedral)
-DESCRIPTION:8:00 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
- al of the Annunciation
-URL:https://teamup.com/kskenssvvxzgy73wzk/events/1883928866
-END:VEVENT
-BEGIN:VEVENT
-UID:1jl047-7od1uo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T140000Z
-DTEND:20261225T150000Z
-SUMMARY:Orthros
-LOCATION:Main Church
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:18gqajo-bka8i@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T150000Z
-DTEND:20261225T163000Z
-SUMMARY:Divine Liturgy-Nativity of Christ
-LOCATION:Main Church
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:1vde5g2-qof2w2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T131500Z
@@ -904,6 +874,26 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:1y8db9k-nlkbu9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270209T132000Z
+DTEND:20270209T142500Z
+SUMMARY:TOA Reader's Orthros & Fellowship
+LOCATION:Lighthouse
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:tu24wb-1u10bk0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270209T230000Z
+DTEND:20270210T000000Z
+SUMMARY:Great Vespers-Feast of St. Haralambos
+LOCATION:Main Church
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
 UID:7d7xal-k47oqp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270211T230000Z
@@ -1211,6 +1201,15 @@ DTEND;VALUE=DATE:20270522
 SUMMARY:ADS - 2s & 3s Last Day
 DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2040007233
+END:VEVENT
+BEGIN:VEVENT
+UID:1ajck8l-viv54k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270525
+DTEND;VALUE=DATE:20270526
+SUMMARY:ADS - 8th grade Stone Mountain Trip
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2147456478
 END:VEVENT
 BEGIN:VEVENT
 UID:1ms6xyk-1u9qh37@greek-community-events

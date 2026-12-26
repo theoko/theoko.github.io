@@ -6,33 +6,6 @@ X-WR-CALNAME:Greek events: Dallas and Fort Worth
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1txzlup-129duts@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:Christmas Day
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.holytrinitydallas.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ypz3ti-1iwe98g@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:Nativity of our Lord and Savior
-DESCRIPTION:St. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1t76gwo-1ow8b99@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T140000Z
-DTEND:20261225T160000Z
-SUMMARY:Orthros and Divine Liturgy 8:00 am
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://stjohndfw.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:194jpwh-1om37nl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T153000Z
@@ -1071,6 +1044,18 @@ DTEND:20270207T190000Z
 SUMMARY:DOP: Save a Life Bake Sale (O)
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitydallas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:chdx1x-nlm0si@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T010000Z
+DTEND:20270210T020000Z
+SUMMARY:Class: The Divine Liturgy\, the Mystery of Mysteries
+LOCATION:2020 NW 21st St\, Fort Worth\, TX\, 76164-7708
+DESCRIPTION:https://e.onrealm.org/events/af3a… ba-801a-b512013ef8aa/meet
+ ings/13a8aa63-2f6c-45e8-a6c3-b512013ef8ae?from=news … Church ───
+ ─────── Fr.\nSt. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:2q1uqt-bu52ak@greek-community-events

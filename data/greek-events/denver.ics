@@ -6,35 +6,6 @@ X-WR-CALNAME:Greek events: Denver
 X-WR-TIMEZONE:America/Denver
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1jjowa4-siztc2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:The Holy Nativity of Christ
-DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
-URL:https://www.stspeterandpaulboulder.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:y2clfe-1w8kbhc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T145000Z
-DTEND:20261225T160000Z
-SUMMARY:Nativity Orthros
-DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
- l of Denver
-URL:https://www.assumptioncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1n0tuhl-1r70c0z@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T160000Z
-DTEND:20261225T170000Z
-SUMMARY:Nativity Divine Liturgy
-DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
- l of Denver
-URL:https://www.assumptioncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:mhx136-12pqh11@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T000000Z
@@ -292,10 +263,10 @@ DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterandpaulboulder.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:nzk5i2-l66k5i@greek-community-events
+UID:hhh39o-11xnmew@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270106T150000Z
-DTEND:20270106T161000Z
+DTSTART:20270106T145000Z
+DTEND:20270106T160000Z
 SUMMARY:Orthros
 DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
  l of Denver

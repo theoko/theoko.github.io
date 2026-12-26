@@ -6,48 +6,6 @@ X-WR-CALNAME:Greek events: Seattle
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:14a49hj-1osgeri@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:Nativity of Christ
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://www.saintdemetrios.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1njx3j6-16w68rl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T153000Z
-DTEND:20261225T170000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://stnicholastacoma.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1dfmus7-dvz8hz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T163000Z
-DTEND:20261225T190000Z
-SUMMARY:The Nativity of Our Lord
-LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
- eline\, WA 98133\, USA
-DESCRIPTION:Today the Orthodox Church celebrates the Nativity of our Lord\
- , God\, and Savior Jesus Christ. Celebrate the wonder of the Incarnation 
- at Christmas morning Orthros and Divine Liturgy.\nHoly Apostles Orthodox 
- Church
-URL:https://www.holyapostlesgo.org/events-1/the-nativity-of-our-lord-2026-
- 12-25
-END:VEVENT
-BEGIN:VEVENT
-UID:yriarz-9m3ho4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T170000Z
-DTEND:20261225T180000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://stnicholastacoma.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1iilrde-1hp9m3v@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T020000Z
@@ -687,13 +645,13 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1wpq2zf-erjygt@greek-community-events
+UID:131muiq-vlh7e4@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270224
-DTEND;VALUE=DATE:20270225
-SUMMARY:1st & 2nd Finding St. John's Head
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://www.saintdemetrios.com/
+DTSTART:20270210T020000Z
+DTEND:20270210T030000Z
+SUMMARY:Vespers
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:jverdz-1hkiige@greek-community-events

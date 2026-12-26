@@ -6,17 +6,6 @@ X-WR-CALNAME:Greek events: Montreal
 X-WR-TIMEZONE:America/Toronto
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:kiovyr-1jrrgmm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T133000Z
-DTEND:20261225T153000Z
-SUMMARY:Nativity of Our Lord – Matins – Divine Liturgy
-DESCRIPTION:Greek Orthodox Community of West Island of Montreal\nThe organ
- izer gave no end time. The two hours are a guess.
-URL:https://greekwestisland.org/our-church/http-www-greekwestisland-org-wp
- -content-uploads-2020-11-devineliturgies_nov_2020-pdf/
-END:VEVENT
-BEGIN:VEVENT
 UID:1pwri6l-jh9pgn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T133000Z

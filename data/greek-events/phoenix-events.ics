@@ -84,4 +84,13 @@ SUMMARY:Philoptochos Taverna Night: Celebration of Giving
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
 END:VEVENT
+BEGIN:VEVENT
+UID:4rozy8-usu7i4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270526T010000Z
+DTEND:20270526T020000Z
+SUMMARY:Women’s Book Club Dinner
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
 END:VCALENDAR

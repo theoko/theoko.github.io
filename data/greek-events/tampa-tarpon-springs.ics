@@ -6,24 +6,6 @@ X-WR-CALNAME:Greek events: Tampa and Tarpon Springs
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1tvnapm-9g545c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:The Nativity of Our Lord and Savior\, Jesus Christ
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6381804
-END:VEVENT
-BEGIN:VEVENT
-UID:12iackm-313q24@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T150000Z
-DTEND:20261225T160000Z
-SUMMARY:Orthros & Divine Liturgy for the Nativity of Our Lord
-DESCRIPTION:Saint George Greek Orthodox Chruch
-URL:https://www.stgeorgenpr.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:gd0j2g-1g204fy@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261226
@@ -1020,6 +1002,15 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:10an7ik-zni2lw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T140000Z
+DTEND:20270125T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
+URL:https://stnicholastarpon.org/calendar/event/5724642
+END:VEVENT
+BEGIN:VEVENT
 UID:vmnngx-1l3jhft@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270125T143000Z
@@ -1027,6 +1018,15 @@ DTEND:20270125T160000Z
 SUMMARY:Diving Liturgy
 DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
 URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hgpu7q-1iocqbq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T150000Z
+DTEND:20270125T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
+URL:https://stnicholastarpon.org/calendar/event/5724639
 END:VEVENT
 BEGIN:VEVENT
 UID:15njh3v-m9mjm7@greek-community-events
@@ -1302,6 +1302,15 @@ DTEND:20270208T230000Z
 SUMMARY:Vespers
 DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:r3zb6k-1l05ewu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270209T220000Z
+DTEND:20270209T224500Z
+SUMMARY:Paraklesis
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:5j39go-3n6ie6@greek-community-events

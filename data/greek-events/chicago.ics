@@ -6,236 +6,6 @@ X-WR-CALNAME:Greek events: Chicago
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:13m0a2a-175k2ib@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T140000Z
-DTEND:20261225T150000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Basil Greek Orthodox Church
-URL:https://www.stbasilchicago.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:18y7uth-1rqkxac@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T140000Z
-DTEND:20261225T160000Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:ORTHROS 8 a.m. & DIVINE LITURGY 9:30 a.m.\nSaint Demetrios Gre
- ek Orthodox Church\nThe organizer gave no end time. The two hours are a g
- uess.
-URL:https://www.stdemetrioschicago.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1wuocxi-zu6dpw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T140000Z
-DTEND:20261225T160000Z
-SUMMARY:Orthros & Divine Liturgy (Cathedral)
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
-URL:https://www.ssconstantineandhelen.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:feh6t-1ow8b99@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T140000Z
-DTEND:20261225T170000Z
-SUMMARY:Orthros & Divine Liturgy for the Nativity or Our Lord
-LOCATION:Main Church
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:q426xa-1wr2ins@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T140000Z
-DTEND:20261225T170000Z
-SUMMARY:The Nativity of our Lord (Christmas) Orthros and Divine Liturgy
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:6lgxmc-15zoc0u@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T141500Z
-DTEND:20261225T153000Z
-SUMMARY:Orthros
-DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
-URL:https://www.ascensiongoc.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:kcgmsp-1ei6vs9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T170000Z
-SUMMARY:Christmas Day - Orthros & Divine Liturgy
-DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1g9z1f2-1ei6vs9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T160000Z
-SUMMARY:Divine Liturgy (Sarantaleitourgo)
-DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:mb4pu-12qfn7k@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T170000Z
-SUMMARY:Nativity of Our Lord-Orthros -Divine Liturgy
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
-URL:https://www.stconstantinehelen.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:11xzieh-120ptpf@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T153000Z
-SUMMARY:Orthros
-DESCRIPTION:All Saints Greek Orthodox Church
-URL:https://www.allsaintsjoliet.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:18htxxb-bligtm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T170000Z
-SUMMARY:Orthros & Divine Liturgy - Nativity of Christ
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnicholasil.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:gs0qpw-bijwxk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T150000Z
-SUMMARY:Orthros & Divine Liturgy of the Nativity
-LOCATION:St. Basil Greek Orthodox Church\, 733 S Ashland Ave\, Chicago\, I
- L 60607\, USA
-DESCRIPTION:Saint Basil Greek Orthodox Church
-URL:https://www.stbasilchicago.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1pjqwoj-kfq8ze@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T170000Z
-SUMMARY:Orthros and Divine Liturgy
-LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
- go\, IL 60614\, USA
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1pjqwoj-1yz8q7x@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T173000Z
-SUMMARY:Orthros and Divine Liturgy
-DESCRIPTION:The Nativity of our Lord and Savior\nThe Greek Orthodox Church
-  of Saint Demetrios
-URL:https://www.saintdemetrioselmhurst.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ykxe52-1nfirb8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T163000Z
-SUMMARY:Orthros and Hierarchical Divine Liturgy
-DESCRIPTION:+Holy Nativity\nAnnunciation Greek Orthodox Cathedral
-URL:https://www.annunciationcathedralchicago.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:141d9z7-14xn4dj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T173000Z
-SUMMARY:Orthros followed by Divine Liturgy
-DESCRIPTION:Greek Orthodox Church of the Assumption
-URL:https://www.assumptionchicago.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:yriarz-1lu5s0e@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T150000Z
-DTEND:20261225T170000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Basil Greek Orthodox Church
-URL:https://www.stbasilchicago.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jl047-1ntyckl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T150000Z
-DTEND:20261225T154500Z
-SUMMARY:Orthros
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.assumptionorthodoxchurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:hwtaez-1fknr02@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T150000Z
-DTEND:20261225T170000Z
-SUMMARY:Orthros & Divine Liturgy for Christmas
-LOCATION:Saint Andrew Greek Orthodox Church\, 5649 N Sheridan Rd\, Chicago
- \, IL 60660\, USA
-DESCRIPTION:Saint Andrew's Greek Orthodox Church
-URL:https://www.standreworthodox.church/
-END:VEVENT
-BEGIN:VEVENT
-UID:1qszsfx-10cvmjt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T150000Z
-DTEND:20261225T160000Z
-SUMMARY:Orthros + Divine Nativity Liturgy
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.st-sophia.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:34i578-1tdpoy6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T153000Z
-DTEND:20261225T170000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:All Saints Greek Orthodox Church
-URL:https://www.allsaintsjoliet.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:34i578-17p0jze@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T153000Z
-DTEND:20261225T170000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
-URL:https://www.ascensiongoc.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:e3lpmw-1tdmc1m@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T153000Z
-DTEND:20261225T173000Z
-SUMMARY:ΓΕΝΝΗΣΙΣ ΤΟΥ ΙΗΣΟΥ ΧΡΙΣΤΟΥ – Όρθρος
-  8 π.μ. & Θεία Λειτουργία
-DESCRIPTION:ΓΕΝΝΗΣΙΣ ΤΟΥ ΙΗΣΟΥ ΧΡΙΣΤΟΥ – Όρθρ
- ος 8 π.μ. & Θεία Λειτουργία 9:30 π.μ.\nSaint Demetrio
- s Greek Orthodox Church\nThe organizer gave no end time. The two hours ar
- e a guess.
-URL:https://www.stdemetrioschicago.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1daznrr-rcw8ey@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T154500Z
-DTEND:20261225T170000Z
-SUMMARY:Divine Liturgy - Christmas
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.assumptionorthodoxchurch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:4xqtvi-1etjhpg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T140000Z
@@ -578,6 +348,19 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholasil.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1wlva7s-izna1q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261229T002000Z
+DTEND:20261229T011000Z
+SUMMARY:Santa Cruises - Boat: Lady of the Lake with Lake Geneva Cruise Lin
+ e
+LOCATION:Winter Harbor\, 1 Liechty Drive\, Williams Bay\, WI\, 53191\, US
+DESCRIPTION:Booking #… View details: https://fareharbor.com/embeds/book/
+ cruiselakegeneva-new/items/662180/booking/b6cddd… f-9102-4d0d8077a92b/\
+ nSaint Spyridon Greek Orthodox Church
+URL:https://saint-spyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:feb037-10gvs15@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261229T180000Z
@@ -587,10 +370,10 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1mserpv-4owa2x@greek-community-events
+UID:3j94lh-179ypen@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261230T220000Z
-DTEND:20261231T030000Z
+DTSTART:20261230T160000Z
+DTEND:20261230T200000Z
 SUMMARY:Prosphoro Workshop
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
@@ -4376,6 +4159,35 @@ DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1sf5fsf-q0z9j8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T010000Z
+DTEND:20270210T020000Z
+SUMMARY:Great Vespers @ St. Haralambos
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i0gmil-vr68ej@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T010000Z
+DTEND:20270210T030000Z
+SUMMARY:Hierarchal Great Vespers for St. Haralambos in Niles
+LOCATION:Holy Taxiarhai & St. Haralambos Greek Orthodox Church\, 7373 N Ca
+ ldwell Ave\, Niles\, IL 60714\, USA
+DESCRIPTION:Saint Andrew's Greek Orthodox Church
+URL:https://www.standreworthodox.church/
+END:VEVENT
+BEGIN:VEVENT
+UID:2bb1ol-1rbocru@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T010000Z
+DTEND:20270210T030000Z
+SUMMARY:Vespers of St. Haralambos
+DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
+URL:https://saintharalambosgoc.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:jdhhv4-13fw33l@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270210T163000Z
@@ -5386,5 +5198,14 @@ DTEND:20270525T013000Z
 SUMMARY:Jr. & Sr. GOYA End of the Year Party
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hwez6a-31hw4z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270525T220000Z
+DTEND:20270526T000000Z
+SUMMARY:Greek School End-of Year & Graduation Program
+DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
+URL:https://www.ascensiongoc.com/
 END:VEVENT
 END:VCALENDAR

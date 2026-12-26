@@ -6,54 +6,6 @@ X-WR-CALNAME:Greek events: Salt Lake City
 X-WR-TIMEZONE:America/Denver
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:12yxfbw-4eapef@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T160000Z
-DTEND:20261225T183000Z
-SUMMARY:Holy Nativity of Christ
-LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
- \, USA
-DESCRIPTION:Orthros at 9:00 am Followed by the Divine Liturgy at 10:00 am\
- nSaint Anna Greek Orthodox Church
-URL:https://www.stannautah.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:qowl25-6rsrj7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T160000Z
-DTEND:20261225T180000Z
-SUMMARY:HT ONLY- Nativity of our Lord
-DESCRIPTION:Holy Trinity Cathedral
-URL:https://gocslc.org/holy-trinity-cathedral/
-END:VEVENT
-BEGIN:VEVENT
-UID:qowl25-bppqv2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T160000Z
-DTEND:20261225T180000Z
-SUMMARY:HT ONLY- Nativity of our Lord
-DESCRIPTION:Prophet Elias Greek Orthodox Church
-URL:https://gocslc.org/prophet-elias-church/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jl047-ju8o7c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T160000Z
-DTEND:20261225T170000Z
-SUMMARY:Orthros
-DESCRIPTION:Transfiguration Greek Orthodox Church
-URL:https://www.orthodoxogden.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:lv09ut-1tqeu22@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T170000Z
-DTEND:20261225T180000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Transfiguration Greek Orthodox Church
-URL:https://www.orthodoxogden.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1nj85mz-8o0tjz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T000000Z

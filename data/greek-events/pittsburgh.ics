@@ -6,78 +6,6 @@ X-WR-CALNAME:Greek events: Pittsburgh
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:6lgxmc-3gcddf@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T131500Z
-DTEND:20261225T141500Z
-SUMMARY:Orthros
-DESCRIPTION:Holy Cross Greek Orthodox Church
-URL:https://holycrosspgh.org/event/orthros-98/
-END:VEVENT
-BEGIN:VEVENT
-UID:zukc00-18xs121@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T133000Z
-DTEND:20261225T140000Z
-SUMMARY:Festal Orthros
-DESCRIPTION:St Nicholas Greek Orthodox Cathedral
-URL:https://www.stnickspgh.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:qtfc0m-ts6m8a@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T133000Z
-DTEND:20261225T143000Z
-SUMMARY:Matins
-DESCRIPTION:Presentation of Christ Greek Orthodox Church
-URL:https://www.ypapanti.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:j4s9au-1uyxvch@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T140000Z
-DTEND:20261225T161500Z
-SUMMARY:Nativity Orthros & Divine Liturgy (This is the Christmas Liturgy)
-DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
-URL:https://www.theotokou.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:yigru-qhil4f@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T140000Z
-DTEND:20261225T163000Z
-SUMMARY:Orthros & Liturgy - Nativity
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.htgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:34i578-ja9o9f@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T161500Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Holy Cross Greek Orthodox Church
-URL:https://holycrosspgh.org/event/divine-liturgy-102/
-END:VEVENT
-BEGIN:VEVENT
-UID:34i578-1ns5d1r@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T153000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Presentation of Christ Greek Orthodox Church
-URL:https://www.ypapanti.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:lt1z4c-davn0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T150000Z
-SUMMARY:Divine Liturgy of St John Chrysostom
-DESCRIPTION:St Nicholas Greek Orthodox Cathedral
-URL:https://www.stnickspgh.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:156y7m-qofuao@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T140000Z
@@ -317,7 +245,7 @@ DTSTART:20270102T220000Z
 DTEND:20270102T230000Z
 SUMMARY:Great Vespers
 DESCRIPTION:Holy Cross Greek Orthodox Church
-URL:https://holycrosspgh.org/event/great-vespers-40
+URL:https://holycrosspgh.org/event/great-vespers-40/
 END:VEVENT
 BEGIN:VEVENT
 UID:1hmr5e8-cmg5pr@greek-community-events

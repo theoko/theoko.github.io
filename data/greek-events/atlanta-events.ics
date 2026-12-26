@@ -466,6 +466,15 @@ DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2040007233
 END:VEVENT
 BEGIN:VEVENT
+UID:1ajck8l-viv54k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270525
+DTEND;VALUE=DATE:20270526
+SUMMARY:ADS - 8th grade Stone Mountain Trip
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2147456478
+END:VEVENT
+BEGIN:VEVENT
 UID:1ms6xyk-1u9qh37@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270924

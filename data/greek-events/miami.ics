@@ -6,24 +6,6 @@ X-WR-CALNAME:Greek events: Miami and Fort Lauderdale
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:82wi35-c1zlpd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T130000Z
-DTEND:20261225T140000Z
-SUMMARY:Christmas Day Orthros (Matins)
-DESCRIPTION:Saint Mark Greek Orthodox Church
-URL:https://saintmarkboca.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:179snf8-bqle7o@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T140000Z
-DTEND:20261225T150000Z
-SUMMARY:Christmas Day Liturgy
-DESCRIPTION:Saint Mark Greek Orthodox Church
-URL:https://saintmarkboca.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:79ma5u-64k4ek@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T233000Z

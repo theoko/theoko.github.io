@@ -6,37 +6,6 @@ X-WR-CALNAME:Greek events: Houston
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1tvnapm-18vmr0i@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:The Nativity of Our Lord and Savior\, Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 12/25/2026 Saints and Feast
- s: The Nativity of Our Lord and Savior\, Jesus Christ\; The Adoration of 
- the Magi\; The Commemoration of the Shepherds Fast Free Matins Gospel Rea
- ding: Matthew 1:18-25 The birth of Jesus Christ took plac\nSaint John the
-  Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:121j4gd-1yts11@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T140000Z
-DTEND:20261225T150000Z
-SUMMARY:Orthros: Nativity of our Lord & Savior Jesus Christ\,
-DESCRIPTION:Saint Basil the Great Greek Orthodox Church
-URL:https://www.stbasilstx.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:b60sy2-fnykug@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T150000Z
-DTEND:20261225T160000Z
-SUMMARY:Divine Liturgy: Nativity of our Lord & Savior Jesus Christ
-DESCRIPTION:Saint Basil the Great Greek Orthodox Church
-URL:https://www.stbasilstx.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1aozohd-ytuak5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T141500Z

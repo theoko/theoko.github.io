@@ -128,15 +128,6 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.saintdemetrios.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1wpq2zf-erjygt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270224
-DTEND;VALUE=DATE:20270225
-SUMMARY:1st & 2nd Finding St. John's Head
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://www.saintdemetrios.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:jverdz-1hkiige@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270306T033000Z

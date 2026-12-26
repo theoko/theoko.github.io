@@ -36,6 +36,19 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:1wlva7s-izna1q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261229T002000Z
+DTEND:20261229T011000Z
+SUMMARY:Santa Cruises - Boat: Lady of the Lake with Lake Geneva Cruise Lin
+ e
+LOCATION:Winter Harbor\, 1 Liechty Drive\, Williams Bay\, WI\, 53191\, US
+DESCRIPTION:Booking #… View details: https://fareharbor.com/embeds/book/
+ cruiselakegeneva-new/items/662180/booking/b6cddd… f-9102-4d0d8077a92b/\
+ nSaint Spyridon Greek Orthodox Church
+URL:https://saint-spyridon.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:feb037-10gvs15@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261229T180000Z
@@ -45,10 +58,10 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1mserpv-4owa2x@greek-community-events
+UID:3j94lh-179ypen@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261230T220000Z
-DTEND:20261231T030000Z
+DTSTART:20261230T160000Z
+DTEND:20261230T200000Z
 SUMMARY:Prosphoro Workshop
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
@@ -1636,5 +1649,14 @@ DTEND:20270525T013000Z
 SUMMARY:Jr. & Sr. GOYA End of the Year Party
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hwez6a-31hw4z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270525T220000Z
+DTEND:20270526T000000Z
+SUMMARY:Greek School End-of Year & Graduation Program
+DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
+URL:https://www.ascensiongoc.com/
 END:VEVENT
 END:VCALENDAR

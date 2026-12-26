@@ -6,27 +6,6 @@ X-WR-CALNAME:Greek events: Toronto
 X-WR-TIMEZONE:America/Toronto
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1xx5z5k-mfibcs@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T133000Z
-DTEND:20261225T163000Z
-SUMMARY:The Nativity According to the Flesh of Our Lord Jesus Christ
-LOCATION:1385 Warden Avenue\, Toronto
-DESCRIPTION:St. John the Baptist Greek Orthodox Church
-URL:https://www.greekcommunity.org/st-john
-END:VEVENT
-BEGIN:VEVENT
-UID:nl4vxf-8zrjxw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T134500Z
-DTEND:20261225T163000Z
-SUMMARY:The Nativ. of Our Lord\, God & Saviour Jesus Christ\, Orthros & Di
- vine Liturgy
-LOCATION:66 Gough Avenue\, Toronto
-DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
-URL:https://www.greekcommunity.org/st-irene-chrisovalantou
-END:VEVENT
-BEGIN:VEVENT
 UID:14fsk76-fwdnvl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T133000Z

@@ -885,4 +885,15 @@ SUMMARY:Sunday School Graduation and Luncheon
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgesouthgate.org/
 END:VEVENT
+BEGIN:VEVENT
+UID:m6rygj-5406j7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270525T220000Z
+DTEND:20270526T003000Z
+SUMMARY:🇬🇷 Graduation/Αποφοίτηση 🎓
+LOCATION:Hellenic Cultural Center\, 36375 Joy Rd\, Westland\, MI 48185\, U
+ SA
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
 END:VCALENDAR

@@ -6,39 +6,6 @@ X-WR-CALNAME:Greek events: San Diego
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1tchzxi-ni4k7u@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T170000Z
-DTEND:20261225T180000Z
-SUMMARY:Great Festal Matins
-DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
-URL:https://www.saintgregoryofnyssa.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1t5pz62-14wzwp6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T173000Z
-DTEND:20261225T193000Z
-SUMMARY:Christmas Day - Nativity of Christ Divine Liturgy Service
-LOCATION:3459 Manchester Ave\, 3459 Manchester Ave\, Cardiff\, CA 92007\, 
- USA
-DESCRIPTION:We commemorate the birth of Jesus\, the adoration of the sheph
- erds\, and the arrival of the wise men!\nSaints Constantine and Helen Gre
- ek Orthodox Church\nThe organizer gave no end time. The two hours are a g
- uess.
-URL:https://www.stsconstantinehelen.com/events/christmas-day-nativity-of-c
- hrist-divine-liturgy-service-3
-END:VEVENT
-BEGIN:VEVENT
-UID:1jd5kji-1c1scno@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T180000Z
-DTEND:20261225T191500Z
-SUMMARY:Great Festal Liturgy
-DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
-URL:https://www.saintgregoryofnyssa.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1nj85mz-1v71dha@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T010000Z
@@ -407,15 +374,6 @@ DESCRIPTION:Paid Reservations only. Please call the church office for more
 URL:https://www.stspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1sotw52-t9uo0y@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270114
-DTEND;VALUE=DATE:20270115
-SUMMARY:Leave of Epiphany
-DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
-URL:https://www.saintgregoryofnyssa.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1k275r0-1gq0wbx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270114T170000Z
@@ -602,15 +560,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270128T170000Z
 DTEND:20270128T180000Z
 SUMMARY:Great Doxology and Liturgy
-DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
-URL:https://www.saintgregoryofnyssa.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:59hgmu-wvmcjm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270129
-DTEND;VALUE=DATE:20270130
-SUMMARY:Removal to Relics for St. Ignatius - Livestream
 DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
 URL:https://www.saintgregoryofnyssa.org/
 END:VEVENT

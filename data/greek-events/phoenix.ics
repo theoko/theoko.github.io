@@ -6,33 +6,6 @@ X-WR-CALNAME:Greek events: Phoenix
 X-WR-TIMEZONE:America/Phoenix
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1tvnapm-1ti7ds1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:The Nativity of Our Lord and Savior\, Jesus Christ
-DESCRIPTION:Saint Katherine Greek Orthodox Church
-URL:https://stkatherineaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:12eva8f-2hz3ew@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T150000Z
-DTEND:20261225T163000Z
-SUMMARY:Nativity Matins
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://assumptionaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1miahuz-1phz48e@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T163000Z
-DTEND:20261225T180000Z
-SUMMARY:Nativity Liturgy
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://assumptionaz.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1t1uvmc-4k8hc1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T150000Z
@@ -164,6 +137,16 @@ LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
  er\, AZ 85224\, USA
 DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lqau0c-r4chr5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261230T150000Z
+DTEND:20261230T170000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
+ nd time. The two hours are a guess.
+URL:https://holytrinityphx.org/events/divine-liturgy-49/
 END:VEVENT
 BEGIN:VEVENT
 UID:owrao3-mbnes9@greek-community-events
@@ -939,11 +922,31 @@ DESCRIPTION:Weekly Sermons - http://assumptionaz.org/sermons/ www.assumpti
 URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:3qodw7-115ymkx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T003000Z
+DTEND:20270210T013000Z
+SUMMARY:Great Vespers (@ Church of St. Haralambos)
+LOCATION:St Haralambos Greek Orthodox\, 7950 W Pinnacle Peak Rd\, Peoria\,
+  AZ 85383\, USA
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1aiesuh-1974r00@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
 SUMMARY:Philoptochos Taverna Night: Celebration of Giving
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4rozy8-usu7i4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270526T010000Z
+DTEND:20270526T020000Z
+SUMMARY:Women’s Book Club Dinner
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
 END:VEVENT

@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: San Francisco Bay Area
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1q3hjwm-1owprm2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T193000Z
-DTEND:20261225T220000Z
-SUMMARY:Christmas Brunch
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:https://www.annunciation.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:101bpz4-10uvnmz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270109

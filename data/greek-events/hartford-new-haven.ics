@@ -6,46 +6,6 @@ X-WR-CALNAME:Greek events: Hartford and New Haven
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1jl047-qhil4f@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T140000Z
-DTEND:20261225T150000Z
-SUMMARY:Orthros
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.holytrinitywaterbury.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1penlil-1efozsv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T170000Z
-SUMMARY:The Nativity of our Lord Jesus Christ
-LOCATION:Saint George NB\, 301 West Main Street\, New Britain\, CT\, 06052
- -1753\, United States
-DESCRIPTION:Matins 9:30 followed by St. John Chrysostom Divine Liturgy 10:
- 40ish\nSaint George Greek Orthodox Church
-URL:https://stgeorgenb.com/event/the-nativity-of-our-lord-jesus-christ-2/
-END:VEVENT
-BEGIN:VEVENT
-UID:1mtctbl-g7m0n9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T150000Z
-DTEND:20261225T163000Z
-SUMMARY:Divine Liturgy for the Nativity
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.holytrinitywaterbury.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ln0wm7-u8j55x@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T150000Z
-DTEND:20261225T170000Z
-SUMMARY:Orthros and Divine Liturgy - The Nativity of Our Lord and Savior J
- esus Christ
-DESCRIPTION:Saint George Greek Orthodox Cathedral
-URL:https://stgeorgecathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1aeu8lp-1f3w6cv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T130000Z
@@ -81,6 +41,16 @@ DTEND:20261227T163000Z
 SUMMARY:Orthros and Divine Liturgy - St Stephen the First Martyr
 DESCRIPTION:Saint George Greek Orthodox Cathedral
 URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gp5or2-9ychhx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T144500Z
+DTEND:20261227T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Barbara Greek Orthodox Church\nThe organizer gave no end
+  time. The two hours are a guess.
+URL:https://www.saintbarbara.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1gp5or2-1p2ok26@greek-community-events

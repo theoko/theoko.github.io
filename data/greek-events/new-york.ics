@@ -6,113 +6,6 @@ X-WR-CALNAME:Greek events: New York
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1i7raax-yf26w7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T130000Z
-DTEND:20261225T160000Z
-SUMMARY:Orthros and Divine Liturgy - Nativity of our Lord and Savior Jesus
-  Christ
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:173vn5l-15e5ncz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T131500Z
-DTEND:20261225T160000Z
-SUMMARY:The Feast of Christmas: Orthros 8:15am\, Divine Liturgy 9:30am)
-DESCRIPTION:Archangel Michael Greek Orthodox Church
-URL:http://www.archangelmichaelchurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:18hjttn-1b06mq4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T133000Z
-DTEND:20261226T030000Z
-SUMMARY:Christmas Day - Orthros 8:30am/Divine Liturgy 9:30am - FACILITIES 
- CLOSED AFTER LITURGY
-DESCRIPTION:Cathedral of Saint Paul
-URL:https://www.stpaulhempstead.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:12sgal1-1o4utfa@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T134500Z
-DTEND:20261225T144500Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1nzft7d-1rplkdt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T140000Z
-DTEND:20261225T160000Z
-SUMMARY:Incarnation of Jesus Christ\, Orthros & Liturgy
-DESCRIPTION:Saint Demetrios Greek Orthodox Church\nThe organizer gave no e
- nd time. The two hours are a guess.
-URL:https://saint-demetrios.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:n4tqg8-12bip4h@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T140000Z
-DTEND:20261225T160000Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Saint John the Theologian Cathedral
-URL:https://stjohntenafly.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1rpexzz-1jeba8l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T140000Z
-DTEND:20261225T150000Z
-SUMMARY:The Nativity of Christ (Orthos)
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://www.saintspyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:i3b3bk-1rplkdt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T140000Z
-DTEND:20261225T160000Z
-SUMMARY:Η ΚΑΤΑ ΣΑΡΚΑ ΓΕΝΝΗΣΙΣ ΤΟΥ ΚΥΡΙΟΥ ΗΜΩ
- Ν ΙΗΣΟΥ ΧΡΙΣΤΟΥ\, Όρθρος κ’ Θεία Λειτουρ
- γία
-DESCRIPTION:Η ΚΑΤΑ ΣΑΡΚΑ ΓΕΝΝΗΣΙΣ ΤΟΥ ΚΥΡΙΟΥ Η
- ΜΩΝ ΙΗΣΟΥ ΧΡΙΣΤΟΥ\, Όρθρος κ’ Θεία Λειτο
- υργία\, 9:00 π.μ.\nSaint Demetrios Greek Orthodox Church\nThe orga
- nizer gave no end time. The two hours are a guess.
-URL:https://saint-demetrios.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:83xep8-1nrrxip@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T190000Z
-SUMMARY:Christmas Day Opening Hours 9:30am-2pm
-DESCRIPTION:St. Nicholas Greek Orthodox Church
-URL:https://stnicholaswtc.org/event/christmas-opening-hours-930am-2pm/
-END:VEVENT
-BEGIN:VEVENT
-UID:2ag6mc-1pn393z@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T144500Z
-DTEND:20261225T161500Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:g9yoxb-1nahh4z@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T150000Z
-DTEND:20261225T170000Z
-SUMMARY:The Nativity of Christ (Divine Liturgy)
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://www.saintspyridon.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:yebgoa-ziv9h1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T140000Z
@@ -1828,6 +1721,17 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.annunciation-nyc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:jhk59q-12kcgqf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T143000Z
+DTEND:20270117T153000Z
+SUMMARY:Orthros
+LOCATION:St. Nicholas National Shrine\, 130 Liberty St\, New York\, NY 100
+ 06\, USA
+DESCRIPTION:St. Nicholas Greek Orthodox Church
+URL:https://stnicholaswtc.org/event/orthros-39/
+END:VEVENT
+BEGIN:VEVENT
 UID:y48mke-1rdj6pr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T143000Z
@@ -3080,6 +2984,42 @@ DTEND:20270209T023000Z
 SUMMARY:GOYA Valentine's Party- HR - hosting Fr Nicholas Delavaris
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1572c2r-8uq421@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270209T130000Z
+DTEND:20270209T160000Z
+SUMMARY:Orthros and Divine Liturgy- St. Nikiforos of Antioch
+DESCRIPTION:Church of the Holy Resurrection
+URL:https://www.resurrectiongoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qf0b27-1c1juta@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270209T150000Z
+DTEND:20270209T160000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1612aw7-gmvoyb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270209T230000Z
+DTEND:20270210T000000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciation-nyc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vtypu7-1m8igkc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270209T230000Z
+DTEND:20270210T000000Z
+SUMMARY:Paraklesis to St. Paraskevi
+DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
+URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:t6uo25-d3f095@greek-community-events

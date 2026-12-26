@@ -6,61 +6,6 @@ X-WR-CALNAME:Greek events: Cleveland
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:6lgxmc-trlzkw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T131500Z
-DTEND:20261225T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Paul Greek Orthodox Church
-URL:https://www.stpaulgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:11xzieh-1yjt2b9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T133000Z
-DTEND:20261225T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationcleveland.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1pxk6px-1yjt2b9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T133000Z
-DTEND:20261225T153000Z
-SUMMARY:The Nativity of our Lord Matins 8:30/Liturgy 9:30
-LOCATION:Matins 8 am Divine Liturgy 9:30 am
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationakron.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:34i578-telvfs@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T153000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationcleveland.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1f393a9-m6u71c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T154500Z
-SUMMARY:Liturgy
-DESCRIPTION:Saint Paul Greek Orthodox Church
-URL:https://www.stpaulgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ffps4k-4tlflu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T150000Z
-DTEND:20261225T160000Z
-SUMMARY:Liturgy
-DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
-URL:https://www.stsconstantine.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:mhx136-1cdlx4j@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T220000Z
@@ -1361,6 +1306,15 @@ DTEND:20270208T210000Z
 SUMMARY:Kourambiethes Workshop
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1m0fkyx-1afu1ee@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270209T143000Z
+DTEND:20270209T153000Z
+SUMMARY:Divine Liturgy St. Mary of Egypt Chapel
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:b70igo-fzccix@greek-community-events
