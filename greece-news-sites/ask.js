@@ -2,6 +2,7 @@
 // The names of places and subjects are the ones that tSearch reads, so that both understand the same words.
 import { GROUPS, filter, moves } from './logic.js';
 import { MOST, find, flat, higher } from './site.js';
+import { overall, tell } from './whole.js';
 import { ABOUT, REGION, WHERE, WHOLE, answerPress } from '../tsearch/press.js';
 import { fold } from '../tsearch/figures.js';
 
@@ -13,16 +14,18 @@ const UP = words('(?:went|going|go|gone|move|moved|moving) up|rising|rose|growin
 const OLD = words('old|older|oldest|first founded|παλι(?:α|εσ|ο|οτερ\\S+)|παλαι(?:α|εσ|ο|οτερ\\S+)|αρχαιοτερ\\S+|ιστορικ(?:εσ|α)'), YEAR = /(?:^| )(?:(?:founded|started|began|established|ιδρυ\S+|που|βγηκ\S+|ξεκινησ\S+) )*(before|after|since|from|until|πριν|μετα|απο|μεχρι|ωσ) (?:(?:απο )?(?:το )?)?(1[89]\d\d|20\d\d)(?= |$)/, FOUNDED = words('founded|established|ιδρυθηκ\\S+|ιδρυσ\\S+');
 const LOCAL = words('local|regional|τοπικ\\S+|περιφερειακ\\S+|επαρχιακ\\S+'), WIDE = words('national|nationwide|not local|πανελλαδικ\\S+|πανελληνι\\S+|αθηναικ\\S+'), TOP = /(?:^| )(?:the )?(?:(?:top|first|πρωτ(?:α|εσ|οι|ουσ|η)) (\d{1,3}(?:[.,]?000)?(?:[.,]000)?)|(\d{1,3}) (?:first|biggest|largest|most popular|πρωτ(?:α|εσ|οι)|μεγαλυτερ(?:α|εσ)|(?:πιο )?δημοφιλ\S+))(?= |$)/;
 const JUDGE = words('reliable|trust\\S*|credible|honest|bias(?:ed)?|objective|fake|(?:left|right|far)[ -]?(?:left|right|wing)?|αξιοπιστ\\S*|αντικειμενικ\\S*|εγκυρ\\S*|ψευτικ\\S*|δεξι\\S*|αριστερ\\S*|independent|φιλοκυβερνητικ\\S*|αντικυβερνητικ\\S*|ανεξαρτητ\\S*'), COUNT = words('visitors|visits|readers|views|traffic|επισκεπτ\\S+|επισκεψ\\S+|αναγνωστ\\S+|κινηση|επισκεψιμοτητα');
-const OWN = words('owns?|owned|owners?|ownership|belongs?|ανηκ\\S+|ιδιοκτητ\\S+|ιδιοκτησια'), HOW = words('counted|calculated|measured|method\\S*|sources?|data|μετρ(?:α|ατε|ανε|αται|ιεται|ησ\\S+)|υπολογ\\S+|μεθοδ\\S+|πηγ(?:η|εσ)|στοιχεια|προκυπτει'), TODAY = words('today|latest|breaking|right now|happened|σημερα|τωρα|τελευταιεσ|εγινε|συμβαινει'), PREP = '(?:(?:in|of|from|for|on|around|στην|στη|στον|στο|στα|στισ|τησ|του|των|για|απο|σε) )?(?:the |την |τη |τον |το |τα |τισ )?';
+const OWN = words('owns?|owned|owners?|ownership|belongs?|ανηκ\\S+|ιδιοκτητ\\S+|ιδιοκτησια'), HOW = words('exact|accurate|precise|ακριβ\\S+|counted|calculated|measured|method\\S*|sources?|data|μετρ(?:α|ατε|ανε|αται|ιεται|ησ\\S+)|υπολογ\\S+|μεθοδ\\S+|πηγ(?:η|εσ)|στοιχεια|προκυπτει'), TODAY = words('today|latest|breaking|right now|happened|σημερα|τωρα|τελευταιεσ|εγινε|συμβαινει'), PREP = '(?:(?:in|of|from|for|on|around|στην|στη|στον|στο|στα|στισ|τησ|του|των|για|απο|σε) )?(?:the |την |τη |τον |το |τα |τισ )?';
 /** Words for a subject that only this page takes, since here every text is about news sites. */
 const MORE = { Business: 'economy|markets?|χρηματιστηριο', Sport: 'football|soccer|basketball|ποδοσφαιρ\\S*|μπασκετ', Culture: 'theat(?:er|re)|cinema|books?|θεατρο|σινεμα|βιβλι\\S+|τεχνεσ' }, SAME = { αγγλικα: 'english', αγγλικη: 'english' };
 /** Several regions that people name with one word. */
 const AREA = { place: 'islands', regions: ['Ionian Islands', 'North Aegean', 'South Aegean'], word: words(`${'(?:(?:in|on|of|from|στα|των|για|απο) )?(?:the |τα )?'}(?:greek )?(?:islands?|νησι(?:α|ων)|νησιωτικ\\S+)`), en: 'on the islands of the Aegean and the Ionian Sea', el: 'στα νησιά του Αιγαίου και του Ιονίου' };
 /** How a place is called in Greek without "in", and in Greek letters read as Latin ones: "Χανιά" and "hania". */
 const GREEK = new Map(WHERE.map(w => [w[0], w[3].replace(/^στ\S+ /, '').replace(/ και στ\S+ /, ' ')])), KIND = { Sport: 'Αθλητικά', Business: 'Οικονομικά', Farming: 'Αγροτικά', Defence: 'Αμυντικά', Cars: 'Αυτοκίνητα', Technology: 'Τεχνολογία', Health: 'Υγεία', Church: 'Εκκλησία', Education: 'Εκπαίδευση', Culture: 'Πολιτισμός', Celebrities: 'Κουτσομπολιό', 'Local government': 'Αυτοδιοίκηση', 'Building and transport': 'Υποδομές και μεταφορές' };
+/** The same name on its own: "στην Ήπειρο" is Ήπειρος, "στον Πειραιά" Πειραιάς, and "στη Σάμο και στην Ικαρία" Σάμος και Ικαρία. */
+const called = p => (WHERE.find(w => w[0] === p)?.[3] || p).split(' και ').map(x => x.replace(/^(στον \S*[^ς]|στην? \S*[οόωώ])$/, '$1ς').replace(/^στ\S+ /, '')).join(' και ');
 const latin = w => flat(w.replace(/x/g, 'h').replace(/8/g, 'th')), LATIN = [...GREEK].filter(([, g]) => !g.includes(' ')).map(([name, g]) => [name, flat(g)]);
 
-const tidy = text => fold(String(text)).replace(/[?;!«»"“”()\u037e]+/g, ' ').replace(/['’](?=s\b)/g, '').replace(/,(?! )/g, ', ').replace(/\.(?= |$)/g, ' ').replace(/\s+/g, ' ').trim();
+const tidy = text => fold(String(text)).replace(/[?;!«»"“”()\u037e]+/g, ' ').replace(/['’](?=s\b)/g, '').replace(/,(?! |\d{3}(?!\d))/g, ', ').replace(/\.(?= |$)/g, ' ').replace(/\s+/g, ' ').trim();
 /** The site that a part of a question names, with the words of a question around it or without: "is kathimerini", "το πρώτο θέμα". */
 function named(rows, part) {
   const l = part.split(' ').filter(Boolean); for (;;) { const r = find(rows, l.join(' ')) || (/σ$/.test(l.at(-1)) && find(rows, l.join(' ').slice(0, -1))); if (r) return r; if (l.length > 1 && FILL.has(l[0])) l.shift(); else if (l.length > 1 && FILL.has(l.at(-1))) l.pop(); else return null; }
@@ -56,10 +59,20 @@ export function wish(text, rows) {
 const inName = (r, w) => { const f = latin(w), b = fold(` ${r.place} ${r.region} ${r.about} ${GREEK.get(r.place) || ''} ${GREEK.get(r.region) || ''} ${KIND[r.about] || ''}`); return fold(`${r.name} ${r.domain}`).includes(w) || b.includes(' ' + w) || (f.length > 1 && [r.name, r.domain, r.place, GREEK.get(r.place)].some(x => flat(x).includes(f))); };
 /** Two names with nothing between them: "proto thema kathimerini". */
 function beside(rows, l) { for (let i = 1; i < l.length && l.length < 9; i++) { const a = find(rows, l.slice(0, i).join(' ')), b = a && find(rows, l.slice(i).join(' ')); if (b && a !== b) return [a, b]; } return null; }
+/** The sites of a place or a subject that a part of a question names, for whole.js. All of them when nothing is left of it, and null when it says something else. */
+function inside(all, o, part) {
+  const text = part.split(' ').filter(w => w && !FILL.has(w)).join(' ').replace(/^(?:athens|αθηνα(?:σ)?)$/, 'attica'); if (!text) return { rows: filter(all, { ...o, text: '' }), place: '', about: '' };
+  const f = fits(all, { ...o, text, bare: true }), { q } = f; return q && !q.rest.length && !q.one && !q.picks.length && !q.moved && !q.old && !q.top && (q.place || q.about || q.local) ? { rows: f.rows, place: f.place, about: q.about } : null;
+}
+/** Two places or two subjects with a word between them: "Crete vs Epirus", "αθλητικά ή οικονομικά". */
+function sides(all, o, s) {
+  if (inside(all, o, s)) return null; for (const re of BETWEEN) { const l = s.split(re).map(p => p.trim()).filter(Boolean); if (l.length !== 2) continue; const r = l.map(p => inside(all, o, p)); if (r.every(x => x && Boolean(x.place) !== Boolean(x.about)) && Boolean(r[0].place) === Boolean(r[1].place) && r[0].place + r[0].about !== r[1].place + r[1].about) return r; } return null;
+}
 /**
  * The rows that fit, in the order of the list: { rows, q, place }. o is what filter() of logic.js takes, and the text is read by wish(). `place` is the one that was looked at, which is the region when the place itself has no site.
  */
 export function fits(all, o) {
+  const asked = tidy(o.text || ''), big = !o.bare && asked && !find(all, asked) && overall(asked, /[α-ω]/.test(asked), filter(all, { ...o, text: '' }), { named: part => named(all, part), inside: part => inside(all, o, part), parts: s => sides(all, o, s) }); if (big?.again) return { rows: [big.again], q: { el: /[α-ω]/.test(asked), asked: false }, place: '' }; if (big) return { rows: big.rows, q: { el: big.el, asked: true, big }, place: '' };
   const base = filter(all, { ...o, text: '' }), q = wish(o.text || '', all); if (!q) return { rows: base, q: null, place: '' };
   if (q.picks.length) return { rows: all.filter(r => q.picks.includes(r)), q, place: '' }; if (q.one && q.asked && !q.place) return { rows: [q.one], q, place: '' };
   let l = base.filter(r => q.rest.every(w => inName(r, w))); if (q.one && !q.place && !l.includes(q.one) && base.includes(q.one)) l = [q.one]; if (!l.length && !q.asked) { if (q.rest.every(w => FILL.has(w))) return { rows: base, q, place: '' }; const two = beside(all, q.rest); if (two) return { rows: all.filter(r => two.includes(r)), q: { ...q, picks: two, rest: [], asked: true }, place: '' }; } if (q.about) l = l.filter(r => r.about === q.about); if (q.local) l = l.filter(r => r.place); let place = q.place;
@@ -78,20 +91,23 @@ export function close(rows, text) {
   return rows.map(r => [Math.min(far(w, flat(r.name)), far(w, flat(r.domain.replace(/\.[^.]+$/, '')))), r]).filter(x => x[0] <= most).sort((a, b) => a[0] - b[0] || a[1].rank - b[1].rank).slice(0, 3).map(x => x[1]);
 }
 
+/** A place with the word before it: "in Crete", "στην Κρήτη", "that are not local". */
+const whereAt = (place, el) => (place === AREA.place ? AREA[el ? 'el' : 'en'] : place === '-' ? (el ? 'που δεν είναι τοπικά' : 'that are not local') : el ? WHERE.find(w => w[0] === place)?.[3] || '' : `in ${/Aegean|Islands|Peloponnese/.test(place) ? 'the ' : ''}${place}`);
 const nf = (n, el) => n.toLocaleString(el ? 'el-GR' : 'en-US');
 /**
  * What the page says to a question: { lines, picks, changed, counted, wider }, or null when the list alone is the answer. `picks` can be shown next to each other, `changed` leads to what went up or down, `counted` to how it is counted,
  * and `wider` are other choices with their number of sites: [[name to write, n]].
  */
 export function say(all, data, { rows, q, place }) {
-  if (!q || !q.asked) return null; const { el } = q, t = (en, gr) => (el ? gr : en), k = rows.length, many = n => t(`${nf(n)} ${n === 1 ? 'site' : 'sites'}`, `${nf(n, true)} ${n === 1 ? 'site' : 'sites'}`), out = { lines: [], picks: [], changed: false, counted: false, wider: [] }, names = l => l.map(r => r.name).join(', ').replace(/, (?=[^,]*$)/, t(' and ', ' και ')), count = q.count ? t('The report gives no visitor counts, only groups.', 'Η έκθεση δεν δίνει αριθμό επισκεπτών, μόνο ομάδες.') : '';
+  if (!q || !q.asked) return null; if (q.big) return tell(q.big, all, data, { place: p => (q.el ? GREEK.get(p) || p : p), named: p => (q.el ? called(p) : p), about: a => (q.el ? KIND[a] || a : a), at: p => whereAt(p, q.el) });
+  const { el } = q, t = (en, gr) => (el ? gr : en), k = rows.length, many = n => t(`${nf(n)} ${n === 1 ? 'site' : 'sites'}`, `${nf(n, true)} ${n === 1 ? 'site' : 'sites'}`), out = { lines: [], picks: [], changed: false, counted: false, wider: [] }, names = l => l.map(r => r.name).join(', ').replace(/, (?=[^,]*$)/, t(' and ', ' και ')), count = q.count ? t('The report gives no visitor counts, only groups.', 'Η έκθεση δεν δίνει αριθμό επισκεπτών, μόνο ομάδες.') : '';
   const year = r => (r.year ? t(`${r.name}: founded in ${r.year}.`, `${r.name}: ιδρύθηκε το ${r.year}.`) : t(`${r.name}: the year is not known.`, `${r.name}: η χρονιά δεν είναι γνωστή.`)), wiki = t('The years come from Wikidata, which has them for few sites.', 'Οι χρονιές είναι από τα Wikidata, που τις έχουν για λίγα sites.'), owner = q.own ? t('The list does not say who owns a site.', 'Η λίστα δεν λέει σε ποιον ανήκει ένα site.') : '';
   if (q.how) return { ...out, counted: true, lines: [t('Google publishes once a month which sites are opened most in Chrome in every country, in groups and without visitor counts. The order here is the average group of twelve months.', 'Η Google δημοσιεύει μία φορά τον μήνα ποια sites ανοίγουν περισσότερο στο Chrome σε κάθε χώρα, σε ομάδες και χωρίς αριθμό επισκεπτών. Η σειρά εδώ είναι η μέση ομάδα δώδεκα μηνών.')] };
   if (q.old && (q.picks.length || (q.one && !q.place))) { const l = q.picks.length ? [...q.picks].sort((a, b) => (a.year || 9999) - (b.year || 9999)) : [q.one]; return { ...out, picks: q.picks.length ? q.picks : [q.one], lines: [l.map(year).join(' '), wiki] }; }
   if (q.picks.length === 2) { const [a, b] = q.picks, r = answerPress({ ask: 'two', a: a.domain, b: b.domain, el }, data), top = higher(a, b); return { ...out, picks: q.picks, lines: [top ? t(`${top.name} is opened more in Greece.`, `Στην Ελλάδα ανοίγει περισσότερο: ${top.name}.`) : `${r.answer}.`, ...r.lines, count].filter(Boolean) }; }
   if (q.picks.length) return { ...out, picks: q.picks, lines: [t(`${names(rows)}: in this order, those opened more first.`, `${names(rows)}: με αυτή τη σειρά, πρώτα όσα ανοίγουν περισσότερο.`), count].filter(Boolean) };
   if (q.one && !q.place) { const r = answerPress({ ask: 'site', site: q.one.domain, el }, data); return { ...out, picks: [q.one], lines: [owner, `${q.one.name}: ${r.answer[0].toLowerCase()}${r.answer.slice(1)}.`, ...r.lines, count].filter(Boolean) }; }
-  const area = place === AREA.place, real = place && place !== '-' && !area, region = real && all.find(r => r.place === place && r.region !== place)?.region, where = area ? ` ${t(AREA.en, AREA.el)}` : real ? t(` in ${/Aegean|Islands|Peloponnese/.test(place) ? 'the ' : ''}${place}`, ` ${WHERE.find(w => w[0] === place)?.[3] || ''}`) : place === '-' ? t(' that are not local', ' που δεν είναι τοπικά') : '', kind = q.about ? `${t(q.about, KIND[q.about])}: ` : '';
+  const area = place === AREA.place, real = place && place !== '-' && !area, region = real && all.find(r => r.place === place && r.region !== place)?.region, where = place ? ` ${whereAt(place, el)}` : '', kind = q.about ? `${t(q.about, KIND[q.about])}: ` : '';
   const write = p => t(p, WHERE.find(w => w[0] === p) ? GREEK.get(p) : p), n = p => fits(all, { text: p }).rows.length;
   if (!k) {
     if (q.rest.length || !(q.place || q.about || q.moved || q.old || q.before || q.after)) return null; const dated = q.old || q.before || q.after; const both = real && q.about; out.lines.push(dated ? t(`${kind}no site${where} has a known year${q.before ? ` before ${q.before}` : q.after ? ` from ${q.after} on` : ''}. The years come from Wikidata, which has them for few sites.`, `${kind}κανένα site${where} δεν έχει γνωστή χρονιά${q.before ? ` πριν από το ${q.before}` : q.after ? ` από το ${q.after} και μετά` : ''}. Οι χρονιές είναι από τα Wikidata, που τις έχουν για λίγα sites.`) : q.moved && !both ? t(`None of the sites${where} did that in a year.`, `Κανένα από τα sites${where} δεν το έκανε αυτό μέσα σε έναν χρόνο.`) : t(`${kind}the list has no site${where}.`, `${kind}η λίστα δεν έχει κανένα site${where}.`)); if (real) out.wider.push([write(place), n(write(place))]); if (q.about) out.wider.push([t(q.about, KIND[q.about]), n(t(q.about, KIND[q.about]))]); out.wider = out.wider.filter(w => w[1]); out.lines[0] = out.lines[0][0].toUpperCase() + out.lines[0].slice(1); return out;
