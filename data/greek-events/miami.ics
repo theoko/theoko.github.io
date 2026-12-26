@@ -112,11 +112,20 @@ DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox
 URL:https://standrewfl.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1g1hskl-16n0vmg@greek-community-events
+UID:mvtt1g-16n0vmg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T220000Z
-DTEND:20270101T003000Z
-SUMMARY:Circumcision of our Lord - Orthros & Divine LIturgy
+DTEND:20261231T230000Z
+SUMMARY:Circumcision of our Lord - Orthros
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:uof8iv-16fiybf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T230000Z
+DTEND:20270101T010000Z
+SUMMARY:Divine Liturgy for the New Year
 DESCRIPTION:Saint Andrew Greek Orthodox Church
 URL:https://standrewfl.com/
 END:VEVENT
@@ -178,6 +187,33 @@ DTEND:20270103T163000Z
 SUMMARY:Philoptochos: Vasilopita for St. Basil Academy
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7culg7-11zmd5c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T220000Z
+DTEND:20270105T230000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1a9z2ed-k4sdk3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T230000Z
+DTEND:20270106T010000Z
+SUMMARY:Divine Liturgy - Theophany
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:34ns9j-1w74i69@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T004500Z
+DTEND:20270106T011500Z
+SUMMARY:Blessing of the Great Waters
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:37n3u9-si3d5q@greek-community-events

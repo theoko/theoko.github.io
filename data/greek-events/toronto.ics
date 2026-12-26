@@ -55,6 +55,27 @@ DESCRIPTION:Greek Community Of Toronto
 URL:https://www.greekcommunity.org/blog/2027-nye-party
 END:VEVENT
 BEGIN:VEVENT
+UID:1fj2w17-152zlxh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T133000Z
+DTEND:20270101T154500Z
+SUMMARY:Circumcision of Jesus Christ -St. Basil the Great Mat. & Div. Litu
+ rgy
+LOCATION:66 Gough Avenue\, Toronto
+DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-irene-chrisovalantou
+END:VEVENT
+BEGIN:VEVENT
+UID:7znq6r-1dpji2x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T134500Z
+DTEND:20270101T160000Z
+SUMMARY:Circumcision of Our Lord Jesus Christ\, Matins & Divine Liturgy
+LOCATION:1385 Warden Avenue\, Toronto
+DESCRIPTION:St. John the Baptist Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-john
+END:VEVENT
+BEGIN:VEVENT
 UID:182fmyy-16d2v4k@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T140000Z
@@ -83,6 +104,26 @@ DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
+UID:gz4v8x-1n9i2cb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T133000Z
+DTEND:20270103T165500Z
+SUMMARY:Sunday Before Theophany\, Matins & Divine Liturgy
+LOCATION:66 Gough Avenue\, Toronto
+DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-irene-chrisovalantou
+END:VEVENT
+BEGIN:VEVENT
+UID:1hc4km5-1pwwclf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T134500Z
+DTEND:20270103T163000Z
+SUMMARY:Sunday Before Theophany\, Matins & Divine Liturgy
+LOCATION:1385 Warden Avenue\, Toronto
+DESCRIPTION:St. John the Baptist Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-john
+END:VEVENT
+BEGIN:VEVENT
 UID:1vtkpew-1u6u67q@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T140000Z
@@ -91,6 +132,26 @@ SUMMARY:Before Theophany
 DESCRIPTION:All Saints Greek Orthodox Church
 URL:https://www.allsaintstoronto.ca/services-events/theophany-w6srt-y6gmp-
  e2jdy-xhhf5-daa2g-7h47j
+END:VEVENT
+BEGIN:VEVENT
+UID:14xl879-1f6h9dd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T133000Z
+DTEND:20270105T160000Z
+SUMMARY:Eve of Theophany\, Matins & Divine Liturgy
+LOCATION:66 Gough Avenue\, Toronto
+DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-irene-chrisovalantou
+END:VEVENT
+BEGIN:VEVENT
+UID:8gm9jl-1sd0jjp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T134500Z
+DTEND:20270105T163000Z
+SUMMARY:Eve of Theophany\, Matins & Divine Liturgy
+LOCATION:1385 Warden Avenue\, Toronto
+DESCRIPTION:St. John the Baptist Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-john
 END:VEVENT
 BEGIN:VEVENT
 UID:g3ql7p-e0t9as@greek-community-events
@@ -102,6 +163,26 @@ DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
+UID:7nlxzp-4gho2s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T133000Z
+DTEND:20270106T165500Z
+SUMMARY:The Holy Theophany- Blessing of the Waters Mat. & Div. Lit.
+LOCATION:66 Gough Avenue\, Toronto
+DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-irene-chrisovalantou
+END:VEVENT
+BEGIN:VEVENT
+UID:1xxz0oy-vd3w98@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T134500Z
+DTEND:20270106T163000Z
+SUMMARY:The Holy Theophany of Our Lord\, Matins & Divine Liturgy
+LOCATION:1385 Warden Avenue\, Toronto
+DESCRIPTION:St. John the Baptist Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-john
+END:VEVENT
+BEGIN:VEVENT
 UID:g56qdw-1x9jrmt@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T140000Z
@@ -109,6 +190,36 @@ DTEND:20270106T170000Z
 SUMMARY:Orthros & D. Liturgy - Holy Theophany & Water Blessing
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gbzbt6-s1s7bz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T233000Z
+DTEND:20270107T013000Z
+SUMMARY:Great Vespers for the Feast of the Synaxis of St. John Baptist
+LOCATION:1385 Warden Avenue\, Toronto
+DESCRIPTION:St. John the Baptist Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-john
+END:VEVENT
+BEGIN:VEVENT
+UID:10adyto-13d1mef@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T133000Z
+DTEND:20270107T154500Z
+SUMMARY:Synaxis of Saint John the Baptist\, Matins & Divine Liturgy
+LOCATION:66 Gough Avenue\, Toronto
+DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-irene-chrisovalantou
+END:VEVENT
+BEGIN:VEVENT
+UID:zgc08s-13uym8v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T134500Z
+DTEND:20270107T163000Z
+SUMMARY:Synaxis of Saint John the Baptist\, Matins & Divine Liturgy
+LOCATION:1385 Warden Avenue\, Toronto
+DESCRIPTION:St. John the Baptist Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-john
 END:VEVENT
 BEGIN:VEVENT
 UID:ey52h7-1ppaddi@greek-community-events
@@ -129,6 +240,26 @@ DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
+UID:1xbacb8-13ltijb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T133000Z
+DTEND:20270110T165500Z
+SUMMARY:Sunday After Theophany\, Matins & Divine Liturgy
+LOCATION:66 Gough Avenue\, Toronto
+DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-irene-chrisovalantou
+END:VEVENT
+BEGIN:VEVENT
+UID:1wh8dqc-149t61b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T134500Z
+DTEND:20270110T163000Z
+SUMMARY:Sunday After Theophany\, Matins & Divine Liturgy
+LOCATION:1385 Warden Avenue\, Toronto
+DESCRIPTION:St. John the Baptist Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-john
+END:VEVENT
+BEGIN:VEVENT
 UID:12eguzu-9mif7h@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T133000Z
@@ -136,6 +267,36 @@ DTEND:20270117T164500Z
 SUMMARY:Orthros & D. Liturgy - St. Anthony the Great
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:gzxrf5-haj96u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T134500Z
+DTEND:20270117T163000Z
+SUMMARY:Saint Anthony the Great\, Matins & Divine Liturgy
+LOCATION:1385 Warden Avenue\, Toronto
+DESCRIPTION:St. John the Baptist Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-john
+END:VEVENT
+BEGIN:VEVENT
+UID:bey9i-djtepb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T133000Z
+DTEND:20270118T153000Z
+SUMMARY:Saints Athanasius & Cyril\, Matins & Divine Liturgy
+LOCATION:66 Gough Avenue\, Toronto
+DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-irene-chrisovalantou
+END:VEVENT
+BEGIN:VEVENT
+UID:1ouzmq-18pzeif@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T134500Z
+DTEND:20270118T153000Z
+SUMMARY:Saints Athanasius & Cyril\, Matins & Divine Liturgy
+LOCATION:1385 Warden Avenue\, Toronto
+DESCRIPTION:St. John the Baptist Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-john
 END:VEVENT
 BEGIN:VEVENT
 UID:don8xh-3pxdm@greek-community-events
@@ -147,6 +308,16 @@ DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
+UID:11iw431-ren5aw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T230000Z
+DTEND:20270121T000000Z
+SUMMARY:Paraklesis to the Holy Theotokos
+LOCATION:66 Gough Avenue\, Toronto
+DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-irene-chrisovalantou
+END:VEVENT
+BEGIN:VEVENT
 UID:lcb3lr-ivfrwv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T133000Z
@@ -156,6 +327,16 @@ DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
+UID:1wxlpq1-550z7z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T133000Z
+DTEND:20270125T153000Z
+SUMMARY:St. Gregory the Theologian\, Matins & Divine Liturgy
+LOCATION:66 Gough Avenue\, Toronto
+DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-irene-chrisovalantou
+END:VEVENT
+BEGIN:VEVENT
 UID:1nnr4lw-1mo6b2a@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270125T140000Z
@@ -163,6 +344,26 @@ DTEND:20270125T161500Z
 SUMMARY:Orthros & D. Liturgy - St. Gregory the Theologian
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bih4ay-172hvi5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T133000Z
+DTEND:20270130T154500Z
+SUMMARY:Feast of the Three Holy Hierarchs\, Matins & Divine Liturgy
+LOCATION:66 Gough Avenue\, Toronto
+DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-irene-chrisovalantou
+END:VEVENT
+BEGIN:VEVENT
+UID:1qw1zq4-we9v29@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T134500Z
+DTEND:20270130T153000Z
+SUMMARY:Feast of the Three Hierarchs\, Matins & Divine Liturgy
+LOCATION:1385 Warden Avenue\, Toronto
+DESCRIPTION:St. John the Baptist Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-john
 END:VEVENT
 BEGIN:VEVENT
 UID:171c29l-ddxzy0@greek-community-events
@@ -181,6 +382,16 @@ DTEND:20270131T164500Z
 SUMMARY:Orthros & D. Liturgy
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:1etdux4-pdz2m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T134500Z
+DTEND:20270131T163000Z
+SUMMARY:Sts. Cyrus & John the Unmercenaries\, Matins & Div. Liturgy
+LOCATION:1385 Warden Avenue\, Toronto
+DESCRIPTION:St. John the Baptist Greek Orthodox Church
+URL:https://www.greekcommunity.org/st-john
 END:VEVENT
 BEGIN:VEVENT
 UID:1cfkuk6-6yns2v@greek-community-events

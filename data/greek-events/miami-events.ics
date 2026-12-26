@@ -53,6 +53,15 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://stdemetrios.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:34ns9j-1w74i69@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T004500Z
+DTEND:20270106T011500Z
+SUMMARY:Blessing of the Great Waters
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1xtc4g-1m8httc@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270110

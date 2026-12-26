@@ -1763,6 +1763,17 @@ DESCRIPTION:Divine Liturgy for 12th Sunday of Luke. Calendar end time is a
 URL:https://www.saintspyridon.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:ewrb5s-wf09sl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T153000Z
+DTEND:20270117T170000Z
+SUMMARY:Divine Liturgy
+LOCATION:St. Nicholas National Shrine\, 130 Liberty St\, New York\, NY 100
+ 06\, USA
+DESCRIPTION:St. Nicholas Greek Orthodox Church
+URL:https://stnicholaswtc.org/event/divine-liturgy-39/
+END:VEVENT
+BEGIN:VEVENT
 UID:xq7w34-1tol8nv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T160000Z
