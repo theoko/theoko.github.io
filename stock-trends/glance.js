@@ -9,11 +9,11 @@ export function daily(rows, days) {
   }).filter(d => d.bought || d.sold);
 }
 /** The companies with a ticker that insiders put the most money in. The rest are mostly private funds, which nobody can buy on an exchange. */
-export const largest = (groups, n = 5) => groups.filter(g => g.t).sort((a, b) => b.v - a.v || (a.t < b.t ? -1 : 1)).slice(0, n);
+export const largest = (groups, n = 5) => groups.filter(g => g.t).sort((a, b) => b.v - a.v || (a.t < b.t ? -1 : a.t > b.t ? 1 : 0)).slice(0, n);
 /** The shares that the most House members reported: who bought and who sold. A member who did both stands on both sides. */
 export function members(trades, n = 5) {
   const by = new Map(); for (const t of trades) { if (!t.ticker) continue; const g = by.get(t.ticker) || { t: t.ticker, c: t.asset || '', up: new Set(), down: new Set() }; g[t.side === 'Buy' ? 'up' : 'down'].add(t.name); by.set(t.ticker, g); }
-  return [...by.values()].map(g => ({ t: g.t, c: g.c, up: [...g.up], down: [...g.down], n: new Set([...g.up, ...g.down]).size })).sort((a, b) => b.n - a.n || b.up.length - a.up.length || (a.t < b.t ? -1 : 1)).slice(0, n);
+  return [...by.values()].map(g => ({ t: g.t, c: g.c, up: [...g.up], down: [...g.down], n: new Set([...g.up, ...g.down]).size })).sort((a, b) => b.n - a.n || b.up.length - a.up.length || (a.t < b.t ? -1 : a.t > b.t ? 1 : 0)).slice(0, n);
 }
 /** What House members reported lately, in words. A number behind a share counts the members who reported it, not the trades, and a share that only one of them reported is not named. Trades that were old when they were reported are counted apart and name no share. */
 export function congressSays(trades) {

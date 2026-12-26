@@ -25,7 +25,7 @@ export function sums(items, until) {
   // How many hung at the same time, coats of earlier nights included. A coat that leaves makes room before the next one comes.
   let on = 0; for (const [t, d] of l.flatMap(i => [[i.in, 1], ...(i.out ? [[i.out, -1]] : [])]).sort((a, b) => a[0] - b[0] || a[1] - b[1])) { on += d; const n = m.get(nightOf(t)); if (n && on > n.peak) { n.peak = on; n.peakAt = t; } }
   for (const [n, ins] of times) { ins.sort((a, b) => a - b); for (let a = 0, b = 0; b < ins.length; b++) { while (ins[b] - ins[a] >= QUARTER) a++; if (b - a + 1 > n.rush) { n.rush = b - a + 1; n.rushAt = ins[a]; } } }
-  return [...m.values()].sort((a, b) => (a.day < b.day ? -1 : 1));
+  return [...m.values()].sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0));
 }
 const add = (a, b) => { const hours = { ...a.hours }; for (const k in b.hours) hours[k] = (hours[k] || 0) + b.hours[k]; const top = b.peak > a.peak ? b : a, fast = b.rush > a.rush ? b : a; return { ...a, coats: a.coats + b.coats, pieces: a.pieces + b.pieces, paid: cents(a.paid + b.paid), card: cents((a.card || 0) + (b.card || 0)), unpaid: a.unpaid + b.unpaid, back: a.back + b.back, left: a.left + b.left, hours, stays: [...a.stays, ...b.stays], first: Math.min(a.first, b.first), last: Math.max(a.last, b.last), peak: top.peak, peakAt: top.peakAt, rush: fast.rush, rushAt: fast.rushAt }; };
 /** Every night on this device, the newest first, with `over` when it was closed or its hours have passed. A practice night starts at any time of the day, so there only closing counts.

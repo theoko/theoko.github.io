@@ -27,7 +27,7 @@ export function reports({ submissions, covers }, period) {
     const id = String(+s.CIK); if (!by.has(id)) by.set(id, []); by.get(id).push({ acc: s.ACCESSION_NUMBER, day: isoDate(s.FILING_DATE), name: c.FILINGMANAGER_NAME.trim(), adds: /new/i.test(c.AMENDMENTTYPE) });
   }
   for (const [id, l] of by) {
-    l.sort((a, b) => (a.day + a.acc < b.day + b.acc ? -1 : 1)); let keep = []; for (const r of l) keep = r.adds && keep.length ? [...keep, r] : [r];
+    l.sort((a, b) => (a.day + a.acc < b.day + b.acc ? -1 : a.day + a.acc > b.day + b.acc ? 1 : 0)); let keep = []; for (const r of l) keep = r.adds && keep.length ? [...keep, r] : [r];
     for (const r of keep) of.set(r.acc, managers.length); managers.push({ id, name: keep.at(-1).name });
   }
   return { of, managers };

@@ -23,7 +23,7 @@ export const pageOf = (path, text) => [path, asMarkdown(path.replace(/\.txt$/i, 
 export function choose(tree, folder = '') {
   const inside = folder ? folder.replace(/\/+$/, '') + '/' : '', plain = sphinx(tree); let l = tree.filter(f => f.type === 'blob' && (PAGE.test(f.path) || plain(f.path)) && f.path.startsWith(inside) && !SKIP.test('/' + f.path.slice(inside.length)) && !NOT.test(f.path));
   const dirs = new Map(); for (const f of l) f.path.split('/').slice(0, -1).forEach((d, i, a) => { const up = a.slice(0, i).join('/'); if (LANG.test(d)) dirs.set(up, (dirs.get(up) || new Set()).add(d)); }); for (const [up, langs] of dirs) if (langs.has('en') && langs.size > 2) { const at = up ? up + '/' : ''; l = l.filter(f => !f.path.startsWith(at) || !langs.has(f.path.slice(at.length).split('/')[0]) || f.path.startsWith(at + 'en/')); }
-  l.sort((a, b) => late(a.path) - late(b.path) || depth(a.path) - depth(b.path) || (a.path < b.path ? -1 : 1)); const files = []; let bytes = 0; for (const f of l) if (files.length < MOST && bytes + (f.size || 0) <= BYTES) { files.push(f.path); bytes += f.size || 0; } return { files, bytes, left: l.length - files.length };
+  l.sort((a, b) => late(a.path) - late(b.path) || depth(a.path) - depth(b.path) || (a.path < b.path ? -1 : a.path > b.path ? 1 : 0)); const files = []; let bytes = 0; for (const f of l) if (files.length < MOST && bytes + (f.size || 0) <= BYTES) { files.push(f.path); bytes += f.size || 0; } return { files, bytes, left: l.length - files.length };
 }
 const esc = p => p.split('/').map(encodeURIComponent).join('/');
 /** The pages of a repository: { pages: [[path, text]], left, failed, partial }. `get` is fetch, `said` hears how many files are read. */

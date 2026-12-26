@@ -53,7 +53,7 @@ export function exchanges(text, today, day, zone = here()) {
   const early = k => (x.early ? t(`closes early, at ${at(x.early)}`, `κλείνει νωρίτερα, ${at(x.early)}`) : t('closes early, at an hour that the exchange announces', 'κλείνει νωρίτερα, την ώρα που ανακοινώνει το χρηματιστήριο')) + ` (${why(k)})`;
   const next = d => { for (let e = plus(d, 1); e <= LAST; e = plus(e, 1)) if (!dayAt(who, e).shut) return e; return ''; };
   if (a.from) {
-    const l = [...x.off].map(([d, k]) => ({ d, text: `${full(d)}: ${why(k)}`, shut: 1 })).concat([...x.short].map(([d, k]) => ({ d, text: `${full(d)}: ${early(k)}` }))).filter(r => r.d >= a.from && r.d <= a.to).sort((p, q) => (p.d < q.d ? -1 : 1)), n = l.filter(r => r.shut).length;
+    const l = [...x.off].map(([d, k]) => ({ d, text: `${full(d)}: ${why(k)}`, shut: 1 })).concat([...x.short].map(([d, k]) => ({ d, text: `${full(d)}: ${early(k)}` }))).filter(r => r.d >= a.from && r.d <= a.to).sort((p, q) => (p.d < q.d ? -1 : p.d > q.d ? 1 : 0)), n = l.filter(r => r.shut).length;
     return { ...base, ask: t(`${name}, closed days ${a.from === today ? 'from today to the end of' : 'in'} ${a.to.slice(0, 4)}`, `${name}, κλειστές ημέρες ${a.from === today ? 'από σήμερα ως το τέλος του' : 'το'} ${a.to.slice(0, 4)}`), answer: t(`${n} ${n === 1 ? 'day' : 'days'}`, `${n} ${n === 1 ? 'ημέρα' : 'ημέρες'}`), small: false, lines: [...l.map(r => r.text), usual, t('Holidays that fall on a weekend are not in the list.', 'Αργίες που πέφτουν Σαββατοκύριακο δεν είναι στον κατάλογο.')] };
   }
   const s = dayAt(who, a.date), again = s.shut && full(next(a.date)), out = why(s.shut || s.short || 'weekend');

@@ -41,7 +41,7 @@ export function otherNames(title, list, max = 8) {
     const w = words(s), k = w.join(' '); if (!k || seen.has(k) || s.length > 30 || w.length > 4 || /[()|\/:#]/.test(s) || /^\d+$/.test(k) || /^(list|history|causes|effects|types|outline|timeline) of /i.test(s)) continue; seen.add(k);
     const t = tokens(s); if (!shout(s) && (!t.length || t.every(x => own.has(x)))) continue; out.push([s, (shout(s) ? 0 : 10) + w.length * 2 + s.length / 10]);
   }
-  return out.sort((a, b) => a[1] - b[1] || (a[0] < b[0] ? -1 : 1)).slice(0, max).map(x => x[0]);
+  return out.sort((a, b) => a[1] - b[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).slice(0, max).map(x => x[0]);
 }
 
 /** Finds the other names inside a query. `titles` maps the words of a title to its page, `lists` holds "WW2|WWII" for each page, `inflected` the Greek titles by their roots. */

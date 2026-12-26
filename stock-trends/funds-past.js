@@ -20,7 +20,7 @@ const word = n => (n || '').toUpperCase().replace(/^THE /, '').split(/[^A-Z0-9]+
  */
 export function families(rows) {
   const by = new Map(), of = new Map(), all = new Map(); for (const [id, r] of rows) { const t = r.t.length > 4 ? r.t.replace(/(XXXX|ZZZZ)$/, '') : r.t; if (!by.has(t)) by.set(t, []); by.get(t).push({ id, ...r }); }
-  for (const l of by.values()) { l.sort((a, b) => (a.last < b.last ? 1 : a.last > b.last ? -1 : a.t.length - b.t.length || (a.id < b.id ? -1 : 1))); while (l.length) { const top = l.shift(), mine = [top]; for (let i = 0; i < l.length; i++) if (l[i].id.slice(0, 6) === top.id.slice(0, 6) || word(l[i].name) === word(top.name)) mine.push(...l.splice(i--, 1)); for (const x of mine) of.set(x.id, top.id); all.set(top.id, mine.map(x => x.id).reverse()); } }
+  for (const l of by.values()) { l.sort((a, b) => (a.last < b.last ? 1 : a.last > b.last ? -1 : a.t.length - b.t.length || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))); while (l.length) { const top = l.shift(), mine = [top]; for (let i = 0; i < l.length; i++) if (l[i].id.slice(0, 6) === top.id.slice(0, 6) || word(l[i].name) === word(top.name)) mine.push(...l.splice(i--, 1)); for (const x of mine) of.set(x.id, top.id); all.set(top.id, mine.map(x => x.id).reverse()); } }
   return { of, all };
 }
 
@@ -45,8 +45,8 @@ export function baskets(before, after, { size = SPARE, least = 3 } = {}) {
     // A share whose number changed looks sold and bought at once, so a number that only one of the two quarters knows does not count.
     for (const [k, s] of after.shares) { const b = before.shares.get(k); if (s.fund || !b) continue; for (const m of s.own.keys()) if (pickers.has(m) && was[m] >= 0 && !b.own.has(was[m])) at(k).opened++; for (const o of b.own.keys()) { const m = now.get(o); if (m !== undefined && pickers.has(m) && !s.own.has(m)) at(k).closed++; } }
   }
-  const top = f => [...n].map(([k, x]) => [k, f(x), x.value]).filter(x => x[1] >= least).sort((a, b) => b[1] - a[1] || b[2] - a[2] || (a[0] < b[0] ? -1 : 1)).slice(0, size).map(([k, c]) => [k, c]);
-  const whole = [...after.shares].filter(x => !x[1].fund).map(([k, s]) => [k, Math.round([...s.own.values()].reduce((a, c) => a + c, 0) * s.price / 1e9)]).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, size);
+  const top = f => [...n].map(([k, x]) => [k, f(x), x.value]).filter(x => x[1] >= least).sort((a, b) => b[1] - a[1] || b[2] - a[2] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).slice(0, size).map(([k, c]) => [k, c]);
+  const whole = [...after.shares].filter(x => !x[1].fund).map(([k, s]) => [k, Math.round([...s.own.values()].reduce((a, c) => a + c, 0) * s.price / 1e9)]).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).slice(0, size);
   return { pickers: pickers.size, [GIANTS]: whole, held: top(x => x.own), best: top(x => x.best), ...(before && { bought: top(x => x.opened - x.closed), sold: top(x => x.closed - x.opened) }) };
 }
 /** The ten largest shares of each known fund with their part of the ten, in thousandths. Exchange-traded funds stay out. */

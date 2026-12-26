@@ -20,7 +20,7 @@ export const FED_URL = 'https://markets.newyorkfed.org/api/rates/unsecured/effr/
 /** { DFR: { now, since, before, soon }, MRR_FR, MLFR } on a day, from the answer of the ECB, or null. soon: [rate, day] when a change is announced and not yet in force. */
 export function ecbIn(json, today) {
   const s = json?.structure?.dimensions, at = s?.series?.findIndex(d => d.id === 'PROVIDER_FM_ID'), days = s?.observation?.[0]?.values?.map(v => v.id); if (!(at >= 0) || !days) return null; const out = {};
-  for (const [key, x] of Object.entries(json.dataSets?.[0]?.series || {})) { const l = Object.entries(x.observations || {}).map(([i, o]) => [days[+i], o[0]]).filter(([d, v]) => /^\d{4}-\d\d-\d\d$/.test(d || '') && Number.isFinite(v)).sort((a, b) => (a[0] < b[0] ? -1 : 1)), past = l.filter(x => x[0] <= today), last = past.at(-1); if (last) out[s.series[at].values[+key.split(':')[at]]?.id] = { now: last[1], since: last[0], before: past.at(-2)?.[1] ?? null, soon: l[past.length] ? [l[past.length][1], l[past.length][0]] : null }; }
+  for (const [key, x] of Object.entries(json.dataSets?.[0]?.series || {})) { const l = Object.entries(x.observations || {}).map(([i, o]) => [days[+i], o[0]]).filter(([d, v]) => /^\d{4}-\d\d-\d\d$/.test(d || '') && Number.isFinite(v)).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)), past = l.filter(x => x[0] <= today), last = past.at(-1); if (last) out[s.series[at].values[+key.split(':')[at]]?.id] = { now: last[1], since: last[0], before: past.at(-2)?.[1] ?? null, soon: l[past.length] ? [l[past.length][1], l[past.length][0]] : null }; }
   return out.DFR ? out : null;
 }
 /** { from, to, since, before: [from, to], rate, day } from the answer of the New York Fed, or null. `since` is empty when the range is older than the list. */

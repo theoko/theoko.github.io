@@ -72,7 +72,7 @@ export function build(seed, wiki, read, { moved = {}, more = new Map(), world = 
   const now = [...read].reverse().find(r => r[1])?.[1] || new Map(), all = new Map(); for (const [old, name] of seed) { const d = moved[old] || old; if (!skip(d) && !all.has(d)) all.set(d, [name, wiki.get(d)?.year || wiki.get(old)?.year || 0, 's']); }
   for (const [d, name] of more) if (!all.has(d)) all.set(d, [name, wiki.get(d)?.year || 0, 'r']);
   for (const [d, w] of wiki) if (!all.has(d)) all.set(d, [w.name || d, w.year, 'w']); for (const [d, g] of now) if (g <= 3 && !all.has(d) && !skip(d) && looks(d)) all.set(d, [d, 0, 'n']);
-  return [...all].map(([d, [name, year, from]]) => [d, name, year, from, read.map(r => (r[1] ? r[1].get(d) || 0 : '?')).join(''), ...(world ? [world.get(d) || 0] : [])]).filter(s => s[3] === 's' || /[1-7]/.test(s[4])).sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  return [...all].map(([d, [name, year, from]]) => [d, name, year, from, read.map(r => (r[1] ? r[1].get(d) || 0 : '?')).join(''), ...(world ? [world.get(d) || 0] : [])]).filter(s => s[3] === 's' || /[1-7]/.test(s[4])).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
 }
 
 const OUT = GROUPS.length + 1, steps = codes => [...codes].filter(c => c !== '?').map(c => +c || OUT), mean = l => (l.length ? l.reduce((a, b) => a + b, 0) / l.length : OUT);

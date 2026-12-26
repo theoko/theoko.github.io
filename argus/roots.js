@@ -10,7 +10,7 @@ const lately = (w, year) => (w.counts_by_year || []).reduce((s, y) => s + (y.yea
 /** How many papers of the sample cite each work, the most cited ones first. A paper that lists no references says nothing. */
 export function shared(papers) {
   const lists = (papers || []).filter(w => w.referenced_works?.length), n = new Map(); for (const w of lists) for (const r of new Set(w.referenced_works.map(id))) n.set(r, (n.get(r) || 0) + 1);
-  return { lists: lists.length, works: [...n].filter(x => x[1] >= LEAST).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([id, n]) => ({ id, n })) };
+  return { lists: lists.length, works: [...n].filter(x => x[1] >= LEAST).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(([id, n]) => ({ id, n })) };
 }
 /** The part of a work's citations of these years that comes from this subject, estimated from the sample. A tool that everyone cites has a small one. */
 export const own = (n, lists, of, recent) => (recent > 0 && lists ? Math.min(1, ((n / lists) * of) / recent) : 1);

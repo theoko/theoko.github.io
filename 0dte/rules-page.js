@@ -5,12 +5,13 @@ import { when } from './engine.js';
 import { made, many, these } from './home-page.js';
 import { money } from './live.js';
 import { coin } from './luck.js';
+import { share } from './manage.js';
 import { parts, stepFor } from './years.js';
 import { EARLIER, compare, spacing, verdict } from './rules.js';
 
 let tools; export const setup = t => { tools = t; };
 /** Four lines that stay apart for every kind of colour vision. Yours has the accent, as everywhere. */
-const COLOR = { live: 'var(--accent)', again: 'var(--ref)', scalp: '#659dfb', hour: '#737780' }, one = n => (Number.isInteger(+(n * 100).toFixed(2)) ? pct(n, 0) : pct(n, 1)), of100 = x => `${Math.round(x * 100)} of 100`, dot = id => h('span', { class: 'dot', style: `background:${COLOR[id]}` });
+const COLOR = { live: 'var(--accent)', again: 'var(--ref)', scalp: '#659dfb', hour: '#737780' }, of100 = x => `${Math.round(x * 100)} of 100`, dot = id => h('span', { class: 'dot', style: `background:${COLOR[id]}` });
 const HOW = {
   again: r => `The range is the first ${r.orb} minutes. The price has to leave it, come back inside, and leave it again on the same side. A break on the other side ends the day.`,
   scalp: r => `The range is the first ${r.orb} minutes. The first bar that opens and closes outside it starts the trade. The target is small and the stop is wide, so most trades win.`,
@@ -37,7 +38,7 @@ export async function draw(host, S) {
   const say = i => fill(key, h('span', {}, i == null ? `To ${when(dates.at(-1))}` : when(dates[i])), rows.map(r => h('span', {}, dot(r.id), `${r.name} ${money(r.sum[i ?? dates.length - 1])}`)));
   const by = rows.map(r => parts(r.results, step)), names = [...new Set(by.flat().map(p => p.part))].sort(), beat = rows.filter(r => r.coin && r.coin.p <= 0.05), lucky = beat.filter(r => r.s.total > 0), gone = EARLIER.filter(r => !rows.some(x => x.id === r.id));
   fill(host, tools.basis(dates), h('div', { class: 'answer' }, h('h2', { class: 'big' }, headline(rows, dates.length)), h('p', { class: 'muted' }, winning(rows))), some && [c, key],
-    tools.grid(['Rule', { t: 'Total', r: 1 }, { t: 'Average', r: 1 }, { t: 'A coin did as well', r: 1 }, { t: 'True average (95% range)', r: 1 }, { t: 'Trades', r: 1 }, { t: 'Stop', r: 1 }, { t: 'Target', r: 1 }], rows.map(r => [[dot(r.id), r.name], h('span', { class: r.s.total > 0 ? 'good' : r.s.total < 0 ? 'bad' : '' }, money(r.s.total)), r.s.trades ? money(r.s.avg, 2) : '—', r.coin ? of100(r.coin.p) : '—', r.s.ci ? `${money(r.s.ci[0], 2)} to ${money(r.s.ci[1], 2)}` : '—', r.s.trades, one(r.cfg.stopPct), one(r.cfg.targetPct)])),
+    tools.grid(['Rule', { t: 'Total', r: 1 }, { t: 'Average', r: 1 }, { t: 'A coin did as well', r: 1 }, { t: 'True average (95% range)', r: 1 }, { t: 'Trades', r: 1 }, { t: 'Stop', r: 1 }, { t: 'Target', r: 1 }], rows.map(r => [[dot(r.id), r.name], h('span', { class: r.s.total > 0 ? 'good' : r.s.total < 0 ? 'bad' : '' }, money(r.s.total)), r.s.trades ? money(r.s.avg, 2) : '—', r.coin ? of100(r.coin.p) : '—', r.s.ci ? `${money(r.s.ci[0], 2)} to ${money(r.s.ci[1], 2)}` : '—', r.s.trades, share(r.cfg.stopPct), share(r.cfg.targetPct)])),
     h('div', { class: 'note' + (lucky.length ? ' good' : '') }, lucky.length ? `${join(lucky.map(r => r.name))} beat a coin that picks the side of the same trades at least 95 times in 100. With four rules on trial one of them gets this far by luck up to once in five times, so test it on days that are still to come.` : `“A coin did as well”: here a coin picks the side of every trade. ${beat.length ? `${join(beat.map(r => r.name))} beat the coin at least 95 times in 100 and still lost money, so what it may know about the direction does not pay for the costs.` : 'No rule beat the coin at least 95 times in 100, so none of them shows that it knows the direction.'}`),
     able.length > 0 && [h('h3', {}, 'Wins, and the wins it takes'), h('p', { class: 'muted' }, 'The bar is how often a rule wins. The white line is how often it would have to win for its wins to pay for its losses, costs included.'), h('div', { class: 'needs' }, able.map(r => h('div', {}, h('span', {}, r.name), bar(r), h('span', { class: 'num' }, `wins ${pct(r.s.winRate, 0)}, needs ${pct(r.need, 0)}`))))],
     names.length > 1 && [h('h3', {}, `By ${step}`), tools.grid([step[0].toUpperCase() + step.slice(1), ...rows.map(r => ({ t: r.name, r: 1 }))], names.map(n => [when(n), ...by.map(l => { const p = l.find(y => y.part === n); return p?.s.trades ? h('span', { class: p.s.total > 0 ? 'good' : 'bad' }, money(p.s.total)) : '—'; })]))],

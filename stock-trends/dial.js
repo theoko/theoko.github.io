@@ -109,7 +109,7 @@ function meant(all, listed, typed, place) {
  * When nothing fits, the names that are one or two letters away, marked as near.
  */
 export function suggest(all, typed, place = () => Infinity, n = 7) {
-  const Q = plain(typed), q = tight(Q); if (!q) return []; const { at: listed, rows: l } = ready(all), own = x => Math.min(place(x.t), 1e9), first = q.length > 2 ? meant(all, listed, typed, place) : byTicker(all, typed)?.[0], best = (a, b) => a.at - b.at || own(a.x) - own(b.x) || a.x.n.length - b.x.n.length || a.x.t.length - b.x.t.length || (a.x.t < b.x.t ? -1 : 1), give = (m, near) => m.sort(best).slice(0, n).map(({ x }) => ({ t: x.t, c: x.c, near }));
+  const Q = plain(typed), q = tight(Q); if (!q) return []; const { at: listed, rows: l } = ready(all), own = x => Math.min(place(x.t), 1e9), first = q.length > 2 ? meant(all, listed, typed, place) : byTicker(all, typed)?.[0], best = (a, b) => a.at - b.at || own(a.x) - own(b.x) || a.x.n.length - b.x.n.length || a.x.t.length - b.x.t.length || (a.x.t < b.x.t ? -1 : a.x.t > b.x.t ? 1 : 0), give = (m, near) => m.sort(best).slice(0, n).map(({ x }) => ({ t: x.t, c: x.c, near }));
   const fits = x => (x.t === first ? -1 : x.T === q ? 0 : x.T.startsWith(q) || x.N.startsWith(q) || x.also.includes(' ' + Q) || (x.A && x.A.startsWith(q)) ? 1 : x.n.includes(' ' + Q) ? 2 : 9), found = l.map(x => ({ x, at: fits(x) })).filter(m => m.at < 9); if (found.length) return give(found, false);
   if (q.length < 4) return []; const most = q.length < 6 ? 1 : 2; return give(l.map(x => ({ x, at: Math.min(...[x.one, x.N.slice(0, q.length), x.A.slice(0, q.length)].filter(s => s.length > 2).map(s => apart(q, s, most)), most + 1) })).filter(m => m.at <= most), true);
 }
@@ -119,7 +119,7 @@ export function suggest(all, typed, place = () => Infinity, n = 7) {
  * Gives each item back with x, its left edge, and row, counted from the bottom.
  */
 export function swarm(items, wide, sizeOf, gap = 4) {
-  const rows = []; return [...items].sort((a, b) => a.score - b.score || (a.t < b.t ? -1 : 1)).map(it => {
+  const rows = []; return [...items].sort((a, b) => a.score - b.score || (a.t < b.t ? -1 : a.t > b.t ? 1 : 0)).map(it => {
     const w = sizeOf(it.t), x = Math.max(0, Math.min(wide - w, it.score / 100 * wide - w / 2)); let row = 0; while (rows[row] > x - gap) row++; rows[row] = x + w; return { ...it, x: +x.toFixed(1), row };
   });
 }

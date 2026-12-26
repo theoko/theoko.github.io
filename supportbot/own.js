@@ -12,7 +12,7 @@ const LONG = 2400, FILES = 400, BYTES = 150e6;
 const AWAY = /(?:^|\/)(?:\.[^/]+|node_modules|vendor|third[_-]party|__MACOSX)(?:\/|$)|(?:^|\/)(?:~\$|(?:requirements[^/]*|robots|cmakelists)\.txt$)/i;
 /** Which files of a folder are documents: { files, left }. `list` has { path, size }. Hidden and installed ones are passed over. */
 export function documents(list) {
-  const l = list.filter(f => READS.test(f.path) && !AWAY.test(f.path)).sort((a, b) => a.path.split('/').length - b.path.split('/').length || (a.path < b.path ? -1 : 1)), files = []; let bytes = 0;
+  const l = list.filter(f => READS.test(f.path) && !AWAY.test(f.path)).sort((a, b) => a.path.split('/').length - b.path.split('/').length || (a.path < b.path ? -1 : a.path > b.path ? 1 : 0)), files = []; let bytes = 0;
   for (const f of l) if (files.length < FILES && bytes + f.size <= BYTES) { files.push(f); bytes += f.size; } return { files, left: l.length - files.length };
 }
 
