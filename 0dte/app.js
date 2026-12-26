@@ -1,5 +1,6 @@
 if (!document.querySelector('.site-bar')) throw new Error('module script: this page is older than its files');
 import { $, $$, decimal, h, fill, toast, download, pct, unread } from '../assets/lib/dom.js';
+import { share as exact } from './manage.js';
 import { lineChart, barChart, candleChart } from '../assets/lib/chart.js';
 import { toCsv } from '../assets/lib/csv.js';
 import { chain, gammaByStrike, gammaProfile } from '../assets/lib/deribit.js';
@@ -174,7 +175,7 @@ const sharpe = s => s.sharpe?.toFixed(2).replace('-', '−') ?? '—';
 /** The limit on gamma and the cap on the range work against each other when gamma is only estimated from the range. */
 const clash = c => !S.gexText && Number.isFinite(c.chopThreshold) && !!(c.maxOrbRange || c.maxOrbPct);
 /** The settings in words. */
-const rules = c => [`follow a break ${{ SHORT: 'down only', LONG: 'up only' }[c.direction] || 'up or down'}`, `stop ${pct(c.stopPct)}`, `target ${pct(c.targetPct)}`, c.maxOrbRange && `range up to ${c.maxOrbRange} points`, c.maxOrbPct && `range up to ${pct(c.maxOrbPct, 2)} of the price`, c.directionalGex && 'only with the sign of gamma', Number.isFinite(c.chopThreshold) && `net gamma up to $${c.chopThreshold / 1e9} billion`, c.skipNews && 'not on days with news'].filter(Boolean).join(', ') + '.';
+const rules = c => [`follow a break ${{ SHORT: 'down only', LONG: 'up only' }[c.direction] || 'up or down'}`, `stop ${exact(c.stopPct)}`, `target ${exact(c.targetPct)}`, c.maxOrbRange && `range up to ${c.maxOrbRange} points`, c.maxOrbPct && `range up to ${pct(c.maxOrbPct, 2)} of the price`, c.directionalGex && 'only with the sign of gamma', Number.isFinite(c.chopThreshold) && `net gamma up to $${c.chopThreshold / 1e9} billion`, c.skipNews && 'not on days with news'].filter(Boolean).join(', ') + '.';
 /** Every session, narrowed by what is chosen. */
 function log(all) {
   const box = h('div', { class: 'stack' }), whole = E.summarize(all), F = E.logFilters(all), on = S.log ||= { result: new Set(['TRADED']) }, has = new Map(F.map(([k, , l]) => [k, new Set(l.map(x => x[0]))])), clear = h('button', { class: 'btn sm', type: 'button', onclick: () => { S.log = null; const x = log(all); host.replaceWith(x); x.querySelector('button').focus(); } }, 'Clear');

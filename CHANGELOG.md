@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 4.33.0 (2026-12-26)
+
+- teddyOS finds photos and videos by the day and the place where they were taken: "photos from Naxos last summer", "φωτογραφίες από το Παρίσι το 2019", "photos from abroad", "my oldest photos". It reads what the camera wrote into JPEG, HEIC, PNG, WebP, TIFF, MP4 and MOV files, and takes the day from names such as IMG_20190812 when it is not there
+- "Where were my photos taken" shows the towns, islands and countries, with the photos of each. The names come from a list of places from Wikidata, so no place is sent to anybody. A photo that does not say it is counted and not guessed
+- In teddyOS a text file counts as a document too, so "documents about taxes" finds "tax return 2025.txt"
+- 0DTE writes a rule of 0.25% as 0.25% in its sentences. It said "0.3%" there, and counted with 0.25%
+
 ## 4.32.0 (2026-12-26)
 
 - Argus looks between two days: "papers on sleep from 2015 to 2018", "before 2016", "in 2019", in English and Greek, or with a first and a last day under "Narrow it down". A source that cannot be asked for that time says so

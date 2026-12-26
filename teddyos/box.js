@@ -1,7 +1,7 @@
 // The place where your files are read: a frame that the browser has cut off from the network and from the rest of the page. In teddyOS the system does this with a namespace that has no network.
 // The frame gets the files and the question through one channel, and gives back titles, the beginning of the text, and scores.
 const INSIDE = `
-let files = [], round = 0, race = 0, query = 0; const port = await new Promise(ok => addEventListener('message', e => ok(e.ports[0]), { once: true }));
+let files = [], round = 0, race = 0, query = 0, lens = 0; const port = await new Promise(ok => addEventListener('message', e => ok(e.ports[0]), { once: true }));
 const jobs = {
   async take(list, told) { files = []; round++; race++; let bad = 0; for (let i = 0; i < list.length; i += 40) { files.push(...(await Promise.all(list.slice(i, i + 40).map(async f => { if (f.shut) return { name: f.name, path: f.path, file: f.file, head: '', shut: true }; if (paper(f.name, 0)) return { name: f.name, path: f.path, file: f.file, head: '', paper: true }; try { return { name: f.name, path: f.path, file: f.file, head: (await f.file.slice(0, 16000).text()).slice(0, 4000) }; } catch { bad++; return null; } }))).filter(Boolean)); told(Math.min(i + 40, list.length)); } return { read: files.length, bad, papers: files.filter(f => f.paper).length }; },
   // Documents such as PDF and Word take longer, so they are read after the folder is open, the small ones first. Another folder stops it.
@@ -27,13 +27,17 @@ const jobs = {
   async about(words, first, most) { const mine = ++query, l = new Set(first), r = await about(words, [...files.filter(f => l.has(f.path)), ...files.filter(f => !l.has(f.path))], most, () => mine === query); return r; },
   async tally(paths, told) { const mine = ++query, l = new Set(paths); return tally(files.filter(f => l.has(f.path) && !f.shut), (done, of) => told({ done, of }), () => mine === query); },
   async todos(paths) { const mine = ++query, l = new Map(files.filter(f => !f.shut).map(f => [f.path, f])); return todos(paths.map(p => l.get(p)).filter(Boolean), 500, () => mine === query); },
+  // When and where pictures and videos were taken. A new question stops it, and what was read stays.
+  async shots(paths, told) { const mine = ++lens, l = new Set(paths); return shots(files.filter(f => l.has(f.path)), told, () => mine === lens); },
   async out(address) { try { await fetch(address, { mode: 'no-cors', cache: 'no-store' }); return 'open'; } catch { return 'closed'; } },
 };
 port.onmessage = async ({ data: { id, job, args } }) => { try { port.postMessage({ id, value: await jobs[job](...args, n => port.postMessage({ id, told: n })) }); } catch (e) { port.postMessage({ id, error: e.message }); } }; port.postMessage({ ready: true });`;
 const bare = s => s.replace(/^import [^;\n]*;[ \t]*$/gm, '').replace(/^export /gm, '');
 /** The readers of documents from the texts of tsearch/pdf.js and tsearch/files.js. Each stands in a room of its own, because two files may use one name for different things. */
 export const reading = (pdf, files) => `const { readFile } = (() => { const { readPdf } = (() => {\n${bare(pdf)}\nreturn { readPdf }; })();\n${bare(files)}\nreturn { readFile }; })();\n`;
-/** The page inside the frame. `code` is the text of engine.js, of topic.js and of the readers, without anything that they would have to load. */
+/** The same for photo.js, which finds when and where a picture was taken. */
+export const seeing = photo => `const { shots } = (() => {\n${bare(photo)}\nreturn { shots }; })();\n`;
+/** The page inside the frame. `code` is the text of engine.js, of topic.js, of photo.js and of the readers, without anything that they would have to load. */
 export const page = code => `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'"><script type="module">${(bare(code) + INSIDE).replace(/<\/(?=script)/gi, '<\\/')}</script>`;
 
 export async function box(code) {
@@ -41,5 +45,5 @@ export async function box(code) {
   await new Promise((ok, no) => { const late = setTimeout(() => no(new Error('the part that reads files did not start')), 10000); port1.onmessage = () => { clearTimeout(late); ok(); }; frame.onload = () => frame.contentWindow.postMessage('start', '*', [port2]); document.body.append(frame); });
   port1.onmessage = ({ data: { id, told, value, error } }) => { const w = wait.get(id); if (!w) return; if (told !== undefined) return w.said?.(told); wait.delete(id); error ? w.no(new Error(error)) : w.ok(value); };
   const ask = (job, args, said) => new Promise((ok, no) => { wait.set(++n, { ok, no, said }); port1.postMessage({ id: n, job, args }); });
-  return { take: (list, said) => ask('take', [list], said), papers: said => ask('papers', [], said), search: (question, limit = 10) => ask('search', [question, limit]), deep: (question, seen, limit = 10, most = 8000) => ask('deep', [question, limit, seen, most]), open: (path, line = 0) => ask('open', [path, line]), out: address => ask('out', [address]), same: (paths, said) => ask('same', [paths], said), about: (words, first = [], most = 8000) => ask('about', [words, first, most]), tally: (paths, said) => ask('tally', [paths], said), todos: paths => ask('todos', [paths]) };
+  return { take: (list, said) => ask('take', [list], said), papers: said => ask('papers', [], said), search: (question, limit = 10) => ask('search', [question, limit]), deep: (question, seen, limit = 10, most = 8000) => ask('deep', [question, limit, seen, most]), open: (path, line = 0) => ask('open', [path, line]), out: address => ask('out', [address]), same: (paths, said) => ask('same', [paths], said), about: (words, first = [], most = 8000) => ask('about', [words, first, most]), tally: (paths, said) => ask('tally', [paths], said), todos: paths => ask('todos', [paths]), shots: (paths, said) => ask('shots', [paths], said) };
 }

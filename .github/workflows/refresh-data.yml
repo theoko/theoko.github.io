@@ -144,6 +144,7 @@ jobs:
           - { name: Interest rates, folder: rates, run: "node scripts/rates.mjs" }
           - { name: Greek news sites, folder: greek-news, run: "node scripts/greek-news.mjs" }
           - { name: Prizes, folder: prizes, run: "node scripts/prizes.mjs" }
+          - { name: Places, folder: places, run: "node scripts/places.mjs" }
           - { name: Fuel prices, folder: fuel, run: "node scripts/fuel.mjs" }
           - { name: World prices, folder: goods, run: "node scripts/goods.mjs" }
           - { name: Foods, folder: foods, run: "node scripts/foods.mjs" }
