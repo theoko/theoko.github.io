@@ -30,7 +30,7 @@ export function nextOpen(now) {
 export function span(ms) { const s = Math.max(0, Math.round(ms / 1000)), m = Math.floor(s / 60); return m >= 2880 ? `${Math.floor(m / 1440)} days ${Math.floor(m % 1440 / 60)} h` : m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m}:${String(s % 60).padStart(2, '0')}`; }
 
 /** Gamma for simulateDay. Without a reading no rule about gamma can say no, and the target is the plain one. */
-const gammaOf = g => ({ metrics: () => (g ? { net: g.net, callWall: g.callWall, putWall: g.putWall, source: 'reading' } : { net: 0, callWall: NaN, putWall: NaN, source: 'none' }) });
+const gammaOf = g => ({ metrics: () => (g ? { net: g.net, callWall: g.callWall, putWall: g.putWall, source: 'reading' } : { net: NaN, callWall: NaN, putWall: NaN, source: 'none' }) });
 
 /**
  * bars: the closed bars of the day. forming: the bar that is open now, or null. min: the minute of the New York day, 960 or more when the session is over.

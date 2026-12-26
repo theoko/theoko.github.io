@@ -37,8 +37,13 @@ p{margin:0}.muted{color:var(--muted)}.small{font-size:13.5px}.mono{font-family:v
 .btn.danger{border-color:color-mix(in srgb,var(--bad) 50%,transparent);color:var(--bad)}.btn[disabled]{opacity:.45;cursor:not-allowed}.btn.sm{min-height:36px;padding:0 13px;font-size:13px}
 
 label.f{display:grid;gap:6px;font-size:13.5px;color:var(--muted)}
-input,select,textarea{font:400 16px/1.4 var(--sans);color:var(--fg);background:var(--raise);border:1px solid color-mix(in srgb,var(--fg) 46%,transparent);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}select{height:44px}/* Safari reads no min-height on a select */
-textarea{font:400 13.5px/1.55 var(--mono);resize:vertical}input[type=checkbox],input[type=radio]{width:20px;min-height:20px;height:20px;accent-color:var(--accent);padding:0;flex:none}
+input,select,textarea{font:400 16px/1.4 var(--sans);color:var(--fg);background:var(--raise);border:1px solid color-mix(in srgb,var(--fg) 46%,transparent);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}select{height:44px;padding-block:0}/* Safari reads no min-height on a select. The browser puts the words in the middle by itself, and WebKit on Linux cuts them off when there is less room */
+/* A field for a number in which something else stands, once the person has left it. */
+:is([inputmode=decimal],[data-signed]):user-invalid{border-color:var(--bad)}
+textarea{font:400 max(13.5px,var(--typed,0px))/1.55 var(--mono);resize:vertical}
+/* Only iPhones and iPads know this property. There Safari enlarges the page for a field or a list with letters under 16 px, and some paragraphs when the phone is turned. What is smaller elsewhere asks for max(its size, --typed). */
+@supports (-webkit-touch-callout:none){:root{--typed:16px}html{-webkit-text-size-adjust:100%}}
+input[type=checkbox],input[type=radio]{width:20px;min-height:20px;height:20px;accent-color:var(--accent);padding:0;flex:none}
 input[type=file]{padding:8px;font-size:14px}label.check{display:flex;gap:10px;align-items:center;font-size:14.5px;min-height:36px}
 ::placeholder{color:var(--soft);opacity:1}
 .fields{display:grid;gap:14px}.fields.two{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -61,7 +66,7 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;g
 details>summary::before{content:"";flex:none;width:7px;height:7px;margin:0 2px 0 3px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);transition:transform .2s}details[open]>summary::before{transform:translateY(-2px) rotate(45deg)}
 .foot{border-top:1px solid var(--line);padding:22px var(--gut) max(28px,env(safe-area-inset-bottom));color:var(--soft);font-size:13.5px}
 .foot>div{max-width:calc(1240px - 2*var(--gut));margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-.toast{position:fixed;width:max-content;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:14.5px;z-index:60;max-width:calc(100vw - 32px)}
+.toast{position:fixed;width:max-content;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:14.5px;z-index:60;max-width:calc(100vw - 32px);pointer-events:none}.toast :is(a,button){pointer-events:auto}
 .spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--accent);animation:spin .8s linear infinite;flex:none}@keyframes spin{to{transform:rotate(1turn)}}
 .bar-p{height:6px;border-radius:9px;background:var(--raise);overflow:hidden}.bar-p>i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}

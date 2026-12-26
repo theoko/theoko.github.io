@@ -18,6 +18,12 @@ test('pair: a code holds what a connection needs and nothing about a guest', () 
   assert.match(r.sdp, /a=candidate:1 1 udp 2113937151 192\.168\.1\.20 50000 typ host/); assert.doesNotMatch(r.sdp, /fe80|tcp /); assert.ok(r.sdp.includes(`a=fingerprint:sha-256 ${FP}`) && r.sdp.includes('a=ice-ufrag:aB3+\r\n') && r.sdp.includes('a=setup:actpass'));
   const a = D.readPair(D.answerLink('https://x.example/', { id: 'pair-1', sdp: sdp(['udp 1 3f0c1c7e-0000-4000-8000-000000000000.local 40000 typ host']) })); assert.equal(a.kind, 'answer'); assert.match(a.sdp, /\.local 40000 typ host/); assert.match(a.sdp, /a=setup:active/);
 });
+test('pair: the screen stays on with one lock, however often it is asked for, and none is left over', async () => {
+  const asked = []; let held = 0, seen = true; const wake = { request: () => new Promise((ok, no) => asked.push({ no, ok: () => { held++; const l = { released: false, async release() { if (!l.released) held--; l.released = true; } }; ok(l); return l; } })) }, keep = D.lamp(wake, () => seen), rest = () => new Promise(r => setImmediate(r));
+  keep(true); keep(true); assert.equal(asked.length, 1, 'a tap on the name of a field makes two clicks'); const l = asked[0].ok(); await rest(); keep(true); assert.deepEqual([asked.length, held], [1, 1]);
+  l.release(); seen = false; keep(true); assert.equal(asked.length, 1, 'the browser takes it away from a page that is hidden'); seen = true; keep(true); assert.equal(asked.length, 2); keep(false); asked[1].ok(); await rest(); assert.equal(held, 0, 'the connection ended before the browser answered');
+  keep(true); asked[2].no(new Error('NotAllowedError')); await rest(); keep(true); assert.equal(asked.length, 4, 'after a no, the next tap asks again'); keep(false); keep(true); asked[3].ok(); await rest(); assert.deepEqual([asked.length, held], [4, 1]); keep(false); await rest(); assert.equal(held, 0); await D.lamp({ request: undefined }, () => true)(true);
+});
 test('pair: a code that somebody changed is refused', () => {
   assert.equal(D.readPair('https://x.example/#p=abc'), null); assert.equal(D.readPair('https://x.example/#t=abc'), null); const good = D.squeeze(sdp(['udp 1 10.0.0.2 1000 typ host']));
   assert.ok(D.stretch(good, 'offer')); for (const [i, v] of [[0, 'a\r\nb=1'], [1, ''], [2, 'short'], [3, ['10.0.0.2\r\na=x', 1000]], [3, ['10.0.0.2', 99999]]]) { const p = [...good]; p[i] = v; assert.equal(D.stretch(p, 'offer'), null, JSON.stringify(v)); }

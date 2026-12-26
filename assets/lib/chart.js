@@ -89,8 +89,8 @@ export function dotsChart(host, { points, line, named = [], label, fmtX = String
   });
 }
 
-/** `aside` holds a second number for each bar, drawn as a short line across it, such as what was expected. */
-export function barChart(host, { values, labels, label, fmt = String, height = 220, every, mark, aside, read = i => `${labels[i]}  ${fmt(values[i])}` }) {
+/** `aside` holds a second number for each bar, drawn as a short line across it, such as what was expected. `labels` may be a function, when the words depend on the room: it changes when a phone is turned. */
+export function barChart(host, { values, labels, label, fmt = String, height = 220, every, mark, aside, names = () => (typeof labels === 'function' ? labels() : labels), read = i => `${names()[i]}  ${fmt(values[i])}` }) {
   mount(host, w => {
     const m = { l: 62, r: 14, t: 22, b: 26 }, H = height, n = values.length;
     let lo = Math.min(...values, 0), hi = Math.max(...values, ...aside || [], 0); const pad = (hi - lo || 1) * .06; if (lo < 0) lo -= pad; hi += pad;
@@ -101,7 +101,7 @@ export function barChart(host, { values, labels, label, fmt = String, height = 2
     aside?.forEach((v, i) => svg.append(h('line', { x1: x(i) - bw / 2 - 5, x2: x(i) + bw / 2 + 5, y1: y(v), y2: y(v), stroke: 'var(--chart-aside, currentColor)', 'stroke-width': 3, 'stroke-linecap': 'round' })));
     if (mark) { const right = mark.i > n / 2; svg.append(h('line', { x1: x(mark.i), x2: x(mark.i), y1: m.t, y2: H - m.b, stroke: 'currentColor', 'stroke-width': 2, 'stroke-dasharray': '5 4' }), h('text', { x: x(mark.i) + (right ? -7 : 7), y: m.t + 10, fill: 'currentColor', 'text-anchor': right ? 'end' : 'start' }, mark.name)); }
     const step = every || Math.ceil(n / Math.max(2, Math.floor((w - m.l) / 74)));
-    labels.forEach((t, i) => { if (i % step === 0) svg.append(h('text', { x: x(i), y: H - 8, fill: INK, 'text-anchor': 'middle' }, t)); });
+    names().forEach((t, i) => { if (i % step === 0) svg.append(h('text', { x: x(i), y: H - 8, fill: INK, 'text-anchor': 'middle' }, t)); });
     readout(svg, w, H, m, n, x, read);
     return svg;
   });

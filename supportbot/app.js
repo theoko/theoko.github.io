@@ -119,6 +119,8 @@ form.addEventListener('submit', e => { e.preventDefault(); if (!box.value.trim()
 box.addEventListener('input', () => echo()); box.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
 // Whoever comes into the field wants to ask something else: what stands there is chosen, so that typing replaces it.
 box.addEventListener('focus', () => setTimeout(() => box.select()));
+// Firefox keeps what was chosen before, and takes a press on chosen words for a new place of the cursor.
+box.addEventListener('mousedown', () => { if (document.activeElement !== box) box.setSelectionRange(0, 0); });
 $('#eight').append(...PROJECT.map(([q]) => h('button', { class: 'linkish', type: 'button', onclick: () => ask(q) }, q))); for (const b of $$('[data-q]')) b.addEventListener('click', () => ask(b.textContent));
 $('#project').addEventListener('click', e => { const f = $('#github'); f.hidden = !f.hidden; e.currentTarget.setAttribute('aria-expanded', !f.hidden); if (!f.hidden) $('#repo').focus(); });
 $('#github').addEventListener('submit', async e => { e.preventDefault(); if (await repository($('#repo').value, $('#folder').value)) { $('#github').hidden = true; $('#project').setAttribute('aria-expanded', false); ready(true); } });

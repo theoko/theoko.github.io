@@ -106,6 +106,14 @@ export function news(old, next) {
 // ---------- the connection ----------
 const gathered = pc => new Promise(ok => { if (pc.iceGatheringState === 'complete') return ok(); const end = () => { clearTimeout(t); ok(); }, t = setTimeout(end, 2500); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') end(); }); });
 const PART = 60000;
+/** Keeps the screen on while the two are connected, because a phone that sleeps ends the connection. One lock at a time: a tap on the name of a field makes two clicks, and each of them asks. One that is granted when nobody wants it any more is given back. */
+export function lamp(wake = globalThis.navigator?.wakeLock, seen = () => document.visibilityState === 'visible') {
+  let lock = null, asked = false, wanted = false; const off = l => l?.release().catch(() => {});
+  return async on => {
+    wanted = on; if (!on) { off(lock); lock = null; return; } if (asked || (lock && !lock.released) || !seen()) return;
+    asked = true; try { const l = await wake?.request('screen'); if (wanted) lock = l; else off(l); } catch { /* the browser said no, and the next tap asks again */ } asked = false;
+  };
+}
 /** on.open(), on.message(object), on.lost(). There is no outside server in it, so both devices must be on the same network. */
 export class Link {
   constructor(on) { this.on = on; this.up = false; this.over = false; this.pc = new RTCPeerConnection({ iceServers: [] }); this.pc.addEventListener('connectionstatechange', () => { if (['failed', 'closed'].includes(this.pc.connectionState)) this.drop(); }); }

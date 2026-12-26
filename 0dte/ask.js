@@ -16,7 +16,7 @@ const MONTHS = ['jan(?:uary)?|ιαν(?:ουαρι\\p{L}*)?', 'feb(?:ruary)?|φε
 
 /** Each row reads one setting: the field, the words, and what goes in. The order counts: "without a stop" is read before "stop 0.5". */
 const SETS = [
-  ['target', `${B}${N} ?(?::|to|προσ|με) ?1${E}`, (m, o) => +(num(m[1]) * (o.stop ?? o.now?.stop ?? 0.5)).toFixed(3)],
+  ['target', `${B}${N} ?(?::|to|προσ|με) ?1${E}`, (m, o) => +(num(m[1]) * (o.now?.stop ?? 0.5)).toFixed(3)],
   ['stop', `${B}${NONE} ${STOP}${E}`, () => NEVER], ['target', `${B}${NONE} ${TARGET}${E}`, () => NEVER],
   ['stop', `${B}${STOP}${OF}${N}${PCT}`, m => num(m[1])], ['stop', `${B}${N}${PCT} (?:as (?:the )?)?${STOP}${E}`, m => num(m[1])],
   ['target', `${B}${TARGET}${OF}${N}${PCT}`, m => num(m[1])], ['target', `${B}${N}${PCT} (?:as (?:the )?)?${TARGET}${E}`, m => num(m[1])],
@@ -56,11 +56,13 @@ const OTHER = /\b(?:spx|spy|s ?& ?p(?: ?500)?|nasdaq|qqq|dow|stocks?|gold|oil|ap
 export function wish(text, now = {}) {
   let s = ` ${plain(text).replace(/[’‘]/g, "'").replace(/[;?!«»"“”()]/g, ' ').replace(/(?<![\d.,])([1-9]\d{0,2})((?:[.,]\d{3})+)(?![\d%]|[.,]\d| ?%)/g, (x, a, b) => a + b.replace(/[.,]/g, '')).replace(/,(?!\d)/g, ' ').replace(/(\d)\.(?!\d)/g, '$1 ').replace(/\s+/g, ' ').trim()} `; const el = /[α-ω]/.test(s), all = s, set = {}, o = { now }; if (!/\p{L}|\d ?: ?1(?!\d)|(?<!\d)20[12]\d(?!\d)/u.test(s)) return null;
   const cut = m => { s = s.replace(m[0], ' '); };
-  let m, only = null, back = null; const days = [];
+  let m, only = null, back = null, ratio = null; const days = [], small = {};
   if (/\b(?:strict|strict version)\b|(?<!\p{L})αυστηρ\p{L}*/u.test(s)) set.preset = 'strict'; if (/\b(?:reset|default|original|start over)\b|(?<!\p{L})αρχικ\p{L}*|(?<!\p{L})επαναφορα/u.test(s)) set.preset = 'plain';
   // "How does it do on news days" asks. "Skip news days" sets.
-  for (const [k, r, f] of SETS) { if (set[k] !== undefined && k !== 'target') continue; if (k === 'target' && set.target !== undefined) continue; if ((m = re(r).exec(s))) { const v = f(m, { ...o, stop: set.stop }); if (v === undefined || typeof v === 'number' && (!Number.isFinite(v) || (['stop', 'target'].includes(k) && (v < 0.05 || v > NEVER)))) continue; set[k] = v; cut(m); if (k === 'target' && /1\s*$/.test(m[0]) && set.stop === undefined) set.ratio = num(m[1]); } }
-  if (set.ratio && set.stop !== undefined) set.target = +(set.ratio * set.stop).toFixed(3); delete set.ratio;
+  for (const [k, r, f] of SETS) { if (set[k] !== undefined) continue; if ((m = re(r).exec(s))) { const v = f(m, o), pair = r === SETS[0][1], exit = k === 'stop' || k === 'target'; if (pair) ratio = num(m[1]); else if (exit && v < 0.05) small[k] = v; if (v === undefined || typeof v === 'number' && (!Number.isFinite(v) || (exit && (v < 0.05 || v > NEVER)))) continue; set[k] = v; cut(m); if (k === 'target' && !pair) ratio = null; } }
+  // "2:1" counts from the stop, also from one that is named behind it. The form takes nothing below 0.05%, and the answer says so.
+  if (ratio != null) { const v = +(ratio * (set.stop ?? now.stop ?? 0.5)).toFixed(3); if (v >= 0.05 && v <= NEVER) set.target = v; else { delete set.target; if (v < 0.05) small.target = v; } }
+  for (const k in small) if (set[k] !== undefined) delete small[k];
   if ((m = re(`${B}(?:[$€] ?${N} ?(k|χιλ\\p{L}*)?|${N} ?(k|χιλ\\p{L}*)? ?(?:[$€]|dollars|usd|euros?|δολαρι\\p{L}*|ευρω))${EACH}(?![\\p{L}\\p{N}%])`).exec(s))) { const v = num(m[1] ?? m[3]) * (m[2] || m[4] ? 1000 : 1); if (v >= 1) { set.size = v; cut(m); } }
   if (set.size === undefined && (m = re(`${B}(?:had|have|with|invest(?:ed|ing)?|put|bet|ειχα|εχω|με|εβαζα|εβαλα|βαλω|επενδυ\\p{L}*) (?:only |just |μονο )?${N} ?(k|χιλ\\p{L}*)?${EACH}(?! ?(?:%|percent|τοισ|days?|weeks?|months?|years?|μερεσ|ημερεσ|εβδομαδεσ|μηνεσ|χρονια|ετη))${E}`).exec(s)) && num(m[1]) * (m[2] ? 1000 : 1) >= 50) { set.size = num(m[1]) * (m[2] ? 1000 : 1); cut(m); }
   if ((m = re(`${B}(?:(?:the )?(?:last|past|over|for|go back|τελευται\\p{L}*|για) )?(\\d+|one|two|three|four|five|six|a|ενα|δυο|τρια|τρεισ|τεσσερ\\p{L}*|πεντε|εξι)? ?(days?|weeks?|months?|years?|μερεσ|ημερεσ|εβδομαδα|εβδομαδεσ|μηνεσ|μηνα|χρονια|χρονο|χρονοσ|ετη|ετοσ)${E}`).exec(s)) && (m[1] || /last|past|τελευται/.test(m[0]))) { back = Math.round((COUNT[m[1]] ?? +(m[1] || 1)) * UNITS.find(([r]) => r.test(m[2]))[1]); cut(m); }
@@ -69,8 +71,8 @@ export function wish(text, now = {}) {
   if (days.length) only = !re(`${DROP}${THE} ?${DAY}`).test(s);
   const date = when(all), period = date || back ? null : month(s), both = /btc|bitcoin|μπιτκοιν/.test(all) && /\b(?:eth|ether|ethereum)\b|ιθεριουμ|αιθερ/.test(all), other = both ? 'both' : !set.market && OTHER.exec(all)?.[0] || null; if (both) delete set.market;
   const kind = /\bfed\b|fomc|interest rates?|επιτοκι/.test(all) ? 'fed' : /\bcpi\b|inflation|πληθωρισμ/.test(all) ? 'cpi' : /\bjobs\b|payrolls?|απασχολησ/.test(all) ? 'jobs' : null, asked = k => ASKS.find(([x]) => x === k)[1].test(all), some = Object.keys(set).length > 0;
-  const ask = other ? 'other' : asked('future') ? 'future' : date ? 'date' : days.length ? 'days' : kind && !set.news ? 'newsdays' : ASKS.find(([k, r]) => r.test(['newsdays', 'total', 'count', 'avg'].includes(k) ? s : all) && !(k === 'newsdays' && set.news))?.[0] ?? (some || back || period ? 'total' : null);
-  return ask ? { el, set, ask, days, only, date, back, period, kind, other, euro: /€|euros?\b|ευρω/.test(all) && set.size != null, changes: some } : null;
+  const ask = other ? 'other' : asked('future') ? 'future' : date ? 'date' : days.length ? 'days' : kind && !set.news ? 'newsdays' : ASKS.find(([k, r]) => r.test(['newsdays', 'total', 'count', 'avg'].includes(k) ? s : all) && !(k === 'newsdays' && set.news))?.[0] ?? (some || back || period || Object.keys(small).length ? 'total' : null);
+  return ask ? { el, set, small, ask, days, only, date, back, period, kind, other, euro: /€|euros?\b|ευρω/.test(all) && set.size != null, changes: some } : null;
 }
 /** A month or a year in a text: { y?, m? }. "May" alone could be the verb, so a month needs a word before it or a year behind it. */
 function month(s) {
@@ -175,6 +177,8 @@ export function reply(w, all, { cfg, before = null, days = null, today }) {
     const traded = r.result === 'TRADED'; return out([traded ? `${date(day, el)}: ${plus(r.dollars, 2)}.` : L(`${date(day)}: no trade.`, `${date(day, true)}: καμία συναλλαγή.`), traded ? how(r) : r.result === 'NO_BREAKOUT' ? L('No bar closed beyond the opening range in time.', 'Καμία τιμή δεν έκλεισε εγκαίρως έξω από το αρχικό εύρος.') : L('There was a break, but a filter skipped the day.', 'Υπήρξε σπάσιμο, αλλά ένα φίλτρο παρέλειψε την ημέρα.'), news && L(`News of that day: ${news}.`, `Ειδήσεις εκείνης της ημέρας: ${news}.`)], 'chart', day);
   }
 }
+/** What a wish names and the form does not take, because it is too small, in a sentence for each, or ''. */
+export const missed = ({ small, el }) => { const { short } = figures(el), least = short(0.05); return Object.entries(small).map(([k, v]) => (el ? `${k === 'stop' ? 'Το στοπ' : 'Ο στόχος'} ${short(v)} δεν μπήκε: ${k === 'stop' ? 'το μικρότερο' : 'ο μικρότερος'} εδώ είναι ${least}.` : `The ${k} of ${short(v)} was not set: the smallest here is ${least}.`)).join(' '); };
 /** What a wish changed, in words, for the line above the answer. `far` is the choice of the page that it had to go back to. Empty when it changed nothing. */
 export function changed({ set, el, euro, far }) {
   const L = (en, gr) => (el ? gr : en), l = [], { cash, short } = figures(el);

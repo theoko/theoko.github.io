@@ -1,5 +1,5 @@
 // What the page draws: the names on their lines, the months of one site, and two or more sites next to each other. logic.js and site.js find the numbers.
-import { h, download } from '../assets/lib/dom.js';
+import { h, download, sends } from '../assets/lib/dom.js';
 import { toCsv } from '../assets/lib/csv.js';
 import { dataTable } from '../assets/lib/table.js';
 import { GROUPS, SUBJECTS, groupName, moves, since } from './logic.js';
@@ -67,7 +67,7 @@ const COLUMNS = (drop, link, data, share) => [
 /** Everything about the sites that were picked. `set(list)` shows other ones, `link(row)` is a name that opens its page. */
 export function siteView(rows, data, picks, { set, link, toast }) {
   const one = picks.length === 1 && picks[0], add = r => set([...picks, r]), full = picks.length >= MOST, next = near(rows, one || picks[0]), offer = full ? [] : next.list.filter(r => !picks.includes(r)), months = byMonth(picks, data.months);
-  const more = h('input', { id: 'other', type: 'text', placeholder: 'name or address', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'go', list: 'names' });
+  const more = sends(h('input', { id: 'other', type: 'text', placeholder: 'name or address', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'go', list: 'names' }));
   const save = () => download(`${picks.map(r => r.domain).join('-')}.csv`, toCsv([['month', ...picks.map(r => r.domain)], ...months.map(m => [m.month, ...m.groups.map(g => (g === null ? '' : g ? GROUPS[g - 1] : 'not in the report'))])]), 'text/csv');
   return [
     one ? alone(rows, data, one) : [h('h1', { class: 'vh', tabindex: '-1' }, picks.map((r, i) => [i > 0 && ', ', h('span', { lang: tongue(r.name) }, r.name)])), hung([...picks].sort((a, b) => a.rank - b.rank), shares(rows), link), h('ul', { class: 'told' }, picks.flatMap((a, i) => picks.slice(i + 1).map(b => h('li', {}, told(a, b))))), h('div', { class: 'vs' }, dataTable(COLUMNS(r => set(picks.filter(x => x !== r)), link, data, shares(rows)), picks, { sort: 1, desc: false })),

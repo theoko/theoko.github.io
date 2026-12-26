@@ -28,9 +28,13 @@ class Reader {
   }
 }
 
+/** Many files count the line break before `endstream` into the compressed part. A browser then reports bytes behind the end, and Firefox and Chrome throw away what they had not handed over yet. So a part that broke off is read again without its last bytes, and only a part that is broken itself gives what could be read of it. */
 async function inflate(bytes) {
-  for (const cut of [0, 1, 2]) for (const kind of cut ? ['deflate'] : ['deflate', 'deflate-raw']) { const parts = []; try { const r = new Blob([cut ? bytes.subarray(0, bytes.length - cut) : bytes]).stream().pipeThrough(new DecompressionStream(kind)).getReader(); for (;;) { const { done, value } = await r.read(); if (done) break; parts.push(value); } } catch { if (!parts.length || kind !== 'deflate') continue; } const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0)); let at = 0; for (const p of parts) { out.set(p, at); at += p.length; } return out; }
-  return new Uint8Array(0);
+  let best = new Uint8Array(0); for (const [cut, kind] of [[0, 'deflate'], [1, 'deflate'], [2, 'deflate'], [0, 'deflate-raw']]) {
+    const parts = []; let whole = false; try { const r = new Blob([cut ? bytes.subarray(0, bytes.length - cut) : bytes]).stream().pipeThrough(new DecompressionStream(kind)).getReader(); for (;;) { const { done, value } = await r.read(); if (done) { whole = true; break; } parts.push(value); } } catch { /* the next try */ }
+    const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0)); let at = 0; for (const p of parts) { out.set(p, at); at += p.length; } if (whole) return out; if (kind === 'deflate' && out.length > best.length) best = out;
+  }
+  return best;
 }
 function ascii85(b) { const out = []; let n = 0, v = 0; for (const c of b) { if (c === 126) break; if (c === 122 && !n) { out.push(0, 0, 0, 0); continue; } if (c < 33 || c > 117) continue; v = v * 85 + c - 33; if (++n === 5) { out.push((v / 16777216) & 255, (v >> 16) & 255, (v >> 8) & 255, v & 255); n = 0; v = 0; } } if (n > 1) { for (let i = n; i < 5; i++) v = v * 85 + 84; out.push(...[(v / 16777216) & 255, (v >> 16) & 255, (v >> 8) & 255].slice(0, n - 1)); } return Uint8Array.from(out); }
 const listed = v => (Array.isArray(v) ? v : v == null ? [] : [v]);

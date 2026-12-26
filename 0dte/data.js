@@ -33,8 +33,8 @@ export function simulate({ sessions = 250, seed = 7, start = 6000, end = Date.no
 export function sessionDays(from, now) { const out = []; for (let ms = Date.parse(nyParts(now).date + 'T00:00Z'), first = Date.parse(nyParts(from).date + 'T00:00Z'); ms >= first; ms -= 864e5) { const d = new Date(ms).toISOString().slice(0, 10); if (isSession(d)) out.push(d); } return out; }
 /** The newest bar of a session that has closed by now: [day, minute at which it began]. No two sessions are more than five days apart, over Thanksgiving for example. */
 export function newest(now) { const t = nyParts(now); for (const d of sessionDays(now - 5 * 864e5, now)) { if (d !== t.date || t.min >= 960) return [d, 955]; if (t.min >= 575) return [d, Math.floor(t.min / 5) * 5 - 5]; } }
-/** What an error tells a reader. A request that ran out of time brings only words for programmers. */
-export const cause = e => (e.name === 'AbortError' ? 'no answer in time' : e.message);
+/** What an error tells a reader. A request that ran out of time or got no answer brings only words for programmers, and each browser has its own. */
+export const cause = e => (e.name === 'AbortError' ? 'no answer in time' : /^(Failed to fetch|network error|Load failed|The network connection was lost|NetworkError when|Error in input stream)/.test(e.message) ? 'no answer' : e.message);
 const STEP = 3e5, inSession = b => b.min >= 570 && b.min < 960, wait = ms => new Promise(r => setTimeout(r, ms));
 // 13:30 to 21:00 UTC holds 9:30 to 16:00 in New York in summer and in winter: 90 candles, one request a session.
 const span = day => [Date.parse(day + 'T13:30Z'), Date.parse(day + 'T21:00Z') - STEP];
