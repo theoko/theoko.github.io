@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 4.9.0 (2026-12-26)
+
+- "Why is my computer so slow", "iphone storage full", "wifi not working", "δεν φορτίζει το κινητό", "macbook frozen": tSearch says step by step what to try, from the pages of Apple, Google and Microsoft
+- tSearch shows how to turn on dark mode, share a connection, delete an app, bring back a deleted photo, move photos to a computer, put a phone on a TV, print from an iPhone, share your location, add a second screen and put two windows side by side, in English and in Greek
+- "Do i need a vpn" and "χρειάζομαι antivirus" have an answer that says what each does and what it does not do
+- "Transfer photos from iphone to pc" no longer explains how to move to a new iPhone, and "how to split screen on mac" no longer opens a trip
+
 ## 4.8.0 (2026-12-26)
 
 - tSearch leads to official websites: "nike website", "eurobank login", "site της Εθνικής Τράπεζας" show the address, as Wikidata has it, for about 790,000 companies, schools, towns, people and programs that Wikipedia has a page about. The page beside the results has a button to the website too
