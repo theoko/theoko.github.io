@@ -4,8 +4,10 @@ import { toCsv } from '../assets/lib/csv.js';
 import { BEFORE, SAMPLE } from './sample.js';
 import { before, changeTable, changes, differ } from './changes.js';
 import { textOf } from './open.js';
-import { subjectsBox } from './subjects-box.js';
+import { openSubject, subjectsBox } from './subjects-box.js';
 import { figuresBox } from './figures-box.js';
+import { asked, lookFor, others, reply } from './ask.js';
+import { answerBox } from './ask-box.js';
 import { limits, marked, near, next, phrases, read, search, table } from './search.js';
 import { counted, facts, many, nf, reason, sheet } from './view.js';
 
@@ -72,13 +74,20 @@ function alone(f) {
 /** A part that opens. It stays as somebody left it while the phrase changes. */
 function fold(id, title, kids, open) { const d = $('#' + id); d.hidden = !kids; if (!kids) return; $('summary', d).textContent = title; fill(d.lastElementChild, kids); if (open) d.open = true; }
 
+/** The answer to a question. The bare name of a line, such as "inventories", is looked for as a phrase and gets its number as well. */
+function answer(q, f) {
+  const box = $('#answer'), r = q && reply(q, f.doc), own = files.filter(x => x.own), show = Boolean(r) && (r.found || !q.bare); box.hidden = !show; $('#tips').hidden = show; box.lang = q?.el ? 'el' : 'en';
+  const open = id => { openSubject(id); draw(); const d = $(`#subject-${id}`); if (d) { d.scrollIntoView(); $('summary', d).focus({ preventScroll: true }); } }; fill(box, show && answerBox(q, r, { same: own.length > 1 && r.found ? others(q, own) : [], open }));
+}
+if (/^el\b/i.test(navigator.language || '')) $('#tips button:last-of-type').textContent = 'Πόσα μετρητά έχει;'; for (const b of $$('#tips button')) b.addEventListener('click', () => { $('#phrase').value = b.textContent; draw(); });
+
 let was = new Map(), all = []; const save = h('button', { class: 'btn', type: 'button', onclick: () => download('filing-search.csv', toCsv(table(all)), 'text/csv') }, 'Save as a spreadsheet');
 function draw() {
-  const o = options(), l = o.phrases; all = files.map(f => ({ ...f, hits: search(f.doc, o) })); const f = all[at], kept = f.hits.filter(x => !x.why), left = f.hits.filter(x => x.why), more = next(f.hits), other = near(f.doc, l), old = before(files, files[at]); was = lifted; lifted = new Map(); if (was.size) $('#sheet').className = '';
+  const q = asked($('#phrase').value, files[at].name), o = options(); if (q && !q.bare) o.phrases = lookFor(q, files[at].doc); const l = o.phrases; all = files.map(f => ({ ...f, hits: search(f.doc, o) })); const f = all[at], kept = f.hits.filter(x => !x.why), left = f.hits.filter(x => x.why), more = next(f.hits), other = near(f.doc, l), old = before(files, files[at]); was = lifted; lifted = new Map(); if (was.size) $('#sheet').className = '';
   $('#hello').hidden = f.own; $('#mine').hidden = !f.own; $('#begin>summary').textContent = f.own ? 'Open another filing' : 'Open a filing'; $('#begin>summary').classList.toggle('primary', !f.own);
   if (f.own) fill($('#mine'), f.period && h('p', { class: 'eyebrow' }, `Period ended ${f.period}`), h('h1', { class: 'display', tabindex: -1 }, f.name), all.length > 1 && h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Company'), h('th', { class: 'r' }, 'Sentences'), h('th', { class: 'r' }, 'Kept'), h('th', {}, h('span', { class: 'vh' }, 'Remove')))), h('tbody', {}, all.map((x, i) => h('tr', {}, h('td', {}, h('button', { class: 'th', type: 'button', 'aria-label': [x.name, x.period].filter(Boolean).join(', '), 'aria-current': i === at || null, onclick: () => again($('#mine'), () => { at = i; draw(); }) }, x.name), x.period && h('small', {}, x.period)), h('td', { class: 'r' }, nf(x.hits.length)), h('td', { class: 'r' }, nf(x.hits.filter(y => !y.why).length)), h('td', { class: 'r' }, h('button', { class: 'icon-btn', type: 'button', 'aria-label': `Remove ${[x.name, x.period].filter(Boolean).join(', ')}`, onclick: () => drop(i) }, h('svg', { class: 'icon', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d: 'M7 7l10 10M17 7 7 17' })))))))));
-  $('#told').textContent = l.length ? counted(f.hits, l) : 'Write a phrase to look for, or several with commas between them.'; $('#limit').hidden = !(f.own && more); if (more) { const n = left.filter(x => x.why === 'long').length; fill($('#limit'), `The limit of ${nf(o.max)} characters drops ${many(n, 'sentence')} with an amount. ${n === 1 ? 'It' : 'The shortest'} has ${nf(more.length)}. `, raise(more)); }
-  fill($('#sheet'), f.own ? [h('h2', { class: 'vh' }, 'Kept sentences'), kept.length ? some(kept, (x, i, p) => [x.head && x.head !== p?.head && place(x.head, p?.head), slip(x, l, i)]) : h('p', { class: 'empty' }, !l.length ? 'Nothing to look for yet.' : f.hits.length ? 'The phrase is there, and no sentence passes the filter. Look at what was left out.' : 'Try fewer words, or another word for the same thing.')]
+  $('#told').textContent = q && !q.bare && !f.hits.length ? '' : l.length ? counted(f.hits, l) : 'Write a phrase to look for, several with commas between them, or a question.'; answer(q, f); $('#limit').hidden = !(f.own && more); if (more) { const n = left.filter(x => x.why === 'long').length; fill($('#limit'), `The limit of ${nf(o.max)} characters drops ${many(n, 'sentence')} with an amount. ${n === 1 ? 'It' : 'The shortest'} has ${nf(more.length)}. `, raise(more)); }
+  fill($('#sheet'), f.own ? [h('h2', { class: 'vh' }, 'Kept sentences'), kept.length ? some(kept, (x, i, p) => [x.head && x.head !== p?.head && place(x.head, p?.head), slip(x, l, i)]) : h('p', { class: 'empty' }, q && !q.bare && !f.hits.length ? 'No sentence to lift out for this question.' : !l.length ? 'Nothing to look for yet.' : f.hits.length ? 'The phrase is there, and no sentence passes the filter. Look at what was left out.' : 'Try fewer words, or another word for the same thing.')]
     : [h('p', { class: 'made-up' }, 'This filing is made up, and so is every number in it.'), sheet(f.doc, f.hits, other).map((x, i) => (x.head ? (x.head === f.name ? h('h2', {}, x.head) : i ? place(x.head) : h('p', {}, x.head)) : x.more ? h('p', { class: 'print' }, `${many(x.more, 'table row')} without the phrase. `, h('a', { href: '#figures' }, 'What changed in them')) : x.kept ? slip(x.kept, l, lifted.size) : printed(x, l)))]);
   fill($('#after'), kept.length > 0 && h('p', {}, 'Read each sentence before you use its number. A sentence with several amounts often names a total and its parts, and the same event can be told for a quarter in one place and for the year so far in another.')); save.hidden = !all.some(x => x.hits.length); (f.own ? $('.acts') : $('#after')).append(save);
   fold('left', `Left out by the filter (${nf(left.length)})`, left.length > 0 && some(left, x => passage(x, l)), !kept.length);
@@ -99,7 +108,7 @@ let firms = null; const list = () => (firms ||= Promise.all([data('stock-trends/
 $('#edgar').addEventListener('submit', async e => {
   const say = (...l) => { fill($('#firm'), l); }; e.preventDefault(); const typed = $('#ticker').value.trim(); if (!typed) return say('Write a company, a ticker such as TGT, or a CIK number.'); say('Looking it up …'); const known = /^\d{1,10}$/.test(typed) ? null : await list(), hit = known && known[1].companyOf(known[0], typed, known[1].placeOf(known[2])), t = hit ? String(hit[1]) : typed.toUpperCase();
   if (!hit && !/^[A-Z0-9.-]{1,10}$/.test(t)) return say(known ? `No listed company is called “${typed}”. Write its ticker or its CIK number.` : 'The list of companies did not load. Write a ticker, such as TGT, or a CIK number.');
-  const url = safeUrl(`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(t)}&type=10-Q&dateb=&owner=include&count=40`); say(hit ? `${hit[2]}, ${hit[0]}. ` : '', 'No new tab? ', h('a', { href: url, target: '_blank', rel: 'noopener' }, 'Open the list here'), '.'); window.open(url, '_blank', 'noopener');
+  const url = safeUrl(`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(t)}&type=10-Q&dateb=&owner=include&count=40`); say(hit ? `${hit[2]}, ${hit[0]}. ` : '', 'No new tab? ', h('a', { href: url, target: '_blank', rel: 'noopener' }, 'Open the list here'), '. For a whole year there are ', h('a', { href: safeUrl(url.replace('type=10-Q', 'type=10-K')), target: '_blank', rel: 'noopener' }, 'its yearly reports'), ', called 10-K.'); window.open(url, '_blank', 'noopener');
 });
 addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); }); addEventListener('drop', e => { if (e.dataTransfer?.files.length) { e.preventDefault(); open([...e.dataTransfer.files]); } });
 /** Light or dark as the system has it, until somebody chooses. */

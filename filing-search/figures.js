@@ -23,14 +23,14 @@ function heads(rows, n) {
   return out;
 }
 const plain = s => s.toLowerCase().replace(/[’‘]/g, "'").replace(/\(?\bnotes? \d+\)?|\(\d+\)|[*†]+/g, ' ').replace(/[^\p{L}\d%']+/gu, ' ').trim();
-/** Every row of a report whose columns are clear: { rows: [{ label, head, unit, part, cells: [{ v, pct, col }] }], unclear }. */
+/** Every row of a report whose columns are clear: { rows: [{ label, head, unit, part, table: the number of its table, cells: [{ v, pct, col }] }], unclear }. */
 export function rowsOf(doc) {
-  const rows = []; let unclear = 0; for (const t of doc.tables || []) {
+  const rows = []; let unclear = 0; for (const [table, t] of (doc.tables || []).entries()) {
     let above = [], data = false, part = ''; for (const cells of t.rows) {
       if (headish(cells)) { if (data) { above = []; data = false; } above.push(cells); continue; }
       const nums = [], label = []; for (const c of cells) { const f = figure(c); if (f && (label.length || nums.length)) nums.push(f); else if (!nums.length) label.push(c); else nums.push(null); }
       if (!nums.length) { if (!data && cells.every(c => NOTE.test(c) || c.length < 60) && cells.length > 1) above.push(cells); else part = cells.join(' ').replace(/:$/, ''); continue; } data = true; const name = label.join(' ').replace(/\s*\.{3,}\s*$/, '').trim(); if (!/\p{L}{2}/u.test(name)) continue;
-      const cols = nums.includes(null) ? [] : heads(above, nums.length).map(column); if (cols.filter(Boolean).length < 2) { unclear++; continue; } rows.push({ label: name, head: t.head, unit: t.unit, part, cells: nums.map((f, i) => ({ ...f, col: cols[i] })).filter(c => c.col) });
+      const cols = nums.includes(null) ? [] : heads(above, nums.length).map(column); if (cols.filter(Boolean).length < 2) { unclear++; continue; } rows.push({ label: name, head: t.head, unit: t.unit, part, table, cells: nums.map((f, i) => ({ ...f, col: cols[i] })).filter(c => c.col) });
     }
   } return { rows, unclear };
 }
