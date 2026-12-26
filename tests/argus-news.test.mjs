@@ -34,7 +34,7 @@ test('words in other letters are not sent to a source that knows only English', 
   const r = await run(m(['καφές'], 'el'), { fetcher, wait: still }); assert.deepEqual(asked, ['el.wikipedia.org']); assert.deepEqual(r.lanes.map(l => l.idle), ['only English', 'only English', undefined]); assert.equal(deaf(r), false); assert.equal(silent(r), '');
   assert.deepEqual(Object.keys(tally({}, { ...r, at: '2026-12-26T00:00:00Z' })), ['wikipedia'], 'a source that was not asked did not fail to find something');
   const off = await run(m(['καφές'], 'el'), { fetcher: async () => { throw new TypeError('off'); }, wait: still }); assert.equal(deaf(off), true, 'the only source that was asked did not answer');
-  const rows = await pass(m(['καφές'], 'el'), ['καφές', 'coffee'], { fetcher, wait: still }); assert.deepEqual(rows.rows.filter(x => x.id === 'federalregister').map(x => x.phrase), []);
+  const rows = await pass(m(['καφές'], 'el'), ['καφές', 'coffee'], { fetcher, wait: still }); assert.deepEqual(rows.rows.filter(x => x.id === 'federalregister').map(x => x.phrase), ['coffee'], 'Latin letters in a Greek subject are taken for English');
   const said = await asker({ fetcher }).run('search', { phrases: ['καφές'], language: 'el', sources: ['gdelt', 'wikipedia'] }); assert.match(said, /^Asked 1 source /); assert.match(said, /News \(GDELT\) not asked, it knows only English/);
 });
 test('the US Federal Register: the text that says the words, the kind of document, and how long it can be commented on', () => {

@@ -2,6 +2,20 @@
 
 Newest first.
 
+## 4.22.0 (2026-12-26)
+
+- Argus understands a question, in English and in Greek. "Does coffee affect sleep?" was looked for word by word, and hardly any text says it like that. Now it looks for texts that say both "coffee" and "sleep", wherever the words stand, in all ten sources: «κάνει κακό ο καφές στον ύπνο;», "effects of caffeine on sleep quality in teenagers", "alternatives to Notion", "best laptop for students", "why do cats purr"
+- On 26 December the question word for word had no story on Hacker News and no paper in OpenAlex. "Coffee" and "sleep" together had 74 stories, and 594 papers since 2024
+- A repository on GitHub counts with its topics too, so one about "pdf" fits when only its topics say so
+- A plus does the same by hand: "coffee + sleep". It counts in the panels too: is it growing, who is behind it, was anything retracted
+- A phrase with several things in it, such as "climate change in greece", is looked for as it is and by the things in it
+- "Since 2023", "after 2022", "since october", "since monday", "this summer", «από το 2020» and «αυτή την εβδομάδα» say how far back, and "but not Tesla", "-tesla" and «εκτός από την OpenAI» say what to leave out
+- "Hacker News threads about Rust", "Wikipedia articles on Byzantine music" and "Python libraries for reading PDFs" ask the place that they name
+- Most sources know only English. A subject in Greek gets a button with the same words in English, taken from the Greek Wikipedia
+- A Greek word fits with another ending: a search for «καφές» also counts a text that says «του καφέ»
+- When nothing says a phrase word for word, a button looks for its words anywhere in a text
+- Of 267 sentences, phrases and names that were tried, Argus took 53 apart before and takes 204 apart now. Names such as "Gone with the Wind" and "Euro 2024" stay as they are
+
 ## 4.21.0 (2026-12-26)
 
 - The search of Greek Events understands a sentence, in English and in Greek: "a dance in Boston next weekend", "church tomorrow morning", «συναυλία τον Φεβρουάριο», «κάτι για παιδιά το σαββατοκύριακο». It reads the days, the kind, the hours and the city, and says in one line what it read

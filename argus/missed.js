@@ -1,5 +1,5 @@
 // "Something missing?": a link that the search did not bring is looked up where it lives, and Argus says why it was not there. No DOM.
-import { SOURCES, excerpt, get, itemOf, keyOf, says, score, straight } from './engine.js';
+import { SOURCES, excerpt, get, itemOf, keyOf, parts, quoted, says, score, straight } from './engine.js';
 import { checkUrl } from './guard.js';
 import { doiOf } from './address.js';
 import { COMMON } from './learn.js';
@@ -20,7 +20,7 @@ export function placeOf(link) {
   return [{ id: 'hackernews', of: link, url: `${HN}story&hitsPerPage=10&restrictSearchableAttributes=url&query=${E(host + u.pathname.replace(/\/$/, ''))}` }];
 }
 /** One Wikipedia page by its title, and only when it says a phrase if one is given. */
-const wiki = (lang, title, phrase) => { const s = E(`intitle:"${title.replace(/"/g, '')}"${phrase ? ` "${straight(phrase).replace(/"/g, '')}"` : ''}`); return `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${s}&srlimit=20&generator=search&gsrsearch=${s}&gsrlimit=20&prop=description&format=json&formatversion=2&origin=*`; };
+const wiki = (lang, title, phrase) => { const s = E(`intitle:"${title.replace(/"/g, '')}"${phrase ? ` ${quoted(straight(phrase).replace(/"/g, ''))}` : ''}`); return `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${s}&srlimit=20&generator=search&gsrsearch=${s}&gsrlimit=20&prop=description&format=json&formatversion=2&origin=*`; };
 const same = (a, b) => a.toLowerCase() === b.toLowerCase();
 
 /** Looks a link up. { ok, item } with the text that the source knows, { ok, item: null } when nobody knows the address, or { ok: false, error }. */
@@ -29,7 +29,7 @@ export async function find(link, m, { fetcher } = {}) {
   let places; try { places = placeOf(c.url); } catch { return { ok: false, error: 'bad_url' }; }
   for (const p of places) {
     const r = await ask(p.url, p.id, p.lang); if (!r.ok) { if (r.error !== 'not_found') failed = r; continue; }
-    const x = p.title ? r.list.find(y => same(y.title, p.title)) : p.of ? r.list.find(y => keyOf(y.url) === keyOf(p.of)) : r.list[0], topics = x?.raw?.topics?.map(t => t.replace(/-/g, ' ')) || [], item = x && itemOf({ ...x, about: [x.about, topics.join(', ')].filter(Boolean).join('. ') }, p.id); if (!item) continue;
+    const x = p.title ? r.list.find(y => same(y.title, p.title)) : p.of ? r.list.find(y => keyOf(y.url) === keyOf(p.of)) : r.list[0], topics = x?.raw?.topics?.map(t => t.replace(/-/g, ' ')) || [], item = x && itemOf(x, p.id); if (!item) continue;
     // Wikipedia gives a line and not the page, so it is asked for each phrase.
     if (p.title) { item.said = []; for (const q of m.phrases) { const y = await ask(wiki(p.lang, p.title, q), p.id, p.lang); if (y.ok && y.list.some(z => same(z.title, p.title))) item.said.push(q); } item.lang = p.lang; }
     return { ok: true, item: { ...item, topics, key: keyOf(item.url), sources: [p.id] } };
@@ -46,14 +46,14 @@ const ago = d => (AGES.find(a => a[0] === d)?.[1] || `Last ${d} days`).toLowerCa
 /** Why the search did not bring it: { at } when it did, or a list of reasons, each with a change that would help. An empty list means that the subject asks for it. */
 export function why(item, m, results = [], now = Date.now()) {
   const at = results.findIndex(r => r.key === item.key); if (at >= 0) return { at: at + 1, reasons: [] };
-  const reasons = [], id = item.source, name = SOURCES[id]?.name || 'Web page', all = `${item.title} ${item.full || item.about}`, phrases = [...m.phrases, ...(m.also || [])], quoted = l => l.map(p => `“${p}”`).join(' or ');
+  const reasons = [], id = item.source, name = SOURCES[id]?.name || 'Web page', all = `${item.title} ${item.full || item.about}`, phrases = [...m.phrases, ...(m.also || [])], quoted = l => l.map(p => parts(p).map(x => `“${x}”`).join(' together with ')).join(' or ');
   if (SOURCES[id] && !m.sources.includes(id)) reasons.push({ k: 'source', say: `${name} is off for this subject.`, fix: { sources: id }, press: `Ask ${name} too` });
   else if (id === 'wikipedia' && item.lang !== m.language) reasons.push({ k: 'language', say: `It is in another Wikipedia. This subject reads ${m.language}.wikipedia.org.` });
   const age = item.date ? (now - Date.parse(item.date)) / 864e5 : 0; if (id !== 'wikipedia' && age > m.days) { const d = AGES.find(a => a[0] >= age); reasons.push({ k: 'age', say: `It is from ${day(item.date)}, and the search goes back to ${day(new Date(now - m.days * 864e5).toISOString().slice(0, 10))}.`, ...(d ? { fix: { days: d[0] }, press: `Search the ${ago(d[0])}` } : { fix: { days: Math.min(20000, Math.ceil(age / 365) * 365) }, press: `Search the last ${Math.ceil(age / 365)} years` }) }); }
   for (const x of m.exclude) if (says(all, x)) reasons.push({ k: 'exclude', say: `It says “${x}”, which this subject leaves out.`, fix: { allow: x }, press: `Allow “${x}”` });
   for (const x of m.require) if (!says(all, x)) reasons.push({ k: 'require', say: `It does not say “${x}”, which this subject asks for.`, fix: { spare: x }, press: `Do not ask for “${x}”` });
-  if (item.said ? !item.said.length : !phrases.some(p => says(all, p))) {
-    const apart = phrases.find(p => /\s/.test(p.trim()) && p.trim().split(/\s+/).every(w => says(all, w))); const bare = /^(?:openalex|crossref)$/.test(id) && !item.about;
+  if (item.said ? !item.said.length : !phrases.some(p => parts(p).every(x => says(all, x)))) {
+    const apart = phrases.find(p => /\s/.test(p.trim()) && parts(p).length < 2 && p.trim().split(/\s+/).every(w => says(all, w))); const bare = /^(?:openalex|crossref)$/.test(id) && !item.about;
     reasons.push({ k: 'phrase', say: item.said ? `The page never says ${quoted(phrases)}.` : bare ? `${name} has no abstract of it, and the title does not say ${quoted(phrases)}.` : apart ? `It has the words of “${apart}”, but not next to each other. A search asks for the exact phrase.` : `Its ${PARTS[id] || 'title and text'} do not say ${quoted(phrases)}.`, names: m.phrases.length < 6 ? names(item, m) : [] });
   } else if (!reasons.length) { const s = score(item.said ? { ...item, about: [item.about, ...item.said].join('. ') } : item, m, now).score; if (s < m.minScore) reasons.push({ k: 'score', say: `It scores ${s}, and this subject shows results from ${m.minScore}.`, fix: { minScore: Math.max(0, s) }, press: `Show results from ${s}` }); }
   return { at: 0, reasons };

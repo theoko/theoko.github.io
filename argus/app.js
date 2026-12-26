@@ -3,10 +3,10 @@ import { $, $$, h, fill, download, toast } from '../assets/lib/dom.js';
 import { TONE, warning } from './notes.js';
 import { toCsv } from '../assets/lib/csv.js'; import { has } from '../assets/lib/alike.js';
 import { checkUrl } from './guard.js';
-import { ERRORS, SOURCES, fold as plain, keyOf, run, score, shorten } from './engine.js';
+import { ERRORS, SOURCES, fold as plain, keyOf, parts, run, score, shorten } from './engine.js';
 import { groups } from './groups.js';
 import { ADVICE, again, hints, mark, tally, view, worth } from './learn.js';
-import { AGES, EMPTY, clean, cleared, fromForm, letters, narrowed, read, readingList, save, saved, still, toToml, widened } from './manifest.js'; import { heard, understood } from './sentence.js'; import { nearby } from './nearby.js';
+import { AGES, EMPTY, clean, cleared, fromForm, letters, narrowed, read, readingList, save, saved, still, toToml, widened } from './manifest.js'; import { flatOf, heard, understood } from './sentence.js'; import { inEnglish } from './english.js'; import { naming, pieces } from './question.js'; import { nearby } from './nearby.js';
 import { PRESETS } from './presets.js';
 import { eye, fly, watch } from './eyes.js';
 import { hold } from './hold.js';
@@ -82,7 +82,7 @@ function keep(open) {
 function fold(on) { $('#narrow').hidden = !on; $('#fold').setAttribute('aria-expanded', on); }
 $('#fold').onclick = () => { fold($('#narrow').hidden); if (!$('#narrow').hidden) $('#narrow').scrollIntoView({ block: 'nearest', behavior: glide() }); };
 /** The name of what is on the screen, and a sentence or two about it. */
-function say(name, m, ...what) { const n = $('#name'); n.textContent = name; n.lang = tongue(name, m) || 'en'; fill($('#told'), what); title(); made(m); }
+function say(name, m, ...what) { const n = $('#name'); n.textContent = name; n.lang = tongue(name, m) || 'en'; fill($('#told'), what); title(); made(m); offer(m); }
 const waiting = () => h('div', { class: 'duo', 'aria-hidden': 'true' }, h('div', { class: 'list' }, Array.from({ length: 6 }, () => h('div', { class: 'blank' }))));
 /** Puts on the screen what is known about a subject: its last run, or only what was kept, or nothing yet. */
 function lay(m) {
@@ -98,6 +98,15 @@ function wake(m) { if (!m || going.has(m.name) || data.asleep || navigator.onLin
 let took = null, stands = null;   // what was made of a sentence, and what of it stands on the page
 /** What was made of a sentence stands under the name of the subject, for as long as it is true of it. It is written once, because every change is read aloud. */
 function made(m) { const now = took && m && still(took, m) ? took : null; if (now === stands) return; stands = now; fill($('#took'), now && [now.near && h('div', { class: 'note row between' }, h('span', {}, `Argus reads what people write and has no map. ${now.near.name} ${now.near.what}.`), h('a', { class: 'btn sm', href: now.near.href }, `Open ${now.near.name}`)), h('p', { class: 'small muted' }, now.text)]); }
+const abroad = new Map(); let offered = '';
+/** Most sources know only English. A subject in Greek alone gets its English words from the Greek Wikipedia, and one press searches for them too. */
+function offer(m) {
+  const key = m?.language === 'el' && m.phrases.length < 6 && m.phrases.every(p => /\p{sc=Greek}/u.test(p)) ? m.phrases.join('|') : ''; if (key === offered) return; offered = key; const host = $('#english'); fill(host); if (!key || navigator.onLine === false) return;
+  if (!abroad.has(key)) abroad.set(key, inEnglish(m.phrases)); abroad.get(key).then(({ phrases = [], error }) => {
+    if (error) abroad.delete(key); if (offered !== key || !phrases.length) return; const said = phrases.map(p => `“${p}”`).join(' and ');
+    fill(host, h('div', { class: 'note row between' }, h('span', {}, `Most sources are in English, where this is ${said}, going by the Greek Wikipedia.`), h('button', { class: 'btn sm', type: 'button', onclick: () => { const from = base?.name === m.name ? base : m, next = { ...from, phrases: [...new Set([...from.phrases, ...phrases])].slice(0, 6) }; box.value = toToml(next); keep(); search(next); aim('#name'); } }, 'Search in English too')));
+  });
+}
 function parse() { const r = read(box.value); fill($('#problems'), !r.ok && h('div', { class: 'note bad' }, r.problems.map(p => h('div', {}, p)))); if (!r.ok) fold(true); return r.ok ? r.manifest : null; }
 let t, typed = false, owed = false; /* owed: what stands in the form is not in the manifest yet */ box.addEventListener('input', () => { typed = owed = false; clearTimeout(t); t = setTimeout(keep, 350); });
 $('#save').onclick = () => download('manifest.toml', box.value, 'application/toml');
@@ -107,7 +116,7 @@ const F = { phrases: $('#fPhrases'), prefer: $('#fPrefer'), exclude: $('#fExclud
 fill($('#fSources'), Object.entries(SOURCES).map(([id, s]) => h('button', { class: 'pill look', type: 'button', 'data-id': id, onclick: e => { e.currentTarget.setAttribute('aria-pressed', e.currentTarget.getAttribute('aria-pressed') !== 'true'); write(); } }, eye(), s.name)));
 function form(m) {
   $('#form').classList.toggle('off', !m); if (!m) return; base = m; for (const [k, i] of Object.entries(F)) if (i !== document.activeElement) i.value = m[k].join(', ');
-  const ages = AGES.some(a => a[0] === m.days) ? AGES : [...AGES, [m.days, m.days === 1 ? 'Last day' : `Last ${m.days} days`]].sort((a, b) => a[0] - b[0]); fill(days, ages.map(([d, n]) => h('option', { value: d }, n))); days.value = m.days;
+  const ages = AGES.some(a => a[0] === m.days) ? AGES : [...AGES, [m.days, m.days === 1 ? 'Last day' : m.days > 700 ? `Last ${Math.round(m.days / 36.5) / 10} years` : `Last ${m.days} days`]].sort((a, b) => a[0] - b[0]); fill(days, ages.map(([d, n]) => h('option', { value: d }, n))); days.value = m.days;
   for (const b of $('#fSources').children) b.setAttribute('aria-pressed', m.sources.includes(b.dataset.id)); $('#fold b').textContent = narrowed(m) || '';
 }
 /** Returns false while the form cannot make a manifest. */
@@ -117,7 +126,7 @@ function write(over = {}) {
 }
 F.phrases.addEventListener('input', () => { typed = true; }); for (const i of Object.values(F)) i.addEventListener('input', () => { owed = true; F.phrases.setCustomValidity(''); clearTimeout(t); t = setTimeout(write, 350); }); days.onchange = () => write();
 /** A whole sentence in the box becomes the subject it is about, before anything is asked. What narrowed an open subject down does not follow it to another one, as with a phrase that is typed over it. The start screen has no name to put the note under, so there it stands in “Narrow it down”. */
-F.phrases.addEventListener('change', () => { const near = nearby(F.phrases.value), said = understood(near ? near.phrase : F.phrases.value), got = said || (near && { phrases: [near.phrase], prefer: [], days: null, sources: null }); if (!got) return void (took = null); clearTimeout(t); if (typed && !first() && write()) form(cleared(base, got.phrases, lastOf)); typed = false; F.phrases.value = got.phrases.join(', '); if (got.prefer.length && !F.prefer.value.trim()) F.prefer.value = got.prefer.join(', '); took = { ...got, text: heard(got), near }; write(got); if (first()) fill($('#problems'), h('p', { class: 'small muted', role: 'status' }, took.text)); });
+F.phrases.addEventListener('change', () => { const near = nearby(F.phrases.value), said = understood(near ? near.phrase : F.phrases.value), got = said || (near && { phrases: [near.phrase], prefer: [], days: null, sources: null }); if (!got) return void (took = null); clearTimeout(t); if (typed && !first() && write()) form(cleared(base, got.phrases, lastOf)); typed = false; F.phrases.value = got.phrases.join(', '); for (const k of ['prefer', 'exclude']) if (got[k]?.length && !F[k].value.trim()) F[k].value = got[k].join(', '); took = { ...got, text: heard(got), near }; write(got); if (first()) fill($('#problems'), h('p', { class: 'small muted', role: 'status' }, took.text)); });
 
 const stay = n => { const { text, last, fresh, also, read } = seen.get(n); remember(n, { text, last, fresh, also, read }); };
 let mute = false; const kept = () => { if (!store.set(data) && !mute) { mute = true; toast('This browser is not saving results, so the next run cannot show what is new.'); } };
@@ -204,8 +213,10 @@ function render() {
     const v = view(last.results, marksOf(last.name)), rows = shown(), count = Object.fromEntries(Object.entries(v).map(([k, l]) => [k, l.length])), views = VIEWS.filter(([k]) => (k === 'all' ? ran : count[k] > 0 || k === show));
     seg.hidden = views.length < 2; fill(seg, views.map(([k, n]) => h('button', { type: 'button', 'aria-pressed': k === show, onclick: () => { show = k; draw(); seg.querySelector('[aria-pressed=true]').focus(); } }, n, h('b', {}, nf(count[k])))));
     const all = joined(), under = rows.length - all.length; fill(tie, h('input', { type: 'checkbox', checked: !data.apart, onchange: e => { data.apart = !e.target.checked; store.set(data); draw(); } }), `Put the same thing together${under ? ` (${under})` : ''}`); tie.hidden = rows.length < 2; sift.hidden = takes.hidden = too.hidden = !v.all.length && !v.kept.length && !v.out.length; sifted.textContent = find.trim() ? `${nf(rows.length)} of ${results(v[show].length)}` : ''; fit.hidden = !rows.length && !find.trim(); fit.firstChild.hidden = !rows.length;
-    const rest = all.length - most, alarm = warning(rows); fill(caution, alarm && [icon('M12 4 2.5 20h19zM12 10v4.5M12 17.2v.1'), alarm]); fill(list, rows.length ? all.slice(0, most).map((g, i) => { const r = g.head; return h('article', { class: 'hit', 'data-key': r.key }, h('span', { class: 'score', title: 'How well it fits your words, out of 100' }, r.score || '–'), h('div', {}, h('h3', {}, link(r)), h('p', { class: 'meta' }, r.fresh && h('span', { class: 'new' }, 'New'), h('span', {}, where(r)), !r.fresh && r.first && h('span', {}, `first seen on ${day(r.first)}`), notes(r)), r.about && h('p', { class: 'about' }, shorten(r.about, 260)), h('p', { class: 'why' }, r.why.join(', ')), also(g, i)), marks(r, i)); }).concat(rest > 0 ? h('button', { class: 'btn', type: 'button', style: 'margin-top:18px', onclick: () => { const at = most; most += 100; draw(); list.children[at]?.querySelector('a')?.focus(); } }, `Show ${Math.min(100, rest)} more of ${nf(rest)}`) : []) : h('div', { class: 'empty' }, v[show].length ? 'Nothing matches this filter.' : show === 'all' && last.results.length ? 'You left out everything this search found.' : ran && deaf(last) ? (cut(last) ? 'Check your connection, then search again.' : 'Nothing came back. Search again later.') : NONE[show]));
+    const rest = all.length - most, alarm = warning(rows); fill(caution, alarm && [icon('M12 4 2.5 20h19zM12 10v4.5M12 17.2v.1'), alarm]); fill(list, rows.length ? all.slice(0, most).map((g, i) => { const r = g.head; return h('article', { class: 'hit', 'data-key': r.key }, h('span', { class: 'score', title: 'How well it fits your words, out of 100' }, r.score || '–'), h('div', {}, h('h3', {}, link(r)), h('p', { class: 'meta' }, r.fresh && h('span', { class: 'new' }, 'New'), h('span', {}, where(r)), !r.fresh && r.first && h('span', {}, `first seen on ${day(r.first)}`), notes(r)), r.about && h('p', { class: 'about' }, shorten(r.about, 260)), h('p', { class: 'why' }, r.why.join(', ')), also(g, i)), marks(r, i)); }).concat(rest > 0 ? h('button', { class: 'btn', type: 'button', style: 'margin-top:18px', onclick: () => { const at = most; most += 100; draw(); list.children[at]?.querySelector('a')?.focus(); } }, `Show ${Math.min(100, rest)} more of ${nf(rest)}`) : []) : h('div', { class: 'empty' }, v[show].length ? 'Nothing matches this filter.' : show === 'all' && last.results.length ? 'You left out everything this search found.' : ran && deaf(last) ? (cut(last) ? 'Check your connection, then search again.' : 'Nothing came back. Search again later.') : NONE[show], ran && show === 'all' && !last.results.length && !deaf(last) && apart()));
   };
+  /** Nothing says the words side by side. Then a text may still have the things in them. */
+  const apart = () => { const p = lastOf.phrases.find(x => parts(x).length < 2 && /\s/.test(x)), l = p && !lastOf.phrases.some(x => parts(x).length > 1) ? pieces(p, flatOf) : [], to = l.length > 1 ? l : (p || '').split(/\s+/).filter(w => naming(flatOf(w)).length).slice(0, 3); return to.length > 1 && lastOf.phrases.length < 6 && h('p', {}, h('button', { class: 'btn', type: 'button', onclick: () => { const from = base?.name === lastOf.name ? base : lastOf, m = { ...from, phrases: [...from.phrases, to.join(' + ')] }; box.value = toToml(m); keep(); search(m); aim('#name'); } }, `Look for ${to.map(x => `“${x}”`).join(' and ')} anywhere in a text`)); };
   /** Writes a change of the subject into the form and the manifest, and scores what is there again. */
   const change = (more, said) => { const from = base?.name === lastOf.name ? base : lastOf; if (from === lastOf && box.value && !known(box.value)) data.mine = box.value; const m = { ...from, ...more(from), ...(lastOf.also && { also: lastOf.also }) }; box.value = toToml(m); if (data.saved[m.name]) data.saved = save(data.saved, m.name, box.value); lastOf = m; last = { ...last, results: again(last.results, m) }; if (seen.has(m.name)) seen.get(m.name).last = last; keep(); render(); $('#name').focus({ preventScroll: true }); toast(said); };
   /** What the choices and the past runs say, with one button for each change. Nothing changes by itself. */

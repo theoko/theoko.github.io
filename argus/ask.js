@@ -14,7 +14,7 @@ import { taken } from './taken.js';
 const IDS = Object.keys(SOURCES), NAMES = Object.entries(SOURCES).map(([id, s]) => `${id} (${s.name})`).join(', ');
 const language = text('Two-letter code of the Wikipedia to read', { default: 'en', pattern: '^[a-z]{2,3}$', maxLength: 3 }), phrase = text('One phrase, such as “vector database”. It is searched for word by word in this order', { maxLength: 120 });
 const subject = {
-  phrases: texts('What to look for: one phrase, or up to six that mean the same. Each one is searched for word by word in this order, so short ones find more', 6, { minItems: 1 }), prefer: texts('Words that make a result better', 20), require: texts('Words that every result must have', 10), exclude: texts('Words that throw a result out', 20),
+  phrases: texts('What to look for: one phrase, or up to six that mean the same. Each one is searched for word by word in this order, so short ones find more. “coffee + sleep” finds the texts that say both, wherever the words stand', 6, { minItems: 1 }), prefer: texts('Words that make a result better', 20), require: texts('Words that every result must have', 10), exclude: texts('Words that throw a result out', 20),
   sources: texts(`Which sources to ask. Leave it out for all: ${NAMES}`, IDS.length, { enum: IDS }), days: whole('How far back, in days', 1, 20000, 365), language,
 }, page = { limit: whole('How many results', 1, 50, 15), from: whole('Start at this place of the list, to read on', 1, 2000, 1) };
 export const TOOLS = [

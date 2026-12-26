@@ -33,7 +33,7 @@ export const clean = (m, before) => (before && !m.phrases.some(p => before.phras
 /** The same for a sentence that was typed over an open subject and names the phrases `got`. The sentence itself stays in the manifest, so that the subject gets its new name when they take its place. */
 export const cleared = (m, got, before) => ({ ...clean({ ...m, phrases: got }, before), phrases: m.phrases });
 /** Whether a subject still is what a sentence asked for. The phrases have to be the same, and so has everything else that the sentence named. */
-export const still = (got, m) => got.phrases.join('|') === m.phrases.join('|') && (!got.days || got.days === m.days) && (!got.sources || same(got.sources, m.sources)) && got.prefer.every(w => m.prefer.includes(w));
+export const still = (got, m) => got.phrases.join('|') === m.phrases.join('|') && (!got.days || got.days === m.days) && (!got.sources || same(got.sources, m.sources)) && got.prefer.every(w => m.prefer.includes(w)) && (got.exclude || []).every(w => m.exclude.includes(w));
 export const AGES = [[7, 'Last week'], [30, 'Last month'], [90, 'Last 3 months'], [365, 'Last year'], [1095, 'Last 3 years'], [3650, 'Last 10 years']];
 
 /** Saved subjects: { name: manifest text }, the last one used first, at most 12. */
