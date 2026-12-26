@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 4.36.0 (2026-12-26)
+
+- Supportbot: a question to your own document gets its answer above the text far more often. Besides a figure this is now a cell of a table, a password, a code or the number of a policy, or the sentence that speaks of the question, always word for word
+- It reads more ways of saying things in English and Greek, what is free, what is included and how old one must be, and "ως τις 5" beside a payment as a day of the month
+- The bot that you save and the program for Claude answer by the same rules
+
 ## 4.35.0 (2026-12-26)
 
 - Greece news sites: each of the 139 sites that were listed only for their address was looked up. 119 now carry their own name, 28 more places are right, and four that are no news sites (two town halls, a laboratory and a shop) are gone

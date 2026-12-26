@@ -25,7 +25,7 @@ test('the figure with its sentence, for the questions of sixteen documents', () 
   assert.deepEqual(wrong, []); assert.ok(silent.length <= 7, `${silent.length} of ${n} without an answer that the document has:\n${silent.join('\n')}`);
 });
 /** What is still answered with a figure that belongs to something else. The list may only get shorter. */
-const STILL_WRONG = ['letter: What is the notice after a year?', 'loan: How much do I owe?', 'care: Until when can I cancel a visit?', 'storage: When do you take the money?', 'tour: When are we back?'];
+const STILL_WRONG = ['care: Until when can I cancel a visit?'];
 test('contracts in plain prose: rent, deposit, salary, beginning and end, also when the paper does not use the word', () => {
   let n = 0; const silent = [], wrong = []; for (const { name, text, questions } of CONTRACTS) { const f = finder([name, text]); for (const [q, want] of questions) { n++; const got = ask(f, q).map(x => x.value || x.text); if (want ? got.some(v => v.includes(want)) : !got.length) continue; (got.length ? wrong : silent).push(`${name}: ${q}`); } }
   assert.equal(n, 207); assert.deepEqual(wrong.filter(x => !STILL_WRONG.includes(x)), []); assert.ok(silent.length <= 8, silent.join('\n'));

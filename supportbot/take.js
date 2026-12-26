@@ -1,7 +1,7 @@
 // A documentation with the bot that answers from it, as one file: a page that works without a server and without a network. No DOM and no network here.
 
 /** The modules of the saved page, each after those that it needs. */
-export const PARTS = ['dom.js', 'answer.js', 'alike.js', 'everyday.js', 'find.js', 'facts.js', 'greek.js', 'bot.js'];
+export const PARTS = ['dom.js', 'answer.js', 'alike.js', 'everyday.js', 'find.js', 'facts.js', 'reply.js', 'greek.js', 'bot.js'];
 const IMPORT = /^import \{([^}]*)\} from '[^']*?([\w-]+\.js)';[ \t]*$/gm, NAMES = s => s.split(',').map(x => x.trim()).filter(Boolean).map(x => x.split(/\s+as\s+/)), room = file => '$' + file.replace(/\W/g, '_');
 /**
  * Modules as one script. `files` is a list of [name, text], in an order in which every module comes after those that it imports; the last one is the page itself.
