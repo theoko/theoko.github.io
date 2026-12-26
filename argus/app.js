@@ -1,12 +1,12 @@
 if (!document.querySelector('.site-bar')) throw new Error('module script: this page is older than its files');
 import { $, $$, h, fill, download, toast } from '../assets/lib/dom.js';
 import { TONE, warning } from './notes.js';
-import { toCsv } from '../assets/lib/csv.js'; import { has } from '../assets/lib/alike.js';
+import { toCsv } from '../assets/lib/csv.js'; import { dayOf } from '../assets/lib/day.js'; import { has } from '../assets/lib/alike.js';
 import { checkUrl } from './guard.js';
-import { ERRORS, SOURCES, fold as plain, keyOf, parts, run, score, shorten } from './engine.js';
+import { ERRORS, SOURCES, fold as plain, idle, keyOf, parts, run, score, shorten } from './engine.js';
 import { groups } from './groups.js';
 import { ADVICE, again, hints, mark, tally, view, worth } from './learn.js';
-import { AGES, EMPTY, clean, cleared, fromForm, letters, narrowed, read, readingList, save, saved, still, toToml, widened } from './manifest.js'; import { flatOf, heard, understood } from './sentence.js'; import { inEnglish } from './english.js'; import { naming, pieces } from './question.js'; import { nearby } from './nearby.js';
+import { AGES, EMPTY, clean, cleared, fromForm, letters, narrowed, read, readingList, save, saved, still, toToml, trouble, widened, written } from './manifest.js'; import { flatOf, heard, understood } from './sentence.js'; import { inEnglish } from './english.js'; import { naming, pieces } from './question.js'; import { nearby } from './nearby.js';
 import { PRESETS } from './presets.js';
 import { eye, fly, watch } from './eyes.js';
 import { hold } from './hold.js';
@@ -112,31 +112,34 @@ let t, typed = false, owed = false; /* owed: what stands in the form is not in t
 $('#save').onclick = () => download('manifest.toml', box.value, 'application/toml');
 
 // The form writes the manifest and the manifest fills the form. The field that has the cursor is left alone.
-const F = { phrases: $('#fPhrases'), prefer: $('#fPrefer'), exclude: $('#fExclude') }, days = $('#fDays'); let base = null;
+const F = { phrases: $('#fPhrases'), prefer: $('#fPrefer'), exclude: $('#fExclude'), by: $('#fBy') }, days = $('#fDays'), edges = [$('#fFrom'), $('#fUntil')], DATES = 'dates'; let base = null;
 fill($('#fSources'), Object.entries(SOURCES).map(([id, s]) => h('button', { class: 'pill look', type: 'button', 'data-id': id, onclick: e => { e.currentTarget.setAttribute('aria-pressed', e.currentTarget.getAttribute('aria-pressed') !== 'true'); write(); } }, eye(), s.name)));
 function form(m) {
-  $('#form').classList.toggle('off', !m); if (!m) return; base = m; for (const [k, i] of Object.entries(F)) if (i !== document.activeElement) i.value = m[k].join(', ');
-  const ages = AGES.some(a => a[0] === m.days) ? AGES : [...AGES, [m.days, m.days === 1 ? 'Last day' : m.days > 700 ? `Last ${Math.round(m.days / 36.5) / 10} years` : `Last ${m.days} days`]].sort((a, b) => a[0] - b[0]); fill(days, ages.map(([d, n]) => h('option', { value: d }, n))); days.value = m.days;
+  $('#form').classList.toggle('off', !m); if (!m) return; base = m; for (const [k, i] of Object.entries(F)) if (i !== document.activeElement) i.value = k === 'by' ? m.by : m[k].join(', ') || (k === 'phrases' ? written(m.by) : '');
+  const dated = !!(m.from || m.until), ages = dated || AGES.some(a => a[0] === m.days) ? AGES : [...AGES, [m.days, m.days === 1 ? 'Last day' : m.days > 700 ? `Last ${Math.round(m.days / 36.5) / 10} years` : `Last ${m.days} days`]].sort((a, b) => a[0] - b[0]); fill(days, [...ages, [DATES, 'Between two days']].map(([d, n]) => h('option', { value: d }, n))); days.value = dated ? DATES : m.days;
+  $('#fEdges').hidden = !dated; for (const [i, k] of ['from', 'until'].entries()) { if (edges[i] !== document.activeElement) edges[i].value = m[k]; }
   for (const b of $('#fSources').children) b.setAttribute('aria-pressed', m.sources.includes(b.dataset.id)); $('#fold b').textContent = narrowed(m) || '';
 }
 /** Returns false while the form cannot make a manifest. */
 function write(over = {}) {
-  const next = fromForm(base, { phrases: F.phrases.value, prefer: F.prefer.value, exclude: F.exclude.value, days: over.days || days.value, sources: over.sources || [...$('#fSources').children].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.id) }, data.saved);
-  if (!next.sources.length) fill($('#problems'), h('div', { class: 'note bad' }, 'Choose at least one source.')); if (!next.phrases.length) { base = next; if (first()) box.value = ''; } if (!next.phrases.length || !next.sources.length) return false; owed = false; box.value = toToml(next); keep(); return true;
+  const time = over.days ? { days: over.days, from: over.start, until: over.until } : days.value !== DATES ? { days: days.value } : edges.some(i => !i.validity.valid) ? null : { days: EMPTY.days, from: edges[0].value, until: edges[1].value }; if (!time) return false;
+  const next = fromForm(base, { phrases: F.phrases.value, prefer: F.prefer.value, exclude: F.exclude.value, by: F.by.value, ...time, sources: over.sources || [...$('#fSources').children].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.id) }, data.saved);
+  const no = trouble(next), nothing = !next.phrases.length && !next.by; if (no) fill($('#problems'), h('div', { class: 'note bad' }, no)); if (nothing) { if (base.by && F.phrases.value === written(base.by)) F.phrases.value = ''; base = next; if (first()) box.value = ''; } if (nothing || no) return false; owed = false; box.value = toToml(next); keep(); return true;
 }
-F.phrases.addEventListener('input', () => { typed = true; }); for (const i of Object.values(F)) i.addEventListener('input', () => { owed = true; F.phrases.setCustomValidity(''); clearTimeout(t); t = setTimeout(write, 350); }); days.onchange = () => write();
+F.phrases.addEventListener('input', () => { typed = true; }); for (const i of Object.values(F)) i.addEventListener('input', () => { owed = true; F.phrases.setCustomValidity(''); clearTimeout(t); t = setTimeout(write, 350); });
+days.onchange = () => { if (days.value === DATES) edges[0].value = dayOf(Date.now() - Math.min(base.days, 3650) * 864e5); write(); }; for (const i of edges) i.addEventListener('input', () => { owed = true; clearTimeout(t); t = setTimeout(write, 700); });
 /** A whole sentence in the box becomes the subject it is about, before anything is asked. What narrowed an open subject down does not follow it to another one, as with a phrase that is typed over it. The start screen has no name to put the note under, so there it stands in “Narrow it down”. */
-F.phrases.addEventListener('change', () => { const near = nearby(F.phrases.value), said = understood(near ? near.phrase : F.phrases.value), got = said || (near && { phrases: [near.phrase], prefer: [], days: null, sources: null }); if (!got) return void (took = null); clearTimeout(t); if (typed && !first() && write()) form(cleared(base, got.phrases, lastOf)); typed = false; F.phrases.value = got.phrases.join(', '); for (const k of ['prefer', 'exclude']) if (got[k]?.length && !F[k].value.trim()) F[k].value = got[k].join(', '); took = { ...got, text: heard(got), near }; write(got); if (first()) fill($('#problems'), h('p', { class: 'small muted', role: 'status' }, took.text)); });
+F.phrases.addEventListener('change', () => { const near = nearby(F.phrases.value), said = understood(near ? near.phrase : F.phrases.value), got = said || (near && { phrases: [near.phrase], prefer: [], days: null, sources: null }); if (!got) return void (took = null); clearTimeout(t); if (typed && !first() && write()) form(cleared(base, got.phrases, lastOf, got.by)); typed = false; F.phrases.value = got.phrases.join(', ') || written(got.by); if (got.by) F.by.value = got.by; for (const k of ['prefer', 'exclude']) if (got[k]?.length && !F[k].value.trim()) F[k].value = got[k].join(', '); took = { ...got, text: heard(got), near }; write(got); if (first()) fill($('#problems'), h('p', { class: 'small muted', role: 'status' }, took.text)); });
 
 const stay = n => { const { text, last, fresh, also, read } = seen.get(n); remember(n, { text, last, fresh, also, read }); };
 let mute = false; const kept = () => { if (!store.set(data) && !mute) { mute = true; toast('This browser is not saving results, so the next run cannot show what is new.'); } };
 $('#form').onsubmit = e => {
-  e.preventDefault(); clearTimeout(t); if (leaving) return; const before = first() || !typed ? null : lastOf;
+  e.preventDefault(); clearTimeout(t); if (leaving) return; const before = first() || !typed ? null : lastOf, wrong = days.value === DATES && edges.find(i => !i.validity.valid); if (wrong) { fold(true); return void wrong.reportValidity(); }
   if ((!box.value || owed || Object.values(F).includes(document.activeElement)) && !write()) { if (F.phrases.value.trim()) return fold(true); F.phrases.setCustomValidity('Write what to look for.'); return void F.phrases.reportValidity(); }
   let m = parse(); if (!m) return; const own = clean(m, before); typed = false; if (own !== m) { box.value = toToml(m = own); keep(); }
   leave(() => { if (going.get(m.name)?.text === box.value) lay(m); else search(m); aim('#name'); });
 };
-const asked = m => { const n = m.sources.length + (m.pages.length ? 1 : 0); return `Asking ${n} ${n === 1 ? 'source' : 'sources'}`; };
+const asked = m => { const n = m.sources.filter(id => !idle(id, m)).length + (m.pages.length ? 1 : 0); return `Asking ${n} ${n === 1 ? 'source' : 'sources'}`; };
 /** Searches the subject in the box. `own` says that Argus started by itself: then an earlier run stays on the screen until the new one is in. */
 function search(m, own = false) {
   const text = box.value, me = look(m, text); if (page !== m.name) { show = 'all'; find = ''; asking = null; } page = m.name; data.manifest = text; if (!PRESETS.some(p => p[1] === text)) data.saved = save(data.saved, m.name, text); if (data.mine === text) delete data.mine; store.set(data);

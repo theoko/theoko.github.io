@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 4.32.0 (2026-12-26)
+
+- Argus looks between two days: "papers on sleep from 2015 to 2018", "before 2016", "in 2019", in English and Greek, or with a first and a last day under "Narrow it down". A source that cannot be asked for that time says so
+- Argus looks for who wrote something: "papers by Yann LeCun on vision", "research from DeepMind", "repos by torvalds". A name asks OpenAlex, Crossref and the Internet Archive, an account asks GitHub, Hacker News or Bluesky, and only results that carry the name are shown. A name alone is enough
+- "Something missing?" says when a page is by someone else or from after the last day, and one press changes that
+- The programs for Claude take `by`, `since` and `until`, and a manifest takes `by`, `from` and `until`
+
 ## 4.31.0 (2026-12-26)
 
 - 0DTE compares what could be done with a trade while it is open: a stop that follows the price, a stop moved to the entry, no target, or a set hour to leave. "Stop and target" has the same entries in up to 13 ways with their average, their difference to the rule, the total and the deepest fall, and says whether luck can explain the best one

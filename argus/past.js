@@ -53,4 +53,4 @@ export function silent(run) {
 export const day = d => { const [, m, n] = String(d).split('-'), t = Date.parse(n ? `${d}T12:00:00Z` : d); return Number.isFinite(t) ? new Date(t).toLocaleDateString('en-US', { ...(n && { day: 'numeric' }), ...(m && { month: 'short' }), year: 'numeric', timeZone: 'UTC' }) : ''; };
 const WHAT = { github: 'updated ', archive: 'added ', gdelt: 'seen ' };
 /** The date of a result, and what it is the date of where that is not when it came out. It is the date of `source`, the one that has the page. The lists of papers write January 1 when they only know the year. */
-export const when = ({ date, source, sources }) => (!date ? '' : date.endsWith('-01-01') && sources.some(s => /^(?:openalex|crossref)$/.test(s)) ? date.slice(0, 4) : `${WHAT[source || sources[0]] || ''}${day(date)}`);
+export const when = ({ date, source, sources, began }) => (!date ? '' : date.endsWith('-01-01') && sources.some(s => /^(?:openalex|crossref)$/.test(s)) ? date.slice(0, 4) : `${began && (source || sources[0]) === 'github' ? 'started ' : WHAT[source || sources[0]] || ''}${day(date)}`);
