@@ -16,6 +16,44 @@ const X = {
     ['Breathe out through the mouth and count to 5 again.', 'Βγάλ’ την από το στόμα, μετρώντας πάλι ως το 5.'],
     ['Go on for 5 minutes, without holding your breath.', 'Συνέχισε για 5 λεπτά, χωρίς να κρατάς την αναπνοή.'],
   ], lines: [['It helps most when you do it every day. If fear or stress stays for weeks, talk to a doctor.', 'Βοηθά περισσότερο όταν γίνεται κάθε μέρα. Αν ο φόβος ή το άγχος κρατά εβδομάδες, μίλα με γιατρό.']], from: [NHS('breathing exercises for stress', 'mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/')] },
+  box: { ask: ['Box breathing', 'Τετράγωνη αναπνοή (box breathing)'], steps: [
+    ['Breathe out slowly until the lungs are empty.', 'Βγάλε αργά όλη την ανάσα.'],
+    ['Breathe in through the nose and count to 4.', 'Πάρε ανάσα από τη μύτη, μετρώντας ως το 4.'],
+    ['Hold it and count to 4.', 'Κράτησέ την, μετρώντας ως το 4.'],
+    ['Breathe out and count to 4.', 'Βγάλ’ την, μετρώντας ως το 4.'],
+    ['Hold again and count to 4. Do three or four rounds.', 'Μείνε χωρίς ανάσα, μετρώντας ως το 4. Κάνε τρεις ή τέσσερις γύρους.'],
+  ], from: [['Cleveland Clinic', 'https://health.clevelandclinic.org/box-breathing-benefits']] },
+  pushup: { ask: ['How to do a push-up', 'Πώς γίνονται τα push-up'], steps: [
+    ['Hands flat on the floor under the shoulders, fingers forward, legs straight, body in one line.', 'Παλάμες στο πάτωμα κάτω από τους ώμους, δάχτυλα μπροστά, πόδια τεντωμένα, σώμα σε μία ευθεία.'],
+    ['Tighten the belly and the buttocks, so that the hips do not hang.', 'Σφίξε κοιλιά και γλουτούς, για να μην κρεμάει η λεκάνη.'],
+    ['Go down slowly with the elbows close to the body, until the chest nearly touches the floor.', 'Κατέβα αργά με τους αγκώνες κοντά στο σώμα, μέχρι το στήθος σχεδόν να ακουμπήσει.'],
+    ['Push back up without letting the back sag.', 'Σπρώξε πάλι πάνω χωρίς να λυγίσει η μέση.'],
+  ], lines: [['Too hard? Do it on the knees, or with the hands on a wall, then a counter, then a table.', 'Δύσκολο; Κάν’ το στα γόνατα, ή με τα χέρια σε τοίχο, μετά σε πάγκο, μετά σε τραπέζι.'], ['Three or four days a week are enough.', 'Φτάνουν τρεις ή τέσσερις ημέρες την εβδομάδα.']], from: [['Cleveland Clinic', 'https://health.clevelandclinic.org/how-to-do-a-push-up']] },
+  squat: { ask: ['How to do a squat', 'Πώς γίνονται τα καθίσματα (squat)'], steps: [
+    ['Stand with the feet as wide as the shoulders, toes turned out a little.', 'Στάσου με τα πόδια στο άνοιγμα των ώμων και τις μύτες λίγο προς τα έξω.'],
+    ['Push the hips back as if you were sitting down on a chair, and bend the knees.', 'Σπρώξε τη λεκάνη πίσω σαν να κάθεσαι σε καρέκλα, και λύγισε τα γόνατα.'],
+    ['Go down until the thighs are level with the floor, or as far as it is comfortable. Back straight, weight on the heels.', 'Κατέβα μέχρι οι μηροί να γίνουν παράλληλοι με το πάτωμα, ή όσο είναι άνετο. Ίσια πλάτη, βάρος στις φτέρνες.'],
+    ['Hold it 3 to 5 seconds and push up through the heels.', 'Μείνε 3 έως 5 δευτερόλεπτα και σήκω σπρώχνοντας με τις φτέρνες.'],
+  ], lines: [['10 to 15 times. The knees must not fall inwards, and no bouncing.', '10 έως 15 φορές. Τα γόνατα δεν πέφτουν προς τα μέσα, και χωρίς αναπηδήσεις.'], ['A sharp pain means stop.', 'Αν νιώσεις οξύ πόνο, σταμάτα.']], from: [['Cleveland Clinic', 'https://health.clevelandclinic.org/proper-squat-form']] },
+  stretch: { ask: ['How to stretch', 'Πώς γίνονται οι διατάσεις'], steps: [
+    ['Warm up first with 5 to 10 minutes of walking, or stretch after the training.', 'Ζεστάσου πρώτα με 5 έως 10 λεπτά περπάτημα, ή κάνε τες μετά την προπόνηση.'],
+    ['Go until you feel a pull, not a pain.', 'Τέντωσε μέχρι να νιώσεις τράβηγμα, όχι πόνο.'],
+    ['Hold it for about 30 seconds and keep breathing. No bouncing.', 'Κράτα περίπου 30 δευτερόλεπτα, με κανονική αναπνοή. Χωρίς αναπηδήσεις.'],
+    ['Do the same on the other side.', 'Κάνε το ίδιο και στην άλλη πλευρά.'],
+  ], lines: [['Two or three times a week, 5 to 10 minutes each, already help.', 'Δύο ή τρεις φορές την εβδομάδα, από 5 έως 10 λεπτά, βοηθούν ήδη.'], ['Not on an injured muscle.', 'Όχι σε τραυματισμένο μυ.']], from: [['Mayo Clinic', 'https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20047931?pg=2&reDate=13012019']] },
+  run: { ask: ['From the couch to 5 km', 'Από τον καναπέ στα 5 χιλιόμετρα'], answer: ['9 weeks, three runs a week', '9 εβδομάδες, τρεις φορές την εβδομάδα'], lines: [
+    ['Every time begins and ends with 5 minutes of walking, and there is a day of rest between two runs.', 'Κάθε φορά ξεκινάς και τελειώνεις με 5 λεπτά περπάτημα, και αφήνεις μία ημέρα ξεκούραση ανάμεσα.'],
+    ['Week 1: run 1 minute, walk 1½, eight runs. Week 2: run 1½, walk 2, six runs.', '1η εβδομάδα: τρέξιμο 1 λεπτό, περπάτημα 1½, οκτώ φορές. 2η: τρέξιμο 1½, περπάτημα 2, έξι φορές.'],
+    ['Weeks 3 and 4: runs of 1½ to 5 minutes with walking between them.', '3η και 4η: τρέξιμο από 1½ έως 5 λεπτά κάθε φορά, με περπάτημα ανάμεσα.'],
+    ['Week 5 ends with 20 minutes without a stop, week 6 with 25.', 'Η 5η τελειώνει με 20 λεπτά χωρίς στάση, η 6η με 25.'],
+    ['Week 7: 25 minutes. Week 8: 28. Week 9: 30.', '7η: 25 λεπτά. 8η: 28. 9η: 30.'],
+  ], from: [NHS('Couch to 5K', 'better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan/')] },
+  move: { ask: ['Exercise in a week for an adult', 'Άσκηση την εβδομάδα για έναν ενήλικα'], answer: ['150 minutes, or 75 if it is hard', '150 λεπτά, ή 75 αν είναι έντονη'], lines: [
+    ['150 minutes of brisk walking, cycling or dancing. That is half an hour on five days.', '150 λεπτά γρήγορο περπάτημα, ποδήλατο ή χορός. Δηλαδή μισή ώρα σε πέντε ημέρες.'],
+    ['Or 75 minutes of running, swimming, football or stairs.', 'Ή 75 λεπτά τρέξιμο, κολύμπι, ποδόσφαιρο ή σκάλες.'],
+    ['On two days also something for the strength of all the big muscles.', 'Σε δύο ημέρες και κάτι για τη δύναμη σε όλους τους μεγάλους μυς.'],
+    ['Sit less, and get up in between.', 'Λιγότερη ώρα στην καρέκλα, και σήκω ενδιάμεσα.'],
+  ], from: [NHS('physical activity for adults', 'live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/')] },
   meditate: { ask: ['How to meditate', 'Πώς γίνεται ο διαλογισμός'], steps: [
     ['Choose a time when nobody needs you. A few minutes are enough to begin with, 20 are the aim.', 'Διάλεξε ώρα που δεν σε χρειάζεται κανείς. Στην αρχή φτάνουν λίγα λεπτά, στόχος είναι τα 20.'],
     ['Sit upright and at ease. Notice what you feel, hear and smell.', 'Κάθισε με ίσια πλάτη και άνετα. Πρόσεξε τι νιώθεις, τι ακούς και τι μυρίζεις.'],
@@ -61,6 +99,10 @@ const BASE = `${SELF}|how|many|much|should|do|does|did|i|you|we|a|an|the|to|of|p
 /** The words that may stand beside a question about calories, about protein, and about everything else here: no drink and no walk in the first, so that "calories in wine" stays with the food. */
 const PLAIN = new RegExp(`^(?:${BASE})$`, 'u'), FIT = new RegExp(`^(?:${BASE}|${SPORT})$`, 'u'), MAY = new RegExp(`^(?:${BASE}|${SPORT}|${ACT})$`, 'u');
 const ASKS = [
+  ['box', ['(?:box|square) breathing|τετραγωνη αναπνοη|4 4 4 4 breathing']], ['breathe', ['how to relax|how (?:can|do) i relax|ways to relax|relaxation (?:techniques|exercises)|πωσ (?:να )?(?:χαλαρωσω|χαλαρωνω|ηρεμησω|ηρεμω)|how to calm down|how (?:can|do) i calm down|how to calm (?:my )?(?:anxiety|nerves)']],
+  ['pushup', ['push ?ups?|pushups?|πουσ ?απσ?|καμψεισ', 'how|proper|correct|form|technique|πωσ|ασκηση|beginners?|αρχαριουσ']], ['squat', ['squats?|καθισματα', 'how|proper|correct|form|technique|πωσ|beginners?|αρχαριουσ']], ['stretch', ['stretch(?:ing|es)?|διατασεισ|διαταση', 'how|proper|correct|technique|πωσ|beginners?|αρχαριουσ|often|long']],
+  ['run', ['couch to 5 ?k|c25k|(?:run(?:ning)?|train(?:ing)?|train for|jog(?:ging)?) (?:a |my first |the )?5 ?(?:k|km)|5 ?(?:k|km) (?:training )?(?:plan|training|program|programme)|(?:τρεξω|τρεχω|τρεξιμο) (?:τα )?5 ?(?:χιλιομετρα|χλμ|km|k)|start running|ξεκιναω τρεξιμο|ξεκινησω (?:το |να )?(?:τρεξιμο|τρεχω)|αρχισω (?:το |να )?(?:τρεξιμο|τρεχω)']],
+  ['move', ['(?:how much|how many (?:minutes|hours)(?: of)?|how often) (?:should i |do i need to )?(?:exercise|work ?out)|(?:how much|how many (?:minutes|hours) of) (?:physical activity|activity)|exercise|ποση (?:ασκηση|γυμναστικη)|ποσεσ φορεσ (?:την εβδομαδα )?(?:γυμναστικη|ασκηση)|ποσα λεπτα (?:ασκηση|γυμναστικη)', 'do i need|per week|a week|weekly|every week|should i(?: do| get)?|recommended|(?:την |τη )?εβδομαδα|εβδομαδιαια|χρειαζομαι|πρεπει']], ['move', ['how much (?:should i )?exercise|how often should i (?:exercise|work ?out)|ποση (?:ασκηση|γυμναστικη)']],
   ['plank', ['planks?|planking|σανιδα', 'how|long|proper|correct|πωσ|ποση|ποσο|exercise|ασκηση|form|technique']], ['breathe', ['breathing|αναπνοη(?:σ)?|αναπνοεσ|αναπνοων', 'exercises?|techniques?|ασκησ(?:η|εισ)|τεχνικ(?:η|εσ)']], ['meditate', ['meditate|meditation|διαλογισμο(?:σ|υ)?|mindfulness', 'how|beginners?|πωσ|αρχαριουσ|start|learn']],
   ['smoke', ['(?:quit(?:ting)?|stop(?:ping)?|give up|giving up) (?:smoking|cigarettes|tobacco|nicotine|vaping)|(?:κοψω|κοβω|κοβεται|κοψιμο|διακοπη|σταματησω|σταματαω)(?: (?:το|του|τα))? (?:καπνισμα|καπνισματοσ|τσιγαρο|τσιγαρου|τσιγαρα)']],
   ['drink', ['antibiotics?|αντιβιωση|αντιβιοτικα|metronidazole|flagyl|amoxicillin|αμοξικιλινη|augmentin', 'alcohol|αλκοολ|ποτο|αλκοολη|wine|beer|drink(?:ing)?|κρασι|μπυρα|πιω|πινω|πιειτε']],

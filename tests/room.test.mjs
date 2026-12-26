@@ -4,11 +4,16 @@ import { room } from '../tsearch/room.js'; import { instant } from '../tsearch/i
 
 const says = (q, answer, ask) => { const v = room(q); assert.ok(v, q); assert.equal(v.kind, 'handy'); assert.equal(v.answer, answer, q); if (ask) assert.match(v.ask, ask, q); return v; };
 test('paint', () => {
-  says('paint for 20 m2 wall', 'about 4 litres'); const four = says('how much paint for a 4x5 room', 'about 9 litres', /4 × 5 m, 2\.5 m high: 45 m²/); assert.match(four.lines[1], /ceiling is 20 m² and takes 4 litres more/); says('paint for a room 4 x 5 x 3 m', 'about 11 litres', /3 m high: 54 m²/);
-  says('how much paint for a 12x14 ft room', 'about 2.5 gallons'); says('πόσο χρώμα για σπίτι 80 τετραγωνικά', 'περίπου 40 λίτρα', /περίπου 200 τ\.μ\. τοίχοι/); says('πόσο χρώμα για 80 τετραγωνικά', 'περίπου 16 λίτρα');
+  // A litre for 12 m², two coats, in steps of half a litre: 40 m² are 3.3 litres, 90 m² are 7.5.
+  says('paint for 20 m2 wall', 'about 3.5 litres'); const four = says('how much paint for a 4x5 room', 'about 7.5 litres', /4 × 5 m, 2\.5 m high: 45 m²/); assert.match(four.lines[1], /ceiling is 20 m² and takes 3.5 litres more/); says('paint for a room 4 x 5 x 3 m', 'about 9 litres', /3 m high: 54 m²/);
+  says('how much paint for a 12x14 ft room', 'about 2.5 gallons'); says('πόσο χρώμα για σπίτι 80 τετραγωνικά', 'περίπου 33,5 λίτρα', /περίπου 200 τ\.μ\. τοίχοι/); says('πόσο χρώμα για 80 τετραγωνικά', 'περίπου 13,5 λίτρα');
+  // A size with a decimal is kept as it was written.
+  says('how much paint for 12.5 m2', 'about 2.5 litres', /^12\.5 m²/); says('μπογιά για δωμάτιο 3,5 x 4', 'περίπου 6,5 λίτρα', /3,5 × 4 μ\./); says('paint for 40 m²', 'about 7 litres');
 });
 test('tiles, a floor, wallpaper and bricks', () => {
   const v = says('πόσα πλακάκια 60x60 για 20 τετραγωνικά', '62 πλακάκια', /60 × 60 εκ\./); assert.match(v.lines[0], /θέλει 56/); says('how many tiles for 15 m² 30x30', '184 tiles'); says('12x12 inch tiles for 100 sq ft', '110 tiles', /12 × 12 inches for 100 sq ft/); says('tiles for 4x5 m floor 60x60', '62 tiles'); says('πλακάκια 30x60 μπάνιο 6 τ.μ.', '37 πλακάκια');
+  // In a surface told in square feet the tile is told in inches. How many fit in one m². And pieces of the usual sizes when none is told.
+  says('how many 12x24 tiles for 100 sq ft', '55 tiles', /12 × 24 inches/); says('how many 30x60 tiles per square metre', '5.6 in one m²', /30 × 60 cm/); says('πόσα πλακάκια 20x20 στο τετραγωνικό', '25 σε ένα τ.μ.'); assert.match(says('how many tiles for 12 m2', '13.2 m²').lines[1], /74 tiles, of 60 × 60 cm 37/);
   says('laminate for 20 m2', '22 m²'); says('how much wallpaper for 4x3 room', '9 rolls'); says('how many bricks for 10 m2 wall', 'about 600 bricks');
 });
 test('what fills a hole', () => {

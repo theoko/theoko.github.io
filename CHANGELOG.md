@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 4.13.0 (2026-12-26)
+
+- "How long to cook chickpeas", "πόση ώρα βράζουν οι φακές", "quinoa water ratio", "how much coffee for 4 cups", porridge, chicken breast, a roast chicken: minutes and water, with the warning about red kidney beans that they need
+- "Egg substitute", "τι βάζω αντί για βούτυρο", buttermilk, baking powder, cream, self-raising flour and more: what to use and how much of it
+- "How much salt per day", "πόση ζάχαρη την ημέρα", fibre, eggs, fruit and vegetables, vitamins and minerals: the daily amounts of the health organizations. "How much alcohol is safe" was read as a question about a journey
+- A computer that restarts by itself, a battery that drains, USB, a flickering screen, a camera, apps that close, a slow iPhone, a forgotten password
+- "How many tiles do I need", "how much wallpaper do I need", how many tiles fit in a square metre, a light bulb, a shelf, a door that squeaks
+- "Couch to 5k", "πόση άσκηση την εβδομάδα", push-ups, squats, stretching, box breathing
+- Paint for a size with a decimal, such as 12.5 m², was worked out for 5 m². It is right now, and the paint is counted in one place only, with 12 m² to the litre
+
 ## 4.12.0 (2026-12-26)
 
 - "Laptop won't turn on", "το λάπτοπ δεν φορτίζει", a hot or loud laptop, no sound, a blue screen, a printer that does not print, a laptop on the TV: what to try, in order, with the names in the menus of a Greek Windows
