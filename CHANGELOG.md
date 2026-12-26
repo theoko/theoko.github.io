@@ -2,7 +2,12 @@
 
 Newest first.
 
-## 4.39.0 (2026-12-26)
+## 4.40.0 (2026-12-26)
+
+- GetMyCoat: a guest who goes out for a smoke and comes back keeps the ticket. Scan it again and press "Hang it again": the coat gets its own hanger, or the next free one when that is taken, and nothing is paid twice
+- GetMyCoat: a scanned ticket shows all of its coats, also those that left already
+- GetMyCoat: what is too much in the drawer can be marked as tips. The list of nights shows them apart from the takings
+- GetMyCoat: the poster and the table cards say until when things can be picked up, in all thirteen languages
 
 ## 4.39.0 (2026-12-26)
 

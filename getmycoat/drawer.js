@@ -26,16 +26,16 @@ export const CASH = {
 export const pile = how => cents(Object.entries(how).reduce((s, [v, n]) => s + (Number.isInteger(+n) && +n > 0 ? v * n : 0), 0));
 
 /** The entries of a till from a backup or the page: only amounts that can be. */
-export function entries(t) { const o = {}; for (const k of ['start', 'out', 'count']) { const v = t?.[k] == null || t[k] === '' ? null : money(+t[k]); if (v != null) o[k] = v; } return o; }
+export function entries(t) { const o = {}; for (const k of ['start', 'out', 'count', 'tips']) { const v = t?.[k] == null || t[k] === '' ? null : money(+t[k]); if (v != null) o[k] = v; } return o; }
 /**
  * What the drawer should hold: the money of the start and what was paid in cash, less what somebody took out. `paid` holds { cash, card } of the night.
- * `off` is what the count has more (or, below zero, less) than that, and null until somebody has counted.
+ * `off` is what the count has more (or, below zero, less) than that, and null until somebody has counted. Tips lie in the drawer and belong to the staff, so they are neither due nor too much.
  */
 export function till(night, settings, paid) {
-  const t = entries(night.till), start = t.start ?? money(settings.float) ?? 0, out = t.out || 0, due = cents(start + paid.cash - out), count = t.count ?? null;
-  return { start, out, cash: paid.cash, card: paid.card, due, count, off: count == null ? null : cents(count - due) };
+  const t = entries(night.till), start = t.start ?? money(settings.float) ?? 0, out = t.out || 0, tips = t.tips || 0, due = cents(start + paid.cash - out), count = t.count ?? null;
+  return { start, out, cash: paid.cash, card: paid.card, due, count, ...(tips && { tips }), off: count == null ? null : cents(count - due - tips) };
 }
 /** What stays of it when the night closes, or nothing when nobody used it. `day` is the evening it belongs to. */
-export function shut(night, settings, paid, day) { const t = till(night, settings, paid); return t.count == null && !t.out && !t.card ? null : { day, ...t }; }
+export function shut(night, settings, paid, day) { const t = till(night, settings, paid); return t.count == null && !t.out && !t.card && !t.tips ? null : { day, ...t }; }
 /** What came tonight, thing by thing: how many and how much of it is paid. The coat has no name. */
 export function byKind(st) { const m = new Map([['', { n: '', count: 0, paid: 0 }]]); for (const i of st.items) if (i.status !== 'cancelled' && i.in >= st.night.started) { const n = i.kind || ''; if (!m.has(n)) m.set(n, { n, count: 0, paid: 0 }); const k = m.get(n); k.count++; if (i.paid) k.paid = cents(k.paid + i.price); } return [...m.values()].filter(k => k.count); }

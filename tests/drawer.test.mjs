@@ -40,3 +40,9 @@ test('coats: a coat that left without its ticket says so, on both devices, and a
   assert.deepEqual(st.items.map(i => [i.status, !!i.shown, !!i.bare, !!i.want]), [['collected', true, false, false], ['collected', false, true, false], ['collected', false, true, false]]); const far = D.merge({ ...C.fresh(), night: st.night }, D.stamp(c.state, st, at(6, 23)).items.map(D.outward)); assert.deepEqual(far.items.map(i => [!!i.shown, !!i.bare]), [[true, false], [false, true], [false, true]]);
   const back = C.undo(st, b.item.id).state.items[1]; assert.deepEqual(['bare' in back, back.status, back.out], [false, 'active', null]);
 });
+test('tips lie in the drawer without being too much, and the night keeps them', () => {
+  let st = take(open(at(6, 20), { float: 50 }), 1, at(6, 21), { paid: true }).state; st = fill(st, { count: 65 }); assert.equal(C.drawer(st).off, 12); assert.ok(!('tips' in C.drawer(st)));
+  st = fill(st, { count: 65, tips: 12 }); assert.deepEqual([C.drawer(st).off, C.drawer(st).tips, C.drawer(st).due], [0, 12, 53]); st = fill(st, { count: 60, tips: 12 }); assert.equal(C.drawer(st).off, -5);
+  const shut = C.closeNight(fill(st, { count: 65, tips: 12 }), at(7, 4)); assert.deepEqual([shut.past[0].till.tips, shut.past[0].till.off, shut.past[0].paid], [12, 0, 3]); const n = N.nights(shut, at(9, 9))[0]; assert.deepEqual([n.tips, n.off, n.paid], [12, 0, 3], 'tips are no takings');
+  assert.deepEqual(M.entries({ tips: '-2' }), {}); assert.deepEqual(C.readBackup(JSON.stringify(fill(st, { tips: 4 }))).night.till, { tips: 4 });
+});

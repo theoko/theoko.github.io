@@ -38,7 +38,7 @@ export function nights(st, now = Date.now()) {
     else if (!p.items?.length && p.total > 0 && p.total > p.left) { const day = nightOf(p.to - HOUR); if (!m.has(day)) m.set(day, { day, coats: p.total, back: p.returned, left: p.left, paid: p.paid, bare: true }); }
   }
   // What was counted in the drawer. Two events on one evening are one night, so what was missing or too much adds up.
-  for (const p of st.past) { const n = p.till && m.get(p.till.day); if (n && Number.isFinite(p.till.off)) n.off = cents((n.off || 0) + p.till.off); if (n?.bare && p.till.card > 0) n.card = p.till.card; }
+  for (const p of st.past) { const n = p.till && m.get(p.till.day); if (n && Number.isFinite(p.till.off)) n.off = cents((n.off || 0) + p.till.off); if (n && p.till.tips > 0) n.tips = cents((n.tips || 0) + p.till.tips); if (n?.bare && p.till.card > 0) n.card = p.till.card; }
   // Whoever closes a night at four in the morning sees at once what still hangs, and not only after seven.
   return [...m.values()].map(n => { const over = !!n.bare || n.last < st.night.started || (!st.practice && endOf(n.day) <= now); return { ...n, over, left: over && !n.bare ? n.coats - n.back : n.left }; }).sort((a, b) => (a.day < b.day ? 1 : -1));
 }
