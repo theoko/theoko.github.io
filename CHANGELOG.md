@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.29.0 (2026-12-26)
+
+- Greek Events explains the words of a title in its details: GOYA, HOPE and JOY, AHEPA, Vasilopita, Glendi, Orthros, Artoklasia, 85 in all. In Greek it explains only the names and customs of America
+- What an organizer has not settled yet, "Ski Trip??" or "Retreat (TBD)", says so in the list and in the details, and leaves the poster to an event that is certain
+- A search in Greek Events can be shared: the link opens the same city, words, days and kind of event
+- Who serves at the altar, the baking and the practices no longer stand among the events, and services with a rare name are found as services
+- tSearch: a question about Greek events understands a day of the week, a date and a season, "greek church services new york sunday", and its link opens Greek Events with the same list
+
 ## 4.28.0 (2026-12-26)
 
 - tSearch explains an error that you paste or name: "TypeError: Cannot read properties of undefined", "port 3000 already in use", "σφάλμα CORS". It says why it happens, what to do and the commands for it, with a button to copy each. The explanations are those of Dev Env AI, now also in Greek

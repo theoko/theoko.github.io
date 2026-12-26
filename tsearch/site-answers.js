@@ -4,7 +4,7 @@ import { churchesBy, churchesIn, feastDays, townOf } from './feast-days.js';
 import { CITIES } from '../greek-events/cities.js';
 import { sortDays } from '../greek-events/daynames.js';
 import { doubts, keyFor } from '../greek-events/doubt.js';
-import { isTopic, typeOf } from '../greek-events/big.js';
+import { isTopic, typeOf } from '../greek-events/big.js'; import { said } from '../greek-events/said.js';
 import { opening } from '../greek-events/food.js';
 import { finder, plain } from '../greek-events/find.js';
 import { SLUGS, support } from '../dev-env-ai/doctor.js';
@@ -16,9 +16,14 @@ export const CALLED = { node: 'Node.js', python: 'Python', java: 'Java', go: 'Go
 /** Whether a title is about the custom of the question. The vasilopita, the cross and the food sales have words of their own in Greek Events, which know the ways in which parishes spell them. */
 const CUSTOMS = w => (/^(?:vasil|βασιλ)/.test(w) ? t => isTopic('pita', { title: t }) : /^(?:cross|div|καταδυ)/.test(w) ? t => typeOf({ title: t }) === 'cross' : /^bake/.test(w) ? t => isTopic('food', { title: t }) && /\bbake/i.test(t) : finder(w.trim()));
 export const wallIn = (tz, now) => new Date(now).toLocaleString('sv', { timeZone: tz }).replace(' ', 'T').slice(0, 16);
+/** A day or a season that Greek Events can read out of a sentence and daysIn does not know: "on Sunday", "January 9", «την Κυριακή», "this summer". A whole month stays as it is. */
+function dated(s, found, today, c) {
+  if (!found.open && !/^in /.test(found.name)) return found; const l = said(s, { today, us: c.country === 'US' && !/[α-ω]/.test(s) }).days;
+  return !l || (/^in [A-Z]/.test(found.name) && Date.parse(l[1]) - Date.parse(l[0]) > 25 * 864e5) ? found : { from: l[0], to: plus(l[1], 1), name: '' };
+}
 /** The events of a calendar in the days of the question that are not over yet, and how many services and regular items there are beside them. An event without an end counts as over after two hours. */
 export function eventsFor(ask, j, now = Date.now()) {
-  const c = CITIES.find(x => x.id === ask.city), wall = wallIn(j.tz || c.tz, now), today = wall.slice(0, 10), ago = wallIn(j.tz || c.tz, now - 2 * 36e5), over = e => !e.allDay && e.start.length > 10 && (e.end?.length > 10 ? e.end <= wall : e.start < ago), parade = /^(?:parade|παρελασ)/.test(ask.custom || ''), days = (!parade && feastDays(ask.s, today)) || daysIn(ask.s, today, !!ask.only || !!ask.custom), { from, to } = days, odd = doubts(j.events, c.country);
+  const c = CITIES.find(x => x.id === ask.city), wall = wallIn(j.tz || c.tz, now), today = wall.slice(0, 10), ago = wallIn(j.tz || c.tz, now - 2 * 36e5), over = e => !e.allDay && e.start.length > 10 && (e.end?.length > 10 ? e.end <= wall : e.start < ago), parade = /^(?:parade|παρελασ)/.test(ask.custom || ''), days = (!parade && feastDays(ask.s, today)) || dated(ask.s, daysIn(ask.s, today, !!ask.only || !!ask.custom), today, c), { from, to } = days, odd = doubts(j.events, c.country);
   const all = sortDays(j.events).filter(e => e.kind !== 'day' && !over(e) && (e.start.slice(0, 10) >= from || (e.end || '').slice(0, 10) > from)).sort((a, b) => a.start.localeCompare(b.start)), l = all.filter(e => e.start.slice(0, 10) < to);
   // The church that the question names comes first, and then what is in the part of the city that it names: at the churches there, or at a place there whoever holds it. Without either, or when they have nothing in these days, it is the whole city.
   const by = ask.near ? churchesBy(ask.near, j.sources) : [], called = churchesIn(ask.s, j.sources, c.en), named = by.length ? called.filter(x => by.includes(x)) : called, twice = new Set(j.sources.map(x => x.name).filter((n, i, l) => l.indexOf(n) !== i)), host = u => String(u || '').replace(/^https?:\/\/(?:www\.)?/, '').split('/')[0];
