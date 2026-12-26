@@ -107,7 +107,7 @@ export function locate(about, files, root) { const w = about.trim().split(/\s+/)
 /** What was said after the name of the project: "work on lantern fix the shade" leaves "fix the shade". */
 export function rest(question, about) { const low = question.toLowerCase(), sub = about.toLowerCase().trim(); let at = low.indexOf(sub), n = sub.length; if (at < 0) { const tail = sub.split('/').pop().split('-').pop(); if (tail.length < 3 || (at = low.lastIndexOf(tail)) < 0) return ''; n = tail.length; } return question.slice(at + n).replace(/^[ \t:\-–—|,.]+|[ \t:\-–—|,.]+$/g, ''); }
 /** Which files are read: text, not hidden, not what a build or a package manager wrote. */
-const SKIP = new Set(['.git', 'node_modules', '__pycache__', '.cache', 'target', '.venv', 'proc', 'sys', 'dev', 'run', 'chroot', '.teddyos-vm', 'teddyos-iso']), TEXT = /\.(?:md|txt|py|rs|js|ts|sh|json|toml|ya?ml|[cm]js|[jt]sx|html?|css|csv|tsv|java|kt|swift|[ch]|cc|cpp|hpp|cs|go|rb|php|sql|r|ipynb|tex|bib|org|rst|ini|cfg|conf|log|xml|srt|vtt|ics|eml)$/i;
+const SKIP = new Set(['.git', 'node_modules', '__pycache__', '.cache', 'target', '.venv', 'proc', 'sys', 'dev', 'run', 'chroot', '.teddyos-vm', 'teddyos-iso']), TEXT = /\.(?:md|txt|py|rs|js|ts|sh|json|toml|ya?ml|[cm]js|[jt]sx|html?|css|csv|tsv|java|kt|swift|[ch]|cc|cpp|hpp|cs|go|rb|php|sql|r|ipynb|tex|bib|org|rst|ini|cfg|conf|log|xml|srt|vtt|ics|vcf|eml)$/i;
 export const enter = name => !SKIP.has(name) && !name.startsWith('.'), readable = (name, size) => TEXT.test(name) && size <= 4e6, MOST = 20000, ALL = 60000;
 /** Documents, which are read whole and after the rest: PDF, Word, PowerPoint, Excel, OpenDocument and EPUB. */
 export const paper = (name, size) => /\.(?:pdf|docx|pptx|xlsx|od[tps]|epub)$/i.test(name) && size <= 4e7;

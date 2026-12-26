@@ -29,14 +29,38 @@ const jobs = {
   async todos(paths) { const mine = ++query, l = new Map(files.filter(f => !f.shut).map(f => [f.path, f])); return todos(paths.map(p => l.get(p)).filter(Boolean), 500, () => mine === query); },
   // When and where pictures and videos were taken. A new question stops it, and what was read stays.
   async shots(paths, told) { const mine = ++lens, l = new Set(paths); return shots(files.filter(f => l.has(f.path)), told, () => mine === lens); },
+  // How long, how many pixels, and whether a file is what its name says. A new question stops these three.
+  async gauges(paths, told) { const mine = ++lens, l = new Set(paths); return gauges(files.filter(f => l.has(f.path)), told, () => mine === lens); },
+  async flaws(paths, told) { const mine = ++lens, l = new Set(paths); return flaws(files.filter(f => l.has(f.path)), told, () => mine === lens); },
+  async looks(paths, told) { const mine = ++lens, l = new Set(paths); return looks(files.filter(f => l.has(f.path)), told, () => mine === lens); },
+  // Two files or two folders against each other.
+  async two(a, b) {
+    const [f, g] = [a, b].map(p => files.find(x => x.path === p)); if (!f || !g) throw new Error('one of them is not there any more'); if (await twin(f.file, g.file)) return { same: true }; if (f.shut || g.shut) return { shut: true }; for (const x of [f, g]) { if (x.paper && x.text === undefined) throw new Error('a document is still being read, try again in a moment'); if (x.why) return { shut: true, why: x.why }; }
+    const prose = Boolean(f.paper || g.paper); return { ...diff(...await Promise.all([f, g].map(x => (x.paper ? x.text : x.file.text()))), { prose }), prose };
+  },
+  async counts(path) { const f = files.find(x => x.path === path); if (!f || f.shut || (f.paper && f.why)) return null; if (f.paper && f.text === undefined) return { late: true }; return { page: f.paper ? f.pages.at(-1)?.[1] || 0 : 0, ...extent(f.paper ? f.text : await f.file.text()) }; },
+  async sides(a, b, told) { const mine = ++race, inside = (d, not) => files.filter(f => f.path.startsWith(d + '/') && !(not.startsWith(d + '/') && f.path.startsWith(not + '/'))).map(f => ({ at: f.path.slice(d.length + 1), file: f.file })); return folders(inside(a, b), inside(b, a), (done, of) => told({ done, of }), () => mine === race); },
+  // Addresses, numbers and links. With words, only those that stand beside them, in a file that is called so, or on the same card of an address book.
+  async hunts(what, paths, words, told, most = 12000) {
+    const mine = ++query, want = new Set(paths), l = files.filter(f => want.has(f.path) && !f.shut), about = words.length ? things(words) : null, by = new Map(), end = Date.now() + most; let done = 0, late = 0; if (about && !about.length) return { list: [], read: 0, of: 0, late: 0 };
+    const near = (f, rows, line) => { if (!/\\.vcf$/i.test(f.name)) return rows.slice(Math.max(0, line - 2), line + 1).join('\\n'); let a = line - 1, b = line; while (a > 0 && !/^BEGIN:VCARD/i.test(rows[a])) a--; while (b < rows.length && !/^END:VCARD/i.test(rows[b])) b++; return rows.slice(a, b).join('\\n'); };
+    for (; done < l.length && Date.now() < end; done += 20) { if (mine !== query) return null; told(done); await Promise.all(l.slice(done, done + 20).map(async f => {
+      try { if (f.paper && f.text === undefined) { late++; return; } const text = f.paper ? f.text : await f.file.text(); let hits = hunt(what, text); if (!hits.length) return; if (about && !about.every(x => named(x, f.path))) { const rows = text.split('\\n'), left = about.filter(x => !named(x, f.path)), own = hits.filter(h => says(left, rows[h[1] - 1])); hits = own.length ? own : hits.filter(h => says(left, near(f, rows, h[1]))); }
+        for (const [value, line, key] of hits) { const x = by.get(key) || (by.size < 5000 && by.set(key, { value, n: 0, at: [] }).get(key)); if (!x) continue; x.n++; if (x.at.length < 20 && x.at.at(-1)?.[0] !== f.path) x.at.push([f.path, line, pageAt(f.pages, line)]); } } catch { /* it is gone or cannot be read */ } })); }
+    return { list: [...by.values()].sort((a, b) => b.at.length - a.at.length || b.n - a.n || a.value.localeCompare(b.value)), read: Math.min(done, l.length) - late, of: l.length, late };
+  },
   async out(address) { try { await fetch(address, { mode: 'no-cors', cache: 'no-store' }); return 'open'; } catch { return 'closed'; } },
 };
 port.onmessage = async ({ data: { id, job, args } }) => { try { port.postMessage({ id, value: await jobs[job](...args, n => port.postMessage({ id, told: n })) }); } catch (e) { port.postMessage({ id, error: e.message }); } }; port.postMessage({ ready: true });`;
 const bare = s => s.replace(/^import [^;\n]*;[ \t]*$/gm, '').replace(/^export /gm, '');
 /** The readers of documents from the texts of tsearch/pdf.js and tsearch/files.js. Each stands in a room of its own, because two files may use one name for different things. */
 export const reading = (pdf, files) => `const { readFile } = (() => { const { readPdf } = (() => {\n${bare(pdf)}\nreturn { readPdf }; })();\n${bare(files)}\nreturn { readFile }; })();\n`;
-/** The same for photo.js, which finds when and where a picture was taken. */
-export const seeing = photo => `const { shots } = (() => {\n${bare(photo)}\nreturn { shots }; })();\n`;
+/** Another file, in a room of its own as well, with the names that the frame asks it for. */
+const apart = (text, names) => `const { ${names} } = (() => {\n${bare(text)}\nreturn { ${names} }; })();\n`;
+/** photo.js, which finds when and where a picture was taken. */
+export const seeing = photo => apart(photo, 'shots');
+/** measure.js, versus.js and alike.js, which look inside a file for what its name does not say. */
+export const probing = (measure, versus, alike) => apart(measure, 'gauges, flaws') + apart(versus, 'diff, twin, folders, hunt, extent') + apart(alike, 'looks');
 /** The page inside the frame. `code` is the text of engine.js, of topic.js, of photo.js and of the readers, without anything that they would have to load. */
 export const page = code => `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'"><script type="module">${(bare(code) + INSIDE).replace(/<\/(?=script)/gi, '<\\/')}</script>`;
 
@@ -45,5 +69,6 @@ export async function box(code) {
   await new Promise((ok, no) => { const late = setTimeout(() => no(new Error('the part that reads files did not start')), 10000); port1.onmessage = () => { clearTimeout(late); ok(); }; frame.onload = () => frame.contentWindow.postMessage('start', '*', [port2]); document.body.append(frame); });
   port1.onmessage = ({ data: { id, told, value, error } }) => { const w = wait.get(id); if (!w) return; if (told !== undefined) return w.said?.(told); wait.delete(id); error ? w.no(new Error(error)) : w.ok(value); };
   const ask = (job, args, said) => new Promise((ok, no) => { wait.set(++n, { ok, no, said }); port1.postMessage({ id: n, job, args }); });
-  return { take: (list, said) => ask('take', [list], said), papers: said => ask('papers', [], said), search: (question, limit = 10) => ask('search', [question, limit]), deep: (question, seen, limit = 10, most = 8000) => ask('deep', [question, limit, seen, most]), open: (path, line = 0) => ask('open', [path, line]), out: address => ask('out', [address]), same: (paths, said) => ask('same', [paths], said), about: (words, first = [], most = 8000) => ask('about', [words, first, most]), tally: (paths, said) => ask('tally', [paths], said), todos: paths => ask('todos', [paths]), shots: (paths, said) => ask('shots', [paths], said) };
+  return { take: (list, said) => ask('take', [list], said), papers: said => ask('papers', [], said), search: (question, limit = 10) => ask('search', [question, limit]), deep: (question, seen, limit = 10, most = 8000) => ask('deep', [question, limit, seen, most]), open: (path, line = 0) => ask('open', [path, line]), out: address => ask('out', [address]), same: (paths, said) => ask('same', [paths], said), about: (words, first = [], most = 8000) => ask('about', [words, first, most]), tally: (paths, said) => ask('tally', [paths], said), todos: paths => ask('todos', [paths]), shots: (paths, said) => ask('shots', [paths], said),
+    gauges: (paths, said) => ask('gauges', [paths], said), flaws: (paths, said) => ask('flaws', [paths], said), looks: (paths, said) => ask('looks', [paths], said), two: (a, b) => ask('two', [a, b]), sides: (a, b, said) => ask('sides', [a, b], said), counts: path => ask('counts', [path]), hunts: (what, paths, words, said) => ask('hunts', [what, paths, words], said) };
 }

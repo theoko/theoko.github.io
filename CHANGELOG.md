@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 4.45.0 (2026-12-26)
+
+- teddyOS answers how long videos and recordings are ("videos longer than 10 minutes", "how long are my videos", "πόσα λεπτά βίντεο έχω"), what shape and size pictures and videos have (upright, square, panorama, 4K, megapixels), and at what hour photos were taken ("photos taken at night in 2024"). The lengths and sizes are read from the beginning and the end of each file, on the computer. A file that does not say it is counted and named as such.
+- teddyOS compares two files line by line, documents sentence by sentence, and two folders with each other ("compare draft and draft 2", "what is in photos but not in backup"). "The two reports" are found by their names, and without names it shows files that look like versions of each other.
+- teddyOS collects phone numbers, email addresses, links and IBANs from files ("phone numbers in my notes", "Nikos phone number", «το τηλέφωνο της Μαρίας»). An IBAN counts only when its length and its check digits are right.
+- teddyOS finds files that look broken: empty, only zeros, cut off, or something else than their ending says, such as a web page that was saved as a PDF.
+- teddyOS finds photos that look nearly the same, photos that are not sharp and very dark ones. Small versions are compared inside the frame that has no network. Pictures that the browser cannot show, such as HEIC in Chrome, are left out and counted.
+- teddyOS lists folders by size, by the number of files or by the last change, and the empty and hidden ones. It answers for one file where it is, how big, how long, when it changed and how many words it has.
+- teddyOS understands feast days with a year ("photos from Easter 2024"), an order that is asked for ("sort by name"), one of a kind in Greek («η πιο παλιά φωτογραφία») and "what did I do yesterday". It says so when a question needs something that a page cannot know, such as when a file was last opened.
+
 ## 4.44.0 (2026-12-26)
 
 - Argus, the question field takes the subject out of many more questions, in English and in Greek: what studies show ("evidence that vitamin D works" goes to the papers), what somebody says about something, what a thing costs, treatments, "should I", "do I need", "how long does", "where do", "when will". Before, many of these were looked for word for word and found nothing.
