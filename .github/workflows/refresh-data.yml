@@ -58,6 +58,7 @@ on:
       - "greek-events/programs.js"
       - "greek-events/gaps.js"
       - "greek-events/mine.js"
+      - "greek-events/find.js"
       - "tsearch/pdf.js"
       - "tsearch/food-list.js"
       - "assets/lib/csv.js"

@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 4.10.0 (2026-12-26)
+
+- Greek Events: the list of kinds has "Vasilopita" and "Food and bake sales" as choices of their own, and days such as "Before Theophany" no longer stand among the events
+- "Vasilopita in Chicago", "greek bake sale in Boston" and "κατάδυση του σταυρού στην Αστόρια": tSearch answers with the dates that Greek Events has for that city or part of a city
+- "Can i return a gift", "επιστροφή αγοράς από internet", "εγγύηση 2 χρόνια": what a buyer may ask for in the EU, the UK and the US, by the country of the visitor
+- "Where to go on new year's eve in Athens", "πρωτοχρονιά στη Θεσσαλονίκη", "times square new year's eve": where, what time and how to get back, until 31 December
+- "Τι αλλάζει το 2027", "αυξήσεις συντάξεων 2027", "κατώτατος μισθός 2027", "αφορολόγητο 2027", "παράταση τέλη κυκλοφορίας": answers from what had been announced by 24 December, with the source
+- "Next supermoon" and "blue moon 2027" are worked out from the orbit of the moon
+- New year's resolutions, how to open champagne, what to do with the tree after the holidays, how long the turkey keeps
+
 ## 4.9.0 (2026-12-26)
 
 - "Why is my computer so slow", "iphone storage full", "wifi not working", "δεν φορτίζει το κινητό", "macbook frozen": tSearch says step by step what to try, from the pages of Apple, Google and Microsoft

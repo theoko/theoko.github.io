@@ -90,6 +90,8 @@ export function uslimits(text, today, home = here()) {
   cut(YEAR, m => { year = +m[1]; }); if (!year) cut(/(?:for |in )?(?:the )?(next|this) year/, m => { year = +today.slice(0, 4) + (m[1] === 'next'); }); if (year && !TAX[year]) return null;
   if (s !== (s = s.replace(AMERICA, ' ').replace(/\s+/g, ' ').trim())) us = true;
   for (const n of [2, 1]) { const w = s.split(' '), name = w.slice(-n).join(' '); if (!state && w.length > n && (state = stateOf(name))) { us = true; s = w.slice(0, -n).join(' ').replace(/ (?:in|living in|for)$/, ''); } }
+  // The year with one of these words can only mean the American ones, whoever asks.
+  if (year && /^(?:the )?(?:federal |new |irs )*(?:standard deduction|(?:income )?tax brackets?|(?:401k|401\(k\)|ira|roth ira|hsa|fsa) (?:contribution )?(?:limits?|max(?:imum)?))(?: |$)/.test(s)) us = true;
   const all = s; for (const [k, re] of STATUS) if (!who) cut(new RegExp(`(?<![a-z])${re.source}(?![a-z])`), () => { who = k; });
   const now = year || Math.min(2027, Math.max(2026, +today.slice(0, 4))), as = WHO[who || 'single'], T = TAX[now], out = (ask, answer, lines, from, more = {}) => ({ el: false, label: 'US TAXES', ask, answer, lines: lines.filter(Boolean), source: from[0], ...(from[1] && { also: from.slice(1) }), ...more }), bare = x => x.replace(LEAD, '').trim();
 

@@ -4,7 +4,7 @@ import { churchesBy, churchesIn, feastDays, townOf } from './feast-days.js';
 import { CITIES } from '../greek-events/cities.js';
 import { sortDays } from '../greek-events/daynames.js';
 import { doubts, keyFor } from '../greek-events/doubt.js';
-import { typeOf } from '../greek-events/big.js';
+import { isTopic, typeOf } from '../greek-events/big.js';
 import { opening } from '../greek-events/food.js';
 import { finder, plain } from '../greek-events/find.js';
 import { SLUGS, support } from '../dev-env-ai/doctor.js';
@@ -13,16 +13,18 @@ import { TERMS } from '../stock-trends/curve.js';
 const day = d => new Date(d + 'T00:00Z'), iso = d => d.toISOString().slice(0, 10), plus = (d, n) => iso(new Date(day(d).getTime() + n * 864e5));
 export const CALLED = { node: 'Node.js', python: 'Python', java: 'Java', go: 'Go', php: 'PHP', ruby: 'Ruby', dotnet: '.NET', postgres: 'PostgreSQL', mysql: 'MySQL', mongodb: 'MongoDB', redis: 'Redis', nginx: 'nginx', kubectl: 'Kubernetes', terraform: 'Terraform', docker: 'Docker', gradle: 'Gradle', maven: 'Maven', composer: 'Composer', kotlin: 'Kotlin', deno: 'Deno', bun: 'Bun', elixir: 'Elixir', perl: 'Perl', tomcat: 'Tomcat' };
 
+/** Whether a title is about the custom of the question. The vasilopita, the cross and the food sales have words of their own in Greek Events, which know the ways in which parishes spell them. */
+const CUSTOMS = w => (/^(?:vasil|βασιλ)/.test(w) ? t => isTopic('pita', { title: t }) : /^(?:cross|div|καταδυ)/.test(w) ? t => typeOf({ title: t }) === 'cross' : /^bake/.test(w) ? t => isTopic('food', { title: t }) && /\bbake/i.test(t) : finder(w.trim()));
 export const wallIn = (tz, now) => new Date(now).toLocaleString('sv', { timeZone: tz }).replace(' ', 'T').slice(0, 16);
 /** The events of a calendar in the days of the question that are not over yet, and how many services and regular items there are beside them. An event without an end counts as over after two hours. */
 export function eventsFor(ask, j, now = Date.now()) {
   const c = CITIES.find(x => x.id === ask.city), wall = wallIn(j.tz || c.tz, now), today = wall.slice(0, 10), ago = wallIn(j.tz || c.tz, now - 2 * 36e5), over = e => !e.allDay && e.start.length > 10 && (e.end?.length > 10 ? e.end <= wall : e.start < ago), parade = /^(?:parade|παρελασ)/.test(ask.custom || ''), days = (!parade && feastDays(ask.s, today)) || daysIn(ask.s, today, !!ask.only || !!ask.custom), { from, to } = days, odd = doubts(j.events, c.country);
   const all = sortDays(j.events).filter(e => e.kind !== 'day' && !over(e) && (e.start.slice(0, 10) >= from || (e.end || '').slice(0, 10) > from)).sort((a, b) => a.start.localeCompare(b.start)), l = all.filter(e => e.start.slice(0, 10) < to);
-  // The church that the question names comes first, and then the churches of the part of the city that it names. Without either, or when they have nothing in these days, it is the whole city.
+  // The church that the question names comes first, and then what is in the part of the city that it names: at the churches there, or at a place there whoever holds it. Without either, or when they have nothing in these days, it is the whole city.
   const by = ask.near ? churchesBy(ask.near, j.sources) : [], called = churchesIn(ask.s, j.sources, c.en), named = by.length ? called.filter(x => by.includes(x)) : called, twice = new Set(j.sources.map(x => x.name).filter((n, i, l) => l.indexOf(n) !== i)), host = u => String(u || '').replace(/^https?:\/\/(?:www\.)?/, '').split('/')[0];
-  const from1 = (e, x) => e.source === x.name && (!twice.has(x.name) || host(e.url) === host(x.web)), held = /liturg|λειτουργ/.test(ask.s), about = parade ? t => /(?<!\b(?:post|pre|after|before)\W)\bparade\b(?!\W+(?:dinner|lunch|brunch|practice|meeting))|παρελασ/.test(plain(t)) : ask.custom && finder(ask.custom);
-  const kind = x => x.filter(e => (ask.wants === 'service' ? e.kind === 'service' : ask.wants === 'both' ? e.kind !== 'regular' : e.kind !== 'service' && e.kind !== 'regular' && (!ask.only || typeOf(e) === ask.only)) && (!about || about(e.title))), at = (x, l) => x.filter(e => l.some(c => from1(e, c)));
-  const here = named.length && (ask.wants === 'service' || kind(at(all, named)).length) ? at(all, named) : named.length ? all : by.length && kind(at(l, by)).length ? at(all, by) : all, rite = x => { const y = held && ask.wants === 'service' ? x.filter(e => /lit(?:o?u)rg|λειτουργ/i.test(plain(e.title))) : []; return y.length ? y : x; }, main = x => rite(kind(x)), count = k => l.filter(e => e.kind === k).length;
+  const from1 = (e, x) => e.source === x.name && (!twice.has(x.name) || host(e.url) === host(x.web)), held = /liturg|λειτουργ/.test(ask.s), about = parade ? t => /(?<!\b(?:post|pre|after|before)\W)\bparade\b(?!\W+(?:dinner|lunch|brunch|practice|meeting))|παρελασ/.test(plain(t)) : ask.custom && CUSTOMS(ask.custom);
+  const kind = x => x.filter(e => (ask.wants === 'service' ? e.kind === 'service' : ask.wants === 'both' ? e.kind !== 'regular' : e.kind !== 'service' && e.kind !== 'regular' && (!ask.only || typeOf(e) === ask.only)) && (!about || about(e.title))), at = (x, l) => x.filter(e => l.some(c => from1(e, c))), town = ask.near ? ` ${plain(ask.near.name)} ` : '', there = x => x.filter(e => by.some(c => from1(e, c)) || ` ${plain(`${e.place || ''} ${e.title}`).replace(/[^\p{L}\p{N}]+/gu, ' ')} `.includes(town));
+  const here = named.length && (ask.wants === 'service' || kind(at(all, named)).length) ? at(all, named) : named.length ? all : town && kind(there(l)).length ? there(all) : all, rite = x => { const y = held && ask.wants === 'service' ? x.filter(e => /lit(?:o?u)rg|λειτουργ/i.test(plain(e.title))) : []; return y.length ? y : x; }, main = x => rite(kind(x)), count = k => l.filter(e => e.kind === k).length;
   const local = /[α-ω]/.test(ask.s), other = e => /[α-ω]/i.test(plain(e.title)) !== local, same = (a, b) => a.source === b.source && a.start === b.start && a.kind === 'service' && b.kind === 'service' && a.start.length > 10 && (a.url || '') === (b.url || '');
   // A service that a parish writes in both languages is one line, in the language of the question.
   const once = x => x.filter((e, i) => !x.some((o, k) => k !== i && same(e, o) && other(e) && !other(o)));

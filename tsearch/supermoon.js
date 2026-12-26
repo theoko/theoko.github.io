@@ -1,0 +1,43 @@
+// "When is the next supermoon", "supermoon 2027", "πότε είναι η επόμενη υπερπανσέληνος", "blue moon", "first full moon of 2027": full moons that stand out, worked out from the paths of the Moon. No network.
+// A supermoon is counted as Fred Espenak does: the full moon has at least nine tenths of the way from the farthest to the nearest point of the same month behind it. The dates of 2026 and 2027 are the ones that he gives.
+import { fold } from './figures.js';
+import { moonAt } from './almanac.js';
+import { apart } from './planets.js';
+
+const HOUR = 36e5, MONTH = 29.530588861, first = y => Math.floor((y - 2000) * 12.36826) - 1.5;
+/** The full moons of a year of the clock of a place, in milliseconds. */
+export function fullMoons(year, zone = 'UTC') { const out = []; for (let k = first(year); out.length < 14; k++) { const at = moonAt(k), y = +day(at, zone).slice(0, 4); if (y === year) out.push(at); if (y > year) break; } return out; }
+const day = (ms, zone) => new Date(ms).toLocaleDateString('en-CA', { timeZone: zone });
+/** How far the moon is at a moment, in km, and how close that is within the month around it: 1 at its nearest, 0 at its farthest. */
+export function close(ms) { const x = apart('earth', 'moon', ms); let lo = x, hi = x; for (let h = -MONTH * 12; h <= MONTH * 12; h++) { const y = apart('earth', 'moon', ms + h * HOUR); lo = Math.min(lo, y); hi = Math.max(hi, y); } return { km: x, part: (hi - x) / (hi - lo) }; }
+/** The supermoons of a year: [{ at, km }]. */
+export const supermoons = (year, zone) => fullMoons(year, zone).map(at => ({ at, ...close(at) })).filter(x => x.part >= .9);
+/** The next month with two full moons on the clock of a place: the second of them. */
+export function blueMoon(ms, zone = 'UTC') { for (let y = +day(ms, zone).slice(0, 4), i = 0; i < 6; i++) { const l = fullMoons(y + i, zone), hit = l.find((at, n) => n && at > ms && day(at, zone).slice(0, 7) === day(l[n - 1], zone).slice(0, 7)); if (hit) return { at: hit, before: l[l.indexOf(hit) - 1] }; } return null; }
+
+const WHAT = [['Almanac.com, supermoons', 'https://www.almanac.com/what-supermoon'], ['EarthSky, what a supermoon is', 'https://earthsky.org/space/what-is-a-supermoon']], BLUE = [['Wikipedia, blue moon', 'https://en.wikipedia.org/wiki/Blue_moon']];
+const SUPER = /^(?:(?:when (?:is|are|was|will be) |date of |dates of |how many )?(?:the |there )*(?:next |upcoming )?super ?moons?(?: (?:dates?|calendar|schedule|list|today|tonight|now|are there|time|this year|next year))*(?: (?:in |of |for )?(?<a>20\d\d))?(?: (?:dates?|calendar))?|(?:what is |what's |what are |define |meaning of )(?:a |the )?super ?moons?|(?<b>20\d\d) super ?moons?(?: dates?)?|is (?:it|there|tonight) (?:a )?super ?moon(?: (?:today|tonight|now))?)$/, SUPER_EL = /^(?:(?:ποτε (?:ειναι |θα ειναι |εχουμε |εχει |θα εχουμε )?|τι ειναι |ποσεσ )?(?:η |οι |την |επομενη |επομενεσ )*(?:υπερ ?πανσελην(?:οσ?|οι|ου|ουσ)|σουπερ ?μουν|super ?moon|υπερ ?σεληνη|σουπερ ?πανσελην(?:οσ?|οι))(?: (?:σημερα|αποψε|ημερομηνια|ημερομηνιεσ|ποτε(?: ειναι)?|φετοσ|τι ειναι))*(?: (?:το |του )?(?<a>20\d\d))?)$/;
+const TWO = /^(?:(?:when (?:is|was) |what is |what's |how often is |how often (?:does|do) )?(?:the |a )?(?:next )?blue moons?(?: (?:happen|occur|meaning|dates?|definition|called))*(?: (?:in )?(?<a>20\d\d))?|why is it called a blue moon)$/, TWO_EL = /^(?:(?:ποτε (?:ειναι |θα ειναι |εχουμε )?|τι ειναι )?(?:η |το |επομενη |επομενο )*(?:μπλε φεγγαρι|μπλε σεληνη|μπλε πανσεληνοσ?|γαλαζιο φεγγαρι|γαλαζια πανσεληνοσ?|γαλαζια σεληνη|blue moon)(?: (?:το )?(?<a>20\d\d))?)$/;
+const ENDS = /^(?:when is )?(?:the )?(?<e>first|last) full moon (?:of |in )?(?:the )?(?:(?:new )?year ?|(?<n>next|this) year ?)?(?:of |in )?(?<a>20\d\d)?$/, ENDS_EL = /^(?:ποτε ειναι )?(?:η )?(?<e>πρωτη|τελευταια) πανσεληνοσ?(?: (?:τησ χρονιασ|του χρονου|του ετουσ|του νεου ετουσ|τησ νεασ χρονιασ))?(?: (?:του |το )?(?<a>20\d\d))?$/;
+
+/** The answer in the shape of basics.js, or null. */
+export function supermoon(text, now = Date.now(), zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC') {
+  const s = fold(String(text).normalize('NFC')).replace(/[?!;:.,()"\u037e]+/g, ' ').replace(/\s+/g, ' ').trim(); if (s.length < 8 || s.length > 80) return null; const el = /[α-ω]/.test(s), t = (en, gr) => (el ? gr : en), here = +day(now, zone).slice(0, 4);
+  const when = ms => new Date(ms).toLocaleDateString(el ? 'el-GR' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: zone }).replace(/(?<=^\p{L}+),/u, ''), hour = ms => new Date(ms).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: zone }), km = x => `${(Math.round(x / 1000) * 1000).toLocaleString(el ? 'el-GR' : 'en-GB')} ${t('km', 'χιλιόμετρα')}`;
+  const year = m => (m.groups.a ? +m.groups.a : 0), label = t('MOON', 'ΦΕΓΓΑΡΙ'), clock = t('Times are on your clock.', 'Οι ώρες είναι στο ρολόι σου.'); let m;
+  if ((m = SUPER.exec(s) || SUPER_EL.exec(s))) {
+    const y = year(m) || (/next year/.test(s) ? here + 1 : /this year|φετοσ/.test(s) ? here : 0); if (y && (y < 2000 || y > 2099)) return null; const row = x => t(`${when(x.at)}, full at ${hour(x.at)}, about ${km(x.km)} away.`, `${when(x.at)}, γεμίζει στις ${hour(x.at)}, σε απόσταση περίπου ${km(x.km)}.`).replace(/^\p{L}/u, c => c.toUpperCase());
+    const what = t('That is a full moon near its closest point to the Earth. It looks up to 14% larger and 30% brighter than one at its farthest.', 'Είναι πανσέληνος κοντά στο πιο κοντινό σημείο της στη Γη. Φαίνεται έως 14% μεγαλύτερη και 30% πιο φωτεινή από μια στο πιο μακρινό.'), rule = t('Some lists count a little differently, so they may have one more or one less.', 'Κάποιοι κατάλογοι μετράνε λίγο αλλιώς και έχουν μία παραπάνω ή μία λιγότερη.');
+    if (y) { const l = supermoons(y, zone); return { el, sure: true, label, ask: t(`Supermoons of ${y}`, `Υπερπανσέληνοι του ${y}`), answer: String(l.length), lines: [...l.map(row), what, rule, clock], source: WHAT[0], also: WHAT.slice(1) }; }
+    const l = [here, here + 1, here + 2].flatMap(v => supermoons(v, zone)).filter(x => x.at > now).slice(0, 3); return { el, sure: true, label, ask: t('The next supermoon', 'Η επόμενη υπερπανσέληνος'), answer: when(l[0].at), small: true, lines: [t(`Full at ${hour(l[0].at)} on your clock, about ${km(l[0].km)} away.`, `Γεμίζει στις ${hour(l[0].at)} στο ρολόι σου, σε απόσταση περίπου ${km(l[0].km)}.`), t(`After it: ${l.slice(1).map(x => when(x.at)).join(' and ')}.`, `Μετά: ${l.slice(1).map(x => when(x.at)).join(' και ')}.`), what, rule], source: WHAT[0], also: WHAT.slice(1) };
+  }
+  if ((m = TWO.exec(s) || TWO_EL.exec(s))) {
+    const y = year(m), from = y ? Date.UTC(y, 0, 1) - 864e5 : now, x = y > 2099 || (y && y < 2000) ? null : blueMoon(from, zone); if (!x) return null; const own = !y || +day(x.at, zone).slice(0, 4) === y;
+    return { el, sure: true, label, ask: y ? t(`A blue moon in ${y}`, `Μπλε φεγγάρι το ${y}`) : t('The next blue moon', 'Το επόμενο μπλε φεγγάρι'), answer: own ? when(x.at) : t('None', 'Κανένα'), small: true, lines: [!own && t(`The next one is on ${when(x.at)}.`, `Το επόμενο: ${when(x.at)}.`), t(`It is the second full moon of one month. The first comes on ${when(x.before)}.`, `Είναι η δεύτερη πανσέληνος μέσα στον ίδιο μήνα. Η πρώτη: ${when(x.before)}.`), t('It happens every two to three years, and the moon does not turn blue.', 'Συμβαίνει κάθε δύο με τρία χρόνια, και το φεγγάρι δεν γίνεται μπλε.'), t('By an older rule it is the third full moon of a season that has four.', 'Με έναν παλαιότερο κανόνα είναι η τρίτη πανσέληνος μιας εποχής που έχει τέσσερις.')].filter(Boolean), source: BLUE[0] };
+  }
+  if ((m = ENDS.exec(s) || ENDS_EL.exec(s))) {
+    const g = m.groups, y = +g.a || here + (g.n === 'next' || (!g.n && /^(?:first|πρωτη)$/.test(g.e) && fullMoons(here, zone)[0] < now) ? 1 : 0); if (y < 2000 || y > 2099) return null; const l = fullMoons(y, zone), last = /^(?:last|τελευταια)$/.test(g.e), at = last ? l.at(-1) : l[0];
+    return { el, sure: true, label, ask: last ? t(`The last full moon of ${y}`, `Η τελευταία πανσέληνος του ${y}`) : t(`The first full moon of ${y}`, `Η πρώτη πανσέληνος του ${y}`), answer: when(at), small: true, lines: [t(`At ${hour(at)} on your clock.`, `Στις ${hour(at)} στο ρολόι σου.`), close(at).part >= .9 && t('It is a supermoon, a full moon close to the Earth.', 'Είναι υπερπανσέληνος, πιο κοντά στη Γη από τις άλλες.'), t(`${y} has ${l.length} full moons.`, `Το ${y} έχει ${l.length} πανσελήνους.`)].filter(Boolean), source: ['Astronomical Algorithms by Jean Meeus, worked out here', 'https://en.wikipedia.org/wiki/Full_moon'] };
+  }
+  return null;
+}
