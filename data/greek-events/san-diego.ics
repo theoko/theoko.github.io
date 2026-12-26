@@ -6,61 +6,6 @@ X-WR-CALNAME:Greek events: San Diego
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1gvogfy-s8bk74@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T180000Z
-DTEND:20261224T200000Z
-SUMMARY:Reading/Chanting of the Royal Hours for the Nativity of Christ
-LOCATION:Church Temple
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://www.stspyridon.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ai2km5-1ar5qx3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T180000Z
-DTEND:20261224T193000Z
-SUMMARY:Royal Hours
-DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
-URL:https://www.saintgregoryofnyssa.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:lwsq5h-1bei2mm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T003000Z
-SUMMARY:Vesperal Liturgy for Christmas Eve
-DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
-URL:https://www.saintgregoryofnyssa.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1p2bcxd-1dhnxv3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T010000Z
-DTEND:20261225T030000Z
-SUMMARY:Christmas Eve - Vesperal Liturgy
-LOCATION:3459 Manchester Ave\, 3459 Manchester Ave\, Cardiff\, CA 92007\, 
- USA
-DESCRIPTION:Join us for this joyous Christmas Eve Vesperal Liturgy as we p
- repare our hearts for the birth of Christ. Celebrate this holy night with
-  prayer\, reflection\, and the beautiful traditions of our Greek Orthodox
-  faith. All are welcome to experience the peace and jo\nSaints Constantin
- e and Helen Greek Orthodox Church\nThe organizer gave no end time. The tw
- o hours are a guess.
-URL:https://www.stsconstantinehelen.com/events/christmas-eve-vesperal-litu
- rgy-2
-END:VEVENT
-BEGIN:VEVENT
-UID:19fubs1-4c1v3c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T020000Z
-DTEND:20261225T040000Z
-SUMMARY:Vesperal Liturgy for The Nativity of Christ
-LOCATION:Church Temple
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://www.stspyridon.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1tchzxi-ni4k7u@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T170000Z
@@ -90,15 +35,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20261225T180000Z
 DTEND:20261225T191500Z
 SUMMARY:Great Festal Liturgy
-DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
-URL:https://www.saintgregoryofnyssa.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:u3tojx-e0jipr@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T170000Z
-DTEND:20261226T180000Z
-SUMMARY:Great Doxology and Divine Liturgy
 DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
 URL:https://www.saintgregoryofnyssa.org/
 END:VEVENT
@@ -141,8 +77,7 @@ DTSTAMP:20261201T000000Z
 DTSTART:20261227T180000Z
 DTEND:20261227T193000Z
 SUMMARY:Divine Liturgy
-DESCRIPTION:Chrismation of Kawa & Goga\nSaint Gregory of Nyssa Orthodox Ch
- ristian Church
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
 URL:https://www.saintgregoryofnyssa.org/
 END:VEVENT
 BEGIN:VEVENT

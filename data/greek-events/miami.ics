@@ -6,42 +6,6 @@ X-WR-CALNAME:Greek events: Miami and Fort Lauderdale
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:14qz4uv-zqy84j@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T203000Z
-DTEND:20261224T220000Z
-SUMMARY:Royal Hours
-DESCRIPTION:Saint Mark Greek Orthodox Church
-URL:https://saintmarkboca.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:x2ojfz-i0g1d@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T213000Z
-DTEND:20261224T223000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://stdemetrios.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1xckkid-qe5y82@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T220000Z
-DTEND:20261224T233000Z
-SUMMARY:Candlelight Christmas Eve Liturgy
-DESCRIPTION:Saint Mark Greek Orthodox Church
-URL:https://saintmarkboca.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:lrrb1r-qwuija@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T220000Z
-DTEND:20261225T003000Z
-SUMMARY:Holy Nativity of Our Lord - Orthros & Divine Liturgy
-DESCRIPTION:Saint Andrew Greek Orthodox Church
-URL:https://standrewfl.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:82wi35-c1zlpd@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T130000Z
@@ -103,6 +67,15 @@ DTEND:20261227T160000Z
 SUMMARY:Matins & Divine Liturgy
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehollywood.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wplvq8-4offnk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T133000Z
+DTEND:20261227T144500Z
+SUMMARY:Orthros (Morning Prayers)
+DESCRIPTION:Saint Mark Greek Orthodox Church
+URL:https://saintmarkboca.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:1df7rnj-1r3tibg@greek-community-events

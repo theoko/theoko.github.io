@@ -2,10 +2,48 @@
 
 Newest first.
 
-## 4.4.0 (2026-12-25)
+## 4.8.0 (2026-12-26)
 
 - tSearch leads to official websites: "nike website", "eurobank login", "site της Εθνικής Τράπεζας" show the address, as Wikidata has it, for about 790,000 companies, schools, towns, people and programs that Wikipedia has a page about. The page beside the results has a button to the website too
-- A page is found by the name of its website: "nbg" brings the National Bank of Greece, "aegean air" Aegean Airlines
+- A page is also found by the name or the address of its website: "nbg.gr" brings the National Bank of Greece
+- "Hours until Boxing Day" says on the day itself that it is today
+
+## 4.7.1 (2026-12-25)
+
+- A yearly chart whose older weeks still need a split, while the newest SEC weeks are already right, is written again on the next price run. The run before this left that chart on one factor for every week, so the newest SEC week was scaled when it should have stayed as the SEC printed it
+
+## 4.7.0 (2026-12-25)
+
+- The rest of Stock Trends is kept fresh by GitHub Actions too. The yearly chart of a company, the comparison of shares and "Do your shares move together?" go on from the SEC's last week with daily closes from Yahoo Finance up to the last trading day. A split since then scales the older prices, and a share whose prices do not fit those of the SEC keeps only the SEC's. When the SEC file already has the newest weeks right and only the older ones still need the split, only those older weeks are scaled
+- The moves on past results come from daily closes instead of a price about every second day. `data/backtest/steps-live.json` is written once a day, after the close
+- News, lobbying filings and new holders above 5% are collected with every filings run, about every 15 minutes on weekdays. Before, once a day. The yearly chart shows a House report as soon as that run has read it
+- Treasury yields are collected in the afternoon they are published. Unemployment stays with the daily run
+- Quarterly fund reports, the value of the market and the look-back studies stay as they are: their sources publish nothing newer
+
+## 4.6.1 (2026-12-25)
+
+- The filings and price runs start one another: about every 15 minutes from 6 a.m. to 10 p.m. New York time on weekdays, then more slowly overnight. GitHub had not started a single one of the timed runs since 4.5.0. The chain stops for the weekend, and the next timed run or finished daily collect starts it again
+
+## 4.6.0 (2026-12-25)
+
+- Stock Trends shows share prices up to the last trading day, and about once an hour while the market is open. Before, they came only from files of the SEC that end two to five weeks back. The new ones come from Yahoo Finance and stand in `data/backtest/live.json`. Fear and greed, puts, the portfolio, the companies you follow and tSearch use them. What came of buying at a level is still worked out from the prices of the SEC
+- When Yahoo answers for fewer than 80 of 100 shares, nothing is written and the last good file stays. Without that file the page shows the SEC's prices as before
+- A tab that stays open also notices newer prices, and no data file comes out of the browser's cache without a check
+- An earlier weekday without an EDGAR index, such as the day before a holiday, is read from the latest filings instead of being left out
+- The portfolio list opens again. It stopped with an error as soon as it needed a price
+
+## 4.5.0 (2026-12-25)
+
+- Stock Trends takes in insider filings through the trading day, not only the next morning. Every quarter hour from 6:07 a.m. to 9:52 p.m. New York time on weekdays, and again after the day's index is due, it reads today's Form 4s from EDGAR and the House reports. When the day's index is out, that full day replaces the partial one
+- A Stock Trends tab that stays open looks every five minutes for a newer collect and redraws the filing tables when one is there, without a full reload
+- The daily collect still waits 14 hours from the last full run. A filings run in the evening does not skip the next morning's other collectors
+
+## 4.4.0 (2026-12-25)
+
+- "Excel vlookup", "how to calculate percentage in excel", "ημέρες μεταξύ δύο ημερομηνιών excel": tSearch shows the formula, ready to copy, for 31 everyday tasks in Excel, Google Sheets and LibreOffice. A question in Greek gets the semicolons that Greek settings use. A test works the formulas out in LibreOffice where it is installed; XLOOKUP and UNIQUE do not exist there and were not run
+- tSearch says step by step how to freeze a row, remove duplicates, add page numbers, turn one page sideways, make a table of contents, change a PDF in Word, join, shrink or sign a PDF, take back or schedule an email, add a printer and make room on an iPhone, each with the page of the maker
+- "Is this email a scam", "μου χάκαραν το instagram", "έχει ιό το κινητό μου", "is public wifi safe": tSearch says what to look for and what to do first
+- Greek Events drops a sentence that names somebody's christening, wedding or memorial from the description of a service. The service itself stays
 
 ## 4.3.0 (2026-12-25)
 

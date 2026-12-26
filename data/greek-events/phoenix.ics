@@ -6,79 +6,6 @@ X-WR-CALNAME:Greek events: Phoenix
 X-WR-TIMEZONE:America/Phoenix
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:uktpkp-1ujkhhr@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T160000Z
-SUMMARY:Royal Hours
-LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
- er\, AZ 85224\, USA
-DESCRIPTION:Saint Katherine Greek Orthodox Church
-URL:https://stkatherineaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:zkykp-egjarf@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T150000Z
-DTEND:20261224T170000Z
-SUMMARY:Great & Royal Hours of the Nativity of Christ
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://assumptionaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:nq57zv-7kk201@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T160000Z
-DTEND:20261224T180000Z
-SUMMARY:Vesperal Liturgy
-LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
- er\, AZ 85224\, USA
-DESCRIPTION:Saint Katherine Greek Orthodox Church
-URL:https://stkatherineaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vawnmo-1x88jpe@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T223000Z
-DTEND:20261225T003000Z
-SUMMARY:Vesperal Liturgy of St. Basil
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://assumptionaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:2pitvf-1t9zi95@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T033000Z
-DTEND:20261225T044500Z
-SUMMARY:Nativity Vespers
-LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
- er\, AZ 85224\, USA
-DESCRIPTION:Saint Katherine Greek Orthodox Church
-URL:https://stkatherineaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:nqlgaz-1mjznl8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T044500Z
-DTEND:20261225T063000Z
-SUMMARY:Nativity Orthros
-LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
- er\, AZ 85224\, USA
-DESCRIPTION:Saint Katherine Greek Orthodox Church
-URL:https://stkatherineaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:16c5ojl-wmod32@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T063000Z
-DTEND:20261225T080000Z
-SUMMARY:Nativity Divine Liturgy
-LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
- er\, AZ 85224\, USA
-DESCRIPTION:Saint Katherine Greek Orthodox Church
-URL:https://stkatherineaz.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1tvnapm-1ti7ds1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261225
@@ -86,16 +13,6 @@ DTEND;VALUE=DATE:20261226
 SUMMARY:The Nativity of Our Lord and Savior\, Jesus Christ
 DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:af76ju-h01y2z@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T150000Z
-DTEND:20261225T170000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
- nd time. The two hours are a guess.
-URL:https://holytrinityphx.org/events/divine-liturgy-45/
 END:VEVENT
 BEGIN:VEVENT
 UID:12eva8f-2hz3ew@greek-community-events
@@ -112,6 +29,24 @@ DTSTAMP:20261201T000000Z
 DTSTART:20261225T163000Z
 DTEND:20261225T180000Z
 SUMMARY:Nativity Liturgy
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t1uvmc-4k8hc1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T150000Z
+DTEND:20261226T160000Z
+SUMMARY:Matins
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:t9qw27-4l7u8k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T160000Z
+DTEND:20261226T170000Z
+SUMMARY:Liturgy
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
 END:VEVENT

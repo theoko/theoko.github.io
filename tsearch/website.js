@@ -13,7 +13,7 @@ export function door(q) {
   for (const f of FORMS) { const { n, i } = f.exec(s)?.groups || {}; if (!n) continue; const l = n.split(' '); if (l.length <= 7 && tokens(n).length && !NOT.has(l[0]) && !NOT.has(l.at(-1)) && !l.some(w => /^(?:how|πωσ|με|make|create|build|φτιαχνω|φτιαξω|web|site|sites|website|websites|login)$/.test(w))) return { name: n, enter: !!i }; }
   return null;
 }
-/** Is that what the website is called? "nbg" is nbg.gr, and "aegean air" is aegeanair.com. */
-export const calls = (site, name) => { const s = words(name).join(''); return s.length > 1 && (/^https?:\/\/([^/?#]+)/.exec(site || '')?.[1] || '').split('.').slice(0, -1).some(l => l !== 'www' && l.replaceAll('-', '') === s); };
+/** Is that what the website is called? "nbg" is nbg.gr, and "aegean air" is aegeanair.com. Only its front page is: apple.com/iphone is not Apple's, and oldnavy.gap.com is not Gap's. */
+export const calls = (site, name) => { const s = words(name).join(''), [, host, path] = /^https?:\/\/([^/?#]+)(.*)$/.exec(site || '') || []; return s.length > 1 && !!host && /^(?:\/(?:index\.\w+|home|[a-z]{2}(?:[-_][a-z]{2})?)?\/?)?$/i.test(path) && host.split('.').slice(0, -1).find((l, n, all) => n === all.length - 1 || !/^(?:www\d?|[a-z]{2})$/.test(l))?.replaceAll('-', '') === s; };
 /** An address as people write it: "nbg.gr". */
 export const plainly = a => a.replace(/^https?:\/\/(?:www\d?\.)?/, '').replace(/\/$/, '');

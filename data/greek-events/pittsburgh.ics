@@ -6,105 +6,6 @@ X-WR-CALNAME:Greek events: Pittsburgh
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:16hlpji-zpxido@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T120000Z
-DTEND:20261224T133000Z
-SUMMARY:Pre-Communion Prayers & Liturgy
-DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
-URL:https://www.theotokou.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1l9zkde-dtmgqa@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T163000Z
-SUMMARY:Orthros & Nativity Royal Hours
-DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
-URL:https://www.theotokou.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:18vkoif-1l02j0g@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T143000Z
-DTEND:20261224T153000Z
-SUMMARY:Forefeast Vesperal Liturgy
-DESCRIPTION:9:30 AM - Vesperal Liturgy for Forefeast of the Nativity\nPres
- entation of Christ Greek Orthodox Church
-URL:https://www.ypapanti.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:u0x8xi-jmvv5x@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T150000Z
-DTEND:20261224T160000Z
-SUMMARY:Royal Hours of Christmas
-LOCATION:Holy Cross Greek Orthodox Church\, 123 Gilkeson Rd\, Pittsburgh\,
-  PA 15228\, USA
-DESCRIPTION:Holy Cross Greek Orthodox Church
-URL:https://holycrosspgh.org/event/royal-hours-of-christmas/
-END:VEVENT
-BEGIN:VEVENT
-UID:1wsphoa-u45u0q@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T150000Z
-DTEND:20261224T163000Z
-SUMMARY:Royal Hours of Nativity
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.htgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:jyhkup-s1kcd4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T203000Z
-DTEND:20261224T210000Z
-SUMMARY:Christmas Eve Royal Hours
-DESCRIPTION:St Nicholas Greek Orthodox Cathedral
-URL:https://www.stnickspgh.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ohm58r-1ejqe26@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T220000Z
-DTEND:20261225T000000Z
-SUMMARY:Vesperal Divine Liturgy
-LOCATION:Holy Cross Greek Orthodox Church\, 123 Gilkeson Rd\, Pittsburgh\,
-  PA 15228\, USA
-DESCRIPTION:The Vesperal Divine Liturgy of St. Basil the Great is the Litu
- rgy of Christmas Eve and does not take the place of Christmas morning's L
- iturgy of St. John Chrysostom. Please make every effort to attend both. W
- e are open at half capacity. Please use the followin\nHoly Cross Greek Or
- thodox Church
-URL:https://holycrosspgh.org/event/vesperal-divine-liturgy
-END:VEVENT
-BEGIN:VEVENT
-UID:ro6zhg-1ynadld@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T220000Z
-DTEND:20261224T223000Z
-SUMMARY:Vesperal Divine Liturgy of St. Basil the Great
-DESCRIPTION:St Nicholas Greek Orthodox Cathedral
-URL:https://www.stnickspgh.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1d1zhhx-tromvz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T220000Z
-DTEND:20261225T000000Z
-SUMMARY:Vesperal Liturgy (This is not the Christmas Liturgy)
-DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
-URL:https://www.theotokou.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:8ryvmd-fveix5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T220000Z
-DTEND:20261225T000000Z
-SUMMARY:Vesperal Liturgy of Nativity
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.htgoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:6lgxmc-3gcddf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T131500Z
@@ -112,20 +13,6 @@ DTEND:20261225T141500Z
 SUMMARY:Orthros
 DESCRIPTION:Holy Cross Greek Orthodox Church
 URL:https://holycrosspgh.org/event/orthros-98/
-END:VEVENT
-BEGIN:VEVENT
-UID:ai95az-1usntf0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T131500Z
-DTEND:20261225T160000Z
-SUMMARY:Orthros/9:30 Liturgy: The Nativity of our Lord and Savior Jesus Ch
- rist (HT)
-DESCRIPTION:This is the main service of the Birth of our Lord and Savior J
- esus Christ. Open the best gift first by attending Liturgy with your fami
- ly and receiving the Holy Mysteries together! Make it a family tradition 
- to keep the most important thing about Christmas the\nHoly Trinity Greek 
- Orthodox Church
-URL:https://www.holytrinitypgh.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:zukc00-18xs121@greek-community-events
@@ -349,6 +236,15 @@ DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:e91a5b-rqlqtj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T233000Z
+DTEND:20270101T013000Z
+SUMMARY:EVENING Orthros/Liturgy: St. Basil the Great (SG)
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitypgh.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:17ere0h-1r4e5md@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T010000Z
@@ -421,7 +317,7 @@ DTSTART:20270102T220000Z
 DTEND:20270102T230000Z
 SUMMARY:Great Vespers
 DESCRIPTION:Holy Cross Greek Orthodox Church
-URL:https://holycrosspgh.org/event/great-vespers-40/
+URL:https://holycrosspgh.org/event/great-vespers-40
 END:VEVENT
 BEGIN:VEVENT
 UID:1hmr5e8-cmg5pr@greek-community-events
@@ -755,6 +651,15 @@ DTEND:20270109T190000Z
 SUMMARY:Memorial & Bereavement Group
 DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q6njbz-ckn3p0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T220000Z
+DTEND:20270109T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/great-vespers-41
 END:VEVENT
 BEGIN:VEVENT
 UID:1c1nj5l-5c8w9m@greek-community-events

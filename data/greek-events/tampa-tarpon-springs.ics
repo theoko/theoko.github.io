@@ -6,100 +6,6 @@ X-WR-CALNAME:Greek events: Tampa and Tarpon Springs
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1gyz2vl-c0n3s5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T130000Z
-DTEND:20261224T150000Z
-SUMMARY:Royal Hours of Christmas
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/5048201
-END:VEVENT
-BEGIN:VEVENT
-UID:su996w-1pkudyy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T160000Z
-SUMMARY:Forefeast of the Nativity of Jesus (9:00 am Vesperal Liturgy of St
- . Basil)
-DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church\nThe o
- rganizer gave no end time. The two hours are a guess.
-URL:https://straphael.fl.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:pyvy8l-41jztj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T150000Z
-SUMMARY:Royal Hours & Vesperal Liturgy
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:dg8nip-ku0h6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T150000Z
-DTEND:20261224T160000Z
-SUMMARY:Vesperal Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6443293
-END:VEVENT
-BEGIN:VEVENT
-UID:1r2lcx-1ovigah@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T220000Z
-DTEND:20261224T230000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6443294
-END:VEVENT
-BEGIN:VEVENT
-UID:go6kdx-1864xst@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T223000Z
-DTEND:20261225T003000Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:rub4x4-12kp0t3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T223000Z
-DTEND:20261224T233000Z
-SUMMARY:Vesperal Liturgy of St Basil the Great Eve of the Nativity
-DESCRIPTION:Saint George Greek Orthodox Chruch
-URL:https://www.stgeorgenpr.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1w59oea-6qpwwi@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T000000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6443289
-END:VEVENT
-BEGIN:VEVENT
-UID:xnj6le-9p87cc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T010000Z
-SUMMARY:Feast of Nativity (6:00 pm Evening Nativity Service\; Orthros and 
- Divine Liturgy)
-DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church\nThe o
- rganizer gave no end time. The two hours are a guess.
-URL:https://straphael.fl.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1s39nxv-13z9i0c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T233000Z
-DTEND:20261225T003000Z
-SUMMARY:Philoptochos Christmas Reception
-DESCRIPTION:Saint George Greek Orthodox Chruch
-URL:https://www.stgeorgenpr.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1tvnapm-9g545c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261225
@@ -1041,6 +947,15 @@ DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1i5yqph-15cf562@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T124500Z
+DTEND:20270124T140000Z
+SUMMARY:Orthros/Matins
+DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
+URL:https://stnicholastarpon.org/calendar/event/4144102/date/2027-01-24
+END:VEVENT
+BEGIN:VEVENT
 UID:33nlmg-gmt291@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T131500Z
@@ -1067,6 +982,15 @@ DTEND:20270124T144500Z
 SUMMARY:Orthros
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:69c10r-1jawwl7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T140000Z
+DTEND:20270124T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
+URL:https://stnicholastarpon.org/calendar/event/4141924/date/2027-01-24
 END:VEVENT
 BEGIN:VEVENT
 UID:199q1c-1pxnzj5@greek-community-events
@@ -1360,6 +1284,24 @@ DTEND:20270207T163000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1au4dwb-menwwz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270208T143000Z
+DTEND:20270208T160000Z
+SUMMARY:Diving Liturgy
+DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
+URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xbmr0l-1z0y4r5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270208T223000Z
+DTEND:20270208T230000Z
+SUMMARY:Vespers
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:5j39go-3n6ie6@greek-community-events

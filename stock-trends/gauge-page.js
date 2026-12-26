@@ -2,16 +2,20 @@
 import { again, h, fill } from '../assets/lib/dom.js';
 import { dataTable } from '../assets/lib/table.js';
 import { barChart } from '../assets/lib/chart.js';
-import { loadData } from '../assets/lib/data.js';
+import { loadData } from '../assets/lib/data.js'; import { preferGauge, preferMoves } from './prices.js';
 import { symbolOf } from './market.js';
 import { BANDS, PARTS, bandOf, rowOf, verdict } from './gauge.js';
 import { called, jump, pc, placed, roughly, suggest, toneOf, weekdays } from './dial.js'; import { yearFile } from './year-page.js'; import { lastClose } from './following.js'; import { scale, shareMap, tell } from './dial-page.js';
 
 const sign = (x, d = 1) => { if (x == null) return '—'; const t = Math.abs(x * 100).toFixed(d); return `${+t ? (x < 0 ? '−' : '+') : ''}${t}%`; }, tone = x => (x == null ? '' : x < 0 ? 'bad' : 'good'), num = n => n.toLocaleString('en-US'), usd = v => v.toLocaleString('en-US', { style: 'currency', currency: 'USD' }), day = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' }), date = d => `${day(d)}, ${d.slice(0, 4)}`;
 const LATER = { 21: '1 month', 63: '3 months', 126: '6 months' }, MONTHS = { 21: 1, 63: 3, 126: 6 }, month = (d, back = 0) => { const x = new Date(d + 'T12:00Z'); x.setUTCDate(1); x.setUTCMonth(x.getUTCMonth() - back); return x.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }); }, note = (...t) => h('p', { class: 'muted small', style: 'margin:4px 0 12px;max-width:46rem' }, ...t), set = { whose: 'good', band: -1, q: '', later: 63 };
-let got, moved; const file = () => (got ??= loadData('backtest/gauge.json').catch(e => { got = null; throw e; }));
+let got, moved, live; /** Newer closes collected by scripts/closes.mjs, or null when there are none. */
+export const livePrices = () => (live ??= loadData('backtest/live.json').catch(() => null));
+/** Forgets the prices read so far, so the next draw reads newer ones. */
+export const dropPrices = () => { got = moved = live = undefined; };
+const file = () => (got ??= Promise.all([loadData('backtest/gauge.json'), livePrices()]).then(([d, l]) => preferGauge(d, l)).catch(e => { got = null; throw e; }));
 /** The year of every price: { v: { TICKER: [movement, last price, trading days since it, lowest, highest] } }. */
-export const moves = () => (moved ??= loadData('backtest/moves.json').catch(e => { moved = null; throw e; }));
+export const moves = () => (moved ??= Promise.all([loadData('backtest/moves.json'), livePrices()]).then(([m, l]) => preferMoves(m, l)).catch(e => { moved = null; throw e; }));
 /** The numbers of one company with what is known about its own last price: its day (null when that is not known), and the lowest and highest of the year. days: trading days. */
 export const row = (d, m, days, ticker) => { const last = lastClose(m, ticker, days || []), v = m?.v?.[symbolOf(ticker)]; return { r: placed(rowOf(d, ticker), v && { price: v[1], lo: v[3], hi: v[4] }), day: last?.day || null, known: v ? { price: v[1], lo: v[3], hi: v[4] } : null }; };
 const trading = () => loadData('stock-trends/index.json').then(i => i.insiders, () => []);
@@ -34,7 +38,7 @@ const cut = r => {
   yearFile(r.t).then(f => { const w = weeksOf(f, r.t), x = w && jump(w, f.weeks); if (x) box.textContent = `Split by ${day(x.day)}?`; }, () => { /* its own page says it too */ }); return box;
 };
 /** The number of a share with its price of today, or of the day that is given. Null when it has too few prices. */
-export const withToday = (f, ticker, known, price, day = today()) => { const w = weeksOf(f, ticker); return w && placed(roughly(w, known, { price, after: weekdays(f.weeks.at(-1), day) }), known); };
+export const withToday = (f, ticker, known, price, day = today()) => { const w = weeksOf(f, ticker); return w && placed(roughly(w, known, { price, after: Math.max(0, weekdays(f.weeks.at(-1), day) - (f.short || 0)) }), known); };
 /** The number of a share for a list of somebody's own companies: with the price typed today, or its own one, or else an estimate. */
 export const moodOf = async ticker => {
   const [d, m] = await Promise.all([file().catch(() => null), moves().catch(() => null)]), { r, known } = row(d || { v: {}, good: {} }, m, [], ticker), price = priceOf(ticker); if (r && !price) return r;
@@ -43,7 +47,7 @@ export const moodOf = async ticker => {
 /** Two classes of one company's share have the same number, so the one that more stock pickers own stands for both. */
 const once = l => { const seen = new Set(); return l.filter(r => { const k = r.c.split(' ').slice(0, 2).join(' '); return !seen.has(k) && seen.add(k); }); };
 /** Every number by its ticker, and the shares that the most stock pickers own, the most first. quarter: the last day of the quarter of those reports. */
-export const gauges = () => file().then(d => ({ all: d, day: d.day, quarter: d.quarter, get: t => rowOf(d, t), known: once(Object.keys(d.good).map(t => rowOf(d, t)).filter(r => r.pickers).sort((a, b) => b.pickers - a.pickers)) }));
+export const gauges = () => file().then(d => ({ all: d, day: d.day, quarter: d.quarter, get: t => rowOf(d, t), known: once(Object.keys(d.good).map(t => rowOf(d, t)).filter(r => r?.pickers).sort((a, b) => b.pickers - a.pickers)) }));
 
 const SAYS = { better: ['yes', 'Yes, those in fear did better than the others.'], worse: ['no', 'No, those in fear did worse than the others.'], same: ['same', 'No clear difference. Fear alone was no reason to buy.'], early: ['wait', 'Too early to tell.'] };
 /** The part that looks back. */
@@ -51,7 +55,7 @@ export function lookBack(d) {
   const p = d.past, box = h('div', { class: 'stack' }), sel = h('label', { class: 'f' }, 'Looked at again after', h('select', { onchange: e => { set.later = +e.target.value; draw(); } }, Object.keys(p.spans).map(k => h('option', { value: k, selected: +k === set.later }, LATER[k]))));
   function draw() {
     const s = p.spans[set.later], f = s.fear, g = s.greed, [mood, says] = SAYS[verdict(f)], chart = h('div'), rows = s.bands.map((x, i) => x && { name: BANDS[i][0], at: i, ...x }).filter(Boolean);
-    fill(box, h('div', { class: 'filters' }, sel), h('div', { class: 'block' }, h('p', { class: 'answer ' + mood }, says), f && h('p', { class: 'muted' }, `From ${month(p.from)} to ${month(d.day, MONTHS[set.later])}, the last month whose result is known, a company that known funds owned stood in fear at the start of a month ${num(f.n)} times. ${LATER[set.later]} later it had made ${sign(f.mean)} on average, where all these companies together made ${sign(f.all)} over the same months and the S&P 500 ${sign(f.market)}.${verdict(f) === 'same' ? ` A gap of ${sign(f.over)} can be luck.` : ''}`), g && h('p', { class: 'muted' }, `Those in greed, ${num(g.n)} times, made ${sign(g.mean)}, where all of them made ${sign(g.all)} over the same months. ${{ better: 'That is better than the others.', worse: 'That is worse than the others.' }[verdict(g)] || 'That is no clear difference either.'}`)),
+    fill(box, h('div', { class: 'filters' }, sel), h('div', { class: 'block' }, h('p', { class: 'answer ' + mood }, says), f && h('p', { class: 'muted' }, `From ${month(p.from)} to ${month(d.studyDay || d.day, MONTHS[set.later])}, the last month whose result is known, a company that known funds owned stood in fear at the start of a month ${num(f.n)} times. ${LATER[set.later]} later it had made ${sign(f.mean)} on average, where all these companies together made ${sign(f.all)} over the same months and the S&P 500 ${sign(f.market)}.${verdict(f) === 'same' ? ` A gap of ${sign(f.over)} can be luck.` : ''}`), g && h('p', { class: 'muted' }, `Those in greed, ${num(g.n)} times, made ${sign(g.mean)}, where all of them made ${sign(g.all)} over the same months. ${{ better: 'That is better than the others.', worse: 'That is worse than the others.' }[verdict(g)] || 'That is no clear difference either.'}`)),
       h('div', { class: 'block' }, h('h2', { class: 'h3' }, `${LATER[set.later]} later, against all of them in the same months`), chart),
       dataTable([{ h: 'Level', v: r => r.at, c: r => r.name }, { h: 'Times', v: r => r.n, c: r => num(r.n), r: true }, { h: `${LATER[set.later]} later`, v: r => r.mean, c: r => h('span', { class: tone(r.mean) }, sign(r.mean)), r: true }, { h: 'All of them', v: r => r.all, c: r => sign(r.all), r: true }, { h: 'Difference', v: r => r.over, c: r => h('span', { class: tone(r.over) }, sign(r.over)), r: true }, { h: 'Chance', v: r => r.range?.[0] ?? 0, c: r => h('span', { class: 'nowrap' }, r.range ? `${sign(r.range[0])} to ${sign(r.range[1])}` : 'too few months'), r: true }, { h: 'Beat the average', v: r => r.won, c: r => `${Math.round(100 * r.won)}%`, r: true }], rows, { sort: 0, desc: false, limit: 5 }),
       note('“Chance” is where 95% of the averages fall when whole stretches of months are drawn again a thousand times. A difference counts only when the whole range is on one side of zero. Several levels and three lengths stand side by side here, so one of them can look special by luck.'),
@@ -63,7 +67,9 @@ export function lookBack(d) {
 const PART = ['Against its average', 'Within its year', 'Its last two weeks', 'How calm it was'];
 const counting = d => h('details', { class: 'panel' }, h('summary', {}, 'How the number is worked out, and how exact it is'), h('div', { class: 'stack' },
   h('p', {}, `Four parts of its price: ${Object.values(PARTS).map(([w, , t], i) => `${PART[i].toLowerCase()} (${Math.round(100 * w / 63)}%), ${t}`).join('; ')}. RSI is a usual measure of how much larger the rises were than the falls. What insiders and funds do is not in it. That stands on the page `, h('a', { href: '#agreement' }, 'Where they agree'), '.'),
-  h('p', {}, 'The prices come from lists that the SEC publishes about shares that were delivered late. They print a closing price, for most shares on about every second day, and appear two to five weeks later. Checked in December 2026 against the price of every day: half of these numbers were within 2 points and nine of ten within 9. The part about calm is the weakest one. A share with a price on fewer than a third of the days gets no exact number, and its own page then shows an estimate where it can. Shares under $2 and new listings have none. “Split by Nov 12?” next to a price says that it nearly halved or doubled in one step until that week. If that was a share split, the number is wrong.'),
+  d.source && h('p', {}, `Today’s numbers come from the daily closing prices that ${d.source} shows, up to ${date(d.day)}. They are collected about once an hour on trading days. While the market is open, the last one is the price at that moment. What came of buying at each level is worked out from the lists of the SEC described next.`),
+  h('p', {}, `${d.source ? 'The look back uses' : 'The prices come from'} lists that the SEC publishes about shares that were delivered late. They print a closing price, for most shares on about every second day, and appear two to five weeks later. Checked in December 2026 against the price of every day: half of these numbers were within 2 points and nine of ten within 9. The part about calm is the weakest one.`),
+  h('p', {}, 'A share with a price on fewer than a third of the days gets no exact number, and its own page then shows an estimate where it can. Shares under $2 and new listings have none. “Split by Nov 12?” next to a price says that it nearly halved or doubled in one step until that week. If that was a share split, the number is wrong.'),
   h('p', {}, `“Held by known funds” means among the ten largest positions of a well-known fund, or the shares that the most stock pickers own, or those with the most money of all managers, by the reports for the quarter to ${date(d.quarter)}. It is no promise that a company is good.`)));
 const PAST = d => h('p', { class: 'muted small' }, `Every company gets its number at the start of each month and is bought on the close of the day after: ${num(d.past.n)} readings of ${num(d.past.companies)} companies in ${d.past.months} months. Only companies count that known funds owned by the reports that were public at that time, so those that failed later are in it too. A share that stopped trading counts with its last price. Dividends and costs are left out on both sides. Not advice.`);
 

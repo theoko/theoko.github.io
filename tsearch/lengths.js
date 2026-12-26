@@ -38,7 +38,7 @@ export function lengths(text, today, now = Date.now()) {
   }
   // Months and hours to any day that the calendar knows
   if ((m = /^(?:how many )?(months|hours|minutes|seconds) (?:until|till|to|before) (.+)$/.exec(s)) || (m = /^ποσ(?:οι|εσ|α) (μηνεσ|ωρεσ|λεπτα|δευτερολεπτα) (?:ειναι |εμειναν |μενουν )?(?:μεχρι|ωσ|εωσ|για) (.+)$/.exec(s))) {
-    const d = dates(`days until ${m[2]}`, today) || dates(`πόσες μέρες μέχρι ${m[2]}`, today); if (d?.kind !== 'days' || d.days < 1) return null; const what = `${d.name ? `${tongue(gr).name(d.name)}, ` : ''}${long(d.date)}:`;
+    const d = dates(`days until ${m[2]}`, today) || dates(`πόσες μέρες μέχρι ${m[2]}`, today); if (d?.kind !== 'days' || d.days < 0) return null; if (!d.days) return d; const what = `${d.name ? `${tongue(gr).name(d.name)}, ` : ''}${long(d.date)}:`;
     if (/^(?:months|μηνεσ)$/.test(m[1])) return months(today, d.date, what, gr); const [unit, size] = /^(?:minutes|λεπτα)$/.test(m[1]) ? ['minute', 6e4] : /^(?:seconds|δευτερ)/.test(m[1]) ? ['second', 1e3] : ['hour', 36e5], n = Math.round((+new Date(d.date + 'T00:00') - now) / size); return n > 0 ? card(t('DATE', 'ΗΜΕΡΟΜΗΝΙΑ'), what, count(n, unit), t('Until the day begins, on your clock.', 'Μέχρι να αρχίσει η ημέρα, στο ρολόι σου.')) : null;
   }
   // The season that has begun already, and when one ends

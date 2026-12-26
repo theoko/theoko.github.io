@@ -6,229 +6,6 @@ X-WR-CALNAME:Greek events: New York
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1l5su4f-10mc2o9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T130000Z
-DTEND:20261224T160000Z
-SUMMARY:Forefeast of the Nativity of Christ 8:00 am Royal Hours - 9:30 am 
- Vesperal Liturgy of St. Basil the Great
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciation-nyc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:9g7cvg-1w96olw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T130000Z
-DTEND:20261224T143000Z
-SUMMARY:Great hours
-DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
-URL:http://www.stnicholasbabylon.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:g5jhn0-2j23lh@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T130000Z
-DTEND:20261224T163000Z
-SUMMARY:Great Hours
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:http://holytrinityhicksville.ny.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gyz2vl-1r2at6t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T130000Z
-DTEND:20261224T143000Z
-SUMMARY:Royal Hours of Christmas
-DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
-URL:https://www.thecathedralnyc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:kwx8ek-cmqpld@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T133000Z
-DTEND:20261224T153000Z
-SUMMARY:Royal Hours of Christmas (8:30am)\, Vesporal Divine Liturgy (9:30a
- m)
-DESCRIPTION:Archangel Michael Greek Orthodox Church
-URL:http://www.archangelmichaelchurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:nb00nc-i9mt8h@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T153000Z
-SUMMARY:Christmas Holy Hours
-DESCRIPTION:Cathedral of Saint Paul
-URL:https://www.stpaulhempstead.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:199mfsn-tkv6p7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T150000Z
-SUMMARY:Royal Hours
-DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1u9j3cf-106yzlt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T160000Z
-SUMMARY:Royal Hours of Christmas (No Holy Communion)
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:2naqg2-1ussf7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T143000Z
-DTEND:20261224T160000Z
-SUMMARY:Vesperal Divine Liturgy of St. Basil the Great
-DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
-URL:https://www.thecathedralnyc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1osb3wp-1xw83d6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T143000Z
-DTEND:20261224T160000Z
-SUMMARY:Vespers Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
-URL:http://www.stnicholasbabylon.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:v6bj0t-17piw62@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T160000Z
-DTEND:20261224T170000Z
-SUMMARY:Paraklesis to the Theotokos
-DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
-URL:http://www.stnicholasbabylon.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:5brfgl-1n5vvvq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T170000Z
-DTEND:20261224T190000Z
-SUMMARY:Great Hours
-DESCRIPTION:Great Hours\, 12 noon.\nSaint Demetrios Greek Orthodox Church\
- nThe organizer gave no end time. The two hours are a guess.
-URL:https://saint-demetrios.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1j5g3mt-19g1a9y@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T210000Z
-DTEND:20261224T220000Z
-SUMMARY:Christmas Eve (Great Hours of Christmas)
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://www.saintspyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1u4m1v7-7mvmq3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T220000Z
-DTEND:20261225T000000Z
-SUMMARY:Christmas Eve (Divine Liturgy of St. Basil the Great)
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://www.saintspyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1s88522-isf44y@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T220000Z
-DTEND:20261225T003000Z
-SUMMARY:Christmas Eve Liturgy
-DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:xdcbol-esfqak@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T220000Z
-DTEND:20261225T000000Z
-SUMMARY:Christmas Eve Vesperal Divine Liturgy
-DESCRIPTION:Cathedral of Saint Paul
-URL:https://www.stpaulhempstead.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1diiuhn-wprwnw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T220000Z
-DTEND:20261224T235500Z
-SUMMARY:Vespers with Divine Liturgy of St Basil the Great and Christmas Ca
- rols
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gp5bhx-1i690zl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T224500Z
-DTEND:20261225T013000Z
-SUMMARY:Feast of Christmas: Orthros & Divine Liturgy of St. Basil (Orthros
-  5:45pm\, Liturgy 7:00pm)
-DESCRIPTION:Archangel Michael Greek Orthodox Church
-URL:http://www.archangelmichaelchurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:gs6qmr-141a0im@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T224500Z
-DTEND:20261225T000000Z
-SUMMARY:Orthros of Christmas
-DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
-URL:https://www.thecathedralnyc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1pok9ic-12lfbb8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T010000Z
-SUMMARY:Great Vespers and Divine Liturgy
-DESCRIPTION:Saint Demetrios Greek Orthodox Church\nThe organizer gave no e
- nd time. The two hours are a guess.
-URL:https://saint-demetrios.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:k0yg92-yxuiqe@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T020000Z
-SUMMARY:Holy Nativity of Christ 6:00 pm Orthros\, 7:00 pm Divine Liturgy o
- f St. John Chrysostom
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciation-nyc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gvmlcu-dxcjrr@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T000000Z
-DTEND:20261225T023000Z
-SUMMARY:Hierarchical Divine Liturgy
-DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
-URL:https://www.thecathedralnyc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:13schxo-ozh52v@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T020000Z
-DTEND:20261225T053000Z
-SUMMARY:Christmas Service- Orthros and Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
-URL:http://www.stnicholasbabylon.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:19if9oq-11powde@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T020000Z
-DTEND:20261225T050000Z
-SUMMARY:Orthros and Liturgy of Christmas
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:http://holytrinityhicksville.ny.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1i7raax-yf26w7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T130000Z
@@ -237,16 +14,6 @@ SUMMARY:Orthros and Divine Liturgy - Nativity of our Lord and Savior Jesus
   Christ
 DESCRIPTION:Church of the Holy Resurrection
 URL:https://www.resurrectiongoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1f2on0b-14vx3mv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T131500Z
-DTEND:20261225T153000Z
-SUMMARY:Christmas Day - The Nativity of Our Lord and Savior\, Jesus Christ
-DESCRIPTION:Sts. Constantine and Helen Greek Orthodox Cathedral
-URL:https://stconstantinecathedral.org/event/24548475-2026-12-25-christmas
- -day-the-nativity-of-our-lord-and-savior-jesus-christ
 END:VEVENT
 BEGIN:VEVENT
 UID:173vn5l-15e5ncz@greek-community-events
@@ -266,20 +33,6 @@ SUMMARY:Christmas Day - Orthros 8:30am/Divine Liturgy 9:30am - FACILITIES
  CLOSED AFTER LITURGY
 DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1nq44ya-t80dz0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T133000Z
-DTEND:20261225T160000Z
-SUMMARY:Nativity of Our Lord Jesus Christ – Orthros & Divine Liturgy
-LOCATION:Transfiguration of Christ Greek Orthodox Church\, 38-05 98th Stre
- et\, Corona\, New York\, 11368
-DESCRIPTION:Orthros and Divine Liturgy celebrating the Nativity of Our Lor
- d and Savior Jesus Christ.\nTransfiguration of Christ Greek Orthodox Chur
- ch
-URL:https://transfigurationcorona.com/parish-calendar/nativity-of-our-lord
- -jesus-christ-orthros-divine-liturgy/
 END:VEVENT
 BEGIN:VEVENT
 UID:12sgal1-1o4utfa@greek-community-events
@@ -342,15 +95,6 @@ DESCRIPTION:St. Nicholas Greek Orthodox Church
 URL:https://stnicholaswtc.org/event/christmas-opening-hours-930am-2pm/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ogf51c-1nrrxip@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T143000Z
-DTEND:20261225T153000Z
-SUMMARY:The Nativity of our Lord (Orthros)
-DESCRIPTION:St. Nicholas Greek Orthodox Church
-URL:https://stnicholaswtc.org/event/the-nativity-of-our-lord-matins/
-END:VEVENT
-BEGIN:VEVENT
 UID:2ag6mc-1pn393z@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T144500Z
@@ -367,16 +111,6 @@ DTEND:20261225T170000Z
 SUMMARY:The Nativity of Christ (Divine Liturgy)
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.saintspyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1fxqppc-h7t10v@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T153000Z
-DTEND:20261225T163000Z
-SUMMARY:The Nativity of our Lord (Divine Liturgy of St. John Chrysostom)
-DESCRIPTION:St. Nicholas Greek Orthodox Church
-URL:https://stnicholaswtc.org/event/the-nativity-of-our-lord-divine-liturg
- y/
 END:VEVENT
 BEGIN:VEVENT
 UID:yebgoa-ziv9h1@greek-community-events
@@ -3310,6 +3044,33 @@ DTEND:20270207T190000Z
 SUMMARY:Godparents Brunch
 DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uqxkf8-1mz76zb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270208T134500Z
+DTEND:20270208T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
+URL:https://www.stparaskevi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11k3mvh-xo88x4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270208T143000Z
+DTEND:20270208T160000Z
+SUMMARY:1st Hour and Divine Liturgy- St Theodore the General
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
+URL:http://www.stnicholasbabylon.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:yerr9x-1ldutam@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270208T144500Z
+DTEND:20270208T154500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
+URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:hgng5p-rv5j5r@greek-community-events

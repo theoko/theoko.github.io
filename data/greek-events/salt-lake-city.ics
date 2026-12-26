@@ -6,64 +6,6 @@ X-WR-CALNAME:Greek events: Salt Lake City
 X-WR-TIMEZONE:America/Denver
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:tm1sm9-1gr69y8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T160000Z
-DTEND:20261224T180000Z
-SUMMARY:Orthros and Royal Hours of the Nativity of Christ
-LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
- \, USA
-DESCRIPTION:Saint Anna Greek Orthodox Church
-URL:https://www.stannautah.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1p6hpm5-13goqbi@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T170000Z
-DTEND:20261224T183000Z
-SUMMARY:PE only - Matins/Royal Hours of Nativity
-DESCRIPTION:Holy Trinity Cathedral
-URL:https://gocslc.org/holy-trinity-cathedral/
-END:VEVENT
-BEGIN:VEVENT
-UID:1p6hpm5-1mpir1n@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T170000Z
-DTEND:20261224T183000Z
-SUMMARY:PE only - Matins/Royal Hours of Nativity
-DESCRIPTION:Prophet Elias Greek Orthodox Church
-URL:https://gocslc.org/prophet-elias-church/
-END:VEVENT
-BEGIN:VEVENT
-UID:da7zsp-4lsan5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T000000Z
-DTEND:20261225T020000Z
-SUMMARY:Vesperal Divine Liturgy for the Nativity of Christ
-LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
- \, USA
-DESCRIPTION:Saint Anna Greek Orthodox Church
-URL:https://www.stannautah.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1pime18-rufi8m@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T010000Z
-DTEND:20261225T030000Z
-SUMMARY:PE - Vesperal Liturgy of St. Basil
-DESCRIPTION:Holy Trinity Cathedral
-URL:https://gocslc.org/holy-trinity-cathedral/
-END:VEVENT
-BEGIN:VEVENT
-UID:1pime18-pxlrqr@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T010000Z
-DTEND:20261225T030000Z
-SUMMARY:PE - Vesperal Liturgy of St. Basil
-DESCRIPTION:Prophet Elias Greek Orthodox Church
-URL:https://gocslc.org/prophet-elias-church/
-END:VEVENT
-BEGIN:VEVENT
 UID:12yxfbw-4eapef@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T160000Z

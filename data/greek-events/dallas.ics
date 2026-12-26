@@ -6,63 +6,13 @@ X-WR-CALNAME:Greek events: Dallas and Fort Worth
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:157lr91-1yv0cb6@greek-community-events
+UID:1txzlup-129duts@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T160000Z
-SUMMARY:Royal Hours of Nativity
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://stjohndfw.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:n0p411-1j93q54@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T150000Z
-DTEND:20261224T170000Z
-SUMMARY:Matins of the Nativity (S)
-LOCATION:13555 Hillcrest Road\, Dallas
-DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
- time. The two hours are a guess.
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Christmas Day
+DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitydallas.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gj0pty-1beb3k8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T150000Z
-DTEND:20261224T170000Z
-SUMMARY:Royal Hours and Vesperal Liturgy for the Nativity of Our Lord
-DESCRIPTION:St. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:afrse-fveix5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T230000Z
-DTEND:20261225T010000Z
-SUMMARY:Royal Hours (S)
-LOCATION:13555 Hillcrest Road\, Dallas
-DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
- time. The two hours are a guess.
-URL:https://www.holytrinitydallas.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ou9ba3-53th7p@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T000000Z
-DTEND:20261225T020000Z
-SUMMARY:Vesperal Liturgy of Saint Basil followed by Christmas Carols Conce
- rt
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://stjohndfw.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:1p35dtq-rndhfb@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T020000Z
-DTEND:20261225T040000Z
-SUMMARY:Festal Orthros and Divine Liturgy for the Nativity of Our Lord
-DESCRIPTION:St. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ypz3ti-1iwe98g@greek-community-events
@@ -81,17 +31,6 @@ DTEND:20261225T160000Z
 SUMMARY:Orthros and Divine Liturgy 8:00 am
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://stjohndfw.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:16p4284-1tvmhis@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T153000Z
-DTEND:20261225T173000Z
-SUMMARY:Orthros (S)
-LOCATION:13555 Hillcrest Road\, Dallas
-DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
- time. The two hours are a guess.
-URL:https://www.holytrinitydallas.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:194jpwh-1om37nl@greek-community-events
@@ -667,15 +606,6 @@ DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:1jexoz6-kcey34@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T140000Z
-DTEND:20270118T033000Z
-SUMMARY:GOYA Basketball Tournament - January 15-17\, 2027
-DESCRIPTION:St. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:vio6fc-kcey34@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T140000Z
@@ -714,6 +644,15 @@ SUMMARY:Divine Liturgy
 DESCRIPTION:Also streaming at https://www.facebook.com/stjohndfw\nSaint Jo
  hn the Baptist Greek Orthodox Church
 URL:https://stjohndfw.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1buz18c-8nohbq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T153000Z
+DTEND:20270118T030000Z
+SUMMARY:GOYA Basketball Tournament - January 15-17\, 2027
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:2fw2br-yf4ago@greek-community-events

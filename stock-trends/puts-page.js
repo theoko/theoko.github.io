@@ -1,6 +1,6 @@
 // The put finder: puts under what insiders paid, with odds from how much each share moved over the last year.
 import { h, fill } from '../assets/lib/dom.js';
-import { loadData } from '../assets/lib/data.js'; import { marketDay } from '../assets/lib/day.js';
+import { loadData } from '../assets/lib/data.js'; import { moves as loadMoves } from './gauge-page.js'; import { marketDay } from '../assets/lib/day.js';
 import { finder, put, LEVELS } from './puts.js';
 import { ask, leapsFile } from './results-live.js'; import { record, warn } from './results.js';
 
@@ -43,7 +43,7 @@ function card({ g, m, K }, { title }) {
 /** The answers for the cards that are shown, four companies at a time. */
 let line = [], timer = 0; const results = k => new Promise(ok => { line.push([k, ok]); clearTimeout(timer); timer = setTimeout(() => { const l = line; line = []; const file = leapsFile(); ask(l.map(x => x[0]), async (k, a) => { const f = await file; for (const [n, ok] of l) if (n === k) ok([a, f]); }); }, 30); });
 const about = moves => h('div', { class: 'panel stack' }, h('h2', { class: 'h3' }, 'Where the numbers come from'),
-  h('p', {}, `These are not market quotes, because quotes for stock options cannot be shown here for free. Each put is priced with the Black-Scholes formula from two things: how much the share moved between ${day(moves.days[0])} and ${day(moves.days[1])}, in closing prices that the SEC publishes, and what the insiders paid, taken as today’s price.`),
+  h('p', {}, `These are not market quotes, because quotes for stock options cannot be shown here for free. Each put is priced with the Black-Scholes formula from two things: how much the share moved between ${day(moves.days[0])} and ${day(moves.days.at(-1))}, in closing prices ${moves.source ? `from ${moves.source}` : 'that the SEC publishes'}, and what the insiders paid, taken as today’s price.`),
   h('p', {}, 'So use it as a yardstick. Look up the same put at your broker and type its bid. The card then says whether the market pays more or less than last year’s movement justifies.'),
   h('p', {}, h('a', { href: '#backtest=puts' }, 'Did these odds hold?'), ' Five years of insider purchases with a put sold on each one.'),
   h('p', {}, 'You choose the risk and the page finds the strike. The chance of being at a loss at some point before the end is larger than the chance of ending there. Results can move a share far more than a normal month, so each card says whether they are expected before the put ends and how far the share went on the last ones. '), h('p', {}, 'That day is an estimate from the day a year ago. The move goes from the last price before the results to the first one after them. The SEC prints a price for about every second day, so it often covers two or three days. Not investment advice.'));
@@ -56,7 +56,7 @@ export async function puts(host, tools) {
   fill(host, h('div', { class: 'panel filters' }, FILTERS.map(pick)), out);
   async function run() {
     const mine = ++turn; let groups, moves;
-    try { [groups, moves] = await Promise.all([tools.groups(set.filed), loadData('backtest/moves.json')]); } catch { if (mine === turn) fill(out, h('div', { class: 'note bad' }, 'The filings or the price history did not load. Check your connection and try again.')); return; }
+    try { [groups, moves] = await Promise.all([tools.groups(set.filed), loadMoves()]); } catch { if (mine === turn) fill(out, h('div', { class: 'note bad' }, 'The filings or the price history did not load. Check your connection and try again.')); return; }
     if (mine !== turn) return;
     const bought = groups.filter(g => g.t && g.v >= set.min), l = finder(bought, moves, { days: set.days, risk: set.risk }).sort(ORDER[set.sort]);
     fill(out, h('p', { class: 'muted' }, `${l.length} of the ${bought.length} companies whose insiders bought. ${bought.length > l.length ? 'The rest cost under $2, have too few prices in the last year, changed too much, or have a put worth less than 5 cents.' : ''}`),

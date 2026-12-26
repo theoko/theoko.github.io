@@ -79,7 +79,8 @@ export const byDay = found => { const m = new Map(); for (const e of found) m.se
 export function closedOn(day, next) {
   if (!next) return day; let t = ms(next) - DAY; while (new Date(t).getUTCDay() % 6 === 0) t -= DAY; const d = new Date(t), n = d.getUTCDate(), w = d.getUTCDay(); return (d.getUTCMonth() === 9 && w === 1 && n > 7 && n < 15) || (d.getUTCMonth() === 10 && (n === 11 || (n === 10 && w === 5) || (n === 12 && w === 1))) ? d.toISOString().slice(0, 10) : day;
 }
-/** The last closing price of a share that the SEC has published, with its day: { price, day, lo, hi }. Null when the day cannot be told from the list of trading days. */
+/** The last closing price of a share that was collected, with its day: { price, day, lo, hi }. Null when the day cannot be told. The SEC's file names only its first and last day, so there the filing days are the calendar. */
 export function lastClose(moves, ticker, days) {
-  const m = moves?.v?.[symbolOf(ticker)]; if (!m) return null; const l = [...days].sort(), at = l.indexOf(moves.days[1]) - m[2]; return at >= 0 && l[at] ? { price: m[1], day: closedOn(l[at], l[at + 1]), lo: m[3], hi: m[4] } : null;
+  const m = moves?.v?.[symbolOf(ticker)]; if (!m) return null; const full = moves.days.length > 2, l = full ? moves.days : [...days].sort(), at = l.indexOf(moves.days.at(-1)) - m[2];
+  return at >= 0 && l[at] ? { price: m[1], day: full ? l[at] : closedOn(l[at], l[at + 1]), lo: m[3], hi: m[4] } : null;
 }

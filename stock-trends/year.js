@@ -65,5 +65,10 @@ export function yearOf(file, ticker, house = [], recent = null) {
   const list = at.slice(first), known = list.filter(x => x.price), a = known[0].price, z = known.at(-1).price, low = known.reduce((m, x) => (x.price < m.price ? x : m)), high = known.reduce((m, x) => (x.price > m.price ? x : m));
   return { list, from: known[0], to: known.at(-1), change: z / a - 1, low, high };
 }
+/** The trades in shares of House members, one row for each: { t, b, d, who }. files: the reports of whole years, daily: the reports read through the day, which count once. */
+export function houseRows(files, daily) {
+  const now = daily?.filings || {}, rows = files.flatMap(j => Object.entries(j?.filings || {}).filter(([id, x]) => x.rows && !Object.hasOwn(now, id)).flatMap(([, x]) => x.rows.map(([t, b, d]) => ({ t, b, d, who: x.name }))));
+  return [...rows, ...Object.values(now).flatMap(x => (x.trades || []).filter(t => t.ticker && (t.kind === 'ST' || !t.kind) && t.side !== 'Exchange').map(t => ({ t: t.ticker, b: t.side === 'Buy' ? 1 : 0, d: t.date, who: x.name })))];
+}
 /** The price of a week, on a straight line between its neighbours where none was printed. */
 export function between(list, w) { if (list[w].price) return list[w].price; let a = w, b = w; while (a >= 0 && !list[a].price) a--; while (b < list.length && !list[b].price) b++; return a < 0 ? list[b].price : b >= list.length ? list[a].price : list[a].price + (list[b].price - list[a].price) * (w - a) / (b - a); }

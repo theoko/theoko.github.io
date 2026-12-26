@@ -1,0 +1,181 @@
+name: Refresh filings
+
+on:
+  # Form 4s come in through the trading day. EDGAR's daily index for that day is out around 10 p.m. New York time.
+  schedule:
+    - cron: "7,22,37,52 6-21 * * 1-5"
+      timezone: America/New_York
+    - cron: "22 22,23 * * 1-5"
+      timezone: America/New_York
+    - cron: "22 0 * * 2-6"
+      timezone: America/New_York
+  # Timed runs come late or not at all, so every finished Refresh data starts this one too.
+  workflow_run:
+    workflows: [Refresh data]
+    types: [completed]
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    name: Public filings
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    concurrency:
+      group: refresh-stock-trends-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install PDF tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils unzip
+      - name: Collect
+        id: collect
+        continue-on-error: true
+        env:
+          SEC_CONTACT: ${{ vars.SEC_CONTACT }}
+        run: node scripts/stock-trends.mjs --live --days 5 --minutes 20 --only insiders,congress,lobbying,news
+      - name: Treasury yields of a day that is over
+        id: rates
+        continue-on-error: true
+        run: node scripts/rates.mjs --live
+      - name: Open every page with it
+        id: open
+        continue-on-error: true
+        run: node scripts/open-pages.mjs
+      - name: Save what changed
+        if: steps.collect.outcome != 'skipped' && steps.open.outputs.broken != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data/stock-trends && git add data/stock-trends data/rates
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -q -m "chore(data): refresh public filings"
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            git rebase --abort 2>/dev/null || true; sleep $((i * 4))
+          done
+          echo "::error::The collected data could not be pushed"; exit 1
+      - name: Report a failed collector or a broken page
+        if: steps.collect.outcome == 'failure' || steps.rates.outcome == 'failure' || steps.open.outcome == 'failure'
+        run: exit 1
+
+  prices:
+    # Its own job: a source that does not answer holds up nothing else.
+    name: Share prices
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    concurrency:
+      group: refresh-live-prices
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Collect
+        id: closes
+        continue-on-error: true
+        run: node scripts/closes.mjs --minutes 30
+      - name: Open every page with it
+        id: open
+        continue-on-error: true
+        run: node scripts/open-pages.mjs
+      - name: Save what changed
+        if: steps.closes.outcome == 'success' && steps.open.outputs.broken != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f data/backtest/live.json ]; then git add data/backtest/live.json; fi
+          if [ -f data/backtest/steps-live.json ]; then git add data/backtest/steps-live.json; fi
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -q -m "chore(data): refresh share prices"
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            git rebase --abort 2>/dev/null || true; sleep $((i * 4))
+          done
+          echo "::error::The collected prices could not be pushed"; exit 1
+      - name: Report a failed collector or a broken page
+        if: steps.closes.outcome == 'failure' || steps.open.outcome == 'failure'
+        run: exit 1
+
+  home:
+    name: Home page
+    needs: collect
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/home.mjs
+      - id: open
+        continue-on-error: true
+        run: node scripts/open-pages.mjs
+      - name: Save what changed
+        if: steps.open.outputs.broken != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/home
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -q -m "chore(data): refresh home page"
+          git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"
+      - name: Report a broken page
+        if: steps.open.outcome == 'failure'
+        run: exit 1
+
+  publish:
+    needs: [collect, prices, home]
+    if: always() && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+  next:
+    # Starts the next run itself. A newer run replaces the one that is waiting, so there is never more than one chain.
+    name: Next run
+    needs: [collect, prices, home, publish]
+    if: always() && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions:
+      contents: read
+      actions: write
+    concurrency:
+      group: next-filings-run
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - id: next
+        run: node scripts/next-run.mjs | tee -a "$GITHUB_OUTPUT"
+      - if: steps.next.outputs.wait != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WAIT: ${{ steps.next.outputs.wait }}
+        run: sleep "$WAIT" && gh workflow run refresh-filings.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"

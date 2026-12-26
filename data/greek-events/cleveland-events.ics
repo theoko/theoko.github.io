@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Cleveland
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1gzd40c-q43phv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T003000Z
-DTEND:20261225T020000Z
-SUMMARY:Christmas Eve Reception
-DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
-URL:https://www.stsconstantine.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1u7qar2-12eflbs@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270102

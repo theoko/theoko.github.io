@@ -6,42 +6,6 @@ X-WR-CALNAME:Greek events: Worcester
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:as84h-1c13a59@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T133000Z
-DTEND:20261224T160000Z
-SUMMARY:Great Hours Christmas Eve
-DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
-URL:https://spyridoncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:199mfsn-hp3f7p@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T140000Z
-DTEND:20261224T150000Z
-SUMMARY:Royal Hours
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
-URL:https://www.schwebster.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:x6b4qw-1ix4aq0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T220000Z
-DTEND:20261225T000000Z
-SUMMARY:Christmas Liturgy
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
-URL:https://www.schwebster.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1a2tf62-re2lw2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261224T220000Z
-DTEND:20261224T233000Z
-SUMMARY:Vespers Liturgy St. Basil
-DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
-URL:https://spyridoncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:lbvzg2-1vuzq9m@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261225T133000Z

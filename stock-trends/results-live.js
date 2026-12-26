@@ -2,7 +2,7 @@
 import { getJson } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
 import { marketDay } from '../assets/lib/day.js';
-import { nextResults, quarters } from './following.js';
+import { nextResults, quarters } from './following.js'; import { livePrices } from './gauge-page.js';
 
 const KEY = 'stock-trends:results', FRESH = 20 * 36e5, MOST = 300;
 const kept = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
@@ -25,5 +25,8 @@ export async function ask(ks, each = () => {}) {
   await Promise.all(Array.from({ length: 4 }, async () => { while (todo.length) { const k = todo.shift(), x = await one(k); if (x) answers[k] = x; else failed.push(k); each(k, x); } }));
   return { answers, failed };
 }
-/** How far the shares went in their largest steps of the last year, from the closing prices of the SEC. */
-export const leapsFile = () => loadData('backtest/steps.json').catch(() => null);
+/** How far the shares went in their largest steps of the last year, from daily closes, or from the prices of the SEC while those reach further. */
+export const leapsFile = async () => {
+  const file = f => loadData(`backtest/${f}.json`).catch(() => null), [sec, now] = await Promise.all([file('steps'), livePrices()]);
+  return (now?.steps && !(sec?.dates.at(-1) >= now.steps) && await file('steps-live')) || sec;   // asked for only when the prices say that it is there
+};

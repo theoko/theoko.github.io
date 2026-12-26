@@ -32,13 +32,13 @@ export class Large {
   /** The first pages of a search, as the page lists them, while the pages of this site still load. */
   async early(q) { const el = greek(q), { hits } = await this.wide.early(q); return hits.map(d => inGreek({ ...clean(d), i: -1, far: true }, el)); }
   /** { hits, marks, engine, raw, told }: the results of a search, as the page lists them. A page that this site has itself keeps its place in the map and its links there, with the newer text. What answers a question for the most of something is said in English, because only there the sentences are understood.
-   *  `name`: whose website the search is for. When the page that is called so has one, `door` is that page and the others are those for the name. */
+   *  `name`: whose website the search is for. When the page that is called so has one, `door` is that page. It stands first, before the others for the name. */
   async search(q, { name = '', ...o } = {}) {
-    const t = performance.now(), own = name ? await this.wide.search(name, o) : null, r = this.site(own, name, q) ? own : await this.wide.search(q, o), known = calls(r.hits[0]?.d.site, r === own ? name : q), hits = r.hits.map(x => { const { core, ...d } = clean(x.d); return { ...x, d: inGreek(core ? { ...core, b: d.b, g: d.g, time: d.time, page: d.page, site: d.site } : { ...d, i: -1, far: true }, r.el) }; });
-    return { ...r, hits, door: r === own ? hits[0].d : null, known, called: r.called || known, raw: r.ask ? r.hits : r.hits.map(x => ({ ...x, d: inGreek(clean(x.d), r.el) })).filter(x => !meanings(x.d.b)), told: this.told(r, Math.max(0.01, (performance.now() - t) / 1000)), lost: this.lost(r) };
+    const t = performance.now(), own = name ? await this.wide.search(name, o) : null, at = this.site(own, name, q), r = at ? { ...own, hits: [at, ...own.hits.filter(h => h !== at)] } : await this.wide.search(q, o), known = calls(r.hits[0]?.d.site, at ? name : q), hits = r.hits.map(x => { const { core, ...d } = clean(x.d); return { ...x, d: inGreek(core ? { ...core, b: d.b, g: d.g, time: d.time, page: d.page, site: d.site } : { ...d, i: -1, far: true }, r.el) }; });
+    return { ...r, hits, door: at ? hits[0].d : null, known, called: r.called || known, raw: r.ask ? r.hits : r.hits.map(x => ({ ...x, d: inGreek(clean(x.d), r.el) })).filter(x => !meanings(x.d.b)), told: this.told(r, Math.max(0.01, (performance.now() - t) / 1000)), lost: this.lost(r) };
   }
-  /** Is the first page the one with that name, or the one whose website is called so? What is itself called like the whole search is no website of something: World Heritage Site. */
-  site(r, name, q) { const d = r?.hits[0]?.d, as = words(q).join(' '); return !!d?.site && (r.called || calls(d.site, name)) && ![d.t, d.e].some(t => t && words(t).join(' ') === as); }
+  /** The page with that name, when it has a website. When it has none, or is only one of several things with that name, as brackets in its title say, it is the best known one of those whose website is called so: of Tesla the company and not the inventor, and of Outlook the mail and not a magazine. Null when there is none. What is itself called like the whole search is no website of something: World Heritage Site. */
+  site(r, name, q) { const l = (r?.hits || []).filter(h => h.d.site && (h.called || calls(h.d.site, name))), c = l.find(h => h.called), h = c && !/\(/.test(c.d.t) ? c : l.sort((a, b) => b.parts.rank - a.parts.rank)[0], as = words(q).join(' '); return h && ![h.d.t, h.d.e].some(t => t && words(t).join(' ') === as) ? h : null; }
   /** The line over the results: what they were chosen from. When the host of the less known pages did not answer, they were not among it. */
   told({ index, silent, el }, s) {
     const { pages, at, others } = basis(index.now), none = silent && others, n = none ? pages - others.pages : pages, of = asOf({ at, others: none ? null : others }, el);
@@ -46,8 +46,8 @@ export class Large {
   }
   /** What was not searched, for the end of that line. It is said over an empty list too. */
   lost({ index, silent, el }) { const { others } = basis(index.now) || {}; return !silent || !others ? '' : el ? `. Το ευρετήριο με τις ${others.pages.toLocaleString('el-GR')} λιγότερο γνωστές σελίδες δεν απάντησε.` : `. The index of ${nf(others.pages)} less known pages did not answer.`; }
-  /** Does a page among the results have each of these words? The name of its website is one that its text need not have. */
-  has(r, words) { return r.known || (r.hits.length > 0 && words.every(w => r.engine.pages(r.engine.stem(w)).length > 0)); }
+  /** Does a page among the results have each of these words? What it is also called, or its website, is one that its text need not have. */
+  has(r, words) { return r.known || !!r.door || (r.hits.length > 0 && words.every(w => r.engine.pages(r.engine.stem(w)).length > 0)); }
   /** The panel about a page that only the large index has, built like the one of the other pages. `el`: the search was in Greek. */
   panel(d, { live, go, open, index, el = false }) {
     const say = (en, gr) => (el ? gr : en), num = n => n.toLocaleString(el ? 'el-GR' : 'en-US'), about = h('span', {}, d.el ? say('From Wikipedia in Greek', 'Από τη Βικιπαίδεια') : say('From Wikipedia', 'Από τη Βικιπαίδεια στα αγγλικά')), en = d.en || (!d.el && d.t), pic = en && h('div', { class: 'pic' }), rel = h('div', { class: 'rel', hidden: true }), lang = d.el ? 'el' : null;

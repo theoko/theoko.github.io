@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { between, daysBack, files, insiderWeeks, letterOf, quarterEnd, weekly, weekOf, weeks, yearOf } from '../stock-trends/year.js'; import { Moves } from '../stock-trends/puts.js'; import { tellSold } from '../stock-trends/sales.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { between, daysBack, files, insiderWeeks, letterOf, quarterEnd, weekly, weekOf, weeks, yearOf, houseRows } from '../stock-trends/year.js'; import { Moves } from '../stock-trends/puts.js'; import { tellSold } from '../stock-trends/sales.js';
 const E = ['2026-01-09', '2026-01-16', '2026-01-23', '2026-01-30'];
 test('year: weeks end on the last day, and each takes the last price printed in it', () => {
   assert.deepEqual(weeks(12), [1, 6, 11]); assert.deepEqual(weekly([1, 2, 3, 0, 4, 0, 0, 0, 0, 0, 0, 0]), [2, 4, 0]); assert.deepEqual(weekly([]), []); assert.deepEqual(weekly([0, 123.456, 0, 0, 0, 0, 0]), [123.5, 0]);
@@ -46,4 +46,11 @@ test('the day of each price: how many trading days before the end of its week it
   // From the files of the SEC, where a price belongs to the trading day before the one of its line. The second share is printed on two days of every five.
   const m = new Moves(), days = Array.from({ length: 251 }, (_, i) => new Date(Date.UTC(2026, 0, 2 + i)).toISOString().slice(0, 10).replaceAll('-', '')), line = (d, id, t, i) => `${d}|${id}|${t}|1|MADE UP|${i % 2 ? '20.20' : '20.00'}`; m.add([...days.map((d, i) => line(d, '000000001', 'EVERY', i)), ...days.map((d, i) => line(d, '000000002', 'SOME', i >> 1)).filter((_, i) => i % 5 === 1 || i % 5 === 3)].join('\n'));
   const y = m.done().year; assert.equal(y.weeks.length, 50); assert.equal(y.b.EVERY, '0'.repeat(50)); assert.equal(y.b.SOME, '2'.repeat(50)); assert.equal(y.v.SOME.length, 50);
+});
+
+test('reports of House members read today join those of the year, and each counts once', () => {
+  const year = [{ filings: { a: { name: 'Sample One', rows: [['AAA', 1, '2026-11-02', 1001]] }, b: { name: 'Sample Two', rows: [['BBB', 0, '2026-11-03', 1001]] }, c: { gone: 1 } } }, null];
+  const t = (ticker, side, kind) => ({ ticker, side, kind, date: '2026-12-10', lo: 1001 }), daily = { filings: { b: { name: 'Sample Two', trades: [t('BBB', 'Sell', 'ST')] }, d: { name: 'Sample Three', trades: [t('CCC', 'Buy', 'ST'), t('CCC', 'Buy', 'OP'), t('CCC', 'Exchange', 'ST'), t(null, 'Buy', 'ST'), t('DDD', 'Buy', null)] } } };
+  assert.deepEqual(houseRows(year, daily).map(r => [r.t, r.b, r.d, r.who]), [['AAA', 1, '2026-11-02', 'Sample One'], ['BBB', 0, '2026-12-10', 'Sample Two'], ['CCC', 1, '2026-12-10', 'Sample Three'], ['DDD', 1, '2026-12-10', 'Sample Three']]);
+  assert.deepEqual(houseRows(year, null).map(r => r.t), ['AAA', 'BBB']);
 });

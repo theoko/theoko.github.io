@@ -6,16 +6,6 @@ X-WR-CALNAME:Greek festivals\, parades and dances
 X-WR-TIMEZONE:UTC
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1eif8ws-53th7p@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T000000Z
-DTEND:20261225T020000Z
-SUMMARY:Dallas and Fort Worth: Vesperal Liturgy of Saint Basil followed by
-  Christmas Carols Concert
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://stjohndfw.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:1u4cfyr-1bbzal@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T230000Z
