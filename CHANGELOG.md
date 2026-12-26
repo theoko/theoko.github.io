@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 4.37.0 (2026-12-26)
+
+- Dev Env AI: 240 everyday questions have an answer of their own with the commands for your system, 105 before: repairs in Git, files and folders, PDF, pictures and video, ports, a server with nginx and https, databases, packages and publishing them
+- A question that it does not know gets up to three answers that come near, as buttons. In Greek the whole reply is in Greek
+- A port in the question goes into the commands: "run react on port 5000"
+- The .gitignore of a project on Windows gets its lines from a command that PowerShell knows
+
 ## 4.36.0 (2026-12-26)
 
 - Supportbot: a question to your own document gets its answer above the text far more often. Besides a figure this is now a cell of a table, a password, a code or the number of a policy, or the sentence that speaks of the question, always word for word
