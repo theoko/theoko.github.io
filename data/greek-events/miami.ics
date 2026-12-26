@@ -205,6 +205,15 @@ DESCRIPTION:Saint Andrew Greek Orthodox Church
 URL:https://standrewfl.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1j6ux4b-a84srq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T230000Z
+DTEND:20270107T003000Z
+SUMMARY:Paraklesis Service - Prayers for Rev. Fr. Theodore
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:37n3u9-si3d5q@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T000000Z
@@ -264,6 +273,15 @@ DESCRIPTION:Saint Andrew Greek Orthodox Church
 URL:https://standrewfl.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:128uhm0-1qr567l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T230000Z
+DTEND:20270115T003000Z
+SUMMARY:Paraklesis Service - Prayers for Rev. Fr. Theodore
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:8lrxzd-a31tqa@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T000000Z
@@ -314,10 +332,10 @@ DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox
 URL:https://standrewfl.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:16vfczv-1yfl58q@greek-community-events
+UID:1dl1xko-1phk1ut@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270120T230000Z
-DTEND:20270121T003000Z
+DTSTART:20270121T230000Z
+DTEND:20270122T003000Z
 SUMMARY:Paraklesis Service - Prayers for Rev. Fr. Theodore
 DESCRIPTION:Saint Andrew Greek Orthodox Church
 URL:https://standrewfl.com/
@@ -373,15 +391,6 @@ DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox
 URL:https://standrewfl.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:ycmna2-17s8i63@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270127T230000Z
-DTEND:20270128T003000Z
-SUMMARY:Paraklesis Service - Prayers for Rev. Fr. Theodore
-DESCRIPTION:Saint Andrew Greek Orthodox Church
-URL:https://standrewfl.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:7z9785-b4s393@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270128
@@ -390,6 +399,15 @@ SUMMARY:Greek Festival
 LOCATION:2100 Yamato Road\, Boca Raton
 DESCRIPTION:Saint Mark Greek Orthodox Church
 URL:https://saintmarkboca.net/greek-festival/
+END:VEVENT
+BEGIN:VEVENT
+UID:1e70b0z-p94quq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T230000Z
+DTEND:20270129T003000Z
+SUMMARY:Paraklesis Service - Prayers for Rev. Fr. Theodore
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1e5mmth-18b2gwq@greek-community-events
@@ -442,15 +460,6 @@ DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox
 URL:https://standrewfl.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:vugxon-1bvmmda@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270203T230000Z
-DTEND:20270204T003000Z
-SUMMARY:Paraklesis Service - Prayers for Rev. Fr. Theodore
-DESCRIPTION:Saint Andrew Greek Orthodox Church
-URL:https://standrewfl.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:ctdk4e-18qjcdr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270204
@@ -458,6 +467,15 @@ DTEND;VALUE=DATE:20270208
 SUMMARY:Fort Lauderdale Greek Festival
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.org/fort-lauderdale-greek-festival
+END:VEVENT
+BEGIN:VEVENT
+UID:1t47x8u-1hmsgjb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270204T230000Z
+DTEND:20270205T003000Z
+SUMMARY:Paraklesis Service - Prayers for Rev. Fr. Theodore
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:j1vgnb-1uqbf6k@greek-community-events

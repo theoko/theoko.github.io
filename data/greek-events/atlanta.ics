@@ -250,10 +250,10 @@ DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644791
 END:VEVENT
 BEGIN:VEVENT
-UID:1m3ro6h-1129jkz@greek-community-events
+UID:1qvjpo7-1akgkvp@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270107T140000Z
-DTEND:20270107T150000Z
+DTSTART:20270107T133000Z
+DTEND:20270107T143000Z
 SUMMARY:Orthros-Synaxis of St. John the Baptist
 LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
@@ -458,6 +458,16 @@ DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644773
 END:VEVENT
 BEGIN:VEVENT
+UID:1xzfwx5-1q2nrei@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T230000Z
+DTEND:20270121T000000Z
+SUMMARY:Great Vespers
+LOCATION:Main Sanctuary
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
 UID:1lqyt1s-31ecs0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270121T132000Z
@@ -565,6 +575,16 @@ DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644598
 END:VEVENT
 BEGIN:VEVENT
+UID:1o51j4k-aug0iz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T230000Z
+DTEND:20270128T000000Z
+SUMMARY:Great Vespers
+LOCATION:Main Sanctuary
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
 UID:9cxe93-6w1n9j@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270128T132000Z
@@ -575,20 +595,20 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:196oq16-krglp4@greek-community-events
+UID:2dgrhw-14qjsse@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270128T140000Z
-DTEND:20270128T150000Z
+DTSTART:20270128T133000Z
+DTEND:20270128T143000Z
 SUMMARY:Orthros-St. Ephraim the Syrian
 LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:bxtz0c-1unmrju@greek-community-events
+UID:tms12h-1gegr9v@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270128T150000Z
-DTEND:20270128T160000Z
+DTSTART:20270128T143000Z
+DTEND:20270128T154500Z
 SUMMARY:Divine Liturgy-St. Ephraim the Syrian
 LOCATION:Main Sanctuary
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
@@ -633,20 +653,20 @@ DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644627
 END:VEVENT
 BEGIN:VEVENT
-UID:1cg0tm9-t3kvqj@greek-community-events
+UID:9vvqat-s9ix5n@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270130T134500Z
-DTEND:20270130T150000Z
+DTSTART:20270130T133000Z
+DTEND:20270130T143000Z
 SUMMARY:Orthros-Feast of the Three Hierarchs
 LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:f1ekzl-142j34r@greek-community-events
+UID:mxuaxc-1aqvi7a@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270130T150000Z
-DTEND:20270130T161500Z
+DTSTART:20270130T143000Z
+DTEND:20270130T154500Z
 SUMMARY:Divine Liturgy-Feast of the Three Hierarchs
 LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
@@ -745,20 +765,20 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:5uvoc0-31rgmx@greek-community-events
+UID:4g9drk-18edphp@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270202T134500Z
-DTEND:20270202T150000Z
+DTSTART:20270202T133000Z
+DTEND:20270202T144500Z
 SUMMARY:Orthros-Presentation of the Lord
 LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:1mbzsco-oma3pt@greek-community-events
+UID:17ap9cx-1ut9kyo@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270202T150000Z
-DTEND:20270202T163000Z
+DTSTART:20270202T144500Z
+DTEND:20270202T161500Z
 SUMMARY:Divine Liturgy-Presentation of the Lord
 LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church

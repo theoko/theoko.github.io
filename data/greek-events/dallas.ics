@@ -132,18 +132,6 @@ DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:1f57o6b-i3tr2k@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261230T010000Z
-DTEND:20261230T020000Z
-SUMMARY:Class: The Divine Liturgy\, the Mystery of Mysteries
-LOCATION:2020 NW 21st St\, Fort Worth\, TX\, 76164-7708
-DESCRIPTION:https://e.onrealm.org/events/af3a… ba-801a-b512013ef8aa/meet
- ings/13a8aa63-2f6c-45e8-a6c3-b512013ef8ae?from=news … Church ───
- ─────── Fr.\nSt. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:1vblgq7-hjzraw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T000000Z
@@ -294,6 +282,19 @@ DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:kz36wc-f2yl4x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:☦️ Eve of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/05/2027 Saints and Feast
+ s: Eve of the Theophany of Our Lord and Saviour Jesus Christ\; Martyrs Th
+ eopemptus and Theonas\; Syncletiki of Alexandria\; Gregory of Akrita\; Ap
+ ollinaria of Egypt Strict Fast Epistle Reading: I Corinthi\nSt. Demetrios
+  Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ki5x8d-i20q4w@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T140000Z
@@ -313,18 +314,6 @@ LOCATION:Description:https://www.facebook.com/stjohndfw
 DESCRIPTION:Description: https://www.facebook.com/stjohndfw\nSaint John th
  e Baptist Greek Orthodox Church
 URL:https://stjohndfw.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:j9msdy-t0dktd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T010000Z
-DTEND:20270106T020000Z
-SUMMARY:Class: The Divine Liturgy\, the Mystery of Mysteries
-LOCATION:2020 NW 21st St\, Fort Worth\, TX\, 76164-7708
-DESCRIPTION:https://e.onrealm.org/events/af3a… ba-801a-b512013ef8aa/meet
- ings/13a8aa63-2f6c-45e8-a6c3-b512013ef8ae?from=news … Church ───
- ─────── Fr.\nSt. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:dzytkx-mivkdv@greek-community-events
@@ -479,18 +468,6 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitydallas.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1mwsl1e-hkc51l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270113T010000Z
-DTEND:20270113T020000Z
-SUMMARY:Class: The Divine Liturgy\, the Mystery of Mysteries
-LOCATION:2020 NW 21st St\, Fort Worth\, TX\, 76164-7708
-DESCRIPTION:https://e.onrealm.org/events/af3a… ba-801a-b512013ef8aa/meet
- ings/13a8aa63-2f6c-45e8-a6c3-b512013ef8ae?from=news … Church ───
- ─────── Fr.\nSt. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:1gbboz-1lgx3lj@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270113T230000Z
@@ -628,18 +605,6 @@ DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:2fw2br-yf4ago@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270120T010000Z
-DTEND:20270120T020000Z
-SUMMARY:Class: The Divine Liturgy\, the Mystery of Mysteries
-LOCATION:2020 NW 21st St\, Fort Worth\, TX\, 76164-7708
-DESCRIPTION:https://e.onrealm.org/events/af3a… ba-801a-b512013ef8aa/meet
- ings/13a8aa63-2f6c-45e8-a6c3-b512013ef8ae?from=news … Church ───
- ─────── Fr.\nSt. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:thcpot-1tjd95d@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270120T230000Z
@@ -758,18 +723,6 @@ SUMMARY:Orthros & Divine Liturgy
 DESCRIPTION:Also streaming at https://www.facebook.com/stjohndfw\nSaint Jo
  hn the Baptist Greek Orthodox Church
 URL:https://stjohndfw.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:18h8d6l-1w78zl2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270127T010000Z
-DTEND:20270127T020000Z
-SUMMARY:Class: The Divine Liturgy\, the Mystery of Mysteries
-LOCATION:2020 NW 21st St\, Fort Worth\, TX\, 76164-7708
-DESCRIPTION:https://e.onrealm.org/events/af3a… ba-801a-b512013ef8aa/meet
- ings/13a8aa63-2f6c-45e8-a6c3-b512013ef8ae?from=news … Church ───
- ─────── Fr.\nSt. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:vnhucq-1ery6xe@greek-community-events
@@ -915,18 +868,6 @@ DESCRIPTION:Join with Google Hangouts: https://hangouts.google.com/hangout
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:r12uis-125tk1z@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270203T010000Z
-DTEND:20270203T020000Z
-SUMMARY:Class: The Divine Liturgy\, the Mystery of Mysteries
-LOCATION:2020 NW 21st St\, Fort Worth\, TX\, 76164-7708
-DESCRIPTION:https://e.onrealm.org/events/af3a… ba-801a-b512013ef8aa/meet
- ings/13a8aa63-2f6c-45e8-a6c3-b512013ef8ae?from=news … Church ───
- ─────── Fr.\nSt. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:lh1gdl-1k47lr1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270203T230000Z
@@ -1044,18 +985,6 @@ DTEND:20270207T190000Z
 SUMMARY:DOP: Save a Life Bake Sale (O)
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitydallas.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:chdx1x-nlm0si@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270210T010000Z
-DTEND:20270210T020000Z
-SUMMARY:Class: The Divine Liturgy\, the Mystery of Mysteries
-LOCATION:2020 NW 21st St\, Fort Worth\, TX\, 76164-7708
-DESCRIPTION:https://e.onrealm.org/events/af3a… ba-801a-b512013ef8aa/meet
- ings/13a8aa63-2f6c-45e8-a6c3-b512013ef8ae?from=news … Church ───
- ─────── Fr.\nSt. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:2q1uqt-bu52ak@greek-community-events

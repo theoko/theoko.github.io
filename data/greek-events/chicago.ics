@@ -171,6 +171,17 @@ DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
 URL:https://www.saintdemetrioselmhurst.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:owwej3-9b1ut6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T141500Z
+DTEND:20261227T161500Z
+SUMMARY:Sunday After Nativity - St. Stefanos the First-Martyr Orthros & Di
+ vine Liturgy
+DESCRIPTION:Saint Nectarios Greek Orthodox Church\nThe organizer gave no e
+ nd time. The two hours are a guess.
+URL:https://stnectariosgoc.ccbchurch.com/w_calendar.php
+END:VEVENT
+BEGIN:VEVENT
 UID:1etu27z-ef3sct@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T143000Z
@@ -370,10 +381,10 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:3j94lh-179ypen@greek-community-events
+UID:1mserpv-4owa2x@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261230T160000Z
-DTEND:20261230T200000Z
+DTSTART:20261230T220000Z
+DTEND:20261231T030000Z
 SUMMARY:Prosphoro Workshop
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/

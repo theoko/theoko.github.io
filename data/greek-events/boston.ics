@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Boston
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:fnkl9x-5df4ew@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:Liturgical Sunday School
-DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:j6twn8-172kyvv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T130000Z

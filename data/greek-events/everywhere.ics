@@ -715,6 +715,15 @@ URL:https://www.greekcommunity.org/blog/13th-annual-apokries-dinner-dance-
  fundraiser
 END:VEVENT
 BEGIN:VEVENT
+UID:y0xs82-4539p3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T000000Z
+DTEND:20270307T030000Z
+SUMMARY:Chicago: Apokreatiko Dinner
+DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
+URL:https://saintharalambosgoc.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1bmz1hp-14twthq@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270307T000000Z
@@ -752,6 +761,15 @@ DTEND;VALUE=DATE:20270313
 SUMMARY:Baltimore and Washington: Apokriatiko Glendi - GH
 DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vlqqh7-64svl3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Baltimore and Washington: Philoptochos Apokreatiko Event
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ejaoz3-1rfpk4f@greek-community-events

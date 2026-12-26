@@ -37,7 +37,7 @@ BEGIN:VEVENT
 UID:j6twn8-1pgv2ls@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T150000Z
-DTEND:20261227T161500Z
+DTEND:20261227T163000Z
 SUMMARY:Orthros
 LOCATION:Cathedral
 DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
@@ -263,10 +263,10 @@ DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterandpaulboulder.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:nzk5i2-l66k5i@greek-community-events
+UID:hhh39o-11xnmew@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270106T150000Z
-DTEND:20270106T161000Z
+DTSTART:20270106T145000Z
+DTEND:20270106T160000Z
 SUMMARY:Orthros
 DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
  l of Denver
@@ -350,19 +350,6 @@ LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
  0301\, United States
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterandpaulboulder.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1i08jc3-f21ntk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270109T210000Z
-DTEND:20270109T230000Z
-SUMMARY:Life After Death Women’s Book Study
-LOCATION:Assumption of the Theotokos\, 4610 East Alameda Avenue Denver\, C
- O\, 80246 United States
-DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
- l of Denver
-URL:https://www.assumptioncathedral.org/events/adult-tuesday-bible-study-5
- zs5z-j4d3f-e2bpe-xbxgx-a36xb-j6x2m-fs7sb-4mhjt-kgcfn-rb5gm
 END:VEVENT
 BEGIN:VEVENT
 UID:1dl7t9q-epg7y5@greek-community-events
