@@ -1,12 +1,12 @@
 // Who writes about a phrase: people, institutions and journals of its papers from OpenAlex, and the sites whose stories Hacker News read. No DOM here, so tests can import it.
-import { get, straight } from './engine.js';
+import { get, quoted, straight } from './engine.js';
 
 const E = encodeURIComponent, YEARS = 5, MOST = 6, failed = r => { throw new Error(r.error); };
 /** Quotes end a phrase, and commas and bars part the filters of OpenAlex, so a phrase holds none of them. */
 export const clean = q => straight(q).replace(/["\\,|]/g, ' ').replace(/\s+/g, ' ').trim();
 /** The first day that counts: five calendar years, the running one included. */
 export const since = (now = new Date()) => `${now.getUTCFullYear() - YEARS + 1}-01-01`;
-const about = (q, day) => `title_and_abstract.search:"${q}",from_publication_date:${day}`;
+const about = (q, day) => `title_and_abstract.search:${quoted(q, ' AND ')},from_publication_date:${day}`;
 
 /** The groups of one answer as { id, name, n }. One paper alone says nothing about who works on a subject, so two are the least. */
 export const groups = j => (j?.group_by || []).filter(g => /\/[AIS]\d+$/.test(g.key) && g.count > 1).map(g => ({ id: g.key.split('/').pop(), name: String(g.key_display_name), n: g.count })).slice(0, MOST);
@@ -32,7 +32,7 @@ const ASK = {
   people: async (q, day, o) => { const r = await papers(KINDS.people.by)(q, day, o); if (!r.rows.length) return r; const a = await get(`https://api.openalex.org/authors?filter=${E('ids.openalex:' + r.rows.map(x => x.id).join('|'))}&select=id,orcid,last_known_institutions&per-page=${MOST}`, o); // Where they work helps to tell two people with one name apart. Without it the list still stands.
     const at = new Map((a.ok ? a.data.results || [] : []).map(x => [String(x.id).split('/').pop(), x])); return { ...r, rows: r.rows.map(x => ({ ...x, at: at.get(x.id)?.last_known_institutions?.[0]?.display_name || '', orcid: /^https:\/\/orcid\.org\/[\dX-]+$/.test(at.get(x.id)?.orcid || '') ? at.get(x.id).orcid : '' })) }; },
   places: papers(KINDS.places.by), journals: papers(KINDS.journals.by),
-  sites: async (q, day, o) => { const r = await get(`https://hn.algolia.com/api/v1/search?query=${E(`"${q}"`)}&tags=story&hitsPerPage=1000&attributesToRetrieve=url,points&attributesToHighlight=&numericFilters=${E('created_at_i>=' + Date.parse(day + 'T00:00Z') / 1000)}`, o); return r.ok ? { rows: sites(r.data.hits), of: r.data.nbHits ?? 0 } : failed(r); },
+  sites: async (q, day, o) => { const r = await get(`https://hn.algolia.com/api/v1/search?query=${E(quoted(q))}&tags=story&hitsPerPage=1000&attributesToRetrieve=url,points&attributesToHighlight=&numericFilters=${E('created_at_i>=' + Date.parse(day + 'T00:00Z') / 1000)}`, o); return r.ok ? { rows: sites(r.data.hits), of: r.data.nbHits ?? 0 } : failed(r); },
 };
 /** Asks for all four lists. One that does not answer has an error and does not stop the others. */
 export async function who(phrase, { now = new Date(), ...o } = {}) {

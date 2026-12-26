@@ -101,5 +101,5 @@ test('Argus: every address of the older pages is still there, and the page count
 });
 test('Argus: a word fits also in writing that puts no spaces around it', () => {
   const fits = (p, t) => score({ source: 'wikipedia', title: 'X', about: t, weight: 0 }, { ...EMPTY, phrases: [p] }).score > 0; assert.ok(fits('ラーメン', '町のカップラーメンの店')); assert.ok(fits('인공지능', '새로운인공지능은')); assert.ok(fits('ארכאולוגיה', 'על הארכאולוגיה של העיר'));
-  assert.ok(!fits('ram', 'a program for the tram')); assert.ok(!fits('χώρος', 'οι χώροι')); assert.ok(fits('reef', 'two reefs'));
+  assert.ok(!fits('ram', 'a program for the tram')); assert.ok(fits('χώρος', 'οι χώροι')); assert.ok(!fits('χώρος', 'οι χοροί')); assert.ok(fits('reef', 'two reefs'));
 });

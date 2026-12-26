@@ -1,5 +1,5 @@
 // Where a subject comes from: the works that its papers cite in common, and newer papers that build on the same works without ever saying the phrase. From OpenAlex. No DOM here, so tests can import it.
-import { get } from './engine.js';
+import { get, parts, quoted } from './engine.js';
 import { clean, since } from './who.js';
 
 const E = encodeURIComponent, API = 'https://api.openalex.org/works?filter=', SAMPLE = 100, ASKED = 40, MOST = 10, LEAST = 3, id = x => String(x).split('/').pop(), failed = r => { throw new Error(r.error); };
@@ -24,10 +24,10 @@ export function kin(papers, ids) {
 export async function roots(phrase, { now = new Date(), ...o } = {}) {
   const q = clean(phrase), out = { of: 0, lists: 0, rows: [], missed: [], from: `${now.getUTCFullYear() - 1}-01-01` }; if (!q) return out;
   try {
-    const r = await get(`${API}${E(`title_and_abstract.search:"${q}",from_publication_date:${since(now)}`)}&per-page=${SAMPLE}&select=id,referenced_works`, o); if (!r.ok) failed(r); const s = shared(r.data.results); out.of = r.data.meta?.count ?? 0; out.lists = s.lists; if (!s.works.length) return out;
+    const r = await get(`${API}${E(`title_and_abstract.search:${quoted(q, ' AND ')},from_publication_date:${since(now)}`)}&per-page=${SAMPLE}&select=id,referenced_works`, o); if (!r.ok) failed(r); const s = shared(r.data.results); out.of = r.data.meta?.count ?? 0; out.lists = s.lists; if (!s.works.length) return out;
     const top = s.works.slice(0, ASKED), a = await get(`${API}${E('ids.openalex:' + top.map(x => x.id).join('|'))}&per-page=${ASKED}&select=id,doi,display_name,publication_year,cited_by_count,counts_by_year`, o); if (!a.ok) failed(a);
     const by = new Map((a.data.results || []).map(w => [id(w.id), { ...paper(w), recent: lately(w, +since(now).slice(0, 4)) }])), known = top.filter(x => by.get(x.id)?.title).map(x => ({ ...by.get(x.id), n: x.n })).map(x => ({ ...x, own: own(x.n, s.lists, out.of, x.recent) })); out.rows = known.slice(0, MOST);
-    if (known.length < LEAST) return out; const ids = telling(known), m = await get(`${API}${E(`cites:${ids.join('|')},from_publication_date:${out.from},title_and_abstract.search:!"${q}"`)}&per-page=100&sort=cited_by_count:desc&select=id,doi,display_name,publication_year,cited_by_count,referenced_works`, o);
+    if (known.length < LEAST) return out; const ids = telling(known), m = await get(`${API}${E(`cites:${ids.join('|')},from_publication_date:${out.from},title_and_abstract.search:!"${parts(q)[0]}"`)}&per-page=100&sort=cited_by_count:desc&select=id,doi,display_name,publication_year,cited_by_count,referenced_works`, o);
     out.missed = m.ok ? kin(m.data.results, ids) : { error: m.error };
   } catch (e) { return { error: e.message }; } return out;
 }

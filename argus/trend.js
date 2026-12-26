@@ -1,5 +1,5 @@
 // How much was written about a phrase, year by year: papers, Hacker News stories and views of its Wikipedia page. No DOM here, so tests can import it.
-import { get, straight } from './engine.js';
+import { get, quoted, straight } from './engine.js';
 
 const E = encodeURIComponent, BACK = 9, APART = 5;
 /** The years that are shown, the running one last. */
@@ -13,8 +13,8 @@ export const papers = (some, all, years) => years.map(y => { const n = some.get(
 export const views = (items, years) => { const m = new Map(); for (const x of items || []) { const y = +String(x.timestamp).slice(0, 4), a = m.get(y) || [0, 0]; m.set(y, [a[0] + x.views, a[1] + 1]); } return years.filter(y => m.has(y)).map(y => ({ y, n: m.get(y)[0], v: m.get(y)[0] / m.get(y)[1] })); };
 
 export const PLACES = {
-  papers: { name: 'Papers', unit: 'of every 100,000 papers of that year', source: 'OpenAlex', counted: true, ask: async (q, years, o) => { const url = f => `https://api.openalex.org/works?${f}group_by=publication_year`, [some, all] = await Promise.all([get(url(`filter=${E(`title_and_abstract.search:"${q}"`)}&`), o), whole(url(''), o)]); return some.ok ? papers(perYear(some.data), all, years) : failed(some); } },
-  stories: { name: 'Hacker News', unit: 'stories in that year', source: 'Hacker News', counted: true, ask: async (q, years, o) => { const r = await Promise.all(years.map(y => get(`https://hn.algolia.com/api/v1/search?query=${E(`"${q}"`)}&tags=story&hitsPerPage=0&numericFilters=${E(`created_at_i>=${at(y)},created_at_i<${at(y + 1)}`)}`, o))), bad = r.find(x => !x.ok); if (bad) failed(bad); return years.map((y, i) => ({ y, n: r[i].data.nbHits, v: r[i].data.nbHits })); } },
+  papers: { name: 'Papers', unit: 'of every 100,000 papers of that year', source: 'OpenAlex', counted: true, ask: async (q, years, o) => { const url = f => `https://api.openalex.org/works?${f}group_by=publication_year`, [some, all] = await Promise.all([get(url(`filter=${E(`title_and_abstract.search:${quoted(q, ' AND ')}`)}&`), o), whole(url(''), o)]); return some.ok ? papers(perYear(some.data), all, years) : failed(some); } },
+  stories: { name: 'Hacker News', unit: 'stories in that year', source: 'Hacker News', counted: true, ask: async (q, years, o) => { const r = await Promise.all(years.map(y => get(`https://hn.algolia.com/api/v1/search?query=${E(quoted(q))}&tags=story&hitsPerPage=0&numericFilters=${E(`created_at_i>=${at(y)},created_at_i<${at(y + 1)}`)}`, o))), bad = r.find(x => !x.ok); if (bad) failed(bad); return years.map((y, i) => ({ y, n: r[i].data.nbHits, v: r[i].data.nbHits })); } },
   views: { name: 'Wikipedia', unit: 'views a month of its page', source: 'Wikimedia', ask: async (q, years, o, lang) => {
     const p = await get(`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=pageprops&ppprop=disambiguation&titles=${E(q[0].toUpperCase() + q.slice(1))}`, o); if (!p.ok) failed(p); const page = p.data.query?.pages?.[0]; if (!page || page.missing || page.invalid || page.pageprops) return { none: page?.pageprops ? 'Wikipedia has several pages with this name.' : 'Wikipedia has no page with this name.' };
     const r = await get(`https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/${lang}.wikipedia/all-access/user/${E(page.title.replace(/ /g, '_'))}/monthly/${years[0]}010100/${years.at(-1)}123100`, o); return r.ok ? { rows: views(r.data.items, years), page: page.title } : r.error === 'not_found' ? { none: 'Wikimedia has no views for its page yet.' } : failed(r);
