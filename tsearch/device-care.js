@@ -39,7 +39,15 @@ export const CARE = [
       ['Free some room. With less than about 10% free the trouble begins.', 'Άδειασε χώρο. Με λιγότερο από περίπου 10% ελεύθερο αρχίζουν τα προβλήματα.'],
       ['Update the system and the apps.', 'Κάνε ενημέρωση το σύστημα και τις εφαρμογές.'],
       ['It began after a new app: remove the apps that you added last, one at a time, and restart after each.', 'Άρχισε μετά από καινούρια εφαρμογή: βγάλε μία μία όσες έβαλες τελευταία, με επανεκκίνηση κάθε φορά.'],
-      ['The last step is the factory reset, after a backup. It erases everything.', 'Τελευταία λύση η επαναφορά εργοστασιακών ρυθμίσεων, αφού κάνεις αντίγραφο ασφαλείας. Σβήνει τα πάντα.']] } } },
+      ['The last step is the factory reset, after a backup. It erases everything.', 'Τελευταία λύση η επαναφορά εργοστασιακών ρυθμίσεων, αφού κάνεις αντίγραφο ασφαλείας. Σβήνει τα πάντα.']] },
+    iphone: { list: true, t: ['A slow iPhone', 'Αργό iPhone'], from: [APPLE('an iPhone that is running slow', '102598')], steps: [
+      ['Pages and films load slowly: that is mostly the network. Try another Wi-Fi or mobile data.', 'Αργούν σελίδες και βίντεο: συνήθως φταίει το δίκτυο. Δοκίμασε άλλο Wi-Fi ή δεδομένα κινητής.'],
+      ['One app does not answer: close it with a swipe up and open it again.', 'Δεν ανταποκρίνεται μία εφαρμογή: κλείσ’ την σύροντας προς τα πάνω και άνοιξέ την ξανά.'],
+      ['Settings, General, iPhone Storage: keep at least 1 GB free.', 'Ρυθμίσεις, Γενικά, Χώρος αποθήκευσης iPhone: κράτα τουλάχιστον 1 GB ελεύθερο.'],
+      ['Turn off Low Power Mode when you do not need it: Settings, Battery. It slows some things down to save power.', 'Κλείσε την εξοικονόμηση ενέργειας (Low Power Mode) όταν δεν τη χρειάζεσαι: Ρυθμίσεις, Μπαταρία. Κόβει ταχύτητα για να κρατήσει η μπαταρία.'],
+      ['Very hot or very cold it slows down on purpose.', 'Όταν ζεσταθεί ή κρυώσει πολύ, κόβει ταχύτητα από μόνο του.'],
+      ['Settings, Battery, Battery Health: an old battery slows it down too, and can be changed.', 'Ρυθμίσεις, Μπαταρία, Υγεία μπαταρίας: και μια παλιά μπαταρία το καθυστερεί, και αλλάζεται.'],
+      ['Restart it.', 'Κάνε επανεκκίνηση.']] } } },
 
   { has: ['free|freeing|clear(?:ing)?|clean(?:ing)?(?: ?up)?|make|more|full|out|low|check|αδειασω|αδειαζω|ελευθερωσω|ελευθερωνω|αποδεσμευση|απελευθερωση|καθαρισω|καθαριζω|καθαρισμα|καθαρισμοσ|εκκαθαριση|γεματ(?:οσ|η|ο)|γεμισε', '(?:disk|drive|hard drive|hard disk|storage)? ?space|storage|disk|(?:hard|c) drive|χωρ(?:οσ|ο|ου)|αποθηκευτικ(?:οσ|ο) χωρ(?:οσ|ο)|δισκ(?:οσ|ο|ου)'], may: `${WHY}|up|almost|hard|drive|disk|storage|running|σκληρ(?:οσ|ο|ου)`, none: ['windows', /(?:hard|c) drive|disk|δισκ/], on: {
     windows: { t: ['Room on a Windows PC', 'Χώρος στον υπολογιστή με Windows'], from: [WINDOWS('free up drive space', 'windows/experience/storage-filemanagement/free-up-drive-space-in-windows')], steps: [

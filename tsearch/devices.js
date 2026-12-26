@@ -218,7 +218,7 @@ const ROWS = [
 
 /** Accounts, services and earphones: the same rule, with a name in the place of the device. */
 const NAMES = {
-  google: 'gmail|google(?: mail)?', apple: 'apple(?: id)?|icloud', facebook: 'facebook|fb', instagram: 'instagram|insta|ig', whatsapp: 'whats ?app',
+  google: 'gmail|google(?: mail)?', microsoft: 'microsoft|outlook|hotmail|windows live', apple: 'apple(?: id)?|icloud', facebook: 'facebook|fb', instagram: 'instagram|insta|ig', whatsapp: 'whats ?app',
   airpods: 'air ?pods?(?: ?(?:pro|max|\\d))*', netflix: 'netflix', spotify: 'spotify', prime: 'amazon prime(?: video)?|prime(?: video)?|amazon', disney: 'disney(?: ?plus)?', youtube: 'youtube(?: premium| music)*|yt premium', store: 'apple(?: (?:music|tv(?: plus)?|one|arcade|news))?|icloud(?: storage)?|app(?: ?store)?|apps|i ?phones?|ipad|ios',
 };
 const PASS = 'pass ?words?|passcode|account|login|κωδικ(?:ο|οσ|ου)(?: προσβασησ)?|λογαριασμ(?:ο|οσ|ου)', GONE = 'delet(?:e|ing)|clos(?:e|ing)|deactivat(?:e|ing)|remov(?:e|ing)|disable|διαγραφη|διαγραψω|διαγραφω|σβησω|σβηνω|κλεισω|απενεργοποιησ(?:η|ω)', UNTIL = ['It works until the end of the time you have paid for.', 'Δουλεύει μέχρι το τέλος του διαστήματος που έχεις πληρώσει.'];
@@ -246,7 +246,12 @@ const ACCOUNTS = [
       ['The quickest way is an iPhone, iPad or Mac that is still signed in: Settings, your name, Sign-In & Security, Change Password.', 'Πιο γρήγορα γίνεται από iPhone, iPad ή Mac που είναι ακόμη συνδεδεμένο: Ρυθμίσεις, το όνομά σου, σύνδεση και ασφάλεια, αλλαγή κωδικού.'],
       ['It asks for the passcode of the device, not for the old password.', 'Ζητάει τον κωδικό της συσκευής, όχι τον παλιό κωδικό.'],
       ['Without one: somebody else’s iPhone with the Apple Support app, Reset Password, for someone else.', 'Χωρίς δική σου συσκευή: το iPhone κάποιου άλλου με την εφαρμογή Υποστήριξη Apple, επαναφορά κωδικού, για άλλο άτομο.'],
-      ['Or iforgot.apple.com in a browser. This way takes longer.', 'Ή το iforgot.apple.com σε πρόγραμμα περιήγησης. Αυτός ο δρόμος παίρνει περισσότερο.']] } } },
+      ['Or iforgot.apple.com in a browser. This way takes longer.', 'Ή το iforgot.apple.com σε πρόγραμμα περιήγησης. Αυτός ο δρόμος παίρνει περισσότερο.']] },
+    microsoft: { must: `outlook|hotmail|${PASS}`, t: ['Forgotten Microsoft, Outlook or Hotmail password', 'Ξέχασα τον κωδικό του Outlook, του Hotmail ή της Microsoft'], go: [['Microsoft, Reset password', 'https://go.microsoft.com/fwlink/?linkid=2273955']], from: [['Microsoft, a forgotten password', 'https://support.microsoft.com/en-us/accounts-billing/manage/reset-a-forgotten-microsoft-account-password']], steps: [
+      ['On the page where you sign in press Forgot password.', 'Στη σελίδα σύνδεσης πάτα «Ξεχάσατε τον κωδικό πρόσβασης;».'],
+      ['Choose where the code goes, to your other e-mail or your phone, and complete the address or the last four digits.', 'Διάλεξε πού θα έρθει ο κωδικός, στο άλλο σου email ή στο κινητό, και συμπλήρωσε τη διεύθυνση ή τα τέσσερα τελευταία ψηφία.'],
+      ['Write the code and then a new password.', 'Γράψε τον κωδικό που ήρθε και μετά έναν νέο κωδικό πρόσβασης.'],
+      ['You have neither any more: the sign-in helper on the same page asks some questions.', 'Δεν έχεις πια ούτε το ένα ούτε το άλλο: ο βοηθός σύνδεσης στην ίδια σελίδα κάνει μερικές ερωτήσεις.']] } } },
   { has: ['cancel(?:l?ing|lation)?|unsubscribe|ακυρωσ(?:η|ω)|ακυρωνω|διακοπη|διακοψω|κοψω|απεγγραφη'], may: 'subscriptions?|memberships?|premium|plan|account|free|trial|family|video|συνδρομ(?:η|ησ|εσ|ων)|δοκιμη(?:σ)?|λογαριασμ(?:ο|ου)', on: {
     netflix: { t: ['Cancelling Netflix', 'Ακύρωση Netflix'], go: [['netflix.com/cancelplan', 'https://www.netflix.com/cancelplan']], from: [['Netflix, how to cancel', 'https://help.netflix.com/en/node/407']], steps: [
       ['Open netflix.com/cancelplan and sign in.', 'Άνοιξε το netflix.com/cancelplan και συνδέσου.'], ['Choose to cancel and finish the cancellation. Removing the app does not cancel it.', 'Διάλεξε ακύρωση και ολοκλήρωσέ την. Το σβήσιμο της εφαρμογής δεν την ακυρώνει.'], UNTIL,

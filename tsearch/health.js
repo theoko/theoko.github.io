@@ -46,7 +46,7 @@ function fever(s, el, t) {
 }
 const DRINK_FILL = set(`${SMALL} water drink drinking litres liters litre liter glasses cups daily day every each need needs recommended adult adults man men woman women amount νερο νερου πινω πινει πινουμε πινουν πιω πινεισ λιτρα ποτηρια ημερα μερα ημερησιωσ καθημερινα χρειαζεται χρειαζομαι χρειαζομαστε συνιστωμενη ποσοτητα γυναικα γυναικεσ αντρασ ανδρασ αντρεσ ανδρεσ ενηλικασ ενηλικα`);
 function water(s, el, t) {
-  if (!/water|νερο/.test(s) || !/drink|need|intake|πιν|πιω|χρειαζ|ποτηρια|λιτρα νερο/.test(s) || !/how|recommended|should|daily|per day|a day|ποσ|πρεπει|ημερα|μερα/.test(s) || !only(s.replace(/ intake/, ''), DRINK_FILL)) return null;
+  if (!/water|νερο/.test(s) || !/drink|need|intake|per day|a day|every day|each day|daily|πιν|πιω|χρειαζ|ποτηρια|λιτρα νερο|ημερα|μερα/.test(s) || !/how|recommended|should|daily|per day|a day|ποσ|πρεπει|ημερα|μερα/.test(s) || !only(s.replace(/ intake/, ''), DRINK_FILL)) return null;
   return { ask: t('Water in a day for an adult', 'Νερό την ημέρα για έναν ενήλικα'), answer: t('2 litres for women, 2.5 for men', '2 λίτρα οι γυναίκες, 2,5 οι άνδρες'), lines: [t('This counts all water, also the one in other drinks and in food. Food alone gives about a third of it, so less has to be drunk.', 'Μετρά όλο το νερό, και αυτό που έχουν τα άλλα ποτά και το φαγητό. Μόνο το φαγητό δίνει περίπου το ένα τρίτο, οπότε χρειάζεται να πιεις λιγότερο.'), t('It holds for mild weather and moderate activity. In the heat and with sport more is needed.', 'Ισχύει για ήπιο καιρό και μέτρια κίνηση. Στη ζέστη και με άσκηση χρειάζεται περισσότερο.')], source: EFSA, also: [TWI] };
 }
 
