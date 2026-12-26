@@ -53,7 +53,7 @@ test('Argus: another apostrophe or hyphen is the same word, because a phone writ
 test('Argus: every kind of apostrophe goes out as the plain one, to every source and every question about a subject', async () => {
   const asked = [], page = { query: { search: [{ title: 'Some page', snippet: '' }] } }, fetcher = async u => { asked.push(decodeURIComponent(u)); return /intitle/.test(asked.at(-1)) ? { ok: true, status: 200, url: '', json: async () => page } : { ok: false, status: 503, url: '' }; }, all = Object.keys(SOURCES);
   for (const p of ['Murphy’s law', 'Murphy‘s law', 'Murphyʼs law', 'Murphy′s law', 'Murphy´s law', 'Murphy`s law']) {
-    const m = { ...EMPTY, phrases: [p] }, r = await run(m, { fetcher }); assert.equal(r.lanes.length, all.length); assert.deepEqual(m.phrases, [p], 'what was typed stays as it was typed');
+    const m = { ...EMPTY, phrases: [p] }, r = await run(m, { fetcher, wait: async () => {} }); assert.equal(r.lanes.length, all.length); assert.deepEqual(m.phrases, [p], 'what was typed stays as it was typed');
     for (const id of all) await readOn(id, p, m, { fetcher, wait: async () => {} }); for (const f of [trend, who, roots, taken]) await f(p, { fetcher }); await article(p, 'en', { fetcher }); await find('https://en.wikipedia.org/wiki/Some_page', m, { fetcher });
   }
   forgetAll(); const sent = asked.filter(u => u.includes('Murphy')); assert.ok(sent.length > 6 * 20); for (const u of sent) assert.ok(u.includes("Murphy's law") || u.includes("Murphy's_law"), u); assert.ok(!asked.some(u => /[‘’ʼ′´`]/.test(u)));

@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.14.0 (2026-12-26)
+
+- Argus asks two more open sources. News (GDELT) brings headlines from news sites around the world, and the US Federal Register brings the rules and notices of the American government, with the day until which one can comment. A subject that asked all eight sources asks all ten
+- "News about coffee", "νέα για την Apple", "US regulations about crypto" and "executive orders on AI" in Argus ask only the sources that fit
+- A link such as `/argus/?q=news about coffee` searches at once
+- tSearch: "news about coffee", "what's the latest on the war in Ukraine", "ειδήσεις για την Apple" show the newest headlines that name the thing, each with its site and its age, from the GDELT Project. Nothing is stored, the browser asks when you search
+- "What happened today", "world news", "what happened yesterday": the events of the day that people write down in Wikipedia, by subject, each with its source. "Τι έγινε σήμερα στον κόσμο" and "διεθνή νέα" open the list of Greek news sites
+
 ## 4.13.0 (2026-12-26)
 
 - "How long to cook chickpeas", "πόση ώρα βράζουν οι φακές", "quinoa water ratio", "how much coffee for 4 cups", porridge, chicken breast, a roast chicken: minutes and water, with the warning about red kidney beans that they need

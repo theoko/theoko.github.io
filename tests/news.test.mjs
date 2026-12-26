@@ -1,46 +1,51 @@
-// The days of the Fed's decisions, the CPI and the jobs report, and what the 0DTE page does with them. The prices here are made up.
-import test from 'node:test'; import assert from 'node:assert/strict';
-import { FROM, KINDS, NONE, UNTIL, clock, gap, known, newsName, newsOn, nextNews, notice, split } from '../0dte/news.js';
-import * as E from '../0dte/engine.js'; import { session } from '../0dte/live.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { chosen, events, eventsUrl, newestDay, news, pages, short, some } from '../tsearch/news.js'; import { instant } from '../tsearch/instant.js'; import { headed, headlines, newsUrl } from '../assets/lib/gdelt.js';
+const DAY = '2026-12-26', ask = q => { const x = news(q); return x && (x.ask === 'day' ? `day ${x.back}` : `${x.topic} | ${x.find.join(',')} | ${x.lang} | ${x.el ? 'el' : 'en'}`); };
+test('news: the news of a day', () => {
+  for (const q of ['what happened today', 'world news', 'news today', 'latest news', 'what is in the news', 'headlines', 'current events']) assert.equal(ask(q), 'day 0', q);
+  for (const q of ['what happened yesterday', "yesterday's news"]) assert.equal(ask(q), 'day 1', q);
+});
+test('news: the news about something', () => {
+  assert.equal(ask('news about coffee'), 'coffee | coffee | english | en'); assert.equal(ask('ειδήσεις για την Apple'), 'Apple | Apple | greek | el'); assert.equal(ask('what is the latest on the war in Ukraine'), 'war in Ukraine | war,Ukraine | english | en');
+  assert.match(ask('νέα για την Ουκρανία'), /\| Ukraine \| greek \| el$/);
+});
+test('news: other searches with the same words are left alone', () => {
+  for (const q of ['bbc news', 'fake news', 'good news', 'hacker news', 'what happened in 1821', 'what happened to the dinosaurs', 'articles of confederation', 'articles on sleep', 'latest movies', 'latest version of python', 'news of the world', 'τι έγινε το 1821', 'τι νέα', 'today', 'latest']) assert.equal(news(q), null, q);
+});
+test('news: a question in Greek about the day opens the Greek sites, not sentences in English', () => {
+  for (const q of ['τι έγινε σήμερα', 'διεθνή νέα', 'τι έγινε σήμερα στον κόσμο', 'τα νέα του κόσμου']) assert.equal(instant(q, DAY)?.kind, 'press', q);
+  assert.deepEqual([instant('what happened today', DAY).kind, instant('ειδήσεις για την Apple', DAY).kind, instant('greek news', DAY).kind], ['news', 'news', 'press']);
+});
+const PAGE = `{{Current events|year=2026|month=12|day=26|content=
+<!-- All news items below this line -->
+'''Arts and culture'''
+*[[Paper lamp]]s
+**A museum of [[paper lamp|paper lamps]] opens in a made-up town. [https://example.com/a (Example Times)]
+**A second museum opens in March. [https://example.com/b (Example Post)] [https://example.org/c (Other)]
 
-const all = []; for (let t = Date.parse(FROM); t <= Date.parse(UNTIL); t += 864e5) all.push(new Date(t).toISOString().slice(0, 10));
-const of = (kind, y) => all.filter(d => d.startsWith(y) && newsOn(d).includes(kind)), dow = d => new Date(d).getUTCDay();
+'''Business and economy'''
+*The maker of ''Lumo'' lamps sold two million in a year. [https://example.com/d (Example News)]
 
-test('every year has the news that came out, on weekdays, never twice in ten days', () => {
-  for (const y of ['2021', '2022', '2023', '2024', '2025', '2026', '2027']) {
-    const some = y === '2021' || y === '2025' ? 11 : 12;   // the list starts in February 2021, and October 2025 was never published
-    assert.deepEqual([of('cpi', y).length, of('jobs', y).length, of('fed', y).length], [some, some, y === '2021' || y === '2027' ? 7 : 8], y);
-    for (const k of Object.keys(KINDS)) { const l = of(k, y); assert.ok(l.every(d => dow(d) > 0 && dow(d) < 6), `${k} ${y}`); assert.ok(l.every((d, i) => !i || Date.parse(d) - Date.parse(l[i - 1]) > 10 * 864e5), `${k} ${y}`); }
-  }
-  assert.deepEqual(all.filter(d => newsOn(d).includes('fed') && dow(d) !== 3), ['2024-11-07'], 'the Fed decides on a Wednesday, but not in the week of the election of 2024');
-  assert.deepEqual(all.filter(d => newsOn(d).includes('jobs') && dow(d) !== 5), ['2025-07-03', '2025-11-20', '2025-12-16', '2026-02-11', '2026-07-02']);
-  assert.deepEqual(all.filter(d => newsOn(d).length > 1), ['2024-06-12']); assert.equal(newsName('2024-06-12'), 'CPI and Fed decision'); assert.equal(newsName('2026-12-24'), null);
+'''Sports'''
+*[[Lamp Cup]]
+**The home team wins the Lamp Cup. [https://example.com/f (Example Sport)]
+<!-- All news items above this line -->|}}`;
+test('news: the events of a day out of the wiki text', () => {
+  const l = events(PAGE); assert.deepEqual(l.map(g => [g.group, g.items.length]), [['Arts and culture', 2], ['Business and economy', 1], ['Sports', 1]]);
+  assert.deepEqual(l[0].items[0], { text: 'A museum of paper lamps opens in a made-up town.', name: 'Example Times', url: 'https://example.com/a' }); assert.equal(l[1].items[0].text, 'The maker of Lumo lamps sold two million in a year.');
+  assert.deepEqual(events('<!-- nothing yet -->'), []); assert.deepEqual(some(l, 3).map(g => g.items.length), [1, 1, 1]);
 });
-test('the next news and the sentence of the day', () => {
-  assert.deepEqual(nextNews('2026-12-24'), { date: '2027-01-08', kinds: ['jobs'] }); assert.deepEqual(nextNews('2026-12-24', 'fed'), { date: '2027-01-27', kinds: ['fed'] }); assert.equal(nextNews('2027-12-11'), null); assert.equal(nextNews('2026-12-09').date, '2026-12-09');
-  assert.equal(notice('2026-12-24'), 'The next news day is Friday, January 8: the jobs report at 8:30 AM, New York time. '); assert.match(notice('2024-06-12'), /^News today, New York time: consumer prices \(CPI\) at 8:30 AM and the Fed’s decision on interest rates at 2:00 PM\. $/);
-  assert.equal(notice('2027-12-20'), ''); assert.equal(notice('2028-01-12'), ''); assert.deepEqual([clock(510), clock(840), clock(720), clock(5)], ['8:30 AM', '2:00 PM', '12:00 PM', '12:05 AM']);
+test('news: a day that is still empty gives way to the day before, and the page says which day it is', () => {
+  const l = pages('2027-01-01', 0); assert.deepEqual(l, ['Portal:Current events/2027 January 1', 'Portal:Current events/2026 December 31', 'Portal:Current events/2026 December 30']); assert.match(pages('2027-01-01', 1)[0], /2026 December 31$/);
+  const page = (title, content) => (content == null ? { title, missing: true } : { title, revisions: [{ slots: { main: { content } } }] }), json = { query: { pages: [page(l[0], '<!-- nothing yet -->'), page(l[2], PAGE), page(l[1], PAGE)] } }, d = newestDay(json, l);
+  assert.deepEqual([d.day, d.n, d.page], ['2026-12-31', 4, l[1]]); assert.equal(newestDay({ query: { pages: l.map(t => page(t)) } }, l).n, 0);
+  const u = new URL(eventsUrl(l)); assert.equal(u.hostname, 'en.wikipedia.org'); assert.equal(u.searchParams.get('origin'), '*'); assert.equal(u.searchParams.get('titles').split('|').length, 3);
 });
-test('groups of days: two kinds count twice, and days outside the lists do not count as quiet', () => {
-  const g = split(['2020-06-10', '2024-06-12', '2024-06-13', '2024-06-07', '2028-01-05'].map(date => ({ date }))); assert.deepEqual(g.map(x => [x.name, x.rows.length]), [['Any of the three', 2], ['CPI', 1], ['Jobs report', 1], ['Fed decision', 1], [NONE, 1]]); assert.equal(known('2020-06-10'), false);
+test('news: a long sentence is cut at a word', () => { const s = short('word '.repeat(90).trim(), 100); assert.ok(s.length <= 101 && s.endsWith('…') && !/\s…$/.test(s), s); assert.equal(short('Short.', 100), 'Short.'); });
+test('news: only headlines that name the thing, each once', () => {
+  const art = (title, i) => ({ title, url: `https://example.com/${i}`, domain: `p${i}.example.com`, seendate: '20261225T101500Z' }), json = { articles: ['Coffee prices rise', 'Tea sales rise', 'Coffee prices rise', 'Why coffee tastes better'].map(art) }, l = chosen(headlines(json), news('news about coffee'));
+  assert.deepEqual(l.map(x => x.title), ['Coffee prices rise', 'Why coffee tastes better']); assert.equal(l[0].at, Date.UTC(2026, 11, 25, 10, 15)); assert.deepEqual(headlines({}), []);
 });
-test('the difference of two averages', () => {
-  // Two samples with averages 20 and 23 and variances 10 and 2.5: Welch gives a standard error of 1.5811 and 5.88 degrees of freedom.
-  const d = gap([16, 18, 20, 22, 24], [21, 22, 23, 24, 25]); assert.equal(d.gap, -3); assert.ok(Math.abs(d.ci[1] - d.gap - 2.571 * Math.sqrt(2.5)) < 1e-9); assert.ok(Math.abs(d.gap - d.ci[0] - (d.ci[1] - d.gap)) < 1e-12);
-  assert.equal(gap([1, 2, 3, 4], [1, 2, 3, 4, 5]), null); assert.deepEqual(gap([1, 1, 1, 1, 1], [1, 1, 1, 1, 1]).ci, [0, 0]);
-});
-
-const made = (closes, date, open = 100) => { let o = open; return closes.map((c, i) => { const b = { min: 570 + 5 * i, date, o, h: Math.max(o, c), l: Math.min(o, c), c }; o = c; return b; }); };
-const any = { ...E.DEFAULTS, chopThreshold: Infinity, direction: null, maxOrbRange: null }, up = [101, 99, 100, 102, 102.1, 102.2];
-test('the rule skips days with news, and only those', () => {
-  const days = new Map(['2026-01-12', '2026-01-13', '2026-01-28'].map(d => [d, made(up, d)])), run = cfg => E.runBacktest(days, new E.Gex(cfg), cfg);
-  assert.deepEqual(run(any).map(r => r.result), ['TRADED', 'TRADED', 'TRADED']); const l = run({ ...any, skipNews: true }); assert.deepEqual(l.map(r => r.result), ['TRADED', 'FILTERED', 'FILTERED']); assert.deepEqual(l.map(r => r.reason).slice(1), ['News day: CPI', 'News day: Fed decision']);
-  const has = (cfg, label) => E.sweepGrid(cfg).some(v => v.label === label); assert.ok(has(any, 'Skip news days') && !has(any, 'News days too')); assert.ok(has({ ...any, skipNews: true }, 'News days too')); assert.equal(E.sweepGrid({ ...any, skipNews: true }).find(v => v.label === 'No filters at all').cfg.skipNews, false);
-});
-test('the live session says that there is news, and why it stays out', () => {
-  const go = (date, n, min, cfg = {}) => session({ date, bars: made(up, date).slice(0, n), min, cfg: { ...any, ...cfg } }), line = s => s.checks.find(c => c.name === 'News');
-  assert.equal(line(go('2026-01-12', 5, 596)), undefined); assert.deepEqual([line(go('2026-01-12', 5, 596, { skipNews: true })).state, line(go('2026-01-13', 5, 596)).state, line(go('2026-01-13', 5, 596, { skipNews: true })).state, line(go('2028-01-12', 5, 596, { skipNews: true })).state], ['ok', 'off', 'no', 'off']);
-  assert.ok(go('2026-01-13', 5, 596).log.some(l => l.text === 'News today: CPI at 8:30 AM.')); assert.equal(go('2026-01-13', 5, 596).state, 'open');
-  const early = go('2026-01-13', 3, 586, { skipNews: true }), after = go('2026-01-13', 5, 596, { skipNews: true }); assert.deepEqual([early.state, early.title, early.why], ['done', 'No trade today', 'The rules skip days with news: CPI.']); assert.deepEqual([after.state, after.title, after.trade], ['done', 'Long breakout skipped', null]); assert.match(after.why, /skip days with news: CPI/);
-  const flat = d => made(Array(78).fill(0).map((_, i) => (i === 0 ? 101 : i === 1 ? 99 : 100)), d), texts = min => session({ date: '2026-01-28', bars: flat('2026-01-28').filter(b => b.min + 5 <= min), min, cfg: any }).log; assert.ok(!texts(839).some(l => /due at this minute/.test(l.text))); const l = texts(960); assert.equal(l.find(x => /due at this minute/.test(x.text)).min, 840); assert.ok(l.every((x, i) => !i || x.min >= l[i - 1].min));
+test('news: headlines without the spaces that the archive puts around signs', () => {
+  for (const [a, b] of [["Coffee prices ' fall ' for a third week , growers say", "Coffee prices 'fall' for a third week, growers say"], ["Apple ' s plan , at $ 5 a month ( so far )", "Apple's plan, at $5 a month (so far)"], ['A made - up island', 'A made-up island'], ['In 2020 , 10 things', 'In 2020, 10 things'], ['He said " no " again', 'He said "no" again']]) assert.equal(headed(a), b);
+  const u = new URL(newsUrl(['war', 'Ukraine'], { all: true, lang: 'greek', days: 2 })); assert.equal(u.searchParams.get('query'), '"war" "Ukraine" sourcelang:greek'); assert.equal(u.searchParams.get('timespan'), '2d');
 });

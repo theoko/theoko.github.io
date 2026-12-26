@@ -58,6 +58,7 @@ html[data-at=work] #narrow{margin:14px 0 4px}#form>.wrap{padding-block:0;flex:no
 
 /* A row that goes on to the right fades there, so that nobody takes the last name in sight for the last one. */
 @media(max-width:1160px){.lanes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut) 44px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}.lane{flex:none}}
+@media(min-width:1161px){.lanes:has(.lane:nth-child(9)){display:grid;grid-template-columns:repeat(5,auto);justify-items:start}}
 @media(max-width:1000px){.duo{grid-template-columns:minmax(0,1fr);gap:10px}.rail,.list{grid-column:1;grid-row:auto;position:static;max-height:none}.side{border:solid var(--line);border-width:0 0 1px;padding-bottom:6px}.qa{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:1001px){.too{display:none}}
 @media(max-width:860px){:root{--bar:95px}.pill,html[data-at=work] .pill,.hints .pill,.marks button,.btn.sm,.who li .pill,.town,label.check{min-height:44px}.site-mark{min-width:44px}.hit h3 a{display:inline-block;padding:10px 0;margin:-10px 0}.notes a.tag{position:relative}.notes a.tag::after{content:"";position:absolute;inset:-12px 0}.foot nav a{display:inline-flex;align-items:center;min-height:44px}}

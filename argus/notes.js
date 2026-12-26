@@ -1,4 +1,5 @@
 // What to know about a result before it is opened: a paper that was retracted, one that nobody has reviewed yet, one that can be read for free, a project that its owners gave up. Read from fields the sources send. No DOM.
+import { marketDay } from '../assets/lib/day.js';
 import { checkUrl } from './guard.js';
 const free = u => (u && checkUrl(u).ok ? [{ k: 'free', text: 'Free to read', url: u }] : []), when = (yes, k, text) => (yes ? [{ k, text }] : []), num = n => Number(n || 0).toLocaleString('en-US'), short = s => { const t = String(s || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(); return t.length > 70 ? t.slice(0, 68).replace(/\s+\S*$/, '') + '…' : t; };
 const RETRACTED = 'Retracted', PREPRINT = 'Preprint, not reviewed yet';
@@ -9,6 +10,7 @@ export const NOTES = {
   github: r => [...when(r.archived, 'archived', 'Archived, no longer worked on'), ...(r.license ? when(r.license.spdx_id && r.license.spdx_id !== 'NOASSERTION', 'licence', `${short(r.license.spdx_id)} licence`) : when('license' in r, 'nolicence', 'No licence, so ask before you use the code'))],
   stackoverflow: x => when(x.is_answered === false, 'open', 'No accepted answer yet'),
   hackernews: h => (h.url && h.num_comments > 0 ? [{ k: 'talk', text: `Discussion, ${num(h.num_comments)} ${h.num_comments === 1 ? 'comment' : 'comments'}`, url: `https://news.ycombinator.com/item?id=${encodeURIComponent(h.objectID)}` }] : []),
+  federalregister: r => [...when(r.type, 'in', short([r.type, r.agency_names?.[0]].filter(Boolean).join(', '))), ...when(/^\d{4}-\d\d-\d\d$/.test(r.comments_close_on || '') && r.comments_close_on >= marketDay(), 'comments', `Open for comments until ${new Date(`${r.comments_close_on}T12:00:00Z`).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}`)],
 };
 /** Notes for one record. A field that is missing or odd gives no note, never an error. */
 export function notesOf(source, record) { try { return NOTES[source]?.(record) || []; } catch { return []; } }

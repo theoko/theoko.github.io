@@ -15,6 +15,7 @@ export function placeOf(link) {
   if (host === 'news.ycombinator.com' && (m = /^\d+$/.exec(u.searchParams.get('id') || ''))) return [{ id: 'hackernews', url: `${HN}story,story_${m[0]}&hitsPerPage=1` }];
   if (host === 'stackoverflow.com' && /^(?:questions|q)$/.test(p[0]) && /^\d+$/.test(p[1] || '')) return [{ id: 'stackoverflow', url: `https://api.stackexchange.com/2.3/questions/${p[1]}?site=stackoverflow` }];
   if (host === 'archive.org' && p[0] === 'details' && p[1]) return [{ id: 'archive', url: `https://archive.org/advancedsearch.php?q=${E(`identifier:"${decodeURIComponent(p[1]).replace(/"/g, '')}"`)}&fl[]=identifier&fl[]=title&fl[]=description&fl[]=publicdate&fl[]=downloads&rows=1&output=json` }];
+  if (host === 'federalregister.gov' && p[0] === 'documents' && /^[\w-]+$/.test(p[4] || '')) return [{ id: 'federalregister', url: SOURCES.federalregister.url('x', 1, 1).replace(/documents\.json\?.*?(?=fields)/, `documents/${p[4]}.json?`) }];
   if ((m = /^([a-z-]{2,12})(?:\.m)?\.wikipedia\.org$/.exec(host)) && p[0] === 'wiki' && p[1]) { const title = decodeURIComponent(p.slice(1).join('/')).replace(/_/g, ' '); return [{ id: 'wikipedia', lang: m[1], title, url: wiki(m[1], title) }]; }
   return [{ id: 'hackernews', of: link, url: `${HN}story&hitsPerPage=10&restrictSearchableAttributes=url&query=${E(host + u.pathname.replace(/\/$/, ''))}` }];
 }

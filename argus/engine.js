@@ -1,8 +1,8 @@
 // A manifest names the subject; the engine asks every source for it and scores what comes back.
 // Contract: a fetch never throws. It returns { ok, items } or { ok: false, error } with error taken from ERRORS and nothing else.
-import { checkUrl } from './guard.js'; import { merge, notesOf, taken } from './notes.js'; import { keyOf } from './address.js';
+import { checkUrl } from './guard.js'; import { merge, notesOf, taken } from './notes.js'; import { keyOf } from './address.js'; import { GAP, headlines, newsUrl } from '../assets/lib/gdelt.js';
 export { keyOf };
-export const ERRORS = Object.freeze({ bad_url: 'The address is not valid', bad_scheme: 'Only http and https are allowed', blocked_host: 'The address is not on the public web', timeout: 'No answer in time', rate_limited: 'Too many requests, try later', used_up: 'Today’s free requests are used up, try tomorrow', not_found: 'Nothing at that address', refused: 'The source refused the request', server_error: 'The source had a problem', unreachable: 'The browser could not reach it', bad_response: 'The answer could not be read' });
+export const ERRORS = Object.freeze({ bad_url: 'The address is not valid', bad_scheme: 'Only http and https are allowed', blocked_host: 'The address is not on the public web', timeout: 'No answer in time', rate_limited: 'Too many requests, try later', used_up: 'Today’s free requests are used up, try tomorrow', words: 'It does not take these words, they may be too short or too common', not_found: 'Nothing at that address', refused: 'The source refused the request', server_error: 'The source had a problem', unreachable: 'The browser could not reach it', bad_response: 'The answer could not be read' });
 const CODE = s => (s === 404 || s === 410 ? 'not_found' : s === 429 ? 'rate_limited' : s >= 500 ? 'server_error' : 'refused');
 /** Why a source said no. GitHub answers 403 and Stack Overflow 400 when there were too many requests, and OpenAlex 429 both for too many a second and for the end of what it gives away in a day. */
 async function reason(r, host) {
@@ -20,6 +20,8 @@ export async function get(url, { timeout = 15000, as = 'json', fetcher = fetch }
     // no-referrer and no credentials: sources learn the search and nothing about where it came from. Browsers follow redirects themselves, so the final address is checked again.
     const r = await fetcher(c.url, { signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
     if (r.url && !checkUrl(r.url).ok) return { ok: false, error: 'blocked_host' }; if (!r.ok) return { ok: false, error: await reason(r, host) };
+    // GDELT answers in plain words when it does not like a phrase, and says that all went well.
+    if (as === 'json' && /^text\//.test(r.headers?.get?.('content-type') || '')) { const t = await r.text(); try { return { ok: true, data: JSON.parse(t) }; } catch { return { ok: false, error: /too (?:short|long|common)/i.test(t) ? 'words' : 'bad_response' }; } }
     try { return { ok: true, data: as === 'json' ? await r.json() : await r.text() }; } catch (e) { return { ok: false, error: e.name === 'AbortError' ? 'timeout' : 'bad_response' }; }
   } catch (e) { return { ok: false, error: e.name === 'AbortError' ? 'timeout' : 'unreachable' }; } finally { clearTimeout(t); }
 }
@@ -43,7 +45,10 @@ const abstract = inv => { if (!inv) return ''; const w = []; for (const [k, ps] 
 export const shorten = (s, n) => { const t = String(s).replace(/\s+/g, ' ').trim(); return t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '') + '…'; };
 /** One kind of apostrophe. A phone writes ’ by itself, and a source looks for exactly what it gets: Wikipedia finds far fewer pages for “Murphy’s law” than for “Murphy's law”. */
 export const straight = s => String(s).replace(/[‘’ʼ′´`]/g, "'");
-/** Each source: a name, the address for one phrase, and how to read the answer into { title, url, about, date, weight }. */
+/**
+ * Each source: a name, the address for one phrase, and how to read the answer into { title, url, about, date, weight }.
+ * once: takes all the phrases of a subject in one request. gap: milliseconds that it wants between two requests. english: knows only English, so it is not asked for words in other letters.
+ */
 export const SOURCES = {
   hackernews: { name: 'Hacker News', url: (q, n, d) => `https://hn.algolia.com/api/v1/search?query=${E('"' + q + '"')}&tags=story&hitsPerPage=${n}&numericFilters=${E('created_at_i>' + Math.floor(Date.now() / 1000 - d * 86400))}`, read: j => j.hits.map(h => ({ raw: h, title: h.title, url: h.url || `https://news.ycombinator.com/item?id=${h.objectID}`, about: h.story_text || `${some(h.points, 'point')}, ${some(h.num_comments, 'comment')}`, date: h.created_at, weight: h.points })) },
   github: { name: 'GitHub', url: (q, n, d) => `https://api.github.com/search/repositories?q=${E(`"${q}" pushed:>${since(d)}`)}&sort=stars&per_page=${n}`, read: j => j.items.map(r => ({ raw: r, title: r.full_name, url: r.html_url, about: `${r.description || ''} ${some(r.stargazers_count, 'star')}${r.language ? ', ' + r.language : ''}`, date: r.pushed_at, weight: r.stargazers_count })) },
@@ -55,8 +60,16 @@ export const SOURCES = {
   // The page's own text is searched accent by accent, except in Greek: "computacion cuantica" would find 10 pages of 274. So a phrase without any accent is asked the plain way in the languages that have them.
   wikipedia: { name: 'Wikipedia', url: (q, n, d, lang) => { const own = /^(?:en|el)$/.test(lang) || /[^\x00-\x7f]/.test(q), s = E(`"${q}" ${((own && q.match(/[\p{L}\p{N}]+/gu)) || []).slice(0, 6).map(w => 'insource:' + w).join(' ')}`.trim()); return `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${s}&srlimit=${n}&generator=search&gsrsearch=${s}&gsrlimit=${n}&prop=description&format=json&formatversion=2&origin=*`; }, read: (j, lang) => { const said = new Map((j.query.pages || []).map(p => [p.title, p.description])); return j.query.search.map(r => ({ title: r.title, url: `https://${lang}.wikipedia.org/wiki/${E(r.title.replace(/ /g, '_'))}`, about: [said.get(r.title), fromWiki(r.snippet)].filter(Boolean).join('. '), date: null, weight: r.wordcount / 100 })); } },
   archive: { name: 'Internet Archive', url: (q, n, d) => `https://archive.org/advancedsearch.php?q=${E(`(title:"${q}" OR description:"${q}") AND publicdate:[${since(d)} TO null]`)}&fl[]=identifier&fl[]=title&fl[]=description&fl[]=publicdate&fl[]=downloads&rows=${n}&output=json`, read: j => j.response.docs.map(r => ({ title: [r.title].flat()[0], url: 'https://archive.org/details/' + E(r.identifier), about: [r.description].flat()[0], date: r.publicdate, weight: r.downloads })) },
+  // GDELT looks in the whole text of an article and answers with its headline alone. So it is asked for more than the others, and the headlines that say the words stay. It goes back three months.
+  gdelt: { name: 'News (GDELT)', once: true, gap: GAP, english: true, url: (q, n, d) => newsUrl(q, { most: n * 5, days: d }), read: j => headlines(j).map(a => ({ title: a.title, url: a.url, about: [a.domain, a.country].filter(Boolean).join(', '), date: a.at ? new Date(a.at).toISOString() : null, weight: 0 })) },
+  federalregister: { name: 'US Federal Register', english: true, url: (q, n, d) => `https://www.federalregister.gov/api/v1/documents.json?conditions[term]=${E('"' + q + '"')}&conditions[publication_date][gte]=${since(d)}&order=relevance&per_page=${n}${['title', 'html_url', 'abstract', 'excerpts', 'publication_date', 'type', 'agency_names', 'comments_close_on'].map(f => `&fields[]=${f}`).join('')}`, read: j => (j.html_url ? [j] : j.results || []).map(r => ({ raw: r, title: r.title, url: r.html_url, about: [r.abstract, r.excerpts].filter(Boolean).join(' … '), date: r.publication_date, weight: 0 })) },
 };
-for (const s of Object.values(SOURCES)) { const { url } = s; s.url = (q, ...more) => url(straight(q), ...more); }
+for (const s of Object.values(SOURCES)) { const { url } = s; s.url = (q, ...more) => url(Array.isArray(q) ? q.map(straight) : straight(q), ...more); }
+/** What to ask a source for: the phrases one by one, or all of them at once. Nothing when it knows only English and the words are in other letters. */
+export const asks = (id, m) => { const s = SOURCES[id], l = s.english ? (m.language === 'en' ? m.phrases.filter(p => !/(?!\p{sc=Latin})\p{L}/u.test(p)) : []) : m.phrases; return s.once && l.length ? [l] : l; };
+/** Milliseconds until a source that wants a pause between two requests may be asked again. */
+export const rest = (id, now = Date.now()) => { const gap = SOURCES[id]?.gap; return gap ? Math.max(0, (calls.get(new URL(SOURCES[id].url('x', 1, 1, 'en')).hostname)?.at(-1) || 0) + gap - now) : 0; };
+export const nap = ms => new Promise(r => setTimeout(r, ms));
 
 const arr = v => (Array.isArray(v) ? v : v == null ? [] : [v]);
 /** Checks a parsed manifest and fills in defaults. Returns { ok, manifest } or { ok: false, problems }. */
@@ -104,12 +117,12 @@ export function merged(items, m, into = []) {
   return [...best.values()].sort((a, b) => b.score - a.score || (b.date || '').localeCompare(a.date || ''));
 }
 /** Runs every source at once, never rejects. onLane reports each lane as it finishes, with a function that gives the run so far. In that one `part` names the sources that have not answered yet. */
-export async function run(m, { onLane = () => {}, fetcher, known = new Set() } = {}) {
-  const lanes = [...m.sources.map(id => ({ id, name: SOURCES[id].name, jobs: m.phrases.map(p => ({ url: SOURCES[id].url(p, m.perSource, m.days, m.language), read: j => SOURCES[id].read(j, m.language) })) })), ...(m.pages.length ? [{ id: 'web', name: 'Web pages', as: 'text', jobs: m.pages.map(p => ({ url: p.url, read: t => readPage(t, p.url) })) }] : [])], all = [], done = new Map();
+export async function run(m, { onLane = () => {}, fetcher, known = new Set(), wait = nap } = {}) {
+  const lanes = [...m.sources.map(id => ({ id, name: SOURCES[id].name, jobs: asks(id, m).map(p => ({ url: SOURCES[id].url(p, m.perSource, m.days, m.language), read: j => SOURCES[id].read(j, m.language) })) })), ...(m.pages.length ? [{ id: 'web', name: 'Web pages', as: 'text', jobs: m.pages.map(p => ({ url: p.url, read: t => readPage(t, p.url) })) }] : [])], all = [], done = new Map();
   const so = () => { const left = lanes.filter(l => !done.has(l.id)); return { name: m.name, at: new Date().toISOString(), lanes: lanes.flatMap(l => done.get(l.id) || []), ...(left.length > 0 && { part: left.map(l => l.name) }), results: merged(all, m).map(r => ({ ...r, fresh: known.size > 0 && !known.has(r.key) })), seen: new Set(all.map(x => keyOf(x.url))).size }; };
   await Promise.all(lanes.map(async l => {
-    const t0 = Date.now(), errors = [], items = []; for (const j of l.jobs) { const r = await get(j.url, { as: l.as || 'json', ...(fetcher && { fetcher }) }); if (!r.ok) { errors.push(r.error); continue; } try { for (const x of j.read(r.data)) { const it = itemOf(x, l.id); if (it) items.push(it); } } catch { errors.push('bad_response'); } }
-    all.push(...items); done.set(l.id, { id: l.id, name: l.name, found: items.length, errors: [...new Set(errors)], ms: Date.now() - t0 }); onLane(done.get(l.id), so);
+    const t0 = Date.now(), errors = [], items = []; for (const j of l.jobs) { const ms = rest(l.id); if (ms) await wait(ms); const r = await get(j.url, { as: l.as || 'json', ...(fetcher && { fetcher }) }); if (!r.ok) { errors.push(r.error); continue; } try { for (const x of j.read(r.data)) { const it = itemOf(x, l.id); if (it) items.push(it); } } catch { errors.push('bad_response'); } }
+    all.push(...items); done.set(l.id, { id: l.id, name: l.name, found: items.length, errors: [...new Set(errors)], ms: Date.now() - t0, ...(!l.jobs.length && { idle: 'only English' }) }); onLane(done.get(l.id), so);
   }));
   return so();
 }

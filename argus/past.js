@@ -23,7 +23,7 @@ export function dated(last, before) {
 /** The keys of the pages that were seen, the newest first. A page that falls out of this list comes back as new. */
 export const noted = (keys, before = []) => [...new Set([...keys, ...before])].slice(0, 3000);
 /** A run that no source answered says nothing about the subject, so it must not replace one that found something. */
-export const deaf = last => last.lanes.length > 0 && last.lanes.every(l => !l.found && l.errors.length > 0);
+export const deaf = last => (l => l.length > 0 && l.every(l => !l.found && l.errors.length > 0))(last.lanes.filter(l => !l.idle));
 /** Whether that can be the connection. A source that says why it gives nothing was reached. */
 export const cut = last => last.lanes.every(l => l.errors.every(e => e === 'unreachable' || e === 'timeout'));
 export const stale = (at, now = Date.now(), age = HALF_DAY) => { const t = Date.parse(at); return !Number.isFinite(t) || now - t > age; };
@@ -51,6 +51,6 @@ export function silent(run) {
 }
 /** "Nov 18, 2026", for the day of a result. When only the month or the year is known, "Nov 2026" or "2026". */
 export const day = d => { const [, m, n] = String(d).split('-'), t = Date.parse(n ? `${d}T12:00:00Z` : d); return Number.isFinite(t) ? new Date(t).toLocaleDateString('en-US', { ...(n && { day: 'numeric' }), ...(m && { month: 'short' }), year: 'numeric', timeZone: 'UTC' }) : ''; };
-const WHAT = { github: 'updated ', archive: 'added ' };
+const WHAT = { github: 'updated ', archive: 'added ', gdelt: 'seen ' };
 /** The date of a result, and what it is the date of where that is not when it came out. It is the date of `source`, the one that has the page. The lists of papers write January 1 when they only know the year. */
 export const when = ({ date, source, sources }) => (!date ? '' : date.endsWith('-01-01') && sources.some(s => /^(?:openalex|crossref)$/.test(s)) ? date.slice(0, 4) : `${WHAT[source || sources[0]] || ''}${day(date)}`);
