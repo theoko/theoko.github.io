@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.26.0 (2026-12-26)
+
+- Supportbot answers questions about contracts in plain prose. "How much is the rent?" finds "The tenant pays 640 euros each month", and "When does the lease end?" the date and not the 30 days in the same sentence. Beginning and end, deposit, salary, notice, and what costs how much a month work in English and Greek
+- It knows more figures: "two rents", "the fifth of the month", "every Friday", "once in twelve months", "midnight", and a short number after "call"
+- On 22 made-up contracts with 207 questions, 5 answers are wrong and 8 are missing. Before, 43 were wrong and 30 missing
+- The dates of a document can be saved for a calendar, all of them or the one that answers a question. What comes every month is put in for a year. Dates in the past and dates without a clear day are left out, and the page says how many
+- Two versions of a document can be compared: which sentences have other figures or other words, what is new and what is gone. Open both files, or open one and choose "Compare with another version". The changes can be copied
+
 ## 4.25.0 (2026-12-26)
 
 - Greece News Sites answers questions about the whole list, in English and Greek: "which region has the most news sites?", "what do Greeks read most?", "which subject grew the most?", "which sites closed?", "always in the top 1,000", «τι άλλαξε τον τελευταίο μήνα;», «ποιος νομός δεν έχει site;». Where it helps, a small table stands under the answer
