@@ -3,7 +3,7 @@
 
 const MONTHS = 'january february march april may june july august september october november december'.split(' ');
 const MONTH = MONTHS.map(m => `${m.slice(0, 3)}(?:${m.slice(3)})?`).join('|').replace('sep(?:tember)?', 'sept?(?:ember)?'), DATE = new RegExp(`\\b(${MONTH})\\.? (\\d{1,2})(?:,? ?((?:19|20)\\d\\d))?`, 'i'), YEAR = /\b((?:19|20)\d\d)\b/;
-const LONG = [[/\b(?:three|3) months|\b(?:thirteen|fourteen|13|14)[- ]weeks?|\bquarters? ended|\b(?:first|second|third|fourth) (?:fiscal )?quarter|\bq[1-4]\b/i, 3], [/\b(?:six|6) months|\b(?:twenty-six|twenty-seven|26|27)[- ]weeks?/i, 6], [/\b(?:nine|9) months|\b(?:thirty-nine|forty|39|40)[- ]weeks?/i, 9], [/\b(?:twelve|12) months|\b(?:fifty-two|fifty-three|52|53)[- ]weeks?|\b(?:fiscal )?years? ended/i, 12]];
+const LONG = [[/\b(?:three|3) quarters\b/i, 9], [/\b(?:two|2) quarters\b/i, 6], [/\b(?:three|3) months|\b(?:twelve|thirteen|fourteen|sixteen|seventeen|12|13|14|16|17)[- ]weeks?|\bquarters? ended|\b(?:first|second|third|fourth) (?:fiscal )?quarter|\bq[1-4]\b/i, 3], [/\b(?:six|6) months|\b(?:twenty-four|twenty-six|twenty-seven|twenty-eight|24|26|27|28)[- ]weeks?/i, 6], [/\b(?:nine|9) months|\b(?:thirty-six|thirty-nine|forty|36|39|40)[- ]weeks?/i, 9], [/\b(?:twelve|12) months|\b(?:fifty-two|fifty-three|52|53)[- ]weeks?|\b(?:fiscal )?years? ended/i, 12]];
 /** A cell with a number: { v, pct, s }, s as the report writes it. A dash is nothing, "(12)" is less than nothing. Null for any other cell. */
 export function figure(cell) {
   const s = cell.replace(/[−–]/g, '-').replace(/\s+/g, ' ').trim(); if (/^[$€£]? ?[-—] ?%?$/.test(s)) return { v: 0, pct: s.endsWith('%'), s: '—' };
@@ -16,28 +16,57 @@ export function column(words) {
 }
 const NOTE = /^\(?(?:unaudited|audited|as (?:restated|adjusted|reported)|restated|note|notes|see note \d+|dollars|u\.s\. dollars|amounts?)\)?$|\bin (?:thousands|millions|billions)\b|^\(?(?:except|dollars in)\b/i, TIMELY = c => YEAR.test(c) || DATE.test(c) || LONG.some(([re]) => re.test(c)) || /^(?:as of|ended|change|\$ ?change|% ?change|\$|%|increase|decrease|increase ?\/? ?\(?decrease\)?|variance|percent(?:age)?(?: change)?|amount|dollar change)$/i.test(c.trim());
 const isYear = c => /^(?:fiscal |fy ?)?(?:19|20)\d\d\*?$/i.test(c.trim()), headish = cells => cells.filter(c => !NOTE.test(c)).length > 0 && cells.filter((c, i) => !NOTE.test(c) && !(i === 0 && cells.length > 1 && !TIMELY(c) && !figure(c))).every(c => isYear(c) || (TIMELY(c) && !(figure(c) && !isYear(c)))) && cells.some(TIMELY);
+const CHANGED = /\b(?:change|variance|increase|decrease)\b|^[$%]$|percent/i, LASTS = c => LONG.some(([re]) => re.test(c));
+/** "Nine months ended September 30, (in millions)" without the unit, when a time is left. */
+const bare = c => { if (!NOTE.test(c)) return c; const s = c.replace(/\([^()]*\bin (?:thousands|millions|billions)\b[^()]*\)/i, ' ').replace(/\s+/g, ' ').trim(); return s !== c && !NOTE.test(s) && (DATE.test(s) || LASTS(s)) ? s : c; };
+/** "Three months ended | Change | Nine months ended | Change" over "2026 | 2025 | 2026 | 2025": the years belong to the times, and none to a change. */
+function spread(rows, n) {
+  rows = rows.map(r => r.filter(c => !NOTE.test(c))); for (let i = 0; i + 1 < rows.length; i++) {
+    const top = rows[i], low = rows[i + 1], times = top.filter(c => !CHANGED.test(c)), changes = top.length - times.length, each = low.length / times.length; if (!changes || !times.length || !Number.isInteger(each) || low.length + changes !== n || !low.every(c => isYear(c) || (DATE.test(c) && YEAR.test(c)))) continue;
+    const a = [], b = []; let at = 0; for (const c of top) if (CHANGED.test(c)) { a.push(c); b.push(c); } else for (let k = 0; k < each; k++) { a.push(c); b.push(low[at++]); } return [...rows.slice(0, i), a, b, ...rows.slice(i + 2)];
+  } return rows;
+}
 /** The words above each of n columns. A head over several columns counts for as many as it has room for. */
 function heads(rows, n) {
-  const out = Array.from({ length: n }, () => []); for (const cells of rows) { let l = cells.filter(c => !NOTE.test(c)); if (l.length > 1 && n % l.length && !TIMELY(l[0])) l = l.slice(1); // "Three months ended | Change" over "2026 | 2025 | %": the last head is of the last column alone.
+  const out = Array.from({ length: n }, () => []); for (const cells of spread(rows, n)) { let l = cells; // "Year ended June 30, | 2026 | 2025": the first says it for all of them.
+    const rest = l.slice(1); if (rest.length && TIMELY(l[0]) && !CHANGED.test(l[0]) && !YEAR.test(l[0]) && n % rest.length === 0 && (n % l.length || rest.every(isYear)) && rest.every(c => isYear(c) || CHANGED.test(c) || !TIMELY(c)) && !rest.every(c => CHANGED.test(c))) { out.forEach(w => w.push(l[0])); l = rest; }
+    if (l.length > 1 && n % l.length && !TIMELY(l[0])) l = l.slice(1); // "Three months ended | Change" over "2026 | 2025 | %": the last head is of the last column alone.
     const tail = l.length > 1 && n % l.length && /change|variance|%/i.test(l.at(-1)) && (n - 1) % (l.length - 1) === 0 ? l.pop() : null, m = tail ? n - 1 : n; if (!l.length || m % l.length) continue; const each = m / l.length; out.forEach((w, i) => w.push(i < m ? l[Math.floor(i / each)] : tail)); }
   return out;
 }
 const plain = s => s.toLowerCase().replace(/[’‘]/g, "'").replace(/\(?\bnotes? \d+\)?|\(\d+\)|[*†]+/g, ' ').replace(/[^\p{L}\d%']+/gu, ' ').trim();
+/** A table often writes the "%" only on the first of several rows. `run` has, for each column, how many decimals the last percentage had: "19.8" under "80.2%" is one as well. A "$" or another count of decimals ends that. */
+function percents(nums, run) { nums.forEach((f, i) => { if (!f || f.s === '—') return; const n = places(f); if (f.pct) run[i] = n; else if (n && run[i] === n && !/[$€£]/.test(f.s) && Math.abs(f.v) < 1000) f.pct = true; else run[i] = 0; }); }
+/** The marks of each line, by its name and the digits of the number. A report says with them of what days a number is. */
+function marked(doc) { const out = new Map(); for (const f of doc.tags?.facts || []) if (f.label && f.months !== null && f.end) { const k = `${f.label}|${digits(f.s)}`; if (!out.has(k)) out.set(k, []); out.get(k).push(f); } return out; }
+const digits = s => s.replace(/[^\d.]/g, ''), WEEK = 8 * 864e5;
+/** What a column is of, when nearly all numbers in it with a mark say the same: it stands against what the words above it seem to say. A column whose words say nothing needs numbers of the whole company. */
+function agreed(col, votes, words) {
+  const l = [...votes.values()].sort((a, b) => b.n - a.n), all = l.reduce((a, x) => a + x.n, 0), top = l[0]; if (!top || top.n < 2 || top.n < all * 0.75 || (!col && (top.whole < 2 || CHANGED.test(words.join(' '))))) return col;
+  return col && col.months === top.months && col.end != null && Math.abs(col.end - top.end) < WEEK ? col : { months: top.months, year: new Date(top.end).getUTCFullYear(), end: top.end, name: col?.name || words.join(' ').replace(/\s+/g, ' ').trim() };
+}
 /** Every row of a report whose columns are clear: { rows: [{ label, head, unit, part, table: the number of its table, cells: [{ v, pct, col }] }], unclear }. */
 export function rowsOf(doc) {
-  const rows = []; let unclear = 0; for (const [table, t] of (doc.tables || []).entries()) {
-    let above = [], data = false, part = ''; for (const cells of t.rows) {
+  const rows = [], marks = marked(doc); let unclear = 0; for (const [table, t] of (doc.tables || []).entries()) {
+    let above = [], data = false, part = '', run = []; const wait = [], blocks = new Map(); for (const line of t.rows) {
+      const cells = line.map(bare);
       if (headish(cells)) { if (data) { above = []; data = false; } above.push(cells); continue; }
       const nums = [], label = []; for (const c of cells) { const f = figure(c); if (f && (label.length || nums.length)) nums.push(f); else if (!nums.length) label.push(c); else nums.push(null); }
-      if (!nums.length) { if (!data && cells.every(c => NOTE.test(c) || c.length < 60) && cells.length > 1) above.push(cells); else part = cells.join(' ').replace(/:$/, ''); continue; } data = true; const name = label.join(' ').replace(/\s*\.{3,}\s*$/, '').trim(); if (!/\p{L}{2}/u.test(name)) continue;
-      const cols = nums.includes(null) ? [] : heads(above, nums.length).map(column); if (cols.filter(Boolean).length < 2) { unclear++; continue; } rows.push({ label: name, head: t.head, unit: t.unit, part, table, cells: nums.map((f, i) => ({ ...f, col: cols[i] })).filter(c => c.col) });
+      percents(nums, run); if (!nums.length) { if (!data && cells.every(c => NOTE.test(c) || c.length < 60) && cells.length > 1) above.push(cells); else part = cells.join(' ').replace(/:$/, ''); continue; } data = true; const name = label.join(' ').replace(/\s*\.{3,}\s*$/, '').trim(); if (!/\p{L}{2}/u.test(name)) continue;
+      if (nums.includes(null)) { unclear++; continue; } if (!blocks.has(above)) blocks.set(above, {}); const n = nums.length, block = blocks.get(above)[n] ||= { words: heads(above, n), votes: Array.from({ length: n }, () => new Map()) }; wait.push({ name, part, nums, block });
+      if (marks.size) nums.forEach((f, i) => { if (!/\d/.test(f.s)) return; const l = (marks.get(`${name}|${digits(f.s)}`) || []).filter(x => x.pct === f.pct), of = new Set(l.map(x => `${x.months}|${x.end}`)); if (of.size !== 1) return; const [k] = of, v = block.votes[i].get(k) || { n: 0, whole: 0, months: l[0].months, end: l[0].end }; v.n++; if (l.some(x => !x.parts.length)) v.whole++; block.votes[i].set(k, v); });
     }
+    for (const { name, part, nums, block } of wait) { const cols = block.cols ||= block.words.map((w, i) => agreed(column(w), block.votes[i], w)); if (cols.filter(Boolean).length < 2) { unclear++; continue; } rows.push({ label: name, head: t.head, unit: t.unit, part, table, cells: nums.map((f, i) => ({ ...f, col: cols[i] })).filter(c => c.col) }); }
   } return { rows, unclear };
 }
+/** What a column is beside its time: "Total" of "Three months ended June 27, 2026 Total". */
+const beside = c => plain(c.name.replace(new RegExp(DATE.source, 'gi'), ' ').replace(new RegExp(YEAR.source, 'g'), ' ').replace(/\b(?:[\w-]+ )?(?:weeks?|months?|quarters?|years?)(?: ended)?\b|\bended\b|\bas of\b/gi, ' '));
+/** Is a column all of it, and not one of the parts beside it? */
+export const sum = c => /\b(?:total|consolidated)\b/i.test(c.name);
 const YEARLY = 365.25 * 864e5, when = c => c.end ?? Date.UTC(c.year, 11, 31), ago = (a, b) => (when(a) - when(b)) / YEARLY;
 /** The pairs of columns of a row that can be held against each other: the newest of each length of time, and the same a year before. Without one, the last day before it. */
 export function pairsOf(cells) {
-  const out = []; for (const months of [...new Set(cells.map(c => c.col.months))]) { const l = cells.filter(c => c.col.months === months && !c.pct).concat(cells.filter(c => c.col.months === months && c.pct)), kind = l.filter(c => c.pct === l[0].pct); kind.sort((a, b) => when(b.col) - when(a.col)); const now = kind[0], old = kind.slice(1).filter(c => when(c.col) < when(now.col)), year = old.find(c => Math.abs(ago(now.col, c.col) - 1) < 0.08), was = year || (months ? null : old[0]); if (was) out.push({ now, was, months }); } return out;
+  const out = []; for (const months of [...new Set(cells.map(c => c.col.months))]) { const l = cells.filter(c => c.col.months === months && !c.pct).concat(cells.filter(c => c.col.months === months && c.pct)), kind = l.filter(c => c.pct === l[0].pct); kind.sort((a, b) => when(b.col) - when(a.col) || sum(b.col) - sum(a.col)); const now = kind[0], part = beside(now.col), alike = c => beside(c.col) === part, old = kind.slice(1).filter(c => when(c.col) < when(now.col)), of = old.some(alike) ? old.filter(alike) : old, year = of.find(c => Math.abs(ago(now.col, c.col) - 1) < 0.08), was = year || (months ? null : of[0]); if (was) out.push({ now, was, months }); } return out;
 }
 /** By how much: { by, share }, share null when the number before was nothing or of the other sign. Percentages change by points. */
 export function moved(now, was) { const by = Math.round((now.v - was.v) * 1e6) / 1e6; return { by, share: now.pct || !was.v || Math.sign(was.v) * Math.sign(now.v) < 0 ? null : by / Math.abs(was.v) }; }

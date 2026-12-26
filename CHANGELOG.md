@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 4.34.0 (2026-12-26)
+
+- Filing search was tried on 19 real reports for the first time, from Apple's to a bank's and a foreign company's, and reads their tables better: amounts without "million", percent columns, 13, 17 or 36 weeks, columns of changes between two years, footnote numbers, columns for the parts of a business
+- It answers when the loans and bonds are due and at what interest, how much is left for buying back shares, how many stores, employees or vehicles there are, how sales of the same stores went, what a bank takes in, and who signed the report
+- When the report leaves out "million" in its own text, the answer says that $305 there is $305 million. When it gives no number for a thing or names no chief executive, it says so and shows no other number
+
 ## 4.33.0 (2026-12-26)
 
 - teddyOS finds photos and videos by the day and the place where they were taken: "photos from Naxos last summer", "φωτογραφίες από το Παρίσι το 2019", "photos from abroad", "my oldest photos". It reads what the camera wrote into JPEG, HEIC, PNG, WebP, TIFF, MP4 and MOV files, and takes the day from names such as IMG_20190812 when it is not there
