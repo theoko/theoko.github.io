@@ -108,9 +108,21 @@ export function locate(about, files, root) { const w = about.trim().split(/\s+/)
 export function rest(question, about) { const low = question.toLowerCase(), sub = about.toLowerCase().trim(); let at = low.indexOf(sub), n = sub.length; if (at < 0) { const tail = sub.split('/').pop().split('-').pop(); if (tail.length < 3 || (at = low.lastIndexOf(tail)) < 0) return ''; n = tail.length; } return question.slice(at + n).replace(/^[ \t:\-–—|,.]+|[ \t:\-–—|,.]+$/g, ''); }
 /** Which files are read: text, not hidden, not what a build or a package manager wrote. */
 const SKIP = new Set(['.git', 'node_modules', '__pycache__', '.cache', 'target', '.venv', 'proc', 'sys', 'dev', 'run', 'chroot', '.teddyos-vm', 'teddyos-iso']), TEXT = /\.(?:md|txt|py|rs|js|ts|sh|json|toml|ya?ml|[cm]js|[jt]sx|html?|css|csv|tsv|java|kt|swift|[ch]|cc|cpp|hpp|cs|go|rb|php|sql|r|ipynb|tex|bib|org|rst|ini|cfg|conf|log|xml|srt|vtt|ics|eml)$/i;
-export const enter = name => !SKIP.has(name) && !name.startsWith('.'), readable = (name, size) => TEXT.test(name) && size <= 4e6, MOST = 20000;
+export const enter = name => !SKIP.has(name) && !name.startsWith('.'), readable = (name, size) => TEXT.test(name) && size <= 4e6, MOST = 20000, ALL = 60000;
 /** Documents, which are read whole and after the rest: PDF, Word, PowerPoint, Excel, OpenDocument and EPUB. */
 export const paper = (name, size) => /\.(?:pdf|docx|pptx|xlsx|od[tps]|epub)$/i.test(name) && size <= 4e7;
 /** The pieces of a document, { t: heading, b: text, p: page }, as one text, and the line on which each page begins: { text, pages: [[line, page]] }. */
 export function written(docs, most = 2e6) { const lines = [], pages = []; let head = '', at = 0, size = 0; for (const d of docs) { if (size > most) break; if (d.p && d.p !== at) pages.push([lines.length + 1, at = d.p]); if (d.t && d.t !== head && d.t !== d.b) lines.push(d.t); head = d.t || head; lines.push(...d.b.split('\n'), ''); size += d.b.length; } return { text: lines.join('\n').trimEnd(), pages }; }
 export const pageAt = (pages, line) => (pages || []).findLast(p => p[0] <= line)?.[1] || 0;
+const equal = (a, b) => { if (a.length !== b.length) return false; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false; return true; };
+/** Files with the very same content: { sets: [{ size, files }], bad }, what takes the most room for nothing first. Files are { path, file }. Only those with one size are opened, and then they are compared byte by byte, a little at first. `go` returns false when nobody waits for it any more; then the answer is null. */
+export async function copies(files, told = () => {}, go = () => true) {
+  const by = new Map(), sets = [], bad = []; for (const f of files) if (f.file.size) { const l = by.get(f.file.size); if (l) l.push(f); else by.set(f.file.size, [f]); } const todo = [...by].filter(([, l]) => l.length > 1).sort((a, b) => a[0] - b[0]); let done = 0;
+  for (const [size, all] of todo) {
+    let left = [all]; for (let at = 0, step = 4096; at < size && left.length; at += step, step = Math.min(step * 16, 1 << 20)) {
+      const next = []; for (const set of left) { const parts = []; for (const f of set) { if (!go()) return null; let b; try { b = new Uint8Array(await f.file.slice(at, at + step).arrayBuffer()); } catch { bad.push(f.path); continue; } const p = parts.find(x => equal(x.b, b)); if (p) p.l.push(f); else parts.push({ b, l: [f] }); } next.push(...parts.filter(p => p.l.length > 1).map(p => p.l)); } left = next;
+    }
+    sets.push(...left.map(l => ({ size, files: l }))); told(++done, todo.length);
+  }
+  return { sets: sets.sort((a, b) => b.size * (b.files.length - 1) - a.size * (a.files.length - 1)), bad };
+}
