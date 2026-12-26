@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 4.21.0 (2026-12-26)
+
+- The search of Greek Events understands a sentence, in English and in Greek: "a dance in Boston next weekend", "church tomorrow morning", «συναυλία τον Φεβρουάριο», «κάτι για παιδιά το σαββατοκύριακο». It reads the days, the kind, the hours and the city, and says in one line what it read
+- When the sentence names another city, a button or Enter opens that city and keeps the search
+- When those days have nothing, the page shows the next events that fit, and how many the nearest other cities have
+- A word that no event has is named instead of leaving the list empty: "No event here mentions “opera”"
+- Good Friday, Sunday school and Καθαρά Δευτέρα stay names and are not taken for a day
+- A search for "parade" no longer finds "Paradosi"
+- Of 42 searches in each of the 29 cities, 199 of 1,218 found an event before and 536 do now
+
 ## 4.20.0 (2026-12-26)
 
 - Supportbot gives the figure itself when a question about a document of yours asks for one: "How long is the notice period?" shows "three months" and below it the sentence that says so, with its page. It knows periods, dates, amounts of money, percentages, times, measures, telephone numbers and addresses, in English and Greek

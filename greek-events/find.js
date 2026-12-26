@@ -66,7 +66,7 @@ book vivlio βιβλι
 lectur talk speech ομιλι διαλεξ
 exhibit ekthes εκθεσ
 museum mousei μουσει
-parad parelas παρελασ
+=parade =parades parelas παρελασ
 school scholei sxolei σχολει
 lesson class mathim μαθημα
 languag gloss γλωσσ

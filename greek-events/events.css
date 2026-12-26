@@ -6,7 +6,7 @@ html{color-scheme:light}main :is(a,button,summary,input,select,textarea){scroll-
 .btn{background:var(--sheet)}.btn.primary{background:var(--fg);border-color:var(--fg);color:#fff}.btn.primary:hover,.poster:hover .btn.primary{background:#1b4a7d}.btn .icon{margin-left:-4px}#lang{background:none;border-color:transparent;padding:0 9px;margin-right:-9px}#lang:hover{background:var(--raise)}
 .quiet{appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:var(--fg);font:500 14px/1.3 var(--sans);text-align:left;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;cursor:pointer}.quiet:hover{text-decoration-color:currentColor}
 .icon{transition:transform .25s var(--ease)}[aria-expanded=true]>.icon,.ev:has(>div>[aria-expanded=true])>.icon{transform:rotate(180deg)}.icon-btn .icon,.btn .icon{transform:none}
-.tag{border:0;background:var(--raise);margin-left:4px;vertical-align:2px}.empty{display:grid;gap:16px;justify-items:center}.busy{padding:28px 0;color:var(--muted)}.small a{color:var(--fg)}
+.tag{border:0;background:var(--raise);margin-left:4px;vertical-align:2px}.empty{display:grid;gap:16px;justify-items:center}.busy{padding:28px 0;color:var(--muted)}.small a{color:var(--fg)}.read{display:grid;gap:12px}
 
 /* The title is the control: the select lies unseen over the name of the city. Its own letters stay small, because its list opens in them. */
 .hello h1:focus,.head h2:focus{outline:0}.told{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.hello{padding:clamp(28px,3.6vw,52px) 0 clamp(24px,2.6vw,36px)}.sub{margin-top:18px;min-height:3.1em}
