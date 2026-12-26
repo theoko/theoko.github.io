@@ -1,4 +1,4 @@
-// The way a question like "what to do if you lose your passport" and "έχασα το διαβατήριό μου τι κάνω" is taken apart: the words that only ask, and the case itself. Used by mishaps.js, abroad.js and career.js. No DOM and no network.
+// The way a question like "what to do if you lose your passport" and "έχασα το διαβατήριό μου τι κάνω" is taken apart: the words that only ask, and the case itself. Used by mishaps.js, abroad.js, career.js, pcs.js, house.js and body.js. No DOM and no network.
 import { fold } from './figures.js';
 
 const LEAD = /^(?:(?:what|who|where) (?:to|do|does|should|can|must|would|could) (?:(?:i|we|you|one) )?(?:need to |have to )?(?:do|call|say|go)|what happens|what now|what if|help|steps|first steps|how (?:to|do i|do you|should i|can i|do we) (?:act|react|behave|respond|deal with|handle|protect yourself|protect myself|stay safe|stay cool|survive|escape|report|cancel|replace|block|freeze))(?: (?:to|of|if|when|after|with|about|for|during|on|because|in case|in case of|in the event of|in|at the time of))?(?= |$)/u;
@@ -12,6 +12,10 @@ export function reading(text, longest = 110) {
   const el = /[α-ω]/.test(s), lead = el ? LEAD_EL : LEAD, tail = el ? TAIL_EL : TAIL; let core = s.replace(lead, '').trim(), asked = core !== s; const cut = core.replace(tail, ''); if (cut !== core) { core = cut; asked = true; }
   return { s, core, asked, el };
 }
+/** The rest of a question once each of `needs` was found in it, or null when one is missing. A need is the text of a pattern for whole words; what it found cannot be found again. */
+export function without(s, needs) { let left = ` ${s} `; for (const n of needs) { const next = left.replace(new RegExp(` (?:${n})(?= )`, 'u'), ' ·'); if (next === left) return null; left = next; } return left.split(' ').filter(w => w && w !== '·'); }
+/** Whether a question holds all of `needs` and beside them only words that match `may`. */
+export const fits = (s, needs, may) => { const rest = without(s, needs); return !!rest && rest.every(w => may.test(w)); };
 /** A pattern for a whole case. */
 export const whole = (...list) => new RegExp(`^(?:${list.join('|')})$`, 'u');
 /** The answer in the shape of basics.js. `x`: { ask, answer | steps, lines, from, dial, go }, every text [English, Greek], every source [English name, address, Greek name]. */

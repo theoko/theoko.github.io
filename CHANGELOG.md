@@ -2,6 +2,17 @@
 
 Newest first.
 
+## 4.12.0 (2026-12-26)
+
+- "Laptop won't turn on", "το λάπτοπ δεν φορτίζει", a hot or loud laptop, no sound, a blue screen, a printer that does not print, a laptop on the TV: what to try, in order, with the names in the menus of a Greek Windows
+- "How to fix a dripping tap", "πώς βάφω έναν τοίχο", hanging a picture, opening wine with and without a corkscrew
+- "How much paint for a room 4 x 5" and "μπογιά για 40 τετραγωνικά" are worked out, and "αναλογία ρύζι νερό" knows nine kinds of rice
+- "Calories woman 35 years 65 kg 168 cm" works out the day with the official equations of 2023, "protein for 70 kg" the protein. Also steps, a plank, breathing, meditation, how to stop smoking, antibiotics and alcohol
+- "Job interview questions", "how to prepare for a job interview" (it was read as a recipe), the STAR method, "πώς ζητάω αύξηση"
+- "Athens airport to Piraeus", "πώς πάω από το αεροδρόμιο στο κέντρο", the buses X95 and X96
+- Opening a bank account in Greece, what Tiresias holds on you, "is 720 a good credit score"
+- "Who made this site" and "projects on this site" answer from the home page, and under a project that was found the page no longer says that nothing matches
+
 ## 4.11.0 (2026-12-26)
 
 - "What to do if you lose your wallet", "έχασα την κάρτα της τράπεζας", "τράκαρα τι κάνω", "μυρίζει αέριο", "έπεσε το ρεύμα": the steps in order, with the numbers to call
