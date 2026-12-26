@@ -6,13 +6,13 @@ export const MOST = 4;
 
 const LATIN = { α: 'a', β: 'v', γ: 'g', δ: 'd', ε: 'e', ζ: 'z', η: 'i', θ: 'th', ι: 'i', κ: 'k', λ: 'l', μ: 'm', ν: 'n', ξ: 'x', ο: 'o', π: 'p', ρ: 'r', σ: 's', ς: 's', τ: 't', υ: 'y', φ: 'f', χ: 'ch', ψ: 'ps', ω: 'o' };
 /** Two spellings of a name in one: "Η Καθημερινή" and "i Kathimerini" both become "ikathimerini". Χ is written both ch and h, and here it is h. */
-export const flat = s => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ου/g, 'ou').replace(/([αε])υ(?=[βγδζλμνρ]|[αεηιουω])/g, '$1v').replace(/([αε])υ/g, '$1f').replace(/γγ/g, 'ng').replace(/[α-ω]/g, c => LATIN[c]).replace(/[^a-z0-9]/g, '').replace(/ch/g, 'h');
+export const flat = s => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ου/g, 'ou').replace(/([αε])υ(?=[βγδζλμνρ]|[αεηιουω])/g, '$1v').replace(/([αε])υ/g, '$1f').replace(/γγ/g, 'ng').replace(/γκ/g, 'g').replace(/[α-ω]/g, c => LATIN[c]).replace(/[^a-z0-9]/g, '').replace(/ch/g, 'h');
 const ARTICLE = /^\s*(?:the|το|τα|η|ο|οι)\s+/i;
 /** The row that an address or a name means: "kathimerini.gr", "Proto Thema", "η Καθημερινή". A name that fits more than one site means none. */
 export function find(rows, text) {
   const t = String(text || '').trim(); if (!t) return null; const d = /\.[a-z]{2,}/i.test(t) && hostOf(t.replace(ARTICLE, '')), row = d && rows.find(r => r.domain === d); if (row) return row; if (d) return null;
   const stem = r => flat(r.domain.replace(/\.[^.]+$/, '')), only = l => (l.length === 1 ? l[0] : null);
-  for (const name of [flat(t), flat(t.replace(ARTICLE, ''))]) { if (name.length < 2) continue; const hit = only(rows.filter(r => flat(r.name) === name)) || only(rows.filter(r => stem(r) === name)) || only(rows.filter(r => [flat(r.name), stem(r)].includes(name + 'tv'))); if (hit) return hit; } return null;
+  for (const name of [flat(t), flat(t.replace(ARTICLE, ''))]) { if (name.length < 2) continue; const hit = only(rows.filter(r => flat(r.name) === name)) || only(rows.filter(r => stem(r) === name)) || only(rows.filter(r => name !== 'gossip' && [flat(r.name), stem(r)].includes(name + 'tv'))); if (hit) return hit; } return null;
 }
 /** The sites in an address such as "?site=a.gr,b.gr": those that the list has, each once. */
 export const picksOf = (rows, text) => [...new Set(String(text || '').split(',').map(d => rows.find(r => r.domain === hostOf(d))).filter(Boolean))].slice(0, MOST);
