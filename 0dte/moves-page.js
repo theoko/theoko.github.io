@@ -1,5 +1,6 @@
 // The page Expected Move. The numbers are in moves.js.
 import { h, fill, pct, getJson } from '../assets/lib/dom.js';
+import { share as exact } from './manage.js';
 import { barChart } from '../assets/lib/chart.js';
 import { MARKETS, cause, volatility, wholeDays } from './data.js';
 import { nyParts } from './engine.js';
@@ -57,7 +58,7 @@ export async function draw(host, S) {
     h('h3', {}, 'Was it worth selling?'), h('p', {}, `The seller of a call and a put at the opening price, both ending at 4 PM, takes in the expected distance and pays the real one. Over these sessions ${s.kept >= 0 ? 'that left' : 'that cost'} ${p2(Math.abs(s.kept))} of the price each day on average, before costs. The 95% range is ${range(s.keptCi)}${sure ? '.' : ', so it may as well be nothing.'}`), day,
     years.length > 1 && [h('h3', {}, 'Year by year'), table('Year', years, x => x.name)], levels.length > 0 && [h('h3', {}, 'Calm and wild mornings'), h('p', { class: 'muted' }, 'Three equal groups by the volatility index before the open.'), table('Index', levels, x => `${x.name}, ${x.from.toFixed(0)} to ${x.to.toFixed(0)}`)],
     news.length > 1 && [h('h3', {}, 'Days with news'), three(), h('p', { class: 'muted' }, 'The index looks thirty days ahead, so it hardly moves for the news of one day. A real option that ends the same day costs more on such a morning, so its seller did better than this table shows.'), table('News', news, x => x.name), source()],
-    target > 0 && h('div', { class: 'note' }, `The breakout rules aim for ${pct(target, 1)}. That is ${(target / s.sigma).toFixed(1)} expected moves on an average day, and the price went that far from the open, on one side or the other, on ${ofDays(hit, s.n)}.`),
+    target > 0 && h('div', { class: 'note' }, `The breakout rules aim for ${exact(target)}. That is ${(target / s.sigma).toFixed(1)} expected moves on an average day, and the price went that far from the open, on one side or the other, on ${ofDays(hit, s.n)}.`),
     h('p', { class: 'muted small' }, 'Expected moves come from Deribit’s volatility index, read at the last full hour before the open. It looks thirty days ahead, around the clock and over weekends. A real option for one day has its own price, with a spread and fees. The expected distance is 80% of the expected move, the average of a bell curve.'));
   barChart(c, { values: steps.map(x => x.n), aside: steps.map(x => x.bell), labels: steps.map(name), label: 'Share of the sessions by how far they closed from the open, next to what a bell curve gives', fmt: v => pct(v, 0), height: 280, read: i => `${name(steps[i])}  ${pct(steps[i].n)}, expected ${pct(steps[i].bell)}` });
   const part = round(day, mkt, rows, s, vols).catch(e => { fill(day, h('div', { class: 'note' }, `The comparison with whole days is missing. ${cause(e)}`)); });

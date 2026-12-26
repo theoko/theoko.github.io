@@ -39,7 +39,7 @@ export function readWays({ rows, n }) {
   return { own, best, of: others.length, better: others.filter(x => x.avg > own.avg).length, sure: n >= 20 && best.more > 0 && best.far > 3, early: n > 1 ? early : null };
 }
 
-const share = (v, el) => `${String(+(v * 100).toFixed(3)).replace('.', el ? ',' : '.')}%`;
+export const share = (v, el) => `${String(+(v * 100).toFixed(3)).replace('.', el ? ',' : '.')}%`;
 /** A way in words, as they follow "with": "a stop that follows 0.5% behind the best price". The Greek ones bring their own word for that, because "without" is one of them. */
 export function named(way, el = false) {
   const L = (en, gr) => (el ? gr : en), l = [];

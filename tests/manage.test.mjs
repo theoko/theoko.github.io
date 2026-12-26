@@ -1,6 +1,6 @@
-import test from 'node:test'; import assert from 'node:assert/strict';
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import * as E from '../0dte/engine.js'; import { simulate } from '../0dte/data.js'; import { reply, wish } from '../0dte/ask.js';
-import { HOURS, ahead, compare, named, readWays, risk, ways } from '../0dte/manage.js'; import { read, start, write } from '../0dte/link.js';
+import { HOURS, ahead, compare, named, readWays, risk, share, ways } from '../0dte/manage.js'; import { read, start, write } from '../0dte/link.js';
 const days = E.groupDays(simulate({ sessions: 160, seed: 4, end: Date.UTC(2026, 10, 30) })), cfg = { ...E.DEFAULTS, direction: null, maxOrbRange: null, chopThreshold: Infinity, stopPct: 0.004, targetPct: 0.006, cash: 10000, costPerTrade: 5 }, res = E.runBacktest(days, new E.Gex(cfg), cfg);
 // One made-up trade at 100: a stop at 99 and a target at 104. Each bar is [open, high, low, close].
 const bars = l => l.map(([o, h, lo, c], i) => ({ min: 590 + 5 * i, o, h, l: lo, c })), c1 = { ...E.DEFAULTS, cash: 10000, costPerTrade: 0 }, long = (l, way) => { const r = E.leave(bars([[100, 100, 100, 100], ...l]), 590, { e: 100, long: true, tp: 104, sl: 99 }, c1, way); return [r.exit, r.exitMin, r.reason]; };
@@ -51,4 +51,8 @@ test('a link brings the same settings, and only what differs from the first ones
   assert.equal(write({ ...start('BTC'), stop: '0.3', direction: 'SHORT' }), '?side=short&stop=0.3');
   const file = { ...start('sim'), market: 'csv', stop: '0.3', maxOrb: '30' }; assert.equal(write(file), '?stop=0.3', 'a file stays here, and so does what counts in its points'); assert.equal(write({ ...file, orbUnit: 'pct', maxOrb: '0.4', chop: '1' }), '?stop=0.3&range=0.4&gamma=1');
   const bad = read('?stop=0.001&target=2&cost=-4&market=spx&days=9&side=up&news=1&size=1e9'); assert.deepEqual(bad.odd.sort(), ['cost', 'days', 'market', 'news', 'side', 'size', 'stop']); assert.deepEqual(bad.set, { ...start('BTC'), target: '2' }, 'what does not fit is left at the first setting');
+});
+test('a rule of 0.25% is written as 0.25% wherever the page says it in words', () => {
+  assert.deepEqual([share(0.0025), share(0.005), share(0.01), share(0.0025, true)], ['0.25%', '0.5%', '1%', '0,25%']);
+  for (const f of ['app', 'home-page', 'moves-page']) assert.doesNotMatch(fs.readFileSync(new URL(`../0dte/${f}.js`, import.meta.url), 'utf8'), /\bpct\((?:c\.stopPct|c\.targetPct|target)(?:, 1)?\)/, f);
 });
