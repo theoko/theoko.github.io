@@ -1,6 +1,6 @@
 // "Find my iphone", "forgot gmail password", "block a number", "cancel netflix", "πώς κάνω επαναφορά εργοστασιακών ρυθμίσεων": telephones, computers and accounts, step by step. No DOM and no network here.
 // In our own words after the pages named with each answer, read on 25 December 2026. Nothing here asks for a password.
-import { fold } from './figures.js';
+import { fold } from './figures.js'; import { CARE } from './device-care.js'; import { MORE } from './device-more.js';
 
 const APPLE = (name, page) => [`Apple, ${name}`, `https://support.apple.com/en-us/${page}`], GOOGLE = (name, page) => [`Google, ${name}`, `https://support.google.com/${page}`], WINDOWS = (name, page) => [`Microsoft, ${name}`, `https://support.microsoft.com/en-us/windows/${page}`];
 const MAKER = ['On a Samsung, a Xiaomi and others the menus can have other names.', 'Σε Samsung, Xiaomi και άλλα τα μενού μπορεί να έχουν άλλα ονόματα.'], ERASES = ['This erases everything on it, so make a backup first.', 'Σβήνει τα πάντα, οπότε κράτα πρώτα αντίγραφο.'];
@@ -16,6 +16,7 @@ const DEVICES = {
   iphone: 'i ?phones?(?: ?(?:\\d{1,2}e?|se|x[rs]?|air))?(?: (?:pro|plus|mini|max))*|ios(?: \\d+)?',
   android: '(?:samsung|xiaomi|redmi|google|android)?(?: ?(?:galaxy|pixel)(?: [sa]?\\d+[ae]?)?(?: (?:pro|ultra|plus))?| android(?: \\d+)?)|samsung|xiaomi|redmi|android(?: \\d+)?',
   windows: 'windows(?: 1[01])?|pc|computers?|laptops?|υπολογιστ(?:ησ|η)|λαπτοπ|κομπιουτερ',
+  mac: '(?:apple )?(?:mac ?books?|i ?mac|macos|mac)(?: (?:pro|air|mini|studio))?',
   chrome: '(?:google )?chrome',
   phone: '(?:cell|mobile|smart) ?phones?|phones?|mobile|κινητ(?:ο|ου|α)(?: τηλεφων(?:ο|ου))?|τηλεφων(?:ο|ου)|συσκευη(?:σ)?',
 };
@@ -24,6 +25,7 @@ const FILL = 'how|to|do|does|can|could|should|i|you|we|my|the|an?|your|on|in|at|
 /**
  * A question belongs to a row when each group of `has` is in it and nothing is left after the groups, `may`, the device and the small words are taken out.
  * on: the answers, by device. none: the device that is meant when the question names none, or [device, pattern] when that holds for some words only.
+ * name: true, when the words of `has` alone are the name of a thing ("dark mode"): they get the answer only with a word more, such as "turn on" or a device.
  * An answer: t the title, steps in order or, with list, lines that do not follow each other, go addresses to open, from the pages.
  */
 const ROWS = [
@@ -281,10 +283,11 @@ const ACCOUNTS = [
 
 const word = re => new RegExp(`(?<![a-zα-ω0-9])(?:${re})(?![a-zα-ω0-9])`, 'gu'), SMALL = word(FILL), has = (re, s) => { re.lastIndex = 0; return re.test(s); };
 const read = rows => rows.map(r => ({ ...r, has: r.has.map(word), may: r.may && word(r.may), on: Object.fromEntries(Object.entries(r.on).map(([k, a]) => [k, { ...a, must: a.must && word(a.must) }])) }));
-const T = read(ROWS), A = read(ACCOUNTS), DEV = Object.entries(DEVICES).map(([k, re]) => [k, word(re)]), NAME = Object.entries(NAMES).map(([k, re]) => [k, word(re)]);
+const T = read([...CARE, ...MORE, ...ROWS]), A = read(ACCOUNTS), DEV = Object.entries(DEVICES).map(([k, re]) => [k, word(re)]), NAME = Object.entries(NAMES).map(([k, re]) => [k, word(re)]);
+const PHONE = s => has(DEV.find(([k]) => k === 'phone')[1], s);
 /** What is left of a question when all these words are taken out. */
 const rest = (s, res) => res.filter(Boolean).reduce((t, re) => t.replace(re, ' '), s).replace(SMALL, ' ').trim();
-export const DEVICE_ROWS = [...ROWS, ...ACCOUNTS];
+export const DEVICE_ROWS = [...CARE, ...MORE, ...ROWS, ...ACCOUNTS];
 
 /** { el, label, ask, answer, small, lines, go, source, also } or null. */
 export function device(text) {
@@ -294,7 +297,7 @@ export function device(text) {
   const t = s.replace(/phone numbers?/g, m => m.slice(6)), named = DEV.filter(([k, re]) => has(re, t) && k !== 'phone').map(([k]) => k), all = named.length ? named : DEV.filter(([, re]) => has(re, t)).map(([k]) => k);
   if (named.includes('iphone') && named.includes('android')) return null;
   for (const r of T) {
-    if (!r.has.every(h => has(h, t))) continue; const none = Array.isArray(r.none) ? r.none[1].test(t) && r.none[0] : r.none, k = all.find(x => r.on[x]) || (!all.length && none) || (all.includes('phone') && r.none === 'iphone' && 'iphone') || (all.length === 1 && all[0] === 'windows' && r.on.chrome && 'chrome') || (all[0] === 'chrome' && r.none === 'windows' && 'windows'); if (!k) continue;
+    if (!r.has.every(h => has(h, t)) || (r.name && !rest(t, r.has))) continue; const none = Array.isArray(r.none) ? r.none[1].test(t) && r.none[0] : r.none, k = all.find(x => r.on[x]) || (!all.length && none) || (r.on.phone && PHONE(t) && 'phone') || (all.includes('phone') && r.none === 'iphone' && 'iphone') || (all.length === 1 && all[0] === 'windows' && r.on.chrome && 'chrome') || (all[0] === 'chrome' && r.none === 'windows' && 'windows'); if (!k) continue;
     if (!rest(t, [...r.has, r.may, ...DEV.map(d => d[1])])) return show(r.on[k]);
   }
   return null;
