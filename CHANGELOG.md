@@ -2,6 +2,17 @@
 
 Newest first.
 
+## 4.11.0 (2026-12-26)
+
+- "What to do if you lose your wallet", "έχασα την κάρτα της τράπεζας", "τράκαρα τι κάνω", "μυρίζει αέριο", "έπεσε το ρεύμα": the steps in order, with the numbers to call
+- "Τι κάνω σε σεισμό", flood, heatwave, tsunami and fire, from the advice of the authorities
+- "Flight delay compensation", a cancelled flight, a missed connection and a lost suitcase: what an airline owes in the EU
+- "How much is an ESTA", "etias", "schengen 90 days", "greece golden visa", "greek citizenship by descent", what may go in the cabin bag and how much liquid
+- How to write a CV, a cover letter and a resignation, with the notice in Greece and the UK
+- "Εισφορές ΕΦΚΑ 2027", "κοινωνικό τιμολόγιο ρεύματος", "τέλος επιτηδεύματος", "έναρξη ατομικής επιχείρησης", "ξέχασα τον ΑΜΚΑ μου"
+- Headache, sore throat, cough and a dog bite: what helps, and when to see a doctor
+- A question that begins with "what to do if" is no longer read as a trip, and "what to do with kids in London" finds London
+
 ## 4.10.0 (2026-12-26)
 
 - Greek Events: the list of kinds has "Vasilopita" and "Food and bake sales" as choices of their own, and days such as "Before Theophany" no longer stand among the events
