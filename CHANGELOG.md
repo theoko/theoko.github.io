@@ -2,6 +2,17 @@
 
 Newest first.
 
+## 4.42.0 (2026-12-26)
+
+- tSearch: how long until midnight or the new year in another town ("how long until new year in Sydney", «πόση ώρα μένει μέχρι τα μεσάνυχτα στη Νέα Υόρκη»). When the year has already begun there, it says so.
+- tSearch: a word in every language of the list ("happy new year in all languages", «ευχαριστώ σε όλες τις γλώσσες»), from Wiktionary. All lines have the same one of its meanings. Pages such as "happy New Year" are found however the question is spelled.
+- tSearch, New Year and Epiphany: what Greeks eat, food for luck around the world, black-eyed peas, the blessing of the waters, carols, the gouri and what each charm stands for, when the decorations come down.
+- tSearch: New Year's Eve in Boston, and where to watch the ball drop from home.
+- tSearch, United States: the states whose minimum wage goes up on 1 January 2027, with the old and the new amount, and when a federal refund comes.
+- tSearch, at home: chilling a bottle in a hurry, a bottle in the freezer, wax on a tablecloth (it was taken for a table and got no answer, and the answer forbade the iron that it asked for), what to make of a turkey that is left over.
+- tSearch: wishes by name («χρόνια πολλά Βασίλη»), with the day of the feast; the age in a year; the Chinese animal of a year in more wordings.
+- tSearch: an answer without a page behind it says what it was worked out from.
+
 ## 4.41.0 (2026-12-26)
 
 - Stock Trends, the file of your broker: dividends, trades and other payments below the holdings no longer count as shares. The page says how many lines it left out, and whether they were trades or payments

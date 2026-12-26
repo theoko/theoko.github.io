@@ -17,11 +17,14 @@ const RULES = [
   ['say', `(?:please )?(?:translate|translation (?:of|for)) ${X} (?:to|into|in) ${LANG}`], ['say', `(?:how (?:do|would|can|could|should) (?:you|i|we|they|one) (?:say|write|call|translate)|how to (?:say|write)|how is) ${X} (?:said |written |called )?in ${LANG}`], ['say', `(?:what[\'’]?s|what is|what does) (?:the word (?:for )?|the )?${X} (?:mean )?(?:called )?in ${LANG}`], ['yas', `(?:what is |what[\'’]?s )?(?:the )?${LANG} (?:word|name|translation|term) (?:for|of) ${A}${X}`], ['say', `${X} in ${LANG}(?: language)?`], ['say', `${X} (?:translation )?${LANG} translation`],
   ['say', `(?:και )?πωσ ${SAY} ${THE}${X} ${IN}${LANG}`], ['say', `(?:μεταφρασε(?: μου)?|μεταφραση) ${THE}${X} ${IN}${LANG}`], ['say', `(?:τι ειναι |τι σημαινει |τι θα πει )?${THE}${X} ${IN}${LANG}`],
 ].map(([kind, s]) => [kind, new RegExp(`^${s}$`, 'd')]);
+/** "Thank you in all languages", "how do you say hello in different languages", «καλή χρονιά σε όλες τις γλώσσες». */
+const EVERY = [`(?:please )?(?:(?:how (?:do|would|can) (?:you|i|we) (?:say|write)|how to (?:say|write)|translate|ways to say|saying) )?(?:the word )?${X} (?:in|into) (?:(?:all|every|each|many|different|other|various|several|multiple|more|the|of|world|\\d+|five|ten|twenty|fifty|hundred|a|100) )+languages?(?: (?:of|in|around) the world)?`, `(?:(?:και )?πωσ ${SAY} |μεταφρασε |μεταφραση )?${THE}${X} σε (?:(?:ολεσ|ολων|τισ|πολλεσ|αλλεσ|διαφορεσ|διαφορετικεσ|περισσοτερεσ|καθε|\\d+|πεντε|δεκα|εικοσι) )+γλωσσ(?:εσ|α)(?: του κοσμου)?`].map(s => new RegExp(`^${s}$`, 'd'));
 const quoted = s => s.replace(/^["“”«'‘]+|["“”»'’]+$/g, '').trim();
 
 /** { ask, word, code, sure } for a search about a word, or null. `ask` is synonyms, opposite, or say for a translation into the language `code`. A Greek or foreign word that is asked for in English gets { ask: 'means' }, and a Greek one that is asked for in another language { ask: 'over' }: it goes over English. Not sure is “X in Greek”, which can also be about something else. */
 export function lexicon(query) {
   const q = String(query).normalize('NFC').trim().replace(/\s+/g, ' ').replace(/[?;!.\s]+$/u, ''), f = fold(q); if (q.length > 90 || f.length !== q.length) return null;
+  for (const re of EVERY) { const m = re.exec(f); if (!m) continue; const word = quoted(q.slice(...m.indices[1])); if (word.split(' ').length > 4 || /\d/.test(word) || !/\p{L}/u.test(word) || /^(?:a|an|the|it|this|that|word|words|movies?|films?|books?|songs?|lyrics|bible|news|subtitles|wikipedia|people|best|what|which|who|αυτο|λεξη|λεξεισ|ταινιεσ|βιβλια|τραγουδια)(?: |$)/.test(fold(word))) return null; return { ask: 'every', word, code: '', sure: /^(?:please |και )?(?:how|translate|ways|saying|πωσ|μεταφρασ)/.test(f) || word.includes(' ') }; }
   for (const [kind, re] of RULES) {
     const m = re.exec(f); if (!m) continue; const say = kind === 'say' || kind === 'yas', at = m.indices[kind === 'yas' ? 2 : 1], word = quoted(q.slice(...at)), code = say ? codeOf(m[kind === 'yas' ? 1 : 2]) : ''; if (!/\p{L}/u.test(word) || word.split(' ').length > (say ? 5 : 3) || /^(?:it|this|that|these|a|an|the|my|its|his|her|no|exact|word|words|the word|list|αυτο|λεξη)$/i.test(fold(word)) || (say && !code)) return null;
     const plain = say && re.source.startsWith(`^${X} in `), greek = /\p{Script=Greek}/u.test(word); if (plain && (/\d/.test(word) || word.split(' ').length > 3 || /^(?:how|what|who|where|when|why|is|are|was|do|does|can|best|top|learn|speak|write|read|songs?|movies?|films?|books?|news|lyrics|subtitles|numbers|alphabet|made|born|live|living|things|places|life|used|believe|interested)\b/i.test(word))) return null;
@@ -30,8 +33,11 @@ export function lexicon(query) {
   return null;
 }
 
+const up = s => s[0].toUpperCase() + s.slice(1);
+/** How a page can be spelled: Wiktionary tells capitals from small letters, and has “happy New Year”, “merry Christmas”, “I love you” and “Greece”. */
+export const spellings = word => { const l = word.toLowerCase(), w = l.split(' ').filter(Boolean).map(x => (x === 'i' ? 'I' : x)); return [...new Set([word, l, w.join(' '), ...(w.length < 5 ? [[w[0], ...w.slice(1).map(up)].join(' '), w.map(up).join(' '), up(w.join(' '))] : [])])]; };
 /** The pages of Wiktionary to read, in one question: the word, its translations when they have a page of their own, and its thesaurus. */
-export const pagesFor = (word, ask) => { const l = [...new Set([word, word.toLowerCase()])]; return l.flatMap(w => [w, ask === 'say' ? `${w}/translations` : `Thesaurus:${w}`]); };
+export const pagesFor = (word, ask) => { const l = ask === 'say' || ask === 'every' ? spellings(word) : [...new Set([word, word.toLowerCase()])]; return l.flatMap(w => [w, ask === 'say' || ask === 'every' ? `${w}/translations` : `Thesaurus:${w}`]); };
 
 const plain = s => s.replace(/<!--[\s\S]*?-->/g, '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/'{2,}/g, '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 const bare = s => { let t = s, u; do { u = t; t = t.replace(/\{\{[^{}]*\}\}/g, ''); } while (t !== u); return plain(t).replace(/^[\s:;,–-]+|[\s:;,–-]+$/g, ''); };
@@ -59,6 +65,15 @@ export function acrossEnglish({ word, english }, pages, code) {
   const same = fold(word), meanings = []; for (const w of english) for (const name of [w, `${w}/translations`]) { const text = pages.get(name), greek = translations(text, 'el', true), to = translations(text, code, true); greek.forEach((g, i) => { if (to[i]?.words.length && g.words.some(x => fold(x.w) === same) && !meanings.some(m => m.words.map(x => x.w).join() === to[i].words.map(x => x.w).join())) meanings.push({ gloss: g.gloss && fold(g.gloss) !== fold(w) ? `${w}: ${g.gloss}` : w, words: to[i].words }); }); }
   return meanings.length ? { word, meanings } : null;
 }
+/** A word in every language of the list: { word, gloss, rows: [[code, words]] }, or null. Of the meanings on the pages the one that most languages have counts, so that all lines say the same thing. `greek` is the Greek word when the question had one: then only its meanings count. */
+export function everywhere(word, english, pages, greek = '') {
+  const same = greek && fold(greek); let best = null;
+  for (const w of english) for (const name of [w, `${w}/translations`]) {
+    const text = pages.get(name); if (!text) continue; const own = translations(text, 'el', true), by = Object.keys(LANGS).filter(c => c !== 'en' && (!greek || c !== 'el')).map(code => [code, translations(text, code, true)]);
+    own.forEach((g, i) => { if (same && !g.words.some(x => fold(x.w) === same)) return; const rows = by.map(([code, l]) => [code, (l[i]?.words || []).slice(0, 2)]).filter(x => x[1].length); if (rows.length > (best?.rows.length || 1)) best = { word, english: w, gloss: g.gloss, rows: greek ? [['en', [{ w, tr: '' }]], ...rows] : rows }; });
+  }
+  return best;
+}
 /** The words that a page and its thesaurus name as synonyms, or as opposites: those next to a meaning first, then those under a heading. */
 export function related(text, more, ask, lang = 'English') {
   const code = lang === 'Greek' ? 'el' : 'en', own = part(text, lang), out = [], add = s => { const w = plain(s.replace(/<[^>]*>/g, '')).replace(/^Thesaurus:.*/i, ''); if (w && w.length < 40 && !/[{}|=]/.test(w) && !out.includes(w)) out.push(w); }, [names, head] = ask === 'opposite' ? ['ant|antonyms', 'Antonyms'] : ['syn|synonyms', 'Synonyms'];
@@ -68,7 +83,7 @@ export function related(text, more, ask, lang = 'English') {
 }
 /** The answer from the pages by their names, or null: { word, meanings } for a translation, { word, list } for the others. */
 export function found(q, pages) {
-  const greek = /\p{Script=Greek}/u.test(q.word), lang = greek ? 'Greek' : 'English'; for (const word of [...new Set([q.word, q.word.toLowerCase()])]) {
+  const greek = /\p{Script=Greek}/u.test(q.word), lang = greek ? 'Greek' : 'English'; for (const word of q.ask === 'say' ? spellings(q.word) : [...new Set([q.word, q.word.toLowerCase()])]) {
     if (q.ask === 'say') { const meanings = [...translations(pages.get(word), q.code), ...translations(pages.get(`${word}/translations`), q.code)]; if (meanings.length) return { word, meanings }; continue; }
     const same = words(word).join(' '), list = related(pages.get(word), pages.get(`Thesaurus:${word}`), q.ask, lang).filter(w => words(w).join(' ') !== same); if (list.length) return { word, list };
   } return null;
