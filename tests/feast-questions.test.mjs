@@ -30,3 +30,10 @@ test('the vasilopita, the cross and the food sales are found however a parish sp
   assert.deepEqual(has('vasilopita cutting new york'), ['Vasiloptia Sunday', 'Cutting of Vasilopita']); assert.deepEqual(has('κοπή βασιλόπιτας νέα υόρκη'), ['Vasiloptia Sunday', 'Cutting of Vasilopita']); assert.deepEqual(has('when is the cross dive in new york'), ['Dive for the Cross']); assert.deepEqual(has('cross dive astoria'), ['Dive for the Cross'], 'held there by a church from elsewhere'); assert.deepEqual(has('greek bake sale new york'), ['Mother’s Day Bake/Rose Sale']); assert.deepEqual(has('greek fish fry new york'), ['Fish Fry Begins']);
   assert.equal(siteAsk('vasilopita near me')?.kind, 'events'); for (const q of ['vasilopita recipe', 'loukoumades recipe', 'cross dive', 'fish fry new york', 'bake sale chicago', 'bake sale ideas', 'loukoumades']) assert.notEqual(siteAsk(q)?.kind, 'events', q);
 });
+test('a day that is only named in passing is read as Greek Events reads it', () => {
+  const days = q => { const d = eventsFor(siteAsk(q), calendar, at).days; return [d.from, d.to, d.name].join(' ').trim(); };
+  assert.equal(days('greek church services new york sunday'), '2026-12-27 2026-12-28'); assert.equal(days('greek events new york january 10'), '2027-01-10 2027-01-11'); assert.equal(days('εκδηλώσεις ελληνικές νέα υόρκη κυριακή'), '2026-12-27 2026-12-28');
+  assert.deepEqual(titles('greek events new york jan 10'), ['Cutting of Vasilopita']); assert.deepEqual(titles('greek events new york january 9'), []);
+  assert.equal(days('greek events new york january'), '2027-01-01 2027-02-01 in January'); assert.equal(days('greek events new york this weekend'), '2026-12-26 2026-12-28 this weekend'); assert.equal(days('greek events new york'), '2026-12-24 2027-01-07 in the next two weeks');
+  assert.match(days('vasilopita sunday new york'), /^2026-12-24 2027-12-24/, 'the name of a day in January, not the next Sunday');
+});

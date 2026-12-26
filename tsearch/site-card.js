@@ -1,7 +1,7 @@
 // The card for a question that the data of this site answers. site.js reads the question and finds the answer, this file only shows it.
 import { h, fill } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js'; import { dayOf } from '../assets/lib/day.js';
-import { CITIES } from '../greek-events/cities.js';
+import { CITIES } from '../greek-events/cities.js'; import { toSearch } from '../greek-events/mine.js';
 import { title as proper } from '../stock-trends/daily.js';
 import { firmOf } from '../stock-trends/names.js';
 import { business } from './firm.js';
@@ -22,11 +22,13 @@ const SHOW = {
   async events(ask) {
     const what = { service: 'church service', festival: 'festival', dance: 'dance', music: 'concert' }[ask.wants === 'service' ? 'service' : ask.only] || 'event';
     if (!ask.city) return ['Greek events', say('Greek Events reads the calendars of parishes, associations and museums in these cities every day:'), say(CITIES.map((c, i) => [i > 0 && ', ', here(`../greek-events/?city=${c.id}`, c.en)]), '.')];
-    const e = eventsFor(ask, await loadData(`greek-events/${ask.city}.json`)), d = e.days, span = d.open ? '' : e.last > d.from ? `, ${brief(d.from)} to ${brief(e.last)}` : `, ${brief(d.from)}`, at = d.open ? '' : ` ${d.name}`, one = e.named === 1 && e.churches[0], there = one ? ` at ${one.name}${one.town ? ` in ${one.town}` : ''}` : e.named ? ` at ${e.named} churches of ${e.city} with this name` : ` in ${e.part || e.city}`;
+    const e = eventsFor(ask, await loadData(`greek-events/${ask.city}.json`)), d = e.days, span = d.open ? '' : e.last > d.from ? `, ${brief(d.from)} to ${brief(e.last)}` : `, ${brief(d.from)}`, at = d.open || !d.name ? '' : ` ${d.name}`, one = e.named === 1 && e.churches[0], there = one ? ` at ${one.name}${one.town ? ` in ${one.town}` : ''}` : e.named ? ` at ${e.named} churches of ${e.city} with this name` : ` in ${e.part || e.city}`;
     const row = x => line(brief(x.day), x.url ? out(x.url, x.title) : x.title, x.time, [x.place, !x.place.includes(x.source) && (x.town && !x.source.includes(x.town) ? `${x.source}, ${x.town}` : x.source), x.doubt && `it repeats every week and falls on ${x.doubt}, so it may not take place`].filter(Boolean).join(' · ')), rest = [ask.wants !== 'service' && e.services && many(e.services, 'church service'), e.regular && many(e.regular, 'regular item')].filter(Boolean);
+    // The page opens with the same kind of events and, where it has a choice for them, the same days.
+    const only = ask.wants === 'service' ? '' : ask.only || '', custom = ask.custom || '', theirs = ask.wants === 'service' ? { kind: 'service' } : only ? { kind: 'big', type: only } : /^(?:vasil|βασιλ)/.test(custom) ? { type: 'pita' } : /^(?:cross|div|καταδυ)/.test(custom) ? { kind: 'big', type: 'cross' } : { q: custom }, when = d.open ? '' : d.name === 'this weekend' ? 'weekend' : e.last === d.from ? d.from : '', same = toSearch({ city: e.id, when, ...theirs });
     return ['Greek events', e.missed && say(`No ${what} is listed ${e.missed}${at}.`), say(e.rows.length ? `${many(e.rows.length, what)}${there}${at}${span}:` : `No ${what} is listed${there}${at}${span}.`, e.early && ' The calendars may not reach that far yet.', !e.rows.length && e.later.length > 0 && ' What comes after that:'), (e.rows.length ? e.rows.slice(0, 6) : e.later).map(row),
       e.churches.length > 0 && (one || !e.rows.length || e.missed) && note(e.churches.map((c, i) => [i > 0 && ' ', c.web ? out(c.web, c.name) : c.name, c.phone && `, ${c.phone}`, c.read ? '.' : ': its calendar cannot be read here.']), e.rows.length && !e.missed ? '' : ' Ask there, because a church may not write everything in its calendar.'),
-      note(e.rows.length > 6 && `${nf(e.rows.length - 6)} more are on the page. `, !d.open && !e.named && !e.part && rest.length > 0 && `The same days have ${list(rest)}. `, `From ${many(e.sources, 'calendar')} of parishes, associations and museums, read on ${said(e.updated)}. Times can change, so look at the link before you go. `, here(`../greek-events/?city=${e.id}`, `All of ${e.city} in Greek Events`))];
+      note(e.rows.length > 6 && `${nf(e.rows.length - 6)} more are on the page. `, !d.open && !e.named && !e.part && rest.length > 0 && `The same days have ${list(rest)}. `, `From ${many(e.sources, 'calendar')} of parishes, associations and museums, read on ${said(e.updated)}. Times can change, so look at the link before you go. `, here(`../greek-events/?${same}`, same.includes('&') ? 'The same list in Greek Events' : `All of ${e.city} in Greek Events`))];
   },
   async food(ask) {
     if (!ask.city) return ['Greek food', say('Greek Events has the Greek places to eat of these cities, with a map and their hours: '), say(CITIES.map((c, i) => [i > 0 && ', ', here(`../greek-events/?city=${c.id}#food`, c.en)]), '.')];

@@ -69,3 +69,11 @@ export function visit(saved, ids, now = Date.now()) {
   // An organizer's site that is down for a day takes its events with it. They stay known, so that they are not new when they return.
   return { fresh, since: good ? (again ? saved.since ?? null : saved.at) : null, save: { at: again ? saved.at : now, since: good ? (again ? saved.since ?? null : saved.at) : null, ids: [...ids, ...[...known].filter(id => !ids.includes(id))].slice(0, 4000), fresh } };
 }
+
+/** A list as it stands, for the address of a shared search: ?city=chicago&q=vasilopita&when=month&show=big:dance. What is as usual stays out. */
+export const toSearch = ({ city, q = '', when = '', kind = 'event', type = '' }) => new URLSearchParams([['city', city], ['q', String(q).trim()], ['when', when], ['show', kind === 'event' && !type ? '' : (kind || 'all') + (type && ':' + type)]].filter(x => x[1])).toString();
+/** The same out of an address, which anybody can have written. What it does not know it leaves out. `types` are the kinds of big events, `topics` those of the other events. */
+export function readSearch(search, { types = [], topics = [] } = {}) {
+  const p = new URLSearchParams(search), w = p.get('when') || '', [k, x = ''] = (p.get('show') || '').split(':'), kind = { all: '', big: 'big', event: 'event', service: 'service', regular: 'regular', day: 'day' }[k] ?? 'event';
+  return { q: (p.get('q') || '').slice(0, 80), when: ['weekend', 'week', 'month'].includes(w) || /^20\d\d-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$/.test(w) ? w : '', kind, type: ({ big: types, event: topics }[kind] || []).includes(x) ? x : '' };
+}
