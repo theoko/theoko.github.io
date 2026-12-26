@@ -11,7 +11,7 @@ const bare = t => t.replace(/\s*\([^)]*\)$/, '');
 /** The names of pages that a card takes for a question all the same, { asked, taken: [{ q, by }] }. "Easter" and "Weather" are among them and may be, so a small part is right and not none. */
 export function questions(E, { from = 0, step = 1, today = new Date().toISOString().slice(0, 10) } = {}) {
   const l = E.docs.filter(d => !d.note && !d.gone && !d.own), taken = []; let n = 0; const texts = q => E.search(q, { limit: 60 }).hits.map(x => `${x.d.t}. ${x.d.b}`);
-  for (let i = from; i < l.length; i += step) for (const t of new Set([l[i].t, l[i].e, bare(l[i].t)])) { if (!t) continue; const q = t.toLowerCase(); n++; const v = instant(q, today), s = siteAsk(q), f = asked(q), by = v && !(v.guess && (E.titles.as(q) != null || phrase(q, texts(q)))) ? v.kind : s && !(s.kind === 'events' && E.titles.as(q) != null) ? s.kind : f && subjects(E, f, q) ? 'fact' : ''; if (by) taken.push({ q, by }); }
+  for (let i = from; i < l.length; i += step) for (const t of new Set([l[i].t, l[i].e, bare(l[i].t)])) { if (!t) continue; const q = t.toLowerCase(); n++; const v = instant(q, today), s = siteAsk(q), f = asked(q), by = v && !(v.guess && (E.titles.as(q) != null || phrase(q, texts(q)))) ? v.kind : s && !(['events', 'code', 'error'].includes(s.kind) && E.titles.as(q) != null) ? s.kind : f && subjects(E, f, q) ? 'fact' : ''; if (by) taken.push({ q, by }); }
   return { asked: n, taken };
 }
 

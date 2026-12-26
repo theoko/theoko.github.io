@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 4.28.0 (2026-12-26)
+
+- tSearch explains an error that you paste or name: "TypeError: Cannot read properties of undefined", "port 3000 already in use", "σφάλμα CORS". It says why it happens, what to do and the commands for it, with a button to copy each. The explanations are those of Dev Env AI, now also in Greek
+- 257 more answers with ready lines of code, for Python, pandas, JavaScript, HTML, CSS, SQL, regular expressions, Git, Linux, Docker, npm and Vim, in English and Greek: "python read csv", "git sync fork", "αντιγραφή αρχείου linux". They load only when a search names one of these
+- Dev Env AI: when an error is only named, the page says that the names and numbers in its explanation are an example. It knows more errors by their name, such as an exit code of 137 or a circular import
+
 ## 4.27.1 (2026-12-26)
 
 - The site was tried in the engines of Safari and Firefox, and what worked only in Chrome was repaired. A real iPhone has not been tried yet

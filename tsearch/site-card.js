@@ -9,7 +9,7 @@ import { OS, detect, plan } from '../dev-env-ai/planner.js';
 import { goalsIn, having, inEnglish, onlyGoals } from '../dev-env-ai/goals.js';
 import { othersIn } from '../dev-env-ai/wish.js';
 import { eventsFor, foodFor, ownersFor, ratesFor, versionFor } from './site-answers.js';
-import { sentences } from './engine.js';
+import { sentences } from './engine.js'; import { cmd } from './cards.js'; import { snippet } from './snippets.js';
 import { nf } from './chrome.js';
 
 const ext = { target: '_blank', rel: 'noopener' }, out = (href, ...t) => h('a', { href, ...ext }, ...t), here = (href, ...t) => h('a', { href }, ...t), say = (...t) => h('div', { class: 'in-say' }, ...t), big = (...t) => h('div', { class: 'in-big' }, ...t), note = (...t) => h('div', { class: 'in-note' }, ...t), code = c => say(h('code', {}, c));
@@ -52,6 +52,19 @@ const SHOW = {
       v.live.length > 1 && say(`${known ? 'Lines' : 'Other lines'} that get fixes: `, list(v.live.filter(x => (known ? x.line !== a.line : x.line !== v.line)).slice(0, 6).map(x => `${x.line}${x.ends ? ` until ${said(x.ends, { month: 'short', year: 'numeric' })}` : ''}`)), '.'),
       note('Dates from ', out(`https://endoflife.date/${v.slug}`, 'endoflife.date'), ` (MIT), read on ${said(v.updated)}. `, here(`../dev-env-ai/?ask=${encodeURIComponent(v.name)}`, `How to install ${v.name}`))];
   },
+  /** An error, explained by the rules of Dev Env AI. They are large and load only here. */
+  async error(ask) {
+    const [{ explain, exampleOf, isError }, { whereIn }, { inGreek }] = await Promise.all([import('../dev-env-ai/errors.js'), import('../dev-env-ai/where.js'), ask.el ? import('../dev-env-ai/errors-el.js') : { inGreek: x => x }]); if (ask.exact && !isError(ask.text)) return ask.code ? this.code(ask.code) : null;
+    const os = system(), found = explain(ask.text, os)[0], x = found && inGreek(found), at = whereIn(ask.text), t = (en, el) => (ask.el ? el : en), all = here(`../dev-env-ai/?ask=${encodeURIComponent(ask.text.slice(0, 1500))}`, t('For another system, or with the whole message, in Dev Env AI', 'Για άλλο σύστημα ή με όλο το μήνυμα, στο Dev Env AI')); if (!found) return null;
+    if (!x) return ['Λάθος σε κώδικα', say('Το Dev Env AI εξηγεί αυτό το λάθος, στα αγγλικά.'), note(all)];
+    const example = ask.asked && exampleOf(ask.asked, ask.text, found);
+    return [t('An error', 'Λάθος σε κώδικα'), h('div', { class: 'in-big' }, x.title), example && [say(t('Explained with an example. Search for your own message to get its names and numbers.', 'Η εξήγηση είναι με ένα παράδειγμα. Ψάξε το δικό σου μήνυμα, για να πάρεις τα δικά του ονόματα και νούμερα.')), code(example)], at && say(`It happened in ${at.file}, line ${at.line}${at.name ? `, in ${at.name}` : ''}.`), say(x.why), x.steps.map(s => [say(s.say), (s.cmd || s.code) && cmd(s.cmd || s.code, ask.el)]), note(x.steps.some(s => s.cmd) && t(`The commands are for ${OS[os]}. `, `Οι εντολές είναι για ${OS[os]}. `), all)];
+  },
+  /** Lines to copy for a task in a language or tool. Only the file for that language loads. */
+  async code(ask) {
+    const files = { py: () => import('./snippets-py.js').then(m => m.SNIPPETS_PY), web: () => import('./snippets-web.js').then(m => m.SNIPPETS_WEB), work: () => import('./snippets-work.js').then(m => m.SNIPPETS_WORK) }; let q = null; for (const f of ask.files) q ??= snippet(ask.text, await files[f]()); if (!q) return null;
+    return [q.label, say(q.ask), q.code.map(([what, lines]) => [what && say(what), cmd(lines, q.el)]), q.lines.map(l => say(l)), note(q.el ? 'Από: ' : 'From ', [q.source, ...q.also].map(([name, url], i) => [i ? ', ' : '', out(url, name)]), '.')];
+  },
   install(ask) {
     const os = /(?<!\p{L})(?:mac|macos|macbook)(?!\p{L})/u.test(ask.what) ? 'mac' : /(?<!\p{L})(?:windows|pc)(?!\p{L})/u.test(ask.what) ? 'win' : /fedora/.test(ask.what) ? 'fedora' : /(?<!\p{L})arch(?!\p{L})/u.test(ask.what) ? 'arch' : /ubuntu|debian|linux/.test(ask.what) ? 'linux' : system(), found = detect(ask.what.replace(/^(?:the|την|το|τον) /, ''), true), other = found.tools.length ? [] : othersIn(ask.what); if (other.length) return [`Install ${list(other.map(o => o.name))}`, other.map(o => say(`${o.name}: `, out(o.link, 'its own instructions'))), note('Dev Env AI has no commands of its own for ', other.length > 1 ? 'these' : 'this', '. ', here('../dev-env-ai/', 'What it can set up'))]; if (!found.tools.length || found.tools.length > 6) return null;
     const names = plan(found, os).steps.filter(s => found.tools.includes(s.id)).map(s => s.name), body = h('div', {}), draw = k => { const p = plan(found, k); fill(body, say(`On ${OS[k]}:`), p.steps.map(s => (s.commands?.length ? [s.commands.filter(c => !c.startsWith('$')).map(code), s.commands.some(c => c.startsWith('$')) && say(`${s.name} also has to go onto the path of Windows. The whole plan does that.`)] : say(`${s.name}: `, s.link ? out(s.link, 'its own instructions') : 'there already'))), say('Or on ', Object.keys(OS).filter(x => x !== k).map((x, i) => [i > 0 && ', ', h('button', { class: 'linkish', type: 'button', onclick: () => draw(x) }, OS[x])]), '.')); }; draw(os);
@@ -70,5 +83,5 @@ const SHOW = {
 export async function show(box, ask, { query, odd, pageOf }) {
   const firm = (all, name) => { const x = firmOf(all, name, query, odd), d = x && pageOf(x[2]); return x && (!d || business(d)) ? x : null; };
   try { const l = await SHOW[ask.kind](ask, { firm }); if (!l) return box.remove(); const [label, ...body] = l; box.hidden = false; fill(box, h('div', { class: 'ov-label' }, label), body); }
-  catch { box.hidden = false; fill(box, h('div', { class: 'ov-label' }, 'This site'), say('The data for this did not load. ', h('button', { class: 'linkish', type: 'button', onclick: () => show(box, ask, { query, odd, pageOf }) }, 'Try again'))); }
+  catch { box.hidden = false; fill(box, h('div', { class: 'ov-label' }, ask.el ? 'Αυτό το site' : 'This site'), say(ask.el ? 'Η απάντηση δεν φόρτωσε. ' : 'The data for this did not load. ', h('button', { class: 'linkish', type: 'button', onclick: () => show(box, ask, { query, odd, pageOf }) }, ask.el ? 'Δοκίμασε ξανά' : 'Try again'))); }
 }

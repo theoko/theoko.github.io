@@ -153,9 +153,11 @@ const row = (d, q) => h('div', { class: 'result' }, h('div', { class: 'url', lan
 const unknown = w => !tokens(w).some(t => E.pages(t).length);
 /** The card for a question that the data of this site answers. `sure` means that pages about its words would only stand in the way of the answer, `thing` that the pages know these words as one thing, so that the card comes after them. */
 const texts = hits => hits.slice(0, 60).map(x => `${x.d.t}. ${x.d.b}`);
+// Lines of code are the whole answer, so what a page says about the language goes when they have come. The words of a page with exactly this title stay.
 function bySite(q) {
-  const ask = siteAsk(q); if (!ask || ask.kind === 'insiders') return null; const el = h('div', { class: 'overview instant', role: 'region', 'aria-label': 'Answer from this site', hidden: true });
-  import('./site-card.js').then(m => m.show(el, ask, { query: q, odd: unknown, pageOf })).catch(() => el.remove()); const thing = ask.kind === 'events' && (E.titles.as(q) != null || (!ask.city && phrase(q, texts(E.search(q, { limit: 60 }).hits)))); return { el, thing, sure: !thing && ['events', 'food', 'version'].includes(ask.kind) };
+  const ask = siteAsk(q); if (!ask || ask.kind === 'insiders') return null; const el = h('div', { class: `overview instant${ask.kind === 'error' ? ' plain' : ''}`, role: 'region', 'aria-label': ask.el ? 'Απάντηση από αυτό το site' : 'Answer from this site', lang: ask.el ? 'el' : null, hidden: true });
+  const thing = ask.kind === 'error' || ask.kind === 'code' ? E.titles.as(q) != null : ask.kind === 'events' && (E.titles.as(q) != null || (!ask.city && phrase(q, texts(E.search(q, { limit: 60 }).hits))));
+  import('./site-card.js').then(m => m.show(el, ask, { query: q, odd: unknown, pageOf })).then(() => { if (!thing && ['code', 'error'].includes(ask.kind) && el.querySelector('.cmd')) el.classList.add('sure'); }).catch(() => el.remove()); return { el, thing, sure: !thing && (['events', 'food', 'version'].includes(ask.kind) || (ask.kind === 'error' && ask.sure)) };
 }
 /** The page of Wikipedia that is called as the search, when none here is. */
 function called(p, q) {
