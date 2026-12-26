@@ -11,12 +11,12 @@ import { explain, isError, SAMPLE as BROKEN } from './errors.js';
 import { projectFiles, zip } from './files.js'; import { editorFiles, putInto } from './tasks.js';
 import { FIRST, isLinux, typed } from './linux.js'; import { clashes, typing } from './start.js';
 import { MODELS, ollamaModels, ollamaChat, browserChat, forget } from './ai.js';
-import { adding, kind, leftOut, meant, undecided, understand, wanted, without } from './sentence.js'; import { comes, copied, debian, extras, lasting, parts, reason, wants } from './sheet.js';
+import { adding, kind, leftOut, meant, undecided, understand, wanted, without } from './sentence.js'; import { job, setUpOn, work } from './jobs.js'; import { comes, copied, debian, extras, lasting, parts, reason, wants } from './sheet.js';
 
 const ua = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent, mac = /mac|iphone|ipad/i.test(ua); const KEEP = 'dev-env-ai:system', SAID = 'dev-env-ai:sentence', kept = (() => { try { return localStorage.getItem(KEEP); } catch { return null; } })(); let os = Object.hasOwn(OS, kept ?? '') ? kept : /win/i.test(ua) || /android/i.test(navigator.userAgent) ? 'win' : mac ? 'mac' : /fedora/i.test(navigator.userAgent) ? 'fedora' : 'linux';
 const calm = matchMedia('(prefers-reduced-motion:reduce)'), small = matchMedia('(max-width:900px)'), mouse = matchMedia('(hover:hover) and (pointer:fine)'), many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
 const btn = (label, onclick, look = ' sm', more) => h('button', { class: 'btn' + look, type: 'button', onclick, ...more }, label), away = (href, label) => h('a', { href, target: '_blank', rel: 'noopener' }, label);
-const copy = async s => { try { await navigator.clipboard.writeText(s); toast('Copied.'); } catch { toast('Copying is blocked here. Select the text instead.'); } };
+const copy = async (s, el) => { try { await navigator.clipboard.writeText(s); toast(el ? 'Αντιγράφηκε.' : 'Copied.'); } catch { toast(el ? 'Η αντιγραφή δεν επιτρέπεται εδώ. Διάλεξε το κείμενο.' : 'Copying is blocked here. Select the text instead.'); } };
 /** Commands with a button that copies them. A long one goes on in the next line, a little to the right, so that it is not taken for two. */
 const box = (c, cut) => h('div', { class: 'cmd' }, h('pre', {}, c.split('\n').map((l, i) => [i ? '\n' : '', h('span', {}, cut(l))])), btn('Copy', () => copy(c), ' sm', { 'aria-label': `Copy: ${c.split('\n')[0].slice(0, 60)}` })), cmd = c => box(c, l => (/ /.test(l) ? words(l) : l)), code = c => box(c, l => l);
 const and = l => (l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l.join('')), unrun = n => (n === 1 ? 'This page does not run it.' : 'This page runs none of them.');
@@ -45,7 +45,7 @@ function route() {
 }
 /** On a phone the result stands under the field, so bring it into view. */
 const toSheet = () => { if (small.matches) $('#sheet').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); };
-for (const [k, n] of Object.entries(OS)) $('#os').append(h('button', { type: 'button', 'data-os': k, 'aria-label': n, onclick: () => { setOs(k); try { localStorage.setItem(KEEP, k); } catch { /* without storage the page guesses again next time */ } } }, { linux: ['Ubuntu', h('span', {}, ' or Debian')], arch: ['Arch', h('span', {}, ' Linux')] }[k] || n));
+for (const [k, n] of Object.entries(OS)) $('#os').append(h('button', { type: 'button', 'data-os': k, 'aria-label': n, onclick: () => { own = null; setOs(k); try { localStorage.setItem(KEEP, k); } catch { /* without storage the page guesses again next time */ } } }, { linux: ['Ubuntu', h('span', {}, ' or Debian')], arch: ['Arch', h('span', {}, ' Linux')] }[k] || n));
 /** Another system. What the terminal printed counts only for the one that it names. */
 function setOs(k) { os = document.body.dataset.os = k; const r = readProbe($('#printed').value); found = r?.os === k ? r : null; if (!got.computer?.bare) { if (found) got.computer = pc; else delete got.computer; } for (const b of $$('#os button')) b.setAttribute('aria-pressed', b.dataset.os === k); $('#probe').textContent = probe(os); $('#term').textContent = shell(); $('#open').textContent = terminal(); if (!at) return; if (at === 'setup' && field.value) type(); else draw(); }
 
@@ -65,8 +65,10 @@ function sheet(c, eg = '') {
     fill($('#said'), eg && eg !== true && strip(eg), c.bare && strip(['For another computer, with the tools of this one. ', btn('Back to this one', () => { delete got.computer; setOs(readProbe($('#printed').value).os); $('#said').focus({ preventScroll: true }); }, ' link')]), left.map(g => h('section', { class: 'part' }, choices(g))), all.map((x, i) => { const take = copied(x, os); return h('section', { class: 'part' }, h('header', {}, h('b', { 'aria-hidden': 'true' }, i + 1), h('h2', {}, x.title), take && btn('Copy', () => copy(take), i === lead && !eg ? ' sm primary' : ' sm', { 'aria-label': `Copy: ${x.title}` })), h('pre', { class: 'lines' }, x.lines.map(l => { const old = seen.has(l.key); return h('span', { class: `${l.run != null ? 'run' : l.text != null ? 'raw' : ''}${old ? '' : ' new'}`, style: !old && `--n:${Math.min(fresh++, 14)}` }, l.run != null ? words(l.run) : l.text ?? l.note, l.href && [' ', away(l.href, place(l.href))]); }))); }));
     if (fresh && at === 'setup' && !calm.matches) $('#dash').animate([{ left: '-48px' }, { left: '100%' }], { duration: 450, easing: 'cubic-bezier(.4,0,.2,1)' }); seen = now; stood = top;
   }
-  $('#count').setAttribute('aria-live', eg ? 'off' : 'polite'); foot(n ? `${many(n, 'command')} to paste in ${shell()}. ${unrun(n)}` : 'This page runs no command.', p.steps.length > 0); $('#save span').textContent = `Download ${file()}`; const peek = $('#peek'); peek.hidden = !!eg || !n; peek.firstChild.textContent = many(n, 'command'); return p;
+  $('#count').setAttribute('aria-live', eg ? 'off' : 'polite'); foot(n ? `${many(n, 'command')} to paste in ${shell()}. ${unrun(n)}` : 'This page runs no command.', p.steps.length > 0); $('#save span').textContent = `Download ${file()}`; peek(eg ? 0 : n); return p;
 }
+/** On a phone the commands stand under the names, so a line over them says how many there are. */
+const peek = (n, el) => { const p = $('#peek'); p.hidden = !n; if (n) { p.firstChild.textContent = el ? (n === 1 ? '1 εντολή' : `${n} εντολές`) : many(n, 'command'); p.lastChild.textContent = el ? 'Δες' : 'See them'; } };
 const foot = (said, saves = false) => { if ($('#count').textContent !== said) $('#count').textContent = said; $('#save').hidden = !saves; };
 /** Writes something into the sheet that is not a plan: a message, an explanation, a table or the answer of a model. */
 const forgetSheet = () => { seen = new Set(); stood = null; ids = []; text = ''; $('#peek').hidden = true; };
@@ -98,10 +100,10 @@ const OTHER = {
 const brought = () => (new URLSearchParams(location.search).get('ask') || '').trim().slice(0, 300);
 /** The sentence on the left, the commands on the right, at every key. The long version below follows when the typing rests. */
 function type() {
-  clearTimeout(rest); shown = true; if (brought() && brought() !== field.value.trim()) history.replaceState(null, '', location.pathname + location.hash); try { sessionStorage.setItem(SAID, field.value.trim()); } catch { /* without storage a reload empties the field */ } const q = field.value, k = kind(q), d = understand(/wish|unknown/.test(k) ? q : ''); $('#form').classList.toggle('eg', !q); $('#eg').hidden = !!q; $('#clear').hidden = !q; mark(q, d.at); for (const [b, n] of chips) b.setAttribute('aria-pressed', asked(n, d));
-  if (k === 'empty') { skip.clear(); hint([]); delete got.setup; later(draw); return; } if (k === 'wish' && skip.size && !namesIn(d).some(n => about.includes(n))) skip.clear(); const c = k === 'wish' && planned(q); hint([...leftOut(q, d), ...(c.out || [])]); got.setup = c || (() => other(k)); if (stood === true) { fill($('#said')); forgetSheet(); foot('This page runs no command.'); } if (!c) fill($('#more'));
+  clearTimeout(rest); shown = true; if (brought() && brought() !== field.value.trim()) history.replaceState(null, '', location.pathname + location.hash); try { sessionStorage.setItem(SAID, field.value.trim()); } catch { /* without storage a reload empties the field */ } const q = field.value; if (hears(q)) return; const k = kind(q), d = understand(/wish|unknown/.test(k) ? q : ''); $('#form').classList.toggle('eg', !q); $('#eg').hidden = !!q; $('#clear').hidden = !q; mark(q, d.at); for (const [b, n] of chips) b.setAttribute('aria-pressed', asked(n, d));
+  if (k === 'empty') { skip.clear(); hint([]); delete got.setup; later(draw); return; } if (k === 'wish' && skip.size && !namesIn(d).some(n => about.includes(n))) skip.clear(); const c = k === 'wish' && planned(q); hint([...leftOut(q, d), ...(c.out || [])]); const lost = () => (k === 'job' ? reply(job(q)) : other(k)); got.setup = c || lost; if (stood === true) { fill($('#said')); forgetSheet(); foot('This page runs no command.'); } if (!c) fill($('#more'));
   // A half typed word waits for a moment, so that nothing comes and goes: "R" on the way to "React", or "postgres" on the way to "PostgreSQL", which would take its commands away.
-  later(() => (c ? sheet(c) : other(k)), c ? (/(^|[\s,;&+])[rc]$/i.test(q) || ids.some(id => !c.tools.includes(id)) ? 260 : 0) : k === 'unknown' ? 700 : 0); rest = setTimeout(land, 700);
+  later(() => (c ? sheet(c) : lost()), c ? (/(^|[\s,;&+])[rc]$/i.test(q) || ids.some(id => !c.tools.includes(id)) ? 260 : 0) : k === 'unknown' ? 700 : k === 'job' ? 260 : 0); rest = setTimeout(land, 700);
 }
 /** Draws now, or after a while with what is right by then. More keys do not put it off. */
 let next = null; const later = (f, ms = 0) => { next = f; if (ms) { wait ||= setTimeout(() => { wait = 0; next(); }, ms); return; } clearTimeout(wait); wait = 0; f(); };
@@ -110,10 +112,21 @@ function other(k) {
   if (left.length) log(`No tool named. The request is about ${and(left.map(g => g.name))}`);
   tell('This page runs no command.', left.map(g => h('article', {}, choices(g))), h('article', {}, h('h2', {}, left.length ? 'Something else in mind?' : names.length ? 'Not on the list of this page' : title), names.length > 0 && unknown(names), h('p', { class: 'muted' }, said), h('div', {}, btn(label, () => act(field.value.trim()), lost ? '' : ' primary')), lost && !left.length && [h('p', { class: 'muted small' }, 'Or start with one of these:'), h('div', {}, EXAMPLES.map(x => h('div', {}, btn(x, () => say(x), ' link'))))])); $('#said > .words').dataset.shows = shows;
 }
+/** The answer to a sentence that asks for something else than an installation. In Greek when the sentence is. */
+function reply(j) {
+  const w = work(j, os, found?.have), { el } = j, L = (en, gr) => (el ? gr : en), shows = JSON.stringify([os, w]); if ($('#said > .words')?.dataset.shows === shows) return; const n = w.parts.flatMap(p => p.lines).filter(l => l.run != null).length, lang = el ? 'el' : null, up = (name, look = '') => btn(L(`Set up ${name}`, `Εγκατάσταση: ${name}`), () => say(name), look);
+  log(w.title || w.parts.map(p => p.title).join(', ')); forgetSheet(); const lead = w.parts.findIndex(p => p.lines.some(l => l.run != null)), plainly = w.parts.filter(p => p.text);
+  fill($('#said'), h('div', { class: 'words', lang, 'data-shows': shows }, w.title && h('h2', {}, w.title), w.say.map(s => h('p', { class: 'muted' }, s)), plainly.map((p, i) => h('article', {}, h('h2', {}, p.title), h('p', {}, p.text), p.set && h('div', {}, up(short(p.set), plainly.length === 1 && !i ? ' primary' : '')))), (w.go || w.add.length > 0) && h('div', { class: 'row' }, w.add.map(a => up(short(a))), w.go && btn(L('Ask all tools at once', 'Ρώτα όλα τα εργαλεία μαζί'), () => visit(w.go), n ? '' : ' primary')), w.from && h('p', { class: 'small muted' }, L('The manual: ', 'Οι οδηγίες: '), away(w.from[1], w.from[0]))),
+    w.parts.filter(p => p.lines.length).map((p, i) => { const c = p.lines.map(l => l.run).filter(l => l != null).join('\n'); return h('section', { class: 'part', lang }, h('header', {}, !w.loose && w.parts.length > 1 && h('b', { 'aria-hidden': 'true' }, i + 1), h('h2', {}, p.title), c && btn(L('Copy', 'Αντιγραφή'), () => copy(c, el), i === lead ? ' sm primary' : ' sm', { 'aria-label': `${L('Copy', 'Αντιγραφή')}: ${p.title}` })), h('pre', { class: 'lines' }, p.lines.map(l => h('span', { class: l.run != null ? 'run' : null }, l.run != null ? words(l.run) : l.note, l.href && [' ', away(l.href, place(l.href))])))); }));
+  $('#count').setAttribute('aria-live', 'polite'); foot(!n ? L('This page runs no command.', 'Αυτή η σελίδα δεν εκτελεί εντολές.') : el ? `${n === 1 ? '1 εντολή' : `${n} εντολές`} για ${os === 'win' ? 'το PowerShell' : 'το τερματικό'}. Η σελίδα δεν εκτελεί ${n === 1 ? 'την εντολή' : 'καμία'}.` : `${many(n, 'command')} to paste in ${shell()}. ${unrun(n)}`); peek(n, el);
+}
+/** The system that a sentence names, “on Windows”, is the one that the commands are for, as long as the sentence names it. A press on another one counts more. */
+let told = '', own = null;
+function hears(q) { const on = job(q)?.on || setUpOn(q); if (on === told) return false; told = on; const to = on === 'any' ? (isLinux(os) ? os : 'linux') : on || own; own = on ? own ?? os : null; if (!to || to === os) return false; setOs(to); return true; }
 const hush = () => { clearTimeout(rest); clearTimeout(wait); wait = 0; };
 function land() { hush(); if (at !== 'setup' || !got.setup) return; if (/wish|unknown/.test(kind(field.value))) hint([...leftOut(field.value, understand(field.value)), ...(got.setup.out || [])], meant(field.value)); draw(); }
 /** Enter: a wish is complete already, so the next step is to copy, unless a word looks like a slip. Everything else goes to its own page. */
-function enter() { const q = field.value.trim(), k = kind(q); if (k === 'empty') return toast('Say first what you want to build.'); if (k !== 'wish' && k !== 'unknown') return OTHER[k][3](q); land(); const slip = $('#orPick button'); if (small.matches) { field.blur(); if (!slip) toSheet(); } else (slip || $('#said .primary, #said .btn'))?.focus(); }
+function enter() { const q = field.value.trim(), k = kind(q); if (k === 'empty') return toast('Say first what you want to build.'); if (!/wish|unknown|job/.test(k)) return OTHER[k][3](q); land(); const slip = $('#orPick button'); if (small.matches) { field.blur(); if (!slip) toSheet(); } else (slip || $('#said .primary, #said .btn'))?.focus(); }
 const say = q => { visit('setup'); skip.clear(); field.value = q; type(); };
 field.oninput = type; field.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); enter(); } }; $('#form').onsubmit = e => { e.preventDefault(); enter(); }; $('#clear').onclick = () => { field.value = ''; type(); field.focus(); };
 /** A name that is pressed goes into the sentence, and out of it when it is pressed again. So there is only one place that says what gets installed. */
@@ -355,5 +368,5 @@ $('#askAi').onclick = once(async () => {
 });
 
 log('Dev Env AI is ready.'); try { field.value = brought() || field.value || sessionStorage.getItem(SAID) || ''; } catch { /* the field stays empty */ } setOs(os); addEventListener('popstate', route); addEventListener('hashchange', route); route();
-if (brought() && at === 'setup') { const k = kind(field.value); if (k === 'wish' || k === 'unknown') { land(); toSheet(); } else OTHER[k][3](field.value.trim()); }
+if (brought() && at === 'setup') { const k = kind(field.value); if (/wish|unknown|job/.test(k)) { land(); toSheet(); } else OTHER[k][3](field.value.trim()); }
 $('.site-bar').onclick = e => { if (e.target.closest('a')?.hash === '#' + at) { e.preventDefault(); scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); } };
