@@ -1,0 +1,75 @@
+import { test } from 'node:test'; import assert from 'node:assert/strict';
+import { apart, between, changed, needs, reply, wish } from '../0dte/ask.js'; import * as E from '../0dte/engine.js'; import { simulate } from '../0dte/data.js'; import { newsOn } from '../0dte/news.js';
+
+const TODAY = '2026-12-26', cfg = { ...E.DEFAULTS, direction: null, maxOrbRange: null, chopThreshold: Infinity, cash: 10000, costPerTrade: 5 }, set = (t, now) => wish(t, now)?.set, kind = t => wish(t)?.ask ?? null;
+// Made-up rows: every weekday of a span, with a result that the test chooses.
+const row = (date, dollars, o = {}) => ({ date, result: 'TRADED', direction: 'LONG', entryMin: 590, exitMin: 700, reason: dollars > 0 ? 'Target' : 'Stop', dollars, ...o }), dates = (from, n) => { const l = []; for (let t = Date.parse(from + 'T12:00Z'); l.length < n; t += 864e5) if (![0, 6].includes(new Date(t).getUTCDay())) l.push(new Date(t).toISOString().slice(0, 10)); return l; };
+const say = (t, rows, more = {}) => reply(wish(t), rows, { cfg, today: TODAY, ...more }), text = (...a) => say(...a).lines.join(' ');
+
+test('settings in plain words, in both languages', () => {
+  for (const [t, want] of [
+    ['only shorts with a stop of 0.3%', { direction: 'SHORT', stop: 0.3 }], ['stop .3%', { stop: 0.3 }], ['μόνο πτώσεις με στοπ 0,3%', { direction: 'SHORT', stop: 0.3 }], ['stop 0.4 target 1.2', { stop: 0.4, target: 1.2 }], ['στοπ 0,4 στόχος 1,2', { stop: 0.4, target: 1.2 }],
+    ['no stop', { stop: 99 }], ['χωρίς στοπ', { stop: 99 }], ['2:1', { target: 1 }], ['3 προς 1', { target: 1.5 }], ['longs only no fees', { direction: 'LONG', cost: 0 }], ['μόνο αγορές χωρίς έξοδα', { direction: 'LONG', cost: 0 }], ['commission 2 dollars', { cost: 2 }], ['both ways', { direction: '' }], ['και τις δύο πλευρές', { direction: '' }],
+    ['what if I had $1000', { size: 1000 }], ['if I had 5k', { size: 5000 }], ['αν έβαζα 5 χιλιάδες', { size: 5000 }], ['what if I trade 500 dollars per trade', { size: 500 }], ['skip news days', { news: true }], ['χωρίς ημέρες ειδήσεων', { news: true }], ['range under 0.4%', { cap: 0.4 }], ['ether', { market: 'ETH' }], ['strict version', { preset: 'strict' }], ['αρχικές ρυθμίσεις', { preset: 'plain' }],
+  ]) assert.deepEqual(set(t), want, t);
+  assert.deepEqual(set('tighter stop', { stop: 0.5, target: 1 }), { stop: 0.3 }); assert.deepEqual(set('μεγαλύτερος στόχος', { stop: 0.5, target: 2 }), { target: 3 }); assert.deepEqual(set('smaller target 0.5%', { target: 1 }), { target: 0.5 }, 'a number that was named wins'); assert.equal(wish('wider stop', { stop: 99 }), null, 'there is nothing wider than none'); assert.equal(set('stop 1.250%').stop, 1.25, 'three decimals are no thousands');
+  assert.deepEqual(set('2:1', { stop: 0.4 }), { target: 0.8 }, 'a ratio counts from the stop in the form'); assert.deepEqual(set('stop 0.3, 3:1'), { stop: 0.3, target: 0.9 });
+});
+test('a thousand is a thousand, whichever sign the language puts in it', () => {
+  for (const t of ['what if I had $1,000', 'αν είχα 1.000 ευρώ', 'with 1000 dollars', 'με 1000 δολάρια', 'with 1,000']) assert.equal(set(t).size, 1000, t); assert.equal(set('με 12.500 δολάρια').size, 12500); assert.equal(set('cost $2.50').cost, 2.5); assert.equal(set('προμήθεια 2,50').cost, 2.5);
+  assert.match(changed(wish('αν είχα 1.000 ευρώ')), /1\.000 \$ σε κάθε συναλλαγή \(η σελίδα μετράει σε δολάρια\)/); assert.match(changed(wish('with $1,000')), /^\$1,000 in each trade$/);
+});
+test('questions, in both languages, and words that are neither', () => {
+  for (const [want, ...l] of [
+    ['weekday', 'which weekday is best?', 'best day of the week', 'ποια μέρα είναι καλύτερη;', 'καλύτερη μέρα της εβδομάδας'], ['days', 'only fridays', "don't trade fridays", 'χωρίς Δευτέρες', 'η Τρίτη είναι καλή;'], ['sides', 'longs or shorts', 'άνοδος ή πτώση'], ['row', 'longest losing streak', 'μεγαλύτερο σερί ζημιών'], ['rate', 'what is the win rate', 'ποσοστό επιτυχίας', 'πόσες φορές κέρδισε'],
+    ['worst', 'worst day', "what's the biggest loss", 'χειρότερη μέρα'], ['best', 'the best trade', 'καλύτερη συναλλαγή'], ['fall', 'max drawdown', 'μέγιστη πτώση'], ['luck', 'is it just luck', 'είναι τύχη;'], ['total', 'does it work?', 'δουλεύει;', 'πόσα έβγαλε', 'last 90 days', 'in 2025', 'τον Μάρτιο'], ['newsdays', 'how does it do on news days', 'cpi days', 'μέρες με fed'], ['tune', 'best stop', 'καλύτερο στοπ'],
+    ['exits', 'how do trades end', 'πόσο συχνά πιάνει το στοπ'], ['time', 'how long does a trade last', 'τι ώρα μπαίνει'], ['month', 'best month', 'καλύτερος μήνας'], ['year', 'year by year', 'ανά έτος'], ['date', 'what happened on 12 March 2026', 'τι έγινε στις 12 Μαρτίου', 'στις 5/11/2026', 'yesterday'], ['rule', 'how does the rule work', 'πώς δουλεύει ο κανόνας'], ['file', 'can I use my own file', 'δικό μου αρχείο'],
+    ['future', 'will bitcoin go up tomorrow', 'should i buy btc', 'θα ανέβει το bitcoin;', 'να αγοράσω;'], ['other', 'spx', 'nasdaq', 'χρυσός', 'bitcoin or ether'], [null, 'hello', 'καλημέρα', '', '0.3', '???'],
+  ]) for (const t of l) assert.equal(kind(t), want, t);
+  assert.equal(wish('only fridays').only, true); assert.equal(wish('αποφευγω Δευτέρα και Παρασκευή').only, false); assert.deepEqual(wish('avoid mondays and fridays').days, [0, 4]); assert.equal(wish('cpi days').kind, 'cpi');
+});
+test('which days a text means, and how far back the prices have to go', () => {
+  const b = t => between(wish(t), TODAY), n = (t, first) => needs(wish(t), TODAY, first);
+  assert.deepEqual(b('last 90 days'), ['2026-09-27', TODAY]); assert.deepEqual(b('in 2025'), ['2025-01-01', '2025-12-31']); assert.deepEqual(b('φέτος'), ['2026-01-01', '2026-12-31']); assert.deepEqual(b('πέρυσι'), ['2025-01-01', '2025-12-31']); assert.deepEqual(b('in march'), ['2026-03-01', '2026-03-31']); assert.equal(b('does it work'), null);
+  assert.deepEqual(between(wish('τον Μάρτιο'), '2027-01-04'), ['2026-03-01', '2026-03-31'], 'a month that has not come yet is the one of last year'); assert.deepEqual(between(wish('what happened on 30 December'), TODAY), ['2025-12-30', '2025-12-30']); assert.deepEqual(b('yesterday'), ['2026-12-25', '2026-12-25']); assert.equal(wish('may I ask if it works').period, null, 'the verb is not the month');
+  assert.equal(n('last 3 years', '2026-10-27'), 1096); assert.equal(n('last year', '2026-10-27'), 365); assert.equal(n('τα τελευταία 10 χρόνια', '2026-10-27'), 1826, 'the most that the page has'); assert.equal(n('in 2025', '2025-01-02'), null, 'a year that begins with a holiday is all there'); assert.equal(n('in 2024', '2025-01-02'), 1096); assert.equal(n('worst day', '2026-10-27'), null);
+});
+test('sums, shares and averages are those of the rows', () => {
+  const d = dates('2026-01-05', 100), rows = d.map((x, i) => row(x, [95, -55, -55, 40, -20][i % 5], { direction: i % 2 ? 'SHORT' : 'LONG' })), sum = l => l.reduce((a, r) => a + r.dollars, 0);
+  assert.equal(sum(rows), 100); assert.match(text('does it work', rows), /^The rule made \$100 in 100 trades on 100 days\. 40% won, \+\$1\.00 on average\. Luck alone could explain it\.$/); assert.match(text('δουλεύει;', rows), /^Ο κανόνας έβγαλε 100 \$: 100 συναλλαγές σε 100 ημέρες\. Κέρδισε το 40%, με μέσο όρο \+1,00 \$\. Μπορεί να το εξηγήσει και μόνη της η τύχη\.$/);
+  const w = say('which weekday is best', rows).lines; assert.match(w[0], /^Monday was the best day of the week, (Tuesday|Wednesday) the worst\.$/); assert.equal(w[1], 'Monday: +$95.00 a trade in 20 trades, 100% won.'); assert.equal(w[2], 'Thursday: +$40.00 a trade in 20 trades, 100% won.'); assert.equal(w.length, 7);
+  assert.match(text('only fridays', rows), /^On Friday the rule lost \$400\. Friday: −\$20\.00 a trade in 20 trades, 0% won\. The other days: \+\$6\.25 a trade in 80 trades, 50% won\./); assert.match(text('χωρίς Παρασκευές', rows), /^Χωρίς Παρασκευή ο κανόνας έβγαλε 500 \$\. Με όλες τις ημέρες έβγαλε 100 \$\./);
+  assert.match(text('win rate', rows), /^40% of 100 trades won\. A win made \$67\.50 on average and a loss cost \$43\.33, so 39% have to win to break even\.$/); assert.match(text('losing streak', rows), /^The most losses in a row were 2\./); assert.match(text('drawdown', rows), new RegExp(`^The deepest fall was \\$${Math.abs(E.summarize(rows).maxDrawdown)},`));
+  assert.match(text('best month', rows), /^Best: January 2026|^Best: /); assert.match(text('how do trades end', rows), /^The most common end was the stop: 60% of the trades\. The stop: 60, −\$43\.33 on average\. The target: 40, \+\$67\.50 on average\.$/); assert.match(text('how long does a trade last', rows), /^Half of the trades were over within 1\.8 hours\. .* between 09:50 and 09:50/);
+  assert.equal(text('does it work', rows.slice(0, 5)).endsWith('Too few trades to tell.'), true); assert.equal(say('does it work', rows.slice(0, 5)).few, true); assert.equal(say('does it work', rows).few, false);
+});
+test('a part of the days counts alone, and the answer says which days they were', () => {
+  const rows = [...dates('2025-06-02', 60).map(x => row(x, -10)), ...dates('2026-02-02', 60).map(x => row(x, 30))]; assert.match(text('in 2025', rows), /^The rule lost \$600 in 60 trades on 60 days\. .*Counted on 60 days, Mon, Jun 2, 2025 to Fri, Aug 22, 2025\. There are no older prices here\.$/); assert.match(text('πώς πήγε φέτος', rows), /έβγαλε 1\.800 \$.*Μετράνε 60 ημέρες/);
+  assert.match(text('worst day in 2026', rows), /\+\$30\.00/); assert.match(text('in 2022', rows), /^There are no prices of those days here\. These prices go from Mon, Jun 2, 2025/); assert.match(text('year by year', rows), /^2025: −\$600\. 2026: \+\$1,800\. Only a part of 2025 and 2026 is here\.$/);
+  const l = dates('2025-12-29', 200); assert.doesNotMatch(text('last year', l.map(x => row(x, 5))), /Counted/, 'when all days count, there is nothing to say about it');
+});
+test('luck is named, and a difference counts only when luck seldom makes one of its size', () => {
+  const l = (n, f) => dates('2026-01-05', n).map((x, i) => row(x, f(i))); assert.equal(apart(l(5, () => 1), l(40, () => 2)), null, 'too few'); assert.equal(apart(l(40, i => (i % 2 ? 50 : -50)), l(40, i => (i % 2 ? 52 : -50))), false); assert.equal(apart(l(40, i => (i % 2 ? 50 : 40)), l(40, i => (i % 2 ? -50 : -40))), true);
+  const a = l(50, i => (i % 2 ? 60 : -40)), b = l(50, i => (i % 2 ? 36 : -64)); assert.equal(apart(a, b, 2), true, 'two that were named before'); assert.equal(apart(a, b, 5), false, 'the best and the worst of five, picked afterwards');
+  assert.match(text('is it luck', l(60, i => (i % 5 ? 20 : -10))), /^That is more than luck explains on these days\. Try it on others before you believe it\. .*95% range/); assert.match(text('είναι τύχη', l(60, i => (i % 5 ? -20 : 10))), /^Είναι χειρότερο από όσο εξηγεί η ατυχία\./);
+});
+test('one day: the trade, a day without one, a day that is not there, and its news', () => {
+  const rows = [row('2026-03-11', -55, { exitMin: 640 }), { date: '2026-03-12', result: 'NO_BREAKOUT' }, { date: '2026-03-13', result: 'FILTERED' }]; assert.deepEqual(newsOn('2026-03-11'), ['cpi']);
+  const a = say('11 march', rows); assert.deepEqual(a.lines, ['Wed, Mar 11, 2026: −$55.00.', 'Bought after a break up at 09:50, out at the stop at 10:40, New York time.', 'News of that day: CPI.']); assert.deepEqual([a.go, a.day], ['chart', '2026-03-11']);
+  assert.match(text('στις 12 Μαρτίου', rows), /καμία συναλλαγή\. Καμία τιμή δεν έκλεισε εγκαίρως/); assert.match(text('2026-03-13', rows.concat()), /filter skipped the day/); assert.match(text('14 march 2026', rows), /^There is no session of Sat, Mar 14, 2026 here\. These prices go from Wed, Mar 11, 2026 to Fri, Mar 13, 2026/); assert.equal(say('what about today', rows).go, 'live');
+});
+test('the page neither guesses nor advises, and says which prices it cannot show', () => {
+  const rows = dates('2026-01-05', 40).map(x => row(x, 5)); for (const t of ['will bitcoin go up', 'should I buy', 'btc price prediction']) assert.match(text(t, rows), /^Nobody knows what the price does next, and this page does not guess\..*not advice\.$/, t); assert.match(text('να πουλήσω;', rows), /δεν μαντεύει.*όχι συμβουλή\.$/);
+  const o = say('spx', []); assert.match(o.lines.join(' '), /licensed/); assert.equal(o.go, 'file'); assert.match(text('bitcoin or ether', rows), /one market at a time/); assert.deepEqual(set('bitcoin or ether'), {}, 'and it does not pick one of them');
+});
+test('a change is set against the same days under the settings before', () => {
+  const days = E.groupDays(simulate({ sessions: 260, seed: 5, end: Date.parse('2026-12-24T21:00Z') })), go = c => E.runBacktest(days, new E.Gex(c), c), was = go(cfg), c = { ...cfg, stopPct: 0.003 }, now = go(c), s = E.summarize(was), money = v => `${v < 0 ? 'lost' : 'made'} $${Math.abs(Math.round(v)).toLocaleString('en-US')}`;
+  assert.ok(reply(wish('stop 0.3%'), now, { cfg: c, before: was, today: TODAY }).lines.includes(`Before the change it ${money(s.total)} in ${s.trades} trades on the same days.`)); assert.doesNotMatch(reply(wish('stop 0.3%'), was, { cfg, before: was, today: TODAY }).lines.join(' '), /Before/, 'the same numbers twice say nothing');
+  const t = reply(wish('best stop'), was, { cfg, days, today: TODAY }).lines.join(' '); assert.match(t, /^On these days the best of 49 pairs was a stop of [\d.]+% with a target of [\d.]+%: [+−]\$[\d.]+ a trade\. Yours: [+−]\$[\d.]+\./); assert.match(t, /The best of many always looks good afterwards\..*came in as number \d+ of 49/); assert.match(reply(wish('best stop'), was, { cfg, days: null, today: TODAY }).lines[0], /Too few/);
+});
+test('no answer mixes the two languages', () => {
+  const days = E.groupDays(simulate({ sessions: 260, seed: 5, end: Date.parse('2026-12-24T21:00Z') })), rows = E.runBacktest(days, new E.Gex(cfg), cfg), own = /Bitcoin|Ether|Profit factor|Sharpe|gamma|Fed|CPI|Jobs report|decision|and/g;
+  for (const t of ['δουλεύει;', 'καλύτερη μέρα της εβδομάδας', 'χωρίς Δευτέρες', 'άνοδος ή πτώση', 'σερί', 'ποσοστό επιτυχίας', 'χειρότερη μέρα', 'καλύτερη μέρα', 'μέγιστη πτώση', 'τύχη', 'μέρες με fed', 'καλύτερο στοπ', 'πώς τελειώνουν', 'τι ώρα μπαίνει', 'καλύτερος μήνας', 'ανά έτος', 'στις 12 Μαρτίου', 'πώς δουλεύει ο κανόνας', 'δικό μου αρχείο', 'θα ανέβει;', 'χρυσός', 'πόσες συναλλαγές', 'μέση συναλλαγή', 'δείκτης sharpe', 'τελευταία συναλλαγή', 'τον Μάρτιο', 'μόνο πτώσεις'])
+    { const r = reply(wish(t), rows, { cfg, days, today: TODAY }), all = r.lines.join(' ') + changed(wish(t)); assert.ok(r.lines.length && !/undefined|NaN|null/.test(all), `${t}: ${all}`); assert.doesNotMatch(all.replace(own, ''), /[a-z]{3,}/i, t); assert.doesNotMatch(all, /\$\d/, t); }
+  for (const t of ['does it work', 'which weekday', 'without mondays', 'longs or shorts', 'streak', 'worst day', 'news days', 'best stop', 'how do trades end', 'what time does it enter', 'best month', '12 march', 'how does it work', 'my own file', 'gold', 'how many trades', 'sharpe', 'only shorts, no stop, with $500']) { const all = reply(wish(t), rows, { cfg, days, today: TODAY }).lines.join(' ') + changed(wish(t)); assert.doesNotMatch(all, /[α-ω]|undefined|NaN|null/i, t); }
+});

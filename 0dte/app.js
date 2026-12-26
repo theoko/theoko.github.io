@@ -16,7 +16,7 @@ import * as replay from './replay-page.js';
 import * as rulesPage from './rules-page.js';
 import * as movesPage from './moves-page.js';
 import * as livePage from './live-page.js'; import * as exitsPage from './exits-page.js';
-import * as runsPage from './runs-page.js'; import * as newsPage from './news-page.js'; import { newsOn, notice } from './news.js';
+import * as runsPage from './runs-page.js'; import * as askBox from './ask-box.js'; import * as newsPage from './news-page.js'; import { newsOn, notice } from './news.js';
 import { byCalm, spacing } from './rules.js'; import { compact, money, price } from './live.js';
 
 const S = { bars: null, days: null, lost: '', label: '', notes: null, gexText: null, results: null, cfg: null, key: '', sub: {} };
@@ -124,9 +124,10 @@ async function refresh() {
   const b = S.bars?.at(-1), [d, m] = newest(Date.now()); if (!S.live || !S.results || S.load || S.lost || document.hidden || Date.now() - (S.tried || 0) < 6e4 || (b.date === d ? b.min >= m : b.date > d)) return;
   S.tried = Date.now(); try { await loadBars(() => {}, true); } catch (e) { if (e === STALE) return; S.mute = true; } const last = () => [...S.days.keys()].at(-1), was = last(); work(); if (page === 'home' || (OUT[page] && page !== 'replay' && last() !== was)) paint(true);
 }
+const ownFile = () => { $('#csv').value = ''; pickSource('csv'); $('#csv').click(); };
 const pickSource = v => { $('#source').value = v; $('#source').onchange(); };
 /** What to do when no exchange answers, for example behind a firewall, or when a file cannot be read. The same file would fail again, so there the first way leads back to the live prices. The field is emptied first, because a file that was repaired under its old name is no change to it. `src` is the source that failed: after a file was asked for and none was chosen, “Try again” goes back to it. */
-const instead = (src = $('#source').value) => h('div', { class: 'row' }, live() ? h('button', { class: 'btn', type: 'button', onclick: () => ($('#source').value === src ? run() : pickSource(src)) }, 'Try again') : h('button', { class: 'btn', type: 'button', onclick: () => pickSource(S.live || 'BTC') }, 'Use live prices'), h('button', { class: 'btn', type: 'button', onclick: () => pickSource('sim') }, 'Use simulated prices'), h('button', { class: 'btn', type: 'button', onclick: () => { $('#csv').value = ''; pickSource('csv'); $('#csv').click(); } }, 'Open your own file'));
+const instead = (src = $('#source').value) => h('div', { class: 'row' }, live() ? h('button', { class: 'btn', type: 'button', onclick: () => ($('#source').value === src ? run() : pickSource(src)) }, 'Try again') : h('button', { class: 'btn', type: 'button', onclick: () => pickSource(S.live || 'BTC') }, 'Use live prices'), h('button', { class: 'btn', type: 'button', onclick: () => pickSource('sim') }, 'Use simulated prices'), h('button', { class: 'btn', type: 'button', onclick: ownFile }, 'Open your own file'));
 
 function render() {
   const s = E.summarize(S.results), traded = S.results.filter(r => r.result === 'TRADED'), dates = [...S.days.keys()], c = S.cfg, [made, chance, why] = homePage.answer(s), short = live() && $('#span').value !== '1826' && dates.length < 240;
@@ -277,6 +278,7 @@ const priced = late => async box => {
 };
 
 // ---------- forward test ----------
+askBox.setup({ S, config, live: () => live(), run, show: (view, day) => { if (view === 'file') return ownFile(); if (view === 'rules' || view === 'live') { location.hash = view; return; } if (day) openDay(day); else askFor(view); render(); } });
 homePage.setup({ config, openDay, drawnFrom, basis, ask: askFor });
 forward.setup({ state: S, stat, grid, busy, rules, change, instead, ask: askFor });
 movesPage.setup({ stat, grid, busy, basis, change, silent });

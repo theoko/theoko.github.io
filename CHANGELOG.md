@@ -2,6 +2,17 @@
 
 Newest first.
 
+## 4.18.0 (2026-12-26)
+
+- GetMyCoat finds the coat of a guest who lost the ticket by what they remember: "black, around 11", "μαύρο, μακρύ, γύρω στις 11", "red scarf", "came an hour ago", "not black". A note in Greek answers a guest who says "black", and the other way round. Before, only the hanger, the name or the phone found a coat
+- The search says how it read the words, such as "black, came between 22:30 and 23:30". When no coat has all of it, it says so and shows the closest, and one press shows the coats of that time with nothing noted, because those cannot be ruled out
+- It also answers "who has not paid?", "without a ticket", "with a photo", "two pieces", "forgotten", "who left in the last hour" and "hanger 23"
+- A note takes one press for each word: black, grey, long, leather, scarf. What was typed stays
+- The practice night has a guest who lost the phone too and only remembers the coat and the time
+- The backtest of 0DTE takes plain words, in English and Greek: "only shorts, stop 0.3%", "μόνο πτώσεις με στοπ 0,3%", "ether last 3 years", "with $1,000". It sets the form, runs the test, sets the result against the same days before the change, and one press undoes it
+- It answers from the results: the best weekday, year or month, longs or shorts, days with news, the win rate, the worst day, losses in a row, how trades end and how long they last, what happened on a given day, for all days or for a part such as "in 2025" or "last 90 days"
+- Every comparison says whether luck alone makes a difference of that size. "Best stop" also says what would have been picked on the first half of the trades and how it did on the second. Asked whether a price will rise, the page says that nobody knows
+
 ## 4.17.0 (2026-12-26)
 
 - Greece News Sites reads Greek: "Χανιά", "Πρώτο Θέμα", "αθλητικά" and "τοπικά νέα στην Κρήτη" found nothing, because the names, places and subjects of the list are in Latin letters. Greek words with Latin letters work too ("xania")

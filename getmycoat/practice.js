@@ -27,10 +27,10 @@ export function sampleNight(now = Date.now(), lang = 'en', rnd = Math.random) {
 }
 /** Everybody leaves at once: the tickets of `n` different guests. */
 export function rush(st, n = 4, rnd = Math.random) { const l = active(st).filter(i => !i.want), keys = [...new Set(l.map(partyOf))], out = []; while (keys.length && out.length < n) out.push(...keys.splice(Math.floor(rnd() * keys.length), 1)); return l.filter(i => out.includes(partyOf(i))).map(i => i.id); }
-/** Guests who walk up to the desk. `back` holds a ticket, `lost` only remembers the end of a number, `new` scanned the poster. */
+/** Guests who walk up to the desk. `back` holds a ticket, `lost` only remembers the end of a number, or what the coat looks like and about when it came, `new` scanned the poster. */
 export function guest(st, kind, lang = 'en', rnd = Math.random) {
   if (kind === 'new') return { kind, phone: fakePhone(rnd), name: pick(NAMES[lang] || NAMES.en, rnd) };
-  const l = active(st).filter(i => kind !== 'lost' || i.phone); if (!l.length) return null; const it = pick(l, rnd); return kind === 'lost' ? { kind, id: it.id, digits: it.phone.slice(-4) } : { kind, id: it.id };
+  const l = active(st).filter(i => kind !== 'lost' || i.phone); if (!l.length) return null; const it = pick(l, rnd); return kind === 'lost' ? { kind, id: it.id, digits: it.phone.slice(-4), ...(it.note && rnd() < 0.6 && { note: it.note, at: Math.round(it.in / (HOUR / 2)) * HOUR / 2 }) } : { kind, id: it.id };
 }
 export const tick = (st, task) => (!st.practice || st.practice.done.includes(task) || !TASKS.includes(task) ? st : { ...st, practice: { ...st.practice, done: [...st.practice.done, task] } });
 /** One press of the button on the front page, on a night that nobody has saved: a ticket is ready, then its coat hangs, then it went home, then the next ticket is ready. */
