@@ -6,7 +6,7 @@ import { checkUrl } from './guard.js';
 import { ERRORS, SOURCES, fold as plain, idle, keyOf, parts, run, score, shorten } from './engine.js';
 import { groups } from './groups.js';
 import { ADVICE, again, hints, mark, tally, view, worth } from './learn.js';
-import { AGES, EMPTY, clean, cleared, fromForm, letters, narrowed, read, readingList, save, saved, still, toToml, trouble, widened, written } from './manifest.js'; import { flatOf, heard, understood } from './sentence.js'; import { inEnglish } from './english.js'; import { naming, pieces } from './question.js'; import { nearby } from './nearby.js';
+import { AGES, EMPTY, clean, cleared, fromForm, letters, narrowed, read, readingList, save, saved, still, toToml, trouble, widened, written } from './manifest.js'; import { flatOf, heard, understood } from './sentence.js'; import { inEnglish } from './english.js'; import { naming, pieces } from './question.js'; import { nearby } from './nearby.js'; import { vague } from './vague.js';
 import { PRESETS } from './presets.js';
 import { eye, fly, watch } from './eyes.js';
 import { hold } from './hold.js';
@@ -38,7 +38,7 @@ const root = document.documentElement, first = () => root.dataset.at === 'start'
 box.value = data.manifest || '';
 
 // ---------- the start screen, the subject, and the two pages that explain ----------
-const field = watch($('#watch'), [...$$('.hail > *'), $('.ask'), $('#presets')], $('#fPhrases')); const HOME = document.title; let leaving = false, place = 0;
+const field = watch($('#watch'), [...$$('.hail > *'), $('.ask'), $('#unnamed'), $('#presets')], $('#fPhrases')); const HOME = document.title; let leaving = false, place = 0;
 const title = () => { const at = root.dataset.at, n = $('#name').textContent; document.title = at === 'how' ? 'How Argus works' : at === 'claude' ? 'Ask from Claude · Argus' : at === 'work' && n ? `${n} · Argus` : HOME; };
 const aside = at => at === 'how' || at === 'claude';
 function face(at) { root.dataset.at = at; for (const a of $$('.site-nav a')) if (a.hash) a.setAttribute('aria-current', a.hash === (aside(at) ? '#' + at : '#run') ? 'page' : 'false'); title(); }
@@ -62,11 +62,11 @@ function route(moved) {
 }
 addEventListener('scroll', () => { if (root.dataset.at === 'work' && location.hash !== '#new') place = scrollY; }, { passive: true }); // On the way back Chrome scrolls up before the page has changed.
 function blank(moved) {
-  fold(false); if (moved) F.phrases.value = ''; if (box.value && !known(box.value)) { data.mine = box.value; store.set(data); } box.value = ''; last = lastOf = page = null; fill($('#problems')); fill($('#results')); fill($('#lanes')); face('start'); field.open(); pills(); form(EMPTY); scrollTo(0, 0);
+  fold(false); if (moved) F.phrases.value = ''; if (box.value && !known(box.value)) { data.mine = box.value; store.set(data); } box.value = ''; last = lastOf = page = null; fill($('#problems')); fill($('#unnamed')); fill($('#results')); fill($('#lanes')); face('start'); field.open(); pills(); form(EMPTY); scrollTo(0, 0);
   if (F.phrases.value) write(); if (desk.matches) aim('#fPhrases'); else if (moved) aim('#ask');
 }
 /** Opens a subject. Words that were typed and never searched are searched now, because that is what they wait for. */
-const pick = text => leave(() => { if (box.value && !known(box.value)) data.mine = box.value; typed = false; box.value = text; keep(true); const m = !known(text) && parse(); if (m && !seen.has(m.name) && !going.has(m.name)) search(m); aim('#name'); });
+const pick = text => leave(() => { if (box.value && !known(box.value)) data.mine = box.value; typed = false; fill($('#unnamed')); box.value = text; keep(true); const m = !known(text) && parse(); if (m && !seen.has(m.name) && !going.has(m.name)) search(m); aim('#name'); });
 /** The subjects as buttons. The start screen has the visitor's own and the examples. Over the results stand only the own ones that are not open. */
 function pills() {
   const now = box.value, name = now && read(now).manifest?.name, own = mine(), start = first(), draft = data.mine && !known(data.mine) && data.mine !== now && (read(data.mine).manifest?.name || 'My draft');
@@ -126,15 +126,18 @@ function write(over = {}) {
   const next = fromForm(base, { phrases: F.phrases.value, prefer: F.prefer.value, exclude: F.exclude.value, by: F.by.value, ...time, sources: over.sources || [...$('#fSources').children].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.id) }, data.saved);
   const no = trouble(next), nothing = !next.phrases.length && !next.by; if (no) fill($('#problems'), h('div', { class: 'note bad' }, no)); if (nothing) { if (base.by && F.phrases.value === written(base.by)) F.phrases.value = ''; base = next; if (first()) box.value = ''; } if (nothing || no) return false; owed = false; box.value = toToml(next); keep(); return true;
 }
-F.phrases.addEventListener('input', () => { typed = true; }); for (const i of Object.values(F)) i.addEventListener('input', () => { owed = true; F.phrases.setCustomValidity(''); clearTimeout(t); t = setTimeout(write, 350); });
+F.phrases.addEventListener('input', () => { typed = true; fill($('#unnamed')); }); for (const i of Object.values(F)) i.addEventListener('input', () => { owed = true; F.phrases.setCustomValidity(''); clearTimeout(t); t = setTimeout(write, 350); });
 days.onchange = () => { if (days.value === DATES) edges[0].value = dayOf(Date.now() - Math.min(base.days, 3650) * 864e5); write(); }; for (const i of edges) i.addEventListener('input', () => { owed = true; clearTimeout(t); t = setTimeout(write, 700); });
 /** A whole sentence in the box becomes the subject it is about, before anything is asked. What narrowed an open subject down does not follow it to another one, as with a phrase that is typed over it. The start screen has no name to put the note under, so there it stands in “Narrow it down”. */
-F.phrases.addEventListener('change', () => { const near = nearby(F.phrases.value), said = understood(near ? near.phrase : F.phrases.value), got = said || (near && { phrases: [near.phrase], prefer: [], days: null, sources: null }); if (!got) return void (took = null); clearTimeout(t); if (typed && !first() && write()) form(cleared(base, got.phrases, lastOf, got.by)); typed = false; F.phrases.value = got.phrases.join(', ') || written(got.by); if (got.by) F.by.value = got.by; for (const k of ['prefer', 'exclude']) if (got[k]?.length && !F[k].value.trim()) F[k].value = got[k].join(', '); took = { ...got, text: heard(got), near }; write(got); if (first()) fill($('#problems'), h('p', { class: 'small muted', role: 'status' }, took.text)); });
+/** A line that names no subject, such as "what's new", is not looked for: the note under the field names the pages that show what is on. `anyway` is the line that the visitor wants looked for word for word. */
+let anyway = null; const unnamed = () => (typed && F.phrases.value !== anyway && !F.by.value.trim() && vague(F.phrases.value)) || null;
+const nameIt = ({ pages, papers }) => fill($('#unnamed'), h('div', { class: 'note stack' }, h('p', {}, papers ? 'This names no subject. Add a field, such as “papers about sleep” or “papers on batteries this month”.' : 'This names no subject. Add one, such as “news about solar panels”, or see what is on right now:'), pages.length > 0 && h('div', { class: 'row' }, pages.map(([name, url]) => h('a', { class: 'btn sm', href: url }, name))), h('div', {}, h('button', { class: 'quiet', type: 'button', onclick: () => { anyway = F.phrases.value; $('#form').requestSubmit(); } }, 'Look for these words anyway'))));
+F.phrases.addEventListener('change', () => { if (unnamed()) return void (took = null); const near = nearby(F.phrases.value), said = understood(near ? near.phrase : F.phrases.value), got = said || (near && { phrases: [near.phrase], prefer: [], days: null, sources: null }); if (!got) return void (took = null); clearTimeout(t); if (typed && !first() && write()) form(cleared(base, got.phrases, lastOf, got.by)); typed = false; F.phrases.value = got.phrases.join(', ') || written(got.by); if (got.by) F.by.value = got.by; for (const k of ['prefer', 'exclude']) if (got[k]?.length && !F[k].value.trim()) F[k].value = got[k].join(', '); took = { ...got, text: heard(got), near }; write(got); if (first()) fill($('#problems'), h('p', { class: 'small muted', role: 'status' }, took.text)); });
 
 const stay = n => { const { text, last, fresh, also, read } = seen.get(n); remember(n, { text, last, fresh, also, read }); };
 let mute = false; const kept = () => { if (!store.set(data) && !mute) { mute = true; toast('This browser is not saving results, so the next run cannot show what is new.'); } };
 $('#form').onsubmit = e => {
-  e.preventDefault(); clearTimeout(t); if (leaving) return; const before = first() || !typed ? null : lastOf, wrong = days.value === DATES && edges.find(i => !i.validity.valid); if (wrong) { fold(true); return void wrong.reportValidity(); }
+  e.preventDefault(); clearTimeout(t); if (leaving) return; const none = unnamed(); if (none) return nameIt(none); fill($('#unnamed')); const before = first() || !typed ? null : lastOf, wrong = days.value === DATES && edges.find(i => !i.validity.valid); if (wrong) { fold(true); return void wrong.reportValidity(); }
   if ((!box.value || owed || Object.values(F).includes(document.activeElement)) && !write()) { if (F.phrases.value.trim()) return fold(true); F.phrases.setCustomValidity('Write what to look for.'); return void F.phrases.reportValidity(); }
   let m = parse(); if (!m) return; const own = clean(m, before); typed = false; if (own !== m) { box.value = toToml(m = own); keep(); }
   leave(() => { if (going.get(m.name)?.text === box.value) lay(m); else search(m); aim('#name'); });

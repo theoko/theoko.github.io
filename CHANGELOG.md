@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.44.0 (2026-12-26)
+
+- Argus, the question field takes the subject out of many more questions, in English and in Greek: what studies show ("evidence that vitamin D works" goes to the papers), what somebody says about something, what a thing costs, treatments, "should I", "do I need", "how long does", "where do", "when will". Before, many of these were looked for word for word and found nothing.
+- Argus: "Tesla news" looks for Tesla in the news and in public posts, "reinforcement learning papers" in papers, "news from Greece" for Greece. Names such as "fake news", "Hacker News" and "white papers" stay as they are.
+- Argus: "problems with Kubernetes", "laws about drones in Greece" or "Greek wildfires 2025" are looked for as they stand and by the two things in them, because a title seldom has the same words side by side.
+- Argus: a line that names no subject, such as "what's new" or "top stories today", gets links to pages that show what is on, instead of a search for the word "top". A button looks for the words anyway.
+- Argus: the thing in the middle of a question keeps all of its words. "Do heat pumps save money" was read as "heat" and "save money", and "is it cheaper to rent or buy" as "rent" and "or buy".
+
 ## 4.43.0 (2026-12-26)
 
 - 0DTE, the question field answers what somebody asks who is new to it: what a word means (0DTE, gamma, stop, target, short, leverage, drawdown, spread and others), how risky the rule is, whether it could lose half of an account or all of it, how much to put into a trade for a given risk, what borrowed money does, and what Kelly's formula says. Each number comes from the trades on the page, and the answer says what it leaves out.
