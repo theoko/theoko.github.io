@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.47.0 (2026-12-26)
+
+- Greece news sites answers who owns a site, what else the same owner has, whether two sites have the same owner, who has more than one, and where a site has its seat, as far as Wikidata knows. When it names no owner the page says so and where to look: a site in the state's register of online media has to name its owner on its home page.
+- Greece news sites: the page of a site shows its owner, its seat, the other sites of the same owner and its articles in Wikipedia. The year is known for 57 sites now, before for 35.
+- Greece news sites: "Keep at the top" on the page of a site puts it above the list, where a press opens the site itself. The sites that you keep stay in your browser; "my sites" or «τα δικά μου» shows only them.
+- Greece news sites answers for a year of the report ("biggest sites in 2025", "skai in 2025", «ποιο ήταν πρώτο στην Κρήτη το 2026;») and understands "what is lifo?", "what kind of site is gazzetta?", "sites founded in 2012", "where does the data come from?", "which islands have their own newspaper?", "fastest growing sites", "bottom 10" and «από πότε υπάρχει το in.gr;», and says so when nothing on the list is about a subject, such as jobs, cryptocurrencies or checking facts.
+- The collector of the news sites asks Wikidata once a month for owners, seats and years. Owners that have died or closed are left out, and so are people that no Wikipedia writes about.
+
 ## 4.46.0 (2026-12-26)
 
 - Filing search works out what a report does not write down: debt to equity, working capital, quick ratio, net debt, interest coverage, return on equity and on assets, EBITDA, how long goods stay in stock, how fast customers pay, and what part of the profit goes to dividends. The answer names the lines it was worked out from. When one of them is missing it gives no number and says which one.

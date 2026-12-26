@@ -6,6 +6,8 @@ import { dataTable } from '../assets/lib/table.js';
 import { answerBox, nothing } from './ask-box.js';
 import { close, fits, say } from './ask.js';
 import { filter, groupName, hostOf, month, moves, ranked, regions, since, table } from './logic.js';
+import { withFacts } from './facts.js';
+import { kept, mine, toggle } from './mine.js';
 import { picksOf } from './site.js';
 import { groups, hung, many, named, nf, outside, shares, siteView, span, strip, tongue } from './view.js';
 
@@ -35,8 +37,11 @@ function write(text) { $('#text').value = text; draw(); }
 function lookup(site) { $('#address').value = site; $('#look').requestSubmit(); $('#lookup').scrollIntoView(); }
 /** A question gets its answer above the names, in the language it was asked in. */
 function answer(f) { const box = $('#answer'), r = say(rows, data, f); box.hidden = !r; box.lang = f.q?.el ? 'el' : 'en'; fill(box, r && answerBox(r, { el: f.q.el, show, write, lookup })); }
+/** The sites that were kept, above all others while nothing is asked: a press opens the site itself. */
+function top(plain) { const l = plain ? mine(rows) : []; $('#mine').hidden = !l.length; fill($('#mine'), l.length > 0 && [h('h2', {}, 'Yours'), h('div', { class: 'row' }, l.map(r => outside(r, r.name, 'btn')))]); }
+function keep(r) { const l = toggle(r.domain); toast(!l ? 'This browser does not save anything, so nothing was kept.' : l.includes(r.domain) ? `${r.name} is at the top of the list now, in this browser only.` : `${r.name} is no longer at the top.`); shown = ''; }
 function front(o) {
-  const f = fits(rows, o), l = list = f.rows, m = moves(l), n = f => nf(l.filter(f).length); answer(f); hang(l);
+  const own = new Set(kept()); for (const r of rows) r.kept = own.has(r.domain); const f = fits(rows, o), l = list = f.rows, m = moves(l), n = f => nf(l.filter(f).length); answer(f); top(!o.text.trim() && !o.place && !o.about); hang(l);
   $('#told').textContent = l.length < rows.length ? (f.q?.el ? `${nf(l.length)} από ${nf(rows.length)} sites` : `${nf(l.length)} of ${many(rows.length, 'site')}`) : many(l.length, 'site'); $('#told').className = l.length < rows.length ? '' : 'all'; for (const id of ['save', 'said', 'how']) $('#' + id).hidden = !l.length;
   fill($('#said'), `${many(l.length, 'news site')}: ${n(r => r.group === 1)} in the top 1,000, ${n(r => r.place)} about one town or region. “Top 1,000” means the 1,000 most opened sites of any kind in Greece in ${named(data.month)}.`);
   fill($('#rows'), l.length > 0 && dataTable(COLS, l, { limit: 50 }));
@@ -44,7 +49,7 @@ function front(o) {
 }
 function draw(step = false) {
   if (!data) return; const o = picked(), key = JSON.stringify(o), one = picks.length > 0, was = $('#front').hidden; if (key !== shown) { front(o); shown = key; }
-  if (one) { if (!was) { left = scrollY; pressed = document.activeElement; } fill($('#site'), siteView(rows, data, picks, { set: show, link, toast })); }
+  if (one) { if (!was) { left = scrollY; pressed = document.activeElement; } fill($('#site'), siteView(rows, data, picks, { set: show, link, toast, keep, isKept: r => kept().includes(r.domain) })); }
   $('#front').hidden = one; $('#one').hidden = !one; if (one) $('#front').classList.add('still'); else if (was) { scrollTo(0, left); if (pressed?.isConnected) pressed.focus({ preventScroll: true }); }
   const q = String(new URLSearchParams(Object.entries({ q: o.text.trim(), place: o.place, about: o.about }).filter(x => x[1]))), to = [q, one && 'site=' + picks.map(r => r.domain).join(',')].filter(Boolean).join('&');
   if (to !== location.search.slice(1)) history[step ? 'pushState' : 'replaceState'](null, '', to ? '?' + to : location.pathname); at = location.search; document.title = one ? `${picks.map(r => r.name).join(', ')}: Greece news sites` : TITLE;
@@ -79,7 +84,7 @@ const KEY = 'greece-news-sites:theme', root = document.documentElement, system =
 look(root.dataset.theme); $('#theme').addEventListener('click', () => { const t = root.dataset.theme === 'light' ? 'dark' : 'light'; look(t); try { localStorage.setItem(KEY, t); } catch { /* private window: lasts for this page */ } }); system.addEventListener('change', () => { try { if (localStorage.getItem(KEY)) return; } catch { /* no storage, no choice */ } look(system.matches ? 'light' : 'dark'); });
 
 try {
-  data = await loadData('greek-news/index.json'); rows = ranked(data); share = shares(rows); lists(); read(); for (const s of $$('.part')) s.hidden = false; draw(); document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  const facts = loadData('greek-news/facts.json').catch(() => null); data = await loadData('greek-news/index.json'); rows = ranked(data); const soon = await Promise.race([facts, new Promise(ok => setTimeout(ok, 2500))]); if (soon) withFacts(rows, soon); else facts.then(f => { if (f) { withFacts(rows, f); shown = ''; draw(); } }); share = shares(rows); lists(); read(); for (const s of $$('.part')) s.hidden = false; draw(); document.getElementById(location.hash.slice(1))?.scrollIntoView();
   // An address with # leads to a part of the same page, and nothing has to be drawn for it.
   addEventListener('popstate', () => { if (location.search === at) return; read(); draw(); });
 } catch (e) { data = null; for (const s of $$('.part')) s.hidden = true; $('#one').hidden = true; $('#front').hidden = false; fill($('#wall'), h('p', { class: 'note bad' }, `The list did not load: ${e.message}. Try again in a while.`)); }
