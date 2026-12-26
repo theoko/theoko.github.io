@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 4.46.0 (2026-12-26)
+
+- Filing search works out what a report does not write down: debt to equity, working capital, quick ratio, net debt, interest coverage, return on equity and on assets, EBITDA, how long goods stay in stock, how fast customers pay, and what part of the profit goes to dividends. The answer names the lines it was worked out from. When one of them is missing it gives no number and says which one.
+- Filing search answers for any cost as a share of the sales or of the costs ("research as a share of sales", «τι ποσοστό των πωλήσεων πάει σε έρευνα;») and for amounts for each share ("book value per share?").
+- Filing search understands questions of somebody who has never read a report: "is it healthy?" with a table of eight lines, "is it growing?", "what are the risks?" with the names of the risks, "what did they buy?", "what does management say?", "when was it filed?", "who is the auditor?". It says where to look when a report like this does not have the answer, such as the pay of the chief executive.
+- Filing search: the name of a line as reports print it, such as "earnings per share", "long-term debt" or "cost of goods sold", brings the number above the sentences. Before, only some names did.
+- Filing search: when a report uses another word for a thing, such as "forward contract" for a hedge, the page says so and shows those sentences.
+- Filing search: Greek words that hide inside other words no longer lead astray («αποζημιώσεις» was read as «ζημιές», «παράγωγα» as «αγωγές»), and a question such as «ebitda;» gets a Greek answer.
+- Filing search: on phones the table of an answer broke the names of the lines into single letters. The names now stand above their numbers.
+
 ## 4.45.0 (2026-12-26)
 
 - teddyOS answers how long videos and recordings are ("videos longer than 10 minutes", "how long are my videos", "πόσα λεπτά βίντεο έχω"), what shape and size pictures and videos have (upright, square, panorama, 4K, megapixels), and at what hour photos were taken ("photos taken at night in 2024"). The lengths and sizes are read from the beginning and the end of each file, on the computer. A file that does not say it is counted and named as such.

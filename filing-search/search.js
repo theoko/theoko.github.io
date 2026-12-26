@@ -52,9 +52,12 @@ const HEAD = /^(?:part\s+[iv]+\b|item\s+\d+[a-z]?\b|note\s+\d+\b|\(?\d{1,2}[.)]\
 // "(Unaudited)" on a line of its own names nothing. It stands between the name of a table and the table.
 const heading = s => s.length < 110 && !/^\([^()]*\)$/.test(s) && !/[.;:,]$/.test(s.replace(/\b(?:Inc|Corp|Co)\.$/, '')) && !/[$]/.test(s) && (HEAD.test(s) || (/\p{L}{3}/u.test(s) && s.split(' ').length < 13 && s.split(' ').every(w => !/^\p{Ll}/u.test(w) || SMALL.has(w))));
 const OFFICE = /\b(?:chief (?:\p{L}+ (?:and \p{L}+ )?)?officer|principal (?:executive|financial|accounting) officer|president|controller|treasurer)\b/iu, PERSON = /^(?:by:?\s*)?(?:\/s\/\s*)?(\p{Lu}[\p{L}.'’-]*(?: \p{Lu}[\p{L}.'’-]*){1,4}(?:, (?:Jr|Sr)\.)?)$/u;
+const DAY = /\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, ?(?:19|20)\d\d\b/, ending = all => all.slice(all.findLastIndex(b => /^signatures?$/i.test(b.s)) + 1 || all.length).slice(0, 80).flatMap(b => b.cells || [b.s]);
+/** The day that stands beside the signatures: "July 24, 2026", or ''. */
+const signedOn = all => { const l = ending(all).filter(s => DAY.test(s) && !/\bended\b/i.test(s)); return DAY.exec(l.find(s => /^dated?\b/i.test(s)) || l[0] || '')?.[0] || ''; };
 /** Who signed the report: [{ name, title }], from the lines after "Signatures", where a name stands above its office or before it. */
 function signers(all) {
-  const l = all.slice(all.findLastIndex(b => /^signatures?$/i.test(b.s)) + 1 || all.length).slice(0, 80).flatMap(b => b.cells || [b.s]), out = new Map();
+  const l = ending(all), out = new Map();
   l.forEach((s, i) => { if (s.length > 140 || !(OFFICE.test(s) || /\bvice president and$/i.test(s))) return; if (/(?:\band|,)$/.test(s) && OFFICE.test(l[i + 1] || '') && l[i + 1].length < 100) s = `${s} ${l[i + 1]}`; const [, one, rest] = /^([^,]+),\s*(.+)$/.exec(s) || [], name = (one && !OFFICE.test(one) && OFFICE.test(rest) && PERSON.exec(one)?.[1]) || l.slice(Math.max(0, i - 3), i).reverse().map(x => (!OFFICE.test(x) && !/^(?:date|title|name|by|signatures?)\b[: ]*$|\b(?:inc|corp|corporation|company|llc|ltd)\b/i.test(x) ? PERSON.exec(x)?.[1] : '')).find(Boolean); if (name && !out.has(name)) out.set(name, { name, title: (name === one ? rest : s.toLowerCase().startsWith(`${name.toLowerCase()} `) ? s.slice(name.length + 1) : s).replace(/^title:?\s*/i, '').replace(/^\((.*)\)$/, '$1') }); }); return [...out.values()];
 }
 // The heads of the columns of a table are no heading for what comes after it.
@@ -63,7 +66,7 @@ const UNIT = /\bin (thousands|millions|billions)\b|\((?:u\.?s\.? )?(?:dollars |a
 /** "(amounts in millions, except share data)" right under the head of an item or of the notes is about every table there that says nothing itself. */
 const MAJOR = /^(?:part|item)\s|^(?:condensed |consolidated )*notes to\b|^management[’']s discussion/i;
 /**
- * A filing as text: { company, period, blocks: [{ s, row, head, unit }], tables: [{ head, unit, rows }], tags }. `head` is the last heading above, `unit` what the table says that its numbers are in, and a row is its cells. tags has the numbers that the company marked itself, see tags.js, or is null.
+ * A filing as text: { company, period, form: "10-Q" or '', blocks: [{ s, row, head, unit }], tables: [{ head, unit, rows }], signed: [{ name, title }], signedOn, tags }. `head` is the last heading above, `unit` what the table says that its numbers are in, and a row is its cells. tags has the numbers that the company marked itself, see tags.js, or is null.
  * It takes the page as SEC EDGAR has it (HTML), or its text.
  */
 export function read(source) {
@@ -75,7 +78,7 @@ export function read(source) {
   }
   const tags = html ? tagsOf(source, s => tidy(decode(s))) : null; for (const t of tables.values()) { const mark = unitOf(tags, t.rows, t.unit); t.unit = mark === 'ones' ? '' : mark || t.unit || (t.rows.some(r => r.some(c => /^\(?[$€£]/.test(c))) ? t.wide : ''); delete t.wide; } for (const [b, id] of rows) b.unit = tables.get(id).unit || b.unit;
   const at = all.findIndex(b => /exact name of (?:the )?registrant/i.test(b.s)), company = at > 0 ? tidy(/^\(?exact/i.test(all[at].s) ? all[at - 1].s : all[at].s.replace(/\(?\s*exact name of[\s\S]*/i, '')).slice(0, 80) : tags?.told.EntityRegistrantName || '';
-  const period = /(?:quarterly|annual|fiscal year|fiscal quarter|transition)[^.]{0,30}? ended:?\s+(\p{L}+ \d{1,2}, ?\d{4})/iu.exec(all.slice(0, 200).map(b => b.s).join(' '))?.[1] || (tags?.end ? new Date(tags.end).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : ''); return { company, period, blocks, tables: [...tables.values()], signed: signers(all), tags };
+  const period = /(?:quarterly|annual|fiscal year|fiscal quarter|transition)[^.]{0,30}? ended:?\s+(\p{L}+ \d{1,2}, ?\d{4})/iu.exec(all.slice(0, 200).map(b => b.s).join(' '))?.[1] || (tags?.end ? new Date(tags.end).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : ''); return { company, period, blocks, form: tags?.form || /\bform\s+(10-[QK]|20-F|40-F|8-K|6-K)\b/i.exec(all.slice(0, 80).map(b => b.s).join(' '))?.[1].toUpperCase() || '', tables: [...tables.values()], signed: signers(all), signedOn: signedOn(all), tags };
 }
 
 const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), DOLLARS = /(?:US)?[$€£]\s?\(?\d[\d,]*(?:\.\d+)?\)?(?:[\s-]?(?:thousand|million|billion|trillion)\b)?/gi;

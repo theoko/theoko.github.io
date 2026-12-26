@@ -5,7 +5,7 @@ import { marks } from './subjects.js';
 
 /** The words of the report. They stay in its language, also in a Greek answer. */
 const quote = (x, id) => h('blockquote', { lang: 'en' }, (x.how && id ? marks(id, x.s) : marked(x.s, []).map(([t, k]) => [t, Boolean(k)])).map(([t, on]) => (on ? h('u', {}, t) : t)), x.head && h('small', {}, x.head));
-const table = (head, list, line, counts) => h('div', { class: 'tw' }, h('table', { class: counts ? 'counts' : null }, h('thead', {}, h('tr', {}, head.map((t, i) => h('th', { class: i ? 'r' : null }, t || h('span', { class: 'vh' }, line))))), h('tbody', {}, list.map(r => h('tr', {}, r.map((t, i) => h('td', { class: i ? 'r' : null }, t)))))));
+const table = (head, list, line, counts) => h('div', { class: 'tw' }, h('table', { class: [counts && 'counts', head.length > 3 && 'four'].filter(Boolean).join(' ') || null }, h('thead', {}, h('tr', {}, head.map((t, i) => h('th', { class: i ? 'r' : null }, t || h('span', { class: 'vh' }, line))))), h('tbody', {}, list.map(r => h('tr', {}, r.map((t, i) => h('td', { class: i ? 'r' : null }, t)))))));
 /** q and r are the question and the answer of ask.js, `same` the same line of the other open filings, and `open` opens a subject further down. */
 export function answerBox(q, r, { same = [], open }) {
   const t = (en, gr) => (q.el ? gr : en), files = same.map(([name, period, now, by]) => [[name, period && h('small', {}, period)], now || t('not found', 'δεν βρέθηκε'), by]);
