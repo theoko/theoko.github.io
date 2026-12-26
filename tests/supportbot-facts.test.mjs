@@ -1,6 +1,7 @@
 // The figures of a document: which ones it has, and the one that a question asks for. All documents here are made up.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import { asker } from '../supportbot/ask.js'; import { sections } from '../supportbot/docs.js'; import { EVERYDAY } from '../supportbot/everyday.js'; import { direct, facts, lead, sentences, values, wanted } from '../supportbot/facts.js'; import { Finder } from '../supportbot/find.js'; import { PARTS, bundle } from '../supportbot/take.js';
+import { CONTRACTS } from './fixtures/made-up-contracts.mjs';
 import { DOCUMENTS } from './fixtures/made-up-documents.mjs';
 
 const finder = (...docs) => new Finder(sections(docs.map(([name, text]) => [`${name}.md`, text])), EVERYDAY), of = name => { const d = DOCUMENTS.find(x => x.name === name); return finder([name, d.text]); }, ask = (f, q) => direct(q, f, f.search(q, 4)), only = (text, kind) => values(text).filter(x => !kind || x.kind === kind).map(x => x.value);
@@ -22,6 +23,14 @@ test('a question says which kind of figure it wants, or none', () => {
 test('the figure with its sentence, for the questions of sixteen documents', () => {
   let n = 0; const silent = [], wrong = []; for (const { name, text, questions } of DOCUMENTS) { const f = finder([name, text]); for (const [q, want] of questions) { n++; const got = ask(f, q).map(x => x.value || x.text); if (want ? got.some(v => v.includes(want)) : !got.length) continue; (got.length ? wrong : silent).push(`${name}: ${q} ${got.join(' | ')}`); } }
   assert.deepEqual(wrong, []); assert.ok(silent.length <= 7, `${silent.length} of ${n} without an answer that the document has:\n${silent.join('\n')}`);
+});
+/** What is still answered with a figure that belongs to something else. The list may only get shorter. */
+const STILL_WRONG = ['letter: What is the notice after a year?', 'loan: How much do I owe?', 'care: Until when can I cancel a visit?', 'storage: When do you take the money?', 'tour: When are we back?'];
+test('contracts in plain prose: rent, deposit, salary, beginning and end, also when the paper does not use the word', () => {
+  let n = 0; const silent = [], wrong = []; for (const { name, text, questions } of CONTRACTS) { const f = finder([name, text]); for (const [q, want] of questions) { n++; const got = ask(f, q).map(x => x.value || x.text); if (want ? got.some(v => v.includes(want)) : !got.length) continue; (got.length ? wrong : silent).push(`${name}: ${q}`); } }
+  assert.equal(n, 207); assert.deepEqual(wrong.filter(x => !STILL_WRONG.includes(x)), []); assert.ok(silent.length <= 8, silent.join('\n'));
+  const short = finder(['a', '# Lease of a flat\n\nThe tenant pays 640 euros each month, before the fifth of the month.\nThe deposit is two rents and is given back within 30 days of the end of the lease on 31 August 2027.\n']), first = q => ask(short, q)[0]?.value; assert.equal(first('How much is the rent?'), '640 euros'); assert.equal(first('When does the lease end?'), '31 August 2027'); assert.equal(first('How much is the deposit?'), 'two rents'); assert.equal(first('When do I get the deposit back?'), '30 days');
+  assert.deepEqual(ask(finder(['b', 'The hall is booked for Saturday. The balance is due 21 days before the event.']), 'When is the event?'), [], 'days before something do not say when it is');
 });
 test('the best answer leads, a second one stands beside it only when it fits as well, and words that nothing speaks of are named', () => {
   const lease = of('lease'), l = ask(lease, 'How long is the notice period?'); assert.deepEqual(l.map(x => x.value), ['three months', '24 hours']); assert.equal(l[0].section.heading, 'Notice'); assert.equal(l[0].text, "Either party may end the agreement early with three months' written notice."); assert.deepEqual(l[0].missing, []);
