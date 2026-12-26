@@ -3,6 +3,7 @@ import { $, $$, h, fill, toast } from '../assets/lib/dom.js';
 import { NO_ANSWER, SMALL_RULES, cut, passages, promptFor, smallPrompt, sums, trial } from './answer.js';
 import { chapters, sections, urlOf } from './docs.js';
 import { EVERYDAY } from './everyday.js';
+import { KINDS_IN_WORDS, direct, facts, lead } from './facts.js';
 import * as find from './find.js';
 import { inEnglish, inGreek } from './greek.js';
 import { COUNTED, HELD, PROJECT, TUNED } from './questions.js';
@@ -30,6 +31,8 @@ const link = (s, words = s.heading, more) => { const u = docs.link(s); return u 
 const leaf = s => s.page && !s.heading.startsWith(s.named) && `${s.named.toLowerCase()} ${s.page}`, where = s => [s.heading === s.title ? s.title : `${s.title} › ${s.heading}`, leaf(s)].filter(Boolean).join(', ');
 /** One section: its text up to a point, the rest on request. A short one stands there large. */
 const shown = (s, asked, numbers) => { const { first, rest } = cut(s.blocks), on = new Set(heard(asked, s).flatMap(x => x[1])); return [h('div', { class: 'doc part', style: `--n:${first.reduce((n, b) => n + b.text.length, 0)}` }, draw(first, on, numbers)), rest.length > 0 && h('details', {}, h('summary', {}, 'The rest of this section'), h('div', { class: 'doc' }, draw(rest, on)))]; };
+/** The figure that a question asks for, with its sentence word for word and the place where that stands. The part below has the sentence as well, so a short part needs only the figure above it. */
+const figure = (l, s, asked) => { const long = s.blocks.reduce((n, b) => n + b.text.length, 0) > 300; return h('div', { class: 'fact' }, l.map(x => { const at = x.value ? x.text.indexOf(x.value) : -1, here = x.section === s; return h('div', {}, x.value && h('p', { class: 'value' }, x.value), (long || !here || !x.value || l.length > 1) && h('p', { class: x.value ? null : 'rule' }, at < 0 ? marked(x.text, new Set(find.asks(asked))) : [x.text.slice(0, at), h('mark', {}, x.value), x.text.slice(at + x.value.length)]), !here && h('p', { class: 'small muted' }, link(x.section, where(x.section)))); })); };
 const leads = () => h('svg', { class: 'icon', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d: 'M8 16 16 8M9.5 8H16v6.5' }));
 
 /** The words of a question as they were written, for the stems that the ranking works with. */
@@ -42,7 +45,7 @@ const tell = (line, s) => fill(told, line, s && h('span', { class: 'vh' }, ` ${s
 
 /** `example` is the first question, which nobody asked: it leaves the address alone and says what FastAPI is. */
 function answer(example = false) {
-  const question = box.value.trim().slice(0, 300), mine = ++turn; if (!docs || !question) return; const english = inGreek(docs.finder.df) ? null : inEnglish(question), asked = english ?? question, hits = docs.finder.search(asked, 4), c = docs.finder.covers(asked, hits), lost = written(asked, c.missing);
+  const question = box.value.trim().slice(0, 300), mine = ++turn; if (!docs || !question) return; const english = inGreek(docs.finder.df) ? null : inEnglish(question), asked = english ?? question, found = docs.finder.search(asked, 4), said = docs.local ? direct(question, docs.finder, found, asked) : [], hits = said.length ? lead(found, said[0].section) : found, known = docs.finder.covers(asked, hits), lost = written(asked, said.length ? said[0].missing : known.missing), c = { sure: said.length ? !lost.length : known.sure };
   if (!docs.local && !example) put(docs.repo ? { repo: docs.repo, q: question } : { q: question });
   echo(new Set([hits[0]?.section, hits[0]?.code].filter(Boolean).flatMap(x => heard(asked, x).map(w => w[0])))); light(!hits.length ? 'off' : c.sure ? 'on' : 'dim', hits); if (!hits.length) { tell(`None of the ${amount(docs)} has a word of this question.`); return fill(out, h('article', { class: 'answer' }, h('h2', {}, NO_ANSWER), h('p', { class: 'muted' }, /[a-z]/i.test(question) || inGreek(docs.finder.df) ? 'Try other words, or ask another document.' : 'The documentation is in English. Ask in English as well.'))); }
   tell(docs.n < 2 ? '' : !c.sure ? `Nothing fits well. This is the nearest of ${amount(docs)}.` : example ? `FastAPI is a toolkit for programmers. Of its ${amount(docs)}, this one fits best.` : `Of ${amount(docs)}, this one fits best.`, hits[0].section);
@@ -50,7 +53,7 @@ function answer(example = false) {
   // Chrome keeps a language model on some devices. Only there does the part that writes with it have to be loaded.
   const own = h('div', { class: 'written', hidden: true }); if (c.sure && 'LanguageModel' in globalThis) import('../tsearch/writer.js').then(({ writer }) => { if (mine === turn) { own.hidden = false; own.append(writer({ rules: SMALL_RULES, prompt: smallPrompt(asked, list), list, more: question, live: () => mine === turn })); } }).catch(() => {});
   fill(out,
-    h('article', { class: 'answer', lang: inGreek(docs.finder.df) ? 'el' : null }, !c.sure && h('p', { class: 'unsure' }, h('b', {}, NO_ANSWER), lost.length ? ` The nearest page does not speak of ${quoted(lost)}. It is below, in case it helps.` : ' The nearest page is below, in case it helps.'), english && h('p', { class: 'muted small' }, `This documentation is in English, so these words were searched: ${english}.`), own,
+    h('article', { class: 'answer', lang: inGreek(docs.finder.df) ? 'el' : null }, !c.sure && h('p', { class: 'unsure' }, said.length ? h('b', {}, `The nearest part does not speak of ${quoted(lost)}.`) : h('b', {}, NO_ANSWER), said.length ? ' This is what it says.' : lost.length ? ` The nearest page does not speak of ${quoted(lost)}. It is below, in case it helps.` : ' The nearest page is below, in case it helps.'), english && h('p', { class: 'muted small' }, `This documentation is in English, so these words were searched: ${english}.`), said.length > 0 && figure(said, s, asked), own,
       over && h('p', { class: 'over' }, text(over)), h('h2', {}, link(s, s.heading, leads())), shown(s, asked, numbers),
       best.code && [h('h3', {}, link(best.code)), shown(best.code, asked, numbers)],
       also.length > 0 && h('p', { class: 'small muted' }, 'On the same page: ', also.map((x, i) => [i > 0 && ', ', link(x)]))),
@@ -58,7 +61,15 @@ function answer(example = false) {
     others.length > 0 && h('section', { class: 'others' }, h('h3', {}, 'Other pages that may help'), others.map(x => h('details', {}, h('summary', {}, h('span', {}, text(where(x.section)))), h('div', {}, docs.link(x.section) && h('p', { class: 'small' }, link(x.section, 'Open the page')), shown(x.section, asked, numbers), x.code && [h('h4', {}, link(x.code)), shown(x.code, asked, numbers)])))),
     h('p', { class: 'muted small' }, `Word for word from ${docs.about}${docs === fastapi ? `, ${amount(docs)} in ${many(docs.n, 'section')}` : ''}. The words of the question decide which part is shown. That happens in this browser, and the question is not sent anywhere.`));
 }
-async function copy(t) { try { await navigator.clipboard.writeText(t); toast('Copied. Paste it into Claude.'); } catch { fill($('#copied') || out.appendChild(h('div', { id: 'copied' })), h('label', { class: 'f' }, 'The browser did not allow copying. Take it from here:', h('textarea', { rows: 10, readonly: true, value: t }))); } }
+/** What a document says in figures, for whoever has just opened it: a fold for each kind, every line word for word with its place. */
+const ROWS = 40;
+const inside = d => {
+  const l = d.facts ||= facts(d.all), place = s => [d.count > 1 ? where(s) : s.heading !== s.title && s.heading, d.count < 2 && leaf(s)].filter(Boolean).join(', '); if (!l.length) return null;
+  const list = () => [`# ${d.name}: periods, dates, amounts and rules`, ...l.flatMap(({ kind, items }) => ['', `## ${KINDS_IN_WORDS[kind]}`, '', ...items.map(x => `- ${x.values.length ? `**${x.values.join(', ')}**: ` : ''}${x.text}${place(x.section) ? ` (${place(x.section)})` : ''}`)])].join('\n').replace(/`/g, '');
+  const row = x => { let from = 0; const said = x.values.map(v => { const at = x.text.indexOf(v, from), l = [x.text.slice(from, at), h('b', {}, v)]; from = at + v.length; return l; }); return h('li', {}, said, x.text.slice(from), place(x.section) && h('span', { class: 'small muted' }, ' ', link(x.section, place(x.section)))); };
+  return h('section', { class: 'others inside' }, h('h3', {}, 'What it says'), l.map(({ kind, items }) => { const box = h('ul', {}); return h('details', { ontoggle: e => { if (e.target.open && !box.firstChild) box.append(...items.slice(0, ROWS).map(row), ...(items.length > ROWS ? [h('li', { class: 'muted' }, `${nf(items.length - ROWS)} more are in the copied list.`)] : [])); } }, h('summary', {}, h('span', {}, KINDS_IN_WORDS[kind], ' ', h('small', { class: 'muted' }, nf(items.length)))), h('div', { lang: inGreek(d.finder.df) ? 'el' : null }, box)); }), h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: () => copy(list(), 'Copied.') }, 'Copy it all as a list'), h('span', { class: 'muted small' }, 'Found by their form, so look at the document before you rely on it.')));
+};
+async function copy(t, done = 'Copied. Paste it into Claude.') { try { await navigator.clipboard.writeText(t); toast(done); } catch { fill($('#copied') || out.appendChild(h('div', { id: 'copied' })), h('label', { class: 'f' }, 'The browser did not allow copying. Take it from here:', h('textarea', { rows: 10, readonly: true, value: t }))); } }
 
 // ---------- how good is it ----------
 const place = n => (n === null ? '' : n === 1 ? 'first' : n ? `${n}${n === 2 ? 'nd' : 'rd'}` : 'not in three');
@@ -84,7 +95,7 @@ const made = (raw, more, all = sections(raw.pages, raw.code)) => ({ raw, all, co
 /** The documentation of FastAPI, fetched once. After a failure the next question tries it again. */
 const first = () => (loading ||= (async () => { const r = await fetch(new URL('../assets/vendor/fastapi-docs/docs.json', import.meta.url), { signal: AbortSignal.timeout(60000) }); if (!r.ok) throw new Error(`the server answered ${r.status}`); const raw = await r.json(); return (fastapi = made(raw, { name: 'FastAPI', link: s => urlOf(s, raw), about: `the documentation of FastAPI, version ${raw.commit.slice(0, 7)}, MIT License`, licence: { note: 'Written by Sebastián Ramírez and contributors, MIT License.', file: new URL('../assets/vendor/fastapi-docs/LICENSE', import.meta.url) } })); })().catch(e => { loading = null; throw e; }));
 function use(d) {
-  docs = d; pages.show(d.all); const own = d !== fastapi; $('#examples').hidden = $('#more').hidden = own; $('#which').hidden = !own; fill($('#which')); if (own) fill($('#which'), h('b', {}, d.name), `, ${many(d.count, d.local ? 'file' : 'page')} in ${many(d.n, 'section')}`, d.note && `. ${d.note}`);
+  docs = d; pages.show(d.all); const own = d !== fastapi; $('#examples').hidden = $('#more').hidden = own; $('#which').hidden = !own; fill($('#which')); if (own) fill($('#which'), h('b', {}, d.name), `, ${many(d.count, d.local ? 'file' : 'page')} in ${many(d.n, 'section')}`, d.note && `. ${d.note}`, d.local && ['. ', h('button', { class: 'linkish', type: 'button', onclick: () => { box.value = ''; ready(true); up(); } }, 'What it says')]);
   $('#back').setAttribute('aria-pressed', !own); for (const [id, on] of [['#files', d.local && !d.folder], ['#dir', d.folder]]) $(id).parentNode.classList.toggle('on', Boolean(on)); $('#project').classList.toggle('on', Boolean(d.repo));
 }
 async function repository(input, folder = '') {
@@ -95,7 +106,7 @@ async function repository(input, folder = '') {
   } catch (e) { if (mine === turn) bad(`${name} was not read: ${e.name === 'TimeoutError' ? 'it took too long' : e.message}.`); }
 }
 /** `fresh` is a document that somebody has just chosen: the old question goes, unless it was asked while the document was still being read. */
-const ready = fresh => { if (fresh) put(docs.repo ? { repo: docs.repo } : {}); if (fresh && !kept) box.value = ''; kept = false; if (box.value.trim()) return answer(); light('off'); echo(); tell(docs.n < 2 ? '' : `These are the ${amount(docs)}.`); fill(out, h('div', { class: 'answer' }, h('h2', {}, docs.count === 1 || !docs.local ? `${docs.name} is read.` : `${nf(docs.count)} files are read.`), h('p', { class: 'muted' }, `Ask something about ${docs.count === 1 || !docs.local ? 'it' : 'them'}.`))); box.focus(); };
+const ready = fresh => { if (fresh) put(docs.repo ? { repo: docs.repo } : {}); if (fresh && !kept) box.value = ''; kept = false; if (box.value.trim()) return answer(); light('off'); echo(); tell(docs.n < 2 ? '' : `These are the ${amount(docs)}.`); fill(out, h('div', { class: 'answer' }, h('h2', {}, docs.count === 1 || !docs.local ? `${docs.name} is read.` : `${nf(docs.count)} files are read.`), h('p', { class: 'muted' }, `Ask something about ${docs.count === 1 || !docs.local ? 'it' : 'them'}.`))); if (docs.local) { const mine = turn, l = inside(docs); if (l && mine === turn) out.append(l); } box.focus(); };
 
 form.addEventListener('submit', e => { e.preventDefault(); if (!box.value.trim()) return toast('Write a question.'); if ($('.spin', out)) { kept = true; return toast('Still reading. Your question is answered as soon as that is done.'); } if (!docs) return ask(box.value); answer(); up(); });
 box.addEventListener('input', () => echo()); box.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
