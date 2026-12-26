@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 4.31.0 (2026-12-26)
+
+- 0DTE compares what could be done with a trade while it is open: a stop that follows the price, a stop moved to the entry, no target, or a set hour to leave. "Stop and target" has the same entries in up to 13 ways with their average, their difference to the rule, the total and the deepest fall, and says whether luck can explain the best one
+- The field in the backtest answers the same in plain words, in English and Greek: "trailing stop 0.3%", "move the stop to break even", "what if I exit at noon", "best time to exit"
+- "Copy a link to this rule" gives an address that opens the same settings. The address of the page follows the rule, so that a reload keeps it. Files stay on the device, and the link says nothing of them
+- "When does a trade close" in Greek has an answer
+
 ## 4.30.0 (2026-12-26)
 
 - GetMyCoat has a closing time in its settings. It stands on the ticket, on the paper and in the messages, in all thirteen languages, and the planner starts with it

@@ -172,14 +172,17 @@ export function aims({ entry: e, direction, callWall, putWall }, cfg = DEFAULTS)
   const long = direction === 'LONG', sg = long ? 1 : -1, sl = e * (1 - sg * cfg.stopPct), far = e * (1 + sg * cfg.targetPct), wall = long ? callWall : putWall;
   const atWall = long ? e < wall && wall <= far : e > wall && wall >= far; return { sl, tp: atWall ? wall - sg * points(cfg.wallOffset, wall, cfg) : far, tpWhy: atWall ? (long ? 'Target at call wall' : 'Target at put wall') : 'Target' };
 }
-/** How a position that opened at the close of the bar `min` ends, and what it makes. */
-export function leave(bars, min, { e, long, tp, sl, tpWhy = 'Target' }, cfg = DEFAULTS) {
+/** How a position that opened at the close of the bar `min` ends, and what it makes. `way` is one of manage.js, or null for the rule as it is. A stop that moves counts from the next bar on, since nobody knows what came first inside this one. */
+export function leave(bars, min, { e, long, tp, sl, tpWhy = 'Target' }, cfg = DEFAULTS, way = null) {
   const last = bars[bars.length - 1], out = { exit: last.c, exitMin: last.min, reason: 'Last bar' }, end = (exit, reason, b) => Object.assign(out, { exit, reason, exitMin: b.min });
+  const first = sl, near = (a, b) => (long ? Math.max(a, b) : Math.min(a, b)); let best = e;
   for (const b of bars) {
     if (b.min <= min || b.min < cfg.breakoutStart) continue;
-    if (long ? b.l <= sl : b.h >= sl) { end(long ? Math.min(sl, b.o) : Math.max(sl, b.o), 'Stop', b); break; }   // stop first: the conservative order. A bar that opens past the stop fills there, since the stop's own price is gone
-    if (long ? b.h >= tp : b.l <= tp) { end(tp, tpWhy, b); break; }
+    if (way?.out && b.min >= way.out) { end(b.o, 'Time', b); break; }
+    if (long ? b.l <= sl : b.h >= sl) { end(long ? Math.min(sl, b.o) : Math.max(sl, b.o), sl === first ? 'Stop' : 'Moved stop', b); break; }   // stop first: the conservative order. A bar that opens past the stop fills there, since the stop's own price is gone
+    if (!way?.free && (long ? b.h >= tp : b.l <= tp)) { end(tp, tpWhy, b); break; }
     if (b.min >= cfg.eodClose) { end(b.c, 'End of day', b); break; }
+    if (way) { best = near(best, long ? b.h : b.l); if (way.trail) sl = near(sl, long ? best - e * way.trail : best + e * way.trail); if (way.even && Math.abs(best - e) >= e * way.even) sl = near(sl, e); }
   }
   const pts = (long ? 1 : -1) * (out.exit - e); return { ...out, points: round2(pts), dollars: round2(pts * (cfg.cash ? cfg.cash / e : cfg.multiplier * cfg.contracts) - cfg.costPerTrade) };
 }
