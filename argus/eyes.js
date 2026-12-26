@@ -34,7 +34,7 @@ export function watch(canvas, words, field) {
   function sit() {
     const o = stage.getBoundingClientRect(), W = o.width, H = o.height; if (!W || !H) return; D = Math.min(2, devicePixelRatio || 1); canvas.width = W * D; canvas.height = H * D; const css = getComputedStyle(stage); ink = Object.fromEntries(['sheet', 'fg', 'accent'].map(k => [k, css.getPropertyValue('--' + k).trim()]));
     // A title is as wide as its lines, not as wide as its box.
-    const boxes = words.flatMap(e => { const r = document.createRange(); r.selectNodeContents(e); return e.matches('h1,p') ? [...r.getClientRects()] : [e.getBoundingClientRect()]; }).filter(r => r.width), foot = field.closest('.ask').getBoundingClientRect().bottom - o.top + 14, top = Math.min(...boxes.map(r => r.top)) - o.top;
+    const boxes = words.flatMap(e => { const r = document.createRange(); r.selectNodeContents(e); return e.matches('h1,p') ? [...r.getClientRects()] : [e.getBoundingClientRect()]; }).filter(r => r.width && r.height), foot = field.closest('.ask').getBoundingClientRect().bottom - o.top + 14, top = Math.min(...boxes.map(r => r.top)) - o.top;
     const reach = { a: W / 2 + 8, b: foot - 12 }, hole = clear(boxes.flatMap(r => [[Math.max(Math.abs(r.left - o.left - W / 2), Math.abs(r.right - o.left - W / 2)) + 30, Math.max(0, foot - r.top + o.top) + 18]]), reach.b / reach.a), around = Math.min(reach.a - hole.a0, reach.b - hole.b0) > 120;
     const shape = around ? { ...hole, a1: Math.min(reach.a, hole.a0 + 330), b1: Math.min(reach.b, hole.b0 + 330) } : { a0: W * 0.09, b0: W * 0.06, a1: W / 2 + 26, b1: top - 30 }, y = around ? foot : top - 20;
     eyes = shape.b1 - shape.b0 < 40 ? [] : seats(shape).map((e, i) => ({ ...e, x: W / 2 + e.x, y: y - e.y, i, gx: eyes[i]?.gx || 0, gy: eyes[i]?.gy || 0, lag: 0.1 + 0.1 * some(i), wake: e.row * 90 + some(i + 200) * 160, blink: 0 })); if (!goal || still) goal = caret(); cancelAnimationFrame(frame); tick(performance.now());
@@ -56,7 +56,8 @@ export function watch(canvas, words, field) {
   const move = () => { if (seen && !document.hidden) frame ||= requestAnimationFrame(tick); };
   const blink = () => { clearTimeout(timer); if (still || !seen || document.hidden) return; timer = setTimeout(() => { for (let i = 0; i < 1 + (Math.random() < 0.3); i++) { const e = eyes[Math.floor(Math.random() * eyes.length)]; if (e) e.blink = performance.now(); } move(); blink(); }, 900 + Math.random() * 1700); };
   const look = to => { if (still && goal) return; goal = to; move(); };
-  new IntersectionObserver(([x]) => { seen = x.isIntersecting; if (seen) sit(); blink(); }).observe(canvas); new ResizeObserver(() => { if (seen) sit(); }).observe(stage); document.addEventListener('visibilitychange', () => { move(); blink(); }); document.fonts?.ready.then(() => { if (seen) sit(); });
+  new IntersectionObserver(([x]) => { seen = x.isIntersecting; if (seen) sit(); blink(); }).observe(canvas); const sizes = new ResizeObserver(() => { if (seen) sit(); }); for (const e of [stage, ...words]) sizes.observe(e); // A note under the field moves the words up, and the stage may stay as tall as it was.
+  document.addEventListener('visibilitychange', () => { move(); blink(); }); document.fonts?.ready.then(() => { if (seen) sit(); });
   for (const k of ['pointermove', 'pointerdown']) addEventListener(k, e => { if (!seen) return; const o = stage.getBoundingClientRect(); look([e.clientX - o.left, e.clientY - o.top]); }, { passive: true }); for (const k of ['focus', 'input', 'keyup', 'click']) field.addEventListener(k, () => { if (seen) look(caret()); });
   return {
     open() { shut = born = 0; move(); },
