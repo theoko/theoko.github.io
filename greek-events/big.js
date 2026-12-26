@@ -8,7 +8,7 @@ const KINDS = [
   ['march', /\bparade\b|παρέλαση|independence day (celebration|dinner|gala|dance|luncheon)|25η? μαρτίου/i],
   ['cross', /cross dive|div(e|ing) for the cross|(epiphany|theophany) (celebration|div(e|ing)\b)|blessing of (the )?(fleet|waters|spring bayou|[\w ]+ river)|κατάδυση/i],
   ['festival', /\bfest(ival)?\b|\b\w+fest\b|panigh?[iy]ri|πανηγ[υύ]ρι|taste of (greece|the danforth)|φεστιβάλ|greek (food )?fair\b|\bbaza?ar\b/i],
-  ['dance', /glend[iy]|γλέντι|apokri|αποκρι|dinner[- ]?dance|dance (night|social|party)|\bgala\b|\bball\b|χοροεσπερίδα|horoesperida|greek night|taverna|masquerade|carnival|t[sz]iknopempti|τσικνοπέμπτη|new year['’]?s (eve|party)|\bnye\b|new year celebration|koulouma|κούλουμα/i],
+  ['dance', /glend[iy]|γλέντι|apokr[ie]|αποκρι|dinner[- ]?dance|dance (night|social|party)|\bgala\b|\bball\b|χοροεσπερίδα|horoesperida|greek night|taverna|masquerade|carnival|t[sz]iknopempti|τσικνοπέμπτη|new year['’]?s (eve|party)|\bnye\b|new year celebration|koulouma|κούλουμα/i],
   ['music', /concert|συναυλία|(live|greek) music|r[ea]mpetik|r[ea]betik|ρεμπέτικ|bouzouki|μπουζούκι|\bopera\b|recital|symphon|\bcarols?\b|κάλαντα|musical evening|μουσική βραδιά/i],
   ['stage', /theat(re|er)|θέατρ|θεατρικ|παράσταση|\bfilm\b|cinema|κινηματογράφ|screening|προβολή|exhibition|έκθεση|book (launch|presentation)|παρουσίαση βιβλίου|comedy/i],
 ];

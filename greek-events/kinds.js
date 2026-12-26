@@ -9,6 +9,8 @@ export const OUTING = /\bpresents\b|(?<!\b(?:basket|volley|soft|base|foot|dodge|
 export const VIGIL = /^\W*(?:the )?(?:vigil for the holy|resurrection vigil|holy passion of|honou?rable,? (?:and )?glorious)\b/;
 /** Groups and games that carry the name of a saint, and classes about the services: "St. Sample B1 vs St. Other B1", "St. Sample Support Group", "Orthodoxy 101". */
 export const GROUPS = /\b[a-z]{0,2}\d?vs\b|\b(?:boys|girls) v\.? |\b(?:support|service|study|men'?s|women'?s|ladies|prayer) group\b|\bsts?\.? \p{L}+ fellowship\W*$|\bgym league\b|^\W*orthodoxy (?:lived|101|study)\b|^\W*orthodox life\b|^\W*ss(?::|\s+\d)|\bsts?\.? \p{L}+(?:'?s)? (?:kitchen|table)\b|\bholy smokes\b|^(?!.*(?:akathist|blessing|vespers|liturg|para[ck]l).*\bbible).*\bbible (?:study|sessions?)\b/u;
+/** Lessons about a service are lessons: "Class: The Divine Liturgy", "Greek School - Greek of the Liturgy for Beginners". */
+export const LESSON = /^\W*(?:class|course|seminar)\s*[:–—-]|^\W*greek school\W+greek of\b|\bbook study\b|^\W*liturgical (?:sunday|church) school\W*$/;
 /** Services and days of the church year in the words that parishes use for them, misspelled ones too. */
 export const CHURCH = new RegExp([
   /(?:after|of|before) (?:holy |great |orthodox )?pascha\b|\brenewal (?:mon|tues|wednes|thurs|fri|satur)day|\b(?:cheese|meat) ?fare\b|\bpure monday\b|\btriodi[ao]n\b/,

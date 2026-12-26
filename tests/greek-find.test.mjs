@@ -13,3 +13,6 @@ test('kinds of events are found in the other language too', () => {
 test('a word finds its own letters as before, all words have to fit, and a word that means something else stays out', () => {
   assert.deepEqual(found('party'), [9]); assert.deepEqual(found('Αστόρια'), [9]); assert.deepEqual(found('metropol'), [6]); assert.deepEqual(found('demetrios movie'), []); assert.deepEqual(found('stone'), [8]); assert.equal(found('').length, EVENTS.length); assert.equal(found(' . ').length, EVENTS.length); assert.deepEqual(found('st'), [0, 2, 3, 5, 8, 9]); assert.equal(plain('Ἅγιος'), 'αγιοσ');
 });
+test('a short word stands at the beginning of a word, and a plural finds the singular', () => {
+  const has = (q, t) => finder(q)(t); assert.ok(!has('lent', 'Valentine Dance')); assert.ok(has('lent', 'Lenten Retreat')); assert.ok(has('dances', 'Winter Dance')); assert.ok(has('luncheons', 'Senior Luncheon')); assert.ok(has('βαλεντίνου', 'Valentines Dance')); assert.ok(has('κατηχητικό', 'Sunday School'));
+});

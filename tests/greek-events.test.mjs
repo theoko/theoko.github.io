@@ -66,3 +66,6 @@ test('a saint of the day is a service, a dinner at a church of that name is not'
   assert.deepEqual(kinds([e('Theophanes the Confessor'), e('☦️ Titus the Wonderworker'), e('Prophet Isaiah'), e('Mark the Apostle and Evangelist')]), ['service', 'service', 'service', 'service']);
   assert.deepEqual(kinds([e('St. John the Theologian Festival'), e('Dinner at Saint John the Theologian'), e('John the Theologian', { allDay: false, start: '2027-03-12T19:00' }), e('Glendi of the Prophet Elias Parish')]), ['event', 'event', 'event', 'event']);
 });
+test('a lesson about the liturgy is a lesson', () => {
+  for (const t of ['Class: The Divine Liturgy Explained', 'Greek School - Greek of the Liturgy', 'Liturgical Sunday School']) assert.notEqual(kindOf(t), 'service', t); for (const t of ['Divine Liturgy', 'Divine Liturgy and Sunday School']) assert.equal(kindOf(t), 'service', t);
+});

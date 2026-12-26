@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 4.39.0 (2026-12-26)
+
+## 4.39.0 (2026-12-26)
+
+- Greek Events: the search understands more of what people write: "Good Friday", "the weekend before Lent", "early January", "Presidents' Day weekend", "this winter", "next year", «πριν τα Φώτα»
+- Lessons of Greek are a search of their own, the blessing of the waters is found under its name, and a state or a part of a city says which calendar is meant
+- Words that no event has are named and the rest is searched. A sentence of which only the city is known no longer shows every event of that city
+- Services are listed about six weeks ahead. A search for a later day, such as Easter, now says until when they are listed
+- Classes about the liturgy are classes again and no longer stand among the services
+
 ## 4.38.0 (2026-12-26)
 
 - tSearch: a question written the way people talk is read as the question in it: "hey, do you happen to know what time it is in Tokyo", «μήπως ξέρεις πότε είναι το Πάσχα». A line above the results says how it was read and offers the words as typed
