@@ -1,6 +1,6 @@
 // The one field of the first page: what a visitor may put into it, and how a name that is pressed gets into the sentence and out of it again. No DOM.
 import { NO, detect, plan } from './planner.js'; import { address } from './github.js'; import { TOOLS, STACKS } from './registry.js'; import { ASKED, short } from './catalog.js'; import { begin } from './start.js'; import { inside, stays, without as noTailwind } from './tailwind.js'; import { FRAMEWORKS, settle } from './frameworks.js';
-import { isError } from './errors.js'; import { hasHeadings, isGuide } from './guide.js'; import { agree, claudeIn, namedStacks, spaced, versionsIn, wish } from './wish.js'; import { GOALS, goalsIn, inEnglish } from './goals.js'; import { plain as bareLetters } from '../assets/lib/alike.js'; import { job } from './jobs.js';
+import { inWords, isError } from './errors.js'; import { hasHeadings, isGuide } from './guide.js'; import { agree, claudeIn, namedStacks, spaced, versionsIn, wish } from './wish.js'; import { GOALS, goalsIn, inEnglish } from './goals.js'; import { plain as bareLetters } from '../assets/lib/alike.js'; import { job } from './jobs.js';
 
 /** The end of a name together with the version that stands right behind it: “17”, “>= 3.10”, “v18.x”. */
 const past = (s, b) => b + (/^[ @:=_-]*(?:>=|~=|[\^~])?\s*(?:version |ver\.? ?|v)?\d+(?:\.\d+){0,3}(?:\.[x*])?(?:\s*\+)?/i.exec(s.slice(b))?.[0].length || 0);
@@ -34,7 +34,7 @@ export function undecided(d) {
 /** What the text is: "empty", "repo" for an address on GitHub, "error", "guide", "job" when it asks for something else than an installation, "wish" when it names something of the list, or "unknown". */
 export function kind(text) {
   const q = text.trim(); if (!q) return 'empty'; if (/github\.com[/:]/i.test(q) && address(q)) return 'repo';
-  if (isError(q) && !(isGuide(q) && hasHeadings(q))) return 'error'; if (isGuide(q)) return 'guide'; if (job(q)) return 'job'; const d = understand(q); return d.tools.length || d.stacks.length ? 'wish' : 'unknown';
+  if (isError(q) && !(isGuide(q) && hasHeadings(q))) return 'error'; if (isGuide(q)) return 'guide'; if (job(q)) return 'job'; if (inWords(q)) return 'error'; const d = understand(q); return d.tools.length || d.stacks.length ? 'wish' : 'unknown';
 }
 /** The sentence with one more name at its end. */
 export const adding = (text, name) => { const s = text.trim().replace(/[\s,;.]+$/, ''); return !s ? name : /(^|\s)(and|with|plus|και|με|&|\+)$/i.test(s) ? `${s} ${name}` : `${s}, ${name}`; };

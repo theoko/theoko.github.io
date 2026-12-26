@@ -7,7 +7,7 @@ import { OS, readProject, guideAsks, plan, script, ask, promptFix } from './plan
 import { SLUGS, probe, readProbe, support } from './doctor.js';
 import { TOOLS, checkOf, intoPath } from './registry.js'; import { same, WHOLE } from './move.js'; import { having } from './goals.js'; import { FEW, asked, catalog, owner, short } from './catalog.js';
 import { readGuide, forOs, envFile, SAMPLE } from './guide.js';
-import { explain, isError, SAMPLE as BROKEN } from './errors.js';
+import { explain, isError, SAMPLE as BROKEN } from './errors.js'; import { whereIn } from './where.js';
 import { projectFiles, zip } from './files.js'; import { editorFiles, putInto } from './tasks.js';
 import { FIRST, isLinux, typed } from './linux.js'; import { clashes, typing } from './start.js';
 import { MODELS, ollamaModels, ollamaChat, browserChat, forget } from './ai.js';
@@ -193,10 +193,10 @@ function move(to) {
 // ---------- errors ----------
 /** What went wrong and what to run. A model gets the errors that this page does not know. */
 function fix(source, eg) {
-  const l = explain(source, os), model = btn('Ask the AI model', () => toModel(source), '');
-  if (!l.length) return tell('No command for this one.', h('h2', {}, 'This error is not on the list'), h('p', { class: 'muted' }, 'Paste more of the lines before it, because the first error usually says the most. An AI model on your own computer can also read it.'), h('div', {}, model));
-  tell(`${eg ? '' : l.length === 1 ? 'One cause found. ' : `${l.length} causes found. `}This page runs no command.`, l.length > 1 && h('p', { class: 'muted' }, 'Start with the first one. The others are often gone after that.'),
-    l.map(x => h('article', {}, h('h2', {}, x.title), h('pre', { class: 'errline' }, x.line), h('p', {}, x.why), h('ol', { class: 'steps' }, x.steps.map(s => h('li', {}, h('p', {}, s.say), s.cmd ? cmd(s.cmd) : s.elsewhere && h('p', { class: 'small muted' }, `There is no command for ${OS[os]}. Pick the system where it happened.`)))), x.tool && h('div', {}, btn(`Make a plan for ${short(x.tool.name)}`, () => { say(short(x.tool.name)); land(); }, ' primary')))), !eg && h('div', {}, model)); if (eg) $('#said').prepend(strip('An example, for the error in the field'));
+  const l = explain(source, os), model = btn('Ask the AI model', () => toModel(source), ''), place = whereIn(source), there = place && [h('p', {}, 'It happened in ', h('span', { class: 'mono' }, `${place.file}, line ${place.line}`), place.name && [', in ', h('span', { class: 'mono' }, place.name)], place.more ? '. That is the place in your own code that is closest to the error.' : '.'), /^[\w@./+-]+$/.test(place.path) && folded('place', '', 'Open that line in VS Code', cmd(`code -g ${place.path}:${place.line}`))];
+  if (!l.length) return tell('No command for this one.', h('h2', {}, 'This error is not on the list'), there, h('p', { class: 'muted' }, 'Paste more of the lines before it, because the first error usually says the most. An AI model on your own computer can also read it.'), h('div', {}, model));
+  tell(`${eg ? '' : l.length === 1 ? 'One cause found. ' : `${l.length} causes found. `}This page runs no command.`, l.length > 1 && h('p', { class: 'muted' }, 'Start with the first one. The others are often gone after that.'), there,
+    l.map(x => h('article', {}, h('h2', {}, x.title), x.line && h('pre', { class: 'errline' }, x.line), h('p', {}, x.why), h('ol', { class: 'steps' }, x.steps.map(s => h('li', {}, h('p', {}, s.say), s.cmd ? cmd(s.cmd) : s.code ? code(s.code) : s.elsewhere && h('p', { class: 'small muted' }, `There is no command for ${OS[os]}. Pick the system where it happened.`)))), x.tool && h('div', {}, btn(`Make a plan for ${short(x.tool.name)}`, () => { say(short(x.tool.name)); land(); }, ' primary')))), !eg && h('div', {}, model)); if (eg) $('#said').prepend(strip('An example, for the error in the field'));
 }
 /** A field that is read when somebody pastes into it, when the typing rests, or at the press of its button. */
 const reads = (id, button, eg, sample, go) => { const t = $(id); let soon = 0; t.placeholder = sample.split('\n').slice(0, 12).join('\n'); t.oninput = e => { clearTimeout(soon); soon = setTimeout(go, e.inputType === 'insertFromPaste' ? 0 : 500); }; $(button).onclick = () => { clearTimeout(soon); if (!t.value.trim()) return t.focus(); go(); toSheet(); }; $(eg).onclick = () => { t.value = sample; t.scrollTop = 0; go(); toSheet(); }; };
