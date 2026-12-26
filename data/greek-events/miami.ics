@@ -92,11 +92,20 @@ DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox
 URL:https://standrewfl.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:mvtt1g-16n0vmg@greek-community-events
+UID:wxeyrl-1p8tc4o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261230T230000Z
+DTEND:20261231T003000Z
+SUMMARY:Paraklesis Service - Prayers for Rev. Fr. Theodore
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:kyuvrd-16n0vmg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T220000Z
 DTEND:20261231T230000Z
-SUMMARY:Circumcision of our Lord - Orthros
+SUMMARY:- Orthros - Circumcision of our Lord
 DESCRIPTION:Saint Andrew Greek Orthodox Church
 URL:https://standrewfl.com/
 END:VEVENT
@@ -246,6 +255,15 @@ DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox
 URL:https://standrewfl.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:114vnhh-1fawucc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T230000Z
+DTEND:20270114T003000Z
+SUMMARY:Paraklesis Service - Prayers for Rev. Fr. Theodore
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:8lrxzd-a31tqa@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T000000Z
@@ -296,6 +314,15 @@ DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox
 URL:https://standrewfl.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:16vfczv-1yfl58q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T230000Z
+DTEND:20270121T003000Z
+SUMMARY:Paraklesis Service - Prayers for Rev. Fr. Theodore
+DESCRIPTION:Saint Andrew Greek Orthodox Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:3iavqt-s3821a@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T000000Z
@@ -343,6 +370,15 @@ DTEND:20270124T163000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox 
  Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ycmna2-17s8i63@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T230000Z
+DTEND:20270128T003000Z
+SUMMARY:Paraklesis Service - Prayers for Rev. Fr. Theodore
+DESCRIPTION:Saint Andrew Greek Orthodox Church
 URL:https://standrewfl.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -403,6 +439,15 @@ DTEND:20270131T163000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox 
  Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:vugxon-1bvmmda@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270203T230000Z
+DTEND:20270204T003000Z
+SUMMARY:Paraklesis Service - Prayers for Rev. Fr. Theodore
+DESCRIPTION:Saint Andrew Greek Orthodox Church
 URL:https://standrewfl.com/
 END:VEVENT
 BEGIN:VEVENT

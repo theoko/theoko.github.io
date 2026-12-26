@@ -988,16 +988,6 @@ DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:wn3hai-xi0ju8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270514
-DTEND;VALUE=DATE:20270517
-SUMMARY:Atlanta: Marietta Greek Festival
-LOCATION:3431 Trickum Road Northeast\, Marietta
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://www.mariettagreekfestival.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:oj04nx-vbaqhk@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270514
@@ -1016,6 +1006,15 @@ DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:52ag0t-1efi98f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270515T150000Z
+DTEND:20270516T023000Z
+SUMMARY:Atlanta: Marietta Greek Festival
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
 UID:xzqdlp-1r5we2r@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270515T230000Z
@@ -1023,6 +1022,15 @@ DTEND:20270516T000000Z
 SUMMARY:New York: Family Glendi
 DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hvvdhw-1xod5yq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270516T150000Z
+DTEND:20270516T200000Z
+SUMMARY:Atlanta: Marietta Greek Festival
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:3e6cbr-b58gs0@greek-community-events

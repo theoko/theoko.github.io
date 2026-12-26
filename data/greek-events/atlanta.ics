@@ -1174,14 +1174,22 @@ DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2222887282
 END:VEVENT
 BEGIN:VEVENT
-UID:13dxt53-xi0ju8@greek-community-events
+UID:1xy40is-1efi98f@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270514
-DTEND;VALUE=DATE:20270517
+DTSTART:20270515T150000Z
+DTEND:20270516T023000Z
 SUMMARY:Marietta Greek Festival
-LOCATION:3431 Trickum Road Northeast\, Marietta
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://www.mariettagreekfestival.com/
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:lfp94d-1xod5yq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270516T150000Z
+DTEND:20270516T200000Z
+SUMMARY:Marietta Greek Festival
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:db949d-16s0ydg@greek-community-events
