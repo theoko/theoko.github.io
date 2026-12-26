@@ -160,6 +160,17 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:z09pq-1js1eed@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T013000Z
+DTEND:20261231T033000Z
+SUMMARY:Paraklesis to the Theotokos
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
+ nd time. The two hours are a guess.
+URL:https://holytrinityphx.org/events/paraklesis-to-the-theotokos/2026-12-
+ 30/
+END:VEVENT
+BEGIN:VEVENT
 UID:1oxwt6u-1njzu69@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T000000Z
