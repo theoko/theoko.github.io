@@ -5,10 +5,11 @@ import { NO_ANSWER, SMALL_RULES, cut, passages, promptFor, smallPrompt, sums, tr
 import { calendar, dayOf, days, orderOf } from './calendar.js';
 import { chapters, sections, urlOf } from './docs.js';
 import { EVERYDAY } from './everyday.js';
-import { KINDS_IN_WORDS, direct, facts, lead } from './facts.js';
+import { KINDS_IN_WORDS, facts, lead } from './facts.js';
 import * as find from './find.js';
 import { inEnglish, inGreek } from './greek.js';
 import { COUNTED, HELD, PROJECT, TUNED } from './questions.js';
+import { reply } from './reply.js';
 import { asksFor, load, repoOf } from './repo.js';
 import { stage } from './stage.js';
 
@@ -33,8 +34,8 @@ const link = (s, words = s.heading, more) => { const u = docs.link(s); return u 
 const leaf = s => s.page && !s.heading.startsWith(s.named) && `${s.named.toLowerCase()} ${s.page}`, where = s => [s.heading === s.title ? s.title : `${s.title} › ${s.heading}`, leaf(s)].filter(Boolean).join(', ');
 /** One section: its text up to a point, the rest on request. A short one stands there large. */
 const shown = (s, asked, numbers) => { const { first, rest } = cut(s.blocks), on = new Set(heard(asked, s).flatMap(x => x[1])); return [h('div', { class: 'doc part', style: `--n:${first.reduce((n, b) => n + b.text.length, 0)}` }, draw(first, on, numbers)), rest.length > 0 && h('details', {}, h('summary', {}, 'The rest of this section'), h('div', { class: 'doc' }, draw(rest, on)))]; };
-/** The figure that a question asks for, with its sentence word for word and the place where that stands. The part below has the sentence as well, so a short part needs only the figure above it. */
-const figure = (l, s, asked) => { const long = s.blocks.reduce((n, b) => n + b.text.length, 0) > 300; return h('div', { class: 'fact' }, l.map(x => { const at = x.value ? x.text.indexOf(x.value) : -1, here = x.section === s; return h('div', {}, x.value && h('p', { class: 'value' }, x.value), (long || !here || !x.value || l.length > 1) && h('p', { class: x.value ? null : 'rule' }, at < 0 ? marked(x.text, new Set(find.asks(asked))) : [x.text.slice(0, at), h('mark', {}, x.value), x.text.slice(at + x.value.length)]), !here && h('p', { class: 'small muted' }, link(x.section, where(x.section))), x.kind === 'date' && toCalendar([{ ...x, values: [x.value] }], 'Save it for your calendar')); })); };
+/** The figure that a question asks for, with its sentence word for word and the place where that stands. The part below has the sentence as well, so a short part needs only the figure above it, and one that is hardly more than the sentence nothing at all. */
+const figure = (items, s, asked) => { const all = s.blocks.reduce((n, b) => n + b.text.length, 0), long = all > 300, l = items.filter(x => x.kind !== 'text' || x.section !== s || all > 1.5 * x.text.length); return l.length > 0 && h('div', { class: 'fact' }, l.map(x => { const at = x.value ? x.text.indexOf(x.value) : -1, here = x.section === s; return h('div', {}, x.value && h('p', { class: 'value' }, x.value), (long || !here || !x.value || l.length > 1) && h('p', { class: x.value ? null : 'rule' }, at < 0 ? marked(x.text, new Set(find.asks(asked))) : [x.text.slice(0, at), h('mark', {}, x.value), x.text.slice(at + x.value.length)]), !here && h('p', { class: 'small muted' }, link(x.section, where(x.section))), x.kind === 'date' && toCalendar([{ ...x, values: [x.value] }], 'Save it for your calendar')); })); };
 /** A button that saves the dates of some sentences as a file for the calendar, and what is left out of it. Nothing when none of them names a day that is still to come. */
 const toCalendar = (items, words) => {
   const greek = inGreek(docs.finder.df), now = today(), order = orderOf((docs.facts ||= facts(docs.all)).find(x => x.kind === 'date')?.items || [], greek), { list, past, unclear } = days(items, { today: now, greek, order }); if (!list.length) return null; const every = list.some(x => x.each);
@@ -52,9 +53,9 @@ const tell = (line, s) => fill(told, line, s && h('span', { class: 'vh' }, ` ${s
 
 /** `example` is the first question, which nobody asked: it leaves the address alone and says what FastAPI is. */
 function answer(example = false) {
-  const question = box.value.trim().slice(0, 300), mine = ++turn; if (!docs || !question) return; const english = inGreek(docs.finder.df) ? null : inEnglish(question), asked = english ?? question, found = docs.finder.search(asked, 4), said = docs.local ? direct(question, docs.finder, found, asked) : [], hits = said.length ? lead(found, said[0].section) : found, known = docs.finder.covers(asked, hits), lost = written(asked, said.length ? said[0].missing : known.missing), c = { sure: said.length ? !lost.length : known.sure };
+  const question = box.value.trim().slice(0, 300), mine = ++turn; if (!docs || !question) return; const english = inGreek(docs.finder.df) ? null : inEnglish(question), asked = english ?? question, found = docs.finder.search(asked, 4), said = docs.local ? reply(question, docs.finder, found, asked) : [], hits = said.length ? lead(found, said[0].section) : found, known = docs.finder.covers(asked, hits), lost = written(asked, said.length ? said[0].missing : known.missing), c = { sure: said.length ? !lost.length : known.sure };
   if (!docs.local && !example) put(docs.repo ? { repo: docs.repo, q: question } : { q: question });
-  echo(new Set([hits[0]?.section, hits[0]?.code].filter(Boolean).flatMap(x => heard(asked, x).map(w => w[0])))); light(!hits.length ? 'off' : c.sure ? 'on' : 'dim', hits); if (!hits.length) { tell(`None of the ${amount(docs)} has a word of this question.`); return fill(out, h('article', { class: 'answer' }, h('h2', {}, NO_ANSWER), h('p', { class: 'muted' }, /[a-z]/i.test(question) || inGreek(docs.finder.df) ? 'Try other words, or ask another document.' : 'The documentation is in English. Ask in English as well.'))); }
+  echo(new Set([hits[0]?.section, hits[0]?.code].filter(Boolean).flatMap(x => heard(asked, x).map(w => w[0])))); light(!hits.length ? 'off' : c.sure ? 'on' : 'dim', hits); if (!hits.length) { tell(docs.finder.sections.length === 1 ? 'It has no word of this question.' : `None of the ${amount(docs)} has a word of this question.`); return fill(out, h('article', { class: 'answer' }, h('h2', {}, NO_ANSWER), h('p', { class: 'muted' }, /[a-z]/i.test(question) || inGreek(docs.finder.df) ? 'Try other words, or ask another document.' : 'The documentation is in English. Ask in English as well.'))); }
   tell(docs.n < 2 ? '' : !c.sure ? `Nothing fits well. This is the nearest of ${amount(docs)}.` : example ? `FastAPI is a toolkit for programmers. Of its ${amount(docs)}, this one fits best.` : `Of ${amount(docs)}, this one fits best.`, hits[0].section);
   const [best, ...others] = hits, list = passages(hits.slice(0, 3), docs.link), numbers = new Map(list.map(x => [x.block, x.n])), s = best.section, also = best.more.filter(x => x !== best.code), over = [s.heading !== s.title && s.title, docs.local && s.path !== s.title && s.path, leaf(s)].filter(Boolean).join(', ');
   // Chrome keeps a language model on some devices. Only there does the part that writes with it have to be loaded.

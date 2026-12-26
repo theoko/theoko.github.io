@@ -3,8 +3,9 @@ import { AskError, check, text, texts, tool, whole } from '../assets/lib/tools.j
 import { textOf } from './answer.js';
 import { chapters, sections, urlOf } from './docs.js';
 import { EVERYDAY } from './everyday.js';
-import { KINDS_IN_WORDS, direct, facts, lead } from './facts.js';
+import { KINDS_IN_WORDS, facts, lead } from './facts.js';
 import * as find from './find.js';
+import { reply } from './reply.js';
 import { load, repoOf } from './repo.js';
 
 const OWN = 'fastapi', nf = n => n.toLocaleString('en-US'), many = (n, one, more = one + 's') => `${nf(n)} ${n === 1 ? one : more}`, quoted = l => l.map(w => `“${w}”`).join(l.length === 2 ? ' and ' : ', ');
@@ -46,8 +47,8 @@ export function asker({ first, folders = [], get = fetch, clock = Date.now, keep
   }
   const does = {
     async ask_the_docs({ question, docs, pages }) {
-      const d = await docsOf(docs), found = d.finder.search(question, pages), said = d.local ? direct(question, d.finder, found) : [], hits = said.length ? lead(found, said[0].section) : found, c = said.length ? { missing: said[0].missing, sure: true } : d.finder.covers(question, hits); if (!hits.length) return `${about(d)}\nNo page has a word of this question. ${/\p{Script=Latin}/u.test(question) ? 'Try other words, or list_pages to see what it covers.' : 'Ask in the language of the documentation.'}`;
-      const lost = [...new Set((question.match(find.WORD) || []).filter(w => c.missing.includes(find.asks(w)[0])))], out = [about(d), ...(said.length ? ['', said[0].value ? `The question asks for a figure. The nearest in the text${said.length > 1 ? ', the likeliest first' : ''}:` : 'The question asks what is allowed or required. The text says:', ...said.map(x => `- ${x.value ? `${x.value}: ` : ''}“${x.text}” (${name(x.section)}, ${where(d, x.section)})`), ''] : []), c.sure ? `The parts that fit the question best, word for word${lost.length ? `. The first page does not have the ${lost.length === 1 ? 'word' : 'words'} ${quoted(lost)}` : ''}.` : `It may not have the answer: the nearest page does not speak of ${lost.length ? quoted(lost) : 'enough of the question'}. If the text below does not answer, say so.`];
+      const d = await docsOf(docs), found = d.finder.search(question, pages), said = d.local ? reply(question, d.finder, found) : [], hits = said.length ? lead(found, said[0].section) : found, c = said.length ? { missing: said[0].missing, sure: true } : d.finder.covers(question, hits); if (!hits.length) return `${about(d)}\nNo page has a word of this question. ${/\p{Script=Latin}/u.test(question) ? 'Try other words, or list_pages to see what it covers.' : 'Ask in the language of the documentation.'}`;
+      const lost = [...new Set((question.match(find.WORD) || []).filter(w => c.missing.includes(find.asks(w)[0])))], out = [about(d), ...(said.length ? ['', { rule: 'The question asks what is allowed or required. The text says:', text: `The ${said.length > 1 ? 'sentences' : 'sentence'} nearest to the question:`, code: 'The question asks for a code or a number that stands for something. The text has:', cell: 'A table has it where a row and a column meet:' }[said[0].kind] || `The question asks for a figure. The nearest in the text${said.length > 1 ? ', the likeliest first' : ''}:`, ...said.map(x => `- ${x.value ? `${x.value}: ` : ''}“${x.text}” (${name(x.section)}, ${where(d, x.section)})`), ''] : []), c.sure ? `The parts that fit the question best, word for word${lost.length ? `. The first page does not have the ${lost.length === 1 ? 'word' : 'words'} ${quoted(lost)}` : ''}.` : `It may not have the answer: the nearest page does not speak of ${lost.length ? quoted(lost) : 'enough of the question'}. If the text below does not answer, say so.`];
       let room = 14000; hits.forEach((x, i) => { const l = [x.section, x.code].filter(Boolean); for (const s of l) { if (room < 400) return; const t = textOf(s, Math.min(room, i ? 2500 : 5000)); room -= t.length; out.push('', `## ${name(s)}`, where(d, s), '', t); } if (x.more.some(s => s !== x.code)) out.push('', `Also on this page: ${x.more.filter(s => s !== x.code).map(s => s.heading.replace(/`/g, '')).join('; ')}.`); }); return out.join('\n');
     },
     async read_page({ page, docs, from }) {

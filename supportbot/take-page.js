@@ -4,7 +4,7 @@ import { command } from '../assets/lib/command.js';
 import { PARTS, bundle, fileName, inCorner, inPage, pack, slim } from './take.js';
 
 const read = async address => { const r = await fetch(address, { signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error(`the server answered ${r.status}`); return r.text(); };
-const FROM = { 'dom.js': import.meta.resolve('../assets/lib/dom.js'), 'answer.js': import.meta.resolve('./answer.js'), 'alike.js': import.meta.resolve('../assets/lib/alike.js'), 'everyday.js': import.meta.resolve('./everyday.js'), 'find.js': import.meta.resolve('./find.js'), 'facts.js': import.meta.resolve('./facts.js'), 'greek.js': import.meta.resolve('./greek.js'), 'bot.js': import.meta.resolve('./bot.js') };
+const FROM = { 'dom.js': import.meta.resolve('../assets/lib/dom.js'), 'answer.js': import.meta.resolve('./answer.js'), 'alike.js': import.meta.resolve('../assets/lib/alike.js'), 'everyday.js': import.meta.resolve('./everyday.js'), 'find.js': import.meta.resolve('./find.js'), 'facts.js': import.meta.resolve('./facts.js'), 'reply.js': import.meta.resolve('./reply.js'), 'greek.js': import.meta.resolve('./greek.js'), 'bot.js': import.meta.resolve('./bot.js') };
 let parts = null; const load = () => (parts ||= Promise.all([Promise.all(PARTS.map(async p => [p, await read(FROM[p])])), Promise.all($$('link[rel=stylesheet]').map(l => read(l.href)))]).then(([files, css]) => ({ code: bundle(files), css: css.join('\n') })).catch(e => { parts = null; throw e; }));
 const size = n => (n < 1e6 ? `${Math.max(1, Math.round(n / 1000))} KB` : `${(n / 1e6).toFixed(1)} MB`);
 
