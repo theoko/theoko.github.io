@@ -1,5 +1,5 @@
 // Coat-check rules and state. No DOM in here, so the rules can be tested on their own.
-import { nightOf, trim } from './nights.js'; import { fits } from '../assets/lib/alike.js';
+import { nightOf, trim } from './nights.js'; import { fits } from '../assets/lib/alike.js'; import { recall } from './ask.js';
 import { cents, entries, kinds, owes, priceOf, shut, till } from './drawer.js';
 import { known } from './guest.js'; import { nextFree, room, shelfAt } from './shelves.js';
 const b64 = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -79,8 +79,9 @@ export function undo(st, id) {
 }
 /** "obrien" is O'Brien, and "jeanluc" is Jean-Luc. */
 const unsigned = s => s.replace(/[^\p{L}\p{M}\p{N}\s]+/gu, '');
-/** Finds by hanger number, by the end or the beginning of the phone number, or by the name as it sounds, in Greek or Latin letters. */
-export function search(st, q) { q = q.trim(); if (!q) return []; const d = q.replace(/\D/g, ''); return st.items.filter(i => (/^\d+$/.test(q) && (i.hanger === +q || i.was === +q)) || (d.length >= 4 && (i.phone.endsWith(d) || /^\+\d{0,3}$/.test(i.phone.split(d)[0]))) || (d.length >= 10 && i.phone.includes(d.slice(-10))) || (!/^[\d\s+]+$/.test(q) && [s => s, unsigned].some(f => fits(f(i.name + ' ' + i.note), f(q))))).sort((a, b) => (a.status === 'active' ? 0 : 1) - (b.status === 'active' ? 0 : 1) || b.in - a.in); }
+/** Finds by hanger number, by the end or the beginning of the phone number, by the name as it sounds, in Greek or Latin letters, and by what a guest remembers of the coat and the time. */
+export function search(st, q, now = Date.now()) { const by = byName(st, q), more = recall(q, st, now); return !more || (by.length && !more.whole) ? by : [...by, ...more.coats.filter(i => !by.includes(i))].sort((a, b) => (a.status === 'active' ? 0 : 1) - (b.status === 'active' ? 0 : 1)); }
+function byName(st, q) { q = q.trim().replace(/^(?:.*\s)?(?:hanger|number|no\.?|nr\.?|#|κρεμ[άα]στρα|ν[οό][υύ]μερο|νο\.?)\s*(?=\d+[;?]?$)/iu, '').replace(/^(\d+)[;?]$/, '$1'); if (!q) return []; const d = q.replace(/\D/g, ''); return st.items.filter(i => (/^\d+$/.test(q) && (i.hanger === +q || i.was === +q)) || (d.length >= 4 && (i.phone.endsWith(d) || /^\+\d{0,3}$/.test(i.phone.split(d)[0]))) || (d.length >= 10 && i.phone.includes(d.slice(-10))) || (!/^[\d\s+]+$/.test(q) && [s => s, unsigned].some(f => fits(f(i.name + ' ' + i.note), f(q))))).sort((a, b) => (a.status === 'active' ? 0 : 1) - (b.status === 'active' ? 0 : 1) || b.in - a.in); }
 /** The numbers of this night. A coat that stayed from an earlier one is inside, but it was neither taken nor paid tonight: that night has counted it.
  * `series` is the coats of each hour since the last long pause, because a night that nobody closed goes on until somebody does. */
 export function stats(st, now = Date.now()) {
