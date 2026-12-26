@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 4.35.0 (2026-12-26)
+
+- Greece news sites: each of the 139 sites that were listed only for their address was looked up. 119 now carry their own name, 28 more places are right, and four that are no news sites (two town halls, a laboratory and a shop) are gone
+- Its search field answers many more questions: whether a site is in the top 10 or when it came into the top 1,000, who stands above it, the first local site of every region, Macedonia, the Aegean or everything outside Athens, narrow subjects such as shipping or energy, names that begin with a letter, and what the list cannot know, such as prices, copies sold or who reads a site
+
 ## 4.34.0 (2026-12-26)
 
 - Filing search was tried on 19 real reports for the first time, from Apple's to a bank's and a foreign company's, and reads their tables better: amounts without "million", percent columns, 13, 17 or 36 weeks, columns of changes between two years, footnote numbers, columns for the parts of a business

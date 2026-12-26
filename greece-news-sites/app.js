@@ -34,7 +34,7 @@ function hang(l) {
 function write(text) { $('#text').value = text; draw(); }
 function lookup(site) { $('#address').value = site; $('#look').requestSubmit(); $('#lookup').scrollIntoView(); }
 /** A question gets its answer above the names, in the language it was asked in. */
-function answer(f) { const box = $('#answer'), r = say(rows, data, f); box.hidden = !r; box.lang = f.q?.el ? 'el' : 'en'; fill(box, r && answerBox(r, { el: f.q.el, show, write })); }
+function answer(f) { const box = $('#answer'), r = say(rows, data, f); box.hidden = !r; box.lang = f.q?.el ? 'el' : 'en'; fill(box, r && answerBox(r, { el: f.q.el, show, write, lookup })); }
 function front(o) {
   const f = fits(rows, o), l = list = f.rows, m = moves(l), n = f => nf(l.filter(f).length); answer(f); hang(l);
   $('#told').textContent = l.length < rows.length ? (f.q?.el ? `${nf(l.length)} από ${nf(rows.length)} sites` : `${nf(l.length)} of ${many(rows.length, 'site')}`) : many(l.length, 'site'); $('#told').className = l.length < rows.length ? '' : 'all'; for (const id of ['save', 'said', 'how']) $('#' + id).hidden = !l.length;
@@ -58,7 +58,7 @@ function lists() {
   $('#place').append(option('-', `not local (${nf(rows.filter(r => !r.place).length)})`), ...regions(rows).map(g => h('optgroup', { label: g.name }, option(g.name, `${g.name}, all (${g.n})`), g.places.filter(p => p[0] !== g.name).map(([p, n]) => option(p, `${p} (${n})`)))));
   const by = {}, from = k => nf(rows.filter(r => r.from === k).length); for (const r of rows) if (r.about) by[r.about] = (by[r.about] || 0) + 1; $('#about').append(option('-', `general news (${nf(filter(rows, { about: '-' }).length)})`), ...Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, n]) => option(k, `${k} (${n})`)));
   $('#month').textContent = named(data.month); $('#world').textContent = data.world ? 'Where that is the same, the site in the higher group of the worldwide report comes first. Sites with the same numbers share a rank.' : 'Sites with the same average share a rank.';
-  $('#who').textContent = `${from('s')} sites were put together by hand, ${from('r')} were picked by reading the names of the most opened sites, ${from('w')} more come from Wikidata, and ${from('n')} are among the top 10,000 in Greece and have an address like a news site. Nobody has read those last ones, so some may be something else.`;
+  $('#who').textContent = `${from('s')} sites were put together by hand, ${from('r')} were picked by hand out of the most opened sites of Greece, ${from('w')} more come from Wikidata, and ${from('n')} are here only because their address sounds like news. Nobody has opened those last ones, so some may be something else.`;
   $('#when').textContent = `Collected on ${new Date(data.updated).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}. The months go from ${named(data.months[0])} to ${named(data.month)}. A new month comes in when Google has published it.`;
 }
 function read() {

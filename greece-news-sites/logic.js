@@ -2,9 +2,9 @@
 // It began as update.py in github.com/theoko/greece-news-sites. The order comes from the Chrome UX Report, which puts every site of a country in a group once a month: the top 1,000, the top 5,000 and so on.
 export const GROUPS = [1000, 5000, 10000, 50000, 100000, 500000, 1000000];
 /** Raise it when a rule below changes, so that the collector reads the months again. */
-export const RULES = 3;
-/** Left out: pages of front pages, weather and other addresses that are no publisher, and titles from outside Greece. */
-const SKIP = new Set('weather.gr k24.net akous.gr athensparty.com demokritos.gr atticaradios.gr mad.tv protoselidaefimeridon.gr protoselida-efimerides.gr topgeargreece.gr greekreporter.com thenationalherald.com greeknewsonline.com eleftheria.co.uk actioninsports.com cyprusnews.eu cytoday.eu omonoianews.com pafospress.com paideia-news.com philenews.com sigmalive.com sportscy.net'.split(' '));
+export const RULES = 4;
+/** Left out: pages of front pages, weather and other addresses that are no publisher, such as two town halls, a laboratory and a shop for work clothes, and titles from outside Greece. */
+const SKIP = new Set('weather.gr k24.net akous.gr athensparty.com demokritos.gr atticaradios.gr mad.tv protoselidaefimeridon.gr protoselida-efimerides.gr topgeargreece.gr greekreporter.com thenationalherald.com greeknewsonline.com eleftheria.co.uk actioninsports.com cyprusnews.eu cytoday.eu omonoianews.com pafospress.com paideia-news.com philenews.com sigmalive.com sportscy.net biotypos.gr cityofxanthi.gr idealpress.gr trikalacity.gr'.split(' '));
 export const skip = d => SKIP.has(d) || /\.cy$/.test(d);
 
 /** The name of a site without "www." and "m.", or '' when it is none. */
@@ -26,7 +26,7 @@ const PLACES = [
   ['Thessaly', 'Larissa', /lariss?a|t[iy]rnav|elasson/], ['Thessaly', 'Volos and Magnesia', /magnisi|magnesi|^volos/], ['Thessaly', 'Trikala', /trikal|trikki|kala(?:mp|b)ak|meteoron/], ['Thessaly', 'Karditsa', /kardits|mouzaki/], ['Thessaly', 'Thessaly', /thessalia/],
   ['Crete', 'Chania', /[hx]ani(?:a|o)|chania|zarpanews/], ['Crete', 'Rethymno', /reth(?:nea|em|im|ym)/], ['Crete', 'Heraklion', /irakl|herakl|candia|maleviz/], ['Crete', 'Lasithi', /lasit|ierapetr|^sitia/], ['Crete', 'Crete', /(?<!se)cret[ae]|krit[ih](?!k)/],
   ['Western Greece', 'Achaea', /patra|patrin|^aigio|ach?aia|axaia|ahaia/], ['Western Greece', 'Aetolia-Acarnania', /agrini|akarnan|aitol|nafpakt|mesolog|messolong|xiromer|katouna/], ['Western Greece', 'Elis', /^ilia(?!s)|ileia|amaliad/],
-  ['Peloponnese', 'Argolis', /argol|nafpli/], ['Peloponnese', 'Corinthia', /korinth|corinth/], ['Peloponnese', 'Arcadia', /arkadi|arcadi|tripoli(?!t)/], ['Peloponnese', 'Laconia', /lakoni|laconi|^sparti/], ['Peloponnese', 'Messenia', /mess?ini|kalamata|^pylinews/],
+  ['Peloponnese', 'Argolis', /argol|nafpli/], ['Peloponnese', 'Corinthia', /korinth|corinth/], ['Peloponnese', 'Arcadia', /arkadi|arcadi|tripoli(?!t)/], ['Peloponnese', 'Laconia', /lakoni|laconi|^sparti/], ['Peloponnese', 'Messenia', /mess?ini|kalamata/], ['Peloponnese', 'Peloponnese', /pelop?onn?[ie]s/],
   ['Epirus', 'Ioannina', /ioannin|giannena|yannena/], ['Epirus', 'Preveza', /prevez/], ['Epirus', 'Arta', /^arta(?=news|press|voice|live|-)/], ['Epirus', 'Thesprotia', /thesprot|igoumen/], ['Epirus', 'Epirus', /epirus|epeiros|^ipeiro/],
   ['Eastern Macedonia and Thrace', 'Kavala', /kavala/], ['Eastern Macedonia and Thrace', 'Drama', /^drama(?=news|press|voice|live|-|in$)/], ['Eastern Macedonia and Thrace', 'Xanthi', /xanthi/], ['Eastern Macedonia and Thrace', 'Rhodope', /komotini|rodopi/], ['Eastern Macedonia and Thrace', 'Evros', /evros|alexandroupol|orestiad/], ['Eastern Macedonia and Thrace', 'Thrace', /thraki/],
   ['Western Macedonia', 'Kozani', /kozani|ptolema|eordai/], ['Western Macedonia', 'Kastoria', /kastori/], ['Western Macedonia', 'Florina', /florin/], ['Western Macedonia', 'Grevena', /greven/],
@@ -35,11 +35,12 @@ const PLACES = [
   ['North Aegean', 'Lesbos', /lesvos|m[yi]tilin/], ['North Aegean', 'Chios', /^(?:ch|x|h)ios/], ['North Aegean', 'Samos and Ikaria', /^samos|ikaria/], ['North Aegean', 'Lemnos', /^l[ie]mnos/],
   ['South Aegean', 'Rhodes', /^rodos|^rhodes|rodiaki/], ['South Aegean', 'Kos', /^kos(?=news|voice|today|press|live|24|-)/], ['South Aegean', 'Kalymnos', /kal[yi]mn/], ['South Aegean', 'Leros', /^leros/], ['South Aegean', 'Karpathos', /karpath/], ['South Aegean', 'Syros', /^s[yi]ros/], ['South Aegean', 'Naxos', /^naxos/], ['South Aegean', 'Paros', /^paros|parian/], ['South Aegean', 'Santorini', /santorini/], ['South Aegean', 'Mykonos', /m[yi]konos/], ['South Aegean', 'Milos', /^milos/], ['South Aegean', 'Tinos', /^tinos/], ['South Aegean', 'Cyclades', /[ck][yi][ck]lad/], ['South Aegean', 'Dodecanese', /dode[ck]an/],
 ];
-/** Papers of a place that their address does not name. */
+/** Papers of a place that their address does not name, or names wrongly: Pyli is near Trikala, and Candianews writes about television. */
 const HOME = { 'voria.gr': 'Thessaloniki', 'thestival.gr': 'Thessaloniki', 'parallaxi.gr': 'Thessaloniki', 'karfitsa.gr': 'Thessaloniki', 'makthes.gr': 'Thessaloniki', 'emakedonia.gr': 'Thessaloniki', 'patris.gr': 'Heraklion', 'pelop.gr': 'Achaea', 'thebest.gr': 'Achaea', 'taxydromos.gr': 'Volos and Magnesia', 'e-thessalia.gr': 'Volos and Magnesia', 'eleftheria.gr': 'Larissa', 'xronos.gr': 'Rhodope', 'dimokratiki.gr': 'Rhodes', 'alithia.gr': 'Chios', 'tharrosnews.gr': 'Messenia', 'flashnews.gr': 'Crete',
-  'parallaximag.gr': 'Thessaloniki', 'rthess.gr': 'Thessaloniki', 'veriotis.gr': 'Imathia', 'faretra.info': 'Imathia', 'olympiobima.gr': 'Pieria', 'gegonota.news': 'Volos and Magnesia', 'neosagon.gr': 'Karditsa', 'goodnet.gr': 'Rethymno', 'tempo24.news': 'Achaea', 'sinidisi.gr': 'Aetolia-Acarnania', 'apela.gr': 'Laconia', 'eleftheriaonline.gr': 'Messenia', 'fouit.gr': 'Kastoria', 'kozan.gr': 'Kozani', 'e-ptolemeos.gr': 'Kozani', 'imerazante.gr': 'Zakynthos', 'enimerosi.com': 'Corfu', 'koinignomi.gr': 'Syros', 'stonisi.gr': 'Lesbos', 'emprosnet.gr': 'Lesbos', 'politischios.gr': 'Chios', 'thriassio.gr': 'Attica' };
+  'parallaximag.gr': 'Thessaloniki', 'rthess.gr': 'Thessaloniki', 'veriotis.gr': 'Imathia', 'faretra.info': 'Imathia', 'olympiobima.gr': 'Pieria', 'gegonota.news': 'Volos and Magnesia', 'neosagon.gr': 'Karditsa', 'goodnet.gr': 'Rethymno', 'tempo24.news': 'Achaea', 'sinidisi.gr': 'Aetolia-Acarnania', 'apela.gr': 'Laconia', 'eleftheriaonline.gr': 'Messenia', 'fouit.gr': 'Kastoria', 'kozan.gr': 'Kozani', 'e-ptolemeos.gr': 'Kozani', 'imerazante.gr': 'Zakynthos', 'enimerosi.com': 'Corfu', 'koinignomi.gr': 'Syros', 'stonisi.gr': 'Lesbos', 'emprosnet.gr': 'Lesbos', 'politischios.gr': 'Chios', 'thriassio.gr': 'Attica',
+  'proininews.gr': 'Kavala', 'typos-i.gr': 'Ioannina', 'proinoslogos.gr': 'Ioannina', 'eidisis.gr': 'Kilkis', 'thenewspaper.gr': 'Volos and Magnesia', 'laosnews.gr': 'Imathia', 'anepikairos.gr': 'Imathia', 'ermisnews.gr': 'Zakynthos', 'aixmi-news.gr': 'Aetolia-Acarnania', 'thermonews.gr': 'Aetolia-Acarnania', 'kidiesnews.gr': 'Aetolia-Acarnania', 'paratiritis-news.gr': 'Rhodope', 'milletgazetesi.gr': 'Thrace', 'notospress.gr': 'Peloponnese', 'astrosnews.gr': 'Arcadia', 'stagonnews.gr': 'Trikala', 'pylinews.gr': 'Trikala', 'lionnews.gr': 'Serres', 'infonews24.gr': 'Serres', 'svouranews.gr': 'Kastoria', 'aegeanews.gr': 'Kos', 'newshub.gr': 'Crete', 'antilalospress.gr': 'Heraklion', 'aera.gr': 'Chania', 'proinos-typos.gr': 'Drama', 'thitanews.gr': 'Thessaloniki', 'tomistinenimerosi.gr': 'Preveza', 'matchnews.gr': 'Achaea', 'candianews.gr': '' };
 /** Where a site writes about, as { place, region }, or null for the whole country. */
-export function placeOf(domain) { const own = HOME[domain], n = domain.replace(/\.[^.]+$/, ''), p = own ? PLACES.find(x => x[1] === own) : PLACES.find(x => x[2].test(n)); return p ? { place: p[1], region: p[0] } : null; }
+export function placeOf(domain) { const own = HOME[domain], n = domain.replace(/\.[^.]+$/, ''), p = own !== undefined ? PLACES.find(x => x[1] === own) : PLACES.find(x => x[2].test(n)); return p ? { place: p[1], region: p[0] } : null; }
 
 const ABOUT = [
   ['Sport', /(?<!tran)sport|sdna|gazzetta|goal|athlo|athl[ei]tik|filathl|soccer|football|podosf|tennis|voll?ey|basket|running|^contra$|match|^liga|^to10$|fosonline|monobala|thrylos|newspao|^paok|^aek/],
@@ -48,8 +49,10 @@ const ABOUT = [
   ['Building and transport', /ypodom|limenik|transport/], ['Culture', /culture|book|theat|cinema|^lifo$|athinorama/], ['Technology', /tech/], ['Celebrities', /tlife|gossip|youweekly/], ['Education', /^esos$|alfavita/], ['Local government', /aftodioik/],
 ];
 export const SUBJECTS = new Set(ABOUT.map(a => a[0]));
-/** What a site writes about, read from its address. '' for news of every kind. */
-export const aboutOf = domain => ABOUT.find(a => a[1].test(domain.replace(/\.[^.]+$/, '')))?.[0] || '';
+/** Subjects that an address does not name. Rednews and Pressaris are for the followers of a club. */
+const OWN = { 'rednews.gr': 'Sport', 'pressaris.gr': 'Sport', 'fpress.gr': 'Business', 'metaforespress.gr': 'Building and transport', 'znews.gr': 'Celebrities', 'classicalmusic.gr': 'Culture', 'tvfreaks.gr': 'Celebrities', 'yupiii.gr': 'Celebrities' };
+/** What a site writes about, read from its address in most cases. '' for news of every kind. */
+export const aboutOf = domain => OWN[domain] || ABOUT.find(a => a[1].test(domain.replace(/\.[^.]+$/, '')))?.[0] || '';
 
 const NEWS = /news|(?<!ex)press(?!o)|(?<!cu|en)typos|enimero|enhmero|efimerid|eidis|eidhs|eidhseis|gazet|kathimer|epikair|proino/, SMALL = /live|nea|foni|voice|vima|post|now|today|times|24|city|info|report|opinion|gnomi|apops|online|simera/;
 /** Does an address look like a news site? Either it has a word such as news or press, or the name of a place and a smaller word such as live or voice. */
@@ -75,7 +78,7 @@ export function build(seed, wiki, read, { moved = {}, more = new Map(), world = 
 const OUT = GROUPS.length + 1, steps = codes => [...codes].filter(c => c !== '?').map(c => +c || OUT), mean = l => (l.length ? l.reduce((a, b) => a + b, 0) / l.length : OUT);
 /** The saved list for the page: ordered by the average group of the last 12 months, then by the newest group, then by the group in the worldwide report, then by all months. Sites with the same numbers share a rank. */
 export function ranked(data) {
-  const rows = data.sites.map(([domain, name, year, from, codes, world = 0]) => ({ domain, name, year, from, codes, world, about: aboutOf(domain), ...(placeOf(domain) || { place: '', region: '' }), group: +codes.at(-1) || 0, year12: mean(steps(codes.slice(-12))), all: mean(steps(codes)) }));
+  const rows = data.sites.filter(s => !skip(s[0])).map(([domain, name, year, from, codes, world = 0]) => ({ domain, name, year, from, codes, world, about: aboutOf(domain), ...(placeOf(domain) || { place: '', region: '' }), group: +codes.at(-1) || 0, year12: mean(steps(codes.slice(-12))), all: mean(steps(codes)) }));
   const by = (a, b) => a.year12 - b.year12 || (a.group || OUT) - (b.group || OUT) || (a.world || OUT) - (b.world || OUT) || a.all - b.all; rows.sort((a, b) => by(a, b) || a.name.localeCompare(b.name, 'en'));
   rows.forEach((r, i) => { const p = rows[i - 1]; r.rank = p && !by(p, r) ? p.rank : i + 1; }); return rows;
 }
