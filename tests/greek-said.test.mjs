@@ -38,3 +38,29 @@ test('no dead end: the next ones, the words nobody has, and the other cities', (
   const every = look('festival in Boston', { all: far, bigs: far, kind: 'big', every: true }); assert.deepEqual(every.list.map(e => e.title), ['Spring Festival']); assert.equal(look('music', { all: far, bigs: far, kind: 'big', every: true }).list.length, 3);
 });
 test('the hour of an event, and one without an hour', () => { const s = read('after 7pm'); assert.ok(fitsTime(ev('a', '2027-01-01T20:00'), s)); assert.ok(!fitsTime(ev('a', '2027-01-01T18:59'), s)); assert.ok(fitsTime(ev('a', '2027-01-01'), s)); assert.ok(!fitsTime(ev('a', '2027-01-01T20:00'), read('every monday'))); });
+test('days with a name, parts of a month and what lies before and after them', () => {
+  const same = { 'good friday service': '2027-04-30 2027-04-30', 'ακολουθία μεγάλης παρασκευής στη βοστώνη': '2027-04-30 2027-04-30', 'a dinner on clean monday': '2027-03-15 2027-03-15', 'where can i celebrate greek easter': '2027-05-01 2027-05-02', 'easter next year': '2027-05-01 2027-05-02', 'a dance on the first saturday of february': '2027-02-06 2027-02-06', 'something early in january': '2027-01-01 2027-01-10', 'the weekend after new year': '2027-01-02 2027-01-03', 'the weekend before lent': '2027-03-13 2027-03-14', 'the week before christmas': '2027-12-18 2027-12-24', 'the weekend after thanksgiving': '2027-11-27 2027-11-28', 'weekend after epiphany': '2027-01-09 2027-01-10', 'the weekend of january 16': '2027-01-16 2027-01-17', 'presidents day weekend': '2027-02-12 2027-02-15', 'between valentine\'s day and lent': '2027-02-14 2027-03-15', 'events this winter': '2026-12-26 2027-02-28', 'events next year': '2027-01-01 2027-12-31', 'is there a service on christmas eve next year': '2027-12-24 2027-12-24', 'any dances left before lent': '2026-12-26 2027-03-14', 'τι έχει για την καθαρά δευτέρα': '2027-03-15 2027-03-15' };
+  for (const [q, d] of Object.entries(same)) assert.equal(days(q), d, q);
+  assert.equal(said('events this winter', { today: '2027-02-10', cities: CITIES }).days.join(' '), '2027-02-10 2027-02-28'); assert.equal(said('events this winter', { today: '2027-07-10', cities: CITIES }).days.join(' '), '2027-12-01 2028-02-29');
+});
+test('the kind of outing in the words that people use', () => {
+  for (const [q, type] of Object.entries({ 'where do they throw the cross': 'cross', 'epiphany dive': 'cross', 'πού ρίχνουν τον σταυρό': 'cross', 'anything for teenagers in january': 'kids', 'a christmas party for children': 'kids', 'παιδική παράσταση': 'kids', 'κόβουν πίτα τον γενάρη': 'pita', 'my son wants to learn greek': 'learn', 'μαθήματα ελληνικών για ενήλικες': 'learn', 'ελληνικό σχολείο': 'learn', 'does boston have a greek parade': 'march', 'late night party': 'dance' })) assert.equal(read(q).type, type, q);
+  assert.equal(read('greek school christmas program').type, ''); assert.equal(read('blessing of the waters on january 6').kind, 'service'); assert.equal(read('πότε έχει μεγάλο αγιασμό').kind, 'service');
+});
+test('a part of a city and a state say which city', () => {
+  for (const [q, id] of Object.entries({ 'a greek dance in astoria': 'new-york', 'έχει γλέντι στην αστόρια': 'new-york', 'greek music in oakleigh': 'melbourne', 'where do they dive for the cross in florida': 'tampa-tarpon-springs', 'greek festival in georgia': 'atlanta', 'party in north carolina': 'charlotte', 'πού βουτάνε για τον σταυρό στη Φλόριντα': 'tampa-tarpon-springs', 'χοροί στο Μίσιγκαν': 'detroit' })) assert.equal(read(q).city, id, q);
+  assert.equal(read('Georgia').city, ''); assert.match(read('a greek dance in astoria').rest, /astoria/);
+});
+const MORE = [ev('Greek School', '2027-01-05T16:00', { kind: 'class' }), ev('Adult Greek Conversational Class', '2027-01-06T19:00', { kind: 'class' }), ev('No Greek School', '2027-01-08', { kind: 'class' }), ev('Liturgical Sunday School', '2027-01-10T11:00', { kind: 'class' }), ev('Divine Liturgy', '2027-01-10T09:30', { kind: 'service' }), ev('Orthros and Blessing of the Waters', '2027-01-06T08:30', { kind: 'service' }), ev('Valentines Dance', '2027-02-06T19:00'), ev('Feeding Ministry Meeting after the Divine Liturgy', '2027-01-17T12:00')];
+const more = q => ask(q, { all: MORE, bigs: ahead(MORE), ...known }), titles = r => r.list.filter(e => !r.days || (e.start.slice(0, 10) >= r.days[0] && e.start.slice(0, 10) <= r.days[1])).map(e => e.title);
+test('lessons of Greek are the classes that teach it', () => {
+  assert.deepEqual(titles(more('where can i learn greek')), ['Greek School', 'Adult Greek Conversational Class']); assert.deepEqual(titles(more('adult greek class')), ['Adult Greek Conversational Class']);
+});
+test('words that no event has leave the rest standing, and a sentence without anything known finds nothing', () => {
+  const r = more('a romantic dance in february'); assert.deepEqual(titles(r), ['Valentines Dance']); assert.deepEqual(r.lost, ['romantic']);
+  assert.deepEqual(more('greek wine tasting in new york').list, []);
+});
+test('services far ahead: the page says until when they are listed', () => {
+  assert.equal(more('good friday service in new york').until, '2027-01-10'); assert.equal(more('service on january 10').until, ''); assert.deepEqual(titles(more('blessing of the waters')), ['Orthros and Blessing of the Waters']);
+});
+test('a long name is that event, whatever its words say', () => { assert.deepEqual(more('Feeding Ministry Meeting after the Divine Liturgy').list.map(e => e.title), ['Feeding Ministry Meeting after the Divine Liturgy']); });

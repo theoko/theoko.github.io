@@ -72,6 +72,9 @@ lesson class mathim μαθημα
 languag gloss γλωσσ
 bible scriptur γραφη
 youth young neole νεολαι
+senior elder =golden ηλικιωμεν
+=school catech κατηχητικ
+valentin βαλεντιν
 child kids paidi παιδι
 women ladies philoptoch filoptoch φιλοπτωχ γυναικ
 food fagit φαγητ
@@ -80,7 +83,7 @@ coffee kafe καφε
 easter pascha pasxa pasha πασχα
 epiphany theophan theofan θεοφανει =φωτα =φωτων
 vasilopit vasilopet βασιλοπιτ
-apokri carnival αποκρι
+apokri apokre carnival αποκρι
 tsiknopempti τσικνοπεμπτ
 =lent lenten sarakost σαρακοστ
 independenc ανεξαρτησι
@@ -111,12 +114,12 @@ const latin = w => w.replace(/ου/g, 'ou').replace(/μπ/g, 'b').replace(/ντ/
 const begins = (w, b) => (b[0] === '=' ? w === b.slice(1) : w.startsWith(b));
 /** What a word of the search may look like in a calendar. Fewer than three letters only find themselves, so that typing "ag" does not bring all the saints. */
 function shapes(w) {
-  const out = new Set([w]); if (/[α-ω]/.test(w)) out.add(latin(w)); if ((w.length < 3 && !/^(st|ss|αγ)$/.test(w)) || /^(αγιασμ|agiasm)/.test(w)) return [...out]; // αγιασμός, the blessing of the waters, only begins like a saint
+  const out = new Set([w]); if (/^[a-z]{3,}(?:[^s\W]s)$/.test(w) && w.length > 4) out.add(/(?:ch|sh|x|ss)es$/.test(w) ? w.slice(0, -2) : /ies$/.test(w) ? w.slice(0, -3) + 'y' : w.slice(0, -1)); if (/[α-ω]/.test(w)) out.add(latin(w)); if ((w.length < 3 && !/^(st|ss|αγ)$/.test(w)) || /^(αγιασμ|agiasm)/.test(w)) return [...out]; // αγιασμός, the blessing of the waters, only begins like a saint
   // A name that is being typed counts from the fourth letter: "demet" is on the way to Demetrios.
   for (const l of SAME) if (l.some(b => begins(w, b) || (w.length > 3 && b[0] !== '=' && b.startsWith(w)))) for (const b of l) out.add(b); return [...out];
 }
-/** A test for the search: does a text have all its words, in any of their forms? An empty search fits everything. */
+/** A test for the search: does a text have all its words, in any of their forms? A word of three or four letters stands at the beginning of one, so that "lent" is not in Valentine. An empty search fits everything. */
 export function finder(query) {
   const q = plain(query).trim(), need = wordsOf(query).map(shapes); if (!need.length) return () => true;
-  return text => { const s = plain(text); if (s.includes(q)) return true; const ws = s.match(/[\p{L}\p{N}]+/gu) || []; return need.every(([w, ...more]) => s.includes(w) || more.some(b => ws.some(x => begins(x, b)))); };
+  return text => { const s = plain(text); if ((q.length > 4 || q.length < 3) && s.includes(q)) return true; const ws = s.match(/[\p{L}\p{N}]+/gu) || []; return need.every(([w, ...more]) => (w.length > 4 || w.length < 3 ? s.includes(w) : ws.some(x => x.startsWith(w))) || more.some(b => ws.some(x => begins(x, b)))); };
 }

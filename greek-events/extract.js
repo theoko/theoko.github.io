@@ -1,6 +1,6 @@
 // Finds events in web pages (schema.org JSON-LD) and calendar feeds (iCalendar), and writes them back out as one calendar.
 // An event: { title, start, end, allDay, place, url, about, kind, source }. start and end are local wall time in the city, "2026-12-25T09:00" or "2026-12-25".
-import { BUSINESS, CHURCH, GROUPS, OUTING, WEEKLY, atItsHour, bookings, isSaintsDay, unglued, withoutHelpers, VIGIL } from './kinds.js'; import { CLUBS, EMPTY, GOSPEL, NAME_DAY, OWN, forGuests } from './routine.js';
+import { BUSINESS, CHURCH, GROUPS, OUTING, WEEKLY, atItsHour, bookings, isSaintsDay, unglued, withoutHelpers, LESSON, VIGIL } from './kinds.js'; import { CLUBS, EMPTY, GOSPEL, NAME_DAY, OWN, forGuests } from './routine.js';
 const pad = n => String(n).padStart(2, '0');
 const fmts = new Map();
 const fmt = tz => { if (!fmts.has(tz)) fmts.set(tz, new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })); return fmts.get(tz); };
@@ -67,7 +67,7 @@ const isOuting = t => SPECIAL.test(t) || OUTING.test(t), known = w => { const t 
 export function kindOf(title) {
   // "Fundraiser Glendi (no classes)" is the glendi. What a bracket calls off is something else.
   const t = plain(title), own = t.replace(/\((?:no|regular) [^)]*\)/g, ' '), busy = x => (ROUTINE.test(x) || BUSINESS.test(x) || OWN.test(x)) && !HELD.test(x);
-  if (VIGIL.test(t) || (WORSHIP.test(t) && !MEAL.test(t))) return 'service'; if (PUPILS.test(t)) return 'regular'; if (busy(own !== t && isOuting(own) ? own : t)) return 'regular'; if (isOuting(t)) return 'event';
+  if (LESSON.test(t)) return 'regular'; if (VIGIL.test(t) || (WORSHIP.test(t) && !MEAL.test(t))) return 'service'; if (PUPILS.test(t)) return 'regular'; if (busy(own !== t && isOuting(own) ? own : t)) return 'regular'; if (isOuting(t)) return 'event';
   return /\b(labor|memorial) day\b/.test(t) || GROUPS.test(t) ? 'regular' : SERVICE.test(t) || CHURCH.test(t) || GOSPEL.test(t) ? 'service' : REGULAR.test(t) || WEEKLY.test(t) || CLUBS.test(t) ? 'regular' : FEAST.test(t) ? 'service' : 'event';
 }
 /** Phone numbers, meeting codes and e-mail addresses in a description belong to volunteers. The link leads to the organizer's own page. */
