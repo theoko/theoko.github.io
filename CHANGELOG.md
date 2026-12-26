@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 4.20.0 (2026-12-26)
+
+- Supportbot gives the figure itself when a question about a document of yours asks for one: "How long is the notice period?" shows "three months" and below it the sentence that says so, with its page. It knows periods, dates, amounts of money, percentages, times, measures, telephone numbers and addresses, in English and Greek
+- "Can I smoke in the flat?" and "Μπορώ να βάλω χλωρίνη;" show the sentence that allows or forbids it
+- When a word of the question stands nowhere near the figure, the page says which word, so "How long is the guarantee for the battery?" does not pass off another guarantee as the answer
+- A document that was just opened shows what it says: its deadlines, dates, amounts, contacts, what is not allowed and what has to be done, each word for word with its page. The list can be copied
+- A bot saved from your own documents answers with the figure too, without internet
+- Claude gets the figure first when it asks about a folder of yours, and has a new tool, list_figures, that lists all deadlines, dates and amounts of a document
+- Tested with 232 questions about 16 made-up documents. In 7 of them the document has the answer and only the part of the text is shown, without the figure
+
 ## 4.19.0 (2026-12-26)
 
 - Dev Env AI answers questions about what is already on the computer, in English and Greek. "Uninstall node" gave the commands that install it. Now "uninstall node", "πώς σβήνω το docker", "update python", "check git version", "where is node", "is docker running", "restart postgres" and "reinstall git" give the commands for that, for each of the tools and each of the five systems
