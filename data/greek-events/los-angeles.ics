@@ -653,27 +653,6 @@ DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1n4ab4a-1vo24by@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270111T000000Z
-DTEND:20270111T010000Z
-SUMMARY:Greek School - Greek of the Liturgy for Beginners
-LOCATION:Fireside Room
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1k9xy1d-kz96kz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270111T010000Z
-DTEND:20270111T020000Z
-SUMMARY:Greek School - Greek of the Liturgy - Fast-paced for Greek Speaker
- s
-LOCATION:Fireside Room
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1lkl9d1-1m0f4ax@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270114T003000Z
@@ -856,27 +835,6 @@ LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
   Capistrano\, CA\, 92675\, United States
 DESCRIPTION:Saint Basil Greek Orthodox Church
 URL:https://stbasiloc.org/event/liturgy-3/2027-01-17/
-END:VEVENT
-BEGIN:VEVENT
-UID:1d1rgrr-1m9pc2b@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270118T000000Z
-DTEND:20270118T010000Z
-SUMMARY:Greek School - Greek of the Liturgy for Beginners
-LOCATION:Fireside Room
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:slw1yg-xxe7u6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270118T010000Z
-DTEND:20270118T020000Z
-SUMMARY:Greek School - Greek of the Liturgy - Fast-paced for Greek Speaker
- s
-LOCATION:Fireside Room
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:m7sy13-1usllab@greek-community-events
@@ -1104,27 +1062,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270124T193000Z
 DTEND:20270124T213000Z
 SUMMARY:Folk Dance Festival Preview Luncheon in Event Center
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:rwmz3t-ewacol@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270125T000000Z
-DTEND:20270125T010000Z
-SUMMARY:Greek School - Greek of the Liturgy for Beginners
-LOCATION:Fireside Room
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1dfq8ju-1vmbz88@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270125T010000Z
-DTEND:20270125T020000Z
-SUMMARY:Greek School - Greek of the Liturgy - Fast-paced for Greek Speaker
- s
-LOCATION:Fireside Room
 DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
 END:VEVENT
@@ -1380,27 +1317,6 @@ DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:2oo2df-1cu4ll3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270201T000000Z
-DTEND:20270201T010000Z
-SUMMARY:Greek School - Greek of the Liturgy for Beginners
-LOCATION:Fireside Room
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:23v4c4-1ijz2w2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270201T010000Z
-DTEND:20270201T020000Z
-SUMMARY:Greek School - Greek of the Liturgy - Fast-paced for Greek Speaker
- s
-LOCATION:Fireside Room
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:ry2mxz-1soskrd@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270201T180000Z
@@ -1635,27 +1551,6 @@ LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
   Capistrano\, CA\, 92675\, United States
 DESCRIPTION:Saint Basil Greek Orthodox Church
 URL:https://stbasiloc.org/event/liturgy-3/2027-02-07/
-END:VEVENT
-BEGIN:VEVENT
-UID:bdsjed-12xn9jl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270208T000000Z
-DTEND:20270208T010000Z
-SUMMARY:Greek School - Greek of the Liturgy for Beginners
-LOCATION:Fireside Room
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:zaozk2-6m1tt0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270208T010000Z
-DTEND:20270208T020000Z
-SUMMARY:Greek School - Greek of the Liturgy - Fast-paced for Greek Speaker
- s
-LOCATION:Fireside Room
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:d2fujw-1d32c7l@greek-community-events
