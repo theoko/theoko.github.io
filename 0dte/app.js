@@ -16,7 +16,7 @@ import * as replay from './replay-page.js';
 import * as rulesPage from './rules-page.js';
 import * as movesPage from './moves-page.js';
 import * as livePage from './live-page.js'; import * as exitsPage from './exits-page.js';
-import * as runsPage from './runs-page.js'; import * as askBox from './ask-box.js'; import * as newsPage from './news-page.js'; import { newsOn, notice } from './news.js';
+import * as link from './link.js'; import * as runsPage from './runs-page.js'; import * as askBox from './ask-box.js'; import * as newsPage from './news-page.js'; import { newsOn, notice } from './news.js';
 import { byCalm, spacing } from './rules.js'; import { compact, money, price } from './live.js';
 
 const S = { bars: null, days: null, lost: '', label: '', notes: null, gexText: null, results: null, cfg: null, key: '', sub: {} };
@@ -32,6 +32,16 @@ const RESULT = { TRADED: 'Traded', NO_BREAKOUT: 'No breakout', GEX_FILTERED: 'Sk
 /** The download keeps the word that it always had, so that sheets which count by it go on working. */
 const FILED = { ...RESULT, GEX_FILTERED: 'Skipped: GEX' };
 
+/** The form as link.js writes it into the address. */
+const rule = () => { const n = id => `${num(id) ?? ''}`; return { market: $('#source').value, span: $('#span').value, seed: n('#seed'), direction: $('#direction').value, stop: n('#stop'), target: n('#target'), mult: n('#mult'), sizeUnit: $('#sizeUnit').value, cost: n('#cost'), fill: $('#fill').value, maxOrb: n('#maxOrb'), orbUnit: $('#orbUnit').value, chop: n('#chop'), dirgex: $('#dirgex').checked, skipnews: $('#skipnews').checked }; };
+/** The address follows the rule, so that it can be kept, sent and loaded again. */
+const address = () => { const q = link.write(rule()); if (location.search !== q) history.replaceState(history.state, '', location.pathname + q + location.hash); };
+/** Opens the settings of a link. What it names and this page does not take is said, and the first setting counts there. */
+function linked() {
+  const l = link.read(location.search); if (!l) return; const { set, odd } = l; $('#source').value = set.market;
+  for (const id of ['span', 'seed', 'direction', 'stop', 'target', 'mult', 'sizeUnit', 'cost', 'fill', 'maxOrb', 'orbUnit', 'chop']) $(`#${id}`).value = set[id]; for (const id of ['dirgex', 'skipnews']) $(`#${id}`).checked = set[id];
+  srcUi(); if (odd.length) S.tell = `This page does not take what the link says about: ${odd.join(', ')}. The usual setting counts there.`;
+}
 function config() {
   const chop = num('#chop'), cap = num('#maxOrb') || null, pct = $('#orbUnit').value === 'pct', cash = $('#sizeUnit').value === 'cash';
   return { ...E.DEFAULTS, direction: $('#direction').value || null, stopPct: num('#stop') / 100, targetPct: num('#target') / 100, maxOrbRange: pct ? null : cap, maxOrbPct: pct && cap ? cap / 100 : null,
@@ -119,7 +129,7 @@ function paint(still) {
 function work() { const over = E.closed(S.all, S.read); S.days = over.size ? over : S.all; S.rows = E.runBacktest(S.all, gex(S.cfg), S.cfg); S.results = S.rows.filter(r => S.days.has(r.date)); }
 async function run() {
   hold(); warned?.remove(); const odd = amiss(), told = [S.tell, ...odd].filter(Boolean).join(' '); S.tell = ''; if (told) toast(told, 9000); warned = odd.length ? $('.toast') : null;
-  const say = t => { homePage.wait(t); if (OUT[page]) busy($(OUT[page]), t); }, again = S.results || S.lost; S.lost = ''; S.asks = asks(); $('#ruleNow').textContent = rules(config()); say('Asking for prices'); $('#said').textContent = 'Loading prices';
+  const say = t => { homePage.wait(t); if (OUT[page]) busy($(OUT[page]), t); }, again = S.results || S.lost; S.lost = ''; S.asks = asks(); address(); $('#ruleNow').textContent = rules(config()); say('Asking for prices'); $('#said').textContent = 'Loading prices';
   try { await loadBars(say); S.cfg = config(); work(); } catch (e) { if (e === STALE) return; S.lost = live() ? `The exchanges that this page asks do not answer (${e.message.replace('No exchange answered: ', '')}). The rule still works on simulated prices or on your own file.` : e.message; }
   $('#fileSaid').textContent = $('#source').value === 'csv' ? S.lost || taken() : ''; const drawn = !['gamma', 'live', 'legs'].includes(page) && paint();
   // What was pressed may have gone with the old results.
@@ -353,8 +363,12 @@ $('#gex').onchange = async e => {
   try { const F = await import('./files.js'), t = F.plainGex(await F.textOf(f)), n = new E.Gex().load(t); S.gexText = t; if (num('#chop') == null) $('#chop').value = 1; toast(`${homePage.many(n, 'day')} of gamma exposure loaded.`); } catch (x) { S.gexText = null; e.target.value = ''; toast(x.message); }
 };
 $('#preset').onclick = () => { $('#direction').value = 'SHORT'; $('#stop').value = 0.5; $('#target').value = 1; units(); $('#maxOrb').value = live() ? 0.5 : 30; $('#chop').value = S.gexText ? 1 : ''; $('#dirgex').checked = $('#skipnews').checked = false; S.at ||= 'answer'; if (!S.gexText) S.tell = 'The gamma limit stays off until you load a gamma file. The estimate calls gamma low only after a wide opening range, and the cap allows only narrow ones.'; run(); };
+$('#share').onclick = async e => {
+  hold(); address(); const url = `${location.origin}${location.pathname}${location.search}#backtest`, own = $('#source').value === 'csv' || S.gexText, b = e.currentTarget;
+  try { await navigator.clipboard.writeText(url); toast(`Copied. The link opens this page with the same settings${own ? ', but without your file' : ''}.`, own ? 5000 : 3200); } catch { b.hidden = true; const f = h('input', { value: url, readonly: true, 'aria-label': 'Link to this rule' }); b.after(f); f.select(); }
+};
 $('#form').onsubmit = e => { e.preventDefault(); askFor('answer'); run(); };
-srcUi();
+srcUi(); linked();
 
 // ---------- pages ----------
 /** Every page has an address of its own. A page inside a group also shows the other pages of that group. An address nobody knows opens the first page. */
