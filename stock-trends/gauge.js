@@ -39,7 +39,7 @@ export function owned(pick) {
  * picks: the quarters of data/funds/past.json, each with the day its reports were due. priceOf(number): closing prices. index: a price for every day.
  */
 export function readings(picks, priceOf, days) {
-  const l = Object.values(picks).map(p => ({ by: p.by, keys: [...owned(p).keys()] })).sort((a, b) => (a.by < b.by ? -1 : 1)), out = [], kept = new Map(), get = k => { if (!kept.has(k)) kept.set(k, priceOf(k)); return kept.get(k); };
+  const l = Object.values(picks).map(p => ({ by: p.by, keys: [...owned(p).keys()] })).sort((a, b) => (a.by < b.by ? -1 : a.by > b.by ? 1 : 0)), out = [], kept = new Map(), get = k => { if (!kept.has(k)) kept.set(k, priceOf(k)); return kept.get(k); };
   for (let i = 1; i + 1 < days.length; i++) {
     if (days[i].slice(0, 7) === days[i - 1].slice(0, 7)) continue; const p = l.findLast(x => x.by < days[i]); if (!p) continue;
     for (const k of p.keys) { const a = get(k), g = a && gauge(a, i); if (!g) continue; let b = i + 1; while (b < i + 6 && !a[b]) b++; if (!a[b]) continue;

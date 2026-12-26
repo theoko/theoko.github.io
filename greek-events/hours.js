@@ -23,7 +23,7 @@ export function hoursOf(feast, events, places = []) {
     const day = e.start.slice(0, 10); if (e.kind !== 'service' || (day !== eve && day !== feast.date)) continue; const place = churchOf(e, places), key = place?.id || `${e.source} ${host(e.url)}`;
     if (!by.has(key)) by.set(key, { name: e.source, place, address: place?.address || e.place || '', items: [] }); const c = by.get(key); c.items.push({ day, eve: day === eve, time: e.start.length > 10 ? e.start.slice(11, 16) : '', title: e.title, place: !e.place || isHome(e.place, c.name, c.address) ? '' : e.place, liturgy: isLiturgy(e.title), url: e.url, event: e });
   }
-  const list = [...by.values()].map(c => ({ ...c, items: c.items.filter((x, i, l) => (x.time || !l.some(y => y.day === x.day && y.time)) && l.findIndex(y => y.day === x.day && y.time === x.time && y.title === x.title) === i).sort((a, b) => (a.day + a.time < b.day + b.time ? -1 : 1)) })).sort((a, b) => a.name.localeCompare(b.name));
+  const list = [...by.values()].map(c => ({ ...c, items: c.items.filter((x, i, l) => (x.time || !l.some(y => y.day === x.day && y.time)) && l.findIndex(y => y.day === x.day && y.time === x.time && y.title === x.title) === i).sort((a, b) => (a.day + a.time < b.day + b.time ? -1 : a.day + a.time > b.day + b.time ? 1 : 0)) })).sort((a, b) => a.name.localeCompare(b.name));
   return list.length ? { list, eve, evening: list.filter(c => c.items.some(x => x.eve && x.liturgy && x.time >= '15')).length, morning: list.filter(c => c.items.some(x => !x.eve && x.liturgy)).length } : null;
 }
 /** Only the churches and hours with a Liturgy. */

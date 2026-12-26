@@ -31,14 +31,14 @@ export function account(file, { all = [], moves = null, trading = [], today }) {
   const options = readOptions(file.options, shares, { find, moves, trading, today }).map(o => ({ ...o, w: turn(o.v, o.cur) })), cash = Object.entries(file.cash || {}).map(([cur, v]) => ({ cur, v, w: turn(v, cur) })), other = (file.other || []).map(r => ({ ...r, w: turn(r.v, r.cur) }));
   const parts = [...shares, ...options, ...cash, ...other], known = parts.filter(x => x.w != null), total = sum(known.map(x => x.w)), gross = sum(shares.map(x => Math.abs(x.w || 0))), costs = [...shares, ...options.map(o => ({ ...o, paid: turn(o.cost, o.cur) }))].filter(x => x.w != null && x.paid != null), paid = sum(costs.map(x => Math.abs(x.paid))), counted = cash.filter(x => x.w != null);
   for (const x of shares) x.part = x.w != null && total > 0 ? x.w / total : null; shares.sort((a, b) => Math.abs(b.w ?? 0) - Math.abs(a.w ?? 0));
-  return { main, total, shares, options, cash: counted.length ? sum(counted.map(x => x.w)) : null, other: other.length, out: parts.length - known.length, gain: costs.length ? { v: sum(costs.map(x => x.w - x.paid)), part: paid ? sum(costs.map(x => x.w - x.paid)) / paid : null, n: costs.length, of: shares.length + options.length } : null,
+  return { main, total, shares, options, cash: counted.length ? sum(counted.map(x => x.w)) : null, other: other.filter(x => !x.named).length, out: parts.length - known.length, gain: costs.length ? { v: sum(costs.map(x => x.w - x.paid)), part: paid ? sum(costs.map(x => x.w - x.paid)) / paid : null, n: costs.length, of: shares.length + options.length } : null,
     // As many positions of the same size would be spread this widely.
     alike: gross ? 1 / sum(shares.map(x => (Math.abs(x.w || 0) / gross) ** 2)) : null, old: shares.filter(x => x.old).map(x => x.old).sort()[0] || '' };
 }
 
 /** The options: how far the price is from the strike, how many days are left, and what a sold one can oblige to. */
 function readOptions(list, shares, { find, moves, trading, today }) {
-  const rows = list.map(o => { const x = find({ ...o, id: '', n: '' }), t = x?.[0] || o.t, own = shares.find(s => s.t === t && s.p != null), last = own ? null : lastClose(moves, t, trading), S = own?.p ?? last?.price ?? null; return { ...o, t, k: x?.[1] || 0, S, from: own ? own.old : last?.day || '', days: days(today, o.exp), inside: S == null ? null : o.put ? S < o.K : S > o.K, away: S == null ? null : S / o.K - 1 }; }).sort((a, b) => a.days - b.days || (a.t < b.t ? -1 : 1));
+  const rows = list.map(o => { const x = find({ ...o, id: '', n: '' }), t = x?.[0] || o.t, own = shares.find(s => s.t === t && s.p != null), last = own ? null : lastClose(moves, t, trading), S = own?.p ?? last?.price ?? null; return { ...o, t, k: x?.[1] || 0, S, from: own ? own.old : last?.day || '', days: days(today, o.exp), inside: S == null ? null : o.put ? S < o.K : S > o.K, away: S == null ? null : S / o.K - 1 }; }).sort((a, b) => a.days - b.days || (a.t < b.t ? -1 : a.t > b.t ? 1 : 0));
   cover(rows, shares); return rows;
 }
 /**
@@ -102,5 +102,5 @@ export function stands(a, { found = [], next = {}, past = {}, day = null, today 
 export function cleaned(x) {
   if (!x || !Array.isArray(x.shares) || !Array.isArray(x.options)) return null; const n = v => (typeof v === 'number' && Number.isFinite(v) ? v : null), s = (v, most = 80) => (typeof v === 'string' ? v.slice(0, most) : ''), day = v => (/^\d{4}-\d\d-\d\d$/.test(v) ? v : null), sums = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, v]) => /^[A-Z]{3}$/.test(k) && n(v) != null));
   const shares = x.shares.filter(r => r && n(r.q) != null && (r.t || r.id || r.n)).map(r => ({ t: s(r.t, 12), id: s(r.id, 12), n: s(r.n), cur: s(r.cur, 3), q: r.q, p: n(r.p), v: n(r.v), cost: n(r.cost) })), options = x.options.filter(o => o && n(o.q) != null && day(o.exp) && n(o.K) > 0).map(o => ({ t: s(o.t, 12), exp: o.exp, put: Boolean(o.put), K: o.K, mult: n(o.mult) || 100, cur: s(o.cur, 3), q: o.q, p: n(o.p), v: n(o.v), cost: n(o.cost) }));
-  return shares.length || options.length ? { broker: s(x.broker, 30), day: day(x.day), base: s(x.base, 3), rates: sums(x.rates), shares, options, cash: sums(x.cash), other: (Array.isArray(x.other) ? x.other : []).map(r => ({ v: n(r?.v), cur: s(r?.cur, 3) })) } : null;
+  return shares.length || options.length ? { broker: s(x.broker, 30), day: day(x.day), base: s(x.base, 3), rates: sums(x.rates), shares, options, cash: sums(x.cash), other: (Array.isArray(x.other) ? x.other : []).map(r => ({ v: n(r?.v), cur: s(r?.cur, 3), ...(r?.named === true && { named: true }) })) } : null;
 }

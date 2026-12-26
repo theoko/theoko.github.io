@@ -89,5 +89,5 @@ export function rankCompanies({ insiders = [], congress = [], holders = [] }) {
   for (const r of congress) { if (!r.ticker || !timely(r)) continue; const g = get(r.ticker, r.ticker, r.asset); g.members.add(r.name); if (r.filed > g.last) g.last = r.filed; }
   for (const r of holders) { const t = names.get(norm(r.company)); if (!t || (r.pct != null && r.pct < 5)) continue; const g = by.get(t); g.holders.add(r.holder); if (r.f > g.last) g.last = r.f; }
   const rows = [...by.values()].map(g => ({ t: g.t, c: g.c.replace(/\s+-\s+(class [a-z] )?(common|ordinary|capital).*$/i, ''), buyers: g.buyers.size, sellers: g.sellers.size, bought: g.bought, sold: g.sold, members: g.members.size, holders: g.holders.size, last: g.last, score: 3 * g.buyers.size + 2 * g.members.size + 2 * g.holders.size + g.sellers.size })); const top = Math.max(1, ...rows.map(r => r.score));
-  return rows.map(r => ({ ...r, share: r.score / top })).sort((x, y) => y.score - x.score || y.bought + y.sold - x.bought - x.sold || (x.t < y.t ? -1 : 1));
+  return rows.map(r => ({ ...r, share: r.score / top })).sort((x, y) => y.score - x.score || y.bought + y.sold - x.bought - x.sold || (x.t < y.t ? -1 : x.t > y.t ? 1 : 0));
 }

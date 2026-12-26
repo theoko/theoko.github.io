@@ -54,7 +54,7 @@ function split(l) {
   }
   return { roots, rest };
 }
-const divisors = n => { n = abs(n); if (n > 10n ** 9n) return [1n]; const l = []; for (let k = 1n; k * k <= n; k++) if (n % k === 0n) { l.push(k); if (k * k !== n) l.push(n / k); } return l.sort((a, b) => (a < b ? -1 : 1)); };
+const divisors = n => { n = abs(n); if (n > 10n ** 9n) return [1n]; const l = []; for (let k = 1n; k * k <= n; k++) if (n % k === 0n) { l.push(k); if (k * k !== n) l.push(n / k); } return l.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)); };
 const factored = (l, x, el) => {
   const { roots, rest } = split(l), [w, lead] = entire(rest); let k = lead; const groups = new Map(); for (const r of roots.sort((a, b) => (isZero(b) ? 1 : 0) - (isZero(a) ? 1 : 0) || num(a) - num(b))) { k = mul(k, Q(1n, r.d)); const t = r.n === 0n ? x : `(${wrote([Q(-r.n), Q(r.d)], x, el)})`; groups.set(t, (groups.get(t) || 0) + 1); } if (rest.length > 1) groups.set(`(${wrote(w.map(c => Q(c)), x, el)})`, 1); else k = mul(k, Q(w[0] ?? 1n));
   return { text: `${k.n === 1n && k.d === 1n ? '' : k.n === -1n && k.d === 1n ? '−' : exactly(k, el)}${[...groups].map(([t, n]) => t + (n > 1 ? up(n) : '')).join('')}`, one: roots.length + (rest.length > 1) < 2 && k.n === 1n && k.d === 1n };

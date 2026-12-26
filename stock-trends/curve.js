@@ -11,7 +11,7 @@ export const plus = (m, n) => name(at(m) + n);
 /** The table of the Treasury: [day, percent for each of TERMS or null], the oldest day first. The columns are found by their names, because their number has grown over the years. */
 export function daysOf(csv) {
   const [head, ...rows] = csv.trim().split(/\r?\n/).map(l => l.split(',').map(x => x.replace(/"/g, '').trim())), col = TERMS.map(t => head.indexOf(t)); if (head[0] !== 'Date' || col[TWO] < 0 || col[TEN] < 0) throw new Error('the table has other columns');
-  return rows.flatMap(r => { const d = r[0].match(/^(\d\d)\/(\d\d)\/(\d{4})$/); return d ? [[`${d[3]}-${d[1]}-${d[2]}`, col.map(c => (c > 0 && r[c] !== '' && Number.isFinite(+r[c]) ? +r[c] : null))]] : []; }).sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  return rows.flatMap(r => { const d = r[0].match(/^(\d\d)\/(\d\d)\/(\d{4})$/); return d ? [[`${d[3]}-${d[1]}-${d[2]}`, col.map(c => (c > 0 && r[c] !== '' && Number.isFinite(+r[c]) ? +r[c] : null))]] : []; }).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
 }
 /** What the page reads: the last day, the last day at least a year before it, and for each month the average of ten years minus two. The running month counts from its tenth day on. */
 export function curveOf(days) {

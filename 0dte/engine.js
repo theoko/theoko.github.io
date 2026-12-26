@@ -60,7 +60,7 @@ export function makeBar(ms, o, h, l, c) { const p = nyParts(ms); return { ms, da
 export function groupDays(bars) {
   const m = new Map();
   for (const b of bars) { let d = m.get(b.date); if (!d) m.set(b.date, d = []); d.push(b); }
-  return new Map([...m].sort((a, b) => a[0] < b[0] ? -1 : 1));
+  return new Map([...m].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)));
 }
 
 /** All sessions but the one that still runs at `now`: it has no close yet, so nothing may be counted from it. Later days can only come from a file, and they count. */

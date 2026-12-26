@@ -3,7 +3,7 @@ const PARADE = /\bparade\b|παρέλαση/i, BESIDE = /\b(?:post|pre|after|bef
 const isParade = e => e.kind === 'event' && PARADE.test(e.title) && !BESIDE.test(e.title);
 // A title that says which parade it is, and to everybody, not to the pupils of one school.
 const says = t => (/independence|indpendence|ανεξαρτησ|25/i.test(t) ? 200 : 0) - (/school|student|classes/i.test(t) ? 300 : 0) + Math.min(t.length, 80);
-const hour = e => (e.allDay ? '' : e.start.slice(11, 16)), often = l => { const n = new Map(); for (const x of l) n.set(x, (n.get(x) || 0) + 1); return [...n].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]?.[0]; };
+const hour = e => (e.allDay ? '' : e.start.slice(11, 16)), often = l => { const n = new Map(); for (const x of l) n.set(x, (n.get(x) || 0) + 1); return [...n].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))[0]?.[0]; };
 /** One entry for each day with a parade. The hour is the one most calendars give, the earliest when they are even, and the text says who gives another. */
 export function oneParade(list) {
   const days = new Map(); for (const e of list) if (isParade(e)) { const d = e.start.slice(0, 10); (days.get(d) || days.set(d, []).get(d)).push(e); }

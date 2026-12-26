@@ -88,3 +88,6 @@ test('the file that the page writes can be opened again, with the cost, also one
   for (const cost of [heads[6], 'cost']) { const r = readPositions(`${heads.with(6, cost).join(',')}\nAAPL,Apple Inc.,10,USD,300,3000,1500,0.75\nKO,Coca-Cola Co,20,USD,50,1000,,0.25\n`); assert.equal(r.error, undefined); assert.deepEqual(r.shares.map(x => [x.t, x.q, x.p, x.v, x.cost ?? null, x.cur]), [['AAPL', 10, 300, 3000, 1500, 'USD'], ['KO', 20, 50, 1000, null, 'USD']], cost); }
 });
 test('money in other currencies', () => { assert.equal(amount(-1234.5, 'EUR', 2), '−€1,234.50'); assert.equal(brief(21000), '$21K'); assert.equal(amount(5, ''), '$5'); });
+test('a position that a note names is in the total and is not counted again as a bond', () => {
+  const a = run(file([{ t: 'AAPL', id: '', n: '', cur: 'USD', q: 10, p: 100, v: 1000, cost: null }], [], { other: [{ n: 'MSFT', v: 500, cur: 'USD', named: true }, { n: 'A bond', v: 300, cur: 'USD' }] })); assert.deepEqual([a.total, a.other], [1800, 1]);
+});

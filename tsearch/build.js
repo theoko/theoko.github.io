@@ -51,7 +51,7 @@ export function groupNames(docs, com, pr, edges, most = 40) {
   const groups = []; com.forEach((c, i) => { if (c < most) (groups[c] ||= []).push(i); });
   return groups.map((ids, c) => {
     const pages = ids.filter(i => !docs[i].n), list = pages.length ? pages : ids, inside = count(list), own = w => { const a = (inside.get(w) || 0) / list.length, b = ((all.get(w) || 0) - (inside.get(w) || 0)) / Math.max(1, n - list.length); return Math.max(0, a * Math.log((a + 0.002) / (b + 0.002))); };
-    const tell = [...inside.keys()].map(w => [w, own(w)]).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 400), weight = new Map(tell.map(([w, x]) => [w, x / (tell[0][1] || 1)]));
+    const tell = [...inside.keys()].map(w => [w, own(w)]).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).slice(0, 400), weight = new Map(tell.map(([w, x]) => [w, x / (tell[0][1] || 1)]));
     const score = i => { const t = tokens((docs[i].t || '').replace(/\s*\([^)]*\)$/, '')), fit = t.reduce((s, w) => s + (weight.get(w) || 0), 0) / (t.length || 1), near = nb[i].filter(j => com[j] === c).length; return (0.02 + fit * fit) * (near * (0.4 + Math.sqrt(pr[i]))) ** 0.4 * (0.5 + near / (nb[i].length || 1)) * (t.length > 1 ? 0.85 : 1); };
     const by = new Map(list.map(i => [i, score(i)])), top = [...list].sort((a, b) => by.get(b) - by.get(a) || a - b).slice(0, 3), shown = tell.slice(0, 4).map(x => x[0]), forms = new Map(shown.map(w => [w, new Map()]));
     for (const i of list) for (const w of words(docs[i].b || '')) { const m = forms.get(stem(w)); if (m) m.set(w, (m.get(w) || 0) + 1); }

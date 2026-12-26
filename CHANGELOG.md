@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 4.41.0 (2026-12-26)
+
+- Stock Trends, the file of your broker: dividends, trades and other payments below the holdings no longer count as shares. The page says how many lines it left out, and whether they were trades or payments
+- Stock Trends: the activity list of Robinhood is recognised as trades, also when most of it is options. The purchases that stand below a share ("Lot 1") and a line for dollars or euros are no shares of their own
+- Stock Trends: a price such as "3,845" is read the way that gives the value on the same line, a quantity in words is named instead of dropped without a word, and a fund whose name begins with "Total" is a fund
+- Stock Trends: headings in Greek are read, and shares of Athens with a symbol in Greek letters go by their name
+- 0DTE: a stop of 0.25% is written as 0.25% in the table of the rules, no longer as 0.3%
+- Greek Events: "easter service" and «ακολουθία για το Πάσχα» look at the days of Easter
+- Lists with equal entries have the same order in Firefox as in Chrome and Safari
+
 ## 4.40.0 (2026-12-26)
 
 - GetMyCoat: a guest who goes out for a smoke and comes back keeps the ticket. Scan it again and press "Hang it again": the coat gets its own hanger, or the next free one when that is taken, and nothing is paid twice

@@ -12,7 +12,7 @@ export function sharing(all, q, place = () => Infinity) {
   const n = flat(q), found = new Map(); if (n.replace(/ /g, '').length < 3) return [];
   for (const x of all) { const s = ` ${flat(x[2]).replace(/^the /, '')} `, at = s.indexOf(` ${n}`); if (at < 0 || found.has(x[1])) continue; const whole = s.includes(` ${n} `); if (at && !whole) continue; found.set(x[1], { x, first: at === 0, whole, size: s.length }); }
   const l = [...found.values()].map(o => { const x = home(all, o.x); return { ...o, x, at: place(x[0]) }; }), known = o => (o.at < Infinity ? 0 : 1);
-  return l.sort((a, b) => known(a) - known(b) || b.first - a.first || (a.at === b.at ? 0 : a.at - b.at) || b.whole - a.whole || a.size - b.size || (a.x[0] < b.x[0] ? -1 : 1)).map(o => o.x);
+  return l.sort((a, b) => known(a) - known(b) || b.first - a.first || (a.at === b.at ? 0 : a.at - b.at) || b.whole - a.whole || a.size - b.size || (a.x[0] < b.x[0] ? -1 : a.x[0] > b.x[0] ? 1 : 0)).map(o => o.x);
 }
 /** One company for what was typed. When the words fit several and none exactly, the one that most funds hold: "united" is UnitedHealth and not a small company with a shorter name. BRK alone is the share of Berkshire Hathaway that most funds hold. */
 export function companyOf(all, q, place = () => Infinity) {

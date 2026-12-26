@@ -18,15 +18,15 @@ export const symbolOf = t => (t || '').toUpperCase().replace(/[^A-Z]/g, '');
  * Adds them up per company and filing day. A trade that a corrected report repeats counts once, on the day of the first report. Whoever buys and sells the same share in one report has not made up their mind, so it is left out.
  */
 export function reported(filings) {
-  const out = { buys: [], sells: [] }, told = new Set(), days = new Map(), list = [...filings].sort((a, b) => (a.filed < b.filed ? -1 : 1));
+  const out = { buys: [], sells: [] }, told = new Set(), days = new Map(), list = [...filings].sort((a, b) => (a.filed < b.filed ? -1 : a.filed > b.filed ? 1 : 0));
   for (const f of list) {
     const who = personOf(f.name, f.district), mine = new Map();
     for (const x of f.trades) { const t = symbolOf(x.ticker), k = [who, t, x.side, x.date, x.lo].join('|'); if (!t || !x.date || x.date > f.filed) continue; const again = told.has(k) && !mine.get(t)?.own.has(k); if (again) continue; const m = mine.get(t) || { own: new Set(), buy: 0, sell: 0, date: '', top: -1 }; m.own.add(k); mine.set(t, m); m[x.side ? 'buy' : 'sell'] += x.lo || 0; m[x.side ? 'bought' : 'sold'] = true; if ((x.lo || 0) > m.top || ((x.lo || 0) === m.top && x.date > m.date)) { m.top = x.lo || 0; m.date = x.date; } }
     for (const [t, m] of mine) { for (const k of m.own) told.add(k); if (m.bought && m.sold) continue; const k = [m.bought ? 1 : 0, t, f.filed].join('|'), g = days.get(k) || { t, d: f.filed, side: m.bought ? 1 : 0, value: 0, who: new Set(), date: m.date }; days.set(k, g); g.value += m.bought ? m.buy : m.sell; g.who.add(who); if (m.date > g.date) g.date = m.date; }
   }
   const by = new Map(); for (const g of days.values()) { const k = g.side + g.t; if (!by.has(k)) by.set(k, []); by.get(k).push(g); }
-  for (const l of by.values()) { l.sort((a, b) => (a.d < b.d ? -1 : 1)); l.forEach((g, i) => { const from = shift(g.d, -30), n = new Set(); for (let j = i; j >= 0 && l[j].d >= from; j--) for (const w of l[j].who) n.add(w); out[g.side ? 'buys' : 'sells'].push({ t: g.t, d: g.d, value: g.value, who: [...g.who], buyers: n.size, date: g.date, lag: Math.round((Date.parse(g.d) - Date.parse(g.date)) / 864e5) }); }); }
-  for (const l of Object.values(out)) l.sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : b.value - a.value || (a.t < b.t ? -1 : 1))); return out;
+  for (const l of by.values()) { l.sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0)); l.forEach((g, i) => { const from = shift(g.d, -30), n = new Set(); for (let j = i; j >= 0 && l[j].d >= from; j--) for (const w of l[j].who) n.add(w); out[g.side ? 'buys' : 'sells'].push({ t: g.t, d: g.d, value: g.value, who: [...g.who], buyers: n.size, date: g.date, lag: Math.round((Date.parse(g.d) - Date.parse(g.date)) / 864e5) }); }); }
+  for (const l of Object.values(out)) l.sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : b.value - a.value || (a.t < b.t ? -1 : a.t > b.t ? 1 : 0))); return out;
 }
 
 /** What to look at. The amounts are ranges in the reports, and the lower end counts. */
@@ -36,7 +36,7 @@ export const PRESETS = { all: { min: 0 }, big: { min: 50000 }, several: { min: 0
 export function consensus(a, b, days = 90) {
   const by = l => { const m = new Map(); for (const e of l) { if (!m.has(e.t)) m.set(e.t, []); m.get(e.t).push(e.d); } return m; }, A = by(a), B = by(b), near = (l, d) => l?.some(x => x <= d && x >= shift(d, -days)), out = new Map();
   for (const [l, other] of [[a, B], [b, A]]) for (const e of l) if (near(other.get(e.t), e.d)) { const k = e.t + e.d, o = out.get(k); if (!o || (o.value || 0) < (e.value || 0)) out.set(k, e); }
-  return [...out.values()].sort((x, y) => (x.d < y.d ? -1 : x.d > y.d ? 1 : x.t < y.t ? -1 : 1));
+  return [...out.values()].sort((x, y) => (x.d < y.d ? -1 : x.d > y.d ? 1 : x.t < y.t ? -1 : x.t > y.t ? 1 : 0));
 }
 
 /** Each member's purchases on their own, those with enough of them to say anything. A share that the same member just bought is not counted again for 30 days. */

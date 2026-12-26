@@ -33,7 +33,7 @@ export function purchases({ submissions, owners, trades }, { min = 100000, ways 
     const k = s.t + ' ' + s.d; let g = days.get(k); if (!g) days.set(k, g = { t: s.t, d: s.d, c: s.c, value: 0, shares: 0, who: new Set(), top: false }); g.value += n * p; g.shares += n; g.who.add(w.id); g.top ||= w.top;
   }
   const by = new Map(); for (const g of days.values()) { if (!by.has(g.t)) by.set(g.t, []); by.get(g.t).push(g); }
-  const out = []; for (const l of by.values()) { l.sort((a, b) => (a.d < b.d ? -1 : 1)); l.forEach((g, i) => { const from = shift(g.d, -30), ids = new Set(); for (let j = i; j >= 0 && l[j].d >= from; j--) for (const x of l[j].who) ids.add(x); if (g.value >= min) out.push({ t: g.t, c: g.c, d: g.d, value: Math.round(g.value), price: g.value / g.shares, buyers: ids.size, top: g.top }); }); }
+  const out = []; for (const l of by.values()) { l.sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0)); l.forEach((g, i) => { const from = shift(g.d, -30), ids = new Set(); for (let j = i; j >= 0 && l[j].d >= from; j--) for (const x of l[j].who) ids.add(x); if (g.value >= min) out.push({ t: g.t, c: g.c, d: g.d, value: Math.round(g.value), price: g.value / g.shares, buyers: ids.size, top: g.top }); }); }
   return out.sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : b.value - a.value));
 }
 export const shift = (d, n) => new Date(Date.parse(d + 'T00:00Z') + n * 864e5).toISOString().slice(0, 10);
@@ -119,7 +119,7 @@ export function stats(list, h, index, { cost = COST, draws = 1000 } = {}) {
   // Purchases of one month share one market, and a long holding time overlaps the next months, so whole stretches of that length are redrawn together.
   const M = [...months.values()].map(x => [x.reduce((a, b) => a + b, 0), x.length]), span = Math.max(1, Math.round(HOLDS[h] / 21)); let seed = 12345, range = null; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
   if (M.length >= 6 * span) { const d = []; for (let k = 0; k < draws; k++) { let s = 0, n = 0; for (let got = 0; got < M.length; got += span) { const at = Math.floor(rnd() * M.length); for (let j = 0; j < span; j++) { const x = M[(at + j) % M.length]; s += x[0]; n += x[1]; } } d.push(s / n); } d.sort((a, b) => a - b); range = [d[Math.floor(draws * 0.025)], d[Math.floor(draws * 0.975)]]; }
-  return { n: l.length, mean: mean(net), median: median(net), market: mean(same), over: mean(over), won: over.filter(x => x > 0).length / l.length, trimmed: l.length > 20 ? mean(sorted.slice(cut)) : null, range, months: [...months].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([m, x]) => ({ month: m, n: x.length, over: mean(x) })) };
+  return { n: l.length, mean: mean(net), median: median(net), market: mean(same), over: mean(over), won: over.filter(x => x > 0).length / l.length, trimmed: l.length > 20 ? mean(sorted.slice(cut)) : null, range, months: [...months].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(([m, x]) => ({ month: m, n: x.length, over: mean(x) })) };
 }
 /** One account that puts the same amount in every pick and sells it after `hold` trading days, day by day. With fewer than `least` picks it waits in cash. */
 export function curve(list, { hold = 63, cost = COST, least = 5 } = {}) {
