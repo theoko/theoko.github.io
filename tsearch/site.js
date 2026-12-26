@@ -2,6 +2,7 @@
 // what the United States pay for their debt, which version of a tool is the latest and how to install it.
 // This file only reads the question. site-answers.js finds the answer in the files of /data and site-card.js shows it, and both load when a question needs them.
 import { spare } from './phrase.js';
+import { faultAsk } from './fault.js'; import { codeAsk } from './snippets.js';
 import { fold, tokens } from './text.js';
 import { TERMS } from '../stock-trends/curve.js';
 
@@ -99,7 +100,8 @@ const TOLD = [GREEK, HAPPENS, LITURGY, LITURGIES, CHURCH, NEAR, FEAST, OURS, CUS
 const about = (s, at) => (at && !(WORKING.test(s) && !IN_CHURCH.test(s)) ? [] : spare(TOLD.reduce((t, re) => t.replace(re, ' '), withoutPlaces(s)), w => !tokens(w).length));
 /** What a search asks this site for, or null. */
 export function siteAsk(query) {
-  const s = flat(query); if (s.length < 6 || s.length > 90) return null; const local = /[α-ω]/.test(s), greek = GREEK.test(s) || /(?<=\s)glendi(?=\s)/.test(s), at = placeIn(s);
+  const wrong = faultAsk(query); if (wrong?.sure) return wrong; const code = codeAsk(query), bad = wrong ? { ...wrong, code } : code;
+  const s = flat(query); if (s.length < 6 || s.length > 90) return bad; const local = /[α-ω]/.test(s), greek = GREEK.test(s) || /(?<=\s)glendi(?=\s)/.test(s), at = placeIn(s);
   const go = versionAsk(s) || installAsk(s) || makeAsk(s) || rateAsk(s); if (go) return go;
   if (!DEFINES.test(s) && !OTHERS.test(s)) {
     const ours = greek || OURS.test(s), feast = FEAST.test(s), custom = CUSTOM.exec(s)?.[1] || '', held = (LITURGY.test(s) && (ours || local)) || (LITURGIES.test(s) && (at || feast)) || (CHURCH.test(s) && (ours || local) && (at || feast || (ours && NEAR.test(s))));
@@ -108,5 +110,5 @@ export function siteAsk(query) {
     const eats = (greek || (local && at) || (DISH.test(s) && at)) && ((SWEET.test(s) && 'cafe') || (SHOP.test(s) && 'shop') || ((EATS.test(s) || DISH.test(s)) && 'eat'));
     if (eats && (at || (greek && /(?<=\s)near(?:by)?(?=\s)|κοντα/.test(s)))) return { kind: 'food', ...at, wants: eats, best: /(?<=\s)(?:best|top|good|καλυτερ\p{L}*|καλ\p{L}{1,2})(?=\s)/u.test(s) };
   }
-  return firmAsk(s);
+  return firmAsk(s) || bad;
 }
