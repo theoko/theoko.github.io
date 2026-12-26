@@ -1,9 +1,9 @@
 // The place where your files are read: a frame that the browser has cut off from the network and from the rest of the page. In teddyOS the system does this with a namespace that has no network.
 // The frame gets the files and the question through one channel, and gives back titles, the beginning of the text, and scores.
 const INSIDE = `
-let files = [], round = 0; const port = await new Promise(ok => addEventListener('message', e => ok(e.ports[0]), { once: true }));
+let files = [], round = 0, race = 0; const port = await new Promise(ok => addEventListener('message', e => ok(e.ports[0]), { once: true }));
 const jobs = {
-  async take(list, told) { files = []; round++; let bad = 0; for (let i = 0; i < list.length; i += 40) { files.push(...(await Promise.all(list.slice(i, i + 40).map(async f => { if (paper(f.name, 0)) return { name: f.name, path: f.path, file: f.file, head: '', paper: true }; try { return { name: f.name, path: f.path, file: f.file, head: (await f.file.slice(0, 16000).text()).slice(0, 4000) }; } catch { bad++; return null; } }))).filter(Boolean)); told(Math.min(i + 40, list.length)); } return { read: files.length, bad, papers: files.filter(f => f.paper).length }; },
+  async take(list, told) { files = []; round++; race++; let bad = 0; for (let i = 0; i < list.length; i += 40) { files.push(...(await Promise.all(list.slice(i, i + 40).map(async f => { if (f.shut) return { name: f.name, path: f.path, file: f.file, head: '', shut: true }; if (paper(f.name, 0)) return { name: f.name, path: f.path, file: f.file, head: '', paper: true }; try { return { name: f.name, path: f.path, file: f.file, head: (await f.file.slice(0, 16000).text()).slice(0, 4000) }; } catch { bad++; return null; } }))).filter(Boolean)); told(Math.min(i + 40, list.length)); } return { read: files.length, bad, papers: files.filter(f => f.paper).length }; },
   // Documents such as PDF and Word take longer, so they are read after the folder is open, the small ones first. Another folder stops it.
   async papers(told) {
     const mine = ++round, l = files.filter(f => f.paper && f.text === undefined).sort((a, b) => a.file.size - b.file.size), bad = []; let done = 0;
@@ -13,7 +13,7 @@ const jobs = {
   search: (question, limit) => searchFiles(question, files, limit),
   // The search above knows the beginning of each file. This one reads the rest too, for as long as it is given.
   async deep(question, limit, seen, most) {
-    const want = terms(question), out = [], known = new Set(seen), l = want.length ? files.filter(f => (f.paper ? (f.text || '').length : f.file.size) > 4000 && !known.has(f.path)) : [], end = Date.now() + most; let done = 0;
+    const want = terms(question), out = [], known = new Set(seen), l = want.length ? files.filter(f => !f.shut && (f.paper ? (f.text || '').length : f.file.size) > 4000 && !known.has(f.path)) : [], end = Date.now() + most; let done = 0;
     for (; done < l.length && Date.now() < end; done += 20) await Promise.all(l.slice(done, done + 20).map(async f => { try { const x = within(want, f.paper ? f.text : await f.file.text()); if (x) out.push({ title: f.name, url: f.path, source: 'your files', page: pageAt(f.pages, x.line), ...x }); } catch { /* it is gone or cannot be read */ } }));
     return { results: out.sort((a, b) => b.words - a.words || b.times - a.times).slice(0, limit), read: Math.min(done, l.length), of: l.length };
   },
@@ -21,6 +21,8 @@ const jobs = {
     const f = files.find(x => x.path === path); if (!f) throw new Error('it is not there any more'); if (f.paper && f.text === undefined) throw new Error('it is still being read, try again in a moment'); if (f.why) throw new Error(f.why);
     if (line > 30) { const l = (f.paper ? f.text : await f.file.text()).split('\\n'), from = line - 15, text = l.slice(from - 1).join('\\n'); return { text: text.slice(0, 200000), more: text.length > 200000, from, page: pageAt(f.pages, from) }; } const text = f.paper ? f.text : await f.file.slice(0, 400000).text(); return { text: text.slice(0, 200000), more: f.file.size > 400000 && !f.paper || text.length > 200000, paper: f.paper };
   },
+  // A new question stops the comparison of the last one.
+  async same(paths, told) { const mine = ++race, l = new Set(paths), r = await copies(files.filter(f => l.has(f.path)), (done, of) => told({ done, of }), () => mine === race); return r && { bad: r.bad, sets: r.sets.map(s => ({ size: s.size, paths: s.files.map(f => f.path) })) }; },
   async out(address) { try { await fetch(address, { mode: 'no-cors', cache: 'no-store' }); return 'open'; } catch { return 'closed'; } },
 };
 port.onmessage = async ({ data: { id, job, args } }) => { try { port.postMessage({ id, value: await jobs[job](...args, n => port.postMessage({ id, told: n })) }); } catch (e) { port.postMessage({ id, error: e.message }); } }; port.postMessage({ ready: true });`;
@@ -35,5 +37,5 @@ export async function box(code) {
   await new Promise((ok, no) => { const late = setTimeout(() => no(new Error('the part that reads files did not start')), 10000); port1.onmessage = () => { clearTimeout(late); ok(); }; frame.onload = () => frame.contentWindow.postMessage('start', '*', [port2]); document.body.append(frame); });
   port1.onmessage = ({ data: { id, told, value, error } }) => { const w = wait.get(id); if (!w) return; if (told !== undefined) return w.said?.(told); wait.delete(id); error ? w.no(new Error(error)) : w.ok(value); };
   const ask = (job, args, said) => new Promise((ok, no) => { wait.set(++n, { ok, no, said }); port1.postMessage({ id: n, job, args }); });
-  return { take: (list, said) => ask('take', [list], said), papers: said => ask('papers', [], said), search: (question, limit = 10) => ask('search', [question, limit]), deep: (question, seen, limit = 10, most = 8000) => ask('deep', [question, limit, seen, most]), open: (path, line = 0) => ask('open', [path, line]), out: address => ask('out', [address]) };
+  return { take: (list, said) => ask('take', [list], said), papers: said => ask('papers', [], said), search: (question, limit = 10) => ask('search', [question, limit]), deep: (question, seen, limit = 10, most = 8000) => ask('deep', [question, limit, seen, most]), open: (path, line = 0) => ask('open', [path, line]), out: address => ask('out', [address]), same: (paths, said) => ask('same', [paths], said) };
 }

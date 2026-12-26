@@ -1,0 +1,35 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { copies } from '../teddyos/engine.js'; import { page } from '../teddyos/box.js'; import { fitting, foldersOf, pickFiles, roomIn, shows, wantsFiles } from '../teddyos/shelf.js';
+const NOW = new Date(2026, 11, 26, 15).getTime(), F = [['Downloads/setup.dmg', 9e8, 900], ['Downloads/beach.jpg', 4e6, 2], ['Photos/2024/beach.jpg', 4e6, 700], ['Photos/2024/Screenshot 2024-01-02.png', 3e5, 720], ['rent.pdf', 2e5, 400], ['Τιμολόγιο Μαρτίου.pdf', 1e5, 30], ['Work/lantern/readme.md', 900, 0], ['Work/lantern/empty.txt', 0, 5], ['Work/clip.mp4', 2.1e9, 8]].map(([path, size, d]) => ({ path, name: path.split('/').pop(), size, time: NOW - d * 864e5 }));
+const dirs = foldersOf(F), ask = q => wantsFiles(q, NOW, dirs), get = q => pickFiles(ask(q), F), names = q => get(q).list.map(f => f.path), title = q => get(q).title;
+test('teddyOS shelf: photos, videos, programs and other files that hold no text', () => {
+  assert.deepEqual(names('biggest files').slice(0, 2), ['Work/clip.mp4', 'Downloads/setup.dmg']); assert.deepEqual(names('my photos').length, 3); assert.deepEqual(names('screenshots from 2023'), []); assert.deepEqual(names('my screenshots'), ['Photos/2024/Screenshot 2024-01-02.png']); assert.deepEqual(names('mp4 files'), ['Work/clip.mp4']); assert.deepEqual(names('installers'), ['Downloads/setup.dmg']); assert.deepEqual(names('recent videos'), ['Work/clip.mp4']);
+  assert.equal(title('how much space do my photos take'), '3 photos take 8.3 MB'); assert.equal(title('πόσα βίντεο έχω'), '1 βίντεο'); assert.deepEqual(['a.JPG', 'b.mov', 'c.mp3', 'd.zip'].map(shows), ['picture', 'video', 'sound', '']);
+});
+test('teddyOS shelf: limits of size, age, name and folder', () => {
+  assert.equal(title('files bigger than 100 MB'), '2 files over 100 MB, the biggest first'); assert.deepEqual(names('videos over 2.5 GB'), []); assert.deepEqual(names('photos under 1 MB'), ['Photos/2024/Screenshot 2024-01-02.png']); assert.deepEqual(names('empty files'), ['Work/lantern/empty.txt']);
+  assert.deepEqual(names('files older than 2 years'), ['Downloads/setup.dmg']); assert.deepEqual(names("files I haven't opened in 600 days"), ['Downloads/setup.dmg', 'Photos/2024/Screenshot 2024-01-02.png', 'Photos/2024/beach.jpg']); assert.deepEqual(names('files not changed since 2025'), ['Downloads/setup.dmg']); assert.equal(names('files since 2026').length, 5); assert.deepEqual(names('photos before 2025'), []);
+  assert.deepEqual(names('files named rent'), ['rent.pdf']); assert.deepEqual(names('pdfs with rent in the name'), ['rent.pdf']); assert.equal(title('pdf με Τιμολόγιο στο όνομα'), '1 PDF με «Τιμολόγιο» στο όνομα'); assert.deepEqual(names('αρχεία με όνομα τιμολογιο'), ['Τιμολόγιο Μαρτίου.pdf']);
+  assert.deepEqual(names('photos in downloads'), ['Downloads/beach.jpg']); assert.deepEqual(names('photos in 2024').length, 2); assert.deepEqual(names('files changed in 2024'), ['Downloads/setup.dmg']); assert.deepEqual(names('old downloads'), ['Downloads/setup.dmg', 'Downloads/beach.jpg']); assert.equal(title('φωτογραφίες στον φάκελο downloads'), '1 εικόνα στον φάκελο «Downloads»');
+});
+test('teddyOS shelf: a question in Greek has its title in Greek', () => {
+  assert.equal(title('αρχεία παλιότερα από 2 χρόνια'), '1 αρχείο που δεν άλλαξε τα τελευταία 2 χρόνια'); assert.equal(title('τι άλλαξα σήμερα'), '1 αρχείο που άλλαξε σήμερα'); assert.equal(title('αρχεία πάνω από 100 MB'), '2 αρχεία πάνω από 100 MB, πρώτα ό,τι πιάνει τον περισσότερο χώρο'); assert.equal(title('αρχεία πριν το 2020'), '0 αρχεία που άλλαξαν πριν από το 2020');
+  for (const q of ['μεγαλύτερες φωτογραφίες', 'τελευταία βίντεο', 'άδεια αρχεία', 'pdf από τον Μάρτιο του 2026', 'αρχεία mp4', 'στιγμιότυπα οθόνης', 'αρχεία που δεν άλλαξα από το 2025']) assert.doesNotMatch(title(q).replace(/PDF|MB|«[^»]*»|\.mp4/g, ''), /[a-z]/i, q);
+});
+test('teddyOS shelf: what takes up space, by folder and by kind', () => {
+  for (const q of ['what takes up space', 'biggest folders', 'which folder is the biggest', 'what is taking up all my disk space', 'why is my disk full', 'τι πιάνει χώρο', 'ποιος φάκελος πιάνει τον περισσότερο χώρο', 'τι έχει ο φάκελος']) assert.deepEqual([ask(q)?.ask, ask(q)?.dir], ['room', ''], q); assert.equal(ask('what is in downloads').dir, 'Downloads'); assert.equal(ask('τι έχει μέσα στα downloads').dir, 'Downloads');
+  const r = roomIn(F), sum = (l, k) => l.reduce((s, x) => s + x[k], 0); assert.deepEqual(r.dirs.map(d => [d.name, d.n]), [['Work', 3], ['Downloads', 2], ['Photos', 2]]); assert.equal(sum(r.kinds, 'bytes'), r.bytes); assert.equal(sum(r.kinds, 'n'), F.length); assert.equal(r.kinds[0].kind, 'videos'); assert.equal(r.large[0].name, 'clip.mp4');
+  assert.deepEqual(roomIn(F, 'Work').dirs.map(d => [d.path, d.bytes]), [['Work/lantern', 900]]);
+  for (const k of r.kinds) assert.equal(fitting({ from: 0, to: Infinity, kind: k.kind, ends: k.ends }, F).length, k.n, k.kind); assert.deepEqual(fitting({ from: 0, to: Infinity, kind: 'other files', ends: null }, [{ name: 'a.xyz', path: 'a.xyz' }, { name: 'b.pdf', path: 'b.pdf' }]).map(f => f.name), ['a.xyz']);
+});
+test('teddyOS shelf: other searches are left alone', () => {
+  for (const q of ['duplicate', 'twice', 'the same', 'space', 'music', 'latest movies', 'images of mars', 'pictures of cats', 'how to take a photo', 'video editing', 'big bang', 'old testament', 'lantern', 'downloads', 'work on lantern', 'rent contract', 'δίπλα στη θάλασσα', 'μουσική']) assert.equal(ask(q), null, q);
+  assert.equal(ask('photos').bare, true); assert.equal(ask('my photos').bare, false); assert.equal(wantsFiles('photos in downloads', NOW), null);
+});
+const file = (path, text) => ({ path, file: new Blob([text]) });
+test('teddyOS shelf: files that are here twice', async () => {
+  for (const q of ['duplicate files', 'find duplicate photos', 'do I have duplicates', 'same files', 'delete duplicate files', 'διπλά αρχεία', 'διπλές φωτογραφίες', 'ίδια αρχεία']) assert.equal(ask(q)?.ask, 'same', q); assert.equal(ask('διπλές φωτογραφίες').kind, 'photos');
+  const long = 'x'.repeat(9000), l = [file('a', 'same'), file('b/a2', 'same'), file('c', 'saml'), file('d', ''), file('e', ''), file('f', long + '1'), file('g', long + '2'), file('h', long + '1'), file('i', long + '1')], told = [], r = await copies(l, (done, of) => told.push([done, of]));
+  assert.deepEqual(r.sets.map(s => [s.size, s.files.map(f => f.path)]), [[9001, ['f', 'h', 'i']], [4, ['a', 'b/a2']]]); assert.deepEqual(told, [[1, 2], [2, 2]]); assert.deepEqual(r.bad, []); assert.equal(await copies(l, () => {}, () => false), null);
+  const gone = { path: 'gone', file: { size: 4, slice: () => ({ arrayBuffer: () => Promise.reject(new Error('gone')) }) } }, s = await copies([...l.slice(0, 2), gone]); assert.deepEqual([s.sets.length, s.bad], [1, ['gone']]);
+});
+test('teddyOS shelf: the comparison stands in the frame that has no network', () => { const s = page('export async function copies() {}'); assert.match(s, /async same\(paths, told\)/); assert.match(s, /default-src 'none'/); assert.doesNotMatch(s, /export async function/); });

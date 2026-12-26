@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 4.15.0 (2026-12-26)
+
+- teddyOS sees every file of the folder that you choose, and not only text and documents: photos, videos, music, programs and archives, with their name, day and size. "Biggest files" was the biggest of those that hold text. A picture, a video or a recording opens on the page
+- "Duplicate files", "find duplicate photos", "διπλά αρχεία": files with the same content to the last byte, whatever they are called, and how much room the extra copies take. They are compared in the frame that has no network
+- "What takes up space", "biggest folders", "what is in downloads", "τι πιάνει χώρο": by folder and by kind, and each folder opens the same for what is in it
+- "Files bigger than 100 MB", "photos older than 2 years", "files I haven't touched since March", "pdfs with rent in the name", "photos in downloads", "old downloads", "empty files", "mp4 files", "how much space do my photos take", and the same in Greek
+- "Files since 2020" and "files before 2020" were read as files from 2020
+- A question in Greek about your files gets its answer in Greek
+
 ## 4.14.0 (2026-12-26)
 
 - Argus asks two more open sources. News (GDELT) brings headlines from news sites around the world, and the US Federal Register brings the rules and notices of the American government, with the day until which one can comment. A subject that asked all eight sources asks all ten
