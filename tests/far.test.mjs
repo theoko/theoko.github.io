@@ -72,3 +72,22 @@ test('the large index: the first pages of a Greek search have their Greek names 
   const l = new Large(null, new Wide(null, { load: f.load })), [d] = await l.early('ποτάμι'); assert.deepEqual([d.t, d.b, d.url], ['Ποτάμι', 'Το ποτάμι είναι νερό που πάει στη θάλασσα.', address('el', 'Ποτάμι')]); assert.equal((await l.early('river'))[0].t, 'River'); const [z] = await l.early('ζουμπούλι δοκιμής'); assert.equal(z.t, 'Ζουμπούλι της δοκιμής'); assert.match(z.url, /^https:\/\/el\.wikipedia\.org\/wiki\//);
 });
 test('the large index: when it does not answer there are no first pages either', async () => { const l = new Large(null, new Wide(null, { load: async () => { throw new Error('the large index answered 503'); } })); await assert.rejects(l.early('zibble'), /503/); });
+test('the large index: a search for the website of something finds the thing, and says which page it is', async () => {
+  const site = 'https://www.zibble-org.com', f = fake(), l = new Large(core(), new Wide(core(), { load: f.load })), was = [2, 0].map(i => pages[i].site); Object.assign(pages[2], { site }); pages[0].site = 'https://river.example.org';
+  try {
+    const r = await l.search('zibble website', { name: 'zibble' }); assert.equal(r.door.t, 'Zibble'); assert.equal(r.door.site, site); assert.equal(r.hits[0].d, r.door); assert.deepEqual(f.said, ['zibble'], 'the word website is not looked for');
+    assert.equal((await l.search('river website', { name: 'river' })).door.site, 'https://river.example.org', 'a page that the core has keeps its website too'); assert.equal((await l.search('zibble')).door, null, 'nobody asked for a website');
+    // Without a website the search is what it was: every word of it counts.
+    f.said.length = 0; const none = await l.search('lantern website', { name: 'lantern' }); assert.equal(none.door, null); assert.ok(f.said.includes('lantern website'), f.said.join(' | '));
+    // What is called like the whole search is no website of something.
+    pages[4].site = site; assert.equal((await l.search('zibble film', { name: 'zibble' })).door?.t, 'Zibble'); pages[2].t = 'Zibble film'; const f2 = fake(), whole = await new Large(core(), new Wide(core(), { load: f2.load })).search('zibble film', { name: 'zibble' }); assert.equal(whole.door, null);
+  } finally { pages[2].t = 'Zibble'; [2, 0].forEach((i, n) => { pages[i].site = was[n]; }); delete pages[4].site; }
+});
+test('the large index: the website is that of the page with the name, also when a better known page stands before it', async () => {
+  const d = (t, site) => ({ t, e: '', b: `${t} is a page.`, g: '', page: 1, url: '', site }), index = { now: { at: '2026-12-26T08:00Z', pages: 3 } }, found = l => { const hits = l.map((h, i) => ({ parts: { rank: h.rank ?? 1 - i / 10 }, ...h })); return { index, hits, called: hits.some(h => h.called), marks: [], el: false }; }, l = a => new Large(core(), { search: async q => found(a[q] || []) }), one = d('Emmanuel Example', 'https://www.example.org/emmanuel'), two = d('President of Zibble', 'https://www.example.org');
+  const r = await l({ 'president of zibble': [{ d: one, score: 9 }, { d: two, score: 8, called: true }] }).search('president of zibble website', { name: 'president of zibble' }); assert.equal(r.door.site, two.site); assert.deepEqual(r.hits.map(h => h.d.t), [two.t, one.t], 'it stands first'); assert.equal(l({}).has(r, ['nowhere']), true);
+  const both = await l({ zibble: [{ d: d('Zibble', ''), score: 9, called: true }, { d: one, score: 8 }, { d: d('Zibble, Inc.', 'https://www.zibble.com'), score: 7 }] }).search('zibble website', { name: 'zibble' }); assert.equal(both.door.t, 'Zibble, Inc.');
+  const mail = await l({ zibble: [{ d: d('Zibble (magazine)', 'https://www.zibblemag.com'), score: 9, called: true, rank: 0.2 }, { d: d('Zibble.com', 'https://zibble.example.com'), score: 7, rank: 0.6 }] }).search('zibble login', { name: 'zibble' }); assert.equal(mail.door.t, 'Zibble.com');
+  // The page with the name has no website, so none is shown, least of all that of another page.
+  const none = await l({ 'river war': [{ d: one, score: 9 }, { d: d('River war', ''), score: 8, called: true }], 'river war website': [{ d: one, score: 9 }] }).search('river war website', { name: 'river war' }); assert.equal(none.door, null); assert.equal(none.hits.length, 1);
+});

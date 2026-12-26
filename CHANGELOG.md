@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 4.8.0 (2026-12-26)
+
+- tSearch leads to official websites: "nike website", "eurobank login", "site της Εθνικής Τράπεζας" show the address, as Wikidata has it, for about 790,000 companies, schools, towns, people and programs that Wikipedia has a page about. The page beside the results has a button to the website too
+- A page is also found by the name or the address of its website: "nbg.gr" brings the National Bank of Greece
+- "Hours until Boxing Day" says on the day itself that it is today
+
 ## 4.7.1 (2026-12-25)
 
 - A yearly chart whose older weeks still need a split, while the newest SEC weeks are already right, is written again on the next price run. The run before this left that chart on one factor for every week, so the newest SEC week was scaled when it should have stayed as the SEC printed it
