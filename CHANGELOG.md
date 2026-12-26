@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 4.19.0 (2026-12-26)
+
+- Dev Env AI answers questions about what is already on the computer, in English and Greek. "Uninstall node" gave the commands that install it. Now "uninstall node", "πώς σβήνω το docker", "update python", "check git version", "where is node", "is docker running", "restart postgres" and "reinstall git" give the commands for that, for each of the tools and each of the five systems
+- About 100 everyday jobs: "undo my last commit", "create a branch called login", "merge conflict", "git push rejected", "νέα βάση στην postgres", "kill port 3000", "create a virtual environment", "search text in files", "unzip a file", "exit vim", "docker logs", "npm run dev". A name or a port in the sentence goes into the commands, and jobs that lose something for good say so
+- "What is Docker?" and "react vs vue" say in a sentence what each one is for. The page has one for all 66 tools and 55 frameworks and stacks
+- A system in the sentence counts: "start postgres on windows" shows PowerShell, and "install docker on ubuntu" the commands of Ubuntu. The choice of the visitor comes back with the next sentence
+- A sentence that names something to build stays a plan for the computer: "a script that deletes old files with node" still sets up Node.js
+- Greek questions get answers in Greek
+
 ## 4.18.0 (2026-12-26)
 
 - GetMyCoat finds the coat of a guest who lost the ticket by what they remember: "black, around 11", "μαύρο, μακρύ, γύρω στις 11", "red scarf", "came an hour ago", "not black". A note in Greek answers a guest who says "black", and the other way round. Before, only the hanger, the name or the phone found a coat
