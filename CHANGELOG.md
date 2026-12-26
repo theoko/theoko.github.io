@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.27.0 (2026-12-26)
+
+- Dev Env AI explains the errors people meet while they write code, and no longer only those of an installation: JavaScript, TypeScript, React, Next.js, Vue, Angular, Python, Django, Flask, FastAPI, pandas, PyTorch, Java, Kotlin, Rust, Go, C, C#, PHP, Laravel, Ruby, phones, git, SSH, Docker, Kubernetes, databases, nginx and the keys of services. Of 148 common messages it explained 7 before, and all of them now
+- It names the place in your own code that is closest to the error, with file, line and function, and leaves out the lines of packages. A command opens that line in VS Code
+- Where the answer is a change in a file, the lines for it are shown with a button to copy them
+- An error can be named in words, in English and Greek: "how do I fix a CORS error" or "what does segmentation fault mean"
+- A very long pasted line no longer stops the page for seconds
+
 ## 4.26.0 (2026-12-26)
 
 - Supportbot answers questions about contracts in plain prose. "How much is the rent?" finds "The tenant pays 640 euros each month", and "When does the lease end?" the date and not the 30 days in the same sentence. Beginning and end, deposit, salary, notice, and what costs how much a month work in English and Greek
