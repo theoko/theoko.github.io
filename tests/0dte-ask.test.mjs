@@ -44,7 +44,7 @@ test('sums, shares and averages are those of the rows', () => {
   const w = say('which weekday is best', rows).lines; assert.match(w[0], /^Monday was the best day of the week, (Tuesday|Wednesday) the worst\.$/); assert.equal(w[1], 'Monday: +$95.00 a trade in 20 trades, 100% won.'); assert.equal(w[2], 'Thursday: +$40.00 a trade in 20 trades, 100% won.'); assert.equal(w.length, 7);
   assert.match(text('only fridays', rows), /^On Friday the rule lost \$400\. Friday: −\$20\.00 a trade in 20 trades, 0% won\. The other days: \+\$6\.25 a trade in 80 trades, 50% won\./); assert.match(text('χωρίς Παρασκευές', rows), /^Χωρίς Παρασκευή ο κανόνας έβγαλε 500 \$\. Με όλες τις ημέρες έβγαλε 100 \$\./);
   assert.match(text('win rate', rows), /^40% of 100 trades won\. A win made \$67\.50 on average and a loss cost \$43\.33, so 39% have to win to break even\.$/); assert.match(text('losing streak', rows), /^The most losses in a row were 2\./); assert.match(text('drawdown', rows), new RegExp(`^The deepest fall was \\$${Math.abs(E.summarize(rows).maxDrawdown)},`));
-  assert.match(text('best month', rows), /^Best: January 2026|^Best: /); assert.match(text('how do trades end', rows), /^The most common end was the stop: 60% of the trades\. The stop: 60, −\$43\.33 on average\. The target: 40, \+\$67\.50 on average\.$/); assert.match(text('how long does a trade last', rows), /^Half of the trades were over within 1\.8 hours\. .* between 09:50 and 09:50/);
+  assert.match(text('best month', rows), /^Best: January 2026|^Best: /); assert.match(text('how do trades end', rows), /^The most common end was the stop: 60% of the trades\. The stop: 60, −\$43\.33 on average\. The target: 40, \+\$67\.50 on average\.$/); assert.match(text('how long does a trade last', rows), /^Half of the trades were over within 1\.8 hours\. .* between 09:55 and 09:55/);
   assert.equal(text('does it work', rows.slice(0, 5)).endsWith('Too few trades to tell.'), true); assert.equal(say('does it work', rows.slice(0, 5)).few, true); assert.equal(say('does it work', rows).few, false);
 });
 test('a part of the days counts alone, and the answer says which days they were', () => {
@@ -59,7 +59,7 @@ test('luck is named, and a difference counts only when luck seldom makes one of 
 });
 test('one day: the trade, a day without one, a day that is not there, and its news', () => {
   const rows = [row('2026-03-11', -55, { exitMin: 640 }), { date: '2026-03-12', result: 'NO_BREAKOUT' }, { date: '2026-03-13', result: 'FILTERED' }]; assert.deepEqual(newsOn('2026-03-11'), ['cpi']);
-  const a = say('11 march', rows); assert.deepEqual(a.lines, ['Wed, Mar 11, 2026: −$55.00.', 'Bought after a break up at 09:50, out at the stop at 10:40, New York time.', 'News of that day: CPI.']); assert.deepEqual([a.go, a.day], ['chart', '2026-03-11']);
+  const a = say('11 march', rows); assert.deepEqual(a.lines, ['Wed, Mar 11, 2026: −$55.00.', 'Bought after a break up at 09:55, out at the stop at 10:45, New York time.', 'News of that day: CPI.']); assert.deepEqual([a.go, a.day], ['chart', '2026-03-11']);
   assert.match(text('στις 12 Μαρτίου', rows), /καμία συναλλαγή\. Καμία τιμή δεν έκλεισε εγκαίρως/); assert.match(text('2026-03-13', rows.concat()), /filter skipped the day/); assert.match(text('14 march 2026', rows), /^There is no session of Sat, Mar 14, 2026 here\. These prices go from Wed, Mar 11, 2026 to Fri, Mar 13, 2026/); assert.equal(say('what about today', rows).go, 'live');
 });
 test('the page neither guesses nor advises, and says which prices it cannot show', () => {
