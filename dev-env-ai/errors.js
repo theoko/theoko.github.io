@@ -100,7 +100,7 @@ function search(text, os, rules) {
   return out.sort((a, b) => a.from - b.from).slice(0, MOST);
 }
 /** What a program would print, for somebody who only names the error: "how do I fix a CORS error". Empty when it is none of the list. sure: the text stands in the field for errors, so it needs no word such as "fix". */
-export function inWords(text, sure = false) { const l = printed(text, sure), what = /command not found: (.+)/.exec(l)?.[1]; return what && !toolFor(what) ? '' : l; }
+export function inWords(text, sure = false) { const l = printed(text, sure), what = /command not found: (.+)/.exec(l)?.[1]; return what && !toolFor(what) && !/^(?:home)?brew$/i.test(what) ? '' : l; }
 /** A pasted error, as opposed to a wish such as "Docker and Python" or to a guide that only warns of an error. */
 export const isError = text => { const t = clean(text); return SIGNS.test(t) || (!isGuide(t) && exact(t, 'linux').length > 0); };
 export const SAMPLE = `$ npm install -g typescript

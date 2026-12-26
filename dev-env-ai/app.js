@@ -11,7 +11,7 @@ import { explain, isError, SAMPLE as BROKEN } from './errors.js'; import { where
 import { projectFiles, zip } from './files.js'; import { editorFiles, putInto } from './tasks.js';
 import { FIRST, isLinux, typed } from './linux.js'; import { clashes, typing } from './start.js';
 import { MODELS, ollamaModels, ollamaChat, browserChat, forget } from './ai.js';
-import { adding, kind, leftOut, meant, undecided, understand, wanted, without } from './sentence.js'; import { job, setUpOn, work } from './jobs.js'; import { comes, copied, debian, extras, lasting, parts, reason, wants } from './sheet.js';
+import { adding, kind, leftOut, meant, undecided, understand, wanted, without } from './sentence.js'; import { job, setUpOn, work } from './jobs.js'; import { near } from './near.js'; import { comes, copied, debian, extras, lasting, parts, reason, wants } from './sheet.js';
 
 const ua = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent, mac = /mac|iphone|ipad/i.test(ua); const KEEP = 'dev-env-ai:system', SAID = 'dev-env-ai:sentence', kept = (() => { try { return localStorage.getItem(KEEP); } catch { return null; } })(); let os = Object.hasOwn(OS, kept ?? '') ? kept : /win/i.test(ua) || /android/i.test(navigator.userAgent) ? 'win' : mac ? 'mac' : /fedora/i.test(navigator.userAgent) ? 'fedora' : 'linux';
 const calm = matchMedia('(prefers-reduced-motion:reduce)'), small = matchMedia('(max-width:900px)'), mouse = matchMedia('(hover:hover) and (pointer:fine)'), many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
@@ -88,7 +88,7 @@ const hint = (out, m) => { const p = $('#orPick'), text = m ? `Did you mean ${m.
 /** The ways to reach a goal that the sentence leaves open, with what speaks for each. The page takes none by itself. The one that is pressed goes into the sentence. */
 const choices = g => [h('h2', {}, `What would you like for ${g.name}?`), h('ul', { class: 'ways' }, g.ways.map(w => h('li', {}, btn(w.way, () => { log(`${w.way}, for ${g.name}`); field.value = (cur?.tools.length ? adding : having)(field.value, w.way); type(); land(); $('#said').scrollTop = 0; $('#said').focus({ preventScroll: true }); }, ''), h('span', {}, w.why)))), g.note && h('p', { class: 'small muted' }, g.note)];
 /** Names that the page has no commands for, with the way to their own instructions. */
-const unknown = l => h('p', {}, `This page has no checked commands for ${and(l.map(o => o.name))}. ${l.length > 1 ? 'Their own instructions' : 'Its own instructions'}: `, l.map((o, i) => [i ? ', ' : '', away(o.link, o.name)]), '.');
+const unknown = (l, el) => h('p', {}, el ? `Η σελίδα δεν έχει ελεγμένες εντολές για ${l.map(o => o.name).join(', ')}. Οι δικές ${l.length > 1 ? 'τους' : 'του'} οδηγίες: ` : `This page has no checked commands for ${and(l.map(o => o.name))}. ${l.length > 1 ? 'Their own instructions' : 'Its own instructions'}: `, l.map((o, i) => [i ? ', ' : '', away(o.link, o.name)]), '.');
 /** What the page makes of a text that is no wish. Enter does the same as the button. */
 const OTHER = {
   repo: ['That is a project on GitHub', 'The page can read which tools it needs. Your browser then asks GitHub for its files.', 'Read it', q => { visit('project'); repo(q); }],
@@ -96,6 +96,7 @@ const OTHER = {
   guide: ['That is a whole guide', 'It has a page of its own, with the steps in order.', 'Get the steps', q => { $('#pasted').value = q; readIt(); visit('guide'); }],
   unknown: ['Nothing from the list yet', 'Name the languages, frameworks or databases you want, for example “Flask with SQLite”. For anything unusual, ask an AI model on your own computer.', 'Ask the AI model', q => toModel(q)],
 };
+const GREEK = ['Τίποτα από τη λίστα ακόμη', 'Γράψε τις γλώσσες, τα frameworks ή τις βάσεις που θέλεις, για παράδειγμα «Flask με SQLite». Για κάτι ασυνήθιστο, ρώτα ένα μοντέλο AI στον δικό σου υπολογιστή.', 'Ρώτα το μοντέλο AI', q => toModel(q)];
 /** A link can bring a sentence: ?ask=… stays in the address until somebody changes it, so that the link can be sent on. */
 const brought = () => (new URLSearchParams(location.search).get('ask') || '').trim().slice(0, 300);
 /** The sentence on the left, the commands on the right, at every key. The long version below follows when the typing rests. */
@@ -108,9 +109,9 @@ function type() {
 /** Draws now, or after a while with what is right by then. More keys do not put it off. */
 let next = null; const later = (f, ms = 0) => { next = f; if (ms) { wait ||= setTimeout(() => { wait = 0; next(); }, ms); return; } clearTimeout(wait); wait = 0; f(); };
 function other(k) {
-  const lost = k === 'unknown', d = lost && understand(field.value), left = lost ? undecided(d) : [], names = lost ? d.others : [], [title, said, label, act] = OTHER[k], shows = [k, ...left, ...names].map(x => x.name || x).join('|'); if ($('#said > .words')?.dataset.shows === shows) return;
+  const lost = k === 'unknown', d = lost && understand(field.value), left = lost ? undecided(d) : [], names = lost ? d.others : [], el = /[α-ωά-ώ]/i.test(field.value), close = lost && !names.length ? near(field.value, left.length ? { least: 0.7 } : {}).map(x => x.row.title[el ? 1 : 0]) : [], greek = lost && el && !left.length, L = (en, gr) => (greek ? gr : en), [title, said, label, act] = greek ? GREEK : OTHER[k], shows = [k, greek ? 'el' : 'en', ...left, ...names, ...close].map(x => x.name || x).join('|'); if ($('#said > .words')?.dataset.shows === shows) return;
   if (left.length) log(`No tool named. The request is about ${and(left.map(g => g.name))}`);
-  tell('This page runs no command.', left.map(g => h('article', {}, choices(g))), h('article', {}, h('h2', {}, left.length ? 'Something else in mind?' : names.length ? 'Not on the list of this page' : title), names.length > 0 && unknown(names), h('p', { class: 'muted' }, said), h('div', {}, btn(label, () => act(field.value.trim()), lost ? '' : ' primary')), lost && !left.length && [h('p', { class: 'muted small' }, 'Or start with one of these:'), h('div', {}, EXAMPLES.map(x => h('div', {}, btn(x, () => say(x), ' link'))))])); $('#said > .words').dataset.shows = shows;
+  tell(L('This page runs no command.', 'Η σελίδα δεν εκτελεί καμία εντολή.'), left.map(g => h('article', {}, choices(g))), close.length > 0 && h('article', { lang: el ? 'el' : null }, h('h2', {}, el ? 'Μήπως εννοείς κάτι από αυτά;' : 'Do you mean one of these?'), h('ul', { class: 'ways' }, close.map(t => h('li', {}, btn(t, () => { log(t); say(t); }))))), h('article', { lang: greek ? 'el' : null }, h('h2', {}, left.length || close.length ? L('Something else in mind?', 'Έχεις κάτι άλλο στο μυαλό σου;') : names.length ? L('Not on the list of this page', 'Δεν είναι στη λίστα της σελίδας') : title), names.length > 0 && unknown(names, greek), h('p', { class: 'muted' }, said), h('div', {}, btn(label, () => act(field.value.trim()), lost ? '' : ' primary')), lost && !left.length && !close.length && [h('p', { class: 'muted small' }, L('Or start with one of these:', 'Ή ξεκίνα με ένα από αυτά:')), h('div', {}, EXAMPLES.map(x => h('div', {}, btn(x, () => say(x), ' link'))))])); $('#said > .words').dataset.shows = shows;
 }
 /** The answer to a sentence that asks for something else than an installation. In Greek when the sentence is. */
 function reply(j) {
