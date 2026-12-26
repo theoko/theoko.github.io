@@ -2,6 +2,20 @@
 
 Newest first.
 
+## 4.24.0 (2026-12-26)
+
+- Filing search reads the marks that companies put on the numbers of their reports ("Inline XBRL", asked for by the SEC): which number it is, for which days, and for which product, country or segment. So far it told all that from the tables alone
+- New answers: "which product sells the most?", "sales by region", "which segment fell?", "what share of sales comes from China?", «ποια χώρα πουλάει περισσότερο;», with a small table of the parts, their share and their change
+- New answers from the marks: the interest rates of its loans, when they are due, how much it can still borrow, what it owes for leases, orders not yet delivered, the shares on the first page, what is left for buybacks, the dividend of one share
+- A line such as "Goods" that is the sum of others is not counted twice, and "Other countries" is not called the largest country
+- An answer says how the company itself calls the number. When net income is not marked for each part, it says so and gives the operating income or the sales
+- A yearly report answers with the year first, not with the last quarter that it also shows
+- A tax below nothing is explained: it added to the result
+- New button "Save the marked numbers": all of them as a spreadsheet, with days, unit and part
+- The made-up example has such marks too, and a note with its sales by goods and by region
+- A PDF and pasted text have no marks. For them everything works as before, from the tables
+- Tried with made-up reports only
+
 ## 4.23.0 (2026-12-26)
 
 - teddyOS finds files by what they are about together with their kind and their time: "pdfs about taxes from last year", "invoices from March", "what did I write about Teddy", «ποια αρχεία λένε για ενοίκιο». Before, the kind and the time were looked for as words
