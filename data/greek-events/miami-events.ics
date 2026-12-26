@@ -24,26 +24,6 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://stdemetrios.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:pyur7p-1m7nt9p@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T163000Z
-SUMMARY:Acolytes Serving
-DESCRIPTION:Saint Mark Greek Orthodox Church\nThe organizer gave no end ti
- me. The two hours are a guess.
-URL:https://saintmarkboca.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vkq6v7-1m7nt9p@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T163000Z
-SUMMARY:Myrrhbearers Serving
-DESCRIPTION:Saint Mark Greek Orthodox Church\nThe organizer gave no end ti
- me. The two hours are a guess.
-URL:https://saintmarkboca.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:1je45f-ivldg1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T160000Z
@@ -58,15 +38,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270106T004500Z
 DTEND:20270106T011500Z
 SUMMARY:Blessing of the Great Waters
-DESCRIPTION:Saint Andrew Greek Orthodox Church
-URL:https://standrewfl.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1xtc4g-1m8httc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:Vasilopita- Pass Tray
 DESCRIPTION:Saint Andrew Greek Orthodox Church
 URL:https://standrewfl.com/
 END:VEVENT

@@ -110,15 +110,6 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.saintdemetrios.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:14aodtj-h03um@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270206T170000Z
-DTEND:20270207T073000Z
-SUMMARY:Lg Hall: FDF Extra Practices
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://www.saintdemetrios.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:12dqnan-190iy2q@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270207

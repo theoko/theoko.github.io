@@ -549,15 +549,6 @@ DESCRIPTION:Lecture by Dr. Alexandros Kyrou at 4:00\nSaint Spyridon Greek
 URL:https://spyridoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1mj8oi6-18dpo8y@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270424
-DTEND;VALUE=DATE:20270425
-SUMMARY:Saturday of Lazurus
-DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
-URL:https://spyridoncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:zf1jk6-1g8ae6m@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270425T153000Z

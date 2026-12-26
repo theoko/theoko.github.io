@@ -160,15 +160,6 @@ DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:q6d2l4-oh8p2e@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270118
-DTEND;VALUE=DATE:20270119
-SUMMARY:Agios Athanasios
-DESCRIPTION:Saint Katherine Greek Orthodox Church
-URL:https://www.saint-katherines.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:p1jju3-ny5jli@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270123

@@ -958,24 +958,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholastroy.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:xffxg2-1eg2p6q@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270125
-SUMMARY:GOYO
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgesouthgate.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:15v2h6l-1uv27jo@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270125
-SUMMARY:GOYO Grand Rapids
-DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
-URL:https://www.nativitygochurch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1k0ukzf-1ymqq8w@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270123T220000Z

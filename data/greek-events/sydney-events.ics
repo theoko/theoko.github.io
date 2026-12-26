@@ -6,19 +6,6 @@ X-WR-CALNAME:Greek events: Sydney
 X-WR-TIMEZONE:Australia/Sydney
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1tuxq1e-1ebb1xl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270102T203000Z
-DTEND:20270103T001500Z
-SUMMARY:Sunday Before Epiphany // Matins and Divine Liturgy celebrated by 
- His Eminence Archbishop MAKARIOS of Australia
-LOCATION:St Spyridon Parish\, 72 Gardeners Road Kingsford\, NSW\, 2032 Aus
- tralia
-DESCRIPTION:Parish of Saint Spyridon
-URL:https://stspyridon.org.au/events/sunday-of-the-forefathers-celebration
- -of-st-spyridon-matins-and-divine-liturgy-j7src-x2daw-4kzll
-END:VEVENT
-BEGIN:VEVENT
 UID:1fv6i7u-iqm42s@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270227T230000Z

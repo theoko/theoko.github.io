@@ -393,17 +393,6 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:kfcx6b-4g9r9j@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270227T150000Z
-DTEND:20270227T170000Z
-SUMMARY:HOPE/JOY Bible Bowl
-LOCATION:Media\, PA
-DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
- time. The two hours are a guess.
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:15adwgz-34wjrl@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270227T230000Z

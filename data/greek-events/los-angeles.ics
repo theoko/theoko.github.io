@@ -510,16 +510,6 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:ph0gzp-2m9b7s@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270108T140000Z
-DTEND:20270108T210000Z
-SUMMARY:Philoptochos Vasilopita Baking - Event Center Kitchen & Hallway
-LOCATION:Event Center Kitchen and Hallway
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:mg6dnw-1fufsff@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T000000Z
