@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 4.25.0 (2026-12-26)
+
+- Greece News Sites answers questions about the whole list, in English and Greek: "which region has the most news sites?", "what do Greeks read most?", "which subject grew the most?", "which sites closed?", "always in the top 1,000", «τι άλλαξε τον τελευταίο μήνα;», «ποιος νομός δεν έχει site;». Where it helps, a small table stands under the answer
+- Two places or two subjects next to each other: "Crete vs Epirus", «αθλητικά ή οικονομικά»
+- Questions about one site: "sites like LiFO", "why is Kathimerini not first?", "history of ANT1 News", "in.gr worldwide"
+- "New in the top 1,000" shows the sites that came into that group in a year, and "what left the top 1,000" those that fell out of it. Before, the first one said that there were none
+- "Who went up the most" names the site and says from which group to which. Before, it gave the number of sites only
+- "Second in Thessaloniki", "number 10" and "least popular" are understood, and it says which places are shared
+- The sites of the nationwide channels, of stations that say so in their name, and those that write in English
+- "Top 1,000" with a comma found nothing. It works like "top 1000" now
+- It says what the list does not know: which sites have a printed paper, why one left the report, how much one is read abroad
+- Of 172 questions that were tried on the real list, 110 found nothing before and 8 find nothing now
+
 ## 4.24.0 (2026-12-26)
 
 - Filing search reads the marks that companies put on the numbers of their reports ("Inline XBRL", asked for by the SEC): which number it is, for which days, and for which product, country or segment. So far it told all that from the tables alone
