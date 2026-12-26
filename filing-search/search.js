@@ -45,7 +45,14 @@ export function sentences(s) {
 }
 
 const HEAD = /^(?:part\s+[iv]+\b|item\s+\d+[a-z]?\b|note\s+\d+\b|\(?\d{1,2}[.)]\s+\p{Lu})/iu, SMALL = new Set('a an and as at by for from in of on or the to with our its'.split(' '));
-const heading = s => s.length < 110 && !/[.;:,]$/.test(s.replace(/\b(?:Inc|Corp|Co)\.$/, '')) && !/[$]/.test(s) && (HEAD.test(s) || (/\p{L}{3}/u.test(s) && s.split(' ').length < 13 && s.split(' ').every(w => !/^\p{Ll}/u.test(w) || SMALL.has(w))));
+// "(Unaudited)" on a line of its own names nothing. It stands between the name of a table and the table.
+const heading = s => s.length < 110 && !/^\([^()]*\)$/.test(s) && !/[.;:,]$/.test(s.replace(/\b(?:Inc|Corp|Co)\.$/, '')) && !/[$]/.test(s) && (HEAD.test(s) || (/\p{L}{3}/u.test(s) && s.split(' ').length < 13 && s.split(' ').every(w => !/^\p{Ll}/u.test(w) || SMALL.has(w))));
+const OFFICE = /\b(?:chief (?:\p{L}+ (?:and \p{L}+ )?)?officer|principal (?:executive|financial|accounting) officer|president|controller|treasurer)\b/iu, PERSON = /^(?:by:?\s*)?(?:\/s\/\s*)?(\p{Lu}[\p{L}.'’-]*(?: \p{Lu}[\p{L}.'’-]*){1,4}(?:, (?:Jr|Sr)\.)?)$/u;
+/** Who signed the report: [{ name, title }], from the lines after "Signatures", where a name stands above its office or before it. */
+function signers(all) {
+  const l = all.slice(all.findLastIndex(b => /^signatures?$/i.test(b.s)) + 1 || all.length).slice(0, 80).flatMap(b => b.cells || [b.s]), out = new Map();
+  l.forEach((s, i) => { if (s.length > 140 || !OFFICE.test(s)) return; const [, one, rest] = /^([^,]+),\s*(.+)$/.exec(s) || [], name = (one && !OFFICE.test(one) && OFFICE.test(rest) && PERSON.exec(one)?.[1]) || l.slice(Math.max(0, i - 3), i).reverse().map(x => (!OFFICE.test(x) && !/^(?:date|title|name|by|signatures?)\b[: ]*$|\b(?:inc|corp|corporation|company|llc|ltd)\b/i.test(x) ? PERSON.exec(x)?.[1] : '')).find(Boolean); if (name && !out.has(name)) out.set(name, { name, title: (name === one ? rest : s).replace(/^title:?\s*/i, '').replace(/^\((.*)\)$/, '$1') }); }); return [...out.values()];
+}
 const UNIT = /\b(?:amounts?|dollars|\$)?[^.]{0,30}\bin (thousands|millions|billions)\b/i;
 /**
  * A filing as text: { company, period, blocks: [{ s, row, head, unit }], tables: [{ head, unit, rows }] }. `head` is the last heading above, `unit` what the table says that its numbers are in, and a row is its cells.
@@ -54,12 +61,12 @@ const UNIT = /\b(?:amounts?|dollars|\$)?[^.]{0,30}\bin (thousands|millions|billi
 export function read(source) {
   const html = /<(?:html|body|div|p|table|span|font|document)\b/i.test(source.slice(0, 20000)), all = html ? lines(source) : paragraphs(source), blocks = [], tables = new Map(); let head = '', unit = '', item = '';
   for (const { cells, table, above, ...b } of all) {
-    const m = UNIT.exec(b.s); if (m && b.s.length < 260) unit = m[1].toLowerCase(); if (table) { const t = tables.get(table) || { head, unit, rows: [...(above || [])] }; tables.set(table, t); t.rows.push(cells); if (m) t.unit = unit; } if (!b.row && heading(b.s)) { if (/^(?:part|item|note)\b/i.test(b.s) || HEAD.test(b.s)) item = b.s; head = b.s === item || !item ? b.s : `${item} › ${b.s}`; // A line such as "Three Months Ended" or "Operating Expenses" inside a table does not end what the table is in.
+    const m = UNIT.exec(b.s); if (m && b.s.length < 260) unit = m[1].toLowerCase(); if (table) { const t = tables.get(table) || { head, unit, rows: [...(above || [])] }; tables.set(table, t); t.rows.push(cells); if (m) t.unit = unit; } if (!b.row && heading(b.s)) { if (/^(?:part|item|note)\b|^signatures?$/i.test(b.s) || HEAD.test(b.s)) item = b.s; head = b.s === item || !item ? b.s : `${item} › ${b.s}`; // A line such as "Three Months Ended" or "Operating Expenses" inside a table does not end what the table is in.
       if (!m && (HEAD.test(b.s) || !(table || /\b(?:ended|as of)\b/i.test(b.s)))) unit = ''; continue; }
     blocks.push({ ...b, head, unit: b.row ? unit : '' });
   }
   const at = all.findIndex(b => /exact name of (?:the )?registrant/i.test(b.s)), company = at > 0 ? tidy(/^\(?exact/i.test(all[at].s) ? all[at - 1].s : all[at].s.replace(/\(?\s*exact name of[\s\S]*/i, '')).slice(0, 80) : '';
-  const period = /(?:quarterly|annual|fiscal year|fiscal quarter|transition)[^.]{0,30}? ended:?\s+(\p{L}+ \d{1,2}, ?\d{4})/iu.exec(all.slice(0, 200).map(b => b.s).join(' '))?.[1] || ''; return { company, period, blocks, tables: [...tables.values()] };
+  const period = /(?:quarterly|annual|fiscal year|fiscal quarter|transition)[^.]{0,30}? ended:?\s+(\p{L}+ \d{1,2}, ?\d{4})/iu.exec(all.slice(0, 200).map(b => b.s).join(' '))?.[1] || ''; return { company, period, blocks, tables: [...tables.values()], signed: signers(all) };
 }
 
 const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), DOLLARS = /(?:US)?[$€£]\s?\(?\d[\d,]*(?:\.\d+)?\)?(?:[\s-]?(?:thousand|million|billion|trillion)\b)?/gi;

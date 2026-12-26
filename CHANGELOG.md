@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 4.16.0 (2026-12-26)
+
+- Filing search answers questions: "how much cash do they have?", "did sales grow?", "how much do they owe?", "is it profitable?", "how long will the money last?", "how much did Services sell?". The answer has the period, what it was a year before, the line of the table that it comes from, and what the page worked out itself says from which lines
+- "Any lawsuits?", "did they lay people off?", "what are the risks?", "is the company in trouble?", "what does the company do?", "who is the CEO?": from the sentences of the report, and it says when it found nothing
+- The same questions in Greek, with the answer in Greek and the words of the report as quotes
+- With several filings open, the same line of each stands under the answer
+- It does not say whether to buy or to sell, and says so
+- A line such as "(Unaudited)" between the name of a table and the table took away the table's name and the unit of its numbers
+- The link to EDGAR also opens the yearly reports (10-K)
+
 ## 4.15.0 (2026-12-26)
 
 - teddyOS sees every file of the folder that you choose, and not only text and documents: photos, videos, music, programs and archives, with their name, day and size. "Biggest files" was the biggest of those that hold text. A picture, a video or a recording opens on the page

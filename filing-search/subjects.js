@@ -43,6 +43,9 @@ export function told(subject, s) { if (subject.none?.test(s)) return 'none'; ret
 const planned = (x, s) => [...s.matchAll(new RegExp(x.words.source, 'gi'))].some(m => !/\b(?:that|which|who) $/i.test(s.slice(0, m.index)) && amounts(s.slice(m.index), 'any').length > 0);
 const about = (x, s) => ((x.words.test(s) || x.also?.test(s)) && (!x.and || x.and.test(s)) && !x.not?.test(s) && (x.plan ? planned(x, s) : !x.amount || amounts(s, 'dollars').length > 0)) || Boolean(x.alone && x.none.test(s));
 
+/** The sentences of one subject: [{ s, head, how }], what is so before what is not and what could be. */
+export function subjectOf(id, doc) { const x = LIST.find(y => y.id === id), all = new Map(); if (!x) return []; for (const b of doc.blocks) if (!b.row) for (const s of sentences(b.s)) if (s.length > 30 && s.length < 1500 && !all.has(s) && about(x, s)) all.set(s, { s, head: b.head, how: told(x, s) }); return [...all.values()].sort((a, b) => ORDER[a.how] - ORDER[b.how] || (amounts(b.s, 'any').length > 0) - (amounts(a.s, 'any').length > 0)); }
+export const subjectName = id => LIST.find(x => x.id === id)?.name || '';
 const ORDER = { so: 0, none: 1, could: 2 };
 /**
  * The subjects that the report has something about, in the order of the list: { id, group, name, so, none, could, fresh, list: [{ s, head, how, fresh }] }, and the names of the others in `silent`.
