@@ -36,3 +36,7 @@ test('a visitor in Greece need not name the country, and other questions are lef
     for (const home of ['', 'US', 'GB', 'GR']) assert.equal(opening(q, DAY, home), null, `${q} ${home}`);
   assert.equal(instant('ωράριο μετρό', DAY).kind, 'basic'); assert.equal(instant('εφημερεύοντα φαρμακεία', DAY).kind, 'service');
 });
+test('"what is open on New Year’s Day" in the United States, with what is closed first', () => {
+  const v = opening("what is open on new year's day", '2026-12-26', 'US'); assert.match(v.answer, /^Most big ones open/); assert.match(v.lines[0], /^Banks, post offices and the stock market are closed\.$/); assert.ok(!/Banks/.test(opening('stores open new years day', '2026-12-26', 'US').lines[0]));
+  assert.equal(opening('usps new years day', '2026-12-26', 'US').answer, 'Closed'); assert.match(opening('banks new years eve', '2026-12-26', 'US').answer, /^Open/); assert.equal(opening('what is open tomorrow', '2026-12-26', 'US'), null); assert.equal(opening("what is open on new year's day", '2026-12-26', 'GR'), null);
+});

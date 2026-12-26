@@ -146,11 +146,11 @@ export function opening(query, today, home = here()) {
   }
   if (asks(WHEN)) {
     const l = lands.find(chain), k = l && chain(l); if (k) { const d = dayIn(s, new RegExp(`(?<!\\p{L})(?:${k})(?!\\p{L})`, 'gu'), today, false); return d ? store(l, k, d, today) : null; }
-    const any = word('stores?|shops?|supermarkets?|grocery(?: stores?)?|groceries|malls?|places'), where = land || (home === 'US' || home === 'GB' ? home : ''); if (where && asks(any)) { const d = dayIn(s, any, today, false); return d ? store(where, '', d, today) : null; }
+    const any = word('stores?|shops?|supermarkets?|grocery(?: stores?)?|groceries|malls?|places|anything|whats|what'), where = land || (home === 'US' || home === 'GB' ? home : ''); if (where && asks(any)) { const d = dayIn(s, any, today, false), v = d ? store(where, '', d, today) : null; return v && where === 'US' && /-01-01$/.test(d) && !/(?<!\p{L})(?:stores?|shops?|supermarkets?|grocer|malls?|places)/u.test(s) ? { ...v, lines: ['Banks, post offices and the stock market are closed.', ...v.lines], also: [...(v.also || []), FED, USPS] } : v; }
   }
   if (place.has('GB')) return null; const k = find(STATES, s); if (!k) return null; const own = /usps|postal service/.test(s) || k === 'ups' || k === 'fedex'; if (!own && !place.has('US') && home !== 'US') return null;
   const year = /(?<!\d)20\d\d$/.exec(s)?.[0], list = /(?<!\p{L})holidays?(?!\p{L})/u.test(s) && !/new year/.test(s); if (list) { const y = year ? +year : +today.slice(0, 4) + (today.slice(5) > '12-15' ? 1 : 0), rest = s.replace(STATES[k], ' ').replace(WHEN, ' ').replace(/(?<!\d)20\d\d$/, ' ').split(' ').filter(w => w && !FILL.has(w)); return rest.length || Math.abs(y - +today.slice(0, 4)) > 3 ? null : k === 'ups' || k === 'fedex' ? parcel(k, '', today) : american(k, '', today, y); }
-  const d = dayIn(s, STATES[k], today, false); if (d === undefined || !near(d) || !(asks(WHEN) || (d && /^(?:is|does|do|will|are)(?!\p{L})/u.test(s)))) return null;
+  const d = dayIn(s, STATES[k], today, false); if (d === undefined || !near(d) || !(asks(WHEN) || (d && (/^(?:is|does|do|will|are)(?!\p{L})/u.test(s) || /-(?:12-(?:2[456]|31)|01-01)$/.test(d))))) return null;
   return k === 'ups' || k === 'fedex' ? (d ? parcel(k, d, today) : null) : d ? american(k, d, today) : null;
 }
 export { closed, costco, LANDS };

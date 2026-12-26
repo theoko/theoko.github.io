@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 4.38.0 (2026-12-26)
+
+- tSearch: a question written the way people talk is read as the question in it: "hey, do you happen to know what time it is in Tokyo", «μήπως ξέρεις πότε είναι το Πάσχα». A line above the results says how it was read and offers the words as typed
+- Answers for the days around New Year: digital immobilisation of a car, the New Year lottery, the rent that is given back, who gets the coin of the vasilopita, Orthodox Christmas on January 7, what is done for luck in other countries
+- The minimum wage of every state of the United States with the changes of January 1, 2027, the days on which Social Security and SSI are paid, the college football playoff and the rounds of the NFL
+- "What is open on New Year's Day" in the United States, "when does Lent start", "winter solstice" and "what zodiac animal is 2027" have an answer
+
 ## 4.37.0 (2026-12-26)
 
 - Dev Env AI: 240 everyday questions have an answer of their own with the commands for your system, 105 before: repairs in Git, files and folders, PDF, pictures and video, ports, a server with nginx and https, databases, packages and publishing them

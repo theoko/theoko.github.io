@@ -56,3 +56,7 @@ test('they come before the cards that would misread them', () => {
   assert.equal(instant('πότε μπαίνουν οι συντάξεις Φεβρουαρίου 2027', DAY).kind, 'service'); assert.equal(instant('τι ώρα μπαίνει η Αυστραλία στο 2027', DAY).kind, 'turn'); assert.equal(instant('πότε μπαίνει το 2027 στην Ιαπωνία', DAY).kind, 'turn');
   assert.ok(services('μέχρι πότε πληρώνουμε τέλη κυκλοφορίας')); assert.equal(instant('πόσα ένσημα για επίδομα ανεργίας', DAY).answer, '125 στους 14 μήνες πριν'); assert.equal(instant('επίδομα ανεργίας 2027', DAY).answer, '565 € τον μήνα');
 });
+test('number plates, the New Year lottery and the rent that is given back', () => {
+  const D = '2026-12-26'; for (const q of ['ψηφιακή ακινησία', 'κατάθεση πινακίδων', 'κατάθεση πινακίδων online', 'μέχρι πότε μπορώ να καταθέσω πινακίδες']) assert.match(instant(q, D)?.answer ?? '', /^Στο myCAR, έως τις 31 Δεκεμβρίου/, q);
+  assert.match(instant('πρωτοχρονιάτικο λαχείο', D)?.answer ?? '', /31 Δεκεμβρίου 2026, 16:00/); assert.ok(!/31 Δεκεμβρίου 2026/.test(instant('πρωτοχρονιάτικο λαχείο', '2027-01-02')?.answer ?? ''), 'not after the draw'); assert.match(instant('επιστροφή ενοικίου', D)?.answer ?? '', /^Έως 800 €/);
+});
