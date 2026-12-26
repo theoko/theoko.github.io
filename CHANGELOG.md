@@ -2,6 +2,17 @@
 
 Newest first.
 
+## 4.43.0 (2026-12-26)
+
+- 0DTE, the question field answers what somebody asks who is new to it: what a word means (0DTE, gamma, stop, target, short, leverage, drawdown, spread and others), how risky the rule is, whether it could lose half of an account or all of it, how much to put into a trade for a given risk, what borrowed money does, and what Kelly's formula says. Each number comes from the trades on the page, and the answer says what it leaves out.
+- 0DTE: the rule against simply holding the same money over the same days, with the deepest fall of both.
+- 0DTE: an opening range of 5, 15, 30, 60 or any other number of minutes that the prices allow. "Other settings" has these rows too.
+- 0DTE: what comes after a lost trade, large against small opening ranges, no trades after 10:00, the last trades in a list.
+- 0DTE: the date of the next news, the hours of the exchange on your own clock, how to save the results.
+- 0DTE: costs in percent of a trade ("fees are 0.1%") are taken for buying and for selling. Before, "fees 0.1%" was read as ten cents.
+- 0DTE: the hours in an answer are those of the table of trades. They were one bar early.
+- 0DTE: "sp500" is told that there are no prices of it here, "big against small ranges" no longer sets a limit, and "after a losing day" no longer gives the total.
+
 ## 4.42.0 (2026-12-26)
 
 - tSearch: how long until midnight or the new year in another town ("how long until new year in Sydney", «πόση ώρα μένει μέχρι τα μεσάνυχτα στη Νέα Υόρκη»). When the year has already begun there, it says so.

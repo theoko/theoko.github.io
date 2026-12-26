@@ -230,6 +230,13 @@ export function sweepGrid(base) {
   const all = c => JSON.stringify({ skipNews: false, ...c }); return g.filter((x, i) => !i || all(x.cfg) !== all(base));   // settings without the key take the days with news too
 }
 
+/** The lengths of the opening range that the page compares, in minutes, and the length that a rule has. */
+export const LENGTHS = [5, 15, 30, 60], rangeMinutes = cfg => cfg.orbEnd - cfg.orbStart + 1;
+/** The rule with an opening range of so many minutes. It waits for a break as long as before, now from the end of that range on. */
+export const ranged = (cfg, mins) => ({ ...cfg, orbEnd: cfg.orbStart + mins - 1, breakoutStart: cfg.orbStart + mins, noEntryAfter: cfg.orbStart + mins + cfg.noEntryAfter - cfg.breakoutStart });
+/** The rule with each other length that bars of `step` minutes can show. */
+export const otherRanges = (cfg, step = 5, more = []) => [...new Set([...LENGTHS, ...more])].filter(v => v !== rangeMinutes(cfg) && v % step === 0).sort((a, b) => a - b).map(v => ({ mins: v, label: `Opening range of ${v} minutes`, cfg: ranged(cfg, v) }));
+
 // ---------- 3:30 bull put spread ----------
 /** Return from the 15:30 price to the close for each session that has both. */
 export function lateReturns(days) {

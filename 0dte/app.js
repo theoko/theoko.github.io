@@ -228,7 +228,7 @@ function exportCsv() {
 // ---------- sweep ----------
 async function sweep(host) {
   busy(host, 'Running every variation'); await new Promise(r => setTimeout(r, 30));
-  const rows = E.sweepGrid(config()).map(v => ({ ...v, s: E.summarize(E.runBacktest(S.days, gex(v.cfg), v.cfg)) })).sort((a, b) => (b.s.sharpe ?? -99) - (a.s.sharpe ?? -99));
+  const c = config(), rows = [...E.sweepGrid(c), ...E.otherRanges(c, S.step)].map(v => ({ ...v, s: E.summarize(E.runBacktest(S.days, gex(v.cfg), v.cfg)) })).sort((a, b) => (b.s.sharpe ?? -99) - (a.s.sharpe ?? -99));
   if (S.sub.backtest !== 'sweep') return;
   fill(host, h('p', { class: 'muted' }, 'The same days with one setting changed at a time, sorted by the Sharpe ratio. It is for a year, and a day without a trade counts as zero. The best row is usually partly luck, so read the order as a question and not as an answer.'),
     grid(['One change', ...['Total', 'Average', 'Trades', 'Trades won', 'Deepest fall', 'Profit factor', 'Sharpe ratio'].map(t => ({ t, r: 1 }))], rows.map(({ label, s }) => [label === 'Your settings' ? h('b', {}, label) : label, money(s.total), money(s.avg, 2), s.trades, s.trades ? pct(s.winRate) : '—', money(s.maxDrawdown), s.profitFactor?.toFixed(2) ?? '—', sharpe(s)])));
@@ -299,7 +299,7 @@ const priced = late => async box => {
 };
 
 // ---------- forward test ----------
-askBox.setup({ S, config, num, live: () => live(), run, show: (view, day) => { if (view === 'file') return ownFile(); if (view === 'rules' || view === 'live') { location.hash = view; return; } if (day) openDay(day); else askFor(view); render(); } });
+askBox.setup({ S, config, num, live: () => live(), run, test: c => E.runBacktest(S.days, gex(c), c), show: (view, day) => { if (view === 'file') return ownFile(); if (['rules', 'live', 'legs', 'moves', 'gamma'].includes(view)) { location.hash = view; return; } if (day) openDay(day); else askFor(view); render(); } });
 homePage.setup({ config, openDay, drawnFrom, basis, ask: askFor });
 forward.setup({ state: S, stat, grid, busy, rules, change, instead, ask: askFor });
 movesPage.setup({ stat, grid, busy, basis, change, silent });
