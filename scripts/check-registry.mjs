@@ -27,7 +27,7 @@ if (own) for (const t of TOOLS) for (const p of (t[own[1]] || '').split(' ').fil
 for (const t of own ? [] : TOOLS) {
   if (t.brew?.startsWith('cask:')) jobs.push(cask(t.brew.slice(5)));
   else if (t.brew && !t.brew.includes('/')) jobs.push(...t.brew.split(' ').map(formula));
-  else for (const name of t.brew?.split(' ') || []) { const [o, r, f] = name.split('/'); jobs.push(['brew tap', name, async () => { for (const d of ['Formula/', '']) { const x = await has(`https://raw.githubusercontent.com/${o}/homebrew-${r}/HEAD/${d}${f}.rb`); if (x === true) return true; } return false; }]); }
+  else for (const name of t.brew?.split(' ') || []) { const [o, r, f] = name.split('/'); jobs.push(['brew tap', name, async () => { let found = false; for (const d of ['Formula/', '']) { const x = await has(`https://raw.githubusercontent.com/${o}/homebrew-${r}/HEAD/${d}${f}.rb`); if (x === true) return true; found ||= x; } return found; }]); } // an address that gave no answer is not a no
   if (t.winget && gh) jobs.push(winget(t.winget));
   for (const n of [t.npm, t.pipx].filter(Boolean)) jobs.push([t.npm === n ? 'npm' : 'pypi', n, () => has(t.npm === n ? `https://registry.npmjs.org/${n}` : `https://pypi.org/pypi/${n}/json`)]);
   for (const x of t.code || []) { const [p, n] = x.split('.'); jobs.push(['vscode', x, async () => { if ((await retired()).has(x.toLowerCase())) return false; const r = await has(`https://${p}.gallery.vsassets.io/_apis/public/gallery/publisher/${p}/extension/${n}/latest/assetbyname/Microsoft.VisualStudio.Code.Manifest`); return r === false ? listed(x) : r; }]); }

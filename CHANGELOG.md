@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 4.17.0 (2026-12-26)
+
+- Greece News Sites reads Greek: "Χανιά", "Πρώτο Θέμα", "αθλητικά" and "τοπικά νέα στην Κρήτη" found nothing, because the names, places and subjects of the list are in Latin letters. Greek words with Latin letters work too ("xania")
+- Its field takes questions in both languages: "kathimerini or protothema", "ποια ανέβηκαν;", "what fell in Thessaloniki", "oldest newspapers", "founded before 1950", "top 10", "how popular is in.gr?". The answer stands above the names, in the language of the question, and says when the list does not know, such as who owns a site or how many people visit it
+- A slip of the finger gets the names that are close, an address that is not on the list can be looked up in the whole report with one press, and a subject that a place does not have leads to the place and to the subject
+- tSearch knows seven more subjects of Greek news sites: health, church, education, culture, celebrities, local government, building and transport
+
 ## 4.16.0 (2026-12-26)
 
 - Filing search answers questions: "how much cash do they have?", "did sales grow?", "how much do they owe?", "is it profitable?", "how long will the money last?", "how much did Services sell?". The answer has the period, what it was a year before, the line of the table that it comes from, and what the page worked out itself says from which lines
