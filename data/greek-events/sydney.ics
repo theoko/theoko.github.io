@@ -6,29 +6,6 @@ X-WR-CALNAME:Greek events: Sydney
 X-WR-TIMEZONE:Australia/Sydney
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:39vh41-1utyd47@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T203000Z
-DTEND:20261225T230000Z
-SUMMARY:Thanksgiving to the Theotokos\, Mother of God Matins and Divine Li
- turgy
-LOCATION:St Spyridon Parish\, 72 Gardeners Road Kingsford\, NSW\, 2032 Aus
- tralia
-DESCRIPTION:Parish of Saint Spyridon
-URL:https://stspyridon.org.au/events/st-eleftherios-the-hieromartyr-matins
- -and-divine-liturgy-es6gr-z9faf-hrf92
-END:VEVENT
-BEGIN:VEVENT
-UID:vv7ck9-18moc7n@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261225T210000Z
-DTEND:20261225T230000Z
-SUMMARY:Synaxis of the Theotokos\, Matins and Divine Liturgy
-LOCATION:Belmore
-DESCRIPTION:Parish of All Saints
-URL:https://www.allsaints.com.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:z5dohs-32d32r@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T200000Z
@@ -162,6 +139,19 @@ DESCRIPTION:Bilingual Booklets here: https://dcs.goarch.org/goa/dcs/servic
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
+UID:1tuxq1e-1ebb1xl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T203000Z
+DTEND:20270103T001500Z
+SUMMARY:Sunday Before Epiphany // Matins and Divine Liturgy celebrated by 
+ His Eminence Archbishop MAKARIOS of Australia
+LOCATION:St Spyridon Parish\, 72 Gardeners Road Kingsford\, NSW\, 2032 Aus
+ tralia
+DESCRIPTION:Parish of Saint Spyridon
+URL:https://stspyridon.org.au/events/sunday-of-the-forefathers-celebration
+ -of-st-spyridon-matins-and-divine-liturgy-j7src-x2daw-4kzll
+END:VEVENT
+BEGIN:VEVENT
 UID:4l6yb1-11mktcz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270102T203000Z
@@ -181,6 +171,20 @@ SUMMARY:Forefeast of Epiphany\, Matins Great Hours of Epiphany\, Divine Li
 LOCATION:Belmore
 DESCRIPTION:Parish of All Saints
 URL:https://www.allsaints.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:1goa03r-1k8iwpm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270104T193000Z
+DTEND:20270105T000000Z
+SUMMARY:DAY BEFORE EPIPHANY (Strict Fast) //The Royal Hours\, Vesperal Div
+ ine Liturgy of St Basil and GREAT BLESSING OF THE WATER
+LOCATION:St Spyridon Parish\, 72 Gardeners Road Kingsford\, NSW\, 2032 Aus
+ tralia
+DESCRIPTION:Parish of Saint Spyridon
+URL:https://stspyridon.org.au/events/day-before-epiphany-strict-fast-the-r
+ oyal-hours-vesperal-divine-liturgy-of-st-basil-and-great-blessing-of-the-
+ water
 END:VEVENT
 BEGIN:VEVENT
 UID:1kz982z-xrqmrc@greek-community-events
@@ -264,6 +268,19 @@ DESCRIPTION:Greek Orthodox Parish of St Ioannis
 URL:https://stioannis.org/church-services-english-alt/
 END:VEVENT
 BEGIN:VEVENT
+UID:6p85x5-1pfjkpm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T203000Z
+DTEND:20270106T000000Z
+SUMMARY:The Epiphany of Our Lord// Matins\, Divine Liturgy of St John Chry
+ sostom and GREAT BLESSING OF THE WATER
+LOCATION:St Spyridon Parish\, 72 Gardeners Road Kingsford\, NSW\, 2032 Aus
+ tralia
+DESCRIPTION:Parish of Saint Spyridon
+URL:https://stspyridon.org.au/events/the-epiphany-of-our-lord-matins-divin
+ e-liturgy-of-st-john-chrysostom-and-great-blessing-of-the-water
+END:VEVENT
+BEGIN:VEVENT
 UID:17ozpw5-1rw3che@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T080000Z
@@ -293,6 +310,18 @@ DTEND:20270106T230000Z
 SUMMARY:Matins and Divine Liturgy | Synaxis of St John the Baptist
 DESCRIPTION:Greek Orthodox Christian Church of Saint George
 URL:https://www.stgeorgerosebay.org.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:bf8x64-1bgg6ot@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T203000Z
+DTEND:20270106T230000Z
+SUMMARY:Synaxis of St. John the Baptist// Matins and Divine Liturgy
+LOCATION:St Spyridon Parish\, 72 Gardeners Road Kingsford\, NSW\, 2032 Aus
+ tralia
+DESCRIPTION:Parish of Saint Spyridon
+URL:https://stspyridon.org.au/events/synaxis-of-st-john-the-baptist-matins
+ -and-divine-liturgy
 END:VEVENT
 BEGIN:VEVENT
 UID:139zi2y-13zz9j5@greek-community-events

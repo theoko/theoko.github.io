@@ -82,6 +82,26 @@ DESCRIPTION:Join with Google Hangouts: https://plus.google.com/hangouts/_/
 URL:https://stdemetrios.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:pyur7p-1m7nt9p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T143000Z
+DTEND:20261227T163000Z
+SUMMARY:Acolytes Serving
+DESCRIPTION:Saint Mark Greek Orthodox Church\nThe organizer gave no end ti
+ me. The two hours are a guess.
+URL:https://saintmarkboca.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vkq6v7-1m7nt9p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T143000Z
+DTEND:20261227T163000Z
+SUMMARY:Myrrhbearers Serving
+DESCRIPTION:Saint Mark Greek Orthodox Church\nThe organizer gave no end ti
+ me. The two hours are a guess.
+URL:https://saintmarkboca.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1vi4izb-19zvxxo@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T150000Z

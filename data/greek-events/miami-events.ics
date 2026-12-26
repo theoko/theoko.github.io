@@ -24,6 +24,26 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://stdemetrios.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:pyur7p-1m7nt9p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T143000Z
+DTEND:20261227T163000Z
+SUMMARY:Acolytes Serving
+DESCRIPTION:Saint Mark Greek Orthodox Church\nThe organizer gave no end ti
+ me. The two hours are a guess.
+URL:https://saintmarkboca.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vkq6v7-1m7nt9p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T143000Z
+DTEND:20261227T163000Z
+SUMMARY:Myrrhbearers Serving
+DESCRIPTION:Saint Mark Greek Orthodox Church\nThe organizer gave no end ti
+ me. The two hours are a guess.
+URL:https://saintmarkboca.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1je45f-ivldg1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T160000Z
