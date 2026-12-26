@@ -1,5 +1,5 @@
 // "Is this everything?" Reads every source on until it has nothing more, or as far as it lets a visitor read, then again under the other names of the subject, and counts how much was new each time. No DOM.
-import { SOURCES, calls, get, itemOf, keyOf, merged, score, straight } from './engine.js';
+import { SOURCES, asks, calls, get, itemOf, keyOf, merged, rest, score, straight } from './engine.js';
 import { COMMON, again } from './learn.js';
 
 /** For each source: results on a page, pages at most for one phrase, the address of page p, how many it says exist, and how many requests it takes in a minute. */
@@ -12,6 +12,8 @@ export const DEPTH = {
   bluesky: { size: 100, pages: 1, at: () => '' },
   wikipedia: { size: 100, pages: 3, at: (p, n) => (p ? `&sroffset=${p * n}&gsroffset=${p * n}` : ''), of: j => j.query?.searchinfo?.totalhits },
   archive: { size: 250, pages: 2, at: p => `&page=${p + 1}`, of: j => j.response?.numFound },
+  gdelt: { size: 250, pages: 1, at: () => '' },
+  federalregister: { size: 100, pages: 3, at: p => `&page=${p + 1}`, of: j => j.count },
 };
 /** Waits, and looks twice a second whether someone pressed Stop. */
 const sleep = async (ms, stop) => { for (const end = Date.now() + ms; Date.now() < end && !stop();) await new Promise(r => setTimeout(r, Math.min(500, end - Date.now()))); };
@@ -28,7 +30,7 @@ export const turn = (m, now = Date.now()) => (m.sources.includes('github') ? pau
 export async function readOn(id, phrase, m, { fetcher, wait = sleep, onWait = () => {}, stop = () => false, now = Date.now } = {}) {
   const D = DEPTH[id], out = { id, phrase, of: null, read: 0, end: 'limit', error: null, items: [] };
   for (let p = 0; p < D.pages && !stop(); p++) {
-    const url = SOURCES[id].url(phrase, D.size, m.days, m.language) + D.at(p, D.size), ms = D.minute ? pause(calls.get(new URL(url).hostname), D.minute, now()) : 0; if (ms > 0) { onWait(id, ms); await wait(ms, stop); if (stop()) return out; }
+    const url = SOURCES[id].url(phrase, D.size, m.days, m.language) + D.at(p, D.size), ms = D.minute ? pause(calls.get(new URL(url).hostname), D.minute, now()) : rest(id, now()); if (ms > 0) { onWait(id, ms); await wait(ms, stop); if (stop()) return out; }
     const r = await get(url, { timeout: 25000, ...(fetcher && { fetcher }) }); if (!r.ok) return Object.assign(out, { end: 'error', error: r.error });
     let raw; try { raw = SOURCES[id].read(r.data, m.language); } catch { return Object.assign(out, { end: 'error', error: 'bad_response' }); }
     const l = raw.map(x => itemOf(x, id)).filter(Boolean), n = D.of?.(r.data); if (Number.isFinite(n)) out.of = n; out.read += raw.length; out.items.push(...l); if (r.data.backoff > 0) await wait(r.data.backoff * 1000, stop);
@@ -39,7 +41,7 @@ export async function readOn(id, phrase, m, { fetcher, wait = sleep, onWait = ()
 }
 /** Reads some phrases in every source of the subject. Returns { rows, items }; rows are what readOn says, without the items. */
 export async function pass(m, phrases, { onRow = () => {}, ...o } = {}) {
-  const rows = [], items = []; await Promise.all(m.sources.map(async id => { let stop = null; for (const p of phrases) { const r = stop ? { id, phrase: p, of: null, read: 0, end: 'error', error: stop, items: [] } : await readOn(id, p, m, o), { items: l, ...row } = r; if (r.error && !r.read) stop = r.error; rows.push(row); items.push(...l); onRow(row); } })); return { rows, items };
+  const rows = [], items = []; await Promise.all(m.sources.map(async id => { let stop = null; for (const p of phrases.filter(p => asks(id, { ...m, phrases: [p] }).length)) { const r = stop ? { id, phrase: p, of: null, read: 0, end: 'error', error: stop, items: [] } : await readOn(id, p, m, o), { items: l, ...row } = r; if (r.error && !r.read) stop = r.error; rows.push(row); items.push(...l); onRow(row); } })); return { rows, items };
 }
 /** What a pass adds: { results, keys }. keys are the pages of this pass that fit the subject, whether they were there before or not. */
 export function add(results, items, m) {

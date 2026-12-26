@@ -1,7 +1,7 @@
 // The sources look for a phrase word for word, so "what do people say about Claude Code?" found nothing. This takes the subject out of a sentence in English or Greek. No DOM.
 import { plain } from '../assets/lib/alike.js';
 
-const PAPERS = ['openalex', 'crossref'], CODE = ['github'];
+const PAPERS = ['openalex', 'crossref'], CODE = ['github'], NEWS = ['hackernews', 'bluesky', 'gdelt'], RULES = ['federalregister'];
 /** Ways to begin before the subject comes. Written without accents. The second entry holds the sources that the word asks for. */
 // `plain` writes the σ at the end of a word like every other one.
 const say = re => new RegExp((re.source || re).replace(/ς/g, 'σ'), 'u'), all = l => l.map(say);
@@ -9,11 +9,14 @@ const TALK = "(?:people|users|developers|others|they|we|experts|everyone|critics
 const ASK = "(?:(?:please|hey|hi|ok|and|so) )*(?:(?:can|could|would) you )?(?:please )?(?:i(?: a|’|')?m (?:looking|searching) for|i (?:want|need|would like)(?: to (?:know|see|read|find|learn))?|(?:show|find|get|give|tell|search|look|check)(?: (?:me|us|up|out|for))*|let me know)? ?", SOME = '(?:(?:the|any|some|all|all the|latest|newest|recent|new|best|good|top|most|interesting) )*';
 const LEADS = [
   [`${ASK}${SOME}(?:papers?|research|studies|study|scientific articles?|preprints?|literature) ${OF} `, PAPERS], [`${ASK}${SOME}(?:github )?(?:repos|repositories|repository|open[ -]source (?:projects?|tools?|librar(?:y|ies))) ${OF} `, CODE],
+  [`${ASK}${SOME}(?:breaking )?(?:news(?: (?:articles?|stories|reports?|coverage|headlines?))?|headlines?|(?:press|media) (?:coverage|reports?)) ${ABOUT} `, NEWS], [`${ASK}${SOME}(?:news|press|media) coverage of `, NEWS],
+  [`${ASK}${SOME}(?:(?:(?:us|u\\.s\\.|american) )?federal|us|u\\.s\\.|american) (?:government )?(?:rules and regulations|regulations?|rules?|notices?) ${OF} `, RULES], [`${ASK}${SOME}(?:(?:us|u\\.s\\.|american) )?(?:executive orders|federal register) ${OF} `, RULES], [`${ASK}${SOME}regulations ${ABOUT} `],
   [`${ASK}${SOME}(?:news|articles?|posts?|stories|updates?|developments?|discussions?|threads?|opinions?|reviews?|thoughts|information|info|details|facts|results|links|sources|anything|everything|something|stuff|things) ${ABOUT} `], [`${ASK}${SOME}(?:reviews?|opinions?|discussions?|details) of `],
   [`${ASK}(?:the )?(?:latest|newest) (?:about|on|with|from) `], [`${ASK}what(?:’|'| i)?s (?:the )?(?:new|latest|news|happening|going on|up|being said|people saying|the latest news) ?(?:with|about|on|in)? `], [`${ASK}what (?:do|did|are|is|does|have) ${TALK} (?:say|saying|think|thinking|said|writing|write|talking|talk)(?: online)? (?:about|of|on) `],
   [`${ASK}what ${TALK} (?:say|think|are saying|write) (?:about|of|on) `], [`${ASK}(?:how|what) (?:about|do(?:es)? ${TALK} (?:like|feel about)) `], [`${ASK}(?:what|who) (?:is|are|was|were) (?=(?:a|an|the) |\\S+(?: \\S+){0,3}$)`], [`${ASK}(?:tell me|learn|read|know|hear|talk|search) about `],
   ['(?:θα )?(?:θελω|ηθελα|θελουμε)(?: να (?:δω|βρω|μαθω|διαβασω|ψαξω|ψαξεις|βρεις|μαθουμε))? (?=.)'], ['(?:βρες|δειξε|ψαξε|πες|δωσε|φερε)(?: μου)? (?=.)'],
   [`(?:(?:τα|τις|τους|καποια|καποιες|ολα|ολες|τελευταια|τελευταιες|προσφατα|προσφατες) )*(?:επιστημονικα αρθρα|ερευνες|μελετες|εργασιες|δημοσιευσεις) ${FOR} `, PAPERS],
+  [`(?:(?:τα|τις|τους|ολα|ολες|τελευταια|τελευταιες|προσφατα|προσφατες|τι) )*(?:νεα|ειδησεις|πρωτοσελιδα)(?: (?:υπαρχουν|εχουμε))? ${FOR} `, NEWS],
   [`(?:(?:τα|τις|τους|καποια|καποιες|ολα|ολες|τελευταια|τελευταιες|προσφατα|προσφατες|τι|ποια) )*(?:νεα|νεοτερα|ειδησεις|αρθρα|αναρτησεις|συζητησεις|αποψεις|γνωμες|κριτικες|πληροφοριες|στοιχεια|εξελιξεις|οτιδηποτε|κατι)(?: (?:υπαρχει|υπαρχουν|εχουμε|ειναι))? ${FOR} `],
   [`τι (?:λενε|λεει|λεγεται|γραφουν|γραφεται|γραφτηκε|ειπαν|πιστευουν|πιστευει|γινεται|εγινε|συμβαινει|παιζει|νεοτερο|καινουριο|καινουργιο)(?: (?:ο κοσμος|οι αλλοι|οι ανθρωποι|ολοι|στο ιντερνετ|υπαρχει))? ${FOR} `], ['(?:τι|ποιος|ποια|ποιο|ποιοι) (?:ειναι|ηταν) (?=(?:ο|η|το|οι|τα|ενας|μια|ενα) |\\S+(?: \\S+){0,3}$)'],
 ].map(([re, sources]) => [say('^' + re), sources]);
@@ -42,5 +45,6 @@ export function understood(text) {
   const phrases = (two || [s]).flatMap(x => x.split(',')).map(x => { s = x.trim(); if (asked || two) edge(); return s; }).filter(Boolean).slice(0, 6); if (!phrases.length || (!two && !asked && !days && phrases.join(', ') === was)) return null;
   if (!two && !asked && !days) return null; return { phrases, prefer, days, sources: /[α-ωά-ώ]/i.test(phrases.join('')) ? null : sources };
 }
+const WHERE = { github: ' on GitHub', openalex: ' in papers', hackernews: ' in the news and in public posts', federalregister: ' in the US Federal Register' };
 /** Says what was made of the sentence. */
-export const heard = ({ phrases, prefer, days, sources }) => `Looks for ${phrases.map(p => `“${p}”`).join(' and ')}${days ? ` from the last ${days === 1 ? 'day' : days % 365 === 0 ? (days === 365 ? 'year' : `${days / 365} years`) : days % 30 === 0 ? (days === 30 ? 'month' : `${days / 30} months`) : days === 7 ? 'week' : `${days} days`}` : ''}${sources ? (sources[0] === 'github' ? ' on GitHub' : ' in papers') : ''}${prefer.length ? `, better if it mentions ${prefer.map(p => `“${p}”`).join(', ')}` : ''}. The sources look for these words side by side. Put a sentence in quotes to keep it as it is.`;
+export const heard = ({ phrases, prefer, days, sources }) => `Looks for ${phrases.map(p => `“${p}”`).join(' and ')}${days ? ` from the last ${days === 1 ? 'day' : days % 365 === 0 ? (days === 365 ? 'year' : `${days / 365} years`) : days % 30 === 0 ? (days === 30 ? 'month' : `${days / 30} months`) : days === 7 ? 'week' : `${days} days`}` : ''}${sources ? WHERE[sources[0]] : ''}${prefer.length ? `, better if it mentions ${prefer.map(p => `“${p}”`).join(', ')}` : ''}. The sources look for these words side by side. Put a sentence in quotes to keep it as it is.`;

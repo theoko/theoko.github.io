@@ -12,8 +12,8 @@ export const view = (results, marks = {}) => ({ all: results.filter(r => marks[r
 
 /** One run added to the ledger: { source: { runs, found, silent: runs in a row without an answer, empty: runs in a row that found nothing, last } }. */
 export function tally(ledger, run) {
-  if (run.lanes.every(l => !l.found && l.errors.length)) return ledger || {}; // no source answered, so the connection was at fault
-  const out = { ...ledger }; for (const l of run.lanes) { const o = out[l.id] || { runs: 0, found: 0, silent: 0, empty: 0, last: null }, dead = !l.found && l.errors.length > 0; out[l.id] = { runs: o.runs + 1, found: o.found + l.found, silent: dead ? o.silent + 1 : 0, empty: l.found ? 0 : dead ? o.empty : o.empty + 1, last: l.found ? run.at.slice(0, 10) : o.last }; } return out;
+  const asked = run.lanes.filter(l => !l.idle); if (asked.every(l => !l.found && l.errors.length)) return ledger || {}; // no source answered, so the connection was at fault
+  const out = { ...ledger }; for (const l of asked) { const o = out[l.id] || { runs: 0, found: 0, silent: 0, empty: 0, last: null }, dead = !l.found && l.errors.length > 0; out[l.id] = { runs: o.runs + 1, found: o.found + l.found, silent: dead ? o.silent + 1 : 0, empty: l.found ? 0 : dead ? o.empty : o.empty + 1, last: l.found ? run.at.slice(0, 10) : o.last }; } return out;
 }
 /** A row for each source of the subject, the most useful first, with advice only when several runs or marks stand behind it. */
 export function worth(ledger = {}, marks = {}, sources = []) {

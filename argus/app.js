@@ -6,7 +6,7 @@ import { checkUrl } from './guard.js';
 import { ERRORS, SOURCES, fold as plain, keyOf, run, score, shorten } from './engine.js';
 import { groups } from './groups.js';
 import { ADVICE, again, hints, mark, tally, view, worth } from './learn.js';
-import { AGES, EMPTY, clean, cleared, fromForm, letters, narrowed, read, readingList, save, saved, still, toToml } from './manifest.js'; import { heard, understood } from './sentence.js'; import { nearby } from './nearby.js';
+import { AGES, EMPTY, clean, cleared, fromForm, letters, narrowed, read, readingList, save, saved, still, toToml, widened } from './manifest.js'; import { heard, understood } from './sentence.js'; import { nearby } from './nearby.js';
 import { PRESETS } from './presets.js';
 import { eye, fly, watch } from './eyes.js';
 import { hold } from './hold.js';
@@ -24,6 +24,8 @@ import { ago, bare, brought, cut, dated, day, deaf, forget, listed, noted, recal
 const KEY = 'argus:v1', store = { get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch { return false; } } };
 let data = store.get(), last = null, lastOf = null, page, sweep = false, redraw = null; data.known ||= {}; data.saved = saved(data.saved);
 // The version before opened its first example for everybody. Whoever kept nothing of it did not ask for it, and begins at the start screen.
+// Subjects that asked every source ask the new ones too. It happens once, so that a source can be left out again.
+if (!(data.eyes >= 10)) { data.saved = Object.fromEntries(Object.entries(data.saved).map(([k, t]) => [k, widened(t)])); for (const k of ['manifest', 'mine']) if (data[k]) data[k] = widened(data[k]); data.eyes = 10; }
 if (!data.v) { if (data.manifest === PRESETS[0][1] && !Object.keys(data.marks?.[PRESETS[0][0]] || {}).length) data.manifest = ''; data.v = 2; }
 // page: the subject whose results are on the screen, ALL for all of them, null on the start screen. going: the searches that run now, by the name of their subject. Several can, and each one shows what it brings only on its own page.
 const ALL = Symbol('all'), going = new Map(), SOON = 5000;
@@ -244,5 +246,7 @@ const wakes = $('#fWake'); wakes.checked = !data.asleep; wakes.onchange = () => 
 pills(); if (first()) form(EMPTY); else if (box.value) { const m = parse(); form(m); if (m) say(m.name, m); }
 for (const [n, x] of await recall()) seen.set(n, { ...x, last: { ...x.last, results: rejoined(x.last.results) } });
 addEventListener('hashchange', () => route(true)); route();
+// A link such as /argus/?q=news about coffee, from tSearch, searches at once.
+const wish = new URLSearchParams(location.search).get('q')?.trim().slice(0, 120); if (wish) { history.replaceState(null, '', location.pathname + '#new'); route(); F.phrases.value = wish; for (const type of ['input', 'change']) F.phrases.dispatchEvent(new Event(type)); $('#form').requestSubmit(); }
 // Words that were typed and not searched wait on the start screen. Only they are written, because another tab may have stored newer results.
 addEventListener('pagehide', () => { if (box.value && !known(box.value)) store.set({ ...store.get(), mine: box.value }); });

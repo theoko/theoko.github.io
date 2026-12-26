@@ -40,6 +40,10 @@ export const AGES = [[7, 'Last week'], [30, 'Last month'], [90, 'Last 3 months']
 export const save = (saved, name, text) => Object.fromEntries([[name, text], ...Object.entries(saved || {}).filter(([k]) => k !== name)].slice(0, 12));
 export const saved = v => Object.fromEntries(Object.entries(v && typeof v === 'object' && !Array.isArray(v) ? v : {}).filter(([, t]) => typeof t === 'string' && t).slice(0, 12));
 
+/** Subjects that were saved with every source there was, before Argus had more of them, ask the new ones too. Those that somebody narrowed down stay as they are. */
+const EIGHT = ['hackernews', 'github', 'openalex', 'crossref', 'stackoverflow', 'bluesky', 'wikipedia', 'archive'];
+export const widened = text => String(text).replace(`use = ${list(EIGHT)}`, () => `use = ${list(Object.keys(SOURCES))}`);
+
 /** The results as a reading list for a person or for an assistant such as Claude: Argus finds, the reader judges. */
 export function readingList(last, m, { only = last.results, most = 40 } = {}) {
   const line = s => String(s || '').replace(/[<>`]/g, ' ').replace(/\s+/g, ' ').trim(), rows = only.slice(0, most);
