@@ -2,6 +2,21 @@
 
 Newest first.
 
+## 4.23.0 (2026-12-26)
+
+- teddyOS finds files by what they are about together with their kind and their time: "pdfs about taxes from last year", "invoices from March", "what did I write about Teddy", «ποια αρχεία λένε για ενοίκιο». Before, the kind and the time were looked for as words
+- A month or a year in the name of a file or of its folder counts as its time too, because a copied file has a new date
+- The same paper is found under its other names, and in the other language: CV, resume and βιογραφικό, invoice and τιμολόγιο, lease and μισθωτήριο. The page says what else it looked for
+- A Greek word finds a name that is written with Latin letters: «βιογραφικό» finds "viografiko_2025.pdf", and the other way round
+- More times: "from March to May", "last night", "on 12 December", "25/12/2025", "Christmas 2024", "last summer", "3 weeks ago", «από προχθές», «από πέρσι το καλοκαίρι»
+- "The 5 biggest videos", "three newest photos", "files that start with IMG", "files ending in final" and "files without extension" are understood
+- New: "what can I delete" shows installers, unfinished downloads, archives that are unpacked beside them, second copies, empty files and large old files. The page deletes nothing
+- New: "what do I have to do" collects the empty boxes and the TODOs of your notes and code, and "how many words are in my notes" and "how many lines of code do I have" count them
+- "Rename my photos" and "delete old files" say plainly that the page cannot change files, and show the ones that are meant
+- A request in Greek has its whole answer in Greek
+- Without a folder, a question that needs one offers to choose it
+- Of 92 requests about files that were tried, teddyOS understood 7 before and understands 85 now. "Compare two files" and "broken files" are among those that it still takes for words to look for
+
 ## 4.22.0 (2026-12-26)
 
 - Argus understands a question, in English and in Greek. "Does coffee affect sleep?" was looked for word by word, and hardly any text says it like that. Now it looks for texts that say both "coffee" and "sleep", wherever the words stand, in all ten sources: «κάνει κακό ο καφές στον ύπνο;», "effects of caffeine on sleep quality in teenagers", "alternatives to Notion", "best laptop for students", "why do cats purr"

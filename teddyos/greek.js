@@ -18,3 +18,11 @@ export function inEnglish(text) {
   const food = FOOD.find(([, re]) => re.test(low))?.[0]; if (NEAR.test(low)) return `${food || 'food'} near me`; if (RECIPE.test(low) && (food || /συνταγ|μαγειρ|ψην/.test(low))) return food ? `${food} recipe` : 'recipe'; if (ORDER.test(low)) return `${food || 'food'} delivery`; if (OPEN.test(low)) return 'open now';
   return HELP.find(([, re]) => re.test(low))?.[0] || '';
 }
+
+const WHERE = { linkedin: 'LinkedIn', whatsapp: 'WhatsApp', email: 'email' };
+/** The sentences of intent.js for a request that was written in Greek. */
+export const summary = i => (i.kind === 'message' ? `Θέλεις βοήθεια για να απαντήσεις ${i.channel === 'email' ? 'σε email' : `στο ${WHERE[i.channel]}`}. Ένα AI γράφει ένα πρόχειρο και το στέλνεις πάντα εσύ.` : i.kind === 'task' ? 'Αυτό μπορείς να το ζητήσεις από ένα AI με απλά λόγια.' : i.options.some(o => o.kind === 'message') ? 'Θέλεις βοήθεια για να απαντήσεις σε μηνύματα. Πού είναι; Τίποτα δεν στέλνεται χωρίς εσένα.' : 'Τι θέλεις να κάνεις;');
+export const label = o => (o.kind === 'message' ? `Απάντηση ${o.channel === 'email' ? 'σε email' : `στο ${WHERE[o.channel]}`} με AI` : o.kind === 'project' ? `Δουλειά στο «${o.about || 'project'}»` : o.kind === 'task' ? 'Βοήθεια με αυτό που έγραψα' : 'Απλή αναζήτηση');
+export const under = o => ({ project: 'Ανοίγει ό,τι χρειάζεται για αυτόν τον φάκελο', task: 'Ρώτα ένα AI με απλά λόγια', lookup: 'Ψάχνει στον οδηγό και στο web' })[o.kind];
+/** What the desktop does with each of the five kinds of requests, as index.html says it in English. */
+export const THERE = { messages: 'Το WhatsApp ή το LinkedIn ανοίγει σε δικό του παράθυρο και το AI που χρησιμοποιείς γράφει ένα πρόχειρο. Το στέλνεις εσύ.', projects: 'Ο φάκελος ανοίγει σε ένα AI, στα αρχεία ή σε τερματικό. Ένα project στο GitHub κατεβαίνει πρώτα.', files: 'Με ένα κλικ το αρχείο ανοίγει στη δική του εφαρμογή. Ημερομηνίες και μεγέθη τα ρωτάς προς το παρόν μόνο σε αυτή τη σελίδα.', questions: 'Ψάχνει στα ίδια μέρη, και μια σελίδα από το web ανοίγει στον browser.', web: 'Ο browser ανοίγει με αυτή την αναζήτηση.' };
