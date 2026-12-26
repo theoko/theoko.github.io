@@ -3,6 +3,8 @@ import { $, $$, h, fill, toast, download } from '../assets/lib/dom.js';
 import { toCsv } from '../assets/lib/csv.js';
 import { loadData } from '../assets/lib/data.js';
 import { dataTable } from '../assets/lib/table.js';
+import { answerBox, nothing } from './ask-box.js';
+import { close, fits, say } from './ask.js';
 import { filter, groupName, hostOf, month, moves, ranked, regions, since, table } from './logic.js';
 import { picksOf } from './site.js';
 import { groups, hung, many, named, nf, outside, shares, siteView, span, strip, tongue } from './view.js';
@@ -26,11 +28,16 @@ function show(l) { clearTimeout(typing); picks = l; draw(true); if (l.length) { 
 function hang(l) {
   const names = hung(l, share, link, shown ? '' : ' first'), n = $$('ul li', names).length;
   fill($('#wall'), l.length ? [names, l.length > n && h('a', { class: 'btn', href: '#list' }, `${nf(l.length - n)} more in the list`)]
-    : h('div', { class: 'empty' }, h('p', {}, 'No site fits. ', tongue($('#text').value) ? ['Most names here are in Latin letters: write Chania for ', h('span', { lang: 'el' }, 'Χανιά'), '.'] : 'Take a wider place, or look the address up in the whole report.'), h('a', { class: 'btn', href: '#lookup' }, 'Look up any site')));
+    : $('#answer').hidden && nothing($('#text').value, close(rows, $('#text').value), { el: Boolean(tongue($('#text').value)), write, lookup }));
 }
+/** Another text in the field, as if somebody had written it. */
+function write(text) { $('#text').value = text; draw(); }
+function lookup(site) { $('#address').value = site; $('#look').requestSubmit(); $('#lookup').scrollIntoView(); }
+/** A question gets its answer above the names, in the language it was asked in. */
+function answer(f) { const box = $('#answer'), r = say(rows, data, f); box.hidden = !r; box.lang = f.q?.el ? 'el' : 'en'; fill(box, r && answerBox(r, { el: f.q.el, show, write })); }
 function front(o) {
-  const l = list = filter(rows, o), m = moves(l), n = f => nf(l.filter(f).length); hang(l);
-  $('#told').textContent = l.length < rows.length ? `${nf(l.length)} of ${many(rows.length, 'site')}` : many(l.length, 'site'); $('#told').className = l.length < rows.length ? '' : 'all'; for (const id of ['save', 'said', 'how']) $('#' + id).hidden = !l.length;
+  const f = fits(rows, o), l = list = f.rows, m = moves(l), n = f => nf(l.filter(f).length); answer(f); hang(l);
+  $('#told').textContent = l.length < rows.length ? (f.q?.el ? `${nf(l.length)} από ${nf(rows.length)} sites` : `${nf(l.length)} of ${many(rows.length, 'site')}`) : many(l.length, 'site'); $('#told').className = l.length < rows.length ? '' : 'all'; for (const id of ['save', 'said', 'how']) $('#' + id).hidden = !l.length;
   fill($('#said'), `${many(l.length, 'news site')}: ${n(r => r.group === 1)} in the top 1,000, ${n(r => r.place)} about one town or region. “Top 1,000” means the 1,000 most opened sites of any kind in Greece in ${named(data.month)}.`);
   fill($('#rows'), l.length > 0 && dataTable(COLS, l, { limit: 50 }));
   fill($('#moved'), m.up.length + m.down.length + m.fresh.length ? [moved('Opened more', m.up, r => `up ${groups(r)}, now ${groupName(r.group)}`), moved('Opened less', m.down, r => `down ${groups(r)}, now ${groupName(r.group)}`), moved('Not in the report a year ago', m.fresh, r => `now ${groupName(r.group)}`)] : h('p', { class: 'muted' }, 'None of these sites moved by a whole group.'));
@@ -47,6 +54,7 @@ function draw(step = false) {
 
 const option = (v, t) => h('option', { value: v }, t);
 function lists() {
+  if (/^el/.test(navigator.language)) $('#text').placeholder = 'Καθημερινή, Χανιά, αθλητικά';
   $('#place').append(option('-', `not local (${nf(rows.filter(r => !r.place).length)})`), ...regions(rows).map(g => h('optgroup', { label: g.name }, option(g.name, `${g.name}, all (${g.n})`), g.places.filter(p => p[0] !== g.name).map(([p, n]) => option(p, `${p} (${n})`)))));
   const by = {}, from = k => nf(rows.filter(r => r.from === k).length); for (const r of rows) if (r.about) by[r.about] = (by[r.about] || 0) + 1; $('#about').append(option('-', `general news (${nf(filter(rows, { about: '-' }).length)})`), ...Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, n]) => option(k, `${k} (${n})`)));
   $('#month').textContent = named(data.month); $('#world').textContent = data.world ? 'Where that is the same, the site in the higher group of the worldwide report comes first. Sites with the same numbers share a rank.' : 'Sites with the same average share a rank.';
