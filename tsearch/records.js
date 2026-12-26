@@ -72,6 +72,8 @@ const GREECE = [
 const re = l => new RegExp(`(?<![\\p{L}\\d])(?:${l})(?![\\p{L}\\d])`, 'u'), HOW = Object.fromEntries(Object.entries(BY).map(([k, l]) => [k, re(l)])), ready = l => l.map(([by, what, only, ...x]) => ({ by: by.split(' '), what: re(what), whole: new Set(what.split('|').flatMap(w => w.split(' '))), only: only && re(only), extra: new Set((only || '').split('|').flatMap(w => w.split(' '))), x })), ROWS = ready(WORLD), HOME = ready(GREECE);
 const HERE = re('greece|greek|ελλαδα|ελλαδασ|ελλαδοσ|ελληνικ(?:οσ|η|ο|ου|ησ)'), FILL = new Set('what whats which who is are the τον την τη τουσ τισ a an of in on by s world worlds earth planet ever known recorded alive living all name has have area size with to does do it that there currently now today record land surface global universe τι ποιο ποια ποιοσ ποιου ποιουσ ειναι το η ο τα οι του τησ των στον στην στη στο στα σε με κοσμο κοσμου κοσμοσ γη γησ πλανητη πλανητησ υπαρχει ολου ολων ποτε εχει εχουν εκταση μεγεθοσ σημερα και πιο λεγεται ονομα παγκοσμιωσ που καταγραφηκε εχει καταγραφει μετρηθηκε καταγεγραμμενη ρεκορ'.split(' '));
 
+/** What was asked, as the line over the answer: without “what is the”, and with the capital letter of a country. */
+const named = s => { const x = s.replace(/^(?:what|which)(?:['’]?s| is| are) (?:the )?|^(?:ποι(?:ος|α|ο|οι|ες) (?:είναι|ειναι)) (?:ο |η |το |οι |τα )?/iu, '').replace(/(?<!\p{L})(?:greece|greek|ελλάδ(?:α|ας|ος)|ελλαδ(?:α|ας|ος))(?!\p{L})/gu, w => w[0].toUpperCase() + w.slice(1)); return x[0].toUpperCase() + x.slice(1); };
 /** The answer to "largest country", "πιο βαθιά λίμνη", in the shape of basics.js, or null. */
 export function records(text) {
   const shown = String(text).trim().replace(/[?;!.\u037e]+$/, '').replace(/\s+/g, ' ').trim(), s = fold(shown).replace(/['’]s\b/g, ' s').replace(/[,"“”«»()]/g, ' ').replace(/\s+/g, ' ').trim(); if (s.length < 8 || s.length > 90) return null;
@@ -80,7 +82,7 @@ export function records(text) {
     const by = r.by.find(k => hows.includes(k)); if (!by || !r.what.test(s) || (r.only && !r.only.test(s))) continue;
     // Every word has to be read, or the question is about something narrower: "in Africa", "with a pool".
     const left = s.replace(/^(?:which|what) country (?:has|have)|^ποια χωρα εχει|^country with|^χωρα με/, ' ').replace(HOW[by], ' ').replace(home ? HERE : /$^/, ' ').split(' ').filter(w => w && !r.whole.has(w) && !r.extra.has(w) && !FILL.has(w)); if (left.length || (!r.only && /(?<![\p{L}])(?:land|ξηρασ|στεριασ)(?![\p{L}])/u.test(s) && r.by.some(k => ['fast', 'tall'].includes(k)) && /animal|ζωο/.test(s) && by === 'fast')) continue;
-    return { el, label: el ? 'ΡΕΚΟΡ' : 'RECORD', ask: shown[0].toUpperCase() + shown.slice(1), answer: t(r.x[0]), lines: [t(r.x[1])], source: r.x[2] };
+    return { el, label: el ? 'ΡΕΚΟΡ' : 'RECORD', ask: named(shown), answer: t(r.x[0]), lines: [t(r.x[1])], source: r.x[2] };
   }
   return null;
 }
