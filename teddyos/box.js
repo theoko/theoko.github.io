@@ -61,6 +61,16 @@ const jobs = {
         if (!b.sum && called) none.push(f.path); if (b.sum || b.due) { let key = text.length; for (let i = 0; i < text.length; i++) key = Math.imul(key, 31) + text.charCodeAt(i) | 0; list.push({ path: f.path, ...b, key: text.length + ':' + key, page: b.sum ? pageAt(f.pages, b.sum.line) : 0, duePage: b.due ? pageAt(f.pages, b.due.line) : 0 }); } } catch { /* it is gone or cannot be read */ } })); }
     return { list, none: none.sort(), read: Math.min(done, l.length) - late, of: l.length, late };
   },
+  // The days that files name and that lie ahead of today, and the last one before it. A paper that says that it was paid is not waited for.
+  async dates(paths, words, today, first, most, told) {
+    const mine = ++query, want = new Set(paths), l = files.filter(f => want.has(f.path) && !f.shut && !f.why && !CODE.test(f.name) && !/\\.log$/i.test(f.name)), about = words.length ? things(words) : [], list = [], end = Date.now() + most; let done = 0, late = 0, last = null; const paid = [];
+    for (; done < l.length && Date.now() < end; done += 20) { if (mine !== query) return null; told(done); await Promise.all(l.slice(done, done + 20).map(async f => {
+      try { if (f.paper && f.text === undefined) { late++; return; } let text = null; const all = async () => (text ??= f.paper ? f.text : await f.file.text()), days = f.days || (f.days = calls(f.name, await all(), f.file.lastModified, first)); if (!days.length) return;
+        const left = about.filter(x => !named(x, f.path)), rows = left.length ? (await all()).split('\\n') : [], some = left.length && says(left, await all()), b = /\\.(?:ics|vcf)$/i.test(f.name) ? {} : f.bill || (f.bill = bill(await all(), first));
+        for (const d of days) { const near = !left.length || says(left, d.text) ? 2 : Number(!/\\.(?:ics|vcf|csv)$/i.test(f.name) && Boolean(says(left, rows.slice(Math.max(0, d.line - 4), d.line + 2).join('\\n')))), x = { ...d, path: f.path, page: pageAt(f.pages, d.line), near }; if (!near && !some) continue; const due = b.due?.day === d.day; if (due && b.paid && !b.due.ends) { paid.push(d.day); continue; } if (due && b.sum) x.sum = b.sum;
+          if (d.yearly || d.repeat || (d.until || d.day) >= today) { if (list.length < 5000) list.push(x); } else if (near && (!last || d.day > last.day)) last = x; } } catch { /* it is gone or cannot be read */ } })); }
+    return { list, last, paid, read: Math.min(done, l.length) - late, of: l.length, late };
+  },
   async out(address) { try { await fetch(address, { mode: 'no-cors', cache: 'no-store' }); return 'open'; } catch { return 'closed'; } },
 };
 port.onmessage = async ({ data: { id, job, args } }) => { try { port.postMessage({ id, value: await jobs[job](...args, n => port.postMessage({ id, told: n })) }); } catch (e) { port.postMessage({ id, error: e.message }); } }; port.postMessage({ ready: true });`;
@@ -71,8 +81,8 @@ export const reading = (pdf, files) => `const { readFile } = (() => { const { re
 const apart = (text, names) => `const { ${names} } = (() => {\n${bare(text)}\nreturn { ${names} }; })();\n`;
 /** photo.js, which finds when and where a picture was taken. */
 export const seeing = photo => apart(photo, 'shots');
-/** measure.js, versus.js, alike.js and bills.js, which look inside a file for what its name does not say. */
-export const probing = (measure, versus, alike, bills) => apart(measure, 'gauges, flaws') + apart(versus, 'diff, twin, folders, hunt, extent') + apart(alike, 'looks') + apart(bills, 'bill');
+/** measure.js, versus.js, alike.js, bills.js and dates.js, which look inside a file for what its name does not say. */
+export const probing = (measure, versus, alike, bills, dates) => apart(measure, 'gauges, flaws') + apart(versus, 'diff, twin, folders, hunt, extent') + apart(alike, 'looks') + apart(bills, 'bill, days') + apart(dates, 'calls');
 /** The page inside the frame. `code` is the text of engine.js, of topic.js, of photo.js and of the readers, without anything that they would have to load. */
 export const page = code => `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'"><script type="module">${(bare(code) + INSIDE).replace(/<\/(?=script)/gi, '<\\/')}</script>`;
 
@@ -83,5 +93,5 @@ export async function box(code) {
   const ask = (job, args, said) => new Promise((ok, no) => { wait.set(++n, { ok, no, said }); port1.postMessage({ id: n, job, args }); });
   return { take: (list, said) => ask('take', [list], said), papers: said => ask('papers', [], said), search: (question, limit = 10) => ask('search', [question, limit]), deep: (question, seen, limit = 10, most = 8000) => ask('deep', [question, limit, seen, most]), open: (path, line = 0) => ask('open', [path, line]), out: address => ask('out', [address]), same: (paths, said) => ask('same', [paths], said), about: (words, first = [], most = 8000) => ask('about', [words, first, most]), tally: (paths, said) => ask('tally', [paths], said), todos: paths => ask('todos', [paths]), shots: (paths, said) => ask('shots', [paths], said),
     gauges: (paths, said) => ask('gauges', [paths], said), flaws: (paths, said) => ask('flaws', [paths], said), looks: (paths, said) => ask('looks', [paths], said), two: (a, b) => ask('two', [a, b]), sides: (a, b, said) => ask('sides', [a, b], said), counts: path => ask('counts', [path]), hunts: (what, paths, words, said) => ask('hunts', [what, paths, words], said),
-    bills: (paths, kinds, words, most, said) => ask('bills', [paths, kinds, words, MONTHFIRST, most], said) };
+    bills: (paths, kinds, words, most, said) => ask('bills', [paths, kinds, words, MONTHFIRST, most], said), dates: (paths, words, today, most, said) => ask('dates', [paths, words, today, MONTHFIRST, most], said) };
 }
