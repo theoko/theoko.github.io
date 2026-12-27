@@ -48,7 +48,8 @@ const largest = (s, i) => s.replace(/^The largest is ([^:]+): /, `Its largest ${
  */
 export function brief(doc, { old = null, el = false, fresh = [], known = overview(doc, old) } = {}) {
   const t = (en, gr) => (el ? gr : en), c = coin(doc), used = new Set(), groups = [], greek = id => TOLD.find(y => y[0] === id)?.[3] || NAMES[id], keep = x => { used.add(x.s); return x; };
-  const lines = KEY.map(id => take(id, doc)).filter(x => x?.spans.length), rows = lines.length ? { head: ['', t('Now', 'Τώρα'), t('Before', 'Πριν'), t('Change', 'Αλλαγή')], list: lines.map(x => lineOf(x, c, el)) } : null;
+  // A line whose last number is older than the report has nothing for "Now".
+  const last = doc.tags?.end, lines = KEY.map(id => take(id, doc)).filter(x => x?.spans.length && !(last && x.spans[0].now.col.end < last - 8 * 864e5)), rows = lines.length ? { head: ['', t('Now', 'Τώρα'), t('Before', 'Πριν'), t('Change', 'Αλλαγή')], list: lines.map(x => lineOf(x, c, el)) } : null;
   const what = describes(doc).find(x => x.s.length < 300) || null; if (what) used.add(what.s); const ask = partQuestion(doc), cut = ask && reply(asked(ask), doc);
   // Why it moved: one sentence for the sales and one for each line that made the difference.
   const why = []; for (const id of ['revenue', 'gross', 'cogs', 'opex', 'opinc', 'netinc']) { const l = ALL.find(x => x.id === id), all = l ? whys(doc, { line: l, words: [], look: l.look || [] }, 40) : [], own = all.filter(y => /management|results of operations|discussion/i.test(y.head)), y = best(own.length ? own : all, used); if (y && why.length < 4) why.push({ ...keep(y), id: '', name: '', more: 0 }); }

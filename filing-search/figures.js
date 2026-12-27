@@ -46,13 +46,20 @@ function agreed(col, votes, words) {
   return col && col.months === top.months && col.end != null && Math.abs(col.end - top.end) < WEEK ? col : { months: top.months, year: new Date(top.end).getUTCFullYear(), end: top.end, name: col?.name || words.join(' ').replace(/\s+/g, ' ').trim() };
 }
 /** Every row of a report whose columns are clear: { rows: [{ label, head, unit, part, table: the number of its table, cells: [{ v, pct, col }] }], unclear }. */
+/** "Borrowings (including borrowings of the entities without recourse to ... of $50 and $166)" is called "Borrowings". */
+const LONG_ASIDE = / ?\((?:including|net of|of which)\b[^()]*\)( ?)/gi;
+/** The cells of a line without the number of its note. Companies outside America have a column for it, and only some of the lines have one. */
+function without(cells, above) {
+  if (cells.length < 4 || !above.some(l => l.some(c => /^notes?$/i.test(c)))) return cells; const years = Math.max(...above.map(l => l.filter(c => YEAR.test(c)).length)), at = cells.findIndex((c, i) => i && figure(c));
+  return years && at > 0 && cells.length - at === years + 1 && /^\d{1,2}$/.test(cells[at]) ? cells.filter((c, i) => i !== at) : cells;
+}
 export function rowsOf(doc) {
   const rows = [], marks = marked(doc); let unclear = 0; for (const [table, t] of (doc.tables || []).entries()) {
     let above = [], data = false, part = '', run = []; const wait = [], blocks = new Map(); for (const line of t.rows) {
-      const cells = line.map(bare);
+      const cells = without(line.map(bare), above);
       if (headish(cells)) { if (data) { above = []; data = false; } above.push(cells); continue; }
       const nums = [], label = []; for (const c of cells) { const f = figure(c); if (f && (label.length || nums.length)) nums.push(f); else if (!nums.length) label.push(c); else nums.push(null); }
-      percents(nums, run); if (!nums.length) { if (!data && cells.every(c => NOTE.test(c) || c.length < 60) && cells.length > 1) above.push(cells); else part = cells.join(' ').replace(/:$/, ''); continue; } data = true; const name = label.join(' ').replace(/\s*\.{3,}\s*$/, '').trim(); if (!/\p{L}{2}/u.test(name)) continue;
+      percents(nums, run); if (!nums.length) { if (!data && cells.every(c => NOTE.test(c) || c.length < 60) && cells.length > 1) above.push(cells); else part = cells.join(' ').replace(/:$/, ''); continue; } data = true; const name = label.join(' ').replace(/\s*\.{3,}\s*$/, '').replace(LONG_ASIDE, (a, b) => (a.length > 60 ? b : a)).trim(); if (!/\p{L}{2}/u.test(name)) continue;
       if (nums.includes(null)) { unclear++; continue; } if (!blocks.has(above)) blocks.set(above, {}); const n = nums.length, block = blocks.get(above)[n] ||= { words: heads(above, n), votes: Array.from({ length: n }, () => new Map()) }; wait.push({ name, part, nums, block });
       if (marks.size) nums.forEach((f, i) => { if (!/\d/.test(f.s)) return; const l = (marks.get(`${name}|${digits(f.s)}`) || []).filter(x => x.pct === f.pct), of = new Set(l.map(x => `${x.months}|${x.end}`)); if (of.size !== 1) return; const [k] = of, v = block.votes[i].get(k) || { n: 0, whole: 0, months: l[0].months, end: l[0].end }; v.n++; if (l.some(x => !x.parts.length)) v.whole++; block.votes[i].set(k, v); });
     }
