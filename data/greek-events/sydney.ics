@@ -30,19 +30,6 @@ DESCRIPTION:Bilingual Booklets here: https://dcs.goarch.org/goa/dcs/servic
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
-UID:bhirga-dv7i90@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T203000Z
-DTEND:20261227T000000Z
-SUMMARY:Sunday After Christmas – St Stephanos the First Martyr Matins an
- d Divine Liturgy
-LOCATION:St Spyridon Parish\, 72 Gardeners Road Kingsford\, NSW\, 2032 Aus
- tralia
-DESCRIPTION:Parish of Saint Spyridon
-URL:https://stspyridon.org.au/events/sunday-of-the-forefathers-celebration
- -of-st-spyridon-matins-and-divine-liturgy-j7src-x2daw
-END:VEVENT
-BEGIN:VEVENT
 UID:q2u64f-jox9y3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261226T203000Z
@@ -342,6 +329,18 @@ SUMMARY:Sunday after Epiphany\, Matins and Divine Liturgy
 LOCATION:Belmore
 DESCRIPTION:Parish of All Saints
 URL:https://www.allsaints.com.au/
+END:VEVENT
+BEGIN:VEVENT
+UID:ivdkmj-1ab8wqm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T200000Z
+DTEND:20270110T000000Z
+SUMMARY:Sunday After Epiphany// Matins and Divine Liturgy
+LOCATION:St Spyridon Parish\, 72 Gardeners Road Kingsford\, NSW\, 2032 Aus
+ tralia
+DESCRIPTION:Parish of Saint Spyridon
+URL:https://stspyridon.org.au/events/sunday-after-epiphany-matins-and-divi
+ ne-liturgy
 END:VEVENT
 BEGIN:VEVENT
 UID:1t8e9qw-ejmb4a@greek-community-events
