@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 4.78.0 (2026-12-27)
+
+- teddyOS answers what is coming up: “what do I have on Friday”, “when is my flight to Rome”, “how many days until my exam”, “birthdays in March”, «τι έρχεται», «επόμενα ραντεβού». It reads the days that your notes, documents, calendar files and address books name, and shows each with its sentence, its file and its line.
+- It knows what a day is for by the words beside it: an appointment, an exam, travel, a deadline, the end of a contract or a passport, a birthday with the age. Days without such a word stand apart. The day on which an invoice was written does not count, and neither does a bill that says that it was paid.
+- Events of a calendar file that come back every week or month show their next day, and those that were cancelled are left out. The first line of a table says what the days under it are for.
+- Where 10/1 could be January or October and nothing in the file tells, both days are shown. A missing year is said too.
+- The days go into a calendar file, with their hours, or into a spreadsheet.
+- “Upcoming deadlines” and “what expires this year” show every deadline of a file. They showed only one of each.
+
 ## 4.77.0 (2026-12-27)
 
 - Argus plans a day from the places on your list: “Plan a day” on the page of places says which ones fit, in which order and at what time. It goes by opening hours and holidays, the meal hours of the country, daylight, a table that is booked and the way between two places, on foot, by bus or metro, or by car.
