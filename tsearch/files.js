@@ -39,9 +39,22 @@ async function fromWord(b) {
   const z = unzip(b), x = await z.text('word/document.xml'), core = await z.text('docProps/core.xml'); if (!x) throw new FileError('This is no Word document.');
   const text = [...x.matchAll(/<w:p[ >][\s\S]*?<\/w:p>/g)].map(([p]) => { const t = flat([...p.matchAll(/<w:t(?: [^>]*)?>([^<]*)<\/w:t>|<w:(tab|br)\b[^>]*>/g)].map(m => (m[2] ? ' ' : letters(m[1]))).join('')), h = /<w:pStyle w:val="(?:Heading|heading|Title|Überschrift|Titre|berschrift)(\d?)/.exec(p); return t && (h ? `${'#'.repeat(+h[1] || 1)} ${t}` : t); }).filter(Boolean).join('\n\n'); return { title: flat(letters(/<dc:title>([^<]*)</.exec(core)?.[1] || '')), text };
 }
+/** The cells of an OpenDocument table in their places. A cell or a row that stands there many times is written once with its count. */
+function openGrid(x) {
+  const out = [], at = (t, k) => letters(new RegExp(`\\b${k}="([^"]*)"`).exec(t)?.[1] || ''); let n = 0;
+  for (const [, tag, sheet] of x.matchAll(/<table:table\b([^>]*)>([\s\S]*?)<\/table:table>/g)) {
+    const rows = []; for (const [, a, row] of sheet.matchAll(/<table:table-row\b([^>]*[^/])?>([\s\S]*?)<\/table:table-row>/g)) {
+      if (n > MOST) break; const cells = []; for (const [, c, body = ''] of row.matchAll(/<table:(?:covered-)?table-cell\b([^>]*?)(?:\/>|>([\s\S]*?)<\/table:(?:covered-)?table-cell>)/g)) {
+        const kind = at(c, 'office:value-type'), v = kind === 'date' ? at(c, 'office:date-value').slice(0, 10) : kind === 'percentage' ? `${+(at(c, 'office:value') * 100).toFixed(8)}%` : kind === 'currency' ? shown(+at(c, 'office:value'), { sign: { EUR: '€', USD: '$', GBP: '£' }[at(c, 'office:currency')], digits: 2 }) : kind === 'float' ? +at(c, 'office:value') : flat([...body.matchAll(/<text:p\b[^>]*>([\s\S]*?)<\/text:p>/g)].map(m => inner(m[1], 'text')).join(' '));
+        for (let i = Math.min(200 - cells.length, +at(c, 'table:number-columns-repeated') || 1); i > 0; i--) cells.push(v);
+      } while (cells.length && cells.at(-1) === '') cells.pop(); const times = cells.length ? Math.min(1000, +at(a || '', 'table:number-rows-repeated') || 1) : 1; for (let i = 0; i < times; i++) { rows.push(cells); n++; }
+    } out.push({ name: at(tag, 'table:name'), rows });
+  } return out;
+}
 /** OpenDocument: a text as it is, a table row by row under the name of its sheet, a presentation slide by slide. */
 async function fromOpen(b, kind) {
   const z = unzip(b), x = await z.text('content.xml'); if (!x) throw new FileError('This is no OpenDocument file.'); const lines = s => [...s.matchAll(/<text:(h|p)\b[^>]*?(?:\/>|>([\s\S]*?)<\/text:\1>)/g)].map(m => [m[1], flat(inner(m[2] || '', 'text'))]).filter(l => l[1]);
+  if (kind === 'grid') return openGrid(x);
   if (kind === 'ods') { const out = []; let n = 0; for (const [, tag, sheet] of x.matchAll(/<table:table\b([^>]*)>([\s\S]*?)<\/table:table>/g)) { out.push(`# ${letters(/\btable:name="([^"]*)"/.exec(tag)?.[1] || '')}`); for (const [row] of sheet.matchAll(/<table:table-row\b[^>]*[^/]>[\s\S]*?<\/table:table-row>/g)) { if (++n > MOST) break; const l = lines(row).map(c => c[1]); if (l.length) out.push(l.join(', ')); } } return { text: out.join('\n\n') }; }
   if (kind === 'odp') return { slides: [...x.matchAll(/<draw:page\b[^>]*>([\s\S]*?)<\/draw:page>/g)].map(([, s]) => { const own = s.replace(/<presentation:notes\b[\s\S]*?<\/presentation:notes>/g, ''), head = /<draw:frame\b[^>]*\bpresentation:class="title"[^>]*>([\s\S]*?)<\/draw:frame>/.exec(own); return { head: head ? lines(head[1]).map(l => l[1]).join(' ') : '', lines: lines(head ? own.replace(head[0], '') : own).map(l => l[1]) }; }) };
   return { text: lines(x).map(([h, t]) => (h === 'h' ? `# ${t}` : t)).join('\n\n') };
@@ -57,18 +70,25 @@ async function fromSlides(b) {
     out.push({ head, lines });
   } return out;
 }
-/** Which styles of a workbook show a number as a day: Excel keeps a day as the count of days since 1900, and only the style tells. */
-function dayStyles(x) {
-  const own = new Map([...x.matchAll(/<numFmt\b[^>]*>/g)].map(([t]) => [/\bnumFmtId="(\d+)"/.exec(t)?.[1], letters(/\bformatCode="([^"]*)"/.exec(t)?.[1] || '').replace(/"[^"]*"|\[[^\]]*\]|\\./g, '')]));
-  return [...(/<cellXfs\b[^>]*>([\s\S]*?)<\/cellXfs>/.exec(x)?.[1] || '').matchAll(/<xf\b[^>]*>/g)].map(([t]) => { const id = /\bnumFmtId="(\d+)"/.exec(t)?.[1]; return own.has(id) ? /[dy]/i.test(own.get(id)) : (+id >= 14 && +id <= 17) || id === '22'; });
+/** Which styles of a workbook show a number as a day: Excel keeps a day as the count of days since 1900, and only the style tells. `want` asks for something else: 'share' for those that show it as a percentage, 'as' for the money sign and the digits after the point that a style writes. */
+function dayStyles(x, want = '') {
+  const own = new Map([...x.matchAll(/<numFmt\b[^>]*>/g)].map(([t]) => [/\bnumFmtId="(\d+)"/.exec(t)?.[1], letters(/\bformatCode="([^"]*)"/.exec(t)?.[1] || '').replace(want === 'as' ? /\\/g : /"[^"]*"|\[[^\]]*\]|\\./g, '')]));
+  return [...(/<cellXfs\b[^>]*>([\s\S]*?)<\/cellXfs>/.exec(x)?.[1] || '').matchAll(/<xf\b[^>]*>/g)].map(([t]) => { const id = /\bnumFmtId="(\d+)"/.exec(t)?.[1]; if (want === 'share') return own.has(id) ? own.get(id).includes('%') : id === '9' || id === '10'; if (want) { const f = (own.get(id) || '').split(';')[0]; return own.has(id) ? { sign: /[€$£]/.exec(f.replace(/\[\$([^\]-]*)[^\]]*\]/g, '$1'))?.[0] || '', digits: (/[0#]\.(0+)/.exec(f)?.[1] || '').length } : { sign: '', digits: id === '2' || id === '4' ? 2 : 0 }; } return own.has(id) ? /[dy]/i.test(own.get(id)) : (+id >= 14 && +id <= 17) || id === '22'; });
 }
-/** A workbook as text: the name of each sheet as a heading and each row as a line. Days are written 2026-03-14. */
-async function fromSheets(b) {
-  const z = unzip(b), main = await z.text('xl/workbook.xml'); if (!main) throw new FileError('This is no Excel workbook.'); const to = await wires(z, 'xl/workbook.xml'), days = dayStyles(await z.text('xl/styles.xml')), zero = Date.UTC(1899, 11, 30) + (/\bdate1904="(?:1|true)"/.test(main) ? 1462 * 864e5 : 0), day = v => (v >= 1 && v < 2958466 ? new Date(zero + Math.floor(v) * 864e5).toISOString().slice(0, 10) : v), said = x => letters([...x.matchAll(/<t(?: [^>]*)?>([^<]*)<\/t>/g)].map(m => m[1]).join('')), shared = [...(await z.text('xl/sharedStrings.xml')).matchAll(/<si>([\s\S]*?)<\/si>|<si\/>/g)].map(m => said((m[1] || '').replace(/<rPh\b[\s\S]*?<\/rPh>/g, ''))), out = []; let n = 0;
+/** A workbook: { name, rows } for each sheet, a row as its cells in their places. Days are written 2026-03-14. */
+async function book(b) {
+  const z = unzip(b), main = await z.text('xl/workbook.xml'); if (!main) throw new FileError('This is no Excel workbook.'); const to = await wires(z, 'xl/workbook.xml'), styles = await z.text('xl/styles.xml'), days = dayStyles(styles), shares = dayStyles(styles, 'share'), as = dayStyles(styles, 'as'), zero = Date.UTC(1899, 11, 30) + (/\bdate1904="(?:1|true)"/.test(main) ? 1462 * 864e5 : 0), day = v => (v >= 1 && v < 2958466 ? new Date(zero + Math.floor(v) * 864e5).toISOString().slice(0, 10) : v), said = x => letters([...x.matchAll(/<t(?: [^>]*)?>([^<]*)<\/t>/g)].map(m => m[1]).join('')), shared = [...(await z.text('xl/sharedStrings.xml')).matchAll(/<si>([\s\S]*?)<\/si>|<si\/>/g)].map(m => said((m[1] || '').replace(/<rPh\b[\s\S]*?<\/rPh>/g, ''))), out = []; let n = 0;
   for (const [tag] of main.matchAll(/<sheet\b[^>]*>/g)) {
-    const name = letters(/\bname="([^"]*)"/.exec(tag)?.[1] || ''), x = await z.text(to.get(/\br:id="([^"]+)"/.exec(tag)?.[1]) || ''); out.push(`# ${name}`);
-    for (const [, row] of x.matchAll(/<row\b[^>]*[^/]>([\s\S]*?)<\/row>/g)) { if (++n > MOST) break; const cells = [...row.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)].map(([, a, c = '']) => { const v = /<v>([^<]*)<\/v>/.exec(c)?.[1]; return flat(/\bt="s"/.test(a) ? shared[+v] || '' : /\bt="inlineStr"/.test(a) ? said(c) : !/\bt="(?!n")/.test(a) && days[/\bs="(\d+)"/.exec(a)?.[1]] ? day(v) : letters(v || '')); }).filter(Boolean); if (cells.length) out.push(cells.join(', ')); }
-  } return out.join('\n\n');
+    const name = letters(/\bname="([^"]*)"/.exec(tag)?.[1] || ''), x = await z.text(to.get(/\br:id="([^"]+)"/.exec(tag)?.[1]) || ''), rows = []; out.push({ name, rows });
+    for (const [, row] of x.matchAll(/<row\b[^>]*[^/]>([\s\S]*?)<\/row>/g)) { if (++n > MOST) break; const cells = []; for (const [, a, c = ''] of row.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) { const v = /<v>([^<]*)<\/v>/.exec(c)?.[1], style = /\bs="(\d+)"/.exec(a)?.[1], bare = !/\bt="(?!n")/.test(a), to = /\br="([A-Z]+)/.exec(a)?.[1], col = to ? [...to].reduce((n, l) => n * 26 + l.charCodeAt(0) - 64, 0) - 1 : cells.length; if (col > 999) continue; while (cells.length < col) cells.push(''); const t = flat(/\bt="s"/.test(a) ? shared[+v] || '' : /\bt="inlineStr"/.test(a) ? said(c) : bare && days[style] ? day(v) : letters(v || '')); cells.push(bare && t && !days[style] && Number.isFinite(+t) ? { n: +t, t, share: Boolean(shares[style]), as: as[style] } : t); } if (cells.length) rows.push(cells); }
+  } return out;
+}
+/** A workbook as text: the name of each sheet as a heading and each row as a line. */
+const fromSheets = async b => (await book(b)).flatMap(s => [`# ${s.name}`, ...s.rows.map(r => r.map(c => c.t ?? c).filter(Boolean).join(', ')).filter(Boolean)]).join('\n\n');
+/** The sheets of a workbook with their cells in place, for those who count with them: [{ name, rows }], a number as a number, a share as "12%" and an amount of money as "€85.40". */
+const shown = (n, { sign = '', digits = 0 } = {}) => { if (!sign && !digits) return n; const own = (String(n).split('.')[1] || '').length, s = Math.abs(n).toFixed(own <= 2 ? Math.max(own, digits > 1 || sign ? 2 : digits) : Math.min(10, Math.max(own, 4))); return `${n < 0 ? '-' : ''}${sign}${s}`; };
+export async function gridOf(kind, bytes) {
+  if (kind === 'ods') return fromOpen(bytes, 'grid'); return (await book(bytes)).map(s => ({ name: s.name, rows: s.rows.map(r => r.map(c => (typeof c === 'string' ? c : c.share ? `${+(c.n * 100).toFixed(8)}%` : shown(c.n, c.as)))) }));
 }
 async function fromEpub(b) {
   const z = unzip(b), root = /full-path="([^"]+)"/.exec(await z.text('META-INF/container.xml'))?.[1]; if (!root) throw new FileError('This is no EPUB book.'); const opf = await z.text(root), dir = root.includes('/') ? root.replace(/[^/]*$/, '') : '', at = (t, k) => letters(new RegExp(`\\b${k}="([^"]*)"`).exec(t)?.[1] || ''), items = new Map([...opf.matchAll(/<(?:\w+:)?item\b[^>]*>/g)].map(([t]) => [at(t, 'id'), at(t, 'href')])), out = [];
