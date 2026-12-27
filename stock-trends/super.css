@@ -79,6 +79,11 @@ html:has([data-panel="build"]:not([hidden])) { scroll-padding-bottom:104px; } .g
 @media (max-width:374px) { .scale { display:none; } .gbar { min-width:0; } .gbar small { grid-row:1; margin:0; } #saySub { min-height:7.75em; } .inst-marks { min-height:80px; } }
 /* The second row and the tabs go on to the right like the first one, and fade there. */
 @media (max-width:860px) { .subnav > div, .tabs { padding-right:60px; -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent); } }
+/* The parts of an account that its owner writes, and the orders for them. */
+.weights > summary h2 { margin:0; color:var(--fg); } .weights .fields { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; } .weights select { width:100%; } #wadd { width:8em; }
+.wish { width:100%; border-collapse:collapse; } .wish th { text-align:left; font-weight:500; font-size:13.5px; color:var(--muted); padding:0 12px 8px 0; } .wish td { padding:10px 12px 10px 0; border-top:1px solid var(--line); vertical-align:middle; } .wish .who small { display:block; overflow-wrap:anywhere; }
+.wish .pct { display:inline-flex; align-items:center; gap:6px; } .wish .pct input { width:5.2em; text-align:right; } .wish :is(.now,.then) { font-variant-numeric:tabular-nums; white-space:nowrap; } .wish .todo small { white-space:nowrap; }
+@media (max-width:700px) { .weights .fields { grid-template-columns:minmax(0,1fr); } .wish thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } .wish, .wish tbody { display:block; } .wish tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 14px; padding:12px 0; border-top:1px solid var(--line); } .wish td { border:0; padding:0; } .wish .want { grid-column:2; grid-row:1; justify-self:end; } .wish .todo { grid-column:1 / -1; } .wish :is(.now,.then)::before { content:attr(data-h) " "; color:var(--muted); } .wish .now { grid-row:3; } .wish .then { grid-row:3; justify-self:end; } }
 /* A low window, such as a phone on its side or a page enlarged four times: nothing stays in the way. */
 @media (max-height:420px) { .site-bar, .summary-bar { position:static; } html { scroll-padding-top:12px; } }
 @media (min-width:861px) and (max-width:1000px) { .site-nav a { padding:0 10px; } }

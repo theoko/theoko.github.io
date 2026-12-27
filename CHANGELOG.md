@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 4.74.0 (2026-12-27)
+
+- Stock Trends counts how many shares to buy and sell so that each has the part of the money that you want. Open the positions file of your broker under Portfolio, “Your account”, and press “How much to buy and sell”.
+- Write a part for each share, or press “The same for all”. You can add a share that you do not own yet, put in new money, take some out, only buy with the new money and sell nothing, count in whole shares, and leave out small orders.
+- It says what stays in cash and what the sales gain against what you paid. It warns when a sale would leave a call that you sold without its shares, and when a loss may not count in a US tax return. The list can be downloaded. Nothing is ordered from the page, and it is no advice.
+- The search answers “rebalance my portfolio”, “what is rebalancing” and “how often should I rebalance?”. tSearch knows the first one too, and leads “how did my trades do” to the page that answers it.
+
 ## 4.73.0 (2026-12-27)
 
 - GetMyCoat has a page “Ready for tonight?”, for the time before the first guest comes. It opens from the desk and from “Tonight” as long as no coat has come, or when you write “are we ready for tonight?” or «είμαστε έτοιμοι για απόψε;» in the search of the desk.

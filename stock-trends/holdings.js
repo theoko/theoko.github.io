@@ -1,5 +1,5 @@
 // What is in an account: how large each position is, what the options oblige to, and what deserves a look. No DOM here.
-import { lastClose } from './following.js'; import { NUMBER, moved, pc, usual } from './results.js';
+import { lastClose } from './following.js'; import { wanted } from './weights.js'; import { NUMBER, moved, pc, usual } from './results.js';
 
 const DROP = new Set('THE INC INCORPORATED CORP CORPORATION CO COMPANY LTD LIMITED PLC LLC LP NV SA AG SE COM COMMON STOCK STK CAP CLASS CL A B C ORD ORDINARY SHARES SHS ADR ADS SPONSORED NEW DEL DE REG REGISTERED'.split(' '));
 const wordsOf = s => String(s || '').toUpperCase().replace(/[^A-Z0-9& ]+/g, ' ').split(' ').filter(w => w && !DROP.has(w)), key = s => wordsOf(s).join(' ');
@@ -98,9 +98,9 @@ export function stands(a, { found = [], next = {}, past = {}, day = null, today 
   for (const o of a.options) { if (o.q >= 0) continue; const b = before(o, next[o.k], past[o.k], today); if (b?.inside && b.far) put(2, o.t, `Results are expected ${due(next[o.k])}, before the ${o.put ? 'put' : 'call'} at ${cents(o.K, o.cur)} that you sold ends. Of the moves known from earlier results, ${NUMBER[b.far]} of ${NUMBER[b.of]} went further ${o.put ? 'down' : 'up'} than from here to the strike.`, { bad: true }); }
   return l.sort((x, y) => x.rank - y.rank);
 }
-/** What stays in the browser: the tickers and names of the shares, numbers and days, and nothing else that a file or an older version may hold. */
+/** What stays in the browser: the tickers and names of the shares, numbers and days, the parts that the owner wants, and nothing else that a file or an older version may hold. */
 export function cleaned(x) {
   if (!x || !Array.isArray(x.shares) || !Array.isArray(x.options)) return null; const n = v => (typeof v === 'number' && Number.isFinite(v) ? v : null), s = (v, most = 80) => (typeof v === 'string' ? v.slice(0, most) : ''), day = v => (/^\d{4}-\d\d-\d\d$/.test(v) ? v : null), sums = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, v]) => /^[A-Z]{3}$/.test(k) && n(v) != null));
   const shares = x.shares.filter(r => r && n(r.q) != null && (r.t || r.id || r.n)).map(r => ({ t: s(r.t, 12), id: s(r.id, 12), n: s(r.n), cur: s(r.cur, 3), q: r.q, p: n(r.p), v: n(r.v), cost: n(r.cost) })), options = x.options.filter(o => o && n(o.q) != null && day(o.exp) && n(o.K) > 0).map(o => ({ t: s(o.t, 12), exp: o.exp, put: Boolean(o.put), K: o.K, mult: n(o.mult) || 100, cur: s(o.cur, 3), q: o.q, p: n(o.p), v: n(o.v), cost: n(o.cost) }));
-  return shares.length || options.length ? { broker: s(x.broker, 30), day: day(x.day), base: s(x.base, 3), rates: sums(x.rates), shares, options, cash: sums(x.cash), other: (Array.isArray(x.other) ? x.other : []).map(r => ({ v: n(r?.v), cur: s(r?.cur, 3), ...(r?.named === true && { named: true }) })) } : null;
+  const want = wanted(x.want); return shares.length || options.length ? { ...(Object.keys(want).length > 0 && { want }), broker: s(x.broker, 30), day: day(x.day), base: s(x.base, 3), rates: sums(x.rates), shares, options, cash: sums(x.cash), other: (Array.isArray(x.other) ? x.other : []).map(r => ({ v: n(r?.v), cur: s(r?.cur, 3), ...(r?.named === true && { named: true }) })) } : null;
 }
