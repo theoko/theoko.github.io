@@ -1,0 +1,32 @@
+// What the page says about the links of a message: whose address each one is, and the link without what follows a reader.
+import { h, toast } from '../assets/lib/dom.js';
+import { linksOf, whose } from './links.js';
+
+/** What stands around the address of a link: a name before an "@", a site that leads on, a file, no https. */
+const around = (l, t) => [l.named && t(`“${l.named}” stands before an @, and that part of an address opens nothing.`, `Το «${l.named}» είναι πριν από ένα @, και αυτό το κομμάτι μιας διεύθυνσης δεν ανοίγει τίποτα.`), l.through && t(`The link goes through ${l.through}.`, `Το link περνάει από το ${l.through}.`), l.file && t(`It leads to a file (.${l.file}) and not to a page.`, `Οδηγεί σε αρχείο (.${l.file}) και όχι σε σελίδα.`), l.plain && t('It begins with http and not with https, so the address does not promise an encrypted connection.', 'Αρχίζει με http και όχι με https, άρα η διεύθυνση δεν υπόσχεται κρυπτογραφημένη σύνδεση.')];
+/** Where the page has nothing against the address, it offers the link without what follows a reader. */
+const FINE = new Set(['site', 'state', 'anybody', 'unknown']);
+/** One link in words: { kind, site, lead, lines, look, copy }. `tell(site)` gives the sentences about a site of the list, `look` is an address for the whole report and `copy` the clean link. */
+export function verdict(l, rows, { el, tell }) {
+  const t = (en, gr) => (el ? gr : en), w = whose(l, rows), at = w.at, d = w.site?.domain, name = w.site?.name, code = at && l.host.includes('xn--') && t(`A computer reads it as ${l.host}.`, `Ο υπολογιστής το διαβάζει ${l.host}.`), other = t(`${at} is not ${d}.`, `Το ${at} δεν είναι το ${d}.`);
+  const [lead, ...lines] = {
+    site: () => [name === d ? t(`${d} is on the list.`, `Το ${d} είναι στη λίστα.`) : t(`This is the address of ${name}, ${d}.`, `Είναι η διεύθυνση του site ${name}, ${d}.`), !l.host.endsWith(d) && t(`${l.host} is another address of the same title.`, `Το ${l.host} είναι άλλη διεύθυνση του ίδιου τίτλου.`), ...tell(w.site)],
+    state: () => [t(`${l.host} is an address of the Greek state.`, `Το ${l.host} είναι διεύθυνση του ελληνικού δημοσίου.`), t('Only public bodies get an address that ends in .gov.gr.', 'Διεύθυνση που τελειώνει σε .gov.gr παίρνουν μόνο δημόσιοι φορείς.')],
+    twin: () => [t(`This is not ${d}.`, `Δεν είναι το ${d}.`), t(`${at} has a letter, a digit or a dash that makes it look like it.`, `Το ${at} έχει ένα γράμμα, ένα ψηφίο ή μια παύλα που το κάνει να του μοιάζει.`)],
+    within: () => [t(`This is not ${d}. It opens ${at}.`, `Δεν είναι το ${d}. Ανοίγει το ${at}.`), t('What counts in an address is what stands right before the first single slash.', 'Σε μια διεύθυνση μετράει ό,τι είναι ακριβώς πριν από την πρώτη μονή κάθετο.')],
+    ending: () => [other, t('It has the same name with another ending. That can be another edition of the same site, or somebody else.', 'Έχει το ίδιο όνομα με άλλη κατάληξη. Μπορεί να είναι άλλη έκδοση του ίδιου site ή κάποιος άλλος.')],
+    more: () => [other, t('It has the same name with something more. Anybody can register such an address.', 'Έχει το ίδιο όνομα και κάτι ακόμα. Τέτοια διεύθυνση μπορεί να την κατοχυρώσει ο καθένας.')],
+    near: () => [other, t(`Only one letter is different. If somebody sent it to you as ${name}, look twice.`, `Διαφέρει μόνο ένα γράμμα. Αν σου το έστειλαν ως ${name}, κοίτα το δεύτερη φορά.`)],
+    anybody: () => [t(`This is a page on ${w.name}.`, `Είναι σελίδα στο ${w.name}.`), t('Anybody can write there, so the address does not tell who did.', 'Εκεί γράφει ο καθένας, άρα η διεύθυνση δεν λέει ποιος το έγραψε.')],
+    short: () => [t(`This is a short link of ${l.host}.`, `Είναι σύντομο link του ${l.host}.`), t('It hides where it leads, and this page does not open it. Ask for the whole address.', 'Κρύβει πού οδηγεί, και αυτή η σελίδα δεν το ανοίγει. Ζήτα ολόκληρη τη διεύθυνση.')],
+    number: () => [t(`${l.host} is an address without a name.`, `Το ${l.host} είναι διεύθυνση χωρίς όνομα.`), t('No site of the list has an address of numbers only.', 'Κανένα site της λίστας δεν έχει διεύθυνση μόνο με αριθμούς.')],
+    unknown: () => [t(`${at} is not on the list.`, `Το ${at} δεν είναι στη λίστα.`), t('The list has news sites of Greece only, so a shop or a foreign paper is not on it either.', 'Η λίστα έχει μόνο ειδησεογραφικά sites της Ελλάδας, άρα ούτε ένα κατάστημα ούτε μια ξένη εφημερίδα είναι σε αυτήν.')],
+  }[w.kind]();
+  return { ...w, lead, lines: [...lines, code, ...around(l, t)].filter(Boolean), look: ['unknown', 'ending', 'more', 'near'].includes(w.kind) ? at : '', copy: FINE.has(w.kind) && !l.named && !l.file ? l.clean : '' };
+}
+/** The links of a text, 12 at most. `show(list)` opens the page of a site and `lookup(address)` looks one up in the whole report. */
+export function linksBox(text, rows, { el, tell, show, lookup }) {
+  const t = (en, gr) => (el ? gr : en), all = linksOf(text), button = (name, onclick) => h('button', { class: 'btn', type: 'button', onclick }, name), copy = async s => { try { await navigator.clipboard.writeText(s); toast(t('The link is copied, without what follows a reader.', 'Το link αντιγράφηκε, χωρίς όσα παρακολουθούν τον αναγνώστη.')); } catch { toast(t('The browser did not let the page copy.', 'Ο browser δεν άφησε τη σελίδα να αντιγράψει.')); } };
+  const one = l => { const v = verdict(l, rows, { el, tell }), r = v.site?.rank && v.site; return h('div', { class: 'link' }, all.length > 1 && h('p', { class: 'small' }, l.raw.length > 90 ? `${l.raw.slice(0, 88)}…` : l.raw), h('p', { class: 'lead' }, v.lead), h('p', {}, v.lines.join(' ')), (r || v.look || v.copy) && h('div', { class: 'row' }, r && button(v.kind === 'site' ? t('See its two years', 'Δες τα δύο χρόνια του') : ['twin', 'within'].includes(v.kind) ? t(`See the real ${r.domain}`, `Δες το αληθινό ${r.domain}`) : t(`See ${r.domain}`, `Δες το ${r.domain}`), () => show([r])), v.look && button(t(`Look up ${v.look}`, `Ψάξε το ${v.look}`), () => lookup(v.look)), v.copy && button(t('Copy the clean link', 'Αντιγραφή καθαρού link'), () => copy(v.copy)))); };
+  return [all.slice(0, 12).map(one), all.length > 12 && h('p', {}, t(`${all.length - 12} more are not shown.`, `Άλλα ${all.length - 12} δεν φαίνονται.`)), h('p', { class: 'small' }, t('This reads the address and opens nothing. Whether what is written there is true, it cannot tell.', 'Διαβάζει μόνο τη διεύθυνση και δεν ανοίγει τίποτα. Αν είναι αλήθεια όσα γράφει εκεί, δεν το ξέρει.'))];
+}
