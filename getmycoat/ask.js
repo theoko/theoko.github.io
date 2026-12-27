@@ -86,6 +86,7 @@ const FLAGS = [
   ['unpaid', /\b(?:unpaid|not paid|(?:has|have|did|had)n'?t pa(?:y|id)|didnt pay|no payment|owes?|owing)\b|απληρωτ\p{L}*|(?:δεν|δε) (?:εχ\p{L}+ )?(?:πληρω\p{L}*)|χρωστ\p{L}*|\baplirot\w*|\bden (?:ex\w+ |ech\w+ )?plir\w*/u, i => !i.paid && i.price > 0],
   ['paid', /\b(?:have |has )?(?:already )?paid\b|(?:εχ\p{L}+ )?πληρω\p{L}*/u, i => i.paid],
   ['noTicket', /\b(?:given back |returned )?without (?:a |the )?ticket\b|χωρισ (?:το )?εισιτηριο/u, i => i.status === 'collected' && i.bare],
+  ['lost', /^ (?:(?:all |the )*coats? |(?:τα |το )?παλτ[αο] )?(?:that (?:is|are) |που )?(?:missing|not found|λειπ(?:ει|ουν)|(?:δεν|δε) (?:βρισκ\p{L}*|βρεθηκ\p{L}*)) $/u, i => i.status === 'active' && !!i.lost],
   ['noPhone', /\b(?:without|no) (?:a )?(?:phone|mobile|number)(?: number)?\b|(?:χωρισ|δεν (?:εχ\p{L}+|αφησ\p{L}+|εδωσ\p{L}+)) (?:κινητο|τηλεφωνο|αριθμο)/u, i => !i.phone],
   ['noShot', /\b(?:without|no) (?:a )?(?:photo|picture)s?\b|χωρισ φωτο\p{L}*/u, i => !i.shot], ['shot', /\b(?:with (?:a )?)?(?:photo|picture)s?\b|(?:με |εχ\p{L}+ )?φωτο\p{L}*/u, i => !!i.shot],
   ['noNote', /\b(?:without|no) (?:a )?notes?\b|χωρισ σημειωσ\p{L}*/u, i => !i.note],

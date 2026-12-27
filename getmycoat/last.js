@@ -2,7 +2,8 @@
 const MIN = 6e4, BEFORE = 45 * MIN, GRACE = 30 * MIN, AFTER = 180 * MIN;
 /** An hour as a time field gives it, "05:00". Anything else is no hour. */
 export const hour = s => (/^([01]\d|2[0-3]):[0-5]\d$/.test(s) ? s : '');
-const here = st => st.items.filter(i => i.status === 'active'), tonight = (st, i) => i.in >= st.night.started;
+/** A coat that nobody can find is not one to come for. Its guest gets another message, from its own page. */
+const here = st => st.items.filter(i => i.status === 'active' && !i.lost), tonight = (st, i) => i.in >= st.night.started;
 
 /** The moment at which tonight ends: the first time the clock shows that hour after the first coat came. Null without an hour in the settings, and before the first coat. */
 export function closing(st) {

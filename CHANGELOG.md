@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 4.51.0 (2026-12-27)
+
+- GetMyCoat: a coat that is not on its hanger has a page of its own. It says where to look first: the hangers next to it, the same digits in another order, a tag that hangs upside down, and the coats that came in the same minutes
+- GetMyCoat: the same page names the guests who may have left with it by mistake, the likeliest first. Write what hangs there instead, and the list changes. Messages for that guest and for the owner are ready in thirteen languages
+- GetMyCoat: a coat that nobody has found stays on the desk and on the last call until it turns up, and its guest is not asked to come and get it. "Not found" in the search brings all of them
+- GetMyCoat: hangers can be left out, for example a broken one or those of the staff: "17, 40-45" in the settings, or one press on the rail. They are not offered and do not count as free
+- GetMyCoat: the search at the desk and in the list answers questions about the numbers: "how many are still here", "how much did we take last Saturday", "how many black coats", «πόσα χρωστάνε», "are we full"
+- GetMyCoat: the page of all nights has a field for questions: "busiest Saturday in December", "takings last month", "which day of the week is the busiest", "how was last Saturday". "Is tonight busier than last Saturday" compares both at the same hour
+
 ## 4.50.0 (2026-12-27)
 
 - Greek Events answers when a feast is, for this year or another: "when is Greek Easter 2028", "tsiknopempti", «πότε είναι η Καθαρά Δευτέρα», "when is Saint Nicholas", "what is the next Greek holiday". Under the date stand the events of those days in your city.
