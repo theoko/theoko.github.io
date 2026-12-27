@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 4.59.0 (2026-12-27)
+
+- Supportbot answers questions about spreadsheets with sums. Open an Excel, OpenDocument, CSV or TSV file and ask for a total, an average, the middle, the highest, the best month, a share, a change between two periods, what is missing or what stands twice, in English or in Greek.
+- Each answer shows the rows that counted and says how many of how many they were. Groups come as a table, groups in time also as bars, and the result can be saved as a spreadsheet or copied.
+- "Which customers spent more than 1000" is about the total of each customer, "which customers have orders over 1000" about single orders.
+- A word that stands nowhere in the table gets no number: the page says which word it is and names the columns.
+- Numbers are read as people write them: 1,234.50 and 1.234,50, € and $, minus signs and brackets, days as numbers or words, months side by side, lines above the names and totals below them. The money sign and the days of a workbook come from its styles.
+- "Try a made-up spreadsheet" opens 180 made-up sales of a café. Nothing is uploaded, and no language model takes part.
+
 ## 4.58.0 (2026-12-27)
 
 - Greece news sites reads a link that somebody sent you. Paste it, or the whole message, and the page says whose address it is: a site of the list, a short link, a page where anybody can write, an address of the Greek state, or something that only looks like one of them.

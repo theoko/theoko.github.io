@@ -1,12 +1,16 @@
-// Documents of the visitor as a documentation that supportbot can ask: Markdown, reStructuredText, AsciiDoc, Jupyter and web pages with their code, PDF, Word, PowerPoint, Excel, OpenDocument and EPUB. No DOM and no network.
-import { FileError, LIMIT, letters, readFile } from '../tsearch/files.js';
+// Documents of the visitor as a documentation that supportbot can ask: Markdown, reStructuredText, AsciiDoc, Jupyter and web pages with their code, PDF, Word, PowerPoint, Excel, CSV, OpenDocument and EPUB. Tables come as rows that can be counted as well. No DOM and no network.
+import { parseCsv } from '../assets/lib/csv.js';
+import { FileError, LIMIT, gridOf, letters, readFile } from '../tsearch/files.js';
 import { chapters, sections } from './docs.js';
 import { MARKUP, asMarkdown } from './markup.js';
+import { fromCsv, fromGrid, separator, textOf } from './table-read.js';
 
 /** Some PDFs write fi, fl and ff as one sign. Nobody types it, so it becomes letters again. */
 const clean = s => s.normalize('NFC').replace(/[\ufb00-\ufb06]/g, c => c.normalize('NFKC'));
 const ending = path => (/\.([a-z0-9]{1,8})$/i.exec(path)?.[1] || '').toLowerCase(), base = path => path.split('/').pop(), flat = s => s.replace(/\s+/g, ' ').trim();
-export const READS = /\.(?:md|mdx|markdown|txt|rst|adoc|asciidoc|ipynb|html?|xhtml|pdf|docx|pptx|xlsx|od[tps]|epub)$/i;
+export const READS = /\.(?:md|mdx|markdown|txt|rst|adoc|asciidoc|ipynb|html?|xhtml|pdf|docx|pptx|xlsx|csv|tsv|od[tps]|epub)$/i;
+/** Files that hold tables, and how many rows of a CSV file are looked through as text. */
+export const TABLES = /\.(?:xlsx|ods|csv|tsv)$/i; const LINES = 4000;
 /** The longest section, in characters, and how many files and bytes are read at once. */
 const LONG = 2400, FILES = 400, BYTES = 150e6;
 const AWAY = /(?:^|\/)(?:\.[^/]+|node_modules|vendor|third[_-]party|__MACOSX)(?:\/|$)|(?:^|\/)(?:~\$|(?:requirements[^/]*|robots|cmakelists)\.txt$)/i;
@@ -43,12 +47,15 @@ export async function read(path, bytes) {
   const kind = ending(path), text = () => new TextDecoder().decode(bytes).normalize('NFC'); if (bytes.length > LIMIT) throw new FileError(`It is larger than ${LIMIT / 1e6} MB.`); let l = null;
   if (/^(?:md|mdx|markdown)$/.test(kind) || (kind === 'txt' && /^#{1,3} +\S/m.test(text()))) l = sections([[path, text()]]); else if (MARKUP.test(path) || (kind === 'txt' && /^\.\. [\w:-]+::/m.test(text()))) l = sections([[path, asMarkdown(path.replace(/\.txt$/i, '.rst'), text())]]);
   else if (/^x?html?$/.test(kind)) { const m = markdownOf(text()); l = sections([[path, m.text]]); if (l.length && m.title && !/^# /m.test(m.text)) l = l.map(s => ({ ...s, title: m.title, heading: s.id ? s.heading : m.title })); }
+  if (/^[ct]sv$/.test(kind)) { const t = textOf(bytes), rows = parseCsv(t, separator(t)).slice(0, LINES).map(r => r.map(flat).filter(Boolean).join(', ')).filter(Boolean); if (!rows.length) throw new FileError('No text was found in it.'); const r = await readFile(base(path).replace(/\.\w+$/, '.txt'), new TextEncoder().encode(rows.join('\n\n'))); return parts(path, { ...r, kind }); }
   if (l) { if (!l.length) throw new FileError('No text was found in it.'); return chapters(l); }
   const r = await readFile(base(path), bytes); return parts(path, { ...r, docs: r.docs.map(d => ({ ...d, t: clean(d.t || ''), b: clean(d.b) })) });
 }
+/** The tables of a file, with what each column holds: see table-read.js. An empty list for a file that has none, or whose tables cannot be read. */
+export async function tables(path, bytes) { if (!TABLES.test(path)) return []; try { return /\.[ct]sv$/i.test(path) ? fromCsv(textOf(bytes), base(path)) : fromGrid(await gridOf(ending(path), bytes), base(path)); } catch { return []; } }
 /**
- * Many files. `list` has { path, size, bytes() }. Gives { all: sections with their numbers, count: files that were read, left, bad: [{ path, why }] }.
+ * Many files. `list` has { path, size, bytes() }. Gives { all: sections with their numbers, tables, count: files that were read, left, bad: [{ path, why }] }.
  */
 export async function readAll(list, { said = () => {}, pause = () => new Promise(r => setTimeout(r)) } = {}) {
-  const { files, left } = documents(list), all = [], bad = []; let done = 0; for (const f of files) { try { all.push(...await read(f.path, await f.bytes())); } catch (e) { bad.push({ path: f.path, why: e.message || 'it cannot be read' }); } said(++done, files.length); await pause(); } return { all: all.map((s, n) => ({ ...s, n })), count: files.length - bad.length, left, bad };
+  const { files, left } = documents(list), all = [], bad = [], grids = []; let done = 0; for (const f of files) { try { const b = await f.bytes(); all.push(...await read(f.path, b)); grids.push(...await tables(f.path, b)); } catch (e) { bad.push({ path: f.path, why: e.message || 'it cannot be read' }); } said(++done, files.length); await pause(); } return { all: all.map((s, n) => ({ ...s, n })), tables: grids, count: files.length - bad.length, left, bad };
 }
