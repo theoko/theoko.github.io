@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.79.0 (2026-12-27)
+
+- Filing search shows sales, profit, margins, cash, debt and other lines over time when several reports of one company are open: each quarter, its change on the year before, the last twelve months and each year, as a chart with a table under it.
+- The quarters that no report has by itself are worked out and marked so. The last quarter of a year is the year without its first nine months, and the cash of the second quarter is the half year without the first. Earnings per share are left out there, because they cannot be taken away from each other.
+- It answers “sales by quarter”, “which quarter had the lowest profit”, “is growth slowing”, “revenue in the last twelve months”, «πωλήσεις ανά τρίμηνο», «το χειρότερο τρίμηνο σε κέρδη», also for a part of the business that the company marks.
+- It says which quarters are missing, and where a later report changed a number that an earlier one had.
+- All lines can be saved as one spreadsheet, in full numbers.
+
 ## 4.78.0 (2026-12-27)
 
 - teddyOS answers what is coming up: “what do I have on Friday”, “when is my flight to Rome”, “how many days until my exam”, “birthdays in March”, «τι έρχεται», «επόμενα ραντεβού». It reads the days that your notes, documents, calendar files and address books name, and shows each with its sentence, its file and its line.
