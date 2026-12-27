@@ -3,8 +3,8 @@ const NAME = 'getmycoat-photos', STORE = 'photos', SIDE = 640;
 
 /** The size of a picture whose longer side fits into `side`. A small one is not blown up. */
 export function fitted(w, h, side = SIDE) { const k = Math.min(1, side / Math.max(w, h)); return [Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k))]; }
-/** Coats that left the list, so nothing needs their photo any more. */
-export function gone(old, next) { const left = new Set(next.items.map(i => i.id)); return old.items.filter(i => i.shot && !left.has(i.id)).map(i => i.id); }
+/** Coats, and things of the lost and found, that left the list, so nothing needs their photo any more. */
+export function gone(old, next) { const all = s => [...s.items, ...(Array.isArray(s.finds) ? s.finds : [])], left = new Set(all(next).map(i => i.id)); return all(old).filter(i => i.shot && !left.has(i.id)).map(i => i.id); }
 /** What the other device sent when it was asked for a photo: a picture of a sensible size, or null. */
 export function readPhoto(s) { const m = typeof s === 'string' && s.length < 600000 && /^data:image\/jpeg;base64,([A-Za-z0-9+/]+=*)$/.exec(s); if (!m) return null; try { return new Blob([Uint8Array.from(atob(m[1]), c => c.charCodeAt(0))], { type: 'image/jpeg' }); } catch { return null; } }
 export const writePhoto = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(r.error); r.readAsDataURL(blob); });
