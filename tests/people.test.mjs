@@ -1,0 +1,12 @@
+// What people answered to the same question, beside the pages of Wikipedia.
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { People, asking, same, shelved } from '../tsearch/people.js';
+const now = { shelves: [{ name: 'questions', read: '20251231', from: 'Stack Exchange', head: { pages: 3000000 } }] }, x = (t, title, about) => ({ t, title, about, b: 'Slowly.', url: 'https://food.example/q/1', votes: 3, time: 1.7e9 });
+const made = (hits, n = now) => { const f = { opened: 0, asked: [] }; f.P = new People({ home: 'https://x/', load: async home => { f.opened++; return { now: n, shelf: (w, name, root) => (w.shelves ? { start: async () => {}, search: async q => { f.asked.push([name, root, home, q]); return hits; } } : null) }; } }); return f; };
+test('only a question that asks the same is shown, and three at most', async () => {
+  assert.ok(same(x('a', 1, 0.5)) && !same(x('a', 0.6, 1)) && !same(x('a', 1, 0.3))); const f = made([x('one', 1, 1), x('two', 0.4, 1), x('three', 0.9, 0.7), x('four', 0.8, 0.6), x('five', 0.8, 0.6)]), r = await f.P.search('how to boil eggs'); assert.deepEqual(r.hits.map(h => h.t), ['one', 'three', 'four']); assert.equal(r.of.pages, 3000000); assert.deepEqual(f.asked, [['questions', 'https://x/', 'https://x/', 'how to boil eggs']]);
+  assert.equal(await made([x('two', 0.4, 1)]).P.search('how to boil eggs'), null); await f.P.search('peel boiled eggs'); assert.equal(f.opened, 1);
+});
+test('one word, or a search in Greek, is not asked there', async () => { for (const q of ['coffee', 'the coffee', '', 'πώς βράζω αυγά', 'αυγά eggs boil']) assert.equal(asking(q), false, q); assert.ok(asking('boil eggs')); const f = made([x('one', 1, 1)]); assert.equal(await f.P.search('coffee'), null); assert.equal(f.opened, 0); });
+test('an index without this shelf has no answer and is no error', async () => { assert.equal(await made([], {}).P.search('boil eggs'), null); assert.equal(shelved({}), null); assert.equal(shelved(undefined), null); const { pages, at, from } = shelved(now); assert.deepEqual([pages, at.getFullYear(), at.getMonth(), at.getDate(), from], [3000000, 2025, 11, 31, 'Stack Exchange']); });
+test('a host that failed is asked again the next time', async () => { let n = 0; const P = new People({ load: async () => { if (!n++) throw new Error('no'); return { now, shelf: () => ({ start: async () => {}, search: async () => [x('one', 1, 1)] }) }; } }); await assert.rejects(P.search('boil eggs'), /no/); assert.equal((await P.search('boil eggs')).hits.length, 1); });
