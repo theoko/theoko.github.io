@@ -37,12 +37,12 @@ const safe = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(
 /** A line of a calendar file has 75 bytes at most. The rest goes on the next one, after a space. */
 const folded = line => { const enc = new TextEncoder(), out = []; let cur = '', n = 0; for (const ch of line) { const b = enc.encode(ch).length; if (n + b > 74) { out.push(cur); cur = ' '; n = 1; } cur += ch; n += b; } return [...out, cur].join('\r\n'); };
 /** A calendar file with whole days. One that comes every month begins on its next day after `today` and goes on for a year, since the document may end before the calendar does. */
-export function calendar(list, { name, today, where = () => '', stamp = new Date().toISOString() }) {
-  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//supportbot//EN', 'CALSCALE:GREGORIAN', `X-WR-CALNAME:${safe(name)}`], bare = s => s.replace(/-/g, ''), [y, m, d] = today.split('-').map(Number);
+export function calendar(list, { name, today, where = () => '', stamp = new Date().toISOString(), by = 'supportbot' }) {
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//${by}//EN`, 'CALSCALE:GREGORIAN', `X-WR-CALNAME:${safe(name)}`], bare = s => s.replace(/-/g, ''), [y, m, d] = today.split('-').map(Number);
   for (const x of list) {
     let on = x.on; if (x.each) { const at = n => { const last = new Date(Date.UTC(y, m - 1 + n + 1, 0)); return new Date(Date.UTC(last.getUTCFullYear(), last.getUTCMonth(), x.each < 0 ? last.getUTCDate() : x.each)).toISOString().slice(0, 10); }; on = [0, 1, 2, 3].map(at).find(s => s >= today && (x.each < 0 || +s.slice(8) === x.each)); }
     const next = new Date(Date.parse(`${on}T00:00Z`) + 864e5).toISOString().slice(0, 10), place = where(x.section);
-    L.push('BEGIN:VEVENT', `UID:${hash(x.text + (x.on || x.each))}-${hash(name)}@supportbot`, `DTSTAMP:${stamp.replace(/[-:]|\.\d+/g, '')}`, `DTSTART;VALUE=DATE:${bare(on)}`, `DTEND;VALUE=DATE:${bare(next)}`); if (x.each) L.push(`RRULE:FREQ=MONTHLY;BYMONTHDAY=${x.each};COUNT=12`);
+    L.push('BEGIN:VEVENT', `UID:${hash(x.text + (x.on || x.each))}-${hash(name)}@${by}`, `DTSTAMP:${stamp.replace(/[-:]|\.\d+/g, '')}`, `DTSTART;VALUE=DATE:${bare(on)}`, `DTEND;VALUE=DATE:${bare(next)}`); if (x.each) L.push(`RRULE:FREQ=MONTHLY;BYMONTHDAY=${x.each};COUNT=12`);
     L.push(`SUMMARY:${safe(titleOf(x))}`, `DESCRIPTION:${safe([x.text, [name, place].filter(Boolean).join(', ')].join('\n'))}`, 'TRANSP:TRANSPARENT', 'END:VEVENT');
   }
   return [...L, 'END:VCALENDAR'].map(folded).join('\r\n') + '\r\n';

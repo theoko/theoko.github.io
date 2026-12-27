@@ -1,7 +1,10 @@
 // The place where your files are read: a frame that the browser has cut off from the network and from the rest of the page. In teddyOS the system does this with a namespace that has no network.
 // The frame gets the files and the question through one channel, and gives back titles, the beginning of the text, and scores.
+import { MONTHFIRST } from './shelf.js';
+
 const INSIDE = `
 let files = [], round = 0, race = 0, query = 0, lens = 0; const port = await new Promise(ok => addEventListener('message', e => ok(e.ports[0]), { once: true }));
+const CODE = /\\.(?:m?js|ts|tsx|jsx|py|css|java|c|h|cpp|cs|go|rs|rb|php|sh|sql|json|xml|ya?ml|toml|lock|map|svg)$/i;
 const jobs = {
   async take(list, told) { files = []; round++; race++; let bad = 0; for (let i = 0; i < list.length; i += 40) { files.push(...(await Promise.all(list.slice(i, i + 40).map(async f => { if (f.shut) return { name: f.name, path: f.path, file: f.file, head: '', shut: true }; if (paper(f.name, 0)) return { name: f.name, path: f.path, file: f.file, head: '', paper: true }; try { return { name: f.name, path: f.path, file: f.file, head: (await f.file.slice(0, 16000).text()).slice(0, 4000) }; } catch { bad++; return null; } }))).filter(Boolean)); told(Math.min(i + 40, list.length)); } return { read: files.length, bad, papers: files.filter(f => f.paper).length }; },
   // Documents such as PDF and Word take longer, so they are read after the folder is open, the small ones first. Another folder stops it.
@@ -49,6 +52,15 @@ const jobs = {
         for (const [value, line, key] of hits) { const x = by.get(key) || (by.size < 5000 && by.set(key, { value, n: 0, at: [] }).get(key)); if (!x) continue; x.n++; if (x.at.length < 20 && x.at.at(-1)?.[0] !== f.path) x.at.push([f.path, line, pageAt(f.pages, line)]); } } catch { /* it is gone or cannot be read */ } })); }
     return { list: [...by.values()].sort((a, b) => b.at.length - a.at.length || b.n - a.n || a.value.localeCompare(b.value)), read: Math.min(done, l.length) - late, of: l.length, late };
   },
+  // What bills, invoices and receipts say: how much, until when, of which day. What was read once stays with the file.
+  async bills(paths, kinds, words, first, most, told) {
+    const mine = ++query, want = new Set(paths), l = files.filter(f => want.has(f.path) && !f.shut), kind = kinds.map(k => things([k])), about = words.length ? things(words) : [], list = [], none = [], end = Date.now() + most; let done = 0, late = 0;
+    const fits = (x, f, text) => named(x, f.path) || Boolean(says([x], text));
+    for (; done < l.length && Date.now() < end; done += 20) { if (mine !== query) return null; told(done); await Promise.all(l.slice(done, done + 20).map(async f => {
+      try { if (f.paper && f.text === undefined) { late++; return; } if (CODE.test(f.name)) return; if (f.why) { if (kind.some(k => named(k[0], f.path)) && about.every(x => named(x, f.path))) none.push(f.path); return; } const text = f.paper ? f.text : await f.file.text(), b = f.bill || (f.bill = bill(text, first)); const called = kind.some(k => named(k[0], f.path)); if (!b.sum && !b.due && !called) return; if (kind.length && !called && !kind.some(k => says(k, text))) return; if (!about.every(x => fits(x, f, text))) return; if (!kind.length && !b.paper && !b.due) return;
+        if (!b.sum && called) none.push(f.path); if (b.sum || b.due) { let key = text.length; for (let i = 0; i < text.length; i++) key = Math.imul(key, 31) + text.charCodeAt(i) | 0; list.push({ path: f.path, ...b, key: text.length + ':' + key, page: b.sum ? pageAt(f.pages, b.sum.line) : 0, duePage: b.due ? pageAt(f.pages, b.due.line) : 0 }); } } catch { /* it is gone or cannot be read */ } })); }
+    return { list, none: none.sort(), read: Math.min(done, l.length) - late, of: l.length, late };
+  },
   async out(address) { try { await fetch(address, { mode: 'no-cors', cache: 'no-store' }); return 'open'; } catch { return 'closed'; } },
 };
 port.onmessage = async ({ data: { id, job, args } }) => { try { port.postMessage({ id, value: await jobs[job](...args, n => port.postMessage({ id, told: n })) }); } catch (e) { port.postMessage({ id, error: e.message }); } }; port.postMessage({ ready: true });`;
@@ -59,8 +71,8 @@ export const reading = (pdf, files) => `const { readFile } = (() => { const { re
 const apart = (text, names) => `const { ${names} } = (() => {\n${bare(text)}\nreturn { ${names} }; })();\n`;
 /** photo.js, which finds when and where a picture was taken. */
 export const seeing = photo => apart(photo, 'shots');
-/** measure.js, versus.js and alike.js, which look inside a file for what its name does not say. */
-export const probing = (measure, versus, alike) => apart(measure, 'gauges, flaws') + apart(versus, 'diff, twin, folders, hunt, extent') + apart(alike, 'looks');
+/** measure.js, versus.js, alike.js and bills.js, which look inside a file for what its name does not say. */
+export const probing = (measure, versus, alike, bills) => apart(measure, 'gauges, flaws') + apart(versus, 'diff, twin, folders, hunt, extent') + apart(alike, 'looks') + apart(bills, 'bill');
 /** The page inside the frame. `code` is the text of engine.js, of topic.js, of photo.js and of the readers, without anything that they would have to load. */
 export const page = code => `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'"><script type="module">${(bare(code) + INSIDE).replace(/<\/(?=script)/gi, '<\\/')}</script>`;
 
@@ -70,5 +82,6 @@ export async function box(code) {
   port1.onmessage = ({ data: { id, told, value, error } }) => { const w = wait.get(id); if (!w) return; if (told !== undefined) return w.said?.(told); wait.delete(id); error ? w.no(new Error(error)) : w.ok(value); };
   const ask = (job, args, said) => new Promise((ok, no) => { wait.set(++n, { ok, no, said }); port1.postMessage({ id: n, job, args }); });
   return { take: (list, said) => ask('take', [list], said), papers: said => ask('papers', [], said), search: (question, limit = 10) => ask('search', [question, limit]), deep: (question, seen, limit = 10, most = 8000) => ask('deep', [question, limit, seen, most]), open: (path, line = 0) => ask('open', [path, line]), out: address => ask('out', [address]), same: (paths, said) => ask('same', [paths], said), about: (words, first = [], most = 8000) => ask('about', [words, first, most]), tally: (paths, said) => ask('tally', [paths], said), todos: paths => ask('todos', [paths]), shots: (paths, said) => ask('shots', [paths], said),
-    gauges: (paths, said) => ask('gauges', [paths], said), flaws: (paths, said) => ask('flaws', [paths], said), looks: (paths, said) => ask('looks', [paths], said), two: (a, b) => ask('two', [a, b]), sides: (a, b, said) => ask('sides', [a, b], said), counts: path => ask('counts', [path]), hunts: (what, paths, words, said) => ask('hunts', [what, paths, words], said) };
+    gauges: (paths, said) => ask('gauges', [paths], said), flaws: (paths, said) => ask('flaws', [paths], said), looks: (paths, said) => ask('looks', [paths], said), two: (a, b) => ask('two', [a, b]), sides: (a, b, said) => ask('sides', [a, b], said), counts: path => ask('counts', [path]), hunts: (what, paths, words, said) => ask('hunts', [what, paths, words], said),
+    bills: (paths, kinds, words, most, said) => ask('bills', [paths, kinds, words, MONTHFIRST, most], said) };
 }

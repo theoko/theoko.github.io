@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 4.56.0 (2026-12-27)
+
+- teddyOS reads what your bills, invoices and receipts say. Ask “how much did I pay for electricity in 2025”, “invoices over 500” or «έξοδα ανά μήνα», and it adds up the totals of the papers in your folder, each money apart, with the file and the line of every sum. A copy of a paper counts once, and papers without a total are listed too.
+- “What do I have to pay”, “overdue bills” and «πότε λήγει η ασφάλεια» show the deadlines that stand in the papers, the next one first, and make a calendar file of them. The page says that a paper does not always tell whether it was paid.
+- It reads papers in English and Greek, the main words of German, French, Italian and Spanish ones, and PDFs that have a whole bill on one line. Photos and scans have no text, and the page says so.
+- The search of teddyOS knows that electricity is also “ρεύμα” and “kWh”, and does the same for water, heating, doctors, groceries and trains.
+
 ## 4.55.0 (2026-12-27)
 
 - Argus: the field over the results understands a sentence in English and Greek, such as “papers since 2020, the most cited first”, “without GitHub”, “the 5 newest”, “with sleep in the title” or «μόνο έρευνες, τα πιο νέα πρώτα», and says next to the number of results what it understood. “Copy for Claude” and the downloads follow it
