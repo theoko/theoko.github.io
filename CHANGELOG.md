@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.72.0 (2026-12-27)
+
+- Greek Events says which day is still free for something that you organize. Open “Which day is still free?” on the page “Announce your event”, or ask in the search “which Saturday is free for our dance?” or «ποιο Σάββατο είναι ελεύθερο για χορό στη Βοστώνη;».
+- Choose a dance, a festival or a quieter event, the day of the week and the month. Each day is compared with the calendar of the city, the big events of cities within 160 km, Great Lent, Holy Week and Easter, holidays, and long weekends on which many people are away.
+- A day with something on it says what it is. A press on a day puts it into the form of the poster.
+- It says how many events the calendar knows for each month, and keeps the days of months about which it knows little apart from the ones that it calls free.
+- “Is February 6 free for our dance?” gets an answer about that day first.
+
 ## 4.71.0 (2026-12-27)
 
 - Dev Env AI goes through a project folder before you share it. Open the folder on “Open a project”, or ask “is my project ready to share?” or «θα τρέξει το project μου σε άλλον υπολογιστή;».
