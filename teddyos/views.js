@@ -2,6 +2,7 @@
 import { h } from '../assets/lib/dom.js';
 import { kin } from './detail.js';
 import { groups } from './alike.js';
+import { billsView } from './bills-view.js';
 import { VIDEOS, ending, fitting } from './shelf.js';
 
 const NAMES = { emails: ['email addresses', 'email address', 'διευθύνσεις email', 'διεύθυνση email'], phones: ['phone numbers', 'phone number', 'τηλέφωνα', 'τηλέφωνο'], links: ['links', 'link', 'σύνδεσμοι', 'σύνδεσμος'], accounts: ['bank account numbers', 'bank account number', 'αριθμοί λογαριασμών', 'αριθμός λογαριασμού'] };
@@ -88,7 +89,7 @@ export function views(kit) {
   }
 
   function free() { for (const u of made) URL.revokeObjectURL(u); made = []; }
-  const VIEW = { versus, hunt, folders, void: empty, hidden: veiled, broken, alike, blurry, dark, tally, room: w => room(w.dir, w.el) };
+  const VIEW = { versus, hunt, bills: billsView({ ...kit, some }, said), folders, void: empty, hidden: veiled, broken, alike, blurry, dark, tally, room: w => room(w.dir, w.el) };
   /** One answer in place of another, from a button in it. */
   async function again(want) { const mine = kit.next(), l = await answer(want, mine); if (l && mine === now()) { fill(body, h('div', { class: 'pad' }, h('button', { class: 'btn sm', type: 'button', onclick: kit.back }, want.el ? 'Πίσω' : 'Back')), l); body.scrollIntoView({ block: 'nearest' }); } }
   async function answer(want, mine) { try { return await VIEW[want.ask](want, mine); } catch (e) { return [note(want.el ? `Δεν έγινε: ${e.message}.` : `That did not work: ${e.message}.`, true)]; } }
