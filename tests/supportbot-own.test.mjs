@@ -171,6 +171,7 @@ test('a file that cannot be read is named with its reason, and the others are st
 
 const source = f => fs.readFileSync(new URL(['dom.js', 'alike.js'].includes(f) ? `../assets/lib/${f}` : `../supportbot/${f}`, import.meta.url), 'utf8'), FILES = PARTS.map(f => [f, source(f)]);
 test('the saved file: all modules in one script that finds the same as the page', async () => {
+  const page = source('take-page.js'); for (const p of PARTS) assert.ok(page.includes(`'${p}': import.meta.resolve('`), `the page knows where ${p} is`);
   const code = bundle(FILES); assert.ok(!/^(?:import|export)\b/m.test(code)); new Function(code); assert.throws(() => bundle([['a.js', "import { x } from './b.js';\n"]]), /a\.js needs b\.js/); assert.throws(() => bundle([['a.js', "import * as x from './b.js';\n"]]), /not understood/);
   const probe = bundle([...FILES.slice(0, -1), ['bot.js', "import { Finder } from './find.js';\nimport { EVERYDAY as MORE } from './everyday.js';\nglobalThis.saved = l => new Finder(l, MORE).search('πόσο κρατάει η εγγύηση')[0].section.heading;"]]); new Function('ResizeObserver', probe)(); const { all } = await readAll([file('p.md', WASHER)], { pause }); assert.equal(globalThis.saved(all), 'Εγγύηση'); delete globalThis.saved;
 });

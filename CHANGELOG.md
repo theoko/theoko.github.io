@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 4.48.0 (2026-12-26)
+
+- Supportbot answers questions about a document as a whole: "what is this about?", "give me all the dates", "what is not allowed?", "what was decided?", "what is to do?", «τι λέει αυτό;», «ποιες είναι οι προθεσμίες;». The answer is a list of the document's own sentences. Dates can go to a calendar. Nothing writes a summary, and the page says so. The saved bot and Claude give the same lists.
+- Supportbot understands more of how papers are written: a short title in front of a paragraph ("Paper jam: …"), steps one after the other, who was present and who sent the letter, "from 5 to 16 July" as one date, seasons, ages ("can my 14 year old come?"), and amounts per hour, night or person.
+- Supportbot knows more everyday words that a paper says in another way: "the paper is stuck" finds the paper jam, "I cannot make it" what to do when the day does not suit, "who is the boss" the chairperson. Of 70 questions about five made-up papers that it had never seen, 46 got the right answer at the first try, before 40. After that round it was 62.
+- The lists of what is forbidden and what has to be done leave out sentences such as "whoever cannot help pays", and take "banned", "not before" and "please clear the …".
+
 ## 4.47.0 (2026-12-26)
 
 - Greece news sites answers who owns a site, what else the same owner has, whether two sites have the same owner, who has more than one, and where a site has its seat, as far as Wikidata knows. When it names no owner the page says so and where to look: a site in the state's register of online media has to name its owner on its home page.
