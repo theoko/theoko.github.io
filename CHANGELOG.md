@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.68.0 (2026-12-27)
+
+- Filing search puts a whole report on one page. Three plain sentences say what sales, profit, cash and debt did. Under them stand the main lines, why the numbers moved, what may be trouble, what happened to the business and its shares, and what the company expects, each as a sentence of the report with its place.
+- The page appears as soon as you open a report. Until now the phrase of the example stayed in the field and the sheet was empty.
+- It is there in English and in Greek. You can copy it as text or print it. With the report of the quarter before open too, it also shows new sentences with an amount.
+- It says what it did not find, such as a doubt that the company can go on. Only the lines about numbers are written by the page. It does not know what matters most, and it says so.
+- “What does it say in short?”, “key takeaways”, “what stands out?”, “was it a good quarter?”, «τι να ξέρω;» and «σε μία σελίδα» open it.
+
 ## 4.67.0 (2026-12-27)
 
 - teddyOS shows how a folder would look tidied up. “Sort my downloads by kind”, “organize my photos by month”, “move all PDFs to Papers” and «βάλε τις φωτογραφίες σε φακέλους ανά έτος» give a plan: which file goes into which folder, before anything moves.

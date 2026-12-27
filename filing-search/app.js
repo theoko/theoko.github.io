@@ -8,6 +8,7 @@ import { openSubject, subjectsBox } from './subjects-box.js';
 import { figuresBox } from './figures-box.js';
 import { asked, lookFor, others, partQuestion, reply } from './ask.js';
 import { answerBox } from './ask-box.js';
+import { briefBox } from './brief-box.js';
 import { isClaim } from './claims.js';
 import { claimsBox, claimsForm } from './claims-box.js';
 import { limits, marked, near, next, phrases, read, search, table } from './search.js';
@@ -26,8 +27,10 @@ function put(name, source, own = true) {
 }
 /** Two made-up quarters of one company, so that the page can show both the filter and the comparison. */
 const example = () => { put('example', BEFORE, false); put('example', SAMPLE, false); };
+/** The phrase of the example means nothing in a report that somebody opens. The sheet shows that report on one page instead, until there is a question. */
+const clear = () => { const p = $('#phrase'); if (!files[at].own && p.value === p.defaultValue) p.value = ''; };
 async function open(list) {
-  const bad = []; for (const f of list) {
+  clear(); const bad = []; for (const f of list) {
     if (f.size > 40e6) { bad.push(`${f.name}: larger than 40 MB.`); continue; } $('#told').textContent = `Reading ${f.name} …`; await new Promise(r => setTimeout(r, 40));
     try { const e = put(f.name, await textOf(f.name, new Uint8Array(await f.arrayBuffer()))); if (e) bad.push(e); } catch (e) { bad.push(`${f.name}: ${e.message}`); }
   }
@@ -76,10 +79,14 @@ function alone(f) {
 /** A part that opens. It stays as somebody left it while the phrase changes. */
 function fold(id, title, kids, open) { const d = $('#' + id); d.hidden = !kids; if (!kids) return; $('summary', d).textContent = title; fill(d.lastElementChild, kids); if (open) d.open = true; }
 
+/** Opens a subject further down and goes there. */
+const goTo = id => { openSubject(id); draw(); const d = $(`#subject-${id}`); if (d) { d.scrollIntoView(); $('summary', d).focus({ preventScroll: true }); } };
 /** The answer to a question, or what the report says to a sentence with numbers. The bare name of a line, such as "inventories", is looked for as a phrase and gets its number as well. */
+/** Is the report wanted on one page? With a question for it, and for an own report also before the first question. */
+const inShort = q => q?.id === 'all'; let greek = false, last = '';
 function answer(q, f) {
-  const box = $('#answer'), said = $('#phrase').value; if (isClaim(said)) { box.hidden = false; $('#tips').hidden = true; box.lang = 'en'; return fill(box, claimsBox(said, f.doc, named(f))); } const r = q && reply(q, f.doc), own = files.filter(x => x.own), show = Boolean(r) && (r.found || !q.bare); box.hidden = !show; $('#tips').hidden = show; box.lang = q?.el ? 'el' : 'en';
-  const open = id => { openSubject(id); draw(); const d = $(`#subject-${id}`); if (d) { d.scrollIntoView(); $('summary', d).focus({ preventScroll: true }); } }; fill(box, show && answerBox(q, r, { same: own.length > 1 && r.found ? others(q, own) : [], open }));
+  const box = $('#answer'), said = $('#phrase').value; if (isClaim(said)) { box.hidden = false; $('#tips').hidden = true; box.lang = 'en'; return fill(box, claimsBox(said, f.doc, named(f))); } const r = q && reply(q, f.doc), own = files.filter(x => x.own), show = Boolean(r) && (r.found || !q.bare) && !inShort(q); box.hidden = !show; $('#tips').hidden = show; box.lang = q?.el ? 'el' : 'en';
+  fill(box, show && answerBox(q, r, { same: own.length > 1 && r.found ? others(q, own) : [], open: goTo }));
 }
 if (/^el\b/i.test(navigator.language || '')) $('#tips button:last-of-type').textContent = 'Πόσα μετρητά έχει;'; for (const b of $$('#tips button')) b.addEventListener('click', () => { $('#phrase').value = b.textContent; draw(); });
 
@@ -90,7 +97,8 @@ function draw() {
   const cut = partQuestion(f.doc); $('#parts').hidden = !cut; if (cut) $('#parts').textContent = cut; $('#hello').hidden = f.own; $('#mine').hidden = !f.own; $('#begin>summary').textContent = f.own ? 'Open another filing' : 'Open a filing'; $('#begin>summary').classList.toggle('primary', !f.own);
   if (f.own) fill($('#mine'), f.period && h('p', { class: 'eyebrow' }, `Period ended ${f.period}`), h('h1', { class: 'display', tabindex: -1 }, f.name), all.length > 1 && h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Company'), h('th', { class: 'r' }, 'Sentences'), h('th', { class: 'r' }, 'Kept'), h('th', {}, h('span', { class: 'vh' }, 'Remove')))), h('tbody', {}, all.map((x, i) => h('tr', {}, h('td', {}, h('button', { class: 'th', type: 'button', 'aria-label': [x.name, x.period].filter(Boolean).join(', '), 'aria-current': i === at || null, onclick: () => again($('#mine'), () => { at = i; draw(); }) }, x.name), x.period && h('small', {}, x.period)), h('td', { class: 'r' }, nf(x.hits.length)), h('td', { class: 'r' }, nf(x.hits.filter(y => !y.why).length)), h('td', { class: 'r' }, h('button', { class: 'icon-btn', type: 'button', 'aria-label': `Remove ${[x.name, x.period].filter(Boolean).join(', ')}`, onclick: () => drop(i) }, h('svg', { class: 'icon', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d: 'M7 7l10 10M17 7 7 17' })))))))));
   $('#told').textContent = q && !q.bare && !f.hits.length ? '' : l.length ? counted(f.hits, l) : 'Write a phrase to look for, several with commas between them, or a question.'; answer(q, f); $('#limit').hidden = !(f.own && more); if (more) { const n = left.filter(x => x.why === 'long').length; fill($('#limit'), `The limit of ${nf(o.max)} characters drops ${many(n, 'sentence')} with an amount. ${n === 1 ? 'It' : 'The shortest'} has ${nf(more.length)}. `, raise(more)); }
-  fill($('#sheet'), f.own ? [h('h2', { class: 'vh' }, 'Kept sentences'), kept.length ? some(kept, (x, i, p) => [x.head && x.head !== p?.head && place(x.head, p?.head), slip(x, l, i)]) : h('p', { class: 'empty' }, q && !q.bare && !f.hits.length ? 'No sentence to lift out for this question.' : !l.length ? 'Nothing to look for yet.' : f.hits.length ? 'The phrase is there, and no sentence passes the filter. Look at what was left out.' : 'Try fewer words, or another word for the same thing.')]
+  const one = inShort(q) || (f.own && !$('#phrase').value.trim()); const said = $('#phrase').value; if (inShort(q) && !q.bare && said !== last) greek = q.el; last = said; $('#tips button').hidden = one;
+  fill($('#sheet'), one ? briefBox(f.doc, { name: named(f), el: greek, own: f.own, old, fresh: () => compared(f, old).fresh, open: goTo, turn: () => { greek = !greek; draw(); $('.brief .over .quiet').focus({ preventScroll: true }); } }) : f.own ? [h('h2', { class: 'vh' }, 'Kept sentences'), kept.length ? some(kept, (x, i, p) => [x.head && x.head !== p?.head && place(x.head, p?.head), slip(x, l, i)]) : h('p', { class: 'empty' }, q && !q.bare && !f.hits.length ? 'No sentence to lift out for this question.' : !l.length ? 'Nothing to look for yet.' : f.hits.length ? 'The phrase is there, and no sentence passes the filter. Look at what was left out.' : 'Try fewer words, or another word for the same thing.')]
     : [h('p', { class: 'made-up' }, 'This filing is made up, and so is every number in it.'), sheet(f.doc, f.hits, other).map((x, i) => (x.head ? (x.head === f.name ? h('h2', {}, x.head) : i ? place(x.head) : h('p', {}, x.head)) : x.more ? h('p', { class: 'print' }, `${many(x.more, 'table row')} without the phrase. `, h('a', { href: '#figures' }, 'What changed in them')) : x.kept ? slip(x.kept, l, lifted.size) : printed(x, l)))]);
   fill($('#after'), kept.length > 0 && h('p', {}, 'Read each sentence before you use its number. A sentence with several amounts often names a total and its parts, and the same event can be told for a quarter in one place and for the year so far in another.')); save.hidden = !all.some(x => x.hits.length); (f.own ? $('.acts') : $('#after')).append(save);
   fold('left', `Left out by the filter (${nf(left.length)})`, left.length > 0 && some(left, x => passage(x, l)), !kept.length);
@@ -104,7 +112,7 @@ const drop = i => again($('#mine'), () => { files.splice(i, 1); at = Math.max(0,
 
 $('#form').addEventListener('submit', e => { e.preventDefault(); draw(); }); for (const id of ['need', 'max']) $('#' + id).addEventListener('change', draw); let typing = 0; $('#phrase').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(draw, 250); });
 $('#files').addEventListener('change', e => { open([...e.target.files]); e.target.value = ''; });
-$('#pasted').addEventListener('submit', e => { e.preventDefault(); const t = $('#text'); if (!t.value.trim()) return toast('Paste the text of a filing first.'); const bad = put('Pasted text', t.value); if (bad) return toast(bad); t.value = $('#wrong').textContent = ''; draw(); top(); });
+$('#pasted').addEventListener('submit', e => { e.preventDefault(); const t = $('#text'); if (!t.value.trim()) return toast('Paste the text of a filing first.'); clear(); const bad = put('Pasted text', t.value); if (bad) return toast(bad); t.value = $('#wrong').textContent = ''; draw(); top(); });
 /** The list of the SEC with [ticker, number, name] of every listed company, the finder that Stock Trends uses and the shares in the order of how many funds hold them. It loads when somebody goes to the box. */
 const data = name => import('../assets/lib/data.js').then(m => m.loadData(name)), held = () => Promise.all([data('funds/index.json'), import('../stock-trends/funds.js')]).then(([j, m]) => m.unpackFunds(j).shares).catch(() => []);
 let firms = null; const list = () => (firms ||= Promise.all([data('stock-trends/tickers.json'), import('../stock-trends/same.js'), held()]).catch(() => { firms = null; return null; })); $('#ticker').addEventListener('focus', list);
