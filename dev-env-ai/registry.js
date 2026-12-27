@@ -78,7 +78,7 @@ export const TOOLS = [
   P('arduino', 'Arduino IDE', ['arduino', 'esp32', 'esp8266'], { brew: 'cask:arduino-ide', winget: 'ArduinoSA.IDE.stable', link: 'https://www.arduino.cc/en/software/', check: '' }),
   P('postman', 'Postman', ['postman'], { brew: 'cask:postman', winget: 'Postman.Postman', snap: 'postman', link: 'https://www.postman.com/downloads/', check: '' }),
   P('hugo', 'Hugo CLI', ['hugo cli'], { brew: 'hugo', winget: 'Hugo.Hugo', apt: 'hugo', dnf: 'hugo', pac: 'hugo', check: 'hugo version' }),
-  P('claudecode', 'Claude Code', ['claude code', 'claude-code'], { brew: 'cask:claude-code', winget: 'Anthropic.ClaudeCode', link: 'https://code.claude.com/docs/en/setup', check: 'claude --version', code: ['anthropic.claude-code'], note: 'Claude Code signs in with a paid plan of claude.ai or with an account at platform.claude.com. The free plan does not include it.' }),
+  P('claudecode', 'Claude Code', ['claude code', 'claude-code', 'claude in my terminal', 'claude in the terminal', 'claude from the terminal', 'claude cli'], { brew: 'cask:claude-code', winget: 'Anthropic.ClaudeCode', link: 'https://code.claude.com/docs/en/setup', check: 'claude --version', code: ['anthropic.claude-code'], note: 'Claude Code signs in with a paid plan of claude.ai or with an account at platform.claude.com. The free plan does not include it.' }),
   P('ollama', 'Ollama', ['ollama', 'local llm', 'deepseek', 'llama', 'gemma', 'qwen'], { brew: 'ollama', winget: 'Ollama.Ollama', link: 'https://ollama.com/download/linux', dnf: 'ollama', pac: 'ollama', check: 'ollama --version' }),
 ];
 /** A program that winget has just installed is not in the Path that the terminal started with. */

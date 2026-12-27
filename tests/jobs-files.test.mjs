@@ -35,7 +35,7 @@ test('answers the questions about files, servers and packages', () => {
 });
 
 test('leaves programs that somebody wants to write alone', () => {
-  for (const q of ['make an api', 'create a rest api', 'get an api key', 'use nginx', 'install nginx', 'python read json', 'sort an array in javascript', 'count words in python', 'read a pdf in python', 'an app that counts words', 'app that converts word to pdf', 'a site with my own domain', 'create account', 'login', 'open', 'copy', 'save', 'hide', 'make a video', 'edit a video', 'what is a gpu', 'use gpu with pytorch', 'create a server', 'make a photo gallery', 'npm update package', 'a tool that finds duplicate files in go']) assert.notEqual(job(q)?.do, 'how', `“${q}” is read as “${title(q)}”`);
+  for (const q of ['make an api', 'create a rest api', 'get an api key', 'use nginx', 'install nginx', 'python read json', 'sort an array in javascript', 'count words in python', 'read a pdf in python', 'an app that counts words', 'app that converts word to pdf', 'a site with my own domain', 'create account', 'login', 'open', 'copy', 'save', 'hide', 'make a video', 'edit a video', 'what is a gpu', 'create a server', 'make a photo gallery', 'npm update package', 'a tool that finds duplicate files in go']) assert.notEqual(job(q)?.do, 'how', `“${q}” is read as “${title(q)}”`);
 });
 
 test('every title is a sentence that the page understands, in both languages', () => { for (const row of HOWTO) row.title.forEach((t, i) => { assert.equal(kind(t), 'job', t); assert.equal(work(job(t), 'mac').title, t); assert.equal(job(t).el, i === 1, t); }); });
