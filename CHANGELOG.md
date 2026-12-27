@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 4.55.0 (2026-12-27)
+
+- Argus: the field over the results understands a sentence in English and Greek, such as “papers since 2020, the most cited first”, “without GitHub”, “the 5 newest”, “with sleep in the title” or «μόνο έρευνες, τα πιο νέα πρώτα», and says next to the number of results what it understood. “Copy for Claude” and the downloads follow it
+- Argus: a question in that field, such as “who is behind it” or “is it growing”, opens its answer
+- Argus: “only papers” or “newest first” in the field on top no longer searches for the word “only” or “first”. It offers to filter the results that lie open
+- Argus: “This names no subject” is in Greek when the line is in Greek
+
 ## 4.54.0 (2026-12-27)
 
 - 0DTE: “What came before” shows what the rule made after an open above or below the last close, after a day that rose or fell, above or below the average of 20 days, with or against each of them, and after a wild or a calm day, with the range that luck explains
