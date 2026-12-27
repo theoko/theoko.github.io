@@ -50,6 +50,9 @@ const pick = (read, comma) => (comma ? read?.[1] ?? read?.[0] : read?.[0] ?? rea
 /** Which of the two is the decimal sign, as the ways to read some cells show it: true for the comma, false for the point, null when nothing tells or both do. */
 const agree = list => (list.length && list.every(x => x === list[0]) ? list[0] : null), shown = read => agree(read.filter(x => x && (x[0] == null) !== (x[1] == null)).map(x => x[0] == null));
 
+/** The same for the cells of a file: true for the comma, false for the point, null when nothing tells. */
+export const decimalSign = cells => shown(cells.map(ways));
+
 const MONTHS = { JAN: 1, FEB: 2, MAR: 3, APR: 4, MAY: 5, JUN: 6, JUL: 7, AUG: 8, SEP: 9, OCT: 10, NOV: 11, DEC: 12 }, two = n => String(n).padStart(2, '0');
 const date = (y, m, d) => { const s = `${y < 100 ? 2000 + +y : y}-${two(+m)}-${two(+d)}`, t = new Date(s + 'T00:00Z'); return !Number.isNaN(+t) && t.toISOString().slice(0, 10) === s ? s : null; };
 /** An option out of its symbol or its description: "-AAPL250117P150", "AAPL  250117P00150000", "AAPL 17JAN25 150 P", "AAPL 01/17/2025 150.00 P" or "AAPL Jan 17 '25 $150 Put". */

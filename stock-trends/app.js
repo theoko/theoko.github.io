@@ -16,7 +16,7 @@ import { finder, instrument, known, pill, scale, shareMap, tell, ticker } from '
 import { worth, worthBlock, worthCards, worthSentence } from './value-page.js';
 import { curveBlock, rates } from './curve-page.js'; import { dropYears, yearBox, yearFile } from './year-page.js'; import { listOf } from './compare.js';
 import { ACCURACY, followingPage, newsSays, setup, star, whatIsNew } from './following-page.js';
-import { heldTickers, holdings } from './holdings-page.js';
+import { heldTickers, holdings } from './holdings-page.js'; import { tradesPage } from './trades-page.js';
 import { itemWords, lastClose, nextResults } from './following.js'; import { byTicker } from './names.js'; import { sharing } from './same.js';
 import { agents, verdict, counted, buysByCompany, fromAverage, leaning, holding, together, indexReturn } from './market.js';
 import { WAYS, outside } from './deals.js'; import { SOLD, chosen } from './sales.js';
@@ -301,7 +301,7 @@ const GROUPS = [
   ['Fear & Greed', [['fear', 'Every stock', 'All of them from fear to greed, and a field to find yours.'], ['company', 'One stock', 'Its number and why, who trades it, its results and filings.'], ['fear=past', 'Did buying fear pay?', 'What fearful and greedy shares earned later, since 2022.']]],
   ['Who’s buying', [['insiders', 'Insiders', 'What officers, directors and large owners buy and sell.'], ['politics', 'Congress', 'What members of the House trade, and how late they say so.'], ['holders', 'Big funds', 'What large funds own, bought and sold.'], ['sentiment', 'Buyers against sellers', 'For each company, how many bought and how many sold.'], ['agreement', 'Where they agree', 'Shares that several of these groups bought at the same time.']]],
   ['Market', [['cycle', 'Overview', 'Mood, interest rates, jobs, and what shares cost.'], ['brief', 'Daily brief', 'The day on one page, to read or to copy.'], ['news', 'News', 'From the Fed, the SEC and other offices, and from the press.']]],
-  ['My stocks', [['following', 'Following', 'What was filed about your companies since you last looked.'], ['portfolio', 'Portfolio', 'Your positions, or the file of your broker.'], ['build', 'Build a position', 'Pick from what insiders bought and follow it.']]],
+  ['My stocks', [['following', 'Following', 'What was filed about your companies since you last looked.'], ['portfolio', 'Portfolio', 'Your positions, your account, and what your trades brought.'], ['build', 'Build a position', 'Pick from what insiders bought and follow it.']]],
   ['Tools', [['options', 'Options calculator', 'The odds, the cost and the worst case of a trade.'], ['puts', 'Puts to sell', 'Get paid for a promise to buy a share for less than its insiders paid.'], ['backtest', 'Does it pay to follow them?', 'Five years of insiders and House members, tested.'], ['contracts', 'Federal contracts', 'Who the government pays.'], ['lobbying', 'Lobbying', 'Who pays to be heard, and about what.']]],
 ];
 const part = (id, title, text, to, ...body) => h('section', { class: 'part', id }, h('div', { class: 'part-head' }, h('h2', {}, title), h('p', {}, text), to && h('a', { class: 'more', href: '#' + to[0] }, to[1])), body);
@@ -379,7 +379,8 @@ function bar() {
 }
 listen(['#bsrc', '#bq'], build, ['company', 'companies']); $('#bsum').addEventListener('input', bar);
 async function portfolio(arg) {
-  const broker = arg === 'account', host = $(broker ? '#acout' : '#pout'); tabsOf('#ptabs', '#portfolio' + (broker ? '=account' : '')); $('#pout').hidden = broker; $('#acout').hidden = !broker;
+  const broker = arg === 'account', done = arg === 'trades', host = $(broker ? '#acout' : done ? '#trout' : '#pout'); tabsOf('#ptabs', '#portfolio' + (broker || done ? '=' + arg : '')); $('#pout').hidden = broker || done; $('#acout').hidden = !broker; $('#trout').hidden = !done;
+  if (done) return tradesPage(host, { trading: () => index().then(i => i.insiders) });
   if (broker) return holdings(host, { names: tick, trading: () => index().then(i => i.insiders), agreement });
   if (!book.length) return fill(host, h('div', { class: 'panel empty' }, h('p', {}, 'You have not built a position yet.'), h('p', { style: 'margin-top:14px' }, h('a', { class: 'btn primary', href: '#build' }, 'Pick from the insiders’ purchases'))));
   let sp; const [m, mv, days] = await Promise.all([market(), moves().catch(() => null), index().then(i => i.insiders, () => [])]), close = (b, x) => { const c = x.type !== 'put' && lastClose(mv, x.t, days); return c && c.day > b.day ? c : null; }, priced = (b, x) => ({ ...x, now: x.now ?? close(b, x)?.price ?? null }), P = v => (v == null ? '—' : sign(v * 100) + '%'), C = v => (v == null || Math.abs(v) < 5e-4 ? '' : v > 0 ? 'good' : 'bad');

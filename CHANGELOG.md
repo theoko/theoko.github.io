@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 4.63.0 (2026-12-27)
+
+- Stock Trends has a third tab under Portfolio: “Your trades”. Open the history that your broker lets you download, and it shows what every sale really brought, share by share and year by year, with dividends and fees.
+- It says what the same money would have brought in the S&P 500, put in on the same days and for as long.
+- For a US tax return it separates short-term from long-term, finds the losses that do not count because the share was bought again within 30 days, and says until when a new purchase would still do that. The sales of a year can be saved in the columns of Form 8949.
+- Options count too: expired, bought back, or ended in shares, with the premium in the price of the shares.
+- It reads the files of Fidelity, Schwab, Robinhood, Interactive Brokers, E*TRADE, Vanguard, Webull, Trading 212, DEGIRO and Revolut, and any table with the day, buy or sell, the symbol, the quantity and the price. Several files go together, and what stands in two of them counts once.
+- The files are read on your device. The trades stay in your browser until you remove them, without the number and the name of the account.
+- Questions about yourself have an answer: “how did my trades do”, “did I beat the market”, “my portfolio”. So do “what is a wash sale”, “cost basis” and “Form 1099-B”.
+
 ## 4.62.0 (2026-12-27)
 
 - GetMyCoat has a page for lost and found, beside List and Hangers. What turns up without a ticket gets a number, a label to print, a place where it is kept and a photo if you like.
