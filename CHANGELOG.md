@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 4.49.0 (2026-12-27)
+
+- Dev Env AI: 74 more everyday questions have an answer of their own with the commands for your system, 314 now: one test alone, a program step by step, a database or an API from a program, JSON as CSV, a .gitignore, Git LFS and submodules, the commit that broke something, signed commits, repositories on GitHub, a container that keeps restarting, a port in the firewall, Linux on a USB stick and more.
+- Dev Env AI says in two or three sentences what a word means: "what is a commit", "git pull vs fetch", "what does CORS mean", «τι είναι το docker compose». It knows 127 words besides the names of the programs, and leads on to the commands that go with them.
+- When a question names one language, database or package, the answer shows only the commands for it: "gitignore for python", "connect node to mysql".
+- Dev Env AI takes "why is npm install so slow" and "install packages offline" for a question and no longer reads "so" or "offline" as the name of a package. Of 47 questions that it had never seen, 36 got the right answer at once, and 10 of the other 11 have one now.
+
 ## 4.48.0 (2026-12-26)
 
 - Supportbot answers questions about a document as a whole: "what is this about?", "give me all the dates", "what is not allowed?", "what was decided?", "what is to do?", «τι λέει αυτό;», «ποιες είναι οι προθεσμίες;». The answer is a list of the document's own sentences. Dates can go to a calendar. Nothing writes a summary, and the page says so. The saved bot and Claude give the same lists.

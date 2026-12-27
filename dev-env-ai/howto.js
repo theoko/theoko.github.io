@@ -1,6 +1,6 @@
 // The everyday jobs at a terminal that belong to no installation: "undo my last commit", "create a virtual environment", «νέα βάση στην Postgres». One entry per job, with its commands for each system. No DOM, and nothing in here runs.
 // The pages that an answer names are the manuals, found on 26 December 2026. tests/jobs.test.mjs runs what can be run without a network.
-import { isLinux } from './linux.js'; import { more } from './howto-more.js';
+import { isLinux } from './linux.js'; import { more } from './howto-more.js'; import { code, SAID } from './howto-code.js';
 
 const GIT = p => [`Git, git ${p}`, `https://git-scm.com/docs/git-${p}`], DOCKER = p => [`Docker, docker ${p.replace(/\//g, ' ')}`, `https://docs.docker.com/reference/cli/docker/${p}/`], NPM = p => [`npm ${p}`, `https://docs.npmjs.com/cli/v11/commands/npm-${p}/`];
 const VENV = ['Python Packaging User Guide', 'https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/'], PG = ['PostgreSQL, client programs', 'https://www.postgresql.org/docs/current/reference-client.html'], DUMP = ['PostgreSQL, SQL dump', 'https://www.postgresql.org/docs/current/backup-dump.html'], MYSQL = ['MySQL manual', 'https://dev.mysql.com/doc/refman/8.4/en/reloading-sql-format-dumps.html'], CODE = ['VS Code, command line', 'https://code.visualstudio.com/docs/editor/command-line'], PATHS = ['PowerShell, environment variables', 'https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables'], ZSH = ['Zsh, startup files', 'https://zsh.sourceforge.io/Doc/Release/Files.html'], BASH = ['Bash, startup files', 'https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html'], SHELL = os => (os === 'win' ? PATHS : os === 'mac' ? ZSH : BASH);
@@ -14,11 +14,12 @@ const DB = 'databases?|data base|db|βαση(?: δεδομενων)?|βασει�
 
 /**
  * { must: words that all have to be there, each a list of ways to say it; may: words that may be there too; title, note: [English, Greek]; run: system => its commands, each on its own or as [what it does in English, in Greek, the command]; from: the manual, or a function of the system }.
- * free: one word that is left over is the name that the visitor gave, and goes into the place of NAME. With 'any' it may be the name of a tool too, and more than one: packages. The order matters: the first entry that takes the whole sentence counts.
+ * ways: more than one such list, when people say it in ways that have little in common.
+ * free: one word that is left over is the name that the visitor gave, and goes into the place of NAME. With 'one' it may be the name of a tool too, and with 'any' more than one: packages. The order matters: the first entry that takes the whole sentence counts.
  */
 const MORE = more({ by, rc, pg, my, GIT, DOCKER, NPM, SHELL, HUB, FILE, FOLDER, CON, BR, PY, NEW, SEE, RUN, DB, PSQL, SQL, DEL });
 export const HOWTO = [
-  ...MORE.early,
+  ...code({ GIT, DOCKER, NPM, FILE, NEW, SEE, RUN, DB, SQL, DEL }), ...MORE.early,
   // The terminal itself.
   { must: [RUN, 'terminal|command (?:line|prompt)|powershell|cmd|shell|τερματικο|γραμμη εντολων'], may: 'window|a', title: ['Open the terminal', 'Άνοιγμα του τερματικού'], run: () => [], says: os => ({ mac: ['Press ⌘ and the space bar, type “Terminal” and press Enter.', 'Πάτησε ⌘ και κενό, γράψε «Terminal» και πάτησε Enter.'], win: ['Press the Windows key, type “PowerShell” and press Enter.', 'Πάτησε το πλήκτρο Windows, γράψε «PowerShell» και πάτησε Enter.'], linux: ['Press Ctrl+Alt+T, or look for “Terminal” among your apps.', 'Πάτησε Ctrl+Alt+T, ή ψάξε «Terminal» στις εφαρμογές σου.'] }[os] || ['Look for “Terminal” or “Console” among your apps.', 'Ψάξε «Terminal» ή «Κονσόλα» στις εφαρμογές σου.']) },
   { must: ['go (?:in)?to|change|enter|navigate(?: to)?|cd|switch|move to|open|παω|μπω|μπαινω|αλλαζω|αλλαξω|αλλαγη|ανοιξω', FOLDER], may: 'terminal|current|working|another|different|command|τερματικο|αλλο', title: ['Go to a folder', 'Μετάβαση σε φάκελο'], run: () => [['Go into it', 'Μπες μέσα', 'cd FOLDER'], ['See what is in it', 'Δες τι έχει', 'ls'], ['One folder up', 'Ένας φάκελος πιο πάνω', 'cd ..']], note: ['Type the first letters of a name and press Tab, and the terminal writes the rest.', 'Γράψε τα πρώτα γράμματα ενός ονόματος και πάτησε Tab, και το τερματικό γράφει τα υπόλοιπα.'] },
@@ -139,6 +140,8 @@ export const HOWTO = [
   { must: ['install|add|get|see|list|εγκαταστησω|προσθεσω|βαλω', '(?:vs ?code |visual studio code )(?:extensions?|plugins?)|(?:extensions?|plugins?|επεκταση|επεκτασεισ) (?:in |for |to |στο )?(?:vs ?code|visual studio code)'], may: 'a|terminal|from|command line', title: ['Add an extension to VS Code', 'Επέκταση στο VS Code'], run: () => [['Add one, by its identifier', 'Πρόσθεσε μία, με το αναγνωριστικό της', 'code --install-extension ms-python.python'], ['See what is there', 'Δες ποιες υπάρχουν', 'code --list-extensions']], choice: true, note: ['The page of an extension in the marketplace shows its identifier.', 'Η σελίδα μιας επέκτασης στο marketplace δείχνει το αναγνωριστικό της.'], from: CODE },
   ...MORE.late,
 ];
+
+for (const [title, words] of Object.entries(SAID)) { const row = HOWTO.find(r => r.title[0] === title); row.also = [row.also, words].filter(Boolean).join('|'); }
 
 /** How a file in a language is run: [the command, or one for each system]. */
 export const RUNS = {
