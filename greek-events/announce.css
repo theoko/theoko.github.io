@@ -1,0 +1,18 @@
+/* The page of an organizer: the form, the poster beside it, and the texts under both. */
+.maker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,3.4vw,48px);align-items:start}#form{gap:22px}#form h2,#texts h2{font-size:26px}#form h3,#texts h3,.note h3{font:500 15px/1.4 var(--sans);letter-spacing:0}.tight{gap:10px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}.pair.three{grid-template-columns:repeat(3,minmax(0,1fr))}.pair .wide{grid-column:1/-1}.pair>*{min-width:0}.pair>p:empty,#sameday:empty,#prices[hidden]{display:none}.pair input{min-width:0;padding-inline:12px}#form select{background-color:var(--sheet)}
+#form .bad,.warn{color:var(--bad)}#form [aria-invalid]{border-color:var(--bad);outline-color:var(--bad)}#sameday ul{margin:0;padding-left:20px}#sameday li+li{margin-top:4px}#sameday .note{color:var(--fg);background:var(--raise);border:0}#form details[open]>summary{margin-bottom:10px}
+.made{position:sticky;top:calc(var(--bar) + 20px)}#sheet canvas{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px var(--line),0 18px 44px -22px rgba(12,44,78,.45)}#sheet.none{display:grid;place-items:center;aspect-ratio:17/22;padding:32px;border:1px dashed var(--line2);border-radius:6px;text-align:center}
+#controls{gap:14px}.choose{display:grid;grid-template-columns:74px minmax(0,1fr);gap:4px 12px;align-items:center;font-size:14px;color:var(--muted)}.choose .chip{padding:0 14px}
+#texts{margin-top:clamp(32px,4vw,56px)}#texts[hidden]{display:none}.said{white-space:pre-line;overflow-wrap:anywhere;font-size:15.5px;line-height:1.6}.said .link{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--muted)}#texts pre{margin:0;padding:14px;max-height:340px;overflow:auto;background:var(--raise);border-radius:10px;font-size:12.5px;line-height:1.5}
+.wide-gap{gap:4px 28px}#printed{display:none}
+@media (max-width:1000px){.maker{grid-template-columns:minmax(0,1fr)}.made{position:static;width:100%;max-width:560px;margin-inline:auto}}
+@media (max-width:700px){.pair:not(.three,.two2){grid-template-columns:minmax(0,1fr)}.pair input{padding-inline:9px}.choose{grid-template-columns:minmax(0,1fr)}}
+/* On paper only the poster is left, over the whole sheet. A browser that does not know the second rule takes the paper of the printer. */
+@page{margin:0}@page a4{size:A4;margin:0}@page letter{size:letter;margin:0}
+@media print{html,body{margin:0!important;padding:0!important;background:none!important}body>:not(#printed){display:none!important}#printed{display:block}#printed.a4{page:a4}#printed.letter{page:letter}#printed img{display:block;width:100vw;height:auto;max-height:100vh}}
+
+/* The page that the code of a poster opens. */
+.invite{--sky:clamp(210px,25vw,320px);--up:.8;display:grid;gap:clamp(24px,3vw,40px);padding-top:clamp(28px,4vw,56px);max-width:860px}.invite h1{font-size:clamp(34px,4.6vw,60px);line-height:1;letter-spacing:-.03em;text-wrap:balance;overflow-wrap:anywhere}.invite h1.long{font-size:clamp(26px,3.2vw,40px)}:lang(el) .invite h1{font-weight:600;font-size:clamp(26px,3.6vw,44px);line-height:1.08}:lang(el) .invite h1.long{font-size:clamp(22px,2.6vw,32px)}.invite h1:focus{outline:0}
+.invite dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 18px;margin:0}.invite dt{color:var(--muted)}.invite dd{margin:0;overflow-wrap:anywhere}.invite .btn{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:700px){.invite{--sky:clamp(140px,44vw,190px)}.invite dl{grid-template-columns:minmax(0,1fr);gap:2px}.invite dd+dt{margin-top:12px}}
