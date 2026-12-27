@@ -1,7 +1,7 @@
 // Answers to questions such as "who bought Nvidia", "what does Buffett own" and "is the market greedy", from the filings that this site collects and the sources it asks anyway. question.js reads the words. No DOM here: the page hands over how to load each file, and the tests hand over made-up ones.
 import { compact, money } from '../assets/lib/dom.js';
 import { plainly } from '../tsearch/courtesy.js';
-import { read } from './question.js'; import { termOf } from './terms.js';
+import { read } from './question.js'; import { termOf } from './terms.js'; import { ownDoor } from './own.js';
 import { firmOf, byTicker, flat } from './names.js'; import { called, feels, matches, reasons, shown as points, suggest, wordOf } from './dial.js';
 import { amount, events } from './following.js'; import { shown } from './house.js'; import { lag, timely } from './late.js'; import { role } from './glance.js'; import { edgar, title } from './daily.js';
 import { buysByCompany, symbolOf } from './market.js'; import { chosen } from './sales.js'; import { KNOWN, isTicker, net } from './funds.js'; import { agreeing, voices } from './agree.js'; import { inHouse, short } from './lobby.js'; import { half, holiday } from '../0dte/calendar.js';
@@ -253,7 +253,7 @@ export const knows = (text, src, far) => people(flat(text), src, Boolean(far)).t
 export async function answer(text, src) { const doubt = {}, x = await reply(text, src, doubt); return doubt.odd && !x.none ? { ...x, odd: true } : x; }
 async function reply(text, src, doubt) {
   const asked = plainly(text).trim(); if (/[^\P{L}\p{Script=Latin}]/u.test(asked)) return { say: 'This page understands questions in English only.', parts: [], none: true };
-  const term = termOf(asked); if (term) return { head: term.name, say: term.says, parts: [], links: [['#' + term.here[0], term.here[1]], term.more && [term.more[1], term.more[0]]].filter(Boolean), term };
+  const term = termOf(asked); if (term) return { head: term.name, say: term.says, parts: [], links: [['#' + term.here[0], term.here[1]], term.more && [term.more[1], term.more[0]]].filter(Boolean), term }; const own = ownDoor(asked); if (own) return own;
   const all = await src.names(), place = await src.place(); book = new Map(all.map(x => [x[0], x[2]])); const at = all.filter(x => x[1]), q = read(asked, src.today, w => Boolean(firmOf(at, w)));
   const firm = (w, near) => main(all, (w && (sure(at, w, asked) || byTicker(all, w))) || (near && w && loose(all, w, place)) || null, place);
   // "Who bought Ford" asks about the company, and "what did Buffett buy" about the person. What is no company at all may still be a person, and the other way round.

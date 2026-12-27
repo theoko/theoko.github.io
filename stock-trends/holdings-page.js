@@ -10,7 +10,7 @@ import { follow, gather } from './following-page.js';
 import { moodOf, moves as loadMoves } from './gauge-page.js'; import { scale } from './dial-page.js';
 import { leapsFile } from './results-live.js'; import { record } from './results.js';
 import { leanings } from './agree-page.js';
-import { togetherBox } from './together-box.js';
+import { togetherBox } from './together-box.js'; import { handOver } from './trades-page.js';
 import { title } from './daily.js';
 
 const KEY = 'stock-trends:account', MOST = 60; let kept = null, example = false, turn = 0, told = []; try { kept = cleaned(JSON.parse(localStorage.getItem(KEY))); } catch { /* private window */ }
@@ -26,7 +26,7 @@ const sample = () => `Symbol,Quantity\nAAPL,30\nMSFT,12\nNVDA,40\nKO,60\nJPM,15\
 /** tools: names() with every listed company, trading() with the last trading days, agreement() with the filings of all kinds. */
 export async function holdings(host, tools) {
   const { names, trading, agreement } = tools, mine = ++turn, again = () => holdings(host, tools);
-  const take = (text, saved) => { const r = readPositions(pasted(text)); if (r.error) return void fill(said, h('div', { class: 'note bad', role: 'alert' }, r.error)); example = false; told = r.notes; kept = cleaned({ ...r, day: [r.day, saved].find(d => d && d <= now()) || null }); store(); again(); };
+  const take = (text, saved) => { const r = readPositions(pasted(text)); if (r.error) return void fill(said, h('div', { class: 'note bad', role: 'alert' }, r.error, /lists trades/.test(r.error) && [' What the trades brought stands under ', h('a', { href: '#portfolio=trades', onclick: e => { e.preventDefault(); handOver(text); } }, 'Your trades'), '.'])); example = false; told = r.notes; kept = cleaned({ ...r, day: [r.day, saved].find(d => d && d <= now()) || null }); store(); again(); };
   const open = async f => { if (!f) return; if (f.size > 5e6) return void fill(said, h('div', { class: 'note bad', role: 'alert' }, 'This file is larger than 5 MB, so it is no list of positions.')); take(decode(await f.arrayBuffer()), f.lastModified ? new Date(f.lastModified).toISOString().slice(0, 10) : null); };
   const said = h('div', { class: 'stack' }, told.map(x => h('div', { class: 'note warn', role: 'status' }, x))), choose = (label, cls) => h('label', { class: 'btn filebtn ' + cls }, h('input', { type: 'file', accept: '.csv,.txt,.tsv,text/csv,text/plain', onchange: e => { const f = e.target.files[0]; e.target.value = ''; open(f); } }), label);
   if (!kept) {
