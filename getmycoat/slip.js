@@ -16,4 +16,6 @@ export function printSlip({ coats, venue, until, g, code, desk, stays }) {
     p.stubs.map(s => h('div', { class: 'stub' }, h('p', {}, stays), h('b', {}, s.hanger), h('p', {}, at(s.at), s.pieces > 1 && ` · ×${s.pieces}`), s.what && h('p', { dir: 'auto' }, s.what))));
   document.body.append(made); document.body.classList.add('slipping'); print();
 }
+/** Prints a label for a thing: its number large, and below it what it is. */
+export function printLabel({ venue, title, no, lines }) { clear(); made = h('div', { class: 'slip', 'aria-hidden': 'true' }, h('style', {}, STYLE), venue && h('p', { class: 'strong', dir: 'auto' }, venue), h('p', {}, title), h('b', {}, no), lines.filter(Boolean).map(l => h('p', { dir: 'auto' }, l))); document.body.append(made); document.body.classList.add('slipping'); print(); }
 if (typeof addEventListener === 'function') { addEventListener('afterprint', () => setTimeout(clear, 500)); addEventListener('hashchange', clear); }

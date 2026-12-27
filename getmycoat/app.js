@@ -14,7 +14,7 @@ import { front } from './front.js'; import { QUICK, heard as reads, noted, only,
 import { charges, owes } from './drawer.js'; import { gaps, room, shelfAt, shelves, suits, toggle } from './shelves.js'; import { missing } from './missing.js'; import { seeker } from './missing-page.js'; import { tally } from './tally.js';
 import { choose, intake, priceList, tillBox, verdict } from './till-page.js';
 import { bell, hour, tone, waiting as staying } from './last.js';
-import { scan } from './scan.js';
+import { scan } from './scan.js'; import * as F from './finds.js'; import { ask as sought, lostFound } from './finds-page.js';
 import { sampleNight, guest, rush, tick, step as nextStep, TASKS, GUIDE } from './practice.js';
 import * as D from './pair.js';
 import * as Pix from './photos.js'; import { printSlip } from './slip.js';
@@ -38,7 +38,7 @@ function commit(r) { if (!r.ok) { toast(t(r.error), 6000); return null; } if (pr
 /** When the device is full, the oldest nights keep their numbers and drop their lists. A coat of tonight is worth more than those. */
 function keep(next) { for (const lists of [60, 24, 8, 0]) try { const s = lists < 60 ? { ...next, past: trim(next.past, lists) } : next; localStorage.setItem(KEY, JSON.stringify(s)); sweep(st, s); st = s; return true; } catch { /* once more with less */ } toast(t('saveFail'), 6000); return false; }
 const tell = (old, next) => { if (link?.up) for (const m of D.news(old, next)) link.send(m); };
-const some = s => s.items.length > 0 || s.past.length > 0 || !!s.settings.venue;
+const some = s => s.items.length > 0 || !!s.finds?.length || !!s.asks?.length || s.past.length > 0 || !!s.settings.venue;
 // When another tab has erased everything, a guest who was only typed here goes too.
 addEventListener('storage', e => { if (e.key === KEY && !practice) { const old = st; st = load(); tell(old, st); if (some(old) && !some(st)) { draft = {}; hold(); draw(); } else arrived(); } });
 /** The second tap of a double tap, and one that comes just when the other device moves a list, would land on the next coat. It was not meant for that one and does nothing. */
@@ -54,17 +54,17 @@ const forget = ids => { for (const id of ids) { URL.revokeObjectURL(urls.get(id)
 function sweep(old, next) { const ids = Pix.gone(old, next); if (ids.length) { forget(ids); photos().drop(ids).catch(() => {}); } }
 /** The address of a photo on this device, or nothing when it is on the other one. */
 async function photo(id) { if (!urls.has(id)) { const b = await photos().get(id).catch(() => null); if (!b) return null; if (!urls.has(id)) urls.set(id, URL.createObjectURL(b)); } return urls.get(id); }
-async function keepPhoto(id, blob) { try { await photos().put(id, blob); forget([id]); commit(C.mark(st, id, true)); return true; } catch { toast(t('shotFail'), 5000); return false; } }
+async function keepPhoto(id, blob, mark = C.mark) { try { await photos().put(id, blob); forget([id]); commit(mark(st, id, true)); return true; } catch { toast(t('shotFail'), 5000); return false; } }
 const waiting = new Map();
 /** Asks the other device for a photo that it took. */
 const farPhoto = id => new Promise(ok => { if (!link?.up) return ok(null); const end = b => { clearTimeout(late); waiting.delete(id); ok(b); }, late = setTimeout(() => end(null), 8000); waiting.set(id, end); link.send({ t: 'photo?', id }); });
 /** The small picture next to a coat. On the device that did not take it, a sign that there is one. */
-function thumb(i) { const b = h('button', { class: 'thumb', type: 'button', 'aria-label': t('shotOf').replace('{n}', i.hanger), onclick: () => look(i) }, icon(ICON.camera)); photo(i.id).then(u => { if (u) fill(b, h('img', { src: u, alt: '' })); }); return b; }
+function thumb(i, name = t('shotOf').replace('{n}', i.hanger)) { const b = h('button', { class: 'thumb', type: 'button', 'aria-label': name, onclick: () => look(i, name) }, icon(ICON.camera)); photo(i.id).then(u => { if (u) fill(b, h('img', { src: u, alt: '' })); }); return b; }
 /** The photo in its full size, with what helps to compare it with the coat. */
-async function look(i) {
-  const box = h('div', { class: 'stack' }, h('p', { class: 'muted' }, t('shotWait'))), d = h('dialog', { class: 'panel photo' }, h('div', { class: 'stack' }, h('h3', {}, t('shotOf').replace('{n}', i.hanger)), box, (i.note || i.pieces > 1) && h('p', {}, [i.note, pcs(i)].filter(Boolean).join(' · ')), h('div', { class: 'row' }, btn(t('done'), () => d.close(), 'primary')))); let mine = null;
+async function look(i, name) {
+  const box = h('div', { class: 'stack' }, h('p', { class: 'muted' }, t('shotWait'))), d = h('dialog', { class: 'panel photo' }, h('div', { class: 'stack' }, h('h3', {}, name), box, (i.note || i.pieces > 1) && h('p', {}, [i.note, pcs(i)].filter(Boolean).join(' · ')), h('div', { class: 'row' }, btn(t('done'), () => d.close(), 'primary')))); let mine = null;
   d.addEventListener('close', () => { d.remove(); if (mine) URL.revokeObjectURL(mine); }); document.body.append(d); d.showModal(); let u = await photo(i.id); if (!u) { const b = await farPhoto(i.id); if (b) u = mine = URL.createObjectURL(b); } if (!d.isConnected) { if (mine) URL.revokeObjectURL(mine); return; }
-  fill(box, u ? h('img', { src: u, alt: t('shotOf').replace('{n}', i.hanger) }) : h('div', { class: 'note' }, t(link?.up ? 'shotGone' : st.pair ? 'shotFar' : 'shotGone')));
+  fill(box, u ? h('img', { src: u, alt: name }) : h('div', { class: 'note' }, t(link?.up ? 'shotGone' : st.pair ? 'shotFar' : 'shotGone')));
 }
 /** A button that opens the camera of a phone, or a file on a computer. */
 const camera = (label, use, cls = '') => h('label', { class: 'btn filebtn ' + cls }, h('input', { type: 'file', accept: 'image/*', capture: 'environment', onchange: async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { use(await Pix.shrink(f)); } catch { toast(t('shotBad'), 5000); } } }), label);
@@ -173,6 +173,12 @@ function halt() { stopCam?.(); stopCam = null; }
 const talk = at => practice && says?.at === at && h('p', { class: 'says', role: 'status' }, says.text);
 /** Whether the lesser fields are open. They stay as the person at the desk left them. */
 let fold = false;
+/** The lost and found. Its forms keep what is typed while the lists change. */
+const found = () => { found.fresh = lostFound({ t, put, btn, lang, app, head, tabs: both, tel, when, thumb, camera, send, coat, commit, dots: () => icon(ICON.dots), state: () => st, keepPhoto: (id, b) => keepPhoto(id, b, F.mark) }); };
+/** Something that turned up may answer somebody who asked for it, and nobody has written to them yet. */
+const turnedUp = () => practice ? [] : F.pairs(st).filter(p => !p.told).slice(0, 3).map(p => h('div', { class: 'note row between' }, h('span', {}, put('fdPair', { n: F.tag(st, p.finds[0].find), w: p.ask.name || (p.ask.phone && tel(p.ask.phone)) || t('fdSome') })), h('a', { class: 'btn sm', href: '#found' }, t('fdLook'))));
+/** What the search of the desk brings from there: people ask at the desk for a scarf as well. */
+const alsoFound = text => { const l = F.seek(st, text).finds.filter(x => x.fit.sure); return l.length > 0 && h('p', { class: 'others' }, h('a', { class: 'btn sm', href: '#found', onclick: () => { sought.q = text; } }, put('fdAlso', { l: l.slice(0, 2).map(x => `${F.tag(st, x.find)} ${x.find.what}`).join(', ') + (l.length > 2 ? ' …' : '') }))); };
 function desk() {
   const same = draft.party ? st.items.filter(x => C.partyOf(x) === draft.party && x.status !== 'cancelled') : []; if (!same.length) delete draft.party;
   /** A number from a shelf says what the thing is. */
@@ -195,7 +201,7 @@ function desk() {
   const hits = h('div'), lay = (...kids) => { fill(hits, kids); hits.className = `coats hits${hits.querySelectorAll('.coat').length === 1 ? ' one' : ''}`; }, heard = h('p', { class: 'sr', role: 'status' }), camBox = h('div'), q = h('input', { id: 'find', type: 'search', autocomplete: 'off', placeholder: t('findPh'), 'aria-label': t('findL'), onkeydown: e => { if (e.key === 'Enter') q.blur(); }, oninput: () => { seen.find = !!q.value.trim(); theirs = new Set(); look(); if (q.value && matchMedia('(pointer:coarse)').matches) q.scrollIntoView({ block: 'start' }); if (link?.up && q.value.trim() && !summed(q.value)) link.send({ t: 'find', n: ++asked, q: q.value.trim().slice(0, 80) }); } });
   /** What this device finds, and then what the other one found by a name or a number that only it has. */
   const look = () => { const sum = summed(q.value); if (sum) return show(sum.l, sum.find, sum); const l = C.search(st, q.value); show([...l, ...st.items.filter(i => theirs.has(i.id) && !l.includes(i))], q.value); };
-  const show = (l, text, sum) => { heard.textContent = sum ? sum.say : !text ? '' : l.length ? put('found', { n: l.length }) : t('none'); const [line, others] = sum ? [sum.line] : text ? reading(text, l, x => { q.value = x; look(); q.focus(); }) : []; lay(line, !text || sum && !l.length ? null : l.length ? [l.slice(0, 8).map(i => coat(i, () => { q.value = ''; draw(); })), l.length > 8 && h('a', { class: 'btn', href: '#items', onclick: () => { listF = { q: text, show: '' }; } }, `${t('seeAll')} (${l.length})`)] : h('p', { class: 'muted' }, t('noneTry')), others); };
+  const show = (l, text, sum) => { heard.textContent = sum ? sum.say : !text ? '' : l.length ? put('found', { n: l.length }) : t('none'); const [line, others] = sum ? [sum.line] : text ? reading(text, l, x => { q.value = x; look(); q.focus(); }) : []; lay(line, !text || sum && !l.length ? null : l.length ? [l.slice(0, 8).map(i => coat(i, () => { q.value = ''; draw(); })), l.length > 8 && h('a', { class: 'btn', href: '#items', onclick: () => { listF = { q: text, show: '' }; } }, `${t('seeAll')} (${l.length})`)] : h('p', { class: 'muted' }, t('noneTry')), others, text && !sum && alsoFound(text)); };
   const camBtn = btn('', async () => {
     if (stopCam) { halt(); fill(camBox); label(); return; } const v = h('video'); fill(camBox, h('div', { class: 'stack' }, h('div', { class: 'cam' }, v), h('p', { class: 'small muted' }, t('aim')))); label(true); let lastBad = 0, lastOne = '';
     try { stopCam = await scan(v, s => { const x = C.readLink(s); if (!x && D.readPair(s)?.kind === 'invite') { stopCam = null; location.hash = s.slice(s.indexOf('#') + 1); return true; } if (!x || x.kind === 'drop') { if (Date.now() - lastBad > 3000) { lastBad = Date.now(); toast(t('notOurs')); } return false; } if (line && x.kind !== 'request') { if (s !== lastOne) { lastOne = s; queue(x); } return false; } stopCam = null; navigator.vibrate?.(60); fill(camBox); label(); found(x); return true; }); } catch { stopCam = null; fill(camBox, h('div', { class: 'note bad' }, t('noCam'))); label(); }
@@ -218,13 +224,13 @@ function desk() {
   const found = x => { scanned(x); if (hits.firstChild) hits.scrollIntoView({ block: 'center' }); };
   desk.scanned = found; const stats = h('div', { class: 'stats four' }), coats = h('div', { class: 'panel coats' }), top = h('div'), bring = h('div');
   /** Draws what the other device can change, and leaves the form, the search and the camera alone. */
-  desk.fresh = () => { const last = [...st.items].sort((a, b) => (b.out || b.in) - (a.out || a.in)).slice(0, 8), s = C.stats(st); desk.rang = rings(); fill(top, head(t('desk'), st.settings.venue), late(), ringing(), unfound(), D.clashes(st).map(n => h('div', { class: 'note warn', role: 'alert' }, t('clash').replace('{n}', n))), (a => a?.full && a.full - Date.now() < 36e5 && h('div', { class: 'note warn' }, fullAt(a)))(ahead(st))); fill(stats, metric(t('kInside'), s.inside), metric(t('kFree'), s.free, shelves(st.settings).length > 0 && room(st).slice(1).map(k => [h('span', {}, `${k.n}: ${k.free}`), ' '])), metric(t('kReturned'), s.returned), metric(t('kTotal'), s.total)); if (draft.hanger == null) offer(); if (q.value.trim()) look(); const l = bringing(() => desk.fresh()); fill(bring, l.length > 0 && h('div', { class: 'panel stack listed' }, talk('bring'), h('div', { class: 'row between' }, h('div', {}, h('h2', {}, `${t('listH')} (${l.length})`), h('p', { class: 'small muted' }, t('listS'))), h('a', { class: 'btn sm', href: '#fetch' }, t('listBig'))), h('div', { class: 'bringing' }, l)));
+  desk.fresh = () => { const last = [...st.items].sort((a, b) => (b.out || b.in) - (a.out || a.in)).slice(0, 8), s = C.stats(st); desk.rang = rings(); fill(top, head(t('desk'), st.settings.venue), late(), ringing(), unfound(), turnedUp(), D.clashes(st).map(n => h('div', { class: 'note warn', role: 'alert' }, t('clash').replace('{n}', n))), (a => a?.full && a.full - Date.now() < 36e5 && h('div', { class: 'note warn' }, fullAt(a)))(ahead(st))); fill(stats, metric(t('kInside'), s.inside), metric(t('kFree'), s.free, shelves(st.settings).length > 0 && room(st).slice(1).map(k => [h('span', {}, `${k.n}: ${k.free}`), ' '])), metric(t('kReturned'), s.returned), metric(t('kTotal'), s.total)); if (draft.hanger == null) offer(); if (q.value.trim()) look(); const l = bringing(() => desk.fresh()); fill(bring, l.length > 0 && h('div', { class: 'panel stack listed' }, talk('bring'), h('div', { class: 'row between' }, h('div', {}, h('h2', {}, `${t('listH')} (${l.length})`), h('p', { class: 'small muted' }, t('listS'))), h('a', { class: 'btn sm', href: '#fetch' }, t('listBig'))), h('div', { class: 'bringing' }, l)));
     fill(coats, h('div', { class: 'coats-h' }, h('h2', { class: 'h3' }, t('coatsH')), h('div', { class: 'row' }, h('a', { class: 'btn sm', href: '#rack' }, t('asRack')), st.items.length > 8 && h('a', { class: 'btn sm', href: '#items', onclick: () => { listF = { q: '', show: '' }; } }, `${t('seeAll')} (${st.items.length})`))), last.length ? list(last) : h('div', { class: 'empty' }, h('p', {}, t('empty')), !practice && h('p', {}, h('a', { class: 'btn sm', href: '#practice' }, t('pStart'))))); };
   fill(app, top, stats, bring, h('div', { class: 'deskgrid' }, take, h('div', { class: 'stack' }, h('div', { class: 'panel stack find' }, h('h2', {}, t('find')), talk('give'), camBtn, camBox, q, heard, hits, inLine), coats))); desk.fresh();
 }
 /** Draws what has changed without moving what somebody is using: the list of what to bring stands above the form and the camera, and grows. */
 function steady() { const form = $('.take', app), at = form.getBoundingClientRect().top; desk.fresh(); if (scrollY || form.contains(document.activeElement)) scrollBy({ top: form.getBoundingClientRect().top - at, behavior: 'instant' }); }
-const both = () => h('nav', { class: 'seg noprint', 'aria-label': t('items') }, [['items', 'asList'], ['rack', 'asRack']].map(([v, k]) => h('a', { href: '#' + v, 'aria-current': view === v ? 'page' : null }, t(k))));
+const both = () => h('nav', { class: 'seg noprint', 'aria-label': t('items') }, [['items', 'asList'], ['rack', 'asRack'], ['found', 'fdTab']].map(([v, k]) => h('a', { href: '#' + v, 'aria-current': view === v ? 'page' : null }, t(k))));
 /** The rail as a picture. Press a number to see its coat, to take one there, or to move one. `onRail` lives outside, so a change from the other device does not close what is open. Who opens the page anew begins anew: a coat that somebody wanted to move before must not go to the next free hanger that is pressed. */
 const onRail = { n: 0, move: '', page: -1 };
 function rack() {
@@ -294,7 +300,7 @@ function last() {
       some.length > 0 && h('div', { class: 'panel coats' }, h('div', { class: 'coats-h' }, h('h2', { class: 'h3' }, put('lastTo', { n: some.length })), h('p', { class: 'small muted' }, put('lastDone', { a: some.filter(x => x.done).length, b: some.length }))), some.map(x => guestRow(x, x.old ? 'forgot' : what)), h('p', { class: 'small muted under' }, t('remindS'))),
       far.length > 0 && h('p', { class: 'note' }, put('lastFar', { l: hangers(far.flatMap(x => x.coats)) })),
       none.length > 0 && h('div', { class: 'panel stack' }, h('h2', { class: 'h3' }, put('lastNo', { n: none.length })), h('p', { class: 'muted' }, t('lastNoS')), h('p', { class: 'msg' }, aloud), h('div', { class: 'row' }, btn(t('copyText'), () => copy(aloud, plain())))),
-      h('div', { class: 'row' }, h('a', { class: 'btn', href: '#desk' }, t('desk')), h('a', { class: 'btn', href: '#night' }, t('night'))));
+      h('div', { class: 'row' }, h('a', { class: 'btn', href: '#desk' }, t('desk')), h('a', { class: 'btn', href: '#night' }, t('night')), h('a', { class: 'btn', href: '#found' }, t('fdH'))));
   }; last.fresh();
 }
 /** One guest on that page. The buttons open the message at once; the third one shows it first, to change its language or its words. */
@@ -383,7 +389,7 @@ document.addEventListener('visibilitychange', () => { if (link?.up) awake(true);
 addEventListener('click', () => { if (link?.up) awake(true); }, true);
 /** Shows a change that came from the other device without taking the page away from the person who uses it. */
 let waitingFor = 0;
-function arrived() { if (practice) return; const n = C.wanted(st).length; if (n > waitingFor) navigator.vibrate?.([80, 60, 80]); waitingFor = n; moved = performance.now(); if (view === 'fetch') rail.fresh(); else if (view === 'last') last.fresh(); else if (view === 'desk' && $('#hanger')) steady(); else if (view === 'items' && items.fresh) items.fresh(); else if (view === 'rack' && rack.fresh) rack.fresh(); else if (view === 'night') { if (app.contains(document.activeElement) && document.activeElement.matches('input')) night.till?.fresh(); else draw(); } }
+function arrived() { if (practice) return; const n = C.wanted(st).length; if (n > waitingFor) navigator.vibrate?.([80, 60, 80]); waitingFor = n; moved = performance.now(); if (view === 'fetch') rail.fresh(); else if (view === 'last') last.fresh(); else if (view === 'desk' && $('#hanger')) steady(); else if (view === 'items' && items.fresh) items.fresh(); else if (view === 'rack' && rack.fresh) rack.fresh(); else if (view === 'found' && found.fresh) found.fresh(); else if (view === 'night') { if (app.contains(document.activeElement) && document.activeElement.matches('input')) night.till?.fresh(); else draw(); } }
 /** `me` is 0 on the device that shows the first code and 1 on the one that joins. */
 function connect(me, onLost) {
   const l = new D.Link({
@@ -429,7 +435,7 @@ function join(x) {
 const home = () => { document.title = t('docT'); front({ st, own: practice ? own() : st, practice, t, lang, app, base: BASE, qr, paper, coat, btn, icon, carry: s => { carried = s; }, leave: () => { if (practice) endPractice(); }, open: s => { if (practice) endPractice(); if (commit({ ok: true, state: { ...st, settings: { ...st.settings, ...s } } })) location.hash = 'desk'; } }); };
 
 // ---------- frame ----------
-const VIEWS = { __proto__: null, desk, items, night, poster, settings }, EXTRA = { __proto__: null, pair, nights, plan, numbers, rack, ticket, lost, last, fetch: rail }, NAMES = { night: 'navN', poster: 'navPr' }, UNDER = { ticket: 'desk', lost: 'desk', fetch: 'desk', rack: 'items', nights: 'night', last: 'night', plan: 'night', numbers: 'poster', pair: 'settings' };
+const VIEWS = { __proto__: null, desk, items, night, poster, settings }, EXTRA = { __proto__: null, pair, nights, plan, numbers, rack, found, ticket, lost, last, fetch: rail }, NAMES = { night: 'navN', poster: 'navPr' }, UNDER = { ticket: 'desk', lost: 'desk', fetch: 'desk', rack: 'items', found: 'items', nights: 'night', last: 'night', plan: 'night', numbers: 'poster', pair: 'settings' };
 const ICON = { desk: 'M12 8V7a2 2 0 1 1 2-2M12 8 4 14.5A1.4 1.4 0 0 0 5 17h14a1.4 1.4 0 0 0 1-2.5Z', items: 'M4 6h16M4 12h16M4 18h16', night: 'M5 20V11M12 20V4M19 20v-6', poster: 'M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7Z', settings: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4', scan: 'M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10', camera: 'M4 8h3l2-3h6l2 3h3v11H4ZM12 9.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z', dots: 'M5 12h.01M12 12h.01M19 12h.01', close: 'M6 6l12 12M18 6 6 18', less: 'M6 12h12', more: 'M12 6v12M6 12h12', check: 'M5 12.5 9.5 17 19 7.5', todo: 'M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z', moon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z', sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4' };
 P.setup({ t: k => t(k), btn, qr, app, copy, state: () => st, save: print => commit({ ok: true, state: { ...st, settings: { ...st.settings, print } } }), tab: () => prints(), head: x => head(x) });
 /** What two parts of the first page were called in their address up to 3.151.0. */
@@ -455,6 +461,7 @@ function route() {
 }
 $('#lang').onclick = () => { lang = lang === 'el' ? 'en' : 'el'; try { localStorage.setItem(LANG, lang); } catch { /* only this visit */ } const y = scrollY; route(); jumpTo(y); };
 $('#theme').onclick = () => { const dark = document.documentElement.dataset.theme !== 'dark'; if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme; $('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); try { localStorage.setItem(THEME, dark ? 'dark' : 'light'); } catch { /* only this visit */ } ends(); };
+if (!practice && F.prune(st) !== st) keep(F.prune(st));   // names of people who asked long ago do not stay
 addEventListener('hashchange', route); route();
 /** Safari brings a page back as it was left: without the coats that were taken since, which the next one would write over, and with empty fields. So everything is read again. */
 addEventListener('pageshow', e => { if (!e.persisted) return; practice = practising(); st = load(); draft = typed(); const y = scrollY; route(); jumpTo(y); });

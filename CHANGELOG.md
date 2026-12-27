@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 4.62.0 (2026-12-27)
+
+- GetMyCoat has a page for lost and found, beside List and Hangers. What turns up without a ticket gets a number, a label to print, a place where it is kept and a photo if you like.
+- When somebody asks, type what they say: "black scarf, on Saturday" or «μαύρο κασκόλ, το Σάββατο». It finds the thing in whichever language it was written down, says what fits and what does not, and also looks through the coats that stayed here.
+- If nothing like it is here, write down who is looking. The desk says so as soon as something like it turns up, with a message ready in thirteen languages. The message does not say what was found, so that the owner can describe it.
+- Two devices that share a list share this one too. Names and mobile numbers stay on the device where they were typed.
+- A name and a number are erased when the search is over, after 60 days at the latest. What is no longer here leaves the list after 30 days.
+- The practice night has a few found things to try it on.
+
 ## 4.61.0 (2026-12-27)
 
 - Greek Events has a page for whoever organizes something, under Calendar and as "Poster and text" in every event of the list. Fill in what you know, and a poster and the text to send stand ready in English, in Greek or in both.

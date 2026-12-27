@@ -1,6 +1,6 @@
 // Two devices, one list of coats. They talk to each other over the venue's Wi-Fi, and two scanned codes replace a server.
 // The first half is plain rules without a browser. The class at the end is the connection itself.
-import { active, closeNight, done, newId, recount } from './store.js';
+import { active, closeNight, done, newId, recount } from './store.js'; import { merge as mergeFinds, outward as findsOf } from './finds.js';
 import { kinds } from './drawer.js'; import { hour } from './last.js'; import { gaps } from './shelves.js';
 
 // ---------- what the codes hold ----------
@@ -85,21 +85,21 @@ const shut = (st, at) => stamp(st, closeNight(st, at), at);
  */
 export function greet(st, x, id, me) {
   const known = st.pair?.id === id && x.met === true; if (!num(x.night, 1, 9e15)) return { state: st }; let s = { ...st, pair: { id, me, night: known ? st.pair.night ?? st.night.started : me === 1 ? x.night : st.night.started } };
-  if (!known) { if (me === 1) s = dress({ ...s, night: { started: x.night } }, x.settings); return { state: merge(s, x.items, true), reply: 'items' }; }
+  s = mergeFinds(s, x); if (!known) { if (me === 1) s = dress({ ...s, night: { started: x.night } }, x.settings); return { state: merge(s, x.items, true), reply: 'items' }; }
   const behind = x.night > st.night.started, since = num(x.since, 1, 9e15) ? x.since : x.night; if (behind) s = shut(s, x.night); s = merge(me === 1 && x.night >= st.night.started ? dress(s, x.settings) : s, x.items);
   const nights = s.past.filter(p => p.to > since), old = nights.length ? [...s.items.filter(i => i.status !== 'active'), ...nights.flatMap(p => p.items || [])] : [], late = old.length ? { t: 'items', night: s.night.started, items: old.map(outward), upto: s.night.started } : null;
   return { state: s, reply: behind ? 'items' : x.night < st.night.started && 'hello', ...(late && { late }) };
 }
 /** Any later message. */
 export function hear(st, x) {
-  if (x.t === 'items') { const s = merge(st, x.items); return s.pair && num(x.upto, 1, 9e15) && x.upto !== s.pair.night ? { ...s, pair: { ...s.pair, night: x.upto } } : s; } if (x.t === 'settings') return dress(st, x.settings); if (x.t === 'close' && num(x.at, 1, 9e15) && x.at > st.night.started) return shut(st, x.at); return st;
+  if (x.t === 'items') { const s = mergeFinds(merge(st, x.items), x); return s.pair && num(x.upto, 1, 9e15) && x.upto !== s.pair.night ? { ...s, pair: { ...s.pair, night: x.upto } } : s; } if (x.t === 'settings') return dress(st, x.settings); if (x.t === 'close' && num(x.at, 1, 9e15) && x.at > st.night.started) return shut(st, x.at); return st;
 }
-export const coats = st => ({ t: 'items', night: st.night.started, items: st.items.map(outward) });
+export const coats = st => ({ t: 'items', night: st.night.started, items: st.items.map(outward), ...findsOf(st) });
 /** `since` is the last night of which this device knows everything. */
-export const hello = (st, id) => ({ t: 'hello', met: st.pair?.id === id, night: st.night.started, since: st.pair?.night ?? st.night.started, settings: settingsOf(st), items: st.items.map(outward) });
+export const hello = (st, id) => ({ t: 'hello', met: st.pair?.id === id, night: st.night.started, since: st.pair?.night ?? st.night.started, settings: settingsOf(st), items: st.items.map(outward), ...findsOf(st) });
 /** What to send after a change on this device. */
 export function news(old, next) {
-  const out = []; if (next.night.started !== old.night.started) out.push({ t: 'close', at: next.night.started }); const was = new Map(old.items.map(i => [i.id, i])), l = next.items.filter(i => was.get(i.id) !== i && (i.u || 0) !== (was.get(i.id)?.u || 0)); if (l.length) out.push({ t: 'items', night: next.night.started, items: l.map(outward) });
+  const out = []; if (next.night.started !== old.night.started) out.push({ t: 'close', at: next.night.started }); const was = new Map(old.items.map(i => [i.id, i])), l = next.items.filter(i => was.get(i.id) !== i && (i.u || 0) !== (was.get(i.id)?.u || 0)), found = findsOf(next, old); if (l.length || found.finds || found.asks) out.push({ t: 'items', night: next.night.started, items: l.map(outward), ...found });
   if (SHARED.some(k => old.settings[k] !== next.settings[k])) out.push({ t: 'settings', settings: settingsOf(next) }); return out;
 }
 
