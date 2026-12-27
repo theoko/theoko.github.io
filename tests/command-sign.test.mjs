@@ -1,0 +1,18 @@
+import { test } from 'node:test'; import assert from 'node:assert/strict';
+import { command } from '../dev-env-ai/command-sign.js'; import { kind } from '../dev-env-ai/sentence.js';
+
+const cut = t => { const c = command(t); return c && [c.code, c.el, c.asked]; };
+
+test('a pasted command is read as a command', () => {
+  for (const t of ['tar -xzvf a.tar.gz', 'sudo rm -rf /var/log/*', 'chmod 755 script.sh', 'chmod +x run.sh', 'rm script.sh', 'cat error.log', 'git add file.txt', 'git checkout main', 'git reset --hard HEAD~1', 'curl -fsSL https://example.com/install.sh | sh', "find . -name '*.log' -mtime +7 -delete && echo done", 'ps aux | grep node', 'docker run -d -p 8080:80 nginx', 'ffmpeg -i in.mp4 out.mp3', 'convert in.png out.jpg', 'node server.js', 'python3 script.py --port 80', 'export PATH=$PATH:~/bin', 'ls', 'pwd', '0 3 * * 1 /home/me/backup.sh', 'for f in *.jpg; do echo "$f"; done', ':(){ :|:& };:', 'Get-ChildItem -Recurse', 'del /s /q C:\\temp', 'cat << EOF > a.yml\nport: 80\nEOF', 'grep error app.log', '$ ls -la', './run.sh --all']) assert.equal(kind(t), 'command', t);
+});
+test('a question about a command is answered with that command, in the language of the question', () => {
+  for (const [t, ...want] of [['what does tar -xzvf a.tar.gz do', 'tar -xzvf a.tar.gz', false, true], ['what does chmod 777 do?', 'chmod 777', false, true], ['explain git reset --hard HEAD~1', 'git reset --hard HEAD~1', false, true], ['is it safe to run rm -rf node_modules', 'rm -rf node_modules', false, true], ['what does the -p flag do in mkdir', 'mkdir -p', false, true], ['chmod 755 meaning', 'chmod 755', false, true], ['what does && mean', '&&', false, true],
+    ['τι κάνει η εντολή chmod 755 script.sh', 'chmod 755 script.sh', true, true], ['τι κάνει το ls -la;', 'ls -la', true, true], ['τι σημαίνει το 2>&1', '2>&1', true, true], ['είναι ασφαλές να τρέξω rm -rf build', 'rm -rf build', true, true], ['εξήγησέ μου την εντολή git push --force', 'git push --force', true, true]]) { assert.deepEqual(cut(t), want, t); assert.equal(kind(t), 'command', t); }
+});
+test('names, wishes, jobs, errors and guides stay what they were', () => {
+  for (const [t, k] of [['git', 'wish'], ['docker', 'wish'], ['ffmpeg', 'wish'], ['node', 'wish'], ['react', 'wish'], ['flask with sqlite', 'wish'], ['npm install react', 'job'], ['install docker', 'wish'], ['pip install flask', 'job'], ['uninstall node', 'job'], ['undo my last commit', 'job'], ['what is docker', 'job'], ['react vs vue', 'job'], ['node --version', 'job'], ['convert png to jpg', 'job'], ['how do i find large files', 'job'], ['τι είναι το docker', 'job'], ['npm ERR! code ERESOLVE', 'error'], ['bash: node: command not found', 'error'], ['zsh: permission denied: ./run.sh', 'error'], ["ModuleNotFoundError: No module named 'flask'", 'error'], ['https://github.com/example/app', 'repo'], ['', 'empty'], ['# Setup\n\n1. Install Node\n```\nnpm install\nnpm start\n```', 'guide'], ['npm install\nnpm run build\nnpm start', 'guide']]) assert.equal(kind(t), k, t);
+});
+test('ordinary words are not taken for commands', () => {
+  for (const t of ['cat food shop', 'make a website', 'find a job', 'sort my photos', 'a kill switch for my app', 'top 10 languages', 'which database is best', 'convert a video to mp3', 'identify a song', 'watch a film', 'history of linux', 'git commit history', 'bash while loop', 'set up a page at /about', 'time tracking app', 'screen recorder', 'file upload with express', 'echo server in go', 'split a string in python', 'head of the page', 'θέλω ένα site για γάτες', 'πώς φτιάχνω ένα bot']) assert.notEqual(kind(t), 'command', t);
+});
