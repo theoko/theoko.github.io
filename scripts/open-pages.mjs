@@ -7,7 +7,7 @@ import fs from 'node:fs'; import http from 'node:http'; import os from 'node:os'
 
 export const PAGES = ['/', '/stock-trends/', '/0dte/', '/greek-events/', '/dev-env-ai/', '/tsearch/', '/getmycoat/', '/argus/', '/filing-search/', '/greece-news-sites/', '/supportbot/', '/teddyos/'];
 /** Pages of an app that stand in a file of their own and that no link with a # leads to. The invitation is that of a made-up dance. */
-export const MORE = ['/greek-events/announce.html', '/greek-events/invite.html#MR9ib3N0b24fRXhhbXBsZSBkYW5jZR8fHx8yMDk5MDEwMg', '/greece-news-sites/tell.html?place=Volos&about=Culture', '/greece-news-sites/message.html'];
+export const MORE = ['/greek-events/announce.html', '/greek-events/invite.html#MR9ib3N0b24fRXhhbXBsZSBkYW5jZR8fHx8yMDk5MDEwMg', '/greece-news-sites/tell.html?place=Volos&about=Culture', '/greece-news-sites/message.html', '/supportbot/#side'];
 const TABS = 4, EACH = 100, LONGEST = 15000, STILL = 700, PHONE = 390;
 /** Words that only a mistake writes, each with what stands around it. */
 export function slips(text) { return [...text.matchAll(/\bNaN\b|\bundefined\b|\[object \w+\]|\bInvalid Date\b|\bInfinity\b/g)].map(m => text.slice(Math.max(0, m.index - 40), m.index + 50).replace(/\s+/g, ' ').trim()); }
