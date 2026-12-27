@@ -4,6 +4,8 @@ import { GROUPS, filter, moves } from './logic.js';
 import { MOST, find, flat, higher } from './site.js';
 import { overall, tell } from './whole.js';
 import { ABOUT, REGION, WHERE, WHOLE, answerPress } from '../tsearch/press.js';
+import { telling, told } from './telling.js';
+import { townIn } from './towns.js';
 import { fold } from '../tsearch/figures.js';
 
 const words = t => new RegExp(`(?:^| )(?:${t})(?= |$)`);
@@ -24,9 +26,10 @@ const MORE = { Defence: 'army|war|wars|στρατ\\S+|πολεμ\\S+', Farming: 
 /** Several regions that people name with one word. */
 const AREA = { place: 'islands', regions: ['Ionian Islands', 'North Aegean', 'South Aegean'], word: words(`${'(?:(?:in|on|of|from|στα|των|για|απο) )?(?:the |τα )?'}(?:greek )?(?:islands?|νησι(?:α|ων)|νησιωτικ\\S+)`), en: 'on the islands of the Aegean and the Ionian Sea', el: 'στα νησιά του Αιγαίου και του Ιονίου' };
 /** How a place is called in Greek without "in", and in Greek letters read as Latin ones: "Χανιά" and "hania". */
-const GREEK = new Map(WHERE.map(w => [w[0], w[3].replace(/^στ\S+ /, '').replace(/ και στ\S+ /, ' ')])), KIND = { Sport: 'Αθλητικά', Business: 'Οικονομικά', Farming: 'Αγροτικά', Defence: 'Αμυντικά', Cars: 'Αυτοκίνητα', Technology: 'Τεχνολογία', Health: 'Υγεία', Church: 'Εκκλησία', Education: 'Εκπαίδευση', Culture: 'Πολιτισμός', Celebrities: 'Κουτσομπολιό', 'Local government': 'Αυτοδιοίκηση', 'Building and transport': 'Υποδομές και μεταφορές' };
+const GREEK = new Map(WHERE.map(w => [w[0], w[3].replace(/^στ\S+ /, '').replace(/ και στ\S+ /, ' ')]));
+export const KIND = { Sport: 'Αθλητικά', Business: 'Οικονομικά', Farming: 'Αγροτικά', Defence: 'Αμυντικά', Cars: 'Αυτοκίνητα', Technology: 'Τεχνολογία', Health: 'Υγεία', Church: 'Εκκλησία', Education: 'Εκπαίδευση', Culture: 'Πολιτισμός', Celebrities: 'Κουτσομπολιό', 'Local government': 'Αυτοδιοίκηση', 'Building and transport': 'Υποδομές και μεταφορές' };
 /** The same name on its own: "στην Ήπειρο" is Ήπειρος, "στον Πειραιά" Πειραιάς, and "στη Σάμο και στην Ικαρία" Σάμος και Ικαρία. */
-const called = p => (WHERE.find(w => w[0] === p)?.[3] || p).split(' και ').map(x => x.replace(/^(στον \S*[^ς]|στην? \S*[οόωώ])$/, '$1ς').replace(/^στ\S+ /, '')).join(' και ');
+export const called = p => (WHERE.find(w => w[0] === p)?.[3] || p).split(' και ').map(x => x.replace(/^(στον \S*[^ς]|στην? \S*[οόωώ])$/, '$1ς').replace(/^στ\S+ /, '')).join(' και ');
 const latin = w => flat(w.replace(/x/g, 'h').replace(/8/g, 'th')), LATIN = [...GREEK].filter(([, g]) => !g.includes(' ')).map(([name, g]) => [name, flat(g)]);
 
 /** "Top ten" and "τα δέκα πρώτα" with the number as digits. */
@@ -82,6 +85,13 @@ function sides(all, o, s) {
  * The rows that fit, in the order of the list: { rows, q, place }. o is what filter() of logic.js takes, and the text is read by wish(). `place` is the one that was looked at, which is the region when the place itself has no site.
  */
 export function fits(all, o) {
+  const post = !o.bare && !find(all, o.text) && telling(o.text, s => named(all, tidy(s))); if (post) { const a = told(all, post); return { rows: a.rows, q: { el: post.el, asked: true, post: a }, place: '' }; }
+  const f = fitted(all, o), far = !o.bare && !f.rows.length && !(f.q?.place || f.q?.big) && townIn(o.text); if (!far) return f;
+  // A town that no name has in it: "news from Monemvasia" are those of Laconia.
+  const s = same(o.text), at = s.search(new RegExp(`(?:^|[^\\p{L}])${far.words.replace(/ /g, '[^\\p{L}\\p{N}]+')}(?![\\p{L}])`, 'u')), long = s.slice(at).match(new RegExp(`^[^\\p{L}]?${far.words.replace(/ /g, '[^\\p{L}\\p{N}]+')}`, 'u'))?.[0].length || 0, there = fitted(all, { ...o, text: `${o.text.slice(0, at)} ${far.town.place} ${o.text.slice(at + long)}` }); if (at < 0 || !there.q?.place) return f; return { ...there, q: { ...there.q, el: /[α-ω]/.test(s), asked: true, town: far.town } };
+}
+const same = s => [...String(s || '')].map(c => fold(c) || c).join('');
+function fitted(all, o) {
   const asked = tidy(o.text || ''), big = !o.bare && asked && !find(all, asked) && overall(asked, /[α-ω]/.test(asked), filter(all, { ...o, text: '' }), { named: part => named(all, part), inside: part => inside(all, o, part), parts: s => sides(all, o, s) }); if (big?.again) return { rows: [big.again], q: { el: /[α-ω]/.test(asked), asked: false }, place: '' }; if (big) return { rows: big.rows, q: { el: big.el, asked: true, big }, place: '' };
   const base = filter(all, { ...o, text: '' }), q = wish(o.text || '', all); if (!q) return { rows: base, q: null, place: '' };
   if (q.picks.length) return { rows: all.filter(r => q.picks.includes(r)), q, place: '' }; if (q.one && q.asked && !q.place) return { rows: [q.one], q, place: '' };
@@ -109,7 +119,7 @@ const nf = (n, el) => n.toLocaleString(el ? 'el-GR' : 'en-US');
  * and `wider` are other choices with their number of sites: [[name to write, n]].
  */
 export function say(all, data, { rows, q, place }) {
-  if (!q || !q.asked) return null; if (q.big) return tell(q.big, all, data, { place: p => (q.el ? GREEK.get(p) || p : p), named: p => (q.el ? called(p) : p), about: a => (q.el ? KIND[a] || a : a), at: p => whereAt(p, q.el) });
+  if (!q || !q.asked) return null; if (q.post) return { picks: [], changed: false, counted: false, wider: [], lines: q.post.lines, links: q.post.links }; if (q.town) { const { town, ...rest } = q, r = say(all, data, { rows, q: rest, place }), t = q.el ? `${town.el}: ${whereAt(town.place, true) || town.place}.` : `${town.en} is ${whereAt(town.place, false)}.`; return r && { ...r, lines: [t, ...r.lines] }; } if (q.big) return tell(q.big, all, data, { place: p => (q.el ? GREEK.get(p) || p : p), named: p => (q.el ? called(p) : p), about: a => (q.el ? KIND[a] || a : a), at: p => whereAt(p, q.el) });
   const { el } = q, t = (en, gr) => (el ? gr : en), k = rows.length, many = n => t(`${nf(n)} ${n === 1 ? 'site' : 'sites'}`, `${nf(n, true)} ${n === 1 ? 'site' : 'sites'}`), out = { lines: [], picks: [], changed: false, counted: false, wider: [] }, names = l => l.map(r => r.name).join(', ').replace(/, (?=[^,]*$)/, t(' and ', ' και ')), count = q.count ? t('The report gives no visitor counts, only groups.', 'Η έκθεση δεν δίνει αριθμό επισκεπτών, μόνο ομάδες.') : '';
   const year = r => (r.year ? t(`${r.name}: founded in ${r.year}.`, `${r.name}: ιδρύθηκε το ${r.year}.`) : t(`${r.name}: the year is not known.`, `${r.name}: η χρονιά δεν είναι γνωστή.`)), wiki = t('The years come from Wikidata, which has them for few sites.', 'Οι χρονιές είναι από τα Wikidata, που τις έχουν για λίγα sites.'), owner = q.own ? t('Ask about one site at a time to see who owns it.', 'Ρώτα για ένα site τη φορά, για να δεις ποιος το έχει.') : '';
   if (q.how) return { ...out, counted: true, lines: [t('Google publishes once a month which sites are opened most in Chrome in every country, in groups and without visitor counts. The order here is the average group of twelve months.', 'Η Google δημοσιεύει μία φορά τον μήνα ποια sites ανοίγουν περισσότερο στο Chrome σε κάθε χώρα, σε ομάδες και χωρίς αριθμό επισκεπτών. Η σειρά εδώ είναι η μέση ομάδα δώδεκα μηνών.')] };

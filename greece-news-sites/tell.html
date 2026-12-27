@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tell the papers · Greece news sites</title>
+<meta name="description" content="Write where your news happens and see which Greek news sites write about that place, with a text to send them and what is missing from it. Nothing is sent from the page.">
+<meta name="theme-color" content="#0e0b0b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style data-fonts="Instrument Serif, Inter">@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/vendor/fonts/instrument-serif-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(../assets/vendor/fonts/instrument-serif-latin-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/vendor/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/vendor/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/vendor/fonts/inter-greek.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}</style>
+<script>{let t;try{t=localStorage.getItem("greece-news-sites:theme")}catch{}if(t==="light"||t!=="dark"&&matchMedia("(prefers-color-scheme:light)").matches){document.documentElement.dataset.theme="light";document.querySelector("meta[name=theme-color]").content="#f4f2ee"}}</script>
+<script src="../assets/fresh.js?v=4d030904"></script>
+<link rel="stylesheet" href="../assets/app.css?v=b8d44630"><link rel="stylesheet" href="news.css?v=ad4ab4e6"><link rel="stylesheet" href="tell.css?v=b07dc697">
+<script type="importmap">{"imports":{"./tell-page.js":"./tell-page.js?v=d51e6449","../assets/lib/dom.js":"../assets/lib/dom.js?v=ce29d661","../assets/lib/csv.js":"../assets/lib/csv.js?v=7bd01d99","../assets/lib/data.js":"../assets/lib/data.js?v=5c4d1fec","../assets/lib/day.js":"../assets/lib/day.js?v=973a9ab1","./ask.js":"./ask.js?v=6b165548","./logic.js":"./logic.js?v=9a83fe86","./site.js":"./site.js?v=8001a4cd","./whole.js":"./whole.js?v=9eaf1dcb","../tsearch/press.js":"../tsearch/press.js?v=2f5e55d1","../tsearch/figures.js":"../tsearch/figures.js?v=ce4d24cc","./more.js":"./more.js?v=df925d99","./facts.js":"./facts.js?v=9d1245cc","./telling.js":"./telling.js?v=9f040864","./whom.js":"./whom.js?v=4fd512e2","./towns.js":"./towns.js?v=fd6f527f","./letter.js":"./letter.js?v=0d2583d6","./links.js":"./links.js?v=b34cada9","./seed.js":"./seed.js?v=46355fea","./view.js":"./view.js?v=cd90e4c3","../assets/lib/table.js":"../assets/lib/table.js?v=6d803cc2"}}</script>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin><link rel="modulepreload" href="tell-page.js?v=d51e6449"><link rel="modulepreload" href="../assets/lib/dom.js?v=ce29d661"><link rel="modulepreload" href="../assets/lib/csv.js?v=7bd01d99"><link rel="modulepreload" href="../assets/lib/data.js?v=5c4d1fec"><link rel="modulepreload" href="../assets/lib/day.js?v=973a9ab1"><link rel="modulepreload" href="ask.js?v=6b165548"><link rel="modulepreload" href="logic.js?v=9a83fe86"><link rel="modulepreload" href="site.js?v=8001a4cd"><link rel="modulepreload" href="whole.js?v=9eaf1dcb"><link rel="modulepreload" href="../tsearch/press.js?v=2f5e55d1"><link rel="modulepreload" href="../tsearch/figures.js?v=ce4d24cc"><link rel="modulepreload" href="more.js?v=df925d99"><link rel="modulepreload" href="facts.js?v=9d1245cc"><link rel="modulepreload" href="telling.js?v=9f040864"><link rel="modulepreload" href="whom.js?v=4fd512e2"><link rel="modulepreload" href="towns.js?v=fd6f527f"><link rel="modulepreload" href="letter.js?v=0d2583d6"><link rel="modulepreload" href="links.js?v=b34cada9"><link rel="modulepreload" href="seed.js?v=46355fea"><link rel="modulepreload" href="view.js?v=cd90e4c3"><link rel="modulepreload" href="../assets/lib/table.js?v=6d803cc2">
+</head>
+<body>
+<header class="site-bar"><div>
+  <a class="site-up" href="../" aria-label="All projects" title="All projects" data-aria="projects"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h5v5h-5zM14.5 4.5h5v5h-5zM4.5 14.5h5v5h-5zM14.5 14.5h5v5h-5z"/></svg></a>
+  <a class="site-mark" href="./">Greece <i>news sites</i></a>
+  <nav class="site-nav" aria-label="Pages" data-aria="pages"><a href="./" data-t="tAll">All news sites</a><a href="#whom" data-t="tWhom">Whom to tell</a><a href="#what" data-t="tWhat">What to send</a></nav>
+  <div class="site-end"><button class="btn" id="lang" type="button" lang="el">Ελληνικά</button></div>
+</div></header>
+<main class="wrap tell">
+  <header class="ask">
+    <div><h1 class="display rise" tabindex="-1"><span data-t="h1">Tell the papers</span><br><i data-t="h2">your news.</i></h1></div>
+    <form id="form" class="rise" novalidate>
+      <p class="sub" data-t="sub">Write where it happens. You see which news sites write about that place, and get a text to send them. Nothing is sent from here.</p>
+      <div class="field"><label for="place" data-t="place">Where</label><input id="place" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" maxlength="60"><button class="btn primary" data-t="find">Find the sites</button></div>
+      <p class="rule"><label><span data-t="about">What it is about</span> <select id="about"></select></label></p>
+    </form>
+  </header>
+  <section id="whom" class="part" aria-live="polite" hidden></section>
+  <section id="what" class="part">
+    <h2 data-t="what">What to send</h2>
+    <div class="maker"><form id="story" class="stack" novalidate autocomplete="off"></form><div id="letter" class="stack"></div></div>
+  </section>
+  <section id="how" class="part"></section>
+</main>
+<footer class="foot"><div><p data-t="foot">What you write stays in this browser.</p><nav aria-label="Elsewhere" data-aria="elsewhere"><a href="./" data-t="back">The news sites of Greece</a><a href="../" data-t="projects">All projects</a></nav></div></footer>
+<script type="module" src="tell-page.js?v=d51e6449"></script>
+</body>
+</html>
