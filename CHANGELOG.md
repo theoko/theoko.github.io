@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.60.0 (2026-12-27)
+
+- Dev Env AI explains a command before you run it. Paste one, or ask "what does tar -xzvf do", "is it safe to run rm -rf build", "what does && mean" or «τι κάνει η εντολή chmod 755 run.sh».
+- It says first whether the command only looks, changes files, deletes something for good or runs something from the internet that you have not seen. Then it goes through every part and every option, also behind sudo, xargs, loops, pipes and $( ), and reads the times of a crontab line.
+- Where something can be lost there is a warning and, when there is one, a safer form to copy: the list of what would be deleted, --force-with-lease in place of --force, a script that is saved in place of run.
+- An option or a program that is not in its lists is named as unknown, not guessed. The page runs nothing.
+- A bare command is explained in English, or in Greek when the browser is in Greek, with a button for the other language.
+
 ## 4.59.0 (2026-12-27)
 
 - Supportbot answers questions about spreadsheets with sums. Open an Excel, OpenDocument, CSV or TSV file and ask for a total, an average, the middle, the highest, the best month, a share, a change between two periods, what is missing or what stands twice, in English or in Greek.
