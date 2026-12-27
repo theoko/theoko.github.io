@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 4.71.0 (2026-12-27)
+
+- Dev Env AI goes through a project folder before you share it. Open the folder on “Open a project”, or ask “is my project ready to share?” or «θα τρέξει το project μου σε άλλον υπολογιστή;».
+- It finds what keeps the project from running elsewhere: packages that the code uses and no list names, files that the code names with other capitals or that .gitignore leaves out, paths into somebody’s home folder, and scripts that start a file that is not there.
+- It finds lines that look like a password or a key and shows only their first four characters. It also says when an .env file or a folder of packages would go along.
+- It drafts what is missing from what stands in the project: README.md, .env.example, .gitignore and requirements.txt, to save, download or copy. A file that is there stays as it is.
+- The answer is there in English and in Greek. The files are read in the page and not uploaded, and the page runs nothing.
+- A made-up folder is there to try it with.
+
 ## 4.70.0 (2026-12-27)
 
 - Supportbot goes through a contract before you sign it: a lease, a job, work for a client, a loan, a sale, a membership or a promise of secrecy, in English or Greek. Open the file and press “Before you sign it”, or ask “what should I look out for?” or «τι να προσέξω;».
