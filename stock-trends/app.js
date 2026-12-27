@@ -1,28 +1,28 @@
 if (!document.querySelector('.site-bar')) throw new Error('module script: this page is older than its files');
 import { $, $$, again, decimal, h, fill, toast, money, compact, pct, getJson, download, unread } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
-import { dataTable } from '../assets/lib/table.js'; import { dayOf, marketDay } from '../assets/lib/day.js';
+import { dataTable } from '../assets/lib/table.js'; import { marketDay } from '../assets/lib/day.js';
 import { lineChart } from '../assets/lib/chart.js';
 import { price, greeks, payoff, analyse } from './options.js';
 import { market, mood } from './live.js'; import { glance } from './glance-page.js'; import { congressSays } from './glance.js';
 import { backtest } from './backtest-page.js';
-import { puts } from './puts-page.js'; import { offers } from './puts.js'; import { resultsPage } from './results-page.js'; import { answerOf, ask as datesOf, leapsFile } from './results-live.js'; import { moved, record } from './results.js';
+import { puts } from './puts-page.js'; import { offers } from './puts.js'; import { resultsPage } from './results-page.js'; import { answerOf, leapsFile } from './results-live.js'; import { moved, record } from './results.js';
 import { past } from './past-page.js';
-import { funds, loadFunds, ownersOf } from './funds-page.js';
-import { alone, edgar, even, title } from './daily.js'; import { lag, oldWords, timely } from './late.js'; import { shown } from './house.js'; import { adds, press } from './press.js'; import { current, filingName, inHouse, short } from './lobby.js';
+import { funds, ownersOf } from './funds-page.js';
+import { alone, edgar, even, title } from './daily.js'; import { lag, oldWords, timely } from './late.js'; import { shown } from './house.js'; import { adds, press } from './press.js'; import { filingName, inHouse, short } from './lobby.js';
 import { dayList, dayPage, dropDays } from './day-page.js'; import { EVERY, fresh } from './watch.js';
 import { agree, voicesOf } from './agree-page.js'; import { MAP, gaugePage, gauges, moves, priceOf, row, weeksOf, withToday, livePrices, dropPrices } from './gauge-page.js'; import { freshest } from './fresh.js';
-import { finder, instrument, known, pill, scale, shareMap, tell, ticker } from './dial-page.js'; import { CALLED, age, called, deeds, feels, issued, jump, matches, placed, reasons, reported, roughly, shown as points, since, spoken, suggest, toneOf, wordOf } from './dial.js';
-import { dear, worth, worthBlock, worthCards, worthSentence } from './value-page.js';
+import { finder, instrument, known, pill, scale, shareMap, tell, ticker } from './dial-page.js'; import { age, called, deeds, feels, jump, matches, placed, reasons, reported, roughly, shown as points, since, spoken, suggest, toneOf, wordOf } from './dial.js';
+import { worth, worthBlock, worthCards, worthSentence } from './value-page.js';
 import { curveBlock, rates } from './curve-page.js'; import { dropYears, yearBox, yearFile } from './year-page.js'; import { listOf } from './compare.js';
 import { ACCURACY, followingPage, newsSays, setup, star, whatIsNew } from './following-page.js';
 import { heldTickers, holdings } from './holdings-page.js';
-import { itemWords, lastClose, nextResults } from './following.js'; import { byTicker } from './names.js'; import { placeOf, sharing } from './same.js'; import { symbolOf } from './market.js';
+import { itemWords, lastClose, nextResults } from './following.js'; import { byTicker } from './names.js'; import { sharing } from './same.js';
 import { agents, verdict, counted, buysByCompany, fromAverage, leaning, holding, together, indexReturn } from './market.js';
 import { WAYS, outside } from './deals.js'; import { SOLD, chosen } from './sales.js';
+import { agreement, dayFiles, drop, everyTrade, facts, holdersAll, house, index, lda, names as companies, news, once, owners, within } from './sources.js';
 
-const kept = [], once = f => { let p; const g = () => (p ||= f().catch(e => { p = null; throw e; })); g.drop = () => { p = null; }; kept.push(g); return g; }, forget = () => { for (const g of kept) g.drop(); dropDays(); dropPrices(); dropYears(); };
-const index = once(() => loadData('stock-trends/index.json'));
+const forget = () => { drop(); dropDays(); dropPrices(); dropYears(); };
 const spin = (host, t) => fill(host, h('div', { class: 'panel row' }, h('span', { class: 'spin' }), t));
 const fail = (host, t) => fill(host, h('div', { class: 'note bad' }, t));
 const link = (href, t) => h('a', { href, target: '_blank', rel: 'noopener' }, t);
@@ -36,11 +36,6 @@ const debounce = (f, ms = 180) => { let t; return () => { clearTimeout(t); t = s
 const listen = (ids, f, what) => { const d = debounce(async () => { const n = await f(); if (Number.isInteger(n)) tell(`${n.toLocaleString('en-US')} ${n === 1 ? what[0] : what[1]}`); }); for (const i of ids) $(i).addEventListener('input', d); };
 /** Runs a page again from the button in its note. The button keeps the focus, and a screen reader hears how many rows there are now. */
 const flip = async (host, f, what) => { const n = await f(); $(host + ' .note .btn')?.focus({ preventScroll: true }); tell(`${n.toLocaleString('en-US')} ${what}`); };
-const within = (p, ms) => Promise.race([p.catch(() => undefined), new Promise(r => setTimeout(r, ms))]);
-const highs = once(() => loadData('stock-trends/highs.json').catch(() => ({})));
-const dayFiles = async (kind, n) => { const days = (await index())[kind].slice(0, n), out = await Promise.all(days.map(d => loadData(`stock-trends/${kind}/${d}.json`).then(l => l.map(x => ({ ...x, f: d })), () => null))); const good = out.filter(Boolean); if (!good.length) throw new Error('none'); if (kind !== 'insiders') return { days, rows: good.flat() }; const H = await highs(), split = good.map(l => counted(l, H)), of = k => split.flatMap(x => x[k]); return { days, rows: of('rows'), moved: of('moved'), away: of('away'), twice: of('twice'), odd: of('odd') }; };
-/** Every trade of insiders that counts once, also what they did not buy on the market. */
-const everyTrade = n => dayFiles('insiders', n).then(d => ({ ...d, rows: [...d.rows, ...d.away] }));
 
 /** Cards that grow on request. */
 function more(list, step, card) { let n = step; const grid = h('div', { class: 'cards' }), btn = h('button', { class: 'btn', type: 'button', onclick: () => { const first = n; n += step * 2; draw(); grid.children[first]?.querySelector('a, button')?.focus({ preventScroll: true }); } }), box = h('div', { class: 'stack' }, grid, h('div', { class: 'row' }, btn)); const draw = () => { fill(grid, list.slice(0, n).map(card)); btn.hidden = list.length <= n; btn.textContent = `Show more (${(list.length - n).toLocaleString('en-US')} left)`; }; draw(); return box; }
@@ -84,7 +79,7 @@ async function insiders(arg) {
 listen(['#iq', '#iside', '#imin', '#idays'], () => insiders(), ['trade', 'trades']);
 
 // ---------- congress ----------
-const house = once(() => loadData('stock-trends/congress.json')); let older = false;
+let older = false;
 async function congress() {
   const host = $('#cout'); if (!host.firstChild) spin(host, 'Loading reports'); let d; try { d = await house(); } catch { return fail(host, 'The House reports did not load. Reload the page to try again.'); }
   const q = $('#cq').value.trim(), side = $('#cside').value, min = +$('#cmin').value, all = Object.entries(d.filings).flatMap(([id, f]) => f.trades.map(t => ({ ...t, name: shown(f.name), dist: f.district, filed: f.filed, url: `https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/${f.year}/${id}.pdf` })));
@@ -113,7 +108,7 @@ async function contracts(e) {
 $('#kform').onsubmit = contracts;
 
 // ---------- lobbying ----------
-const lda = once(async () => { const d = await loadData('stock-trends/lobbying.json'); return { ...d, ...current(d.filings) }; }); let amended = false;
+let amended = false;
 async function lobbying() {
   const host = $('#lout'); if (!host.firstChild) spin(host, 'Loading filings'); let d; try { d = await lda(); } catch { return fail(host, 'The lobbying filings did not load. Reload the page to try again.'); }
   const q = $('#lq').value.trim(), min = +$('#lmin').value, fits = r => (min < 0 || (r.amount || 0) >= min) && matches(q, r.client, r.firm, r.issues.join(' '), r.about), gone = d.replaced.filter(fits), rows = [...d.list.filter(fits), ...(amended ? gone : [])];
@@ -124,7 +119,7 @@ async function lobbying() {
 listen(['#lq', '#lmin'], lobbying, ['filing', 'filings']);
 
 // ---------- holders ----------
-const holdersAll = once(() => dayFiles('holders', 60)), HOLD = ['shares', 'known', 'past', 'five'];
+const HOLD = ['shares', 'known', 'past', 'five'];
 /** Three views of one page: every share, the well-known funds, and who crossed 5%. */
 function holders(arg) { const view = HOLD.includes(arg) ? arg : 'shares'; tabsOf('#htabs', '#holders' + (view === 'shares' ? '' : '=' + view)); $('#hfive').hidden = view !== 'five'; $('#fundsOut').hidden = view === 'five'; const host = $('#fundsOut'); if (host.dataset.view !== view) { fill(host); host.dataset.view = view; } return view === 'five' ? crossed() : (view === 'past' ? past : (o, t) => funds(o, view, t))(host, { title, names: tick }); }
 async function crossed() {
@@ -136,12 +131,9 @@ listen(['#hq', '#hform'], crossed, ['filing', 'filings']);
 
 // ---------- one stock ----------
 /** Every share that has a page: the list of the SEC, and those it lacks although it prints their prices, most of them funds such as VOO. For these only the prices are known, and of most funds only the ticker, because the reports name the firm for all of its funds. */
-const tick = once(async () => {
-  const [l, g, f] = await Promise.all([loadData('stock-trends/tickers.json'), gauges().catch(() => null), within(loadFunds(), 1500)]), have = new Set(l.map(x => symbolOf(x[0]))), firms = new Map(), nameOf = t => { const s = f?.by.get(t); return Object.hasOwn(CALLED, t) ? CALLED[t] : s && !s.fund && firms.get(s.name) === 1 ? s.name : ''; }; for (const s of f?.shares || []) firms.set(s.name, (firms.get(s.name) || 0) + 1);
-  const all = [...issued(l, title), ...Object.keys(g?.all.v || {}).filter(t => !have.has(t)).map(t => [t, null, nameOf(t)])]; known(all); return all;
-});
-/** Which ticker the most large managers own, to put the best-known company first, see placeOf(). Waits for it only so long, and gives nothing when it is late. */
-const owners = (ms = 1000) => within(owned(), ms), owned = once(() => loadFunds().then(f => placeOf(f.shares))), dial = instrument();
+/** The companies, which every field of the page then knows. */
+const tick = once(async () => { const l = await companies(); known(l); return l; });
+const dial = instrument();
 /** The page of answers comes with the first question. */
 const asker = () => import('./ask-page.js'), askAt = q => '#ask=' + encodeURIComponent(q), look = o => finder({ names: tick, gauges, owners, ask: { go: q => { location.hash = askAt(q); }, knows: (q, far) => asker().then(m => m.knows(q, facts(), far)).catch(() => false) }, ...o });
 const about = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' }), br = () => h('br');
@@ -221,12 +213,6 @@ async function company(q) {
     fill(files, list);
   } catch { fill(files, h('div', { class: 'note bad row between' }, 'The SEC did not answer, so the list of its filings is missing here.', h('button', { class: 'btn sm', type: 'button', onclick: () => company([m[0], ...beside].join(',')) }, 'Ask again'))); }
 }
-// ---------- agreement ----------
-const oldest = l => l.reduce((a, x) => (x < a ? x : a)), agreement = async () => {
-  const [ins, con, five, f, l] = await Promise.all([dayFiles('insiders', 60), house(), holdersAll(), loadFunds(), tick()]), dash = t => t?.replace(/[./]/, '-'), by = new Map(); for (const [t, k] of l) if (!by.has(k) || (!f.by.has(by.get(k)) && f.by.has(t))) by.set(k, t);
-  return { insiders: ins.rows.map(r => ({ ...r, t: dash(r.t) })), house: Object.values(con.filings).flatMap(x => x.trades.filter(t => timely({ date: t.date, filed: x.filed })).map(t => ({ ticker: dash(t.ticker), side: t.side, name: x.name }))), funds: f, five: five.rows, tickerOf: k => by.get(k), numberOf: t => l.find(x => x[0] === t)?.[1], since: { insiders: oldest(ins.days), house: oldest(Object.values(con.filings).map(x => x.filed)), pickers: f.quarters, known: f.quarters, five: oldest(five.days) } };
-};
-
 setup({ tick, owners: () => owners(8000), house, insiders: () => everyTrade(60), holders: () => holdersAll() });
 
 // ---------- options ----------
@@ -259,7 +245,7 @@ preset();
 
 // ---------- what the market pages share ----------
 const day0 = s => new Date(s + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }), dayY = s => new Date(s + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }), sign = (x, d = 1) => (x > 0 ? '+' : '') + x.toFixed(d), one = x => (x == null ? null : x.toFixed(1)), cap = s => (s ? s[0].toUpperCase() + s.slice(1) : '');
-const news = once(() => loadData('stock-trends/news.json').then(d => ({ ...d, press: press(d.press) }))), recent = once(() => dayFiles('insiders', 5)), lately = c => trades(c).filter(t => Date.now() - Date.parse(t.filed) < 14 * 864e5);
+const recent = once(() => dayFiles('insiders', 5)), lately = c => trades(c).filter(t => Date.now() - Date.parse(t.filed) < 14 * 864e5);
 const trades = d => Object.values(d.filings).flatMap(f => f.trades.map(t => ({ ...t, name: shown(f.name), dist: f.district, filed: f.filed })));
 const ok = (p, v = null) => p.catch(() => v);
 /** Everything the front pages talk about. Whatever fails is left out and named. */
@@ -404,13 +390,6 @@ async function portfolio(arg) {
 }
 
 // ---------- questions ----------
-/** Where the answers come from: the files and sources that the other pages load too. See answer() in ask.js. */
-const facts = () => ({
-  today: marketDay(), here: dayOf(), names: tick, place: () => owners(8000).then(p => p || (() => 0), () => () => 0), insiders: () => dayFiles('insiders', 60), holders: holdersAll, house, funds: loadFunds, market, agreement, news, lobbying: lda, days: () => loadData('stock-trends/days.json'),
-  gauges: async () => { const [g, mv] = await Promise.all([gauges(), moves().catch(() => null)]); return { day: g.day, known: g.known.map(r => row(g.all, mv, [], r.t).r || r) }; },
-  reading: async t => { const [g, mv, days] = await Promise.all([gauges(), moves().catch(() => null), index().then(i => i.insiders, () => [])]), { r, day } = row(g.all, mv, days, t); return r && { r, day: day || g.day }; },
-  worth: async () => { const c = await worth(); return { says: worthSentence(c), high: dear(c) }; }, next: async k => (await datesOf([k])).answers[k],
-});
 const question = async arg => { const host = $('#askOut'); let m; try { m = await asker(); } catch { return fail(host, 'This page did not load. Reload it to try again.'); } return m.askPage(host, arg, { src: facts(), field: () => look({ button: 'Ask' }), go: to => location.replace(to), here: () => !host.closest('[data-panel]').hidden }); };
 /** Words that came with the address go into the filter of their page. */
 const typed = (id, words) => { if (words) $(id).value = words; };

@@ -79,9 +79,14 @@ function everyday(s, on) {
 }
 /** The titles are sentences too: a suggestion of near.js puts one into the field, and people copy them from the page. */
 const letters = s => plain(s).replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); let titles = null; const titled = s => (titles ||= new Map(HOWTO.slice().reverse().flatMap(row => row.title.map(t => [letters(t), row])))).get(letters(s));
+/** A question about the systems themselves, such as “ubuntu vs debian”. In every other sentence a system only says where. */
+function systems(said) {
+  const s = plain(said).replace(/[?!;:,"“”«»()]+/g, ' ').replace(/\s+/g, ' ').trim(), about = piece(s, WHAT), l = weighed(s) || weighed(s.replace(FRONT, '').trim()) || (about && [more(about)]); return l?.every(x => x?.about && x.about[2].split('|').some(w => systemIn(`on ${w}`).on)) ? l : null;
+}
 /** What a sentence asks to have done, or null when it is a wish or anything else: { do, el, on, list, row, name, n }. on: the system that it names. */
 export function job(text) {
   const raw = String(text).trim(); if (!raw || raw.length > 140 || /\n/.test(raw)) return null; const el = /[α-ωά-ώ]/i.test(raw), said = raw.replace(/[’‘]/g, "'").replace(/\b(what|how|which|who|i|it)'(s|m|d)\b/gi, '$1$2').replace(/n't\b/gi, 'nt'), { on, rest } = systemIn(said.replace(/["“”«»()]/g, ' '));
+  if (on) { const l = systems(said); if (l) return { do: l.length > 1 ? 'versus' : 'what', el, on: '', list: l }; }
   let s = rest.replace(/[?!;:,]+(?=\s|$)/g, ' ').replace(/\.(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim(), was; const out = (what, more) => ({ do: what, el, on, ...more });
   const full = s; do { was = s; s = s.replace(BACK, '').trim(); } while (s !== was); const whole = s; s = s.replace(FRONT, '').trim(); if (!s) return null;
   const row = titled(raw); if (row) return { do: 'how', el, on: row.only || '', list: [], row, name: '', n: '', said: '' };
@@ -154,7 +159,7 @@ export function work(j, os, have = null) {
   const tools = j.list.filter(x => x.kind === 'tool');
   switch (j.do) {
     case 'what': case 'versus': {
-      for (const x of j.list) parts.push({ title: x.about ? x.about[el ? 1 : 0] : (x.kind === 'more' && el && IN_GREEK[x.id]) || x.name[0].toUpperCase() + x.name.slice(1), text: x.about ? x.about[el ? 4 : 3] : (MORE[x.id] || ABOUT[x.id])[el ? 1 : 0], ask: (x.about?.[5] && HOWTO.find(r => r.title[0] === x.about[5]).title[el ? 1 : 0]) || '', set: x.about ? '' : x.kind === 'more' ? MORE[x.id][2] || '' : x.kind === 'tool' ? byId.get(x.id).name : x.id, lines: [] });
+      for (const x of j.list) parts.push({ title: x.about ? x.about[el ? 1 : 0] : (x.kind === 'more' && el && IN_GREEK[x.id]) || (x.kind === 'tool' || /^(?:npm|pip)$/.test(x.name) ? x.name : x.name[0].toUpperCase() + x.name.slice(1)), text: x.about ? x.about[el ? 4 : 3] : (MORE[x.id] || ABOUT[x.id])[el ? 1 : 0], ask: (x.about?.[5] && HOWTO.find(r => r.title[0] === x.about[5]).title[el ? 1 : 0]) || '', set: x.about ? '' : x.kind === 'more' ? MORE[x.id][2] || '' : x.kind === 'tool' ? byId.get(x.id).name : x.id, lines: [] });
       return out({ title: '', loose: true, say: j.do === 'versus' ? [L('Which one fits depends on the project, so here is what each is for.', 'Ποιο ταιριάζει εξαρτάται από το project, γι’ αυτό δες για τι είναι το καθένα.')] : [] });
     }
     case 'all': return out({ title: L('What is on this computer', 'Τι έχει αυτός ο υπολογιστής'), say: [L('One command asks all your tools for their versions. It has a page of its own.', 'Μία εντολή ρωτά όλα τα εργαλεία σου για την έκδοσή τους. Έχει δική της σελίδα.')], go: 'computer' });

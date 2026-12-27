@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.53.0 (2026-12-27)
+
+- tSearch: questions about computers get the commands of Dev Env AI, for the system of the visitor and in the language of the question: "how do I rename a branch", "stop all containers", "how do I start a Next.js app on another port", «πώς κάνω reboot», which was read as a recipe before
+- tSearch: questions about shares get the answer of Stock Trends: "who bought Nvidia", "what does Berkshire Hathaway own", "what did Pelosi buy", "what are insiders selling", "what is a 13F". What Stock Trends can only guess is left out
+- tSearch: a comparison of two tools says what each is for when no pages are about them: "npm vs yarn", "Flask vs Django", «διαφορά ubuntu και debian». "Mac vs Windows" showed the window of a house before
+- Dev Env AI: explains ten more words: Linux, Ubuntu, Debian, Fedora, Arch Linux, macOS, Windows, Podman, TCP and UDP, also side by side: "Ubuntu vs Debian", "is Linux better than Windows"
+- Stock Trends: "is the market open on January 1" was answered with the day of the past year. It now names the coming one, knows holidays by name until the end of 2027, such as "New Year's Eve", and answers "Fed funds rate" with the rate
+
 ## 4.52.0 (2026-12-27)
 
 - Stock Trends: the search field answers questions: "who bought Nvidia", "what does Berkshire Hathaway own", "what is Congress buying", "biggest insider purchases this week". The answer stands on a page of its own, with the trades behind it and a link to each report
