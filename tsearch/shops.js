@@ -55,13 +55,13 @@ function oneDay(d, el, market) {
 /** "είναι ανοιχτά τα μαγαζιά σήμερα", "τι ώρα κλείνουν τα σούπερ μάρκετ", "ποιες Κυριακές είναι ανοιχτά τα μαγαζιά", "εορταστικό ωράριο", in the shape of basics.js, or null. In English only when the question names Greece or a town of it, or comes from there. */
 export function shops(text, today, home = country()) {
   const s = clean(text); if (!s || s.length > 100) return null; const el = /[α-ω]/.test(s), festive = /εορταστικο ωραριο|γιορτινο ωραριο/.test(s);
-  if (!festive && !(new RegExp(WHAT.source, 'u').test(s) && new RegExp(WHEN.source, 'u').test(s))) return null;
+  const asks = new RegExp(WHEN.source, 'u').test(s); if (!festive && !(new RegExp(WHAT.source, 'u').test(s) && (asks || el))) return null; // without a word for the hours, as in "σούπερ μάρκετ πρωτοχρονιά", the rest has to be a day
   const market = new RegExp(MARKET).test(s), list = /(?<![\p{L}])(?:κυριακεσ|sundays)(?![\p{L}])/u.test(s); let here = el || home === 'GR' || /greece|greek/.test(s), year = 0, t = (en, gr) => (el ? gr : en);
   let rest = s.replace(WHAT, ' ').replace(WHEN, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(w => w && !townOf(w) ? true : (here ||= Boolean(w), false));
   if (!here) return null;
   // The day is what is left: first as it stands, because "των Βαΐων" belongs to its Sunday, then without the small words.
   const words = rest.join(' '), bare = rest.filter(w => !FILL.has(w)).join(' '), day = x => x && named(x.replace(/^(?:στισ|στην|στη|στα|στο|την|τη|τισ|τα|το|on|the) /, '').replace(/^(?:κυριακη|δευτερα|τριτη|τεταρτη|πεμπτη|παρασκευη|σαββατο|sunday|monday|tuesday|wednesday|thursday|friday|saturday) (?=\d|σημερα|αυριο|today|tomorrow|[a-z]+ \d)/, ''), { today, el: true })?.date;
-  if (list || festive) { const m = /^(?:χριστουγενν(?:α|ων) ?|πρωτοχρονια(?:σ)? ?|christmas ?|year ?)*(20\d\d)?(?: ?(?:2)?0?\d\d)?(?: ?(?:χριστουγεννα|χριστουγεννων|πρωτοχρονιασ))*$/.exec(bare); if (m) year = +m[1] || -1; }
+  if ((list && asks) || festive) { const m = /^(?:χριστουγενν(?:α|ων) ?|πρωτοχρονια(?:σ)? ?|christmas ?|year ?)*(20\d\d)?(?: ?(?:2)?0?\d\d)?(?: ?(?:χριστουγεννα|χριστουγεννων|πρωτοχρονιασ))*$/.exec(bare); if (m) year = +m[1] || -1; }
   if (year && festive && !list) {
     if (today < plus(FESTIVE.from, -10) || today > FESTIVE.to || (year > 0 && year !== 2026 && year !== 2027)) return null;
     const rows = Object.entries(FESTIVE.days).filter(([d]) => d >= today).slice(0, 10).map(([d, h]) => `${said(d, el)}: ${h ? span(h, el) : t('closed', 'κλειστά')}`);
@@ -72,7 +72,7 @@ export function shops(text, today, home = country()) {
     return made(el, year > 0 ? t(`Sundays with open shops in Greece, ${y}`, `Κυριακές με ανοιχτά καταστήματα, ${y}`) : t('The next Sundays with open shops in Greece', 'Οι επόμενες Κυριακές με ανοιχτά καταστήματα'), said(next[0], el), [...all.map(r => `${said(r[0], el)}${year < 0 && r[0].slice(0, 4) !== today.slice(0, 4) ? ' ' + r[0].slice(0, 4) : ''}: ${el ? r[2] : r[1]}`), t('From 11:00 to 20:00 at most, and only the shops that want to. From May to October the City of Athens and a few other areas may open on nearly every Sunday.', 'Από τις 11:00 έως τις 20:00 το πολύ, και μόνο όσα καταστήματα θέλουν. Από Μάιο έως Οκτώβριο ο Δήμος Αθηναίων και λίγες ακόμη περιοχές μπορούν σχεδόν κάθε Κυριακή.')], [LAW, CHANGE]);
   }
   const d = day(words) || day(bare); if (d) return Math.abs(+d.slice(0, 4) - +today.slice(0, 4)) > 2 ? null : oneDay(d, el, market);
-  if (bare) return null;
+  if (bare || !asks) return null;
   const now = oneDay(today, el, market), plan = !market && FESTIVE.days[today] && weekday(today), who = market ? t('Supermarkets', 'Σούπερ μάρκετ') : t('Shops', 'Καταστήματα');
   return /(?<![\p{L}])(?:τωρα|now)(?![\p{L}])/u.test(s) ? now : made(el, `${who} ${t('in Greece', 'στην Ελλάδα')}`, t('Until 21:00 at the latest, Saturday until 20:00', 'Έως τις 21:00 το αργότερο, Σάββατο έως τις 20:00'), [`${t('Today', 'Σήμερα')}, ${said(today, el)}: ${now.answer[0].toLowerCase() + now.answer.slice(1)}${plan ? t(', as proposed for Athens', ', όπως προτείνεται για την Αθήνα') : ''}.`, t('These are the limits of the law, and each shop keeps its own hours.', 'Αυτά είναι τα όρια του νόμου και κάθε κατάστημα έχει το δικό του ωράριο.'), t('Closed on public holidays and on most Sundays.', 'Κλειστά στις αργίες και τις περισσότερες Κυριακές.')], [HOURS, plan && FESTIVE.source, DAYS_OFF]);
 }

@@ -14,8 +14,9 @@ export function namesOn(from, to, all = false) {
   for (let y = +from.slice(0, 4); y <= +to.slice(0, 4); y++) for (const { on, names } of MORE) { const date = `${y}-${on}`; if (date >= from && date <= to) l.push({ id: 'on-' + on, date, title: null, names }); }
   return l.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
 }
-/** The nominatives that a name may stand for: "του Γιώργου" is ο Γιώργος, "του Δημήτρη" ο Δημήτρης, "της Ελένης" η Ελένη. */
-const forms = (n, article) => (article === 'του' ? [n.replace(/ου$/, 'οσ'), n.replace(/(?:ου|η)$/, 'ησ'), n + 'σ', n] : article === 'τησ' ? [n.replace(/σ$/, '')] : [n]);
+/** The nominatives that a name may stand for: "του Γιώργου" is ο Γιώργος, "του Δημήτρη" ο Δημήτρης, "της Ελένης" η Ελένη, "οι Γιάννηδες" ο Γιάννης. "any": a question without an article, such as "γιορτή Μαρίας", where it may be each of them. */
+const HIS = n => [n.replace(/ου$/, 'οσ'), n.replace(/(?:ου|η)$/, 'ησ'), n + 'σ', n], HERS = n => [n.replace(/σ$/, '')], MANY = n => (/[ηα]δεσ$/.test(n) ? ['ησ', 'ασ', 'οσ'].map(e => n.slice(0, -4) + e) : /εσ$/.test(n) ? ['α', 'η', 'ησ', 'ασ'].map(e => n.slice(0, -2) + e) : /οι$/.test(n) ? [n.slice(0, -2) + 'οσ'] : []);
+const forms = (n, article) => (article === 'του' ? HIS(n) : article === 'τησ' ? HERS(n) : article === 'οι' ? [n, ...MANY(n)] : article === 'any' ? [...new Set([n, ...HIS(n), ...HERS(n), ...MANY(n)])] : [n]);
 /** The feasts of a name in the year that starts today, the next one first. `name` is folded. */
 export function nameDays(name, article, today) {
   const year = namesOn(today, next(today, 365)), seen = new Set();

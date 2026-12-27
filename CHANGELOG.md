@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 4.75.0 (2026-12-27)
+
+- tSearch has 32 ready texts for emails and messages, in English and in Greek: a leave request, a sick day, a refund, a complaint about a flight, repairs in a rented home, a reminder about an unpaid invoice, a note to a professor, an invitation to a christening and more. Search “leave request email” or “αίτηση άδειας”, fill in the blanks, and copy it or open it in your email.
+- It has 13 calculators with fields: loans, savings, percentages, discounts, tips, VAT, body mass index, age, days between two dates, fuel, units, currencies and sums. Search “mortgage calculator” or “υπολογισμός ΦΠΑ”.
+- “Plug type Italy” and “τι πρίζες έχει η Αγγλία” show the plugs and the voltage of 148 countries and territories, and whether the plugs of your country fit there.
+- It opens the app of this site that does a job, such as Greek Events for “make a poster for our dance”, Supportbot for “should I sign this lease” and teddyOS for “find duplicate files”.
+- New answers: whether an American needs a visa for Greece, how to renew a US passport and how long it takes, a REAL ID, the 50/30/20 rule, money for an emergency, cooked rice, wine on a carpet, why the sky is blue, how a formal email begins and ends.
+- “When” may stand at the end in Greek, as in “Απόκριες 2027 πότε είναι”. Name days are found without an article and in the plural: “γιορτή Μαρίας”, “πότε γιορτάζουν οι Θανάσηδες”.
+- A mortgage without its years is worked out for 30, and says so. “124 including 24% VAT” is now 100 without the tax; it used to add the tax a second time. A Greek amount with a decimal comma is read in loans and savings.
+
 ## 4.74.0 (2026-12-27)
 
 - Stock Trends counts how many shares to buy and sell so that each has the part of the money that you want. Open the positions file of your broker under Portfolio, “Your account”, and press “How much to buy and sell”.
