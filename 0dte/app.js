@@ -17,7 +17,7 @@ import * as replay from './replay-page.js';
 import * as rulesPage from './rules-page.js';
 import * as movesPage from './moves-page.js';
 import * as livePage from './live-page.js'; import * as exitsPage from './exits-page.js';
-import * as link from './link.js'; import * as runsPage from './runs-page.js'; import * as askBox from './ask-box.js'; import * as newsPage from './news-page.js'; import { newsOn, notice } from './news.js';
+import * as link from './link.js'; import * as runsPage from './runs-page.js'; import * as askBox from './ask-box.js'; import * as newsPage from './news-page.js'; import * as priorPage from './prior-page.js'; import { clean, words } from './prior.js'; import { newsOn, notice } from './news.js';
 import { byCalm, spacing } from './rules.js'; import { compact, money, price } from './live.js';
 
 const S = { bars: null, days: null, lost: '', label: '', notes: null, gexText: null, results: null, cfg: null, key: '', sub: {} };
@@ -33,20 +33,22 @@ const RESULT = { TRADED: 'Traded', NO_BREAKOUT: 'No breakout', GEX_FILTERED: 'Sk
 /** The download keeps the word that it always had, so that sheets which count by it go on working. */
 const FILED = { ...RESULT, GEX_FILTERED: 'Skipped: GEX' };
 
+/** The four choices of what came before the day. */
+const PRIOR = ['gap', 'before', 'trend', 'pace'];
 /** The form as link.js writes it into the address. */
-const rule = () => { const n = id => `${num(id) ?? ''}`; return { market: $('#source').value, span: $('#span').value, seed: n('#seed'), direction: $('#direction').value, stop: n('#stop'), target: n('#target'), mult: n('#mult'), sizeUnit: $('#sizeUnit').value, cost: n('#cost'), fill: $('#fill').value, maxOrb: n('#maxOrb'), orbUnit: $('#orbUnit').value, chop: n('#chop'), dirgex: $('#dirgex').checked, skipnews: $('#skipnews').checked }; };
+const rule = () => { const n = id => `${num(id) ?? ''}`; return { market: $('#source').value, span: $('#span').value, seed: n('#seed'), direction: $('#direction').value, stop: n('#stop'), target: n('#target'), mult: n('#mult'), sizeUnit: $('#sizeUnit').value, cost: n('#cost'), fill: $('#fill').value, maxOrb: n('#maxOrb'), orbUnit: $('#orbUnit').value, chop: n('#chop'), dirgex: $('#dirgex').checked, skipnews: $('#skipnews').checked, ...Object.fromEntries(PRIOR.map(id => [id, $(`#${id}`).value])) }; };
 /** The address follows the rule, so that it can be kept, sent and loaded again. */
 const address = () => { const q = link.write(rule()); if (location.search !== q) history.replaceState(history.state, '', location.pathname + q + location.hash); };
 /** Opens the settings of a link. What it names and this page does not take is said, and the first setting counts there. */
 function linked() {
   const l = link.read(location.search); if (!l) return; const { set, odd } = l; $('#source').value = set.market;
-  for (const id of ['span', 'seed', 'direction', 'stop', 'target', 'mult', 'sizeUnit', 'cost', 'fill', 'maxOrb', 'orbUnit', 'chop']) $(`#${id}`).value = set[id]; for (const id of ['dirgex', 'skipnews']) $(`#${id}`).checked = set[id];
-  srcUi(); if (odd.length) S.tell = `This page does not take what the link says about: ${odd.join(', ')}. The usual setting counts there.`;
+  for (const id of ['span', 'seed', 'direction', 'stop', 'target', 'mult', 'sizeUnit', 'cost', 'fill', 'maxOrb', 'orbUnit', 'chop', ...PRIOR]) $(`#${id}`).value = set[id]; for (const id of ['dirgex', 'skipnews']) $(`#${id}`).checked = set[id];
+  $('#priors').open = PRIOR.some(id => set[id]); srcUi(); if (odd.length) S.tell = `This page does not take what the link says about: ${odd.join(', ')}. The usual setting counts there.`;
 }
 function config() {
-  const chop = num('#chop'), cap = num('#maxOrb') || null, pct = $('#orbUnit').value === 'pct', cash = $('#sizeUnit').value === 'cash';
+  const prior = clean({ gap: $('#gap').value, day: $('#before').value, trend: $('#trend').value, pace: $('#pace').value }), chop = num('#chop'), cap = num('#maxOrb') || null, pct = $('#orbUnit').value === 'pct', cash = $('#sizeUnit').value === 'cash';
   return { ...E.DEFAULTS, direction: $('#direction').value || null, stopPct: num('#stop') / 100, targetPct: num('#target') / 100, maxOrbRange: pct ? null : cap, maxOrbPct: pct && cap ? cap / 100 : null,
-    chopThreshold: chop == null ? Infinity : chop * 1e9, directionalGex: $('#dirgex').checked, ...($('#skipnews').checked && { skipNews: true }), ...(cash ? { cash: num('#mult') } : { multiplier: num('#mult') }), costPerTrade: num('#cost') || 0, fill: $('#fill').value };
+    chopThreshold: chop == null ? Infinity : chop * 1e9, directionalGex: $('#dirgex').checked, ...($('#skipnews').checked && { skipNews: true }), ...(prior && { prior }), ...(cash ? { cash: num('#mult') } : { multiplier: num('#mult') }), costPerTrade: num('#cost') || 0, fill: $('#fill').value };
 }
 /** Everything that the form asks for. */
 const asks = () => JSON.stringify([config(), ['#source', '#span', '#seed', '#zone'].map(id => $(id).value)]);
@@ -167,7 +169,7 @@ function render() {
       homePage.eachTrade(each, traded, 280);
       if (months.size > 1) barChart(pl, { values: [...months.values()], labels: [...months.keys()].map(E.when), label: 'Profit and loss by month', fmt: v => money(v) });
     }],
-    ['trial', 'Verdict', box => rulesPage.trial(box, S, gex)], ['trades', 'Every trade', box => fill(box, log(S.results))], dates.length > 130 && ['years', 'Through time', years], s.trades > 0 && ['exits', 'Stop and target', box => exitsPage.draw(box, S, { grid })], ['sweep', 'Other settings', sweep], ['news', 'News days', box => newsPage.trades(box, S, { grid })], ['luck', 'Luck check', luck], s.trades > 0 && ['runs', 'How bad it can get', box => runsPage.draw(box, S, { grid, stat, chart })],
+    ['trial', 'Verdict', box => rulesPage.trial(box, S, gex)], ['trades', 'Every trade', box => fill(box, log(S.results))], dates.length > 130 && ['years', 'Through time', years], s.trades > 0 && ['exits', 'Stop and target', box => exitsPage.draw(box, S, { grid })], ['sweep', 'Other settings', sweep], ['news', 'News days', box => newsPage.trades(box, S, { grid })], ['before', 'What came before', box => priorPage.draw(box, S, { grid })], ['luck', 'Luck check', luck], s.trades > 0 && ['runs', 'How bad it can get', box => runsPage.draw(box, S, { grid, stat, chart })],
     ['chart', 'One day', box => { const l = S.results.filter(x => x.orbHigh != null), pick = h('select', { onchange: () => showDay(l[+pick.value]) }, l.map((x, i) => h('option', { value: i }, `${E.when(x.date)}: ${RESULT[x.result].toLowerCase()}`)).reverse()); fill(box, l.length ? [h('label', { class: 'f short' }, 'Session', pick), h('div', { id: 'day' })] : h('div', { class: 'note' }, 'No session to draw.')); if (l.length) { const i = S.pick && l.findIndex(x => x.date === S.pick); pick.value = i >= 0 && i != null ? i : l.length - 1; showDay(l[+pick.value]); } }]]);
   fill($('#out'), top, t.nodes); t.open(); arrive();
 }
@@ -175,7 +177,7 @@ const sharpe = s => s.sharpe?.toFixed(2).replace('-', '−') ?? '—';
 /** The limit on gamma and the cap on the range work against each other when gamma is only estimated from the range. */
 const clash = c => !S.gexText && Number.isFinite(c.chopThreshold) && !!(c.maxOrbRange || c.maxOrbPct);
 /** The settings in words. */
-const rules = c => [`follow a break ${{ SHORT: 'down only', LONG: 'up only' }[c.direction] || 'up or down'}`, `stop ${exact(c.stopPct)}`, `target ${exact(c.targetPct)}`, c.maxOrbRange && `range up to ${c.maxOrbRange} points`, c.maxOrbPct && `range up to ${pct(c.maxOrbPct, 2)} of the price`, c.directionalGex && 'only with the sign of gamma', Number.isFinite(c.chopThreshold) && `net gamma up to $${c.chopThreshold / 1e9} billion`, c.skipNews && 'not on days with news'].filter(Boolean).join(', ') + '.';
+const rules = c => [`follow a break ${{ SHORT: 'down only', LONG: 'up only' }[c.direction] || 'up or down'}`, `stop ${exact(c.stopPct)}`, `target ${exact(c.targetPct)}`, c.maxOrbRange && `range up to ${c.maxOrbRange} points`, c.maxOrbPct && `range up to ${pct(c.maxOrbPct, 2)} of the price`, c.directionalGex && 'only with the sign of gamma', Number.isFinite(c.chopThreshold) && `net gamma up to $${c.chopThreshold / 1e9} billion`, c.skipNews && 'not on days with news', ...words(c.prior)].filter(Boolean).join(', ') + '.';
 /** Every session, narrowed by what is chosen. */
 function log(all) {
   const box = h('div', { class: 'stack' }), whole = E.summarize(all), F = E.logFilters(all), on = S.log ||= { result: new Set(['TRADED']) }, has = new Map(F.map(([k, , l]) => [k, new Set(l.map(x => x[0]))])), clear = h('button', { class: 'btn sm', type: 'button', onclick: () => { S.log = null; const x = log(all); host.replaceWith(x); x.querySelector('button').focus(); } }, 'Clear');
@@ -221,8 +223,8 @@ function showDay(t) {
 }
 
 function exportCsv() {
-  const cols = ['date', 'result', 'direction', 'orbHigh', 'orbLow', 'netGex', 'gexSource', 'entryMin', 'entry', 'exitMin', 'exit', 'reason', 'points', 'dollars'];
-  download('orb-backtest.csv', toCsv([cols, ...S.results.map(r => cols.map(c => c.endsWith('Min') ? E.hhmm(r[c]) : c === 'result' ? FILED[r[c]] : r[c]))]), 'text/csv');
+  const cols = ['date', 'result', 'direction', 'orbHigh', 'orbLow', 'netGex', 'gexSource', 'entryMin', 'entry', 'exitMin', 'exit', 'reason', 'points', 'dollars', 'gap', 'dayBefore', 'fromAverage'], share = v => (v == null ? '' : +v.toFixed(6));
+  download('orb-backtest.csv', toCsv([cols, ...S.results.map(r => cols.map(c => c === 'gap' ? share(r.prior?.gap) : c === 'dayBefore' ? share(r.prior?.day) : c === 'fromAverage' ? share(r.prior?.trend) : c.endsWith('Min') ? E.hhmm(r[c]) : c === 'result' ? FILED[r[c]] : r[c]))]), 'text/csv');
 }
 
 // ---------- sweep ----------
@@ -363,7 +365,7 @@ $('#gex').onchange = async e => {
   const f = e.target.files[0]; if (!f) { S.gexText = null; return; }
   try { const F = await import('./files.js'), t = F.plainGex(await F.textOf(f)), n = new E.Gex().load(t); S.gexText = t; if (num('#chop') == null) $('#chop').value = 1; toast(`${homePage.many(n, 'day')} of gamma exposure loaded.`); } catch (x) { S.gexText = null; e.target.value = ''; toast(x.message); }
 };
-$('#preset').onclick = () => { $('#direction').value = 'SHORT'; $('#stop').value = 0.5; $('#target').value = 1; units(); $('#maxOrb').value = live() ? 0.5 : 30; $('#chop').value = S.gexText ? 1 : ''; $('#dirgex').checked = $('#skipnews').checked = false; S.at ||= 'answer'; if (!S.gexText) S.tell = 'The gamma limit stays off until you load a gamma file. The estimate calls gamma low only after a wide opening range, and the cap allows only narrow ones.'; run(); };
+$('#preset').onclick = () => { $('#direction').value = 'SHORT'; $('#stop').value = 0.5; $('#target').value = 1; units(); $('#maxOrb').value = live() ? 0.5 : 30; $('#chop').value = S.gexText ? 1 : ''; $('#dirgex').checked = $('#skipnews').checked = false; for (const id of PRIOR) $(`#${id}`).value = ''; S.at ||= 'answer'; if (!S.gexText) S.tell = 'The gamma limit stays off until you load a gamma file. The estimate calls gamma low only after a wide opening range, and the cap allows only narrow ones.'; run(); };
 $('#share').onclick = async e => {
   hold(); address(); const url = `${location.origin}${location.pathname}${location.search}#backtest`, own = $('#source').value === 'csv' || S.gexText, b = e.currentTarget;
   try { await navigator.clipboard.writeText(url); toast(`Copied. The link opens this page with the same settings${own ? ', but without your file' : ''}.`, own ? 5000 : 3200); } catch { b.hidden = true; const f = h('input', { value: url, readonly: true, 'aria-label': 'Link to this rule' }); b.after(f); f.select(); }

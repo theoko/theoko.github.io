@@ -5,6 +5,7 @@
 import { csvObjects } from '../assets/lib/csv.js';
 import { range } from './range.js';
 import { KINDS, NONE, known, newsName, newsOn } from './news.js';
+import { against, priors } from './prior.js';
 
 export const DEFAULTS = Object.freeze({
   orbStart: 570, orbEnd: 584,            // 9:30–9:44, minutes after midnight New York
@@ -25,7 +26,7 @@ export const DEFAULTS = Object.freeze({
   contracts: 1, multiplier: 5,           // MES: $5 a point
   cash: null,                            // dollars put into every trade; replaces contracts and multiplier when set
   costPerTrade: 0,                       // round trip, dollars
-  proxyLookback: 20, gexMaxStaleDays: 4,
+  proxyLookback: 20, gexMaxStaleDays: 4, // `skipNews` and `prior`, what has to have come before the day (prior.js), stand here only when they are set
 });
 
 // ---------- time ----------
@@ -140,7 +141,7 @@ const points = (n, price, cfg) => n * Math.min(1, price / (cfg.pointsFrom || 0))
 export const filled = (price, sg, cfg = DEFAULTS) => price + sg * points(cfg.slipEntry, price, cfg);
 const round2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
 
-export function simulateDay(bars, orb, gex, date, cfg = DEFAULTS) {
+export function simulateDay(bars, orb, gex, date, cfg = DEFAULTS, facts = null) {
   const g = gex.metrics(date, bars[0].o, orb.high, orb.low);
   const later = bars.filter(b => b.min >= cfg.breakoutStart);
   if (!later.length) return null;
@@ -157,6 +158,7 @@ export function simulateDay(bars, orb, gex, date, cfg = DEFAULTS) {
   out.entryMin = trig.min;
 
   if (cfg.skipNews && newsOn(date).length) return { ...out, result: 'FILTERED', reason: `News day: ${newsName(date)}` };
+  const before = cfg.prior && against(cfg.prior, facts, out.direction); if (before) return { ...out, result: 'FILTERED', reason: `Before: ${before}` };
   if (g.net > cfg.chopThreshold) return { ...out, result: 'GEX_FILTERED', reason: 'Net GEX above the chop threshold' };
   const long = out.direction === 'LONG';
   if (cfg.direction && out.direction !== cfg.direction) return { ...out, result: 'FILTERED', reason: `${out.direction} blocked` };
@@ -190,13 +192,13 @@ export function leave(bars, min, { e, long, tp, sl, tpWhy = 'Target' }, cfg = DE
 // ---------- full run ----------
 export function runBacktest(days, gex, cfg = DEFAULTS) {
   gex.cfg = cfg; gex.prepare(days);
-  const out = [];
+  const out = [], facts = priors(days);
   for (const [date, bars] of days) {
     if (bars.length < 4) continue;   // three bars of range and one that can break it, so that a session counts from 9:50 on
     const orb = buildOrb(bars, cfg);
     if (!orb || orb.high <= orb.low) continue;
-    const r = simulateDay(bars, orb, gex, date, cfg);
-    if (r) out.push(r);
+    const r = simulateDay(bars, orb, gex, date, cfg, facts.get(date));
+    if (r) out.push({ ...r, prior: facts.get(date) });
   }
   return out;
 }
@@ -226,8 +228,9 @@ export function sweepGrid(base) {
   if (base.maxOrbPct) { const p = x => (base.maxOrbPct * x * 100).toFixed(2); g.push(v(`Opening range ≤ ${p(.8)}%`, { maxOrbPct: base.maxOrbPct * .8 }), v(`Opening range ≤ ${p(1.2)}%`, { maxOrbPct: base.maxOrbPct * 1.2 }), v('No opening-range cap', { maxOrbPct: null })); }
   for (const d of ['SHORT', 'LONG', null]) if (d !== base.direction) g.push(v(d ? `${d[0]}${d.slice(1).toLowerCase()} only` : 'Both directions', { direction: d }));
   g.push(base.skipNews ? v('News days too', { skipNews: false }) : v('Skip news days', { skipNews: true }));
-  g.push(v('Only with the sign of gamma', { direction: null, directionalGex: true }), v('No gamma limit', { chopThreshold: Infinity }), v('No filters at all', { chopThreshold: Infinity, direction: null, directionalGex: false, maxOrbRange: null, maxOrbPct: null, skipNews: false }));
-  const all = c => JSON.stringify({ skipNews: false, ...c }); return g.filter((x, i) => !i || all(x.cfg) !== all(base));   // settings without the key take the days with news too
+  if (base.prior) g.push(v('Whatever came before', { prior: null })); else g.push(v('Only with the trend', { prior: { trend: 'with' } }), v('Only against the trend', { prior: { trend: 'against' } }));
+  g.push(v('Only with the sign of gamma', { direction: null, directionalGex: true }), v('No gamma limit', { chopThreshold: Infinity }), v('No filters at all', { chopThreshold: Infinity, direction: null, directionalGex: false, maxOrbRange: null, maxOrbPct: null, skipNews: false, prior: null }));
+  const all = c => JSON.stringify({ skipNews: false, prior: null, ...c }); return g.filter((x, i) => !i || all(x.cfg) !== all(base));   // settings without the key take the days with news too
 }
 
 /** The lengths of the opening range that the page compares, in minutes, and the length that a rule has. */

@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 4.54.0 (2026-12-27)
+
+- 0DTE: “What came before” shows what the rule made after an open above or below the last close, after a day that rose or fell, above or below the average of 20 days, with or against each of them, and after a wild or a calm day, with the range that luck explains
+- 0DTE: “What came before the day” in the settings keeps only some of these days, such as breaks with the trend after a gap up. The link, the live session, the forward test and the download of the results carry it. Only earlier days and the first price are used
+- 0DTE: the question field reads them in English and Greek: “only with the trend”, “skip gap downs”, “how does it do after a red day”, “how often does it gap up”, “only gaps over 0.5%”, «μόνο με gap up και με την τάση», «παίζει ρόλο η τάση;», and explains what a gap, a trend and a moving average are
+
 ## 4.53.0 (2026-12-27)
 
 - tSearch: questions about computers get the commands of Dev Env AI, for the system of the visitor and in the language of the question: "how do I rename a branch", "stop all containers", "how do I start a Next.js app on another port", «πώς κάνω reboot», which was read as a recipe before
