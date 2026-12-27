@@ -7,7 +7,7 @@ import { MARKETS, candles, newest, stream } from './data.js';
 import { groupDays, hhmm, makeBar, nyParts } from './engine.js';
 import { unpack } from './history.js';
 import { about, isSession } from './calendar.js';
-import { notice } from './news.js';
+import { notice } from './news.js'; import { deep, onDay } from './prior.js';
 import * as movesPage from './moves-page.js';
 
 let tools, P = null, alerts = false, readings = null; export const setup = t => { tools = t; };
@@ -28,7 +28,7 @@ const button = () => { const b = $('#liveBtn'); b.textContent = P ? 'Stop watchi
 function stop() { if (!P) return; clearInterval(P.clock); clearInterval(P.ask); P.end?.(); P = null; document.title = tools.title(); button(); }
 /** `was` is the exchange that fell silent, when the page begins again because of that. */
 async function start(was) {
-  stop(); const p = P = { was, market: market(), keep: new Map(), days: new Map(), forming: null, line: '', gamma: null, far: null, told: null, last: null, drawn: {}, at: 0 };
+  stop(); const p = P = { was, market: market(), keep: new Map(), days: new Map(), forming: null, line: '', gamma: null, far: null, told: null, last: null, drawn: {}, at: 0, deep: deep(tools.config().prior) };
   button(); const host = $('#liveOut'); tools.busy(host, 'Loading today’s session');
   readings ||= loadData('gamma/index.json').catch(() => { readings = null; return null; });
   await load(p); if (P !== p) return; if (!p.source) return retry(p, host); return begin(p, host);
@@ -44,7 +44,7 @@ function begin(p, host) {
 /** Closed candles of the last sessions. The exchange that began stays: another one has other prices, and with them the range and an open trade would turn into others in the middle of the day. */
 async function load(p) {
   // An exchange that is slow can take longer than the time to the next try. Then nobody asks a second time.
-  p.busy = (p.busy || 0) + 1; try { const r = await candles({ market: p.market, days: 8, keep: p.keep, only: p.source }); p.days = groupDays(r.bars); p.source = r.source.split(' ')[0]; p.error = null; p.at = Date.now(); if (p.forming && p.days.get(p.forming.date)?.at(-1)?.min >= p.forming.min) p.forming = null; } catch (e) { p.error = e.message; } finally { p.busy--; }
+  p.busy = (p.busy || 0) + 1; try { const r = await candles({ market: p.market, days: p.deep ? 45 : 8, keep: p.keep, only: p.source }); p.days = groupDays(r.bars); p.source = r.source.split(' ')[0]; p.error = null; p.at = Date.now(); if (p.forming && p.days.get(p.forming.date)?.at(-1)?.min >= p.forming.min) p.forming = null; } catch (e) { p.error = e.message; } finally { p.busy--; }
 }
 /** A candle has closed and is not here: its message was lost, or the exchange sends none, as Coinbase. */
 const lacks = p => { const [d, m] = newest(Date.now()); return !(p.days.get(d)?.at(-1)?.min >= m); };
@@ -68,12 +68,13 @@ function put(p, name, key, build) { if (p.drawn[name] === key) return; p.drawn[n
 
 function step(p, all = false) {
   if (P !== p || !p.box) return; p.seen = Date.now(); const d = now(p), cfg = tools.config(), forming = d.on && p.forming?.date === d.date ? p.forming : null; if (d.date !== p.farOf && d.bars.length) distance(p);
+  if (deep(cfg.prior) && !p.deep) { p.deep = true; return load(p).then(() => step(p, true)); }   // the average of 20 days asks for more days than the page shows
   return Promise.resolve(readings).then(file => { if (P !== p) return; const g = unpack(file, p.market).find(x => x.date === d.date); p.gamma = g?.callWall ? g : null; paint(p, d, cfg, forming, all); });
 }
 function paint(p, d, cfg, forming, all) {
   put(p, 'past', JSON.stringify([d.date, cfg, [...p.days.keys()]]), () => past(p, d, cfg));
   if (!d.bars.length && !forming) { fill(p.box.head, h('p', {}, d.on ? 'The session has just opened. The first prices are on their way.' : 'The exchange has no prices for the last sessions.')); p.drawn.head = null; for (const k of ['trade', 'chart', 'far', 'checks', 'log']) put(p, k, d.date, () => ''); return; }   // what the last session drew
-  const s = session({ date: d.date, bars: d.bars, forming, min: d.min, cfg, gamma: p.gamma, before: p.last?.date === d.date ? p.last.trade : null }), first = (d.bars[0] || forming).o, tag = d.on ? STATE[s.state] : d.today ? 'Session over' : 'Last session';
+  const s = session({ date: d.date, bars: d.bars, forming, min: d.min, cfg, gamma: p.gamma, facts: onDay(p.days, d.date, d.bars.length ? d.bars : [forming]), before: p.last?.date === d.date ? p.last.trade : null }), first = (d.bars[0] || forming).o, tag = d.on ? STATE[s.state] : d.today ? 'Session over' : 'Last session';
   // Only an end that was seen while its bar was open has to be remembered. Closed bars tell the rest again every time.
   p.last = { date: d.date, trade: s.trade && !s.trade.open && (forming || p.last?.trade) ? s.trade : null };
   const wait = d.on ? s.next && at(d.date, s.next.min) - d.t : nextOpen(d.t) - d.t, shown = d.on ? s.price : p.price ?? s.price, line = !d.on ? '' : p.line !== 'live' && p.error ? `${p.source} does not answer, so this is its last price. It is asked again every 30 seconds` : `${p.source}, ${p.line !== 'live' ? 'a new price every 5 minutes' : p.source === 'Binance' ? 'a new price every 2 seconds' : 'every trade'}`;
@@ -102,7 +103,7 @@ function position(t) {
 /** The sessions before this one, with the same rules and the gamma of their mornings where it was read. */
 function past(p, d, cfg) {
   const days = [...p.days].filter(([date, l]) => date < d.date && l.length > 60).slice(-5).reverse(); if (!days.length) return '';
-  Promise.resolve(readings).then(file => { const g = new Map(unpack(file, p.market).map(x => [x.date, x])); fill(box, tools.grid(['Session', 'What happened', { t: 'Profit', r: 1 }], days.map(([date, bars]) => { const s = session({ date, bars, cfg, gamma: g.get(date) || null }); return [dayName(date, 'short').replaceAll(' ', '\u00a0'), s.trade ? `${s.trade.side} at ${hhmm(s.trade.since)}. ${s.why}` : `${s.title}. ${s.why}`, s.trade ? h('span', { class: s.trade.dollars > 0 ? 'good' : 'bad' }, cash(s.trade.dollars)) : '—']; }))); });
+  Promise.resolve(readings).then(file => { const g = new Map(unpack(file, p.market).map(x => [x.date, x])); fill(box, tools.grid(['Session', 'What happened', { t: 'Profit', r: 1 }], days.map(([date, bars]) => { const s = session({ date, bars, cfg, gamma: g.get(date) || null, facts: onDay(p.days, date, bars) }); return [dayName(date, 'short').replaceAll(' ', '\u00a0'), s.trade ? `${s.trade.side} at ${hhmm(s.trade.since)}. ${s.why}` : `${s.title}. ${s.why}`, s.trade ? h('span', { class: s.trade.dollars > 0 ? 'good' : 'bad' }, cash(s.trade.dollars)) : '—']; }))); });
   const box = h('div'); return h('div', { class: 'stack' }, h('h3', {}, 'The sessions before it'), box, h('p', { class: 'muted small' }, 'A few sessions prove nothing. ', h('a', { href: '#backtest' }, 'The backtest has up to five years'), '.'));
 }
 /** Says what is new: to a screen reader always, as a notification when alerts are on. Nothing that was there when the page opened. */

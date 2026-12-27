@@ -57,7 +57,7 @@ export function compare(days, live, cfg = DEFAULTS) {
  * `p` says how often the same number of trades, picked blindly from all breakouts, did at least as well. Fewer than `least` trades decide nothing.
  */
 export function verdict(days, gexOf, cfg = DEFAULTS, { least = 40, runs = 4000, seed = 1 } = {}) {
-  const open = { ...cfg, direction: null, directionalGex: false, chopThreshold: Infinity, maxOrbRange: null, maxOrbPct: null, skipNews: false }, mine = summarize(runBacktest(days, gexOf(cfg), cfg)), rows = runBacktest(days, gexOf(open), open), all = summarize(rows), filtered = mine.trades < all.trades;
+  const open = { ...cfg, direction: null, directionalGex: false, chopThreshold: Infinity, maxOrbRange: null, maxOrbPct: null, skipNews: false, prior: null }, mine = summarize(runBacktest(days, gexOf(cfg), cfg)), rows = runBacktest(days, gexOf(open), open), all = summarize(rows), filtered = mine.trades < all.trades;
   let p = null, mid = null; const pnl = rows.filter(r => r.result === 'TRADED').map(r => r.dollars), n = mine.trades;
   if (filtered && n >= 5) { const rnd = rng(seed), avgs = []; for (let k = 0; k < runs; k++) { let s = 0; for (let i = 0; i < n; i++) { const j = i + Math.floor(rnd() * (pnl.length - i)), x = pnl[j]; pnl[j] = pnl[i]; pnl[i] = x; s += x; } avgs.push(s / n); } p = avgs.filter(a => a >= mine.avg - 1e-9).length / runs; mid = quantile(avgs, 0.5); }
   const enough = n >= least, pays = mine.avg > 0, helps = !filtered ? null : mine.avg > all.avg;

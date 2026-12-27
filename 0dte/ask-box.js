@@ -4,9 +4,9 @@ import { changed, missed, needs, reply, wish } from './ask.js';
 import { DRY } from './ask-more.js';
 import { DEFAULTS, nyParts } from './engine.js';
 
-const FIELDS = ['#direction', '#stop', '#target', '#mult', '#sizeUnit', '#cost', '#fill', '#maxOrb', '#orbUnit', '#chop', '#span'], CHECKS = ['#dirgex', '#skipnews'], SAFE = ['rule', 'file', 'other', ...DRY];
+const FIELDS = ['#direction', '#stop', '#target', '#mult', '#sizeUnit', '#cost', '#fill', '#maxOrb', '#orbUnit', '#chop', '#span', '#gap', '#before', '#trend', '#pace'], CHECKS = ['#dirgex', '#skipnews'], SAFE = ['rule', 'file', 'other', ...DRY];
 /** Where the answer can be seen in full: what the button says. */
-const SEE = { trades: ['See every trade', 'Δες όλες τις συναλλαγές'], news: ['See the news days', 'Δες τις ημέρες ειδήσεων'], runs: ['See how bad it can get', 'Δες πόσο άσχημα μπορεί να πάει'], exits: ['See every stop and target', 'Δες όλα τα στοπ και τους στόχους'], luck: ['See the luck check', 'Δες τον έλεγχο τύχης'], chart: ['See that day bar by bar', 'Δες εκείνη την ημέρα'], overview: ['See the charts', 'Δες τα γραφήματα'], rules: ['How the rule works', 'Πώς δουλεύει ο κανόνας'], sweep: ['See other settings', 'Δες άλλες ρυθμίσεις'], legs: ['Price a trade with options', 'Υπολόγισε μια θέση με δικαιώματα'], moves: ['See the expected move', 'Δες την αναμενόμενη κίνηση'], gamma: ['See the gamma of today', 'Δες το σημερινό gamma'], live: ['Open the live session', 'Άνοιξε τη σημερινή συνεδρίαση'], file: ['Open your own file', 'Άνοιξε δικό σου αρχείο'] };
+const SEE = { trades: ['See every trade', 'Δες όλες τις συναλλαγές'], news: ['See the news days', 'Δες τις ημέρες ειδήσεων'], before: ['See what came before', 'Δες τι είχε προηγηθεί'], runs: ['See how bad it can get', 'Δες πόσο άσχημα μπορεί να πάει'], exits: ['See every stop and target', 'Δες όλα τα στοπ και τους στόχους'], luck: ['See the luck check', 'Δες τον έλεγχο τύχης'], chart: ['See that day bar by bar', 'Δες εκείνη την ημέρα'], overview: ['See the charts', 'Δες τα γραφήματα'], rules: ['How the rule works', 'Πώς δουλεύει ο κανόνας'], sweep: ['See other settings', 'Δες άλλες ρυθμίσεις'], legs: ['Price a trade with options', 'Υπολόγισε μια θέση με δικαιώματα'], moves: ['See the expected move', 'Δες την αναμενόμενη κίνηση'], gamma: ['See the gamma of today', 'Δες το σημερινό gamma'], live: ['Open the live session', 'Άνοιξε τη σημερινή συνεδρίαση'], file: ['Open your own file', 'Άνοιξε δικό σου αρχείο'] };
 let page = null, turn = 0; const touch = () => matchMedia('(hover:none)').matches;
 
 /** What a field of the form holds. Where that is no number, it is the one that counts in its place. */
@@ -21,10 +21,11 @@ function put(set) {
   const cash = $('#sizeUnit').value === 'cash', to = (id, v) => { if (v !== undefined) $(id).value = v; };
   if (set.preset) {
     const strict = set.preset === 'strict'; to('#direction', strict ? 'SHORT' : ''); to('#stop', DEFAULTS.stopPct * 100); to('#target', DEFAULTS.targetPct * 100); to('#maxOrb', strict ? (page.live() ? 0.5 : 30) : ''); to('#orbUnit', page.live() ? 'pct' : 'pts');
-    to('#chop', strict && page.S.gexText ? 1 : ''); to('#fill', 'close'); if (!strict) { to('#mult', cash ? 10000 : 5); to('#cost', 5); } for (const id of CHECKS) $(id).checked = false;
+    to('#chop', strict && page.S.gexText ? 1 : ''); to('#fill', 'close'); if (!strict) { to('#mult', cash ? 10000 : 5); to('#cost', 5); } for (const id of CHECKS) $(id).checked = false; for (const id of ['#gap', '#before', '#trend', '#pace']) $(id).value = '';
   }
   to('#direction', set.direction); to('#stop', set.stop); to('#target', set.target); to('#cost', set.cost);
   if (set.size) { to('#sizeUnit', 'cash'); to('#mult', set.size); } if (set.cap) { to('#orbUnit', 'pct'); to('#maxOrb', set.cap); } if (set.news) $('#skipnews').checked = true;
+  for (const [k, v] of Object.entries(set.prior || {})) { $(k === 'day' ? '#before' : `#${k}`).value = v; if (v) $('#priors').open = true; }
 }
 /** Answers one text. The answer of an older one that is still waiting for its prices is dropped. */
 async function ask(text, again = false) {

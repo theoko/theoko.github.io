@@ -3,7 +3,7 @@
 import { isSession, nextSession } from './calendar.js';
 import { DEFAULTS, buildOrb, hhmm, leave, nyParts, simulateDay } from './engine.js';
 import * as dom from '../assets/lib/dom.js';
-import { KINDS, clock, known, newsName, newsOn } from './news.js';
+import { KINDS, clock, known, newsName, newsOn } from './news.js'; import { against, told, words } from './prior.js';
 
 export const BAR = 5, CLOSE = 960;
 const share = (a, b) => a / b - 1;
@@ -35,31 +35,34 @@ const gammaOf = g => ({ metrics: () => (g ? { net: g.net, callWall: g.callWall, 
 /**
  * bars: the closed bars of the day. forming: the bar that is open now, or null. min: the minute of the New York day, 960 or more when the session is over.
  * gamma: { net, callWall, putWall } read before the open, or null.
+ * facts: what came before the day, from onDay in prior.js, or null.
  * before: the position of the call before this one. A position that ended while its bar was open stays ended that way: later the closed bar shows a stop and a target, but no longer which came first.
  * Returns { state, title, why, orb, trade, checks, log, next, price }. state is one of before, building, waiting, open, done.
  */
-export function session({ date, bars, forming = null, min = CLOSE, cfg = DEFAULTS, gamma = null, before = null }) {
-  const news = newsOn(date), quiet = !!cfg.skipNews && news.length > 0;
+export function session({ date, bars, forming = null, min = CLOSE, cfg = DEFAULTS, gamma = null, facts = null, before = null }) {
+  const news = newsOn(date), quiet = !!cfg.skipNews && news.length > 0, early = cfg.prior ? against(cfg.prior, facts) : null, stay = quiet ? `The rules skip days with news: ${newsName(date)}.` : early ? `The rules skip this day, because ${early}.` : '';
   const log = [], say = (m, text, kind = '') => log.push({ min: m, text, kind }), cutoff = cfg.noEntryAfter + BAR, all = forming ? [...bars, forming] : bars, last = all.at(-1);
   const out = { state: 'before', title: 'The session has not started', why: '', orb: null, trade: null, checks: [], log, next: { min: cfg.orbStart, text: 'The session opens' }, price: last?.c ?? null };
   if (!last) return out;
 
   const locked = min >= cfg.breakoutStart && (bars.at(-1)?.min ?? 0) + BAR >= cfg.breakoutStart, orb = out.orb = buildOrb(locked ? bars : all, cfg), open = all[0].o;
   say(cfg.orbStart, `Session open at ${price(open)}. Building the opening range.`);
+  if (told(facts)) say(cfg.orbStart, told(facts));
   if (news.length) say(cfg.orbStart, `News today: ${newsText(news)}.`);
   if (gamma) say(cfg.orbStart, `Gamma before the open: ${big(gamma.net)} for a 1% move, ${gamma.callWall === gamma.putWall ? `both walls at ${price(gamma.callWall)}` : `call wall ${price(gamma.callWall)}, put wall ${price(gamma.putWall)}`}.`);
   for (const b of bars.filter(b => b.min >= cfg.orbStart && b.min + BAR < cfg.breakoutStart)) { const so = buildOrb(bars.filter(x => x.min <= b.min), cfg); say(b.min + BAR, `Range so far ${price(so.low)} to ${price(so.high)}.`); }
   if (!locked || !orb) {
     Object.assign(out, orb ? { state: 'building', title: 'Building the opening range', next: { min: cfg.breakoutStart, text: 'The range locks' } } : { state: 'done', title: 'No opening range', why: 'There are no prices for the first 15 minutes of this session.', next: null });
-    out.checks = checks(out, { cfg, gamma, open, min, cutoff, r: null, wide: false, date }); return out;
+    out.checks = checks(out, { cfg, gamma, open, min, cutoff, r: null, wide: false, date, facts, early }); return out;
   }
 
   const width = orb.high - orb.low, wide = !!(cfg.maxOrbRange && width > cfg.maxOrbRange) || !!(cfg.maxOrbPct && width > cfg.maxOrbPct * open), cap = cfg.maxOrbPct ? `${+(cfg.maxOrbPct * 100).toFixed(2)}% of the price` : `${cfg.maxOrbRange} points`;
   say(cfg.breakoutStart, `Range locked: ${price(orb.low)} to ${price(orb.high)}, ${price(width)} wide, ${(100 * width / open).toFixed(2)}% of the price.`, 'key');
   if (wide) say(cfg.breakoutStart, `That is wider than the cap of ${cap}. No trade today, whatever breaks out.`, 'bad');
   if (quiet) say(cfg.breakoutStart, `The rules skip days with news, and today has ${newsName(date)}. No trade today, whatever breaks out.`, 'bad');
+  else if (early) say(cfg.breakoutStart, `${stay} No trade today, whatever breaks out.`, 'bad');
 
-  const r = simulateDay(bars, orb, gammaOf(gamma), date, cfg), hit = r?.entryMin ?? null;
+  const r = simulateDay(bars, orb, gammaOf(gamma), date, cfg, facts), hit = r?.entryMin ?? null;
   for (const b of bars) {
     if (b.min < cfg.breakoutStart || b.min > cfg.noEntryAfter || (hit != null && b.min >= hit)) continue;
     const up = orb.high - b.c, down = b.c - orb.low; say(b.min + BAR, `The ${hhmm(b.min)} bar closed at ${price(b.c)}, inside the range, ${near(Math.min(up, down) / b.c)} ${up < down ? 'below the high' : 'above the low'}.`);
@@ -69,14 +72,14 @@ export function session({ date, bars, forming = null, min = CLOSE, cfg = DEFAULT
   if (r?.result === 'TRADED') trade(out, { r, bars, forming, cfg, say, before });
   else if (hit != null) {
     const long = r.direction === 'LONG', side = long ? 'Long' : 'Short';
-    out.why = quiet ? `The rules skip days with news: ${newsName(date)}.` : r.result === 'GEX_FILTERED' ? `Net gamma of ${big(gamma.net)} is over the limit of ${big(cfg.chopThreshold)}.` : cfg.direction && r.direction !== cfg.direction ? `The rules take ${cfg.direction === 'SHORT' ? 'short' : 'long'} breakouts only.` : cfg.directionalGex && gamma && (long ? gamma.net < 0 : gamma.net > 0) ? `Gamma is ${gamma.net < 0 ? 'negative, and long trades need it positive' : 'positive, and short trades need it negative'}.` : `The opening range is wider than ${cap}.`;
+    out.why = stay || (r.reason?.startsWith('Before: ') ? `The rules skip it, because ${r.reason.slice(8)}.` : r.result === 'GEX_FILTERED' ? `Net gamma of ${big(gamma.net)} is over the limit of ${big(cfg.chopThreshold)}.` : cfg.direction && r.direction !== cfg.direction ? `The rules take ${cfg.direction === 'SHORT' ? 'short' : 'long'} breakouts only.` : cfg.directionalGex && gamma && (long ? gamma.net < 0 : gamma.net > 0) ? `Gamma is ${gamma.net < 0 ? 'negative, and long trades need it positive' : 'positive, and short trades need it negative'}.` : `The opening range is wider than ${cap}.`);
     say(hit + BAR, `${side} skipped. ${out.why}`, 'bad'); Object.assign(out, { state: 'done', title: `${side} breakout skipped`, next: null });
-  } else if (wide || quiet) Object.assign(out, { state: 'done', title: 'No trade today', why: quiet ? `The rules skip days with news: ${newsName(date)}.` : `The opening range is wider than ${cap}.`, next: null });
+  } else if (wide || stay) Object.assign(out, { state: 'done', title: 'No trade today', why: stay || `The opening range is wider than ${cap}.`, next: null });
   else if (bars.at(-1).min < cfg.noEntryAfter) Object.assign(out, { state: 'waiting', title: 'Waiting for a breakout', next: { min: cutoff, text: 'The last bar that can enter closes' } });
   else { say(cutoff, `No bar closed outside the range by ${hhmm(cutoff)}. Done for today.`, 'key'); Object.assign(out, { state: 'done', title: 'No breakout', why: `No bar closed outside the range by ${hhmm(cutoff)}.`, next: null }); }
   if (min >= CLOSE && bars.at(-1).min + BAR >= CLOSE) say(CLOSE, `Session closed at ${price(last.c)}, ${signed(share(last.c, open))} from the open.`);
   if (news.includes('fed') && min >= KINDS.fed.min) { say(KINDS.fed.min, 'The Fed’s decision was due at this minute.'); log.sort((a, b) => a.min - b.min); }
-  out.checks = checks(out, { cfg, gamma, open, min, cutoff, r, wide, cap, width, date });
+  out.checks = checks(out, { cfg, gamma, open, min, cutoff, r, wide, cap, width, date, facts, early });
   return out;
 }
 
@@ -96,7 +99,7 @@ function trade(out, { r, bars, forming, cfg, say, before }) {
 }
 
 /** Each rule on its own line: ok, no, wait, or off when it is not set. */
-function checks(s, { cfg, gamma, min, cutoff, r, wide, cap, width, open, date }) {
+function checks(s, { cfg, gamma, min, cutoff, r, wide, cap, width, open, date, facts, early }) {
   const { orb, price: now } = s, out = [], add = (name, state, text) => out.push({ name, state, text }), building = s.state === 'building', side = r?.direction, late = s.state === 'done' && !side;
   if (!orb) return out;
   add('Opening range', building ? 'wait' : 'ok', building ? `${price(orb.low)} to ${price(orb.high)} so far, locks at ${hhmm(cfg.breakoutStart)}` : `${price(orb.low)} to ${price(orb.high)}`);
@@ -104,6 +107,7 @@ function checks(s, { cfg, gamma, min, cutoff, r, wide, cap, width, open, date })
   add('A close outside it', side ? 'ok' : late ? 'no' : 'wait', side ? `${side === 'LONG' ? 'Above the high' : 'Below the low'} at ${hhmm(r.entryMin + BAR)}` : building ? `From ${hhmm(cfg.breakoutStart)} to ${hhmm(cutoff)}` : late ? `None by ${hhmm(cutoff)}` : now > orb.high || now < orb.low ? `The price is ${now > orb.high ? 'above' : 'below'} it now. The bar has to close there` : `Above ${price(orb.high)} (${signed(share(orb.high, now))}) or below ${price(orb.low)} (${signed(share(orb.low, now))}), by ${hhmm(cutoff)}`);
   add('The right side', !cfg.direction ? 'off' : !side ? 'wait' : side === cfg.direction ? 'ok' : 'no', !cfg.direction ? 'Both sides are taken' : `${cfg.direction === 'SHORT' ? 'Short' : 'Long'} breakouts only`);
   const news = newsOn(date); if (news.length || cfg.skipNews) add('News', !cfg.skipNews || !known(date) ? 'off' : news.length ? 'no' : 'ok', !known(date) ? 'The days of news are not known this far ahead' : news.length ? `${newsText(news)}${cfg.skipNews ? '. The rules skip such a day' : ', no rule is set'}` : 'None today');
+  if (cfg.prior) { const no = early || (side && against(cfg.prior, facts, side)); add('The day before', no ? 'no' : side || !Object.values(cfg.prior).some(v => v === 'with' || v === 'against') ? 'ok' : 'wait', `${words(cfg.prior).map(t => t[0].toUpperCase() + t.slice(1)).join('. ')}. ${told(facts) || 'The days before are not known'}`.replace(/\.$/, '')); }
   const limit = Number.isFinite(cfg.chopThreshold), rule = [limit && `at most ${big(cfg.chopThreshold)}`, cfg.directionalGex && 'short below zero, long above'].filter(Boolean).join(', ');
   if (!gamma) add('Gamma', 'off', rule ? 'No reading for this day, so its rule is off' : 'No reading for this day');
   else add('Gamma', !rule ? 'off' : r?.result === 'GEX_FILTERED' || (side && cfg.directionalGex && (side === 'LONG' ? gamma.net < 0 : gamma.net > 0)) ? 'no' : (limit && gamma.net > cfg.chopThreshold) ? 'no' : side || !cfg.directionalGex ? 'ok' : 'wait', `${big(gamma.net)} before the open${rule ? `, ${rule}` : ', no rule is set'}`);
