@@ -245,7 +245,7 @@ function lent(q, doc) {
 /** A line that the question names itself, such as "iPhone" or "Services", and not one that it knows. With "sales" in the question the one under the sales comes first. */
 function named(given, q, doc) {
   const words = given.map(fold), part = partNamed(words, q, doc); if (part) return part;
-  if (!words.length) return null; const re = words.map(w => new RegExp(`(?:^| )(?:${forms(plain(w)).join('|')})(?:s|es|'s|ing|ed|ly|an)?(?= |$)`)), many = MANY.test(q.text), l = { id: 'own', gain: true, name: ['', ''], per: true };
+  if (!words.length) return null; const re = words.map(w => new RegExp(`(?:^| )(?:${forms(plain(w)).join('|')})(?:s|es|'s|ing|ed|ly|an)?(?= |$)`)), many = MANY.test(q.text) && !(q.line && !q.line.count), l = { id: 'own', gain: true, name: ['', ''], per: true };
   const hits = linesOf(doc).filter(r => re.every(x => x.test(r.name)) || (re.length > 1 && re.every(x => x.test(r.full)) && re.some(x => x.test(r.name)))).filter(r => !many || counts(r)), like = r => (q.line?.id === 'revenue' ? /sales|revenue/.test(`${plain(r.head)} ${r.full}`) && !/\bcosts?\b/.test(r.full) : !q.line || (q.line.rows || []).some(x => (x.test ? x : x[0]).test(plain(r.part)) || (x.test ? x : x[0]).test(r.name))), list = (hits.some(like) || q.line?.id !== 'netinc' ? hits.filter(like) : hits.filter(r => /sales|revenue/.test(plain(r.part)) && !/\bcosts?\b/.test(r.full))).sort((a, b) => b.cells.some(c => !c.pct) - a.cells.some(c => !c.pct) || Boolean(b.kind) - Boolean(a.kind) || a.name.length - b.name.length || a.at - b.at); if (!list.length) return null; const r = list[0], whole = r.cells.filter(c => !c.pct);
   return { l: { ...l, size: q.line?.size, per: /\bper .*share/.test(r.full), gain: !q.line?.size && !counts(r), count: counts(r) }, label: r.label, part: twice(r, doc) ? r.part : '', unit: r.unit, head: r.head, spans: spans({ ...l, size: q.line?.size }, { r, cells: whole.length ? whole : r.cells }), from: [], own: true };
 }
@@ -486,3 +486,6 @@ function lasting(q, doc, out, c, t) {
 }
 /** The same line of other open reports: [name, period, number, change since a year before]. */
 export function others(q, files) { if (!q.line || ['runway'].includes(q.id)) return []; const l = files.map(f => { const x = q.words.length ? named(q.words, q, f.doc) || (q.line && take(q.id, f.doc)) : take(q.id, f.doc); if (!x?.spans.length) return [f.name, f.period, '', '']; const r = lineOf(x, coin(f.doc), q.el); return [f.name, f.period, r[1], r[3]]; }); return l.some(r => r[2]) ? l : []; }
+
+/** For claims.js, which holds a text against a report. */
+export { ALL, GREEK, at, coin, fold, linesOf, named, scale, source, take, texts, title, value };

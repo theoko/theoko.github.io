@@ -8,6 +8,8 @@ import { openSubject, subjectsBox } from './subjects-box.js';
 import { figuresBox } from './figures-box.js';
 import { asked, lookFor, others, partQuestion, reply } from './ask.js';
 import { answerBox } from './ask-box.js';
+import { isClaim } from './claims.js';
+import { claimsBox, claimsForm } from './claims-box.js';
 import { limits, marked, near, next, phrases, read, search, table } from './search.js';
 import { counted, facts, many, nf, reason, sheet } from './view.js';
 
@@ -74,13 +76,14 @@ function alone(f) {
 /** A part that opens. It stays as somebody left it while the phrase changes. */
 function fold(id, title, kids, open) { const d = $('#' + id); d.hidden = !kids; if (!kids) return; $('summary', d).textContent = title; fill(d.lastElementChild, kids); if (open) d.open = true; }
 
-/** The answer to a question. The bare name of a line, such as "inventories", is looked for as a phrase and gets its number as well. */
+/** The answer to a question, or what the report says to a sentence with numbers. The bare name of a line, such as "inventories", is looked for as a phrase and gets its number as well. */
 function answer(q, f) {
-  const box = $('#answer'), r = q && reply(q, f.doc), own = files.filter(x => x.own), show = Boolean(r) && (r.found || !q.bare); box.hidden = !show; $('#tips').hidden = show; box.lang = q?.el ? 'el' : 'en';
+  const box = $('#answer'), said = $('#phrase').value; if (isClaim(said)) { box.hidden = false; $('#tips').hidden = true; box.lang = 'en'; return fill(box, claimsBox(said, f.doc, named(f))); } const r = q && reply(q, f.doc), own = files.filter(x => x.own), show = Boolean(r) && (r.found || !q.bare); box.hidden = !show; $('#tips').hidden = show; box.lang = q?.el ? 'el' : 'en';
   const open = id => { openSubject(id); draw(); const d = $(`#subject-${id}`); if (d) { d.scrollIntoView(); $('summary', d).focus({ preventScroll: true }); } }; fill(box, show && answerBox(q, r, { same: own.length > 1 && r.found ? others(q, own) : [], open }));
 }
 if (/^el\b/i.test(navigator.language || '')) $('#tips button:last-of-type').textContent = 'Πόσα μετρητά έχει;'; for (const b of $$('#tips button')) b.addEventListener('click', () => { $('#phrase').value = b.textContent; draw(); });
 
+const named = f => [f.name, f.period].filter(Boolean).join(', '), recheck = claimsForm($('#claims'), () => ({ doc: files[at].doc, name: named(files[at]), own: files[at].own }));
 let was = new Map(), all = []; const save = h('button', { class: 'btn', type: 'button', onclick: () => download('filing-search.csv', toCsv(table(all)), 'text/csv') }, 'Save as a spreadsheet');
 function draw() {
   const q = asked($('#phrase').value, files[at].name), o = options(); if (q && !q.bare) o.phrases = lookFor(q, files[at].doc); const l = o.phrases; all = files.map(f => ({ ...f, hits: search(f.doc, o) })); const f = all[at], kept = f.hits.filter(x => !x.why), left = f.hits.filter(x => x.why), more = next(f.hits), other = near(f.doc, l), old = before(files, files[at]); was = lifted; lifted = new Map(); if (was.size) $('#sheet').className = '';
@@ -95,7 +98,7 @@ function draw() {
   fold('limits', 'What each limit would keep', f.hits.some(x => x.why !== 'bare') && h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Longest sentence'), h('th', { class: 'r' }, 'Kept'))), h('tbody', {}, limits(f.hits).map(x => h('tr', {}, h('td', {}, x.max ? `under ${nf(x.max)} characters` : 'no limit', x.max === o.max && ' (now)'), h('td', { class: 'r' }, nf(x.kept)))))));
   $('#rest').hidden = !$$('#rest>details').some(d => !d.hidden);
   const figures = figuresBox(f.doc, old), ways = [['#subjects', 'what else it says'], figures && ['#figures', 'what changed in the numbers'], old && ['#since', 'what changed in the text']].filter(Boolean); fill($('#more'), subjectsBox(f.doc, old), figures, old ? since(f, old, l) : alone(files[at]));
-  $('#ways').hidden = !f.own; fill($('#ways'), 'Further down: ', ways.map(([href, text], i) => [i > 0 && (i === ways.length - 1 ? ' and ' : ', '), h('a', { href }, text)]), '.');
+  recheck(); $('#ways').hidden = !f.own; fill($('#ways'), 'Further down: ', ways.map(([href, text], i) => [i > 0 && (i === ways.length - 1 ? ' and ' : ', '), h('a', { href }, text)]), '.');
 }
 const drop = i => again($('#mine'), () => { files.splice(i, 1); at = Math.max(0, Math.min(i < at ? at - 1 : at, files.length - 1)); draw(); });
 

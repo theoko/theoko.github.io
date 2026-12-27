@@ -52,7 +52,7 @@ test('what the page works out itself says from which lines', () => {
 });
 
 test('a part of the business that the question names is that line, and one that has none is said', () => {
-  assert.match(lead('how much did services sell?', BIG), /^Services \(Net sales\): \$27\.4 billion/); assert.match(lead('how much did they make from services?', BIG), /^Services \(Net sales\)/); assert.match(lead('πωλήσεις από υπηρεσίες', BIG), /^«Services \(Net sales\)»: 27,4 δισ\. δολάρια/);
+  assert.match(lead('how much did services sell?', BIG), /^Services \(Net sales\): \$27\.4 billion/); assert.match(lead('πόσα είναι τα έσοδα από υπηρεσίες;', BIG), /^«Services \(Net sales\)»: 27,4 δισ\. δολάρια/); assert.match(lead('how much did they make from services?', BIG), /^Services \(Net sales\)/); assert.match(lead('πωλήσεις από υπηρεσίες', BIG), /^«Services \(Net sales\)»: 27,4 δισ\. δολάρια/);
   assert.match(lead('sales in China?', BIG), /^No line of its tables is called “China”\. All together: Total net sales/); assert.match(lead('πωλήσεις στη Σουηδία', BIG), /δεν ξέρει πώς λέγεται εκεί «Σουηδία»\. Όλα μαζί: Πωλήσεις/); assert.doesNotMatch(lead('how much cash does Harbor Devices have?', BIG), /No line/);
   assert.match(lead('do they pay a dividend?', BIG), /^Payments for dividends and dividend equivalents: \$11\.6 billion/); assert.match(ask('how much did they pay for acme?', BIG).lead, /found no answer/);
 });
