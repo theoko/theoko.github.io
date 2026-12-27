@@ -242,11 +242,26 @@ f | As a tree | Σαν δέντρο
 -m --mebi | In megabytes | Σε megabyte
 -g --gibi | In gigabytes | Σε gigabyte
 -s --seconds = | Again every {} seconds | Ξανά κάθε {} δευτερόλεπτα
-= adduser S | Makes a new user, and asks for the password | Φτιάχνει νέο χρήστη, και ζητά τον κωδικό
+= adduser S | Makes a new user. It asks for a password, unless an option says otherwise | Φτιάχνει νέο χρήστη. Ζητά κωδικό, εκτός αν μια επιλογή λέει κάτι άλλο
+-S --system | A user for a program, not for a person | Χρήστης για ένα πρόγραμμα, όχι για άνθρωπο
+-D --disabled-password | Without a password, so nobody signs in with one | Χωρίς κωδικό, οπότε κανείς δεν συνδέεται με κωδικό
+--disabled-login | Nobody can sign in as this user | Κανείς δεν συνδέεται ως αυτός ο χρήστης
+--group | With a group of the same name | Με μια ομάδα που έχει το ίδιο όνομα
+-G --ingroup = | In the group {} | Στην ομάδα {}
+-g --gecos = | The full name and the like, so that it does not ask | Το ονοματεπώνυμο και τα σχετικά, για να μη ρωτήσει
+-u --uid = | With the number {} | Με τον αριθμό {}
+-h --home = | With the home folder {} | Με προσωπικό φάκελο τον {}
+-H --no-create-home | Without a home folder | Χωρίς προσωπικό φάκελο
+-s --shell = | With the shell {} | Με κέλυφος {}
 1 | The new user | Ο νέος χρήστης
 2 | The group to put the user in | Η ομάδα όπου μπαίνει
 = useradd S | Makes a new user | Φτιάχνει νέο χρήστη
 -m --create-home | With a home folder | Με προσωπικό φάκελο
+-M --no-create-home | Without a home folder | Χωρίς προσωπικό φάκελο
+-r --system | A user for a program, not for a person | Χρήστης για ένα πρόγραμμα, όχι για άνθρωπο
+-u --uid = | With the number {} | Με τον αριθμό {}
+-g --gid = | In the group {} | Στην ομάδα {}
+-d --home-dir = | With the home folder {} | Με προσωπικό φάκελο τον {}
 -s --shell = | With the shell {} | Με κέλυφος {}
 -G --groups = | In the groups {} | Στις ομάδες {}
 1 | The new user | Ο νέος χρήστης

@@ -6,13 +6,15 @@ import { cron } from './command-cron.js';
 const LEVEL = /^(?:[RWDSNPX]|old|long|win)$/;
 /** The lists as Map { name → { name, names, level, old, long, win, says, flags: Map, args: Map, then } }. */
 export const BOOK = new Map(); let one = null;
-for (const line of [files, system, net, dev].join('\n').split('\n')) {
+/** Takes in a list. The page about files brings one more, with the programs that only stand in files. */
+export function learn(list) { for (const line of list.split('\n')) {
   if (!line.trim()) continue; const [head, ...says] = line.split(' | ').map(x => x.trim().replaceAll('∣', '|'));
   if (head.startsWith('>')) { one.then = head.slice(1); continue; } const t = head.split(/\s+/);
   if (t[0] === '=') { const opts = []; t.shift(); while (LEVEL.test(t.at(-1))) opts.push(t.pop()); const names = t.join(' ').split(','), is = x => opts.includes(x); one = { name: names[0], names, level: opts.filter(x => x.length === 1), old: is('old'), long: is('long'), win: is('win'), says, flags: new Map(), args: new Map(), then: null }; for (const n of names) BOOK.set(n, one); continue; }
   const f = { names: [t.shift()], takes: '', level: [], says }; for (const x of t) if (/^=\??$|^>\w*$|^\*$/.test(x)) f.takes = x; else if (LEVEL.test(x)) f.level.push(x); else if (x === '!') f.level.push('D'); else f.names.push(x);
   if (/^(?:\d|\*|last)$/.test(f.names[0])) one.args.set(f.names[0], f); else for (const n of f.names) one.flags.set(n, f);
-}
+} }
+for (const l of [files, system, net, dev]) learn(l);
 
 const code = s => `‹${s}›`, both = s => [s, s], and = (l, i) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} ${i ? 'και' : 'and'} ${l.at(-1)}` : l.join(''));
 /** Rights such as 755 or u+x, in words. */
