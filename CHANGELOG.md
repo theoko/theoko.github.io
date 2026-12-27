@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 4.73.0 (2026-12-27)
+
+- GetMyCoat has a page “Ready for tonight?”, for the time before the first guest comes. It opens from the desk and from “Tonight” as long as no coat has come, or when you write “are we ready for tonight?” or «είμαστε έτοιμοι για απόψε;» in the search of the desk.
+- It looks at a night that was never closed, coats left from another night, free hangers against how many coats hung at once on the last nights, the name of the venue, the price, the closing time and the change in the drawer.
+- It also asks the device: whether the page opens without internet, the camera, the battery, the clock, the room for photos, whether the browser keeps the list, the second device and the last backup. What the browser does not say is left out.
+- Below it is a list of your own for what no page can see, such as “test the printer”. The ticks go when the night is over.
+
 ## 4.72.0 (2026-12-27)
 
 - Greek Events says which day is still free for something that you organize. Open “Which day is still free?” on the page “Announce your event”, or ask in the search “which Saturday is free for our dance?” or «ποιο Σάββατο είναι ελεύθερο για χορό στη Βοστώνη;».
