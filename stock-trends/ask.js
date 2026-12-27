@@ -1,7 +1,7 @@
 // Answers to questions such as "who bought Nvidia", "what does Buffett own" and "is the market greedy", from the filings that this site collects and the sources it asks anyway. question.js reads the words. No DOM here: the page hands over how to load each file, and the tests hand over made-up ones.
 import { compact, money } from '../assets/lib/dom.js';
 import { plainly } from '../tsearch/courtesy.js';
-import { read, period } from './question.js'; import { termOf } from './terms.js';
+import { read } from './question.js'; import { termOf } from './terms.js';
 import { firmOf, byTicker, flat } from './names.js'; import { called, feels, matches, reasons, shown as points, suggest, wordOf } from './dial.js';
 import { amount, events } from './following.js'; import { shown } from './house.js'; import { lag, timely } from './late.js'; import { role } from './glance.js'; import { edgar, title } from './daily.js';
 import { buysByCompany, symbolOf } from './market.js'; import { chosen } from './sales.js'; import { KNOWN, isTicker, net } from './funds.js'; import { agreeing, voices } from './agree.js'; import { inHouse, short } from './lobby.js'; import { half, holiday } from '../0dte/calendar.js';
@@ -198,7 +198,7 @@ const FIGURES = {
 };
 async function figure(key, src) {
   const links = [['#cycle', 'The market today'], ['#brief', 'The daily brief']]; if (key === 'worth') { const x = await src.worth(); return { say: `${x.says} ${x.high ? 'By that measure shares are expensive.' : ''} It is often called the Buffett indicator.`.replace(/\s+/g, ' ').trim(), parts: [], based: ['Numbers of the Federal Reserve and the Bureau of Economic Analysis.', 'It says little about the next year: the market was expensive by it for years and still rose.'], links }; }
-  const m = await src.market(), x = FIGURES[key](m, m.read); return x ? { say: x[0], parts: [], based: [`Read live from ${x[1]}.`], links } : { say: 'The source of that number does not answer right now. Try again in a minute.', parts: [], links };
+  const m = await src.market(), x = FIGURES[key](m, m.read); return x ? { say: x[0], parts: [], based: [`Read live from ${x[1]}.`], links } : { say: 'The source of that number does not answer right now. Try again in a minute.', parts: [], links, lost: true };
 }
 
 // ---------- results, lobbying, contracts, news, days ----------
@@ -223,12 +223,14 @@ async function oneDay(q, src) {
   return { say: `There are no filings here for ${long(q.when.from)}.${near ? ` The nearest day with some is ${long(near.day)}.` : ''}`, parts: [], links: [near && ['#brief=' + near.day, long(near.day)], ['#brief', 'The daily brief']].filter(Boolean) };
 }
 /** When the market in New York opens, and the days on which it does not. */
-function hours(q, src) {
+/** The hours of the exchange. bell.js and calendar.js of tSearch read the day in the question, also "new year's eve", as one that is still to come. */
+async function hours(q, asked, src) {
   // "Tomorrow" is the visitor's: past midnight in Athens the day in New York is still the one before.
-  const today = src.here || src.today, when = period(q.flat, today);
-  const free = d => holiday(d) || ([0, 6].includes(new Date(d + 'T12:00Z').getUTCDay()) ? 'the weekend' : ''), day = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }), d = when?.one ? when.from : today, it = d === today ? 'today' : `on ${day(d)}`; let next = d; do next = before(next, -1); while (free(next));
-  const ahead = Array.from({ length: 366 }, (_, i) => before(today, -i - 1)).filter(x => holiday(x) || half(x)).slice(0, 12), open = x => `from 9:30 AM to ${half(x) ? '1 PM' : '4 PM'} New York time`;
-  return { say: free(d) ? `The market in New York is closed ${it} for ${free(d)}. It opens again on ${day(next)}, ${open(next)}.` : `The market in New York is open ${it} ${open(d)}.`, parts: [{ name: 'Days without trading, or with less of it', lines: ahead.map(x => ({ name: day(x), text: holiday(x) ? `closed for ${holiday(x)}` : `closes at 1 PM, ${half(x)}` })) }], based: ['The calendar of the New York Stock Exchange.'], links: [['#cycle', 'The market today']] };
+  const today = src.here || src.today, now = src.now ?? Date.now(), [{ named }, { bell, closures, session }, { state }] = await Promise.all([import('../tsearch/calendar.js'), import('../tsearch/bell.js'), import('../tsearch/bell-card.js')]), b = bell(asked, today, w => named(w, { today, past: /\b(?:was|did)\b/.test(q.flat) }));
+  const say = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', ...(Math.abs(Date.parse(d) - Date.parse(today)) > 350 * 864e5 && { year: 'numeric' }), timeZone: 'UTC' }), span = s => `from 9:30 AM to ${s.early ? '1 PM' : '4 PM'} New York time`, ahead = closures(b?.from || today, b?.to || before(today, -366)), first = ahead.find(x => x.date >= today && x.early === /\b(?:early|half)\b/.test(q.flat)), at = b ? b.date : q.when?.one && q.when.from, it = at === today ? 'today' : at && `on ${say(at)}`;
+  const next = d => { do d = before(d, -1); while (session(d).why); return session(d); }, s = at && session(at), n = !s && state(now), open = s?.why && next(at), is = at < today ? 'was' : 'is';
+  return { say: b?.from ? (first ? `The next day ${first.early ? 'with an early close' : 'without trading'} is ${say(first.date)}, for ${first.why}.` : 'These are the days.') : s ? (s.why ? `The market in New York ${is} closed ${it} for ${s.why}. It ${open.date < today ? 'opened' : 'opens'} again on ${say(open.date)}, ${span(open)}.` : `The market in New York ${is} open ${it} ${span(s)}.`) : `${!b && q.names.length ? 'Only the hours of New York are here. ' : ''}The market in New York is ${n.open ? 'open' : 'closed'} now. ${[n.text, n.why].filter(Boolean).join(' ')} A usual day goes from 9:30 AM to 4 PM New York time.`,
+    parts: [{ name: 'Days without trading, or with less of it', lines: ahead.slice(0, 14).map(x => ({ name: say(x.date), text: x.early ? `closes at 1 PM, ${x.why}` : `closed for ${x.why}` })) }], based: ['The regular hours of the New York Stock Exchange and Nasdaq. An extra closing is announced a week or two ahead.'], links: [['#cycle', 'The market today'], ['https://www.nyse.com/trade/hours-calendars', 'The calendar of the exchange']] };
 }
 async function agreement(src) {
   const x = await src.agreement(), l = agreeing(voices(x), { least: 2 }).slice(0, 10), WHO = { insiders: 'insiders', house: 'House members', pickers: 'stock pickers', known: 'well-known funds', five: 'a new holder of over 5%' };
@@ -245,10 +247,11 @@ export const knows = (text, src, far) => people(flat(text), src, Boolean(far)).t
 
 /**
  * The answer to a question: { say, head, parts: [{ name, about, lines: [{ t, name, to, text, note, url }], lost, cut }], based, links: [[address, name]], go }. go: a page that is the answer by itself.
- * When nothing fits, `none` is true and `near` names companies that are written almost so.
+ * When nothing fits, `none` is true and `near` names companies that are written almost so. `odd`: a word stands for nobody, or a company or a person was only guessed from it. The page says so, and a place that asks without the visitor's word leaves such an answer out.
  * src: functions that load the files: names, place, insiders, holders, house, funds, gauges, reading, market, worth, next, lobbying, news, days, agreement, today, the day in New York, and here, the day of the visitor.
  */
-export async function answer(text, src) {
+export async function answer(text, src) { const doubt = {}, x = await reply(text, src, doubt); return doubt.odd && !x.none ? { ...x, odd: true } : x; }
+async function reply(text, src, doubt) {
   const asked = plainly(text).trim(); if (/[^\P{L}\p{Script=Latin}]/u.test(asked)) return { say: 'This page understands questions in English only.', parts: [], none: true };
   const term = termOf(asked); if (term) return { head: term.name, say: term.says, parts: [], links: [['#' + term.here[0], term.here[1]], term.more && [term.more[1], term.more[0]]].filter(Boolean), term };
   const all = await src.names(), place = await src.place(); book = new Map(all.map(x => [x[0], x[2]])); const at = all.filter(x => x[1]), q = read(asked, src.today, w => Boolean(firmOf(at, w)));
@@ -262,8 +265,9 @@ export async function answer(text, src) {
   if (!m) for (const w of rest) if ((m = firm(w) || firm(w, true))) break;
   // The words as they were typed, for a sentence that names somebody who is not here.
   const typed = w => asked.match(new RegExp(w.split(' ').join('[^\\p{L}\\p{N}]+'), 'iu'))?.[0] || w, stranger = actor || (m && trades && rest.find(w => !firm(w) && !firm(w, true)));
-  /** "What did Apple buy": the company itself is the one that buys. */
-  const self = m && !who.length && !q.by && trades && q.names.length === 1 && acts(rest[0]);
+  // "What did Apple buy": the company itself is the one that buys. A share that few funds hold has a name that mostly means something else, such as Greenland.
+  const self = m && !who.length && !q.by && trades && q.names.length === 1 && acts(rest[0]), rare = m && place(m[0]) > 2500 && !/\b(?:stocks?|shares?|insiders?|ticker)\b/.test(q.flat) && !new RegExp(`\\b${m[0]}\\b`).test(asked);
+  doubt.odd = !/^(?:market:|lobbying)/.test(q.kind) && Boolean((stranger && !(stranger.includes(' ') && ['buy', 'sell'].includes(q.side) && firm(rest.find(w => w !== stranger))?.[0] === m?.[0])) || self || rare || /\b(?:they|he|she|it|my|mine|me|i|we|our|this(?! (?:week|month|quarter|year))|the company|the stock|1\d{3})\b/.test(q.flat.replace(/^(?:should|can|do) i |^(?:show|tell|give) me |\bis it (?:a good )?time\b/g, '')) || (q.names.length > 0 && !m && !who.length) || (m && !q.names.some(w => firm(w)?.[0] === m[0])) || (who.length > 0 && !who[0].member && !('fund' in who[0]) && !q.names.some(w => w.includes(' '))));
   const lost = !m && !who.length && rest.length > 0, missing = () => ({ none: true, say: q.by === 'house' ? `Nobody called “${typed(rest[0])}” has reported a trade in the last 120 days. Only the House of Representatives is collected here, not the Senate.` : q.side === 'own' ? `No company here is called “${typed(rest[0])}”, and none of the well-known funds here has that name.` : trades ? `No company here is called “${typed(rest[0])}”, and nobody of that name has reported a trade lately.` : `No company here is called “${typed(rest[0])}”.`, near: rest[0].includes(' ') ? [] : suggest(all, rest[0], place, 3).filter(x => x.near).map(x => [PAGE(x.t), `${nameOf(x.t, x.c)} (${x.t})`]), parts: [], ...(q.by === 'house' && { based: [MEMBERS] }) });
   if (q.kind === 'compare') { const l = q.names.map(w => firm(w, true)).filter(Boolean), t = uniq(l.map(x => x[0])); if (t.length > 1) return { go: '#company=' + t.slice(0, 5).join(','), say: `${and(l.map(x => nameOf(x[0], x[2])))} side by side.`, parts: [], links: [['#company=' + t.slice(0, 5).join(','), 'Side by side']] }; }
   if (q.kind.startsWith('market:')) return figure(q.kind.slice(7), src).then(x => (/\b(?:will|when|next|going to)\b/.test(q.flat) ? { ...x, say: `No source here says what comes next. ${x.say}` } : x));
@@ -274,7 +278,7 @@ export async function answer(text, src) {
     case 'agree': return agreement(src);
     case 'pays': if (!who.length && !m) return { say: 'This was tested on five years of filings: what somebody earned who bought what insiders or House members had bought, one day after the report.', parts: [], links: [['#backtest', 'What came of following insiders'], ['#backtest=house', 'What came of following the House'], ['#fear=past', 'Did buying fear pay?']] }; break;
     case 'results': return lost ? (q.names.length && !/\b(?:results|earnings)\b/.test(q.flat) ? { none: true, say: NONE, parts: [] } : missing()) : results(q, m, src);
-    case 'hours': return hours(q, src);
+    case 'hours': return hours(q, asked, src);
     case 'report': return m ? { say: /\bwho is\b/.test(q.flat) ? `Who runs ${nameOf(m[0], m[2])} is not collected here, only what its insiders trade.` : `The reports of ${nameOf(m[0], m[2])} are at the SEC, and Filing Search reads them. This page only knows trades, prices and dates.`, parts: [], links: [[PAGE(m[0]), `Everything about ${nameOf(m[0], m[2])}`], ['../filing-search/', 'Filing Search']] } : { none: true, say: NONE, parts: [] };
     case 'lobbying': return lobbying(q, q.names.length ? firm(q.names[0]) : null, src);
     case 'contracts': return { go: '#contracts' + (q.names.length ? '=' + encodeURIComponent(m ? nameOf(m[0], m[2]) : q.names.join(' ')) : ''), say: 'The contracts are in the register of USAspending, which your browser asks directly.', parts: [], links: [['#contracts', 'Federal contracts']] };
