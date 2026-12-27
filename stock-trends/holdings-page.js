@@ -10,7 +10,7 @@ import { follow, gather } from './following-page.js';
 import { moodOf, moves as loadMoves } from './gauge-page.js'; import { scale } from './dial-page.js';
 import { leapsFile } from './results-live.js'; import { record } from './results.js';
 import { leanings } from './agree-page.js';
-import { togetherBox } from './together-box.js'; import { handOver } from './trades-page.js';
+import { togetherBox } from './together-box.js'; import { weightsBox } from './weights-box.js'; import { handOver } from './trades-page.js';
 import { title } from './daily.js';
 
 const KEY = 'stock-trends:account', MOST = 60; let kept = null, example = false, turn = 0, told = []; try { kept = cleaned(JSON.parse(localStorage.getItem(KEY))); } catch { /* private window */ }
@@ -23,10 +23,10 @@ const now = () => marketDay(), near = d => new Date(d + 'T12:00Z').toLocaleDateS
 const friday = (from, more) => { const d = new Date(from + 'T00:00Z'); d.setUTCMonth(d.getUTCMonth() + more, 1); d.setUTCDate(1 + ((5 - d.getUTCDay() + 7) % 7) + 14); const p = n => String(n).padStart(2, '0'); return `${p(d.getUTCMonth() + 1)}/${p(d.getUTCDate())}/${d.getUTCFullYear()}`; };
 const sample = () => `Symbol,Quantity\nAAPL,30\nMSFT,12\nNVDA,40\nKO,60\nJPM,15\nINTC,100\nINTC ${friday(now(), 1)} 60.00 C,-1\nAAPL ${friday(now(), 1)} 330.00 P,-1\n`;
 
-/** tools: names() with every listed company, trading() with the last trading days, agreement() with the filings of all kinds. */
+/** tools: names() with every listed company, trading() with the last trading days, agreement() with the filings of all kinds. weights: somebody came for the orders, so that panel stands open. */
 export async function holdings(host, tools) {
   const { names, trading, agreement } = tools, mine = ++turn, again = () => holdings(host, tools);
-  const take = (text, saved) => { const r = readPositions(pasted(text)); if (r.error) return void fill(said, h('div', { class: 'note bad', role: 'alert' }, r.error, /lists trades/.test(r.error) && [' What the trades brought stands under ', h('a', { href: '#portfolio=trades', onclick: e => { e.preventDefault(); handOver(text); } }, 'Your trades'), '.'])); example = false; told = r.notes; kept = cleaned({ ...r, day: [r.day, saved].find(d => d && d <= now()) || null }); store(); again(); };
+  const take = (text, saved) => { const r = readPositions(pasted(text)); if (r.error) return void fill(said, h('div', { class: 'note bad', role: 'alert' }, r.error, /lists trades/.test(r.error) && [' What the trades brought stands under ', h('a', { href: '#portfolio=trades', onclick: e => { e.preventDefault(); handOver(text); } }, 'Your trades'), '.'])); example = false; told = r.notes; kept = cleaned({ ...r, want: kept?.want, day: [r.day, saved].find(d => d && d <= now()) || null }); store(); again(); };
   const open = async f => { if (!f) return; if (f.size > 5e6) return void fill(said, h('div', { class: 'note bad', role: 'alert' }, 'This file is larger than 5 MB, so it is no list of positions.')); take(decode(await f.arrayBuffer()), f.lastModified ? new Date(f.lastModified).toISOString().slice(0, 10) : null); };
   const said = h('div', { class: 'stack' }, told.map(x => h('div', { class: 'note warn', role: 'status' }, x))), choose = (label, cls) => h('label', { class: 'btn filebtn ' + cls }, h('input', { type: 'file', accept: '.csv,.txt,.tsv,text/csv,text/plain', onchange: e => { const f = e.target.files[0]; e.target.value = ''; open(f); } }), label);
   if (!kept) {
@@ -53,8 +53,8 @@ export async function holdings(host, tools) {
   fill(watch, gone.length > 0 && h('div', { class: 'note bad' }, `Not loaded now: ${gone.join(', ')}. What is missing is not on this page. Try again in a few minutes.`),
     h('div', { class: 'block' }, h('h2', { class: 'sect' }, 'What deserves a look'), look.length ? h('ul', { class: 'lines' }, look.slice(0, 12).map(x => h('li', { class: 'ev-line' }, h('div', {}, x.t && [link(x.t), ' '], x.url ? h('a', { href: x.url, target: '_blank', rel: 'noopener' }, x.text) : x.text), (x.bad || x.good) && h('span', { class: 'tag ' + (x.bad ? 'bad' : 'good') }, x.bad ? 'Careful' : 'Bought')))) : h('p', { class: 'muted' }, 'Nothing special in the last two months.'), look.length > 12 && h('p', { class: 'muted small' }, `and ${look.length - 12} more`)));
   const follows = () => { const n = follow(list); toast(n ? `You follow ${many(n, 'more company', 'more companies')}. From your next visit on, what they file is marked as new.` : 'You already follow all of them.'); };
-  const same = h('div'); togetherBox(a.shares, a.main).then(x => { if (x && mine === turn) fill(same, x); }, () => {});
-  fill(body, h('div', { class: 'row between' }, h('h2', { class: 'h3' }, 'Your shares'), list.length > 0 && !example && h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: follows }, 'Follow all of them'))),
+  const orders = weightsBox(a, { want: kept.want, keep: w => { kept = { ...kept, want: w }; store(); }, all, moves, trading: days, rates: kept.base ? kept.rates : {}, name: title, example, open: tools.weights }), same = h('div'); togetherBox(a.shares, a.main).then(x => { if (x && mine === turn) fill(same, x); }, () => {});
+  fill(body, h('div', { class: 'row between' }, h('h2', { class: 'h3' }, 'Your shares'), h('div', { class: 'row' }, orders && h('button', { class: 'btn sm', type: 'button', onclick: () => { orders.open = true; orders.scrollIntoView({ block: 'start' }); } }, 'How much to buy and sell'), list.length > 0 && !example && h('button', { class: 'btn sm', type: 'button', onclick: follows }, 'Follow all of them'))),
     dataTable([
       { h: 'Share', v: x => x.t, c: x => h('span', { class: 'wide', style: 'display:inline-block' }, x.page ? link(x.t) : h('b', {}, x.t), ' ', title(x.c), !x.page && h('small', { class: 'muted', style: 'display:block' }, 'Not found at the SEC, so nothing is known here about it')) },
       { h: 'Fear and greed', v: x => x.mood?.score ?? null, c: x => (x.mood ? scale(x.mood.score, x.mood.rough, x.mood.now) : '—') },
@@ -74,5 +74,6 @@ export async function holdings(host, tools) {
       { h: 'Next results', v: o => d.next[o.k]?.day || null, c: o => { const b = before(o, d.next[o.k], past[o.k], today); return b ? h('span', { class: 'nowrap' }, b.inside ? 'before its end' : 'after its end', h('small', { class: 'muted', style: 'display:block' }, b.day < today ? 'any day now' : `about ${near(b.day)}`)) : '—'; } },
       { h: 'Price of the share', v: o => o.away, c: o => (o.S == null ? '—' : h('span', { class: 'nowrap' }, amount(o.S, o.cur, 2), h('small', { class: (o.q < 0) === o.inside ? 'bad' : 'muted', style: 'display:block' }, `${Math.abs(o.away * 100).toFixed(1)}% ${o.away < 0 ? 'under' : 'over'} the strike${o.from ? `, ${near(o.from)}` : ''}`))), r: true },
       { h: 'Worth', v: o => o.v, c: o => h('span', { class: 'nowrap' }, o.v == null ? '—' : amount(o.v, o.cur)), r: true },
-    ], a.options, { sort: 2, desc: false }), h('p', { class: 'muted small' }, 'A sold option can also be used before its last day. Brokers can ask for more money than this page shows. This is no advice.')], same);
+    ], a.options, { sort: 2, desc: false }), h('p', { class: 'muted small' }, 'A sold option can also be used before its last day. Brokers can ask for more money than this page shows. This is no advice.')], orders, same);
+  if (tools.weights) { tools.weights = false; orders?.scrollIntoView({ block: 'start' }); }
 }
