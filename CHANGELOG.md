@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 4.64.0 (2026-12-27)
+
+- tSearch knows when things happened: “when did ww2 end”, “when did the Titanic sink”, “when did women get the right to vote”, «πότε έπεσε η χούντα», «πότε απελευθερώθηκε η Θεσσαλονίκη». There are 105 moments of Greek and world history, each with how long ago it was, a line about it and its source.
+- What lasted has a beginning and an end, and the answer gives the one that you ask for.
+- Records are no longer only those of the world: the largest countries, cities, lakes and islands, the highest mountains and the longest rivers of the continents, and many of the European Union, the United States and Greece, have an answer.
+- “The second largest country in the world”, «δεύτερο ψηλότερο βουνό της Ελλάδας» and “the 3 largest countries in Europe” are understood too, and every record says what comes next.
+- “Largest city in Turkey”, “second longest river in Spain” and «μεγαλύτερο νησί της Ιταλίας» get one answer from Wikidata, for any country, with the rest of the list under it.
+- More records: the longest bridge, tunnel and wall, the oldest tree and the oldest city, the fastest car and train, the most visited museum, the busiest airport and others.
+
 ## 4.63.0 (2026-12-27)
 
 - Stock Trends has a third tab under Portfolio: “Your trades”. Open the history that your broker lets you download, and it shows what every sale really brought, share by share and year by year, with dividends and fees.

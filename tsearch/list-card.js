@@ -7,6 +7,8 @@ import { greekNumber, nearly } from './facts.js';
 import { KINDS, called, rows, sparql, wanted } from './lists.js';
 
 const MOST = 24, isGreek = s => /\p{Script=Greek}/u.test(s), bare = t => t.replace(/\s*\([^)]*\)$/, ''), ext = { target: '_blank', rel: 'noopener' }, SERVICE = 'https://query.wikidata.org/sparql';
+/** What makes the first one the first, said when somebody asks for one. */
+const BY = { city: ['By population.', 'Με βάση τον πληθυσμό.'], island: ['By area.', 'Με βάση την έκταση.'], lake: ['By area.', 'Με βάση την έκταση.'], river: ['By their whole length.', 'Με βάση όλο το μήκος τους.'], mountain: ['By height.', 'Με βάση το ύψος.'], volcano: ['By height.', 'Με βάση το ύψος.'] };
 const LINK = { dial: ['Calling code', 'Κωδικός κλήσης'], use: ['Currency', 'Νόμισμα'], speak: ['Official language', 'Επίσημη γλώσσα'], with: ['With', 'Με'] };
 /** The first page of that name with something on the list: { page, list, ask }, or null. */
 export async function solve(w, own, lang, near = null) {
@@ -25,9 +27,9 @@ export function listCard(engine, query, { open, follow = () => {}, other = () =>
   if (own[0]) setTimeout(() => follow(own[0]));
   box.alone = !own.length && !near; // no page here is about it, so there is no overview either
   once(`${lang}|${query}`, () => solve(w, own, lang, near)).then(r => {
-    if (!r) return away(); const { page, list, ask } = r, sub = find(page.title), about = (el && sub?.e) || bare(page.title), name = (LINK[w.rel] || [])[el ? 1 : 0], many = list.length, all = h('p', { class: 'fact-said' }), draw = n => fill(all, list.slice(0, n).map((x, i) => [i > 0 && ', ', link(x), size(x)]), many > n && [' ', h('button', { class: 'linkish', type: 'button', onclick: () => draw(many) }, el ? `και άλλα ${many - n}` : `and ${many - n} more`)]); draw(MOST);
-    fill(box, head(), h('p', { class: 'fact-of' }, `${k.label[el ? 1 : 0]} · ${name ? name + ': ' : ''}${about}`), w.count && h('p', { class: 'fact-is' }, String(many)), all,
-      h('div', { class: 'ov-note' }, el ? 'Από τα ' : 'From ', h('a', { href: `https://query.wikidata.org/#${encodeURIComponent(ask)}`, ...ext }, 'Wikidata'), el ? ' (CC0), μόλις τώρα. ' : ' (CC0), asked just now. ', w.big ? (el ? 'Τα μεγαλύτερα πρώτα. ' : 'The largest first. ') : el ? 'Τα πιο γνωστά πρώτα. ' : 'The best known first. ', el ? 'Ο κατάλογος έχει ό,τι έχουν γράψει εκεί και μπορεί να λείπει κάτι.' : 'The list has what is written there, and something may be missing.'));
+    if (!r || (w.nth && !r.list[w.nth - 1])) return away(); const { page, list, ask } = r, sub = find(page.title), about = (el && sub?.e) || bare(page.title), name = (LINK[w.rel] || [])[el ? 1 : 0], many = list.length, all = h('p', { class: 'fact-said' }), draw = n => fill(all, list.slice(0, n).map((x, i) => [i > 0 && ', ', link(x), size(x)]), many > n && [' ', h('button', { class: 'linkish', type: 'button', onclick: () => draw(many) }, el ? `και άλλα ${many - n}` : `and ${many - n} more`)]); draw(MOST);
+    fill(box, head(), h('p', { class: 'fact-of' }, `${k.label[el ? 1 : 0]} · ${name ? name + ': ' : ''}${about}`), w.count && h('p', { class: 'fact-is' }, String(many)), w.nth && h('p', { class: 'fact-is' }, link(list[w.nth - 1])), all,
+      h('div', { class: 'ov-note' }, el ? 'Από τα ' : 'From ', h('a', { href: `https://query.wikidata.org/#${encodeURIComponent(ask)}`, ...ext }, 'Wikidata'), el ? ' (CC0), μόλις τώρα. ' : ' (CC0), asked just now. ', w.nth ? `${BY[w.kind][+el]} ${w.kind === 'river' ? (el ? 'Μετράνε και όσα μόνο περνούν από εκεί. ' : 'Rivers that only pass through count as well. ') : ''}` : w.big ? (el ? 'Τα μεγαλύτερα πρώτα. ' : 'The largest first. ') : el ? 'Τα πιο γνωστά πρώτα. ' : 'The best known first. ', el ? 'Ο κατάλογος έχει ό,τι έχουν γράψει εκεί και μπορεί να λείπει κάτι.' : 'The list has what is written there, and something may be missing.'));
   }, away);
   return box;
 }
