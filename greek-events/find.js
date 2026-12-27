@@ -86,7 +86,33 @@ vasilopit vasilopet βασιλοπιτ
 apokri apokre carnival αποκρι
 tsiknopempti τσικνοπεμπτ
 =lent lenten sarakost σαρακοστ
-independenc ανεξαρτησι
+independenc ανεξαρτησι επαναστασ
+lunch γευμα
+breakfast πρωιν
+=trip =trips excursion εκδρομ
+=camp =camps κατασκηνωσ
+pilgrimage προσκυν
+basketball μπασκετ
+volleyball βολει
+soccer ποδοσφαιρ
+graduation αποφοιτησ
+picnic πικνικ
+bazaar παζαρ
+raffle λαχειοφορ κληρωσ
+auction δημοπρασ
+blood αιμοδοσ
+volunteer εθελοντ
+comedy comedian κωμωδ κωμικ
+masquerade costume μασκαρ μασκε
+halloween χαλοουιν
+=kite =kites χαρταετ
+=egg =eggs =αυγο =αυγα =αυγων
+workshop εργαστηρ
+seminar σεμιναρ
+iconograph αγιογραφ
+cook μαγειρ
+=wine =wines =κρασι =κρασια =κρασιου
+poet poem ποιημ ποιησ
 greek hellen ellini ελλην
 cypr kypr kipr κυπρ
 cret krit κρητ

@@ -34,7 +34,7 @@ export const risen = days => +Math.max(0.3, 1 - (0.7 * Math.max(0, days)) / 60).
 
 /** What a Greek may type for an event whose title is in English. */
 const SAID = { march: 'παρέλαση παρελάσεις 25η Μαρτίου εθνική επέτειος', cross: 'Θεοφάνεια Φώτα κατάδυση αγιασμός', festival: 'φεστιβάλ πανηγύρια', dance: 'γλέντια χορός χοροί χοροεσπερίδα', music: 'μουσική συναυλία συναυλίες', stage: 'θέατρο παράσταση παραστάσεις σινεμά ταινία ταινίες έκθεση εκθέσεις' };
-const RITES = [[/liturg/i, 'Θεία Λειτουργία'], [/paraklesis|supplication/i, 'παράκληση παρακλήσεις'], [/new year/i, 'Πρωτοχρονιάς'], [/\beve\b/i, 'παραμονή'], [/blessings? of (?:the )?(?:holy )?water/i, 'Μεγάλος Αγιασμός'], [/carol|kalanda/i, 'κάλαντα']];
+const RITES = [[/liturg/i, 'Θεία Λειτουργία'], [/paraklesis|supplication/i, 'παράκληση παρακλήσεις'], [/new year/i, 'Πρωτοχρονιάς Πρωτοχρονιάτικο'], [/\beve\b/i, 'παραμονή'], [/blessings? of (?:the )?(?:holy )?water/i, 'Μεγάλος Αγιασμός'], [/carol|kalanda/i, 'κάλαντα']];
 /** What the search looks through besides the words on the page: the title without apostrophes and with “and” for &, and for a search in Greek the words above. `type` is the type of a big event, such as dance. The search itself is in find.js. */
 export const alsoSaid = (title, type, typed) => [title.replace(/['’‘`´]/g, '').replace(/&/g, ' and '), ...(/\p{Script=Greek}/u.test(typed) ? [SAID[type], ...RITES.filter(([re]) => re.test(title)).map(r => r[1])] : [])].filter(Boolean).join(' ');
 
