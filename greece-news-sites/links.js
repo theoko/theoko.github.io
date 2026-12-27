@@ -4,7 +4,7 @@ import { MOVED } from './seed.js';
 
 /* Finding the links */
 /** Endings of addresses that stand without "https://" in a message. A word such as "κ.λπ." or a file name such as "photo.jpg" has none of them. */
-const ENDS = 'gr|com|net|org|eu|info|news|tv|fm|press|media|live|online|site|website|space|top|xyz|shop|store|club|blog|app|dev|me|io|co|cc|ly|gl|gd|be|uk|de|fr|it|es|cy|ru|tr|al|bg|us|ch|nl|biz|link|click|today|world|life|agency|goog|edu|gov|int|gle|page|ελ|ею';
+const ENDS = 'gr|com|net|org|eu|info|news|tv|fm|press|media|live|online|site|website|space|top|xyz|shop|store|club|blog|app|dev|me|io|co|cc|ly|gl|gd|be|uk|de|fr|it|es|cy|ru|tr|al|bg|us|ch|nl|biz|link|click|today|world|life|agency|goog|edu|gov|int|gle|page|support|help|vip|icu|cfd|sbs|cyou|bond|pro|win|buzz|lat|rest|quest|delivery|express|cam|pw|cloud|services|center|finance|ελ|ею';
 const LINK = new RegExp(`https?:\\/\\/[^\\s<>"“”«»]+|(?<![@\\p{L}\\d._/-])(?:[\\p{L}\\d](?:[\\p{L}\\d-]*[\\p{L}\\d])?\\.)+(?:${ENDS}|xn--[a-z\\d-]+)(?![\\p{L}\\d-]|\\.[\\p{L}\\d]|@)(?::\\d+)?(?:[/?#][^\\s<>"“”«»]*)?`, 'giu');
 /** A link in a sentence often takes the dot or the bracket after it along. */
 const trimmed = s => { let x = s.replace(/[.,;:!'’·…]+$/, ''); while (/[)\]]$/.test(x) && (x.match(/[)\]]/g) || []).length > (x.match(/[([]/g) || []).length) x = x.slice(0, -1).replace(/[.,;:!]+$/, ''); return x; };
