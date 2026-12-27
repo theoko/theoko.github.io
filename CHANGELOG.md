@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.52.0 (2026-12-27)
+
+- Stock Trends: the search field answers questions: "who bought Nvidia", "what does Berkshire Hathaway own", "what is Congress buying", "biggest insider purchases this week". The answer stands on a page of its own, with the trades behind it and a link to each report
+- Stock Trends: a question can name a day or a time ("last week", "in November", "on December 22"), an office ("which CEOs are buying"), a smallest amount ("insider buys over $1 million"), a member of the House or a well-known investor
+- Stock Trends: it also answers how fearful or greedy a share or the market is, what the VIX, the Fed rate or inflation stand at, when a company is likely to report, when the market is open, and what words such as 13F and 10b5-1 mean
+- Stock Trends: a question that the files cannot answer says so, such as the trades of senators, the party of a member, the price of gold, or whether to buy a share
+- Stock Trends: the pages of Congress, lobbying, contracts and news can be opened with a name already in their filter, for example `#politics=Nancy Pelosi`
+
 ## 4.51.0 (2026-12-27)
 
 - GetMyCoat: a coat that is not on its hanger has a page of its own. It says where to look first: the hangers next to it, the same digits in another order, a tag that hangs upside down, and the coats that came in the same minutes

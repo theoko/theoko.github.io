@@ -56,7 +56,9 @@ export function nextResults(answer, today, until = today) {
   return null;
 }
 
-const who = r => { const x = (r || '').split(',')[0].trim(); return x && !/remark|see |^other/i.test(x) ? ` (${x})` : ''; }, amount = l => { const lo = l.reduce((s, t) => s + (t.lo || 0), 0), hi = l.every(t => t.hi) && l.reduce((s, t) => s + t.hi, 0); return hi && hi > lo ? `${compact(lo)} to ${compact(hi)}` : lo ? (hi ? compact(lo) : `over ${compact(lo)}`) : 'an amount that the report does not give'; };
+const who = r => { const x = (r || '').split(',')[0].trim(); return x && !/remark|see |^other/i.test(x) ? ` (${x})` : ''; };
+/** The dollars of some trades of a House member. The reports give a range for each. */
+export const amount = l => { const lo = l.reduce((s, t) => s + (t.lo || 0), 0), hi = l.every(t => t.hi) && l.reduce((s, t) => s + t.hi, 0); return hi && hi > lo ? `${compact(lo)} to ${compact(hi)}` : lo ? (hi ? compact(lo) : `over ${compact(lo)}`) : 'an amount that the report does not give'; };
 /** Everything filed about the companies of a list, newest first: { id, k, f: day filed, kind, up: bought or sold, text, note, url }. */
 export function events(list, { all = [], insiders = [], holders = [], house = {}, filings = {} }) {
   const on = new Map(list.map(x => [x.k, x])), tickers = new Map(), out = []; for (const x of list) if (x.t) tickers.set(symbolOf(x.t), x.k); for (const [t, k] of all) if (on.has(k)) tickers.set(symbolOf(t), k);

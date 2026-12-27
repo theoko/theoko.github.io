@@ -3,7 +3,7 @@ import { $, h, fill } from '../assets/lib/dom.js';
 import { mount } from '../assets/lib/chart.js';
 import { title } from './daily.js';
 import { onDial } from './glance.js';
-import { called, shown, spoken, suggest, swarm, swell, toneOf, wordOf } from './dial.js';
+import { called, shown, spoken, suggest, swarm, swell, toneOf, wordOf } from './dial.js'; import { asks, begins, lead } from './asking.js';
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden, link = t => '#company=' + encodeURIComponent(t), name = r => called(r.t, r.c.split(';')[0], title), reads = r => `${name(r)}: ${r.score}, ${wordOf(r.score).toLowerCase()}`;
 
@@ -34,32 +34,34 @@ export const ticker = t => (listed(t) ? h('a', { class: 't', href: link(String(t
 let made = 0; const LOST = 'The list of companies did not load. Reload the page to try again.';
 /**
  * A field that finds a listed company by its ticker, its name or what people call it, and shows its number while you type. Enter and the button open the first line of the list, but never a line that is only near what was typed.
- * What stands in the list is what opens, also when a file comes late and would sort it anew.
- * names(): every listed company as [ticker, number at the SEC, name]. gauges(): see gauge-page.js. owners(ms): waits so long for a function that says how many large managers own a ticker. Without a button it is the small field of the bar.
+ * What stands in the list is what opens, also when a file comes late and would sort it anew. A question that is no company stands there as a line of its own.
+ * names(): every listed company as [ticker, number at the SEC, name]. gauges(): see gauge-page.js. owners(ms): waits so long for a function that says how many large managers own a ticker. ask: { go(q), knows(q, far) }, which opens the answer to a question, and says whether words that are no company name a person or a fund whose trades are here, with `far` also an insider. Without a button it is the small field of the bar.
  */
-export function finder({ names, gauges, owners, label = 'Ticker or name', button = 'Look it up' }) {
-  const id = 'find' + ++made, near = q => `Nothing is called “${q}”. Did you mean one of these?`, none = q => `Nothing here is called “${q}”.`, list = h('ul', { class: 'find-list', role: 'listbox', id, 'aria-label': 'Companies', hidden: true, onmousedown: e => e.preventDefault(), onpointerdown: () => { held = true; }, onpointerup: () => { setTimeout(() => { held = false; }, 400); }, onpointercancel: () => { held = false; } }), box = h('input', { type: 'search', role: 'combobox', 'aria-expanded': 'false', 'aria-controls': id, 'aria-autocomplete': 'list', 'aria-label': label, placeholder: label, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', enterkeyhint: 'go' }), said = h('p', { class: 'find-said', role: 'status' }); let at = -1, turn = 0, late, lines = [], drawn = '', held = false;
+export function finder({ names, gauges, owners, ask, label = 'Stock or question', hint = label, button = 'Look it up' }) {
+  const id = 'find' + ++made, near = q => `Nothing is called “${q}”. Did you mean one of these?`, none = q => `Nothing here is called “${q}”.`, list = h('ul', { class: 'find-list', role: 'listbox', id, 'aria-label': 'Companies', hidden: true, onmousedown: e => e.preventDefault(), onpointerdown: () => { held = true; }, onpointerup: () => { setTimeout(() => { held = false; }, 400); }, onpointercancel: () => { held = false; } }), box = h('input', { type: 'search', role: 'combobox', 'aria-expanded': 'false', 'aria-controls': id, 'aria-autocomplete': 'list', 'aria-label': label, placeholder: hint, autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', enterkeyhint: 'go' }), said = h('p', { class: 'find-said', role: 'status' }); let at = -1, turn = 0, late, lines = [], drawn = '', held = false;
   const say = t => { clearTimeout(late); if (!t) said.textContent = ''; else late = setTimeout(() => { said.textContent = t; }, 500); };
   const close = () => { turn++; list.hidden = true; at = -1; drawn = ''; held = false; say(''); box.setAttribute('aria-expanded', 'false'); box.removeAttribute('aria-activedescendant'); }, go = t => { const said = box.value.trim(); box.value = ''; close(); box.blur(); location.hash = link(t); history.replaceState({ said }, ''); }; // the page of the share names the others that the word fits
+  const answer = q => { box.value = ''; close(); box.blur(); ask.go(q); }, open = l => (l.ask ? answer(l.ask) : go(l.t));
   const mark = i => { const l = [...list.children]; at = (i + l.length) % l.length; l.forEach((o, k) => o.setAttribute('aria-selected', k === at)); box.setAttribute('aria-activedescendant', l[at].id); l[at].scrollIntoView({ block: 'nearest' }); };
-  const find = async (q, ms) => { const own = owners(ms), all = await names(), exact = all.some(x => x[0] === q.toUpperCase().replace(/[./]/g, '-')); return suggest(all, q, await (exact ? owners(0) : own)); };
+  const find = async (q, ms) => { const own = owners(ms), all = await names(), exact = all.some(x => x[0] === q.toUpperCase().replace(/[./]/g, '-')); const l = suggest(all, q, await (exact ? owners(0) : own)); return ask ? lead(q, l, !asks(q) && !(l.length && !l[0].near) && q.length > 3 && await ask.knows(q)) : l; };
   async function look() {
     const me = ++turn, q = box.value.trim(); if (!q) return close(); at = -1; box.removeAttribute('aria-activedescendant'); // who types on has left the marked line
     const draw = async ms => {
       let l, g; try { [l, g] = await Promise.all([find(q, ms), gauges().catch(() => null)]); } catch { return void (me === turn && say(LOST)); } if (me !== turn || document.activeElement !== box || at >= 0 || held) return;
-      if (!l.length) { list.hidden = true; drawn = ''; box.setAttribute('aria-expanded', 'false'); return say(none(q)); } say(l[0].near ? near(q) : ''); show(l, g, q);
+      if (!l.length) { list.hidden = true; drawn = ''; box.setAttribute('aria-expanded', 'false'); return say(ask && begins(q) ? '' : none(q)); } say(l[0].near ? near(q) : ''); show(l, g, q);
     };
     await draw(1000); if (me === turn && !await owners(0) && await owners(15000) && me === turn) draw(0);
   }
   function show(l, g, q) {
-    lines = l; at = -1; drawn = q; box.removeAttribute('aria-activedescendant'); fill(list, l.map(({ t, c }, i) => { const r = g?.get(t), said = called(t, c, title), n = said === t ? spoken(title(c)) : said; return h('li', { role: 'option', id: `${id}-${i}`, 'aria-selected': 'false', 'aria-label': `${t}, ${n}${r ? `, ${r.score}, ${wordOf(r.score).toLowerCase()}` : ''}`, onclick: () => go(t) }, h('b', {}, t), h('span', {}, n === t ? '' : n), r && h('i', { class: 'pill ' + toneOf(r.score) }, r.score)); })); list.hidden = false; box.setAttribute('aria-expanded', 'true');
+    lines = l; at = -1; drawn = q; box.removeAttribute('aria-activedescendant'); fill(list, l.map(({ t, c, ask: asked }, i) => { if (asked) return h('li', { role: 'option', id: `${id}-${i}`, 'aria-selected': 'false', 'aria-label': `Answer to: ${asked}`, onclick: () => answer(asked) }, h('b', {}, 'Ask'), h('span', {}, asked)); const r = g?.get(t), said = called(t, c, title), n = said === t ? spoken(title(c)) : said; return h('li', { role: 'option', id: `${id}-${i}`, 'aria-selected': 'false', 'aria-label': `${t}, ${n}${r ? `, ${r.score}, ${wordOf(r.score).toLowerCase()}` : ''}`, onclick: () => go(t) }, h('b', {}, t), h('span', {}, n === t ? '' : n), r && h('i', { class: 'pill ' + toneOf(r.score) }, r.score)); })); list.hidden = false; box.setAttribute('aria-expanded', 'true');
   }
   box.addEventListener('input', look); box.addEventListener('blur', close); box.addEventListener('focus', () => { look(); names().catch(() => {}); owners(0); if (button && innerWidth < 700) box.scrollIntoView({ block: 'start', behavior: still() ? 'auto' : 'smooth' }); });
   box.addEventListener('keydown', e => { if (list.hidden) return; if (e.key === 'Escape') { e.preventDefault(); return close(); } if (!/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault(); mark(at < 0 ? (e.key === 'ArrowDown' ? 0 : -1) : at + (e.key === 'ArrowDown' ? 1 : -1)); });
   const send = async e => {
-    e.preventDefault(); if (at >= 0) return go(lines[at].t); const q = box.value.trim(), page = location.hash; if (!q) return box.focus(); clearTimeout(late); if (!list.hidden && drawn === q) { if (!lines[0].near) return go(lines[0].t); said.textContent = near(q); return; }
-    const me = ++turn; said.textContent = 'Looking it up'; let l, g; try { [l, g] = await Promise.all([find(q, 5000), gauges().catch(() => null)]); } catch { return void (me === turn && (said.textContent = LOST)); }
-    if (me !== turn || location.hash !== page) return; if (!l.length) return void (said.textContent = none(q)); if (!l[0].near) return go(l[0].t); said.textContent = near(q); box.focus(); show(l, g, q);
+    e.preventDefault(); if (at >= 0) return open(lines[at]); const q = box.value.trim(), page = location.hash; if (!q) return box.focus(); clearTimeout(late); const ready = !list.hidden && drawn === q; if (ready && !lines[0].near) return open(lines[0]);
+    const me = ++turn; said.textContent = 'Looking it up'; let l = lines, g; if (!ready) try { [l, g] = await Promise.all([find(q, 5000), gauges().catch(() => null)]); } catch { return void (me === turn && (said.textContent = LOST)); }
+    const here = () => me === turn && location.hash === page; if (!here()) return; if (l.length && !l[0].near) return open(l[0]); const person = q.includes(' ') && await ask?.knows(q, true); if (!here()) return; if (person) return answer(q);
+    if (!l.length) return void (said.textContent = none(q)); said.textContent = near(q); box.focus(); if (!ready) show(l, g, q);
   };
   return h('form', { class: 'finder', role: 'search', onsubmit: send }, h('div', { class: 'find-row' }, h('svg', { class: 'icon', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('circle', { cx: 11, cy: 11, r: 6.5 }), h('path', { d: 'M16 16l4.5 4.5' })), box, button && h('button', { class: 'btn primary', type: 'submit' }, button)), h('div', { class: 'find-drop' }, said, list)); // what it says stands over the list, never behind it
 }
