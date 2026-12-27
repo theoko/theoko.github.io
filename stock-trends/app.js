@@ -1,19 +1,19 @@
 if (!document.querySelector('.site-bar')) throw new Error('module script: this page is older than its files');
 import { $, $$, again, decimal, h, fill, toast, money, compact, pct, getJson, download, unread } from '../assets/lib/dom.js';
 import { loadData } from '../assets/lib/data.js';
-import { dataTable } from '../assets/lib/table.js'; import { marketDay } from '../assets/lib/day.js';
+import { dataTable } from '../assets/lib/table.js'; import { dayOf, marketDay } from '../assets/lib/day.js';
 import { lineChart } from '../assets/lib/chart.js';
 import { price, greeks, payoff, analyse } from './options.js';
 import { market, mood } from './live.js'; import { glance } from './glance-page.js'; import { congressSays } from './glance.js';
 import { backtest } from './backtest-page.js';
-import { puts } from './puts-page.js'; import { offers } from './puts.js'; import { resultsPage } from './results-page.js'; import { answerOf, leapsFile } from './results-live.js'; import { moved, record } from './results.js';
+import { puts } from './puts-page.js'; import { offers } from './puts.js'; import { resultsPage } from './results-page.js'; import { answerOf, ask as datesOf, leapsFile } from './results-live.js'; import { moved, record } from './results.js';
 import { past } from './past-page.js';
 import { funds, loadFunds, ownersOf } from './funds-page.js';
 import { alone, edgar, even, title } from './daily.js'; import { lag, oldWords, timely } from './late.js'; import { shown } from './house.js'; import { adds, press } from './press.js'; import { current, filingName, inHouse, short } from './lobby.js';
 import { dayList, dayPage, dropDays } from './day-page.js'; import { EVERY, fresh } from './watch.js';
 import { agree, voicesOf } from './agree-page.js'; import { MAP, gaugePage, gauges, moves, priceOf, row, weeksOf, withToday, livePrices, dropPrices } from './gauge-page.js'; import { freshest } from './fresh.js';
 import { finder, instrument, known, pill, scale, shareMap, tell, ticker } from './dial-page.js'; import { CALLED, age, called, deeds, feels, issued, jump, matches, placed, reasons, reported, roughly, shown as points, since, spoken, suggest, toneOf, wordOf } from './dial.js';
-import { worth, worthBlock, worthCards, worthSentence } from './value-page.js';
+import { dear, worth, worthBlock, worthCards, worthSentence } from './value-page.js';
 import { curveBlock, rates } from './curve-page.js'; import { dropYears, yearBox, yearFile } from './year-page.js'; import { listOf } from './compare.js';
 import { ACCURACY, followingPage, newsSays, setup, star, whatIsNew } from './following-page.js';
 import { heldTickers, holdings } from './holdings-page.js';
@@ -141,7 +141,9 @@ const tick = once(async () => {
   const all = [...issued(l, title), ...Object.keys(g?.all.v || {}).filter(t => !have.has(t)).map(t => [t, null, nameOf(t)])]; known(all); return all;
 });
 /** Which ticker the most large managers own, to put the best-known company first, see placeOf(). Waits for it only so long, and gives nothing when it is late. */
-const owners = (ms = 1000) => within(owned(), ms), owned = once(() => loadFunds().then(f => placeOf(f.shares))), dial = instrument(), look = o => finder({ names: tick, gauges, owners, ...o });
+const owners = (ms = 1000) => within(owned(), ms), owned = once(() => loadFunds().then(f => placeOf(f.shares))), dial = instrument();
+/** The page of answers comes with the first question. */
+const asker = () => import('./ask-page.js'), askAt = q => '#ask=' + encodeURIComponent(q), look = o => finder({ names: tick, gauges, owners, ask: { go: q => { location.hash = askAt(q); }, knows: (q, far) => asker().then(m => m.knows(q, facts(), far)).catch(() => false) }, ...o });
 const about = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' }), br = () => h('br');
 /** The first screen of a page: words on the left, the dial on the right. It is the same dial on every page, so it turns from its last reading to the next one. */
 const duo = (...say) => h('section', { class: 'hello duo' }, h('div', { class: 'hello-say' }, say.flat().filter(Boolean).map((x, i) => { x.classList.add('rise'); x.style.setProperty('--i', i); return x; })), h('div', { class: 'hello-dial' }, dial.node));
@@ -321,7 +323,7 @@ async function start() {
   const host = $('#startOut'); if (!host.dataset.drawn) {
     host.dataset.drawn = 1;
     const map = h('div', { class: 'map-host' }), who = h('div', { class: 'gls' }), day = h('div', { class: 'gls two' }), known = h('p', {}, 'The best-known shares, each at its own number.');
-    fill(host, duo(h('p', { class: 'eyebrow' }, new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })), h('h1', { id: 'say' }, 'How fearful ', br(), h('i', {}, 'is the market?')), h('p', { class: 'sub', id: 'saySub' }, 'Asking CNN for its Fear & Greed index.'), h('div', { class: 'ask' }, h('h2', { class: 'h3' }, 'And one stock?'), look()), examples()),
+    fill(host, duo(h('p', { class: 'eyebrow' }, new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })), h('h1', { id: 'say' }, 'How fearful ', br(), h('i', {}, 'is the market?')), h('p', { class: 'sub', id: 'saySub' }, 'Asking CNN for its Fear & Greed index.'), h('div', { class: 'ask' }, h('h2', { class: 'h3' }, 'And one stock?'), look(), h('p', { class: 'muted small ask-more' }, 'Or ask: ', ['Who bought Nvidia?', 'What is Congress buying?'].map((q, i) => [i > 0 && ' ', h('a', { href: askAt(q) }, q)]))), examples()),
       h('section', { class: 'part', id: 'map' }, h('div', { class: 'part-head' }, h('h2', {}, 'From fear to greed'), known, h('a', { class: 'more', href: '#fear' }, 'Every stock')), map),
       part('who', 'Who is buying', 'Insiders, who are officers, directors and owners of more than 10%, and members of the House have to report their trades.', ['insiders', 'All trades'], who), part('day', 'The market', 'A year of the S&P 500, and what the government pays to borrow.', ['cycle', 'Overview'], day),
       h('section', { class: 'part', id: 'all' }, h('div', { class: 'part-head' }, h('h2', {}, 'Everything here')), h('div', { class: 'index' }, GROUPS.slice(1).map(([name, l]) => h('div', {}, h('h3', {}, name), h('ul', {}, l.map(([to, t, p]) => h('li', {}, h('a', { href: '#' + to }, t), h('small', {}, p)))))))));
@@ -401,10 +403,22 @@ async function portfolio(arg) {
   }));
 }
 
+// ---------- questions ----------
+/** Where the answers come from: the files and sources that the other pages load too. See answer() in ask.js. */
+const facts = () => ({
+  today: marketDay(), here: dayOf(), names: tick, place: () => owners(8000).then(p => p || (() => 0), () => () => 0), insiders: () => dayFiles('insiders', 60), holders: holdersAll, house, funds: loadFunds, market, agreement, news, lobbying: lda, days: () => loadData('stock-trends/days.json'),
+  gauges: async () => { const [g, mv] = await Promise.all([gauges(), moves().catch(() => null)]); return { day: g.day, known: g.known.map(r => row(g.all, mv, [], r.t).r || r) }; },
+  reading: async t => { const [g, mv, days] = await Promise.all([gauges(), moves().catch(() => null), index().then(i => i.insiders, () => [])]), { r, day } = row(g.all, mv, days, t); return r && { r, day: day || g.day }; },
+  worth: async () => { const c = await worth(); return { says: worthSentence(c), high: dear(c) }; }, next: async k => (await datesOf([k])).answers[k],
+});
+const question = async arg => { const host = $('#askOut'); let m; try { m = await asker(); } catch { return fail(host, 'This page did not load. Reload it to try again.'); } return m.askPage(host, arg, { src: facts(), field: () => look({ button: 'Ask' }), go: to => location.replace(to), here: () => !host.closest('[data-panel]').hidden }); };
+/** Words that came with the address go into the filter of their page. */
+const typed = (id, words) => { if (words) $(id).value = words; };
+
 // ---------- pages, keys, theme ----------
-const PAGES = { start, company, fear: arg => { const past = arg === 'past'; fill($('#fearSay'), past ? 'Did buying fear ' : 'Fear & Greed, ', h('i', {}, past ? 'pay?' : 'stock by stock.')); $('#fearSub').textContent = past ? 'What companies earned one, three and six months after they stood in fear or in greed, against all the others of the same months.' : 'A number from 0, panic, to 100, euphoria, for every share with enough prices. It comes from what its price did over a year.'; return gaugePage($('#sfear'), arg, { title, star, names: tick, owners, days: () => index().then(i => i.insiders) }); }, brief, following: arg => followingPage($('#fout'), arg, [...new Set([...book.flatMap(b => b.items.map(x => x.t)), ...heldTickers()])]), cycle, news: newsPage, insiders, sentiment, politics: congress, build, portfolio, backtest: arg => backtest($('#xout'), { title, names: tick }, arg), puts: () => puts($('#putsOut'), { title, more, groups: async n => buysByCompany((await dayFiles('insiders', n)).rows) }), options: arg => { const [S, K, V, D] = (arg || '').split(',').map(Number); if (S > 0 && K > 0) putAt(S, K, V, D); }, holders, contracts: () => kLoaded || contracts(), lobbying, agreement: () => agree($('#aout'), { load: agreement, title, star, more }) };
+const PAGES = { start, company, ask: question, fear: arg => { const past = arg === 'past'; fill($('#fearSay'), past ? 'Did buying fear ' : 'Fear & Greed, ', h('i', {}, past ? 'pay?' : 'stock by stock.')); $('#fearSub').textContent = past ? 'What companies earned one, three and six months after they stood in fear or in greed, against all the others of the same months.' : 'A number from 0, panic, to 100, euphoria, for every share with enough prices. It comes from what its price did over a year.'; return gaugePage($('#sfear'), arg, { title, star, names: tick, owners, days: () => index().then(i => i.insiders) }); }, brief, following: arg => followingPage($('#fout'), arg, [...new Set([...book.flatMap(b => b.items.map(x => x.t)), ...heldTickers()])]), cycle, news: arg => { typed('#nq', arg); return newsPage(); }, insiders, sentiment, politics: arg => { typed('#cq', arg); return congress(); }, build, portfolio, backtest: arg => backtest($('#xout'), { title, names: tick }, arg), puts: () => puts($('#putsOut'), { title, more, groups: async n => buysByCompany((await dayFiles('insiders', n)).rows) }), options: arg => { const [S, K, V, D] = (arg || '').split(',').map(Number); if (S > 0 && K > 0) putAt(S, K, V, D); }, holders, contracts: arg => { const f = $('#kq'), other = arg && f.value.trim() !== arg; if (other) f.value = arg; return other || !kLoaded ? contracts() : undefined; }, lobbying: arg => { typed('#lq', arg); return lobbying(); }, agreement: () => agree($('#aout'), { load: agreement, title, star, more }) };
 /** Addresses of earlier versions, which stand in bookmarks and on other pages. */
-const OLD = { congress: 'politics', funds: 'holders', 'sentiment=fear': 'fear' }; $('#barFind').append(look({ label: 'Find a stock', button: '' }));
+const OLD = { congress: 'politics', funds: 'holders', 'sentiment=fear': 'fear' }; $('#barFind').append(look({ label: 'Find a stock or ask a question', hint: 'Find or ask', button: '' }));
 /** Where the visitor stood on each page and which link was pressed there, for the way back. The browser says whether it goes back. Safari before 26.2 and Firefox before 147 do not, so there a page that was seen before carries a mark in the history. */
 const stood = new Map(); let back = false, turns = 0; window.navigation?.addEventListener('navigate', e => { stood.set(location.hash, { y: scrollY, to: document.activeElement?.closest?.('#main a')?.getAttribute('href') }); back = e.navigationType === 'traverse'; });
 /** In those browsers `at` is the place of the page that is being left. Between popstate and hashchange the browser itself moves the page to where the next one was, and that does not count. */
@@ -412,10 +426,10 @@ let at = 0, moving = 0; const settled = () => { clearTimeout(moving); moving = 0
 if (!window.navigation) { addEventListener('scroll', () => { if (!moving) at = scrollY; }, { passive: true }); addEventListener('popstate', () => { clearTimeout(moving); moving = setTimeout(settled, 1000); }); }
 const plainHash = () => { const t = location.hash.slice(1); try { return decodeURIComponent(t); } catch { return t; } };
 function route(e) {
-  const hash = plainHash(); if (e && hash === 'main') return; if (!window.navigation) { if (e?.oldURL) stood.set(new URL(e.oldURL).hash, { y: at, to: document.activeElement?.closest?.('#main a')?.getAttribute('href') }); settled(); back = Boolean(e && history.state?.seen); history.replaceState({ ...history.state, seen: true }, ''); } let [id, arg] = (Object.hasOwn(OLD, hash) ? OLD[hash] : hash).split(/=(.*)/s); id = Object.hasOwn(OLD, id) ? OLD[id] : id; if (!Object.hasOwn(PAGES, id)) id = 'start'; const full = arg && id === 'fear' ? `${id}=${arg}` : id, pages = GROUPS.find(([, l]) => l.some(p => p[0] === id))[1], page = pages.find(p => p[0] === full) || pages.find(p => p[0] === id), me = ++turns, was = back ? stood.get(location.hash) : null; back = false;
+  const hash = plainHash(); if (e && hash === 'main') return; if (!window.navigation) { if (e?.oldURL) stood.set(new URL(e.oldURL).hash, { y: at, to: document.activeElement?.closest?.('#main a')?.getAttribute('href') }); settled(); back = Boolean(e && history.state?.seen); history.replaceState({ ...history.state, seen: true }, ''); } let [id, arg] = (Object.hasOwn(OLD, hash) ? OLD[hash] : hash).split(/=(.*)/s); id = Object.hasOwn(OLD, id) ? OLD[id] : id; if (!Object.hasOwn(PAGES, id)) id = 'start'; const full = arg && id === 'fear' ? `${id}=${arg}` : id, pages = GROUPS.find(([, l]) => l.some(p => p[0] === id))?.[1] || [[id, 'Ask about stocks']], page = pages.find(p => p[0] === full) || pages.find(p => p[0] === id), me = ++turns, was = back ? stood.get(location.hash) : null; back = false;
   asked++; document.documentElement.classList.toggle('at-start', id === 'start'); $('#wait')?.remove(); for (const p of $$('[data-panel]')) p.hidden = p.dataset.panel !== id; for (const a of $$('#links a')) a.hash === '#' + pages[0][0] ? a.setAttribute('aria-current', id === pages[0][0] ? 'page' : 'true') : a.removeAttribute('aria-current');
-  const sub = $('#sub'); fill(sub, pages.length > 1 && h('div', {}, pages.map(p => h('a', { href: '#' + p[0], 'aria-current': p === page ? 'page' : null }, p[1])))); for (const bar of [$('#links'), sub.firstChild]) if (bar) bring(bar, $('[aria-current]', bar));
-  $('#barFind').hidden = id === 'start'; document.title = `${id === 'company' && arg ? arg.toUpperCase().replaceAll(',', ', ') : id === 'start' ? 'Fear and greed for the market and single stocks' : page[1]} · Stock Trends`; const drawn = PAGES[id](arg); if (!e) return;
+  const sub = $('#sub'); sub.hidden = pages.length < 2; fill(sub, pages.length > 1 && h('div', {}, pages.map(p => h('a', { href: '#' + p[0], 'aria-current': p === page ? 'page' : null }, p[1])))); for (const bar of [$('#links'), sub.firstChild]) if (bar) bring(bar, $('[aria-current]', bar));
+  $('#barFind').hidden = id === 'start'; document.title = `${id === 'company' && arg ? arg.toUpperCase().replaceAll(',', ', ') : id === 'ask' && arg ? arg.slice(0, 80) : id === 'start' ? 'Fear and greed for the market and single stocks' : page[1]} · Stock Trends`; const drawn = PAGES[id](arg); if (!e) return;
   const main = $('#main'), place = () => { scrollTo(0, was?.y || 0); (was?.to && $$('a', main).find(a => a.getAttribute('href') === was.to && a.offsetParent) || main).focus({ preventScroll: true }); }; place(); if (id !== 'company') $('#told').textContent = [page[1], $('[data-panel]:not([hidden]) .tabs [aria-current]')?.textContent].filter(Boolean).join(', ');
   // A page that was still loading has its height only now. Whoever has moved on in the meantime stays where they are.
   if (was) Promise.resolve(drawn).then(() => { if (me === turns && [main, document.body].includes(document.activeElement)) place(); }, () => {});

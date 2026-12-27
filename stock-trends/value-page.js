@@ -20,6 +20,8 @@ export function worthCards({ list, last }) {
   const tone = k => { const p = above(list, k, last[k]); return p >= 0.9 ? 'warn' : p <= 0.25 ? 'good' : ''; };
   return [['Stock market to GDP', whole(last.ratio), tone('ratio'), `${name(last.q)}, ${standing(list, 'ratio')}`], ['Price to ten years of profits', last.years.toFixed(1), tone('years'), `${name(last.q)}, ${standing(list, 'years')}`]];
 }
+/** Whether shares cost more against GDP than in nine of ten quarters. */
+export const dear = ({ list, last }) => above(list, 'ratio', last.ratio) >= 0.9;
 export const worthSentence = ({ list, last }) => `At the end of ${name(last.q)} all public shares together cost ${whole(last.ratio)} of a year’s GDP, ${standing(list, 'ratio')}.`;
 
 /** `closes` are the last year's closes of the S&P 500, to carry the last quarter forward to today. */
