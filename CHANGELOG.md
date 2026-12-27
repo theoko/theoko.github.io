@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 4.70.0 (2026-12-27)
+
+- Supportbot goes through a contract before you sign it: a lease, a job, work for a client, a loan, a sale, a membership or a promise of secrecy, in English or Greek. Open the file and press “Before you sign it”, or ask “what should I look out for?” or «τι να προσέξω;».
+- It shows what deserves a second look, each with its sentence and place: a contract that goes on by itself, a price that one side may change alone, a penalty, money that does not come back, an empty space, limits after you leave a job, and others.
+- It works out what follows from the figures: the end, the last day for notice, the cost over the whole time, instalments that do not add up to the loan, an end before the beginning, a number that differs in words and in figures. The dates can go into your calendar.
+- It lists what such a contract usually settles and was not found in this one, and writes the questions for the other side as a message that you can change and copy. Nothing is sent.
+- The page is there in English and in Greek whatever the language of the contract, and it can be printed. It says itself that it goes by words, can miss something and is no legal advice.
+- A made-up lease is there to try it with.
+- Claude has a new tool for the documents of your folder, look_over_contract, which does the same.
+
 ## 4.69.0 (2026-12-27)
 
 - Greece news sites has a new page, “Tell the papers”, for a club, a school or a theatre with something to announce. Write a town, an island or a prefecture, and it shows which sites of the list write about that place, then the ones around it, those with your subject and the large ones.
