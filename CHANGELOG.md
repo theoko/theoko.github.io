@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 4.57.0 (2026-12-27)
+
+- Filing search holds a text about a company against its report. Paste an article, a post or what an AI wrote, or write one sentence such as “net sales rose 3.6% to $1.2 billion”, and the page shows which numbers are the same in the report, which differ, with what the report has instead, and which it could not check.
+- It tells a number of the year before, of another length of time, a right number with the wrong direction, and a part of the business taken for the whole. “Sales fell”, “sales were flat” and “29.5% of sales” are checked too, in English and Greek.
+- What analysts expected, the price of the share, another currency and adjusted numbers are named as such and not called wrong. Neither is an amount that is something else than the line beside it, such as a charge or a new loan.
+- A question such as «πόσα είναι τα έσοδα από υπηρεσίες;» finds the part of the sales that it names.
+
 ## 4.56.0 (2026-12-27)
 
 - teddyOS reads what your bills, invoices and receipts say. Ask “how much did I pay for electricity in 2025”, “invoices over 500” or «έξοδα ανά μήνα», and it adds up the totals of the papers in your folder, each money apart, with the file and the line of every sum. A copy of a paper counts once, and papers without a total are listed too.
