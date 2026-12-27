@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 4.80.0 (2026-12-27)
+
+- tSearch searches more than Wikipedia. For a question in English it also looks through the questions that people asked on the sites of Stack Exchange, about cooking, repairs, travel, money, science and many other subjects, and shows the best rated answer to the same question, with its votes, its year and a link to it.
+- For a search in Greek it looks through the National Register of Administrative Public Services: «άδεια ερασιτεχνικής αλιείας» shows what the state asks for, with the cost, the time, the papers that everybody needs and where to apply, in Greek and with a link to the register.
+- Only a question or a procedure that is about the same thing is shown. “How to” is not answered by “whether”, and one English word is not a question.
+- The first page and the note under the results count these pages and name their sources and dates. All texts are CC BY-SA.
+
 ## 4.79.0 (2026-12-27)
 
 - Filing search shows sales, profit, margins, cash, debt and other lines over time when several reports of one company are open: each quarter, its change on the year before, the last twelve months and each year, as a chart with a table under it.
