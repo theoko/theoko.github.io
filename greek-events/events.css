@@ -7,6 +7,9 @@ html{color-scheme:light}main :is(a,button,summary,input,select,textarea){scroll-
 .quiet{appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:var(--fg);font:500 14px/1.3 var(--sans);text-align:left;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;cursor:pointer}.quiet:hover{text-decoration-color:currentColor}
 .icon{transition:transform .25s var(--ease)}[aria-expanded=true]>.icon,.ev:has(>div>[aria-expanded=true])>.icon{transform:rotate(180deg)}.icon-btn .icon,.btn .icon{transform:none}
 .tag{border:0;background:var(--raise);margin-left:4px;vertical-align:2px}.empty{display:grid;gap:16px;justify-items:center}.busy{padding:28px 0;color:var(--muted)}.small a{color:var(--fg)}.read{display:grid;gap:12px}
+/* Which day is still free: the days with something on them, each with its reason beside it. */
+.days-why{list-style:none;margin:0;padding:0;display:grid;gap:10px}.days-why li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;align-items:center}.days-why .chip{justify-content:center;padding:0 10px}.days-why span{overflow-wrap:anywhere}@media (max-width:700px){.days-why li{grid-template-columns:minmax(0,1fr)}.days-why .chip{justify-self:start;padding:0 17px}}
+
 
 /* The title is the control: the select lies unseen over the name of the city. Its own letters stay small, because its list opens in them. */
 .hello h1:focus,.head h2:focus{outline:0}.told{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.hello{padding:clamp(28px,3.6vw,52px) 0 clamp(24px,2.6vw,36px)}.sub{margin-top:18px;min-height:3.1em}
