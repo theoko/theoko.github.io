@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 4.50.0 (2026-12-27)
+
+- Greek Events answers when a feast is, for this year or another: "when is Greek Easter 2028", "tsiknopempti", «πότε είναι η Καθαρά Δευτέρα», "when is Saint Nicholas", "what is the next Greek holiday". Under the date stand the events of those days in your city.
+- It also says who celebrates: "whose name day is it today", «ποιος γιορτάζει αύριο», "name days in January", "when is Eleni's name day".
+- "When is the parade" shows the parade and not every celebration of 25 March. "Online events", "stand up comedy", "who is singing in January" and "learn Greek dancing" are understood too.
+- A search such as "bible study" that finds nothing among the events shows the classes, meetings and services at once. When only some of the words are found, the page shows what it has and names the word that is missing.
+- For "free events" the page says that the calendars hardly ever give a price.
+- The Greek words for lunch, trip, camp, blood drive, basketball and about twenty others find the English titles.
+
 ## 4.49.0 (2026-12-27)
 
 - Dev Env AI: 74 more everyday questions have an answer of their own with the commands for your system, 314 now: one test alone, a program step by step, a database or an API from a program, JSON as CSV, a .gitignore, Git LFS and submodules, the commit that broke something, signed commits, repositories on GitHub, a container that keeps restarting, a port in the firewall, Linux on a USB stick and more.
