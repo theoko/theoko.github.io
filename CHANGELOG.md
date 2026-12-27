@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 4.69.0 (2026-12-27)
+
+- Greece news sites has a new page, “Tell the papers”, for a club, a school or a theatre with something to announce. Write a town, an island or a prefecture, and it shows which sites of the list write about that place, then the ones around it, those with your subject and the large ones.
+- The page writes the text from a few answers, in Greek or in English, as your answers are. You can also put in your own.
+- It looks at the text before you send it: a weekday that does not fit its date, a day that has passed or does not exist, “tomorrow” in place of a date, no hour, no phone number or one with a digit too few, a space that was never filled in, a title in capitals.
+- “Write to it” finds the contact page of a site through Google and opens a mail in your own mail program, with the address that you put in. The page itself sends nothing. It remembers in your browser which sites you have written to.
+- The field on the main page knows more than 400 towns, islands and villages, in Greek, in English and in Greek with Latin letters. “News from Monemvasia” gave nothing before and now shows the sites of Laconia. “Where do I send a press release in Volos?” and «πώς γράφεται ένα δελτίο τύπου» have an answer.
+- Greek Events links to the page from the announcement of an event in Greece, and the page takes over what you wrote there.
+
 ## 4.68.0 (2026-12-27)
 
 - Filing search puts a whole report on one page. Three plain sentences say what sales, profit, cash and debt did. Under them stand the main lines, why the numbers moved, what may be trouble, what happened to the business and its shares, and what the company expects, each as a sentence of the report with its place.
