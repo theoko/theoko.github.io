@@ -1,10 +1,10 @@
 // Coat-check rules and state. No DOM in here, so the rules can be tested on their own.
 import { nightOf, trim } from './nights.js'; import { fits } from '../assets/lib/alike.js'; import { recall } from './ask.js';
 import { cents, entries, kinds, owes, priceOf, shut, till } from './drawer.js';
-import { known } from './guest.js'; import { nextFree, room, shelfAt } from './shelves.js'; import { hour } from './last.js';
+import { known } from './guest.js'; import { gaps, idle, nextFree, room, shelfAt } from './shelves.js'; import { hour } from './last.js';
 const b64 = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 export const newId = () => b64(crypto.getRandomValues(new Uint8Array(12)));
-export const DEFAULTS = { venue: '', hangers: 300, price: 3, currency: 'EUR', country: '30', keepPhones: false, pickup: '', until: '', kinds: [], cards: false, slip: false, float: 0 };
+export const DEFAULTS = { venue: '', hangers: 300, price: 3, currency: 'EUR', country: '30', keepPhones: false, pickup: '', until: '', skip: '', kinds: [], cards: false, slip: false, float: 0 };
 export const fresh = () => ({ v: 1, settings: { ...DEFAULTS }, night: { started: Date.now() }, items: [], past: [] });
 
 /** How the numbers of a country look after its code, where a digit too many or too few is sure to be a slip: North America, Greece and Cyprus. */
@@ -38,7 +38,7 @@ export function checkIn(st, { hanger, phone: p, name = '', note = '', pieces = 1
 export const shown = (st, ids) => each(st, ids, i => (i.shown || i.status !== 'active' ? i : { ...i, shown: true }));
 const change = (st, id, need, patch, whole) => { const it = st.items.find(i => i.id === id); if (!it) return { ok: false, error: 'unknown' }; if (need && it.status !== need) return { ok: false, error: it.status === 'collected' ? 'alreadyOut' : 'notActive', item: it }; const item = whole ? patch(it) : { ...it, ...patch(it) }; return { ok: true, item, state: { ...st, items: st.items.map(i => (i.id === id ? item : i)) } }; };
 /** A coat that is no longer waiting for anybody. The mark goes away completely, so a list that never used it stays as it was. */
-const calm = ({ want, ...i }) => i, over = (st, id, status, now) => { const r = change(st, id, 'active', () => ({ status, out: now })); if (!r.ok || !r.item.want) return r; const item = calm(r.item); return { ...r, item, state: { ...r.state, items: r.state.items.map(i => (i.id === id ? item : i)) } }; };
+const calm = ({ want, ...i }) => i, home = ({ want, lost, ...i }) => i, over = (st, id, status, now) => { const r = change(st, id, 'active', () => ({ status, out: now })); if (!r.ok || !(r.item.want || r.item.lost)) return r; const item = home(r.item); return { ...r, item, state: { ...r.state, items: r.state.items.map(i => (i.id === id ? item : i)) } }; };
 export const giveBack = (st, id, now = Date.now()) => { const it = st.items.find(i => i.id === id), r = over(st, id, 'collected', now); if (!r.ok || it.shown) return r; const item = { ...r.item, bare: true }; return { ...r, item, state: { ...r.state, items: r.state.items.map(i => (i.id === id ? item : i)) } }; };
 export const cancel = (st, id, now = Date.now()) => over(st, id, 'cancelled', now);
 /** What the coats of one ticket share: the id of the first one. A coat that hangs alone is its own ticket. */
@@ -47,7 +47,7 @@ export const partyOf = i => i.party || i.id;
 export const together = (st, i) => st.items.filter(x => partyOf(x) === partyOf(i) && x.status !== 'cancelled').sort((a, b) => a.in - b.in || a.hanger - b.hanger);
 const each = (st, ids, patch) => { const on = new Set(ids), hit = []; const items = st.items.map(i => { if (!on.has(i.id)) return i; const x = patch(i); if (x !== i) hit.push(x); return x; }); return hit.length ? { ok: true, items: hit, state: { ...st, items } } : { ok: false, error: 'alreadyOut' }; };
 /** Gives back every coat of the list that is still inside. */
-export const giveAll = (st, ids, now = Date.now()) => each(st, ids, i => (i.status === 'active' ? { ...calm(i), status: 'collected', out: now, ...(!i.shown && { bare: true }) } : i));
+export const giveAll = (st, ids, now = Date.now()) => each(st, ids, i => (i.status === 'active' ? { ...home(i), status: 'collected', out: now, ...(!i.shown && { bare: true }) } : i));
 /** Paid or not, and `how` is 'card' when it did not go into the drawer. A coat that is paid later than it came keeps the moment, because the money belongs to the night it was paid on. */
 const pay = ({ paidAt, how: _, ...i }, paid, now, how) => ({ ...i, paid, ...(paid && { paidAt: now }), ...(paid && how === 'card' && { how }) });
 /** Marks a list of coats. What is paid already keeps its moment, and only cash or card can still change. */
@@ -55,14 +55,20 @@ export const payAll = (st, ids, paid, now = Date.now(), how = '') => each(st, id
 /** What a scanned code stands for here. `coats` still hang: all that are on the ticket, or whatever hangs on the number. `gone` is the scanned coat itself when it has left before them. Null when the ticket is not from here. */
 export function opened(st, x) { if (x.kind === 'hanger') return { coats: active(st).filter(i => i.hanger === x.hanger) }; const i = st.items.find(y => y.id === x.id); return i ? { coats: together(st, i).filter(y => y.status === 'active'), gone: i.status === 'active' ? null : i } : null; }
 /** Puts coats on the list of what somebody has to bring. One that is on it already keeps its place in the line. */
-export const want = (st, ids, now = Date.now()) => each(st, ids, i => (i.status === 'active' && !i.want ? { ...i, want: now } : i));
+export const want = (st, ids, now = Date.now()) => each(st, ids, i => (i.status === 'active' && !i.want && !i.lost ? { ...i, want: now } : i));
 /** Remembers that a message to these guests was opened. Whether it was sent is known only to the app that sends it. */
 export const tell = (st, ids, now = Date.now()) => each(st, ids, i => (i.status === 'active' ? { ...i, told: now } : i));
+/** A coat that is not on its hanger. It stays on the list, nobody has to bring it any more, and who looks for it knows since when. One that is missing already keeps its moment. */
+export const lose = (st, id, now = Date.now()) => change(st, id, 'active', i => ({ ...calm(i), lost: i.lost || now }), true);
+/** It turned up. What its guest heard until now was that it is missing, so the next message is a new one. */
+export const turnUp = (st, id) => change(st, id, 'active', ({ lost, told, ...i }) => i, true);
+/** A phone number for a guest who left none. */
+export const reach = (st, id, raw) => { const p = phone(raw, st.settings.country); return p ? change(st, id, null, () => ({ phone: p })) : { ok: false, error: 'badPhone' }; };
 export const unwant = (st, ids) => each(st, ids, i => (i.want ? calm(i) : i));
 /** The list in the order the coats hang, so that one walk along the rail is enough. `first` marks the ticket that has waited longest, when there is a difference. */
 export function wanted(st) { const l = active(st).filter(i => i.want).sort((a, b) => a.hanger - b.hanger), times = l.map(i => i.want), longest = Math.min(...times), told = longest !== Math.max(...times); return l.map(i => ({ ...i, first: told && i.want === longest })); }
-/** The rail as a picture: what hangs on every number from `from` to `to`. `age` is 0 for a free one, then 1 under an hour, 2 up to three hours and 3 for longer. */
-export function slots(st, from, to, now = Date.now()) { const on = new Map(); for (const i of active(st)) on.set(i.hanger, [...(on.get(i.hanger) || []), i]); return Array.from({ length: Math.max(0, to - from + 1) }, (_, k) => { const n = from + k, coats = on.get(n) || [], hours = coats.length ? (now - Math.min(...coats.map(i => i.in))) / 36e5 : -1; return { n, coats, age: hours < 0 ? 0 : hours < 1 ? 1 : hours < 3 ? 2 : 3, want: coats.some(i => i.want) }; }); }
+/** The rail as a picture: what hangs on every number from `from` to `to`, and which ones are not in use. `age` is 0 for a free one, then 1 under an hour, 2 up to three hours and 3 for longer. */
+export function slots(st, from, to, now = Date.now()) { const on = new Map(); for (const i of active(st)) on.set(i.hanger, [...(on.get(i.hanger) || []), i]); return Array.from({ length: Math.max(0, to - from + 1) }, (_, k) => { const n = from + k, coats = on.get(n) || [], hours = coats.length ? (now - Math.min(...coats.map(i => i.in))) / 36e5 : -1; return { n, coats, age: hours < 0 ? 0 : hours < 1 ? 1 : hours < 3 ? 2 : 3, want: coats.some(i => i.want), lost: coats.some(i => i.lost), off: !coats.length && idle(st.settings, n) }; }); }
 /** Numbers in use that are higher than the hangers of the venue and on no shelf, for example a coat with a number of its own. */
 export const beyond = st => [...new Set(active(st).map(i => i.hanger))].filter(n => n > st.settings.hangers && !shelfAt(st.settings, n)).sort((a, b) => a - b);
 /** Puts a coat on another hanger. The guest's ticket opens it by its id, so it stays good, but it still says the first number: `was` keeps that one. */
@@ -142,4 +148,4 @@ export function readLink(s) {
 /** What the page was opened with. A link of ours that lost its end on the way, or got something hung on it, is { kind: 'cut' }: it does not say any more whose coat it was. */
 export const openLink = s => readLink(s) || (/^#[tdr]=/.test(s) ? { kind: 'cut' } : null);
 /** Accepts a backup only if it has the right shape. */
-export function readBackup(text) { const s = JSON.parse(text); if (s?.v !== 1 || !Array.isArray(s.items) || !Array.isArray(s.past) || !s.items.every(i => typeof i.id === 'string' && Number.isInteger(i.hanger) && ['active', 'collected', 'cancelled'].includes(i.status) && Number.isFinite(i.in))) throw new Error('shape'); return { ...fresh(), ...s, night: { started: Number.isFinite(s.night?.started) ? s.night.started : Math.min(Date.now(), ...s.items.map(i => i.in)), ...(s.night?.till && { till: entries(s.night.till) }) }, settings: { ...DEFAULTS, ...s.settings, kinds: kinds(s.settings?.kinds), until: hour(s.settings?.until) }, items: s.items.map(i => ({ note: '', pieces: 1, price: 0, out: null, ...i, name: String(i.name || ''), phone: String(i.phone || '') })) }; }
+export function readBackup(text) { const s = JSON.parse(text); if (s?.v !== 1 || !Array.isArray(s.items) || !Array.isArray(s.past) || !s.items.every(i => typeof i.id === 'string' && Number.isInteger(i.hanger) && ['active', 'collected', 'cancelled'].includes(i.status) && Number.isFinite(i.in))) throw new Error('shape'); return { ...fresh(), ...s, night: { started: Number.isFinite(s.night?.started) ? s.night.started : Math.min(Date.now(), ...s.items.map(i => i.in)), ...(s.night?.till && { till: entries(s.night.till) }) }, settings: { ...DEFAULTS, ...s.settings, kinds: kinds(s.settings?.kinds), until: hour(s.settings?.until), skip: gaps(s.settings?.skip) || '' }, items: s.items.map(i => ({ note: '', pieces: 1, price: 0, out: null, ...i, name: String(i.name || ''), phone: String(i.phone || '') })) }; }
