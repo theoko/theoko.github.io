@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 4.61.0 (2026-12-27)
+
+- Greek Events has a page for whoever organizes something, under Calendar and as "Poster and text" in every event of the list. Fill in what you know, and a poster and the text to send stand ready in English, in Greek or in both.
+- The poster comes in blue, white, terracotta or black and white, for A4 or Letter: print it, save it as a PDF, or save a picture for phones. It carries a code that opens a page with the day, a map and a button for the calendar.
+- A title in one language proposes the one in the other: "Philoptochos bake sale" gives «Πώληση γλυκών της Φιλοπτώχου». It does that only when it understands the whole title.
+- Beside the date stands what else there is: other events of your city, feast days, holidays, Great Lent and the other fasts, and how many events the same weekday of other weeks has.
+- For the organizer's own website there is a description of the event to paste, which search engines read.
+- Nothing that you write is sent anywhere. It stays in your browser, and the link of the code holds it, without your phone, email and note.
+
 ## 4.60.0 (2026-12-27)
 
 - Dev Env AI explains a command before you run it. Paste one, or ask "what does tar -xzvf do", "is it safe to run rm -rf build", "what does && mean" or «τι κάνει η εντολή chmod 755 run.sh».

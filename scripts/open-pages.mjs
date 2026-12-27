@@ -6,6 +6,8 @@
 import fs from 'node:fs'; import http from 'node:http'; import os from 'node:os'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const PAGES = ['/', '/stock-trends/', '/0dte/', '/greek-events/', '/dev-env-ai/', '/tsearch/', '/getmycoat/', '/argus/', '/filing-search/', '/greece-news-sites/', '/supportbot/', '/teddyos/'];
+/** Pages of an app that stand in a file of their own and that no link with a # leads to. The invitation is that of a made-up dance. */
+export const MORE = ['/greek-events/announce.html', '/greek-events/invite.html#MR9ib3N0b24fRXhhbXBsZSBkYW5jZR8fHx8yMDk5MDEwMg'];
 const TABS = 4, EACH = 100, LONGEST = 15000, STILL = 700, PHONE = 390;
 /** Words that only a mistake writes, each with what stands around it. */
 export function slips(text) { return [...text.matchAll(/\bNaN\b|\bundefined\b|\[object \w+\]|\bInvalid Date\b|\bInfinity\b/g)].map(m => text.slice(Math.max(0, m.index - 40), m.index + 50).replace(/\s+/g, ' ').trim()); }
@@ -59,7 +61,7 @@ async function look(b, url, origin) {
 }
 
 async function main(asked) {
-  const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), s = await serve(root), origin = `http://127.0.0.1:${s.address().port}`, b = await browser(), todo = (asked.length ? asked : PAGES).map(p => ({ url: origin + p, deep: !asked.length })), seen = new Set(todo.map(t => t.url)), count = {}, broken = [], odd = []; let busy = 0, done = 0;
+  const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), s = await serve(root), origin = `http://127.0.0.1:${s.address().port}`, b = await browser(), todo = [...(asked.length ? asked : PAGES).map(p => ({ url: origin + p, deep: !asked.length })), ...(asked.length ? [] : MORE).map(p => ({ url: origin + p, deep: false }))], seen = new Set(todo.map(t => t.url)), count = {}, broken = [], odd = []; let busy = 0, done = 0;
   try {
     await Promise.all(Array.from({ length: TABS }, async () => {
       while (todo.length || busy) {
