@@ -6,52 +6,6 @@ X-WR-CALNAME:Greek events: Sydney
 X-WR-TIMEZONE:Australia/Sydney
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:z5dohs-32d32r@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T200000Z
-DTEND:20261226T230000Z
-SUMMARY:Sunday after Nativity Saint Stephanos the Protomartyr\, Matins and
-  Divine Liturgy
-LOCATION:Belmore
-DESCRIPTION:Parish of All Saints
-URL:https://www.allsaints.com.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:109jwkh-17g7kyf@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T203000Z
-DTEND:20261227T000000Z
-SUMMARY:Matins and Divine Liturgy | The Lord's Day Sunday
-DESCRIPTION:Bilingual Booklets here: https://dcs.goarch.org/goa/dcs/servic
- esindex.html 1. Go to the index and pick the date. 2. Pick the service...
-  e.g. Vespers\, Matins\, Liturgy... 3. Pick the bilingual option... GR-EN
-  View 4. Sometimes there are various versions... norma\nGreek Orthodox Ch
- ristian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:q2u64f-jox9y3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T203000Z
-DTEND:20261226T233000Z
-SUMMARY:Sunday after Christmas Stephanos Protomartyr\, Matins and Divine L
- iturgy
-LOCATION:Wicks Lane\, Kogarah
-DESCRIPTION:Greek Orthodox Parish and Community of Kogarah
-URL:https://kogarahgreekorthodox.org.au/
-END:VEVENT
-BEGIN:VEVENT
-UID:1xnzpis-kmy4ni@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T203000Z
-DTEND:20261227T000000Z
-SUMMARY:Sunday After Nativity\, First Martyr Stephanos\, Matins\, Divine L
- iturgy
-LOCATION:Parramatta
-DESCRIPTION:Greek Orthodox Parish of St Ioannis
-URL:https://stioannis.org/church-services-english/
-END:VEVENT
-BEGIN:VEVENT
 UID:1g2ysxk-1lzohvo@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261229T073000Z
