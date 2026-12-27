@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.67.0 (2026-12-27)
+
+- teddyOS shows how a folder would look tidied up. “Sort my downloads by kind”, “organize my photos by month”, “move all PDFs to Papers” and «βάλε τις φωτογραφίες σε φακέλους ανά έτος» give a plan: which file goes into which folder, before anything moves.
+- It gives new names to many files at once: by the day and the time a photo was taken, with a number, in small letters, without spaces, or with one word in place of another. The old name stands under the new one.
+- The page still only reads your files. For the change it writes a script for Mac and Linux, or lines for PowerShell on Windows, that you run yourself. They delete nothing, write over nothing and can be taken back.
+- Files of a program or a project stay where they are, a photo stays with its short film and with what an editor wrote beside it, and a folder that is there already is used under its own name.
+- The day of a photo comes from the camera, or else from its name. The last change of a file counts only when you say so, and the page says how many days came from where.
+
 ## 4.66.0 (2026-12-27)
 
 - Argus answers a new question about the results of a search, “What do they say?”. It picks whole sentences from the summaries of the papers and puts them under three headings: what they found, what made no difference and what is still open. Each has a link to its paper, the date and how often it was cited.
