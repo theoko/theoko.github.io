@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.80.0 (2026-12-27)
+
+- Greece news sites has a page where you paste a message that somebody sent you: an SMS from the post or the bank, a mail, a story that goes round. It says whether that has the marks of a scam or of a rumour, in English and in Greek, and shows them in the text.
+- It compares the links, mail addresses and phone numbers of the message with those of whom it says it is from, for 34 senders such as ELTA, ACS, the tax office and the banks of Greece, and for the 347 news sites of the list.
+- It says what to do now, also for somebody who already pressed the link or paid, and writes an answer to send back. The story can be looked for at fact-checkers and in the news.
+- A message that is pasted into the field of the first page leads there, and it is not written into the address of the page any more.
+- tSearch says what to do after a scam and where to report one, and answers “is this news true”, “how to spot fake news”, «έπεσα θύμα απάτης τι κάνω», «πού καταγγέλλω απάτη» and «είναι αλήθεια αυτή η είδηση».
+
 ## 4.79.0 (2026-12-27)
 
 - Filing search shows sales, profit, margins, cash, debt and other lines over time when several reports of one company are open: each quarter, its change on the year before, the last twelve months and each year, as a chart with a table under it.

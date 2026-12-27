@@ -4,6 +4,7 @@ import { GROUPS, filter, moves } from './logic.js';
 import { MOST, find, flat, higher } from './site.js';
 import { overall, tell } from './whole.js';
 import { ABOUT, REGION, WHERE, WHOLE, answerPress } from '../tsearch/press.js';
+import { checking } from './checking.js';
 import { telling, told } from './telling.js';
 import { townIn } from './towns.js';
 import { fold } from '../tsearch/figures.js';
@@ -85,6 +86,7 @@ function sides(all, o, s) {
  * The rows that fit, in the order of the list: { rows, q, place }. o is what filter() of logic.js takes, and the text is read by wish(). `place` is the one that was looked at, which is the region when the place itself has no site.
  */
 export function fits(all, o) {
+  if (!o.bare && !find(all, o.text)) { const m = checking(o.text); if (m) return { rows: all, q: { el: m.el, asked: true, post: m }, place: '' }; }
   const post = !o.bare && !find(all, o.text) && telling(o.text, s => named(all, tidy(s))); if (post) { const a = told(all, post); return { rows: a.rows, q: { el: post.el, asked: true, post: a }, place: '' }; }
   const f = fitted(all, o), far = !o.bare && !f.rows.length && !(f.q?.place || f.q?.big) && townIn(o.text); if (!far) return f;
   // A town that no name has in it: "news from Monemvasia" are those of Laconia.

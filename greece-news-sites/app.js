@@ -8,6 +8,7 @@ import { close, fits, say } from './ask.js';
 import { filter, groupName, hostOf, month, moves, ranked, regions, since, table } from './logic.js';
 import { withFacts } from './facts.js';
 import { isLinks, linksOf, whose } from './links.js';
+import { hand, isMessage, unread } from './checking.js';
 import { linksBox, verdict } from './links-box.js';
 import { kept, mine, toggle } from './mine.js';
 import { picksOf } from './site.js';
@@ -17,6 +18,8 @@ const FILES = 'https://raw.githubusercontent.com/InternetHealthReport/crux-top-l
 let data = null, rows = [], list = [], share = null, report = null, picks = [];
 /** What the front shows, the address it wrote, and where somebody was in the list when a site was opened. */
 let shown = '', at = '', left = 0, pressed = null, typing = 0;
+/** A whole message stands in the field: it is not written into the address. */
+let pasted = false;
 const picked = () => ({ text: $('#text').value, place: $('#place').value, about: $('#about').value, sure: $('#sure').checked });
 
 /** A name opens its page here. The site itself opens from its address, see outside(). */
@@ -43,13 +46,19 @@ const greek = text => Boolean(tongue(text)) || /^el/.test(navigator.language);
 const tell = el => r => say(rows, data, fits(rows, { text: `${el ? 'τι είναι το' : 'what is'} ${r.domain}` }))?.lines || [];
 /** The links of a message, each with whose address it is. The names below are then those of the sites it leads to, or all of them. */
 function links(text) { const box = $('#answer'), el = greek(text), got = new Set(linksOf(text).map(l => whose(l, rows)).filter(w => w.kind === 'site').map(w => w.site)); box.hidden = false; box.lang = el ? 'el' : 'en'; fill(box, linksBox(text, rows, { el, tell: tell(el), show, lookup })); return got.size ? rows.filter(r => got.has(r)) : rows; }
+/** Under what the links say, or instead of "no site fits": the way to the page that reads the whole message. */
+function message(text, sent) {
+  const box = $('#answer'), el = greek(text), t = (en, gr) => (el ? gr : en); if (!sent) { box.hidden = false; box.lang = el ? 'el' : 'en'; fill(box); }
+  box.append(h('p', sent ? {} : { class: 'lead' }, sent ? t('There is more than a link in it.', 'Δεν έχει μόνο ένα link.') : t('This reads like a message, not like a search.', 'Αυτό μοιάζει με μήνυμα, όχι με αναζήτηση.')), h('div', { class: 'row' }, h('a', { class: 'btn', href: 'message.html', onclick: () => { hand(text); } }, t('Check the whole message', 'Έλεγξε όλο το μήνυμα'))));
+}
 /** A question gets its answer above the names, in the language it was asked in. */
 function answer(f) { const box = $('#answer'), r = say(rows, data, f); box.hidden = !r; box.lang = f.q?.el ? 'el' : 'en'; fill(box, r && answerBox(r, { el: f.q.el, show, write, lookup })); }
 /** The sites that were kept, above all others while nothing is asked: a press opens the site itself. */
 function top(plain) { const l = plain ? mine(rows) : []; $('#mine').hidden = !l.length; fill($('#mine'), l.length > 0 && [h('h2', {}, 'Yours'), h('div', { class: 'row' }, l.map(r => outside(r, r.name, 'btn')))]); }
 function keep(r) { const l = toggle(r.domain); toast(!l ? 'This browser does not save anything, so nothing was kept.' : l.includes(r.domain) ? `${r.name} is at the top of the list now, in this browser only.` : `${r.name} is no longer at the top.`); shown = ''; }
 function front(o) {
-  const own = new Set(kept()); for (const r of rows) r.kept = own.has(r.domain); const sent = isLinks(o.text, rows), f = sent ? { rows: links(o.text) } : fits(rows, o), l = list = f.rows, m = moves(l), n = f => nf(l.filter(f).length); if (!sent) answer(f); top(!o.text.trim() && !o.place && !o.about); hang(l);
+  const own = new Set(kept()); for (const r of rows) r.kept = own.has(r.domain); const sent = isLinks(o.text, rows), long = sent && isMessage(o.text); let f = sent ? { rows: links(o.text) } : fits(rows, o); const odd = !sent && unread(o.text, f); pasted = sent || odd; if (odd) f = { rows };
+  const l = list = f.rows, m = moves(l), n = f => nf(l.filter(f).length); if (!sent) answer(f); if (odd || long) message(o.text, sent); top(!o.text.trim() && !o.place && !o.about); hang(l);
   $('#told').textContent = l.length < rows.length ? (f.q?.el ? `${nf(l.length)} από ${nf(rows.length)} sites` : `${nf(l.length)} of ${many(rows.length, 'site')}`) : many(l.length, 'site'); $('#told').className = l.length < rows.length ? '' : 'all'; for (const id of ['save', 'said', 'how']) $('#' + id).hidden = !l.length;
   fill($('#said'), `${many(l.length, 'news site')}: ${n(r => r.group === 1)} in the top 1,000, ${n(r => r.place)} about one town or region. “Top 1,000” means the 1,000 most opened sites of any kind in Greece in ${named(data.month)}.`);
   fill($('#rows'), l.length > 0 && dataTable(COLS, l, { limit: 50 }));
@@ -59,7 +68,7 @@ function draw(step = false) {
   if (!data) return; const o = picked(), key = JSON.stringify(o), one = picks.length > 0, was = $('#front').hidden; if (key !== shown) { front(o); shown = key; }
   if (one) { if (!was) { left = scrollY; pressed = document.activeElement; } fill($('#site'), siteView(rows, data, picks, { set: show, link, toast, keep, isKept: r => kept().includes(r.domain) })); }
   $('#front').hidden = one; $('#one').hidden = !one; if (one) $('#front').classList.add('still'); else if (was) { scrollTo(0, left); if (pressed?.isConnected) pressed.focus({ preventScroll: true }); }
-  const q = String(new URLSearchParams(Object.entries({ q: isLinks(o.text, rows) ? '' : o.text.trim(), place: o.place, about: o.about }).filter(x => x[1]))), to = [q, one && 'site=' + picks.map(r => r.domain).join(',')].filter(Boolean).join('&');
+  const q = String(new URLSearchParams(Object.entries({ q: pasted ? '' : o.text.trim(), place: o.place, about: o.about }).filter(x => x[1]))), to = [q, one && 'site=' + picks.map(r => r.domain).join(',')].filter(Boolean).join('&');
   if (to !== location.search.slice(1)) history[step ? 'pushState' : 'replaceState'](null, '', to ? '?' + to : location.pathname); at = location.search; document.title = one ? `${picks.map(r => r.name).join(', ')}: Greece news sites` : TITLE;
   // From the page of a site these lead back to the list with the same choice.
   for (const a of $$('#parts a')) a.href = (q ? '?' + q : './') + a.hash; $('#back').href = q ? '?' + q : './';
