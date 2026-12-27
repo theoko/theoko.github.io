@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.76.0 (2026-12-27)
+
+- 0DTE shows what the same trades would have made with an option that ends that day: a call after a break up, a put after a break down. The new tab “With an option” compares four strikes, kept to 4:00 PM or sold where the rule gets out, and says how dear an option may be before the average trade loses.
+- No exchange has old prices of such options for this page. Each price comes from a formula and from how far the price went in the same hours of the 20 sessions before, and the page says so. Two fields change how dear the options are and what trading them costs.
+- The question field answers about them in English and Greek: “What if I buy calls instead?”, “Which strike is best?”, “How often does the option expire worthless?”, “πόσο χάνει το option από τον χρόνο”. It explains a call, a put, at the money, delta, theta, implied volatility and the premium.
+- It also tells when the stop, the target and the losses usually come, how far the price goes after a break, and whether noon turns the day: “How often does it hit the target before noon?”, “πόσο μακριά πάει μετά το σπάσιμο”.
+- “What if I trade twice a day” was read as a span of one day, and «δεύτερη συναλλαγή» as Monday. Both say now that the rule takes one trade a day.
+
 ## 4.75.0 (2026-12-27)
 
 - tSearch has 32 ready texts for emails and messages, in English and in Greek: a leave request, a sick day, a refund, a complaint about a flight, repairs in a rented home, a reminder about an unpaid invoice, a note to a professor, an invitation to a christening and more. Search “leave request email” or “αίτηση άδειας”, fill in the blanks, and copy it or open it in your email.

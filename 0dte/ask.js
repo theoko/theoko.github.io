@@ -1,6 +1,6 @@
 // Plain words to the backtest: "only shorts with a stop of 0.3%", "which weekday is best?", in English and Greek. What a text sets and asks, and what the results say to it. No DOM.
 import { plain } from '../assets/lib/alike.js';
-import { asked as habit, told as habitTold } from './ask-habits.js';
+import { asked as habit, told as habitTold } from './ask-habits.js'; import { leaving, left } from './ask-exits.js'; import { optional, swapped } from './ask-instead.js';
 import { DRY, answer, dry, more } from './ask-more.js'; import { heard, named as before, tell } from './ask-prior.js';
 import { summarize } from './engine.js';
 import { exitMap, readMap } from './exits.js';
@@ -76,16 +76,21 @@ const OTHER = /\b(?:spx|spy|s ?(?:&|and)? ?p ?500|s ?& ?p|es futures|nasdaq|qqq|
 export function wish(text, now = {}) {
   let s = ` ${plain(text).replace(/[’‘]/g, "'").replace(/[;?!«»"“”()]/g, ' ').replace(/(?<![\d.,])([1-9]\d{0,2})((?:[.,]\d{3})+)(?![\d%]|[.,]\d| ?%)/g, (x, a, b) => a + b.replace(/[.,]/g, '')).replace(/,(?!\d)/g, ' ').replace(/(\d)\.(?!\d)/g, '$1 ').replace(/\s+/g, ' ').trim()} `; const el = /[α-ω]/.test(s), set = {}, o = { now }; let all = s; if (!/\p{L}|\d ?: ?1(?!\d)|(?<!\d)20[12]\d(?!\d)/u.test(s)) return null;
   // What the days themselves do is no question about the rule: "the first 30 minutes" sets no range there, and "yesterday's high" is no date.
-  let m; const own = more(s)?.ask === 'term' ? null : habit(s); if (own) {
+  // When a stop comes and whether noon turns the day are read before that: "the target before noon" is about the clock too, and would set how late the rule may get in.
+  const gone = more(s)?.ask === 'term' ? null : leaving(s);
+  let m; const own = gone || more(s)?.ask === 'term' ? null : habit(s); if (own) {
     for (const [k, r, f] of SETS) if (k === 'market' && !set.market && (m = re(r).exec(s))) set.market = f(m, o); const other = set.market ? null : OTHER.exec(s)?.[0];
     return { ask: other ? 'other' : 'habit', other, habit: own, el, set, small: {}, days: [], only: null, date: null, back: own.back, period: own.back || ['yester', 'streak'].includes(own.key) ? null : month(s), changes: Object.keys(set).length > 0 };
   }
   // What came before the day is read first and taken out: "above the 20 day average" would be a span of time, and "yesterday was red" a date.
   const prior = more(s)?.ask === 'term' ? null : heard(s, left => SETS.some(([, r]) => re(r).test(left))); if (prior) { s = all = prior.rest; if (prior.set) set.prior = prior.set; }
+  // Options come next: "an option that costs 10% more" would be a fee, and "$100 of calls" the size of a trade.
+  const instead = more(s)?.ask === 'term' ? null : optional(s); if (instead) s = all = instead.rest;
+  if (gone && !instead) s = all = gone.rest;
   const cut = m => { s = s.replace(m[0], ' '); };
   let only = null, back = null, ratio = null; const days = [], small = {};
   if (/\bstrict(?:er)?\b|(?<!\p{L})αυστηρ\p{L}*/u.test(s)) set.preset = 'strict'; if (/\b(?:reset|default|original|start over)\b|(?<!\p{L})αρχικ\p{L}*|(?<!\p{L})επαναφορα/u.test(s)) set.preset = 'plain';
-  const way = when(all) ? null : onTheWay(() => s, cut);
+  const way = instead || when(all) ? null : onTheWay(() => s, cut);
   // "How does it do on news days" asks. "Skip news days" sets.
   for (const [k, r, f] of SETS) { if (set[k] !== undefined) continue; if ((m = re(r).exec(s))) { const v = f(m, o), pair = r === SETS[0][1], exit = k === 'stop' || k === 'target'; if (pair) ratio = num(m[1]); else if (exit && v < 0.05) small[k] = v; if (v === undefined || typeof v === 'number' && (!Number.isFinite(v) || (exit && (v < 0.05 || v > NEVER)))) continue; set[k] = v; cut(m); if (k === 'target' && !pair) ratio = null; } }
   // The same words can belong to a question: "5 to 1 leverage" is no target, and "small ranges or large ones" no limit.
@@ -100,13 +105,13 @@ export function wish(text, now = {}) {
   if (set.share !== undefined) { const size = set.size ?? now.size, once = /round[- ]?trip|in all|in total|altogether|(?:per|each|a|every) trade|συνολικα|(?:ανα|καθε|τη) συναλλαγη/.test(all); if (set.cost === undefined && size > 0 && set.share <= 10) { set.cost = +(size * set.share / 100 * (once ? 1 : 2)).toFixed(2); o.fee = { share: set.share, once }; } else if (set.cost === undefined && !(size > 0)) small.fee = set.share; delete set.share; }
   if ((m = re(`${B}(?:(?:the )?(?:last|past|over|for|go back|τελευται\\p{L}*|για) )?(\\d+|one|two|three|four|five|six|a|ενα|δυο|τρια|τρεισ|τεσσερ\\p{L}*|πεντε|εξι)? ?(days?|weeks?|months?|years?|μερεσ|ημερεσ|εβδομαδα|εβδομαδεσ|μηνεσ|μηνα|χρονια|χρονο|χρονοσ|ετη|ετοσ)${E}`).exec(s)) && (m[1] || /last|past|τελευται/.test(m[0]))) { back = Math.round((COUNT[m[1]] ?? +(m[1] || 1)) * UNITS.find(([r]) => r.test(m[2]))[1]); cut(m); }
   else if ((m = /\b(?:all (?:the )?(?:data|history|years)|longest (?:history|period|time)|as far back as possible)\b|ολα τα (?:χρονια|δεδομενα)/u.exec(s))) { back = SPANS.at(-1); cut(m); }
-  if (extra?.lose) delete set.size; if (extra?.single) back = null;
+  if (instead && set.size !== undefined) { instead.stake = set.size; delete set.size; } if (extra?.lose) delete set.size; if (extra?.single) back = null;
   for (const x of s.matchAll(new RegExp(`${B}${DAY}${E}`, 'gu'))) { const d = dayOf(x[1]); if (d >= 0 && !days.includes(d)) days.push(d); }
   if (days.length) only = !re(`${DROP}${THE} ?${DAY}`).test(s);
   const date = when(all), period = date || back ? null : month(s), both = /btc|bitcoin|μπιτκοιν/.test(all) && /\b(?:eth|ether|ethereum)\b|ιθεριουμ|αιθερ/.test(all), other = both ? 'both' : !set.market && OTHER.exec(all)?.[0] || null; if (both) delete set.market;
   const kind = /\bfed\b|fomc|interest rates?|επιτοκι/.test(all) ? 'fed' : /\bcpi\b|inflation|πληθωρισμ/.test(all) ? 'cpi' : /\bjobs\b|payrolls?|απασχολησ/.test(all) ? 'jobs' : null, asked = k => ASKS.find(([x]) => x === k)[1].test(all), some = Object.keys(set).length > 0;
-  const ask = extra?.ask === 'term' ? 'term' : prior?.kind ? 'prior' : other ? 'other' : way ? 'way' : extra ? extra.ask : asked('ways') ? 'ways' : asked('future') ? 'future' : date ? 'date' : days.length ? 'days' : kind && !set.news ? 'newsdays' : ASKS.find(([k, r]) => r.test(['newsdays', 'total', 'count', 'avg'].includes(k) ? s : all) && !(k === 'newsdays' && set.news))?.[0] ?? (some || back || period || Object.keys(small).length ? 'total' : null);
-  return ask ? { ...(extra?.ask === ask && extra), prior: prior?.kind ? { kind: prior.kind, side: prior.side, both: prior.both, days: prior.days, size: prior.size, often: prior.often, row: prior.row, el } : null, average: prior?.days && prior.days !== 20 ? prior.days : null, el, set, small, ask, fee: o.fee || null, way: road, days, only, date, back, period, kind, other, euro: /€|euros?\b|ευρω/.test(all) && set.size != null, changes: some } : null;
+  const ask = extra?.ask === 'term' ? 'term' : instead ? (other ? 'other' : 'instead') : prior?.kind ? 'prior' : other ? 'other' : gone && !days.length && !date ? 'leaving' : way ? 'way' : extra ? extra.ask : asked('ways') ? 'ways' : asked('future') ? 'future' : date ? 'date' : days.length ? 'days' : kind && !set.news ? 'newsdays' : ASKS.find(([k, r]) => r.test(['newsdays', 'total', 'count', 'avg'].includes(k) ? s : all) && !(k === 'newsdays' && set.news))?.[0] ?? (some || back || period || Object.keys(small).length ? 'total' : null);
+  return ask ? { ...(extra?.ask === ask && extra), instead, leaving: gone, prior: prior?.kind ? { kind: prior.kind, side: prior.side, both: prior.both, days: prior.days, size: prior.size, often: prior.often, row: prior.row, el } : null, average: prior?.days && prior.days !== 20 ? prior.days : null, el, set, small, ask, fee: o.fee || null, way: road, days, only, date, back, period, kind, other, euro: /€|euros?\b|ευρω/.test(all) && set.size != null, changes: some } : null;
 }
 /** A month or a year in a text: { y?, m? }. "May" alone could be the verb, so a month needs a word before it or a year behind it. */
 function month(s) {
@@ -168,6 +173,8 @@ export function reply(w, all, { cfg, before = null, days = null, today, step = 5
   if (!rows.length) return out([L('There are no prices of those days here.', 'Δεν υπάρχουν εδώ τιμές εκείνων των ημερών.'), all.length > 0 && from()]);
   if (ask === 'future') return out([L('Nobody knows what the price does next, and this page does not guess.', 'Κανείς δεν ξέρει τι θα κάνει η τιμή, και αυτή η σελίδα δεν μαντεύει.'), L(`It shows what the rule did on past days: it ${did(s.total)} in ${trades(s.trades)}. This is research, not advice.`, `Δείχνει τι έκανε ο κανόνας σε περασμένες ημέρες: ${did(s.total)} σε ${trades(s.trades)}. Είναι έρευνα, όχι συμβουλή.`)]);
   if (!t.length) return out([L(`The rule never traded ${onDays(rows.length)}.`, `Ο κανόνας δεν έκανε καμία συναλλαγή ${onDays(rows.length)}.`), L('Nothing broke out in time, or the filters skipped every day.', 'Καμία τιμή δεν έσπασε εγκαίρως το εύρος, ή τα φίλτρα παρέλειψαν όλες τις ημέρες.')]);
+  if (ask === 'leaving') return left(w, { L, t, s, days, cfg, step, figures: figures(el), out, few, did, at });
+  if (ask === 'instead') return swapped(w, { L, t, days, cfg, figures: figures(el), out, few });
   const told = answer(w, { L, t, s, rows, cfg, days, run: again, figures: figures(el), out, few, did, trades, each, differ, date, at, step, span, summarize }); if (told) return told;
   const name = d => DAYS[d][el ? 1 : 0], worst = l => Math.min(...l.map(r => r.dollars));
   if (ask === 'days') {
