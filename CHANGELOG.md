@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 4.81.0 (2026-12-27)
+
+- Supportbot puts two to six papers side by side: quotes for a job, job offers, leases, loans or memberships, in English and in Greek. Each has a column with its price, dates and terms, and the sentence that says it.
+- The price of a quote is told with the tax, also when the paper gives it without. The lowest price, the earliest start, the least in advance and the longest guarantee are marked, but only when the papers can be compared. A quote whose lines do not add up to its total is named.
+- It says what one paper leaves out that another settles, and writes the message that asks for it. A question of your own is put to all of them at once. The table can be saved for Excel or printed.
+- With several files open, “which one is cheaper?” and «ποια είναι η πιο φθηνή;» lead there.
+- A quote has its own page “Before you accept it”, as a contract has.
+- Short lines such as “Hours: 38 per week” and the rows of a table in a PDF, Word or OpenDocument file are read one by one, not as one long sentence. Amounts such as 1 500,00 €, 5.400,-- € and US$ 5,400 are understood.
+- tSearch says how to compare quotes and job offers, and «σύγκριση προσφορών» leads to the new page.
+
 ## 4.80.0 (2026-12-27)
 
 - Greece news sites has a page where you paste a message that somebody sent you: an SMS from the post or the bank, a mail, a story that goes round. It says whether that has the marks of a scam or of a rumour, in English and in Greek, and shows them in the text.

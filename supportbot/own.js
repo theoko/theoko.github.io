@@ -1,6 +1,6 @@
 // Documents of the visitor as a documentation that supportbot can ask: Markdown, reStructuredText, AsciiDoc, Jupyter and web pages with their code, PDF, Word, PowerPoint, Excel, CSV, OpenDocument and EPUB. Tables come as rows that can be counted as well. No DOM and no network.
 import { parseCsv } from '../assets/lib/csv.js';
-import { FileError, LIMIT, gridOf, letters, readFile } from '../tsearch/files.js';
+import { BREAK, FileError, LIMIT, gridOf, letters, readFile } from '../tsearch/files.js';
 import { chapters, sections } from './docs.js';
 import { MARKUP, asMarkdown } from './markup.js';
 import { fromCsv, fromGrid, separator, textOf } from './table-read.js';
@@ -31,6 +31,12 @@ export function markdownOf(html) {
   const text = s.split(/\n\s*\n/).map(p => { const at = /^\s*\u0000(\d+)\u0000\s*$/.exec(p); if (at) return kept[+at[1]]; const li = p.includes('\u0001'), t = line(p.replace(/\u0001/g, '')); return t && (li ? `- ${t}` : t.replace(/^(#|[-*+] |\d+[.)] |>)/, '\u200b$1')); }).filter(Boolean).join('\n\n'); return { title, text };
 }
 
+/** "Price: 500 €" with "Start: Monday" on the next line are two things, though no empty line parts them. Two such lines together, two that end in an amount, or one below a short line get one. A program and the lines of a table stay as they are. */
+const LABEL = /^ {0,3}(?:\*\*|__)?\p{Lu}[^:.!?|]{1,45}:(?:\*\*|__)?\s+\S/u, SUM = /^ {0,3}[^\s#>|*+-].{1,60}\s(?:[€$£]\s?\d[\d.,]*|\d[\d.,]*\s?(?:[€$£]|euros?|ευρώ))\s*$/iu;
+export function apart(text) {
+  const l = text.split(/\r?\n/), out = []; let code = false, was = false; const row = l.map(x => { if (/^\s*(?:`{3,}|~{3,})/.test(x)) code = !code; return !code && (LABEL.test(x) || SUM.test(x)); }), run = row.map((x, i) => x && (row[i - 1] || row[i + 1] || (LABEL.test(l[i]) && l[i - 1]?.trim().length < 45 && !/[,;:-]\s*$/.test(l[i - 1]))));
+  l.forEach((x, i) => { if (out.length && out.at(-1).trim() && x.trim() && (run[i] || (was && !/^\s*[\p{Ll}(]/u.test(x)))) out.push(''); out.push(x); was = !!run[i]; }); return out.join('\n');
+}
 /** The signs that begin a point of a list. In a PDF the points of a list often stand in one paragraph. */
 const BULLET = /^(?:[•●○▪▫■◦‣⁃∙·✓✔➢➔*–-]|\uf0b7|\uf0a7)\s+/, POINTS = /\s+(?=[•●▪■◦‣⁃✓✔➢\uf0b7\uf0a7]\s+)/;
 /** What readFile gave for a document as sections: one for each heading, and one for each page where there are none. A long part is cut at a page. */
@@ -38,18 +44,18 @@ export function parts(path, r) {
   const out = []; let cur = null; const named = new Set(['pptx', 'odp']).has(r.kind) ? 'Slide' : 'Page';
   for (const d of r.docs) {
     const head = flat(d.t || ''), size = d.b.length; if (!cur || r.list || cur.head !== head || (cur.size + size > LONG && (d.p !== cur.page || cur.size > 2 * LONG)) || (!head && d.p !== cur.page)) out.push(cur = { path, title: r.title, head, page: d.p || 0, named, id: '', size: 0, blocks: [] });
-    cur.size += size; for (const p of d.b.split('\n').flatMap(x => x.split(POINTS))) { const t = p.trim(), li = BULLET.test(t); if (/[\p{L}\p{N}]/u.test(t)) cur.blocks.push({ kind: li ? 'li' : 'p', text: li ? t.replace(BULLET, '') : t }); }
+    cur.size += size; for (const p of d.b.split('\n').flatMap(x => x.split(POINTS))) { const t = p.trim(), li = BULLET.test(t) || t.includes(' · '); if (/[\p{L}\p{N}]/u.test(t)) cur.blocks.push({ kind: li ? 'li' : 'p', text: li ? t.replace(BULLET, '') : t }); }
   }
   const many = out.length > 8, seen = new Map(); return out.filter(s => s.blocks.length).map(({ head, size, ...s }, i) => { const n = (seen.get(head) || 0) + 1; seen.set(head, n); return { ...s, heading: head ? (n > 1 && !s.page && !r.list ? `${head} (${n})` : head) : s.page ? `${named} ${s.page}` : out.length > 1 ? `Part ${i + 1}` : r.title, ...(many ? { group: `${path}#${i}` } : {}) }; });
 }
 /** One file as sections. Fails with an error whose words can be shown. */
 export async function read(path, bytes) {
-  const kind = ending(path), text = () => new TextDecoder().decode(bytes).normalize('NFC'); if (bytes.length > LIMIT) throw new FileError(`It is larger than ${LIMIT / 1e6} MB.`); let l = null;
+  const kind = ending(path), raw = () => new TextDecoder().decode(bytes).normalize('NFC'), text = () => apart(raw()); if (bytes.length > LIMIT) throw new FileError(`It is larger than ${LIMIT / 1e6} MB.`); let l = null;
   if (/^(?:md|mdx|markdown)$/.test(kind) || (kind === 'txt' && /^#{1,3} +\S/m.test(text()))) l = sections([[path, text()]]); else if (MARKUP.test(path) || (kind === 'txt' && /^\.\. [\w:-]+::/m.test(text()))) l = sections([[path, asMarkdown(path.replace(/\.txt$/i, '.rst'), text())]]);
-  else if (/^x?html?$/.test(kind)) { const m = markdownOf(text()); l = sections([[path, m.text]]); if (l.length && m.title && !/^# /m.test(m.text)) l = l.map(s => ({ ...s, title: m.title, heading: s.id ? s.heading : m.title })); }
+  else if (/^x?html?$/.test(kind)) { const m = markdownOf(raw()); l = sections([[path, m.text]]); if (l.length && m.title && !/^# /m.test(m.text)) l = l.map(s => ({ ...s, title: m.title, heading: s.id ? s.heading : m.title })); }
   if (/^[ct]sv$/.test(kind)) { const t = textOf(bytes), rows = parseCsv(t, separator(t)).slice(0, LINES).map(r => r.map(flat).filter(Boolean).join(', ')).filter(Boolean); if (!rows.length) throw new FileError('No text was found in it.'); const r = await readFile(base(path).replace(/\.\w+$/, '.txt'), new TextEncoder().encode(rows.join('\n\n'))); return parts(path, { ...r, kind }); }
   if (l) { if (!l.length) throw new FileError('No text was found in it.'); return chapters(l); }
-  const r = await readFile(base(path), bytes); return parts(path, { ...r, docs: r.docs.map(d => ({ ...d, t: clean(d.t || ''), b: clean(d.b) })) });
+  const r = await readFile(base(path), kind === 'txt' ? new TextEncoder().encode(apart(textOf(bytes))) : bytes, { rows: true }), broken = s => (s.includes(BREAK) ? s.split('\n').map(p => apart(p.split(BREAK).map(x => x.trim()).join('\n')).split(/\n\n+/).map(flat).join('\n')).join('\n') : s); return parts(path, { ...r, docs: r.docs.map(d => ({ ...d, t: clean(d.t || '').replaceAll(BREAK, ' '), b: clean(broken(d.b)) })) });
 }
 /** The tables of a file, with what each column holds: see table-read.js. An empty list for a file that has none, or whose tables cannot be read. */
 export async function tables(path, bytes) { if (!TABLES.test(path)) return []; try { return /\.[ct]sv$/i.test(path) ? fromCsv(textOf(bytes), base(path)) : fromGrid(await gridOf(ending(path), bytes), base(path)); } catch { return []; } }
