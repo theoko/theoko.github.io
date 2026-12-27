@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.77.0 (2026-12-27)
+
+- Argus plans a day from the places on your list: “Plan a day” on the page of places says which ones fit, in which order and at what time. It goes by opening hours and holidays, the meal hours of the country, daylight, a table that is booked and the way between two places, on foot, by bus or metro, or by car.
+- Each place shows until when it is open, or that nobody knows. What does not fit is listed with the reason and can go into the next day. Sunset and, for the next two weeks, the forecast of Open-Meteo stand above the day.
+- The day can be copied as text, added to a calendar, printed, opened in Google Maps, or sent as a link that carries the plan itself and no notes.
+- A city without a list yet: one button saves the first six ideas and plans a day of them, and another looks up the hours that are missing.
+- tSearch answers “one day in Athens”, “Rome in 3 days” and «μια μέρα στην Αθήνα» with the sights from Wikivoyage and a link to the planner. “How to plan a day out” opens it too. “What to see in Athens in a day” looked for a town called “Athens in a day”.
+
 ## 4.76.0 (2026-12-27)
 
 - 0DTE shows what the same trades would have made with an option that ends that day: a call after a break up, a put after a break down. The new tab “With an option” compares four strikes, kept to 4:00 PM or sold where the rule gets out, and says how dear an option may be before the average trade loses.

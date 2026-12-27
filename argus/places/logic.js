@@ -108,13 +108,18 @@ export function addSpots(data, c, spots, { uid, now = new Date().toISOString() }
 
 const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }, bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const through = async (u, t) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(t)).arrayBuffer());
-/** One city's list as text for the part of a link after "#", which browsers do not send to the server. Notes travel only when asked. */
-export async function packList(city, spots, { notes = false } = {}) {
+/** The hours of a day out as they came in a link: { date, way, stops: [[from, until]] }, one for each place, or null. */
+export function cleanDay(d, n) {
+  const ok = d && /^\d{4}-\d\d-\d\d$/.test(d.date) && !Number.isNaN(Date.parse(d.date)) && Array.isArray(d.stops) && d.stops.length === n && d.stops.every((x, i) => Array.isArray(x) && x.length === 2 && x.every(v => Number.isInteger(v) && v >= 0 && v <= 3000) && x[1] > x[0] && (!i || x[0] >= d.stops[i - 1][1]));
+  return ok ? { date: d.date, way: ['foot', 'car'].includes(d.way) ? d.way : 'mixed', stops: d.stops } : null;
+}
+/** One city's list as text for the part of a link after "#", which browsers do not send to the server. Notes travel only when asked. `day` holds the hours of a day out, one for each place. */
+export async function packList(city, spots, { notes = false, day = null } = {}) {
   const l = spots.map(s => { const c = cleanSpot(s); delete c.status; if (!notes) delete c.notes; return Object.fromEntries(Object.entries(c).filter(([, v]) => v != null && v !== '' && !(Array.isArray(v) && !v.length))); });
-  return b64(await through(new TextEncoder().encode(JSON.stringify({ c: city, s: l })), new CompressionStream('deflate-raw')));
+  return b64(await through(new TextEncoder().encode(JSON.stringify({ c: city, s: l, ...(day && { d: day }) })), new CompressionStream('deflate-raw')));
 }
 export async function unpackList(s) {
-  try { if (s.length > 200000) return null; const raw = await through(bytes(s), new DecompressionStream('deflate-raw')); if (raw.length > 2e6) return null; const j = JSON.parse(new TextDecoder().decode(raw)), city = cleanCity(j.c), spots = (Array.isArray(j.s) ? j.s : []).map(cleanSpot).filter(Boolean).slice(0, 500); return city && spots.length ? { city, spots } : null; } catch { return null; }
+  try { if (s.length > 200000) return null; const raw = await through(bytes(s), new DecompressionStream('deflate-raw')); if (raw.length > 2e6) return null; const j = JSON.parse(new TextDecoder().decode(raw)), city = cleanCity(j.c), spots = (Array.isArray(j.s) ? j.s : []).map(cleanSpot).filter(Boolean).slice(0, 500); const day = cleanDay(j.d, spots.length); return city && spots.length ? { city, spots, ...(day && { day }) } : null; } catch { return null; }
 }
 /** Meters between two points. */
 export const meters = (a, b) => { const k = Math.PI / 180, x = (b.lon - a.lon) * k * Math.cos((a.lat + b.lat) / 2 * k), y = (b.lat - a.lat) * k; return Math.round(Math.hypot(x, y) * 6371000); };
