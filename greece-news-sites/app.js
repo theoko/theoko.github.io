@@ -7,6 +7,8 @@ import { answerBox, nothing } from './ask-box.js';
 import { close, fits, say } from './ask.js';
 import { filter, groupName, hostOf, month, moves, ranked, regions, since, table } from './logic.js';
 import { withFacts } from './facts.js';
+import { isLinks, linksOf, whose } from './links.js';
+import { linksBox, verdict } from './links-box.js';
 import { kept, mine, toggle } from './mine.js';
 import { picksOf } from './site.js';
 import { groups, hung, many, named, nf, outside, shares, siteView, span, strip, tongue } from './view.js';
@@ -35,13 +37,19 @@ function hang(l) {
 /** Another text in the field, as if somebody had written it. */
 function write(text) { $('#text').value = text; draw(); }
 function lookup(site) { $('#address').value = site; $('#look').requestSubmit(); $('#lookup').scrollIntoView(); }
+/** The language of a text that holds a link: a link has none, so the browser's own counts too. */
+const greek = text => Boolean(tongue(text)) || /^el/.test(navigator.language);
+/** The sentences about one site, as an answer to "what is it". */
+const tell = el => r => say(rows, data, fits(rows, { text: `${el ? 'τι είναι το' : 'what is'} ${r.domain}` }))?.lines || [];
+/** The links of a message, each with whose address it is. The names below are then those of the sites it leads to, or all of them. */
+function links(text) { const box = $('#answer'), el = greek(text), got = new Set(linksOf(text).map(l => whose(l, rows)).filter(w => w.kind === 'site').map(w => w.site)); box.hidden = false; box.lang = el ? 'el' : 'en'; fill(box, linksBox(text, rows, { el, tell: tell(el), show, lookup })); return got.size ? rows.filter(r => got.has(r)) : rows; }
 /** A question gets its answer above the names, in the language it was asked in. */
 function answer(f) { const box = $('#answer'), r = say(rows, data, f); box.hidden = !r; box.lang = f.q?.el ? 'el' : 'en'; fill(box, r && answerBox(r, { el: f.q.el, show, write, lookup })); }
 /** The sites that were kept, above all others while nothing is asked: a press opens the site itself. */
 function top(plain) { const l = plain ? mine(rows) : []; $('#mine').hidden = !l.length; fill($('#mine'), l.length > 0 && [h('h2', {}, 'Yours'), h('div', { class: 'row' }, l.map(r => outside(r, r.name, 'btn')))]); }
 function keep(r) { const l = toggle(r.domain); toast(!l ? 'This browser does not save anything, so nothing was kept.' : l.includes(r.domain) ? `${r.name} is at the top of the list now, in this browser only.` : `${r.name} is no longer at the top.`); shown = ''; }
 function front(o) {
-  const own = new Set(kept()); for (const r of rows) r.kept = own.has(r.domain); const f = fits(rows, o), l = list = f.rows, m = moves(l), n = f => nf(l.filter(f).length); answer(f); top(!o.text.trim() && !o.place && !o.about); hang(l);
+  const own = new Set(kept()); for (const r of rows) r.kept = own.has(r.domain); const sent = isLinks(o.text, rows), f = sent ? { rows: links(o.text) } : fits(rows, o), l = list = f.rows, m = moves(l), n = f => nf(l.filter(f).length); if (!sent) answer(f); top(!o.text.trim() && !o.place && !o.about); hang(l);
   $('#told').textContent = l.length < rows.length ? (f.q?.el ? `${nf(l.length)} από ${nf(rows.length)} sites` : `${nf(l.length)} of ${many(rows.length, 'site')}`) : many(l.length, 'site'); $('#told').className = l.length < rows.length ? '' : 'all'; for (const id of ['save', 'said', 'how']) $('#' + id).hidden = !l.length;
   fill($('#said'), `${many(l.length, 'news site')}: ${n(r => r.group === 1)} in the top 1,000, ${n(r => r.place)} about one town or region. “Top 1,000” means the 1,000 most opened sites of any kind in Greece in ${named(data.month)}.`);
   fill($('#rows'), l.length > 0 && dataTable(COLS, l, { limit: 50 }));
@@ -51,7 +59,7 @@ function draw(step = false) {
   if (!data) return; const o = picked(), key = JSON.stringify(o), one = picks.length > 0, was = $('#front').hidden; if (key !== shown) { front(o); shown = key; }
   if (one) { if (!was) { left = scrollY; pressed = document.activeElement; } fill($('#site'), siteView(rows, data, picks, { set: show, link, toast, keep, isKept: r => kept().includes(r.domain) })); }
   $('#front').hidden = one; $('#one').hidden = !one; if (one) $('#front').classList.add('still'); else if (was) { scrollTo(0, left); if (pressed?.isConnected) pressed.focus({ preventScroll: true }); }
-  const q = String(new URLSearchParams(Object.entries({ q: o.text.trim(), place: o.place, about: o.about }).filter(x => x[1]))), to = [q, one && 'site=' + picks.map(r => r.domain).join(',')].filter(Boolean).join('&');
+  const q = String(new URLSearchParams(Object.entries({ q: isLinks(o.text, rows) ? '' : o.text.trim(), place: o.place, about: o.about }).filter(x => x[1]))), to = [q, one && 'site=' + picks.map(r => r.domain).join(',')].filter(Boolean).join('&');
   if (to !== location.search.slice(1)) history[step ? 'pushState' : 'replaceState'](null, '', to ? '?' + to : location.pathname); at = location.search; document.title = one ? `${picks.map(r => r.name).join(', ')}: Greece news sites` : TITLE;
   // From the page of a site these lead back to the list with the same choice.
   for (const a of $$('#parts a')) a.href = (q ? '?' + q : './') + a.hash; $('#back').href = q ? '?' + q : './';
@@ -74,9 +82,10 @@ async function whole() { const r = await fetch(`${FILES}${data.month.replace('-'
 $('#look').addEventListener('submit', async e => {
   e.preventDefault(); const box = $('#found'), d = hostOf($('#address').value); if (!data) return toast('The list is still loading.'); if (!d) return toast('Write the address of a site, such as example.gr.');
   try { if (!report) { fill(box, h('p', { class: 'row muted' }, h('span', { class: 'spin' }), ' Reading the report')); report = await whole(); } } catch (x) { return fill(box, h('p', { class: 'note bad' }, `The report did not load: ${x.message}.`)); }
-  const g = report.get(d), known = rows.find(r => r.domain === d), inside = [...report.keys()].filter(k => k.endsWith('.' + d)).slice(0, 5); fill(box, h('p', {}, h('b', {}, d), g ? ` is in the ${groupName(g)} of Greece in ${named(data.month)}, among ${nf(report.size)} sites.` : ` is not among the ${nf(report.size)} sites that enough people in Greece opened in ${named(data.month)}.`, inside.length > 0 && ` Inside it: ${inside.map(k => `${k} (${groupName(report.get(k))})`).join(', ')}.`), known && h('p', {}, `On the list it has rank ${span(known.rank, share.get(known.rank))}. `, h('button', { class: 'btn', type: 'button', onclick: () => show([known]) }, 'See its two years')));
+  const el = greek(''), odd = linksOf($('#address').value).map(l => verdict(l, rows, { el, tell: tell(el) })).find(v => !['site', 'unknown'].includes(v.kind)), g = report.get(d), known = rows.find(r => r.domain === d), inside = [...report.keys()].filter(k => k.endsWith('.' + d)).slice(0, 5); fill(box, h('p', {}, h('b', {}, d), g ? ` is in the ${groupName(g)} of Greece in ${named(data.month)}, among ${nf(report.size)} sites.` : ` is not among the ${nf(report.size)} sites that enough people in Greece opened in ${named(data.month)}.`, inside.length > 0 && ` Inside it: ${inside.map(k => `${k} (${groupName(report.get(k))})`).join(', ')}.`), odd && h('p', { lang: el ? 'el' : null }, h('b', {}, odd.lead), ' ', odd.lines.join(' ')), known && h('p', {}, `On the list it has rank ${span(known.rank, share.get(known.rank))}. `, h('button', { class: 'btn', type: 'button', onclick: () => show([known]) }, 'See its two years')));
 });
-$('#form').addEventListener('submit', e => { e.preventDefault(); draw(); if (matchMedia('(pointer:coarse)').matches) $('#text').blur(); }); for (const id of ['place', 'about', 'sure']) $('#' + id).addEventListener('change', () => draw()); $('#text').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(draw, 180); });
+$('#form').addEventListener('submit', e => { e.preventDefault(); draw(); if (matchMedia('(pointer:coarse)').matches) $('#text').blur(); }); for (const id of ['place', 'about', 'sure']) $('#' + id).addEventListener('change', () => draw()); $('#text').addEventListener('paste', e => { const s = e.clipboardData?.getData('text') || ''; if (!/\n/.test(s.trim())) return; e.preventDefault(); const t = e.target; t.setRangeText(s.trim().replace(/\s+/g, ' '), t.selectionStart, t.selectionEnd, 'end'); draw(); });
+$('#text').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(draw, 180); });
 $('#save').addEventListener('click', () => download(`greece-news-sites-${data.month}.csv`, toCsv(table(list, data)), 'text/csv')); $('#back').addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); show([]); });
 
 /** Light or dark as the system has it, until somebody chooses. */

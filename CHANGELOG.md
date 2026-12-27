@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 4.58.0 (2026-12-27)
+
+- Greece news sites reads a link that somebody sent you. Paste it, or the whole message, and the page says whose address it is: a site of the list, a short link, a page where anybody can write, an address of the Greek state, or something that only looks like one of them.
+- It tells apart an address with letters or digits that look like others, the name of a paper at the wrong place of another address, the same name with another ending or with a word more, and one that is a letter away.
+- Links of Facebook, Google, Google Translate, AMP and the Web Archive are read to the page they lead to, and what follows a reader (`fbclid`, `utm_source` and others) can be taken off and the clean link copied.
+- Nothing is opened, and a link that was pasted does not go into the address of the page. Whether an article is true, the page cannot tell, and it says so.
+
 ## 4.57.0 (2026-12-27)
 
 - Filing search holds a text about a company against its report. Paste an article, a post or what an AI wrote, or write one sentence such as “net sales rose 3.6% to $1.2 billion”, and the page shows which numbers are the same in the report, which differ, with what the report has instead, and which it could not check.
