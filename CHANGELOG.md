@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 4.66.0 (2026-12-27)
+
+- Argus answers a new question about the results of a search, “What do they say?”. It picks whole sentences from the summaries of the papers and puts them under three headings: what they found, what made no difference and what is still open. Each has a link to its paper, the date and how often it was cited.
+- Under them stands where to start: the Wikipedia article, a paper that sums up other studies, the most cited one, the newest and what people discussed most.
+- It also shows what else comes up often. A press on such a word filters the results.
+- Nothing new is asked for this: everything comes from the results that are there. Argus picks sentences by their wording, says so, and leaves retracted papers out.
+- “Summarize”, “tl;dr”, “what do the studies say”, “is there a consensus”, «τι λένε», «κάνε μου μια περίληψη» and «τι βρήκαν οι έρευνες» open it, in the field over the results and in the field for a subject.
+- The filter over the results finds words also in the part of a long summary that the list does not show.
+
 ## 4.65.0 (2026-12-27)
 
 - 0DTE has a new part, “What days do”: how often the opening gap closes, when the highest and the lowest price of the day come, how often a break fails, how often the high of the day before is broken, and 15 more habits of the market.
