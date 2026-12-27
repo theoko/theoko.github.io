@@ -382,6 +382,15 @@ DESCRIPTION:Saint Basil the Great Greek Orthodox Church
 URL:https://www.stbasilstx.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:otka99-1ckjmv4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T150000Z
+DTEND:20270210T160000Z
+SUMMARY:Divine Liturgy: Saint Charalambos
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1gd2wns-76ag51@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270227

@@ -170,15 +170,6 @@ DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:vn26wx-foe45b@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270127T230000Z
-DTEND:20270128T000000Z
-SUMMARY:Festival
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnickaa.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:18a8rst-r6r327@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270129T233000Z
@@ -304,15 +295,6 @@ DTEND:20270214T233000Z
 SUMMARY:Super Bowl party
 DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:3zzapj-180g425@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270224T230000Z
-DTEND:20270225T000000Z
-SUMMARY:Festival
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnickaa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:zixrb4-1uz30tr@greek-community-events
@@ -576,15 +558,6 @@ DTEND;VALUE=DATE:20270329
 SUMMARY:SCS Annunciation presentation
 DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:tqegkk-xtnm62@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270331T213000Z
-DTEND:20270331T223000Z
-SUMMARY:Festival
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnickaa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:97c6rc-14h7zdg@greek-community-events

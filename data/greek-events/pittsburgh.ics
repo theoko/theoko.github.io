@@ -6,34 +6,6 @@ X-WR-CALNAME:Greek events: Pittsburgh
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:156y7m-qofuao@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T140000Z
-DTEND:20261226T153000Z
-SUMMARY:Pre-Communion Prayers & Liturgy
-DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
-URL:https://www.theotokou.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1rec7xp-d5r696@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T230000Z
-DTEND:20261227T003000Z
-SUMMARY:9th Hour\, Great Vespers & Small Compline
-DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
-URL:https://www.theotokou.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:14s3evz-74gd8p@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T000000Z
-DTEND:20261227T020000Z
-SUMMARY:** Hospitality Hour “Open Table” Sunday
-DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
- time. The two hours are a guess.
-URL:https://www.holytrinitypgh.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:jgwnu6-1twwdvp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T131500Z
@@ -1303,6 +1275,24 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270207T150000Z
 DTEND:20270207T163000Z
 SUMMARY:Divine Liturgy
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i91pd9-zuquyd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T230000Z
+DTEND:20270210T233000Z
+SUMMARY:Paraklesis
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vm6r80-7slyvf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T230000Z
+DTEND:20270211T000000Z
+SUMMARY:Small Paraklesis
 DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
 END:VEVENT

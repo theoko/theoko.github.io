@@ -1650,4 +1650,22 @@ SUMMARY:Greek School End-of Year & Graduation Program
 DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
+BEGIN:VEVENT
+UID:18ko9y6-zi53w0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270526
+DTEND;VALUE=DATE:20270527
+SUMMARY:Mid Pentecost
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qa58o4-ksy20v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270526T233000Z
+DTEND:20270527T010000Z
+SUMMARY:GAODS Spring Program
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnthebaptistgoc.org/
+END:VEVENT
 END:VCALENDAR

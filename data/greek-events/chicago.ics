@@ -6,52 +6,6 @@ X-WR-CALNAME:Greek events: Chicago
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:4xqtvi-1etjhpg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T140000Z
-DTEND:20261226T170000Z
-SUMMARY:O & DL: Synaxis of the Theotokos
-LOCATION:Main Church
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1y0bz4n-qgupl9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T140000Z
-DTEND:20261226T150000Z
-SUMMARY:Orthros
-DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
-URL:https://www.ascensiongoc.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:yebgoa-1ugjsls@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T150000Z
-DTEND:20261226T163000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
-URL:https://www.ascensiongoc.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:qlcieo-2jht2b@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T221500Z
-DTEND:20261226T231500Z
-SUMMARY:Great Vespers
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnicholasil.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1nj85mz-156dovg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T230000Z
-DTEND:20261227T000000Z
-SUMMARY:Great Vespers
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:j6twn8-172kyvv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T140000Z
@@ -169,17 +123,6 @@ DTEND:20261227T171500Z
 SUMMARY:Orthros and Divine Liturgy
 DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
 URL:https://www.saintdemetrioselmhurst.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:owwej3-9b1ut6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T141500Z
-DTEND:20261227T161500Z
-SUMMARY:Sunday After Nativity - St. Stefanos the First-Martyr Orthros & Di
- vine Liturgy
-DESCRIPTION:Saint Nectarios Greek Orthodox Church\nThe organizer gave no e
- nd time. The two hours are a guess.
-URL:https://stnectariosgoc.ccbchurch.com/w_calendar.php
 END:VEVENT
 BEGIN:VEVENT
 UID:1etu27z-ef3sct@greek-community-events
@@ -4199,6 +4142,131 @@ DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:w9twvl-dit4c5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T140000Z
+DTEND:20270210T170000Z
+SUMMARY:O&DL: St. Haralambos
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnthebaptistgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:102hng2-8ut8jc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T140000Z
+DTEND:20270210T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
+URL:https://www.ascensiongoc.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1355xfh-2ze1fc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T140000Z
+DTEND:20270210T160000Z
+SUMMARY:Orthros & Divine Liturgy (Chapel)
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
+URL:https://www.ssconstantineandhelen.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:cic3g-1mnkapo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T143000Z
+DTEND:20270210T170000Z
+SUMMARY:Feastday of St Haralambos Orthros 830am Divine Liturgy 9:30am
+LOCATION:Koraes Students to Attend
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.stconstantinehelen.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yegvs9-iphehr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T143000Z
+DTEND:20270210T153000Z
+SUMMARY:Orthros
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:rhviq-1wir52n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T143000Z
+DTEND:20270210T153000Z
+SUMMARY:St. Charalambos\, Orthros & Divine Liturgy
+DESCRIPTION:St. Haralambos\nSaint Spyridon Greek Orthodox Church
+URL:https://saint-spyridon.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fdhrve-1ayo961@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T143000Z
+DTEND:20270210T173000Z
+SUMMARY:St. Haralambos - Orthros & Divine Liturgy
+DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
+URL:https://saintharalambosgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10hn6vj-1uj6239@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T150000Z
+DTEND:20270210T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
+URL:https://www.ascensiongoc.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1g28ej1-1ec4jkd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T150000Z
+DTEND:20270210T173000Z
+SUMMARY:Feast of St. Haralambos
+DESCRIPTION:This Saint was a priest of the Christians in Magnesia\, the fo
+ remost city of Thessaly\, in the diocese having the same name. He contest
+ ed during the reign of Alexander Severus (222-235)\, when Lucian was Proc
+ onsul of Magnesia. At the time of his martyrdom the Sai\nGreek Orthodox C
+ hurch of the Assumption
+URL:https://www.assumptionchicago.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vpp05z-harhrq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T150000Z
+DTEND:20270210T170000Z
+SUMMARY:Orthros & Divine Liturgy for St. Haralambos the Hieromartyr
+LOCATION:Holy Taxiarhai & St. Haralambos Greek Orthodox Church\, 7373 N Ca
+ ldwell Ave\, Niles\, IL 60714\, USA
+DESCRIPTION:Saint Andrew's Greek Orthodox Church
+URL:https://www.standreworthodox.church/
+END:VEVENT
+BEGIN:VEVENT
+UID:1685jiy-9u71el@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T150000Z
+DTEND:20270210T173000Z
+SUMMARY:Orthros + Divine Liturgy Saint Haralambos
+LOCATION:Saint Sophia
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.st-sophia.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:4un1as-1kkol3u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T153000Z
+DTEND:20270210T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:rksapr-1ptb3zv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270211T000000Z
+DTEND:20270211T010000Z
+SUMMARY:Paraklesis (Chapel)
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
+URL:https://www.ssconstantineandhelen.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:47b4do-jkvnd3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270212T150000Z
@@ -5209,5 +5277,23 @@ DTEND:20270526T000000Z
 SUMMARY:Greek School End-of Year & Graduation Program
 DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:18ko9y6-zi53w0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270526
+DTEND;VALUE=DATE:20270527
+SUMMARY:Mid Pentecost
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintsjoliet.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qa58o4-ksy20v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270526T233000Z
+DTEND:20270527T010000Z
+SUMMARY:GAODS Spring Program
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 END:VCALENDAR

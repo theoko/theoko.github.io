@@ -758,6 +758,15 @@ DESCRIPTION:Honoring all High School and College Graduates\nSaint Paul Gre
 URL:https://www.stpaulgoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:18ko9y6-ct62xu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270526
+DTEND;VALUE=DATE:20270527
+SUMMARY:Mid Pentecost
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:r38ctm-fpq1p2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270715

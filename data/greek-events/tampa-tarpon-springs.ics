@@ -6,24 +6,6 @@ X-WR-CALNAME:Greek events: Tampa and Tarpon Springs
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:gd0j2g-1g204fy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261226
-DTEND;VALUE=DATE:20261227
-SUMMARY:Philoptochos - Hosting Potluck Dinner & Artoklasia
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1hxsh7f-qmcitz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T230000Z
-DTEND:20261227T000000Z
-SUMMARY:Vespers St. Stefanos
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:17msq05-ewox0b@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261227
@@ -1302,6 +1284,47 @@ DTEND:20270209T224500Z
 SUMMARY:Paraklesis
 DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
 URL:https://straphael.fl.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:e9i16x-142lugo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T140000Z
+DTEND:20270210T150000Z
+SUMMARY:Orthros for St. Haralambos (at Cretan Cultural Center)
+LOCATION:Cretan Cultural Center\, 1821 Curlew Rd\, Palm Harbor\, FL 34683\
+ , USA
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16wpe4f-zq51a5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T143000Z
+DTEND:20270210T163000Z
+SUMMARY:Divine Liturgy: St. Haralambos
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wxdgn-1iaycgq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T150000Z
+DTEND:20270210T160000Z
+SUMMARY:Divine Liturgy for St. Haralambos(at Cretan Cultural Center)
+LOCATION:Cretan Cultural Center\, 1821 Curlew Rd\, Palm Harbor\, FL 34683\
+ , USA
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:k0i15c-lfxf5u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T230000Z
+DTEND:20270211T000000Z
+SUMMARY:Parakleisis Prayer Service
+LOCATION:3600 76th St North St Petersburg FL 33710 United States
+DESCRIPTION:Saint Stefanos Greek Orthodox Church
+URL:https://www.ststefanos.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:5j39go-3n6ie6@greek-community-events

@@ -727,6 +727,15 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:jeb4s9-q7xsjb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270526
+DTEND;VALUE=DATE:20270527
+SUMMARY:Greek School Year End Program
+DESCRIPTION:Church of the Holy Resurrection
+URL:https://www.resurrectiongoc.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:m3nkkt-168ef9l@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270603

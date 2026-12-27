@@ -6,16 +6,6 @@ X-WR-CALNAME:Greek events: Hartford and New Haven
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1aeu8lp-1f3w6cv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T130000Z
-DTEND:20261226T150000Z
-SUMMARY:GOYA Trip to NYC - depart Church at 8:00am
-DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
- time. The two hours are a guess.
-URL:https://www.holytrinitywaterbury.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1df7rnj-1qo0xqv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T134500Z
@@ -43,6 +33,15 @@ DESCRIPTION:Saint George Greek Orthodox Cathedral
 URL:https://stgeorgecathedral.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1gp5or2-1p2ok26@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T144500Z
+DTEND:20261227T164500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1gp5or2-9ychhx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T144500Z
@@ -51,15 +50,6 @@ SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Barbara Greek Orthodox Church\nThe organizer gave no end
   time. The two hours are a guess.
 URL:https://www.saintbarbara.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gp5or2-1p2ok26@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T144500Z
-DTEND:20261227T164500Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint George Greek Orthodox Cathedral
-URL:https://stgeorgecathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:uldj2m-1uiy8jq@greek-community-events
@@ -449,6 +439,24 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270207T144500Z
 DTEND:20270207T164500Z
 SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17h7j8d-d85wlw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T143000Z
+DTEND:20270210T163000Z
+SUMMARY:St Haralambos - Orthros & Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i91pd9-ppo6u5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T230000Z
+DTEND:20270211T000000Z
+SUMMARY:Paraklesis
 DESCRIPTION:Saint George Greek Orthodox Cathedral
 URL:https://stgeorgecathedral.org/
 END:VEVENT

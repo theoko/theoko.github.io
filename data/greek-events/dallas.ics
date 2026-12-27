@@ -6,49 +6,6 @@ X-WR-CALNAME:Greek events: Dallas and Fort Worth
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:194jpwh-1om37nl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T153000Z
-DTEND:20261226T173000Z
-SUMMARY:Orthros (C)
-LOCATION:13555 Hillcrest Road\, Dallas
-DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
- time. The two hours are a guess.
-URL:https://www.holytrinitydallas.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jc4ab3-lt93gn@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T230000Z
-DTEND:20261227T010000Z
-SUMMARY:Divine Liturgy (C)
-LOCATION:13555 Hillcrest Road\, Dallas
-DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
- time. The two hours are a guess.
-URL:https://www.holytrinitydallas.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1nj85mz-156dovg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T230000Z
-DTEND:20261227T000000Z
-SUMMARY:Great Vespers
-LOCATION:St. John the Baptist Greek Orthodox Church
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://stjohndfw.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:1nj85mz-5jf9br@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T230000Z
-DTEND:20261227T000000Z
-SUMMARY:Great Vespers
-LOCATION:St. Demetrios Greek Orthodox Church 2020 NW 21st. St Fort Worth
- ‎ TX‎ 76164 United States
-DESCRIPTION:St. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:bc5nf9-uvrv24@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T134500Z
@@ -556,15 +513,6 @@ DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:1jexoz6-kcey34@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T140000Z
-DTEND:20270118T033000Z
-SUMMARY:GOYA Basketball Tournament - January 15-17\, 2027
-DESCRIPTION:St. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:vio6fc-kcey34@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T140000Z
@@ -603,6 +551,15 @@ SUMMARY:Divine Liturgy
 DESCRIPTION:Also streaming at https://www.facebook.com/stjohndfw\nSaint Jo
  hn the Baptist Greek Orthodox Church
 URL:https://stjohndfw.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1buz18c-8nohbq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T153000Z
+DTEND:20270118T030000Z
+SUMMARY:GOYA Basketball Tournament - January 15-17\, 2027
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:thcpot-1tjd95d@greek-community-events
@@ -985,6 +942,45 @@ DTEND:20270207T190000Z
 SUMMARY:DOP: Save a Life Bake Sale (O)
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitydallas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qoumwf-dit4c5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T140000Z
+DTEND:20270210T163000Z
+SUMMARY:Orthros\, Divine Liturgy
+DESCRIPTION:Also streaming at https://www.facebook.com/stjohndfw\nSaint Jo
+ hn the Baptist Greek Orthodox Church
+URL:https://stjohndfw.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:12aet45-qv5jnt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T230000Z
+DTEND:20270211T000000Z
+SUMMARY:Confessions
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://stjohndfw.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i91pd9-1b9sr6q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270211T000000Z
+DTEND:20270211T010000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://stjohndfw.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qnlq6l-12fk5io@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270211T010000Z
+DTEND:20270211T020000Z
+SUMMARY:Small Paraklesis
+LOCATION:St. Demetrios Greek Orthodox Church 2020 NW 21st. St Fort Worth
+ ‎ TX‎ 76164 United States
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/media/live/
 END:VEVENT
 BEGIN:VEVENT
 UID:2q1uqt-bu52ak@greek-community-events

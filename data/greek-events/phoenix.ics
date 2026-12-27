@@ -6,44 +6,6 @@ X-WR-CALNAME:Greek events: Phoenix
 X-WR-TIMEZONE:America/Phoenix
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1t1uvmc-4k8hc1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T150000Z
-DTEND:20261226T160000Z
-SUMMARY:Matins
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://assumptionaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:t9qw27-4l7u8k@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T160000Z
-DTEND:20261226T170000Z
-SUMMARY:Liturgy
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://assumptionaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1nj85mz-xl2hi5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T000000Z
-DTEND:20261227T010000Z
-SUMMARY:Great Vespers
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://assumptionaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:i5n47x-wy9et1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T010000Z
-DTEND:20261227T020000Z
-SUMMARY:Great Vespers & Pre-Communion Prayers
-LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
- er\, AZ 85224\, USA
-DESCRIPTION:Saint Katherine Greek Orthodox Church
-URL:https://stkatherineaz.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:p8e1oe-s0zefo@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261227
@@ -64,16 +26,6 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:jgwnu6-136963r@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T151500Z
-DTEND:20261227T171500Z
-SUMMARY:Orthros
-DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
- nd time. The two hours are a guess.
-URL:https://holytrinityphx.org/events/orthros-2/2026-12-27/
-END:VEVENT
-BEGIN:VEVENT
 UID:11bvoar-1ojjgi3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T151500Z
@@ -83,16 +35,6 @@ LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
  er\, AZ 85224\, USA
 DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkg9g2-12rqn4v@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T163000Z
-DTEND:20261227T183000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
- nd time. The two hours are a guess.
-URL:https://holytrinityphx.org/events/divine-liturgy-3/2026-12-27/
 END:VEVENT
 BEGIN:VEVENT
 UID:dkg9g2-1106d9n@greek-community-events
@@ -116,16 +58,6 @@ LOCATION:Assumption Greek Orthodox Church\, 8202 E Cactus Rd\, Scottsdale\
 DESCRIPTION:Weekly Sermons - http://assumptionaz.org/sermons/ www.assumpti
  onaz.org\nAssumption Greek Orthodox Church
 URL:https://assumptionaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:a5kg39-1dq8hrv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T180000Z
-DTEND:20261227T200000Z
-SUMMARY:Memorial
-DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
- nd time. The two hours are a guess.
-URL:https://holytrinityphx.org/events/memorial-17/
 END:VEVENT
 BEGIN:VEVENT
 UID:1vcsn6h-1g9fa4t@greek-community-events
@@ -942,6 +874,37 @@ LOCATION:St Haralambos Greek Orthodox\, 7950 W Pinnacle Peak Rd\, Peoria\,
   AZ 85383\, USA
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4mt47a-eapjur@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T143000Z
+DTEND:20270210T160000Z
+SUMMARY:Divine Liturgy - St. Haralambos
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:f1spp8-qplx81@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T160000Z
+DTEND:20270210T173000Z
+SUMMARY:Liturgy (@ Church of St. Haralambos)
+LOCATION:St Haralambos Greek Orthodox\, 7950 W Pinnacle Peak Rd\, Peoria\,
+  AZ 85383\, USA
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wosoa1-qaelyb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270211T013000Z
+DTEND:20270211T024500Z
+SUMMARY:Jesus Prayer Service
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1aiesuh-1974r00@greek-community-events

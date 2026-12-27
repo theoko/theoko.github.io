@@ -6,24 +6,6 @@ X-WR-CALNAME:Greek events: Detroit
 X-WR-TIMEZONE:America/Detroit
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:111n73m-1gjpd39@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T140000Z
-DTEND:20261226T150000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnicholastroy.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:x2rdus-kxcmsz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T150000Z
-DTEND:20261226T160000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnicholastroy.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1df7rnj-19mrajd@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T134500Z
@@ -1112,15 +1094,6 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://saintgeorge.online/
 END:VEVENT
 BEGIN:VEVENT
-UID:vn26wx-foe45b@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270127T230000Z
-DTEND:20270128T000000Z
-SUMMARY:Festival
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnickaa.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:994cad-k4vs3c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270128T000000Z
@@ -1586,6 +1559,51 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnickaa.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1x16fh3-qplx81@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T140000Z
+DTEND:20270210T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.goassumption.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1x16fh3-1xh5pv8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T140000Z
+DTEND:20270210T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nl55yd-k1voj3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T150000Z
+DTEND:20270210T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.goassumption.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nl55yd-hgwbly@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T150000Z
+DTEND:20270210T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1n2j7zk-r68lod@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270211T000000Z
+DTEND:20270211T010000Z
+SUMMARY:Paraklesis
+DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
+URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:ih6ddb-1v8erah@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270211T230000Z
@@ -1620,15 +1638,6 @@ DTEND:20270214T233000Z
 SUMMARY:Super Bowl party
 DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:3zzapj-180g425@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270224T230000Z
-DTEND:20270225T000000Z
-SUMMARY:Festival
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnickaa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:zixrb4-1uz30tr@greek-community-events
@@ -1892,15 +1901,6 @@ DTEND;VALUE=DATE:20270329
 SUMMARY:SCS Annunciation presentation
 DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:tqegkk-xtnm62@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270331T213000Z
-DTEND:20270331T223000Z
-SUMMARY:Festival
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnickaa.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:97c6rc-14h7zdg@greek-community-events

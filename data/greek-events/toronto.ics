@@ -430,6 +430,15 @@ DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
+UID:1hnj0r0-l8nkal@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T140000Z
+DTEND:20270210T161500Z
+SUMMARY:Orthros & D. Liturgy - St. Charalambos
+DESCRIPTION:Greek Orthodox Church of Prophet Elias
+URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
 UID:1rdcyno-1159ne8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270306

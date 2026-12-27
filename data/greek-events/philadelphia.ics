@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Philadelphia
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1nj85mz-v3882m@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T220000Z
-DTEND:20261226T230000Z
-SUMMARY:Great Vespers
-DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
-URL:https://evangelismosbustleton.pa.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:2h3xdv-kpmbul@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261227
@@ -1328,6 +1319,33 @@ DTEND:20270210T000000Z
 SUMMARY:EVENING MATINS & D LITURGY for Saint Haralambos
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yegvs9-1smxpmi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T133000Z
+DTEND:20270210T140000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:s9t2y7-1nirux7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T134500Z
+DTEND:20270210T164500Z
+SUMMARY:Orthros and Divine Liturgy
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4un1as-nlsegv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T143000Z
+DTEND:20270210T150000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1wb2r4n-111askq@greek-community-events

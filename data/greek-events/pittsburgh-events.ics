@@ -6,16 +6,6 @@ X-WR-CALNAME:Greek events: Pittsburgh
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:14s3evz-74gd8p@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T000000Z
-DTEND:20261227T020000Z
-SUMMARY:** Hospitality Hour “Open Table” Sunday
-DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
- time. The two hours are a guess.
-URL:https://www.holytrinitypgh.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:jfrqwb-xn9z6t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261229T233000Z

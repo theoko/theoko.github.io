@@ -6,26 +6,6 @@ X-WR-CALNAME:Greek events: Los Angeles
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1kcf6m1-1tpzvvy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T013000Z
-DTEND:20261227T023000Z
-SUMMARY:Vespers
-LOCATION:Church Sanctuary
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:gjw6fv-fobenx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T023000Z
-DTEND:20261227T043000Z
-SUMMARY:Potluck following Vespers
-LOCATION:Parish Hall
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:r717b1-1h5y22t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T163000Z
@@ -133,6 +113,16 @@ LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
  0241\, United States)
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vi4izb-1oc08b8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261227T180000Z
+DTEND:20261227T193000Z
+SUMMARY:Divine Liturgy
+LOCATION:Saint Sophia Cathedral\, 1324 S Normandie Ave\, Los Angeles\, CA
+DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
+URL:https://saintsophia.org/event/divine-liturgy-316/
 END:VEVENT
 BEGIN:VEVENT
 UID:crlanh-xf70f5@greek-community-events
@@ -1551,6 +1541,48 @@ LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
   Capistrano\, CA\, 92675\, United States
 DESCRIPTION:Saint Basil Greek Orthodox Church
 URL:https://stbasiloc.org/event/liturgy-3/2027-02-07/
+END:VEVENT
+BEGIN:VEVENT
+UID:d4oamc-1u8uqvs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T170000Z
+DTEND:20270210T190000Z
+SUMMARY:Haralambos the Martyr 9am Orthros & Liturgy
+LOCATION:St. John the Baptist Greek Orthodox Church\, 405 N Dale Ave\, Ana
+ heim\, CA 92801\, USA
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kedjlc-1qzwav8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T170000Z
+DTEND:20270210T180000Z
+SUMMARY:St Haralambos: Orthros
+LOCATION:St George Greek Orthodox Church - 10830 Downey Ave\, Downey\, CA\
+ , United States
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nl55yd-c99huf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T180000Z
+DTEND:20270210T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1irdor8-an9c7q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T180000Z
+DTEND:20270210T190000Z
+SUMMARY:St Haralambos: Divine Liturgy
+LOCATION:St George Greek Orthodox Church - 10830 Downey Ave\, Downey\, CA\
+ , United States
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:d2fujw-1d32c7l@greek-community-events

@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: San Diego
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1nj85mz-1v71dha@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T010000Z
-DTEND:20261227T020000Z
-SUMMARY:Great Vespers
-DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
-URL:https://www.saintgregoryofnyssa.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1aq1f18-yjpwo@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T170000Z

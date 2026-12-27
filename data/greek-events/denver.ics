@@ -6,24 +6,6 @@ X-WR-CALNAME:Greek events: Denver
 X-WR-TIMEZONE:America/Denver
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:mhx136-12pqh11@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T000000Z
-DTEND:20261227T010000Z
-SUMMARY:Vespers
-DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
-URL:https://www.stspeterandpaulboulder.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1qm70sp-1m0brue@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T010000Z
-DTEND:20261227T030000Z
-SUMMARY:'Second Day of Christmas' Community Night
-DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
-URL:https://www.stspeterandpaulboulder.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:8j1ap2-1mkz1wi@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261227
@@ -785,6 +767,47 @@ LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
  0301\, United States
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7mh3xf-1imps3q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T150000Z
+DTEND:20270210T160000Z
+SUMMARY:Orthros St. Haralambos
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nb8x3j-1imps3q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T150000Z
+DTEND:20270211T150000Z
+SUMMARY:Saint Haralambos & Anastasios Patriarch of Jerusalem
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nixv6e-gtk4jv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T160000Z
+DTEND:20270210T170000Z
+SUMMARY:Divine Liturgy St. Haralambos
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:f7dcid-40ppxl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270211T003000Z
+DTEND:20270211T013000Z
+SUMMARY:Paraklesis
+LOCATION:Chapel of St. Basil
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1x9pv3h-1qzneq2@greek-community-events

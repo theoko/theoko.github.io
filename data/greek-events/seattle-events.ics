@@ -48,6 +48,15 @@ URL:https://www.holyapostlesgo.org/events-1/vasilopita-celebration-in-hono
  r-of-st-basil
 END:VEVENT
 BEGIN:VEVENT
+UID:b4oo48-f6aqhr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T193000Z
+DTEND:20270103T203000Z
+SUMMARY:Coffee Hour: Vasilopita Cutting (Philoptochos)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:ta6x48-aqxhv2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T193000Z

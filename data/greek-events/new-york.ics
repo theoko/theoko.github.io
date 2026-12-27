@@ -6,24 +6,6 @@ X-WR-CALNAME:Greek events: New York
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:yebgoa-ziv9h1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T140000Z
-DTEND:20261226T150000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
-URL:https://www.stparaskevi.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jkz4li-1qa3zbe@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T140000Z
-DTEND:20261226T160000Z
-SUMMARY:Synaxis of the Theotokos - Orthros and Divine Liturgy
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:http://holytrinityhicksville.ny.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1cpy6kf-1ltdxi9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T124500Z
@@ -3033,6 +3015,87 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:nwh6rv-wdqnt7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T130000Z
+DTEND:20270210T153000Z
+SUMMARY:Orthros & Divine Liturgy - St. Haralambos
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
+URL:http://www.stnicholasbabylon.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ldbwc8-o784p7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T130000Z
+DTEND:20270210T160000Z
+SUMMARY:Orthros and Divine Liturgy- St. Haralambos
+DESCRIPTION:Church of the Holy Resurrection
+URL:https://www.resurrectiongoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fdhrve-cxmrjk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T133000Z
+DTEND:20270210T160000Z
+SUMMARY:St. Haralambos - Orthros & Divine Liturgy
+DESCRIPTION:Cathedral of Saint Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:z8xnyt-rl6mwm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T134500Z
+DTEND:20270210T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
+URL:https://www.stparaskevi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7z1zil-11nkewf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T140000Z
+DTEND:20270210T160000Z
+SUMMARY:St. Haralambos - Orthros and Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:http://holytrinityhicksville.ny.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:40l2pw-t3f2lb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T144500Z
+DTEND:20270210T154500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
+URL:https://www.stparaskevi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18jf2wk-44xpe1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T153000Z
+DTEND:20270210T163000Z
+SUMMARY:Paraklesis to the Theotokos
+DESCRIPTION:Archangel Michael Greek Orthodox Church
+URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:153a5iz-khdrnz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T230000Z
+DTEND:20270211T000000Z
+SUMMARY:Paraklesis (St. Demetrios)
+DESCRIPTION:Saint Demetrios Cathedral
+URL:https://saintdemetriosastoria.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:grkel3-12sbumg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T230000Z
+DTEND:20270211T000000Z
+SUMMARY:Paraklesis to the Theotokos
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
+URL:http://www.stnicholasbabylon.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:t6uo25-d3f095@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270214T160000Z
@@ -3447,6 +3510,15 @@ DTEND:20270522T160000Z
 SUMMARY:Mommy and Me end of Year Celebration
 DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:jeb4s9-q7xsjb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270526
+DTEND;VALUE=DATE:20270527
+SUMMARY:Greek School Year End Program
+DESCRIPTION:Church of the Holy Resurrection
+URL:https://www.resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:m3nkkt-168ef9l@greek-community-events

@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Seattle
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1iilrde-1hp9m3v@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T020000Z
-DTEND:20261227T033000Z
-SUMMARY:9th Hr\, Vespers & Small Compline (w/ PreCommunion Canon)
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://stnicholastacoma.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:xwgcnm-15hh1ap@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T163000Z
@@ -168,6 +159,15 @@ DESCRIPTION:Ring in the new year with the blessing and cutting of the Vasi
  the year ahead!\nHoly Apostles Orthodox Church
 URL:https://www.holyapostlesgo.org/events-1/vasilopita-celebration-in-hono
  r-of-st-basil
+END:VEVENT
+BEGIN:VEVENT
+UID:b4oo48-f6aqhr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T193000Z
+DTEND:20270103T203000Z
+SUMMARY:Coffee Hour: Vasilopita Cutting (Philoptochos)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:143y087-48mskp@greek-community-events
@@ -641,6 +641,15 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270210T020000Z
 DTEND:20270210T030000Z
 SUMMARY:Vespers
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i91pd9-t35jou@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270211T020000Z
+DTEND:20270211T030000Z
+SUMMARY:Paraklesis
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
 END:VEVENT

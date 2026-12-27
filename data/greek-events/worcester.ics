@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Worcester
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1nj85mz-d9rwsi@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261226T220000Z
-DTEND:20261226T230000Z
-SUMMARY:Great Vespers
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
-URL:https://www.schwebster.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:8wk9km-1bs0kx6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261227T133000Z
@@ -490,6 +481,15 @@ SUMMARY:Divine Liturgy
 LOCATION:CATHEDRAL
 DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
 URL:https://spyridoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8or099-1iuk7lr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T233000Z
+DTEND:20270211T003000Z
+SUMMARY:Paraclesis Service
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:xkbjld-z2bipn@greek-community-events
