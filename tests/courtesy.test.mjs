@@ -31,7 +31,7 @@ test('other usual words for the same question, only when nothing answers it as i
   const kind = q => { const v = instant(q, T); return v && (v.answer || v.dish || v.tool || v.of || v.kind); };
   for (const [a, b] of [["what's the best way to clean an oven", 'how to clean an oven'], ['how can i get rid of hiccups', 'how to get rid of hiccups'], ['i want a recipe for tzatziki', 'recipe for tzatziki'], ['can you roll a dice', 'roll a dice'], ['how much would 200 dollars be in euros', '200 dollars in euros'], ['help me write a cover letter', 'how to write a cover letter'], ['is there any way to remove chewing gum from clothes', 'how to remove chewing gum from clothes'], ['how many days are there until christmas', 'how many days until christmas'],
     ['ποιος είναι ο καλύτερος τρόπος να βράσω αυγά', 'πώς βράζω αυγά'], ['θέλω να μετατρέψω 10 μίλια σε χιλιόμετρα', '10 μίλια σε χιλιόμετρα'], ['μετάτρεψέ μου 100 δολάρια σε ευρώ', '100 δολάρια σε ευρώ'], ['υπάρχει τρόπος να βγάλω λεκέ από κρασί', 'πώς βγαίνει ο λεκές από κρασί'], ['μπορείς να μου δώσεις μια συνταγή για παστίτσιο', 'συνταγή για παστίτσιο']]) { assert.ok(kind(b), b); assert.equal(kind(a), kind(b), a); }
-  assert.ok(ways('what’s the capital of peru').length <= 6); assert.deepEqual(ways('the help'), []); assert.equal(instant('the help', T), null); assert.equal(instant('why is the sky blue', T), null);
+  assert.ok(ways('what’s the capital of peru').length <= 6); assert.deepEqual(ways('the help'), []); assert.equal(instant('the help', T), null); assert.equal(instant('why is the grass green', T), null);
 });
 
 test('a cry for help is never read as something else', () => {
