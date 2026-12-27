@@ -17,7 +17,7 @@ import * as replay from './replay-page.js';
 import * as rulesPage from './rules-page.js';
 import * as movesPage from './moves-page.js';
 import * as livePage from './live-page.js'; import * as exitsPage from './exits-page.js';
-import * as link from './link.js'; import * as runsPage from './runs-page.js'; import * as askBox from './ask-box.js'; import * as newsPage from './news-page.js'; import * as priorPage from './prior-page.js'; import { clean, words } from './prior.js'; import { newsOn, notice } from './news.js';
+import * as link from './link.js'; import * as runsPage from './runs-page.js'; import * as askBox from './ask-box.js'; import * as newsPage from './news-page.js'; import * as priorPage from './prior-page.js'; import * as habitsPage from './habits-page.js'; import { clean, words } from './prior.js'; import { newsOn, notice } from './news.js';
 import { byCalm, spacing } from './rules.js'; import { compact, money, price } from './live.js';
 
 const S = { bars: null, days: null, lost: '', label: '', notes: null, gexText: null, results: null, cfg: null, key: '', sub: {} };
@@ -169,7 +169,7 @@ function render() {
       homePage.eachTrade(each, traded, 280);
       if (months.size > 1) barChart(pl, { values: [...months.values()], labels: [...months.keys()].map(E.when), label: 'Profit and loss by month', fmt: v => money(v) });
     }],
-    ['trial', 'Verdict', box => rulesPage.trial(box, S, gex)], ['trades', 'Every trade', box => fill(box, log(S.results))], dates.length > 130 && ['years', 'Through time', years], s.trades > 0 && ['exits', 'Stop and target', box => exitsPage.draw(box, S, { grid })], ['sweep', 'Other settings', sweep], ['news', 'News days', box => newsPage.trades(box, S, { grid })], ['before', 'What came before', box => priorPage.draw(box, S, { grid })], ['luck', 'Luck check', luck], s.trades > 0 && ['runs', 'How bad it can get', box => runsPage.draw(box, S, { grid, stat, chart })],
+    ['trial', 'Verdict', box => rulesPage.trial(box, S, gex)], ['trades', 'Every trade', box => fill(box, log(S.results))], dates.length > 130 && ['years', 'Through time', years], s.trades > 0 && ['exits', 'Stop and target', box => exitsPage.draw(box, S, { grid })], ['sweep', 'Other settings', sweep], ['news', 'News days', box => newsPage.trades(box, S, { grid })], ['before', 'What came before', box => priorPage.draw(box, S, { grid })], ['habits', 'What days do', box => habitsPage.draw(box, S, { grid })], ['luck', 'Luck check', luck], s.trades > 0 && ['runs', 'How bad it can get', box => runsPage.draw(box, S, { grid, stat, chart })],
     ['chart', 'One day', box => { const l = S.results.filter(x => x.orbHigh != null), pick = h('select', { onchange: () => showDay(l[+pick.value]) }, l.map((x, i) => h('option', { value: i }, `${E.when(x.date)}: ${RESULT[x.result].toLowerCase()}`)).reverse()); fill(box, l.length ? [h('label', { class: 'f short' }, 'Session', pick), h('div', { id: 'day' })] : h('div', { class: 'note' }, 'No session to draw.')); if (l.length) { const i = S.pick && l.findIndex(x => x.date === S.pick); pick.value = i >= 0 && i != null ? i : l.length - 1; showDay(l[+pick.value]); } }]]);
   fill($('#out'), top, t.nodes); t.open(); arrive();
 }

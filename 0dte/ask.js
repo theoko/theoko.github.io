@@ -1,5 +1,6 @@
 // Plain words to the backtest: "only shorts with a stop of 0.3%", "which weekday is best?", in English and Greek. What a text sets and asks, and what the results say to it. No DOM.
 import { plain } from '../assets/lib/alike.js';
+import { asked as habit, told as habitTold } from './ask-habits.js';
 import { DRY, answer, dry, more } from './ask-more.js'; import { heard, named as before, tell } from './ask-prior.js';
 import { summarize } from './engine.js';
 import { exitMap, readMap } from './exits.js';
@@ -74,10 +75,15 @@ const OTHER = /\b(?:spx|spy|s ?(?:&|and)? ?p ?500|s ?& ?p|es futures|nasdaq|qqq|
 /** What a text sets and asks. `now` are the settings of the form. Null when it says neither. */
 export function wish(text, now = {}) {
   let s = ` ${plain(text).replace(/[’‘]/g, "'").replace(/[;?!«»"“”()]/g, ' ').replace(/(?<![\d.,])([1-9]\d{0,2})((?:[.,]\d{3})+)(?![\d%]|[.,]\d| ?%)/g, (x, a, b) => a + b.replace(/[.,]/g, '')).replace(/,(?!\d)/g, ' ').replace(/(\d)\.(?!\d)/g, '$1 ').replace(/\s+/g, ' ').trim()} `; const el = /[α-ω]/.test(s), set = {}, o = { now }; let all = s; if (!/\p{L}|\d ?: ?1(?!\d)|(?<!\d)20[12]\d(?!\d)/u.test(s)) return null;
+  // What the days themselves do is no question about the rule: "the first 30 minutes" sets no range there, and "yesterday's high" is no date.
+  let m; const own = more(s)?.ask === 'term' ? null : habit(s); if (own) {
+    for (const [k, r, f] of SETS) if (k === 'market' && !set.market && (m = re(r).exec(s))) set.market = f(m, o); const other = set.market ? null : OTHER.exec(s)?.[0];
+    return { ask: other ? 'other' : 'habit', other, habit: own, el, set, small: {}, days: [], only: null, date: null, back: own.back, period: own.back || ['yester', 'streak'].includes(own.key) ? null : month(s), changes: Object.keys(set).length > 0 };
+  }
   // What came before the day is read first and taken out: "above the 20 day average" would be a span of time, and "yesterday was red" a date.
   const prior = more(s)?.ask === 'term' ? null : heard(s, left => SETS.some(([, r]) => re(r).test(left))); if (prior) { s = all = prior.rest; if (prior.set) set.prior = prior.set; }
   const cut = m => { s = s.replace(m[0], ' '); };
-  let m, only = null, back = null, ratio = null; const days = [], small = {};
+  let only = null, back = null, ratio = null; const days = [], small = {};
   if (/\bstrict(?:er)?\b|(?<!\p{L})αυστηρ\p{L}*/u.test(s)) set.preset = 'strict'; if (/\b(?:reset|default|original|start over)\b|(?<!\p{L})αρχικ\p{L}*|(?<!\p{L})επαναφορα/u.test(s)) set.preset = 'plain';
   const way = when(all) ? null : onTheWay(() => s, cut);
   // "How does it do on news days" asks. "Skip news days" sets.
@@ -158,6 +164,7 @@ export function reply(w, all, { cfg, before = null, days = null, today, step = 5
   if (ask === 'rule') return { go: 'rules', day: null, lines: [L('From 9:30 to 9:44 New York time the rule writes down the highest and the lowest price.', 'Από τις 9:30 έως τις 9:44, ώρα Νέας Υόρκης, ο κανόνας σημειώνει την υψηλότερη και τη χαμηλότερη τιμή.'), { LONG: L('When a bar closes above them by 10:15, it buys.', 'Όταν μια τιμή κλείσει πιο πάνω έως τις 10:15, αγοράζει.'), SHORT: L('When a bar closes below them by 10:15, it sells short, which pays when the price falls.', 'Όταν μια τιμή κλείσει πιο κάτω έως τις 10:15, πουλάει, και κερδίζει αν πέσει η τιμή.') }[cfg.direction] || L('When a bar closes beyond one of them by 10:15, it follows: it buys above and sells short below.', 'Όταν μια τιμή κλείσει έξω από αυτές έως τις 10:15, ακολουθεί: πάνω αγοράζει, κάτω πουλάει.'), L(`It gets out ${[cfg.stopPct < 0.5 && `at a loss of ${short(cfg.stopPct * 100)}`, cfg.targetPct < 0.5 && `at a gain of ${short(cfg.targetPct * 100)}`, 'at the end of the day'].filter(Boolean).join(', or ')}.`, `Κλείνει ${[cfg.stopPct < 0.5 && `σε ζημιά ${short(cfg.stopPct * 100)}`, cfg.targetPct < 0.5 && `σε κέρδος ${short(cfg.targetPct * 100)}`, 'στο τέλος της ημέρας'].filter(Boolean).join(' ή ')}.`)] };
   if (ask === 'file') return { go: 'file', day: null, lines: [L('Yes, with a file of prices by the minute.', 'Ναι, με ένα αρχείο τιμών ανά λεπτό.'), L('It is read on this device and goes nowhere else. Then every question here is answered from it.', 'Διαβάζεται σε αυτή τη συσκευή και δεν πάει πουθενά αλλού. Μετά κάθε ερώτηση εδώ απαντιέται από αυτό.')] };
   if (ask === 'date') return onDay(span[0], w.date.back === 0);
+  if (ask === 'habit' && (w.habit.key !== 'reverse' || t.length)) return habitTold(w, { L, days: span && days ? new Map([...days].filter(([d]) => d >= span[0] && d <= span[1])) : days, cfg, step, t, s, figures: figures(el), out, few, differ, summarize, date }) || out([few]);
   if (!rows.length) return out([L('There are no prices of those days here.', 'Δεν υπάρχουν εδώ τιμές εκείνων των ημερών.'), all.length > 0 && from()]);
   if (ask === 'future') return out([L('Nobody knows what the price does next, and this page does not guess.', 'Κανείς δεν ξέρει τι θα κάνει η τιμή, και αυτή η σελίδα δεν μαντεύει.'), L(`It shows what the rule did on past days: it ${did(s.total)} in ${trades(s.trades)}. This is research, not advice.`, `Δείχνει τι έκανε ο κανόνας σε περασμένες ημέρες: ${did(s.total)} σε ${trades(s.trades)}. Είναι έρευνα, όχι συμβουλή.`)]);
   if (!t.length) return out([L(`The rule never traded ${onDays(rows.length)}.`, `Ο κανόνας δεν έκανε καμία συναλλαγή ${onDays(rows.length)}.`), L('Nothing broke out in time, or the filters skipped every day.', 'Καμία τιμή δεν έσπασε εγκαίρως το εύρος, ή τα φίλτρα παρέλειψαν όλες τις ημέρες.')]);

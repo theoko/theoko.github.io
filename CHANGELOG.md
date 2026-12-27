@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.65.0 (2026-12-27)
+
+- 0DTE has a new part, “What days do”: how often the opening gap closes, when the highest and the lowest price of the day come, how often a break fails, how often the high of the day before is broken, and 15 more habits of the market.
+- Each of them stands next to the same days with a coin that turns every bar up or down. What a coin does as often is no habit, and the page says so.
+- The same part shows how far each half hour moves, how wide the opening range is, what comes after several red or green days in a row, the days of the week, the time while New York is shut, and what the opposite of your rule would have made.
+- The question field answers these in plain words, in English and Greek: “how often does the gap fill”, “when is the high of the day”, “what happens after 3 red days”, “do the opposite”, «πόσο συχνά κλείνει το κενό», «ποια ώρα κινείται περισσότερο». Many of them got a number about the rule before, which was not the question.
+- It explains more words: VWAP, ATR, inside day, outside day, NR7, retest, false breakout, fading and power hour. For VWAP, RSI, MACD and the like it says that the rule does not look at them.
+
 ## 4.64.0 (2026-12-27)
 
 - tSearch knows when things happened: “when did ww2 end”, “when did the Titanic sink”, “when did women get the right to vote”, «πότε έπεσε η χούντα», «πότε απελευθερώθηκε η Θεσσαλονίκη». There are 105 moments of Greek and world history, each with how long ago it was, a line about it and its source.
