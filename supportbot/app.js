@@ -5,7 +5,8 @@ import { NO_ANSWER, SMALL_RULES, cut, passages, promptFor, smallPrompt, sums, tr
 import { calendar, dayOf, days, orderOf } from './calendar.js';
 import { chapters, sections, urlOf } from './docs.js';
 import { EVERYDAY } from './everyday.js';
-import { KINDS_IN_WORDS, facts, lead } from './facts.js';
+import { KINDS_IN_WORDS, facts, fold, lead } from './facts.js';
+import { kindOf, signing } from './contract.js';
 import { NOTES, TITLES, whole } from './whole.js';
 import * as find from './find.js';
 import { inEnglish, inGreek } from './greek.js';
@@ -65,7 +66,7 @@ function counted(r) { echo(new Set()); light(r.op === 'unknown' ? 'off' : 'on');
 const own = q => { box.value = q; answer(); up(); };
 /** `example` is the first question, which nobody asked: it leaves the address alone and says what FastAPI is. `inText` passes over the tables. */
 function answer(example = false, inText = false) {
-  const question = box.value.trim().slice(0, 300), mine = ++turn; if (!docs || !question) return; const grid = docs.tables?.length > 0 && !inText && docs.grid.askTables(question, docs.tables, today()); if (grid && (grid.op !== 'unknown' ? docs.sheets || !grid.lost.length : docs.sheets)) return counted(grid); if (docs.sheets && !inText && /about|overview|αφορ|περιεχ|τι ειναι|τι εχει/.test(question.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase())) return overview(); const sum = docs.local && whole(question, docs.all); if (sum) return overall(sum, question); const english = inGreek(docs.finder.df) ? null : inEnglish(question), asked = english ?? question, found = docs.finder.search(asked, 4), said = docs.local ? reply(question, docs.finder, found, asked) : [], hits = said.length ? lead(found, said[0].section) : found, known = docs.finder.covers(asked, hits), lost = written(asked, said.length ? said[0].missing : known.missing), c = { sure: said.length ? !lost.length : known.sure }; if (docs.sheets && !inText && !c.sure) return counted(docs.grid.missed(question, docs.tables));
+  const question = box.value.trim().slice(0, 300), mine = ++turn; if (!docs || !question) return; const grid = docs.tables?.length > 0 && !inText && docs.grid.askTables(question, docs.tables, today()); if (grid && (grid.op !== 'unknown' ? docs.sheets || !grid.lost.length : docs.sheets)) return counted(grid); if (docs.sheets && !inText && /about|overview|αφορ|περιεχ|τι ειναι|τι εχει/.test(question.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase())) return overview(); if (docs.local && !docs.sheets && signing(question)) { const f = paper(question); if (f) return signs(f, /\p{Script=Greek}/u.test(question)); } const sum = docs.local && whole(question, docs.all); if (sum) return overall(sum, question); const english = inGreek(docs.finder.df) ? null : inEnglish(question), asked = english ?? question, found = docs.finder.search(asked, 4), said = docs.local ? reply(question, docs.finder, found, asked) : [], hits = said.length ? lead(found, said[0].section) : found, known = docs.finder.covers(asked, hits), lost = written(asked, said.length ? said[0].missing : known.missing), c = { sure: said.length ? !lost.length : known.sure }; if (docs.sheets && !inText && !c.sure) return counted(docs.grid.missed(question, docs.tables));
   if (!docs.local && !example) put(docs.repo ? { repo: docs.repo, q: question } : { q: question });
   echo(new Set([hits[0]?.section, hits[0]?.code].filter(Boolean).flatMap(x => heard(asked, x).map(w => w[0])))); light(!hits.length ? 'off' : c.sure ? 'on' : 'dim', hits); if (!hits.length) { tell(docs.finder.sections.length === 1 ? 'It has no word of this question.' : `None of the ${amount(docs)} has a word of this question.`); return fill(out, h('article', { class: 'answer' }, h('h2', {}, NO_ANSWER), h('p', { class: 'muted' }, /[a-z]/i.test(question) || inGreek(docs.finder.df) ? 'Try other words, or ask another document.' : 'The documentation is in English. Ask in English as well.'))); }
   tell(docs.n < 2 ? '' : !c.sure ? `Nothing fits well. This is the nearest of ${amount(docs)}.` : example ? `FastAPI is a toolkit for programmers. Of its ${amount(docs)}, this one fits best.` : `Of ${amount(docs)}, this one fits best.`, hits[0].section);
@@ -128,7 +129,7 @@ async function repository(input, folder = '') {
 /** `fresh` is a document that somebody has just chosen: the old question goes, unless it was asked while the document was still being read. */
 const ready = fresh => { if (fresh) put(docs.repo ? { repo: docs.repo } : {}); if (fresh && !kept) box.value = ''; kept = false; if (box.value.trim()) return answer(); overview(); };
 /** What was read, before the first question: how much it is, the columns of its tables and what it says in figures. */
-const overview = () => { light('off'); echo(); tell(docs.n < 2 || docs.sheets ? '' : `These are the ${amount(docs)}.`); fill(out, h('div', { class: 'answer' }, h('h2', {}, docs.count === 1 || !docs.local ? `${docs.name} is read.` : `${nf(docs.count)} files are read.`), h('p', { class: 'muted' }, `Ask something about ${docs.count === 1 || !docs.local ? 'it' : 'them'}.`))); if (docs.local) { if (docs.count === 2) $('.answer', out).append(h('div', { class: 'row' }, against('btn sm'))); if (docs.tables?.length) out.append(docs.grid.tableAbout(docs.tables, { ask: own, today: today() })); const mine = turn, l = !docs.sheets && inside(docs); if (l && mine === turn) out.append(l); } box.focus(); };
+const overview = () => { light('off'); echo(); tell(docs.n < 2 || docs.sheets ? '' : `These are the ${amount(docs)}.`); fill(out, h('div', { class: 'answer' }, h('h2', {}, docs.count === 1 || !docs.local ? `${docs.name} is read.` : `${nf(docs.count)} files are read.`), h('p', { class: 'muted' }, `Ask something about ${docs.count === 1 || !docs.local ? 'it' : 'them'}.`))); if (docs.local) { const papers = docs.sheets ? [] : contracts(); if (papers.length) $('.answer', out).append(h('p', {}, papers.length > 1 ? `${nf(papers.length)} of them read like contracts. ` : 'It reads like a contract. ', 'See what to look at twice, what is missing and what to ask.'), h('div', { class: 'row' }, papers.slice(0, 6).map(f => h('button', { class: 'btn sm', type: 'button', onclick: () => { signs(f); up(); } }, papers.length > 1 ? f.name : 'Before you sign it')))); if (docs.count === 2) $('.answer', out).append(h('div', { class: 'row' }, against('btn sm'))); if (docs.tables?.length) out.append(docs.grid.tableAbout(docs.tables, { ask: own, today: today() })); const mine = turn, l = !docs.sheets && inside(docs); if (l && mine === turn) out.append(l); } box.focus(); };
 
 form.addEventListener('submit', e => { e.preventDefault(); if (!box.value.trim()) return toast('Write a question.'); if ($('.spin', out)) { kept = true; return toast('Still reading. Your question is answered as soon as that is done.'); } if (!docs) return ask(box.value); answer(); up(); });
 box.addEventListener('input', () => echo()); box.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
@@ -152,6 +153,18 @@ async function compared(a, b) {
   const now = ++turn, bare = x => x.name.replace(/\.\w+$/, ''), [old, late] = (Math.abs(a.at - b.at) < 2000 ? bare(a).localeCompare(bare(b), 'en', { numeric: true }) : a.at - b.at) > 0 ? [b, a] : [a, b]; if (old.name === late.name) { old.name += ' (older)'; late.name += ' (newer)'; } wait('Comparing the two'); up(); await breath(); const { versionsPage } = await import('./versions-page.js'); if (now !== turn) return;
   versionsPage(out, old, late, { copy, where: s => [s.heading !== s.title && s.heading, leaf(s)].filter(Boolean).join(', '), back: () => { box.value = ''; ready(true); up(); } }); $('.answer', out).focus({ preventScroll: true });
 }
+/** The files that read like a contract, the one that does most first. */
+const contracts = () => (docs.papers ||= [...new Set(docs.all.map(s => s.path))].slice(0, 60).map(p => ({ ...file(p, docs.all.filter(s => s.path === p)), path: p })).map(f => ({ ...f, greek: f.el, ...kindOf(f.all) })).filter(f => f.like).sort((a, b) => b.sure - a.sure));
+/** The contract that a question about signing means: the one that it names, or the first. When nothing reads like one, a single file is taken only if the question speaks of a contract. */
+function paper(question) {
+  const l = contracts(), q = fold(question); if (l.length) return l.find(f => fold(f.name).split(/[^\p{L}\p{N}]+/u).some(w => w.length > 3 && !/^(?:contract|agreement|pdf|docx)$/.test(w) && q.includes(w))) || l[0];
+  const paths = new Set(docs.all.map(s => s.path)); return paths.size === 1 && /\b(?:sign|contract|lease|agreement)|υπογρα|συμβολαι|συμφωνητικ|συμβασ|μισθωτηρι/.test(q) ? (f => ({ ...f, greek: f.el, ...kindOf(f.all) }))(file([...paths][0], docs.all)) : null;
+}
+/** A contract before it is signed. `el` says whether the page speaks Greek. */
+async function signs(doc, el = doc.greek) {
+  const now = ++turn; echo(new Set()); light('on'); tell(''); const { contractPage } = await import('./contract-page.js'); if (now !== turn) return;
+  contractPage(out, doc, { el, copy, today: today(), where: s => (s.page ? leaf(s) : ''), dates: list => download(`${doc.name.replace(/\.\w+$/, '')}.ics`, calendar(list, { name: doc.name, today: today() }), 'text/calendar'), back: () => { box.value = ''; ready(true); up(); } }); $('.answer', out).focus({ preventScroll: true });
+}
 /** A PDF of the visitor can be opened at the page that answers. Other files are only shown as text: a web page of theirs must not run as a part of this site. */
 const sheet = s => { const f = opened.get(s.path); if (!f || !s.page || !/\.pdf$/i.test(s.path)) return ''; f.url ||= URL.createObjectURL(new Blob([f.file], { type: 'application/pdf' })); return `${f.url}#page=${s.page}`; };
 async function mine(e) { const l = [...e.target.files]; e.target.value = ''; if (l.length) await opens(l); }
@@ -167,6 +180,7 @@ async function opens(files, words = '') {
 }
 for (const id of ['files', 'dir']) $('#' + id).addEventListener('change', mine); $('#open').addEventListener('click', () => $('#files').click());
 $('#made-up').addEventListener('click', async () => { try { const { NAME, example } = await import('./table-example.js'); await opens([new File([example()], NAME, { type: 'text/csv' })], 'These sales are made up, to try it with'); } catch (x) { failed(x); } });
+$('#lease').addEventListener('click', async () => { try { const { NAME, example } = await import('./contract-example.js'); kept = false; await opens([new File([example()], NAME, { type: 'text/markdown' })], 'This lease is made up, to try it with'); const l = contracts(); if (l.length) signs(l[0]); } catch (x) { failed(x); } });
 $('#back').addEventListener('click', () => first().then(d => { use(d); box.value = START; put({}); answer(true); }, failed));
 
 // ---------- pages, light and dark ----------
