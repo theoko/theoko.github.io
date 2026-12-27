@@ -5,6 +5,7 @@ import { marks, overview, overviewTable } from './subjects.js';
 const nf = n => n.toLocaleString('en-US'), SAYS = { so: '', none: 'says there is none, or that all is well', could: 'could happen' }, FIRST = 6;
 /** What stays open when the page draws itself again, as it does with every letter of the phrase. */
 const seen = { subjects: new Set(), all: new Set(), fresh: false, silent: false }, worked = new WeakMap();
+export { worksOut as overviewOf };
 function worksOut(doc, old) { const k = worked.get(doc) || new Map(); worked.set(doc, k); if (!k.has(old)) k.set(old, overview(doc, old)); return k.get(old); }
 /** Has a subject open, with all of its sentences, the next time that the page draws itself. */
 export const openSubject = id => { seen.subjects.add(id); seen.all.add(id); seen.fresh = false; };
