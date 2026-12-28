@@ -6,24 +6,6 @@ X-WR-CALNAME:Greek events: Philadelphia
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:2h3xdv-kpmbul@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:YK Christmas Sales
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:ozk4tp-2xkxxh@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261228T000000Z
-DTEND:20261228T040000Z
-SUMMARY:GOYA Christmas Dance \, Clifton
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:1edeg1n-138eeep@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270101
@@ -31,6 +13,15 @@ DTEND;VALUE=DATE:20270201
 SUMMARY:Homeless Ministry Epiphany Water Drive with HOPE/JOY
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sj9cnp-1o4nh2p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T130000Z
+DTEND:20270102T160000Z
+SUMMARY:View-Sue Pantelides
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:sza900-jd4whw@greek-community-events
@@ -174,18 +165,6 @@ DTEND:20270124T173000Z
 SUMMARY:Coffee hour: YFM (PTO) hosts the coffee fellowship hour - baklava 
  sale
 DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1pavvy3-1sdxhhz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270124T170000Z
-DTEND:20270124T190000Z
-SUMMARY:Greek School Three Hierarchs Program
-LOCATION:Church hall
-DESCRIPTION:https://www.anngoc.org/ministry-life/greek_school\nAnnunciatio
- n Greek Orthodox Church\nThe organizer gave no end time. The two hours ar
- e a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT

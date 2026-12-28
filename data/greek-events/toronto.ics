@@ -6,44 +6,22 @@ X-WR-CALNAME:Greek events: Toronto
 X-WR-TIMEZONE:America/Toronto
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:14fsk76-fwdnvl@greek-community-events
+UID:1mniyzw-1t4l3sg@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261227T133000Z
-DTEND:20261227T164500Z
-SUMMARY:Orthros & D. Liturgy - St. Stephen Liturgy
-DESCRIPTION:Greek Orthodox Church of Prophet Elias
-URL:https://prophetelias.ca/
+DTSTART:20261230T000000Z
+DTEND:20261230T020000Z
+SUMMARY:English Kiahk Praises
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:l43nzf-1wr4r4e@greek-community-events
+UID:q5870e-2ktzm3@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261227T133000Z
-DTEND:20261227T164500Z
-SUMMARY:Sun After the Nativity\, St. Stephen the First Martyr\, Orthros & 
- Divine Liturgy
-LOCATION:66 Gough Avenue\, Toronto
-DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
-URL:https://www.greekcommunity.org/st-irene-chrisovalantou
-END:VEVENT
-BEGIN:VEVENT
-UID:18yy34n-1s6tl4i@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T134500Z
-DTEND:20261227T163000Z
-SUMMARY:Sunday After the Nativity of Christ\; Saint Stephen the First Mart
- yr\, Matins (Orthros) & Divine Liturgy
-LOCATION:1385 Warden Avenue\, Toronto
-DESCRIPTION:St. John the Baptist Greek Orthodox Church
-URL:https://www.greekcommunity.org/st-john
-END:VEVENT
-BEGIN:VEVENT
-UID:17ri9yp-4wwr23@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T140000Z
-DTEND:20261227T170000Z
-SUMMARY:Sunday after the Nativity
-DESCRIPTION:All Saints Greek Orthodox Church
-URL:https://www.allsaintstoronto.ca/services-events/afternativity-2026
+DTSTART:20261230T133000Z
+DTEND:20261230T160000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1sovzsh-17g0xxn@greek-community-events
@@ -53,6 +31,51 @@ DTEND;VALUE=DATE:20270101
 SUMMARY:2027 NYE PARTY
 DESCRIPTION:Greek Community Of Toronto
 URL:https://www.greekcommunity.org/blog/2027-nye-party
+END:VEVENT
+BEGIN:VEVENT
+UID:vg861v-1xbu0c3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T220000Z
+DTEND:20261231T230000Z
+SUMMARY:Youth Dinner
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1m9k672-1b6ywwt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T000000Z
+DTEND:20270101T020000Z
+SUMMARY:Adult Celebration
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qdmicr-1b6ywwt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T000000Z
+DTEND:20270101T020000Z
+SUMMARY:Arabic Kiahk Praises
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vt6atl-1b6ywwt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T000000Z
+DTEND:20270101T020000Z
+SUMMARY:English Kiahk Praises
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:v81m8u-1wsa8yv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T050000Z
+DTEND:20270101T070000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1fj2w17-152zlxh@greek-community-events
@@ -93,6 +116,51 @@ DTEND:20270101T161500Z
 SUMMARY:Orthros & D. Liturgy - St. Basil
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:yz2qn-6p8ae1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T000000Z
+DTEND:20270102T020000Z
+SUMMARY:Arabic Kiahk Praises
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:29g728-1c0ix75@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T133000Z
+DTEND:20270102T160000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fh8qvo-jcu0jx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T230000Z
+DTEND:20270102T233000Z
+SUMMARY:Vespers
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jgpcgm-1bnsmt2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T233000Z
+DTEND:20270103T040000Z
+SUMMARY:Kiahk Praises
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uftwo8-88tdqd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T130000Z
+DTEND:20270103T160000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:b18dek-1fxoq5o@greek-community-events
@@ -163,6 +231,34 @@ DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
+UID:nj36ci-1zu2fm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T141500Z
+DTEND:20270105T161500Z
+SUMMARY:Divine Liturgy\, Blessing of Waters
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintstoronto.ca/services-events/sgxz-rfpdm-6494z-d8wg6
+ -sbj3e-n9sjs-sz534
+END:VEVENT
+BEGIN:VEVENT
+UID:1ib216p-1h3hx1p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T000000Z
+DTEND:20270106T020000Z
+SUMMARY:English Kiahk Praises
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1r0jsb0-b792xx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T133000Z
+DTEND:20270106T160000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:7nlxzp-4gho2s@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T133000Z
@@ -231,6 +327,61 @@ DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
+UID:16q72nn-1lzbrtw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T141500Z
+DTEND:20270107T161500Z
+SUMMARY:St. John the Baptist
+DESCRIPTION:All Saints Greek Orthodox Church
+URL:https://www.allsaintstoronto.ca/services-events/johnthebaptist-pabh5-e
+ tp6z-cpgbr-b3x86-nd9xn
+END:VEVENT
+BEGIN:VEVENT
+UID:bd9rg3-1lq996q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T190000Z
+DTEND:20270107T230000Z
+SUMMARY:Christmas Lunch - Feast of the Nativity
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19gr00z-1n4mzae@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270108T103000Z
+DTEND:20270108T123000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7lihn9-j03n6k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T133000Z
+DTEND:20270109T160000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fxrchp-iq8rac@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T230000Z
+DTEND:20270109T233000Z
+SUMMARY:Vespers
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:b4fu2s-15r28i1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T130000Z
+DTEND:20270110T160000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:6jzhik-1x8kmd8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T133000Z
@@ -258,6 +409,51 @@ SUMMARY:Sunday After Theophany\, Matins & Divine Liturgy
 LOCATION:1385 Warden Avenue\, Toronto
 DESCRIPTION:St. John the Baptist Greek Orthodox Church
 URL:https://www.greekcommunity.org/st-john
+END:VEVENT
+BEGIN:VEVENT
+UID:1pt5p6u-1lsg47f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T133000Z
+DTEND:20270113T160000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gcm309-1l9slm0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270115T103000Z
+DTEND:20270115T123000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wucblp-94f2xg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T133000Z
+DTEND:20270116T160000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gbxep9-zklzmk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T230000Z
+DTEND:20270116T233000Z
+SUMMARY:Vespers
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lyzsnl-1w8dmt8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T130000Z
+DTEND:20270117T160000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:12eguzu-9mif7h@greek-community-events
@@ -308,6 +504,15 @@ DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
+UID:5jrd1k-9rjlv1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T133000Z
+DTEND:20270120T160000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:11iw431-ren5aw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270120T230000Z
@@ -316,6 +521,42 @@ SUMMARY:Paraklesis to the Holy Theotokos
 LOCATION:66 Gough Avenue\, Toronto
 DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
 URL:https://www.greekcommunity.org/st-irene-chrisovalantou
+END:VEVENT
+BEGIN:VEVENT
+UID:ea0umb-1yjl58y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270122T103000Z
+DTEND:20270122T123000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:i3osfp-12sa1eo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T133000Z
+DTEND:20270123T160000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5h4ty5-kh0em0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T230000Z
+DTEND:20270123T233000Z
+SUMMARY:Vespers
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i7ourz-e34dlu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T130000Z
+DTEND:20270124T160000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:lcb3lr-ivfrwv@greek-community-events
@@ -346,6 +587,24 @@ DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
+UID:488orl-10bdfjg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T133000Z
+DTEND:20270127T160000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q7c39u-mm9wlf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270129T103000Z
+DTEND:20270129T123000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1bih4ay-172hvi5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T133000Z
@@ -354,6 +613,15 @@ SUMMARY:Feast of the Three Holy Hierarchs\, Matins & Divine Liturgy
 LOCATION:66 Gough Avenue\, Toronto
 DESCRIPTION:St. Irene Chrisovalantou Greek Orthodox Church
 URL:https://www.greekcommunity.org/st-irene-chrisovalantou
+END:VEVENT
+BEGIN:VEVENT
+UID:onip7p-12dfhm8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T133000Z
+DTEND:20270130T160000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1qw1zq4-we9v29@greek-community-events
@@ -373,6 +641,24 @@ DTEND:20270130T161500Z
 SUMMARY:Orthros & D. Liturgy - The Three Heirarchs
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:r75rgt-e9k288@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T230000Z
+DTEND:20270130T233000Z
+SUMMARY:Vespers
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:o5zlvd-7ngntk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T130000Z
+DTEND:20270131T160000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:i94z69-6ead41@greek-community-events
@@ -412,6 +698,33 @@ DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
 END:VEVENT
 BEGIN:VEVENT
+UID:144i5qn-yzfh7y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270205T103000Z
+DTEND:20270205T123000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4644az-xrgqrm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T230000Z
+DTEND:20270206T233000Z
+SUMMARY:Vespers
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c8x3on-n7shwq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T130000Z
+DTEND:20270207T160000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1gcjwr7-1ltre8z@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270207T133000Z
@@ -447,6 +760,24 @@ SUMMARY:13th Annual APOKRIES Dinner Dance Fundraiser
 DESCRIPTION:Greek Community Of Toronto
 URL:https://www.greekcommunity.org/blog/13th-annual-apokries-dinner-dance-
  fundraiser
+END:VEVENT
+BEGIN:VEVENT
+UID:1i62lso-vnoetv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:Pope Kyrillos VI
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lktsl7-132us@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:Pope Shenouda / Fr. Faltaos
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1u9xybw-1sr0q46@greek-community-events

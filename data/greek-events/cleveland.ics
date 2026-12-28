@@ -6,69 +6,6 @@ X-WR-CALNAME:Greek events: Cleveland
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1qyvyt9-qazyxp@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T131500Z
-DTEND:20261227T143000Z
-SUMMARY:Matins
-DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
-URL:https://www.stsconstantine.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:jgwnu6-en23ci@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T131500Z
-DTEND:20261227T141500Z
-SUMMARY:Orthros
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationcleveland.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:jgwnu6-16tkbmy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T131500Z
-DTEND:20261227T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Paul Greek Orthodox Church
-URL:https://www.stpaulgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1opklw3-1ezp6pu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T132000Z
-DTEND:20261227T142000Z
-SUMMARY:Matins 8:20 AM
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationakron.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkg9g2-sagpqm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T161500Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Paul Greek Orthodox Church
-URL:https://www.stpaulgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:15kfxd8-3yhg6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T153000Z
-SUMMARY:Divine Liturgy 9:30 AM
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationakron.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tqslkj-1u5hkk9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T153000Z
-SUMMARY:Liturgy
-DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
-URL:https://www.stsconstantine.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:5keigk-1q98szs@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261229
@@ -589,6 +526,15 @@ DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
 URL:https://www.stsconstantine.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:n4wheo-13sgram@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Gregory Sdarakas 1 Year Memorial & Coffee Hour
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ftaiu9-186yjcx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T131500Z
@@ -650,6 +596,15 @@ DTEND:20270117T153000Z
 SUMMARY:Liturgy
 DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
 URL:https://www.stsconstantine.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ymu3ss-2ev4bq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T200000Z
+DTEND:20270117T210000Z
+SUMMARY:Cutting of the Vasilopita at Stera Ellas
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:1uxjoda-1f5p6c2@greek-community-events
@@ -1861,6 +1816,15 @@ SUMMARY:Graduate Sunday
 DESCRIPTION:Honoring all High School and College Graduates\nSaint Paul Gre
  ek Orthodox Church
 URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pocwxu-exj7ek@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270525T130000Z
+DTEND:20270525T210000Z
+SUMMARY:Golden Greeks Bus Trip
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:18ko9y6-ct62xu@greek-community-events

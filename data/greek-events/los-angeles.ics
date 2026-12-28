@@ -6,150 +6,6 @@ X-WR-CALNAME:Greek events: Los Angeles
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:r717b1-1h5y22t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T163000Z
-DTEND:20261227T173000Z
-SUMMARY:Orthros (Morning Prayer)
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:t1ungd-1xomkw4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T164500Z
-DTEND:20261227T190000Z
-SUMMARY:Church Services (Orthros 8:45am\, Divine Liturgy 10:00am\,
-LOCATION:Saint Anthony's Greek Orthodox Church\, 778 S Rosemead Blvd\, Pas
- adena\, CA 91107\, USA
-DESCRIPTION:Our live streaming services are now available on THREE differe
- nt platforms: saint-anthonys.org/livestream facebook.com/stanthonyspasade
- na youtube.com/channel/UCXSG4uJFWmElsOEIjx96pCA\nSaint Anthony Greek Orth
- odox Church
-URL:https://saint-anthonys.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:mdgk38-1iykr0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T164500Z
-DTEND:20261227T193000Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnanaheim.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:h3w9fd-2xojkr@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T170000Z
-DTEND:20261227T193000Z
-SUMMARY:+ Orthros & Divine Liturgy
-DESCRIPTION:Join with Google Hangouts: https://hangouts.google.com/hangout
- s/_/calendar/YXNzdW1wdGlvbmxiY2FsZW5kYXJAZ21haWwuY29t.e7o1vufn8jf566d45i8
- lmaeflk?hs=121\nAssumption Greek Orthodox Church
-URL:https://www.assumptionlb.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:j5ujqp-15wauhy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T170000Z
-DTEND:20261227T180000Z
-SUMMARY:Orthros
-LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
- 0241\, United States)
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgedowney.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:j5ujqp-zscfve@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T170000Z
-DTEND:20261227T174500Z
-SUMMARY:Orthros
-LOCATION:Saint Sophia Cathedral\, 1324 S Normandie Ave\, Los Angeles\, CA
-DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
-URL:https://saintsophia.org/event/orthros-314/
-END:VEVENT
-BEGIN:VEVENT
-UID:js6cgv-ebht3f@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T170000Z
-DTEND:20261227T180000Z
-SUMMARY:Orthros - Sunday after Nativity (Stephen First Martyr)
-LOCATION:Saint Spyridon Greek Orthodox Church\, 1391 Chafee Street\, Uplan
- d\, CA 91786
-DESCRIPTION:Saint Spyridon Greek Orthodox Church Program - November and De
- cember 2026. Start time is from the bulletin. The bulletin generally does
-  not list end times\; assigned durations are for calendar display.\nSaint
-  Spyridon Greek Orthodox Church
-URL:https://saintspyridon.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkg9g2-180y3g8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T173000Z
-DTEND:20261227T190000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Paul's Greek Orthodox Church
-URL:https://stpaulsirvine.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1hzpt86-1yhbdkt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T174500Z
-DTEND:20261227T180000Z
-SUMMARY:Memorials
-LOCATION:St. Sophia Greek Orthodox Cathedral\, 1324 S Normandie Ave\, Los 
- Angeles\, CA
-DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
-URL:https://saintsophia.org/event/memorials-176/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vi4izb-50gio0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T180000Z
-DTEND:20261227T190000Z
-SUMMARY:Divine Liturgy
-LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
- 0241\, United States)
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgedowney.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vi4izb-1oc08b8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T180000Z
-DTEND:20261227T193000Z
-SUMMARY:Divine Liturgy
-LOCATION:Saint Sophia Cathedral\, 1324 S Normandie Ave\, Los Angeles\, CA
-DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
-URL:https://saintsophia.org/event/divine-liturgy-316/
-END:VEVENT
-BEGIN:VEVENT
-UID:crlanh-xf70f5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T180000Z
-DTEND:20261227T193000Z
-SUMMARY:Divine Liturgy - Sunday after Nativity (Stephen First Martyr)
-LOCATION:Saint Spyridon Greek Orthodox Church\, 1391 Chafee Street\, Uplan
- d\, CA 91786
-DESCRIPTION:Saint Spyridon Greek Orthodox Church Program - November and De
- cember 2026. Start time is from the bulletin. The bulletin generally does
-  not list end times\; assigned durations are for calendar display.\nSaint
-  Spyridon Greek Orthodox Church
-URL:https://saintspyridon.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1cc4xzu-1i7hlke@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T180000Z
-DTEND:20261227T190000Z
-SUMMARY:Liturgy
-LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
-  Capistrano\, CA\, 92675\, United States
-DESCRIPTION:Saint Basil Greek Orthodox Church
-URL:https://stbasiloc.org/event/liturgy-3/2026-12-27/
-END:VEVENT
-BEGIN:VEVENT
 UID:6ejkz6-1b0bhzw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T000000Z
@@ -157,6 +13,17 @@ DTEND:20270101T020000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:m4qlgt-eq2ny2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T023000Z
+DTEND:20270101T040000Z
+SUMMARY:Vespers ~ Artoklasia
+LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
+  Capistrano\, CA\, 92675\, United States
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/vespers-artoklasia/
 END:VEVENT
 BEGIN:VEVENT
 UID:u9n2ec-pth3q7@greek-community-events
@@ -183,6 +50,28 @@ LOCATION:St. John the Baptist Greek Orthodox Church\, 405 N Dale Ave\, Ana
  heim\, CA 92801\, USA
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ue225e-rdyy39@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T180000Z
+DTEND:20270101T195900Z
+SUMMARY:Liturgy of St. Basil
+LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
+  Capistrano\, CA\, 92675\, United States
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/liturgy-of-st-basil-3/
+END:VEVENT
+BEGIN:VEVENT
+UID:3694xp-1jtcyu4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T203000Z
+DTEND:20270101T220000Z
+SUMMARY:Lunch ~ Italian Menu
+LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
+  Capistrano\, CA\, 92675\, United States
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/lunch-italian-menu/
 END:VEVENT
 BEGIN:VEVENT
 UID:19a0lp3-1pd3vvf@greek-community-events
@@ -498,6 +387,15 @@ DTEND:20270108T040000Z
 SUMMARY:Paraklesis to Saint Spyridon
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rmsba-17rslj8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T003000Z
+DTEND:20270109T030000Z
+SUMMARY:GYM: Celebration of Life for Dinos Trigones
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:mg6dnw-1fufsff@greek-community-events
@@ -1601,6 +1499,15 @@ DTEND;VALUE=DATE:20270216
 SUMMARY:Folk Dance Festival in Anaheim
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1u9x2bb-zwpe01@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270212T030000Z
+DTEND:20270212T040000Z
+SUMMARY:Paraklesis to Saint Spyridon
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1r5cqz1-m3a59k@greek-community-events

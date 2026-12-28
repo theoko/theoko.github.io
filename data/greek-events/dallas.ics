@@ -6,80 +6,6 @@ X-WR-CALNAME:Greek events: Dallas and Fort Worth
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:bc5nf9-uvrv24@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T134500Z
-DTEND:20261227T154500Z
-SUMMARY:Sunday after Nativity\; Feast day of Stephen\, Archdeacon & Proto-
- Martyr First Liturgy
-LOCATION:13555 Hillcrest Road\, Dallas
-DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
- time. The two hours are a guess.
-URL:https://www.holytrinitydallas.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:g9zqpn-1lbe9p8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T140000Z
-DTEND:20261227T160000Z
-SUMMARY:Doxology & Divine Liturgy (C) Second Liturgy
-LOCATION:13555 Hillcrest Road\, Dallas
-DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
- time. The two hours are a guess.
-URL:https://www.holytrinitydallas.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:j6twn8-tl5xfw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T140000Z
-DTEND:20261227T150000Z
-SUMMARY:Orthros
-LOCATION:St. Demetrios Greek Orthodox Church 2020 NW 21st. St Fort Worth
- ‎ TX‎ 76164 United States
-DESCRIPTION:St. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:jgwnu6-16ll7wt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T141500Z
-DTEND:20261227T153000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://stjohndfw.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:bwfhs9-pyqxll@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T150000Z
-DTEND:20261227T163000Z
-SUMMARY:Divine Liturgy
-LOCATION:2020 NW 21st St Fort Worth TX 76164 United States
-DESCRIPTION:St. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ipacjz-1l9lrzz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T151500Z
-DTEND:20261227T171500Z
-SUMMARY:Orthros (S)
-LOCATION:13555 Hillcrest Road\, Dallas
-DESCRIPTION:Holy Trinity Greek Orthodox Church\nThe organizer gave no end 
- time. The two hours are a guess.
-URL:https://www.holytrinitydallas.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkg9g2-17f5zt5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T153000Z
-DTEND:20261227T170000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Also streaming at https://www.facebook.com/stjohndfw\nSaint Jo
- hn the Baptist Greek Orthodox Church
-URL:https://stjohndfw.info/
-END:VEVENT
-BEGIN:VEVENT
 UID:1kot15-8tszdw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261228T150000Z
@@ -239,19 +165,6 @@ DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:kz36wc-f2yl4x@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
-SUMMARY:☦️ Eve of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/05/2027 Saints and Feast
- s: Eve of the Theophany of Our Lord and Saviour Jesus Christ\; Martyrs Th
- eopemptus and Theonas\; Syncletiki of Alexandria\; Gregory of Akrita\; Ap
- ollinaria of Egypt Strict Fast Epistle Reading: I Corinthi\nSt. Demetrios
-  Greek Orthodox Church
-URL:https://www.stdemetrios.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:1ki5x8d-i20q4w@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T140000Z
@@ -259,6 +172,16 @@ DTEND:20270105T160000Z
 SUMMARY:Royal Hours of Theophany
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://stjohndfw.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:mjbyog-13or1ia@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T150000Z
+DTEND:20270105T180000Z
+SUMMARY:Great Hours\, Vesperal Divine Liturgy of St. Basil the Great\, Gre
+ at Agiasmos
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:ms4sqw-2367sj@greek-community-events
@@ -513,6 +436,15 @@ DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:1jexoz6-kcey34@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T140000Z
+DTEND:20270118T033000Z
+SUMMARY:GOYA Basketball Tournament - January 15-17\, 2027
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:vio6fc-kcey34@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T140000Z
@@ -551,15 +483,6 @@ SUMMARY:Divine Liturgy
 DESCRIPTION:Also streaming at https://www.facebook.com/stjohndfw\nSaint Jo
  hn the Baptist Greek Orthodox Church
 URL:https://stjohndfw.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:1buz18c-8nohbq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T153000Z
-DTEND:20270118T030000Z
-SUMMARY:GOYA Basketball Tournament - January 15-17\, 2027
-DESCRIPTION:St. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:thcpot-1tjd95d@greek-community-events

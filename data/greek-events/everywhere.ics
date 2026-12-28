@@ -6,32 +6,6 @@ X-WR-CALNAME:Greek festivals\, parades and dances
 X-WR-TIMEZONE:UTC
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1u4cfyr-1bbzal@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T230000Z
-DTEND:20261228T040000Z
-SUMMARY:Tampa and Tarpon Springs: Greek Year-End Event\, A Festive Night o
- f Greek Music\, Dancing and Giving
-LOCATION:The Athenian Academy Charter School\, 2289 N Hercules Ave\, Clear
- water\, FL 33763\, USA
-DESCRIPTION:A fundraising Event Benefitting Saints Raphael\, Nicholas & Ir
- ene with proceeds going toward paying off the church's floor.\nSaints Rap
- hael\, Nicholas & Irene Greek Orthodox Church
-URL:https://straphael.fl.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:13jwkl1-18ye0kp@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T190000Z
-DTEND:20261227T210000Z
-SUMMARY:London: The Hellenic Engineers Society of Great Britain: 32nd Anni
- versary Dinner Dance
-DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
- ours are a guess.
-URL:https://helleniccentre.org/event/the-hellenic-engineers-society-of-gre
- at-britain-32nd-anniversary-dinner-dance/
-END:VEVENT
-BEGIN:VEVENT
 UID:srg36o-2qpkjd@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261231
@@ -78,13 +52,32 @@ DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:20ad41-1l863nw@greek-community-events
+UID:20ad41-1q7i31r@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T010000Z
 DTEND:20270101T050000Z
 SUMMARY:New York: New Years Eve Party
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
+DESCRIPTION:Greek Orthodox Church of the Holy Resurrection
+URL:https://resurrectiongoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:t2oxd3-4v13bd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T010000Z
+DTEND:20270101T045900Z
+SUMMARY:New York: NYE Celebration
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:18podf6-cwt0l4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T030000Z
+DTEND:20270101T050000Z
+SUMMARY:Phoenix: New Year’s Eve Party
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
+ nd time. The two hours are a guess.
+URL:https://holytrinityphx.org/events/new-years-eve-party/
 END:VEVENT
 BEGIN:VEVENT
 UID:n8zu6p-1r4e5md@greek-community-events
@@ -115,6 +108,16 @@ DTEND:20270101T050000Z
 SUMMARY:Seattle: New Year's Eve Celebration @ St. Demetrios
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.saintdemetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ti0wig-1rlqqyg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T023000Z
+DTEND:20270101T043000Z
+SUMMARY:Chicago: New Year's Eve Celebration
+DESCRIPTION:Saint Demetrios Greek Orthodox Church\nThe organizer gave no e
+ nd time. The two hours are a guess.
+URL:https://www.stdemetrioschicago.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:dkomfe-1qqdn1r@greek-community-events
@@ -247,13 +250,13 @@ DESCRIPTION:Paid Reservations only. Please call the church office for more
 URL:https://www.stspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1lmvol9-gryht6@greek-community-events
+UID:1lmvol9-1hh0d2q@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T180000Z
 DTEND:20270110T193000Z
 SUMMARY:New York: Epiphany Celebration at North Hempstead Beach Park
-DESCRIPTION:Archangel Michael Greek Orthodox Church
-URL:http://www.archangelmichaelchurch.org/
+DESCRIPTION:The Archangel Michael Church
+URL:https://www.archangelmichaelchurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1eioyko-12u2ard@greek-community-events
@@ -352,6 +355,15 @@ SUMMARY:Tampa and Tarpon Springs: Super Greek Fest
 LOCATION:St. Stefanos 3600 76th St N\, St Pete\, FL
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/events/super-greek-fest/2027-02-05
+END:VEVENT
+BEGIN:VEVENT
+UID:1ge3ixr-13pz1tv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:New York: PTO Taverna Night
+DESCRIPTION:Ascension Greek Orthodox Church
+URL:https://www.ascensionfairview.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1xowa6j-1l4kgo2@greek-community-events
@@ -542,6 +554,15 @@ DESCRIPTION:The date is set! Antipodes returns to Lonsdale Street on 27 +
 URL:https://www.antipodesfestival.com.au/
 END:VEVENT
 BEGIN:VEVENT
+UID:123fyiw-kcplje@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:New York: Sights & Sounds Festival
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1j44nk0-1974r00@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270227
@@ -660,12 +681,12 @@ DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
 URL:https://helleniccentre.org/event/tsiknopempti-3/
 END:VEVENT
 BEGIN:VEVENT
-UID:17yriqp-44ljj9@greek-community-events
+UID:17yriqp-1hkdr3o@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270305T000000Z
 DTEND:20270305T010000Z
 SUMMARY:New York: Tsiknopempti
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -763,6 +784,16 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:9i6c0g-1uomyek@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270312T230000Z
+DTEND:20270313T040000Z
+SUMMARY:New York: Kimisis Apokriatiko Glendi Hosted PTO
+LOCATION:Grand Marquis (1550 US Highway 9\, Old Bridge\, NJ 08857)
+DESCRIPTION:Kimisis Tis Theotokou Greek
+URL:https://www.kimisis.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:vlqqh7-64svl3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270313
@@ -770,6 +801,15 @@ DTEND;VALUE=DATE:20270314
 SUMMARY:Baltimore and Washington: Philoptochos Apokreatiko Event
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:if26oh-17vv0p9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270313T230000Z
+DTEND:20270314T010000Z
+SUMMARY:New York: Fr Evan - st Barbara Gala
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ejaoz3-1rfpk4f@greek-community-events
@@ -817,6 +857,24 @@ DTEND:20270320T180000Z
 SUMMARY:New York: Greek Independence Day Celebration
 DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1igbq8l-ofzpez@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:New York: GS Greek Independence Day Celebration
+DESCRIPTION:Ss. Nicholas\, Constantine & Helen Greek Orthodox Church
+URL:https://www.greekchurchroseland.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q47cip-kr2xxc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270321T150000Z
+DTEND:20270321T170000Z
+SUMMARY:Boston: Greek Independence Day Luncheon
+DESCRIPTION:Saint Vasilios Church
+URL:https://www.stvasilios.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:3i5sbt-1uubk5s@greek-community-events
@@ -920,14 +978,23 @@ DESCRIPTION:https://www.greekparade.com/home.htm\nSaints Peter and Paul Gr
 URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:140ku9t-104bdq9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270410T220000Z
+DTEND:20270411T030000Z
+SUMMARY:New York: Hellenic Dancers of N.J. Taverna Night
+DESCRIPTION:Kimisis Tis Theotokou Greek
+URL:https://www.kimisis.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1hwt7am-1br90lk@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270411T160000Z
 DTEND:20270411T190000Z
 SUMMARY:New York: Greek Independence Day Parade-NYC
-DESCRIPTION:Other calendars say 13:00 (Saint Paraskevi Greek Orthodox Shri
- ne Church)\, 14:00 (Church of the Holy Resurrection).\nSaint John the The
- ologian Cathedral
+DESCRIPTION:Other calendars say 13:00 (Annunciation Greek Orthodox Church\
+ , Saint Demetrios Greek Orthodox Church\, Saint Paraskevi Greek Orthodox 
+ Shrine Church)\, 14:00 (Gree\nSaint John the Theologian Cathedral
 URL:https://stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -967,6 +1034,16 @@ DTEND;VALUE=DATE:20270424
 SUMMARY:Philadelphia: SPIRIT OF LENT CONCERT-Union\, NJ
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ejrz7-1s6bm58@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:New York: Daughters of Penelope - District Gala
+LOCATION:Terrace On The Park\, 52-11 111th St\, Corona\, NY 11368\, USA
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://prophetelias.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1lio6p4-129tja8@greek-community-events

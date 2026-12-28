@@ -25,6 +25,16 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholaslex.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:16jqkbc-1m64cyg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T170000Z
+DTEND:20270103T190000Z
+SUMMARY:Annual Cutting of the Vasilopita
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
+URL:https://www.annunciationbrockton.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1u65dvl-1wn7ogb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270104T204500Z
@@ -98,6 +108,15 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1wkfvjs-16yrhn7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270122T000000Z
+DTEND:20270122T013000Z
+SUMMARY:Philoptochos Pot Luck Dinner
+DESCRIPTION:Saints Constantine & Helen Church
+URL:https://andoverorthodox.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:hoocil-1a4zsya@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270124
@@ -105,6 +124,26 @@ DTEND;VALUE=DATE:20270125
 SUMMARY:Stewardship Luncheon
 DESCRIPTION:Saint Philip Greek Orthodox Church
 URL:https://www.stphilipnashua.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qnw8t-bxqof1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T163000Z
+DTEND:20270127T180000Z
+SUMMARY:St. Gregory the Theologian Name Day Luncheon
+LOCATION:St Gregory the Theologian Greek Orthodox Church\, 1007 West St\, 
+ Mansfield\, MA 02048\, USA
+DESCRIPTION:Saint Gregory The Theologian Church
+URL:https://www.saintgregorythetheologian.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12cfu4g-2zjmng@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:The Three Hierarcs
+DESCRIPTION:Saints Constantine and Helen Church
+URL:https://www.stsconstantineandhelen-cambridge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:13zyv4r-ohpf41@greek-community-events
@@ -141,6 +180,16 @@ DTEND;VALUE=DATE:20270206
 SUMMARY:HAA PTA Valentines Dance
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:t3r4s9-1hq3llb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T230000Z
+DTEND:20270207T040000Z
+SUMMARY:Winter Dance St Val’s Men’s Club
+LOCATION:Rev Andrew J Demotses Educational Center
+DESCRIPTION:Saint Vasilios Church
+URL:https://www.stvasilios.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1j9ddky-1l4kgo2@greek-community-events
@@ -228,6 +277,24 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1ujykrs-5jgspc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270316T120000Z
+DTEND:20270316T130000Z
+SUMMARY:Men's Club Game Night
+DESCRIPTION:Saint Vasilios Church
+URL:https://www.stvasilios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bmh4fw-kr2xxc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270321T150000Z
+DTEND:20270321T170000Z
+SUMMARY:Greek Independence Day Luncheon
+DESCRIPTION:Saint Vasilios Church
+URL:https://www.stvasilios.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:k2wig3-1ip4nbh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270325
@@ -266,6 +333,25 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:12vkhvx-vhcfpc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270327T223000Z
+DTEND:20270328T010000Z
+SUMMARY:HOOPS - Basketball Banquet
+LOCATION:Rev Andrew J Demotses Educational Center
+DESCRIPTION:Saint Vasilios Church
+URL:https://www.stvasilios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zt5y7o-2zqk6i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270328T140000Z
+DTEND:20270328T160000Z
+SUMMARY:Oratorical Festival
+DESCRIPTION:Saint Vasilios Church
+URL:https://www.stvasilios.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:tcfl29-1ea12fr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270404
@@ -273,6 +359,15 @@ DTEND;VALUE=DATE:20270405
 SUMMARY:31st Boston Greek Independence Day Parade
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mko4kr-1hazcwi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270411T143000Z
+DTEND:20270411T153000Z
+SUMMARY:Parish Oratorical Festival
+DESCRIPTION:Saint Vasilios Church
+URL:https://www.stvasilios.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:3tff0r-g891gt@greek-community-events

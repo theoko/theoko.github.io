@@ -6,36 +6,6 @@ X-WR-CALNAME:Greek events: Chicago
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1fgi06j-1hpdblb@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T180000Z
-DTEND:20261227T193000Z
-SUMMARY:Young Adults & College Student Winter Break Brunch
-LOCATION:Eggspresso\, 2545 Waukegan Rd\, Bannockburn\, IL 60015\, USA
-DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
-URL:https://www.ascensiongoc.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:nydhwl-1pul160@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T183000Z
-DTEND:20261227T193000Z
-SUMMARY:Philoptochos Christmas Party
-LOCATION:Kefi Greek Cuisine + Bar\, 12200 S Harlem Ave\, Palos Heights\, I
- L 60463\, USA
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:lmkeur-12kt40l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T200000Z
-DTEND:20261227T220000Z
-SUMMARY:Altar Boy Social Event
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:1wlva7s-izna1q@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261229T002000Z
@@ -49,6 +19,16 @@ DESCRIPTION:Booking #… View details: https://fareharbor.com/embeds/book/
 URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:imzqr8-1ys1m2z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261229T003000Z
+DTEND:20261229T023000Z
+SUMMARY:YAL Christmas Baking
+DESCRIPTION:Saint Demetrios Greek Orthodox Church\nThe organizer gave no e
+ nd time. The two hours are a guess.
+URL:https://www.stdemetrioschicago.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:feb037-10gvs15@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261229T180000Z
@@ -58,13 +38,34 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1mserpv-4owa2x@greek-community-events
+UID:gh9cay-1cc14wd@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261230T220000Z
-DTEND:20261231T030000Z
+DTSTART:20261229T220000Z
+DTEND:20261230T000000Z
+SUMMARY:Family Outreach: Christmas Caroling
+DESCRIPTION:FAMILY OUTREACH: CHRISTMAS CAROLING 4 p.m. – 6 p.m. (Greek A
+ merican Rehabilitation & Care Centre\, 220 N. 1st St.\, Wheeling\, IL 600
+ 90)\nSaint Demetrios Greek Orthodox Church
+URL:https://www.stdemetrioschicago.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3j94lh-179ypen@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261230T160000Z
+DTEND:20261230T200000Z
 SUMMARY:Prosphoro Workshop
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:omyu8-1rlqqyg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T023000Z
+DTEND:20270101T043000Z
+SUMMARY:New Year's Eve Celebration
+DESCRIPTION:Saint Demetrios Greek Orthodox Church\nThe organizer gave no e
+ nd time. The two hours are a guess.
+URL:https://www.stdemetrioschicago.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:szhkuc-wfoebd@greek-community-events
@@ -104,6 +105,15 @@ LOCATION:Fried Egg Cafe 1039 W Bryn Mawr Ave\, Chicago\, IL 60660\, United
   States
 DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
+END:VEVENT
+BEGIN:VEVENT
+UID:12ppqoj-1dgy5zn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T010000Z
+DTEND:20270105T030000Z
+SUMMARY:GOYA Ignight Vasilopita
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.stconstantinehelen.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1016fl4-xoswty@greek-community-events
@@ -1665,6 +1675,15 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270526T233000Z
 DTEND:20270527T010000Z
 SUMMARY:GAODS Spring Program
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnthebaptistgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ezu4rt-1dr3r3w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270527T233000Z
+DTEND:20270528T010000Z
+SUMMARY:Jr. Olympics Pep Rally
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT

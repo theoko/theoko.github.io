@@ -6,34 +6,6 @@ X-WR-CALNAME:Greek events: Worcester
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:8wk9km-1bs0kx6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T133000Z
-DTEND:20261227T143000Z
-SUMMARY:Matins\; 9:30 Divine Liturgy w/ 2 Chrismations
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
-URL:https://www.schwebster.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1etu27z-1aicd8w@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T133000Z
-DTEND:20261227T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
-URL:https://spyridoncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkg9g2-pi2scd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T163000Z
-SUMMARY:Divine Liturgy
-LOCATION:CATHEDRAL
-DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
-URL:https://spyridoncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:r99znr-l1gk51@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261230T233000Z

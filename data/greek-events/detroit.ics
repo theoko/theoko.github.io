@@ -6,106 +6,6 @@ X-WR-CALNAME:Greek events: Detroit
 X-WR-TIMEZONE:America/Detroit
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1df7rnj-19mrajd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T134500Z
-DTEND:20261227T150000Z
-SUMMARY:Orthros
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.goassumption.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1df7rnj-1bzdcxm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T134500Z
-DTEND:20261227T144500Z
-SUMMARY:Orthros
-DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
-URL:https://www.nativitygochurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1df7rnj-hp6j4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T134500Z
-DTEND:20261227T150000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://saintgeorge.online/
-END:VEVENT
-BEGIN:VEVENT
-UID:1df7rnj-3yjtog@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T134500Z
-DTEND:20261227T150000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnicholastroy.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1tghide-c6fq3s@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T140000Z
-DTEND:20261227T150000Z
-SUMMARY:Matins
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:http://annunciationcathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vi4izb-1jfy7wq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T150000Z
-DTEND:20261227T163000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:http://annunciationcathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vi4izb-1p2akmp@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T150000Z
-DTEND:20261227T160000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.goassumption.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vi4izb-uvfsju@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T150000Z
-DTEND:20261227T164500Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
-URL:https://www.nativitygochurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vi4izb-50gio0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T150000Z
-DTEND:20261227T164500Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:10:00 am - 10:30 am - 11:00 am -\nSaint George Greek Orthodox 
- Church
-URL:https://www.stgeorgesouthgate.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vi4izb-11uwxm8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T150000Z
-DTEND:20261227T163000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnicholastroy.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:lvet62-1s0gjhi@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T163000Z
-DTEND:20261227T173000Z
-SUMMARY:DOP Vasilopita Sale after liturgy.
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://saintgeorge.online/
-END:VEVENT
-BEGIN:VEVENT
 UID:ehwjvr-gvw6yj@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261228T230000Z
@@ -138,6 +38,15 @@ DTSTAMP:20261201T000000Z
 DTSTART:20261229T150000Z
 DTEND:20261229T160000Z
 SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10x1z1p-15fvcnw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261230T150000Z
+DTEND:20261230T160000Z
+SUMMARY:Visitations Despina Lionas
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholastroy.org/
 END:VEVENT
@@ -2193,5 +2102,41 @@ LOCATION:Hellenic Cultural Center\, 36375 Joy Rd\, Westland\, MI 48185\, U
  SA
 DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
 URL:https://www.nativitygochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:w0mzid-mxeiet@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270527T120000Z
+DTEND:20270527T124500Z
+SUMMARY:Gethsemane Cemetery
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.goassumption.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:up5vis-4mc2zc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270527T130000Z
+DTEND:20270527T141500Z
+SUMMARY:Forest Lawn Cemetery
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.goassumption.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kw5ron-1cuhh69@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270527T143000Z
+DTEND:20270527T153000Z
+SUMMARY:Evergreen Cemetery
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.goassumption.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dprdzx-esf6ql@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270527T170000Z
+DTEND:20270527T180000Z
+SUMMARY:Resurrection Cemetery
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.goassumption.org/
 END:VEVENT
 END:VCALENDAR

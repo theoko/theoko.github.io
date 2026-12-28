@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Miami and Fort Lauderdale
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1e2u0cs-1o8h7dk@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:Philoptochos-Vasilopita sales & distribution
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://stdemetrios.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1je45f-ivldg1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T160000Z

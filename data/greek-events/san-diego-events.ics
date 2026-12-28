@@ -105,6 +105,16 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.stspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1ttsma1-1kpus6o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T200000Z
+DTEND:20270307T210000Z
+SUMMARY:Coffee and Coversation for Juniors & Seniors
+LOCATION:Hall Lounge
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:tr8ir8-1s96t66@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270313
@@ -115,12 +125,32 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.stspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1p6zexp-sxeqv0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270314T190000Z
+DTEND:20270314T200000Z
+SUMMARY:Coffee and Coversation for Juniors & Seniors
+LOCATION:Hall Lounge
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:108wjoc-k5rkk4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270320T220000Z
 DTEND:20270321T033000Z
 SUMMARY:GOYA Lenten Retreat
 LOCATION:Youth Room and Upstairs Education Building
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hqvebx-1uubk5s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270321T190000Z
+DTEND:20270321T200000Z
+SUMMARY:Coffee and Coversation for Juniors & Seniors
+LOCATION:Lower Education Building
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.stspyridon.org/
 END:VEVENT

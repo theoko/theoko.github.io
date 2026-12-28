@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Seattle
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:jlbm50-ptswgm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T193000Z
-DTEND:20261227T203000Z
-SUMMARY:Childrens Nativity Pageant
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://stnicholastacoma.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:x6tgr0-og2xd2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261229T220000Z

@@ -6,18 +6,6 @@ X-WR-CALNAME:Greek events: Montreal
 X-WR-TIMEZONE:America/Toronto
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:dlunju-1jltt44@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T133000Z
-DTEND:20261227T153000Z
-SUMMARY:Sunday After the Nativity – Matins – Divine Liturgy
-DESCRIPTION:SUNDAY AFTER THE NATIVITY – MATINS – DIVINE LITURGY – 8:
- 30 a.m..\nGreek Orthodox Community of West Island of Montreal\nThe organi
- zer gave no end time. The two hours are a guess.
-URL:https://greekwestisland.org/our-church/http-www-greekwestisland-org-wp
- -content-uploads-2020-11-devineliturgies_nov_2020-pdf/
-END:VEVENT
-BEGIN:VEVENT
 UID:sml3eb-xa0zi7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T133000Z

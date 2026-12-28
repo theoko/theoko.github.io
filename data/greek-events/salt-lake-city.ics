@@ -6,46 +6,6 @@ X-WR-CALNAME:Greek events: Salt Lake City
 X-WR-TIMEZONE:America/Denver
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:j5ujqp-exw0vu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T160000Z
-DTEND:20261227T170000Z
-SUMMARY:Orthros
-DESCRIPTION:Transfiguration Greek Orthodox Church
-URL:https://www.orthodoxogden.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:i0h4o8-m0k90x@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T160000Z
-DTEND:20261227T170000Z
-SUMMARY:Orthros (Matins)
-LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
- \, USA
-DESCRIPTION:Saint Anna Greek Orthodox Church
-URL:https://www.stannautah.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vi4izb-fcu0bz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T170000Z
-DTEND:20261227T190000Z
-SUMMARY:Divine Liturgy
-LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
- \, USA
-DESCRIPTION:No Sunday School\nSaint Anna Greek Orthodox Church
-URL:https://www.stannautah.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vi4izb-a4094k@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T170000Z
-DTEND:20261227T180000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Transfiguration Greek Orthodox Church
-URL:https://www.orthodoxogden.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:dtldmp-1jgdph1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T020000Z

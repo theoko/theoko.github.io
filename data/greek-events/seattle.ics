@@ -6,47 +6,6 @@ X-WR-CALNAME:Greek events: Seattle
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:xwgcnm-15hh1ap@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T163000Z
-DTEND:20261227T190000Z
-SUMMARY:Feast of St. Stephen the Protomartyr
-LOCATION:Holy Apostles Greek Orthodox Church\, 19421 Ashworth Ave N\, Shor
- eline\, WA 98133\, USA
-DESCRIPTION:On the Sunday after Christmas\, we honor St. Stephen\, one of 
- the first deacons and the first to give his life for Christ.\nHoly Apostl
- es Orthodox Church
-URL:https://www.holyapostlesgo.org/events-1/st-stephen-the-protomartyr-202
- 6-12-27
-END:VEVENT
-BEGIN:VEVENT
-UID:1etu27z-2jxj40@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T163000Z
-DTEND:20261227T180000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://stnicholastacoma.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vi4izb-11uwxm8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T180000Z
-DTEND:20261227T193000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://stnicholastacoma.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:jlbm50-ptswgm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T193000Z
-DTEND:20261227T203000Z
-SUMMARY:Childrens Nativity Pageant
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://stnicholastacoma.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:x6tgr0-og2xd2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261229T220000Z
@@ -650,6 +609,15 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270211T020000Z
 DTEND:20270211T030000Z
 SUMMARY:Paraklesis
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:c9chxc-1dxykr7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270211T143000Z
+DTEND:20270211T153000Z
+SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
 END:VEVENT

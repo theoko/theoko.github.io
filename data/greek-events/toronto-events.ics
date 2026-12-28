@@ -6,6 +6,15 @@ X-WR-CALNAME:Greek events: Toronto
 X-WR-TIMEZONE:America/Toronto
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
+UID:1mniyzw-1t4l3sg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261230T000000Z
+DTEND:20261230T020000Z
+SUMMARY:English Kiahk Praises
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1sovzsh-17g0xxn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261231
@@ -13,6 +22,60 @@ DTEND;VALUE=DATE:20270101
 SUMMARY:2027 NYE PARTY
 DESCRIPTION:Greek Community Of Toronto
 URL:https://www.greekcommunity.org/blog/2027-nye-party
+END:VEVENT
+BEGIN:VEVENT
+UID:vg861v-1xbu0c3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T220000Z
+DTEND:20261231T230000Z
+SUMMARY:Youth Dinner
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1m9k672-1b6ywwt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T000000Z
+DTEND:20270101T020000Z
+SUMMARY:Adult Celebration
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qdmicr-1b6ywwt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T000000Z
+DTEND:20270101T020000Z
+SUMMARY:Arabic Kiahk Praises
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vt6atl-1b6ywwt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T000000Z
+DTEND:20270101T020000Z
+SUMMARY:English Kiahk Praises
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yz2qn-6p8ae1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T000000Z
+DTEND:20270102T020000Z
+SUMMARY:Arabic Kiahk Praises
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jgpcgm-1bnsmt2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T233000Z
+DTEND:20270103T040000Z
+SUMMARY:Kiahk Praises
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1vtkpew-1u6u67q@greek-community-events
@@ -25,6 +88,24 @@ URL:https://www.allsaintstoronto.ca/services-events/theophany-w6srt-y6gmp-
  e2jdy-xhhf5-daa2g-7h47j
 END:VEVENT
 BEGIN:VEVENT
+UID:1ib216p-1h3hx1p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T000000Z
+DTEND:20270106T020000Z
+SUMMARY:English Kiahk Praises
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bd9rg3-1lq996q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T190000Z
+DTEND:20270107T230000Z
+SUMMARY:Christmas Lunch - Feast of the Nativity
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1rdcyno-1159ne8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270306
@@ -33,6 +114,24 @@ SUMMARY:13th Annual APOKRIES Dinner Dance Fundraiser
 DESCRIPTION:Greek Community Of Toronto
 URL:https://www.greekcommunity.org/blog/13th-annual-apokries-dinner-dance-
  fundraiser
+END:VEVENT
+BEGIN:VEVENT
+UID:1i62lso-vnoetv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:Pope Kyrillos VI
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lktsl7-132us@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:Pope Shenouda / Fr. Faltaos
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1u9xybw-1sr0q46@greek-community-events

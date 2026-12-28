@@ -6,18 +6,6 @@ X-WR-CALNAME:Greek events: London
 X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:ie2bv1-18ye0kp@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T190000Z
-DTEND:20261227T210000Z
-SUMMARY:The Hellenic Engineers Society of Great Britain: 32nd Anniversary 
- Dinner Dance
-DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
- ours are a guess.
-URL:https://helleniccentre.org/event/the-hellenic-engineers-society-of-gre
- at-britain-32nd-anniversary-dinner-dance/
-END:VEVENT
-BEGIN:VEVENT
 UID:1rtrmkp-17ywfsw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261231
@@ -46,6 +34,17 @@ DTEND;VALUE=DATE:20270110
 SUMMARY:Yorkos the Comically Cypriot
 DESCRIPTION:Theatro Technis
 URL:https://www.theatrotechnis.com/whatson/yorkos-the-comically-cypriot
+END:VEVENT
+BEGIN:VEVENT
+UID:1gmjzs1-3if14h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T153000Z
+DTEND:20270110T173000Z
+SUMMARY:Vasilopita Cutting
+LOCATION:Greek Cypriot Brotherhood\, 2 Britannia Rd\, London N12 9RU\, UK
+DESCRIPTION:Greek Cypriot Brotherhood\nThe organizer gave no end time. The
+  two hours are a guess.
+URL:https://www.gcbrotherhood.co.uk/event-details/vasilopita-cutting
 END:VEVENT
 BEGIN:VEVENT
 UID:1ecfx74-12omudr@greek-community-events

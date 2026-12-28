@@ -955,6 +955,15 @@ DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1ngsj2e-zvt839@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270527T223000Z
+DTEND:20270528T010000Z
+SUMMARY:Men's Fellowship - FH/CH
+DESCRIPTION:Greek Orthodox Church of Saint George
+URL:https://stgeorge.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1d3l6nk-us68es@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270917

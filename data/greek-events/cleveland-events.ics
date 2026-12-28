@@ -90,6 +90,15 @@ DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
 URL:https://www.stsconstantine.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:ymu3ss-2ev4bq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T200000Z
+DTEND:20270117T210000Z
+SUMMARY:Cutting of the Vasilopita at Stera Ellas
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:wq6y06-1j0td9p@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270118T233000Z
@@ -756,6 +765,15 @@ SUMMARY:Graduate Sunday
 DESCRIPTION:Honoring all High School and College Graduates\nSaint Paul Gre
  ek Orthodox Church
 URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pocwxu-exj7ek@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270525T130000Z
+DTEND:20270525T210000Z
+SUMMARY:Golden Greeks Bus Trip
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:18ko9y6-ct62xu@greek-community-events

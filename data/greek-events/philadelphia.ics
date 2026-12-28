@@ -6,109 +6,6 @@ X-WR-CALNAME:Greek events: Philadelphia
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:2h3xdv-kpmbul@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:YK Christmas Sales
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1nlwga4-1gnpydn@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T133000Z
-DTEND:20261227T153000Z
-SUMMARY:MATINS
-DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
- time. The two hours are a guess.
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1etu27z-1ekis4u@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T133000Z
-DTEND:20261227T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
-URL:https://evangelismosbustleton.pa.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1etu27z-1y46xxs@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T133000Z
-DTEND:20261227T143000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1e6g0qx-fndhyl@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T134500Z
-DTEND:20261227T163000Z
-SUMMARY:Orthros and Divine Liturgy
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:9da46w-15wauhy@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T140000Z
-DTEND:20261227T163000Z
-SUMMARY:Sunday after Nativity
-LOCATION:St. George Greek Orthodox Church\, 30 E Forge Rd\, Media\, PA 190
- 63\, USA
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://oramadesign.wixstudio.com/st-george
-END:VEVENT
-BEGIN:VEVENT
-UID:dkg9g2-n7iww3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T160000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
-URL:https://evangelismosbustleton.pa.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkg9g2-1d3xd19@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T153000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkg9g2-3yhg6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T163000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
- time. The two hours are a guess.
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:ozk4tp-2xkxxh@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261228T000000Z
-DTEND:20261228T040000Z
-SUMMARY:GOYA Christmas Dance \, Clifton
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:c5lhyd-8kwn43@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261231T213000Z
-DTEND:20261231T223000Z
-SUMMARY:Great Vespers
-DESCRIPTION:Saint Sophia Greek Orthodox Church
-URL:https://www.saintsophiachurch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:kljbxc-1818d8b@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T220000Z
@@ -171,6 +68,15 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270101T160000Z
 DTEND:20270101T170000Z
 SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sj9cnp-1o4nh2p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T130000Z
+DTEND:20270102T160000Z
+SUMMARY:View-Sue Pantelides
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
@@ -861,18 +767,6 @@ DTEND:20270124T173000Z
 SUMMARY:Coffee hour: YFM (PTO) hosts the coffee fellowship hour - baklava 
  sale
 DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.anngoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1pavvy3-1sdxhhz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270124T170000Z
-DTEND:20270124T190000Z
-SUMMARY:Greek School Three Hierarchs Program
-LOCATION:Church hall
-DESCRIPTION:https://www.anngoc.org/ministry-life/greek_school\nAnnunciatio
- n Greek Orthodox Church\nThe organizer gave no end time. The two hours ar
- e a guess.
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT

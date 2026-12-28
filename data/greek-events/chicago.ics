@@ -6,284 +6,6 @@ X-WR-CALNAME:Greek events: Chicago
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:j6twn8-172kyvv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T140000Z
-DTEND:20261227T160000Z
-SUMMARY:Orthros
-LOCATION:St Nicholas Greek Orthodox Church\, 10301 Kolmar Ave\, Oak Lawn\,
-  IL 60453\, USA
-DESCRIPTION:Saint Nicholas Greek Orthodox Church\nThe organizer gave no en
- d time. The two hours are a guess.
-URL:https://www.stnicholasil.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:izg9s3-o95iw2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T140000Z
-DTEND:20261227T151500Z
-SUMMARY:Orthros (Cathedral)
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
-URL:https://www.ssconstantineandhelen.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1iuio8v-1g4ngna@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T140000Z
-DTEND:20261227T171500Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:q1e3fy-ggxhfu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T140000Z
-DTEND:20261227T170000Z
-SUMMARY:Orthros + Divine Liturgy
-LOCATION:St Sophia Greek Orthodox Church\, 525 Church Rd\, Elgin\, IL 6012
- 3\, USA
-DESCRIPTION:YouTube Live Streaming: https://www.youtube.com/channel/UCXTr0
- m5hcekIV9GJpDoFeaw Facebook Live Streaming: https://www.facebook.com/andh
- erthreedaughters\nSaint Sophia Greek Orthodox Church
-URL:https://www.st-sophia.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:uwd8aw-w8vwf1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T140000Z
-DTEND:20261227T170000Z
-SUMMARY:Sunday Matins & Divine Liturgy
-LOCATION:St. Andrew's Greek Orthodox Church-L-Main Church (750)
-DESCRIPTION:Saint Andrew's Greek Orthodox Church
-URL:https://www.standreworthodox.church/
-END:VEVENT
-BEGIN:VEVENT
-UID:h9t4hg-abbx9z@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T141500Z
-DTEND:20261227T170000Z
-SUMMARY:Feast of St. Stephanos Orthros 8:15am - Divine Liturgy 9:30am
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
-URL:https://www.stconstantinehelen.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:jgwnu6-wmkaqs@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T141500Z
-DTEND:20261227T153000Z
-SUMMARY:Orthros
-DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
-URL:https://www.ascensiongoc.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:jgwnu6-1l5m7d@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T141500Z
-DTEND:20261227T153000Z
-SUMMARY:Orthros
-LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
- go\, IL 60614\, USA
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ikfx1x-17055sw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T141500Z
-DTEND:20261227T164500Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Orthros begins at 8:15 am followed by the Divine Liturgy.\nAll
-  Saints Greek Orthodox Church
-URL:https://www.allsaintsjoliet.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ikfx1x-w1417y@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T141500Z
-DTEND:20261227T171500Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkega8-vhu9qb@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T141500Z
-DTEND:20261227T173000Z
-SUMMARY:Orthros and Divine Liturgy
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:https://www.annunciationcathedralchicago.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkega8-4fko0q@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T141500Z
-DTEND:20261227T171500Z
-SUMMARY:Orthros and Divine Liturgy
-DESCRIPTION:The Greek Orthodox Church of Saint Demetrios
-URL:https://www.saintdemetrioselmhurst.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1etu27z-ef3sct@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T153000Z
-SUMMARY:Orthros
-DESCRIPTION:All Saints Greek Orthodox Church
-URL:https://www.allsaintsjoliet.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1etu27z-fy9hf1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T154500Z
-SUMMARY:Orthros
-LOCATION:15625 S Bell Rd\, Homer Glen\, IL 60491
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.assumptionorthodoxchurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1etu27z-dxjgua@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T154500Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Basil Greek Orthodox Church
-URL:https://www.stbasilchicago.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:87zt49-11vlo4c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T180000Z
-SUMMARY:Orthros & Liturgy (in Main Church)
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1m5gqxx-1y46xxs@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T170000Z
-SUMMARY:Orthros and Divine Liturgy - Όρθρος και Θεία Λε
- ιτουργία
-LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
- go\, IL 60614\, USA
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:mpkjs3-7qal9b@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T150000Z
-DTEND:20261227T173000Z
-SUMMARY:St. Stephen\, Archdeacon & First Martyr
-DESCRIPTION:Saint Stephen was a Jew\, by race\, and\, as some say\, a disc
- iple of Gamaliel\, the teacher of the Law mentioned in Acts 5:34 and 22:3
- . He was the first of the seven deacons whom the Apostles established in 
- Jerusalem to care for the poor\, and to distribute alms to\nGreek Orthodo
- x Church of the Assumption
-URL:https://www.assumptionchicago.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1b4vnrz-1d5m5ds@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T151500Z
-DTEND:20261227T164500Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnicholasil.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:mnaan4-1hrr7kt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T151500Z
-DTEND:20261227T164500Z
-SUMMARY:Divine Liturgy (Cathedral)
-DESCRIPTION:Saints Constantine & Helen Greek Orthodox Cathedral
-URL:https://www.ssconstantineandhelen.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkg9g2-zfdd9c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T153000Z
-DTEND:20261227T170000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Team: 4 Early: Al Closing: Greg Choir Sings\nAll Saints Greek 
- Orthodox Church
-URL:https://www.allsaintsjoliet.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkg9g2-1ix6uwc@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T153000Z
-DTEND:20261227T173000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
-URL:https://www.ascensiongoc.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:yqkusn-1d3xd19@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T153000Z
-DTEND:20261227T170000Z
-SUMMARY:Divine Liturgy - Θεία Λειτουργία
-LOCATION:Saint George Greek Orthodox Church\, 2701 N Sheffield Ave\, Chica
- go\, IL 60614\, USA
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gp5or2-yurgcg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T154500Z
-DTEND:20261227T170000Z
-SUMMARY:Divine Liturgy
-LOCATION:15625 S Bell Rd\, Homer Glen\, IL 60491
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.assumptionorthodoxchurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gp5or2-fmog3r@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T154500Z
-DTEND:20261227T171500Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Basil Greek Orthodox Church
-URL:https://www.stbasilchicago.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1fgi06j-1hpdblb@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T180000Z
-DTEND:20261227T193000Z
-SUMMARY:Young Adults & College Student Winter Break Brunch
-LOCATION:Eggspresso\, 2545 Waukegan Rd\, Bannockburn\, IL 60015\, USA
-DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
-URL:https://www.ascensiongoc.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:nydhwl-1pul160@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T183000Z
-DTEND:20261227T193000Z
-SUMMARY:Philoptochos Christmas Party
-LOCATION:Kefi Greek Cuisine + Bar\, 12200 S Harlem Ave\, Palos Heights\, I
- L 60463\, USA
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:lmkeur-12kt40l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T200000Z
-DTEND:20261227T220000Z
-SUMMARY:Altar Boy Social Event
-DESCRIPTION:Saint Spyridon Greek Orthodox Church
-URL:https://saint-spyridon.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:1fg78qf-1k32zrn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261228T150000Z
@@ -315,6 +37,16 @@ DESCRIPTION:Booking #… View details: https://fareharbor.com/embeds/book/
 URL:https://saint-spyridon.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:imzqr8-1ys1m2z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261229T003000Z
+DTEND:20261229T023000Z
+SUMMARY:YAL Christmas Baking
+DESCRIPTION:Saint Demetrios Greek Orthodox Church\nThe organizer gave no e
+ nd time. The two hours are a guess.
+URL:https://www.stdemetrioschicago.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:feb037-10gvs15@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261229T180000Z
@@ -324,10 +56,21 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1mserpv-4owa2x@greek-community-events
+UID:gh9cay-1cc14wd@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261230T220000Z
-DTEND:20261231T030000Z
+DTSTART:20261229T220000Z
+DTEND:20261230T000000Z
+SUMMARY:Family Outreach: Christmas Caroling
+DESCRIPTION:FAMILY OUTREACH: CHRISTMAS CAROLING 4 p.m. – 6 p.m. (Greek A
+ merican Rehabilitation & Care Centre\, 220 N. 1st St.\, Wheeling\, IL 600
+ 90)\nSaint Demetrios Greek Orthodox Church
+URL:https://www.stdemetrioschicago.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3j94lh-179ypen@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261230T160000Z
+DTEND:20261230T200000Z
 SUMMARY:Prosphoro Workshop
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
@@ -396,6 +139,16 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciationcathedralchicago.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:omyu8-1rlqqyg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T023000Z
+DTEND:20270101T043000Z
+SUMMARY:New Year's Eve Celebration
+DESCRIPTION:Saint Demetrios Greek Orthodox Church\nThe organizer gave no e
+ nd time. The two hours are a guess.
+URL:https://www.stdemetrioschicago.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:3jw9gk-xy039t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T140000Z
@@ -403,6 +156,17 @@ DTEND:20270101T170000Z
 SUMMARY:Orthros & Divine Liturgy
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saint-spyridon.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:3jw9gk-qwff4l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T140000Z
+DTEND:20270101T160000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:ORTHROS 8 a.m. & DIVINE LITURGY 9:30 a.m.\nSaint Demetrios Gre
+ ek Orthodox Church\nThe organizer gave no end time. The two hours are a g
+ uess.
+URL:https://www.stdemetrioschicago.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1r3q150-poum4l@greek-community-events
@@ -600,6 +364,19 @@ DTEND:20270101T163000Z
 SUMMARY:Divine Liturgy - St. Basil
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionorthodoxchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19uu9bd-v2r5f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T153000Z
+DTEND:20270101T173000Z
+SUMMARY:ΠΕΡΙΤΟΜΗ ΧΡΙΣΤΟΥ\, Μέγας Βασίλειος 
+ – Όρθρος 8 π.μ. & Θεία Λειτουργία
+DESCRIPTION:ΠΕΡΙΤΟΜΗ ΧΡΙΣΤΟΥ\, Μέγας Βασίλειο
+ ς – Όρθρος 8 π.μ. & Θεία Λειτουργία 9:30 π.μ.\
+ nSaint Demetrios Greek Orthodox Church\nThe organizer gave no end time. T
+ he two hours are a guess.
+URL:https://www.stdemetrioschicago.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1mgd3nv-guaqj9@greek-community-events
@@ -911,6 +688,15 @@ DTEND:20270104T230000Z
 SUMMARY:Paraklesis
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholasil.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:12ppqoj-1dgy5zn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T010000Z
+DTEND:20270105T030000Z
+SUMMARY:GOYA Ignight Vasilopita
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.stconstantinehelen.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1xziec2-76qjn@greek-community-events
@@ -1430,15 +1216,6 @@ DTEND:20270107T170000Z
 SUMMARY:Orthros & Divine Liturgy - St. John the Baptist
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://www.stnicholasil.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:15qd8u4-ef80nd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T143000Z
-DTEND:20270107T170000Z
-SUMMARY:Orthros and Divine Liturgy
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:1v82zls-183akr2@greek-community-events
@@ -5293,6 +5070,15 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270526T233000Z
 DTEND:20270527T010000Z
 SUMMARY:GAODS Spring Program
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnthebaptistgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ezu4rt-1dr3r3w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270527T233000Z
+DTEND:20270528T010000Z
+SUMMARY:Jr. Olympics Pep Rally
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT

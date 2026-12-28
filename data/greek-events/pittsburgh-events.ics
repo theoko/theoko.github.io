@@ -66,6 +66,16 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.htgoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1rjedr1-1pfz4or@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T160000Z
+DTEND:20270103T163000Z
+SUMMARY:Vasilopita Celebration During Hospitality Hour
+DESCRIPTION:In the Grand Room with sit-down breakfast\nHoly Trinity Greek 
+ Orthodox Church
+URL:https://www.holytrinitypgh.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:blfzxt-fgfqum@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T231500Z
@@ -82,6 +92,15 @@ DTEND:20270108T010000Z
 SUMMARY:Adult Fellowship & Fitness Pickleball
 DESCRIPTION:Holy Cross Greek Orthodox Church
 URL:https://holycrosspgh.org/event/adult-fellowship-fitness-pickleball-16
+END:VEVENT
+BEGIN:VEVENT
+UID:y1s536-mdsd5k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Vasilopita
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/vasilopita
 END:VEVENT
 BEGIN:VEVENT
 UID:4d42z0-spkoft@greek-community-events

@@ -6,13 +6,25 @@ X-WR-CALNAME:Greek events: Phoenix
 X-WR-TIMEZONE:America/Phoenix
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:p8e1oe-s0zefo@greek-community-events
+UID:1ryp853-1o16cr5@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:Philoptochos Vasilopita Sale
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://assumptionaz.org/
+DTSTART:20261231T170000Z
+DTEND:20261231T190000Z
+SUMMARY:Retired Gentlemen’s Coffee
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
+ nd time. The two hours are a guess.
+URL:https://holytrinityphx.org/events/retired-gentlemens-coffee-4/2026-12-
+ 31/
+END:VEVENT
+BEGIN:VEVENT
+UID:12aa221-cwt0l4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T030000Z
+DTEND:20270101T050000Z
+SUMMARY:New Year’s Eve Party
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
+ nd time. The two hours are a guess.
+URL:https://holytrinityphx.org/events/new-years-eve-party/
 END:VEVENT
 BEGIN:VEVENT
 UID:zaowe5-qb74cx@greek-community-events
@@ -54,11 +66,11 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1h19g3x-18gl7ja@greek-community-events
+UID:1t4764j-18gl7ja@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270115T230000Z
 DTEND:20270116T030000Z
-SUMMARY:Encountering the Livving Christ Retreat
+SUMMARY:Encountering the Living Christ Retreat
 LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
  er\, AZ 85224\, USA
 DESCRIPTION:Saint Katherine Greek Orthodox Church

@@ -6,6 +6,16 @@ X-WR-CALNAME:Greek events: New York
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
+UID:d9r6mj-14m6f6y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261228T210000Z
+DTEND:20261229T000000Z
+SUMMARY:Greek School PTO / Movie Night
+DESCRIPTION:Small Hall\nSs. Nicholas\, Constantine & Helen Greek Orthodox 
+ Church
+URL:https://www.greekchurchroseland.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1nf588-mby9ie@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T150000Z
@@ -16,31 +26,98 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church\nThe organizer gave no e
 URL:https://saint-demetrios.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1o4pypo-1l863nw@greek-community-events
+UID:1o4pypo-1q7i31r@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T010000Z
 DTEND:20270101T050000Z
 SUMMARY:New Years Eve Party
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
+DESCRIPTION:Greek Orthodox Church of the Holy Resurrection
+URL:https://resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:pvjxtq-1x6kazy@greek-community-events
+UID:1mgvkie-4v13bd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T010000Z
+DTEND:20270101T045900Z
+SUMMARY:NYE Celebration
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:a4vg3h-t3r2fx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Naming of the Lord
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4acqz2-h4ta9h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Vasilopita Cutting
+DESCRIPTION:Ss. Nicholas\, Constantine & Helen Greek Orthodox Church
+URL:https://www.greekchurchroseland.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pvjxtq-oxklev@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T160000Z
 DTEND:20270103T170000Z
 SUMMARY:Cutting & Blessing of Vasilopita
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:16sen44-c2q08@greek-community-events
+UID:91vhf2-xvgr5o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T163000Z
+DTEND:20270103T173000Z
+SUMMARY:Parathosi Performance
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jna1nh-l3zlyb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T163000Z
+DTEND:20270103T183000Z
+SUMMARY:Philoptochos Vasilopita Cutting
+LOCATION:Zoodohos Peghe Greek Orthodox Church\, 3573 Bruckner Boulevard Th
+ e Bronx\, NY\, 10461 United States
+DESCRIPTION:Zoodohos Peghe Greek Orthodox Church\nThe organizer gave no en
+ d time. The two hours are a guess.
+URL:https://www.zoodohospeghe.org/zp-events/philoptochos-vasilopita-cuttin
+ g
+END:VEVENT
+BEGIN:VEVENT
+UID:16sen44-ko3dhk@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T190000Z
 DTEND:20270104T010000Z
 SUMMARY:GOYA BB/VB Alumni Event
-DESCRIPTION:Saint John the Theologian Cathedral
-URL:https://stjohntenafly.org/
+DESCRIPTION:The Metropolitan Cathedral of Saint John The Theologian
+URL:https://www.stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rnxwhe-rzsno1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Paramoni of Epiphany
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1spwzys-1g03sea@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270108T213000Z
+DTEND:20270108T233000Z
+SUMMARY:Greek School - Vasilopita
+DESCRIPTION:Ascension Greek Orthodox Church
+URL:https://www.ascensionfairview.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1peu1pl-g6ak0l@greek-community-events
@@ -58,7 +135,7 @@ DTSTART:20270109T003000Z
 DTEND:20270109T020000Z
 SUMMARY:Jr. Joy/Joy Vasilopita Event - In Hall
 DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:http://holytrinityhicksville.ny.goarch.org/
+URL:https://www.holytrinitygoch.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1bzgdcw-af0m0b@greek-community-events
@@ -70,40 +147,85 @@ DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:55zeb1-dvhk6i@greek-community-events
+UID:15164z3-15hs3ce@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T170000Z
+DTEND:20270109T210000Z
+SUMMARY:St Anna's Philoptochos Vasilopita luncheon- HR
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1apitfz-r25fzt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:⧫ Vasilopita Luncheon
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosunion.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:z4t8ji-3xu8b3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Catechism School - Vasilopita
+DESCRIPTION:Ascension Greek Orthodox Church
+URL:https://www.ascensionfairview.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vn0538-8nx4go@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T150000Z
+DTEND:20270110T180000Z
+SUMMARY:Vasilopita Sunday / Philoptochos Coffee Hour
+DESCRIPTION:Kimisis Tis Theotokou Greek
+URL:https://www.kimisis.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:55zeb1-1c6acvv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T160000Z
 DTEND:20270110T173000Z
 SUMMARY:Maids of Athena – Bake Sale
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:scgomp-1aihghq@greek-community-events
+UID:scgomp-g5s61q@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T170000Z
 DTEND:20270110T200000Z
 SUMMARY:Philoptochos Vasilopita Luncheon
-DESCRIPTION:Saint John the Theologian Cathedral
-URL:https://stjohntenafly.org/
+DESCRIPTION:The Metropolitan Cathedral of Saint John The Theologian
+URL:https://www.stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:kpxprj-1smw9jf@greek-community-events
+UID:l00gyh-1ivfceq@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270110T171500Z
-DTEND:20270110T181500Z
+DTSTART:20270110T170000Z
+DTEND:20270110T183000Z
 SUMMARY:Vasilopita cutting
-DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
-URL:http://www.stnicholasbabylon.com/
+DESCRIPTION:Holy Trinity Saint Nicholas Greek Orthodox Church
+URL:https://htsngoc.org/our-calendar/
 END:VEVENT
 BEGIN:VEVENT
-UID:1hq7b8q-gryht6@greek-community-events
+UID:1hq7b8q-1hh0d2q@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T180000Z
 DTEND:20270110T193000Z
 SUMMARY:Epiphany Celebration at North Hempstead Beach Park
-DESCRIPTION:Archangel Michael Greek Orthodox Church
-URL:http://www.archangelmichaelchurch.org/
+DESCRIPTION:The Archangel Michael Church
+URL:https://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qeoszn-1vrlkyt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270112T220000Z
+DTEND:20270113T000000Z
+SUMMARY:Greek School-Vasilopita Cutting
+DESCRIPTION:Kimisis Tis Theotokou Greek
+URL:https://www.kimisis.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ej3ozx-1rz68bp@greek-community-events
@@ -115,12 +237,57 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:xq7w34-1tol8nv@greek-community-events
+UID:1ie7g5q-svxzlx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T180000Z
+DTEND:20270114T200000Z
+SUMMARY:Fr Evan - Cereset
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sxepkt-gkx8di@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:GOYA Vasilopita Cutting - Final Sights and Sounds
+DESCRIPTION:Ss. Nicholas\, Constantine & Helen Greek Orthodox Church
+URL:https://www.greekchurchroseland.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hy780s-1li76d0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T230000Z
+DTEND:20270117T040000Z
+SUMMARY:Spartans Banquet - Teddy Giangos
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ci4emf-33vf86@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Philoptochos vasilopita
+DESCRIPTION:Ascension Greek Orthodox Church
+URL:https://www.ascensionfairview.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1smnr5b-1mio3gy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Vasilopita Luncheon
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xq7w34-7om87e@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T160000Z
 DTEND:20270117T170000Z
 SUMMARY:GOYA Volleyball Souvlaki Sale
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -133,13 +300,58 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1jcd92p-szfb82@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T190000Z
+DTEND:20270118T210000Z
+SUMMARY:Fr Evan - Cereset
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14ifzam-1i9jeud@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270119T230000Z
+DTEND:20270120T010000Z
+SUMMARY:Sights & Sounds Registration\, Room 101-102
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cu8tf6-1s79wqs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T170000Z
+DTEND:20270121T203000Z
+SUMMARY:Senior's Lunch (tentative)
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ehpzj6-1s6aju9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T180000Z
+DTEND:20270121T200000Z
+SUMMARY:Fr Evan - Cereset
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:v0w2x9-olezj2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270122T233000Z
+DTEND:20270123T020000Z
+SUMMARY:GOYA: Zumba Fundraiser
+DESCRIPTION:Kimisis Tis Theotokou Greek
+URL:https://www.kimisis.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1amfv3m-b1prv6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270123T000000Z
 DTEND:20270123T030000Z
 SUMMARY:Goya Bingo Event in Hall
 DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:http://holytrinityhicksville.ny.goarch.org/
+URL:https://www.holytrinitygoch.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1vor23-12dhsg3@greek-community-events
@@ -174,6 +386,46 @@ DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:wbdmwk-ty8xpr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T170000Z
+DTEND:20270124T180000Z
+SUMMARY:Vasilopita - Agia Markella
+DESCRIPTION:Ascension Greek Orthodox Church
+URL:https://www.ascensionfairview.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2kje98-qcqjvi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T220000Z
+DTEND:20270125T010000Z
+SUMMARY:Fr Evan - DAD clergy Vasilopita with HE
+LOCATION:Holy Trinity Greek Orthodox Church 10 Mill Rd\, New Rochelle\, NY
+  10804\, United States
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tmzr6e-c7fkco@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T220000Z
+DTEND:20270125T010000Z
+SUMMARY:HCS / Ministries Room
+DESCRIPTION:Ministries Room\nSs. Nicholas\, Constantine & Helen Greek Orth
+ odox Church
+URL:https://www.greekchurchroseland.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1exh0n6-1bi1vlj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T132000Z
+DTEND:20270125T142000Z
+SUMMARY:Fr Evan - dr Quang Ton suite 202
+LOCATION:75 Holly Hill Ln Greenwich\, CT\, United States
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:sebw8s-owe8ve@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270126T000000Z
@@ -183,12 +435,21 @@ DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:2djgsc-e5cq9h@greek-community-events
+UID:jgg7cw-oa58se@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T220000Z
+DTEND:20270128T230000Z
+SUMMARY:Three Hierarchs Celebration
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2djgsc-ya58f0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270129T000000Z
 DTEND:20270129T014500Z
 SUMMARY:GOYA comedy night fundraiser Governors
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -201,12 +462,30 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1vn51kw-1whrc5q@greek-community-events
+UID:1whyy2o-1xvszb0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270129T230000Z
+DTEND:20270130T010000Z
+SUMMARY:GS Three Hierarchs Celebration at St Barbara Toms River
+DESCRIPTION:Kimisis Tis Theotokou Greek
+URL:https://www.kimisis.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:jepd0u-1r7i53@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T000000Z
+DTEND:20270130T010000Z
+SUMMARY:Movie: Kapodistrias
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vn51kw-zgw1rn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T130000Z
 DTEND:20270131T010000Z
 SUMMARY:Paradosi 2027
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -226,7 +505,7 @@ DTSTART:20270130T170000Z
 DTEND:20270130T180000Z
 SUMMARY:Little Angels/Hope - Vasilopita
 DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:http://holytrinityhicksville.ny.goarch.org/
+URL:https://www.holytrinitygoch.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:6dyxzl-1udjcux@greek-community-events
@@ -238,31 +517,91 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:sh1bqm-qg1la0@greek-community-events
+UID:o7xip8-18pzaoa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Η Γιορτή των Τριών Ιεραρχών- Γιορτή 
+ των Γραμμάτων
+DESCRIPTION:Ascension Greek Orthodox Church
+URL:https://www.ascensionfairview.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sh1bqm-u02ux9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T163000Z
 DTEND:20270131T174500Z
 SUMMARY:Godparents & Grandparents
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1oivev8-wedpsr@greek-community-events
+UID:16msall-163l0j@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T170000Z
+DTEND:20270131T180000Z
+SUMMARY:Greek School - Three Hierarch Celebration in Church
+DESCRIPTION:In Church\nSs. Nicholas\, Constantine & Helen Greek Orthodox C
+ hurch
+URL:https://www.greekchurchroseland.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cfzpq-1qt5wnx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T170000Z
+DTEND:20270131T180000Z
+SUMMARY:Oratorical Festival
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gnh151-3a2pvo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270203T160000Z
+DTEND:20270203T170000Z
+SUMMARY:Fr Evan - appt w/ Dr Rocce
+LOCATION:Stamford Hospital 1 Hospital Plaza Stamford CT 06902 United State
+ s
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1oivev8-1x9c8e0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Mid Night Run
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
+DESCRIPTION:Greek Orthodox Church of the Holy Resurrection
+URL:https://resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1nzsw3y-1k0pp3h@greek-community-events
+UID:1nzsw3y-cujyc@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270205T130000Z
 DTEND:20270207T140000Z
 SUMMARY:Ski Trip 2027
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11lnrlo-1k2jmhu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T000000Z
+DTEND:20270206T040000Z
+SUMMARY:Regional GOYA Winter Dance
+LOCATION:St. Barbara Greek Orthodox Church 480 Racebrook Rd\, Orange\, CT 
+ 06477\, United States
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:131tphy-13pz1tv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:PTO Taverna Night
+DESCRIPTION:Ascension Greek Orthodox Church
+URL:https://www.ascensionfairview.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1nka2nt-1elp506@greek-community-events
@@ -302,22 +641,40 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:hgng5p-rv5j5r@greek-community-events
+UID:hgng5p-pvntsm@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270209T003000Z
 DTEND:20270209T023000Z
 SUMMARY:GOYA Valentine's Party- HR - hosting Fr Nicholas Delavaris
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:t6uo25-d3f095@greek-community-events
+UID:1g4xbza-szfmme@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T000000Z
+DTEND:20270210T020000Z
+SUMMARY:Makaronada Night - AHEPA
+DESCRIPTION:Ascension Greek Orthodox Church
+URL:https://www.ascensionfairview.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:t6uo25-ahk8ds@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270214T160000Z
 DTEND:20270214T170000Z
 SUMMARY:Daughters of Penelope Bake Sale
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lbczh3-9zcqbv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T170000Z
+DTEND:20270214T210000Z
+SUMMARY:S&S Del. for Westfield
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:70zz11-1qn7b8d@greek-community-events
@@ -329,13 +686,41 @@ DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:jjogzp-ewhdw1@greek-community-events
+UID:8ix5g8-1jvuixm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270217T140000Z
+DTEND:20270217T160000Z
+SUMMARY:Theodore the Tyro\, Mariamne\, Sister of Philip\, Θεόδωρος
+  Μέγα Τήρων\, Μαριάμνη\, αδελφή Φιλίππου
+DESCRIPTION:Ascension Greek Orthodox Church
+URL:https://www.ascensionfairview.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vtq10l-1r77bnk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270217T230000Z
+DTEND:20270218T010000Z
+SUMMARY:Sights & Sounds Delivery
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:saqyse-6izucb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270218T170000Z
+DTEND:20270218T200000Z
+SUMMARY:Senior's Lunch @Archangels
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jjogzp-yce0kx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270221T000000Z
 DTEND:20270221T010000Z
 SUMMARY:IOCC Reception
-DESCRIPTION:Saint John the Theologian Cathedral
-URL:https://stjohntenafly.org/
+DESCRIPTION:The Metropolitan Cathedral of Saint John The Theologian
+URL:https://www.stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:15fp16s-1k5xu78@greek-community-events
@@ -347,12 +732,78 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1f9ttcj-q2nghq@greek-community-events
+UID:1cbbv7z-1ff6gdd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270221T170000Z
+DTEND:20270221T180000Z
+SUMMARY:GOYA - Sights & Sounds Luncheon
+DESCRIPTION:Kimisis Tis Theotokou Greek
+URL:https://www.kimisis.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:19ab74l-1pkjndi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270221T180000Z
+DTEND:20270221T220000Z
+SUMMARY:Regional GOYA Retreat
+LOCATION:St George Greek Orthodox Church 238 W Rocks Rd\, Norwalk\, CT 068
+ 51\, United States
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fqta03-1ngmpmg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270221T220000Z
+DTEND:20270222T010000Z
+SUMMARY:HCS
+DESCRIPTION:Ministries Room\nSs. Nicholas\, Constantine & Helen Greek Orth
+ odox Church
+URL:https://www.greekchurchroseland.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1kmj2mi-1rgqyjx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270224T220000Z
+DTEND:20270225T030000Z
+SUMMARY:Sights Judging
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pvbmm9-2bpx18@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270226T190000Z
+DTEND:20270227T030000Z
+SUMMARY:S&S Cooking
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xbgifp-16usoyr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Daughters of Penelope - Visit to St Michael's (tentative)
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://prophetelias.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1aue8f-kcplje@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Sights & Sounds Festival
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f9ttcj-h7gdxz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270227T134500Z
 DTEND:20270227T221500Z
 SUMMARY:Cathedral Cup pre Lent Fr. Confirmed
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -362,7 +813,16 @@ DTSTART:20270228T143000Z
 DTEND:20270228T163000Z
 SUMMARY:Godparents Sunday
 DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:http://holytrinityhicksville.ny.goarch.org/
+URL:https://www.holytrinitygoch.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1607c90-jrye3i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270228T170000Z
+DTEND:20270228T190000Z
+SUMMARY:GOYA Spaghetti Luncheon
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosperthamboy.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:ywkohu-1jjodcx@greek-community-events
@@ -374,30 +834,39 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:19f5gfm-44ljj9@greek-community-events
+UID:19f5gfm-1hkdr3o@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270305T000000Z
 DTEND:20270305T010000Z
 SUMMARY:Tsiknopempti
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1jxjnms-7f925g@greek-community-events
+UID:1rrlnfj-1df5w52@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Sights & Sounds - Snow Date
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jxjnms-1kutrbn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
 SUMMARY:God Parent Sunday
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
+DESCRIPTION:Greek Orthodox Church of the Holy Resurrection
+URL:https://resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1tgdy4d-iqkdgm@greek-community-events
+UID:1tgdy4d-1ugi0n7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270307T154500Z
 DTEND:20270307T164500Z
 SUMMARY:St Anna's Philoptochos Diples Sale
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -408,6 +877,15 @@ DTEND:20270307T171500Z
 SUMMARY:Oratorical Festival
 DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:eaprpx-1v5nuo6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T163000Z
+DTEND:20270307T173000Z
+SUMMARY:Sights and Sounds Showcase
+DESCRIPTION:Ascension Greek Orthodox Church
+URL:https://www.ascensionfairview.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1emzdes-1367idz@greek-community-events
@@ -428,6 +906,16 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1697pk1-1uomyek@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270312T230000Z
+DTEND:20270313T040000Z
+SUMMARY:Kimisis Apokriatiko Glendi Hosted PTO
+LOCATION:Grand Marquis (1550 US Highway 9\, Old Bridge\, NJ 08857)
+DESCRIPTION:Kimisis Tis Theotokou Greek
+URL:https://www.kimisis.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:3d0uo2-78a9o9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270313T160000Z
@@ -437,13 +925,44 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:svx8q8-6l73kk@greek-community-events
+UID:1dh9k9f-1ddzetg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270313T160000Z
+DTEND:20270313T180000Z
+SUMMARY:Metropolis of Pittsburgh Philoptochos Daffodil Luncheon
+DESCRIPTION:March 13\, 2027 at 11:00 a.m. Holy Trinity Greek Orthodox Chur
+ ch\, Steubenville\, OH. The luncheon benefits Metropolis Social Services 
+ and Metropolis Seminarians.\nGreek Orthodox Ladies Philoptochos Society\n
+ The organizer gave no end time. The two hours are a guess.
+URL:https://www.philoptochos.org/event/metropolis-of-pittsburgh-philoptoch
+ os-daffodil-luncheon/
+END:VEVENT
+BEGIN:VEVENT
+UID:1dkj57c-17vv0p9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270313T230000Z
+DTEND:20270314T010000Z
+SUMMARY:Fr Evan - st Barbara Gala
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sgpe9j-1ej7gex@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:OCMC -Mission Sunday
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:svx8q8-pi811j@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:Oratorical Festival in church
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
+DESCRIPTION:Greek Orthodox Church of the Holy Resurrection
+URL:https://resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:126r1z1-1mtnmh9@greek-community-events
@@ -455,21 +974,30 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:135knh9-10ks4sj@greek-community-events
+UID:135knh9-1azh3qb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270314T163000Z
 DTEND:20270314T190000Z
 SUMMARY:Oratorical Festival (Cathedral)
-DESCRIPTION:Saint John the Theologian Cathedral
-URL:https://stjohntenafly.org/
+DESCRIPTION:The Metropolitan Cathedral of Saint John The Theologian
+URL:https://www.stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:x5nkky-1ij15f7@greek-community-events
+UID:12lltdh-108p580@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270315T210000Z
+DTEND:20270315T220000Z
+SUMMARY:Greek School - Clean Monday event
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:x5nkky-12s4xha@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270316T000000Z
 DTEND:20270316T020000Z
 SUMMARY:Tearing Icon Reception - CC
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -482,13 +1010,31 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:879pfp-3jbgxv@greek-community-events
+UID:14iiv79-snkz7q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270318T160000Z
+DTEND:20270318T190000Z
+SUMMARY:Senior's Lunch
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1chml8b-t2o612@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270318T200000Z
+DTEND:20270318T220000Z
+SUMMARY:Greek School Program
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:879pfp-lwd70w@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:Greek School March 25th celebration
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
+DESCRIPTION:Greek Orthodox Church of the Holy Resurrection
+URL:https://resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ko9vg6-137wzxu@greek-community-events
@@ -509,31 +1055,76 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:gm57i5-vjry7@greek-community-events
+UID:gm57i5-49ju1i@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270320T150000Z
 DTEND:20270320T170000Z
 SUMMARY:St. Anna's Philoptochos Pyschosavato Brunch-HR
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1t3l9dh-i1c384@greek-community-events
+UID:1p5tzmy-197yx58@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Daughters of Penelope - Annual Lentil Luncheon
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://prophetelias.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19vjgfp-1r96egt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Greek School- Independence Day Program
+DESCRIPTION:Ascension Greek Orthodox Church
+URL:https://www.ascensionfairview.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pgkqbw-ofzpez@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:GS Greek Independence Day Celebration
+DESCRIPTION:Ss. Nicholas\, Constantine & Helen Greek Orthodox Church
+URL:https://www.greekchurchroseland.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t5lq6v-28oios@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270321T153000Z
+DTEND:20270321T173000Z
+SUMMARY:Greek School Independence Program
+DESCRIPTION:Kimisis Tis Theotokou Greek
+URL:https://www.kimisis.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ybu0n2-162v6gx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270323T144500Z
+DTEND:20270323T154500Z
+SUMMARY:Appointment with NICHOLAS STROUMBAKIS
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t3l9dh-1ee7wh1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270323T210000Z
 DTEND:20270324T000000Z
 SUMMARY:Greek Independence Day Celebration – Greek School
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:9l4kel-128795b@greek-community-events
+UID:9l4kel-1k0on8s@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270324
 DTEND;VALUE=DATE:20270325
 SUMMARY:Greek School March 25th celebration
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
+DESCRIPTION:Greek Orthodox Church of the Holy Resurrection
+URL:https://resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1705iej-1x51g95@greek-community-events
@@ -543,6 +1134,15 @@ DTEND:20270325T010000Z
 SUMMARY:GOYA/Philoptochos Event (tentative)
 DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3bzr5u-1840idc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Daughters of Penelope - Flag Raising at City Hall (tentative)
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://prophetelias.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1tijp4m-1hgj8x2@greek-community-events
@@ -563,6 +1163,35 @@ DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:b8hw60-yz4pt1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270325T163000Z
+DTEND:20270325T183000Z
+SUMMARY:Greek Flag Raising at Government Center
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tr8sxp-1fs849i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270329T201500Z
+DTEND:20270329T221500Z
+SUMMARY:Greek School - Clean Monday Celebration
+DESCRIPTION:Ss. Nicholas\, Constantine & Helen Greek Orthodox Church
+URL:https://www.greekchurchroseland.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:j8lgh5-1y2x6a9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270410T130000Z
+DTEND:20270410T190000Z
+SUMMARY:Fr Evan - Journey to Marriage Seminar
+LOCATION:Annunciation Greek Orthodox Church 1230 Newfield Ave\, Stamford\,
+  CT 06905\, United States
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ex7scn-7spejx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270410T133000Z
@@ -570,6 +1199,15 @@ DTEND:20270410T143000Z
 SUMMARY:District 2 Oratorical Festival
 DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vbkhsy-104bdq9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270410T220000Z
+DTEND:20270411T030000Z
+SUMMARY:Hellenic Dancers of N.J. Taverna Night
+DESCRIPTION:Kimisis Tis Theotokou Greek
+URL:https://www.kimisis.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1rl86np-mmiu0h@greek-community-events
@@ -586,19 +1224,30 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270411T160000Z
 DTEND:20270411T190000Z
 SUMMARY:Greek Independence Day Parade-NYC
-DESCRIPTION:Other calendars say 13:00 (Saint Paraskevi Greek Orthodox Shri
- ne Church)\, 14:00 (Church of the Holy Resurrection).\nSaint John the The
- ologian Cathedral
+DESCRIPTION:Other calendars say 13:00 (Annunciation Greek Orthodox Church\
+ , Saint Demetrios Greek Orthodox Church\, Saint Paraskevi Greek Orthodox 
+ Shrine Church)\, 14:00 (Greek Orthodox Church of the Holy Resurrection). 
+ Other calendars say 13:00 (Saint Paraskevi Greek Orthod\nSaint John the T
+ heologian Cathedral
 URL:https://stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:e1rilf-1007xzd@greek-community-events
+UID:e1rilf-1hd6wtw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270411T220000Z
 DTEND:20270412T000000Z
 SUMMARY:Post Parade dinner\, gym
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:purwr4-1k8sgk8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270413T160000Z
+DTEND:20270413T193000Z
+SUMMARY:Seniors Lunch @ Archangels
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:7lz5eb-1hisomm@greek-community-events
@@ -610,6 +1259,25 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1vsfv36-14cgc8p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:GOYA Metropolis Soccer Tournament
+DESCRIPTION:Time to be confirmed\nSs. Nicholas\, Constantine & Helen Greek
+  Orthodox Church
+URL:https://www.greekchurchroseland.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1axccdm-1xyfabi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:Catechism School- Easter Retreat
+DESCRIPTION:Ascension Greek Orthodox Church
+URL:https://www.ascensionfairview.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1engbiu-ahtneq@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270418T160000Z
@@ -617,6 +1285,44 @@ DTEND:20270418T170000Z
 SUMMARY:GNF Granola Fundraiser
 DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tvy627-ltdbwj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270418T160000Z
+DTEND:20270418T170000Z
+SUMMARY:Philoptochos - Easter Bake Sale
+DESCRIPTION:Ss. Nicholas\, Constantine & Helen Greek Orthodox Church
+URL:https://www.greekchurchroseland.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10xd0cu-2i0jis@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270422T160000Z
+DTEND:20270422T190000Z
+SUMMARY:Senior's Lunch @ Archangels Church
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:afn0iq-1s6bm58@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:Daughters of Penelope - District Gala
+LOCATION:Terrace On The Park\, 52-11 111th St\, Corona\, NY 11368\, USA
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://prophetelias.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fkxjp4-1kt1fa3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:Palm Sunday communion breakfast and Palm making/ Sunday school-all
+  purpose room
+DESCRIPTION:Kimisis Tis Theotokou Greek
+URL:https://www.kimisis.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1nwldf-1vzuu0@greek-community-events
@@ -628,22 +1334,68 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1o9dbjk-myjec8@greek-community-events
+UID:1o9dbjk-1oy08u9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270424T150000Z
 DTEND:20270424T170000Z
 SUMMARY:Palm Cross Community Folding
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:qd48ck-vv440f@greek-community-events
+UID:7unvid-1hix72k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T153000Z
+DTEND:20270424T200000Z
+SUMMARY:Palm Making and Luncheon
+DESCRIPTION:Small Hall after services / everyone invited Sunday School Hos
+ ting\nSs. Nicholas\, Constantine & Helen Greek Orthodox Church
+URL:https://www.greekchurchroseland.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yx55a8-1hix72k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270424T153000Z
+DTEND:20270424T163000Z
+SUMMARY:Philoptochos - Easter Bake Sale
+DESCRIPTION:Ss. Nicholas\, Constantine & Helen Greek Orthodox Church
+URL:https://www.greekchurchroseland.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qd48ck-1te7hb6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270425T150000Z
 DTEND:20270425T160000Z
 SUMMARY:St. Anna's Philoptochos bake sale
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:drjyxu-1ilnmtl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T153000Z
+DTEND:20270425T173000Z
+SUMMARY:Philoptochos Palm Sunday Luncheon
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16u5zei-jh83fz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T160000Z
+DTEND:20270425T180000Z
+SUMMARY:Palm Sunday Luncheon
+DESCRIPTION:Ss. Nicholas\, Constantine & Helen Greek Orthodox Church
+URL:https://www.greekchurchroseland.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7z342r-jh83fz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T160000Z
+DTEND:20270425T170000Z
+SUMMARY:Philoptochos - Easter Bake Sale
+DESCRIPTION:Ss. Nicholas\, Constantine & Helen Greek Orthodox Church
+URL:https://www.greekchurchroseland.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:14243t-4hnewy@greek-community-events
@@ -664,31 +1416,96 @@ DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:14lgqhz-edenjk@greek-community-events
+UID:1vve29y-1c8ssex@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T140000Z
+DTEND:20270430T160000Z
+SUMMARY:Decoration of Christ's Tomb
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1qrc23w-1dgwwyt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T140000Z
+DTEND:20270430T190000Z
+SUMMARY:Holy Friday Retreat
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:x0rzio-1uw11hu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T230000Z
+DTEND:20270501T130000Z
+SUMMARY:Procession of the Sacred Tomb
+DESCRIPTION:Ss. Nicholas\, Constantine & Helen Greek Orthodox Church
+URL:https://www.greekchurchroseland.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fu73f3-1in7he0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270502T035900Z
+DTEND:20270502T044400Z
+SUMMARY:Community Paschal Meal
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9d57z2-1urilpc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:Philoptochos Bubbles & Blooms Luncheon
+DESCRIPTION:Kimisis Tis Theotokou Greek
+URL:https://www.kimisis.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:18d5wi8-1roh7b9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:Catechism School Mother's Day Program/ Chatechism Graduation m/
+DESCRIPTION:Ascension Greek Orthodox Church
+URL:https://www.ascensionfairview.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14lgqhz-mr5tx9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270509T150000Z
 DTEND:20270509T163000Z
 SUMMARY:Maids of Athena – Plant sale
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:h6yni1-1h7h31h@greek-community-events
+UID:h6yni1-1k03qb0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270513T223000Z
 DTEND:20270514T023000Z
 SUMMARY:St. Anna's Philoptochos Annual Spring Dinner at Jericho Terrace
-DESCRIPTION:Cathedral of Saint Paul
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:z36m8v-1q0loip@greek-community-events
+UID:z36m8v-1if4mf6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270516
 SUMMARY:Little Angels Mothers Day Dinner TBD
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
+DESCRIPTION:Greek Orthodox Church of the Holy Resurrection
+URL:https://resurrectiongoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:76f4a9-tleha0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:Metropolis of Pittsburgh St. Photios Awards Banquet
+DESCRIPTION:May 15\, 2027. DoubleTree by Hilton\, Pittsburgh-Cranberry\, P
+ A.\nGreek Orthodox Ladies Philoptochos Society
+URL:https://www.philoptochos.org/event/metropolis-of-pittsburgh-st-photios
+ -awards-banquet/
 END:VEVENT
 BEGIN:VEVENT
 UID:19v92as-1r5we2r@greek-community-events
@@ -700,13 +1517,22 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1l7jkjd-1p6mvfs@greek-community-events
+UID:qxvmd6-1h89v63@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:Oratorical Festival
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosperthamboy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1l7jkjd-1i550q7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270517
 SUMMARY:Spring GA
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
+DESCRIPTION:Greek Orthodox Church of the Holy Resurrection
+URL:https://resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:14mqyk9-1ti9k1y@greek-community-events
@@ -718,6 +1544,33 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:jqgd3e-14e85ev@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:Philoptochos Spring Fundraiser Event
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sjev90-3pd3pj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270520T160000Z
+DTEND:20270520T190000Z
+SUMMARY:Senior's Lunch
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1bzvi4l-osg1y5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270522
+SUMMARY:Philoptochos - Ss Constantine & Helen Luncheon
+DESCRIPTION:Ss. Nicholas\, Constantine & Helen Greek Orthodox Church
+URL:https://www.greekchurchroseland.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:fzj5a6-q3z7w7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270522T150000Z
@@ -727,13 +1580,13 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:jeb4s9-q7xsjb@greek-community-events
+UID:jeb4s9-1hl8yu8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270526
 DTEND;VALUE=DATE:20270527
 SUMMARY:Greek School Year End Program
-DESCRIPTION:Church of the Holy Resurrection
-URL:https://www.resurrectiongoc.org/
+DESCRIPTION:Greek Orthodox Church of the Holy Resurrection
+URL:https://resurrectiongoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:m3nkkt-168ef9l@greek-community-events

@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Atlanta
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:y9kr43-yeu9u9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261231
-SUMMARY:Metropolis Winter Youth Rally
-DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
-END:VEVENT
-BEGIN:VEVENT
 UID:1pom2wl-7xuqyw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T140000Z
@@ -499,6 +490,33 @@ DTEND:20270526T210000Z
 SUMMARY:ADS - End of Year Picnic
 DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2104866580
+END:VEVENT
+BEGIN:VEVENT
+UID:tat8pv-w2ucii@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270528
+SUMMARY:ADS - K-7 Awards Day & Pre-K Graduation
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2040007243
+END:VEVENT
+BEGIN:VEVENT
+UID:1nocbtz-1tse6bn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270527T213000Z
+DTEND:20270527T220000Z
+SUMMARY:ADS - Graduation Photos
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2104866581
+END:VEVENT
+BEGIN:VEVENT
+UID:1jvzt4r-1x41g8b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270527T220000Z
+DTEND:20270528T000000Z
+SUMMARY:ADS - 8th Grade Graduation
+DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2104866584
 END:VEVENT
 BEGIN:VEVENT
 UID:1ms6xyk-1u9qh37@greek-community-events

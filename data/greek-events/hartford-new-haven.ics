@@ -6,52 +6,6 @@ X-WR-CALNAME:Greek events: Hartford and New Haven
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1df7rnj-1qo0xqv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T134500Z
-DTEND:20261227T144500Z
-SUMMARY:Orthros
-DESCRIPTION:Saint George Greek Orthodox Cathedral
-URL:https://stgeorgecathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:mdgk38-1owua47@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T134500Z
-DTEND:20261227T163000Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.holytrinitywaterbury.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1g4kvhx-lxz4r6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T163000Z
-SUMMARY:Orthros and Divine Liturgy - St Stephen the First Martyr
-DESCRIPTION:Saint George Greek Orthodox Cathedral
-URL:https://stgeorgecathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gp5or2-1p2ok26@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T144500Z
-DTEND:20261227T164500Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint George Greek Orthodox Cathedral
-URL:https://stgeorgecathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gp5or2-9ychhx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T144500Z
-DTEND:20261227T164500Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Barbara Greek Orthodox Church\nThe organizer gave no end
-  time. The two hours are a guess.
-URL:https://www.saintbarbara.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:uldj2m-1uiy8jq@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T140000Z

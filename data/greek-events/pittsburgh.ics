@@ -6,100 +6,6 @@ X-WR-CALNAME:Greek events: Pittsburgh
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:jgwnu6-1twwdvp@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T131500Z
-DTEND:20261227T141500Z
-SUMMARY:Orthros
-DESCRIPTION:Holy Cross Greek Orthodox Church
-URL:https://holycrosspgh.org/event/orthros-47/
-END:VEVENT
-BEGIN:VEVENT
-UID:jgwnu6-1mgweqm@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T131500Z
-DTEND:20261227T134500Z
-SUMMARY:Orthros
-DESCRIPTION:St Nicholas Greek Orthodox Cathedral
-URL:https://www.stnickspgh.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:mqba8c-18o7h7k@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T133000Z
-DTEND:20261227T143000Z
-SUMMARY:Matins
-DESCRIPTION:Presentation of Christ Greek Orthodox Church
-URL:https://www.ypapanti.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:1etu27z-1qbgkon@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T133000Z
-DTEND:20261227T143000Z
-SUMMARY:Orthros
-LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
-  15003\, United States
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.htgoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1etu27z-epys15@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T133000Z
-DTEND:20261227T150000Z
-SUMMARY:Orthros
-DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
-URL:https://www.theotokou.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkg9g2-146n96p@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T160000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Holy Cross Greek Orthodox Church
-URL:https://holycrosspgh.org/event/divine-liturgy-50/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkg9g2-1n7pauq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T160000Z
-SUMMARY:Divine Liturgy
-LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
-  15003\, United States
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.holytrinitypgh.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkg9g2-nnxwb1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T160000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Presentation of Christ Greek Orthodox Church
-URL:https://www.ypapanti.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkg9g2-1o68mp6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T143000Z
-DTEND:20261227T150000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:St Nicholas Greek Orthodox Cathedral
-URL:https://www.stnickspgh.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vi4izb-opwla5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T150000Z
-DTEND:20261227T163000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
-URL:https://www.theotokou.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:ofurik-12dh1f2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261228T140000Z
@@ -315,6 +221,17 @@ DESCRIPTION:Holy Cross Greek Orthodox Church
 URL:https://holycrosspgh.org/event/divine-liturgy-51
 END:VEVENT
 BEGIN:VEVENT
+UID:1h6xubj-1ehha1r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T143000Z
+DTEND:20270103T160000Z
+SUMMARY:Divine Liturgy
+LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
+  15003\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitypgh.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1h6xubj-1xwig1s@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T143000Z
@@ -333,17 +250,6 @@ DESCRIPTION:St Nicholas Greek Orthodox Cathedral
 URL:https://www.stnickspgh.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1xpcvue-1ehha1r@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T143000Z
-DTEND:20270103T163000Z
-SUMMARY:Liturgy
-LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
-  15003\, United States
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.htgoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:148es2e-1ougan8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T150000Z
@@ -351,6 +257,16 @@ DTEND:20270103T163000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rjedr1-1pfz4or@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T160000Z
+DTEND:20270103T163000Z
+SUMMARY:Vasilopita Celebration During Hospitality Hour
+DESCRIPTION:In the Grand Room with sit-down breakfast\nHoly Trinity Greek 
+ Orthodox Church
+URL:https://www.holytrinitypgh.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:fdnzvw-1e3mtzn@greek-community-events
@@ -571,6 +487,15 @@ DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:y1s536-mdsd5k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Vasilopita
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/vasilopita
+END:VEVENT
+BEGIN:VEVENT
 UID:4d42z0-spkoft@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270110
@@ -578,6 +503,15 @@ DTEND;VALUE=DATE:20270111
 SUMMARY:Vasilopita Sunday
 DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:174tr0r-1yuc01g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T131500Z
+DTEND:20270110T141500Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/orthros-49
 END:VEVENT
 BEGIN:VEVENT
 UID:174tr0r-1cd2t7@greek-community-events
@@ -616,6 +550,15 @@ DTEND:20270110T150000Z
 SUMMARY:Orthros
 DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ki5txf-p9smrg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T143000Z
+DTEND:20270110T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/divine-liturgy-52
 END:VEVENT
 BEGIN:VEVENT
 UID:1ki5txf-1wf2vow@greek-community-events

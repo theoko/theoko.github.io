@@ -6,60 +6,6 @@ X-WR-CALNAME:Greek events: Denver
 X-WR-TIMEZONE:America/Denver
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:8j1ap2-1mkz1wi@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:Feast Day\, St. Stephen
-DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
- l of Denver
-URL:https://www.assumptioncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:j6twn8-1pgv2ls@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T150000Z
-DTEND:20261227T163000Z
-SUMMARY:Orthros
-LOCATION:Cathedral
-DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
- l of Denver
-URL:https://www.assumptioncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1etu27z-1lpznth@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T153000Z
-DTEND:20261227T163000Z
-SUMMARY:Orthros
-LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
- 0301\, United States
-DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
-URL:https://www.stspeterandpaulboulder.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkg9g2-1dfr1g6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T163000Z
-DTEND:20261227T180000Z
-SUMMARY:Divine Liturgy
-LOCATION:Cathedral
-DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
- l of Denver
-URL:https://www.assumptioncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkg9g2-1g3be4o@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T163000Z
-DTEND:20261227T181500Z
-SUMMARY:Divine Liturgy
-LOCATION:Sts Peter Paul Greek Orthodox Church 5640 Jay Rd\, Boulder\, CO 8
- 0301\, United States
-DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
-URL:https://www.stspeterandpaulboulder.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:4hzexb-1jg27b7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T003000Z

@@ -6,47 +6,11 @@ X-WR-CALNAME:Greek events: Houston
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1aozohd-ytuak5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T141500Z
-DTEND:20261227T153000Z
-SUMMARY:Orthros Service
-DESCRIPTION:Saint Basil the Great Greek Orthodox Church
-URL:https://www.stbasilstx.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1fj5bix-3qs4m9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T144500Z
-DTEND:20261227T174500Z
-SUMMARY:Orthros followed by Divine Liturgy
-DESCRIPTION:Saint John the Theologian Greek Orthodox Church
-URL:https://www.stjohnclearlake.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1qdpqoi-93l5v5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T153000Z
-DTEND:20261227T163000Z
-SUMMARY:Divine Liturgy: Sunday after Nativity
-DESCRIPTION:Saint Basil the Great Greek Orthodox Church
-URL:https://www.stbasilstx.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1fm8g4y-mtuhi8@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261231T230000Z
-DTEND:20270101T000000Z
-SUMMARY:Great Vespers: Circumcision of the Lord & Saint Basil the Great
-DESCRIPTION:Saint Basil the Great Greek Orthodox Church
-URL:https://www.stbasilstx.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:ghuz28-10mu5rn@greek-community-events
+UID:1uuoutf-10mu5rn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T000000Z
 DTEND:20270101T010000Z
-SUMMARY:Divine Liturgy: St. Basil the Great
+SUMMARY:Orthos: Circumcision of the Lord & Saint Basil the Great
 DESCRIPTION:Saint Basil the Great Greek Orthodox Church
 URL:https://www.stbasilstx.com/
 END:VEVENT
@@ -58,6 +22,15 @@ DTEND:20270101T030000Z
 SUMMARY:Orthros followed by Divine Liturgy of St. Basil
 DESCRIPTION:Saint John the Theologian Greek Orthodox Church
 URL:https://www.stjohnclearlake.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:bodgfx-1fbfv9q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T010000Z
+DTEND:20270101T020000Z
+SUMMARY:Divine Liturgy: St. Basil the Great
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1s6di8o-1j498xg@greek-community-events
@@ -299,6 +272,15 @@ DTEND:20270130T160000Z
 SUMMARY:Divine Liturgy: Three Hierarchs
 DESCRIPTION:Saint Basil the Great Greek Orthodox Church
 URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:yg7of0-1nwzzj8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T150000Z
+DTEND:20270130T180000Z
+SUMMARY:Orthros followed by Divine Liturgy
+DESCRIPTION:Saint John the Theologian Greek Orthodox Church
+URL:https://www.stjohnclearlake.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1y9v7j1-1dow6zd@greek-community-events

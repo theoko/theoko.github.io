@@ -6,48 +6,6 @@ X-WR-CALNAME:Greek events: Tampa and Tarpon Springs
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:17msq05-ewox0b@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261231
-SUMMARY:District Event: Winter Youth Rally
-LOCATION:Atlanta\, GA\, USA
-DESCRIPTION:Saint George Greek Orthodox Chruch
-URL:https://www.stgeorgenpr.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:wfvh91-a04bja@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:Winter Youth Rally
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/4138939/date/2026-12-27
-END:VEVENT
-BEGIN:VEVENT
-UID:1jsx5fu-1e8cjbg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T163000Z
-DTEND:20261227T173000Z
-SUMMARY:Philoptochos Sell Vasilopita
-DESCRIPTION:Saint George Greek Orthodox Chruch
-URL:https://www.stgeorgenpr.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:q0cha7-1bbzal@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T230000Z
-DTEND:20261228T040000Z
-SUMMARY:Greek Year-End Event\, A Festive Night of Greek Music\, Dancing an
- d Giving
-LOCATION:The Athenian Academy Charter School\, 2289 N Hercules Ave\, Clear
- water\, FL 33763\, USA
-DESCRIPTION:A fundraising Event Benefitting Saints Raphael\, Nicholas & Ir
- ene with proceeds going toward paying off the church's floor.\nSaints Rap
- hael\, Nicholas & Irene Greek Orthodox Church
-URL:https://straphael.fl.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1ejluxq-1ptj9fh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T003000Z

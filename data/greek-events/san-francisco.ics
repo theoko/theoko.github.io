@@ -6,110 +6,6 @@ X-WR-CALNAME:Greek events: San Francisco Bay Area
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:j6twn8-jzn5ck@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T160000Z
-DTEND:20261227T173000Z
-SUMMARY:Orthros
-LOCATION:Ascension Cathedral\, 4700 Lincoln Ave\, Oakland\, CA 94602\, USA
-DESCRIPTION:Greek Orthodox Church of the Ascension
-URL:https://www.ascensioncathedral.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1qyvyt9-1llh0w6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T161500Z
-DTEND:20261227T180000Z
-SUMMARY:Matins
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.holytrinitysf.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ikfx1x-14kle55@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T161500Z
-DTEND:20261227T193000Z
-SUMMARY:Orthros & Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.saintnicholas.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:mqba8c-52cb7d@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T163000Z
-DTEND:20261227T173000Z
-SUMMARY:Matins
-DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
-URL:https://www.stscah.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:1etu27z-5boy6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T163000Z
-DTEND:20261227T174500Z
-SUMMARY:Orthros
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:https://www.annunciation.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1df7rnj-1rna93s@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T164500Z
-DTEND:20261227T174500Z
-SUMMARY:Orthros
-DESCRIPTION:If you are unable to attend service you can watch online here 
- .\nGreek Orthodox Church
-URL:https://www.goholycross.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkg9g2-lmok3u@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T173000Z
-DTEND:20261227T190000Z
-SUMMARY:Divine Liturgy
-LOCATION:Ascension Cathedral\, 4700 Lincoln Ave\, Oakland\, CA 94602\, USA
-DESCRIPTION:Greek Orthodox Church of the Ascension
-URL:https://www.ascensioncathedral.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:iel48d-18nhu9f@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T174500Z
-DTEND:20261227T194500Z
-SUMMARY:Divine Liturgy - St. Stephen the First Martyr
-DESCRIPTION:https://www.annunciation.org/live-stream\nAnnunciation Greek O
- rthodox Cathedral
-URL:https://www.annunciation.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1vi4izb-99obv1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T180000Z
-DTEND:20261227T193000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
-URL:https://www.stscah.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:180mmrq-18aofko@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T180000Z
-DTEND:20261227T200000Z
-SUMMARY:Divine Liturgy - Saint Stephen the First Martyr
-DESCRIPTION:If you are unable to attend service you can watch online here 
- .\nGreek Orthodox Church
-URL:https://www.goholycross.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1cc4xzu-1649iev@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261227T180000Z
-DTEND:20261227T193000Z
-SUMMARY:Liturgy
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://www.holytrinitysf.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:x8u1dk-69zosx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261230T020000Z
@@ -209,16 +105,6 @@ DESCRIPTION:Friday\, January 1 – Saint Basil – 9:00 AM\, Matins\; 10 A
  M\, Divine Liturgy Tuesday\, January 5 – Eve of Theophany – 9:00 AM\,
   The \nGreek Orthodox Church
 URL:https://www.goholycross.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:5gqul2-hsgs29@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T163000Z
-DTEND:20270101T193000Z
-SUMMARY:The Feast of St. Basil the Great and the Circumcision of Our Lord
-DESCRIPTION:Saint Basil Greek Orthodox Church
-URL:https://www.stbasil.com/new-events/2026/11/10/the-feast-of-st-basil-th
- e-great-and-the-circumcision-of-our-lord
 END:VEVENT
 BEGIN:VEVENT
 UID:1kpi0jc-1m7pw29@greek-community-events
@@ -560,6 +446,16 @@ DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1lu2b0x-6vsnvo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T163000Z
+DTEND:20270106T174500Z
+SUMMARY:Orthros
+LOCATION:Annunciation Cathedral
+DESCRIPTION:Annunciation Greek Orthodox Cathedral
+URL:https://www.annunciation.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1lu2b0x-vta0r2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T163000Z
@@ -606,16 +502,6 @@ DTEND:20270106T180000Z
 SUMMARY:Matins
 DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
 URL:https://www.stscah.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:9ayfzz-e6hp8a@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T170000Z
-DTEND:20270106T181500Z
-SUMMARY:Orthros
-LOCATION:Annunciation Cathedral
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1w7o7ld-4ga5ib@greek-community-events
@@ -2195,6 +2081,35 @@ DTEND;VALUE=DATE:20270215
 SUMMARY:FDF 2027
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1si83nu-4qvf9y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270211T163000Z
+DTEND:20270211T173000Z
+SUMMARY:Orthros - St. Blaise
+LOCATION:Ascension Cathedral\, 4700 Lincoln Ave\, Oakland CA 94602
+DESCRIPTION:Greek Orthodox Church of the Ascension
+URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:lp8bxz-1lamw7f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270211T173000Z
+DTEND:20270211T183000Z
+SUMMARY:Divine Liturgy - St. Blaise
+LOCATION:Ascension Cathedral\, 4700 Lincoln Ave\, Oakland CA 94602
+DESCRIPTION:Greek Orthodox Church of the Ascension
+URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:l9ry7k-1tqc7l7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270212T010000Z
+DTEND:20270212T020000Z
+SUMMARY:Small Paraklesis
+DESCRIPTION:[CHANT]\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.stscah.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1pp1giy-1ns6rx4@greek-community-events

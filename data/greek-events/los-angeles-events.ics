@@ -6,6 +6,17 @@ X-WR-CALNAME:Greek events: Los Angeles
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
+UID:3694xp-1jtcyu4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T203000Z
+DTEND:20270101T220000Z
+SUMMARY:Lunch ~ Italian Menu
+LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
+  Capistrano\, CA\, 92675\, United States
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/lunch-italian-menu/
+END:VEVENT
+BEGIN:VEVENT
 UID:19a0lp3-1pd3vvf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270102T180000Z
@@ -14,6 +25,15 @@ SUMMARY:Hiking with Father Justin - Quail Hill Nature Trails
 LOCATION:Quail Hill Nature Trails
 DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rmsba-17rslj8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T003000Z
+DTEND:20270109T030000Z
+SUMMARY:GYM: Celebration of Life for Dinos Trigones
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:mg6dnw-1fufsff@greek-community-events
