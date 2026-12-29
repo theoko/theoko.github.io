@@ -100,6 +100,16 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:18njp0m-ty33iv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T160000Z
+DTEND:20270101T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
+ nd time. The two hours are a guess.
+URL:https://holytrinityphx.org/events/divine-liturgy-50/
+END:VEVENT
+BEGIN:VEVENT
 UID:8c3n8n-il7wu3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T160000Z

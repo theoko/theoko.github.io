@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Pittsburgh
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:ofurik-12dh1f2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261228T140000Z
-DTEND:20261228T153000Z
-SUMMARY:Pre-Communion Prayers & Liturgy
-DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
-URL:https://www.theotokou.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:jfrqwb-xn9z6t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261229T233000Z
@@ -117,6 +108,18 @@ DESCRIPTION:St Nicholas Greek Orthodox Cathedral
 URL:https://www.stnickspgh.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1hoihv4-7c74yo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T210000Z
+DTEND:20270102T230000Z
+SUMMARY:Christmas Party - Grec. Odyssey Dancers
+LOCATION:Olympia Banquet Facility\, 1575 Electric Ave\, East Pittsburgh\, 
+ PA 15112\, USA
+DESCRIPTION:Grecian Odyssey Dancers Christmas Party\nPresentation of Chris
+ t Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:dyu4im-9bqpd@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270102T220000Z
@@ -133,18 +136,6 @@ DTEND:20270103T003000Z
 SUMMARY:9th Hour\, Great Vespers & Small Compline
 DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:bhde1q-ztsiq6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270102T230000Z
-DTEND:20270103T010000Z
-SUMMARY:Christmas Party - Grec. Odyssey Dancers
-LOCATION:Olympia Banquet Facility\, 1575 Electric Ave\, East Pittsburgh\, 
- PA 15112\, USA
-DESCRIPTION:Grecian Odyssey Dancers Christmas Party\nPresentation of Chris
- t Greek Orthodox Church
-URL:https://www.ypapanti.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:qafh3f-13fxd67@greek-community-events
@@ -294,6 +285,17 @@ DTEND:20270105T140000Z
 SUMMARY:Royal Hours
 DESCRIPTION:Holy Cross Greek Orthodox Church
 URL:https://holycrosspgh.org/event/royal-hours-2
+END:VEVENT
+BEGIN:VEVENT
+UID:2o9bng-1emd8cc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T133000Z
+DTEND:20270105T150000Z
+SUMMARY:Service of the Royal Hours of Theophany (HT)
+DESCRIPTION:This special service offers readings\, prophecies and hymns wh
+ ich point to and interpret the Theophany of Jesus Christ.\nHoly Trinity G
+ reek Orthodox Church
+URL:https://www.holytrinitypgh.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1c68vn6-12td2d8@greek-community-events
@@ -1246,7 +1248,8 @@ DTSTART:20270214T160000Z
 DTEND:20270214T170000Z
 SUMMARY:Feast Day Celebration
 DESCRIPTION:Feast day (Name day) celebration at Olympia Hall after Divine 
- Liturgy\nPresentation of Christ Greek Orthodox Church
+ Liturgy. Performance by the Grecian Odyssey Dancers at Noon.\nPresentatio
+ n of Christ Greek Orthodox Church
 URL:https://www.ypapanti.net/
 END:VEVENT
 BEGIN:VEVENT

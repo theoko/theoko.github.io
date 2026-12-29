@@ -60,6 +60,20 @@ DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the
 URL:https://stanthony.uk/
 END:VEVENT
 BEGIN:VEVENT
+UID:1rbsbqc-nlygoz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T100000Z
+DTEND:20270101T120000Z
+SUMMARY:Circumcision of our Lord\, Basil the Great
+DESCRIPTION:15th of Luke\, Cyrus and John the Unmercenaries. Matins & Divi
+ ne Liturgy. ΙΕ’ ΛΟΥΚΑ\, Κύρου και Ιωάννου των 
+ Αναργύρων. Όρθρος & Θεία Λειτουργία.\nGreek 
+ Orthodox Church of St Panteleimon\nThe organizer gave no end time. The tw
+ o hours are a guess.
+URL:https://st-panteleimon.org/event/circumcision-of-our-lord-basil-the-gr
+ eat-2/
+END:VEVENT
+BEGIN:VEVENT
 UID:onk1i8-cigdq6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T113000Z
@@ -127,6 +141,18 @@ DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
+UID:1ke6y4v-95feuo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T093000Z
+DTEND:20270103T113000Z
+SUMMARY:Before Theophany\, Thomais of Lesvos
+DESCRIPTION:Before Theophany\, Thomais of Lesvos. Matins & Divine Liturgy.
+  ΠΡΟ ΤΩΝ ΦΩΤΩΝ\, Θωµαΐδος από την Λέσβο. Ό
+ ρθρος & Θεία Λειτουργία.\nGreek Orthodox Church of St 
+ Panteleimon\nThe organizer gave no end time. The two hours are a guess.
+URL:https://st-panteleimon.org/event/before-theophany-thomais-of-lesvos/
+END:VEVENT
+BEGIN:VEVENT
 UID:v70ehe-11bl7fw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T093000Z
@@ -169,6 +195,22 @@ DESCRIPTION:Greek Orthodox Church of Saints Constantine and Helen
 URL:https://stsconstantineandhelenchurch.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:4iaqbw-zl347u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T093000Z
+DTEND:20270105T113000Z
+SUMMARY:Eve of the Holy Theophany\, Syncletike the Righteous
+DESCRIPTION:Eve of the Holy Theophany\, Syncletike the Righteous. Royal Ho
+ urs\, Vesperal Liturgy of Basil the Great\, Blessing of the Waters. Πρ
+ οεόρτια των Φώτων\, Συγκλητικής Οσίας. Μ
+ εγάλες Ώρες\, Μέγας Εσπερινός Θεοφανείω
+ ν µετά Θείας Λειτουργίας Μεγάλου Βασιλε
+ ίου\, Μέγας Αγια\nGreek Orthodox Church of St Panteleimon\nTh
+ e organizer gave no end time. The two hours are a guess.
+URL:https://st-panteleimon.org/event/eve-of-the-holy-theophany-syncletike-
+ the-righteous/
+END:VEVENT
+BEGIN:VEVENT
 UID:1e8pw0v-1sesivr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T080000Z
@@ -192,6 +234,19 @@ DESCRIPTION:Greek Orthodox Church of Saints Constantine and Helen
 URL:https://stsconstantineandhelenchurch.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1gnaze3-lhpjyz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T093000Z
+DTEND:20270106T113000Z
+SUMMARY:Holy Theophany of Our Lord
+DESCRIPTION:HOLY THEOPHANY OF OUR LORD. Matins\, Divine Liturgy\, Blessing
+  of the waters. ΤΑ ΑΓΙΑ ΘΕΟΦΑΝΕΙΑ. Όρθρος\, Θεία
+  Λειτουργία\, Μέγας Αγιασµός.\nGreek Orthodox Chur
+ ch of St Panteleimon\nThe organizer gave no end time. The two hours are a
+  guess.
+URL:https://st-panteleimon.org/event/holy-theophany-of-our-lord-2/
+END:VEVENT
+BEGIN:VEVENT
 UID:1prdfze-dlagec@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T080000Z
@@ -211,6 +266,16 @@ SUMMARY:Divine Liturgy Synaxis of Saint John the Forerunner and Baptist
 LOCATION:69a Westow Street\, Upper Norwood
 DESCRIPTION:Greek Orthodox Church of Saints Constantine and Helen
 URL:https://stsconstantineandhelenchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:j5o1ay-q35s9o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T093000Z
+DTEND:20270107T113000Z
+SUMMARY:Synaxis of St John the Baptist
+DESCRIPTION:Greek Orthodox Church of St Panteleimon\nThe organizer gave no
+  end time. The two hours are a guess.
+URL:https://st-panteleimon.org/event/synaxis-of-st-john-the-baptist/
 END:VEVENT
 BEGIN:VEVENT
 UID:njj5or-4uuf5l@greek-community-events
@@ -279,6 +344,18 @@ DTEND:20270110T100000Z
 SUMMARY:Orthros (Morning Prayer)
 DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:6p32um-1qpcnvk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T093000Z
+DTEND:20270110T113000Z
+SUMMARY:After Theophany\, Gregory of Nyssa
+DESCRIPTION:After Theophany\, Gregory of Nyssa. Matins & Divine Liturgy. 
+ ΜΕΤΑ ΤΑ ΦΩΤΑ\, Γρηγορίου Νύσσης. Όρθρος & 
+ Θεία Λειτουργία.\nGreek Orthodox Church of St Panteleimon\n
+ The organizer gave no end time. The two hours are a guess.
+URL:https://st-panteleimon.org/event/after-theophany-gregory-of-nyssa/
 END:VEVENT
 BEGIN:VEVENT
 UID:3k1t88-1t0al7g@greek-community-events
@@ -429,6 +506,22 @@ DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the
 URL:https://stanthony.uk/
 END:VEVENT
 BEGIN:VEVENT
+UID:xnarox-1bx9d2x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T093000Z
+DTEND:20270117T113000Z
+SUMMARY:12th of Luke\, Anthony the Great\, George the New Martyr from Ioan
+ nina
+DESCRIPTION:12th of Luke\, Anthony the Great\, George the New Martyr from 
+ Ioannina. Matins & Divine Liturgy. Festive Lunch for the pensioners of ou
+ r Parish (entry free of charge / registration necessary). ΙΒ’ ΛΟΥ
+ ΚΑ\, Αντωνίου Μεγάλου\, Γεωργίου Νεοµάρτ
+ υρος του εν Ιωαννίνοις .\nGreek Orthodox Church of St 
+ Panteleimon\nThe organizer gave no end time. The two hours are a guess.
+URL:https://st-panteleimon.org/event/12th-of-luke-anthony-the-great-george
+ -the-new-martyr-from-ioannina/
+END:VEVENT
+BEGIN:VEVENT
 UID:1edokya-8qj5gz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T100000Z
@@ -436,6 +529,20 @@ DTEND:20270117T120000Z
 SUMMARY:Divine Liturgy (Eucharist)
 DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:qxip9b-1gd3j0o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T093000Z
+DTEND:20270118T113000Z
+SUMMARY:Athanasius & Cyril Patriarchs of Alexandria
+DESCRIPTION:Athanasius & Cyril Patriarchs of Alexandria. Matins & Divine L
+ iturgy. Αθανασίου & Κυρίλλου Πατριαρχών Αλε
+ ξανδρείας. Όρθρος & Θεία Λειτουργία.\nGreek 
+ Orthodox Church of St Panteleimon\nThe organizer gave no end time. The tw
+ o hours are a guess.
+URL:https://st-panteleimon.org/event/athanasius-cyril-patriarchs-of-alexan
+ dria/
 END:VEVENT
 BEGIN:VEVENT
 UID:on2hux-184i7ww@greek-community-events
@@ -486,6 +593,16 @@ DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
+UID:5h4ty5-um4fub@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T180000Z
+DTEND:20270123T200000Z
+SUMMARY:Vespers
+DESCRIPTION:Vespers. Εσπερινός.\nGreek Orthodox Church of St Pant
+ eleimon\nThe organizer gave no end time. The two hours are a guess.
+URL:https://st-panteleimon.org/event/vespers-242/
+END:VEVENT
+BEGIN:VEVENT
 UID:a785nb-y28fr3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T080000Z
@@ -504,6 +621,20 @@ DTEND:20270124T100000Z
 SUMMARY:Orthros (Morning Prayer)
 DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:nav7c7-1gjfln7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T093000Z
+DTEND:20270124T113000Z
+SUMMARY:14th of Luke\, Xenia of Rome\, Xenia of St. Petersburg
+DESCRIPTION:14th of Luke\, Xenia of Rome\, Xenia of St. Petersburg. Matins
+  & Divine Liturgy. ΙΔ’ ΛΟΥΚΑ\, Ξένης εκ Ρώµης\, Ξέ
+ νης εξ Αγ. Πετρουπόλεως. Όρθρος & Θεία Λε
+ ιτουργία.\nGreek Orthodox Church of St Panteleimon\nThe organizer
+  gave no end time. The two hours are a guess.
+URL:https://st-panteleimon.org/event/14th-of-luke-xenia-of-rome-xenia-of-s
+ t-petersburg/
 END:VEVENT
 BEGIN:VEVENT
 UID:1jqwspl-1dfxutj@greek-community-events
@@ -533,6 +664,20 @@ SUMMARY:Divine Liturgy & Celebration of Gregory the Theologian
 LOCATION:69a Westow Street\, Upper Norwood
 DESCRIPTION:Greek Orthodox Church of Saints Constantine and Helen
 URL:https://stsconstantineandhelenchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fph3h5-viy7g4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T093000Z
+DTEND:20270125T113000Z
+SUMMARY:Gregory the Theologian\, Archbishop of Constantinople
+DESCRIPTION:Gregory the Theologian\, Archbishop of Constantinople. Matins 
+ & Divine Liturgy. Γρηγορίου του Θεολόγου\, Αρχιε
+ πισκόπου Κων/πόλεως. Όρθρος & Θεία Λειτο
+ υργία.\nGreek Orthodox Church of St Panteleimon\nThe organizer gave 
+ no end time. The two hours are a guess.
+URL:https://st-panteleimon.org/event/gregory-the-theologian-archbishop-of-
+ constantinople/
 END:VEVENT
 BEGIN:VEVENT
 UID:1dhcuf-50kzmh@greek-community-events
@@ -592,6 +737,21 @@ DESCRIPTION:Greek Orthodox Church of Saints Constantine and Helen
 URL:https://stsconstantineandhelenchurch.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:6or3zp-1eaqnjb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T100000Z
+DTEND:20270130T120000Z
+SUMMARY:Three Holy Hierarchs – English Liturgy
+DESCRIPTION:Three Holy Hierarchs – English Liturgy. The Church will clos
+ e at 5.00 p.m. to facilitate participation to the Archdiocesan Celebratio
+ n of the Greek & Christian Letters. Τριών Ιεραρχών – Αγ
+ γλική Λειτουργία. Ο Ναός θα κλείσει στις
+  5.00 µ.µ. για να διευκολυνθεί η\nGreek Orthodox Chur
+ ch of St Panteleimon\nThe organizer gave no end time. The two hours are a
+  guess.
+URL:https://st-panteleimon.org/event/three-holy-hierarchs-english-liturgy/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ps6kia-2spx13@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T140000Z
@@ -613,6 +773,20 @@ LOCATION:1 Sussex Way\, Holloway
 DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the 
  Baptist
 URL:https://stanthony.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:1608njv-32vfxt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T093000Z
+DTEND:20270131T113000Z
+SUMMARY:15th of Luke\, Cyrus and John the Unmercenaries
+DESCRIPTION:15th of Luke\, Cyrus and John the Unmercenaries. Matins & Divi
+ ne Liturgy. ΙΕ’ ΛΟΥΚΑ\, Κύρου και Ιωάννου των 
+ Αναργύρων. Όρθρος & Θεία Λειτουργία.\nGreek 
+ Orthodox Church of St Panteleimon\nThe organizer gave no end time. The tw
+ o hours are a guess.
+URL:https://st-panteleimon.org/event/15th-of-luke-cyrus-and-john-the-unmer
+ cenaries/
 END:VEVENT
 BEGIN:VEVENT
 UID:1kjcqgm-13nqen1@greek-community-events

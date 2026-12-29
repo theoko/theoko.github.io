@@ -91,7 +91,7 @@ BEGIN:VEVENT
 UID:ppkky5-4risr5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T140000Z
-DTEND:20270105T154500Z
+DTEND:20270105T143000Z
 SUMMARY:Royal Hours
 DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral
 URL:https://spyridoncathedral.org/
@@ -100,7 +100,7 @@ BEGIN:VEVENT
 UID:15vqele-17qwavw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T233000Z
-DTEND:20270106T010000Z
+DTEND:20270106T003000Z
 SUMMARY:Eve of Theophany\, Vesperal Liturgy\, Small Blessings of the Water
  s
 DESCRIPTION:Saint Spyridon Greek Orthodox Cathedral

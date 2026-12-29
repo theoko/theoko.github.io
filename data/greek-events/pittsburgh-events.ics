@@ -36,10 +36,10 @@ DESCRIPTION:St. Nicholas Cathedral New Year's Eve Celebration.\nPresentati
 URL:https://www.ypapanti.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:bhde1q-ztsiq6@greek-community-events
+UID:1hoihv4-7c74yo@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270102T230000Z
-DTEND:20270103T010000Z
+DTSTART:20270102T210000Z
+DTEND:20270102T230000Z
 SUMMARY:Christmas Party - Grec. Odyssey Dancers
 LOCATION:Olympia Banquet Facility\, 1575 Electric Ave\, East Pittsburgh\, 
  PA 15112\, USA
@@ -216,7 +216,8 @@ DTSTART:20270214T160000Z
 DTEND:20270214T170000Z
 SUMMARY:Feast Day Celebration
 DESCRIPTION:Feast day (Name day) celebration at Olympia Hall after Divine 
- Liturgy\nPresentation of Christ Greek Orthodox Church
+ Liturgy. Performance by the Grecian Odyssey Dancers at Noon.\nPresentatio
+ n of Christ Greek Orthodox Church
 URL:https://www.ypapanti.net/
 END:VEVENT
 BEGIN:VEVENT

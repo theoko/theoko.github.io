@@ -42,37 +42,23 @@ DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
 URL:http://michaelandsttekla.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1m9k672-1b6ywwt@greek-community-events
+UID:1rorq6j-1b6ywwt@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T000000Z
-DTEND:20270101T020000Z
-SUMMARY:Adult Celebration
-DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+DTEND:20270101T051500Z
+SUMMARY:New Year's Eve Celebration
+DESCRIPTION:7:00 pm: Vespers Raising of Incense 7:45 pm: Angels Choir 8:15
+  pm: Junior Choir 8:45 pm: Video Presentation Highlighting 2026 9:00 pm: 
+ The Message Drama Team 9:30 pm: Arabic Sermon 10:15 pm: Youth Choir 10:45
+  pm: Adult Arabic Choir 11:30 pm: Prayer Meeting & G\nCoptic Orthodox Chu
+ rch of Archangel Michael St Tekla
 URL:http://michaelandsttekla.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1qdmicr-1b6ywwt@greek-community-events
+UID:vi4dfs-1wi7hrx@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270101T000000Z
-DTEND:20270101T020000Z
-SUMMARY:Arabic Kiahk Praises
-DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
-URL:http://michaelandsttekla.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:vt6atl-1b6ywwt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T000000Z
-DTEND:20270101T020000Z
-SUMMARY:English Kiahk Praises
-DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
-URL:http://michaelandsttekla.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:v81m8u-1wsa8yv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T050000Z
-DTEND:20270101T070000Z
+DTSTART:20270101T051500Z
+DTEND:20270101T071500Z
 SUMMARY:Holy Liturgy
 DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
 URL:http://michaelandsttekla.org/
@@ -750,6 +736,15 @@ DTEND:20270210T161500Z
 SUMMARY:Orthros & D. Liturgy - St. Charalambos
 DESCRIPTION:Greek Orthodox Church of Prophet Elias
 URL:https://prophetelias.ca/
+END:VEVENT
+BEGIN:VEVENT
+UID:jer917-1mvq7wa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270212T103000Z
+DTEND:20270212T123000Z
+SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1rdcyno-1159ne8@greek-community-events

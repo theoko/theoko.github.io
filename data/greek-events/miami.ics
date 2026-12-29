@@ -24,6 +24,16 @@ DESCRIPTION:Saint Andrew Greek Orthodox Church
 URL:https://standrewfl.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1kvw1hh-15l17ef@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T230000Z
+DTEND:20270101T000000Z
+SUMMARY:Candlelight NYE/Saint Basil/Circumcision of our Lord Divine Liturg
+ y
+DESCRIPTION:Saint Mark Greek Orthodox Church
+URL:https://saintmarkboca.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:uof8iv-16fiybf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T230000Z

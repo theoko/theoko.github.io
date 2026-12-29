@@ -6,24 +6,6 @@ X-WR-CALNAME:Greek events: Detroit
 X-WR-TIMEZONE:America/Detroit
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:ehwjvr-gvw6yj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261228T230000Z
-DTEND:20261229T020000Z
-SUMMARY:GOYA Christmas Party
-DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
-URL:https://www.nativitygochurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:16g2aid-6st1yu@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261229T010000Z
-DTEND:20261229T050000Z
-SUMMARY:Lions Game
-DESCRIPTION:Annunciation Greek Orthodox Cathedral
-URL:http://annunciationcathedral.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:c6mxtf-1rma7a0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261229T140000Z

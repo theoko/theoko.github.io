@@ -27,6 +27,18 @@ DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
+UID:1ke6y4v-95feuo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T093000Z
+DTEND:20270103T113000Z
+SUMMARY:Before Theophany\, Thomais of Lesvos
+DESCRIPTION:Before Theophany\, Thomais of Lesvos. Matins & Divine Liturgy.
+  ΠΡΟ ΤΩΝ ΦΩΤΩΝ\, Θωµαΐδος από την Λέσβο. Ό
+ ρθρος & Θεία Λειτουργία.\nGreek Orthodox Church of St 
+ Panteleimon\nThe organizer gave no end time. The two hours are a guess.
+URL:https://st-panteleimon.org/event/before-theophany-thomais-of-lesvos/
+END:VEVENT
+BEGIN:VEVENT
 UID:njj5or-4uuf5l@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270109
@@ -34,6 +46,18 @@ DTEND;VALUE=DATE:20270110
 SUMMARY:Yorkos the Comically Cypriot
 DESCRIPTION:Theatro Technis
 URL:https://www.theatrotechnis.com/whatson/yorkos-the-comically-cypriot
+END:VEVENT
+BEGIN:VEVENT
+UID:6p32um-1qpcnvk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T093000Z
+DTEND:20270110T113000Z
+SUMMARY:After Theophany\, Gregory of Nyssa
+DESCRIPTION:After Theophany\, Gregory of Nyssa. Matins & Divine Liturgy. 
+ ΜΕΤΑ ΤΑ ΦΩΤΑ\, Γρηγορίου Νύσσης. Όρθρος & 
+ Θεία Λειτουργία.\nGreek Orthodox Church of St Panteleimon\n
+ The organizer gave no end time. The two hours are a guess.
+URL:https://st-panteleimon.org/event/after-theophany-gregory-of-nyssa/
 END:VEVENT
 BEGIN:VEVENT
 UID:1gmjzs1-3if14h@greek-community-events
@@ -103,6 +127,20 @@ DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
 URL:https://helleniccentre.org/event/annual-vasilopita-performance/
 END:VEVENT
 BEGIN:VEVENT
+UID:nav7c7-1gjfln7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T093000Z
+DTEND:20270124T113000Z
+SUMMARY:14th of Luke\, Xenia of Rome\, Xenia of St. Petersburg
+DESCRIPTION:14th of Luke\, Xenia of Rome\, Xenia of St. Petersburg. Matins
+  & Divine Liturgy. ΙΔ’ ΛΟΥΚΑ\, Ξένης εκ Ρώµης\, Ξέ
+ νης εξ Αγ. Πετρουπόλεως. Όρθρος & Θεία Λε
+ ιτουργία.\nGreek Orthodox Church of St Panteleimon\nThe organizer
+  gave no end time. The two hours are a guess.
+URL:https://st-panteleimon.org/event/14th-of-luke-xenia-of-rome-xenia-of-s
+ t-petersburg/
+END:VEVENT
+BEGIN:VEVENT
 UID:1mhbs69-c71hsr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270128
@@ -122,6 +160,20 @@ DESCRIPTION:The Hellenic Centre\nThe organizer gave no end time. The two h
  ours are a guess.
 URL:https://helleniccentre.org/event/save-the-dates-an-audiovisual-archive
  -for-contemporary-art/
+END:VEVENT
+BEGIN:VEVENT
+UID:1608njv-32vfxt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T093000Z
+DTEND:20270131T113000Z
+SUMMARY:15th of Luke\, Cyrus and John the Unmercenaries
+DESCRIPTION:15th of Luke\, Cyrus and John the Unmercenaries. Matins & Divi
+ ne Liturgy. ΙΕ’ ΛΟΥΚΑ\, Κύρου και Ιωάννου των 
+ Αναργύρων. Όρθρος & Θεία Λειτουργία.\nGreek 
+ Orthodox Church of St Panteleimon\nThe organizer gave no end time. The tw
+ o hours are a guess.
+URL:https://st-panteleimon.org/event/15th-of-luke-cyrus-and-john-the-unmer
+ cenaries/
 END:VEVENT
 BEGIN:VEVENT
 UID:ujfe4c-1owcl88@greek-community-events

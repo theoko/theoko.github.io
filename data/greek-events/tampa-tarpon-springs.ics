@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Tampa and Tarpon Springs
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:syegz9-nfhly5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261228T143000Z
-DTEND:20261228T160000Z
-SUMMARY:Diving Liturgy
-DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
-URL:https://straphael.fl.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1s0w0vm-40dem0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261229T220000Z
@@ -189,15 +180,6 @@ DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ozbdx5-8ma6u9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270104T140000Z
-DTEND:20270104T150000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/5656583
-END:VEVENT
-BEGIN:VEVENT
 UID:6ip1rs-dfa1xs@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270104T143000Z
@@ -205,15 +187,6 @@ DTEND:20270104T160000Z
 SUMMARY:Diving Liturgy
 DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
 URL:https://straphael.fl.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:6ynsi7-11h2vbz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270104T150000Z
-DTEND:20270104T160000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/5656585
 END:VEVENT
 BEGIN:VEVENT
 UID:kz36wc-14nti0x@greek-community-events
@@ -1184,6 +1157,15 @@ SUMMARY:Parakleisis Prayer Service
 LOCATION:3600 76th St North St Petersburg FL 33710 United States
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xhml8b-zpmtvi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270212T230000Z
+DTEND:20270213T000000Z
+SUMMARY:Paraklisis
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:5j39go-3n6ie6@greek-community-events

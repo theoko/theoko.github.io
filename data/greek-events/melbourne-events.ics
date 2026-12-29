@@ -6,16 +6,6 @@ X-WR-CALNAME:Greek events: Melbourne
 X-WR-TIMEZONE:Australia/Melbourne
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:brhrx-9qjg6f@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261229
-DTEND;VALUE=DATE:20261230
-SUMMARY:The children slaughtered by order of Herod
-DESCRIPTION:Church of the Holy Annunciation
-URL:https://www.greekcommunity.com.au/gocmv_public/index.php/en/churches/a
- nnunciation-of-our-lady
-END:VEVENT
-BEGIN:VEVENT
 UID:15ajg0k-5embv7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270102T000000Z

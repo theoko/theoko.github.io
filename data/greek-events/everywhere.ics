@@ -43,6 +43,18 @@ DESCRIPTION:Greek Community Of Toronto
 URL:https://www.greekcommunity.org/blog/2027-nye-party
 END:VEVENT
 BEGIN:VEVENT
+UID:hyj05a-1b6ywwt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T000000Z
+DTEND:20270101T051500Z
+SUMMARY:Toronto: New Year's Eve Celebration
+DESCRIPTION:7:00 pm: Vespers Raising of Incense 7:45 pm: Angels Choir 8:15
+  pm: Junior Choir 8:45 pm: Video Presentation Highlighting 2026 9:00 pm: 
+ The Message Drama Team 9:\nCoptic Orthodox Church of Archangel Michael St
+  Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1hgy46i-1ptj9fh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T003000Z
@@ -1137,6 +1149,25 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:yunf8j-179soro@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270524
+SUMMARY:Los Angeles: OC Greek Festival
+LOCATION:405 North Dale Avenue\, Anaheim
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://ocgreekfest.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1yhu91g-dd5abs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270601
+SUMMARY:Cleveland: Tremont Greek Fest
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1c9gnrf-1i0wqvz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270528
@@ -1144,6 +1175,15 @@ DTEND;VALUE=DATE:20270531
 SUMMARY:San Francisco Bay Area: Marin Greek Festival
 DESCRIPTION:Nativity of Christ Greek Orthodox Church
 URL:https://www.nativityofchrist.org/marin-greek-festival
+END:VEVENT
+BEGIN:VEVENT
+UID:1ujhrj0-1pj1gkf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270528T210000Z
+DTEND:20270531T010000Z
+SUMMARY:Boston: Festival
+DESCRIPTION:Saint Vasilios Church
+URL:https://www.stvasilios.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1pq25rg-168ef9l@greek-community-events

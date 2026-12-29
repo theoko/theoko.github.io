@@ -6,14 +6,24 @@ X-WR-CALNAME:Greek events: New York
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:d9r6mj-14m6f6y@greek-community-events
+UID:1b77hfd-1x3a72i@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261228T210000Z
-DTEND:20261229T000000Z
-SUMMARY:Greek School PTO / Movie Night
-DESCRIPTION:Small Hall\nSs. Nicholas\, Constantine & Helen Greek Orthodox 
- Church
-URL:https://www.greekchurchroseland.org/
+DTSTART:20261229T180000Z
+DTEND:20261229T183000Z
+SUMMARY:Fr Evan - Holy Communion ES
+LOCATION:111 Main St Norwalk\, CT\, United States
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:2tvl0q-19dqcb2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261230T220000Z
+DTEND:20261231T000000Z
+SUMMARY:Worship Schedule
+DESCRIPTION:The Greek Orthodox Church of Our Saviour\nThe organizer gave n
+ o end time. The two hours are a guess.
+URL:https://www.gocoos.org/worship-schedule/wschedule/
 END:VEVENT
 BEGIN:VEVENT
 UID:1nf588-mby9ie@greek-community-events
@@ -100,6 +110,16 @@ DTEND:20270104T010000Z
 SUMMARY:GOYA BB/VB Alumni Event
 DESCRIPTION:The Metropolitan Cathedral of Saint John The Theologian
 URL:https://www.stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:lrbhd1-1wvf55d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270104T211500Z
+DTEND:20270104T230000Z
+SUMMARY:GS - Small Hall
+DESCRIPTION:Small Hall Vasilopita Cutting\nSs. Nicholas\, Constantine & He
+ len Greek Orthodox Church
+URL:https://www.greekchurchroseland.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1rnxwhe-rzsno1@greek-community-events
@@ -237,15 +257,6 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ie7g5q-svxzlx@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270114T180000Z
-DTEND:20270114T200000Z
-SUMMARY:Fr Evan - Cereset
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationofstamford.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:sxepkt-gkx8di@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270115
@@ -253,6 +264,17 @@ DTEND;VALUE=DATE:20270116
 SUMMARY:GOYA Vasilopita Cutting - Final Sights and Sounds
 DESCRIPTION:Ss. Nicholas\, Constantine & Helen Greek Orthodox Church
 URL:https://www.greekchurchroseland.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:gs8fec-11bcanp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270115T230000Z
+DTEND:20270116T013000Z
+SUMMARY:Fr.Evan - Ecumenical Prayer and Dinner for Peace
+LOCATION:Saint John Church of Darien\, 1986 Post Rd\, Darien\, CT 06820\, 
+ USA
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1hy780s-1li76d0@greek-community-events
@@ -323,15 +345,6 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270121T170000Z
 DTEND:20270121T203000Z
 SUMMARY:Senior's Lunch (tentative)
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationofstamford.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ehpzj6-1s6aju9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270121T180000Z
-DTEND:20270121T200000Z
-SUMMARY:Fr Evan - Cereset
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.annunciationofstamford.org/
 END:VEVENT
@@ -1227,7 +1240,7 @@ SUMMARY:Greek Independence Day Parade-NYC
 DESCRIPTION:Other calendars say 13:00 (Annunciation Greek Orthodox Church\
  , Saint Demetrios Greek Orthodox Church\, Saint Paraskevi Greek Orthodox 
  Shrine Church)\, 14:00 (Greek Orthodox Church of the Holy Resurrection). 
- Other calendars say 13:00 (Saint Paraskevi Greek Orthod\nSaint John the T
+ Other calendars say 13:00 (Annunciation Greek Orthodox \nSaint John the T
  heologian Cathedral
 URL:https://stjohntenafly.org/
 END:VEVENT

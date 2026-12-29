@@ -21,7 +21,8 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270201
 SUMMARY:Homeless Ministry Epiphany Water Drive with HOPE/JOY
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:https://www.anngoc.org/ministry-life/homeless-ministry\nAnnunc
+ iation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -185,13 +186,14 @@ DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:lzo79v-j35asx@greek-community-events
+UID:1fx9ot0-14vy6m7@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
-SUMMARY:NJ Metropolis Vasilopita
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgehamilton.com/
+DTSTART:20270103T155000Z
+DTEND:20270103T175000Z
+SUMMARY:Memorial
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
+URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1wgu35s-1hv3a78@greek-community-events

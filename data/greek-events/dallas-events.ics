@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Dallas and Fort Worth
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1kot15-8tszdw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261228T150000Z
-DTEND:20261228T230000Z
-SUMMARY:Vasilopita
-DESCRIPTION:St. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:4xlm15-ost1ae@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T010000Z
@@ -262,6 +253,17 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270517T153000Z
 DTEND:20270517T161500Z
 SUMMARY:AHEPA Sunday
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:tdew2a-iw5wb7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270528T140000Z
+DTEND:20270529T050000Z
+SUMMARY:Rizes- Community Center
+LOCATION:St. Demetrios Greek Orthodox Church\, 2020 NW 21st St\, Fort Wort
+ h\, TX 76164\, USA
 DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT

@@ -6,14 +6,23 @@ X-WR-CALNAME:Greek events: Los Angeles
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:3694xp-1jtcyu4@greek-community-events
+UID:kz8mbc-gmvo03@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270101T203000Z
+DTSTART:20261229T220000Z
+DTEND:20261230T000000Z
+SUMMARY:Hall — Choral
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1uzqodi-1otf9tj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T200000Z
 DTEND:20270101T220000Z
 SUMMARY:Lunch ~ Italian Menu
 LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
   Capistrano\, CA\, 92675\, United States
-DESCRIPTION:Saint Basil Greek Orthodox Church
+DESCRIPTION:RSVP Here\nSaint Basil Greek Orthodox Church
 URL:https://stbasiloc.org/event/lunch-italian-menu/
 END:VEVENT
 BEGIN:VEVENT
@@ -499,6 +508,16 @@ DTEND;VALUE=DATE:20270509
 SUMMARY:GOYA Vollyball Tournament
 DESCRIPTION:Saint Anthony Greek Orthodox Church
 URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:h6ze2e-179soro@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270524
+SUMMARY:OC Greek Festival
+LOCATION:405 North Dale Avenue\, Anaheim
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://ocgreekfest.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:kg3ntn-1olsxng@greek-community-events

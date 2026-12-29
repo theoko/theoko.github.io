@@ -622,6 +622,15 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:xadj7c-6ax3o8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270213T020000Z
+DTEND:20270213T030000Z
+SUMMARY:Small Compline (w/ Canon)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:jverdz-1hkiige@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270306T033000Z

@@ -437,7 +437,7 @@ BEGIN:VEVENT
 UID:1hfg75c-mnqvct@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270314T150000Z
-DTEND:20270314T151500Z
+DTEND:20270314T160000Z
 SUMMARY:Greek Independence Day Program
 DESCRIPTION:Our Greek School students will present a Greek Independence Da
  y program following Liturgy\nSaint Paul Greek Orthodox Church
@@ -781,6 +781,15 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270526
 DTEND;VALUE=DATE:20270527
 SUMMARY:Mid Pentecost
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1upvleu-dd5abs@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270601
+SUMMARY:Tremont Greek Fest
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.annunciationcleveland.net/
 END:VEVENT

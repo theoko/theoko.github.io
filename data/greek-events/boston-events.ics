@@ -452,6 +452,15 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1kosjtv-1pj1gkf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270528T210000Z
+DTEND:20270531T010000Z
+SUMMARY:Festival
+DESCRIPTION:Saint Vasilios Church
+URL:https://www.stvasilios.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:y5lf9n-nnuikb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270604

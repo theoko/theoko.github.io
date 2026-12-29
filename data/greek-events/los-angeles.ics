@@ -6,6 +6,15 @@ X-WR-CALNAME:Greek events: Los Angeles
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
+UID:kz8mbc-gmvo03@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261229T220000Z
+DTEND:20261230T000000Z
+SUMMARY:Hall — Choral
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:6ejkz6-1b0bhzw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T000000Z
@@ -63,14 +72,14 @@ DESCRIPTION:Saint Basil Greek Orthodox Church
 URL:https://stbasiloc.org/event/liturgy-of-st-basil-3/
 END:VEVENT
 BEGIN:VEVENT
-UID:3694xp-1jtcyu4@greek-community-events
+UID:1uzqodi-1otf9tj@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270101T203000Z
+DTSTART:20270101T200000Z
 DTEND:20270101T220000Z
 SUMMARY:Lunch ~ Italian Menu
 LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
   Capistrano\, CA\, 92675\, United States
-DESCRIPTION:Saint Basil Greek Orthodox Church
+DESCRIPTION:RSVP Here\nSaint Basil Greek Orthodox Church
 URL:https://stbasiloc.org/event/lunch-italian-menu/
 END:VEVENT
 BEGIN:VEVENT
@@ -289,6 +298,18 @@ DESCRIPTION:THE FEAST OF THE EPIPHANY (THEOPHANY)OF CHRIST AGHIASMOS (GREA
 URL:https://saint-anthonys.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:18p9rut-oea5mt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T173000Z
+DTEND:20270106T190000Z
+SUMMARY:Epiphany ~ blessing of Waters
+LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
+  Capistrano\, CA\, 92675\, United States
+DESCRIPTION:9:30 Divine Liturgy & Blessing of the Waters\nSaint Basil Gree
+ k Orthodox Church
+URL:https://stbasiloc.org/event/epiphany-blessing-of-waters/
+END:VEVENT
+BEGIN:VEVENT
 UID:ksditw-1blmsx3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T180000Z
@@ -378,6 +399,17 @@ LOCATION:St. John the Baptist Greek Orthodox Church\, 405 N Dale Ave\, Ana
  heim\, CA 92801\, USA
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:112y6ti-vxa4fv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T180000Z
+DTEND:20270107T193000Z
+SUMMARY:At St. John's Liturgy
+LOCATION:Saint John Greek Orthodox Church (405 N Dale Ave\, Anaheim\, CA 9
+ 2801)
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/at-st-johns-liturgy/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ikxk5b-1wyf7sh@greek-community-events
@@ -745,6 +777,17 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:9oh4pq-k90fl2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T173000Z
+DTEND:20270118T190000Z
+SUMMARY:Liturgy ~ St. Athanasios
+LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
+  Capistrano\, CA\, 92675\, United States
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/liturgy-st-athanasios/
+END:VEVENT
+BEGIN:VEVENT
 UID:79t4r6-gao4s0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270118T180000Z
@@ -965,6 +1008,17 @@ DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:13b7xxw-p373ji@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T173000Z
+DTEND:20270125T190000Z
+SUMMARY:Liturgy ~ St. Gregory
+LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
+  Capistrano\, CA\, 92675\, United States
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/liturgy-st-gregory/
+END:VEVENT
+BEGIN:VEVENT
 UID:hgpu7q-133a2v4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270125T180000Z
@@ -1050,6 +1104,18 @@ LOCATION:St. John the Baptist Greek Orthodox Church\, 405 N Dale Ave\, Ana
  heim\, CA 92801\, USA
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1eb6jl7-10cdr4s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T173000Z
+DTEND:20270130T190000Z
+SUMMARY:Liturgy ~ Three Hierarchs St. Basil\, St. Gregroy\, St. Chrysostom
+LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
+  Capistrano\, CA\, 92675\, United States
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/liturgy-three-hierarchs-st-basil-st-gregro
+ y-st-chrysostom/
 END:VEVENT
 BEGIN:VEVENT
 UID:13nmbv0-7yzgdi@greek-community-events
@@ -1779,6 +1845,16 @@ DTEND;VALUE=DATE:20270509
 SUMMARY:GOYA Vollyball Tournament
 DESCRIPTION:Saint Anthony Greek Orthodox Church
 URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:h6ze2e-179soro@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270524
+SUMMARY:OC Greek Festival
+LOCATION:405 North Dale Avenue\, Anaheim
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://ocgreekfest.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:kg3ntn-1olsxng@greek-community-events
