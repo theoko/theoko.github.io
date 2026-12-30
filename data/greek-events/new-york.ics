@@ -719,15 +719,6 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosperthamboy.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1vhdcx8-15vjkil@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T140000Z
-DTEND:20270103T150000Z
-SUMMARY:Orthros
-DESCRIPTION:St. Nicholas Greek Orthodox Church
-URL:https://stnicholaswtc.org/event/orthros-141/2027-01-03/
-END:VEVENT
-BEGIN:VEVENT
 UID:f50map-pg5yme@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T140000Z
@@ -852,15 +843,6 @@ DTEND:20270103T170000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosperthamboy.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:148es2e-vhyjgb@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270103T150000Z
-DTEND:20270103T160000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:St. Nicholas Greek Orthodox Church
-URL:https://stnicholaswtc.org/event/divine-liturgy-141/2027-01-03/
 END:VEVENT
 BEGIN:VEVENT
 UID:148es2e-2yv212@greek-community-events
@@ -1522,15 +1504,6 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.annunciationofstamford.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:zdvs5v-26c6je@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T140000Z
-DTEND:20270106T160000Z
-SUMMARY:Service: Holy Theophany of Our Lord
-DESCRIPTION:St. Nicholas Greek Orthodox Church
-URL:https://stnicholaswtc.org/event/service-holy-theophany-of-our-lord/
-END:VEVENT
-BEGIN:VEVENT
 UID:1hz7zyy-1ixv419@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T140000Z
@@ -1792,16 +1765,6 @@ DTEND:20270107T160000Z
 SUMMARY:Orthros\,D. Liturgy\,Ορθρος\,Θ.Λειτουργία
 DESCRIPTION:Ascension Greek Orthodox Church
 URL:https://www.ascensionfairview.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:16eeth2-18d42yh@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T140000Z
-DTEND:20270107T160000Z
-SUMMARY:Service: Synaxis of St. John the Forerunner & Baptist
-DESCRIPTION:St. Nicholas Greek Orthodox Church
-URL:https://stnicholaswtc.org/event/service-synaxis-of-st-john-the-forerun
- ner-baptist/
 END:VEVENT
 BEGIN:VEVENT
 UID:pcq43e-nmogbu@greek-community-events
@@ -2149,15 +2112,6 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosperthamboy.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:elecsw-x0wmzt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T140000Z
-DTEND:20270110T150000Z
-SUMMARY:Orthros
-DESCRIPTION:St. Nicholas Greek Orthodox Church
-URL:https://stnicholaswtc.org/event/orthros-141/2027-01-10/
-END:VEVENT
-BEGIN:VEVENT
 UID:66xcvg-1ok2cra@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T140000Z
@@ -2259,15 +2213,6 @@ DTEND:20270110T170000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosperthamboy.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1yrbu7e-hlhm7r@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T150000Z
-DTEND:20270110T160000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:St. Nicholas Greek Orthodox Church
-URL:https://stnicholaswtc.org/event/divine-liturgy-141/2027-01-10/
 END:VEVENT
 BEGIN:VEVENT
 UID:fmpzna-1djfw6o@greek-community-events
@@ -2842,15 +2787,6 @@ DESCRIPTION:Orthros for 12th Sunday of Luke. Scheduled start: 9:00 AM. The
 URL:https://www.saintspyridon.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:htjdlx-xka5r0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T140000Z
-DTEND:20270117T150000Z
-SUMMARY:Orthros
-DESCRIPTION:St. Nicholas Greek Orthodox Church
-URL:https://stnicholaswtc.org/event/orthros-141/2027-01-17/
-END:VEVENT
-BEGIN:VEVENT
 UID:ljb5nf-1l8o5vt@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T140000Z
@@ -2961,15 +2897,6 @@ DTEND:20270117T170000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosperthamboy.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1jfeqxn-y311ge@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270117T150000Z
-DTEND:20270117T160000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:St. Nicholas Greek Orthodox Church
-URL:https://stnicholaswtc.org/event/divine-liturgy-141/2027-01-17/
 END:VEVENT
 BEGIN:VEVENT
 UID:xq7w34-7om87e@greek-community-events
