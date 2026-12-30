@@ -5,7 +5,7 @@
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { parseArgs } from 'node:util';
 import { Net } from './lib/net.mjs';
 import { tsv, purchases, Prices, outcomes, pick, curve, filled, pack, COMPANY, PRESETS, HOLDS, COST } from '../stock-trends/backtest.js'; import { NOTED, tellWays } from '../stock-trends/deals.js'; import { tellSold } from '../stock-trends/sales.js';
-import { Moves } from '../stock-trends/puts.js';
+import { aged, halfEnd, warn } from './lib/sources.mjs'; import { Moves } from '../stock-trends/puts.js';
 import { past } from '../stock-trends/puts-past.js'; import { closesOn, files as byLetter, insiderWeeks, quarterEnd } from '../stock-trends/year.js'; import * as fear from '../stock-trends/gauge.js'; import { fell } from '../stock-trends/funds-past.js';
 const { values: a } = parseArgs({ options: { quarters: { type: 'string', default: '20' }, out: { type: 'string', default: 'data/backtest' }, force: { type: 'boolean', default: false } } });
 const net = new Net({ ua: ['static-site-data-refresh/1.0', process.env.SEC_CONTACT].filter(Boolean).join(' '), perSec: { 'www.sec.gov': 3 }, timeout: 120000 }), OUT = path.resolve(a.out), file = path.join(OUT, 'insiders.json');
@@ -13,10 +13,10 @@ const PAGES = { insiders: 'https://www.sec.gov/data-research/sec-markets-data/in
 const links = async (page, re) => { const r = await net.get(page); if (!r.ok) throw Error(`${page}: ${r.error}`); const l = new Map(); for (const m of r.body.matchAll(/href="([^"]+\.zip)"/g)) { const k = re.exec(m[1]); if (k && !l.has(k[1])) l.set(k[1], new URL(m[1], 'https://www.sec.gov').href); } return l; };
 const quarter = await links(PAGES.insiders, /(\d{4}q[1-4])_form345/i), half = await links(PAGES.fails, /cnsfails(\d{6}[ab])/i);
 const qs = [...quarter.keys()].sort().slice(-a.quarters), start = qs[0] && `${qs[0].slice(0, 4)}${String((qs[0].slice(5) - 1) * 3 + 1).padStart(2, '0')}a`, hs = [...half.keys()].sort().filter(k => k >= start);
-console.log(`insider quarters ${qs.join(' ')}\nprice files ${hs[0]} to ${hs.at(-1)}, ${hs.length}`); if (qs.length < 4 || hs.length < 12) throw Error('too few files listed');
+console.log(`insider quarters ${qs.join(' ')}\nprice files ${hs[0]} to ${hs.at(-1)}, ${hs.length}`); if (qs.length < 4 || hs.length < 12) throw Error('too few files listed'); warn(aged([['The newest price file', halfEnd(hs.at(-1)), 50], ['The newest quarter of insider trades', quarterEnd(qs.at(-1)), 140]]));
 // The weekly closes of closes.mjs, for the shares that the price files of the SEC lack. Until they are there, the trades of those shares have no price to be checked against.
 const CLOSES = path.join('data/backtest', 'weekly'), books = fs.existsSync(CLOSES) ? fs.readdirSync(CLOSES).filter(f => /^[A-Z]\.json$/.test(f)).map(f => JSON.parse(fs.readFileSync(path.join(CLOSES, f), 'utf8'))) : [];
-const real = fell(JSON.parse(fs.readFileSync('data/funds/past.json', 'utf8')).picks), inputs = [...qs, hs.at(-1), real.size, books.length ? 'v20' : 'v19'].join(' '), old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null; if (old?.inputs === inputs && !a.force) { console.log('Nothing new.'); process.exit(0); }
+const real = fell(JSON.parse(fs.readFileSync('data/funds/past.json', 'utf8')).picks), inputs = [...qs, hs.at(-1), real.size, books.length ? 'v20' : 'v19'].join(' '), old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null; if (old?.inputs === inputs && !a.force) { console.log('Nothing new.'); process.exit(); }
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'backtest-'));
 const zip = async (url, name) => { const r = await net.get(url, { binary: true, maxBytes: 80e6 }); if (!r.ok || !r.body.length) throw Error(`${name}: ${r.error || 'too large'}`); const p = path.join(tmp, name + '.zip'); fs.writeFileSync(p, r.body); return p; };

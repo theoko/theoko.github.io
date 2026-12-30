@@ -2,6 +2,22 @@
 
 Newest first.
 
+## 4.83.0 (2026-12-30)
+
+- Stock Trends: the Fed funds rate, unemployment, inflation, the futures positions and the largest federal contracts are collected every day. The pages show them at once and also when the source does not answer. A copy that is older than 40 hours is said to be old, with its date. On the morning of a release the new month is there within the hour.
+- Most contracts of the Department of Defense are published 90 days late, and the page says so.
+- When CNN does not answer, the start page, the overview and the brief show the S&P 500 by the closing prices of SPY, its largest fund, and say so.
+- A tab that stays open takes over newer data on every page. The start page, the brief, the overview, the page where buyers agree, the put finder and the contracts kept their old numbers before. What somebody has typed or chosen stays, and so do the cards they opened, the order they gave a table and the place where they read. While somebody writes in a field the page waits, ten minutes at most, and a field that is replaced under them passes on what they wrote. When something does not load, the page keeps what it shows and tries again five minutes later.
+- In the put finder a bid belongs to one put. After another strike or date the field is empty.
+- A trading day whose full list the SEC has not given out yet is marked “so far” on the start page, on its own page and in the list of days. Feed readers get a day only when it is complete.
+- An answer in the search field says of which day a number of the market is, not that it was read live.
+- Headlines that name Warsh, the chair of the Federal Reserve, count as news about the Fed.
+- When a source of the filings has not answered for a day, the foot of Stock Trends names it and since when. “Collected” moves only when something answered.
+- Reports of the SEC that do not answer when their day is read are asked again, until they have not answered on ten days. What was known about them from the live list stays until then. A day in a format that the collector does not know is kept out and read again, instead of being saved as a day without trades.
+- A collector that failed is tried again at the next of the four daily times, without counting as the collect of the day for the others. A silent Treasury no longer holds up unemployment. A run fails visibly when a main source stays silent for half a day or when the SEC brings out no new price, insider or fund file for longer than it should take.
+- Lobbying says which days its filings are from. In the days of a deadline, when 20,000 reports come in, the ones with the large amounts stay. When a run breaks off or the register is silent for hours, the next runs go on from the page that was reached until nothing is missing in between.
+- A broken page of another project no longer holds up the filings and prices of Stock Trends, and a page that fails is opened a second time before it counts as broken.
+
 ## 4.82.0 (2026-12-30)
 
 - Stock Trends has a price for every share that trades on a US exchange and that Yahoo Finance shows, not only for those in the SEC’s lists. More than half of the shares in the search had none before. They are collected with the others while the market is open.

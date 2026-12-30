@@ -23,9 +23,9 @@ function mirror(host, list, names, label) {
 }
 const company = (t, c, title) => h('a', { class: 't', href: '#company=' + encodeURIComponent(t), title: called(t, c, title) }, t);
 
-function insiders({ rows, days }) {
-  const l = daily(rows, days), last = l.at(-1), host = h('div'); if (!last) return null;
-  return { node: panel('insiders', ['insiders', 'Insiders'], `${last.bought} bought, ${last.sold} sold`, ` ${short(last.day)}`, [key([[UPS, 'Bought by an insider'], [DOWNS, 'Sold by an insider']]), host], `In how many companies insiders bought or sold, by the day of the filing. Purchases outside the market and sales under $100,000 are not counted.`), draw: () => mirror(host, l.map(d => ({ label: short(d.day), up: d.bought, down: d.sold })), ['bought', 'sold'], `Companies that insiders bought and sold on each of ${l.length} trading days. The last day: ${last.bought} bought, ${last.sold} sold.`) };
+function insiders({ rows, days, open = [] }) {
+  const l = daily(rows, days), last = l.at(-1), host = h('div'); if (!last) return null; const yet = open.includes(last.day);
+  return { node: panel('insiders', ['insiders', 'Insiders'], `${last.bought} bought, ${last.sold} sold`, ` ${short(last.day)}${yet ? ', so far' : ''}`, [key([[UPS, 'Bought by an insider'], [DOWNS, 'Sold by an insider']]), host], `In how many companies insiders bought or sold, by the day of the filing. Purchases outside the market and sales under $100,000 are not counted.`), draw: () => mirror(host, l.map(d => ({ label: short(d.day), up: d.bought, down: d.sold })), ['bought', 'sold'], `Companies that insiders bought and sold on each of ${l.length} trading days. The last day${yet ? ', so far' : ''}: ${last.bought} bought, ${last.sold} sold.`) };
 }
 function purchases(groups, days, title) {
   const l = largest(groups), top = l[0]; if (!top) return null;
@@ -45,9 +45,13 @@ function index(f) {
   return { node: panel('sp', ['cycle', 'S&P 500'], Math.round(v[1]).toLocaleString('en-US'), c != null && [' ', h('span', { class: c < 0 ? 'bad' : 'good' }, `${c < 0 ? '−' : '+'}${Math.abs(c * 100).toFixed(1)}%`), ` since ${new Date(f.sp[0][0] + 'T12:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}`], host, `One value a day up to ${short(v[0])}, from CNN.`), draw: () => lineChart(host, { values: f.sp.map(x => x[1]), labels: f.sp.map(x => `${short(x[0])}, ${x[0].slice(0, 4)}`), label: 'S&P 500 over one year', fmt: v => Math.round(v).toLocaleString('en-US'), zero: false, height: 186 }) };
 }
 
-/** Fills host as the answers come, with a picture for each thing that is asked: functions that give a promise of insiders { rows, days }, groups [of five days], week (trades of House members), mood { v } and rates. empty: what to do when none of them came. */
-export function glance(host, ask, { title, empty = () => { host.hidden = true; } }) {
+/** A picture before those that come after it in the list. */
+const place = (host, node, i) => { node.dataset.i = i; host.insertBefore(node, [...host.children].find(c => +c.dataset.i > i) || null); };
+/** Fills host as the answers come, with a picture for each thing that is asked: functions that give a promise of insiders { rows, days, open: the days that are not complete }, groups [of five days], week (trades of House members), mood { v } and rates. empty: what to do when none of them came. lost: what to do when one did not come again, while the picture from before stands. */
+export function glance(host, ask, { title, empty = () => { host.hidden = true; }, lost = () => {} }) {
   const parts = [[ask.insiders, insiders], [ask.groups, ({ groups, days }) => purchases(groups, days, title)], [ask.week, w => house(w, title)], [ask.mood, m => m && index(m.v)], [ask.rates, treasury]].filter(([get]) => get);
-  const slots = parts.map(() => h('section', { class: 'gl wait', 'aria-busy': 'true' })); fill(host, slots); host.hidden = false;
-  parts.forEach(([get, make], i) => get().then(x => { const p = x && make(x); if (!p) return slots[i].remove(); slots[i].replaceWith(p.node); p.draw?.(); }).catch(e => { console.error(e); slots[i].remove(); }).finally(() => { if (!host.children.length) empty(); }));
+  // Drawn again: each picture is replaced when the new one is ready.
+  if (host.querySelector('.gl:not(.wait)')) return parts.forEach(([get, make], i) => get().then(x => { const p = x && make(x), was = p && host.querySelector('#' + p.node.id); if (!p) return; p.node.dataset.i = i; if (was) was.replaceWith(p.node); else place(host, p.node, i); p.draw?.(); }).catch(lost)) /* the one from before stays */;
+  const slots = parts.map((_, i) => h('section', { class: 'gl wait', 'aria-busy': 'true', 'data-i': i })); fill(host, slots); host.hidden = false;
+  parts.forEach(([get, make], i) => get().then(x => { const p = x && make(x); if (!p) return slots[i].remove(); p.node.dataset.i = i; slots[i].replaceWith(p.node); p.draw?.(); }).catch(e => { console.error(e); slots[i].remove(); }).finally(() => { if (!host.children.length) empty(); }));
 }

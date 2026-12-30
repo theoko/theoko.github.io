@@ -183,7 +183,7 @@ async function prices(q, src) {
 const vote = (v, l) => l[[...Array(l.length - 1).keys()].filter(i => v >= l[i + 1][0]).length][1];
 const FIGURES = {
   mood: m => m.mood && [`The market is ${feels(m.mood.v.score)}: ${points(m.mood.v.score)} of 100 on CNN’s Fear & Greed index.${Number.isFinite(m.mood.v.week) ? ` A week ago it stood at ${points(m.mood.v.week)}${Number.isFinite(m.mood.v.month) ? `, and a month ago at ${points(m.mood.v.month)}` : ''}.` : ''}`, 'CNN'],
-  sp: (m, r) => m.mood && [`The S&P 500 stood at ${num(Math.round(m.mood.v.sp.at(-1)[1]))} on ${long(m.mood.v.sp.at(-1)[0])}${r.trend == null ? '' : `, ${pc(r.trend, 1)} ${r.trend < 0 ? 'below' : 'above'} its average of 200 days`}. The mood is ${feels(m.mood.v.score)}, at ${points(m.mood.v.score)} of 100 by CNN.`, 'CNN'],
+  sp: (m, r) => (m.mood ? [`The S&P 500 stood at ${num(Math.round(m.mood.v.sp.at(-1)[1]))} on ${long(m.mood.v.sp.at(-1)[0])}${r.trend == null ? '' : `, ${pc(r.trend, 1)} ${r.trend < 0 ? 'below' : 'above'} its average of 200 days`}. The mood is ${feels(m.mood.v.score)}, at ${points(m.mood.v.score)} of 100 by CNN.`, 'CNN'] : m.spy && [`SPY, the largest fund of the S&P 500, stood at ${cents(m.index.at(-1)[1])} on ${long(m.index.at(-1)[0])}${r.trend == null ? '' : `, ${pc(r.trend, 1)} ${r.trend < 0 ? 'below' : 'above'} its average of 200 days`}. The index itself comes from CNN, which does not answer right now.`, 'Yahoo Finance']),
   vix: m => m.mood && [`The VIX is at ${m.mood.v.vix.toFixed(1)}. It says how much the S&P 500 is expected to swing over the next 30 days: ${vote(m.mood.v.vix, [[0, 'very little'], [15, 'as usual'], [20, 'more than usual'], [30, 'very much']])}.`, 'CNN'],
   breadth: m => m.mood && [`CNN gives the breadth of the market ${Math.round(m.mood.v.breadth)} of 100. The higher it is, the more shares rise together with the index.`, 'CNN'],
   putcall: m => m.mood?.v.putcall && [`For every 100 calls ${Math.round(100 * m.mood.v.putcall)} puts are traded. ${m.mood.v.putcall > 1 ? 'More bets are on falling prices.' : 'More bets are on rising prices.'}`, 'CNN'],
@@ -196,9 +196,15 @@ const FIGURES = {
   recession: m => m.jobs && [`The Sahm rule stands at ${m.jobs.v.sahm.toFixed(2)}. ${m.jobs.v.sahm >= 0.5 ? 'From 0.50 on it says that a recession has begun.' : 'It says that a recession has begun only from 0.50 on.'} It compares the unemployment of the last three months with the lowest of the year before.`, 'the Bureau of Labor Statistics'],
   futures: m => m.futures && (x => [`Hedge funds held ${num(Math.abs(x.funds))} more ${x.funds < 0 ? 'sold' : 'bought'} than ${x.funds < 0 ? 'bought' : 'sold'} contracts in S&P 500 futures on ${long(x.day)}, and asset managers ${num(Math.abs(x.asset))} more ${x.asset < 0 ? 'sold than bought' : 'bought than sold'}.`, 'the CFTC'])(m.futures.v.at(-1)),
 };
+/** Where a number comes from and how old it is. x: its entry in the readings, { v, at, stale }. CNN says itself when it took its reading. */
+const OF = { ten: 'curve', curve: 'curve', fed: 'rates', jobs: 'jobs', recession: 'jobs', cpi: 'prices', futures: 'futures' };
+function origin(name, x) {
+  const t = Date.parse(x?.v?.read ?? new Date(x?.at ?? NaN).toString()); if (!Number.isFinite(t)) return `From ${name}.`;
+  return `From ${name}, as it stood on ${new Date(t).toLocaleString('en-US', { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' })} in New York.${x.stale ? ' It does not answer right now, so this can be out of date.' : x.old ? ' It has not said anything newer.' : ''}`;
+}
 async function figure(key, src) {
   const links = [['#cycle', 'The market today'], ['#brief', 'The daily brief']]; if (key === 'worth') { const x = await src.worth(); return { say: `${x.says} ${x.high ? 'By that measure shares are expensive.' : ''} It is often called the Buffett indicator.`.replace(/\s+/g, ' ').trim(), parts: [], based: ['Numbers of the Federal Reserve and the Bureau of Economic Analysis.', 'It says little about the next year: the market was expensive by it for years and still rose.'], links }; }
-  const m = await src.market(), x = FIGURES[key](m, m.read); return x ? { say: x[0], parts: [], based: [`Read live from ${x[1]}.`], links } : { say: 'The source of that number does not answer right now. Try again in a minute.', parts: [], links, lost: true };
+  const m = await src.market(), x = FIGURES[key](m, m.read); return x ? { say: x[0], parts: [], based: [x[1] === 'Yahoo Finance' ? 'From the closing prices of Yahoo Finance.' : origin(x[1], m[OF[key] || 'mood'])], links } : { say: 'The source of that number does not answer right now. Try again in a minute.', parts: [], links, lost: true };
 }
 
 // ---------- results, lobbying, contracts, news, days ----------

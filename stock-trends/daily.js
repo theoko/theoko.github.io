@@ -19,8 +19,8 @@ function why(sales) {
 
 // Several people who pay one price on one day usually bought through the company. The filings do not always say so, and the line shows it.
 export const even = g => g.rows.every(r => r.p === g.rows[0].p), alone = g => g.who.length > 2 && even(g) && g.rows.every(r => r.d === g.rows[0].d);
-/** What was filed on one day. `earlier` holds the purchases of the filing days before it, for companies that several insiders bought within a week. */
-export function dayOf(day, { insiders = [], earlier = [], holders = [], reports = [], news = [], highs = {} }) {
+/** What was filed on one day. `earlier` holds the purchases of the filing days before it, for companies that several insiders bought within a week. `open`: the full list of the SEC for this day is not out yet, so more can come. */
+export function dayOf(day, { insiders = [], earlier = [], holders = [], reports = [], news = [], highs = {}, open = false }) {
   const { rows, moved, away, odd } = counted(insiders, highs), buys = rows.filter(r => r.b), sales = rows.filter(r => !r.b), companies = buysByCompany(buys), sold = new Set(sales.map(r => r.k || r.c)).size, own = buysByCompany((l => (l.length ? l : sales))(sales.filter(chosen)).map(r => ({ ...r, b: 1 }))), parts = [], add = (id, name, about, lines) => lines.length && parts.push({ id, name, about, lines });
   const line = (g, word) => ({ to: g.t || g.c, name: g.t || title(g.c), of: g.t ? title(g.c) : '', text: `${compact(g.v)} ${word} at ${cents(g.p)}${even(g) ? '' : ' on average'} by ${by(g.who)}${alone(g) ? ', all at this price on one day' : ''}${word === 'bought' && g.rows.every(r => r.w === 'b') ? ', in one block' : ''}${word === 'bought' && g.rows.every(r => r.x) ? ', on a plan set earlier' : ''}`, url: edgar(g.rows[0].u) });
   const known = buys.filter(r => r.w === 'm').length; add('buys', 'Insiders bought', `${many(buys.length, 'purchase')} in ${many(companies.length, 'company', 'companies')} for ${compact(sum(buys))}.${known === 0 ? '' : known === buys.length ? ' The filings place all of it on the market.' : ` The filings place ${compact(sum(buys.filter(r => r.w === 'm')))} of it on the market and do not say how the rest was bought.`}`, top(companies, 6).map(g => line(g, 'bought')));
@@ -34,12 +34,12 @@ export function dayOf(day, { insiders = [], earlier = [], holders = [], reports 
   const fresh = new Map(); for (const x of [...holders].filter(x => /^13[DG]$/.test(x.form) && x.pct >= 5).sort((a, b) => (a.form < b.form ? -1 : a.form > b.form ? 1 : b.pct - a.pct))) if (!fresh.has(x.company)) fresh.set(x.company, x);
   add('five', 'New holders over 5%', `${many(fresh.size, 'company', 'companies')} with a first report of a large holder. A 13D filer may seek influence, a 13G filer says it does not.`, [...fresh.values()].slice(0, 6).map(x => ({ to: x.company, name: title(x.company), of: '', text: `${x.pct.toFixed(1)}% held by ${title(x.holder) || 'the holder named in the filing'}, ${x.form}`, url: edgar(x.u) })));
   add('news', 'Official announcements', '', news.slice(0, 8).map(x => ({ name: x.from, of: '', text: x.title, url: x.url })));
-  return { day, title: buys.length ? `Insiders bought ${compact(sum(buys))} in ${many(companies.length, 'company', 'companies')}` : parts.length ? parts[0].name : 'Nothing was filed', parts };
+  const name = buys.length ? `Insiders bought ${compact(sum(buys))} in ${many(companies.length, 'company', 'companies')}` : parts.length ? parts[0].name : 'Nothing was filed'; return { day, ...(open && { open: 1 }), title: name + (open ? ' so far' : ''), parts };
 }
 /** The days on file, newest first, each made from what was filed on it. */
-export function daysOf({ insiders, holders = {}, congress = {}, news = [], highs = {} }, most = 30) {
+export function daysOf({ insiders, holders = {}, congress = {}, news = [], highs = {}, open = [] }, most = 30) {
   const days = Object.keys(insiders).sort().reverse(), reports = Object.entries(congress).map(([id, f]) => ({ id, ...f }));
-  return days.slice(0, most).map((d, i) => dayOf(d, { insiders: insiders[d], earlier: days.slice(i + 1, i + 5).flatMap(x => counted(insiders[x], highs).rows).filter(r => r.b), holders: holders[d], reports: reports.filter(f => f.filed === d), news: news.filter(x => x.at.slice(0, 10) === d), highs }));
+  return days.slice(0, most).map((d, i) => dayOf(d, { insiders: insiders[d], earlier: days.slice(i + 1, i + 5).flatMap(x => counted(insiders[x], highs).rows).filter(r => r.b), holders: holders[d], reports: reports.filter(f => f.filed === d), news: news.filter(x => x.at.slice(0, 10) === d), highs, open: open.includes(d) }));
 }
 export const dayText = b => [`${longDay(b.day)}. ${b.title}.`, ...b.parts.flatMap(p => ['', p.about ? `${p.name}. ${p.about}` : p.name, ...p.lines.map(l => `- ${l.name}${l.of ? ` (${l.of})` : ''}: ${l.text}`)])].join('\n');
 

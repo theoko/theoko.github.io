@@ -30,6 +30,8 @@ on:
       - "stock-trends/daily.js"
       - "stock-trends/title.js"
       - "stock-trends/market.js"
+      - "stock-trends/readings.js"
+      - "stock-trends/contracts.js"
       - "stock-trends/deals.js"
       - "stock-trends/backtest.js"
       - "stock-trends/house.js"
@@ -113,6 +115,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       go: ${{ steps.due.outputs.go }}
+      # The folders that failed earlier today, when only those are left. Empty for all of them.
+      only: ${{ steps.due.outputs.only }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -145,6 +149,8 @@ jobs:
           - { name: Tool versions, folder: versions, run: "node scripts/versions.mjs" }
           - { name: Market value, folder: valuation, run: "node scripts/valuation.mjs" }
           - { name: Interest rates, folder: rates, run: "node scripts/rates.mjs" }
+          - { name: Market readings, folder: market, run: "node scripts/market.mjs" }
+          - { name: Federal contracts, folder: contracts, run: "node scripts/contracts.mjs" }
           - { name: Greek news sites, folder: greek-news, run: "node scripts/greek-news.mjs" }
           - { name: Prizes, folder: prizes, run: "node scripts/prizes.mjs" }
           - { name: Places, folder: places, run: "node scripts/places.mjs" }
@@ -162,13 +168,17 @@ jobs:
           node-version: 22
       - name: Install PDF tools
         if: (!inputs.only || inputs.only == matrix.folder) && (matrix.folder == 'stock-trends' || matrix.folder == 'house')
+        # Without them only the reports of the House cannot be read, and the collector says so.
+        continue-on-error: true
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils unzip
       - name: Collect
         id: collect
-        if: ${{ !inputs.only || inputs.only == matrix.folder }}
+        if: ${{ (!inputs.only || inputs.only == matrix.folder) && (!needs.due.outputs.only || contains(format(' {0} ', needs.due.outputs.only), format(' {0} ', matrix.folder))) }}
         continue-on-error: true
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
+          # Not empty in a run for some of the folders. The day of the others is not done by it.
+          PART: ${{ inputs.only || needs.due.outputs.only }}
         run: ${{ matrix.run }}
       - name: Open every page with it
         # GitHub Pages publishes every push at once, so a page that the new data breaks has to be found before.
@@ -188,12 +198,16 @@ jobs:
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git commit -q -m "chore(data): refresh ${NAME,,}"
           for i in 1 2 3 4 5; do
-            if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            if git pull -q --rebase -X theirs origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
             git rebase --abort 2>/dev/null || true; sleep $((i * 4))
           done
           echo "::error::The collected data could not be pushed"; exit 1
-      - name: Report a failed collector or a broken page
-        if: steps.collect.outcome == 'failure' || steps.open.outcome == 'failure'
+      # scripts/due.mjs reads these names.
+      - name: Report a failed collector
+        if: steps.collect.outcome == 'failure'
+        run: exit 1
+      - name: Report a broken page
+        if: steps.open.outcome == 'failure'
         run: exit 1
 
   prices:
@@ -206,7 +220,7 @@ jobs:
     permissions:
       contents: write
     concurrency:
-      group: refresh-live-prices
+      group: refresh-live-prices-${{ github.ref }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v5
@@ -234,7 +248,7 @@ jobs:
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git commit -q -m "chore(data): refresh share prices"
           for i in 1 2 3 4 5; do
-            if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            if git pull -q --rebase -X theirs origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
             git rebase --abort 2>/dev/null || true; sleep $((i * 4))
           done
           echo "::error::The collected prices could not be pushed"; exit 1
@@ -250,6 +264,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v5
         with:
@@ -258,6 +273,12 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/home.mjs
+      - name: Remember which collectors failed
+        # The next try of the day collects those again.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" | node scripts/due.mjs --after
       - id: open
         continue-on-error: true
         run: node scripts/open-pages.mjs
@@ -269,7 +290,11 @@ jobs:
           git add data/home
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git commit -q -m "chore(data): refresh home page"
-          git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase -X theirs origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            git rebase --abort 2>/dev/null || true; sleep $((i * 4))
+          done
+          echo "::error::The lines of the home page could not be pushed"; exit 1
       - name: Report a broken page
         if: steps.open.outcome == 'failure'
         run: exit 1
