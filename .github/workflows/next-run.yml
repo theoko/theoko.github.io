@@ -21,14 +21,15 @@ on:
 permissions:
   contents: read
 
-# A newer wait replaces the one before, so there is never more than one chain.
+# A newer wait replaces the one before, so there is never more than one chain. A trial on another branch leaves it alone.
 concurrency:
-  group: next-filings-run
+  group: ${{ github.ref_name == github.event.repository.default_branch && 'next-filings-run' || github.run_id }}
   cancel-in-progress: true
 
 jobs:
   next:
     name: Next run
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 330
     environment:

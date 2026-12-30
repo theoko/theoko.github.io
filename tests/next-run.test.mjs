@@ -35,13 +35,13 @@ test('without the timers the machine sleeps instead, so that runs never follow e
 test('the filings run leaves the waiting to next-run.yml, on the default branch only', () => {
   const read = f => fs.readFileSync(new URL('../.github/workflows/' + f, import.meta.url), 'utf8'), yml = read('refresh-filings.yml'), next = yml.slice(yml.indexOf('\n  next:')), hold = read('next-run.yml');
   assert.match(next, /run: node scripts\/next-run\.mjs\n/); assert.match(next, /actions: write/); assert.match(next, /default_branch/); assert.match(yml, /workflow_run:\n    workflows: \[Refresh data\]/);
-  assert.match(hold, /name: wait-\$\{\{ inputs\.timer \}\}\n      deployment: false/); assert.match(hold, /cancel-in-progress: true/); assert.match(hold, /actions: write/); assert.match(hold, /run: node scripts\/next-run\.mjs\n/);
+  assert.match(hold, /name: wait-\$\{\{ inputs\.timer \}\}\n      deployment: false/); assert.match(hold, /cancel-in-progress: true/); assert.match(hold, /actions: write/); assert.match(hold, /if: github\.ref_name == github\.event\.repository\.default_branch/); assert.match(hold, /run: node scripts\/next-run\.mjs\n/);
   assert.deepEqual(JSON.parse(hold.match(/options: (\[.*\])/)[1]).map(Number).sort((a, b) => b - a), TIMERS); assert.doesNotMatch(next, /\bsleep\b/);
 });
 /** The command itself, with a `gh` that writes down how it was called. */
 const command = (env, code = 0) => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'next-')), log = path.join(dir, 'log'); fs.writeFileSync(path.join(dir, 'gh'), `#!/bin/sh\necho "$@" >> ${log}\nexit ${code}\n`, { mode: 0o755 }); const r = spawnSync(process.execPath, ['scripts/next-run.mjs'], { encoding: 'utf8', timeout: 8000, env: { PATH: `${dir}:${process.env.PATH}`, GITHUB_REPOSITORY: 'a/b', GITHUB_REF_NAME: 'master', ...env } }), said = fs.existsSync(log) ? fs.readFileSync(log, 'utf8') : ''; fs.rmSync(dir, { recursive: true }); return { r, said }; };
 test('the command asks for a timer first, and starts the run when the time has come', () => {
-  const now = Math.floor(Date.now() / 1000), a = command({ FROM: '', UNTIL: '', TIMER: '' }); assert.equal(a.r.status, 0, a.r.stderr); assert.match(a.said, /^workflow run next-run\.yml --repo a\/b --ref master -f from=\d{10} -f until=\d{10} -f timer=(12|45|300)\n$/);
+  const now = Math.floor(Date.now() / 1000), noon = at('2026-12-30T17:00Z'), a = command({ FROM: '', UNTIL: '', TIMER: '', NODE_OPTIONS: `--import=data:text/javascript,Date.now=()=>${noon}` }); assert.equal(a.r.status, 0, a.r.stderr); assert.match(a.said, /^workflow run next-run\.yml --repo a\/b --ref master -f from=(\d{10}) -f until=(\d{10}) -f timer=12\n$/); assert.ok(a.said.includes(`from=${noon / 1000} -f until=${noon / 1000 + 720} `));
   const b = command({ FROM: String(now - 725), UNTIL: String(now - 5), TIMER: '12' }); assert.equal(b.r.status, 0, b.r.stderr); assert.equal(b.said, 'workflow run refresh-filings.yml --repo a/b --ref master\n');
   const c = command({ FROM: '', UNTIL: '', TIMER: '12' }); assert.notEqual(c.r.status, 0); assert.equal(c.said, '');
 });
