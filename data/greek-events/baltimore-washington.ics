@@ -522,15 +522,6 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://www.saint-katherines.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1uwy12v-zxrt6c@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T133000Z
-DTEND:20270107T160000Z
-SUMMARY:Orthros & Divine Liturgy for St. John the Forerunner
-DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
-URL:https://www.stspeterpaul.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:kibuuk-103ml9c@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T133000Z
@@ -547,6 +538,15 @@ DTEND:20270107T163000Z
 SUMMARY:The Honorable Glorious Prophet and Forerunner John the Baptist.
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q55zl5-7pvpqi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T140000Z
+DTEND:20270107T163000Z
+SUMMARY:Orthros & Divine Liturgy for St. John the Forerunner
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:1n8mi3-8ffjeg@greek-community-events
@@ -1017,10 +1017,10 @@ DESCRIPTION:Saint Theodore Church
 URL:https://sttheodores.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:zjpdxe-1mgo9t2@greek-community-events
+UID:1run7rg-fngb9s@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270118T140000Z
-DTEND:20270118T161500Z
+DTSTART:20270118T133000Z
+DTEND:20270118T160000Z
 SUMMARY:Orthros & Divine Liturgy for Sts. Athanasios & Cyril
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
@@ -1054,10 +1054,10 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://www.saint-katherines.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:51hl28-1cqto0l@greek-community-events
+UID:p0ks5i-mph01f@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270119T140000Z
-DTEND:20270119T163000Z
+DTSTART:20270119T133000Z
+DTEND:20270119T160000Z
 SUMMARY:Orthros & Divine Liturgy for St. Makarios and St. Mark of Ephesus
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
@@ -1072,10 +1072,10 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:10msgoq-2ikv6@greek-community-events
+UID:tc3fc4-ov4prg@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270121T140000Z
-DTEND:20270121T163000Z
+DTSTART:20270121T133000Z
+DTEND:20270121T160000Z
 SUMMARY:Orthros & Divine Liturgy for St. Maximus the Confessor
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
@@ -1307,9 +1307,9 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:e7vfzj-ymqcza@greek-community-events
+UID:nq2ha9-rc1bmo@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270125T140000Z
+DTSTART:20270125T133000Z
 DTEND:20270125T160000Z
 SUMMARY:Orthros & Divine Liturgy for St. Gregory the Theologian
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
@@ -1560,10 +1560,10 @@ DESCRIPTION:Saint Theodore Church
 URL:https://sttheodores.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:w0fob6-qsubx6@greek-community-events
+UID:f445q1-1nov635@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270201T220000Z
-DTEND:20270201T230000Z
+DTSTART:20270201T230000Z
+DTEND:20270202T000000Z
 SUMMARY:Vespers for the Meeting of our Lord
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
@@ -1959,15 +1959,6 @@ DESCRIPTION:Saint Theodore Church
 URL:https://sttheodores.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:183usyw-16ujso7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270210T133000Z
-DTEND:20270210T160000Z
-SUMMARY:Orthros & Divine Liturgy for St. Haralambos
-DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
-URL:https://www.stspeterpaul.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:3z58n6-1c9trx7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270210T133000Z
@@ -1975,6 +1966,15 @@ DTEND:20270210T143000Z
 SUMMARY:Orthros: St. Haralambos
 DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fvypj2-1xqlf15@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270210T140000Z
+DTEND:20270210T163000Z
+SUMMARY:Orthros & Divine Liturgy for St. Haralambos
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:mfbgk5-5p9s4n@greek-community-events
