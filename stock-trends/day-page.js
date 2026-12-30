@@ -24,7 +24,7 @@ export function dayList() {
 
 let turn = 0;
 export async function dayPage(host, day, { fail }) {
-  const mine = ++turn; if (!host.firstChild) fill(host, h('div', { class: 'panel' }, wait('Reading the filings'))); let l; try { l = await days(); } catch { if (mine === turn) fail(host, sorry); return; } if (mine !== turn) return;
+  const mine = ++turn; if (host.dataset.day !== day) { fill(host, h('div', { class: 'panel' }, wait('Reading the filings'))); host.dataset.day = day; } let l; try { l = await days(); } catch { if (mine === turn) fail(host, sorry); return; } if (mine !== turn) return;
   const i = l.findIndex(b => b.day === day), b = l[i], go = (x, name) => x && h('a', { class: 'btn', href: '#brief=' + x.day }, name), all = h('a', { class: 'btn', href: '#brief' }, 'Today’s brief');
   if (!b) return void fill(host, h('div', { class: 'narrow' }, h('header', { class: 'hero' }, h('h1', {}, 'No filings here for this day'), h('p', {}, `The days on file go from ${longDay(l.at(-1).day)} to ${longDay(l[0].day)}. Weekends and holidays have none.`)), h('div', { class: 'row' }, go(l[0], 'The last day'), all)));
   see(l[0].day);

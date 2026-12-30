@@ -185,7 +185,7 @@ async function lobbying() {
     let r = await get(), j = null; if (!r.ok && !heard) { base = 'https://lda.senate.gov/api/v1/filings/'; r = await get(); }
     if (heard && page === 1 && y > years[0] && [400, 404].includes(r.status) && !kept0.some(f => f.year === y)) return { list: [], more: false };   // The register does not know a year before its first report.
     if (r.ok) try { j = JSON.parse(r.body); } catch { /* said below */ }
-    if (!j) return { error: r.ok ? 'not JSON' : r.error }; heard = true; next = { y, page: page + 1, url: j.next }; const list = parseLobby(j); for (const f of list) rows.set(f.id, f);
+    if (!j) return { error: r.ok ? 'not JSON' : r.error }; heard = true; next = { y, page: page + 1, url: j.next }; const list = parseLobby(j); if (!list.length && kept0.some(f => f.year === y)) return { error: 'an empty page' }; for (const f of list) rows.set(f.id, f);
     return { list: list.map((f, i) => ({ id: f.id, posted: f.posted, at: j.results[i].dt_posted })), more: Boolean(j.next) };
   };
   const got = await readDown({ years, seen: new Set([...kept0.map(f => f.id), ...(old?.left || [])]), was: old?.read, ask, live: a.live, oldest: day(60), on: () => Date.now() < stop });

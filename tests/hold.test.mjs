@@ -8,8 +8,12 @@ test('a field is the same one after the page was drawn again, and a bid belongs 
 test('a link is known by where it goes, and a button by its words without the numbers', () => {
   assert.equal(called(el('BUTTON', { type: 'button', text: 'Show more (1,204 left)' })), called(el('BUTTON', { type: 'button', text: 'Show more (988 left)' }))); assert.notEqual(called(el('BUTTON', { text: 'Show more (12 left)' })), called(el('BUTTON', { text: 'Hide the old ones' })));
   assert.notEqual(called(el('A', { text: '10-K', href: 'https://www.sec.gov/a1' })), called(el('A', { text: '10-K', href: 'https://www.sec.gov/a2' }))); assert.equal(called(el('BUTTON', { 'aria-label': 'Follow AAPL', text: '' })), called(el('BUTTON', { 'aria-label': 'Follow AAPL', text: 'x' })));
+  const pick = t => el('INPUT', { type: 'checkbox', 'aria-label': `Pick ${t}` }, 'Pick'); assert.notEqual(called(pick('KO')), called(pick('PEP')), 'every company has its own box');
+});
+test('the boxes and buttons of the companies in a list have names of their own', () => {
+  const src = f => readFileSync(new URL(`../stock-trends/${f}`, import.meta.url), 'utf8'); assert.match(src('app.js'), /'aria-label': `Pick \$\{g\.t\}`/); assert.match(src('following-page.js'), /'aria-label': `Only this, \$\{name\(x\)\}`/);
 });
 test('a page that is drawn again by itself keeps what stands there when something does not load', () => {
-  const app = readFileSync(new URL('../stock-trends/app.js', import.meta.url), 'utf8'); for (const f of ['insiders', 'congress', 'lobbying', 'crossed', 'newsPage', 'sentiment', 'build']) { const body = app.slice(app.indexOf(`async function ${f}(`)).split('\n').slice(0, 6).join('\n'); assert.match(body, /catch \{ return fail\(host, '[^']+', still\); \}/, f); }
+  const app = readFileSync(new URL('../stock-trends/app.js', import.meta.url), 'utf8'); for (const f of ['insiders', 'congress', 'lobbying', 'crossed', 'newsPage', 'sentiment', 'build']) { const body = app.slice(app.indexOf(`async function ${f}(`)).split('\n').slice(0, 6).join('\n'); assert.match(body, /catch \{ (if \(still\) iDone = no; )?return fail\(host, '[^']+', still\); \}/, f); }
   assert.match(app, /const keep = \(\) => \{ seenAt = null;/); assert.match(app, /if \(now\.updated < seenAt \|\| !fresh\(/, 'an older copy of the index changes nothing');
 });

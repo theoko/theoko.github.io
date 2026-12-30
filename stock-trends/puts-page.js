@@ -54,10 +54,10 @@ export async function puts(host, tools) {
   const out = h('div', { class: 'stack' }); host.dataset.of = tools.edition; host.again = () => run(true);
   const pick = ([k, name, l]) => h('label', { class: 'f' }, name, h('select', { onchange: e => { const v = e.target.value; set[k] = typeof set[k] === 'number' ? +v : v; run(); } }, l.map(([v, t]) => h('option', { value: v, selected: String(set[k]) === String(v) }, t))));
   fill(host, h('div', { class: 'panel filters' }, FILTERS.map(pick)), out);
-  async function run(still) {
-    const mine = ++turn; let groups, moves;
-    try { [groups, moves] = await Promise.all([tools.groups(set.filed), loadMoves()]); } catch { if (mine === turn) tools.fail(out, 'The filings or the price history did not load. Check your connection and try again.', still); return; }
-    if (mine !== turn) return;
+  let ready = false; async function run(again) {
+    const mine = ++turn, still = again && ready; let groups, moves; ready = false;   // ready: what stands there fits the filters
+    try { [groups, moves] = await Promise.all([tools.groups(set.filed), loadMoves()]); } catch { if (mine !== turn) return; ready = still; tools.fail(out, 'The filings or the price history did not load. Check your connection and try again.', still); return; }
+    if (mine !== turn) return; ready = true;
     const bought = groups.filter(g => g.t && g.v >= set.min), l = finder(bought, moves, { days: set.days, risk: set.risk }).sort(ORDER[set.sort]);
     fill(out, h('p', { class: 'muted' }, `${l.length} of the ${bought.length} companies whose insiders bought. ${bought.length > l.length ? 'The rest cost under $3, have too few prices in the last year, changed too much, or have a put worth less than 5 cents.' : ''}`),
       l.length ? tools.more(l, 12, x => card(x, tools), still && out) : h('div', { class: 'panel empty' }, 'Nothing fits. Try a later date, a higher risk or a smaller purchase.'), about(moves));
