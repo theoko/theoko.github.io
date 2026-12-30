@@ -173,8 +173,8 @@ DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις -
  εοφάνης ο Έγκλειστος Κατάλυσις Πάντων 
  Ἀνάγνωσις Εὐαγγελίου Ὄρθρου: Κατὰ Μᾶ
  ρκον 1:9-11 Τῷ καιρῷ ἐκείνῳ\, ἦλθεν ὁ ᾿Ι
- ησοῦς ἀπὸ Ναζαρὲτ τῆς Γαλιλαίας καὶ\
- nGreek Orthodox Christian Church of Saint George
+ ησοῦς ἀπὸ Ναζαρὲτ τῆς Γαλιλαίας καὶ 
+ \nGreek Orthodox Christian Church of Saint George
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
@@ -580,6 +580,19 @@ DTEND:20270209T080000Z
 SUMMARY:Small Compline (English)
 DESCRIPTION:St. Gerasimos Greek Orthodox Church
 URL:https://stgerasimos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xgfu03-lmn9zd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270213T203000Z
+DTEND:20270214T000000Z
+SUMMARY:Matins and Divine Liturgy | The Lord's Day Sunday
+DESCRIPTION:Bilingual Booklets here: https://dcs.goarch.org/goa/dcs/servic
+ esindex.html 1. Go to the index and pick the date. 2. Pick the service...
+  e.g. Vespers\, Matins\, Liturgy... 3. Pick the bilingual option... GR-EN
+  View 4. Sometimes there are various versions... norma\nGreek Orthodox Ch
+ ristian Church of Saint George
+URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:1fv6i7u-iqm42s@greek-community-events
