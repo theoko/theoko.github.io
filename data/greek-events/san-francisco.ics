@@ -107,6 +107,16 @@ DESCRIPTION:Friday\, January 1 – Saint Basil – 9:00 AM\, Matins\; 10 A
 URL:https://www.goholycross.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:5gqul2-hsgs29@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T163000Z
+DTEND:20270101T193000Z
+SUMMARY:The Feast of St. Basil the Great and the Circumcision of Our Lord
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://www.stbasil.com/new-events/2026/11/10/the-feast-of-st-basil-th
+ e-great-and-the-circumcision-of-our-lord
+END:VEVENT
+BEGIN:VEVENT
 UID:1kpi0jc-1m7pw29@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T164500Z
