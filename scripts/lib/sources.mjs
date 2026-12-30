@@ -19,8 +19,8 @@ export function aged(lists, now = Date.now()) {
 }
 /** Says so in the run and lets it end as failed, after what there is was saved. */
 export const warn = list => { for (const x of list) { console.log(`${process.env.GITHUB_ACTIONS ? '::error::' : ''}${x}`); process.exitCode = 1; } };
-/** The filings that did not answer when their day was read. They are asked again by the next runs, and given up after `most` tries. owed: [{ d, form, path, n }]. */
-export function owing(owed, failed, got = new Set(), most = 10) {
-  const l = new Map(owed.map(x => [x.path, x])); for (const f of failed) { const was = l.get(f.path); l.set(f.path, { d: f.d, form: f.form, path: f.path, n: (was?.n || 0) + 1 }); }
+/** The filings that did not answer when their day was read. They are asked again by the next runs, and given up when they did not answer on `most` days. owed: [{ d, form, path, n, on }], `on` is the last day that counted. */
+export function owing(owed, failed, got = new Set(), on = '', most = 10) {
+  const l = new Map(owed.map(x => [x.path, x])); for (const f of failed) { const was = l.get(f.path); l.set(f.path, { d: f.d, form: f.form, path: f.path, n: (was?.n || 0) + (on && was?.on === on ? 0 : 1), ...(on && { on }) }); }
   return [...l.values()].filter(x => !got.has(x.path) && x.n < most);
 }

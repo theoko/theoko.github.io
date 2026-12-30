@@ -177,6 +177,8 @@ jobs:
         continue-on-error: true
         env:
           SEC_CONTACT: ${{ vars.SEC_CONTACT }}
+          # Not empty in a run for some of the folders. The day of the others is not done by it.
+          PART: ${{ inputs.only || needs.due.outputs.only }}
         run: ${{ matrix.run }}
       - name: Open every page with it
         # GitHub Pages publishes every push at once, so a page that the new data breaks has to be found before.
