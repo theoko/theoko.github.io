@@ -12,22 +12,26 @@ export function preferMoves(sec, live) {
   return live?.moves?.v && live.day > sec.days.at(-1) ? { ...sec, ...live.moves, source: live.source } : sec;
 }
 
+const own = (o, t) => (o && Object.hasOwn(o, t) ? o[t] : null);
 /**
- * The same for a file of weekly prices: the weeks after the SEC's last one follow it, and as many leave at the front, so it stays one year.
- * live.weeks: { after: the SEC's last week, ends, back: trading days that the last week still has to go, v: { TICKER: [price, …] }, k: { TICKER: what the older prices are multiplied with after a split, or [that factor, how many of the newest SEC weeks are already right] } }.
+ * A year of weekly prices for the shares with one first letter, as new as they are here.
+ * sec: data/backtest/year/<letter>.json, which also holds the weeks in which insiders traded. weekly: data/backtest/weekly/<letter>.json, the daily closes at the end of the same weeks and of those that are over since,
+ * { after: the last week of the SEC's file, weeks, v, b, source }. It counts only when it follows that file. live: data/backtest/live.json, whose last price stands for the week that is not over.
+ * closes: the shares whose prices all are daily closes. short: trading days that the last week still has to go.
  */
-export function preferYear(sec, live) {
-  const l = live?.weeks, n = l?.ends?.length;
-  if (!n || l.after !== sec.weeks.at(-1)) return sec;
-  const own = (o, t) => (o && Object.hasOwn(o, t) ? o[t] : null), v = {}, b = {}, i = {};
-  for (const t of Object.keys(sec.v)) {
-    const more = own(l.v, t) || Array(n).fill(0), [k, right = 0] = [own(l.k, t) || 1].flat(), old = sec.v[t].length - right;
-    v[t] = [...sec.v[t].map((p, w) => (k === 1 || w >= old ? p : +(p * k).toPrecision(4))), ...more].slice(n);
-    // A week that has not ended yet stands on its real trading day.
-    if (own(sec.b, t)) b[t] = (sec.b[t] + more.map((p, w) => (!p ? '-' : w === n - 1 ? l.back || 0 : 0)).join('')).slice(n);
+export function preferYear(sec, weekly, live) {
+  if (!weekly?.weeks || weekly.after !== sec.weeks.at(-1) || weekly.weeks.length !== sec.weeks.length) return sec;
+  const last = weekly.weeks.at(-1), late = (live?.moves?.days || []).filter(d => d > last), more = Math.ceil(late.length / 5), back = more * 5 - late.length, n = weekly.weeks.length - 1 - weekly.weeks.indexOf(weekly.after);
+  const ends = Array.from({ length: more }, (_, w) => late[Math.min(5 * w + 4, late.length - 1)]), v = {}, b = {}, i = {}, s = {}, gone = n + more;
+  for (const t of Object.keys(sec.v)) if (!own(weekly.v, t)) {
+    v[t] = [...sec.v[t], ...Array(gone).fill(0)].slice(gone); if (own(sec.b, t)) b[t] = (sec.b[t] + '-'.repeat(gone)).slice(gone); if (own(sec.s, t)) s[t] = sec.s[t];
   }
-  for (const t of Object.keys(sec.i || {})) { const r = sec.i[t].filter(x => x[0] >= n).map(([w, ...x]) => [w - n, ...x]); if (r.length) i[t] = r; }
-  return { ...sec, weeks: [...sec.weeks, ...l.ends].slice(n), v, b, i, secTo: l.after, short: l.back || 0, source: live.source };
+  for (const t of Object.keys(weekly.v)) {
+    const m = own(live?.moves?.v, t), at = m ? late.length - 1 - m[2] : -1, p = Array(more).fill(0), k = Array(more).fill('-'); if (at >= 0) { const w = Math.floor(at / 5); p[w] = +m[1].toPrecision(4); k[w] = 5 * w + 4 - at; }
+    v[t] = [...weekly.v[t], ...p].slice(more); b[t] = ((own(weekly.b, t) || '') + k.join('')).slice(more);
+  }
+  for (const t of Object.keys(sec.i || {})) { const r = sec.i[t].filter(x => x[0] >= gone).map(([w, ...x]) => [w - gone, ...x]); if (r.length) i[t] = r; }
+  return { ...sec, weeks: [...weekly.weeks, ...ends].slice(more), v, b, i, s, secTo: weekly.after, short: back, source: weekly.source, closes: weekly.v };
 }
 
 /** What Yahoo may call a share whose symbol here has only letters: BRKB is BRK-B there. */

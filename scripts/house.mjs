@@ -3,12 +3,13 @@
 // filings-YYYY.json keeps the trades of every report, so a later run reads only new ones. past.json holds the backtest for the page.
 // Prices come from the SEC's fails-to-deliver files, which appear twice a month. In between there is nothing to do. Usage: node scripts/house.mjs [--years 5] [--minutes 55] [--out data/house] [--force]
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { parseArgs } from 'node:util';
-import { Net, pool } from './lib/net.mjs'; import { secFiles } from './lib/sec.mjs'; import { mayLack } from './lib/years.mjs'; import { fell } from '../stock-trends/funds-past.js';
+import { Net, pool } from './lib/net.mjs'; import { secFiles } from './lib/sec.mjs'; import { mayLack, yearsAhead } from './lib/years.mjs'; import { fell } from '../stock-trends/funds-past.js';
 import { parseHouseIndex, parsePtr, PTR_VERSION } from '../stock-trends/parse.js';
 import { COST, HOLDS, Prices, curve, filled, outcomes, pick, shift, unpack as insider } from '../stock-trends/backtest.js'; import { PRESETS, consensus, pack, personOf, reported, symbolOf, shown } from '../stock-trends/house.js';
 const { values: a } = parseArgs({ options: { years: { type: 'string', default: '5' }, minutes: { type: 'string', default: '55' }, out: { type: 'string', default: 'data/house' }, force: { type: 'boolean', default: false } } });
 const VERSION = 'h1', until = Date.now() + a.minutes * 60000, OUT = path.resolve(a.out), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'house-')), sec = secFiles(tmp), net = new Net({ perSec: { 'disclosures-clerk.house.gov': 3 }, timeout: 60000 });
 const read = f => { try { return JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')); } catch { return null; } }, write = (f, v) => { fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, f + '.tmp'), JSON.stringify(v) + '\n'); fs.renameSync(path.join(OUT, f + '.tmp'), path.join(OUT, f)); };
+yearsAhead(OUT, new Date().toISOString().slice(0, 10), y => `filings-${y}.json`, { version: PTR_VERSION, names: {}, filings: {} });
 try {
   const fails = await sec.links('https://www.sec.gov/data/foiadocsfailsdatahtm', /cnsfails(\d{6}[ab])/i), hs = [...fails.keys()].sort().slice(-24 * a.years), ins = JSON.parse(fs.readFileSync('data/backtest/insiders.json', 'utf8')), inputs = [hs[0], hs.at(-1), VERSION, PTR_VERSION, ins.inputs].join(' '), old = read('past.json'); if (hs.length < 40) throw Error(`only ${hs.length} price files listed`); if (old?.inputs === inputs && !a.force) { console.log('Nothing new.'); process.exit(0); }
   const start = `${hs[0].slice(0, 4)}-${hs[0].slice(4, 6)}-01`, now = new Date().toISOString().slice(0, 10), filings = [], count = { reports: 0, scanned: 0, missing: 0 }, names = new Map();

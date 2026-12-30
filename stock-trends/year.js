@@ -16,6 +16,9 @@ export const daysBack = a => weeks(a.length).map(i => { for (let k = i; k > i - 
 /** The week a day belongs to: the first one that ends on it or later. -1 before the first week and after the last. */
 export function weekOf(ends, day) { if (!ends.length || day > ends.at(-1) || day <= shift(ends[0], -7)) return -1; return ends.findIndex(d => day <= d); }
 
+/** The years that a list of weeks touches, the first to the last. 52 weeks are a little longer than a year, so in the first days of January there are three. */
+export const yearsOf = ends => { const a = +ends[0].slice(0, 4); return Array.from({ length: +ends.at(-1).slice(0, 4) - a + 1 }, (_, i) => a + i); };
+
 /** The price of a week, or the nearest one within two months. */
 const near = (a, w) => { for (let k = 0; a && k < 9; k++) { const p = a[w - k] || a[w + k]; if (p > 0) return p; } return 0; };
 /** Trades whose price cannot be right: over four times the price of that week or under a quarter of it. Some filings give the whole amount as the price of one share. When two filings agree on the distance, it is the scale of the share that has changed, as after a split. */
@@ -45,10 +48,13 @@ export function insiderWeeks(ends, sets, v = {}) {
   }));
 }
 
+/** The weekly closes of data/backtest/weekly on other weeks: for each share the close of the first week that ends on that day or later, 0 where there is none. */
+export function closesOn(ends, books) { const out = {}; for (const f of books) { const at = ends.map(d => f.weeks.findIndex(x => x >= d)); for (const t of Object.keys(f.v)) out[t] = at.map(w => (w < 0 ? 0 : f.v[t][w])); } return out; }
+
 /** The last day of a quarter such as 2026q3. The SEC's sets hold what was filed until then. */
 export const quarterEnd = q => shift(`${+q.slice(0, 4) + (q[5] === '4' ? 1 : 0)}-${String(q[5] % 4 * 3 + 1).padStart(2, '0')}-01`, -1);
-/** The files by letter: { A: { till, weeks, v: { TICKER: [price, …] }, i: { TICKER: [[week, …], …] }, s: { TICKER: [[day, parts], …] }, b: { TICKER: '0010-…' } } }, b from daysBack(). Trades are kept only where there is a price to put them on. `till` is the last day that the trades cover, `s` holds the steps that were taken out as share splits. */
-export function files(ends, v, i, till, back = {}, splits = {}) { const out = {}; for (const t of Object.keys(v).sort()) { const f = out[letterOf(t)] ||= { till, weeks: ends, v: {}, i: {}, s: {}, b: {} }; f.v[t] = v[t]; if (Object.hasOwn(back, t)) f.b[t] = back[t]; if (Object.hasOwn(i, t)) f.i[t] = i[t]; if (Object.hasOwn(splits, t)) f.s[t] = splits[t]; } return out; }
+/** The files by letter: { A: { till, weeks, v: { TICKER: [price, …] }, i: { TICKER: [[week, …], …] }, s: { TICKER: [[day, parts], …] }, b: { TICKER: '0010-…' } } }, b from daysBack(). Trades are kept only where there is a price to put them on, here or in `closes`, the shares whose prices stand in data/backtest/weekly. `till` is the last day that the trades cover, `s` holds the steps that were taken out as share splits. */
+export function files(ends, v, i, till, back = {}, splits = {}, closes = {}) { const out = {}; for (const t of [...Object.keys(v), ...Object.keys(i).filter(t => !Object.hasOwn(v, t) && Object.hasOwn(closes, t))].sort()) { const f = out[letterOf(t)] ||= { till, weeks: ends, v: {}, i: {}, s: {}, b: {} }; if (Object.hasOwn(v, t)) f.v[t] = v[t]; if (Object.hasOwn(back, t)) f.b[t] = back[t]; if (Object.hasOwn(i, t)) f.i[t] = i[t]; if (Object.hasOwn(splits, t)) f.s[t] = splits[t]; } return out; }
 
 /**
  * What the page draws for one share, or null when it has fewer than ten weeks with a price. House trades are { t, b, d, who }.

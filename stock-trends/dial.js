@@ -30,6 +30,8 @@ export function weekdays(from, to) { let n = 0; for (let t = Date.parse(from + '
 /** The largest step between two weeks that looks like a share split, or null: { from, since, to, day }, the two prices with the last day of their weeks. ends: the last day of each week. */
 export function jump(weeks, ends) { let last = -1, best = null; weeks.forEach((p, i) => { if (!(p > 0)) return; if (last >= 0) { const q = Math.max(p / weeks[last], weeks[last] / p); if (q >= 1.9 && (!best || q > best.q)) best = { q, from: weeks[last], since: ends[last], to: p, day: ends[i] }; } last = i; }); return best && { from: best.from, since: best.since, to: best.to, day: best.day }; }
 
+/** The price of a share. Under a dollar two digits would say too little. */
+export const cost = p => p.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: p < 1 ? 4 : 2 });
 export const pc = x => `${Math.abs(Math.round(x * 100))}%`;
 const pick = (v, l) => l[[25, 45, 55, 75].filter(x => v >= x).length];
 /**
