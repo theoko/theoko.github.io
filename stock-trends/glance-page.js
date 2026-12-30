@@ -47,11 +47,11 @@ function index(f) {
 
 /** A picture before those that come after it in the list. */
 const place = (host, node, i) => { node.dataset.i = i; host.insertBefore(node, [...host.children].find(c => +c.dataset.i > i) || null); };
-/** Fills host as the answers come, with a picture for each thing that is asked: functions that give a promise of insiders { rows, days, open: the days that are not complete }, groups [of five days], week (trades of House members), mood { v } and rates. empty: what to do when none of them came. */
-export function glance(host, ask, { title, empty = () => { host.hidden = true; } }) {
+/** Fills host as the answers come, with a picture for each thing that is asked: functions that give a promise of insiders { rows, days, open: the days that are not complete }, groups [of five days], week (trades of House members), mood { v } and rates. empty: what to do when none of them came. lost: what to do when one did not come again, while the picture from before stands. */
+export function glance(host, ask, { title, empty = () => { host.hidden = true; }, lost = () => {} }) {
   const parts = [[ask.insiders, insiders], [ask.groups, ({ groups, days }) => purchases(groups, days, title)], [ask.week, w => house(w, title)], [ask.mood, m => m && index(m.v)], [ask.rates, treasury]].filter(([get]) => get);
-  // Drawn again: each picture is replaced when the new one is ready, and one that somebody has the keyboard on stays.
-  if (host.querySelector('.gl:not(.wait)')) return parts.forEach(([get, make], i) => get().then(x => { const p = x && make(x), was = p && host.querySelector('#' + p.node.id); if (!p || was?.contains(document.activeElement)) return; p.node.dataset.i = i; if (was) was.replaceWith(p.node); else place(host, p.node, i); p.draw?.(); }).catch(() => { /* the one from before stays */ }));
+  // Drawn again: each picture is replaced when the new one is ready.
+  if (host.querySelector('.gl:not(.wait)')) return parts.forEach(([get, make], i) => get().then(x => { const p = x && make(x), was = p && host.querySelector('#' + p.node.id); if (!p) return; p.node.dataset.i = i; if (was) was.replaceWith(p.node); else place(host, p.node, i); p.draw?.(); }).catch(lost)) /* the one from before stays */;
   const slots = parts.map((_, i) => h('section', { class: 'gl wait', 'aria-busy': 'true', 'data-i': i })); fill(host, slots); host.hidden = false;
   parts.forEach(([get, make], i) => get().then(x => { const p = x && make(x); if (!p) return slots[i].remove(); p.node.dataset.i = i; slots[i].replaceWith(p.node); p.draw?.(); }).catch(e => { console.error(e); slots[i].remove(); }).finally(() => { if (!host.children.length) empty(); }));
 }

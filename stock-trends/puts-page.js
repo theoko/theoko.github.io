@@ -26,7 +26,7 @@ function verdict(x, m) {
   return `${says}, about what last year showed.`;
 }
 function card({ g, m, K }, { title }) {
-  const S = g.p, at = `${g.t}|${K}|${set.days}`, bid = decimal({ placeholder: 'none', value: bids.get(at) ?? '', 'aria-label': `Bid at your broker for ${g.t}` }), box = h('div', { class: 'stack' });
+  const S = g.p, at = `${g.t}|${K}|${set.days}`, bid = decimal({ placeholder: 'none', value: bids.get(at) ?? '', 'aria-label': `Bid at your broker for the $${K} put on ${g.t}` }), box = h('div', { class: 'stack' });
   const draw = () => {
     const b = +bid.value > 0 ? +bid.value : null, x = put({ S, K, vol: m[0] / 100, days: set.days, bid: b });
     const figures = [[`Strike, ${pc(x.under)} lower`, usd(K, K % 1 ? 2 : 0)], [b ? 'You get' : 'Worth about', usd(x.get)], ['Return a week', pc(x.week, 2)], ['Ends under it', pc(x.odds)]];
@@ -48,15 +48,15 @@ const about = moves => h('div', { class: 'panel stack' }, h('h2', { class: 'h3' 
   h('p', {}, h('a', { href: '#backtest=puts' }, 'Did these odds hold?'), ' Five years of insider purchases with a put sold on each one.'),
   h('p', {}, 'You choose the risk and the page finds the strike. The chance of being at a loss at some point before the end is larger than the chance of ending there. Results can move a share far more than a normal month, so each card says whether they are expected before the put ends and how far the share went on the last ones. '), h('p', {}, 'That day is an estimate from the day a year ago. The move goes from the last price before the results to the first one after them. ' + (moves.source ? '' : 'The SEC prints a price for about every second day, so it often covers two or three days. ') + 'Not investment advice.'));
 
-/** tools: { title, more, edition, groups(n) }, where groups gives the purchases of the last n filing days by company, and edition changes when newer data was collected. */
+/** tools: { title, more, edition, groups(n), fail }, where groups gives the purchases of the last n filing days by company, and edition changes when newer data was collected. */
 export async function puts(host, tools) {
-  if (host.firstChild) { if (+host.dataset.of !== tools.edition && !host.contains(document.activeElement)) { host.dataset.of = tools.edition; host.again(); } return; }
+  if (host.firstChild) { if (+host.dataset.of !== tools.edition) { host.dataset.of = tools.edition; host.again(); } return; }
   const out = h('div', { class: 'stack' }); host.dataset.of = tools.edition; host.again = () => run(true);
   const pick = ([k, name, l]) => h('label', { class: 'f' }, name, h('select', { onchange: e => { const v = e.target.value; set[k] = typeof set[k] === 'number' ? +v : v; run(); } }, l.map(([v, t]) => h('option', { value: v, selected: String(set[k]) === String(v) }, t))));
   fill(host, h('div', { class: 'panel filters' }, FILTERS.map(pick)), out);
   async function run(still) {
     const mine = ++turn; let groups, moves;
-    try { [groups, moves] = await Promise.all([tools.groups(set.filed), loadMoves()]); } catch { if (mine === turn && !still) fill(out, h('div', { class: 'note bad' }, 'The filings or the price history did not load. Check your connection and try again.')); return; }
+    try { [groups, moves] = await Promise.all([tools.groups(set.filed), loadMoves()]); } catch { if (mine === turn) tools.fail(out, 'The filings or the price history did not load. Check your connection and try again.', still); return; }
     if (mine !== turn) return;
     const bought = groups.filter(g => g.t && g.v >= set.min), l = finder(bought, moves, { days: set.days, risk: set.risk }).sort(ORDER[set.sort]);
     fill(out, h('p', { class: 'muted' }, `${l.length} of the ${bought.length} companies whose insiders bought. ${bought.length > l.length ? 'The rest cost under $3, have too few prices in the last year, changed too much, or have a put worth less than 5 cents.' : ''}`),

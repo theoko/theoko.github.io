@@ -10,11 +10,11 @@ const share = (k, name) => (isTicker(k) ? ticker(k) : h('span', { class: 'muted'
 const set = { who: 'few', show: 'own', q: '', funds: false };
 const SHOW = { own: ['Most owned', (a, b) => b.own - a.own], buy: ['More buyers than sellers', (a, b) => net(b) - net(a)], sell: ['More sellers than buyers', (a, b) => net(a) - net(b)], opened: ['Most new owners', (a, b) => b.opened - a.opened], closed: ['Most owners gone', (a, b) => b.closed - a.closed] };
 
-function shares(d, { title }) {
-  const out = h('div', { class: 'stack' }), draw = speak => {
+function shares(d, { title, like }) {
+  let was = like; const out = h('div', { class: 'stack' }), draw = speak => {
     const key = set.who, l = d.shares.filter(s => (set.funds || !s.fund) && Math.max(s[key].own, s[key].was) > 0 && matches(set.q, s.k, s.name)).sort((a, b) => SHOW[set.show][1](a[key], b[key]) || b.value - a.value), of = key === 'few' ? d.pickers : d.managers; if (speak) tell(`${num(l.length)} ${l.length === 1 ? 'share' : 'shares'}`);
     fill(out, dataTable([{ h: 'Share', v: s => s.k, c: s => h('div', { class: 'wide' }, share(s.k, title(s.name)), isTicker(s.k) && h('div', { class: 'muted small' }, title(s.name))) }, { h: 'Owners', v: s => s[key].own, c: s => [num(s[key].own), h('div', { class: 'muted small' }, pc(s[key].own / of, 1))], r: true }, { h: 'New', v: s => s[key].opened, c: s => num(s[key].opened), r: true }, { h: 'Gone', v: s => s[key].closed, c: s => num(s[key].closed), r: true }, { h: 'Bought more', v: s => s[key].added, c: s => num(s[key].added), r: true }, { h: 'Sold some', v: s => s[key].cut, c: s => num(s[key].cut), r: true },
-      { h: 'Buyers less sellers', v: s => net(s[key]), c: s => h('span', { class: net(s[key]) > 0 ? 'good' : net(s[key]) < 0 ? 'bad' : '' }, signed(net(s[key]))), r: true }, { h: 'Change in shares held', v: s => s.change, c: s => (s.change == null || s.change > 9 ? 'new' : (s.change > 0 ? '+' : s.change < 0 ? '−' : '') + pc(Math.abs(s.change), 1)), r: true }, { h: 'Worth of all they hold', v: s => s.value, c: s => compact(s.value), r: true }], l, { empty: 'No share matches.' }));
+      { h: 'Buyers less sellers', v: s => net(s[key]), c: s => h('span', { class: net(s[key]) > 0 ? 'good' : net(s[key]) < 0 ? 'bad' : '' }, signed(net(s[key]))), r: true }, { h: 'Change in shares held', v: s => s.change, c: s => (s.change == null || s.change > 9 ? 'new' : (s.change > 0 ? '+' : s.change < 0 ? '−' : '') + pc(Math.abs(s.change), 1)), r: true }, { h: 'Worth of all they hold', v: s => s.value, c: s => compact(s.value), r: true }], l, { empty: 'No share matches.', like: was })); was = null;
   };
   const pick = (name, k, l) => h('label', { class: 'f' }, name, h('select', { onchange: e => { set[k] = e.target.value; draw(true); } }, l.map(([v, t]) => h('option', { value: v, selected: set[k] === v }, t))));
   draw(); return [h('div', { class: 'panel filters' }, h('label', { class: 'f' }, 'Company or ticker', h('input', { type: 'search', value: set.q, oninput: e => { set.q = e.target.value; draw(true); } })), pick('Count', 'who', [['few', 'Stock pickers only'], ['all', 'All large funds']]), pick('Order', 'show', Object.entries(SHOW).map(([k, v]) => [k, v[0]])), h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: set.funds, onchange: e => { set.funds = e.target.checked; draw(true); } }), 'Show ETFs too')), out];
@@ -35,11 +35,11 @@ const about = d => h('div', { class: 'panel stack' }, h('h2', { class: 'h3' }, '
   h('p', {}, `A stock picker here is a manager with ${PICKER.min} to ${PICKER.max} shares worth over $100 million in total. There are ${num(d.pickers)}. The rest are mostly index funds and advisers that own a little of everything.`),
   h('p', {}, 'The reports arrive up to 45 days after the quarter ends, so a fund may have sold since. They leave out short positions, cash, bonds and most foreign shares, and options are not counted here. Not investment advice.'));
 
-/** view: shares or known. tools: { title, names }, where names gives the list of all shares, so that only those with a page become links. */
-export async function funds(host, view, { title, names }) {
-  const tools = { title: n => title(n.replace(/ (DEL|NEW|THE)$/i, '')) };
+/** view: shares or known. tools: { title, names, still, fail }, where names gives the list of all shares, so that only those with a page become links. */
+export async function funds(host, view, { title, names, still, fail }) {
+  const tools = { title: n => title(n.replace(/ (DEL|NEW|THE)$/i, '')), like: still && host };
   if (!host.firstChild) fill(host, h('div', { class: 'panel row' }, h('span', { class: 'spin' }), 'Loading the reports of the funds'));
-  const here = () => host.dataset.view === view; let d; try { [d] = await Promise.all([loadFunds(), names().catch(() => null)]); } catch { return here() && fill(host, h('div', { class: 'note bad' }, 'The reports of the funds did not load. Reload the page to try again.')); } if (!here()) return;
+  const here = () => host.dataset.view === view; let d; try { [d] = await Promise.all([loadFunds(), names().catch(() => null)]); } catch { return here() && fail(host, 'The reports of the funds did not load. Reload the page to try again.'); } if (!here()) return;
   fill(host, h('p', { class: 'muted' }, `Holdings on ${day(d.quarters[1])}, the newest quarter that the SEC has published.`), view === 'known' ? known(d, tools) : shares(d, tools), about(d));
 }
 /** For the page of one company. */
