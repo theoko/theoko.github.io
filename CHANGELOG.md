@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 4.82.0 (2026-12-30)
+
+- Stock Trends has a price for every share that trades on a US exchange and that Yahoo Finance shows, not only for those in the SEC’s lists. More than half of the shares in the search had none before. They are collected with the others while the market is open.
+- Shares under $2 and shares that move little have a price too. A share with too few prices for a number says so and since when it trades here, and one whose price hardly moves says that instead of a number that means nothing.
+- The chart of a share’s year is drawn from the daily closes of Yahoo Finance at the end of each week, up to the last trading day, with splits taken out. Before, all but the last weeks came from the SEC’s lists, which have a price only for days on which somebody failed to deliver the share.
+- A share that gets no answer once keeps its last price, with its day.
+- Prices under $1 are shown with four decimals.
+
 ## 4.81.0 (2026-12-27)
 
 - Supportbot puts two to six papers side by side: quotes for a job, job offers, leases, loans or memberships, in English and in Greek. Each has a column with its price, dates and terms, and the sentence that says it.

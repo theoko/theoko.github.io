@@ -27,12 +27,12 @@ const li = (...t) => h('li', {}, ...t), a = (href, t) => h('a', { href, target: 
 const prices = d => li('Prices: closing prices that the SEC prints next to shares that were not delivered on time. ', a('https://www.sec.gov/data/foiadocsfailsdatahtm', 'Fails-to-deliver data'), `. Buying and selling costs ${(d.cost * 100).toFixed(1)}% together. Dividends are left out on both sides. Companies that stopped trading stay in at their last printed price.`);
 const chance = d => li(`“By chance” redraws whole stretches of months a thousand times and shows where 95% of the averages fall. ${d.years} years are a short time. The past does not promise anything, and this is not advice.`);
 export function howHouse(d) {
-  const L = d.lost[0];
+  const L = d.lost[0], late = d.found[0] - d.list.length - L.price - L.penny - L.mismatch;
   return box(li(`Purchases: trades in shares from the periodic transaction reports of the House, filed ${date(d.filed[0])} to ${date(d.filed[1])}, with those of spouses and children. `, a('https://disclosures-clerk.house.gov/FinancialDisclosure', 'Clerk of the House'), `. Options, bonds and funds are left out. So is a share that somebody bought and sold in the same report.`),
     li(`${num(d.count.reports)} reports were found. ${num(d.count.scanned)} of them are scans or have no table that can be read, and ${num(d.count.missing)} did not open, so their trades are missing here.`),
     li('A report gives a range such as $15,001 to $50,000, and the lower end counts. Each purchase weighs the same.'),
     li('Bought at the first closing price after the day the report was filed. A company bought in the last 30 days is not bought again.'),
-    li(`${num(d.found[0])} purchases were found and ${num(d.list.length)} are counted. Left out: ${num(L.price)} without a public price, ${num(L.penny)} under $1 a share and ${num(L.mismatch)} whose ticker belongs to a company with another name.`),
+    li(`${num(d.found[0])} purchases were found and ${num(d.list.length)} are counted. Left out: ${num(L.price)} without a public price, ${num(L.penny)} under $1 a share and ${num(L.mismatch)} whose ticker belongs to a company with another name.${late > 0 ? ` Another ${num(late)} were filed after ${date(d.days.at(-1))}, the last day for which the SEC has published prices.` : ''}`),
     prices(d), li('The Senate is not included, because its site asks each visitor to accept terms. The law forbids using these reports for commercial purposes, other than news, or to judge anyone’s credit.'), chance(d));
 }
 export const howBoth = d => box(li('A company counts on the day the second side became public: insiders in SEC Form 4 with $100,000 or more on the open market, or members of the House in their transaction reports, when the other side had bought in the 90 days before.'), li('This is the “Consensus” portfolio that the first version of this project wanted to follow.'), prices(d), chance(d));

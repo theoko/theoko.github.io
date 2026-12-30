@@ -46,7 +46,7 @@ const about = moves => h('div', { class: 'panel stack' }, h('h2', { class: 'h3' 
   h('p', {}, `These are not market quotes, because quotes for stock options cannot be shown here for free. Each put is priced with the Black-Scholes formula from two things: how much the share moved between ${day(moves.days[0])} and ${day(moves.days.at(-1))}, in closing prices ${moves.source ? `from ${moves.source}` : 'that the SEC publishes'}, and what the insiders paid, taken as today’s price.`),
   h('p', {}, 'So use it as a yardstick. Look up the same put at your broker and type its bid. The card then says whether the market pays more or less than last year’s movement justifies.'),
   h('p', {}, h('a', { href: '#backtest=puts' }, 'Did these odds hold?'), ' Five years of insider purchases with a put sold on each one.'),
-  h('p', {}, 'You choose the risk and the page finds the strike. The chance of being at a loss at some point before the end is larger than the chance of ending there. Results can move a share far more than a normal month, so each card says whether they are expected before the put ends and how far the share went on the last ones. '), h('p', {}, 'That day is an estimate from the day a year ago. The move goes from the last price before the results to the first one after them. The SEC prints a price for about every second day, so it often covers two or three days. Not investment advice.'));
+  h('p', {}, 'You choose the risk and the page finds the strike. The chance of being at a loss at some point before the end is larger than the chance of ending there. Results can move a share far more than a normal month, so each card says whether they are expected before the put ends and how far the share went on the last ones. '), h('p', {}, 'That day is an estimate from the day a year ago. The move goes from the last price before the results to the first one after them. ' + (moves.source ? '' : 'The SEC prints a price for about every second day, so it often covers two or three days. ') + 'Not investment advice.'));
 
 /** tools: { title, more, groups(n) }, where groups gives the purchases of the last n filing days by company. */
 export async function puts(host, tools) {
@@ -59,7 +59,7 @@ export async function puts(host, tools) {
     try { [groups, moves] = await Promise.all([tools.groups(set.filed), loadMoves()]); } catch { if (mine === turn) fill(out, h('div', { class: 'note bad' }, 'The filings or the price history did not load. Check your connection and try again.')); return; }
     if (mine !== turn) return;
     const bought = groups.filter(g => g.t && g.v >= set.min), l = finder(bought, moves, { days: set.days, risk: set.risk }).sort(ORDER[set.sort]);
-    fill(out, h('p', { class: 'muted' }, `${l.length} of the ${bought.length} companies whose insiders bought. ${bought.length > l.length ? 'The rest cost under $2, have too few prices in the last year, changed too much, or have a put worth less than 5 cents.' : ''}`),
+    fill(out, h('p', { class: 'muted' }, `${l.length} of the ${bought.length} companies whose insiders bought. ${bought.length > l.length ? 'The rest cost under $3, have too few prices in the last year, changed too much, or have a put worth less than 5 cents.' : ''}`),
       l.length ? tools.more(l, 12, x => card(x, tools)) : h('div', { class: 'panel empty' }, 'Nothing fits. Try a later date, a higher risk or a smaller purchase.'), about(moves));
   }
   run();

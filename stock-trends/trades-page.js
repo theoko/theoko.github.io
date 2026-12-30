@@ -28,8 +28,8 @@ async function sample() {
   await Promise.all([deal(1, 'Buy', 'KO', 60), deal(2, 'Buy', 'NVDA', 40), deal(3, 'Buy', 'INTC', 100), deal(5, 'Buy', 'PFE', 120), deal(9, 'Buy', 'AAPL', 15), deal(14, 'Sell', 'PFE', 120), deal(18, 'Sell', 'NVDA', 15), deal(24, 'Buy', 'NKE', 50), deal(27, 'Sell', 'INTC', 60), deal(33, 'Buy', 'DIS', 30), deal(44, 'Sell', 'DIS', 30), deal(48, 'Sell', 'NKE', 50), deal(50, 'Buy', 'NKE', 20), opt(12, 17, 'KO', 0.93), opt(29, 34, 'AAPL', 0.9)]);
   return toCsv([['Date', 'Action', 'Symbol', 'Description', 'Quantity', 'Price', 'Fees & Comm', 'Amount'], ...lines.sort((a, b) => (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0)).map(x => x[1])]);
 }
-/** The closing prices of the fund SPY, which follows the S&P 500: one for each day until the last file of the SEC, then one for each week. */
-async function market() { const [b, y, live] = await Promise.all([loadData('backtest/insiders.json'), yearFile('SPY'), livePrices()]), last = b.days.at(-1), l = b.days.map((d, i) => [d, b.index.SPY[i]]); y.weeks.forEach((d, i) => { if (d > last && y.v.SPY[i] > 0) l.push([d, y.v.SPY[i]]); }); if (live?.spy > 0 && live.day > l.at(-1)[0]) l.push([live.day, live.spy]); return l; }
+/** The closing prices of the fund SPY, which follows the S&P 500: one for each day. The years come from the files of the SEC, the days after them from the daily closes, or one for each week when those are missing. */
+async function market() { const [b, y, live] = await Promise.all([loadData('backtest/insiders.json'), yearFile('SPY'), livePrices()]), last = b.days.at(-1), l = b.days.map((d, i) => [d, b.index.SPY[i]]); (live?.index ? live.moves.days.map((d, i) => [d, live.index[i]]) : y.weeks.map((d, i) => [d, y.v.SPY[i]])).forEach(x => { if (x[0] > last && x[1] > 0) l.push(x); }); if (live?.spy > 0 && live.day > l.at(-1)[0]) l.push([live.day, live.spy]); return l; }
 
 /** tools: trading() with the last trading days. */
 export async function tradesPage(host, tools) {
