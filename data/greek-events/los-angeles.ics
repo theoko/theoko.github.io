@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Los Angeles
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:kz8mbc-gmvo03@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261229T220000Z
-DTEND:20261230T000000Z
-SUMMARY:Hall — Choral
-DESCRIPTION:Assumption Greek Orthodox Church
-URL:https://www.assumptionlb.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:6ejkz6-1b0bhzw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T000000Z
@@ -1574,6 +1565,26 @@ DTEND:20270212T040000Z
 SUMMARY:Paraklesis to Saint Spyridon
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k7h0rh-1wp7yb6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T013000Z
+DTEND:20270214T023000Z
+SUMMARY:Vespers
+LOCATION:Church Sanctuary
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10wxebn-1aqwss9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T023000Z
+DTEND:20270214T043000Z
+SUMMARY:Potluck following Vespers
+LOCATION:Parish Hall
+DESCRIPTION:Saint Paul's Greek Orthodox Church
+URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1r5cqz1-m3a59k@greek-community-events

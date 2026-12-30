@@ -17,16 +17,6 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:lqau0c-r4chr5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261230T150000Z
-DTEND:20261230T170000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
- nd time. The two hours are a guess.
-URL:https://holytrinityphx.org/events/divine-liturgy-49/
-END:VEVENT
-BEGIN:VEVENT
 UID:owrao3-mbnes9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T013000Z
@@ -36,17 +26,6 @@ LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
  er\, AZ 85224\, USA
 DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:z09pq-1js1eed@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261231T013000Z
-DTEND:20261231T033000Z
-SUMMARY:Paraklesis to the Theotokos
-DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
- nd time. The two hours are a guess.
-URL:https://holytrinityphx.org/events/paraklesis-to-the-theotokos/2026-12-
- 30/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ryp853-1o16cr5@greek-community-events
@@ -166,7 +145,7 @@ BEGIN:VEVENT
 UID:1h6xubj-80wsr2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T163000Z
-DTEND:20270103T181500Z
+DTEND:20270103T184500Z
 SUMMARY:Divine Liturgy
 LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
  er\, AZ 85224\, USA
@@ -888,6 +867,26 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270211T013000Z
 DTEND:20270211T024500Z
 SUMMARY:Jesus Prayer Service
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:b8i7wj-9atyu9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T000000Z
+DTEND:20270214T010000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:p8jyld-1bmtat5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T010000Z
+DTEND:20270214T020000Z
+SUMMARY:Great Vespers & Pre-Communion Prayers
 LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
  er\, AZ 85224\, USA
 DESCRIPTION:Saint Katherine Greek Orthodox Church

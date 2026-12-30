@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Toronto
 X-WR-TIMEZONE:America/Toronto
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1mniyzw-1t4l3sg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261230T000000Z
-DTEND:20261230T020000Z
-SUMMARY:English Kiahk Praises
-DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
-URL:http://michaelandsttekla.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:q5870e-2ktzm3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261230T133000Z
@@ -743,6 +734,15 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270212T103000Z
 DTEND:20270212T123000Z
 SUMMARY:Holy Liturgy
+DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
+URL:http://michaelandsttekla.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t7uc79-5nhcuo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270213T230000Z
+DTEND:20270213T233000Z
+SUMMARY:Vespers
 DESCRIPTION:Coptic Orthodox Church of Archangel Michael St Tekla
 URL:http://michaelandsttekla.org/
 END:VEVENT

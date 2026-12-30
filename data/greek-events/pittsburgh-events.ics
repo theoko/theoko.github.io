@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Pittsburgh
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:jfrqwb-xn9z6t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261229T233000Z
-DTEND:20261230T013000Z
-SUMMARY:Adult Fellowship & Fitness Pickleball
-DESCRIPTION:Holy Cross Greek Orthodox Church
-URL:https://holycrosspgh.org/event/adult-fellowship-fitness-pickleball-22/
-END:VEVENT
-BEGIN:VEVENT
 UID:17ere0h-1r4e5md@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T010000Z
@@ -112,6 +103,29 @@ DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:42ysyg-1a1ll5v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T170000Z
+DTEND:20270110T180000Z
+SUMMARY:Philoptochos Xmas Luncheon
+LOCATION:Olives & Peppers\, 833 Harrison City Rd\, Trafford\, PA 15085\, U
+ SA
+DESCRIPTION:Philoptochos and friends Christmas Luncheon\nPresentation of C
+ hrist Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:uzb2yy-1nk6h2b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T233000Z
+DTEND:20270114T003000Z
+SUMMARY:Adult Religious Education
+LOCATION:Olympia Banquet Facility\, 1575 Electric Ave\, East Pittsburgh\, 
+ PA 15112\, USA
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:rfzyh9-1mio3gy@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270117
@@ -159,6 +173,17 @@ DTEND:20270126T170000Z
 SUMMARY:Rankin CC Lunch Assembly
 DESCRIPTION:Rankin Christian Center Lunch Assembly\nPresentation of Christ
   Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:17mbrfp-1v4dzqc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T233000Z
+DTEND:20270128T003000Z
+SUMMARY:Adult Religious Education
+LOCATION:Olympia Banquet Facility\, 1575 Electric Ave\, East Pittsburgh\, 
+ PA 15112\, USA
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
 URL:https://www.ypapanti.net/
 END:VEVENT
 BEGIN:VEVENT

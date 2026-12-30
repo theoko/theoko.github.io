@@ -903,6 +903,16 @@ DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2161303654
 END:VEVENT
 BEGIN:VEVENT
+UID:b8i7wj-1n8gopg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270213T220000Z
+DTEND:20270213T230000Z
+SUMMARY:Great Vespers
+LOCATION:Main Sanctuary
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
 UID:1uzmlxl-p3fmd1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270220T230000Z

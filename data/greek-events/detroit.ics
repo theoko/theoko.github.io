@@ -6,24 +6,6 @@ X-WR-CALNAME:Greek events: Detroit
 X-WR-TIMEZONE:America/Detroit
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:c6mxtf-1rma7a0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261229T140000Z
-DTEND:20261229T150000Z
-SUMMARY:Orthros
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnicholastroy.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1f29d81-12hcb5m@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261229T150000Z
-DTEND:20261229T160000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnicholastroy.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:10x1z1p-15fvcnw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261230T150000Z
@@ -1511,6 +1493,24 @@ DTEND;VALUE=DATE:20270214
 SUMMARY:YAL vs GOYA Bowling
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgesouthgate.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:b8i7wj-6pltp4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270213T220000Z
+DTEND:20270213T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://saintgeorge.online/
+END:VEVENT
+BEGIN:VEVENT
+UID:b8i7wj-7kkcug@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270213T220000Z
+DTEND:20270213T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholastroy.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:192z2yy-2f61la@greek-community-events

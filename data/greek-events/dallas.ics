@@ -897,6 +897,36 @@ DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/media/live/
 END:VEVENT
 BEGIN:VEVENT
+UID:15i14ct-eiy3tt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270213T220000Z
+DTEND:20270213T230000Z
+SUMMARY:Confessions
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://stjohndfw.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:b8i7wj-e7jwc4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270213T230000Z
+DTEND:20270214T000000Z
+SUMMARY:Great Vespers
+LOCATION:St. John the Baptist Greek Orthodox Church
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://stjohndfw.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:b8i7wj-1kx1unr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270213T230000Z
+DTEND:20270214T000000Z
+SUMMARY:Great Vespers
+LOCATION:St. Demetrios Greek Orthodox Church 2020 NW 21st. St Fort Worth
+ ‎ TX‎ 76164 United States
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:2q1uqt-bu52ak@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270214T170000Z
