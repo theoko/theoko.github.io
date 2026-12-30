@@ -91,3 +91,8 @@ test('how the page writes it', () => {
   assert.deepEqual(split('Tapestry, Inc. sold 17.2 of it. Two bought.'), ['Tapestry, Inc. sold 17.2 of it.', 'Two bought.']); assert.deepEqual(split('Yes. It was first.'), ['Yes.', 'It was first.']); assert.deepEqual(split('One sentence.'), ['One sentence.', '']);
   const page = fs.readFileSync(new URL('../stock-trends/index.html', import.meta.url), 'utf8'); assert.match(page, /data-panel="ask"/); assert.doesNotMatch(page, /<link rel="modulepreload" href="ask(?:-page)?\.js/, 'the first page does not wait for the answers');
 });
+test('a share too new for a number still has its price, a penny share all of its decimals, and one with a single price no high and low', async () => {
+  const of = known => async q => (await answer(q, { ...src, reading: async () => ({ r: null, known, day: '2026-12-22' }) })).say, q = 'price of Birch Mills';
+  assert.equal(await of({ price: 10.93, lo: 8, hi: 21.86 })(q), 'The last price of Birch Mills here is $10.93, of December 22. That is 50% under its highest price of the year and 37% above its lowest.'); assert.match(await of({ price: 0.0012, lo: 0.0001, hi: 0.0018 })(q), /here is \$0\.0012, of/);
+  assert.equal(await of({ price: 5, lo: 5, hi: 5 })(q), 'The last price of Birch Mills here is $5.00, of December 22.'); assert.match(await of({ price: 5, lo: 5, hi: 5 })('is Birch Mills greedy?'), /has no number here/); assert.equal((await answer(q, { ...src, reading: async () => null })).say, 'There is no price of Birch Mills here.');
+});

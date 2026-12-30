@@ -35,6 +35,6 @@ export const agreement = async () => {
 export const facts = () => ({
   today: marketDay(), here: dayOf(), names, place: () => owners(8000).then(p => p || (() => 0), () => () => 0), insiders: () => dayFiles('insiders', 60), holders: holdersAll, house, funds: loadFunds, market, agreement, news, lobbying: lda, days: () => loadData('stock-trends/days.json'),
   gauges: async () => { const [g, mv] = await Promise.all([gauges(), moves().catch(() => null)]); return { day: g.day, known: g.known.map(r => row(g.all, mv, [], r.t).r || r) }; },
-  reading: async t => { const [g, mv, days] = await Promise.all([gauges(), moves().catch(() => null), index().then(i => i.insiders, () => [])]), { r, day } = row(g.all, mv, days, t); return r && { r, day: day || g.day }; },
+  reading: async t => { const [g, mv, days] = await Promise.all([gauges(), moves().catch(() => null), index().then(i => i.insiders, () => [])]), { r, day, known } = row(g.all, mv, days, t); return (r || known) && { r, known, day: day || g.day }; },
   worth: async () => { const c = await worth(); return { says: worthSentence(c), high: dear(c) }; }, next: async k => (await datesOf([k])).answers[k],
 });

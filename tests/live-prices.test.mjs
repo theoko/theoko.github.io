@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { lastClose } from '../stock-trends/following.js';
 import { fresh } from '../stock-trends/watch.js';
 import { preferGauge, preferMoves, preferYear, yahooNames, chartCloses } from '../stock-trends/prices.js';
-import { closedBy, collect, entry, scaleOf, weekEnds, weekRow } from '../scripts/closes.mjs';
+import { carried, steady, closedBy, collect, entry, scaleOf, weekEnds, weekRow } from '../scripts/closes.mjs';
 import { loadData } from '../assets/lib/data.js';
 
 // 260 weekdays that end on 2026-12-24
@@ -175,6 +175,46 @@ test('closes: a share that gets no answer once keeps its last price with its day
   } finally { w.drop(); }
 });
 
+test('closes: a share of which Yahoo has only the newest prices keeps the year that the SEC has', async () => {
+  const w = world(['AAA']), a = wave(100), few = n => wave(40).map((x, i) => (i < 260 - n ? null : x));
+  try {
+    yearly(w, { AAA: ENDS.map(d => a[place(d)]), ATO: [38, 39, 40, 41, 42] }); writeFileSync(join(w.data, 'stock-trends/tickers.json'), JSON.stringify([['AAA', 1, 'A'], ['ATO', 2, 'Taken over']]));
+    const run = (n, t) => { rmSync(w.live, { force: true }); return collect({ data: w.data, fetch: server({ SPY: wave(700), AAA: a, ATO: few(n) }), minutes: 1, now: Date.parse(t) }); };
+    assert.equal((await run(9, '2026-12-24T18:00Z')).ok, true); assert.deepEqual(Object.keys(book(w, 'A').v), ['AAA']); const live = JSON.parse(readFileSync(w.live, 'utf8')), sec = JSON.parse(readFileSync(join(w.data, 'backtest/year/A.json'), 'utf8')); assert.ok(live.moves.v.ATO, 'its price is there');
+    assert.deepEqual(preferYear(sec, book(w, 'A'), live).v.ATO.filter(Boolean), [42], 'the weeks of the SEC move on with the others'); assert.equal((await run(260, '2026-12-24T18:00Z')).ok, true); assert.deepEqual(Object.keys(book(w, 'A').v), ['AAA', 'ATO']);
+  } finally { w.drop(); }
+});
+test('steady: a close that is missing in one answer does not move a week that is over, and a split does', () => {
+  const was = { v: [10, 11, 12], b: '000' }, row = (v, b) => ({ v, b }); assert.deepEqual(steady(row([10, 11, 11.5], '001'), was), was); assert.deepEqual(steady(row([10, 11, 0], '00-'), was), was); assert.deepEqual(steady(row([5, 5.5, 5.75], '001'), was), row([5, 5.5, 5.75], '001'));
+  assert.deepEqual(steady(row([10, 11, 12], '000'), row([10, 11, 11.5], '001')), was, 'the price nearer to the end of its week comes in'); assert.deepEqual(steady(row([10, 11, 12.1], '000'), was), row([10, 11, 12.1], '000')); assert.deepEqual(steady(row([1, 2], '00'), was), row([1, 2], '00')); assert.deepEqual(steady(row([1], '0'), undefined), row([1], '0'));
+});
+test('carried: a share without an answer when a week ends keeps its year, and the new week gets its last known price', () => {
+  const cal = DAYS, weeks = ENDS.slice(1).concat('2026-12-04'), o = { weeks: ENDS, v: { AAA: [1, 2, 3, 4, 5] }, b: { AAA: '00100' } }, go = last => carried('AAA', o, weeks, last, cal);
+  assert.deepEqual(go({ day: '2026-12-03', price: 6 }), { v: [2, 3, 4, 5, 6], b: '01001' }); assert.deepEqual(go({ day: '2026-11-27', price: 6 }), { v: [2, 3, 4, 5, 0], b: '0100-' }, 'a price of the week before is no price of this one'); assert.deepEqual(go({ day: '2026-12-07', price: 6 }), { v: [2, 3, 4, 5, 0], b: '0100-' }); assert.deepEqual(go(null), { v: [2, 3, 4, 5, 0], b: '0100-' });
+  assert.equal(carried('BBB', o, weeks, null, cal), null); assert.equal(carried('AAA', null, weeks, null, cal), null); assert.equal(carried('AAA', { weeks: ['2025-01-03'], v: { AAA: [1] }, b: { AAA: '0' } }, weeks, null, cal), null);
+});
+test('closes: no answer at the end of a week, an answer of the day before, and a new list of the SEC', async () => {
+  const keys = ['AAA', 'BBB', 'CCC', 'DDD', 'EEE'], w = world(keys), extra = Array.from({ length: 16 }, (_, i) => 'Z' + String.fromCharCode(65 + i) + 'Q'), all = Object.fromEntries([...keys, ...extra].map((k, i) => [k, wave(50 + 9 * i)]));
+  try {
+    writeFileSync(join(w.data, 'stock-trends/tickers.json'), JSON.stringify([...keys, ...extra].map((k, i) => [k, i + 1, k]))); yearly(w, Object.fromEntries([...keys, 'ZAQ'].map(k => [k, ENDS.map(d => all[k][place(d)])])));
+    const until = (n, silent) => async url => { const names = new URL(url).searchParams.get('symbols').split(','); if (silent && names.includes('ZPQ')) return new Response('{}', { status: 400 }); return new Response(JSON.stringify({ spark: { result: names.filter(s => s === 'SPY' || all[s]).map(symbol => ({ symbol, response: chart((symbol === 'SPY' ? wave(700) : all[symbol]).slice(0, n), DAYS.slice(0, n)).chart.result })) } }), { status: 200 }); }, run = (n, t, silent) => collect({ data: w.data, fetch: until(n, silent), minutes: 1, now: Date.parse(t) }), live = () => JSON.parse(readFileSync(w.live, 'utf8'));
+    const E = place('2026-12-18') + 1; assert.equal((await run(E - 1, '2026-12-17T23:00Z')).ok, true); const Z = book(w, 'Z'); assert.equal(Z.weeks.at(-1), '2026-12-11'); assert.equal(Z.v.ZPQ.length, 5);
+    assert.equal((await run(E, '2026-12-18T23:00Z', true)).ok, true); const y = book(w, 'Z'); assert.equal(y.weeks.at(-1), '2026-12-18'); assert.deepEqual([y.v.ZPQ, y.b.ZPQ], [[...Z.v.ZPQ.slice(1), p4(all.ZPQ[E - 2])], '00001']); assert.equal(y.b.ZAQ, '00000');
+    // In the night Yahoo leaves the newest day out for a while.
+    const was = readFileSync(w.live, 'utf8'), r = await run(E - 1, '2026-12-19T01:00Z'); assert.equal(r.ok, true); assert.match(r.reason, /ends on 2026-12-17/); assert.equal(readFileSync(w.live, 'utf8'), was); assert.equal((await run(E - 1, '2026-12-23T01:00Z')).reason.includes('ends on'), false, 'not for longer than three days');
+    // Ten minutes after a collection nothing is asked, except when the weeks no longer follow the lists of the SEC.
+    assert.equal((await run(E, '2026-12-23T02:00Z')).ok, true); assert.equal((await run(E, '2026-12-23T02:10Z')).reason, 'collected less than an hour ago'); const next = ENDS.map(d => DAYS[place(d) + 5]); yearly(w, Object.fromEntries([...keys, 'ZAQ'].map(k => [k, next.map(d => all[k][place(d)])])), next);
+    await run(E, '2026-12-23T02:20Z'); assert.equal(book(w, 'Z').after, '2026-12-04'); assert.equal(live().updated, '2026-12-23T02:20Z');
+  } finally { w.drop(); }
+});
+test('closes: a share listed for five months has a number, and a new fund that hardly moves has none', async () => {
+  const w = world(['AAA']), young = f => DAYS.map((_, i) => (i < 160 ? null : f(i))), a = wave(100);
+  try {
+    yearly(w, { AAA: ENDS.map(d => a[place(d)]), NEW: [0, 0, 0, 0, 0], CASH: [0, 0, 0, 0, 0] }); writeFileSync(join(w.data, 'stock-trends/tickers.json'), JSON.stringify(['AAA', 'NEW', 'CASH'].map((t, i) => [t, i + 1, t])));
+    const r = await collect({ data: w.data, fetch: server({ SPY: wave(700), AAA: a, NEW: young(i => 30 + Math.sin(i)), CASH: young(i => 100 + i / 500) }), minutes: 1, now: Date.parse('2026-12-24T18:00Z') }), l = JSON.parse(readFileSync(w.live, 'utf8')); assert.equal(r.ok, true, r.reason);
+    assert.equal(l.moves.v.NEW[0], null); assert.ok(l.gauge.v.NEW); assert.equal(l.moves.v.CASH[0], null); assert.equal(l.gauge.v.CASH, undefined);
+  } finally { w.drop(); }
+});
 test('weekEnds and weekRow: every fifth trading day after the last week of the SEC, and only when it is over', () => {
   const sec = ['2026-12-04', '2026-12-11'], cal = DAYS.slice(-20);
   assert.deepEqual(weekEnds(sec, cal, '2026-12-17'), sec); assert.deepEqual(weekEnds(sec, cal, '2026-12-18'), ['2026-12-11', '2026-12-18']); assert.equal(weekEnds(['2020-01-01'], cal, '2026-12-18'), null);

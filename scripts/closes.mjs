@@ -11,7 +11,7 @@ import { chartCloses, yahooNames } from '../stock-trends/prices.js'; import { le
 import { pool } from './lib/net.mjs';
 
 const DATA = fileURLToPath(new URL('../data', import.meta.url));
-const YEAR = 253, SHARE = 0.8, LOT = 20, REST = 50 * 60e3;
+const YEAR = 253, SHARE = 0.8, ENOUGH = 0.7, LOT = 20, REST = 50 * 60e3;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const r5 = x => +x.toPrecision(5), r4 = x => +x.toPrecision(4), pc = x => Math.round(x * 1000) / 10;
 
@@ -44,6 +44,22 @@ export function weekRow(a, ends) {
   }
   return { v, b: b.join('') };
 }
+/**
+ * The row of a week chart next to the one that is on file for the same weeks. On the day after a trading day Yahoo leaves out the close of some shares, others in each answer, and a week that is over would then jump back to the price of the day before.
+ * So the price nearer to the end of its week stays, as long as all the others are the same. After a split they are not, and the new row counts alone.
+ */
+export function steady(row, was) {
+  if (!was?.v || was.v.length !== row.v.length) return row; const late = c => (c === '-' || c === undefined ? 9 : +c);
+  if (row.v.some((p, i) => late(row.b[i]) === late(was.b[i]) && p !== was.v[i])) return row; const old = row.v.map((p, i) => late(was.b[i]) < late(row.b[i]));
+  return old.some(Boolean) ? { v: row.v.map((p, i) => (old[i] ? was.v[i] : p)), b: [...row.b].map((c, i) => (old[i] ? was.b[i] : c)).join('') } : row;
+}
+/** The row of a share that gave no answer: what is on file, moved to these weeks, and for a week that has ended since the last price that is known. book: the file that is there, last: { day, price } or null. cal: trading days. */
+export function carried(k, book, weeks, last, cal) {
+  if (!book?.v?.[k]) return null; const v = [], b = [...weeks].map((d, w) => {
+    const i = book.weeks.indexOf(d); if (i >= 0) { v.push(book.v[k][i]); return book.b[k][i]; }
+    const away = last && last.day <= d && !(last.day <= weeks[w - 1]) ? cal.indexOf(d) - cal.indexOf(last.day) : -1; v.push(away >= 0 && away < 5 && cal.includes(last.day) ? r4(last.price) : 0); return v.at(-1) ? String(away) : '-';
+  }).join(''); return v.some(Boolean) ? { v, b } : null;
+}
 /** One share in live.json: [yearly movement in %, last price, trading days since it, lowest, highest]. The movement is null when the prices are too few to tell and 0 when the price hardly moves, as with a fund of short government bonds. */
 export function entry(a) {
   const x = movement(a), all = a.filter(p => p > 0); if (!all.length) return null; const last = a.findLastIndex(p => p > 0);
@@ -56,7 +72,9 @@ export async function collect({ data = DATA, fetch: given, minutes = 30, now = D
   const read = f => { try { return JSON.parse(fs.readFileSync(at(f), 'utf8')); } catch { return null; } };
   const sec = read('backtest/gauge.json'), was = read('backtest/moves.json'), old = read('backtest/live.json');
   if (!sec?.v || !was?.v) return { ok: false, reason: 'the SEC files are missing' };
-  if (old?.all && now - Date.parse(old.updated) < REST) return { ok: true, reason: 'collected less than an hour ago' };
+  const letters = (fs.existsSync(at('backtest/year')) ? fs.readdirSync(at('backtest/year')) : []).filter(f => /^[A-Z]\.json$/.test(f)).sort().map(f => ({ f, sec: read(`backtest/year/${f}`), old: read(`backtest/weekly/${f}`) })).filter(x => x.sec?.weeks?.length && x.sec.v);
+  // The page takes the weekly closes only when they follow the newest lists of the SEC, so after a new list they do not wait.
+  if (old?.all && now - Date.parse(old.updated) < REST && letters.every(x => x.old?.after === x.sec.weeks.at(-1))) return { ok: true, reason: 'collected less than an hour ago' };
 
   // One request holds at most 20 shares. A Map from the name of a share to its closes, without the names Yahoo does not know. undefined: no answer, and `why` says what came instead.
   let why = '';
@@ -78,7 +96,8 @@ export async function collect({ data = DATA, fetch: given, minutes = 30, now = D
   const spy = (await get(['SPY'], 5))?.get('SPY');
   if (!spy || spy.size < YEAR) return { ok: false, reason: `no market calendar: ${spy ? `only ${spy.size} days` : why || 'SPY is missing in the answer'}` };
   const cal = [...spy.keys()].sort(), days = cal.slice(-YEAR), day = days.at(-1), close = r5(spy.get(day)), done = closedBy(now);
-  const letters = (fs.existsSync(at('backtest/year')) ? fs.readdirSync(at('backtest/year')) : []).filter(f => /^[A-Z]\.json$/.test(f)).sort().map(f => ({ f, sec: read(`backtest/year/${f}`), old: read(`backtest/weekly/${f}`) })).filter(x => x.sec?.weeks?.length && x.sec.v);
+  // At night Yahoo's calendar can lack the day that is already here. That answer is the older one.
+  if (old?.all && day < old.day && now - Date.parse(old.updated) < 3 * 864e5) return { ok: true, reason: `the answer ends on ${day}, and the prices to ${old.day} are here` };
   // The largest steps only from days that are over: a price of the middle of the day would change them every hour.
   const over = cal.filter(d => d <= done).slice(-257), stepped = read('backtest/steps-live.json')?.dates?.at(-1) === over.at(-1);
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), written = letters.every(x => { const weeks = weekEnds(x.sec.weeks, cal, done); return !weeks || (x.old?.after === x.sec.weeks.at(-1) && same(x.old.weeks, weeks)); });
@@ -101,7 +120,7 @@ export async function collect({ data = DATA, fetch: given, minutes = 30, now = D
     const a = found.get(k)?.slice(-YEAR), x = a && entry(a);
     if (!x) continue;
     v[k] = x;
-    const q = x[0] > 0 && gauge(a);
+    const q = (x[0] > 0 || (x[0] === null && movement(a, 60)?.vol > 0.02)) && gauge(a); // a share too new for its movement of a year can have a number
     if (q) g[k] = [q.score, ...Object.keys(PARTS).map(p => (q[p] == null ? null : Math.round(q[p]))), r5(q.price), pc(q.off), pc(q.below)];
   }
 
@@ -110,7 +129,7 @@ export async function collect({ data = DATA, fetch: given, minutes = 30, now = D
   const has = [...listed.keys()].filter(k => v[k]).length, said = `${Object.keys(g).length} numbers (${Math.round(a * 100)}% of the SEC's), ${Object.keys(v).length} prices (${Math.round(b * 100)}%), ${has} of the ${listed.size} listed shares, ${silent} names without an answer, to ${day}`;
   if (!(a >= SHARE && b >= SHARE)) return { ok: false, reason: `too few answers: ${said}${why ? `, the last trouble was ${why}` : ''}` };
   // A share that got no answer this time keeps its last price with its day, and its number for as long as a number may be old.
-  const aged = old?.moves?.v ? days.length - 1 - days.indexOf(old.day) : -1;
+  const aged = old?.moves?.v && days.includes(old.day) ? days.length - 1 - days.indexOf(old.day) : -1;
   for (const k of mute) {
     const x = !v[k] && aged >= 0 && aged < days.length && old.moves.v[k]; if (!x) continue;
     v[k] = [x[0], x[1], x[2] + aged, x[3], x[4]]; if (x[2] + aged <= 5 && old.gauge?.v?.[k]) g[k] = old.gauge.v[k];
@@ -127,12 +146,14 @@ export async function collect({ data = DATA, fetch: given, minutes = 30, now = D
   let books = 0; for (const { f, sec: s, old: o } of letters) {
     const weeks = weekEnds(s.weeks, cal, done); if (!weeks) continue; const rows = {}, ends = weeks.map(d => cal.findLastIndex(y => y <= d)), kept = same(o?.weeks, weeks) ? o : null;
     for (const k of by.get(f[0]) || []) {
-      const a = found.get(k), x = weekRow(a, ends); if (!x.v.some(Boolean)) continue;
+      const a = found.get(k), x = weekRow(a, ends); if (!x.v.some(Boolean)) continue; const theirs = s.v[k]?.slice(weeks.indexOf(s.weeks.at(-1)) === -1 ? 0 : weeks.length - 1 - weeks.indexOf(s.weeks.at(-1))).filter(Boolean).length || 0;
+      // Of a share that was taken over, and of many preferred ones, Yahoo has only the newest prices. The year of the SEC says more then.
+      if (x.v.filter(Boolean).length < ENOUGH * theirs) continue;
       // Only a listed share is sure to be the one that Yahoo shows under its name. Another one has to agree with the prices of the SEC.
       if (!listed.has(k) && !scaleOf((s.v[k] || []).map((p, w) => [a[place.get(s.weeks[w]) - (+s.b?.[k]?.[w] || 0)], p]))) continue;
-      rows[k] = x;
+      rows[k] = kept?.v[k] ? steady(x, { v: kept.v[k], b: kept.b[k] }) : x;
     }
-    for (const k of mute) if (!rows[k] && letterOf(k) === f[0] && kept?.v[k]) rows[k] = { v: kept.v[k], b: kept.b[k] };
+    for (const k of mute) if (!rows[k] && letterOf(k) === f[0]) { const m = old?.moves?.v?.[k], x = carried(k, o, weeks, m ? { day: old.moves.days[old.moves.days.length - 1 - m[2]], price: m[1] } : null, cal); if (x) rows[k] = x; }
     const all = Object.entries(sort(rows)), v = Object.fromEntries(all.map(([k, x]) => [k, x.v])), b = Object.fromEntries(all.map(([k, x]) => [k, x.b]));
     if (kept && kept.after === s.weeks.at(-1) && same(kept.v, v) && same(kept.b, b)) continue;
     write(`backtest/weekly/${f}`, { updated: stamp, source: 'Yahoo Finance', after: s.weeks.at(-1), weeks, v, b }); books++;

@@ -6,9 +6,9 @@ import { leaps } from './results.js';
 import { daysBack, weekly, weeks } from './year.js';
 
 /** Yearly movement of a share from closing prices with holes: every step counts for the days it spans. Null when the prices are too few to tell. */
-export function movement(a) {
+export function movement(a, least = 120) {
   let last = -1, sum = 0, days = 0, n = 0, lo = Infinity, hi = 0; for (let i = 0; i < a.length; i++) { const p = a[i]; if (!(p > 0)) continue; if (last >= 0) { sum += Math.log(p / a[last]) ** 2; days += i - last; } last = i; n++; if (p < lo) lo = p; if (p > hi) hi = p; }
-  return n >= 40 && days >= 120 ? { vol: Math.sqrt(sum / days * 252), last, price: a[last], lo, hi, n } : null;
+  return n >= 40 && days >= least ? { vol: Math.sqrt(sum / days * 252), last, price: a[last], lo, hi, n } : null;
 }
 /** Reads the SEC price files of the last year for every symbol, not only for those that insiders bought. */
 export class Moves {
@@ -45,6 +45,6 @@ export function put({ S, K, vol, days, bid = null, rate = 0.04 }) {
 export function implied({ S, K, T, bid, rate = 0.04 }) { const f = iv => price({ type: 'put', S, K, T, iv, r: rate }); let lo = 0.01, hi = 5; if (bid <= f(lo) || bid >= f(hi)) return null; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; f(m) < bid ? lo = m : hi = m; } return (lo + hi) / 2; }
 /** One row for each company that insiders bought and whose movement is known. A price far from the last one the SEC printed means another share or a split, so that company is left out. */
 export function finder(groups, moves, { days = 30, risk = 'mid' } = {}) {
-  const out = []; for (const g of groups) { const m = g.t && moves.v[g.t.replace(/[.-]/g, '')]; if (!(m?.[0] > 0 && m[0] < 400) || !(g.p >= FLOOR)) continue; const far = Math.abs(Math.log(g.p / m[1])); if (far > Math.max(0.7, 2.5 * m[0] / 100)) continue; const vol = m[0] / 100, K = strike({ S: g.p, vol, days, risk }); if (!(K > 0)) continue; const x = put({ S: g.p, K, vol, days }); if (x.model < 0.05) continue; out.push({ g, m, ...x }); }
+  const out = []; for (const g of groups) { const m = g.t && moves.v[g.t.replace(/[.-]/g, '')]; if (!(m?.[0] > 0 && m[0] < 400) || !(g.p >= FLOOR) || !(m[1] >= FLOOR)) continue; const far = Math.abs(Math.log(g.p / m[1])); if (far > Math.max(0.7, 2.5 * m[0] / 100)) continue; const vol = m[0] / 100, K = strike({ S: g.p, vol, days, risk }); if (!(K > 0)) continue; const x = put({ S: g.p, K, vol, days }); if (x.model < 0.05) continue; out.push({ g, m, ...x }); }
   return out.sort((a, b) => b.g.who.length - a.g.who.length || b.g.v - a.g.v);
 }

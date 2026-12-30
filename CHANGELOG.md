@@ -9,6 +9,7 @@ Newest first.
 - The chart of a share’s year is drawn from the daily closes of Yahoo Finance at the end of each week, up to the last trading day, with splits taken out. Before, all but the last weeks came from the SEC’s lists, which have a price only for days on which somebody failed to deliver the share.
 - A share that gets no answer once keeps its last price, with its day.
 - Prices under $1 are shown with four decimals.
+- The put finder leaves out a share that costs under $3 by now, whatever its insiders paid.
 - In January the pages of companies keep working: the House’s reports of the new year have a file before the first one is posted, and the chart of a year reads all three years that it touches then.
 
 ## 4.81.0 (2026-12-27)
