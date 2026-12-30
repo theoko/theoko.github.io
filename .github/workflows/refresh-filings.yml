@@ -156,27 +156,22 @@ jobs:
         run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
 
   next:
-    # Starts the next run itself. A newer run replaces the one that is waiting, so there is never more than one chain.
+    # Starts the next run itself. No machine waits for it: next-run.yml is held back by GitHub's own timer.
     name: Next run
     needs: [collect, prices, home, publish]
     if: always() && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 30
     permissions:
       contents: read
       actions: write
-    concurrency:
-      group: next-filings-run
-      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v5
+        with:
+          sparse-checkout: scripts
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - id: next
-        run: node scripts/next-run.mjs | tee -a "$GITHUB_OUTPUT"
-      - if: steps.next.outputs.wait != ''
-        env:
+      - env:
           GH_TOKEN: ${{ github.token }}
-          WAIT: ${{ steps.next.outputs.wait }}
-        run: sleep "$WAIT" && gh workflow run refresh-filings.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+        run: node scripts/next-run.mjs

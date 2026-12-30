@@ -23,6 +23,7 @@ on:
       - "!scripts/check-registry.mjs"
       - "!scripts/heads.mjs"
       - "!scripts/due.mjs"
+      - "!scripts/next-run.mjs"
       - "!scripts/docs.mjs"
       - "stock-trends/parse.js"
       - "stock-trends/names.js"
