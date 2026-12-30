@@ -470,6 +470,15 @@ DESCRIPTION:Saint Andrew Greek Orthodox Church
 URL:https://standrewfl.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:o9uovh-18b9jxy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T000000Z
+DTEND:20270214T004500Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehollywood.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:vup5jf-1j5d2ec@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270220T230000Z

@@ -136,8 +136,10 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270118T230000Z
 DTEND:20270119T000000Z
 SUMMARY:Philoptochos/YFM (PTO) Post Holiday Dinner
-LOCATION:tbd
-DESCRIPTION:Annunciation Greek Orthodox Church
+LOCATION:Mike’s York Road Tavern\, 544 York Rd\, Warminster Township\, P
+ A 18974\, USA
+DESCRIPTION:https://www.anngoc.org/ministry-life/pto\nAnnunciation Greek O
+ rthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -334,6 +336,17 @@ DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 SUMMARY:Philoptochos Membership Event
 DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:q2oi3b-u505ku@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270221T150000Z
+DTEND:20270221T160000Z
+SUMMARY:Triodion Begins\, Philop tray\, coffee\, Mbrship event
+DESCRIPTION:Tray-Chloe\, Vivi\, Despene\, Eleni H Fellowship- Aglaia\, Mar
+ ia Z\, Irene K Membership event- project Linus??\nSaint George Greek Orth
+ odox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -874,5 +887,14 @@ SUMMARY:Coffee hour: YFM (PTO) hosts the coffee fellowship hour - graduate
  s' buffet
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17g8u-rpzgqg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270530
+SUMMARY:Outdoor Olympics
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 END:VCALENDAR

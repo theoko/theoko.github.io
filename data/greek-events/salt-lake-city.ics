@@ -24,6 +24,15 @@ DESCRIPTION:Prophet Elias Greek Orthodox Church
 URL:https://gocslc.org/prophet-elias-church/
 END:VEVENT
 BEGIN:VEVENT
+UID:uldj2m-tswfl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T160000Z
+DTEND:20270101T170000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:7fkflo-xg38cu@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T160000Z
@@ -34,6 +43,15 @@ LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
 DESCRIPTION:Orthros at 9:00 am Followed by the Divine Liturgy at 10:00 am\
  nSaint Anna Greek Orthodox Church
 URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7rpd6o-1t76ppr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T170000Z
+DTEND:20270101T180000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Orthodox Church
+URL:https://www.orthodoxogden.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:dyu4im-tuikoa@greek-community-events
@@ -405,6 +423,15 @@ DESCRIPTION:Transfiguration Greek Orthodox Church
 URL:https://www.orthodoxogden.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1czooj7-zjt41c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T010000Z
+DTEND:20270128T020000Z
+SUMMARY:GOYA Ice Skating
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:5qvaiu-x70uam@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T010000Z
@@ -550,6 +577,17 @@ DTEND:20270210T180000Z
 SUMMARY:PE - St. Haralambos (St. Sophia kids)
 DESCRIPTION:Holy Trinity Cathedral
 URL:https://gocslc.org/holy-trinity-cathedral/
+END:VEVENT
+BEGIN:VEVENT
+UID:b8i7wj-54i6xr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T000000Z
+DTEND:20270214T010000Z
+SUMMARY:Great Vespers
+LOCATION:St. Anna Greek Orthodox Church\, 9201 S 1300 E\, Sandy\, UT 84094
+ \, USA
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1hftk0t-teuzrn@greek-community-events

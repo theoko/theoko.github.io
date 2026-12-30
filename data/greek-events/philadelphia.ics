@@ -11,8 +11,7 @@ DTSTAMP:20261201T000000Z
 DTSTART:20261231T220000Z
 DTEND:20270101T000000Z
 SUMMARY:EVENING MATINS & D LITURGY for St Basil the Great & New Year
-DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
- time. The two hours are a guess.
+DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -480,6 +479,16 @@ DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:snpcck-3e9mln@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T155000Z
+DTEND:20270110T175000Z
+SUMMARY:Memorial
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
+URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:obx486-1tr8lux@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T161500Z
@@ -665,8 +674,10 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270118T230000Z
 DTEND:20270119T000000Z
 SUMMARY:Philoptochos/YFM (PTO) Post Holiday Dinner
-LOCATION:tbd
-DESCRIPTION:Annunciation Greek Orthodox Church
+LOCATION:Mike’s York Road Tavern\, 544 York Rd\, Warminster Township\, P
+ A 18974\, USA
+DESCRIPTION:https://www.anngoc.org/ministry-life/pto\nAnnunciation Greek O
+ rthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1254,6 +1265,24 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1k9adzp-1fkpiub@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270213T213000Z
+DTEND:20270213T223000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:b8i7wj-roy2d6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270213T220000Z
+DTEND:20270213T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
+URL:https://evangelismosbustleton.pa.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:ukcfnx-152ox6z@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270214
@@ -1287,6 +1316,17 @@ DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 SUMMARY:Philoptochos Membership Event
 DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:q2oi3b-u505ku@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270221T150000Z
+DTEND:20270221T160000Z
+SUMMARY:Triodion Begins\, Philop tray\, coffee\, Mbrship event
+DESCRIPTION:Tray-Chloe\, Vivi\, Despene\, Eleni H Fellowship- Aglaia\, Mar
+ ia Z\, Irene K Membership event- project Linus??\nSaint George Greek Orth
+ odox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
@@ -1827,5 +1867,14 @@ SUMMARY:Coffee hour: YFM (PTO) hosts the coffee fellowship hour - graduate
  s' buffet
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17g8u-rpzgqg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270530
+SUMMARY:Outdoor Olympics
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 END:VCALENDAR

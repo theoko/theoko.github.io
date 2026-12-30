@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Tampa and Tarpon Springs
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1s0w0vm-40dem0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261229T220000Z
-DTEND:20261229T224500Z
-SUMMARY:Paraklesis
-DESCRIPTION:Saints Raphael\, Nicholas & Irene Greek Orthodox Church
-URL:https://straphael.fl.goarch.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:11trsq2-1flkgns@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261230T230000Z
@@ -1173,6 +1164,15 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270213T193000Z
 DTEND:20270213T203000Z
 SUMMARY:Philoptochos Tea event at Diana's community center
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:t3c7hs-kptc8p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270213T230000Z
+DTEND:20270214T000000Z
+SUMMARY:Great Vespers
 DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT

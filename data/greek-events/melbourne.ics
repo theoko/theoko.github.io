@@ -6,6 +6,17 @@ X-WR-CALNAME:Greek events: Melbourne
 X-WR-TIMEZONE:Australia/Melbourne
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
+UID:1qiaa48-1le9qzb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T210000Z
+DTEND:20261231T230000Z
+SUMMARY:Circumcision of Our Lord and Saviour Jesus Christ / Περιτομ
+ η Ιησου Χριστου\, Matins and Divine Liturgy
+DESCRIPTION:Parish of Saint Haralambos\nThe organizer gave no end time. Th
+ e two hours are a guess.
+URL:https://www.stharalambos.org.au/
+END:VEVENT
+BEGIN:VEVENT
 UID:15ajg0k-5embv7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270102T000000Z
@@ -15,6 +26,16 @@ LOCATION:Hellenic Museum\, 280 William St\, Melbourne VIC 3000\, Australia
 DESCRIPTION:This session is now sold out\, but other sessions are still av
  ailable.\nHellenic Museum
 URL:https://www.hellenic.org.au/event-details/icons-in-focus-jan27
+END:VEVENT
+BEGIN:VEVENT
+UID:wpukq1-4qo0ud@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T203000Z
+DTEND:20270103T001500Z
+SUMMARY:Sunday before the Epiphany / Προ των Θεοφανειων Ma
+ tins and Divine Liturgy
+DESCRIPTION:Parish of Saint Haralambos
+URL:https://www.stharalambos.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:1pzelkj-laixxw@greek-community-events

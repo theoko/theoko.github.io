@@ -185,6 +185,15 @@ DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the
 URL:https://stanthony.uk/
 END:VEVENT
 BEGIN:VEVENT
+UID:1dajep2-44in50@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T083000Z
+DTEND:20270105T100000Z
+SUMMARY:Royal Hours of Theophany
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
 UID:ot164r-6kpomm@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T093000Z
@@ -211,6 +220,24 @@ URL:https://st-panteleimon.org/event/eve-of-the-holy-theophany-syncletike-
  the-righteous/
 END:VEVENT
 BEGIN:VEVENT
+UID:14gwnnv-6lbwqc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T100000Z
+DTEND:20270105T120000Z
+SUMMARY:Vesperal Divine Liturgy of St Basil the Great
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:7ha7az-7481j2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T120000Z
+DTEND:20270105T123000Z
+SUMMARY:Great Blessing of the Waters
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
 UID:1e8pw0v-1sesivr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T080000Z
@@ -221,6 +248,15 @@ LOCATION:1 Sussex Way\, Holloway
 DESCRIPTION:Greek Orthodox Church of St Anthony the Great and St John the 
  Baptist
 URL:https://stanthony.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:1lu2b0x-1eui8fl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T083000Z
+DTEND:20270106T100000Z
+SUMMARY:Orthros
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
 UID:1iieh0c-1gc2m6n@greek-community-events
@@ -245,6 +281,42 @@ DESCRIPTION:HOLY THEOPHANY OF OUR LORD. Matins\, Divine Liturgy\, Blessing
  ch of St Panteleimon\nThe organizer gave no end time. The two hours are a
   guess.
 URL:https://st-panteleimon.org/event/holy-theophany-of-our-lord-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:1s5wlg8-oxf9o5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T100000Z
+DTEND:20270106T103000Z
+SUMMARY:Great Blessing of the Waters
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:xw4j2-qlg1by@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T103000Z
+DTEND:20270106T120000Z
+SUMMARY:Divine Liturgy of St John Chrysostom
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:1icem9b-ez6t92@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T183000Z
+DTEND:20270106T193000Z
+SUMMARY:Paraklisis to St John the Baptist
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:4alwnh-1pngas7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T053000Z
+DTEND:20270107T073000Z
+SUMMARY:Orthros and Divine Liturgy
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
 UID:1prdfze-dlagec@greek-community-events
@@ -278,20 +350,20 @@ DESCRIPTION:Greek Orthodox Church of St Panteleimon\nThe organizer gave no
 URL:https://st-panteleimon.org/event/synaxis-of-st-john-the-baptist/
 END:VEVENT
 BEGIN:VEVENT
-UID:njj5or-4uuf5l@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
-SUMMARY:Yorkos the Comically Cypriot
-DESCRIPTION:Theatro Technis
-URL:https://www.theatrotechnis.com/whatson/yorkos-the-comically-cypriot
-END:VEVENT
-BEGIN:VEVENT
 UID:w4lxlb-1ktipy@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270109T090000Z
 DTEND:20270109T113000Z
 SUMMARY:Orthros and Divine Liturgy in English
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:luqwip-1kzbit6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T120000Z
+DTEND:20270109T130000Z
+SUMMARY:Catechism: Divine Liturgy
 DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
 URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
@@ -543,6 +615,33 @@ DESCRIPTION:Athanasius & Cyril Patriarchs of Alexandria. Matins & Divine L
  o hours are a guess.
 URL:https://st-panteleimon.org/event/athanasius-cyril-patriarchs-of-alexan
  dria/
+END:VEVENT
+BEGIN:VEVENT
+UID:mcmlu-1d7q3sm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T183000Z
+DTEND:20270120T200000Z
+SUMMARY:Great Vespers
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:4272u4-1bk458c@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T200000Z
+DTEND:20270120T220000Z
+SUMMARY:Orthros
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:k9g8pa-18hkn3a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T220000Z
+DTEND:20270120T233000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
+URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
 END:VEVENT
 BEGIN:VEVENT
 UID:on2hux-184i7ww@greek-community-events

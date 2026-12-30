@@ -16,6 +16,15 @@ DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
 URL:https://www.assumptioncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:16giqc5-drtcqe@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T063000Z
+DTEND:20270107T073000Z
+SUMMARY:Festive Potluck
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterandpaulboulder.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:gubh8m-gl8rkp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T020000Z
@@ -27,6 +36,16 @@ LOCATION:Assumption of the Theotokos\, 4610 East Alameda Avenue Denver\, C
 DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
  l of Denver
 URL:https://www.assumptioncathedral.org/events/grace-in-grief-ministry
+END:VEVENT
+BEGIN:VEVENT
+UID:ljrvzb-6cc7xf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T003000Z
+DTEND:20270114T013000Z
+SUMMARY:Paraclesis
+DESCRIPTION:Assumption of the Theotokos Greek Orthodox Metropolis Cathedra
+ l of Denver
+URL:https://www.assumptioncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1x9pv3h-1qzneq2@greek-community-events

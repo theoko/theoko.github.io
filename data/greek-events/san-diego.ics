@@ -681,6 +681,15 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.stspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:b8i7wj-k476hm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T010000Z
+DTEND:20270214T020000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1xpjtbm-y9ilb4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270227

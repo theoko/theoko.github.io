@@ -464,6 +464,15 @@ DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
 URL:https://www.schwebster.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:b8i7wj-496gqu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270213T220000Z
+DTEND:20270213T230000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Saints Constantine & Helen Greek Orthodox Church
+URL:https://www.schwebster.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:xkbjld-z2bipn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270223T233000Z

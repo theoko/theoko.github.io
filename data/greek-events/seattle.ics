@@ -6,25 +6,6 @@ X-WR-CALNAME:Greek events: Seattle
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:x6tgr0-og2xd2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261229T220000Z
-DTEND:20261230T013000Z
-SUMMARY:Christmas Pajama Party
-LOCATION:Lower Hall
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://stnicholastacoma.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1s6bi7w-18n87ky@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261230T020000Z
-DTEND:20261230T030000Z
-SUMMARY:Vespers
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://stnicholastacoma.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1vblgq7-kytehw@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T020000Z
@@ -627,6 +608,15 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270213T020000Z
 DTEND:20270213T030000Z
 SUMMARY:Small Compline (w/ Canon)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1sgur92-16j7sbv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T020000Z
+DTEND:20270214T033000Z
+SUMMARY:9th Hr\, Vespers & Small Compline (w/ PreCommunion Canon)
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
 END:VEVENT

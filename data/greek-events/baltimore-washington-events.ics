@@ -6,17 +6,6 @@ X-WR-CALNAME:Greek events: Baltimore and Washington
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1ef6ovi-1f9ry3g@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261229T160000Z
-DTEND:20261229T170000Z
-SUMMARY:Golden Age Activity Center: Recorder Demonstration and Christmas M
- usic by Ms. Dionysia Gumas
-LOCATION:AOC/Preston Hall-1-Golden Age Activity Center (40)
-DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
-URL:https://www.annunciationbaltimore.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:14pr6cc-b0ee2p@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270103
