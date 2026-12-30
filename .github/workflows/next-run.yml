@@ -1,0 +1,53 @@
+name: Next run
+
+# Starts the next Refresh filings when its time has come. GitHub holds the job back for as long as the wait timer of its environment says, and no machine runs meanwhile. scripts/next-run.mjs has the rest.
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: When this wait began, in seconds since 1970
+        required: true
+        type: string
+      until:
+        description: When the next Refresh filings should start, in seconds since 1970
+        required: true
+        type: string
+      timer:
+        description: Minutes that GitHub holds this run back
+        required: true
+        type: choice
+        options: ["12", "45", "300"]
+
+permissions:
+  contents: read
+
+# A newer wait replaces the one before, so there is never more than one chain. A trial on another branch leaves it alone.
+concurrency:
+  group: ${{ github.ref_name == github.event.repository.default_branch && 'next-filings-run' || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  next:
+    name: Next run
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    environment:
+      name: wait-${{ inputs.timer }}
+      deployment: false
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          FROM: ${{ inputs.from }}
+          UNTIL: ${{ inputs.until }}
+          TIMER: ${{ inputs.timer }}
+        run: node scripts/next-run.mjs
