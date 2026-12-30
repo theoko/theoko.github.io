@@ -12,6 +12,8 @@ import { pool } from './lib/net.mjs';
 
 const DATA = fileURLToPath(new URL('../data', import.meta.url));
 const YEAR = 253, SHARE = 0.8, ENOUGH = 0.7, LOT = 20, REST = 50 * 60e3;
+/** Raised when the rules of this file change, so that the files are written again at once and not only when the market moves. */
+const RULES = 2;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const r5 = x => +x.toPrecision(5), r4 = x => +x.toPrecision(4), pc = x => Math.round(x * 1000) / 10;
 
@@ -74,7 +76,7 @@ export async function collect({ data = DATA, fetch: given, minutes = 30, now = D
   if (!sec?.v || !was?.v) return { ok: false, reason: 'the SEC files are missing' };
   const letters = (fs.existsSync(at('backtest/year')) ? fs.readdirSync(at('backtest/year')) : []).filter(f => /^[A-Z]\.json$/.test(f)).sort().map(f => ({ f, sec: read(`backtest/year/${f}`), old: read(`backtest/weekly/${f}`) })).filter(x => x.sec?.weeks?.length && x.sec.v);
   // The page takes the weekly closes only when they follow the newest lists of the SEC, so after a new list they do not wait.
-  if (old?.all && now - Date.parse(old.updated) < REST && letters.every(x => x.old?.after === x.sec.weeks.at(-1))) return { ok: true, reason: 'collected less than an hour ago' };
+  if (old?.all && old.rules === RULES && now - Date.parse(old.updated) < REST && letters.every(x => x.old?.after === x.sec.weeks.at(-1))) return { ok: true, reason: 'collected less than an hour ago' };
 
   // One request holds at most 20 shares. A Map from the name of a share to its closes, without the names Yahoo does not know. undefined: no answer, and `why` says what came instead.
   let why = '';
@@ -101,7 +103,7 @@ export async function collect({ data = DATA, fetch: given, minutes = 30, now = D
   // The largest steps only from days that are over: a price of the middle of the day would change them every hour.
   const over = cal.filter(d => d <= done).slice(-257), stepped = read('backtest/steps-live.json')?.dates?.at(-1) === over.at(-1);
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), written = letters.every(x => { const weeks = weekEnds(x.sec.weeks, cal, done); return !weeks || (x.old?.after === x.sec.weeks.at(-1) && same(x.old.weeks, weeks)); });
-  if (old?.day === day && old.spy === close && old.all && stepped && written) return { ok: true, reason: 'nothing moved' };
+  if (old?.day === day && old.spy === close && old.all && old.rules === RULES && stepped && written) return { ok: true, reason: 'nothing moved' };
 
   const listed = new Map((read('stock-trends/tickers.json') || []).map(x => [symbolOf(x[0]), x[0]]).filter(x => x[0]));
   // The listed ones first: when the time runs out, the others wait.
@@ -158,7 +160,7 @@ export async function collect({ data = DATA, fetch: given, minutes = 30, now = D
     if (kept && kept.after === s.weeks.at(-1) && same(kept.v, v) && same(kept.b, b)) continue;
     write(`backtest/weekly/${f}`, { updated: stamp, source: 'Yahoo Finance', after: s.weeks.at(-1), weeks, v, b }); books++;
   }
-  write('backtest/live.json', { updated: stamp, day, source: 'Yahoo Finance', spy: close, index: days.map(d => r5(spy.get(d))), all: true, steps: over.at(-1), gauge: { v: sort(g) }, moves: { days, v: sort(v) } });
+  write('backtest/live.json', { updated: stamp, day, source: 'Yahoo Finance', spy: close, index: days.map(d => r5(spy.get(d))), all: true, rules: RULES, steps: over.at(-1), gauge: { v: sort(g) }, moves: { days, v: sort(v) } });
   return { ok: true, reason: `${said}${books ? `, ${books} files with weekly closes` : ''}` };
 }
 

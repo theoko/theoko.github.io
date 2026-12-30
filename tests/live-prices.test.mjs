@@ -238,6 +238,7 @@ test('closes: the largest steps are written once a day, and never with a day tha
     const was = last().updated; await run('2026-12-24T19:30Z'); assert.equal(last().updated, was);
     await run('2026-12-24T22:00Z'); assert.equal(JSON.parse(readFileSync(w.live, 'utf8')).steps, '2026-12-24'); assert.equal(last().dates.at(-1), '2026-12-24', 'also when no price moved since the last run');
     assert.equal((await run('2026-12-25T02:00Z')).reason, 'nothing moved');
+    const file = JSON.parse(readFileSync(w.live, 'utf8')); writeFileSync(w.live, JSON.stringify({ ...file, rules: file.rules - 1 })); const r = await run('2026-12-25T02:05Z'); assert.ok(!/nothing moved|less than an hour/.test(r.reason), 'files of older rules are written again at once'); assert.equal(JSON.parse(readFileSync(w.live, 'utf8')).rules, file.rules);
   } finally { w.drop(); }
 });
 
