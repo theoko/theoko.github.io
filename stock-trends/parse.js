@@ -103,6 +103,14 @@ export function parseLobby(json) {
   return (json.results || []).map(f => ({ id: f.filing_uuid, posted: iso(f.dt_posted), type: f.filing_type_display, period: f.filing_period_display, year: f.filing_year, client: f.client?.name ? unescapeXml(f.client.name) : null, firm: f.registrant?.name ? unescapeXml(f.registrant.name) : null, amount: num(f.income) ?? num(f.expenses), issues: [...new Set((f.lobbying_activities || []).map(a => a.general_issue_code_display).filter(Boolean))], about: told((f.lobbying_activities || []).map(a => a.description)).slice(0, 280), url: f.filing_document_url || null }));
 }
 
+/**
+ * The filings to keep when there are more than `most`, as in the days before a deadline when 20,000 reports come in. Reports without an amount go first and then the smallest amounts, so that the
+ * large companies stay. A registration names no amount and is news, so it counts as much as a report of $50,000. In the order they came.
+ */
+export function keepLobby(list, most = 3000) {
+  if (list.length <= most) return list; const worth = f => f.amount ?? (/registration/i.test(f.type || '') ? 50000 : -1), kept = new Set(list.map((f, i) => [f, i]).sort((x, y) => worth(y[0]) - worth(x[0]) || x[1] - y[1]).slice(0, most).map(x => x[0])); return list.filter(f => kept.has(f));
+}
+
 const cut = (t, n = 260) => (t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '') + ' …');
 /** RSS 2.0 or Atom into { title, url, at, text }. Items without a title, a web link or a date are left out. */
 export function parseFeed(xml) {

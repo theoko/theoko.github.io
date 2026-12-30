@@ -6,6 +6,6 @@ const LOCAL = new URL('../../data/', import.meta.url).href;
 const live = typeof location !== 'undefined' && location.hostname === 'theoko.github.io';
 let preferRaw = live;
 export async function loadData(path) {
-  if (preferRaw) { try { return await getJson(RAW + path, { timeout: 7000, cache: 'no-cache' }); } catch { preferRaw = false; } }
+  if (preferRaw) { try { return await getJson(RAW + path, { timeout: 7000, cache: 'no-cache' }); } catch (e) { if (!/^HTTP 4/.test(e.message)) preferRaw = false; /* a file that is not there says nothing about the host */ } }
   return getJson(LOCAL + path, { timeout: 15000, cache: 'no-cache' });
 }

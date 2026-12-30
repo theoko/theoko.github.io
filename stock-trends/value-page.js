@@ -1,13 +1,12 @@
 // The part of the Cycle page about what all U.S. shares cost, next to GDP and to profits, and what came after each level.
 import { h } from '../assets/lib/dom.js';
-import { loadData } from '../assets/lib/data.js';
+import { loadData } from '../assets/lib/data.js'; import { once } from './once.js';
 import { dataTable } from '../assets/lib/table.js';
 import { dotsChart, lineChart } from '../assets/lib/chart.js';
 import { above, endOf, groups, history, today } from './value.js';
 
-let kept;
 /** All quarters with their numbers. Read once. */
-export const worth = () => (kept ||= loadData('valuation/index.json').then(d => { const list = history(d.rows); return { list, last: list.at(-1), shares: d.rows.at(-1)[1], rows: d.rows }; }).catch(e => { kept = null; throw e; }));
+export const worth = once(() => loadData('valuation/index.json').then(d => { const list = history(d.rows); return { list, last: list.at(-1), shares: d.rows.at(-1)[1], rows: d.rows }; }));
 const whole = x => Math.round(x * 100) + '%', yearly = x => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x * 100).toFixed(1) + '%', name = q => `Q${q[6]} ${q.slice(0, 4)}`, long = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 /** "the second highest of 296 quarters since 1952" or "higher than in 95% of the quarters since 1962" */
 export function standing(list, key) {

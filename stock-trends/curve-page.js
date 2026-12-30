@@ -1,15 +1,12 @@
 // The part of the Cycle page about what the U.S. government pays for each length of time, and the times when ten years paid less than two.
 import { h } from '../assets/lib/dom.js';
-import { loadData } from '../assets/lib/data.js';
+import { loadData } from '../assets/lib/data.js'; import { once } from './once.js';
 import { dataTable } from '../assets/lib/table.js';
 import { lineChart, linesChart } from '../assets/lib/chart.js';
 import { TERMS, climb, dips, read, twoYears, usual } from './curve.js';
 
-let kept;
 /** The file of the collector. Read once. */
-export const rates = () => (kept ||= loadData('rates/index.json').catch(e => { kept = null; throw e; }));
-/** The four numbers that the other parts of the site use. */
-export const yields = () => rates().then(d => read(d.now));
+export const rates = once(() => loadData('rates/index.json'));
 const long = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }), month = m => new Date(m + '-15T12:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const pc = (v, d = 2) => (v == null ? '—' : `${v.toFixed(d)}%`), points = v => (v ? `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(2)}` : '0'), grew = v => `${v < 0 ? '−' : '+'}${Math.abs(v * 100).toFixed(0)}%`, say = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? n;
 

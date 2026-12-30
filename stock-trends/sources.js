@@ -1,11 +1,9 @@
 // The files and the live readings behind the pages of Stock Trends. Each is asked for once, and again after drop(). app.js draws with them, and facts() hands them to ask.js, also when tSearch asks.
-import { loadData } from '../assets/lib/data.js'; import { dayOf, marketDay } from '../assets/lib/day.js';
+import { drop, once } from './once.js'; import { loadData } from '../assets/lib/data.js'; import { dayOf, marketDay } from '../assets/lib/day.js';
 import { CALLED, issued } from './dial.js'; import { title } from './daily.js'; import { timely } from './late.js'; import { press } from './press.js'; import { current } from './lobby.js'; import { counted, symbolOf } from './market.js'; import { placeOf } from './same.js';
 import { gauges, moves, row } from './gauge-page.js'; import { loadFunds } from './funds-page.js'; import { market } from './live.js'; import { ask as datesOf } from './results-live.js'; import { dear, worth, worthSentence } from './value-page.js';
 
-const kept = []; export const once = f => { let p; const g = () => (p ||= f().catch(e => { p = null; throw e; })); g.drop = () => { p = null; }; kept.push(g); return g; };
-/** Forgets what was loaded, so that the next one to ask gets it anew. */
-export const drop = () => { for (const g of kept) g.drop(); };
+export { drop, once };
 export const index = once(() => loadData('stock-trends/index.json'));
 export const within = (p, ms) => Promise.race([p.catch(() => undefined), new Promise(r => setTimeout(r, ms))]);
 const highs = once(() => loadData('stock-trends/highs.json').catch(() => ({})));

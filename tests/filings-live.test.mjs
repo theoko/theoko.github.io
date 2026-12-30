@@ -52,6 +52,7 @@ test('the daily gate uses the full collect, not a live filings stamp', () => {
 test('an open page treats a new index time as a change, and asks again within five minutes', () => {
   assert.equal(EVERY, 5 * 60e3); assert.equal(changed('2026-12-24T15:00Z', { updated: '2026-12-24T15:15Z' }), true);
   assert.equal(changed('2026-12-24T15:00Z', { updated: '2026-12-24T15:00Z' }), false); assert.equal(changed('2026-12-24T15:00Z', null), false); assert.equal(changed(null, { updated: '2026-12-24T15:15Z' }), true);
+  assert.equal(changed('2026-12-24T15:15Z', { updated: '2026-12-24T15:00Z' }), false, 'an older copy is no news');
 });
 
 test('the filings workflow asks every quarter hour in EDGAR hours, then again after the day index', () => {

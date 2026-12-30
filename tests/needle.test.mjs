@@ -80,7 +80,7 @@ test('a reading of CNN that a version before 4.0.0 kept has no time, so CNN is a
 });
 test('a source that needs longer than six seconds is left out at first and taken in when it answers, without asking anybody again', async t => {
   const was = globalThis.fetch; t.after(() => { globalThis.fetch = was; delete globalThis.localStorage; }); globalThis.localStorage = { getItem: () => null, setItem: () => {} }; const asked = []; let answer; const fed = new Promise(r => { answer = r; }); globalThis.fetch = async u => { asked.push(String(u)); if (/newyorkfed/.test(u)) return fed; throw new Error('no line'); };
-  const { market } = await import('../stock-trends/live.js?late'); t.mock.timers.enable({ apis: ['setTimeout'] }); const first = market(); t.mock.timers.tick(6000); const m = await first, n = asked.length; assert.deepEqual([m.rates, m.mood], [null, null]); assert.equal(await market(), m);
+  const { market } = await import('../stock-trends/live.js?late'); t.mock.timers.enable({ apis: ['setTimeout'] }); const first = market(); for (let i = 0; i < 20; i++) await new Promise(setImmediate); /* the collected copies are looked for first */ t.mock.timers.tick(6000); const m = await first, n = asked.length; assert.deepEqual([m.rates, m.mood], [null, null]); assert.equal(await market(), m);
   answer(new Response(JSON.stringify({ refRates: [{ type: 'EFFR', effectiveDate: '2026-12-23', percentRate: 4.14, targetRateFrom: 4, targetRateTo: 4.25 }] }))); assert.equal(await m.late, true); const whole = await market(); assert.deepEqual([whole.rates.v.effr, whole.mood, whole.late, asked.length], [4.14, null, undefined, n]);
 });
 test('a price typed for today counts until midnight and can be taken back', async () => {

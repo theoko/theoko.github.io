@@ -39,3 +39,8 @@ test('the feeds escape what filers write and drop links that are not web address
   assert.doesNotMatch(x, /<script|<b>|\]\]>|javascript:/); assert.match(x, /<pubDate>Tue, 06 Jan 2026 03:00:00 GMT<\/pubDate>/); assert.match(x, /<link>https:\/\/example\.org\/stock-trends\/#brief=2026-01-05<\/link>/); assert.doesNotMatch(j.items[0].content_html, /<script|<b>|javascript:/); assert.equal(j.items[0].id, 'stock-trends-2026-01-05'); assert.equal(x, feedXml(days, 'https://example.org'));
 });
 test('names lose their capitals and the class of the share', () => { assert.equal(title('SAMPLE HOLDINGS INC - CLASS A COMMON STOCK'), 'Sample Holdings Inc'); assert.equal(title('5C Lending Partners Corp.'), '5C Lending Partners Corp.'); assert.equal(title(undefined), ''); });
+test('a day whose full list is not out says so, and only complete days go to feed readers', async () => {
+  const files = { insiders: { '2026-01-05': [row('AAA', 'x', 1, 10, 20, 'f1')], '2026-01-06': [row('AAA', 'y', 1, 10, 20, 'f2')], '2026-01-07': [] } }, l = daysOf({ ...files, open: ['2026-01-07', '2026-01-06'] });
+  assert.deepEqual(l.map(b => [b.title, b.open]), [['Nothing was filed so far', 1], ['Insiders bought $200 in 1 company so far', 1], ['Insiders bought $200 in 1 company', undefined]]); assert.deepEqual(daysOf(files).filter(b => 'open' in b), []);
+  const { readFileSync } = await import('node:fs'), collector = readFileSync(new URL('../scripts/stock-trends.mjs', import.meta.url), 'utf8'); assert.match(collector, /open: \[\.\.\.partial\]/); assert.match(collector, /whole = days\.filter\(b => !b\.open\)/); assert.doesNotMatch(collector, /feed(?:Xml|Json)\(days/);
+});
