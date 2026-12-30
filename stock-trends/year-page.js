@@ -3,7 +3,7 @@ import { fill, h, sends, toast } from '../assets/lib/dom.js';
 import { mount, niceTicks } from '../assets/lib/chart.js';
 import { loadData } from '../assets/lib/data.js';
 import { dataTable } from '../assets/lib/table.js';
-import { between, houseRows, letterOf, yearOf } from './year.js'; import { symbolOf } from './market.js';
+import { between, houseRows, letterOf, yearOf, yearsOf } from './year.js'; import { symbolOf } from './market.js';
 import { MOST, apart, sideBySide } from './compare.js'; import { tell } from './dial-page.js';
 import { degree, likeness } from './together.js'; import { preferYear } from './prices.js';
 
@@ -73,8 +73,8 @@ const byDay = (f, ticker) => Boolean(f?.closes) && Object.hasOwn(f.closes, symbo
  */
 export async function yearBox(ticker, { recent = null, last = 0, filed = true, also = [], find = async q => q, suggest = () => {}, changed = () => {}, known = () => true } = {}) {
   let f; try { f = await yearFile(ticker); } catch { return null; } if (!yearOf(f, ticker)) return null;
-  const years = [...new Set([f.weeks[0], f.weeks.at(-1)].map(d => d.slice(0, 4)))], [daily, ...house] = await Promise.all([once(TODAY).catch(() => null), ...years.map(y => once(`house/filings-${y}.json`).catch(() => null))]);
-  // A trade can be reported in the next year, and a report can be of the year before, so both files are read whole.
+  const years = yearsOf(f.weeks), [daily, ...house] = await Promise.all([once(TODAY).catch(() => null), ...years.map(y => once(`house/filings-${y}.json`).catch(() => null))]);
+  // A trade can be reported in the next year, and a report can be of the year before, so the files are read whole.
   const rows = houseRows(house, daily), y = yearOf(f, ticker, rows, recent), hot = y.list.filter(x => x.insiders || x.house), missing = house.some(x => !x); if (Math.abs(last / y.to.price - 1) < 0.002) y.to.price = last; if (!filed) for (const x of y.list) x.dark = false;
   const line = h('p', { class: 'yread' }), host = h('div'), rest = `${usd(y.from.price)} in the week to ${day(y.from.day)}, ${usd(y.to.price)} in the week to ${day(y.to.day)}: ${percent(y.change)}. Lowest of these weekly prices ${usd(y.low.price)}, highest ${usd(y.high.price)}.`, cuts = (Object.hasOwn(f.s || {}, symbolOf(ticker)) ? f.s[symbolOf(ticker)] : []).map(([d, k]) => ` A step on ${day(d)} was taken out as a ${k}-for-1 share split.`).join('');
   const read = i => { if (i == null) return fill(line, rest); const x = y.list[i]; fill(line, h('b', {}, x.price ? usd(x.price) : 'No price printed'), ` in the week to ${day(x.day)}`, said(x).map(s => [' · ', s])); }; read(null);

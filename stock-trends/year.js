@@ -16,6 +16,9 @@ export const daysBack = a => weeks(a.length).map(i => { for (let k = i; k > i - 
 /** The week a day belongs to: the first one that ends on it or later. -1 before the first week and after the last. */
 export function weekOf(ends, day) { if (!ends.length || day > ends.at(-1) || day <= shift(ends[0], -7)) return -1; return ends.findIndex(d => day <= d); }
 
+/** The years that a list of weeks touches, the first to the last. 52 weeks are a little longer than a year, so in the first days of January there are three. */
+export const yearsOf = ends => { const a = +ends[0].slice(0, 4); return Array.from({ length: +ends.at(-1).slice(0, 4) - a + 1 }, (_, i) => a + i); };
+
 /** The price of a week, or the nearest one within two months. */
 const near = (a, w) => { for (let k = 0; a && k < 9; k++) { const p = a[w - k] || a[w + k]; if (p > 0) return p; } return 0; };
 /** Trades whose price cannot be right: over four times the price of that week or under a quarter of it. Some filings give the whole amount as the price of one share. When two filings agree on the distance, it is the scale of the share that has changed, as after a split. */
