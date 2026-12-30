@@ -582,19 +582,6 @@ DESCRIPTION:St. Gerasimos Greek Orthodox Church
 URL:https://stgerasimos.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1xgfu03-lmn9zd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270213T203000Z
-DTEND:20270214T000000Z
-SUMMARY:Matins and Divine Liturgy | The Lord's Day Sunday
-DESCRIPTION:Bilingual Booklets here: https://dcs.goarch.org/goa/dcs/servic
- esindex.html 1. Go to the index and pick the date. 2. Pick the service...
-  e.g. Vespers\, Matins\, Liturgy... 3. Pick the bilingual option... GR-EN
-  View 4. Sometimes there are various versions... norma\nGreek Orthodox Ch
- ristian Church of Saint George
-URL:https://www.stgeorgerosebay.org.au/
-END:VEVENT
-BEGIN:VEVENT
 UID:1fv6i7u-iqm42s@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270227T230000Z

@@ -6,17 +6,6 @@ X-WR-CALNAME:Greek events: New York
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1hypd09-se94j1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261230T151700Z
-DTEND:20261230T171700Z
-SUMMARY:Gospel Reading: Mark
-DESCRIPTION:Gospel Reading: Mark 10:17-27\nSaint Demetrios Greek Orthodox 
- Church\nThe organizer gave no end time. The two hours are a guess.
-URL:http://www.goarch.org/chapel/lectionary?type=G&code=256&event=826&date
- =12/30/2026
-END:VEVENT
-BEGIN:VEVENT
 UID:lcy9vq-1bktkqr@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261230T153000Z
