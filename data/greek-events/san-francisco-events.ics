@@ -141,17 +141,6 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral
 URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:13yjkg8-iyrl2j@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270220
-DTEND;VALUE=DATE:20270221
-SUMMARY:FDF Post-View & Crab Feed
-LOCATION:Kosturos Hall\, 999 Brotherhood Way\, San Francisco
-DESCRIPTION:Cheering on our dancers\, with dinner\nHoly Trinity Greek Orth
- odox Church
-URL:https://www.holytrinitysf.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:zjnljb-1666399@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270227T030000Z
@@ -160,6 +149,17 @@ SUMMARY:Senior Goya Glendi
 LOCATION:Oakland Room
 DESCRIPTION:Greek Orthodox Church of the Ascension
 URL:https://www.ascensioncathedral.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:15wgsb1-kcplje@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:FDF Post-View & Crab Feed
+LOCATION:Kosturos Hall\, 999 Brotherhood Way\, San Francisco
+DESCRIPTION:Cheering on our dancers\, with dinner\nHoly Trinity Greek Orth
+ odox Church
+URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:w4e940-nuxo91@greek-community-events

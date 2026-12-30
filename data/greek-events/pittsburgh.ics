@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Pittsburgh
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:jfrqwb-xn9z6t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261229T233000Z
-DTEND:20261230T013000Z
-SUMMARY:Adult Fellowship & Fitness Pickleball
-DESCRIPTION:Holy Cross Greek Orthodox Church
-URL:https://holycrosspgh.org/event/adult-fellowship-fitness-pickleball-22/
-END:VEVENT
-BEGIN:VEVENT
 UID:psc7py-251arb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T220000Z
@@ -554,15 +545,6 @@ DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ki5txf-p9smrg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270110T143000Z
-DTEND:20270110T160000Z
-SUMMARY:Divine Liturgy
-DESCRIPTION:Holy Cross Greek Orthodox Church
-URL:https://holycrosspgh.org/event/divine-liturgy-52
-END:VEVENT
-BEGIN:VEVENT
 UID:1ki5txf-1wf2vow@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T143000Z
@@ -601,6 +583,18 @@ DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:42ysyg-1a1ll5v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T170000Z
+DTEND:20270110T180000Z
+SUMMARY:Philoptochos Xmas Luncheon
+LOCATION:Olives & Peppers\, 833 Harrison City Rd\, Trafford\, PA 15085\, U
+ SA
+DESCRIPTION:Philoptochos and friends Christmas Luncheon\nPresentation of C
+ hrist Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:mjyavj-1y2p2uv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270113T230000Z
@@ -617,6 +611,17 @@ DTEND:20270114T000000Z
 SUMMARY:Small Paraklesis
 DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uzb2yy-1nk6h2b@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T233000Z
+DTEND:20270114T003000Z
+SUMMARY:Adult Religious Education
+LOCATION:Olympia Banquet Facility\, 1575 Electric Ave\, East Pittsburgh\, 
+ PA 15112\, USA
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:qd6yc1-148q78m@greek-community-events
@@ -933,6 +938,17 @@ DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:17mbrfp-1v4dzqc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270127T233000Z
+DTEND:20270128T003000Z
+SUMMARY:Adult Religious Education
+LOCATION:Olympia Banquet Facility\, 1575 Electric Ave\, East Pittsburgh\, 
+ PA 15112\, USA
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:bkbfjo-1axhwh0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T133000Z
@@ -1238,6 +1254,15 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270210T230000Z
 DTEND:20270211T000000Z
 SUMMARY:Small Paraklesis
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1n0t7qp-b2naq6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270213T230000Z
+DTEND:20270214T003000Z
+SUMMARY:9th Hour\, Great Vespers & Small Compline
 DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
 END:VEVENT

@@ -427,6 +427,15 @@ DESCRIPTION:Saint Basil the Great Greek Orthodox Church
 URL:https://www.stbasilstx.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:aarxkk-1s5dq4k@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270530
+SUMMARY:HEP End-of-Year Celebration
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:ros1kr-19nwba4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20271007

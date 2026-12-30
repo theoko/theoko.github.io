@@ -1010,13 +1010,14 @@ DESCRIPTION:Other calendars say 13:00 (Annunciation Greek Orthodox Church\
 URL:https://stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:on4odp-1ju9zhz@greek-community-events
+UID:hfi5ue-vocz08@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270411T193000Z
-DTEND:20270411T203000Z
+DTSTART:20270411T190000Z
+DTEND:20270411T200000Z
 SUMMARY:Chicago: Greek Independence Day Parade
-DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
+DESCRIPTION:Other calendars say 14:30 (Holy Taxiarhai and Saint Haralambos
+  Greek Orthodox Church).\nThe Greek Orthodox Church of Saint Demetrios
+URL:https://www.saintdemetrioselmhurst.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:200xb4-6zcrus@greek-community-events

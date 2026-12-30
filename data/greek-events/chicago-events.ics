@@ -6,30 +6,10 @@ X-WR-CALNAME:Greek events: Chicago
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:feb037-10gvs15@greek-community-events
+UID:1mserpv-4owa2x@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261229T180000Z
-DTEND:20261229T200000Z
-SUMMARY:Senior Synaxis Christmas Party (to be confirmed)
-DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
-URL:https://www.ascensiongoc.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:gh9cay-1cc14wd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261229T220000Z
-DTEND:20261230T000000Z
-SUMMARY:Family Outreach: Christmas Caroling
-DESCRIPTION:FAMILY OUTREACH: CHRISTMAS CAROLING 4 p.m. – 6 p.m. (Greek A
- merican Rehabilitation & Care Centre\, 220 N. 1st St.\, Wheeling\, IL 600
- 90)\nSaint Demetrios Greek Orthodox Church
-URL:https://www.stdemetrioschicago.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:3j94lh-179ypen@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261230T160000Z
-DTEND:20261230T200000Z
+DTSTART:20261230T220000Z
+DTEND:20261231T030000Z
 SUMMARY:Prosphoro Workshop
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
@@ -168,6 +148,17 @@ DTEND:20270109T190000Z
 SUMMARY:Pythagoras Greek School & Vasilopita Cutting
 DESCRIPTION:Saint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pc48ed-1jgwkek@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T190000Z
+DTEND:20270109T220000Z
+SUMMARY:Metropolis of Chicago Vasilopita Celebration
+LOCATION:Saints Constantine & Helen Greek Orthodox Church\, 11025 S Robert
+ s Rd\, Palos Hills\, IL 60465\, USA
+DESCRIPTION:More information\nSaint George Greek Orthodox Church
+URL:https://www.stgeorgechicago.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:146u4p0-1qbw1md@greek-community-events
@@ -471,6 +462,15 @@ DTEND:20270124T191500Z
 SUMMARY:Godparent Sunday Luncheon
 DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14g4ybk-hspsdm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T173000Z
+DTEND:20270124T203000Z
+SUMMARY:Vivian's Retirement Lunch
+DESCRIPTION:Saint Andrew's Greek Orthodox Church
+URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ha56uo-16a14tx@greek-community-events
@@ -1215,13 +1215,14 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:xu6bqd-1ju9zhz@greek-community-events
+UID:zi73e6-vocz08@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270411T193000Z
-DTEND:20270411T203000Z
+DTSTART:20270411T190000Z
+DTEND:20270411T200000Z
 SUMMARY:Greek Independence Day Parade
-DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
+DESCRIPTION:Other calendars say 14:30 (Holy Taxiarhai and Saint Haralambos
+  Greek Orthodox Church).\nThe Greek Orthodox Church of Saint Demetrios
+URL:https://www.saintdemetrioselmhurst.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1rzijjb-67wzdp@greek-community-events
@@ -1692,6 +1693,15 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270528T150000Z
 DTEND:20270528T160000Z
 SUMMARY:HOPE Group - Last Session & Summer Picnic
+DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
+URL:https://www.ascensiongoc.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:13ghico-1c25l6p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270531
+SUMMARY:Jr. Olympics
 DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT

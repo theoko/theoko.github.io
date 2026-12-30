@@ -6,26 +6,6 @@ X-WR-CALNAME:Greek events: New York
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1b77hfd-1x3a72i@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261229T180000Z
-DTEND:20261229T183000Z
-SUMMARY:Fr Evan - Holy Communion ES
-LOCATION:111 Main St Norwalk\, CT\, United States
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationofstamford.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:2tvl0q-19dqcb2@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261230T220000Z
-DTEND:20261231T000000Z
-SUMMARY:Worship Schedule
-DESCRIPTION:The Greek Orthodox Church of Our Saviour\nThe organizer gave n
- o end time. The two hours are a guess.
-URL:https://www.gocoos.org/worship-schedule/wschedule/
-END:VEVENT
-BEGIN:VEVENT
 UID:1nf588-mby9ie@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T150000Z
@@ -221,13 +201,13 @@ DESCRIPTION:The Metropolitan Cathedral of Saint John The Theologian
 URL:https://www.stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:l00gyh-1ivfceq@greek-community-events
+UID:kpxprj-1smw9jf@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270110T170000Z
-DTEND:20270110T183000Z
+DTSTART:20270110T171500Z
+DTEND:20270110T181500Z
 SUMMARY:Vasilopita cutting
-DESCRIPTION:Holy Trinity Saint Nicholas Greek Orthodox Church
-URL:https://htsngoc.org/our-calendar/
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
+URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1hq7b8q-1hh0d2q@greek-community-events

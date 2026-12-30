@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Cleveland
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:5keigk-1q98szs@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261229
-DTEND;VALUE=DATE:20261230
-SUMMARY:Annunciation Day at Papa Gyro
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationakron.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1gf6mte-qqptcs@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T133000Z
@@ -1343,6 +1334,24 @@ DTEND:20270213T010000Z
 SUMMARY:Fish Fry Begins
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:dhbl1i-vu9g5n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270213T220000Z
+DTEND:20270213T230000Z
+SUMMARY:Vespers
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:nuh0jz-14m8vb8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270213T220000Z
+DTEND:20270213T230000Z
+SUMMARY:Vespers (& Confessions)
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
+URL:https://www.stsconstantine.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:14ebk22-rrxzyn@greek-community-events

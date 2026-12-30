@@ -377,6 +377,19 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:kz36wc-16y4ntb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:☦️ Eve of the Theophany of Our Lord and Saviour Jesus Christ
+DESCRIPTION:Saints\, Feasts\, and Readings for 01/05/2027 Saints and Feast
+ s: Eve of the Theophany of Our Lord and Saviour Jesus Christ\; Martyrs Th
+ eopemptus and Theonas\; Syncletiki of Alexandria\; Gregory of Akrita\; Ap
+ ollinaria of Egypt Strict Fast Epistle Reading: I Corinthi\nAnnunciation 
+ Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:kz36wc-tnt570@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270105
@@ -435,15 +448,6 @@ DTEND:20270106T010000Z
 SUMMARY:Theophany Eve Vesperal Liturgy with Agismos/Blessing of the Water
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:6m0nen-d3qyty@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270105T230000Z
-DTEND:20270106T003000Z
-SUMMARY:Vesperal Liturgy w/ Blessing of Waters
-DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1vcr2mu-1fhuxpe@greek-community-events
