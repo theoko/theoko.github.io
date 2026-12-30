@@ -5,7 +5,7 @@ Newest first.
 ## 4.83.0 (2026-12-30)
 
 - Stock Trends: the Fed funds rate, unemployment, inflation, the futures positions and the largest federal contracts are collected every day. The pages show them at once and also when the source does not answer. A copy that is older than 40 hours is said to be old, with its date. On the morning of a release the new month is there within the hour.
-- The contracts of the Department of Defense are published 90 days late, and the page says so.
+- Most contracts of the Department of Defense are published 90 days late, and the page says so.
 - When CNN does not answer, the start page, the overview and the brief show the S&P 500 by the closing prices of SPY, its largest fund, and say so.
 - A tab that stays open takes over newer data on every page. The start page, the brief, the overview, the page where buyers agree, the put finder and the contracts kept their old numbers before. What somebody has typed or chosen stays, and so do the cards they opened and the order they gave a table. While somebody writes in a field the page waits.
 - In the put finder a bid belongs to one put. After another strike or date the field is empty.

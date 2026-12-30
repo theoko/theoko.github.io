@@ -117,7 +117,7 @@ async function renewContracts() {
 }
 function drawContracts(host, rows, between, like) {
   fill(host, dataTable([{ h: 'Recipient', v: r => r.name, c: r => h('span', { class: 'wide', style: 'display:inline-block' }, title(r.name)) }, { h: 'Award total', v: r => r.amount, c: r => compact(r.amount), r: true }, { h: 'Agency', v: r => r.agency, c: r => h('span', { class: 'wide', style: 'display:inline-block' }, r.agency) }, { h: 'What for', v: r => r.what, c: r => h('span', { class: 'wide small', style: 'display:inline-block' }, r.what) }, { h: 'Start date', v: r => r.start }, { h: 'Award', v: r => r.id, c: r => link('https://www.usaspending.gov/award/' + encodeURIComponent(r.id), 'Open') }], rows, { sort: 1, empty: 'No contract matches. Try a longer period or part of the name.', like }),
-    h('p', { class: 'muted small' }, `The ${MOST} largest contracts that were signed or changed between ${between}. The amount is the total over the life of the contract, not the spending in the period. Those of the Department of Defense are published 90 days late.`));
+    h('p', { class: 'muted small' }, `The ${MOST} largest contracts that were signed or changed between ${between}. The amount is the total over the life of the contract, not the spending in the period. Most of those of the Department of Defense are published 90 days late.`));
 }
 $('#kform').onsubmit = contracts;
 
