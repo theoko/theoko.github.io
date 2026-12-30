@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 4.81.1 (2026-12-30)
+
+- Nothing changes on the pages. Between two filings runs no machine waits any more: GitHub's own timer holds the next one back (`next-run.yml`, with the environments `wait-12`, `wait-45` and `wait-300`). On 28 and 29 December that waiting took 2,328 of the 3,388 machine minutes of this repository
+- The runs no longer stop on Friday night until something starts them again. They wait until Monday at 6 a.m. New York time
+- A next run that GitHub does not accept at once is tried five times, and then the run fails where it can be seen
+
 ## 4.81.0 (2026-12-27)
 
 - Supportbot puts two to six papers side by side: quotes for a job, job offers, leases, loans or memberships, in English and in Greek. Each has a column with its price, dates and terms, and the sentence that says it.
