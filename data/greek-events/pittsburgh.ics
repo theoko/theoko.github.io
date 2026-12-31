@@ -129,6 +129,15 @@ DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:aymnk0-nsnyoa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T000000Z
+DTEND:20270103T010000Z
+SUMMARY:Quick Confessions
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:qafh3f-13fxd67@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270103
@@ -480,6 +489,15 @@ DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1gu1fep-1por8qn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T010000Z
+SUMMARY:Quick Confessions
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:y1s536-mdsd5k@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270110
@@ -543,6 +561,15 @@ DTEND:20270110T150000Z
 SUMMARY:Orthros
 DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ki5txf-p9smrg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T143000Z
+DTEND:20270110T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Cross Greek Orthodox Church
+URL:https://holycrosspgh.org/event/divine-liturgy-52
 END:VEVENT
 BEGIN:VEVENT
 UID:1ki5txf-1wf2vow@greek-community-events
@@ -624,11 +651,30 @@ DESCRIPTION:Presentation of Christ Greek Orthodox Church
 URL:https://www.ypapanti.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:8th3yn-1l4exk6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T140000Z
+DTEND:20270116T160000Z
+SUMMARY:Spanakopita 9am-4pm
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral\nThe organizer gave no en
+ d time. The two hours are a guess.
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:qd6yc1-148q78m@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270116T230000Z
 DTEND:20270117T003000Z
 SUMMARY:9th Hour\, Great Vespers & Small Compline
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1s9vkm1-2fkjor@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T010000Z
+SUMMARY:Quick Confessions
 DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
 END:VEVENT
@@ -816,6 +862,15 @@ DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:hhqb9h-2dbl17@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T010000Z
+SUMMARY:Quick Confessions
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:33nlmg-ffwi5k@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T131500Z
@@ -976,6 +1031,15 @@ DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1sowget-i8uorz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T010000Z
+SUMMARY:Quick Confessions
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:12s5xd3-qvr3e6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270131
@@ -1080,11 +1144,11 @@ DESCRIPTION:Presentation of Christ Greek Orthodox Church
 URL:https://www.ypapanti.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:ndk0uh-mrq08l@greek-community-events
+UID:vx2ap1-1fwa15o@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270202T134500Z
+DTSTART:20270202T143000Z
 DTEND:20270202T150000Z
-SUMMARY:Matins
+SUMMARY:Blessing of the Altar
 DESCRIPTION:Presentation of Christ Greek Orthodox Church
 URL:https://www.ypapanti.net/
 END:VEVENT
@@ -1160,6 +1224,15 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270206T230000Z
 DTEND:20270207T003000Z
 SUMMARY:9th Hour\, Great Vespers & Small Compline
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pp3xzr-73p19@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T000000Z
+DTEND:20270207T010000Z
+SUMMARY:Quick Confessions
 DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
 END:VEVENT
@@ -1267,11 +1340,96 @@ DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:e0stsy-qizlif@greek-community-events
+UID:p1orwd-1vf5n77@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T000000Z
+DTEND:20270214T010000Z
+SUMMARY:Quick Confessions
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ty9500-b67pq8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T131500Z
+DTEND:20270214T134500Z
+SUMMARY:Orthros
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1cyklgi-o274c6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T143000Z
+SUMMARY:Matins
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:11d7rjx-aov6c5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T143000Z
+SUMMARY:Orthros
+LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
+  15003\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11d7rjx-45z9v3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i8o9rc-14qzw2z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T143000Z
+DTEND:20270214T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i8o9rc-zln5fk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T143000Z
+DTEND:20270214T150000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uapp01-526wnc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T143000Z
+DTEND:20270214T163000Z
+SUMMARY:Liturgy
+LOCATION:Holy Trinity Greek Orthodox Church 2930 Beaver Rd\, Ambridge\, PA
+  15003\, United States
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.htgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:g30i6h-1p609r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T150000Z
+DTEND:20270214T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
+URL:https://www.theotokou.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qrbz56-qizlif@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270214T160000Z
 DTEND:20270214T170000Z
-SUMMARY:Feast Day Celebration
+SUMMARY:Panegyri (Feast Day) Celebration
 DESCRIPTION:Feast day (Name day) celebration at Olympia Hall after Divine 
  Liturgy. Performance by the Grecian Odyssey Dancers at Noon.\nPresentatio
  n of Christ Greek Orthodox Church

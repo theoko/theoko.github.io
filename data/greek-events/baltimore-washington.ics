@@ -6,16 +6,6 @@ X-WR-CALNAME:Greek events: Baltimore and Washington
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:16pu5ix-195yin6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261230T231500Z
-DTEND:20261231T003000Z
-SUMMARY:Commemoration of Our Venerable Mother Melania the Roman - Vesperal
-  Divine Liturgy
-DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
-URL:https://www.saintsophiadc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:w63pe1-x627vp@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T223000Z
@@ -348,6 +338,15 @@ DTSTART:20270105T130000Z
 DTEND:20270105T160000Z
 SUMMARY:Orthros\, Great Hours\, Vesperal Liturgy\, and Blessing of the Wat
  ers
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterpaul.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:26vzx3-knynni@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T133000Z
+DTEND:20270105T173000Z
+SUMMARY:Great Hours\, Vesperal Liturgy\, and Blessing of the Waters
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
 END:VEVENT
@@ -848,6 +847,15 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:s5icyf-7uqela@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T230000Z
+DTEND:20270115T000000Z
+SUMMARY:Great Vespers For The Circumcision Of The Lord
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:6lzw56-1yrjg1a@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270115T230000Z
@@ -1307,9 +1315,9 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:e7vfzj-ymqcza@greek-community-events
+UID:nq2ha9-rc1bmo@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270125T140000Z
+DTSTART:20270125T133000Z
 DTEND:20270125T160000Z
 SUMMARY:Orthros & Divine Liturgy for St. Gregory the Theologian
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
@@ -1391,15 +1399,6 @@ DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:q0jtbm-8v7sbe@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270130T133000Z
-DTEND:20270130T160000Z
-SUMMARY:Orthros & Divine Liturgy for the Three Hierarchs
-DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
-URL:https://www.stspeterpaul.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:12dodf0-1ifcue6@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T133000Z
@@ -1407,6 +1406,15 @@ DTEND:20270130T143000Z
 SUMMARY:Orthros: Feast of the Three Hierarchs
 DESCRIPTION:Greek Orthodox Church of Saint George
 URL:https://stgeorge.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:o48s64-ae4i3o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T140000Z
+DTEND:20270130T160000Z
+SUMMARY:Orthros & Divine Liturgy for the Three Hierarchs
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:15mo598-jmsxqy@greek-community-events
@@ -1567,16 +1575,6 @@ DTEND:20270202T000000Z
 SUMMARY:Vespers for the Meeting of our Lord
 DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:qvlboz-xnlauv@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270201T230000Z
-DTEND:20270202T000000Z
-SUMMARY:Vespers for the Presentation of the Lord into the Temple
-LOCATION:Cathedral-2-Church (900)
-DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
-URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:yke4z2-1haiugu@greek-community-events
@@ -1921,15 +1919,6 @@ DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
-UID:1najork-1eekfoq@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270208T133000Z
-DTEND:20270208T160000Z
-SUMMARY:Orthros & Divine Liturgy for St. Theodore the Commander
-DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
-URL:https://www.stspeterpaul.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:3ukidm-1nnu1ov@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270208T140000Z
@@ -1937,6 +1926,15 @@ DTEND:20270208T150000Z
 SUMMARY:Orthros
 DESCRIPTION:Saint Theodore Church
 URL:https://sttheodores.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ul8q46-1cf5gj8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270208T140000Z
+DTEND:20270208T160000Z
+SUMMARY:Orthros & Divine Liturgy for St. Theodore the Commander
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:1oi4egt-t9cjve@greek-community-events
@@ -2058,6 +2056,128 @@ DESCRIPTION:Vespers is an early evening service\, and the first of the Dai
  ly Cycle of services in the Orthodox Church. It lasts approximately 45 mi
  nutes to an hour.\nSaints Peter and Paul Greek Orthodox Church
 URL:https://www.stspeterpaul.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:f51bns-1p9pz7a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T130000Z
+DTEND:20270214T163000Z
+SUMMARY:Orthros 8am / Divine Liturgy 9:30am
+LOCATION:Cathedral-2-Church (900)
+DESCRIPTION:Cathedral of the Annunciation Greek Orthodox Church
+URL:https://www.annunciationbaltimore.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11d7rjx-1g834yv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Greek Orthodox Church of Saint George
+URL:https://stgeorge.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11d7rjx-12wafmj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterpaul.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:h1zl7e-lnaxi2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T170000Z
+SUMMARY:Sunday of the Canaanite
+DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
+URL:https://www.saintsophiadc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v1pko9-1ozorrg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T134500Z
+DTEND:20270214T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://www.saint-katherines.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fijds3-m30gjm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T134500Z
+DTEND:20270214T170000Z
+SUMMARY:Orthros/'Oρθρος Divine Liturgy/ Θεία Λειτουργία
+LOCATION:St. Nicholas Greek Orthodox Church\, 520 South Ponca Street\, Bal
+ timore\, Md. 21224
+DESCRIPTION:Orthros/'Oρθρος\nSaint Nicholas Greek Orthodox Church
+URL:https://stnicholasmd.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1arl44t-1ur4y12@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T140000Z
+DTEND:20270214T153000Z
+SUMMARY:Church - Orthros
+DESCRIPTION:Saint Theodore Church
+URL:https://sttheodores.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rdjnfv-zxu90x@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T140000Z
+DTEND:20270214T150000Z
+SUMMARY:Orthros
+DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
+ xChurch\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:51ftkx-9r1h0i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T143000Z
+DTEND:20270214T160000Z
+SUMMARY:Divine Liturgy: Sunday of the Cannanite
+DESCRIPTION:Greek Orthodox Church of Saint George
+URL:https://stgeorge.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:g30i6h-1aievfg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T150000Z
+DTEND:20270214T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://www.saint-katherines.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:g30i6h-ta40bz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T150000Z
+DTEND:20270214T170000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:http://www.youtube.com/c/SaintsConstantineandHelenGreekOrthodo
+ xChurch\nSaints Constantine and Helen Greek Orthodox Church
+URL:https://www.schgochurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:g30i6h-1epalln@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T150000Z
+DTEND:20270214T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saints Peter and Paul Greek Orthodox Church
+URL:https://www.stspeterpaul.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v8mab5-1s8yozf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T153000Z
+DTEND:20270214T170000Z
+SUMMARY:Church - Liturgy
+DESCRIPTION:Saint Theodore Church
+URL:https://sttheodores.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:pw0wfe-vnn0l@greek-community-events

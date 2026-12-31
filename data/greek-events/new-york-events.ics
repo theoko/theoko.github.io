@@ -6,6 +6,15 @@ X-WR-CALNAME:Greek events: New York
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
+UID:g0de1t-1ojt862@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T050000Z
+DTEND:20270101T045900Z
+SUMMARY:New Year’s Eve: Open 10am-3pm
+DESCRIPTION:St. Nicholas Greek Orthodox Church
+URL:https://stnicholaswtc.org/event/new-years-eve-open-10am-3pm/
+END:VEVENT
+BEGIN:VEVENT
 UID:1nf588-mby9ie@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T150000Z
@@ -150,7 +159,7 @@ BEGIN:VEVENT
 UID:15164z3-15hs3ce@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270109T170000Z
-DTEND:20270109T210000Z
+DTEND:20270109T200000Z
 SUMMARY:St Anna's Philoptochos Vasilopita luncheon- HR
 DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
@@ -309,6 +318,15 @@ DTEND:20270118T210000Z
 SUMMARY:Fr Evan - Cereset
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:147e7l4-1fyhjo7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270119T220000Z
+DTEND:20270120T001500Z
+SUMMARY:Greek to Go
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
+URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:14ifzam-1i9jeud@greek-community-events

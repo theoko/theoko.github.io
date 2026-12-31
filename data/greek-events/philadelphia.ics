@@ -81,6 +81,24 @@ DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1h81ob6-45491w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T160000Z
+DTEND:20270102T170000Z
+SUMMARY:Boys Playoff at Cherry Hill
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywilmington.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wn5tvm-136vmjb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T210000Z
+DTEND:20270102T220000Z
+SUMMARY:Boys JV Game at Cherry Hill
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywilmington.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:6o5360-17gbm7m@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270102T213000Z
@@ -193,6 +211,42 @@ SUMMARY:Memorial
 DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
  time. The two hours are a guess.
 URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4zfvod-4qan7l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T193000Z
+DTEND:20270103T203000Z
+SUMMARY:Girls - StLuke v StDemetri
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywilmington.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fgclhn-1xaogx0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T204500Z
+DTEND:20270103T214500Z
+SUMMARY:Boys - StLuke v HTEggy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywilmington.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:fobx1v-66thkd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T220000Z
+DTEND:20270103T230000Z
+SUMMARY:Girls - #1Wilm v TBD
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywilmington.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1o1t8kt-144cpjc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T231500Z
+DTEND:20270104T001500Z
+SUMMARY:Boys - UpperDarby v TBD
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywilmington.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1wgu35s-1hv3a78@greek-community-events
@@ -375,6 +429,15 @@ SUMMARY:Divine Liturgy
 DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
  time. The two hours are a guess.
 URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:yi67z9-hz6w11@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:AHEPA Taverna Night
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:106bng1-vblzfb@greek-community-events
@@ -1283,6 +1346,15 @@ DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
 URL:https://evangelismosbustleton.pa.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1gpo2yw-152ox6z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Saint Anthimos FeastDay
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:ukcfnx-152ox6z@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270214
@@ -1290,6 +1362,71 @@ DTEND;VALUE=DATE:20270215
 SUMMARY:Souper Bowl Sunday
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mc2tmq-khivux@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T153000Z
+SUMMARY:MATINS
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
+URL:https://www.anngoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11d7rjx-q6xkic@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
+URL:https://evangelismosbustleton.pa.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11d7rjx-pltili@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:15lbir-rcsmkn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T134500Z
+DTEND:20270214T163000Z
+SUMMARY:Orthros and Divine Liturgy
+DESCRIPTION:Saint Sophia Greek Orthodox Church
+URL:https://www.saintsophiachurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i8o9rc-vtlu75@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T143000Z
+DTEND:20270214T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Evangelismos of Theotokos Greek Orthodox Church
+URL:https://evangelismosbustleton.pa.goarch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i8o9rc-74gxjv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T143000Z
+DTEND:20270214T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i8o9rc-exyk64@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T143000Z
+DTEND:20270214T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
+ time. The two hours are a guess.
+URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:185dbem-noojv5@greek-community-events
@@ -1873,6 +2010,15 @@ UID:17g8u-rpzgqg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270529
 DTEND;VALUE=DATE:20270530
+SUMMARY:Outdoor Olympics
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vgdipc-1wi7olm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
 SUMMARY:Outdoor Olympics
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehamilton.com/

@@ -126,17 +126,6 @@ DESCRIPTION:Saint Philip Greek Orthodox Church
 URL:https://www.stphilipnashua.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1qnw8t-bxqof1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270127T163000Z
-DTEND:20270127T180000Z
-SUMMARY:St. Gregory the Theologian Name Day Luncheon
-LOCATION:St Gregory the Theologian Greek Orthodox Church\, 1007 West St\, 
- Mansfield\, MA 02048\, USA
-DESCRIPTION:Saint Gregory The Theologian Church
-URL:https://www.saintgregorythetheologian.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:12cfu4g-2zjmng@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270130

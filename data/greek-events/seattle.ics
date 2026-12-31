@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Seattle
 X-WR-TIMEZONE:America/Los_Angeles
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1vblgq7-kytehw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261231T020000Z
-DTEND:20261231T030000Z
-SUMMARY:Paraklesis
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://stnicholastacoma.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:gxsygp-13gjauv@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T020000Z
@@ -617,6 +608,24 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270214T020000Z
 DTEND:20270214T033000Z
 SUMMARY:9th Hr\, Vespers & Small Compline (w/ PreCommunion Canon)
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11d7rjx-1k83cd2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T163000Z
+DTEND:20270214T180000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://stnicholastacoma.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:g30i6h-sw7dnm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T180000Z
+DTEND:20270214T193000Z
+SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Nicholas Greek Orthodox Church
 URL:https://stnicholastacoma.org/
 END:VEVENT

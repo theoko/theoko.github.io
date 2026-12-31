@@ -6,39 +6,6 @@ X-WR-CALNAME:Greek events: Phoenix
 X-WR-TIMEZONE:America/Phoenix
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1vcsn6h-1g9fa4t@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261230T143000Z
-DTEND:20261230T153000Z
-SUMMARY:Divine Liturgy - St. Anysia The Virgin-Martyr
-LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
- er\, AZ 85224\, USA
-DESCRIPTION:Saint Katherine Greek Orthodox Church
-URL:https://stkatherineaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:owrao3-mbnes9@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261231T013000Z
-DTEND:20261231T024500Z
-SUMMARY:Jesus Prayer Service
-LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
- er\, AZ 85224\, USA
-DESCRIPTION:Saint Katherine Greek Orthodox Church
-URL:https://stkatherineaz.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1ryp853-1o16cr5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261231T170000Z
-DTEND:20261231T190000Z
-SUMMARY:Retired Gentlemen’s Coffee
-DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
- nd time. The two hours are a guess.
-URL:https://holytrinityphx.org/events/retired-gentlemens-coffee-4/2026-12-
- 31/
-END:VEVENT
-BEGIN:VEVENT
 UID:1oxwt6u-1njzu69@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T000000Z
@@ -48,24 +15,25 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:12aa221-cwt0l4@greek-community-events
+UID:ibgthn-cwt0l4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T030000Z
-DTEND:20270101T050000Z
-SUMMARY:New Year’s Eve Party
-DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
- nd time. The two hours are a guess.
-URL:https://holytrinityphx.org/events/new-years-eve-party/
+DTEND:20270101T065500Z
+SUMMARY:New Year's Eve Party
+LOCATION:Whole Campus
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:fwrtkj-1w0idgy@greek-community-events
+UID:16iceq4-1w0idgy@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T150000Z
-DTEND:20270101T170000Z
-SUMMARY:Orthros
-DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
- nd time. The two hours are a guess.
-URL:https://holytrinityphx.org/events/orthros-31/
+DTEND:20270101T160000Z
+SUMMARY:Matins
+LOCATION:Holy Trinity Greek Orthodox Cathedral\, 1973 E Maryland Ave\, Pho
+ enix\, AZ 85016\, USA
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1o3w43-1kedkdy@greek-community-events
@@ -84,9 +52,10 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270101T160000Z
 DTEND:20270101T180000Z
 SUMMARY:Divine Liturgy
-DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
- nd time. The two hours are a guess.
-URL:https://holytrinityphx.org/events/divine-liturgy-50/
+LOCATION:Holy Trinity Greek Orthodox Cathedral\, 1973 E Maryland Ave\, Pho
+ enix\, AZ 85016\, USA
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:8c3n8n-il7wu3@greek-community-events
@@ -100,6 +69,15 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1xm4y9u-1f8ftjr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T150000Z
+DTEND:20270102T210000Z
+SUMMARY:OPA Hike
+DESCRIPTION:Need details\nHoly Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:dyu4im-2mpz7s@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T000000Z
@@ -107,6 +85,15 @@ DTEND:20270103T010000Z
 SUMMARY:Great Vespers
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:dyu4im-y7t7of@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T000000Z
+DTEND:20270103T010000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1oizpq8-6soimw@greek-community-events
@@ -131,6 +118,15 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1vfkv7z-1bver8u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T151500Z
+DTEND:20270103T161500Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1561xhe-mk0ene@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T151500Z
@@ -140,6 +136,15 @@ LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
  er\, AZ 85224\, USA
 DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1h6xubj-1d8det6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T163000Z
+DTEND:20270103T183000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1h6xubj-80wsr2@greek-community-events
@@ -165,6 +170,35 @@ DESCRIPTION:Weekly Sermons - http://assumptionaz.org/sermons/ www.assumpti
 URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1c8bf3k-a6nkrw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T181500Z
+DTEND:20270103T183000Z
+SUMMARY:Philoptochos Vasilopita Cutting
+LOCATION:Solea
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jjiyx7-1eetfr5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T183000Z
+DTEND:20270103T210000Z
+SUMMARY:Philoptochos-Vasilopita Auction
+LOCATION:Large hall
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16k3h6w-qb74cx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T184500Z
+DTEND:20270103T191500Z
+SUMMARY:St. Irene Philoptochos Vasilopita Sale
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:zaowe5-qb74cx@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T184500Z
@@ -173,6 +207,15 @@ SUMMARY:Vasilopita Cutting
 LOCATION:Community Center
 DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:10srxkw-1yyt5r2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T010000Z
+DTEND:20270105T020000Z
+SUMMARY:Royal Hours
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:g7fiso-1mu9gqa@greek-community-events
@@ -191,6 +234,15 @@ DTEND:20270105T170000Z
 SUMMARY:Great & Royal Hours of Theophany
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:21onpd-1c564h7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T160000Z
+DTEND:20270105T170000Z
+SUMMARY:Vesperal Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:aifzvb-vcdzik@greek-community-events
@@ -229,6 +281,15 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:9pyzrt-zzlzez@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T150000Z
+DTEND:20270106T160000Z
+SUMMARY:Matins
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:4u8b0u-1x0ll4t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T151500Z
@@ -236,6 +297,15 @@ DTEND:20270106T163000Z
 SUMMARY:Holy Theophany Orthros
 DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:h9wdyd-2rnkzq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T160000Z
+DTEND:20270106T180000Z
+SUMMARY:Divine Liturgy/Blessing of the Waters
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:15b2lp8-ybl88p@greek-community-events
@@ -274,6 +344,25 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1b06li-17xe9zd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T220000Z
+DTEND:20270107T021500Z
+SUMMARY:Junior Assemby
+LOCATION:Large hall
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16x0txm-3039tv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T013000Z
+DTEND:20270107T023000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1xm7ie5-ihnw27@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T013000Z
@@ -292,6 +381,24 @@ DTEND:20270107T160000Z
 SUMMARY:Matins
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:i2crk5-zs3rtk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T150000Z
+DTEND:20270107T160000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v82zls-1i36791@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T160000Z
+DTEND:20270107T170000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1m04njd-1u2lc3m@greek-community-events
@@ -319,6 +426,25 @@ DTEND:20270110T010000Z
 SUMMARY:Great Vespers
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q6njbz-1l13uu6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T000000Z
+DTEND:20270110T010000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14lwx0c-ndne25@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T010000Z
+DTEND:20270110T040000Z
+SUMMARY:Choir Holiday Party
+LOCATION:Small hall and Kitchen
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:7i09t5-1ldx1e9@greek-community-events
@@ -361,6 +487,24 @@ LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
  er\, AZ 85224\, USA
 DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:174tr0r-1xoy1f6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T151500Z
+DTEND:20270110T161500Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ki5txf-1j5ufiu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T163000Z
+DTEND:20270110T183000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ki5txf-1dk2f22@greek-community-events
@@ -406,6 +550,15 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1cqez2a-q68xd9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270114T013000Z
+DTEND:20270114T023000Z
+SUMMARY:Paraklesis to the Theotokos
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1hcvvup-1nv33j2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270115
@@ -439,6 +592,16 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1hc3hyg-gqt061@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T203000Z
+DTEND:20270117T050000Z
+SUMMARY:Metropolis Kids 'n' Cancer Event
+LOCATION:Large hall\, Lounge and Kitchen
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:nako7b-hpfq69@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T000000Z
@@ -446,6 +609,15 @@ DTEND:20270117T010000Z
 SUMMARY:Great Vespers
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:nako7b-dcbm8e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T000000Z
+DTEND:20270117T010000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:oeswe9-1jyb3yx@greek-community-events
@@ -470,6 +642,15 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:y0nr62-k66clv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T151500Z
+DTEND:20270117T161500Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ra1hsv-bb3yp3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T151500Z
@@ -479,6 +660,15 @@ LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
  er\, AZ 85224\, USA
 DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q3r606-w5ee5v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T163000Z
+DTEND:20270117T183000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1q3r606-awlfq7@greek-community-events
@@ -504,6 +694,28 @@ DESCRIPTION:Weekly Sermons - http://assumptionaz.org/sermons/ www.assumpti
 URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:dzqmea-ofwbuw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T150000Z
+DTEND:20270118T160000Z
+SUMMARY:Matins
+LOCATION:Holy Trinity Greek Orthodox Cathedral\, 1973 E Maryland Ave\, Pho
+ enix\, AZ 85016\, USA
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:emlwdc-aqrj1h@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270118T160000Z
+DTEND:20270118T180000Z
+SUMMARY:Divine Liturgy
+LOCATION:Holy Trinity Greek Orthodox Cathedral\, 1973 E Maryland Ave\, Pho
+ enix\, AZ 85016\, USA
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1soxdpf-9z0y7z@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270119T143000Z
@@ -511,6 +723,16 @@ DTEND:20270119T160000Z
 SUMMARY:Divine Liturgy - St. Macarius the Great
 DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15kbz9q-2d5cc5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T220000Z
+DTEND:20270121T021500Z
+SUMMARY:Junior Assemby
+LOCATION:Large hall
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:yk8s2p-1nfqkzf@greek-community-events
@@ -522,6 +744,24 @@ LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
  er\, AZ 85224\, USA
 DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:53u2o4-tqcg9z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T013000Z
+DTEND:20270121T023000Z
+SUMMARY:Paraklesis to the Theotokos
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:s395gd-1ho99v0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270121T150000Z
+DTEND:20270121T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1q6gxaq-a1xee7@greek-community-events
@@ -551,6 +791,16 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:7dugdn-286lfj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T160000Z
+DTEND:20270124T065500Z
+SUMMARY:Greek Dance Workshop & Lock In
+LOCATION:Whole Campus
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1k0ukzf-prph6h@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T000000Z
@@ -558,6 +808,15 @@ DTEND:20270124T010000Z
 SUMMARY:Great Vespers
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1k0ukzf-1jeog72@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T010000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1shg709-1e3av01@greek-community-events
@@ -582,6 +841,15 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:33nlmg-1eq6ln5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T151500Z
+DTEND:20270124T161500Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:qusk71-17jt0th@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270124T151500Z
@@ -591,6 +859,15 @@ LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
  er\, AZ 85224\, USA
 DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:199q1c-1ld3u11@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T163000Z
+DTEND:20270124T183000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:199q1c-htjw4h@greek-community-events
@@ -616,6 +893,16 @@ DESCRIPTION:Weekly Sermons - http://assumptionaz.org/sermons/ www.assumpti
 URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1wxojgs-oqd8ny@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T183000Z
+DTEND:20270124T200000Z
+SUMMARY:Soup and Salad- Dance fundraiser
+LOCATION:Large hall
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:4wik2z-166y1bg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270125T143000Z
@@ -623,6 +910,24 @@ DTEND:20270125T160000Z
 SUMMARY:Divine Liturgy - St. Gregory the Theologian
 DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wo87o9-ckg734@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T150000Z
+DTEND:20270125T160000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8368f8-48krx9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T160000Z
+DTEND:20270125T170000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1rc5z5s-55ift2@greek-community-events
@@ -636,6 +941,15 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:xoc37h-y4qq7e@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270128T013000Z
+DTEND:20270128T023000Z
+SUMMARY:Paraklesis to the Theotokos
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:3dg581-1wknmc3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270128T143000Z
@@ -645,6 +959,16 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:p5osdw-fgh1hp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270129T190000Z
+DTEND:20270129T220000Z
+SUMMARY:Baking-A. Touvannas
+LOCATION:Kitchen
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1e2tf4g-ss3wx5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T150000Z
@@ -652,6 +976,24 @@ DTEND:20270130T160000Z
 SUMMARY:Matins
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:177bl4f-modya2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T150000Z
+DTEND:20270130T160000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:tao0zm-bi65bj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T160000Z
+DTEND:20270130T170000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:13mwrk-gfbpcj@greek-community-events
@@ -670,6 +1012,15 @@ DTEND:20270130T170000Z
 SUMMARY:Liturgy
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vn2a2z-w543qm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T010000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1h58r1l-wseysh@greek-community-events
@@ -694,6 +1045,15 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1dowfnq-1k2u50z@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T151500Z
+DTEND:20270131T161500Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:146ezqf-1ooi0wf@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T151500Z
@@ -703,6 +1063,15 @@ LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
  er\, AZ 85224\, USA
 DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uj2szu-vndxv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T163000Z
+DTEND:20270131T183000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:uj2szu-u7twef@greek-community-events
@@ -726,6 +1095,15 @@ LOCATION:Assumption Greek Orthodox Church\, 8202 E Cactus Rd\, Scottsdale\
 DESCRIPTION:Weekly Sermons - http://assumptionaz.org/sermons/ www.assumpti
  onaz.org\nAssumption Greek Orthodox Church
 URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:122sgpz-13h4ifz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T180000Z
+DTEND:20270131T181500Z
+SUMMARY:Mary Louise Theodoropoulos- 3 years
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:4nnwbj-1rg1yo2@greek-community-events
@@ -755,6 +1133,24 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:7t1qlp-1qwg0mc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T150000Z
+DTEND:20270202T160000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mbowaw-o6xedt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T160000Z
+DTEND:20270202T170000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ihyis5-1i6ilsj@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270204T013000Z
@@ -766,6 +1162,15 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1xwo40-aajeqn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270204T013000Z
+DTEND:20270204T023000Z
+SUMMARY:Paraklesis to the Theotokos
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:4d2qfd-1o4u7ov@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270207T000000Z
@@ -773,6 +1178,15 @@ DTEND:20270207T010000Z
 SUMMARY:Great Vespers
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:4d2qfd-1avamqg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T000000Z
+DTEND:20270207T010000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:14ap2tr-1f2wqef@greek-community-events
@@ -797,6 +1211,15 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:oeqlb4-ewxtwp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T151500Z
+DTEND:20270207T161500Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1do7i2d-11l19q5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270207T151500Z
@@ -806,6 +1229,15 @@ LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
  er\, AZ 85224\, USA
 DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1drfdvc-1qfpkql@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T163000Z
+DTEND:20270207T183000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1drfdvc-2w0wu1@greek-community-events
@@ -873,6 +1305,15 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1ba10sc-15bvnn3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270211T013000Z
+DTEND:20270211T023000Z
+SUMMARY:Paraklesis to the Theotokos
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:b8i7wj-9atyu9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270214T000000Z
@@ -880,6 +1321,15 @@ DTEND:20270214T010000Z
 SUMMARY:Great Vespers
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:b8i7wj-1jz065y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T000000Z
+DTEND:20270214T010000Z
+SUMMARY:Great Vespers
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:p8jyld-1bmtat5@greek-community-events
@@ -893,6 +1343,79 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1bajtsp-exd1w8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T150000Z
+DTEND:20270214T161000Z
+SUMMARY:Matins
+LOCATION:Assumption Greek Orthodox Church\, 8202 E Cactus Rd\, Scottsdale\
+ , AZ 85260\, USA
+DESCRIPTION:Assumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ty9500-qliu9l@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T151500Z
+DTEND:20270214T161500Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tmxqd-v17cy5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T151500Z
+DTEND:20270214T163000Z
+SUMMARY:Orthros (Matins)
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i8o9rc-336j4d@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T163000Z
+DTEND:20270214T183000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i8o9rc-vus4uh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T163000Z
+DTEND:20270214T181500Z
+SUMMARY:Divine Liturgy
+LOCATION:Saint Katherine Greek Orthodox Church\, 2716 N Dobson Rd\, Chandl
+ er\, AZ 85224\, USA
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uapp01-ywg8zi@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T163000Z
+DTEND:20270214T181500Z
+SUMMARY:Liturgy
+LOCATION:Assumption Greek Orthodox Church\, 8202 E Cactus Rd\, Scottsdale\
+ , AZ 85260\, USA
+DESCRIPTION:Weekly Sermons - http://assumptionaz.org/sermons/ www.assumpti
+ onaz.org\nAssumption Greek Orthodox Church
+URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hfi3k2-7jehdt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270216T150000Z
+DTEND:20270217T000000Z
+SUMMARY:Voss Speros Event
+LOCATION:Whole Campus
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1aiesuh-1974r00@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270227
@@ -900,6 +1423,182 @@ DTEND;VALUE=DATE:20270228
 SUMMARY:Philoptochos Taverna Night: Celebration of Giving
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14ny53n-tp6se0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270227T190000Z
+DTEND:20270228T060000Z
+SUMMARY:AHEPA Awards Night Banquet
+LOCATION:Large hall\, Kitchen\, Bar/Lounge
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mw06i7-xicgte@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T010000Z
+DTEND:20270307T020000Z
+SUMMARY:Talent Show
+DESCRIPTION:Need times & location (Large hall?)\nHoly Trinity Greek Orthod
+ ox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c1z24z-tm5udv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Lent Starts
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fwpc15-1y4ta5q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Event for J. Constantine
+LOCATION:Small hall\, Bar & Lounge tentative need times
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q4z7zj-1z0ewiw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270328T183000Z
+DTEND:20270328T200000Z
+SUMMARY:Greek National Holiday Celebration-1821
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kj2fco-1hfezgm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270401T230000Z
+DTEND:20270402T040000Z
+SUMMARY:Philoptochos Event
+LOCATION:Large hall and Kitchen
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3h170t-1dzxkxw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270403T160000Z
+DTEND:20270403T220000Z
+SUMMARY:4F Lenten Retreat
+LOCATION:Whole Campus
+DESCRIPTION:Need details\nHoly Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zmwi2a-1xlp83y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270409T160000Z
+DTEND:20270409T200000Z
+SUMMARY:LBM Mother's Day Event
+LOCATION:Large hall
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:53qztr-frayqt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270410T150000Z
+DTEND:20270411T040000Z
+SUMMARY:OPA- Feed My Starving Children
+LOCATION:OPA Off site event
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9089vh-hfbqem@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270410T153000Z
+DTEND:20270410T230000Z
+SUMMARY:Living Orthodox Retreat
+LOCATION:Whole campus
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fwnuo2-qq9irh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270417T160000Z
+DTEND:20270417T210000Z
+SUMMARY:Sack Lunch Project
+LOCATION:Large hall
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:742xb1-1j9ybuj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T180000Z
+DTEND:20270425T200000Z
+SUMMARY:Palm Sunday Luncheon
+LOCATION:Whole Campus
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f685hp-1jj54tj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T150000Z
+DTEND:20270501T000000Z
+SUMMARY:Good Friday Retreat- Sunday School
+LOCATION:Whole Campus
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8usgle-i5p74n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270501T183000Z
+DTEND:20270501T200000Z
+SUMMARY:Little Lambs Easter Egg Hunt
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qqthg2-ivnsjj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270509T183000Z
+DTEND:20270509T200000Z
+SUMMARY:Mother's Day Luncheon
+DESCRIPTION:OPA need details\nHoly Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ailtwk-1kcdjfp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:OPA Glendi
+LOCATION:Whole Campus
+DESCRIPTION:Following Great Vespers\nHoly Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wqcll-utax3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270516T183000Z
+DTEND:20270516T200000Z
+SUMMARY:Graduation Sunday
+LOCATION:Large hall
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9g6g7t-waqno4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270523T180000Z
+DTEND:20270523T200000Z
+SUMMARY:AHEPA Sunday
+LOCATION:Large hall
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:4rozy8-usu7i4@greek-community-events

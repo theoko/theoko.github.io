@@ -25,6 +25,16 @@ DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.stspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:18y5107-1w9xf9u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T233000Z
+DTEND:20270104T013000Z
+SUMMARY:GOYA Ice Skating
+LOCATION:Liberty Station
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1899xuw-m4g909@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T020000Z

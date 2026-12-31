@@ -41,4 +41,13 @@ SUMMARY:St. John Chrysostom Oratorical Festival
 DESCRIPTION:Saint Anna Greek Orthodox Church
 URL:https://www.stannautah.org/
 END:VEVENT
+BEGIN:VEVENT
+UID:kq3cl4-dow7rv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T173000Z
+DTEND:20270430T220000Z
+SUMMARY:Youth Retreat
+DESCRIPTION:Saint Anna Greek Orthodox Church
+URL:https://www.stannautah.org/
+END:VEVENT
 END:VCALENDAR

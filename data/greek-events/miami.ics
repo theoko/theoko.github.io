@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Miami and Fort Lauderdale
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:wxeyrl-1p8tc4o@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261230T230000Z
-DTEND:20261231T003000Z
-SUMMARY:Paraklesis Service - Prayers for Rev. Fr. Theodore
-DESCRIPTION:Saint Andrew Greek Orthodox Church
-URL:https://standrewfl.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:kyuvrd-16n0vmg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T220000Z
@@ -59,6 +50,15 @@ DTEND:20270103T160000Z
 SUMMARY:Matins & Divine Liturgy
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehollywood.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:5ex48d-11rhiz1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T133000Z
+DTEND:20270103T144500Z
+SUMMARY:Orthros (Morning Prayers)
+DESCRIPTION:Saint Mark Greek Orthodox Church
+URL:https://saintmarkboca.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:11h9rem-1i7h2jh@greek-community-events
@@ -477,6 +477,47 @@ DTEND:20270214T004500Z
 SUMMARY:Great Vespers
 DESCRIPTION:Saint George Greek Orthodox Church
 URL:https://www.stgeorgehollywood.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wsuufk-wtg14t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T130000Z
+DTEND:20270214T160000Z
+SUMMARY:Matins & Divine Liturgy
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehollywood.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v1pko9-1m9q5ge@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T134500Z
+DTEND:20270214T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox 
+ Church
+URL:https://standrewfl.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v1pko9-1yj4qb3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T134500Z
+DTEND:20270214T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Join with Google Hangouts: https://plus.google.com/hangouts/_/
+ stdemetrios.org/orthros?hceid=c3RkZW1ldHJpb3Mub3JnX2NwcXB0ZGNxb3JkbnBzbDR
+ 0aXJhMTQ2NW1jQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20.9hhklouck10kd4b33oodem6g
+ 40&hs=121\nSaint Demetrios Greek Orthodox Church
+URL:https://stdemetrios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:g30i6h-1qxcrf2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T150000Z
+DTEND:20270214T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Join us via YouTube - Click HERE\nSaint Andrew Greek Orthodox 
+ Church
+URL:https://standrewfl.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:vup5jf-1j5d2ec@greek-community-events

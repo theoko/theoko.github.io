@@ -24,6 +24,16 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitywaterbury.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:7rpd6o-cihj13@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270101T150000Z
+DTEND:20270101T170000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Barbara Greek Orthodox Church\nThe organizer gave no end
+  time. The two hours are a guess.
+URL:https://www.saintbarbara.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ltbaq2-g588hs@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T150000Z
@@ -411,6 +421,33 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270210T230000Z
 DTEND:20270211T000000Z
 SUMMARY:Paraklesis
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v1pko9-9bbb5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T134500Z
+DTEND:20270214T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint George Greek Orthodox Cathedral
+URL:https://stgeorgecathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1psf7hy-1d909nl@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T134500Z
+DTEND:20270214T163000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitywaterbury.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jnakbs-1s0tfmw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T144500Z
+DTEND:20270214T164500Z
+SUMMARY:Divine Liturgy
 DESCRIPTION:Saint George Greek Orthodox Cathedral
 URL:https://stgeorgecathedral.org/
 END:VEVENT

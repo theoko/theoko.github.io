@@ -6,25 +6,52 @@ X-WR-CALNAME:Greek events: Phoenix
 X-WR-TIMEZONE:America/Phoenix
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1ryp853-1o16cr5@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261231T170000Z
-DTEND:20261231T190000Z
-SUMMARY:Retired Gentlemen’s Coffee
-DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
- nd time. The two hours are a guess.
-URL:https://holytrinityphx.org/events/retired-gentlemens-coffee-4/2026-12-
- 31/
-END:VEVENT
-BEGIN:VEVENT
-UID:12aa221-cwt0l4@greek-community-events
+UID:ibgthn-cwt0l4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T030000Z
-DTEND:20270101T050000Z
-SUMMARY:New Year’s Eve Party
-DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
- nd time. The two hours are a guess.
-URL:https://holytrinityphx.org/events/new-years-eve-party/
+DTEND:20270101T065500Z
+SUMMARY:New Year's Eve Party
+LOCATION:Whole Campus
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xm4y9u-1f8ftjr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T150000Z
+DTEND:20270102T210000Z
+SUMMARY:OPA Hike
+DESCRIPTION:Need details\nHoly Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c8bf3k-a6nkrw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T181500Z
+DTEND:20270103T183000Z
+SUMMARY:Philoptochos Vasilopita Cutting
+LOCATION:Solea
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:jjiyx7-1eetfr5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T183000Z
+DTEND:20270103T210000Z
+SUMMARY:Philoptochos-Vasilopita Auction
+LOCATION:Large hall
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:16k3h6w-qb74cx@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T184500Z
+DTEND:20270103T191500Z
+SUMMARY:St. Irene Philoptochos Vasilopita Sale
+DESCRIPTION:Saint Katherine Greek Orthodox Church
+URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:zaowe5-qb74cx@greek-community-events
@@ -37,6 +64,16 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1b06li-17xe9zd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T220000Z
+DTEND:20270107T021500Z
+SUMMARY:Junior Assemby
+LOCATION:Large hall
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1lj8z1c-1ln34hb@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270109
@@ -44,6 +81,16 @@ DTEND;VALUE=DATE:20270110
 SUMMARY:Philoptochos Membership Event
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14lwx0c-ndne25@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T010000Z
+DTEND:20270110T040000Z
+SUMMARY:Choir Holiday Party
+LOCATION:Small hall and Kitchen
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:4d42z0-1p913zx@greek-community-events
@@ -88,6 +135,75 @@ DESCRIPTION:Saint Katherine Greek Orthodox Church
 URL:https://stkatherineaz.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1hc3hyg-gqt061@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T203000Z
+DTEND:20270117T050000Z
+SUMMARY:Metropolis Kids 'n' Cancer Event
+LOCATION:Large hall\, Lounge and Kitchen
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:15kbz9q-2d5cc5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270120T220000Z
+DTEND:20270121T021500Z
+SUMMARY:Junior Assemby
+LOCATION:Large hall
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:7dugdn-286lfj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T160000Z
+DTEND:20270124T065500Z
+SUMMARY:Greek Dance Workshop & Lock In
+LOCATION:Whole Campus
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wxojgs-oqd8ny@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T183000Z
+DTEND:20270124T200000Z
+SUMMARY:Soup and Salad- Dance fundraiser
+LOCATION:Large hall
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:p5osdw-fgh1hp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270129T190000Z
+DTEND:20270129T220000Z
+SUMMARY:Baking-A. Touvannas
+LOCATION:Kitchen
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:122sgpz-13h4ifz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T180000Z
+DTEND:20270131T181500Z
+SUMMARY:Mary Louise Theodoropoulos- 3 years
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1hfi3k2-7jehdt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270216T150000Z
+DTEND:20270217T000000Z
+SUMMARY:Voss Speros Event
+LOCATION:Whole Campus
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1aiesuh-1974r00@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270227
@@ -95,6 +211,182 @@ DTEND;VALUE=DATE:20270228
 SUMMARY:Philoptochos Taverna Night: Celebration of Giving
 DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://assumptionaz.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:14ny53n-tp6se0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270227T190000Z
+DTEND:20270228T060000Z
+SUMMARY:AHEPA Awards Night Banquet
+LOCATION:Large hall\, Kitchen\, Bar/Lounge
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1mw06i7-xicgte@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T010000Z
+DTEND:20270307T020000Z
+SUMMARY:Talent Show
+DESCRIPTION:Need times & location (Large hall?)\nHoly Trinity Greek Orthod
+ ox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c1z24z-tm5udv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Lent Starts
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fwpc15-1y4ta5q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Event for J. Constantine
+LOCATION:Small hall\, Bar & Lounge tentative need times
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q4z7zj-1z0ewiw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270328T183000Z
+DTEND:20270328T200000Z
+SUMMARY:Greek National Holiday Celebration-1821
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kj2fco-1hfezgm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270401T230000Z
+DTEND:20270402T040000Z
+SUMMARY:Philoptochos Event
+LOCATION:Large hall and Kitchen
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3h170t-1dzxkxw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270403T160000Z
+DTEND:20270403T220000Z
+SUMMARY:4F Lenten Retreat
+LOCATION:Whole Campus
+DESCRIPTION:Need details\nHoly Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:zmwi2a-1xlp83y@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270409T160000Z
+DTEND:20270409T200000Z
+SUMMARY:LBM Mother's Day Event
+LOCATION:Large hall
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:53qztr-frayqt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270410T150000Z
+DTEND:20270411T040000Z
+SUMMARY:OPA- Feed My Starving Children
+LOCATION:OPA Off site event
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9089vh-hfbqem@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270410T153000Z
+DTEND:20270410T230000Z
+SUMMARY:Living Orthodox Retreat
+LOCATION:Whole campus
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fwnuo2-qq9irh@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270417T160000Z
+DTEND:20270417T210000Z
+SUMMARY:Sack Lunch Project
+LOCATION:Large hall
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:742xb1-1j9ybuj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270425T180000Z
+DTEND:20270425T200000Z
+SUMMARY:Palm Sunday Luncheon
+LOCATION:Whole Campus
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f685hp-1jj54tj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T150000Z
+DTEND:20270501T000000Z
+SUMMARY:Good Friday Retreat- Sunday School
+LOCATION:Whole Campus
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:8usgle-i5p74n@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270501T183000Z
+DTEND:20270501T200000Z
+SUMMARY:Little Lambs Easter Egg Hunt
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:qqthg2-ivnsjj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270509T183000Z
+DTEND:20270509T200000Z
+SUMMARY:Mother's Day Luncheon
+DESCRIPTION:OPA need details\nHoly Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ailtwk-1kcdjfp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:OPA Glendi
+LOCATION:Whole Campus
+DESCRIPTION:Following Great Vespers\nHoly Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:wqcll-utax3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270516T183000Z
+DTEND:20270516T200000Z
+SUMMARY:Graduation Sunday
+LOCATION:Large hall
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:9g6g7t-waqno4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270523T180000Z
+DTEND:20270523T200000Z
+SUMMARY:AHEPA Sunday
+LOCATION:Large hall
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:4rozy8-usu7i4@greek-community-events

@@ -6,16 +6,6 @@ X-WR-CALNAME:Greek events: Atlanta
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:18rputq-1iu3bmt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261230T131500Z
-DTEND:20261230T150000Z
-SUMMARY:St. Anysia the Virgin-Martyr of Thessaloniki (Metropolis Chapel)
-DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
- al of the Annunciation
-URL:https://teamup.com/kskenssvvxzgy73wzk/events/1883928802
-END:VEVENT
-BEGIN:VEVENT
 UID:13xxgxq-ssxaip@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T210000Z
@@ -143,7 +133,7 @@ BEGIN:VEVENT
 UID:1lu2b0x-1phelw2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T133000Z
-DTEND:20270106T144500Z
+DTEND:20270106T150000Z
 SUMMARY:Orthros
 LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
@@ -159,10 +149,10 @@ DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2119904095
 END:VEVENT
 BEGIN:VEVENT
-UID:106c45b-v6ccwn@greek-community-events
+UID:omfcgm-1xr5ida@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270106T144500Z
-DTEND:20270106T164500Z
+DTSTART:20270106T150000Z
+DTEND:20270106T170000Z
 SUMMARY:Divine Liturgy followed by the Great Ayiasmos (Blessing of the Wat
  ers)
 LOCATION:Main Church
@@ -909,6 +899,36 @@ DTSTART:20270213T220000Z
 DTEND:20270213T230000Z
 SUMMARY:Great Vespers
 LOCATION:Main Sanctuary
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:nyrmkm-1qz9ox5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T124500Z
+DTEND:20270214T160000Z
+SUMMARY:Sunday of the Canaanite (Cathedral)
+DESCRIPTION:7:45 am Orthros 9:15 am Divine Liturgy\nGreek Orthodox Cathedr
+ al of the Annunciation
+URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644717
+END:VEVENT
+BEGIN:VEVENT
+UID:1v1pko9-1k9z93i@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T134500Z
+DTEND:20270214T150000Z
+SUMMARY:Orthros
+LOCATION:Main Church
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:g30i6h-pf0q9q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T150000Z
+DTEND:20270214T164500Z
+SUMMARY:Divine Liturgy
+LOCATION:Main Church
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT

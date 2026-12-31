@@ -373,6 +373,33 @@ DESCRIPTION:Saint Basil the Great Greek Orthodox Church
 URL:https://www.stbasilstx.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:kuwzn-qg20w7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T141500Z
+DTEND:20270214T153000Z
+SUMMARY:Orthros Service
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:hsa9ur-i83tnv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T144500Z
+DTEND:20270214T174500Z
+SUMMARY:Orthros followed by Divine Liturgy
+DESCRIPTION:Saint John the Theologian Greek Orthodox Church
+URL:https://www.stjohnclearlake.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1vwyuam-1me4akf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T153000Z
+DTEND:20270214T163000Z
+SUMMARY:Divine Liturgy: Sunday of the Canaanite
+DESCRIPTION:Saint Basil the Great Greek Orthodox Church
+URL:https://www.stbasilstx.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:1gd2wns-76ag51@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270227

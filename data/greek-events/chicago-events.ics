@@ -6,15 +6,6 @@ X-WR-CALNAME:Greek events: Chicago
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1mserpv-4owa2x@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261230T220000Z
-DTEND:20261231T030000Z
-SUMMARY:Prosphoro Workshop
-DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
-URL:https://saintharalambosgoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:omyu8-1rlqqyg@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T023000Z
@@ -40,7 +31,7 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270101T180000Z
 DTEND:20270101T200000Z
 SUMMARY:Feed My Neighbor
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: OUTREACH\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -82,16 +73,6 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:f3r089-xyni01@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270108
-DTEND;VALUE=DATE:20270109
-SUMMARY:Dive for the Cross
-DESCRIPTION:Guardian Angel\, Pythagoras and Youth Ministries to gather for
-  the Dive for the Cross\,\nSaint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:1pqcmyf-fh2ytc@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270108
@@ -119,7 +100,8 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:YAL: Vespers & Vasilopita
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: ADULT_FELLOWSHIP\nSaint John the Baptist Greek Orthodox 
+ Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -146,7 +128,7 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270109T150000Z
 DTEND:20270109T190000Z
 SUMMARY:Pythagoras Greek School & Vasilopita Cutting
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: PYTHAGORAS\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -159,6 +141,18 @@ LOCATION:Saints Constantine & Helen Greek Orthodox Church\, 11025 S Robert
  s Rd\, Palos Hills\, IL 60465\, USA
 DESCRIPTION:More information\nSaint George Greek Orthodox Church
 URL:https://www.stgeorgechicago.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ad6qol-l0wzqt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T190000Z
+DTEND:20270109T220000Z
+SUMMARY:Metropolis of Chicago Vasilopita Celebration @ SS Constantine & He
+ len
+LOCATION:Saints Constantine & Helen Greek Orthodox Church\, 11025 S Robert
+ s Rd\, Palos Hills\, IL 60465\, USA
+DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
+URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:146u4p0-1qbw1md@greek-community-events
@@ -186,7 +180,7 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Parish Vasilopita
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: PARISH\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -266,12 +260,12 @@ DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:140bej7-wzmc62@greek-community-events
+UID:dzzin9-1lp4j2c@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270113T010000Z
+DTSTART:20270113T003000Z
 DTEND:20270113T023000Z
 SUMMARY:GOYA & Jr. GOYA Youth Night
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: YOUTH\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -280,7 +274,7 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270113T163000Z
 DTEND:20270113T173000Z
 SUMMARY:HOPE: Happy New Year & Vasilopita
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: YOUTH\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -289,7 +283,7 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270113T230000Z
 DTEND:20270114T010000Z
 SUMMARY:Greek Immersion Program & Vasilopita Cutting & Teacher Conferences
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: PYTHAGORAS\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -336,7 +330,8 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270116T010000Z
 DTEND:20270116T030000Z
 SUMMARY:Trailblazers
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: ADULT_FELLOWSHIP\nSaint John the Baptist Greek Orthodox 
+ Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -365,7 +360,8 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Blessing of the Des Plaines River
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: LITURGICAL\, PARISH\, YOUTH\nSaint John the Baptist Gree
+ k Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -432,8 +428,8 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270123T210000Z
 DTEND:20270123T230000Z
 SUMMARY:All In Vasilopita Cutting
-DESCRIPTION:Great hall & blue room...from 1:30pm\nSaint John the Baptist G
- reek Orthodox Church
+DESCRIPTION:Tags: OUTREACH Great hall & blue room...from 1:30pm\nSaint Joh
+ n the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -487,7 +483,7 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 SUMMARY:Pan Orthodox Day School Gathering - GAODS hosting
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: GAODS\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -549,12 +545,21 @@ DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
 URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1ye4tph-108b2ik@greek-community-events
+UID:nvcr7t-1utwkko@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270203T010000Z
+DTSTART:20270131T173000Z
+DTEND:20270131T183000Z
+SUMMARY:"Five Minutes with Father"
+DESCRIPTION:Saint Andrew's Greek Orthodox Church
+URL:https://www.standreworthodox.church/
+END:VEVENT
+BEGIN:VEVENT
+UID:18p5q4j-ymaeqa@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270203T003000Z
 DTEND:20270203T023000Z
 SUMMARY:GOYA & Jr. GOYA Youth Night
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: YOUTH\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -737,6 +742,15 @@ DESCRIPTION:Saints Peter & Paul Greek Orthodox Church
 URL:https://ssppglenview.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:m07q4z-cxbmnu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270221T173000Z
+DTEND:20270221T183000Z
+SUMMARY:"Five Minutes with Father"
+DESCRIPTION:Saint Andrew's Greek Orthodox Church
+URL:https://www.standreworthodox.church/
+END:VEVENT
+BEGIN:VEVENT
 UID:19k6qzp-1nrijl4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270221T174500Z
@@ -751,7 +765,7 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270223T150000Z
 DTEND:20270223T170000Z
 SUMMARY:The Hellenic Foundation St. Paisios Movie
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: PARISH\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -856,8 +870,9 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 SUMMARY:Dance Party Elementary and Middle School
-DESCRIPTION:Pythagoras wants to host a GAODS and Pythagoras and YM Dance f
- or this age group\nSaint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: YOUTH\, GAODS\, PYTHAGORAS Pythagoras wants to host a GA
+ ODS and Pythagoras and YM Dance for this age group\nSaint John the Baptis
+ t Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1036,7 +1051,8 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270317
 DTEND;VALUE=DATE:20270318
 SUMMARY:Philoptochos Lenten Lecture
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: PHILOPTOCHOS\, ADULT_ED\nSaint John the Baptist Greek Or
+ thodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1063,7 +1079,7 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270320T140000Z
 DTEND:20270320T180000Z
 SUMMARY:Pythagoras Greek School & Greek Independence Day Program
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: PYTHAGORAS\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1117,7 +1133,8 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:Youth Ministries Lenten Lecture
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: YOUTH\, ADULT_ED\nSaint John the Baptist Greek Orthodox 
+ Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1144,7 +1161,7 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270403
 DTEND;VALUE=DATE:20270404
 SUMMARY:Family Synaxis
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: PARISH\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1182,7 +1199,8 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270407
 DTEND;VALUE=DATE:20270408
 SUMMARY:Pythagoras Lenten Lecture
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: PYTHAGORAS\, ADULT_ED\nSaint John the Baptist Greek Orth
+ odox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1230,7 +1248,8 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270414
 DTEND;VALUE=DATE:20270415
 SUMMARY:GAODS Lenten Lecture
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: GAODS\, ADULT_ED\nSaint John the Baptist Greek Orthodox 
+ Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1269,7 +1288,8 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270421
 DTEND;VALUE=DATE:20270422
 SUMMARY:Parish Council Lenten Lecture
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: PARISH\, ADULT_ED\nSaint John the Baptist Greek Orthodox
+  Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1379,15 +1399,6 @@ DESCRIPTION:Assumption Greek Orthodox Church
 URL:https://www.assumptionorthodoxchurch.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:w8vfwn-1x2wkh1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270430T153000Z
-DTEND:20270430T193000Z
-SUMMARY:Holy Friday Retreat
-DESCRIPTION:Saint George Greek Orthodox Church
-URL:https://www.stgeorgechicago.net/
-END:VEVENT
-BEGIN:VEVENT
 UID:q45adi-dkh0sz@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270430T153000Z
@@ -1398,6 +1409,16 @@ LOCATION:St. Andrew's Greek Orthodox Church-L-Auditorium (350)\, St. Andre
  ox Church-L-President's Room (75)
 DESCRIPTION:Saint Andrew's Greek Orthodox Church
 URL:https://www.standreworthodox.church/
+END:VEVENT
+BEGIN:VEVENT
+UID:rolbpy-tqo5ds@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270430T170000Z
+DTEND:20270430T200000Z
+SUMMARY:Holy Friday Retreat
+DESCRIPTION:Tags: YOUTH\, SUNDAY_SCHOOL\nSaint John the Baptist Greek Orth
+ odox Church
+URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:ctiin5-1pb3syi@greek-community-events
@@ -1460,7 +1481,7 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270505T153000Z
 DTEND:20270505T163000Z
 SUMMARY:HOPE: Paschal Celebration after DL
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: YOUTH\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1480,7 +1501,7 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270508
 SUMMARY:Pythagoras Bright Friday Glendi
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: PYTHAGORAS\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1537,16 +1558,18 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270511T000000Z
 DTEND:20270511T010000Z
 SUMMARY:Intentional Parenting - The Portrait of a Student
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: ADULT_ED\, GAODS\nSaint John the Baptist Greek Orthodox 
+ Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:t6dlxu-15g47v1@greek-community-events
+UID:ricua1-1xr2u46@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270511T233000Z
+DTSTART:20270511T230000Z
 DTEND:20270512T010000Z
 SUMMARY:YM BBQ
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: YOUTH All Youth Family BBQ\; GOYA & Jr. GOYA officer ele
+ ctions.\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1601,7 +1624,7 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270519T153000Z
 DTEND:20270519T163000Z
 SUMMARY:HOPE: End of Year Celebration
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: YOUTH\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1664,7 +1687,7 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270526T233000Z
 DTEND:20270527T010000Z
 SUMMARY:GAODS Spring Program
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: GAODS\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1673,7 +1696,8 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270527T233000Z
 DTEND:20270528T010000Z
 SUMMARY:Jr. Olympics Pep Rally
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: ATHLETICS\, YOUTH\nSaint John the Baptist Greek Orthodox
+  Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1704,5 +1728,14 @@ DTEND;VALUE=DATE:20270531
 SUMMARY:Jr. Olympics
 DESCRIPTION:Ascension of Our Lord Greek Orthodox Church
 URL:https://www.ascensiongoc.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:o6z8x1-xk6wm6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270530T163000Z
+DTEND:20270530T230000Z
+SUMMARY:Jr. Olympics
+DESCRIPTION:Holy Taxiarhai and Saint Haralambos Greek Orthodox Church
+URL:https://saintharalambosgoc.org/
 END:VEVENT
 END:VCALENDAR

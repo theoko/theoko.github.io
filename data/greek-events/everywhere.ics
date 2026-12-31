@@ -43,6 +43,15 @@ DESCRIPTION:Greek Community Of Toronto
 URL:https://www.greekcommunity.org/blog/2027-nye-party
 END:VEVENT
 BEGIN:VEVENT
+UID:1qvp3k-1ojt862@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T050000Z
+DTEND:20270101T045900Z
+SUMMARY:New York: New Year’s Eve: Open 10am-3pm
+DESCRIPTION:St. Nicholas Greek Orthodox Church
+URL:https://stnicholaswtc.org/event/new-years-eve-open-10am-3pm/
+END:VEVENT
+BEGIN:VEVENT
 UID:hyj05a-1b6ywwt@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T000000Z
@@ -82,14 +91,14 @@ DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.annunciationofstamford.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:18podf6-cwt0l4@greek-community-events
+UID:1gnrlk-cwt0l4@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T030000Z
-DTEND:20270101T050000Z
-SUMMARY:Phoenix: New Year’s Eve Party
-DESCRIPTION:Holy Trinity Greek Orthodox Cathedral\nThe organizer gave no e
- nd time. The two hours are a guess.
-URL:https://holytrinityphx.org/events/new-years-eve-party/
+DTEND:20270101T065500Z
+SUMMARY:Phoenix: New Year's Eve Party
+LOCATION:Whole Campus
+DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:n8zu6p-1r4e5md@greek-community-events
@@ -209,14 +218,13 @@ DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
 URL:https://stnicholastarpon.org/calendar/event/6658494
 END:VEVENT
 BEGIN:VEVENT
-UID:op9dlt-xyni01@greek-community-events
+UID:pnfbi6-hz6w11@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
-SUMMARY:Chicago: Dive for the Cross
-DESCRIPTION:Guardian Angel\, Pythagoras and Youth Ministries to gather for
-  the Dive for the Cross\,\nSaint John the Baptist Greek Orthodox Church
-URL:https://www.stjohnthebaptistgoc.org/
+SUMMARY:Philadelphia: AHEPA Taverna Night
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1tagyux-1fufsff@greek-community-events
@@ -305,7 +313,8 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Chicago: Blessing of the Des Plaines River
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: LITURGICAL\, PARISH\, YOUTH\nSaint John the Baptist Gree
+ k Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1064,7 +1073,7 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270508
 SUMMARY:Chicago: Pythagoras Bright Friday Glendi
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+DESCRIPTION:Tags: PYTHAGORAS\nSaint John the Baptist Greek Orthodox Church
 URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
@@ -1103,6 +1112,16 @@ DTEND;VALUE=DATE:20270517
 SUMMARY:Baltimore and Washington: Annual Festival
 DESCRIPTION:Saint Sophia Greek Orthodox Cathedral
 URL:https://www.saintsophiadc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1flsbkf-1kcdjfp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:Phoenix: OPA Glendi
+LOCATION:Whole Campus
+DESCRIPTION:Following Great Vespers\nHoly Trinity Greek Orthodox Cathedral
+URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:71us17-uelddr@greek-community-events

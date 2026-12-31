@@ -6,26 +6,6 @@ X-WR-CALNAME:Greek events: Dallas and Fort Worth
 X-WR-TIMEZONE:America/Chicago
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1vblgq7-hjzraw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261231T000000Z
-DTEND:20261231T010000Z
-SUMMARY:Paraklesis
-DESCRIPTION:Saint John the Baptist Greek Orthodox Church
-URL:https://stjohndfw.info/
-END:VEVENT
-BEGIN:VEVENT
-UID:2qnl1r-aofy8a@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261231T010000Z
-DTEND:20261231T020000Z
-SUMMARY:Small Paraklesis
-LOCATION:St. Demetrios Greek Orthodox Church 2020 NW 21st. St Fort Worth
- ‎ TX‎ 76164 United States
-DESCRIPTION:St. Demetrios Greek Orthodox Church
-URL:https://www.stdemetrios.net/media/live/
-END:VEVENT
-BEGIN:VEVENT
 UID:gxsygp-1m0rfpn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270101T000000Z
@@ -147,6 +127,15 @@ DESCRIPTION:Also streaming at https://www.facebook.com/stjohndfw\nSaint Jo
 URL:https://stjohndfw.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:u0hl59-1m7hv4f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T153000Z
+DTEND:20270103T163000Z
+SUMMARY:Epistle readers :greek:Michaelides\,english:Ryan Gibbs
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:r5syj6-dfohod@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270103T163000Z
@@ -154,6 +143,15 @@ DTEND:20270103T173000Z
 SUMMARY:Philoptochos : Vasilopita Cutting
 DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:cyg28r-2jpg4o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T170000Z
+DTEND:20270103T180000Z
+SUMMARY:Coffee Hour & Vasilopita Auction
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://stjohndfw.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ki5x8d-i20q4w@greek-community-events
@@ -330,6 +328,34 @@ DESCRIPTION:Also streaming at https://www.facebook.com/stjohndfw\nSaint Jo
 URL:https://stjohndfw.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:axuteb-qavljn@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T153000Z
+DTEND:20270110T163000Z
+SUMMARY:Epistle readers :greek:Michaelides\,english:Ali Winter
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:7fys2o-ilheag@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T170000Z
+DTEND:20270110T180000Z
+SUMMARY:Luncheon for the Church Feast Day
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://stjohndfw.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:5ekjy0-d5tyw0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T180000Z
+DTEND:20270110T184500Z
+SUMMARY:Blessing of Lake Worth
+LOCATION:8340 Mallard Ct\, Fort Worth\, TX 76108\, USA
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:14o0oi7-147nq4t@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270112T000000Z
@@ -457,6 +483,15 @@ DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:q9pla3-1fdtx1p@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T150000Z
+DTEND:20270117T160000Z
+SUMMARY:Epistle readers :greek:Michaelides\,english:Nate Flores
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1q3r606-s35jc5@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270117T153000Z
@@ -572,6 +607,15 @@ DTSTART:20270124T150000Z
 DTEND:20270124T163000Z
 SUMMARY:Divine Liturgy
 LOCATION:2020 NW 21st St Fort Worth TX 76164 United States
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:10z4z25-5yc1kr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T150000Z
+DTEND:20270124T160000Z
+SUMMARY:Epistle readers :greek:Michaelides\,english:Ruth Harrell
 DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
@@ -692,6 +736,15 @@ DTSTART:20270131T150000Z
 DTEND:20270131T163000Z
 SUMMARY:Divine Liturgy
 LOCATION:2020 NW 21st St Fort Worth TX 76164 United States
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1wnnx0a-17719n5@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T150000Z
+DTEND:20270131T160000Z
+SUMMARY:Epistle readers :greek:Michaelides\,english:Travis Osburn
 DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
@@ -839,6 +892,15 @@ DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:mh6mzl-9a1qdf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270207T150000Z
+DTEND:20270207T160000Z
+SUMMARY:Epistle readers :greek:Michaelides\,english:Ryan Gibbs
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:1drfdvc-1oaay0b@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270207T153000Z
@@ -927,6 +989,55 @@ DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:u5l90m-ibrqku@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T140000Z
+DTEND:20270214T150000Z
+SUMMARY:Orthros
+LOCATION:St. Demetrios Greek Orthodox Church 2020 NW 21st. St Fort Worth
+ ‎ TX‎ 76164 United States
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ty9500-lumbzz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T141500Z
+DTEND:20270214T153000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://stjohndfw.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:eukdcz-3n612r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T150000Z
+DTEND:20270214T163000Z
+SUMMARY:Divine Liturgy
+LOCATION:2020 NW 21st St Fort Worth TX 76164 United States
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1nb9awj-3n612r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T150000Z
+DTEND:20270214T160000Z
+SUMMARY:Epistle readers :greek:Michaelides\,english:Ali Winter
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i8o9rc-qwh4on@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T153000Z
+DTEND:20270214T170000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Also streaming at https://www.facebook.com/stjohndfw\nSaint Jo
+ hn the Baptist Greek Orthodox Church
+URL:https://stjohndfw.info/
+END:VEVENT
+BEGIN:VEVENT
 UID:2q1uqt-bu52ak@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270214T170000Z
@@ -934,6 +1045,15 @@ DTEND:20270214T183000Z
 SUMMARY:AHEPA/GOYA Gyro Fundraiser
 DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitydallas.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:j0g457-z85y13@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270221T150000Z
+DTEND:20270221T160000Z
+SUMMARY:Epistle readers :greek:Michaelides\,english: Nate Flores
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:4k1gaq-xaup55@greek-community-events
@@ -956,6 +1076,42 @@ DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:1l3ambw-1y9r8ag@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270228T150000Z
+DTEND:20270228T160000Z
+SUMMARY:Epistle readers :greek:Michaelides\,english: Ruth Harrell
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:emrzp9-7jtw1m@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270307T150000Z
+DTEND:20270307T160000Z
+SUMMARY:Epistle readers :greek:Michaelides\,english:Travis Osburn
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:jqmxxg-uqddoq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270314T140000Z
+DTEND:20270314T150000Z
+SUMMARY:Epistle readers :greek:Michaelides\,english:Ryan Gibbs
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:187fksy-1nkgcya@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270321T140000Z
+DTEND:20270321T150000Z
+SUMMARY:Epistle readers :greek:Michaelides\,english:Ali Winter
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:tjfydt-14r57pe@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270321T163000Z
@@ -970,6 +1126,33 @@ DTSTAMP:20261201T000000Z
 DTSTART:20270327T153000Z
 DTEND:20270327T180000Z
 SUMMARY:Philoptochos Lenten Retreat
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:oocjvn-11c5dix@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270328T140000Z
+DTEND:20270328T150000Z
+SUMMARY:Epistle readers :greek:Michaelides\,english:Nate Flores
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:glgi9u-11w0zzo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270404T140000Z
+DTEND:20270404T150000Z
+SUMMARY:Epistle readers :greek:Michaelides\,english:Ruth Harrell
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:iqe3gl-1m8sqlq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270411T140000Z
+DTEND:20270411T150000Z
+SUMMARY:Epistle readers :greek:Michaelides\,english:Travis Osburn
 DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
@@ -1059,6 +1242,15 @@ DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:lxhdh2-hc877s@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270515T160000Z
+DTEND:20270515T190000Z
+SUMMARY:Greek School EOY Celebration
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://www.holytrinitydallas.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1nah5yx-m95zw0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270516T154000Z
@@ -1084,6 +1276,15 @@ DTEND:20270529T050000Z
 SUMMARY:Rizes- Community Center
 LOCATION:St. Demetrios Greek Orthodox Church\, 2020 NW 21st St\, Fort Wort
  h\, TX 76164\, USA
+DESCRIPTION:St. Demetrios Greek Orthodox Church
+URL:https://www.stdemetrios.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:15ipfuh-kx9zqj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270530T153000Z
+DTEND:20270530T163000Z
+SUMMARY:Philoptochos End-of-Year Event
 DESCRIPTION:St. Demetrios Greek Orthodox Church
 URL:https://www.stdemetrios.net/
 END:VEVENT

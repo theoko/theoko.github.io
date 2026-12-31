@@ -6,24 +6,6 @@ X-WR-CALNAME:Greek events: Boston
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1s4vuku-1wtk1s@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261230T144500Z
-DTEND:20261230T153000Z
-SUMMARY:Paraklesis
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://www.stdemetriosweston.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:fkay9m-1ctcrqi@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261230T230000Z
-DTEND:20261230T234500Z
-SUMMARY:Paraklesis (Service of Healing)
-DESCRIPTION:Saint Vasilios Church
-URL:https://www.stvasilios.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:142qe37-2qpkjd@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261231
@@ -51,16 +33,6 @@ SUMMARY:Great Vespers of Our Father Among the Saints Basil the Great\, Arc
  hbishop of Caesarea in Cappadocia
 DESCRIPTION:Saint Vasilios Church
 URL:https://www.stvasilios.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:13yl8an-3ikxgg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261231T223000Z
-DTEND:20270101T003000Z
-SUMMARY:Great Vespers of St. Basil the Great
-DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
- time. The two hours are a guess.
-URL:https://www.annunciationbrockton.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1mv1y6x-t3r2fx@greek-community-events
@@ -377,19 +349,6 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:kz36wc-16y4ntb@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
-SUMMARY:☦️ Eve of the Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/05/2027 Saints and Feast
- s: Eve of the Theophany of Our Lord and Saviour Jesus Christ\; Martyrs Th
- eopemptus and Theonas\; Syncletiki of Alexandria\; Gregory of Akrita\; Ap
- ollinaria of Egypt Strict Fast Epistle Reading: I Corinthi\nAnnunciation 
- Of The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:kz36wc-tnt570@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270105
@@ -403,15 +362,13 @@ DESCRIPTION:Saints\, Feasts\, and Readings for 01/05/2027 Saints and Feast
 URL:https://www.saintjohnthebaptist.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1wizfmm-d1siz4@greek-community-events
+UID:ppkky5-i29y7w@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270105T133000Z
+DTSTART:20270105T140000Z
 DTEND:20270105T153000Z
-SUMMARY:Royal Hours\, Vesperal Divine Liturgy of St. Basil the Great\, & G
- reat Sanctification of the Water
-DESCRIPTION:Annunciation Greek Orthodox Church\nThe organizer gave no end 
- time. The two hours are a guess.
-URL:https://www.annunciationbrockton.org/
+SUMMARY:Royal Hours
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1pbnfuo-1yech5b@greek-community-events
@@ -432,6 +389,15 @@ DESCRIPTION:Transfiguration Greek Othodox Church
 URL:https://www.transfigurationlowell.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1j5sybp-to4d79@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T220000Z
+DTEND:20270106T003000Z
+SUMMARY:Vesperal Liturgy & the Great Blessing of the Waters
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:jcaff2-1gpz1tc@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T230000Z
@@ -450,6 +416,15 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1x0wz7-ft3qfv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T230000Z
+DTEND:20270106T003000Z
+SUMMARY:Vesperal Liturgy & Water Blessing
+DESCRIPTION:Saint Gregory The Theologian Church
+URL:https://www.saintgregorythetheologian.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1vcr2mu-1fhuxpe@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T233000Z
@@ -457,19 +432,6 @@ DTEND:20270106T020000Z
 SUMMARY:Vesperal Divine Liturgy- Forefeast of Epiphany
 DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
 URL:https://www.bostoncathedral.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:gmninv-17849ia@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:The Theophany of Our Lord and Saviour Jesus Christ
-DESCRIPTION:Saints\, Feasts\, and Readings for 01/06/2027 Saints and Feast
- s: The Theophany of Our Lord and Saviour Jesus Christ\; Theophan the Recl
- use Fast Free Matins Gospel Reading: Mark 1:9-11 At that time\, Jesus cam
- e from Nazareth of Galilee and was baptized by John in t\nAnnunciation Of
-  The Virgin Mary Greek Orthodox Church
-URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:gmninv-uhry9x@greek-community-events
@@ -522,6 +484,15 @@ DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
 URL:https://www.bostoncathedral.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:rhbmod-utmeh7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T133000Z
+DTEND:20270106T160000Z
+SUMMARY:Orthros\, Divine Liturgy & the Great Blessing of the Waters
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:3070gl-1tdbu83@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T134000Z
@@ -557,17 +528,6 @@ DTEND:20270106T153000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Transfiguration Greek Othodox Church
 URL:https://www.transfigurationlowell.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:12t98rn-c6olnj@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270106T143000Z
-DTEND:20270106T160000Z
-SUMMARY:Divine Liturgy- Epiphany
-LOCATION:St Gregory Greek Orthodox Church\, 1007 West St\, Mansfield\, MA 
- 02048\, United States
-DESCRIPTION:Saint Gregory The Theologian Church
-URL:https://www.saintgregorythetheologian.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1bjl1i5-1x2m0n1@greek-community-events
@@ -616,6 +576,16 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:16ay6g2-105s30o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T133000Z
+DTEND:20270107T153000Z
+SUMMARY:Orthros & Divine Liturgy for the Synaxis in Honor of the Glorious 
+ Prophet\, Forerunner and Baptist John
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:f2awvt-1xysavj@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T133000Z
@@ -632,17 +602,6 @@ DTEND:20270107T153000Z
 SUMMARY:Divine Liturgy
 DESCRIPTION:Transfiguration Greek Othodox Church
 URL:https://www.transfigurationlowell.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:pbt77q-18qvzo0@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270107T143000Z
-DTEND:20270107T160000Z
-SUMMARY:Divine Liturgy- St. John the Baptist
-LOCATION:St Gregory Greek Orthodox Church\, 1007 West St\, Mansfield\, MA 
- 02048\, United States
-DESCRIPTION:Saint Gregory The Theologian Church
-URL:https://www.saintgregorythetheologian.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:12qt06a-1dsanqt@greek-community-events
@@ -1318,11 +1277,11 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:1l6tbsa-1s01jff@greek-community-events
+UID:3w9y6h-1xszyqe@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20270125T000000Z
-DTEND:20270125T010000Z
-SUMMARY:Great Vespers- St. Gregory the Theologian
+DTSTART:20270124T230000Z
+DTEND:20270125T000000Z
+SUMMARY:Great Vespers for Saint Gregory the Theologian
 LOCATION:St Gregory the Theologian Greek Orthodox Church\, 1007 West St\, 
  Mansfield\, MA 02048\, USA
 DESCRIPTION:Saint Gregory The Theologian Church
@@ -1338,13 +1297,20 @@ DESCRIPTION:Saint Vasilios Church
 URL:https://www.stvasilios.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1fe2jk5-h3d2g8@greek-community-events
+UID:2fucny-prlao1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270125T134500Z
+DTEND:20270125T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Gregory The Theologian Church
+URL:https://www.saintgregorythetheologian.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:13q6dzz-h3d2g8@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270125T143000Z
-DTEND:20270125T160000Z
-SUMMARY:Divine Liturgy- St. Gregory the Theologian
-LOCATION:St Gregory the Theologian Greek Orthodox Church\, 1007 West Stree
- t\, Mansfield\, MA\, United States
+DTEND:20270125T153000Z
+SUMMARY:Divine Liturgy
 DESCRIPTION:Saint Gregory The Theologian Church
 URL:https://www.saintgregorythetheologian.org/
 END:VEVENT
@@ -1358,17 +1324,6 @@ DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:1qnw8t-bxqof1@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270127T163000Z
-DTEND:20270127T180000Z
-SUMMARY:St. Gregory the Theologian Name Day Luncheon
-LOCATION:St Gregory the Theologian Greek Orthodox Church\, 1007 West St\, 
- Mansfield\, MA 02048\, USA
-DESCRIPTION:Saint Gregory The Theologian Church
-URL:https://www.saintgregorythetheologian.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:zl58hh-nth17p@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270127T230000Z
@@ -1376,17 +1331,6 @@ DTEND:20270127T234500Z
 SUMMARY:Paraklesis (Service of Healing)
 DESCRIPTION:Saint Vasilios Church
 URL:https://www.stvasilios.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:wg8vyx-1rd2d4b@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270128T143000Z
-DTEND:20270128T160000Z
-SUMMARY:Divine Liturgy- The Three Heirarchs
-LOCATION:St Gregory Greek Orthodox Church\, 1007 West Street\, Mansfield\,
-  MA 02048\, United States
-DESCRIPTION:Saint Gregory The Theologian Church
-URL:https://www.saintgregorythetheologian.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1s69qyv-1bsibdk@greek-community-events
@@ -1631,6 +1575,15 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:tw1jr3-1knrijv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T161500Z
+DTEND:20270131T174500Z
+SUMMARY:Parish Feast Day Potluck
+DESCRIPTION:Saint Gregory The Theologian Church
+URL:https://www.saintgregorythetheologian.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1cbxrjo-1c9ip2y@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270131T180000Z
@@ -1658,6 +1611,16 @@ DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:10n0ztc-hpk6jj@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T133000Z
+DTEND:20270202T160000Z
+SUMMARY:Orthros & Divine Liturgy: Presentation of our Lord in the Temple (
+ Ypapandi tou Kyriou)
+DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
+URL:https://www.bostoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:i9ty7p-gddol0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270202T133000Z
@@ -1667,17 +1630,6 @@ SUMMARY:Orthros and Divine Liturgy for the Presentation of Christ to the T
 LOCATION:Chapel
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosweston.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1c7eeus-1i9oqyw@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270202T143000Z
-DTEND:20270202T153000Z
-SUMMARY:Divine Liturgy- Presentation of our Lord
-LOCATION:St Gregory the Theologian Greek Orthodox Church\, 1007 West Stree
- t\, Mansfield\, MA\, United States
-DESCRIPTION:Saint Gregory The Theologian Church
-URL:https://www.saintgregorythetheologian.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:ggbfl0-1io42up@greek-community-events
@@ -1975,6 +1927,167 @@ DTEND:20270213T000000Z
 SUMMARY:Vespers
 DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
 URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:u5l90m-1rfpuwd@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T130000Z
+DTEND:20270214T140000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:u5l90m-38eg8v@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T130000Z
+DTEND:20270214T140000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Vasilios Church
+URL:https://www.stvasilios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11d7rjx-9vni0q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Gregory The Theologian Church
+URL:https://www.saintgregorythetheologian.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11d7rjx-19mg7wo@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T144500Z
+SUMMARY:Orthros
+DESCRIPTION:8:30am Orthros followed by 9:45 Divine Liturgy\nSaint John the
+  Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11d7rjx-pqbtpg@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vjd2e2-165dzc0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T163000Z
+SUMMARY:Orthros & Divine Liturgy
+LOCATION:The Cathedral-Boston
+DESCRIPTION:Annunciation Greek Orthodox Cathedral of New England
+URL:https://www.bostoncathedral.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:vjd2e2-2hdcxb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T163000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Annunciation Of The Virgin Mary Greek Orthodox Church
+URL:https://www.annunciationwoburn.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1d6gceh-wmywf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T163000Z
+SUMMARY:Orthros & Liturgy
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosweston.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1q9e8hl-rdxm1f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T134000Z
+DTEND:20270214T164000Z
+SUMMARY:Matins and Divine Liturgy
+DESCRIPTION:Saints Constantine and Helen Church
+URL:https://www.stsconstantineandhelen-cambridge.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:eukdcz-1w97dio@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T140000Z
+DTEND:20270214T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church
+URL:https://www.stnicholaslex.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:eukdcz-hx05qy@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T140000Z
+DTEND:20270214T153000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Vasilios Church
+URL:https://www.stvasilios.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rdjnfv-10p7283@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T140000Z
+DTEND:20270214T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:83sxqy-40ug45@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T140000Z
+DTEND:20270214T160000Z
+SUMMARY:Orthros 9am Divine Liturgy 10am
+DESCRIPTION:summer hours end\nSaint Philip Greek Orthodox Church\nThe orga
+ nizer gave no end time. The two hours are a guess.
+URL:https://www.stphilipnashua.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i8o9rc-13vm8u7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T143000Z
+DTEND:20270214T160000Z
+SUMMARY:Divine Liturgy
+LOCATION:St Gregory Greek Orthodox Church\, 1007 West St\, Mansfield\, MA 
+ 02048\, United States
+DESCRIPTION:PLEASE JOIN US FOR OUR LIVE STREAMING SERVICE! FACEBOOK: https
+ ://www.facebook.com/saintgregorythetheologian/ YOUTUBE: https://www.youtu
+ be.com/channel/UCgvnXFV6xK1Nhm8ID84jFNg/featured\nSaint Gregory The Theol
+ ogian Church
+URL:https://www.saintgregorythetheologian.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i8o9rc-vd03e9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T143000Z
+DTEND:20270214T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Transfiguration Greek Othodox Church
+URL:https://www.transfigurationlowell.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jnakbs-is5ixt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T144500Z
+DTEND:20270214T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint John the Baptist Hellenic Orthodox Church
+URL:https://www.saintjohnthebaptist.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:g30i6h-c2fbs9@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T150000Z
+DTEND:20270214T170000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1mraw3f-1gaim27@greek-community-events

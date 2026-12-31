@@ -126,6 +126,16 @@ DESCRIPTION:Presentation of Christ Greek Orthodox Church
 URL:https://www.ypapanti.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:8th3yn-1l4exk6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T140000Z
+DTEND:20270116T160000Z
+SUMMARY:Spanakopita 9am-4pm
+DESCRIPTION:St Nicholas Greek Orthodox Cathedral\nThe organizer gave no en
+ d time. The two hours are a guess.
+URL:https://www.stnickspgh.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:rfzyh9-1mio3gy@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270117
@@ -196,6 +206,15 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.htgoc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:vx2ap1-1fwa15o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270202T143000Z
+DTEND:20270202T150000Z
+SUMMARY:Blessing of the Altar
+DESCRIPTION:Presentation of Christ Greek Orthodox Church
+URL:https://www.ypapanti.net/
+END:VEVENT
+BEGIN:VEVENT
 UID:4cocl6-zy79x7@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270202T163000Z
@@ -235,11 +254,11 @@ DESCRIPTION:Kimisis Tis Theotokou Greek Orthodox Church
 URL:https://www.theotokou.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:e0stsy-qizlif@greek-community-events
+UID:qrbz56-qizlif@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270214T160000Z
 DTEND:20270214T170000Z
-SUMMARY:Feast Day Celebration
+SUMMARY:Panegyri (Feast Day) Celebration
 DESCRIPTION:Feast day (Name day) celebration at Olympia Hall after Divine 
  Liturgy. Performance by the Grecian Odyssey Dancers at Noon.\nPresentatio
  n of Christ Greek Orthodox Church

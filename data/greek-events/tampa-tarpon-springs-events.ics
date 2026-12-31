@@ -137,11 +137,11 @@ DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:d6khu3-2ddd51@greek-community-events
+UID:zj5pw1-2ddd51@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270110T151500Z
 DTEND:20270110T161500Z
-SUMMARY:Vasilopita in church
+SUMMARY:Vasilopita Sunday in church
 DESCRIPTION:Saint George Greek Orthodox Chruch
 URL:https://www.stgeorgenpr.org/
 END:VEVENT
@@ -162,6 +162,15 @@ DTEND;VALUE=DATE:20270118
 SUMMARY:AHEPA Selling Loukoumades for St. Jude
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:166n1ub-1or7yl6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T163000Z
+DTEND:20270124T173000Z
+SUMMARY:Appreciation Luncheon
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:56pker-16firvl@greek-community-events
@@ -375,5 +384,23 @@ SUMMARY:Hope and Joy - End of Year Gradution and Luncheon after Divine Lit
  urgy
 DESCRIPTION:Saint Stefanos Greek Orthodox Church
 URL:https://www.ststefanos.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:3jc030-13tlo0t@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270530T083000Z
+DTEND:20270530T093000Z
+SUMMARY:Philoptochos pancakes breakfast
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:pdlue1-18mhh86@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270530T143000Z
+DTEND:20270530T153000Z
+SUMMARY:Philoptochos Pancake Breakfast Fundraiser
+DESCRIPTION:Saint George Greek Orthodox Chruch
+URL:https://www.stgeorgenpr.org/
 END:VEVENT
 END:VCALENDAR

@@ -1587,6 +1587,91 @@ DESCRIPTION:Saint Paul's Greek Orthodox Church
 URL:https://stpaulsirvine.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1hyxpw7-16u7qme@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T164500Z
+DTEND:20270214T190000Z
+SUMMARY:Church Services (Orthros 8:45am\, Divine Liturgy 10:00am\,
+LOCATION:Saint Anthony's Greek Orthodox Church\, 778 S Rosemead Blvd\, Pas
+ adena\, CA 91107\, USA
+DESCRIPTION:Our live streaming services are now available on THREE differe
+ nt platforms: saint-anthonys.org/livestream facebook.com/stanthonyspasade
+ na youtube.com/channel/UCXSG4uJFWmElsOEIjx96pCA\nSaint Anthony Greek Orth
+ odox Church
+URL:https://saint-anthonys.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1psf7hy-1qxfa5q@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T164500Z
+DTEND:20270214T193000Z
+SUMMARY:Orthros & Divine Liturgy
+DESCRIPTION:Saint John the Baptist Greek Orthodox Church
+URL:https://www.stjohnanaheim.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:64w0ib-x8fhbp@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T170000Z
+DTEND:20270214T193000Z
+SUMMARY:+ Orthros & Divine Liturgy
+DESCRIPTION:Join with Google Hangouts: https://hangouts.google.com/hangout
+ s/_/calendar/YXNzdW1wdGlvbmxiY2FsZW5kYXJAZ21haWwuY29t.e7o1vufn8jf566d45i8
+ lmaeflk?hs=121\nAssumption Greek Orthodox Church
+URL:https://www.assumptionlb.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rdjnfv-11mxjr4@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T170000Z
+DTEND:20270214T180000Z
+SUMMARY:Orthros
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rdjnfv-hofz39@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T170000Z
+DTEND:20270214T180000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:g30i6h-ohizjm@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T180000Z
+DTEND:20270214T190000Z
+SUMMARY:Divine Liturgy
+LOCATION:St George Greek Orthodox Church (10830 Downey Ave\, Downey\, CA 9
+ 0241\, United States)
+DESCRIPTION:Saint George Greek Orthodox Church
+URL:https://www.stgeorgedowney.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:g30i6h-rpliz7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T180000Z
+DTEND:20270214T193000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://saintspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:kzvbx0-9ilxns@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T180000Z
+DTEND:20270214T190000Z
+SUMMARY:Liturgy
+LOCATION:St. Basil Greek Orthodox Church\, 31612 El Camino Real\, San Juan
+  Capistrano\, CA\, 92675\, United States
+DESCRIPTION:Saint Basil Greek Orthodox Church
+URL:https://stbasiloc.org/event/liturgy-3/2027-02-14/
+END:VEVENT
+BEGIN:VEVENT
 UID:1r5cqz1-m3a59k@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270220

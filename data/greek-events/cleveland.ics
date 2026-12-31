@@ -1354,6 +1354,69 @@ DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
 URL:https://www.stsconstantine.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1b0h2lr-u0wdu7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T131500Z
+DTEND:20270214T143000Z
+SUMMARY:Matins
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
+URL:https://www.stsconstantine.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ty9500-onj89g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T131500Z
+DTEND:20270214T141500Z
+SUMMARY:Orthros
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationcleveland.net/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ty9500-up1gp8@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T131500Z
+DTEND:20270214T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1t7xrqx-1ic11ds@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T132000Z
+DTEND:20270214T142000Z
+SUMMARY:Matins 8:20 AM
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i8o9rc-ts04t0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T143000Z
+DTEND:20270214T161500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Paul Greek Orthodox Church
+URL:https://www.stpaulgoc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:19705zu-exyk64@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T143000Z
+DTEND:20270214T153000Z
+SUMMARY:Divine Liturgy 9:30 AM
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationakron.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uapp01-1ylcbbb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T143000Z
+DTEND:20270214T153000Z
+SUMMARY:Liturgy
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Cathedral
+URL:https://www.stsconstantine.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:14ebk22-rrxzyn@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270216T150000Z

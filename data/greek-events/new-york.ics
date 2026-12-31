@@ -6,33 +6,25 @@ X-WR-CALNAME:Greek events: New York
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:1hypd09-se94j1@greek-community-events
+UID:g0de1t-1ojt862@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261230T151700Z
-DTEND:20261230T171700Z
-SUMMARY:Gospel Reading: Mark
-DESCRIPTION:Gospel Reading: Mark 10:17-27\nSaint Demetrios Greek Orthodox 
- Church\nThe organizer gave no end time. The two hours are a guess.
-URL:http://www.goarch.org/chapel/lectionary?type=G&code=256&event=826&date
- =12/30/2026
+DTSTART:20261231T050000Z
+DTEND:20270101T045900Z
+SUMMARY:New Year’s Eve: Open 10am-3pm
+DESCRIPTION:St. Nicholas Greek Orthodox Church
+URL:https://stnicholaswtc.org/event/new-years-eve-open-10am-3pm/
 END:VEVENT
 BEGIN:VEVENT
-UID:lcy9vq-1bktkqr@greek-community-events
+UID:1h36xqy-yr6pcq@greek-community-events
 DTSTAMP:20261201T000000Z
-DTSTART:20261230T153000Z
-DTEND:20261230T163000Z
-SUMMARY:Paraklesis to the Theotokos
-DESCRIPTION:Archangel Michael Greek Orthodox Church
-URL:http://www.archangelmichaelchurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1fk7zw9-15w543h@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261230T230000Z
-DTEND:20261231T000000Z
-SUMMARY:Paraklesis (St. Demetrios)
-DESCRIPTION:Saint Demetrios Cathedral
-URL:https://saintdemetriosastoria.com/
+DTSTART:20261231T061900Z
+DTEND:20261231T081900Z
+SUMMARY:Epistle Reading: St. James’ Universal Letter
+DESCRIPTION:Epistle Reading: St. James’ Universal Letter 1:19-27\nSaint 
+ Demetrios Greek Orthodox Church\nThe organizer gave no end time. The two 
+ hours are a guess.
+URL:http://www.goarch.org/chapel/lectionary?type=E&code=56&event=2999&date
+ =12/31/2026
 END:VEVENT
 BEGIN:VEVENT
 UID:z9gc6i-gy6mca@greek-community-events
@@ -61,6 +53,17 @@ SUMMARY:HOPE & JOY New Year’s Eve Celebration
 DESCRIPTION:Saint Demetrios Greek Orthodox Church\nThe organizer gave no e
  nd time. The two hours are a guess.
 URL:https://saint-demetrios.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jgcp0k-qrllm0@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20261231T152400Z
+DTEND:20261231T172400Z
+SUMMARY:Gospel Reading: Mark
+DESCRIPTION:Gospel Reading: Mark 10:24-32\nSaint Demetrios Greek Orthodox 
+ Church\nThe organizer gave no end time. The two hours are a guess.
+URL:http://www.goarch.org/chapel/lectionary?type=G&code=257&event=822&date
+ =12/31/2026
 END:VEVENT
 BEGIN:VEVENT
 UID:r3d0nn-at9yt2@greek-community-events
@@ -507,6 +510,15 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:bq87pk-esykep@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270102T210000Z
+DTEND:20270102T213000Z
+SUMMARY:Confessions
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.saintsconstantineandhelenwestnyack.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:dyu4im-196ylof@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270102T220000Z
@@ -728,6 +740,17 @@ DTEND:20270103T150000Z
 SUMMARY:Orthros
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosperthamboy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:sff8ct-1iyctfb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T134500Z
+DTEND:20270103T164500Z
+SUMMARY:Orthros/Divine Liturgy on the Sunday before Holy Theophany
+LOCATION:Prophet Elias Greek Orthodox Church\, 15 Leroy Ave\, Yonkers\, NY
+  10705\, USA
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://prophetelias.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1vhdcx8-15vjkil@greek-community-events
@@ -1206,6 +1229,18 @@ DESCRIPTION:Great Hours of Epiphany for Eve of Epiphany. Scheduled start:
 URL:https://www.saintspyridon.net/
 END:VEVENT
 BEGIN:VEVENT
+UID:rhz49i-19k0v44@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270105T213000Z
+DTEND:20270106T000000Z
+SUMMARY:Great and Royal Hours\, Vesperal Liturgy\, and Agiasmos (Blessing 
+ of the Waters) on the Eve of Holy Theophany
+LOCATION:Prophet Elias Greek Orthodox Church\, 15 Leroy Ave\, Yonkers\, NY
+  10705\, USA
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://prophetelias.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1g6jp6n-1gu32e9@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T220000Z
@@ -1376,6 +1411,18 @@ SUMMARY:Orthros and Divine Liturgy - Theophany of our Lord and Savior Jesu
  s Christ
 DESCRIPTION:Annunciation Greek Orthodox Church
 URL:https://www.annunciation-nyc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:da7av2-xm7fdv@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270106T130000Z
+DTEND:20270106T160000Z
+SUMMARY:Orthros/Divine Liturgy and Agiasmos (Blessing of the Waters) on Ho
+ ly Theophany
+LOCATION:Prophet Elias Greek Orthodox Church\, 15 Leroy Ave\, Yonkers\, NY
+  10705\, USA
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://prophetelias.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:198qe78-1pzo5y3@greek-community-events
@@ -1703,6 +1750,17 @@ DESCRIPTION:Archdiocesan Cathedral of the Holy Trinity
 URL:https://www.thecathedralnyc.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:1mf7o46-3y1plc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270107T130000Z
+DTEND:20270107T160000Z
+SUMMARY:Orthros/Divine Liturgy on the Synaxis of John the Baptist
+LOCATION:Prophet Elias Greek Orthodox Church\, 15 Leroy Ave\, Yonkers\, NY
+  10705\, USA
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://prophetelias.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1j8yo0e-jz4erq@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270107T133000Z
@@ -1870,6 +1928,19 @@ DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
 URL:https://www.saintsconstantineandhelenwestnyack.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1ajt131-2nswr2@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270108T000000Z
+DTEND:20270108T020000Z
+SUMMARY:Saint Anastasia’s Fellowship - Addictions Ministry
+LOCATION:15 Leroy Ave\, Yonkers\, NY 10705\, USA
+DESCRIPTION:https://saintanastasiafellowship.org/ @ 7pm – AddictionsSupp
+ ort Group (Room 5 in the Community Center) @ 8:15pm – Paraklesis to Sai
+ nt Anastasia the Pharmacologist (in theChurch)\nProphet Elias Greek Ortho
+ dox Church
+URL:https://prophetelias.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:cv5ubt-g40y1w@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270108T000000Z
@@ -1972,10 +2043,19 @@ BEGIN:VEVENT
 UID:15164z3-15hs3ce@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270109T170000Z
-DTEND:20270109T210000Z
+DTEND:20270109T200000Z
 SUMMARY:St Anna's Philoptochos Vasilopita luncheon- HR
 DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1gsz5ed-1okwf3o@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270109T210000Z
+DTEND:20270109T213000Z
+SUMMARY:Confessions
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.saintsconstantineandhelenwestnyack.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1q6njbz-1b79m9q@greek-community-events
@@ -2158,6 +2238,17 @@ DTEND:20270110T150000Z
 SUMMARY:Orthros
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosperthamboy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:hjepcu-gp81eb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270110T134500Z
+DTEND:20270110T164500Z
+SUMMARY:Orthros/Divine Liturgy on the Sunday after Holy Theophany
+LOCATION:Prophet Elias Greek Orthodox Church\, 15 Leroy Ave\, Yonkers\, NY
+  10705\, USA
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://prophetelias.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:elecsw-x0wmzt@greek-community-events
@@ -2502,6 +2593,17 @@ DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
 URL:https://www.saintsconstantineandhelenwestnyack.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1f3ldvi-1g4q49a@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270113T230000Z
+DTEND:20270114T010000Z
+SUMMARY:Vigil on the Apodosis of Holy Theophany
+LOCATION:Prophet Elias Greek Orthodox Church\, 15 Leroy Ave\, Yonkers\, NY
+  10705\, USA
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://prophetelias.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1ti0h46-1y4w345@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270114T134500Z
@@ -2630,6 +2732,15 @@ SUMMARY:Challenge Liturgy & Vasilpita & Pizza Chef (Orthros 9:30 am\, Divi
  ne Liturgy 10:30 am)
 DESCRIPTION:Archangel Michael Greek Orthodox Church
 URL:http://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:xf9qwx-11hsz88@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270116T210000Z
+DTEND:20270116T213000Z
+SUMMARY:Confessions
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.saintsconstantineandhelenwestnyack.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:nako7b-nxp9ta@greek-community-events
@@ -2839,6 +2950,18 @@ DTEND:20270117T150000Z
 SUMMARY:Orthros
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosperthamboy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rv9mwm-s0pq76@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270117T134500Z
+DTEND:20270117T164500Z
+SUMMARY:Orthros/Divine Liturgy on the 12th Sunday of Luke + Anthony the Gr
+ eat
+LOCATION:Prophet Elias Greek Orthodox Church\, 15 Leroy Ave\, Yonkers\, NY
+  10705\, USA
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://prophetelias.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1rvvvm4-n6qqp3@greek-community-events
@@ -3170,6 +3293,26 @@ DESCRIPTION:Cathedral of Saint Paul
 URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:147e7l4-1fyhjo7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270119T220000Z
+DTEND:20270120T001500Z
+SUMMARY:Greek to Go
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
+URL:http://www.stnicholasbabylon.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:81w8v0-1dersbk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270119T230000Z
+DTEND:20270120T010000Z
+SUMMARY:Orthros/Divine Liturgy Commemorating Makarios the Great of Egypt
+LOCATION:Prophet Elias Greek Orthodox Church\, 15 Leroy Ave\, Yonkers\, NY
+  10705\, USA
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://prophetelias.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:15pc4id-7l28oh@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270119T230000Z
@@ -3368,6 +3511,19 @@ DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
 URL:https://www.saintsconstantineandhelenwestnyack.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:ol07fh-1d4wtn6@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270122T000000Z
+DTEND:20270122T020000Z
+SUMMARY:Saint Anastasia’s Fellowship - Addictions Ministry
+LOCATION:15 Leroy Ave\, Yonkers\, NY 10705\, USA
+DESCRIPTION:https://saintanastasiafellowship.org/ @ 7pm – AddictionsSupp
+ ort Group (Room 5 in the Community Center) @ 8:15pm – Paraklesis to Sai
+ nt Anastasia the Pharmacologist (in theChurch)\nProphet Elias Greek Ortho
+ dox Church
+URL:https://prophetelias.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:2iolup-1521iu0@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270122T000000Z
@@ -3456,6 +3612,15 @@ DTEND:20270123T231500Z
 SUMMARY:Michael Baritas Volleyball Tournament
 DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
 URL:http://www.stnicholasbabylon.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1tjlawl-1lfcjhk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270123T210000Z
+DTEND:20270123T213000Z
+SUMMARY:Confessions
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.saintsconstantineandhelenwestnyack.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1k0ukzf-1obvc0u@greek-community-events
@@ -3620,6 +3785,17 @@ DTEND:20270124T150000Z
 SUMMARY:Orthros
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosperthamboy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1fk0qfo-gf8100@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270124T134500Z
+DTEND:20270124T164500Z
+SUMMARY:Orthros/Divine Liturgy on the 14th Sunday of Luke
+LOCATION:Prophet Elias Greek Orthodox Church\, 15 Leroy Ave\, Yonkers\, NY
+  10705\, USA
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://prophetelias.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:hthasg-1r9gnfx@greek-community-events
@@ -4180,6 +4356,17 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:ojxr9e-inc44f@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270129T230000Z
+DTEND:20270130T010000Z
+SUMMARY:Vigil on the Synaxis of the Three Holy Hierarchs
+LOCATION:Prophet Elias Greek Orthodox Church\, 15 Leroy Ave\, Yonkers\, NY
+  10705\, USA
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://prophetelias.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:jepd0u-1r7i53@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T000000Z
@@ -4362,6 +4549,15 @@ DESCRIPTION:Holy Trinity Greek Orthodox Church
 URL:https://www.holytrinitygoch.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:10jwtt5-1h679gk@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270130T210000Z
+DTEND:20270130T213000Z
+SUMMARY:Confessions
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.saintsconstantineandhelenwestnyack.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:vn2a2z-gn33f2@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270130T220000Z
@@ -4515,6 +4711,17 @@ DTEND:20270131T150000Z
 SUMMARY:Orthros
 DESCRIPTION:Saint Demetrios Greek Orthodox Church
 URL:https://www.stdemetriosperthamboy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:17toi6n-14px0qq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270131T134500Z
+DTEND:20270131T164500Z
+SUMMARY:Orthros/Divine Liturgy on the 15th Sunday of Luke
+LOCATION:Prophet Elias Greek Orthodox Church\, 15 Leroy Ave\, Yonkers\, NY
+  10705\, USA
+DESCRIPTION:Prophet Elias Greek Orthodox Church
+URL:https://prophetelias.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1fxyhmz-15h4qlv@greek-community-events
@@ -5019,6 +5226,15 @@ DTEND:20270206T160000Z
 SUMMARY:Orthros\,D.Liturgy Όρθρος Θ. Λειτουργία
 DESCRIPTION:Ascension Greek Orthodox Church
 URL:https://www.ascensionfairview.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:n61bz3-vvlhby@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270206T210000Z
+DTEND:20270206T213000Z
+SUMMARY:Confessions
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.saintsconstantineandhelenwestnyack.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:4d2qfd-1ll3b5k@greek-community-events
@@ -5611,6 +5827,15 @@ DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
 URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:15i14ct-uibtgw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270213T210000Z
+DTEND:20270213T213000Z
+SUMMARY:Confessions
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.saintsconstantineandhelenwestnyack.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:b8i7wj-mxpfpy@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270213T220000Z
@@ -5629,6 +5854,179 @@ DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
 URL:https://www.saintsconstantineandhelenwestnyack.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:1vcdbh9-1qjr9xq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T124500Z
+DTEND:20270214T160000Z
+SUMMARY:Orthros 7:45am / Divine Liturgy 9:00am
+DESCRIPTION:Greek Orthodox Cathedral of St. Paul
+URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:u5l90m-1bmkhxz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T130000Z
+DTEND:20270214T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
+URL:http://www.stnicholasbabylon.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1xmszgp-2psy21@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T130000Z
+DTEND:20270214T160000Z
+SUMMARY:Orthros 8am\, Divine Liturgy 9:30am
+DESCRIPTION:The Archangel Michael Church
+URL:https://www.archangelmichaelchurch.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ty9500-onj89g@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T131500Z
+DTEND:20270214T143000Z
+SUMMARY:Orthros
+LOCATION:Sanctuary
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciation-nyc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ty9500-cmyp6w@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T131500Z
+DTEND:20270214T141500Z
+SUMMARY:Orthros
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11d7rjx-1b62qva@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T144500Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
+URL:https://www.stparaskevi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11d7rjx-n2clts@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T143000Z
+SUMMARY:Orthros
+DESCRIPTION:Saints Anargyroi Greek Orthodox Church
+URL:https://www.saintsanargyroi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:11d7rjx-17aykpb@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T143000Z
+SUMMARY:Orthros
+DESCRIPTION:The Metropolitan Cathedral of Saint John The Theologian
+URL:https://www.stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:h1zl7e-14tt1vf@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T133000Z
+DTEND:20270214T170000Z
+SUMMARY:Sunday of the Canaanite
+DESCRIPTION:Orthros 8:30am - Divine Liturgy 10:am\nSs. Nicholas\, Constant
+ ine & Helen Greek Orthodox Church
+URL:https://www.greekchurchroseland.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1j7ioti-1st9ggw@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T134000Z
+DTEND:20270214T161500Z
+SUMMARY:Orthros & 10 am Divine Liturgy
+DESCRIPTION:Saints Constantine and Helen Greek Orthodox Church
+URL:https://www.saintsconstantineandhelenwestnyack.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1v1pko9-1yj4qb3@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T134500Z
+DTEND:20270214T150000Z
+SUMMARY:Orthros
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosperthamboy.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i8o9rc-526wnc@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T143000Z
+DTEND:20270214T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Holy Trinity Greek Orthodox Church
+URL:https://holytrinitywestfield.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i8o9rc-czuy95@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T143000Z
+DTEND:20270214T161500Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Nicholas Greek Orthodox Church\, West Babylon
+URL:http://www.stnicholasbabylon.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i8o9rc-5kgxgt@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T143000Z
+DTEND:20270214T160000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saints Anargyroi Greek Orthodox Church
+URL:https://www.saintsanargyroi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1i8o9rc-daztvu@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T143000Z
+DTEND:20270214T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:The Metropolitan Cathedral of Saint John The Theologian
+URL:https://www.stjohntenafly.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:uapp01-exyk64@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T143000Z
+DTEND:20270214T153000Z
+SUMMARY:Liturgy
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciation-nyc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1jnakbs-1wjoy4r@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T144500Z
+DTEND:20270214T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Paraskevi Greek Orthodox Shrine Church
+URL:https://www.stparaskevi.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:g30i6h-l6gzz1@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T150000Z
+DTEND:20270214T163000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:g30i6h-1xgxra7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T150000Z
+DTEND:20270214T170000Z
+SUMMARY:Divine Liturgy
+DESCRIPTION:Saint Demetrios Greek Orthodox Church
+URL:https://www.stdemetriosperthamboy.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:t6uo25-ahk8ds@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270214T160000Z
@@ -5636,6 +6034,15 @@ DTEND:20270214T170000Z
 SUMMARY:Daughters of Penelope Bake Sale
 DESCRIPTION:Greek Orthodox Cathedral of St. Paul
 URL:https://www.stpaulhempstead.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1et5if2-1y0zuwr@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T163000Z
+DTEND:20270214T173000Z
+SUMMARY:Coffee Hour
+DESCRIPTION:Annunciation Greek Orthodox Church
+URL:https://www.annunciationofstamford.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:lbczh3-9zcqbv@greek-community-events

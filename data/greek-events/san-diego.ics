@@ -110,6 +110,16 @@ URL:https://www.stsconstantinehelen.com/events/sunday-services-2027-01-03-
  10-00
 END:VEVENT
 BEGIN:VEVENT
+UID:18y5107-1w9xf9u@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270103T233000Z
+DTEND:20270104T013000Z
+SUMMARY:GOYA Ice Skating
+LOCATION:Liberty Station
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:1llbc1p-1we84v3@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270105T170000Z
@@ -146,11 +156,11 @@ DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
 URL:https://www.saintgregoryofnyssa.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:hn26rx-1y8v0s1@greek-community-events
+UID:1i0d1ne-1y8v0s1@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20270106T170000Z
 DTEND:20270106T180000Z
-SUMMARY:Orthros - Holy Epiphany w/ Blessing of the Waters
+SUMMARY:Orthros - Holy Epiphany w/ the Blessing of the Waters to follow
 LOCATION:Church Temple
 DESCRIPTION:Saint Spyridon Greek Orthodox Church
 URL:https://www.stspyridon.org/
@@ -688,6 +698,56 @@ DTEND:20270214T020000Z
 SUMMARY:Great Vespers
 DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
 URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1no5lym-vql7wq@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T170000Z
+DTEND:20270214T180000Z
+SUMMARY:Morning Prayers (Orthros)
+LOCATION:St. Gregory's\, 1454 Jamacha Road\, El Cajon\, CA 92019
+DESCRIPTION:In the Eastern Churches\, matins is called "Orthros" in Greek\
+ , meaning "early dawn" or "daybreak". It is the last of the four night of
+ fices\, which also include Vespers (Saturday evenings at 5-6 pm)\, Compli
+ ne and Midnight office. In traditional monasteries\, it i\nSaint Gregory 
+ of Nyssa Orthodox Christian Church
+URL:https://www.saintgregoryofnyssa.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:1rdjnfv-hofz39@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T170000Z
+DTEND:20270214T180000Z
+SUMMARY:Orthros
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:g30i6h-rpliz7@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T180000Z
+DTEND:20270214T200000Z
+SUMMARY:Divine Liturgy
+LOCATION:Church Temple
+DESCRIPTION:Saint Spyridon Greek Orthodox Church
+URL:https://www.stspyridon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:a3e4t2-ta40bz@greek-community-events
+DTSTAMP:20261201T000000Z
+DTSTART:20270214T180000Z
+DTEND:20270214T193000Z
+SUMMARY:Sunday Services
+LOCATION:3459 Manchester Ave\, 3459 Manchester Ave\, Cardiff\, CA 92007\, 
+ USA
+DESCRIPTION:We invite you to join us each Sunday for our regular worship s
+ ervices where ancient faith and living tradition come together in prayer\
+ , Scripture\, and sacrament. If you are new to our community please stop 
+ by the welcome cart of chat with a Parish Council memb\nSaints Constantin
+ e and Helen Greek Orthodox Church
+URL:https://www.stsconstantinehelen.com/events/sunday-services-2027-02-14-
+ 10-00
 END:VEVENT
 BEGIN:VEVENT
 UID:1xpjtbm-y9ilb4@greek-community-events

@@ -6,16 +6,6 @@ X-WR-CALNAME:Greek events: Sydney
 X-WR-TIMEZONE:Australia/Sydney
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:gxsygp-n4k3ui@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261231T070000Z
-DTEND:20261231T080000Z
-SUMMARY:Vespers
-LOCATION:Parramatta
-DESCRIPTION:Greek Orthodox Parish of St Ioannis
-URL:https://stioannis.org/church-services-english/
-END:VEVENT
-BEGIN:VEVENT
 UID:2ansiy-mpddga@greek-community-events
 DTSTAMP:20261201T000000Z
 DTSTART:20261231T200000Z
@@ -173,8 +163,8 @@ DESCRIPTION:Ἅγιοι\, ἑορταί\, καὶ Ἀναγνώσεις -
  εοφάνης ο Έγκλειστος Κατάλυσις Πάντων 
  Ἀνάγνωσις Εὐαγγελίου Ὄρθρου: Κατὰ Μᾶ
  ρκον 1:9-11 Τῷ καιρῷ ἐκείνῳ\, ἦλθεν ὁ ᾿Ι
- ησοῦς ἀπὸ Ναζαρὲτ τῆς Γαλιλαίας καὶ 
- \nGreek Orthodox Christian Church of Saint George
+ ησοῦς ἀπὸ Ναζαρὲτ τῆς Γαλιλαίας καὶ\
+ nGreek Orthodox Christian Church of Saint George
 URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
