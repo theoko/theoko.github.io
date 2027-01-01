@@ -7,7 +7,7 @@ X-WR-TIMEZONE:America/Toronto
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
 UID:sml3eb-xa0zi7@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270101T133000Z
 DTEND:20270101T153000Z
 SUMMARY:Circumcision of Our Lord – St. Basil’s Feast – Matins – Di
@@ -19,7 +19,7 @@ URL:https://greekwestisland.org/our-church/http-www-greekwestisland-org-wp
 END:VEVENT
 BEGIN:VEVENT
 UID:1evyqkz-ke6fop@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270103T133000Z
 DTEND:20270103T153000Z
 SUMMARY:Before Theophany – Matins – Divine Liturgy
@@ -30,7 +30,7 @@ URL:https://greekwestisland.org/our-church/http-www-greekwestisland-org-wp
 END:VEVENT
 BEGIN:VEVENT
 UID:ruh5zn-lgsr9v@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270105T133000Z
 DTEND:20270105T153000Z
 SUMMARY:Before Theophany – Royal Hours – St-Basil’s Divine Liturgy 
@@ -42,7 +42,7 @@ URL:https://greekwestisland.org/our-church/http-www-greekwestisland-org-wp
 END:VEVENT
 BEGIN:VEVENT
 UID:29vw0v-1do6oyi@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270106T133000Z
 DTEND:20270106T153000Z
 SUMMARY:Holy Theophany of Our Lord – Matins – Divine Liturgy – Great
@@ -54,7 +54,7 @@ URL:https://greekwestisland.org/our-church/http-www-greekwestisland-org-wp
 END:VEVENT
 BEGIN:VEVENT
 UID:o6z3uz-ncxbgd@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270107T133000Z
 DTEND:20270107T153000Z
 SUMMARY:St. John the Baptist – Divine Liturgy
@@ -65,7 +65,7 @@ URL:https://greekwestisland.org/our-church/http-www-greekwestisland-org-wp
 END:VEVENT
 BEGIN:VEVENT
 UID:1ifz8a8-1h5wux7@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:Apokries Celebration at School
@@ -74,7 +74,7 @@ URL:https://greekwestisland.org/greek-school/events/
 END:VEVENT
 BEGIN:VEVENT
 UID:20sjll-1frvoyd@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270321
 SUMMARY:Independence Day Celebration (at School)

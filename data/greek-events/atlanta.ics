@@ -6,29 +6,17 @@ X-WR-CALNAME:Greek events: Atlanta
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:13xxgxq-ssxaip@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261231T210000Z
-DTEND:20270101T003000Z
-SUMMARY:Circumcision of our Lord & St. Basil the Great (Cathedral)
-DESCRIPTION:4:00 pm Orthros 5:30 pm Divine Liturgy of St. Basil the Great 
- and the cutting of the Vasilopita\nGreek Orthodox Cathedral of the Annunc
- iation
-URL:https://teamup.com/kskenssvvxzgy73wzk/events/1883929060
-END:VEVENT
-BEGIN:VEVENT
-UID:ozevvt-j92tt7@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261231T230000Z
-DTEND:20270101T000000Z
-SUMMARY:Great Vespers-Circumcision of Christ\, St. Basil the Great
-LOCATION:Main Sanctuary
+UID:14tcsxw-zu9k3t@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270101T140000Z
+DTEND:20270101T150000Z
+SUMMARY:Divine Services
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/
+URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:17aeqbg-zu9k3t@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270101T140000Z
 DTEND:20270101T150000Z
 SUMMARY:Orthros-Christ's Circumcision and St. Basil's Feastday
@@ -38,7 +26,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ypjeox-keujbr@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270101T150000Z
 DTEND:20270101T163000Z
 SUMMARY:Divine Liturgy-Circumcision of Christ\, St. Basil the Great
@@ -47,8 +35,17 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:1jk6dqw-45o65l@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270102T220000Z
+DTEND:20270102T230000Z
+SUMMARY:Divine Services
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:dyu4im-45o65l@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270102T220000Z
 DTEND:20270102T230000Z
 SUMMARY:Great Vespers
@@ -58,7 +55,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1pw3mys-12k4yb6@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270103T124500Z
 DTEND:20270103T160000Z
 SUMMARY:Sunday Before Theophany (Eve of Theophany) (Cathedral)
@@ -67,8 +64,17 @@ DESCRIPTION:7:45 am Orthros 9:15 am Divine Liturgy\nGreek Orthodox Cathedr
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644741
 END:VEVENT
 BEGIN:VEVENT
+UID:mid58w-197adl9@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270103T134500Z
+DTEND:20270103T150000Z
+SUMMARY:Divine Services
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:11h9rem-197adl9@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270103T134500Z
 DTEND:20270103T150000Z
 SUMMARY:Orthros
@@ -78,7 +84,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:148es2e-ly4j6t@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270103T150000Z
 DTEND:20270103T164500Z
 SUMMARY:Divine Liturgy
@@ -88,7 +94,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:68ubzp-1p5tmto@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270105T130000Z
 DTEND:20270105T160000Z
 SUMMARY:Great and Royal Hours of the Theophany followed by the Vesperal Di
@@ -99,8 +105,17 @@ DESCRIPTION:8:00 am Great and Royal Hours 9:30 am Vesperal Divine Liturgy
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644683
 END:VEVENT
 BEGIN:VEVENT
+UID:1jz1hln-nb0906@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270105T143000Z
+DTEND:20270105T161500Z
+SUMMARY:Divine Services
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:5x42ms-nb0906@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270105T143000Z
 DTEND:20270105T161500Z
 SUMMARY:The Great Hours of Theophany
@@ -110,7 +125,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:5a20y3-1sj5yj7@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270105T230000Z
 DTEND:20270106T000000Z
 SUMMARY:Great Vespers of Holy Theophany
@@ -120,7 +135,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:16kgqyy-1t9u04l@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270106T130000Z
 DTEND:20270106T160000Z
 SUMMARY:Feast of Theophany (Cathedral)
@@ -130,8 +145,17 @@ DESCRIPTION:8:00 am Orthros 9:00 am Divine Liturgy of St. John Chrysostom
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644610
 END:VEVENT
 BEGIN:VEVENT
+UID:w77v8f-1phelw2@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270106T133000Z
+DTEND:20270106T150000Z
+SUMMARY:Divine Services
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:1lu2b0x-1phelw2@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270106T133000Z
 DTEND:20270106T150000Z
 SUMMARY:Orthros
@@ -141,7 +165,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1pom2wl-7xuqyw@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270106T140000Z
 DTEND:20270106T160000Z
 SUMMARY:ADS - Church (Vasilopita cake to follow in Carlos Hall)
@@ -150,7 +174,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2119904095
 END:VEVENT
 BEGIN:VEVENT
 UID:omfcgm-1xr5ida@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270106T150000Z
 DTEND:20270106T170000Z
 SUMMARY:Divine Liturgy followed by the Great Ayiasmos (Blessing of the Wat
@@ -161,7 +185,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1q7k1d9-1m4waae@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270106T230000Z
 DTEND:20270107T000000Z
 SUMMARY:Great Vespers for Synaxis of St. John the Forerunner
@@ -171,7 +195,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:8ufwo0-28msm4@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270107T131500Z
 DTEND:20270107T150000Z
 SUMMARY:St. John the Baptist (Metropolis Chapel)
@@ -180,8 +204,17 @@ DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644791
 END:VEVENT
 BEGIN:VEVENT
+UID:1mndy1o-1akgkvp@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270107T133000Z
+DTEND:20270107T143000Z
+SUMMARY:Divine Services
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:1qvjpo7-1akgkvp@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270107T133000Z
 DTEND:20270107T143000Z
 SUMMARY:Orthros-Synaxis of St. John the Baptist
@@ -191,7 +224,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:137ne8w-iml9kg@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270108T000000Z
 DTEND:20270108T013000Z
 SUMMARY:YAL - 12th Night Party
@@ -200,8 +233,17 @@ DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2208405892
 END:VEVENT
 BEGIN:VEVENT
+UID:pvlqrp-ft420s@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270109T220000Z
+DTEND:20270109T230000Z
+SUMMARY:Divine Services
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:1q6njbz-ft420s@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270109T220000Z
 DTEND:20270109T230000Z
 SUMMARY:Great Vespers
@@ -211,7 +253,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:nwvvvb-171du76@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270110T124500Z
 DTEND:20270110T160000Z
 SUMMARY:Sunday after Theophany (Cathedral)
@@ -220,8 +262,17 @@ DESCRIPTION:7:45 am Orthros 9:15 am Divine Liturgy\nGreek Orthodox Cathedr
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644866
 END:VEVENT
 BEGIN:VEVENT
+UID:y6y5ls-jqx24d@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270110T134500Z
+DTEND:20270110T150000Z
+SUMMARY:Divine Services
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:4a3xeq-jqx24d@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270110T134500Z
 DTEND:20270110T150000Z
 SUMMARY:Orthros
@@ -231,7 +282,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1yrbu7e-shyfyt@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270110T150000Z
 DTEND:20270110T164500Z
 SUMMARY:Divine Liturgy
@@ -241,17 +292,17 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1cmb3mj-3anqkj@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270110T164500Z
 DTEND:20270110T170000Z
 SUMMARY:Vasilopita (Philoptochos 2nd Tray benefiting St. Basil’s Academy
  )
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
-URL:https://holytransfiguration.info/calendar/
+URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1wxb1y6-p5gmny@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270112T132000Z
 DTEND:20270112T142500Z
 SUMMARY:TOA Divine Liturgy & Fellowship
@@ -261,7 +312,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:t41a3i-fscfyr@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270112T230000Z
 DTEND:20270113T000000Z
 SUMMARY:Part I—”Journey to Oneness” Pre-Marital Seminar
@@ -270,7 +321,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2123850323
 END:VEVENT
 BEGIN:VEVENT
 UID:1p2cwgr-1ygrqxt@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270113T131500Z
 DTEND:20270113T150000Z
 SUMMARY:The Holy Martyrs Hermylus and Stratonicus (Metropolis Chapel)
@@ -280,7 +331,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644868
 END:VEVENT
 BEGIN:VEVENT
 UID:1ozz2pq-t7481c@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270119
 SUMMARY:GOYA - Participates in Metropolis of Atlanta Hellenic Dance Festiv
@@ -290,7 +341,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2110051150
 END:VEVENT
 BEGIN:VEVENT
 UID:1yn91h8-rljx0c@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270114T132000Z
 DTEND:20270114T142500Z
 SUMMARY:TOA Divine Liturgy & Fellowship
@@ -300,7 +351,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:3zw4sm-1l4x3in@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270114T140000Z
 DTEND:20270114T160000Z
 SUMMARY:ADS - Open House
@@ -308,8 +359,26 @@ DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2039920754
 END:VEVENT
 BEGIN:VEVENT
+UID:1iopauf-67hzxw@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270116T193000Z
+DTEND:20270116T203000Z
+SUMMARY:Sacraments
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
+UID:w4ns41-1hmpjsg@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270116T220000Z
+DTEND:20270116T230000Z
+SUMMARY:Divine Services
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:nako7b-1hmpjsg@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270116T220000Z
 DTEND:20270116T230000Z
 SUMMARY:Great Vespers
@@ -319,7 +388,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:8mdwl1-zrvk77@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270116T230000Z
 DTEND:20270117T010000Z
 SUMMARY:Hope & Joy PJ Party+Activities
@@ -329,7 +398,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1jymnef-1g20lnz@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270117T124500Z
 DTEND:20270117T160000Z
 SUMMARY:12th Sunday of Luke & St. Anthony the Great (Cathedral)
@@ -338,8 +407,17 @@ DESCRIPTION:7:45 am Orthros 9:15 am Divine Liturgy\nGreek Orthodox Cathedr
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644660
 END:VEVENT
 BEGIN:VEVENT
+UID:16s54xx-hrvzg8@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270117T134500Z
+DTEND:20270117T150000Z
+SUMMARY:Divine Services
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:1rzqakz-hrvzg8@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270117T134500Z
 DTEND:20270117T150000Z
 SUMMARY:Orthros
@@ -349,7 +427,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1jfeqxn-4k9iwo@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270117T150000Z
 DTEND:20270117T164500Z
 SUMMARY:Divine Liturgy
@@ -359,7 +437,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1wvu20q-le3beo@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270118T131500Z
 DTEND:20270118T150000Z
 SUMMARY:St. Athanasios the Great (Metropolis Chapel)
@@ -369,7 +447,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644775
 END:VEVENT
 BEGIN:VEVENT
 UID:1nadqq7-j0x7zj@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270119T132000Z
 DTEND:20270119T142500Z
 SUMMARY:TOA Divine Liturgy & Fellowship
@@ -379,7 +457,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1og1hv6-1hk60zr@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270120T131500Z
 DTEND:20270120T150000Z
 SUMMARY:St. Euthymius the Great (Cathedral)
@@ -388,8 +466,17 @@ DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644773
 END:VEVENT
 BEGIN:VEVENT
+UID:1qmv64v-1q2nrei@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270120T230000Z
+DTEND:20270121T000000Z
+SUMMARY:Divine Services
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:1xzfwx5-1q2nrei@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270120T230000Z
 DTEND:20270121T000000Z
 SUMMARY:Great Vespers
@@ -399,7 +486,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1lqyt1s-31ecs0@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270121T132000Z
 DTEND:20270121T142500Z
 SUMMARY:TOA Divine Liturgy & Fellowship
@@ -408,26 +495,44 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
-UID:14wwk9m-4pf4ft@greek-community-events
-DTSTAMP:20261201T000000Z
+UID:jljoc4-4pf4ft@greek-community-events
+DTSTAMP:20270101T000000Z
 DTSTART:20270121T133000Z
 DTEND:20270121T143000Z
-SUMMARY:Orthros-Maximus the Confessor
+SUMMARY:Divine Services
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
+UID:14wwk9m-4pf4ft@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270121T133000Z
+DTEND:20270121T143000Z
+SUMMARY:Orthros-Maximus the Confessor
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
 UID:6np71j-1y6yuq4@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270121T143000Z
 DTEND:20270121T154500Z
 SUMMARY:Divine Liturgy-Maximus the Confessor
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/
+END:VEVENT
+BEGIN:VEVENT
+UID:g026h5-zeuvbw@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270123T220000Z
+DTEND:20270123T230000Z
+SUMMARY:Divine Services
 DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:1k0ukzf-zeuvbw@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270123T220000Z
 DTEND:20270123T230000Z
 SUMMARY:Great Vespers
@@ -437,7 +542,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1wixdgl-1ydmusx@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270124T124500Z
 DTEND:20270124T160000Z
 SUMMARY:14th Sunday of Luke (Cathedral)
@@ -446,8 +551,17 @@ DESCRIPTION:7:45 am Orthros 9:15 am Divine Liturgy\nGreek Orthodox Cathedr
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644829
 END:VEVENT
 BEGIN:VEVENT
+UID:1fdw86z-1y0v2bq@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270124T134500Z
+DTEND:20270124T150000Z
+SUMMARY:Divine Services
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:4741ap-1y0v2bq@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270124T134500Z
 DTEND:20270124T150000Z
 SUMMARY:Orthros
@@ -457,7 +571,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1sdy22p-1kt8ls6@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270124T150000Z
 DTEND:20270124T164500Z
 SUMMARY:Divine Liturgy
@@ -466,8 +580,17 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:1awcmjv-oiw4hw@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270124T203000Z
+DTEND:20270124T213000Z
+SUMMARY:Sacraments
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:e9a1hj-1xfs248@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270126
 SUMMARY:ADS Championship girls' & boys'
@@ -476,7 +599,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2223512341
 END:VEVENT
 BEGIN:VEVENT
 UID:53pzsv-cato5w@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270125T131500Z
 DTEND:20270125T150000Z
 SUMMARY:St. Gregory the Theologian (Metropolis Chapel)
@@ -486,7 +609,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644801
 END:VEVENT
 BEGIN:VEVENT
 UID:gf2pux-1vwtvyh@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270126T132000Z
 DTEND:20270126T142500Z
 SUMMARY:TOA Divine Liturgy & Fellowship
@@ -496,7 +619,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:r6zt4e-pk14su@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270127T131500Z
 DTEND:20270127T150000Z
 SUMMARY:Removal of the Relic of St. John Chrysostom (Metrpolis Chapel)
@@ -505,8 +628,17 @@ DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644598
 END:VEVENT
 BEGIN:VEVENT
+UID:1yyx646-aug0iz@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270127T230000Z
+DTEND:20270128T000000Z
+SUMMARY:Divine Services
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:1o51j4k-aug0iz@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270127T230000Z
 DTEND:20270128T000000Z
 SUMMARY:Great Vespers
@@ -516,7 +648,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:9cxe93-6w1n9j@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270128T132000Z
 DTEND:20270128T142500Z
 SUMMARY:TOA Divine Liturgy & Fellowship
@@ -525,8 +657,17 @@ DESCRIPTION:Holy Transfiguration Greek Orthodox Church
 URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
+UID:1lzxzrj-14qjsse@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270128T133000Z
+DTEND:20270128T143000Z
+SUMMARY:Divine Services
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:2dgrhw-14qjsse@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270128T133000Z
 DTEND:20270128T143000Z
 SUMMARY:Orthros-St. Ephraim the Syrian
@@ -536,7 +677,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:tms12h-1gegr9v@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270128T143000Z
 DTEND:20270128T154500Z
 SUMMARY:Divine Liturgy-St. Ephraim the Syrian
@@ -546,7 +687,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1uj4o8u-f2r9xh@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270128T220000Z
 DTEND:20270129T020000Z
 SUMMARY:ADS - International Night
@@ -555,7 +696,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2147456479
 END:VEVENT
 BEGIN:VEVENT
 UID:axet5v-1wbtncc@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:ADS Championship girls' & boys'
@@ -563,8 +704,17 @@ DESCRIPTION:Greek Orthodox Cathedral of the Annunciation
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2223512337
 END:VEVENT
 BEGIN:VEVENT
+UID:d554pg-1e0h0al@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270129T230000Z
+DTEND:20270130T000000Z
+SUMMARY:Divine Services
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:1k3cwyq-1e0h0al@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270129T230000Z
 DTEND:20270130T000000Z
 SUMMARY:Great Vespers-Three Hierarchs
@@ -574,7 +724,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:xszxsx-1phelry@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270130T131500Z
 DTEND:20270130T150000Z
 SUMMARY:Three Hierarchs (Metropolis Chapel)
@@ -583,8 +733,17 @@ DESCRIPTION:8:15 am Orthros 9:00 am Divine Liturgy\nGreek Orthodox Cathedr
 URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644627
 END:VEVENT
 BEGIN:VEVENT
+UID:15wdpoi-s9ix5n@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270130T133000Z
+DTEND:20270130T143000Z
+SUMMARY:Divine Services
+DESCRIPTION:Holy Transfiguration Greek Orthodox Church
+URL:https://holytransfiguration.info/calendar/
+END:VEVENT
+BEGIN:VEVENT
 UID:9vvqat-s9ix5n@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270130T133000Z
 DTEND:20270130T143000Z
 SUMMARY:Orthros-Feast of the Three Hierarchs
@@ -594,7 +753,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:mxuaxc-1aqvi7a@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270130T143000Z
 DTEND:20270130T154500Z
 SUMMARY:Divine Liturgy-Feast of the Three Hierarchs
@@ -604,7 +763,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:vn2a2z-1s6cx5c@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270130T220000Z
 DTEND:20270130T230000Z
 SUMMARY:Great Vespers
@@ -614,7 +773,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1re0x8u-1c2spo7@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270131T124500Z
 DTEND:20270131T160000Z
 SUMMARY:15th Sunday of Luke (Cathedral)
@@ -624,7 +783,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644740
 END:VEVENT
 BEGIN:VEVENT
 UID:1h09ovr-1g92xw8@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270131T134500Z
 DTEND:20270131T150000Z
 SUMMARY:Orthros
@@ -634,7 +793,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1oovy9r-wwh4d4@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270131T150000Z
 DTEND:20270131T164500Z
 SUMMARY:Divine Liturgy
@@ -644,7 +803,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:hok8tk-xducvq@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270131T170000Z
 DTEND:20270131T180000Z
 SUMMARY:Philoptochos Vasilopita Luncheon
@@ -653,7 +812,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2124010876
 END:VEVENT
 BEGIN:VEVENT
 UID:1muh3wj-12o3rjh@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270201T160000Z
 DTEND:20270201T170000Z
 SUMMARY:Agiasmos—the Blessing of the Waters
@@ -667,7 +826,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:2drmmb-n3n9zs@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270201T230000Z
 DTEND:20270202T000000Z
 SUMMARY:Great Vespers-The Presentation of the Lord to the Temple
@@ -676,7 +835,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1a57p8s-16tjv2k@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270202T131500Z
 DTEND:20270202T150000Z
 SUMMARY:Presentation of our Lord to the Temple (Cathedral)
@@ -686,7 +845,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644762
 END:VEVENT
 BEGIN:VEVENT
 UID:kvxdb8-16qcxtw@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270202T132000Z
 DTEND:20270202T142500Z
 SUMMARY:TOA Divine Liturgy & Fellowship
@@ -696,7 +855,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:4g9drk-18edphp@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270202T133000Z
 DTEND:20270202T144500Z
 SUMMARY:Orthros-Presentation of the Lord
@@ -706,7 +865,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:17ap9cx-1ut9kyo@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270202T144500Z
 DTEND:20270202T161500Z
 SUMMARY:Divine Liturgy-Presentation of the Lord
@@ -716,7 +875,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:15lnf1w-1ie0tel@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270202T230000Z
 DTEND:20270203T000000Z
 SUMMARY:Godparent Seminar
@@ -725,7 +884,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2123850325
 END:VEVENT
 BEGIN:VEVENT
 UID:12tg6yv-r08aqb@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270203T131500Z
 DTEND:20270203T150000Z
 SUMMARY:Synaxis of St. Symeon the Godbearer (Metropolis Chapel)
@@ -735,7 +894,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644721
 END:VEVENT
 BEGIN:VEVENT
 UID:18ktch2-1acel8m@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270204T132000Z
 DTEND:20270204T142500Z
 SUMMARY:TOA Divine Liturgy & Fellowship
@@ -745,7 +904,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:bpwyoa-1pzwdna@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270204T143000Z
 DTEND:20270204T153000Z
 SUMMARY:Pace Academy Church Tour
@@ -756,7 +915,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2222294314
 END:VEVENT
 BEGIN:VEVENT
 UID:8el3g6-1foxb6w@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270206T131500Z
 DTEND:20270206T150000Z
 SUMMARY:St. Photos the Great (Metropolis Chapel)
@@ -766,7 +925,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644857
 END:VEVENT
 BEGIN:VEVENT
 UID:1fwxvk1-13dy2sr@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270206T170000Z
 DTEND:20270206T190000Z
 SUMMARY:YAL - Social Event (Time TBD)
@@ -775,7 +934,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2208405894
 END:VEVENT
 BEGIN:VEVENT
 UID:4d2qfd-81ypjq@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270206T220000Z
 DTEND:20270206T230000Z
 SUMMARY:Great Vespers
@@ -785,7 +944,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:mc5csr-bjo05h@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270207T124500Z
 DTEND:20270207T160000Z
 SUMMARY:16th Sunday of Luke (Cathedral)
@@ -795,7 +954,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644705
 END:VEVENT
 BEGIN:VEVENT
 UID:pi70zd-12vqmv6@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270207T134500Z
 DTEND:20270207T150000Z
 SUMMARY:Orthros
@@ -805,7 +964,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1emog0p-19oxjz6@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270207T150000Z
 DTEND:20270207T164500Z
 SUMMARY:Divine Liturgy
@@ -815,7 +974,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:111klcz-1je3e9v@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270207T173000Z
 DTEND:20270207T200000Z
 SUMMARY:Philoptochos Souper Bowl Luncheon
@@ -825,7 +984,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1y8db9k-nlkbu9@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270209T132000Z
 DTEND:20270209T142500Z
 SUMMARY:TOA Reader's Orthros & Fellowship
@@ -835,7 +994,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:tu24wb-1u10bk0@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270209T230000Z
 DTEND:20270210T000000Z
 SUMMARY:Great Vespers-Feast of St. Haralambos
@@ -845,7 +1004,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:n0p94i-18hz1wv@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270210T131500Z
 DTEND:20270210T150000Z
 SUMMARY:St. Haralambos (Metropolis Chapel)
@@ -855,7 +1014,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644830
 END:VEVENT
 BEGIN:VEVENT
 UID:4x3non-uu7466@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270210T133000Z
 DTEND:20270210T143000Z
 SUMMARY:Orthros-St. Haralambos
@@ -865,7 +1024,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:tmbvyi-34toj7@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270210T143000Z
 DTEND:20270210T154500Z
 SUMMARY:Divine Liturgy-St. Haralambos
@@ -875,7 +1034,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1swkjlk-1xds3mg@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270211T132000Z
 DTEND:20270211T142500Z
 SUMMARY:TOA Divine Liturgy & Fellowship
@@ -885,7 +1044,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:7d7xal-k47oqp@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270211T230000Z
 DTEND:20270212T010000Z
 SUMMARY:Philoptochos - Valentines Charcuterie Workshop
@@ -894,7 +1053,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2161303654
 END:VEVENT
 BEGIN:VEVENT
 UID:b8i7wj-1n8gopg@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270213T220000Z
 DTEND:20270213T230000Z
 SUMMARY:Great Vespers
@@ -904,7 +1063,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:nyrmkm-1qz9ox5@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270214T124500Z
 DTEND:20270214T160000Z
 SUMMARY:Sunday of the Canaanite (Cathedral)
@@ -914,7 +1073,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2107644717
 END:VEVENT
 BEGIN:VEVENT
 UID:1v1pko9-1k9z93i@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270214T134500Z
 DTEND:20270214T150000Z
 SUMMARY:Orthros
@@ -924,7 +1083,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:g30i6h-pf0q9q@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270214T150000Z
 DTEND:20270214T164500Z
 SUMMARY:Divine Liturgy
@@ -934,7 +1093,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1uzmlxl-p3fmd1@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270220T230000Z
 DTEND:20270221T010000Z
 SUMMARY:Hope & Joy Family Game Night
@@ -944,7 +1103,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1mu3wem-yh42kq@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270222
 DTEND;VALUE=DATE:20270227
 SUMMARY:ADS - Book Fair
@@ -953,7 +1112,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2039920758
 END:VEVENT
 BEGIN:VEVENT
 UID:11macyt-xd5nsu@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:ADS - Grandparents' Day
@@ -962,7 +1121,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2039920766
 END:VEVENT
 BEGIN:VEVENT
 UID:11f8nh2-1nu3obw@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270228T173000Z
 DTEND:20270228T200000Z
 SUMMARY:Philoptochos Godparents’ Luncheon
@@ -972,7 +1131,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:ykvjkh-xij778@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270302T230000Z
 DTEND:20270303T000000Z
 SUMMARY:Part I—”Journey to Oneness” Pre-Marital Seminar
@@ -981,7 +1140,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2123850327
 END:VEVENT
 BEGIN:VEVENT
 UID:1y5k3sv-t92vgs@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270306T230000Z
 DTEND:20270307T030000Z
 SUMMARY:AHEPA Game Night
@@ -991,7 +1150,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:pez2k7-1ijjigg@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270309
 DTEND;VALUE=DATE:20270310
 SUMMARY:ADS - Public Speaking Competition
@@ -1000,7 +1159,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2158408957
 END:VEVENT
 BEGIN:VEVENT
 UID:e70tjs-vna32a@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270313T133000Z
 DTEND:20270313T160000Z
 SUMMARY:Altar Boys/Handmaidens - Group Leaders
@@ -1010,7 +1169,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2124489888
 END:VEVENT
 BEGIN:VEVENT
 UID:1gzfijh-k07ic2@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270314T163000Z
 DTEND:20270314T173000Z
 SUMMARY:Fellowship Hour & Falafel Scholarship Luncheon hosted by Transfigu
@@ -1021,7 +1180,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:hs8r68-1q7zpr@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270315T143000Z
 DTEND:20270315T163000Z
 SUMMARY:Golden Group Clean Monday Luncheon
@@ -1030,7 +1189,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2124489864
 END:VEVENT
 BEGIN:VEVENT
 UID:192su10-1nijp3i@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270320T160000Z
 DTEND:20270320T180000Z
 SUMMARY:YAL - Retreat (Time TBD)
@@ -1039,7 +1198,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2208405896
 END:VEVENT
 BEGIN:VEVENT
 UID:29746j-1xlh9lh@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270321T160000Z
 DTEND:20270321T170000Z
 SUMMARY:Annunciation Afternoon Greek School - March 25th Celebration
@@ -1049,7 +1208,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2111561261
 END:VEVENT
 BEGIN:VEVENT
 UID:16rw0ti-1ijd7gi@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:Annunciation Afternoon Greek School - Feast of the Annunciation an
@@ -1059,7 +1218,7 @@ URL:https://www.atlgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ru9aad-wphnfh@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270325T200000Z
 DTEND:20270325T203000Z
 SUMMARY:Feast of the Annunciation and the Celebration of the Greek Revolut
@@ -1069,7 +1228,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2111598095
 END:VEVENT
 BEGIN:VEVENT
 UID:1jvrh7c-1yaodyt@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270327T220000Z
 DTEND:20270328T000000Z
 SUMMARY:Hope & Joy Lenten Event (TBD)
@@ -1078,7 +1237,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1cd2dg3-zgqyuu@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270328T160000Z
 DTEND:20270328T170000Z
 SUMMARY:Sunday Catechetical School - Parish Level St. John Chrysostom Orat
@@ -1092,7 +1251,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2115012018
 END:VEVENT
 BEGIN:VEVENT
 UID:y8w5d1-1t4z6vt@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270328T163000Z
 DTEND:20270328T173000Z
 SUMMARY:Greek School Independence Day Luncheon & Presentation
@@ -1102,7 +1261,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:6a3mvq-1uk8gdb@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270406T220000Z
 DTEND:20270406T230000Z
 SUMMARY:Godparent Seminar
@@ -1111,7 +1270,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2123850329
 END:VEVENT
 BEGIN:VEVENT
 UID:1ngqufi-1m9kjjp@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270407T230000Z
 DTEND:20270408T010000Z
 SUMMARY:Parish Oratorical Festival
@@ -1121,7 +1280,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:qtwxaz-17h9pg8@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270424T120000Z
 DTEND:20270424T150000Z
 SUMMARY:Sunday Catechetical School - Saturday of Lazarus - Divine Liturgy\
@@ -1131,7 +1290,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2115012026
 END:VEVENT
 BEGIN:VEVENT
 UID:724tms-9kwcu2@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270424T150000Z
 DTEND:20270424T170000Z
 SUMMARY:Lazarus Saturday Breakfast & making of palm crosses
@@ -1140,7 +1299,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:15657qp-1yly9bh@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270425T163000Z
 DTEND:20270425T173000Z
 SUMMARY:Palm Sunday Luncheon
@@ -1150,7 +1309,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ewgqnd-ia5xz7@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270502T060000Z
 DTEND:20270502T073000Z
 SUMMARY:Resurrection Meal
@@ -1160,7 +1319,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:xsel25-r0irzl@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270502T170000Z
 DTEND:20270502T190000Z
 SUMMARY:AGAPE Picnic
@@ -1169,7 +1328,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1l9cgv2-3pfhcs@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270505T170000Z
 DTEND:20270505T223000Z
 SUMMARY:ADS - Student Art Auction
@@ -1178,7 +1337,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2040007232
 END:VEVENT
 BEGIN:VEVENT
 UID:1meqqce-1vtqpcm@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270508T160000Z
 DTEND:20270508T180000Z
 SUMMARY:YAL - Beltline Walk and Meet up (Time TBD)
@@ -1187,7 +1346,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2208405900
 END:VEVENT
 BEGIN:VEVENT
 UID:jz7fvj-qbt6pe@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270511T220000Z
 DTEND:20270511T230000Z
 SUMMARY:Part I—”Journey to Oneness” Pre-Marital Seminar
@@ -1196,7 +1355,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2123850333
 END:VEVENT
 BEGIN:VEVENT
 UID:ul0bnv-13h62oc@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270513T220000Z
 DTEND:20270514T000000Z
 SUMMARY:ADS Spring Musical
@@ -1205,7 +1364,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2222887282
 END:VEVENT
 BEGIN:VEVENT
 UID:1xy40is-1efi98f@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270515T150000Z
 DTEND:20270516T023000Z
 SUMMARY:Marietta Greek Festival
@@ -1214,7 +1373,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:lfp94d-1xod5yq@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270516T150000Z
 DTEND:20270516T200000Z
 SUMMARY:Marietta Greek Festival
@@ -1223,7 +1382,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:db949d-16s0ydg@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270520T130000Z
 DTEND:20270520T190000Z
 SUMMARY:TOA Commencement\, Brunch & Field Day
@@ -1233,7 +1392,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:1pdylf8-uewqco@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270521
 DTEND;VALUE=DATE:20270522
 SUMMARY:ADS - 2s & 3s Last Day
@@ -1242,7 +1401,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2040007233
 END:VEVENT
 BEGIN:VEVENT
 UID:1ajck8l-viv54k@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270525
 DTEND;VALUE=DATE:20270526
 SUMMARY:ADS - 8th grade Stone Mountain Trip
@@ -1251,7 +1410,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2147456478
 END:VEVENT
 BEGIN:VEVENT
 UID:1lf7p62-wcty7h@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270526
 DTEND;VALUE=DATE:20270527
 SUMMARY:ADS - Field Day
@@ -1260,7 +1419,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2040007237
 END:VEVENT
 BEGIN:VEVENT
 UID:37ia7r-yexvbt@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270526T190000Z
 DTEND:20270526T210000Z
 SUMMARY:ADS - End of Year Picnic
@@ -1269,7 +1428,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2104866580
 END:VEVENT
 BEGIN:VEVENT
 UID:tat8pv-w2ucii@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270527
 DTEND;VALUE=DATE:20270528
 SUMMARY:ADS - K-7 Awards Day & Pre-K Graduation
@@ -1278,7 +1437,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2040007243
 END:VEVENT
 BEGIN:VEVENT
 UID:1nocbtz-1tse6bn@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270527T213000Z
 DTEND:20270527T220000Z
 SUMMARY:ADS - Graduation Photos
@@ -1287,7 +1446,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2104866581
 END:VEVENT
 BEGIN:VEVENT
 UID:1jvzt4r-1x41g8b@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270527T220000Z
 DTEND:20270528T000000Z
 SUMMARY:ADS - 8th Grade Graduation
@@ -1296,7 +1455,7 @@ URL:https://teamup.com/kskenssvvxzgy73wzk/events/2104866584
 END:VEVENT
 BEGIN:VEVENT
 UID:1ms6xyk-1u9qh37@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20270927
 SUMMARY:Atlanta Greek Festival

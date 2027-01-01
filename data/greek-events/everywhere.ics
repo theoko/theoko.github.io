@@ -6,161 +6,8 @@ X-WR-CALNAME:Greek festivals\, parades and dances
 X-WR-TIMEZONE:UTC
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:srg36o-2qpkjd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Boston: HAA PTA New Year's Eve Dance
-LOCATION:Lenzi's Catering\, 810 Merrimack Ave\, Dracut\, MA 01826\, USA
-DESCRIPTION:Holy Trinity Greek Orthodox Church
-URL:https://holytrinitylowell.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:2hlsdv-8b1mou@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270102
-SUMMARY:Boston: MBC NYE
-DESCRIPTION:Saint Nicholas Greek Orthodox Church
-URL:https://www.stnicholaslex.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:mvydh7-1itzdag@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:San Diego: New Year’s Eve
-DESCRIPTION:Saint Gregory of Nyssa Orthodox Christian Church
-URL:https://www.saintgregoryofnyssa.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:4lwjfc-17g0xxn@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Toronto: 2027 NYE PARTY
-DESCRIPTION:Greek Community Of Toronto
-URL:https://www.greekcommunity.org/blog/2027-nye-party
-END:VEVENT
-BEGIN:VEVENT
-UID:1qvp3k-1ojt862@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20261231T050000Z
-DTEND:20270101T045900Z
-SUMMARY:New York: New Year’s Eve: Open 10am-3pm
-DESCRIPTION:St. Nicholas Greek Orthodox Church
-URL:https://stnicholaswtc.org/event/new-years-eve-open-10am-3pm/
-END:VEVENT
-BEGIN:VEVENT
-UID:hyj05a-1b6ywwt@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T000000Z
-DTEND:20270101T051500Z
-SUMMARY:Toronto: New Year's Eve Celebration
-DESCRIPTION:7:00 pm: Vespers Raising of Incense 7:45 pm: Angels Choir 8:15
-  pm: Junior Choir 8:45 pm: Video Presentation Highlighting 2026 9:00 pm: 
- The Message Drama Team 9:\nCoptic Orthodox Church of Archangel Michael St
-  Tekla
-URL:http://michaelandsttekla.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1hgy46i-1ptj9fh@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T003000Z
-DTEND:20270101T050000Z
-SUMMARY:Tampa and Tarpon Springs: New Year's Party
-DESCRIPTION:Saint Stefanos Greek Orthodox Church
-URL:https://www.ststefanos.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:20ad41-1q7i31r@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T010000Z
-DTEND:20270101T050000Z
-SUMMARY:New York: New Years Eve Party
-DESCRIPTION:Greek Orthodox Church of the Holy Resurrection
-URL:https://resurrectiongoc.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:t2oxd3-4v13bd@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T010000Z
-DTEND:20270101T045900Z
-SUMMARY:New York: NYE Celebration
-DESCRIPTION:Annunciation Greek Orthodox Church
-URL:https://www.annunciationofstamford.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1gnrlk-cwt0l4@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T030000Z
-DTEND:20270101T065500Z
-SUMMARY:Phoenix: New Year's Eve Party
-LOCATION:Whole Campus
-DESCRIPTION:Holy Trinity Greek Orthodox Cathedral
-URL:https://holytrinityphx.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:n8zu6p-1r4e5md@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T010000Z
-DTEND:20270101T013000Z
-SUMMARY:Pittsburgh: New Year's Eve Celebration at St. Nicks
-DESCRIPTION:St Nicholas Greek Orthodox Cathedral
-URL:https://www.stnickspgh.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:1yrsamt-855doi@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T010000Z
-DTEND:20270101T050000Z
-SUMMARY:Pittsburgh: St. Nicholas New Year's Eve Party
-LOCATION:St. Nicholas Greek Orthodox Cathedral\, 419 S Dithridge St\, Pitt
- sburgh\, PA 15213\, USA
-DESCRIPTION:St. Nicholas Cathedral New Year's Eve Celebration.\nPresentati
- on of Christ Greek Orthodox Church
-URL:https://www.ypapanti.net/
-END:VEVENT
-BEGIN:VEVENT
-UID:ywhceo-o7muk3@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T040000Z
-DTEND:20270101T050000Z
-SUMMARY:Seattle: New Year's Eve Celebration @ St. Demetrios
-DESCRIPTION:Saint Demetrios Greek Orthodox Church
-URL:https://www.saintdemetrios.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:ti0wig-1rlqqyg@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T023000Z
-DTEND:20270101T043000Z
-SUMMARY:Chicago: New Year's Eve Celebration
-DESCRIPTION:Saint Demetrios Greek Orthodox Church\nThe organizer gave no e
- nd time. The two hours are a guess.
-URL:https://www.stdemetrioschicago.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:dkomfe-1qqdn1r@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T013000Z
-DTEND:20270101T060000Z
-SUMMARY:Detroit: New Years Eve Party
-DESCRIPTION:Nativity of the Virgin Mary Greek Orthodox Church
-URL:https://www.nativitygochurch.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:lrbb61-8xu1yz@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T023000Z
-DTEND:20270101T080000Z
-SUMMARY:Tampa and Tarpon Springs: New Year's Eve Celebration
-DESCRIPTION:Saint Nicholas Greek Orthodox Cathedral
-URL:https://stnicholastarpon.org/calendar/event/6470972
-END:VEVENT
-BEGIN:VEVENT
 UID:o2bnh4-dzwmm4@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270103T000000Z
 DTEND:20270103T080000Z
 SUMMARY:Tampa and Tarpon Springs: Epiphany Ball
@@ -169,7 +16,7 @@ URL:https://stnicholastarpon.org/calendar/event/6580517
 END:VEVENT
 BEGIN:VEVENT
 UID:1xnqudl-avglnu@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270105T180000Z
 DTEND:20270105T200000Z
 SUMMARY:Tampa and Tarpon Springs: Blessing of the Fleet
@@ -180,7 +27,7 @@ URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:n2tbv5-13tuoy0@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Tampa and Tarpon Springs: Epiphany Glendi-Festival
@@ -189,7 +36,7 @@ URL:https://stnicholastarpon.org/calendar/event/4143723/date/2027-01-06
 END:VEVENT
 BEGIN:VEVENT
 UID:1ucb3ay-1urxn3o@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270106T170000Z
 DTEND:20270106T180000Z
 SUMMARY:Tampa and Tarpon Springs: OFFSITE Blessing of Spring Bayou (Tarpon
@@ -200,7 +47,7 @@ URL:https://www.ststefanos.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:3thsoc-2en73v@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270106T180000Z
 DTEND:20270106T190000Z
 SUMMARY:Tampa and Tarpon Springs: Blessing of Spring Bayou
@@ -210,7 +57,7 @@ URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:12ly27d-fox47s@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270107T000000Z
 DTEND:20270107T050000Z
 SUMMARY:Tampa and Tarpon Springs: Epiphany Divers Ball
@@ -219,7 +66,7 @@ URL:https://stnicholastarpon.org/calendar/event/6658494
 END:VEVENT
 BEGIN:VEVENT
 UID:pnfbi6-hz6w11@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Philadelphia: AHEPA Taverna Night
@@ -228,7 +75,7 @@ URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1tagyux-1fufsff@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270110T000000Z
 DTEND:20270110T040000Z
 SUMMARY:Los Angeles: Greek Night At The Farm 3rd Annual Tavli Tournament
@@ -240,7 +87,7 @@ URL:https://stbasiloc.org/event/greek-night-at-the-farm-3rd-annual-tavli-t
 END:VEVENT
 BEGIN:VEVENT
 UID:ot4vf6-1p913zx@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Los Angeles: Epiphany Celebration at Mother's Beach
@@ -249,7 +96,7 @@ URL:https://www.assumptionlb.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:cby8ty-19vb00m@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:San Francisco Bay Area: Cross Dive 2027
@@ -258,7 +105,7 @@ URL:https://www.annunciation.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1y6c5bj-179fj7l@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270110T203000Z
 DTEND:20270110T230000Z
 SUMMARY:San Diego: Cenntenial Epiphany Cross Dive & Luncheon
@@ -271,7 +118,7 @@ URL:https://www.stspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1lmvol9-1hh0d2q@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270110T180000Z
 DTEND:20270110T193000Z
 SUMMARY:New York: Epiphany Celebration at North Hempstead Beach Park
@@ -280,7 +127,7 @@ URL:https://www.archangelmichaelchurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1eioyko-12u2ard@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270110T223000Z
 DTEND:20270111T000000Z
 SUMMARY:Chicago: Dive for the Cross
@@ -290,7 +137,7 @@ URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1mcs0f2-5q4p7i@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270116T230000Z
 DTEND:20270117T010000Z
 SUMMARY:Chicago: Dive for the Cross - Family Ministry Event
@@ -299,7 +146,7 @@ URL:https://www.stconstantinehelen.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:ltlvdn-vs2zgt@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270116T193000Z
 DTEND:20270116T213000Z
 SUMMARY:London: A New Year Celebration: Back to the Greek 60s & 70s
@@ -309,7 +156,7 @@ URL:https://helleniccentre.org/event/a-new-year-back-to-the-greek-60s-70s/
 END:VEVENT
 BEGIN:VEVENT
 UID:fs904q-1vj61tx@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Chicago: Blessing of the Des Plaines River
@@ -319,7 +166,7 @@ URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1to6qw9-b4s393@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270201
 SUMMARY:Miami and Fort Lauderdale: Greek Festival
@@ -329,7 +176,7 @@ URL:https://saintmarkboca.net/greek-festival/
 END:VEVENT
 BEGIN:VEVENT
 UID:3cow40-1b35191@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270131
 SUMMARY:Baltimore and Washington: Dance Troupe Recital - GH
@@ -338,7 +185,7 @@ URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:hyvfe3-1wlccx4@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270131T010000Z
 DTEND:20270131T050000Z
 SUMMARY:Los Angeles: Greek Glendi (Dining\, Dancing\, Fellowship)
@@ -349,7 +196,7 @@ URL:https://saintsophia.org/event/greek-glendi-dining-dancing-fellowship/
 END:VEVENT
 BEGIN:VEVENT
 UID:1938wnv-adbits@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270130T234500Z
 DTEND:20270131T014500Z
 SUMMARY:Chicago: Dive for the Cross
@@ -360,7 +207,7 @@ URL:https://www.saintdemetrioselmhurst.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1tjxlru-18qjcdr@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270204
 DTEND;VALUE=DATE:20270208
 SUMMARY:Miami and Fort Lauderdale: Fort Lauderdale Greek Festival
@@ -369,7 +216,7 @@ URL:https://www.stdemetrios.org/fort-lauderdale-greek-festival
 END:VEVENT
 BEGIN:VEVENT
 UID:tlve2o-16firvl@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270208
 SUMMARY:Tampa and Tarpon Springs: Super Greek Fest
@@ -379,7 +226,7 @@ URL:https://www.ststefanos.org/events/super-greek-fest/2027-02-05
 END:VEVENT
 BEGIN:VEVENT
 UID:1ge3ixr-13pz1tv@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:New York: PTO Taverna Night
@@ -388,7 +235,7 @@ URL:https://www.ascensionfairview.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1xowa6j-1l4kgo2@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270206T233000Z
 DTEND:20270207T003000Z
 SUMMARY:Boston: Apokreatiko Glendi?
@@ -397,7 +244,7 @@ URL:https://www.stnicholaslex.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1i026zp-1o8y98e@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270207T180000Z
 DTEND:20270207T200000Z
 SUMMARY:Baltimore and Washington: Cathedral Concert Series: "Landscapes of
@@ -409,7 +256,7 @@ URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:fn1mxo-1hgap5c@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270211
 DTEND;VALUE=DATE:20270216
 SUMMARY:Los Angeles: Folk Dance Festival in Anaheim
@@ -418,7 +265,7 @@ URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:j6egmc-125g6ip@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270211
 DTEND;VALUE=DATE:20270216
 SUMMARY:San Diego: Folk Dance Festival Weekend
@@ -428,17 +275,17 @@ URL:https://www.stspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:11pchdo-111askq@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270215
 SUMMARY:Philadelphia: Metropolis of NJ Music and Dance Festival
 LOCATION:Philadelphia\, PA
-DESCRIPTION:Annunciation Greek Orthodox Church
+DESCRIPTION:https://nj.goarch.org/mdf\nAnnunciation Greek Orthodox Church
 URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1fzjl5h-z59ilo@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270212T230000Z
 DTEND:20270213T020000Z
 SUMMARY:Miami and Fort Lauderdale: Candlelight Concert
@@ -447,7 +294,7 @@ URL:https://standrewfl.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1qwv0jq-yjzk9r@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270216
 SUMMARY:Baltimore and Washington: MDF Dance Festival
@@ -456,7 +303,7 @@ URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1tdsuyk-yunevb@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270218T190000Z
 DTEND:20270218T210000Z
 SUMMARY:London: The Three Graces: Talk\, Film Screening and Q&A
@@ -467,7 +314,7 @@ URL:https://helleniccentre.org/event/the-three-graces-talk-film-screening-
 END:VEVENT
 BEGIN:VEVENT
 UID:i6t49f-1m8u4ov@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270219T000000Z
 DTEND:20270219T020000Z
 SUMMARY:Tampa and Tarpon Springs: Greek Comedy Show
@@ -476,7 +323,7 @@ URL:https://www.ststefanos.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:sx0de5-14vcegd@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270222
 SUMMARY:Tampa and Tarpon Springs: Palm Harbor Greek Festival - Saints Raph
@@ -488,7 +335,7 @@ URL:https://straphael.fl.goarch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:16kwth2-1rmwch8@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270220T003000Z
 DTEND:20270220T043000Z
 SUMMARY:Baltimore and Washington: Women's Guild/YAL Taverna Night
@@ -498,7 +345,7 @@ URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:m7kzj8-1r43o4s@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
 SUMMARY:Baltimore and Washington: Philoptochos Concert — Georgios Gianna
@@ -508,7 +355,7 @@ URL:https://stnicholasmd.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:qc85be-m3a59k@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
 SUMMARY:Los Angeles: Cretans Omonia of Orange County Glendi
@@ -517,7 +364,7 @@ URL:https://www.stjohnanaheim.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:ojh1qr-1yggzcq@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270220T230000Z
 DTEND:20270221T040000Z
 SUMMARY:Chicago: Glendi
@@ -527,7 +374,7 @@ URL:https://ssppglenview.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:yxxy5z-1j5d2ec@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270220T230000Z
 DTEND:20270221T040000Z
 SUMMARY:Miami and Fort Lauderdale: Ahepa Comedy Event (Angelo Tsarouchas)
@@ -536,7 +383,7 @@ URL:https://stdemetrios.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:19sxlrh-1k5xu78@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270221T000000Z
 DTEND:20270221T010000Z
 SUMMARY:New York: Parish Gala
@@ -545,7 +392,7 @@ URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:hc5ti7-4pts9w@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270227T010000Z
 DTEND:20270227T050000Z
 SUMMARY:Chicago: STA Greek Night @ Blackhawks v. Kings
@@ -556,7 +403,7 @@ URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ahoogq-76ag51@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
 SUMMARY:Houston: Philoptochos Apokriatiko Glendi
@@ -565,7 +412,7 @@ URL:https://www.stbasilstx.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:nkdrgt-17t5uc2@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270301
 SUMMARY:Melbourne: Antipodes Festival
@@ -576,7 +423,7 @@ URL:https://www.antipodesfestival.com.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:123fyiw-kcplje@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
 SUMMARY:New York: Sights & Sounds Festival
@@ -585,7 +432,7 @@ URL:https://holytrinitywestfield.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1j44nk0-1974r00@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
 SUMMARY:Phoenix: Philoptochos Taverna Night: Celebration of Giving
@@ -594,7 +441,7 @@ URL:https://assumptionaz.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1lmjpci-34wjrl@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270227T230000Z
 DTEND:20270228T030000Z
 SUMMARY:Philadelphia: YAL Apokreatiko Glendi
@@ -603,7 +450,7 @@ URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:7cdiwo-1qrljew@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270228T000000Z
 DTEND:20270228T030000Z
 SUMMARY:Baltimore and Washington: Apokriatiko Glendi
@@ -613,7 +460,7 @@ URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:1q4jed8-1qrijyl@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270227T190000Z
 DTEND:20270227T210000Z
 SUMMARY:London: The Athena Scholarship Annual Concert: Shades in the Sun
@@ -624,7 +471,7 @@ URL:https://helleniccentre.org/event/the-athena-scholarship-annual-concert
 END:VEVENT
 BEGIN:VEVENT
 UID:t0by1w-iqm42s@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270227T230000Z
 DTEND:20270228T110000Z
 SUMMARY:Sydney: Greek Fest at Darling Harbour
@@ -635,7 +482,7 @@ URL:https://greekfestivalofsydney.com.au/program/event/greek-fest-atdarlin
 END:VEVENT
 BEGIN:VEVENT
 UID:1sjt921-172qc6d@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270228T180000Z
 DTEND:20270228T200000Z
 SUMMARY:London: Greekscapes: The Rebetiko of the Diaspora
@@ -646,7 +493,7 @@ URL:https://helleniccentre.org/event/greekscapes-the-rebetiko-of-the-diasp
 END:VEVENT
 BEGIN:VEVENT
 UID:4dwfjq-622ojf@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270305
 SUMMARY:Baltimore and Washington: Tsiknopempti Cookout
@@ -655,7 +502,7 @@ URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1kt3p5y-pw9dhb@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270305
 SUMMARY:Chicago: Tsiknopempti
@@ -664,7 +511,7 @@ URL:https://www.stgeorgechicago.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:1kwplcx-1cv6or4@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270305
 SUMMARY:San Francisco Bay Area: Tsiknopempti
@@ -675,7 +522,7 @@ URL:https://www.holytrinitysf.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1794xoa-1hc14t@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270305
 SUMMARY:Tampa and Tarpon Springs: Tsiknopempti
@@ -684,7 +531,7 @@ URL:https://www.stgeorgenpr.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:h4hdib-up903p@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270305T000000Z
 DTEND:20270305T030000Z
 SUMMARY:Chicago: Tsiknopempti Dinner
@@ -693,7 +540,7 @@ URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:37tywq-1qgukrz@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270304T190000Z
 DTEND:20270304T210000Z
 SUMMARY:London: Tsiknopempti
@@ -703,7 +550,7 @@ URL:https://helleniccentre.org/event/tsiknopempti-3/
 END:VEVENT
 BEGIN:VEVENT
 UID:17yriqp-1hkdr3o@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270305T000000Z
 DTEND:20270305T010000Z
 SUMMARY:New York: Tsiknopempti
@@ -712,7 +559,7 @@ URL:https://www.stpaulhempstead.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:kutmse-5s32ug@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270308
 SUMMARY:Miami and Fort Lauderdale: Greek Festival
@@ -721,7 +568,7 @@ URL:https://saintsophiamiami.org/greekfest/
 END:VEVENT
 BEGIN:VEVENT
 UID:8i5v4n-1ihv0ls@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270308
 SUMMARY:Chicago: Pita Fest
@@ -730,7 +577,7 @@ URL:https://www.allsaintsjoliet.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:pf79qz-149s0jl@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 SUMMARY:Houston: Philoptochcos Apokriatiko Glendi
@@ -739,7 +586,7 @@ URL:https://www.stbasilstx.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1abnftp-qg8kv9@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 SUMMARY:Philadelphia: Apokriatiko???
@@ -748,7 +595,7 @@ URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:y8isgl-1159ne8@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 SUMMARY:Toronto: 13th Annual APOKRIES Dinner Dance Fundraiser
@@ -758,7 +605,7 @@ URL:https://www.greekcommunity.org/blog/13th-annual-apokries-dinner-dance-
 END:VEVENT
 BEGIN:VEVENT
 UID:y0xs82-4539p3@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270307T000000Z
 DTEND:20270307T030000Z
 SUMMARY:Chicago: Apokreatiko Dinner
@@ -767,7 +614,7 @@ URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1bmz1hp-14twthq@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270307T000000Z
 DTEND:20270307T050000Z
 SUMMARY:Chicago: St. Andrew's Glendi
@@ -779,7 +626,7 @@ URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
 UID:ci5f82-n6akje@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270307T180000Z
 DTEND:20270307T220000Z
 SUMMARY:Chicago: Apokriatiko Community Luncheon
@@ -788,7 +635,7 @@ URL:https://www.saintdemetrioselmhurst.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:lqoph8-16gzv34@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270307T220000Z
 DTEND:20270308T020000Z
 SUMMARY:Chicago: Apokreatiko Glendi
@@ -797,7 +644,7 @@ URL:https://www.ascensiongoc.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:9f8ijz-162cj51@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270313
 SUMMARY:Baltimore and Washington: Apokriatiko Glendi - GH
@@ -806,7 +653,7 @@ URL:https://stgeorge.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:9i6c0g-1uomyek@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270312T230000Z
 DTEND:20270313T040000Z
 SUMMARY:New York: Kimisis Apokriatiko Glendi Hosted PTO
@@ -816,7 +663,7 @@ URL:https://www.kimisis.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:vlqqh7-64svl3@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:Baltimore and Washington: Philoptochos Apokreatiko Event
@@ -825,7 +672,7 @@ URL:https://stnicholasmd.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:if26oh-17vv0p9@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270313T230000Z
 DTEND:20270314T010000Z
 SUMMARY:New York: Fr Evan - st Barbara Gala
@@ -834,7 +681,7 @@ URL:https://www.annunciationofstamford.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ejaoz3-1rfpk4f@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270313T190000Z
 DTEND:20270313T210000Z
 SUMMARY:London: Greek Carnival
@@ -844,7 +691,7 @@ URL:https://helleniccentre.org/event/greek-carnival/
 END:VEVENT
 BEGIN:VEVENT
 UID:byryuy-100ih36@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270316T000000Z
 DTEND:20270316T013000Z
 SUMMARY:Chicago: Koulouma Dinner
@@ -853,7 +700,7 @@ URL:https://saintharalambosgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1cfbj4n-1m3azs8@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270316T003000Z
 DTEND:20270316T020000Z
 SUMMARY:Chicago: Clean Monday (Koulouma) Dinner
@@ -863,7 +710,7 @@ URL:https://www.standreworthodox.church/
 END:VEVENT
 BEGIN:VEVENT
 UID:qt3sz5-137wzxu@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270319T213000Z
 DTEND:20270319T223000Z
 SUMMARY:New York: Greek Independence Day celebration
@@ -872,7 +719,7 @@ URL:http://www.stnicholasbabylon.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:10hx309-15izggc@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270320T140000Z
 DTEND:20270320T180000Z
 SUMMARY:New York: Greek Independence Day Celebration
@@ -881,7 +728,7 @@ URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1igbq8l-ofzpez@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270321
 DTEND;VALUE=DATE:20270322
 SUMMARY:New York: GS Greek Independence Day Celebration
@@ -890,7 +737,7 @@ URL:https://www.greekchurchroseland.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1q47cip-kr2xxc@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270321T150000Z
 DTEND:20270321T170000Z
 SUMMARY:Boston: Greek Independence Day Luncheon
@@ -899,7 +746,7 @@ URL:https://www.stvasilios.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:3i5sbt-1uubk5s@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270321T190000Z
 DTEND:20270321T210000Z
 SUMMARY:San Diego: Greek Independence Day Luncheon
@@ -909,7 +756,7 @@ URL:https://www.stspyridon.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:n9xcvi-1ip4nbh@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:Boston: Greek Independence Day Celebrations
@@ -918,7 +765,7 @@ URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:6ghgzm-11el9bk@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
 SUMMARY:Baltimore and Washington: Greek Independence Day Celebration\, Mar
@@ -928,7 +775,7 @@ URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1lz4df3-znb6uf@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270327T150000Z
 DTEND:20270327T170000Z
 SUMMARY:Cleveland: Greek Independence Day Parade
@@ -939,7 +786,7 @@ URL:https://www.stpaulgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:mxwra1-i7npnc@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270328T180000Z
 DTEND:20270328T190000Z
 SUMMARY:Baltimore and Washington: Maryland Greek Independence Day Parade
@@ -949,7 +796,7 @@ URL:https://stnicholasmd.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1yjskqk-bqla4m@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270403T230000Z
 DTEND:20270404T010000Z
 SUMMARY:Philadelphia: Federation Greek Independence Day Gala
@@ -960,7 +807,7 @@ URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1k1bn8s-1ea12fr@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
 SUMMARY:Boston: 31st Boston Greek Independence Day Parade
@@ -969,7 +816,7 @@ URL:https://holytrinitylowell.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:zt9hcb-w4kh9e@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270404T160000Z
 DTEND:20270404T170000Z
 SUMMARY:Philadelphia: Greek Independence Day Parade in Philadelphia
@@ -979,7 +826,7 @@ URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:l1uir-19cbeyp@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270404T170000Z
 DTEND:20270404T190000Z
 SUMMARY:Baltimore and Washington: Cathedral Concert Series
@@ -989,7 +836,7 @@ URL:https://www.annunciationbaltimore.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1p9j0uo-nhk9rc@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270404T180000Z
 DTEND:20270404T200000Z
 SUMMARY:Baltimore and Washington: Greek Independence Day Parade (Baltimore
@@ -1000,7 +847,7 @@ URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:140ku9t-104bdq9@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270410T220000Z
 DTEND:20270411T030000Z
 SUMMARY:New York: Hellenic Dancers of N.J. Taverna Night
@@ -1009,7 +856,7 @@ URL:https://www.kimisis.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1hwt7am-1br90lk@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270411T160000Z
 DTEND:20270411T190000Z
 SUMMARY:New York: Greek Independence Day Parade-NYC
@@ -1020,7 +867,7 @@ URL:https://stjohntenafly.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:hfi5ue-vocz08@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270411T190000Z
 DTEND:20270411T200000Z
 SUMMARY:Chicago: Greek Independence Day Parade
@@ -1030,7 +877,7 @@ URL:https://www.saintdemetrioselmhurst.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:200xb4-6zcrus@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270417T130000Z
 DTEND:20270417T150000Z
 SUMMARY:Philadelphia: DVYC S&S Festival
@@ -1041,7 +888,7 @@ URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:13pprw1-1v1z1m8@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270418T190000Z
 DTEND:20270418T210000Z
 SUMMARY:Detroit: Greek Independence Day Parade
@@ -1050,7 +897,7 @@ URL:https://www.goassumption.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:in0v9v-cwmg9v@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270424
 SUMMARY:Philadelphia: SPIRIT OF LENT CONCERT-Union\, NJ
@@ -1059,7 +906,7 @@ URL:https://www.stgeorgehamilton.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:ejrz7-1s6bm58@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270424
 DTEND;VALUE=DATE:20270425
 SUMMARY:New York: Daughters of Penelope - District Gala
@@ -1069,7 +916,7 @@ URL:https://prophetelias.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1lio6p4-129tja8@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270508
 SUMMARY:Chicago: Pythagoras Bright Friday Glendi
@@ -1078,7 +925,7 @@ URL:https://www.stjohnthebaptistgoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:d6efkj-10a2y1q@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270508
 DTEND;VALUE=DATE:20270510
 SUMMARY:Boston: Gyro Fest
@@ -1088,7 +935,7 @@ URL:https://www.dormitionchurch.org/festival
 END:VEVENT
 BEGIN:VEVENT
 UID:1n25oan-16ng33y@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270509T220000Z
 DTEND:20270510T000000Z
 SUMMARY:Philadelphia: Parish Concert
@@ -1097,7 +944,7 @@ URL:https://www.saintsophiachurch.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1mc4b37-1wu3l48@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270513
 DTEND;VALUE=DATE:20270517
 SUMMARY:Baltimore and Washington: Greek Festival
@@ -1106,7 +953,7 @@ URL:https://www.stspeterpaul.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:oj04nx-vbaqhk@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270514
 DTEND;VALUE=DATE:20270517
 SUMMARY:Baltimore and Washington: Annual Festival
@@ -1115,7 +962,7 @@ URL:https://www.saintsophiadc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1flsbkf-1kcdjfp@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270516
 SUMMARY:Phoenix: OPA Glendi
@@ -1125,7 +972,7 @@ URL:https://holytrinityphx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:71us17-uelddr@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270515T140000Z
 DTEND:20270516T040000Z
 SUMMARY:Dallas and Fort Worth: AHEPA Glendi
@@ -1134,7 +981,7 @@ URL:https://www.stdemetrios.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:52ag0t-1efi98f@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270515T150000Z
 DTEND:20270516T023000Z
 SUMMARY:Atlanta: Marietta Greek Festival
@@ -1143,7 +990,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:xzqdlp-1r5we2r@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270515T230000Z
 DTEND:20270516T000000Z
 SUMMARY:New York: Family Glendi
@@ -1152,7 +999,7 @@ URL:https://www.stparaskevi.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:hvvdhw-1xod5yq@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270516T150000Z
 DTEND:20270516T200000Z
 SUMMARY:Atlanta: Marietta Greek Festival
@@ -1161,7 +1008,7 @@ URL:https://holytransfiguration.info/
 END:VEVENT
 BEGIN:VEVENT
 UID:3e6cbr-b58gs0@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270520
 DTEND;VALUE=DATE:20270524
 SUMMARY:Philadelphia: OPA! Festival
@@ -1170,7 +1017,7 @@ URL:https://www.anngoc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:yunf8j-179soro@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270521
 DTEND;VALUE=DATE:20270524
 SUMMARY:Los Angeles: OC Greek Festival
@@ -1180,7 +1027,7 @@ URL:https://ocgreekfest.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:1yhu91g-dd5abs@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270601
 SUMMARY:Cleveland: Tremont Greek Fest
@@ -1189,7 +1036,7 @@ URL:https://www.annunciationcleveland.net/
 END:VEVENT
 BEGIN:VEVENT
 UID:1c9gnrf-1i0wqvz@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270531
 SUMMARY:San Francisco Bay Area: Marin Greek Festival
@@ -1198,7 +1045,7 @@ URL:https://www.nativityofchrist.org/marin-greek-festival
 END:VEVENT
 BEGIN:VEVENT
 UID:1ujhrj0-1pj1gkf@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270528T210000Z
 DTEND:20270531T010000Z
 SUMMARY:Boston: Festival
@@ -1207,7 +1054,7 @@ URL:https://www.stvasilios.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:1pq25rg-168ef9l@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270603
 DTEND;VALUE=DATE:20270607
 SUMMARY:New York: Greek Cultural Festival
@@ -1216,7 +1063,7 @@ URL:https://www.stnicholasbabylon.com/ministries/greek-cultural-festival
 END:VEVENT
 BEGIN:VEVENT
 UID:9lu4si-nnuikb@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270604
 DTEND;VALUE=DATE:20270607
 SUMMARY:Boston: Woburn Greek Festival
@@ -1226,7 +1073,7 @@ URL:https://www.woburngreekfestival.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:10wc0tf-1qzneq2@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270608
 SUMMARY:Denver: Denver Greek Festival
@@ -1237,7 +1084,7 @@ URL:https://www.thegreekfestival.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:rivk50-fpq1p2@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270715
 DTEND;VALUE=DATE:20270719
 SUMMARY:Cleveland: Grecian Festival
@@ -1247,7 +1094,7 @@ URL:https://www.stpaulgoc.org/festival/festival
 END:VEVENT
 BEGIN:VEVENT
 UID:sdzmbz-vbsn5d@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270904
 DTEND;VALUE=DATE:20270906
 SUMMARY:San Francisco Bay Area: Belmont Greek Festival
@@ -1256,7 +1103,7 @@ URL:https://www.belmontgreekfestival.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:syssbt-14lrbwr@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270910
 DTEND;VALUE=DATE:20270913
 SUMMARY:Boston: Greek Festival
@@ -1266,7 +1113,7 @@ URL:https://www.dormitionchurch.org/festival
 END:VEVENT
 BEGIN:VEVENT
 UID:1nrkfo-us68es@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270917
 DTEND;VALUE=DATE:20270920
 SUMMARY:Baltimore and Washington: Saint Demetrios Greek Festival
@@ -1276,7 +1123,7 @@ URL:https://www.stdemetriosmd.org/festival/
 END:VEVENT
 BEGIN:VEVENT
 UID:184o0mb-1u9qh37@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20270927
 SUMMARY:Atlanta: Atlanta Greek Festival
@@ -1286,7 +1133,7 @@ URL:https://www.atlgoc.org/atlanta-greek-festival
 END:VEVENT
 BEGIN:VEVENT
 UID:83d87p-19nwba4@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271007
 DTEND;VALUE=DATE:20271010
 SUMMARY:Houston: Original Greek Festival

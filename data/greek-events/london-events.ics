@@ -6,41 +6,54 @@ X-WR-CALNAME:Greek events: London
 X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
-UID:onk1i8-cigdq6@greek-community-events
-DTSTAMP:20261201T000000Z
-DTSTART:20270101T113000Z
-DTEND:20270101T120000Z
-SUMMARY:Blessing of the Vasilopita
-DESCRIPTION:The Greek Orthodox Cathedral of Saint Andrew
-URL:https://www.standrewsgreekorthodoxcathedral.co.uk/
-END:VEVENT
-BEGIN:VEVENT
 UID:1ke6y4v-95feuo@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270103T093000Z
 DTEND:20270103T113000Z
 SUMMARY:Before Theophany\, Thomais of Lesvos
-DESCRIPTION:Before Theophany\, Thomais of Lesvos. Matins & Divine Liturgy.
-  ΠΡΟ ΤΩΝ ΦΩΤΩΝ\, Θωµαΐδος από την Λέσβο. Ό
- ρθρος & Θεία Λειτουργία.\nGreek Orthodox Church of St 
- Panteleimon\nThe organizer gave no end time. The two hours are a guess.
+DESCRIPTION:15th of Luke\, Cyrus and John the Unmercenaries. Matins & Divi
+ ne Liturgy. ΙΕ’ ΛΟΥΚΑ\, Κύρου και Ιωάννου των 
+ Αναργύρων. Όρθρος & Θεία Λειτουργία.\nGreek 
+ Orthodox Church of St Panteleimon\nThe organizer gave no end time. The tw
+ o hours are a guess.
 URL:https://st-panteleimon.org/event/before-theophany-thomais-of-lesvos/
 END:VEVENT
 BEGIN:VEVENT
+UID:1w9n8sb-6phn4z@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART:20270107T091500Z
+DTEND:20270107T111500Z
+SUMMARY:Feast: † Synaxis of John the Holy\, Glorious Prophet\, Baptist &
+  Forerunner
+DESCRIPTION:Greek Orthodox Cathedral of St Nicholas\nThe organizer gave no
+  end time. The two hours are a guess.
+URL:https://stnicholaslondon.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:njj5or-4uuf5l@greek-community-events
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Yorkos the Comically Cypriot
+DESCRIPTION:Theatro Technis
+URL:https://www.theatrotechnis.com/whatson/yorkos-the-comically-cypriot
+END:VEVENT
+BEGIN:VEVENT
 UID:6p32um-1qpcnvk@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270110T093000Z
 DTEND:20270110T113000Z
 SUMMARY:After Theophany\, Gregory of Nyssa
-DESCRIPTION:After Theophany\, Gregory of Nyssa. Matins & Divine Liturgy. 
- ΜΕΤΑ ΤΑ ΦΩΤΑ\, Γρηγορίου Νύσσης. Όρθρος & 
- Θεία Λειτουργία.\nGreek Orthodox Church of St Panteleimon\n
- The organizer gave no end time. The two hours are a guess.
+DESCRIPTION:15th of Luke\, Cyrus and John the Unmercenaries. Matins & Divi
+ ne Liturgy. ΙΕ’ ΛΟΥΚΑ\, Κύρου και Ιωάννου των 
+ Αναργύρων. Όρθρος & Θεία Λειτουργία.\nGreek 
+ Orthodox Church of St Panteleimon\nThe organizer gave no end time. The tw
+ o hours are a guess.
 URL:https://st-panteleimon.org/event/after-theophany-gregory-of-nyssa/
 END:VEVENT
 BEGIN:VEVENT
 UID:1gmjzs1-3if14h@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270110T153000Z
 DTEND:20270110T173000Z
 SUMMARY:Vasilopita Cutting
@@ -51,7 +64,7 @@ URL:https://www.gcbrotherhood.co.uk/event-details/vasilopita-cutting
 END:VEVENT
 BEGIN:VEVENT
 UID:1ecfx74-12omudr@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270112T190000Z
 DTEND:20270112T210000Z
 SUMMARY:Greek design revived – how London’s Greek monuments continue t
@@ -64,7 +77,7 @@ URL:https://www.anglohellenicleague.org/events/kwjvt0btjv4cypcopsbzya2pxxl
 END:VEVENT
 BEGIN:VEVENT
 UID:vknj6a-19zz8lu@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270112T190000Z
 DTEND:20270112T210000Z
 SUMMARY:Restoration! The Past\, Present and Future of London’s Anglo-Hel
@@ -76,7 +89,7 @@ URL:https://helleniccentre.org/event/restoration-the-past-present-and-futu
 END:VEVENT
 BEGIN:VEVENT
 UID:f50lv1-mt6uy4@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270114T190000Z
 DTEND:20270114T210000Z
 SUMMARY:Aphrodite at the Ashmolean: The Making of a Goddess
@@ -87,7 +100,7 @@ URL:https://helleniccentre.org/event/aphrodite-at-the-ashmolean-the-making
 END:VEVENT
 BEGIN:VEVENT
 UID:11m84k3-vs2zgt@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270116T193000Z
 DTEND:20270116T213000Z
 SUMMARY:A New Year Celebration: Back to the Greek 60s & 70s
@@ -97,7 +110,7 @@ URL:https://helleniccentre.org/event/a-new-year-back-to-the-greek-60s-70s/
 END:VEVENT
 BEGIN:VEVENT
 UID:on2hux-184i7ww@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270121T190000Z
 DTEND:20270121T210000Z
 SUMMARY:Annual Vasilopita & Performance
@@ -107,7 +120,7 @@ URL:https://helleniccentre.org/event/annual-vasilopita-performance/
 END:VEVENT
 BEGIN:VEVENT
 UID:nav7c7-1gjfln7@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270124T093000Z
 DTEND:20270124T113000Z
 SUMMARY:14th of Luke\, Xenia of Rome\, Xenia of St. Petersburg
@@ -121,7 +134,7 @@ URL:https://st-panteleimon.org/event/14th-of-luke-xenia-of-rome-xenia-of-s
 END:VEVENT
 BEGIN:VEVENT
 UID:1mhbs69-c71hsr@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 SUMMARY:Panel Discussion | Can FinTech make finance more accessible in Gre
@@ -131,7 +144,7 @@ URL:https://www.lse.ac.uk/Hellenic-Observatory
 END:VEVENT
 BEGIN:VEVENT
 UID:1ps6kia-2spx13@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270130T140000Z
 DTEND:20270130T160000Z
 SUMMARY:Save the Dates: An Audiovisual Archive for Contemporary Art
@@ -142,7 +155,7 @@ URL:https://helleniccentre.org/event/save-the-dates-an-audiovisual-archive
 END:VEVENT
 BEGIN:VEVENT
 UID:1608njv-32vfxt@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270131T093000Z
 DTEND:20270131T113000Z
 SUMMARY:15th of Luke\, Cyrus and John the Unmercenaries
@@ -156,7 +169,7 @@ URL:https://st-panteleimon.org/event/15th-of-luke-cyrus-and-john-the-unmer
 END:VEVENT
 BEGIN:VEVENT
 UID:ujfe4c-1owcl88@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270201T190000Z
 DTEND:20270201T213000Z
 SUMMARY:Aphrodite Uncovered: An evening with Bettany Hughes
@@ -166,7 +179,7 @@ URL:https://www.anglohellenicleague.org/events/fv5hi1cblib6l8rl8aez1og6v94
 END:VEVENT
 BEGIN:VEVENT
 UID:1es4fo1-s9ooe0@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270211T190000Z
 DTEND:20270211T210000Z
 SUMMARY:Athens as a Project: A Conversation about Architecture\, Photograp
@@ -178,7 +191,7 @@ URL:https://helleniccentre.org/event/athens-as-a-project-a-conversation-ab
 END:VEVENT
 BEGIN:VEVENT
 UID:1b45r6c-yunevb@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270218T190000Z
 DTEND:20270218T210000Z
 SUMMARY:The Three Graces: Talk\, Film Screening and Q&A
@@ -189,7 +202,7 @@ URL:https://helleniccentre.org/event/the-three-graces-talk-film-screening-
 END:VEVENT
 BEGIN:VEVENT
 UID:t8iei-1cynho4@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270223
 DTEND;VALUE=DATE:20270224
 SUMMARY:Lectures supported by the Hellenic Society
@@ -199,7 +212,7 @@ URL:https://www.hellenicsociety.org.uk/news/events/classical-association-h
 END:VEVENT
 BEGIN:VEVENT
 UID:1hgl6q1-1cevs23@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270225T190000Z
 DTEND:20270225T210000Z
 SUMMARY:Greek Myths in a Post-Truth World: Fountains of Meaning and Solace
@@ -211,7 +224,7 @@ URL:https://helleniccentre.org/event/greek-myths-in-a-post-truth-world-fou
 END:VEVENT
 BEGIN:VEVENT
 UID:1pvhkck-1qrijyl@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270227T190000Z
 DTEND:20270227T210000Z
 SUMMARY:The Athena Scholarship Annual Concert: Shades in the Sun
@@ -222,7 +235,7 @@ URL:https://helleniccentre.org/event/the-athena-scholarship-annual-concert
 END:VEVENT
 BEGIN:VEVENT
 UID:4i93sh-172qc6d@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270228T180000Z
 DTEND:20270228T200000Z
 SUMMARY:Greekscapes: The Rebetiko of the Diaspora
@@ -233,7 +246,7 @@ URL:https://helleniccentre.org/event/greekscapes-the-rebetiko-of-the-diasp
 END:VEVENT
 BEGIN:VEVENT
 UID:19f5gfm-1qgukrz@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270304T190000Z
 DTEND:20270304T210000Z
 SUMMARY:Tsiknopempti
@@ -243,7 +256,7 @@ URL:https://helleniccentre.org/event/tsiknopempti-3/
 END:VEVENT
 BEGIN:VEVENT
 UID:o41xkx-1mhfz4h@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270306T190000Z
 DTEND:20270306T210000Z
 SUMMARY:Laskarina
@@ -253,7 +266,7 @@ URL:https://helleniccentre.org/event/laskarina/
 END:VEVENT
 BEGIN:VEVENT
 UID:1wa1erl-2ozxa9@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270311T190000Z
 DTEND:20270311T210000Z
 SUMMARY:All Illuminated: A Performative Exploration of Language
@@ -264,7 +277,7 @@ URL:https://helleniccentre.org/event/all-illuminated-a-performative-explor
 END:VEVENT
 BEGIN:VEVENT
 UID:1rlru13-1rfpk4f@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270313T190000Z
 DTEND:20270313T210000Z
 SUMMARY:Greek Carnival
@@ -274,7 +287,7 @@ URL:https://helleniccentre.org/event/greek-carnival/
 END:VEVENT
 BEGIN:VEVENT
 UID:zyffo4-tqmr7k@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270316T180000Z
 DTEND:20270316T200000Z
 SUMMARY:Ancient and Modern Games
@@ -283,7 +296,7 @@ URL:https://www.hellenicsociety.org.uk/news/events/
 END:VEVENT
 BEGIN:VEVENT
 UID:14jm0wh-1fq40dm@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270318T190000Z
 DTEND:20270318T210000Z
 SUMMARY:The Hermit Has a Visit: Alexandros Georgiou’s Drawings from Arou
@@ -295,7 +308,7 @@ URL:https://helleniccentre.org/event/the-hermit-has-a-visit-alexandros-geo
 END:VEVENT
 BEGIN:VEVENT
 UID:1dg1l4z-12ececa@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270325T190000Z
 DTEND:20270325T210000Z
 SUMMARY:Into the Light: Barbara Hepworth and Greece
@@ -306,7 +319,7 @@ URL:https://helleniccentre.org/event/into-the-light-barbara-hepworth-and-g
 END:VEVENT
 BEGIN:VEVENT
 UID:15rxpsr-1n3rqck@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270407T180000Z
 DTEND:20270407T200000Z
 SUMMARY:In Conversation with Theo Paphitis

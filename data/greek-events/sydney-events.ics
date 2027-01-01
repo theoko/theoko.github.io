@@ -7,7 +7,7 @@ X-WR-TIMEZONE:Australia/Sydney
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
 UID:1fv6i7u-iqm42s@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270227T230000Z
 DTEND:20270228T110000Z
 SUMMARY:Greek Fest at Darling Harbour
@@ -18,7 +18,7 @@ URL:https://greekfestivalofsydney.com.au/program/event/greek-fest-atdarlin
 END:VEVENT
 BEGIN:VEVENT
 UID:8pt6ri-mjaej4@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270301T200000Z
 DTEND:20270302T030000Z
 SUMMARY:Clean Monday | Excursion & Evening Prayers - Απόδειπνον
@@ -27,7 +27,7 @@ URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:1ua4aqh-1xgo56g@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270303T073000Z
 DTEND:20270303T083000Z
 SUMMARY:Law Term Ceremony at the Archdiocese Cathedral. All in the legal f
@@ -37,7 +37,7 @@ URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:1xela90-14e6mm2@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270321T200000Z
 DTEND:20270322T030000Z
 SUMMARY:Clean Monday | Excursion & Evening Prayers - Απόδειπνον
@@ -46,7 +46,7 @@ URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:x1q9rj-oxz3x1@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270328T000000Z
 DTEND:20270328T060000Z
 SUMMARY:Greek National Day Event
@@ -55,7 +55,7 @@ URL:https://www.stgeorgerosebay.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:19bls6s-1er8y1s@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270405T013000Z
 DTEND:20270405T040000Z
 SUMMARY:Palm Sunday Luncheon

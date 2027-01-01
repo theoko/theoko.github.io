@@ -7,7 +7,7 @@ X-WR-TIMEZONE:Australia/Melbourne
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 BEGIN:VEVENT
 UID:15ajg0k-5embv7@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270102T000000Z
 DTEND:20270102T010000Z
 SUMMARY:SOLD OUT | Icons in Focus: 'Divine Thresholds' Guided Tours
@@ -18,7 +18,7 @@ URL:https://www.hellenic.org.au/event-details/icons-in-focus-jan27
 END:VEVENT
 BEGIN:VEVENT
 UID:1pzelkj-laixxw@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270103T230000Z
 DTEND:20270108T000000Z
 SUMMARY:Summer School Short Course: Homer's Odyssey
@@ -31,7 +31,7 @@ URL:https://www.hellenic.org.au/event-details/hmss-2027-odyssey
 END:VEVENT
 BEGIN:VEVENT
 UID:17qh8xx-mxkcp6@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270104T003000Z
 DTEND:20270108T013000Z
 SUMMARY:Summer School Short Course: Understanding Greek Theatre Like An An
@@ -46,7 +46,7 @@ URL:https://www.hellenic.org.au/event-details/hmss-2027-theatre
 END:VEVENT
 BEGIN:VEVENT
 UID:p4plyj-b0ecg8@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270104T023000Z
 DTEND:20270108T033000Z
 SUMMARY:Summer School Short Course: The Birth of Church Architecture
@@ -61,7 +61,7 @@ URL:https://www.hellenic.org.au/event-details/hmss-2027-architecture
 END:VEVENT
 BEGIN:VEVENT
 UID:12u6x7k-1mfcwvp@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270104T040000Z
 DTEND:20270108T053000Z
 SUMMARY:Summer School Short Course: An Introduction to Greek Philosophy
@@ -74,7 +74,7 @@ URL:https://www.hellenic.org.au/event-details/hmss-2027-philosophy
 END:VEVENT
 BEGIN:VEVENT
 UID:1y9ki7d-edjdjm@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270116T000000Z
 DTEND:20270116T010000Z
 SUMMARY:Icons in Focus: 'Divine Thresholds' Guided Tours
@@ -87,7 +87,7 @@ URL:https://www.hellenic.org.au/event-details/icons-in-focus-divine-thresh
 END:VEVENT
 BEGIN:VEVENT
 UID:19c9hds-3ynott@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270117T000000Z
 DTEND:20270117T030000Z
 SUMMARY:Argonauts Day: Wild Spirits!
@@ -99,7 +99,7 @@ URL:https://www.hellenic.org.au/event-details/argonauts-day-wild-spirits
 END:VEVENT
 BEGIN:VEVENT
 UID:1pwo9rj-tg38va@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270128T070000Z
 DTEND:20270128T083000Z
 SUMMARY:Worry (K)not: Komboloi Craft Activity
@@ -111,7 +111,7 @@ URL:https://www.hellenic.org.au/event-details/worry-k-not-komboloi-craft-a
 END:VEVENT
 BEGIN:VEVENT
 UID:cn87v7-wqctss@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270206T000000Z
 DTEND:20270206T010000Z
 SUMMARY:SOLD OUT | Icons in Focus: 'Divine Thresholds' Guided Tours
@@ -122,7 +122,7 @@ URL:https://www.hellenic.org.au/event-details/icons-in-focus-feb27
 END:VEVENT
 BEGIN:VEVENT
 UID:o8t7yb-1ru7nuc@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270220T000000Z
 DTEND:20270220T010000Z
 SUMMARY:Icons in Focus: 'Divine Thresholds' Guided Tours
@@ -135,7 +135,7 @@ URL:https://www.hellenic.org.au/event-details/icons-in-focus-divine-thresh
 END:VEVENT
 BEGIN:VEVENT
 UID:1odw4pv-1ur8s96@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270225T070000Z
 DTEND:20270225T083000Z
 SUMMARY:Aphrodite's Roses: Paper Posy Bouquet Workshop
@@ -147,7 +147,7 @@ URL:https://www.hellenic.org.au/event-details/aphrodites-roses-paper-posy-
 END:VEVENT
 BEGIN:VEVENT
 UID:17t5uc2-17t5uc2@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270301
 SUMMARY:Antipodes Festival
@@ -158,7 +158,7 @@ URL:https://www.antipodesfestival.com.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:1eqbh2k-1x7uasv@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART:20270306T020000Z
 DTEND:20270306T030000Z
 SUMMARY:Icons in Focus: 'Divine Thresholds' Guided Tours
@@ -170,7 +170,7 @@ URL:https://www.hellenic.org.au/event-details/icons-in-focus-mar27-pm
 END:VEVENT
 BEGIN:VEVENT
 UID:1ko8xn5-jz4h12@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270527
 DTEND;VALUE=DATE:20270528
 SUMMARY:Alypios\, John (Ivan) the Russian
@@ -180,7 +180,7 @@ URL:https://www.greekcommunity.com.au/gocmv_public/index.php/en/churches/a
 END:VEVENT
 BEGIN:VEVENT
 UID:a1xbqw-jz4h12@greek-community-events
-DTSTAMP:20261201T000000Z
+DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270527
 DTEND;VALUE=DATE:20270528
 SUMMARY:John (Ivan) the Russian
